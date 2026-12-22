@@ -59,6 +59,9 @@ const COSTUMES: Record<string, { o: O; acc?: string[] }> = {
   trainer: { o: { c: "#d6262e", pants: "#2a2a35", style: "bald" }, acc: ["whistle"] },
   landlord: { o: { c: "#8a6a3a", pants: "#4a4a52", glasses: true, style: "bald", beard: true }, acc: ["tie"] },   // el «jefe final» del vídeo de las setas: casero con chaqueta de punto
   attendant: { o: { dress: true, c: "#1d2a5a", style: "bun" }, acc: ["scarf"] },
+  granny: { o: { dress: true, c: "#8a5ab0", style: "bun", hairC: "#e8e8e8", glasses: true, skin: "#f0c8b0" } },   // la abuela del pickleball (como Grandma June)
+  champ: { o: { c: "#f2c84a", pants: "#1d1d22", style: "spiky", beard: true, glasses: false }, acc: ["number"] },   // el campeón del concurso de comer
+  barista: { o: { c: "#2a6a4a", pants: "#2a2a35", cap: true, capC: "#2a6a4a", beard: false }, acc: ["tag"] },
   soldier: { o: { c: "#4a5a32", pants: "#4a5a32", cap: true, capC: "#3a4a28", fixedSize: true, beard: false, glasses: false }, acc: ["badge"] },
 };
 export const STAGE_COSTUMES = Object.keys(COSTUMES);
@@ -108,6 +111,8 @@ function holdItem(k: KitLike, hand: THREE.Object3D, kind: string, T: Ctx["T"]) {
   else if (kind === "whistle") { k.box(0.06, 0.035, 0.035, 0xc8ccd4, 0, 0, 0.02, 0.008, h); }
   else if (kind === "dumbbell") { const bar = k.cyl(0.015, 0.015, 0.3, 0xb8bcc4, 0, 0, 0, h, 8); bar.rotation.z = Math.PI / 2; [-0.13, 0.13].forEach((x) => { const w = k.cyl(0.06, 0.06, 0.05, 0x1d1d22, x, 0, 0, h, 14); w.rotation.z = Math.PI / 2; }); }
   else if (kind === "burger") { [[0.07, 0.03, 0xd89a4a, 0.04], [0.075, 0.025, 0x6a3a1a, 0.01], [0.075, 0.01, 0x6ac04a, -0.005], [0.07, 0.025, 0xd89a4a, -0.025]].forEach(([r, hh, c, y]) => k.cyl(r, r, hh, c, 0, y, 0, h, 16)); }
+  else if (kind === "paddle") { k.cyl(0.018, 0.018, 0.12, 0x1d1d22, 0, 0, 0, h, 8); const f = k.cyl(0.1, 0.1, 0.018, 0x2ab8b8, 0, 0.16, 0, h, 22); f.rotation.x = Math.PI / 2; f.scale.set(1, 1, 1.2); const rim = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.012, 8, 24), T(0xf4f4f2)); rim.position.y = 0.16; rim.scale.y = 1.2; h.add(rim); }
+  else if (kind === "hotdog") { const bun = k.cyl(0.035, 0.035, 0.2, 0xe0a860, 0, 0, 0, h, 12); bun.scale.set(1.25, 1, 0.8); k.cyl(0.022, 0.022, 0.23, 0xb8442a, 0, 0, 0.022, h, 10); k.box(0.012, 0.18, 0.008, 0xf2c82a, 0, 0, 0.045, 0.004, h); }
   else if (kind === "box") { k.box(0.32, 0.22, 0.12, 0xf2c84a, 0, 0, 0.04, 0.02, h); k.box(0.2, 0.12, 0.005, 0x2a6ad6, 0, 0.01, 0.105, 0.003, h); }
   return h;
 }
@@ -129,7 +134,7 @@ function ownPiece(k: KitLike, kind: string, x: number, z: number, ry: number): b
 }
 
 export type StageRoleObj = { id: string; g: THREE.Object3D; gesto: THREE.Object3D | null; item: THREE.Object3D | null; def: StageRole; legs: THREE.Object3D[]; sy: number };
-export type StageObj = { kind: string; root: THREE.Group; roles: StageRoleObj[]; pieces: { g: THREE.Object3D; def: [string, number, number, number, O] }[];
+export type StageObj = { kind: string; root: THREE.Group; roles: StageRoleObj[]; pieces: { g: THREE.Object3D; def: [string, number, number, number, O]; focus?: THREE.Object3D }[];
   heart: THREE.Object3D | null; ups: ((t: number) => void)[]; partnerProp: THREE.Object3D | null };
 
 /** Monta la acción (una vez por beat). partnerExt = el acompañante del guion ocupa el hueco de la pareja; partnerProp = una pieza del
@@ -141,9 +146,9 @@ export function buildStage(kind: string, ctx: Ctx, opt: { outdoor: boolean; part
   const pieces: StageObj["pieces"] = [];
   for (const p of def.pieces) {
     if (p[4]?.out && !opt.outdoor) continue;
-    const n0 = root.children.length;
+    const n0 = root.children.length; k.focus = undefined;
     if (!ownPiece(k, p[0], 0, 0, 0)) ctx.piece(p[0], k, 0, 0, 0, p[4] ?? {});
-    const g = new THREE.Group(); root.children.slice(n0).forEach((c) => g.add(c)); root.add(g); pieces.push({ g, def: p });
+    const g = new THREE.Group(); root.children.slice(n0).forEach((c) => g.add(c)); root.add(g); pieces.push({ g, def: p, focus: k.focus as THREE.Object3D | undefined });   // 22-12-2026: el plano de detalle mira a lo que la pieza enseña (pantalla, timbre, plato), no al centro del mueble
   }
   const roles: StageRoleObj[] = [];
   let partnerProp: THREE.Object3D | null = null;
@@ -227,6 +232,8 @@ export function animateStage(st: StageObj, step: StageStep, t: number, sbt: numb
       case "lift": arm(-1.2 - 1.2 * (0.5 + 0.5 * Math.sin(t * 4 + ph)), 0.05); break;               // sube y baja la pesa
       case "eat": { const u = ((t * 1.7 + ph) % 1), up = u < 0.4 ? u / 0.4 : 1 - (u - 0.4) / 0.6; if (G) { G.rotation.x = -0.5 - 1.6 * ease(up); G.rotation.z = -0.35 * up; } g.rotation.x = 0.08; break; }
       case "march": { const s = Math.sin(t * 7); g.position.y += 0.04 * Math.abs(s); r.legs.forEach((l, j) => { l.rotation.x = (j ? -1 : 1) * 0.45 * s; }); arm(-0.4 * s); break; }
+      case "swing": { const u = ((t * 0.95 + (i % 2) * 1.0) % 2) / 2, hit = Math.max(0, 1 - Math.abs(u - 0.5) / 0.16); face(0.8); if (G) { G.rotation.x = -0.9 - 1.5 * ease(hit); G.rotation.z = 0.35 - 0.6 * ease(hit); } g.position.y += 0.05 * ease(hit); break; }   // golpe de pala cuando llega la pelota
+      case "stare": face(1); g.rotation.x = 0.2 * e; arm(-0.25, 0.5); g.position.x += 0.004 * Math.sin(t * 31 + ph); break;   // mirada fija, echado hacia delante
       case "strum": arm(-0.85 - 0.2 * Math.sin(t * 14 + ph), -0.55); g.position.y += 0.03 * Math.abs(Math.sin(t * 4)); break;
       default: arm(-0.55, 0.05);
     }
@@ -236,6 +243,6 @@ export function animateStage(st: StageObj, step: StageStep, t: number, sbt: numb
 /** Dónde mira el plano de detalle: el objeto en la mano del papel, o la pieza `piece:N`. */
 export function stageFocus(st: StageObj, focus: string | undefined): THREE.Object3D | null {
   if (!focus) return null;
-  if (focus.startsWith("piece:")) return st.pieces[Number(focus.slice(6))]?.g ?? null;
+  if (focus.startsWith("piece:")) { const q = st.pieces[Number(focus.slice(6))]; return q?.focus ?? q?.g ?? null; }
   const r = st.roles.find((x) => x.id === focus); return r ? r.item ?? r.g : null;
 }

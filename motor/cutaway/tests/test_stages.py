@@ -81,3 +81,32 @@ def test_stage_sounds():
     assert "sparkle" in got and "applause" in got and "pop" in got and got.count("knock") >= 2
     assert np.abs(buf).max() > 0.01
     assert [round(t, 1) for t, _ in sfx.stage_steps("wedding", 2.7)] == [0.0, 0.9, 1.8]
+
+
+def test_custom_stages_22_dec():
+    """Luis, 22-12-2026: «para todos los guiones hay que crear sus escenarios y sus acciones al detalle… si hay un juego de pickleball,
+    la pista y las acciones de jugar entre él y su abuela; si hay un concurso de perritos hay que montar todo eso»."""
+    assert {"pickleball", "tip_screen", "doorbell", "microwave"} <= set(STAGES)
+    kit = set(validate._kit_props())
+    assert {"pb_ball", "tip_tablet", "doorbell_door", "parcel", "microwave_cart", "hotdog_tower", "score_sign"} <= kit
+    assert [s["n"] for s in STAGES["eating_contest"]["steps"]][:1] == ["arrive"] and "stare" in [s["n"] for s in STAGES["eating_contest"]["steps"]]
+    ts = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert '"mushroom", "paddle"]' in ts and 'famPaddle.visible = p.prop === "paddle"' in ts      # la pala también en la familia
+    assert "q.g !== stF && q.focus !== stF" in ts                                                # la pieza enfocada no se oculta a sí misma
+    st = (SRC / "Stage3D.ts").read_text(encoding="utf-8")
+    assert 'case "swing"' in st and 'case "stare"' in st and "focus: k.focus" in st
+    errs = validate.narrated_actions(_ep("I challenged a grandma to pickleball."))
+    assert len(errs) == 1 and '"stage": "pickleball"' in errs[0]
+
+
+def test_boss_sign_needs_a_boss():
+    def ep(**beat):
+        e = _ep("He stares.", **beat); e["episode_id"] = "2026-12-22-x-01-en"; return e
+    hero = {"type": "mascot", "who": "earl", "pose": "point"}
+    sign = {"type": "boss", "name": "FINAL BOSS", "sub": "THE CHEF", "hp": 1}
+    errs: list[str] = []; validate._boss_rules(ep(graphic=[hero, sign]), errs)
+    assert len(errs) == 1 and "sin jefe" in errs[0]
+    for ok in (ep(graphic=[hero, {"type": "mascot", "who": "boss", "pose": "point"}, sign]), ep(graphic=[hero, sign], stage="boss_fight:face_off")):
+        errs = []; validate._boss_rules(ok, errs); assert errs == []
+    old = ep(graphic=[hero, sign]); old["episode_id"] = "2026-12-21-x-01-en"
+    errs = []; validate._boss_rules(old, errs); assert errs == []

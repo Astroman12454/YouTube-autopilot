@@ -420,7 +420,12 @@
     "hero_body": {
       "ready": false,
       "since": "2026-12-21",
-      "how": "PROPUESTA (pendiente de Luis): el cuerpo de body_v2 en los protagonistas Earl, Rocco y Gary: piernas con más volumen, botas y zapatillas redondas con suela, hombros redondeados y manos un 22 % más grandes; Gary además con el torso con forma (torsoShape). Earl y Rocco conservan su silueta."
+      "how": "NORMA desde el 21-12-2026 (aprobado por Luis, 15:39; el motor lo pone siempre en el humor 3D, validate.hook_upgrades): el cuerpo de body_v2 en los protagonistas Earl, Rocco y Gary: piernas con más volumen, botas y zapatillas redondas con suela, hombros redondeados y manos un 22 % más grandes; Gary además con el torso con forma (torsoShape). Earl y Rocco conservan su silueta."
+    },
+    "hd_3d": {
+      "ready": false,
+      "since": "2026-12-21",
+      "how": "NORMA desde el 21-12-2026 (aprobado por Luis, 15:57; validate.hook_upgrades lo pone siempre en el humor 3D): el 3D se dibuja a 1080×1920 en vez de a 810×1440 ampliado; letras, ojos y bordes más nítidos, la tinta un poco más fina. Cuesta ~+50 % de tiempo por fotograma 3D (medido en local: 0,34 → 0,50 s)."
     }
    }
   },

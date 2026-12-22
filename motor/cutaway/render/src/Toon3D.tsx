@@ -3,6 +3,7 @@
 // ComedySets (detrás) y Earl es SVG 2D (delante): este lienzo es transparente y va entre los dos.
 // Todo depende de `t` (determinista). Earl pisa en pantalla y ≈ 1500 px: la cámara está ajustada para que ahí caiga el césped (z ≈ 2).
 import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
+import { buildCrowd } from "./Crowd3D";
 import { clayArm, poseArm, strideArms, HAND_RIG } from "./ClayArms";
 import { expression, squash, moodBody } from "./Acting";
 import { drawLips, shapeLips } from "./ClaySpeech";
@@ -22,7 +23,7 @@ import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
 import { coverage } from "./RayCoverage";
 import { sweep, SWEEP } from "./CutMotion";
 import { frameCast } from "./Framing";
-import { hatPass, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, throwArc, THROW_AT } from "./Cartoon";
+import { hatPass, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, throwArc, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
 import { installKitSets, kitPiece, CROWD, WEATHER, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
@@ -34,6 +35,10 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 const W = 1080, H = 1920, Q = 0.75;   // 3D a 810×1440 y escalado: igual a la vista (comparado) y −30 % de tiempo
+/** `hd_3d` (21-12-2026, Luis: «que los vídeos se vean de más calidad»): el 3D se dibuja a la resolución final (1080×1920) en vez de al 75 %
+ *  y ampliado. Los efectos que se miden en píxeles (tinta, resplandor, nitidez, desenfoque) siguen en píxeles de 810 de ancho: se ven igual de
+ *  gruesos, solo que más finos y limpios. */
+const Qr = () => (has("hd_3d") ? 1 : Q);
 const shade = (c: number, k: number) => { const f = (v: number) => Math.max(0, Math.min(255, Math.round(v * k))); return (f(c >> 16) << 16) | (f((c >> 8) & 255) << 8) | f(c & 255); };
 const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
@@ -343,7 +348,7 @@ const toScreen = (v: THREE.Vector3) => { const p = v.clone().project(PCAM); retu
  *  que él se mueve y que el sitio pasa). `path`: [[x de pantalla 0–1, profundidad en m (0 = su sitio, negativo = hacia el fondo)], …].
  *  Sin path, camina hacia el centro del plano. Al llegar se para (pose stand). Nunca sale de la sala ni pisa la calzada. */
 export type Travel = { X: number; Z: number; X0: number; Z0: number; heading: number; dist: number; arrived: boolean; tArrive: number };
-const WALK_MS = 1.3, RUN_MS = 3.4;
+const WALK_MS = 1.3, RUN_MS = 3.4, WADDLE_MS = 0.8;
 export function travelWorld(name: string, p: Person3D, frac: number | undefined, shot: number, room?: RoomDef, obst?: { x0: number; x1: number; z0: number; z1: number }[]): Travel | null {
   const run = p.pose === "run" || (p.pose === "fall" && !!p.path), walk = p.pose === "walk";   // fall con path: corre y resbala al llegar
   if (p.fixed || (!p.path && !run && !walk)) return null;   // `move` (deslizamiento antiguo en pantalla) manda: no se suma
@@ -352,7 +357,7 @@ export function travelWorld(name: string, p: Person3D, frac: number | undefined,
     if (room) return [Math.min(room.hx - 0.7, Math.max(-room.hx + 0.7, X)), Math.min(room.z1 - 1.4, Math.max(room.z0 + 0.8, Z))];
     const w = d.walk ?? [-30, 30]; return [Math.min(w[1], Math.max(w[0], X)), Math.max(-40, Math.min(base.Z + 1.5, Z))];
   };
-  const speed = run ? RUN_MS : WALK_MS;
+  const speed = run ? RUN_MS : p.gait === "waddle" ? WADDLE_MS : WALK_MS;   // andar de pato: más despacio
   let pts: [number, number][];
   if (p.path && p.path.length >= 2) pts = p.path.map(([fx, dz]) => lim(personWorld(name, fx, frac, 0, shot).X, base.Z + (dz ?? 0)));
   else { const dir = p.fx <= 0.5 ? 1 : -1; pts = [lim(base.X, base.Z), lim(base.X + dir * speed * (p.dur ?? 2), base.Z)]; }
@@ -2701,9 +2706,10 @@ export const TOON_SETS = Object.keys(SETS);
 export type Outfit = { kind?: "jersey" | "hero" | "hero_plus"; c1?: string; c2?: string; num?: string; scarf?: boolean };
 export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; size?: number; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; fixed?: boolean; turn?: number;
-  from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; pauses?: number[]; hat?: string; think?: string; take?: string; ride?: string; poof?: number; sign?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string } };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
+  from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; pauses?: number[]; hat?: string; think?: string; take?: string; ride?: string; poof?: number; sign?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string }; pants?: string; gait?: string };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
   recoil: [71, 48, 85, 40, -17, 0], plead: [33, 86, 33, 86, 12, 0], look: [8, 10, 31, 75, -16, 0],
+  clench: [14, 20, 14, 20, 6, 0],   // aguantarse (21-12-2026): las manos van atrás en actArms; piernas juntas en bigPose
   stand: [8, 10, 8, 10, 0, 0], talk: [20, 60, -10, 5, 0, 0], point: [10, 15, 160, 10, -6, 0], think: [25, 120, 10, 20, -10, 0], shrug: [60, 110, 60, 110, 8, 0],
   jump: [165, 10, 165, 10, -8, 0], fall: [125, 40, 125, 40, 12, 0], dance: [135, 95, 40, 70, -10, 0],
   panic: [150, 30, 150, 30, 0, 6], cheer: [165, 10, 165, 10, -8, 0], facepalm: [10, 15, 120, 130, 14, 0], cross_arms: [60, 120, 60, 120, 0, 0], wave: [8, 10, 150, -40, 0, 0],
@@ -2719,7 +2725,7 @@ const RIG: Record<string, [number, number, number, number, number, number]> = { 
  *  y patalea en el suelo) y `dance` (baile de celebración). Las usan todos los humanos 3D (Earl, Rocco, Gary, la familia); los brazos
  *  salen de RIG y aquí se mueven el cuerpo y las piernas. Con cualquier otra pose deja el cuerpo derecho. */
 export const BIG_POSES = ["jump", "fall", "dance", "sit", "stand_up", "drink", "open_door", "kneel",
-  "lie", "hang", "hide", "sneak", "spin", "bow", "kiss", "pull", "shiver", "scream", "stretch", "flex", "punch"] as const;
+  "lie", "hang", "hide", "sneak", "spin", "bow", "kiss", "pull", "shiver", "scream", "stretch", "flex", "punch", "clench"] as const;
 /** Nombres que ya usan los guiones del canal (2D) y que en 3D eran «de pie»: ahora tienen su movimiento. */
 /** Figurantes del escenario (`person`/`seated`) que quedan pegados detrás de un personaje principal: a menos de ~0,6 m a los lados
  *  (algo más cuanto más al fondo) y hasta 3,2 m por detrás. Son los que en pantalla parecen un segundo personaje encima del primero. */
@@ -2735,7 +2741,11 @@ export function stackedBehind(set: THREE.Object3D, mains: { X: number; Z: number
       // mueble u objeto del sitio que ATRAVIESA a un personaje principal (el vecino dentro de la estantería del cubículo, 21-12-2026):
       // fuera mientras esté ahí; nunca piezas grandes (> 6 m: paredes, tarimas, suelos) ni lo que queda a ras de suelo.
       if (bx.max.x - bx.min.x > 6 || bx.max.z - bx.min.z > 6 || bx.max.y < 0.25) continue;
-      if (mains.some((p) => bx.intersectsBox(new THREE.Box3(new THREE.Vector3(p.X - 0.34, 0.3, p.Z - 0.3), new THREE.Vector3(p.X + 0.34, 1.7, p.Z + 0.3))))) out.push(o);
+      const hits = (B: THREE.Box3, back = 0.3) => mains.some((p) => B.intersectsBox(new THREE.Box3(new THREE.Vector3(p.X - 0.34, 0.3, p.Z - back), new THREE.Vector3(p.X + 0.34, 1.7, p.Z + 0.3))));
+      if (!hits(bx)) continue;
+      // conjunto grande (mesa de reunión con sus sillas, 22-12-2026): solo se quita la pieza que le atraviesa, no la mesa entera
+      if (o.children.length > 3 && Math.max(bx.max.x - bx.min.x, bx.max.z - bx.min.z) > 2) { const cb = new THREE.Box3(); o.children.forEach((ch) => { if (ch.visible && hits(cb.setFromObject(ch), 0.1)) out.push(ch); }); }
+      else out.push(o);
       continue;
     }
     if (mains.some((p) => { const dz = p.Z - c.z; return dz > -STACK.front && dz < STACK.back && Math.abs(c.x - p.X) < STACK.side + STACK.grow * Math.max(0, dz); })) out.push(o);
@@ -2744,16 +2754,56 @@ export function stackedBehind(set: THREE.Object3D, mains: { X: number; Z: number
 }
 
 export const POSE_ALIAS: Record<string, string> = { dead: "lie", faint: "lie", sleep: "lie", struggle: "pull", shock: "recoil", call: "phone",
-  pay: "give", sign: "write", yawn: "stretch", duck: "hide", tiptoe: "sneak", twirl: "spin", hold: "give", steal: "grab", cold: "shiver" };
+  pay: "give", sign: "write", yawn: "stretch", duck: "hide", tiptoe: "sneak", twirl: "spin", hold: "give", steal: "grab", cold: "shiver", hold_it: "clench", clutch: "clench" };
 export const POSES_3D = ["stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
   "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch", "hang", "hide",
-  "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write", "pull", "eat", "thumbs_up", "throw", "laugh"] as const;
+  "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write", "pull", "eat", "thumbs_up", "throw", "laugh", "clench"] as const;
 /** Acciones de la vida diaria (19-12-2026, Luis: «que puedan estar sentados, que se levanten, abrir una puerta, beber agua…»).
  *  `sit` (sentado en una silla que aparece debajo: nunca flota), `stand_up` (se levanta de la silla en 0,7 s), `drink` (se lleva la
  *  botella o el vaso a la boca, echa la cabeza atrás y baja; en bucle de 2,2 s) y `open_door` (alarga el brazo y empuja la puerta del
  *  beat `door`). Brazos y cabeza salen de aquí; piernas y cuerpo, de bigPose. */
 type ArmPair = { sh: THREE.Object3D; el: THREE.Object3D };
 /** Lo que el plano frontal de RIG no puede: llevar la mano hacia delante (a la boca, al pomo, a las rodillas). */
+/** Andar de pato (`"gait": "waddle"` con `pose: walk`, 21-12-2026): piernas abiertas y rígidas, el cuerpo se balancea de lado a lado
+ *  en cada paso y los brazos se abren para no perder el equilibrio. Se aplica encima del paso normal (los pies siguen pisando). */
+export function waddle(p: Person3D, body: THREE.Object3D, torso: THREE.Object3D, L: Leg, R: Leg, LA: ArmPair, RA: ArmPair) {
+  if (p.gait !== "waddle" || p.pose !== "walk") return;
+  const c = Math.sin((p.dist ?? 0) * WALK_K + 0.9);
+  L.hip.rotation.z -= 0.2; R.hip.rotation.z += 0.2; L.knee.rotation.x *= 0.35; R.knee.rotation.x *= 0.35;
+  body.rotation.z = 0.15 * c; torso.rotation.z = -0.06 * c; torso.rotation.x = 0.08;
+  LA.sh.rotation.z = -0.55 - 0.1 * c; RA.sh.rotation.z = 0.55 - 0.1 * c; LA.el.rotation.z = 0.35; RA.el.rotation.z = -0.35;
+}
+/** Pantalón manchado (`"pants": "soiling" | "soiled"`, 21-12-2026, vídeo de la discoteca): mancha marrón en el culo y por detrás y
+ *  por dentro de los muslos, con churretes que bajan por las piernas. Con `soiling` crece en el beat (0,9 s) y gotea; con `soiled` ya está.
+ *  Se ve de frente (franja por dentro de las piernas) y de lado/espaldas (el culo y los churretes). */
+export function soilPants(k: Kit, body: THREE.Object3D, L: Leg, R: Leg, hipY: number, legX: number, thighR: number, thighLen: number) {
+  const C = 0x8a561c, g: THREE.Object3D[] = [], drips: THREE.Object3D[] = [];
+  const seat = k.ball(0.2, C, 0, hipY - 0.03, -0.1, body); seat.scale.set(1.25, 0.72, 0.62); g.push(seat);
+  const bulge = k.ball(0.11, C, 0, hipY - 0.07, -0.17, body); bulge.scale.set(1.1, 0.9, 0.8); g.push(bulge);   // el bulto
+  [[-0.09, 0.02, -0.16], [0.1, -0.05, -0.15], [0.02, -0.12, -0.17], [-0.12, -0.1, -0.13]].forEach(([bx, by, bz], i) => { const sp = k.ball(0.045 + 0.012 * i, 0x4a2a0c, bx, hipY + by, bz, body); sp.scale.set(1.3, 0.8, 0.5); g.push(sp); });   // manchurrones más oscuros
+  ([[L, 1], [R, -1]] as [Leg, number][]).forEach(([lg, side]) => {
+    // manga marrón por detrás y por dentro del muslo (de dentro-delante a fuera-detrás): de frente se ve la franja de dentro
+    const a0 = side > 0 ? Math.PI * 0.32 : Math.PI * 0.62, geo = new THREE.CylinderGeometry(thighR * 1.07, thighR * 1.03, thighLen * 0.8, 18, 1, true, a0, Math.PI * 1.06);
+    geo.translate(0, -thighLen * 0.4, 0);
+    const m = new THREE.Mesh(geo, T(C)); m.material.side = THREE.DoubleSide; m.castShadow = true; lg.hip.add(m); g.push(m);
+    for (let i = 0; i < 2; i++) {   // churretes que bajan por la pierna
+      const d = k.mesh(new THREE.CapsuleGeometry(0.022, 0.16, 4, 8), C, side * (0.035 + 0.05 * i), 0, -thighR * (0.75 - 0.3 * i), 0.01, lg.knee);
+      d.userData.y0 = -0.02 - 0.05 * i; drips.push(d); g.push(d);
+    }
+  });
+  g.forEach((o) => { o.visible = false; });
+  return (p: Person3D, t: number) => {
+    const on = p.pants === "soiling" || p.pants === "soiled"; g.forEach((o) => { o.visible = on; }); if (!on) return;
+    if (p.pants === "soiling" && !["walk", "run"].includes(p.pose)) {   // se da la vuelta para mirarse el culo: así se ve la mancha y vuelve (0,45–1,9 s)
+      const b0 = p.bt, k1 = Math.min(1, Math.max(0, (b0 - 0.45) / 0.3)), k2 = Math.min(1, Math.max(0, (b0 - 1.6) / 0.3)), kk = k1 * (1 - k2);
+      body.rotation.y += (Math.PI * 0.78) * (kk * kk * (3 - 2 * kk)); }
+    const u = p.pants === "soiling" ? Math.min(1, Math.max(0, (p.bt - 0.15) / 0.9)) : 1, e = u * u * (3 - 2 * u);
+    seat.scale.set(1.25 * (0.3 + 0.7 * e), 0.72 * (0.3 + 0.7 * e), 0.62 * (0.5 + 0.5 * e)); bulge.scale.setScalar(Math.max(0.01, e));
+    g.forEach((o) => { if ((o as THREE.Mesh).geometry instanceof THREE.CylinderGeometry) o.scale.set(1, Math.max(0.01, e), 1); });
+    drips.forEach((d, i) => { const run = Math.max(0, Math.min(1, (p.bt - 0.6 - 0.25 * i) / 1.2 + (p.pants === "soiled" ? 1 : 0)));
+      d.visible = run > 0.02; d.scale.set(1, Math.max(0.05, run), 1); d.position.y = (d.userData.y0 as number) - 0.09 * run + 0.004 * Math.sin(t * 2 + i); });
+  };
+}
 export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPair) {
   const p = POSE_ALIAS[p0.pose] ? { ...p0, pose: POSE_ALIAS[p0.pose] } : p0;
   const e = spring(Math.max(0, p.bt) + 0.06), bt = Math.max(0, p.bt), both = (f: (A: ArmPair, s: number) => void) => { f(LA, -1); f(RA, 1); };
@@ -2789,6 +2839,8 @@ export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPa
       LA.sh.rotation.set(-0.1 * e, 0, -0.2); LA.el.rotation.set(-0.35 * e, 0, 0); return;   // la palma en la frente; el otro brazo cuelga
     case "think": RA.sh.rotation.set(-0.88 * e - 0.1, 0, 0.3 * e); RA.el.rotation.set(-2.2 * e + 0.06 * Math.sin(bt * 5), 0, -0.4 * e);   // la mano en la barbilla, dando golpecitos
       LA.sh.rotation.set(-0.5 * e, 0, -0.22 * e); LA.el.rotation.set(-1.55 * e, 0, 0.55 * e); return;   // el otro brazo cruzado debajo
+    case "clench": both((A, s) => { const q = 0.05 * Math.sin(bt * 29 + s);   // aguantarse (21-12-2026): las dos manos al trasero, temblando
+      A.sh.rotation.set(0.62 * e + q, 0, s * 0.22 * e); A.el.rotation.set(0.32 * e, 0, -s * 0.85 * e); }); return;
     case "plead": both((A, s) => { A.sh.rotation.set(-1.2 * e, 0, s * 0.12); A.el.rotation.set(-0.95 * e + 0.12 * Math.sin(bt * 13), 0, -s * 0.42 * e); }); return;   // manos juntas delante, temblando «please»
   }
   if (p.pose === "drink") {
@@ -3009,6 +3061,10 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
       const k = ez * ez * (3 - 2 * ez); body.rotation.x = -1.5 * k; body.position.y = 0.17 * k + 0.004 * Math.sin(t * 2); L.hip.rotation.x = R.hip.rotation.x = -0.05 * k; return; }
     case "hang": body.position.y = 0.22 * e + 0.02 * Math.sin(t * 1.9); body.rotation.z = 0.07 * Math.sin(t * 1.9);
       L.hip.rotation.x = 0.18 * Math.sin(t * 1.9 + 0.5); R.hip.rotation.x = 0.18 * Math.sin(t * 1.9 + 1.5); L.knee.rotation.x = R.knee.rotation.x = 0.25; return;
+    case "clench": {   // aguantarse (21-12-2026): rodillas juntas, un poco agachado, de puntillas a ratos y temblando de arriba abajo
+      const sq = Math.max(0, Math.sin(bt * 5.3)) ** 3, k2 = e * (1 - 0.6 * sq);
+      L.hip.rotation.set(-0.16 * k2, 0, 0.13 * e); R.hip.rotation.set(-0.16 * k2, 0, -0.13 * e); L.knee.rotation.x = R.knee.rotation.x = 0.3 * k2;
+      body.position.y = -0.03 * k2 + 0.035 * sq + 0.006 * Math.sin(bt * 41); torso.rotation.x = 0.1 * e; torso.rotation.z = 0.02 * Math.sin(bt * 33); return; }
     case "hide": body.position.y = -0.4 * e; L.hip.rotation.x = R.hip.rotation.x = -1.25 * e; L.knee.rotation.x = R.knee.rotation.x = 2.0 * e;
       torso.rotation.x = 0.35 * e; torso.rotation.z = 0.012 * Math.sin(t * 50); return;
     case "sneak": { const c = Math.sin(t * 3.2); body.position.y = -0.07 + 0.02 * Math.abs(c); torso.rotation.x = 0.22;
@@ -3072,7 +3128,14 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
 // En un corte ya vemos la intención del gesto. Frenada suave sin depender del fotograma anterior.
 /** Objetos de mano comunes (18-12-2026) para Earl, Rocco y Gary: `prop` del gráfico mascota. Comida y cosas de la sátira de EE. UU.,
  *  a escala real (la mano mide ~15 cm) y hechos de piezas, como el resto. Cada personaje conserva además los suyos. */
-export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom"] as const;
+export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom", "paddle"] as const;
+/** Pala de pickleball (22-12-2026): mango y cara redonda con borde; cuelga de la mano y sigue al brazo. */
+function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) {
+  const g = k.group(0, y, 0.08, parent); k.cyl(0.016, 0.016, 0.1, 0x1d1d22, 0, -0.02, 0, g, 8);
+  const f = k.cyl(0.085, 0.085, 0.016, 0x2ab8b8, 0, -0.15, 0, g, 22); f.rotation.x = Math.PI / 2; f.scale.set(1, 1, 1.2);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.011, 8, 24), T(0xf4f4f2)); rim.position.y = -0.15; rim.scale.y = 1.2; g.add(rim);
+  return g;
+}
 function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const g = (z = 0.08) => k.group(0, y, z, el);
   const burger = g(); [[0.085, 0.035, 0xd89a4a, 0.05], [0.09, 0.012, 0x6ac04a, 0.025], [0.09, 0.03, 0x6a3a1a, 0.0], [0.09, 0.008, 0xf2c84a, -0.02], [0.085, 0.03, 0xd89a4a, -0.04]]
@@ -3108,7 +3171,8 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const football = g(0.1); const fb = k.ball(0.1, 0x7a3e1a, 0, 0, 0, football); fb.scale.set(0.62, 1, 0.62); k.box(0.012, 0.09, 0.012, 0xffffff, 0, 0, 0.062, 0.002, football);
   const smartphone = g(0.09); k.box(0.075, 0.15, 0.012, 0x1d1d22, 0, 0, 0.0, 0.01, smartphone); k.box(0.064, 0.13, 0.004, 0x5ac8fa, 0, 0, 0.008, 0.002, smartphone);
   const mushroom = g(0.1); k.cyl(0.028, 0.035, 0.09, 0xf4ecd8, 0, -0.02, 0, mushroom, 10); const mc = new THREE.Mesh(new THREE.SphereGeometry(0.07, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), T(0x3ad6c8, 0.6)); mc.position.y = 0.025; mc.scale.y = 0.8; mushroom.add(mc);
-  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom };
+  const paddle = paddleMesh(k, el, y);
+  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle };
   Object.values(out).forEach((o) => { o.visible = false; o.scale.multiplyScalar(1.7); });   // tamaño de dibujo animado (a escala real no se leían en el móvil)
   return out;
 }
@@ -3200,6 +3264,7 @@ function buildEarl3D(k: Kit) {
     const knee = k.group(0, -0.34, 0, hip); k.cyl(HB ? 0.1 : 0.09, HB ? 0.088 : 0.085, 0.3, JE, 0, -0.15, 0, knee);
     if (HB) roundShoe(k, knee, BO, -0.36, 0.07, 0.08, 0.17); else k.box(0.18, 0.1, 0.3, BO, 0, -0.31, 0.07, 0.05, knee); return { hip, knee }; };
   const L = leg(-0.11), R = leg(0.11);
+  const soil = soilPants(k, body, L, R, 0.7, 0.11, HB ? 0.118 : 0.095, 0.34);   // pantalón manchado (21-12-2026)
   const torso = k.group(0, 0.7, 0, body);
   const shirt = new THREE.Mesh(new THREE.CapsuleGeometry(0.26, 0.32, 6, 16), P); shirt.position.y = 0.33; shirt.scale.set(1.05, 1, 0.8); shirt.castShadow = true; shirt.add(new THREE.Mesh(shirt.geometry, OUT(0.035))); torso.add(shirt);
   const kit = teamKit(k, torso, 0.26, 0.33, 1.08, 0.98);   // equipación de parodia (S4)
@@ -3307,6 +3372,8 @@ function buildEarl3D(k: Kit) {
       }
     }
     actArms(p, LA, RA);   // brazos hacia delante de las acciones (beber, abrir la puerta, sentado)
+    waddle(p, body, torso, L, R, LA, RA);   // andar de pato (21-12-2026)
+    soil(p, t);   // pantalón manchado
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.03 * Math.sin(t * 3); head.position.y = 0.62 + 0.008 * Math.sin(t * 2.2);
     const squeeze = has("squash_stretch") ? squash(p.bt, p.pose, p.mood) : 0;
     torso.scale.set(1 + squeeze * 0.4, 1 + 0.012 * Math.sin(t * 2.2) - squeeze, 1 + squeeze * 0.4);
@@ -3343,6 +3410,7 @@ export const RACCOON_FAMILY: Record<string, RaccoonVar> = {
   doctor: { fur: 0x9a9ea6, hood: 0xf6f6f4, scarf: 0x6ac0d8, glasses: true, lashes: true, h: 0.96 },
   cashier: { hood: 0xd6262e, scarf: 0x2a6ad6, cap: 0xd6262e, lashes: true, h: 0.96 },
   mocker: { fur: 0x9ca0a8, hood: 0x2ecc71, scarf: null, cap: 0xffd23a, glasses: true, h: 1.03 },
+  santa: { fur: 0xa8acb4, hood: 0xd6262e, scarf: 0xf6f6f2, cap: 0xd6262e, stache: true, h: 1.04 },   // Papá Noel mapache (21-12-2026)
   grandma: { fur: 0xc4c6cc, hood: 0x8a5ab0, scarf: null, glasses: true, lashes: true, pearls: true, bow: 0xe8d8f0, h: 0.9 },
 };
 function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
@@ -3354,6 +3422,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     const knee = k.group(0, -0.3, 0, hip); k.cyl(HB ? 0.1 : 0.095, HB ? 0.085 : 0.08, 0.26, FUR, 0, -0.13, 0, knee);
     if (HB) roundShoe(k, knee, DARK, -0.31, 0.06, 0.068, 0.15); else k.box(0.17, 0.08, 0.26, DARK, 0, -0.27, 0.06, 0.04, knee); return { hip, knee }; };
   const L = leg(-0.12), R = leg(0.12);
+  const soil = soilPants(k, body, L, R, 0.62, 0.12, HB ? 0.115 : 0.1, 0.3);   // pantalón manchado (21-12-2026)
   const torso = k.group(0, 0.62, 0, body);
   const hoodie = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.3, 6, 16), T(HOOD)); hoodie.position.y = 0.33; hoodie.scale.set(1.08, 1, 0.85); hoodie.castShadow = true;
   hoodie.add(new THREE.Mesh(hoodie.geometry, OUT(0.035))); torso.add(hoodie);
@@ -3461,6 +3530,8 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     }
     tail.rotation.set(0.15 * Math.sin(t * 2.4), 0.35 * Math.sin(t * (run ? 9 : 3.1)), 0);   // la cola no para
     actArms(p, LA, RA);   // brazos hacia delante de las acciones (beber, abrir la puerta, sentado)
+    waddle(p, body, torso, L, R, LA, RA);   // andar de pato (21-12-2026)
+    soil(p, t);   // pantalón manchado
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.03 * Math.sin(t * 3); head.position.y = 0.66 + 0.008 * Math.sin(t * 2.2);
     const squeeze = has("squash_stretch") ? squash(p.bt, p.pose, p.mood) : 0;
     torso.scale.set(1 + squeeze * 0.4, 1 + 0.012 * Math.sin(t * 2.2) - squeeze, 1 + squeeze * 0.4);
@@ -3571,6 +3642,7 @@ function buildGary3D(k: Kit) {
       if (r[0] < 25 && r[2] < 25 && (p.prop ?? "clipboard") === "clipboard") { LA.sh.rotation.set(-0.5, 0, -0.15); LA.el.rotation.set(-1.25, 0, 0); }   // de pie: la carpeta contra el pecho
     }
     actArms(p, LA, RA);   // brazos hacia delante de las acciones (beber, abrir la puerta, sentado)
+    waddle(p, body, torso, L, R, LA, RA);   // andar de pato (21-12-2026)
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.02 * Math.sin(t * 2.6); head.position.y = 0.62 + 0.006 * Math.sin(t * 2.0); head.rotation.x = -0.05;   // barbilla alta
     torso.scale.set(1, 1 + 0.01 * Math.sin(t * 2.0), 1);
     const prop = p.prop ?? "clipboard";
@@ -3595,8 +3667,8 @@ function buildGary3D(k: Kit) {
 // channel.json → humor.family). Mismo acabado, contorno, poses (RIG) y escala real que Earl; los animales a su tamaño real.
 type FamSpec = { h: number; skin: number; top: number; top2?: number; bottom: number; skirt?: boolean; shoes: number; belly: number;
   hair: "bald" | "bun" | "spiky" | "ponytail" | "long" | "short"; hairC: number; glasses?: boolean; stache?: number; lashes?: boolean; lips?: string;
-  pearls?: boolean; hoodie?: boolean; suspenders?: number; earrings?: number 
-  hat?: "police" | "none"; hatC?: number; badge?: boolean; tie?: number; coat?: number; apron?: number; tag?: boolean; steth?: boolean; };
+  pearls?: boolean; hoodie?: boolean; suspenders?: number; earrings?: number; santa?: boolean 
+  hat?: "police" | "cap" | "none"; hatC?: number; badge?: boolean; tie?: number; coat?: number; apron?: number; tag?: boolean; steth?: boolean; };
 export const FAMILY: Record<string, FamSpec> = {
   dad: { h: 1.8, skin: 0xf0b48c, top: 0x4a7a4a, top2: 0x2e5a2e, bottom: 0x7a6a50, shoes: 0x5a3a1a, belly: 1.25, hair: "bald", hairC: 0xb8b8b8, glasses: true, stache: 0xb0b0b0, suspenders: 0xa83232 },
   mom: { h: 1.68, skin: 0xf4c4a4, top: 0xd86a8a, top2: 0x9a3a5a, bottom: 0x8a5ab0, skirt: true, shoes: 0x8a3a5a, belly: 1.08, hair: "bun", hairC: 0x8a6a4a, glasses: true, lashes: true, lips: "#c8406a", pearls: true },
@@ -3612,12 +3684,15 @@ export const FAMILY: Record<string, FamSpec> = {
   // personaje burlón (20-12-2026, mejora 7 de 10; patrón de los virales analizados): el vecino chulo que se ríe de cada desastre.
   // Bloqueado hasta que Luis apruebe su aspecto y su voz (channel.json → humor.mocker_approved; validate._family_rules)
   mocker: { h: 1.84, skin: 0xf2c09a, top: 0x2ecc71, top2: 0x1e9a52, bottom: 0x8a8f98, shoes: 0xf4f4f2, belly: 0.9, hair: "spiky", hairC: 0xe8c860, glasses: true, hoodie: true, earrings: 0xffd23a },
+  // Papá Noel (21-12-2026, idea de Luis: «pillas a un ladrón y es Papá Noel»): traje rojo con ribete blanco, cinturón negro con hebilla
+  // dorada, barba y bigote blancos de algodón, gorro con borla, guantes blancos y botas negras. Personaje libre (tradición popular).
+  santa: { h: 1.78, skin: 0xf4c2a8, top: 0xd6262e, bottom: 0xd6262e, shoes: 0x1d1d22, belly: 1.42, hair: "short", hairC: 0xf4f4f2, santa: true },
   grandma: { h: 1.6, skin: 0xf0c8b0, top: 0xe8d8f0, top2: 0x8a5ab0, bottom: 0x8a5ab0, skirt: true, shoes: 0x5a3a2a, belly: 1.05, hair: "bun", hairC: 0xe8e8e8, glasses: true, pearls: true, lips: "#c8607a" },
 };
-export const CAST_NEW = ["cop", "boss", "doctor", "cashier", "grandma", "mocker"] as const;
+export const CAST_NEW = ["cop", "boss", "doctor", "cashier", "grandma", "mocker", "santa"] as const;
 const A_shade = (c: number) => shade(c, 0.8);
-function buildFamily3D(k: Kit, who: string) {
-  const sp = FAMILY[who] ?? FAMILY.brother;
+function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
+  const sp = spec ?? FAMILY[who] ?? FAMILY.brother;
   const root = k.group(0, 0, 0); root.userData.air = true;
   const body = k.group(0, 0, 0, root);
   const SK = sp.skin;
@@ -3638,7 +3713,12 @@ function buildFamily3D(k: Kit, who: string) {
   else { shirt.position.y = 0.34; shirt.scale.set(sp.belly, 1, 0.72 * sp.belly); shirt.castShadow = true; }
   shirt.add(new THREE.Mesh(shirt.geometry, OUT(0.035))); torso.add(shirt);
   if (sp.skirt) { const sk = k.cyl(0.2 * sp.belly, 0.3, 0.42, sp.bottom, 0, -0.12, 0, torso, 24); sk.scale.z = 0.8; }   // falda acampanada hasta la rodilla
-  else waistBelt(k, torso, (BODY2 ? 0.185 * 1.14 : 0.152) * sp.belly, (BODY2 ? 0.185 * 0.78 : 0.152 * 0.72) * sp.belly, BODY2 ? 0.035 : 0.03, 0x3a2a1a);   // cinturón pegado al cuerpo
+  else waistBelt(k, torso, (BODY2 ? 0.185 * 1.14 : 0.152) * sp.belly, (BODY2 ? 0.185 * 0.78 : 0.152 * 0.72) * sp.belly, BODY2 ? 0.035 : 0.03, sp.santa ? 0x1d1d22 : 0x3a2a1a, sp.santa ? 0.09 : undefined, sp.santa ? 0xf2c84a : undefined);
+  if (sp.santa) {   // ribete blanco de algodón: franja delante y bajo de la chaqueta
+    const fz = (BODY2 ? 0.185 * 0.78 : 0.152 * 0.72) * sp.belly;
+    k.box(0.1, 0.62, 0.04, 0xf6f6f2, 0, 0.34, fz * 1.02 + 0.02, 0.02, torso);
+    const hem = k.mesh(new THREE.TorusGeometry(1, 0.26, 8, 28), 0xf6f6f2, 0, -0.03, 0, 0.01, torso); hem.rotation.x = Math.PI / 2; hem.scale.set((BODY2 ? 0.185 * 1.14 : 0.152) * sp.belly + 0.01, fz + 0.01, 0.2);
+  }   // cinturón pegado al cuerpo
   const V2 = has("cast_v2");   // propuesta 21-12-2026 (Luis: «mejorar cómo se ven los personajes, las caras, los cuerpos… de todos»)
   // ropa encima de la camisa como una capa redondeada que se abre por delante (antes dos tablas planas pegadas al pecho)
   const overShell = (color: number, y: number, len: number, front: number) => {
@@ -3669,10 +3749,11 @@ function buildFamily3D(k: Kit, who: string) {
     waistBelt(k, torso, bx + 0.008, bz + 0.008, 0.04, 0x1d1d22, 0.07, 0xb8bcc4); k.box(0.08, 0.12, 0.06, 0x1d1d22, bx * 0.85, 0.0, bz * 0.6, 0.02, torso); }   // cinturón de servicio y funda, pegados al cuerpo
   if (sp.steth) { const tb = k.mesh(new THREE.TorusGeometry(0.12, 0.012, 6, 20, Math.PI * 1.2), 0x1d1d22, 0, 0.56, 0.1, 0.004, torso); tb.rotation.z = Math.PI * 1.4; k.ball(0.03, 0xb8bcc4, 0.05, 0.42, 0.15 * sp.belly, torso); }
   if (sp.pearls) for (let i = 0; i < 9; i++) { const a = Math.PI * (0.15 + 0.7 * (i / 8)); k.ball(0.018, 0xf6f2e8, Math.cos(a) * 0.12, 0.62 - Math.sin(a) * 0.06, 0.12, torso); }
-  const arm = (x: number) => { if (has("clay_depth")) return clayArm(k, torso, x * sp.belly, 0.6, .29, sp.top, sp.hoodie ? sp.top : SK, SK);   // acabado de Codex (norma)
+  const arm = (x: number) => { if (has("clay_depth")) return clayArm(k, torso, x * sp.belly, 0.6, .29, sp.top, sp.hoodie || sp.santa ? sp.top : SK, sp.santa ? 0xf6f6f2 : SK);   // acabado de Codex (norma)
     const sh = k.group(x * sp.belly, 0.6, 0, torso); k.cyl(0.065, 0.06, 0.14, sp.top, 0, -0.06, 0, sh); k.cyl(0.05, 0.047, 0.2, sp.hoodie ? sp.top : SK, 0, -0.18, 0, sh);
     const el = k.group(0, -0.29, 0, sh); k.cyl(0.047, 0.043, 0.27, sp.hoodie ? sp.top : SK, 0, -0.135, 0, el); const hand = k.ball(0.062, SK, 0, -0.29, 0, el); return { sh, el, hand }; };
   const LA = arm(BODY2 ? -0.3 : -0.27), RA = arm(BODY2 ? 0.3 : 0.27);
+  const famPaddle = paddleMesh(k, RA.el, -0.36); famPaddle.scale.setScalar(1.7); famPaddle.visible = false;   // la familia también juega (22-12-2026)
   if (BODY2) [LA, RA].forEach((A) => { const h = (A as { hand?: THREE.Object3D }).hand; if (!h) return; h.scale.multiplyScalar(1.22);   // manos de dibujo un poco más grandes
     const r = HAND_RIG.get(h); if (r) { r.sx *= 1.22; r.sy *= 1.22; r.sz *= 1.22; } });
   if (BODY2) [-1, 1].forEach((sd) => { const cap = k.ball(0.09, sp.coat ?? (sp.top2 && !sp.hoodie && !sp.suspenders ? sp.top2 : sp.top), 0.27 * sd * sp.belly, 0.6, 0, torso); cap.scale.set(1, 0.85, 0.95); });   // hombros
@@ -3695,6 +3776,20 @@ function buildFamily3D(k: Kit, who: string) {
       [-1, 1].forEach((s) => { const side = k.mesh(new THREE.CapsuleGeometry(0.07, 0.36, 4, 10), HC, 0.25 * s, 0.12, 0.04, 0.03, head); side.rotation.z = 0.08 * s; }); }
   }
   const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
+  if (sp.santa) {   // barba blanca de algodón que baja al pecho, bigote, cejas pobladas y gorro con borla
+    const W = 0xf6f6f2;
+    const beard = k.mesh(new THREE.SphereGeometry(0.31, 22, 14, Math.PI * 0.05, Math.PI * 0.9, Math.PI * 0.55, Math.PI * 0.45), W, 0, 0.29, 0.02, 0.03, head); beard.scale.set(1.08, 1.15, 1.05);
+    const hang = k.mesh(new THREE.SphereGeometry(0.2, 16, 12), W, 0, 0.02, 0.17, 0.03, head); hang.scale.set(1.2, 1.25, 0.75);
+    [-1, 1].forEach((sd) => { const m = k.ball(0.07, W, 0.075 * sd, 0.22, 0.285, head); m.scale.set(1.5, 0.62, 0.7); m.rotation.z = 0.25 * sd; });
+    const R = 0xd6262e, brim = k.mesh(new THREE.TorusGeometry(0.285, 0.065, 10, 28), W, 0, 0.52, -0.01, 0.01, head); brim.rotation.x = Math.PI / 2 - 0.08;
+    const cone = k.mesh(new THREE.ConeGeometry(0.29, 0.62, 22), R, 0.08, 0.8, -0.06, 0.03, head); cone.rotation.z = -0.45;
+    k.ball(0.075, W, 0.36, 1.02, -0.08, head);
+  }
+  if (sp.hat === "cap") {   // gorra de béisbol (grupos: la rueda de reconocimiento, aficionados)
+    const hc = sp.hatC ?? 0xd02a2a;
+    k.mesh(new THREE.SphereGeometry(0.3, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), hc, 0, 0.5, -0.01, 0.02, head).scale.set(1, 0.75, 1);
+    const vis = k.mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.02, 20, 1, false, -Math.PI / 2, Math.PI), hc, 0, 0.52, 0.2, 0.01, head); vis.rotation.x = 0.12;
+  }
   if (sp.hat === "police") {   // gorra de policía con visera y placa
     const hc = sp.hatC ?? 0x1a2444;
     k.cyl(0.29, 0.3, 0.16, hc, 0, 0.6, -0.01, head, 24); const top = k.cyl(0.33, 0.29, 0.06, hc, 0, 0.7, -0.03, head, 24); top.rotation.x = -0.08;
@@ -3744,7 +3839,7 @@ function buildFamily3D(k: Kit, who: string) {
   const deg = (a: number) => (a * Math.PI) / 180;
   const pose = (p: Person3D, t: number, open: number, X: number, Z: number) => {
     const run = p.pose === "run", walk = p.pose === "walk";
-    root.position.set(X, 0, Z);
+    root.position.set(X, 0, Z); famPaddle.visible = p.prop === "paddle";
     body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? cheat3q(p.heading ?? -Math.PI / 2.4) : (p.turn ?? -0.12) - 0.1 * Math.sin(t * 0.6 + who.length);   // mira un poco hacia Earl
     const r = alive(rigFor(p, t), p, t, open), kk = gesture(p.bt, t, p.from);
     if (run || walk) {
@@ -3760,6 +3855,7 @@ function buildFamily3D(k: Kit, who: string) {
       else { LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk); relaxArms(LA, RA, r, kk); }
     }
     actArms(p, LA, RA);   // brazos hacia delante de las acciones (beber, abrir la puerta, sentado)
+    waddle(p, body, torso, L, R, LA, RA);   // andar de pato (21-12-2026)
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.02 * Math.sin(t * 2.4); head.position.y = 0.62 + 0.006 * Math.sin(t * 2.0);
     torso.scale.set(1, 1 + 0.012 * Math.sin(t * 2.0), 1);
     drawFace(faceOf(p), open, t);
@@ -3770,7 +3866,7 @@ function buildFamily3D(k: Kit, who: string) {
   root.updateMatrixWorld(true);
   root.scale.setScalar(sp.h / new THREE.Box3().setFromObject(root).max.y);   // altura real de cada uno
   root.visible = false;
-  return { root, pose };
+  return { root, pose, body, head, LA, RA };
 }
 
 /** Perro y gato (Luis, 18-12-2026: «un perrete y un gato»): a cuatro patas y a su tamaño real (perro 0,6 m, gato 0,38 m hasta las
@@ -3835,7 +3931,130 @@ function buildPet3D(k: Kit, who: string) {
   root.visible = false;
   return { root, pose };
 }
-export const FAMILY_WHO = ["dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma", "mocker"] as const;
+/** Gente de los grupos con el detalle del reparto (Luis, 22-12-2026: «si es una reunión de 8 personajes, deberían verse bien, con detalle,
+ *  no ser todos monigotes iguales»): cada uno distinto (piel, peinado y color, altura, complexión, ropa según el sitio, gafas, bigote…). */
+const CR_SKINS = [0xf6d2b8, 0xf0c09a, 0xe0a878, 0xc68a5a, 0xa06a42, 0x7a4e30, 0x5a3a24];
+const CR_HAIR = [0x1d1414, 0x3a2214, 0x6a4a22, 0xa87a3a, 0xd8b060, 0x8a2a1a, 0xb8b8b8, 0xe8e8e8];
+const CR_TOPS = [0xd6262e, 0x2a6ad6, 0x3a9a4a, 0xffb02a, 0x8a4ac8, 0x2ab8b8, 0xe8508a, 0xf4f4f2, 0x3a3a40, 0x6a8ab8, 0xc87a3a, 0x9ac83a];
+const CR_HAIRS: FamSpec["hair"][] = ["short", "long", "bun", "ponytail", "spiky", "bald", "short", "long"];
+export function crowdSpec(i: number, kind: string): FamSpec {
+  const r = (k: number) => { const x = Math.sin((i + 1) * 91.7 + k * 37.3) * 43758.5453; return x - Math.floor(x); };
+  const pick = <T,>(a: T[], k: number) => a[Math.floor(r(k) * a.length) % a.length];
+  const fem = r(1) < 0.48, hair = fem ? pick(["long", "bun", "ponytail", "short"] as FamSpec["hair"][], 2) : pick(["short", "spiky", "bald", "short", "long"] as FamSpec["hair"][], 2);
+  const top = pick(CR_TOPS, 3), office = kind === "office";
+  const sp: FamSpec = { h: (fem ? 1.6 : 1.72) + 0.16 * r(4), skin: pick(CR_SKINS, 5), top: office ? pick([0xf4f4f2, 0xdfe8f4, 0xf2e8d8, 0xe8d0e0], 6) : top,
+    bottom: office ? pick([0x2a2a35, 0x3a3e46, 0x4a3a2a], 7) : pick([0x2a3a5a, 0x3a3a40, 0x6a7a8a, 0x5a4a3a, 0x2a2a2e], 7), skirt: fem && r(8) < (office ? 0.45 : 0.3),
+    shoes: pick([0x1d1d22, 0x5a3a1a, 0xf4f4f2, 0x8a3a2a], 9), belly: 0.88 + 0.4 * r(10) * r(10), hair, hairC: pick(CR_HAIR, 11),
+    glasses: r(12) < 0.3, stache: !fem && r(13) < 0.22 ? pick(CR_HAIR, 11) : undefined, lashes: fem, lips: fem && r(14) < 0.6 ? pick(["#c8406a", "#a83a4a", "#d0506a"], 15) : undefined,
+    earrings: fem && r(16) < 0.4 ? 0xffd23a : undefined };
+  if (office) { if (!fem || r(17) < 0.5) { sp.coat = pick([0x3a3e46, 0x2a3a5a, 0x5a4a3a, 0x1d1d22], 18); sp.top2 = undefined; if (!fem) sp.tie = pick([0xc8202a, 0x2a6ad6, 0x3a9a4a, 0x8a4ac8], 19); } }
+  else if (r(20) < 0.3) { sp.hoodie = true; sp.top2 = A_shade(top); }
+  else if (r(21) < 0.3) sp.top2 = pick(CR_TOPS, 22);
+  if (kind === "suspect") { sp.hat = "cap"; sp.hatC = 0xd02a2a; sp.top = pick([0x3a3a40, 0x5a6a7a, 0x2a3a5a, 0x6a4a3a], 23); sp.hoodie = false; sp.skirt = false; sp.lashes = false; sp.lips = undefined; sp.earrings = undefined; if (sp.hair === "long" || sp.hair === "bun" || sp.hair === "ponytail") sp.hair = "short"; }
+  return sp;
+}
+/** Cada uno del grupo, haciendo algo según el sitio (Luis, 22-12-2026 09:45: «en la discoteca que cada uno baile distinto, que no haya dos
+ *  sincronizados; en la reunión uno con el ordenador, otro con papel y boli; en el campo uno con bebida, otro con palomitas, otro animando,
+ *  otro con una pancarta»). Papel por persona (`crowdRole`), sin dos vecinos iguales; cada uno a su ritmo y con su semilla de baile. */
+export const CROWD_ROLES: Record<string, Record<string, string[]>> = {
+  // sitio → acto → papeles (se reparten en orden barajado: nunca dos seguidos iguales)
+  office: { sit_around: ["laptop", "notes", "coffee", "papers", "phone", "laptop", "think", "notes"], stare: ["coffee", "papers", "stand", "phone", "notes"],
+    laugh: ["laugh", "laugh_coffee", "laugh", "clap"], point: ["point", "papers", "point", "coffee"], clap: ["clap", "coffee", "clap", "papers"],
+    panic: ["panic", "papers_drop", "panic", "phone"], dance: ["dance", "dance", "dance_cup", "clap", "film"], cheer: ["cheer", "clap", "coffee", "papers"] },
+  stadium: { cheer: ["sign", "foam", "popcorn", "cup", "cheer", "flag", "film", "hotdog", "clap", "cheer"], chant: ["sign", "cheer", "foam", "flag", "cup", "cheer"],
+    clap: ["clap", "cup", "clap", "popcorn", "foam"], stare: ["cup", "popcorn", "stand", "hotdog", "film"], laugh: ["laugh", "laugh_cup", "point", "laugh", "popcorn"],
+    point: ["point", "film", "point", "cup"], dance: ["dance", "dance_cup", "dance", "foam", "film"], panic: ["panic", "popcorn_drop", "panic", "cup"],
+    sit_around: ["cup", "popcorn", "phone", "hotdog", "stand"] },
+  club: { dance: ["dance", "dance", "dance_cup", "dance", "film", "dance", "dance_cup", "cheer"], cheer: ["cheer", "dance_cup", "film", "cheer", "clap"],
+    stare: ["cup", "stand", "phone", "stand"], laugh: ["laugh", "laugh_cup", "point", "film"], point: ["point", "film", "point", "cup"],
+    clap: ["clap", "cup", "clap", "film"], panic: ["panic", "cup_drop", "panic", "phone"], sit_around: ["cup", "phone", "cup", "stand"], chant: ["cheer", "dance_cup", "clap", "cup"] },
+  casual: { dance: ["dance", "dance", "dance_cup", "clap", "film", "dance"], cheer: ["cheer", "cup", "clap", "film", "cheer", "hotdog"],
+    stare: ["stand", "cup", "phone", "hotdog"], laugh: ["laugh", "laugh_cup", "point", "film"], point: ["point", "film", "point", "cup"],
+    clap: ["clap", "cup", "clap", "film"], panic: ["panic", "cup_drop", "panic", "phone"], sit_around: ["cup", "phone", "papers", "stand", "hotdog"], chant: ["cheer", "cup", "clap"] },
+};
+export function crowdKind(place: string, spec: string) {
+  if (spec.startsWith("lineup")) return "suspect";
+  if (/board|office|meeting|ceo|cubicle|class|court|council|hoa|dmv|bank|lab|newsroom|interview/.test(place)) return "office";
+  if (/stadium|arena|stands|tailgate|nascar|wrestl|rodeo|bowl|field|court_|ballpark|race|gym_|pickle/.test(place)) return "stadium";
+  if (/club|disco|party|bar|wedding|festival|concert|vegas|prom|rave|karaoke|springbreak/.test(place)) return "club";
+  return "casual";
+}
+export function crowdRole(j: number, kind: string, act: string) {   // j = puesto en el grupo (0 = el más cercano: lo más vistoso primero)
+  const L = CROWD_ROLES[kind === "suspect" ? "casual" : kind]?.[act];
+  if (!L || kind === "suspect") return "";
+  return L[j % L.length];   // las listas no tienen dos papeles iguales seguidos (salvo bailar, que va con semilla propia)
+}
+const SIGN_TXT = ["GO TEAM!", "DEFENSE!", "#1 FAN", "LET'S GO!", "HI MOM!", "WE BELIEVE"];
+function signBoard(k: Kit, parent: THREE.Object3D, i: number) {
+  const c = document.createElement("canvas"); c.width = 256; c.height = 150; const g = c.getContext("2d")!;
+  const col = ["#d6262e", "#2a6ad6", "#3a9a4a", "#8a4ac8"][i % 4];
+  g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 256, 150); g.lineWidth = 14; g.strokeStyle = col; g.strokeRect(7, 7, 242, 136);
+  g.fillStyle = col; g.font = "bold 44px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(SIGN_TXT[i % SIGN_TXT.length], 128, 78, 228);
+  const board = k.box(0.62, 0.38, 0.02, 0xfbf8ee, 0, 2.02, 0.12, 0.012, parent);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.36), new THREE.MeshLambertMaterial({ map: new THREE.CanvasTexture(c) }));
+  face.position.set(0, 0, 0.012); board.add(face); return board;
+}
+export const crowdMaker = (scene: THREE.Scene, kind: string, act = "") => (i: number, j = 0) => {
+  const k = new Kit(); k.s = scene;
+  const m = buildFamily3D(k, "crowd", crowdSpec(i, kind)); if (!m) return null;
+  const role = crowdRole(j, kind, act), { LA, RA, head, body } = m;
+  const inHand = (A: { el: THREE.Object3D }) => A.el;
+  const HY = -0.33;   // la mano, en el antebrazo
+  const ph = i * 1.93, spd = 0.82 + 0.36 * ((i * 0.618) % 1), seed = ((i * 0.377) % 1) * 0.9 + 0.05;   // ritmo y semilla propios
+  // objetos del papel: cada uno en un asa en la mano que se mantiene derecha aunque el brazo se mueva (el vaso no se tumba), un 35 % más
+  // grandes que a escala (a la distancia del grupo se perdían)
+  const held: { g: THREE.Object3D; A: { sh: THREE.Object3D; el: THREE.Object3D }; tilt: number }[] = [];
+  const hold = (A: { sh: THREE.Object3D; el: THREE.Object3D }, tilt = 0) => { const g = k.group(0, HY, 0.05, A.el); g.scale.setScalar(1.35); held.push({ g, A, tilt }); return g; };
+  const col3 = [0xd6262e, 0x2a6ad6, 0xf4f4f2][i % 3], col4 = [0xffd23a, 0x2a6ad6, 0xd6262e, 0x3a9a4a][i % 4];
+  if (/cup/.test(role)) { const g = hold(RA); k.cyl(0.045, 0.036, 0.13, col3, 0, 0.04, 0, g, 14); k.cyl(0.046, 0.046, 0.012, 0xf4f4f2, 0, 0.1, 0, g, 14); }
+  if (/coffee/.test(role)) { const g = hold(RA); k.cyl(0.042, 0.04, 0.1, 0xf4f4f2, 0, 0.03, 0, g, 14); k.cyl(0.036, 0.036, 0.01, 0x5a3a1a, 0, 0.08, 0, g, 14); const h = k.mesh(new THREE.TorusGeometry(0.025, 0.008, 6, 12), 0xf4f4f2, 0.05, 0.03, 0, 0.004, g); void h; }
+  if (role === "hotdog") { const g = hold(RA); const b = k.mesh(new THREE.CapsuleGeometry(0.03, 0.13, 4, 8), 0xe8b060, 0, 0.02, 0, 0.01, g); b.rotation.z = Math.PI / 2; const s = k.mesh(new THREE.CapsuleGeometry(0.018, 0.15, 4, 8), 0xc84a2a, 0, 0.045, 0, 0.005, g); s.rotation.z = Math.PI / 2; k.box(0.12, 0.008, 0.01, 0xffd23a, 0, 0.065, 0, 0.004, g); }
+  if (/popcorn/.test(role)) { const g = hold(LA); const bk = k.cyl(0.09, 0.065, 0.18, 0xf4f4f2, 0, 0.06, 0, g, 16); [0, 1, 2, 3, 4, 5].forEach((s) => { const st = k.box(0.03, 0.18, 0.004, 0xd6262e, Math.sin(s * 1.047) * 0.079, 0, Math.cos(s * 1.047) * 0.079, 0, bk); st.rotation.y = s * 1.047; });
+    for (let j = 0; j < 11; j++) k.ball(0.03, 0xffe08a, Math.sin(j * 2.4) * 0.055, 0.1 + 0.02 * (j % 3), Math.cos(j * 2.4) * 0.055, bk); }
+  if (role === "foam") { const g = hold(RA); k.box(0.17, 0.26, 0.07, col4, 0, 0.12, 0, 0.03, g); k.box(0.065, 0.22, 0.06, col4, 0, 0.35, 0, 0.03, g); }
+  if (/phone|film/.test(role)) { const g = hold(RA, role === "film" ? 0 : -0.5); k.box(0.075, 0.15, 0.014, 0x1d1d22, 0, 0.05, 0, 0.006, g); }
+  if (/notes/.test(role)) { const g = hold(LA, -0.9); k.box(0.2, 0.27, 0.012, 0x8a5a2a, 0, 0.05, 0, 0.006, g); k.box(0.17, 0.22, 0.006, 0xfbf8ee, 0, 0.04, 0.008, 0.002, g);
+    [0, 1, 2, 3].forEach((r) => k.box(0.12, 0.008, 0.002, 0x6a8ad8, 0, 0.1 - r * 0.04, 0.012, 0.001, g)); const pen = hold(RA, -0.4); k.cyl(0.008, 0.008, 0.15, 0x2a4ac8, 0, 0.05, 0, pen, 6); }
+  if (/papers/.test(role)) { const g = hold(LA, -0.5); k.box(0.22, 0.29, 0.01, 0xfbf8ee, 0.08, 0.06, 0, 0.004, g); [0, 1, 2, 3, 4].forEach((r) => k.box(0.15, 0.008, 0.002, 0x3a3e46, 0.08, 0.14 - r * 0.04, 0.006, 0.001, g)); }
+  if (role === "flag") { const g = hold(RA); k.cyl(0.01, 0.01, 0.75, 0x5a3a1a, 0, 0.3, 0, g, 6); k.box(0.36, 0.22, 0.01, col4, 0.19, 0.56, 0, 0.004, g); }
+  let laptop: THREE.Object3D | null = null;
+  if (role === "laptop") { laptop = k.group(0, 0, 0, body); k.box(0.34, 0.02, 0.24, 0x9aa0aa, 0, 0, 0, 0.008, laptop); const scr = k.box(0.34, 0.23, 0.012, 0x3a3e46, 0, 0.11, -0.12, 0.008, laptop); scr.rotation.x = -0.25;
+    k.box(0.3, 0.19, 0.002, 0x7ab8e8, 0, 0.11, -0.112, 0, laptop).rotation.x = -0.25; }
+  const sign = role === "sign" ? signBoard(k, body, i) : null;
+  const BASE: Record<string, string> = { laptop: "stand", notes: "stand", coffee: "stand", phone: "stand", papers: "stand", think: "think", cup: "stand", hotdog: "stand",
+    popcorn: "stand", sign: "stand", foam: "cheer", flag: "stand", film: "stand", dance_cup: "dance", laugh_cup: "laugh", laugh_coffee: "laugh", papers_drop: "panic", popcorn_drop: "panic", cup_drop: "panic" };
+  const MOOD: Record<string, string> = { laptop: "bored", notes: "confused", coffee: "bored", phone: "bored", papers: "confused", cup: "happy", hotdog: "happy", popcorn: "happy", sign: "happy", foam: "happy", flag: "happy", film: "smug" };
+  const pose = (p: Person3D, t0: number, open: number, X: number, Z: number) => {
+    const t = t0 * spd + ph, seated = p.pose === "sit";
+    const base = role in BASE ? (seated && BASE[role] === "stand" ? "sit" : BASE[role]) : role && role !== "stand" && !seated ? role : p.pose;
+    const bt = p.bt;
+    const busy = role in BASE && !/dance|laugh|drop/.test(role);   // con algo en las manos: de cara, apenas girado hacia él (si no, se ve la espalda y no el objeto)
+    m.pose({ ...p, pose: base, mood: MOOD[role] ?? p.mood, fx: seed, turn: busy && !p.fixed ? (p.turn || 0) * 0.3 : p.turn }, t, open, X, Z);
+    head.rotation.x = 0;
+    if (laptop) { laptop.visible = true; laptop.position.set(0, seated ? (p.fixed ? 0.8 : 0.62) : 0.95, seated && p.fixed ? 0.4 : 0.28); }   // en la reunión, encima de la mesa
+    if (sign) sign.position.y = 0.05 * Math.sin(t * 5);
+    const up = (A: { sh: THREE.Object3D; el: THREE.Object3D }, s: number, sh: number, el: number, z = 0.12) => { A.sh.rotation.set(sh, 0, z * s); A.el.rotation.set(el, 0, 0); };
+    const sipU = (() => { const u = (t * 0.27) % 1; return u < 0.18 ? Math.sin((u / 0.18) * Math.PI) : 0; })();   // de vez en cuando un sorbo
+    switch (role) {
+      case "laptop": up(LA, -1, -0.85, -0.6 + 0.1 * Math.sin(t * 13), 0.1); up(RA, 1, -0.85, -0.6 + 0.1 * Math.sin(t * 13 + 1.7), 0.1); head.rotation.x = 0.3; break;   // teclea mirando la pantalla
+      case "notes": up(LA, -1, -0.75, -1.0); up(RA, 1, -0.9, -1.05 + 0.08 * Math.sin(t * 16), 0.05 + 0.05 * Math.sin(t * 9)); head.rotation.x = 0.35; break;   // escribe en la libreta
+      case "papers": up(LA, -1, -0.9, -0.9, 0.05); up(RA, 1, -0.9, -0.9, 0.05); head.rotation.x = 0.3; break;
+      case "phone": up(RA, 1, -0.8, -1.25 + 0.05 * Math.sin(t * 2)); up(LA, -1, -0.7, -1.2); head.rotation.x = 0.4; break;
+      case "film": up(RA, 1, -2.2 + 0.05 * Math.sin(t * 3), -0.25, 0.15); break;   // graba con el móvil en alto
+      case "coffee": case "cup": case "hotdog": up(RA, 1, -0.5 - 0.9 * sipU, -1.15 - 0.9 * sipU); head.rotation.x = -0.25 * sipU; break;
+      case "popcorn": up(LA, -1, -0.55, -1.1); up(RA, 1, -0.6 - 0.9 * sipU, -1.4 - 0.8 * sipU); break;
+      case "sign": LA.sh.rotation.set(-0.2, 0, -2.75); LA.el.rotation.set(0, 0, -0.25); RA.sh.rotation.set(-0.2, 0, 2.75); RA.el.rotation.set(0, 0, 0.25); break;
+      case "foam": RA.sh.rotation.set(-0.3, 0, 2.5 + 0.25 * Math.sin(t * 8)); RA.el.rotation.set(0, 0, 0.2); break;
+      case "flag": RA.sh.rotation.set(-0.2, 0, 2.3 + 0.35 * Math.sin(t * 4)); RA.el.rotation.set(0, 0, 0.3 * Math.sin(t * 4 + 1)); break;
+      case "think": break;
+    }
+    held.forEach((h) => { h.g.rotation.set(-(h.A.sh.rotation.x + h.A.el.rotation.x) + h.tilt, 0, -(h.A.sh.rotation.z + h.A.el.rotation.z)); });   // el objeto, derecho
+    void bt;
+  };
+  return { root: m.root, pose, role };
+};
+
+export const FAMILY_WHO = ["dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma", "mocker", "santa"] as const;
 const buildCast2 = (k: Kit, who: string) => who in PETS ? buildPet3D(k, who)
   : NARRATOR === "rocco" && who in RACCOON_FAMILY ? buildRocco3D(k, RACCOON_FAMILY[who])   // en ORYNAX la familia es de mapaches
   : who in FAMILY ? buildFamily3D(k, who) : null;
@@ -3974,13 +4193,14 @@ const buildSecondary = (k: Kit) => { const f = SECONDARIES[SECONDARY as keyof ty
 export const CAVITY = LOOK === "clay";   // el acabado nuevo lleva cavity; el actual sigue igual hasta que Luis elija
 type Post = { studio?: ReturnType<typeof studioUniforms>; rtC: THREE.WebGLRenderTarget; rtN: THREE.WebGLRenderTarget; rtG: THREE.WebGLRenderTarget; gmat: THREE.ShaderMaterial; mat: THREE.ShaderMaterial; quad: THREE.Mesh; scene: THREE.Scene; cam: THREE.OrthographicCamera; nmat: THREE.MeshNormalMaterial };
 function makePost(w: number, h: number): Post {
+  const rw = Math.min(w, W * Q), rh = Math.min(h, H * Q);   // píxel de referencia de los efectos (hd_3d: igual que a 810 de ancho)
   const opts = { type: THREE.HalfFloatType, samples: 0 } as const;
   const rtC = new THREE.WebGLRenderTarget(w, h, opts), rtN = new THREE.WebGLRenderTarget(w / 2, h / 2, { type: THREE.HalfFloatType, samples: 0 });   // normales a media resolución: la curvatura no necesita más
   // Resplandor a un cuarto de resolución (20-12-2026): es una mancha ancha y suave, así que calcularla en 1/16 de los píxeles y
   // ampliarla da la misma imagen (más limpia: sin el grano de las 12 muestras) y quita ~20 % del tiempo de cada fotograma 3D.
   const rtG = new THREE.WebGLRenderTarget(Math.round(w / 4), Math.round(h / 4), opts);
   const gmat = new THREE.ShaderMaterial({
-    uniforms: { tC: { value: rtC.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) } },
+    uniforms: { tC: { value: rtC.texture }, px: { value: new THREE.Vector2(1 / rw, 1 / rh) } },
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
     fragmentShader: `uniform sampler2D tC; uniform vec2 px; varying vec2 vUv;
       // lo que brilla (setas, gemas, neones, focos): 12 muestras en espiral de lo que pasa del umbral (19-12-2026)
@@ -3994,7 +4214,7 @@ function makePost(w: number, h: number): Post {
   const ink = !!studio && has("cartoon_ink");   // acabado de dibujos animados (20-12-2026, en prueba hasta que Luis lo apruebe)
   if (studio) rtC.depthTexture = studio.depthMap.value;
   const mat = new THREE.ShaderMaterial({
-    uniforms: { ...studio, tG: { value: rtG.texture }, tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) }, pn: { value: new THREE.Vector2(2 / w, 2 / h) }, ...lookUniforms() },
+    uniforms: { ...studio, tG: { value: rtG.texture }, tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / rw, 1 / rh) }, pn: { value: new THREE.Vector2(2 / rw, 2 / rh) }, ...lookUniforms() },
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
     fragmentShader: `uniform sampler2D tC; uniform sampler2D tN; uniform sampler2D tG; uniform vec2 px; uniform vec2 pn; varying vec2 vUv;
       ${studio ? studioShader : ""}
@@ -4275,7 +4495,7 @@ export const moveBlur = (move: string | undefined, u: number) => (move === "whip
 /** Caídas con física de verdad (18-12-2026, punto 4: «objetos que caen y rebotan»): campo `drop` del beat. Una lluvia de objetos del
  *  chiste cae desde 3–5 m a los lados y por detrás del protagonista (nunca delante ni encima de él), rebota en el suelo y se queda.
  *  La simulación (Rapier) se calcula entera al construir: mismo resultado en cada trozo del render y en Actions. */
-export const DROPS = ["boxes", "cans", "balls", "presents", "money", "pizza"] as const;
+export const DROPS = ["boxes", "cans", "balls", "presents", "money", "pizza", "tp"] as const;
 function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number) {
   const g = k.group(0, 0, 0); g.userData.air = true;
   const r = (i: number) => { const v = Math.sin((seed + 1) * 91.7 + i * 12.9898) * 43758.5453; return v - Math.floor(v); };
@@ -4289,6 +4509,7 @@ function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number) {
     else if (kind === "presents") { m = k.box(0.38, 0.3, 0.38, [0xd6262e, 0x2e8b3a, 0x2a6ad6][i % 3], x, y, z, 0.03, g); k.box(0.4, 0.06, 0.08, 0xffd23a, 0, 0, 0, 0.01, m); k.box(0.08, 0.32, 0.4, 0xffd23a, 0, 0, 0, 0.01, m); }
     else if (kind === "money") m = k.box(0.3, 0.02, 0.14, 0x5aa04a, x, y, z, 0.005, g);
     else if (kind === "pizza") m = k.box(0.5, 0.06, 0.5, 0xd8b08a, x, y, z, 0.02, g);
+    else if (kind === "tp") { m = k.cyl(0.075, 0.075, 0.12, 0xfaf8f2, x, y, z, g, 16); k.cyl(0.026, 0.026, 0.125, 0x9a7a5a, 0, 0, 0, m as THREE.Group, 10); }   // rollos de papel higiénico (21-12-2026)
     else m = k.box(0.42, 0.34, 0.42, 0xc8955a, x, y, z, 0.03, g);   // cajas de cartón
     m.rotation.set(r(i + 5) * 3, r(i + 7) * 3, r(i + 9) * 3);
     objs.push(m);
@@ -4297,10 +4518,10 @@ function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number) {
   return { g, step };
 }
 export const ON_TWOS = true;
-type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean };
+type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean; crowd?: string };
 // Rapier (física 3D, rapier3d.ts) se carga antes de construir ningún escenario: así un escenario puede usar physicsDrop().
 export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
-const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, spotlight }) => {
+const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, spotlight }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
   const fastSweep = cutFix() && move === "whip" && bt < SWEEP;
@@ -4331,6 +4552,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   const boom = useMemo(() => owned(b.s, () => fxKind === "boom" ? buildBoom(b.s) : null), [b, fxKind]);
   const zap = useMemo(() => owned(b.s, () => fxKind === "zap" ? buildZap(b.s, OUTSET) : null), [b, fxKind]);
   const stream = useMemo(() => owned(b.s, () => fxKind && STREAMS[fxKind] ? buildStream(b.s, OUTSET, fxKind) : null), [b, fxKind]);
+  const stink = useMemo(() => owned(b.s, () => fxKind === "stink" ? buildStink(b.s, OUTSET) : null), [b, fxKind]);   // peste (21-12-2026)
   const shock = useMemo(() => buildShock(b.s, OUTSET), [b]);
   const soul = useMemo(() => e3 ? buildSoul(b.s, e3.root) : null, [b, e3]);
   const clones = useMemo(() => owned(b.s, () => e3 && fxKind === "clones" ? buildClones(b.s, e3.root) : null), [b, e3, fxKind]);
@@ -4340,9 +4562,10 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   const poof = useMemo(() => buildPoof(b.s), [b]);
   const smashObj = useMemo(() => owned(b.s, () => smash ? buildSmash(b.s, smash) : null), [b, smash]);
   const rideKind = person?.ride;
+  const crowd = useMemo(() => owned(b.s, () => crowdSpec ? buildCrowd(b.s, crowdSpec, [], crowdMaker(b.s, crowdKind(name, crowdSpec), crowdSpec.split(":")[0])) : null), [b, crowdSpec, name]);   // gente que hace lo que dice la frase (22-12-2026)
   const ride = useMemo(() => owned(b.s, () => rideKind ? buildRide(b.s, rideKind) : null), [b, rideKind]);
   // al cambiar de beat dentro de la misma escena, lo del beat anterior se quita del todo (si no, se quedaba congelado a la vista)
-  useLayoutEffect(() => () => { [fireworks, boom, zap, stream, clones, smashObj, ride].forEach((o) => drop_(o)); }, [fireworks, boom, zap, stream, clones, smashObj, ride]);
+  useLayoutEffect(() => () => { [fireworks, boom, zap, stream, clones, smashObj, ride].forEach((o) => drop_(o)); crowd?.group.removeFromParent(); crowd?.members?.forEach((m) => m?.root.removeFromParent()); }, [fireworks, boom, zap, stream, clones, smashObj, ride, crowd]);
   const signKey = person?.sign ?? "";
   const signObj = useMemo(() => { if (!signKey) return null; const k = new Kit(); k.s = b.s; const g = k.group(0, 0, 0, b.s); g.userData.air = true;
     const board = label(k, [signKey.toUpperCase().slice(0, 18)], 0.9, 0.5, "#ffffff", "#1d1d22", 0, 0, 0); board.removeFromParent(); board.position.y = 0.3; g.add(board);
@@ -4446,7 +4669,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     last.current = key;
     if (!rRef.current) {
       const r = new THREE.WebGLRenderer({ canvas: ref.current, antialias: false, alpha: true, preserveDrawingBuffer: true });
-      r.setSize(W * Q, H * Q, false); r.setPixelRatio(1); r.setClearColor(0x000000, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; rRef.current = r;
+      r.setSize(W * Qr(), H * Qr(), false); r.setPixelRatio(1); r.setClearColor(0x000000, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; rRef.current = r;
     }
     WEATHER.w = weather && !INDOOR.has(toonBase(b.name)) && !insert ? weather : "";   // la gente de fondo reacciona al tiempo (20-12-2026)
     b.ups.forEach((u) => u(t));
@@ -4558,9 +4781,11 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       // en un vehículo las piernas no andan: se mueve el vehículo (y queda de 3/4 para que se lea)
       const released = hero.pose === "throw" && hero.bt >= THROW_AT;   // lanzar: coge impulso y suelta; luego el brazo queda estirado
       const thr = hero.pose === "throw" ? { ...hero, pose: released ? "point" : "throw", prop: released ? undefined : hero.prop } : hero;
-      const posed = ride && !insert ? { ...thr, pose: moving ? "stand" : thr.pose, turn: moving ? thr.turn : (thr.turn ?? 0) + 0.35 } : thr;
+      const posed0 = ride && !insert ? { ...thr, pose: moving ? "stand" : thr.pose, turn: moving ? thr.turn : (thr.turn ?? 0) + 0.35 } : thr;
+      const posed = crowd?.act === "lift" && !insert ? { ...posed0, pose: "lie" } : posed0;   // en volandas: tumbado sobre las manos de la gente
       e3.pose(posed, t, mouth, w1.X, w1.Z); pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
-      if (ride && !insert) e3.root.position.y += ride.lift;
+      if (ride && !insert) { const c = Math.min(1, bt / 0.5); e3.root.position.y += ride.lift * (ride.climb ? c * c * (3 - 2 * c) : 1); }
+      if (crowd && !insert) { crowd.update(true, w1.X, w1.Z, moving ? (hero.heading ?? 0) : 0, t, bt, w2 ? [{ x: w2.X, z: w2.Z }] : []); e3.root.position.y += crowd.lift * Math.min(1, bt / 0.4); }
       if (costumes && !insert) e3.root.position.y += costumes.lift(hero.take, hero.bt);   // globos: se lo llevan hacia arriba
       ride?.update(!insert, w1.X, w1.Z, moving ? (hero.heading ?? 0) : (posed.turn ?? 0), hero.dist ?? t * (moving ? 3 : 0));
       stepDust.update(!insert && !ride && moving, w1.X, w1.Z, hero.heading ?? Math.PI / 2, hero.pose === "run", t);
@@ -4581,6 +4806,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       boom?.update(!insert, w1.X, w1.Z, hero.fx > 0.5 ? -1 : 1, bt);
       zap?.update(!insert, w1.X, w1.Z, t);
       stream?.update(!insert, hw, t);
+      stink?.update(!insert, w1.X, w1.Z, t);
       soul?.update(!insert && hero.take === "soul", hero.bt, t);
       costumes?.update(insert ? undefined : hero.take, hero.bt, t);
       clones?.update(!insert, bt);
@@ -4595,7 +4821,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
         e3.root.updateMatrixWorld(true); e3.root.traverse((o) => { if (o.userData.handRig) { const q = o.getWorldPosition(new THREE.Vector3()); if (q.y > hy) { hy = q.y; hp.copy(q); } } });
         signObj.visible = !insert; signObj.position.set(hp.x, hp.y + 0.3, hp.z + 0.05); signObj.rotation.set(0, 0, 0.06 * Math.sin(t * 2.5));
       }
-    } else { stepDust.update(false, 0, 0, 0, false, t); costumes?.update(undefined, 0, t); clones?.update(false, 0); think?.update(null, 0, 1); sweat.update(false, null, t); boom?.update(false, 0, 0, 1, 0); zap?.update(false, 0, 0, t); stream?.update(false, null, t); shock.update(0, 0, -1); soul?.update(false, 0, t); dizzy.update(false, null, t); ema.update(undefined, null, 0, 1); crack.update(false, 0, 0, -1); fireworks?.update(false, 0, 0, 0); thrown.g.visible = false; ride?.update(false, 0, 0, 0, 0); speed?.update(false, 0, 0, 0, 0, t); poof.update(false, 0, 0, -1); smashObj?.update(false, 0, 0, 0); if (signObj) signObj.visible = false; if (tvObj) tvObj.visible = false; }
+    } else { stepDust.update(false, 0, 0, 0, false, t); costumes?.update(undefined, 0, t); clones?.update(false, 0); think?.update(null, 0, 1); sweat.update(false, null, t); boom?.update(false, 0, 0, 1, 0); zap?.update(false, 0, 0, t); stream?.update(false, null, t); stink?.update(false, 0, 0, t); shock.update(0, 0, -1); soul?.update(false, 0, t); dizzy.update(false, null, t); ema.update(undefined, null, 0, 1); crack.update(false, 0, 0, -1); fireworks?.update(false, 0, 0, 0); thrown.g.visible = false; ride?.update(false, 0, 0, 0, 0); crowd?.update(false, 0, 0, 0, t, 0, []); speed?.update(false, 0, 0, 0, 0, t); poof.update(false, 0, 0, -1); smashObj?.update(false, 0, 0, 0); if (signObj) signObj.visible = false; if (tvObj) tvObj.visible = false; }
     sides?.forEach((q, i) => {
       if (!q) return; const on = !!(hero?.sides && w1 && !insert && !hero.pov); q.a.root.visible = on; q.tag.visible = on; if (!on) return;
       const side = i ? 1 : -1, talk = hero!.sides!.talk === (i ? "right" : "left"), X = w1!.X + side * 0.62, Z = w1!.Z + 0.12;
@@ -4605,10 +4831,12 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       q.tag.position.set(X, hover - 0.12, Z + 0.45); q.tag.rotation.set(0, 0, 0);
     });
     { // la gente del sitio mira al protagonista cuando hace algo gordo (19-12-2026)
-      const gagBig = !!hero && (!!hero.take || ["boom", "zap", "clones", "fireworks"].includes(String(fxKind)) || !!smash);   // los gags también hacen girarse a la gente (19-12-2026)
+      const gagBig = !!hero && (!!hero.take || ["boom", "zap", "clones", "fireworks", "stink"].includes(String(fxKind)) || !!smash);   // los gags también hacen girarse a la gente (19-12-2026)
       const big = !!hero && !insert && (gagBig || ["fall", "dance", "jump", "cheer", "scared"].includes(String(hero.pose)) || ["shock", "angry", "scared", "evil", "love"].includes(String(hero.mood)) || !!drop);
-      CROWD.on = big && !!w1; CROWD.x = w1?.X ?? 0; CROWD.z = w1?.Z ?? 0; CROWD.since = t - (hero?.bt ?? 0);
-      CROWD.strong = !!hero && (hero.pose === "fall" || hero.mood === "shock" || !!drop || fxKind === "boom" || fxKind === "zap" || !!smash);
+      CROWD.act = crowd && !insert ? crowd.act : "";   // la gente del escenario también hace lo que dice la frase (22-12-2026)
+      CROWD.on = (big || !!CROWD.act) && !!w1; CROWD.x = w1?.X ?? 0; CROWD.z = w1?.Z ?? 0; CROWD.since = t - (hero?.bt ?? 0);
+      CROWD.stink = !!hero && !insert && fxKind === "stink";   // con peste la gente se aparta tapándose la nariz (21-12-2026)
+      CROWD.strong = !CROWD.stink && !!hero && (hero.pose === "fall" || hero.mood === "shock" || !!drop || fxKind === "boom" || fxKind === "zap" || !!smash);
       if (CROWD.on) b.ups.forEach((u) => { if ((u as CrowdUp).crowd) u(t); });
     }
     ex.forEach((c, i) => {   // a ±0,95 m de Earl y un poco por detrás; se esconde si choca con algo del escenario
@@ -4647,7 +4875,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       confine(c.position, room); c.fov = 40; c.updateProjectionMatrix(); c.lookAt(look); c.updateMatrixWorld();
       // lo que se cruza entre la cámara y el objeto (cabezas, el protagonista, un mostrador) no sale en este plano (truco de rodaje)
       const keep = new Set<THREE.Object3D>([stObj!.root, ...(role ? [role.g] : [])]);
-      const cand = [...b.s.children.filter((o) => o.visible && !keep.has(o) && (o.userData.kind || o === e3.root || o === e2?.root)), ...stObj!.roles.filter((r) => r !== role && r.g.visible).map((r) => r.g), ...stObj!.pieces.map((q) => q.g)];
+      const cand = [...b.s.children.filter((o) => o.visible && !keep.has(o) && (o.userData.kind || o === e3.root || o === e2?.root)), ...stObj!.roles.filter((r) => r !== role && r.g.visible).map((r) => r.g), ...stObj!.pieces.filter((q) => q.g !== stF && q.focus !== stF).map((q) => q.g)];   // 22-12-2026: la pieza que se enseña no se oculta a sí misma
       const ray = new THREE.Ray(c.position.clone(), look.clone().sub(c.position).normalize()), len = c.position.distanceTo(look) - 0.25, hit = new THREE.Vector3();
       for (const o of cand) { const bx = new THREE.Box3().setFromObject(o); if (bx.isEmpty() || bx.max.x - bx.min.x > 6 || bx.max.z - bx.min.z > 6) continue;
         if (bx.expandByScalar(0.05).containsPoint(c.position) || (ray.intersectBox(bx, hit) && hit.distanceTo(c.position) < len)) { o.visible = false; stOcc.push(o); } }
@@ -4720,7 +4948,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     // fotograma (truco de rodaje): si no, el plano cercano lo corta y media pantalla se ve negra. Nunca paredes, suelos ni personajes.
     c.updateMatrixWorld(); for (const o of camBlockers(b.s, c.position, [e3.root, ...(e2 ? [e2.root] : [])])) if (o.visible) { o.visible = false; stOcc.push(o); }
     if (CAVITY) {
-      const p = pRef.current ??= makePost(W * Q, H * Q);
+      const p = pRef.current ??= makePost(W * Qr(), H * Qr());
       if (p.studio) {
         const base = toonBase(b.name);
         setStudio(p.studio, c, base, room, haze ?? HORIZON[base] ?? 0xe2f3ff, insert && b.focus ? [] : cast);
@@ -4739,7 +4967,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     stOcc.forEach((o) => { o.visible = true; });
   });
   const blur = moveBlur(move, bt);
-  return <canvas ref={ref} width={W * Q} height={H * Q} style={{ position: "absolute", inset: 0, width: W, height: H, opacity, filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined }} />;
+  return <canvas ref={ref} width={W * Qr()} height={H * Qr()} style={{ position: "absolute", inset: 0, width: W, height: H, opacity, filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined }} />;
 };
 
 /** Escenario completo en 3D (Luis, 12-12-2026: «lo que se genere tiene que ser completo… no vale con generar solo la parte que se ve»):

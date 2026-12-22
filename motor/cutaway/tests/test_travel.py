@@ -48,4 +48,4 @@ def test_world_reacts_to_hero():
     kit = (SRC / "KitSets.ts").read_text(encoding="utf-8")
     assert "export const CROWD" in kit and kit.count(".crowd = true") >= 2
     ts = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
-    assert "CROWD.on = big" in ts and "(u as CrowdUp).crowd" in ts
+    assert "CROWD.on = (big || !!CROWD.act)" in ts and "(u as CrowdUp).crowd" in ts   # 22-12-2026: también con el campo «crowd» del beat

@@ -2019,7 +2019,7 @@
       ]
     },
     "eating_contest": {
-      "desc": "concurso de comer: mesa larga con platos, rival comiendo sin parar, presentador con micrófono; el trofeo al final",
+      "desc": "concurso de comer: mesa larga con la pirámide de perritos y el marcador, el campeón comiendo sin parar, presentador con micrófono; duelo de miradas y trofeo al final",
       "triggers": [
         "\\beating contest\\b",
         "\\bhot ?dog contest\\b",
@@ -2035,6 +2035,34 @@
           {
             "w": 3.2
           }
+        ],
+        [
+          "hotdog_tower",
+          1.0,
+          -1.1,
+          0,
+          {}
+        ],
+        [
+          "hotdog_tower",
+          -0.2,
+          -1.15,
+          0,
+          {
+            "n": 3
+          }
+        ],
+        [
+          "score_sign",
+          -2.3,
+          -1.9,
+          0.3,
+          {
+            "text": [
+              "HOT DOGS",
+              "61"
+            ]
+          }
         ]
       ],
       "roles": {
@@ -2044,8 +2072,8 @@
             -1.6,
             0.2
           ],
-          "costume": "guest",
-          "hold": "burger"
+          "costume": "champ",
+          "hold": "hotdog"
         },
         "host": {
           "at": [
@@ -2058,6 +2086,14 @@
         }
       },
       "steps": [
+        {
+          "n": "arrive",
+          "shot": "wide",
+          "roles": {
+            "rival": "eat",
+            "host": "mic"
+          }
+        },
         {
           "n": "eat",
           "shot": "wide",
@@ -2081,6 +2117,19 @@
           },
           "roles": {
             "rival": "eat",
+            "host": "gasp"
+          }
+        },
+        {
+          "n": "stare",
+          "shot": "two",
+          "hero": {
+            "pose": "cross_arms",
+            "mood": "evil",
+            "prop": "hotdog"
+          },
+          "roles": {
+            "rival": "stare",
             "host": "gasp"
           }
         },
@@ -2461,6 +2510,331 @@
             "boss": "facepalm"
           },
           "burst": "confetti"
+        }
+      ]
+    },
+    "pickleball": {
+      "desc": "partido de pickleball: red, pelota que va y viene y la rival con su pala al otro lado; saque, peloteo, remate y derrota",
+      "triggers": [
+        "\\bpickleball\\b"
+      ],
+      "pieces": [
+        [
+          "net",
+          1.05,
+          -0.5,
+          1.5708,
+          {
+            "w": 2.2
+          }
+        ],
+        [
+          "pb_ball",
+          1.05,
+          -0.2,
+          0,
+          {
+            "span": 1.5
+          }
+        ]
+      ],
+      "roles": {
+        "partner": {
+          "at": [
+            2.1,
+            -0.2,
+            -1.5708
+          ],
+          "costume": "granny",
+          "hold": "paddle"
+        }
+      },
+      "steps": [
+        {
+          "n": "serve",
+          "shot": "two",
+          "hero": {
+            "prop": "paddle"
+          },
+          "roles": {
+            "partner": "swing"
+          }
+        },
+        {
+          "n": "rally",
+          "shot": "two",
+          "hero": {
+            "prop": "paddle"
+          },
+          "roles": {
+            "partner": "swing"
+          }
+        },
+        {
+          "n": "smash",
+          "shot": "two",
+          "hero": {
+            "prop": "paddle"
+          },
+          "roles": {
+            "partner": "swing"
+          }
+        },
+        {
+          "n": "lose",
+          "shot": "wide",
+          "hero": {
+            "pose": "lie",
+            "mood": "cry",
+            "prop": "paddle"
+          },
+          "roles": {
+            "partner": "cheer"
+          },
+          "burst": "confetti"
+        }
+      ]
+    },
+    "tip_screen": {
+      "desc": "la pantalla de la propina: mostrador con la tableta girada hacia él (25 %, 30 %, 50 %), la camarera detrás y la cola mirando; gira, elige, la cola mira, pulsa, le juzgan, le aplauden",
+      "triggers": [
+        "\\btip screen\\b",
+        "\\btablet (turns|turned|spins|spun|flips|flipped) around\\b"
+      ],
+      "pieces": [
+        [
+          "tip_tablet",
+          1.0,
+          -0.5,
+          -0.45,
+          {}
+        ]
+      ],
+      "roles": {
+        "partner": {
+          "at": [
+            1.8,
+            -1.05,
+            -0.6
+          ],
+          "costume": "barista",
+          "hold": "cup"
+        },
+        "line1": {
+          "at": [
+            -1.1,
+            -0.6,
+            0.5
+          ],
+          "costume": "guest"
+        },
+        "line2": {
+          "at": [
+            -1.75,
+            -1.15,
+            0.6
+          ],
+          "costume": "guest_dress"
+        },
+        "line3": {
+          "at": [
+            -1.15,
+            -1.65,
+            0.45
+          ],
+          "costume": "suit"
+        }
+      },
+      "steps": [
+        {
+          "n": "flip",
+          "shot": "two",
+          "roles": {
+            "partner": "point",
+            "line1": "hold",
+            "line2": "hold",
+            "line3": "hold"
+          }
+        },
+        {
+          "n": "choose",
+          "shot": "detail",
+          "focus": "piece:0",
+          "hero": {
+            "pose": "think",
+            "mood": "scared"
+          },
+          "roles": {
+            "partner": "hold"
+          }
+        },
+        {
+          "n": "watch",
+          "shot": "wide",
+          "roles": {
+            "partner": "hold",
+            "line1": "stare",
+            "line2": "stare",
+            "line3": "stare"
+          }
+        },
+        {
+          "n": "zero",
+          "shot": "two",
+          "roles": {
+            "partner": "gasp",
+            "line1": "gasp",
+            "line2": "point",
+            "line3": "gasp"
+          }
+        },
+        {
+          "n": "judged",
+          "shot": "wide",
+          "roles": {
+            "partner": "facepalm",
+            "line1": "point",
+            "line2": "point",
+            "line3": "point"
+          }
+        },
+        {
+          "n": "hero",
+          "shot": "wide",
+          "roles": {
+            "partner": "clap",
+            "line1": "cheer",
+            "line2": "cheer",
+            "line3": "clap"
+          },
+          "burst": "confetti"
+        }
+      ]
+    },
+    "doorbell": {
+      "desc": "el timbre con cámara: la puerta de la casa con su timbre grabando (luz roja, REC), felpudo y el paquete en el porche; se acerca, le pilla la cámara de cerca, se queda helado y baila",
+      "triggers": [
+        "\\bdoorbell (saw|caught|filmed|recorded)\\b",
+        "\\bdoorbell cam"
+      ],
+      "pieces": [
+        [
+          "doorbell_door",
+          1.45,
+          -1.3,
+          -0.25,
+          {}
+        ],
+        [
+          "parcel",
+          0.6,
+          -0.85,
+          0.2,
+          {}
+        ]
+      ],
+      "roles": {},
+      "steps": [
+        {
+          "n": "sneak",
+          "shot": "wide",
+          "hero": {
+            "pose": "sneak",
+            "mood": "evil"
+          }
+        },
+        {
+          "n": "caught",
+          "shot": "detail",
+          "focus": "piece:0",
+          "hero": {
+            "pose": "recoil",
+            "mood": "shock"
+          }
+        },
+        {
+          "n": "frozen",
+          "shot": "wide"
+        },
+        {
+          "n": "dance",
+          "shot": "wide",
+          "hero": {
+            "pose": "dance",
+            "mood": "confused"
+          }
+        },
+        {
+          "n": "wave",
+          "shot": "wide",
+          "hero": {
+            "pose": "wave",
+            "mood": "happy"
+          }
+        }
+      ]
+    },
+    "microwave": {
+      "desc": "el microondas de la oficina: mueble con el microondas encendido y el pescado dando vueltas, compañeros al lado; lo calienta, el plato de cerca, el olor y todos se tapan la nariz",
+      "triggers": [
+        "\\bheat(s|ed)? up (my|his|her|your) lunch\\b"
+      ],
+      "pieces": [
+        [
+          "microwave_cart",
+          1.2,
+          -0.8,
+          -0.45,
+          {}
+        ]
+      ],
+      "roles": {
+        "nose1": {
+          "at": [
+            -1.15,
+            -0.7,
+            0.5
+          ],
+          "costume": "suit"
+        },
+        "nose2": {
+          "at": [
+            -1.8,
+            -1.3,
+            0.6
+          ],
+          "costume": "suit_dress"
+        }
+      },
+      "steps": [
+        {
+          "n": "heat",
+          "shot": "wide",
+          "roles": {
+            "nose1": "talk",
+            "nose2": "hold"
+          }
+        },
+        {
+          "n": "spin",
+          "shot": "detail",
+          "focus": "piece:0",
+          "hero": {
+            "pose": "stand",
+            "mood": "happy"
+          }
+        },
+        {
+          "n": "stink",
+          "shot": "wide",
+          "hero": {
+            "pose": "recoil",
+            "mood": "disgust"
+          },
+          "roles": {
+            "nose1": "facepalm",
+            "nose2": "gasp"
+          }
         }
       ]
     }

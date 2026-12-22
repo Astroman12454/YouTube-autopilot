@@ -49,7 +49,7 @@ export function expression(c: CanvasRenderingContext2D, mood: string, t: number)
 }
 
 /** Actitudes (`mood` del gráfico mascota). neutral = sin escribir nada. */
-export const MOODS = ["neutral", "happy", "angry", "sad", "shock", "scared", "smug", "love", "evil", "cry", "disgust", "confused", "bored"] as const;
+export const MOODS = ["neutral", "happy", "angry", "sad", "shock", "scared", "smug", "love", "evil", "cry", "disgust", "confused", "bored", "stoned"] as const;
 
 /** Lenguaje corporal de la actitud: cabeza gacha si está triste, temblor de rabia, balanceo de enamorado, cabeza ladeada si duda. */
 export function moodBody(mood: string, t: number, head: { rotation: { x: number; z: number; y: number } }, torso: { rotation: { x: number } }) {
@@ -60,4 +60,6 @@ export function moodBody(mood: string, t: number, head: { rotation: { x: number;
   else if (mood === "confused") head.rotation.z += 0.16;
   else if (mood === "evil") head.rotation.x = 0.1;
   else if (mood === "happy") head.rotation.x = -0.05;
+  // Fumado (Luis, 22-12-2026: «ojos rojísimos y una cara de gilipollas»): cabeza ladeada que se balancea despacio, como flotando
+  else if (mood === "stoned") { head.rotation.z += 0.15 + 0.07 * Math.sin(t * 1.1); head.rotation.x = 0.05 + 0.04 * Math.sin(t * 0.7); head.rotation.y = 0.06 * Math.sin(t * 0.5); }
 }

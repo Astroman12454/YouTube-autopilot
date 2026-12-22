@@ -35,13 +35,14 @@ function ease(t: number) {
 
 /** Actitud (Luis, 18-12-2026: «que tengan cara de enfadado, de estar contentos, expresiones faciales»): cada `mood` cambia párpados,
  *  mirada y cejas de forma clara, leíble en el móvil. Ver MOODS en Faces.ts. */
-const APERTURE: Record<string, number> = { angry: 0.6, smug: 0.7, evil: 0.5, bored: 0.42, sad: 0.8, cry: 0.7, love: 1, disgust: 0.75 };
-const LOOK_Y: Record<string, number> = { sad: 5, cry: 4, bored: 4, confused: -6, evil: 2 };
+const APERTURE: Record<string, number> = { angry: 0.6, smug: 0.7, evil: 0.5, bored: 0.42, stoned: 0.58, sad: 0.8, cry: 0.7, love: 1, disgust: 0.75 };
+const LOOK_Y: Record<string, number> = { stoned: 3, sad: 5, cry: 4, bored: 4, confused: -6, evil: 2 };
 /** Cejas por actitud: arch > 0 = la parte interior sube (pena, miedo); < 0 = ceño (enfado). raise mueve las dos; side solo la del lado 1. */
 const BROW: Record<string, { arch: number; raise: number; side?: number; flat?: boolean }> = {
   angry: { arch: -15, raise: -5, flat: true }, evil: { arch: -13, raise: -2, flat: true }, sad: { arch: 12, raise: 2 }, cry: { arch: 14, raise: 3 },
   scared: { arch: 9, raise: 0 }, shock: { arch: 7, raise: 4 }, happy: { arch: 0, raise: 5 }, love: { arch: 4, raise: 6 }, smug: { arch: 0, raise: 0, side: 8 },
   confused: { arch: 0, raise: 0, side: 12 }, disgust: { arch: -8, raise: -4, side: 10 }, bored: { arch: 0, raise: -5, flat: true },
+  stoned: { arch: 3, raise: 7, side: -6 },   // fumado: cejas subidas y desparejas, cara de no enterarse
 };
 function heart(c: CanvasRenderingContext2D, x: number, y: number, r: number, color: string) {
   c.fillStyle = color; c.beginPath(); c.moveTo(x, y + r * 0.9);
@@ -122,7 +123,7 @@ export function drawEyes(c: CanvasRenderingContext2D, eyes: Eyes, p: Cue, t: num
   const { mood } = p, { x, y, aperture, iris, lift } = gaze(p, t);
   const fear = mood === "scared" || mood === "shock";
   const pop = fear && has("cartoon_face") ? 1 + 0.14 * Math.max(0, Math.sin(t * 13)) : 1;
-  const rx = eyes.rx + (mood === "shock" ? 4 : 0);
+  const rx = eyes.rx + (mood === "shock" ? 4 : mood === "stoned" ? 3 : 0);
   const ry = (eyes.ry + (mood === "shock" ? 6 : 0)) * aperture;
   const oval = (cx: number, cy: number, w: number, h: number, color: string) => {
     c.fillStyle = color; c.beginPath(); c.ellipse(cx, cy, w, h, 0, 0, Math.PI * 2); c.fill();
@@ -136,13 +137,21 @@ export function drawEyes(c: CanvasRenderingContext2D, eyes: Eyes, p: Cue, t: num
     if (ryS > 3) {
       c.save();
       oval(0, 0, rx, ryS, "#c4ccdd"); c.stroke(); c.clip();
-      oval(0, ryS * 0.12, rx - 2, ryS * 0.91, "#fffdfa");
-      const u = x - side * 1.8;
+      const st = mood === "stoned";
+      // Fumado (Luis, 22-12-2026): el blanco del ojo ROJÍSIMO, con venas, y pupilas enormes mirando cada una a su aire
+      oval(0, ryS * 0.12, rx - 2, ryS * 0.91, st ? "#ff1a1a" : "#fffdfa");
+      if (st) {
+        c.save(); c.strokeStyle = "#a8001a"; c.lineWidth = 2.2;
+        for (let k = 0; k < 7; k++) { const a = (k / 7) * Math.PI * 2 + side, r0 = rx * 0.95;
+          c.beginPath(); c.moveTo(Math.cos(a) * r0, Math.sin(a) * ryS); c.quadraticCurveTo(Math.cos(a + 0.3) * r0 * 0.6, Math.sin(a + 0.3) * ryS * 0.6, Math.cos(a) * r0 * 0.38, Math.sin(a) * ryS * 0.38); c.stroke(); }
+        c.restore();
+      }
+      const u = x - side * 1.8 + (st ? side * (6 + 3 * Math.sin(t * 0.9 + side)) : 0);
       if (mood === "love") {   // enamorado: corazones que laten en lugar de pupilas
         const b = 1 + 0.12 * Math.max(0, Math.sin(t * 9));
         heart(c, u, y, iris * 1.05 * b, "#e8304a"); oval(u - 4, y - 5, 3.2, 3.2, "#ffffff");
       } else {
-        const ir = mood === "evil" ? iris * 0.72 : mood === "angry" ? iris * 0.85 : iris;
+        const ir = mood === "evil" ? iris * 0.72 : mood === "angry" ? iris * 0.85 : mood === "stoned" ? iris * 0.62 : iris;   // fumado: pupila pequeña para que se vea mucho rojo
         oval(u, y, ir, ir, "#181822");
         oval(u, y + 1, ir - 2, ir - 2, eyes.iris);
         oval(u, y - 1, ir * 0.63, ir * 0.67, "#100f1a");
@@ -156,6 +165,10 @@ export function drawEyes(c: CanvasRenderingContext2D, eyes: Eyes, p: Cue, t: num
       }
       if (mood === "bored" || mood === "evil" || mood === "angry") {   // párpado superior recto y pesado
         c.beginPath(); c.moveTo(-rx - 2, -ryS * 0.55); c.lineTo(rx + 2, -ryS * 0.55 + (mood === "bored" ? 0 : side * 5)); c.stroke();
+      }
+      if (mood === "stoned") {   // párpados caídos hacia fuera y ojeras rojas por debajo
+        c.beginPath(); c.moveTo(-rx - 3, -ryS * 0.5 + side * 4); c.lineTo(rx + 3, -ryS * 0.5 - side * 4); c.stroke();
+        c.save(); c.strokeStyle = "#ff2a4a"; c.lineWidth = 7; c.beginPath(); c.moveTo(-rx * 0.85, ryS + 5); c.quadraticCurveTo(0, ryS + 11, rx * 0.85, ryS + 5); c.stroke(); c.restore();
       }
     } else {
       c.beginPath(); c.moveTo(-rx, 0); c.quadraticCurveTo(0, 6, rx, 0); c.stroke();

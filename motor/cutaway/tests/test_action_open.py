@@ -28,9 +28,9 @@ def test_bad_openings_fail():
 def test_bank_and_props():
     assert "action_open" in experiments.bank()["opening"]["options"]
     ep = {"format": "humor", "exp": {"opening": "action_open"}, "upgrades": []}
-    assert action_open(ep) and hook_upgrades(ep) == ["clay_depth", "cartoon_ink", "tight_frame", "cast_v2", "body_v2"]   # en YouTube, sin hook_30 (coste sin medir en Actions)
+    assert action_open(ep) and hook_upgrades(ep) == ["clay_depth", "cartoon_ink", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d"]   # en YouTube, sin hook_30 (coste sin medir en Actions)
     ep["lane"] = "test"
-    assert hook_upgrades(ep) == ["clay_depth", "cartoon_ink", "hook_30", "tight_frame", "cast_v2", "body_v2"]   # tight_frame: norma desde el 20-12-2026          # en pruebas, primer segundo a 30 imágenes
+    assert hook_upgrades(ep) == ["clay_depth", "cartoon_ink", "hook_30", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d"]   # tight_frame: norma desde el 20-12-2026          # en pruebas, primer segundo a 30 imágenes
     assert not action_open({"format": "humor", "exp": {"opening": "pov"}})
 
 

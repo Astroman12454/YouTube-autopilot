@@ -306,6 +306,35 @@ def _fade(x: np.ndarray, sec=0.25) -> np.ndarray:
     return x
 
 
+def fart(seed: int, dur: float = 0.95) -> np.ndarray:
+    """Pedorreta de dibujos (21-12-2026, vídeo de la discoteca): diente de sierra grave (~95 → 70 Hz) con aleteo rápido y ruido."""
+    n = _n(dur); t = np.arange(n) / S.SR; r = S._rng(seed)
+    f = 95 - 25 * t / dur + 6 * np.sin(2 * np.pi * 3.1 * t + r.uniform(0, 6))
+    ph = 2 * np.pi * np.cumsum(f) / S.SR; saw = 2 * ((ph / (2 * np.pi)) % 1) - 1
+    flutter = 0.55 + 0.45 * np.abs(np.sin(2 * np.pi * (28 + 9 * np.sin(2 * np.pi * 1.7 * t)) * t))
+    x = S._lp(saw * flutter + 0.25 * S._band(n, 60, 600, seed), 900)
+    x *= S._env(n, 0.02, dur * 0.8, 2.0)
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def squelch(seed: int) -> np.ndarray:
+    """Chof húmedo corto: ruido de banda media con caída rápida y un glup grave."""
+    n = _n(0.35); t = np.arange(n) / S.SR
+    x = S._band(n, 250, 2600, seed) * S._env(n, 0.005, 0.2, 5) + 0.6 * np.sin(2 * np.pi * (140 - 200 * t) * t) * S._env(n, 0.01, 0.15, 4)
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def fly_buzz(dur: float, seed: int) -> np.ndarray:
+    """Zumbido de moscas que van y vienen (tres a ~190–230 Hz con vibrato y volumen que se acerca y se aleja)."""
+    n = _n(dur); t = np.arange(n) / S.SR; out = np.zeros(n); r = S._rng(seed)
+    for j in range(3):
+        f = 190 + 20 * j + 14 * np.sin(2 * np.pi * (5 + j) * t + r.uniform(0, 6))
+        ph = 2 * np.pi * np.cumsum(f) / S.SR
+        out += (2 * ((ph / (2 * np.pi)) % 1) - 1) * (0.35 + 0.65 * S._lfo(n, 0.6 + 0.2 * j, seed + j, 0.9))
+    x = S._lp(out, 2400)
+    return x / (np.abs(x).max() + 1e-9)
+
+
 AIR = {"airliner", "small_plane", "jet", "jumbo", "trijet", "tanker_plane", "bomber", "electra"}
 SHIPS = {"ship", "liner", "steamer", "cargo_ship", "ferry", "cruise", "tanker", "sailing_ship", "submarine", "boat"}
 WALK = {"walk": 1.9, "carry": 1.7, "pull": 1.3, "push": 1.4, "run": 3.0}
@@ -348,6 +377,13 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                 place(S.crack(sd0), at + 0.25, 0.55); place(_fade(S.rubble(sd0, 0.9)), at + 0.3, 0.35)
             if b.get("fx") == "boom":   # = Cartoon.BOOM_AT
                 place(S.boom(sd0) , at + 0.15, 0.7); place(_fade(S.rubble(sd0, 1.2)), at + 0.3, 0.3)
+            if b.get("fx") == "stink":   # moscas mientras dura el beat (21-12-2026)
+                beats = v.get("beats") or []
+                end = float(beats[k + 1].get("at", dur)) if k + 1 < len(beats) else dur
+                place(_fade(fly_buzz(max(0.6, end - at), sd0 + 7), 0.2), at, 0.16)
+            for g in gs:
+                if isinstance(g, dict) and g.get("pants") == "soiling":   # = soilPants: la mancha crece desde 0,15 s
+                    place(fart(sd0 + 3), at + 0.1, 0.5); place(squelch(sd0 + 4), at + 0.55, 0.4)
             if b.get("fx") == "zap":
                 place(_fade(S.hiss(int(S.SR * 1.4), sd0, dark=False)), at, 0.3)
                 for j in range(4):

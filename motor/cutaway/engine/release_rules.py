@@ -114,7 +114,9 @@ def check(rid: str, rel: dict, ep: dict | None = None) -> list[str]:
         errs.append(f"hashtag_set: {' o '.join(sets)} (alternando con la ficha anterior)")
     else:
         prev = previous_set(rid, (ep or {}).get("lane") or None)
-        if prev == s and (ep or {}).get("lane") != "test":   # pruebas: arreglos y reintentos del mismo día desordenan la alternancia; da igual
+        # "set_repeat": motivo (≥ 20 letras) = ficha ya publicada con el mismo conjunto que la anterior (21-12-2026: la discoteca
+        # se programó con B tras el de las 21:30 con B); la ficha refleja lo que salió, no se reescribe un vídeo programado
+        if prev == s and (ep or {}).get("lane") != "test" and len(str(rel.get("set_repeat") or "")) < 20:   # pruebas: arreglos y reintentos del mismo día desordenan la alternancia; da igual
             errs.append(f"hashtag_set: la ficha anterior ya usó el conjunto {s}; toca el otro")
         other = [t for k, v in sets.items() if k != s for t in v if t not in sets[s]]
         for n in NETS:

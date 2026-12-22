@@ -243,5 +243,18 @@ def test_hero_body_proposal_behind_its_name():
     assert '"hero_body"' in (root / "spec.json").read_text()
     from cutaway.engine import validate
     ups = validate.hook_upgrades({"format": "humor", "scenes": [{"id": "s1", "visual": {"bg": "toon_living"}}]}) if hasattr(validate, "hook_upgrades") else []
-    assert "hero_body" not in (ups or [])
     assert "hero_body" in json.dumps(exp)
+
+
+def test_capture_and_final_encode_quality():
+    """21-12-2026 (Luis: «más calidad»): captura JPEG al 95 %, intermedio CRF 12 y final CRF 16 / slow; nunca se vuelve atrás."""
+    from cutaway.engine import run
+    assert run.CAPTURE_Q == ["--jpeg-quality=95", "--crf=12"]
+    src = Path(run.__file__).read_text()
+    assert '"-preset", "slow", "-crf", "16"' in src and src.count("*CAPTURE_Q") == 2
+
+
+def test_hd_3d_norm_keeps_effects_in_reference_pixels():
+    """21-12-2026: el 3D se dibuja a tamaño final; tinta, resplandor y nitidez se miden en píxeles de 810 de ancho."""
+    assert 'const Qr = () => (has("hd_3d") ? 1 : Q);' in TOON and "W * Q," not in TOON.replace("Math.min(w, W * Q)", "")
+    assert "const rw = Math.min(w, W * Q), rh = Math.min(h, H * Q);" in TOON and TOON.count("1 / rw, 1 / rh") == 2

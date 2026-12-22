@@ -17,7 +17,7 @@ await previewFolder(async (temp) => {
   const chromiumOptions = (inputProps.scenes || []).some((s) => s.visual && (s.visual.kind === "inv" || String(s.visual.bg || "").startsWith("toon_") || (s.visual.beats || []).some((b) => String(b.bg || "").startsWith("toon_")))) ? { gl: "swangle" } : {};
   const composition = await selectComposition({ serveUrl, id: "Episode", inputProps, browserExecutable, chromiumOptions });
   for (const f of frames) {
-    await renderStill({ composition, serveUrl, output: path.join(outDir, `f${String(f).padStart(5, "0")}.jpg`), frame: f, inputProps, imageFormat: "jpeg", jpegQuality: 85, browserExecutable, chromiumOptions });
+    await renderStill({ composition, serveUrl, output: path.join(outDir, `f${String(f).padStart(5, "0")}.jpg`), frame: f, inputProps, imageFormat: "jpeg", jpegQuality: 85, browserExecutable, chromiumOptions, onBrowserLog: process.env.STILLS_LOG ? (l) => console.log("[web]", l.text) : undefined });
     process.stdout.write(`frame ${f}\n`);
   }
 });

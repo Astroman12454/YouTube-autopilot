@@ -274,7 +274,7 @@ def render_split(props: Path, out: Path, log: RunLogger, procs: int) -> bool:
     for i in range(procs):
         part = tmp / f"p{i}.mp4"; parts.append(part)
         cmd = ["npx", "remotion", "render", str(bundle), "Episode", str(part), f"--props={props}", "--log=error", "--concurrency=1",
-               f"--frames={cuts[i]}-{cuts[i + 1] - 1}", "--gl=swangle", "--muted"]
+               f"--frames={cuts[i]}-{cuts[i + 1] - 1}", "--gl=swangle", "--muted", *CAPTURE_Q]
         if os.environ.get("REMOTION_BROWSER_EXECUTABLE"):
             cmd.append(f"--browser-executable={os.environ['REMOTION_BROWSER_EXECUTABLE']}")
         jobs.append(subprocess.Popen(cmd, cwd=RENDER))
@@ -287,6 +287,13 @@ def render_split(props: Path, out: Path, log: RunLogger, procs: int) -> bool:
     return ok
 
 
+# Calidad de la captura (21-12-2026, Luis: «que los vídeos se vean de más calidad»): Remotion capturaba cada fotograma en JPEG al 80 % y
+# lo codificaba con CRF 18 antes de la mezcla final, que vuelve a codificar: dos pasadas con pérdida. Ahora JPEG al 95 % y vídeo
+# intermedio casi sin pérdida (CRF 12); la final va con CRF 16 y preset slow. Medido con 30 fotogramas frente a PNG sin pérdida:
+# SSIM 0,9866 → 0,9889 y PSNR 44,6 → 45,4 dB, mismo tiempo de render (la codificación final tarda algo más).
+CAPTURE_Q = ["--jpeg-quality=95", "--crf=12"]
+
+
 def render(props: Path, out: Path, log: RunLogger, frames: str | None = None) -> None:
     if frames is None and needs_webgl(props):
         t0 = time.time(); procs = int(os.environ.get("CUTAWAY_PROCS", min(4, os.cpu_count() or 1)))
@@ -296,7 +303,7 @@ def render(props: Path, out: Path, log: RunLogger, frames: str | None = None) ->
             if not bad:
                 log.log("render_done", seconds=round(time.time() - t0, 1)); return
             log.log("render_retry", reason="broken_frames_split", n=len(bad), first=bad[:5])
-    cmd = ["npx", "remotion", "render", "src/index.ts", "Episode", str(out), f"--props={props}", "--log=error",
+    cmd = ["npx", "remotion", "render", "src/index.ts", "Episode", str(out), f"--props={props}", "--log=error", *CAPTURE_Q,
            f"--concurrency={os.environ.get('CUTAWAY_CONCURRENCY', '100%')}"]
     if os.environ.get("REMOTION_BROWSER_EXECUTABLE"):
         cmd.append(f"--browser-executable={os.environ['REMOTION_BROWSER_EXECUTABLE']}")
@@ -339,7 +346,7 @@ BT709 = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt7
 
 # Tope de bitrate (3-12-2026): el acabado «ink» con CRF 22 dio 108 MB en 56 s (Koepcke) y GitHub rechaza archivos de >100 MB en `renders`.
 # 8 Mb/s → ~60 MB por minuto; QA bloquea si final.mp4 pasa de MAX_FILE_MB.
-MAX_VIDEO_RATE = "8M"
+MAX_VIDEO_RATE = "10M"   # 21-12-2026: 8 → 10 Mb/s con CRF 16 (Luis: «más calidad»); 70 s al tope siguen cabiendo en MAX_FILE_MB
 
 
 def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: float, sfx_wav: Path | None = None, *, lead_s: float = timeline.LEAD_S, music_lufs: float = MUSIC_LUFS) -> None:
@@ -361,7 +368,7 @@ def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: flo
         inputs = ["-i", str(video), "-i", str(voice_wav), "-i", str(music_wav)]
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs,
                     "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-t", f"{duration:.3f}",
-                    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", MAX_VIDEO_RATE, "-bufsize", "16M", "-pix_fmt", "yuv420p",
+                    "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-maxrate", MAX_VIDEO_RATE, "-bufsize", "20M", "-pix_fmt", "yuv420p",
                     *BT709,
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(dest)], check=True, timeout=1800)
 

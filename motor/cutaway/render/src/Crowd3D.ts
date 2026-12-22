@@ -1,0 +1,220 @@
+import * as THREE from "three";
+
+/**
+ * Multitud que hace lo que dice la frase (Luis, 22-12-2026: «se dice que toda la discoteca empezó a bailar y nadie empieza a bailar;
+ * son ese tipo de cosas las que nos joden los vídeos»). Campo del beat `"crowd": "<acto>"` o `"<acto>:<n>"`: aparece gente alrededor y
+ * detrás del protagonista (nunca delante, nunca encima de un mueble ni de otra persona) haciendo ese acto, mirándole.
+ * Actos: dance, cheer, chant, stare, laugh, point, clap, panic, follow (conga detrás de él, manos en los hombros), lift (le llevan en
+ * volandas: va tumbado encima de sus manos), sit_around (sentados en sillas alrededor: reuniones, clases) y lineup (rueda de
+ * reconocimiento: en fila a sus lados, de frente, con gorra roja como la suya).
+ */
+export const CROWD_ACTS = ["dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup"] as const;
+
+const SKINS = [0xf2c8a0, 0xe0a878, 0xc68a5a, 0x8a5a3a, 0x5a3a24, 0xf6d6b8];
+const HAIRS = [0x2a1a10, 0x5a3a1a, 0xc8a060, 0x1d1d22, 0x8a4a2a, 0xd8d8d8];
+const TOPS = [0xd6262e, 0x2a6ad6, 0x3a9a4a, 0xffb02a, 0x8a4ac8, 0x2ab8b8, 0xe8508a, 0xf4f4f2, 0x3a3a40, 0x6a8ab8];
+const LEGS = [0x2a3a5a, 0x3a3a40, 0x6a7a8a, 0x2a2a2e, 0x5a4a3a];
+const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const toon = (c: number) => new THREE.MeshToonMaterial({ color: c });
+
+type Body = { g: THREE.Group; torso: THREE.Group; head: THREE.Group; armL: THREE.Group; armR: THREE.Group; legL: THREE.Group; legR: THREE.Group; mouth: THREE.Mesh; chair?: THREE.Group; ph: number; h: number };
+
+function person(i: number, cap = false): Body {
+  const g = new THREE.Group(), h = 0.92 + 0.16 * rnd(i + 1), ph = rnd(i) * 6.28;
+  const top = toon(TOPS[Math.floor(rnd(i + 2) * TOPS.length)]), skin = toon(SKINS[Math.floor(rnd(i + 3) * SKINS.length)]);
+  const hairM = toon(HAIRS[Math.floor(rnd(i + 4) * HAIRS.length)]), legM = toon(LEGS[Math.floor(rnd(i + 5) * LEGS.length)]), ink = toon(0x16141c);
+  const mk = (geo: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number, p: THREE.Object3D) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; p.add(o); return o; };
+  const leg = (sx: number) => { const l = new THREE.Group(); l.position.set(sx * 0.1, 0.82, 0); g.add(l);
+    mk(new THREE.CapsuleGeometry(0.075, 0.6, 4, 10), legM, 0, -0.4, 0, l); mk(new THREE.BoxGeometry(0.13, 0.08, 0.24), ink, 0, -0.78, 0.04, l); return l; };
+  const legL = leg(-1), legR = leg(1);
+  const torso = new THREE.Group(); torso.position.y = 0.82; g.add(torso);
+  const body = mk(new THREE.CapsuleGeometry(0.19, 0.38, 6, 14), top, 0, 0.3, 0, torso); body.scale.set(1, 1, 0.75);
+  const head = new THREE.Group(); head.position.y = 0.78; torso.add(head);
+  mk(new THREE.SphereGeometry(0.16, 16, 12), skin, 0, 0, 0, head);
+  const hair = mk(new THREE.SphereGeometry(0.165, 14, 8, 0, Math.PI * 2, 0, Math.PI * (0.38 + 0.12 * rnd(i + 6))), hairM, 0, 0.02, -0.01, head); void hair;
+  [-1, 1].forEach((s) => mk(new THREE.SphereGeometry(0.022, 8, 6), ink, s * 0.055, 0.03, 0.145, head));
+  if (cap) { const red = toon(0xd02a2a); mk(new THREE.SphereGeometry(0.17, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), red, 0, 0.04, -0.005, head); const v = mk(new THREE.BoxGeometry(0.22, 0.025, 0.14), red, 0, 0.05, 0.16, head); void v; }
+  const mouth = mk(new THREE.SphereGeometry(0.04, 10, 6), toon(0x431020), 0, -0.06, 0.14, head); mouth.scale.set(1, 0.3, 0.4);
+  const arm = (sx: number) => { const a = new THREE.Group(); a.position.set(sx * 0.24, 0.55, 0); torso.add(a);
+    mk(new THREE.CapsuleGeometry(0.055, 0.42, 4, 10), top, 0, -0.26, 0, a); mk(new THREE.SphereGeometry(0.06, 10, 8), skin, 0, -0.53, 0, a); return a; };
+  const armL = arm(-1), armR = arm(1);
+  g.scale.setScalar(h);
+  return { g, torso, head, armL, armR, legL, legR, mouth, ph, h };
+}
+
+function chairFor(): THREE.Group {
+  const c = new THREE.Group(), m = toon(0x3a3a40);
+  const box = (w: number, hh: number, d: number, x: number, y: number, z: number) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, hh, d), m); o.position.set(x, y, z); o.castShadow = true; c.add(o); };
+  box(0.48, 0.06, 0.46, 0, 0.46, 0); box(0.48, 0.5, 0.05, 0, 0.74, -0.21); [[-0.2, -0.19], [0.2, -0.19], [-0.2, 0.19], [0.2, 0.19]].forEach(([x, z]) => box(0.04, 0.46, 0.04, x, 0.23, z));
+  return c;
+}
+
+/** Cajas del escenario con las que la gente no puede chocar (sin suelo, alfombras, paredes lejanas ni lo que vuela). */
+function obstacles(scene: THREE.Scene, skip: THREE.Object3D[]): THREE.Box3[] {
+  const out: THREE.Box3[] = [], b = new THREE.Box3(), sz = new THREE.Vector3();
+  const skipped = (o: THREE.Object3D) => { for (let p: THREE.Object3D | null = o; p; p = p.parent) { if (skip.includes(p) || p.userData.air || !p.visible) return true; } return false; };
+  scene.updateMatrixWorld(true);
+  scene.traverse((o) => {
+    const m = o as THREE.Mesh; if (!m.isMesh || skipped(m)) return;
+    b.setFromObject(m); if (b.isEmpty()) return; b.getSize(sz);
+    if (sz.y < 0.15 || sz.x > 30 || sz.z > 30 || b.min.y > 2.0 || b.max.y < 0.1) return;
+    out.push(b.clone());
+  });
+  return out;
+}
+
+export type CrowdObj = { group: THREE.Group; act: string; lift: number; members?: ({ root: THREE.Object3D } | null)[]; update(on: boolean, X: number, Z: number, heading: number, t: number, bt: number, avoid: { x: number; z: number }[]): void };
+
+type Member = { root: THREE.Object3D; pose: (p: any, t: number, open: number, X: number, Z: number) => void };   // eslint-disable-line @typescript-eslint/no-explicit-any
+/** Grupos de hasta DETAIL_MAX personas: cada uno es un personaje completo del reparto (cara, peinado, ropa), no un monigote. */
+export const DETAIL_MAX = 24;
+const ACT_POSE: Record<string, [string, string[]]> = {   // acto → pose y caras posibles (cada uno la suya)
+  dance: ["dance", ["happy", "smug", "happy", "love", "happy"]], cheer: ["cheer", ["happy", "shock", "happy"]], chant: ["cheer", ["happy", "angry"]],
+  stare: ["stand", ["shock", "confused", "disgust", "bored"]], laugh: ["laugh", ["happy"]], point: ["point", ["happy", "smug"]],
+  clap: ["clap", ["happy", "smug"]], panic: ["panic", ["scared", "shock"]], follow: ["walk", ["happy", "love"]], lift: ["cheer", ["happy", "shock"]],
+  sit_around: ["sit", ["bored", "confused", "smug", "bored"]], lineup: ["stand", ["bored", "angry", "confused"]],
+};
+
+export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3D[], maker?: (i: number, j: number) => Member | null): CrowdObj | null {
+  const [act, nTxt] = spec.split(":");
+  if (!(CROWD_ACTS as readonly string[]).includes(act)) return null;
+  const n = Math.max(3, Math.min(40, Number(nTxt) || (act === "lift" ? 8 : act === "follow" ? 10 : act === "sit_around" ? 6 : 16)));
+  const group = new THREE.Group(); group.userData.air = true; scene.add(group);
+  const detailed = !!maker && n <= DETAIL_MAX;
+  const people = Array.from({ length: n }, (_, i) => { const p = person(i * 7 + act.length, act === "lineup"); if (!detailed) group.add(p.g); if (act === "sit_around") { p.chair = chairFor(); group.add(p.chair); } return p; });
+  const members = detailed ? Array.from({ length: n }, (_, i) => { const m = maker!(i * 3 + act.length, i); if (m) { m.root.userData.s0 = m.root.scale.x; skip.push(m.root); } return m; }) : [];
+  let rooms: THREE.Box3[] = [], solids: THREE.Box3[] = [];
+  let boxes: THREE.Box3[] | null = null, anchorKey = "", spots: { x: number; z: number; ok: boolean; seat?: boolean; face?: number }[] = [];
+  const PB = new THREE.Box3(), V0 = new THREE.Vector3(), V1 = new THREE.Vector3();
+  const RAY = new THREE.Ray(), HIT = new THREE.Vector3();
+  let hx = 0, hz = 0;
+  const free = (x: number, z: number, r: number, others: { x: number; z: number }[]) => {
+    if (rooms.some((rb) => x < rb.min.x + 0.45 || x > rb.max.x - 0.45 || z < rb.min.z + 0.45 || z > rb.max.z - 0.45)) return false;   // dentro de la sala
+    PB.set(V0.set(x - r, 0.05, z - r), V1.set(x + r, 1.8, z + r));
+    if (solids.some((bx) => bx.intersectsBox(PB))) return false;
+    // que se le vea desde él: nada alto (pared, pantalla, estantería) entre él y el sitio; si no, quedaba al otro lado de la pared
+    const dx = x - hx, dz = z - hz, d = Math.hypot(dx, dz);
+    RAY.origin.set(hx, 1.2, hz); RAY.direction.set(dx / d, 0, dz / d);
+    if (solids.some((bx) => bx.max.y - bx.min.y > 1.7 && bx.max.y > 1.9 && RAY.intersectBox(bx, HIT) && HIT.distanceTo(RAY.origin) < d)) return false;
+    return !others.some((o) => Math.hypot(o.x - x, o.z - z) < 0.72);
+  };
+  const seats = (X: number, Z: number, taken: { x: number; z: number }[]) => {   // reunión, clase: en las sillas que ya tiene el sitio (las más cercanas)
+      const C = new THREE.Vector3(), SZ = new THREE.Vector3(), BB = new THREE.Box3(), found: { x: number; z: number; f?: number }[] = [], tables: { x: number; z: number }[] = [];
+      scene.traverse((o) => {   // una silla = grupo pequeño (asiento + respaldo + patas) de ~0,45 × 0,95 m
+        if ((o as THREE.Mesh).isMesh || o === group || o.children.length < 4) return;
+        for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q.userData.air || skip.includes(q)) return;   // ni personas ni objetos en el aire (las piernas de la gente parecían sillas)
+        BB.setFromObject(o); if (BB.isEmpty()) return; BB.getSize(SZ);
+        if (SZ.y > 0.7 && SZ.y < 1.2 && BB.min.y < 0.12 && SZ.x > 0.3 && SZ.x < 0.85 && SZ.z > 0.3 && SZ.z < 0.85) { BB.getCenter(C);
+          // hacia dónde mira la silla: del respaldo (la pieza más alta) al centro del asiento
+          let top: THREE.Object3D | null = null, ty = -1; const PB2 = new THREE.Box3(), BC = new THREE.Vector3();
+          o.children.forEach((ch) => { PB2.setFromObject(ch); if (!PB2.isEmpty() && PB2.max.y > ty) { ty = PB2.max.y; top = ch; } });
+          let f: number | undefined; if (top) { PB2.setFromObject(top).getCenter(BC); const dx = C.x - BC.x, dz = C.z - BC.z; if (Math.hypot(dx, dz) > 0.08) f = Math.atan2(dx, dz); }
+          found.push({ x: C.x, z: C.z, f }); }
+        else if (SZ.y > 0.55 && SZ.y < 0.95 && BB.min.y < 0.12 && Math.max(SZ.x, SZ.z) > 1.0) { BB.getCenter(C); tables.push({ x: C.x, z: C.z }); }   // mesa
+      });
+      found.filter((c) => c.z < Z - 0.3 && Math.hypot(c.x - X, c.z - Z) < 7)
+        // primero las sillas del otro lado de la mesa (miran hacia la cámara: se les ve la cara y lo que hacen), luego las de espaldas
+        .sort((a, b) => (Math.cos(b.f ?? 0) > 0.3 ? 1 : 0) - (Math.cos(a.f ?? 0) > 0.3 ? 1 : 0) || Math.hypot(a.x - X, a.z - Z) - Math.hypot(b.x - X, b.z - Z))
+        .forEach((c) => { if (spots.length >= n || taken.some((o) => Math.hypot(o.x - c.x, o.z - c.z) < 0.4)) return; taken.push(c);
+          // sentado mirando a la mesa que tiene al lado, como en una reunión de verdad (Luis, 22-12-2026 09:55: «todos orientados a la mesa,
+          // no mirando a cámara: el mundo le acompaña con normalidad»); sin mesa, hacia el centro del grupo
+          const tb = tables.filter((tt) => Math.hypot(tt.x - c.x, tt.z - c.z) < 2.6).sort((a, b) => Math.hypot(a.x - c.x, a.z - c.z) - Math.hypot(b.x - c.x, b.z - c.z))[0];
+          spots.push({ x: c.x, z: c.z, ok: true, seat: true, face: tb ? Math.atan2(tb.x - c.x, tb.z - c.z) : c.f }); });
+  };
+  const layout = (X: number, Z: number, avoid: { x: number; z: number }[]) => {
+    hx = X; hz = Z;
+    spots = []; const taken = avoid.map((a) => ({ ...a }));
+    if (act === "lift") {   // en volandas: debajo de él, en dos filas, pegados
+      for (let i = 0; i < n; i++) { const x = X + (i % 4 - 1.5) * 0.48, z = Z + (i < 4 ? -0.32 : 0.32) - 0.1; spots.push({ x, z, ok: true }); }
+      return;
+    }
+    if (act === "follow") return;   // la conga se coloca en cada fotograma detrás de él
+    if (act === "lineup") {   // en fila a los dos lados, a su altura, de frente
+      for (const dz of [-0.1, 0.35, 0.7, -0.6]) {   // la fila a su altura; si choca con el mostrador, un poco más hacia la cámara (nunca delante de él)
+        const row: { x: number; z: number }[] = [];
+        for (let k = 1; row.length < n && k < 10; k++) for (const sd of [-1, 1]) { const x = X + sd * 0.95 * k, z = Z + dz; if (row.length < n && free(x, z, 0.24, [...taken, ...row])) row.push({ x, z }); }
+        if (row.length >= Math.min(n, 4)) { row.forEach((r) => { taken.push(r); spots.push({ ...r, ok: true }); }); break; }
+      }
+      return;
+    }
+    if (act === "sit_around") { seats(X, Z, taken); if (spots.length >= Math.min(n, 3)) return; }
+    const r0 = act === "sit_around" ? 1.7 : 1.9;
+    for (let ring = 0; ring < 8 && spots.length < n; ring++) {
+      const r = r0 + ring * 0.75, k = Math.max(5, Math.round(r * 2.6));
+      for (let j = 0; j < k && spots.length < n; j++) {
+        const th = (-1.38 + (2.76 * (j + (ring % 2) * 0.5)) / (k - 1 || 1));   // 0 = justo detrás; ±1,38 = casi al lado
+        const x = X + r * Math.sin(th), z = Z - r * Math.cos(th) - 0.2;
+        if (z > Z - 0.45) continue;   // nunca delante ni al lado pegado
+        if (Math.abs(x - X) < 0.9 && z > Z - 1.4) continue;   // ni pegado detrás de él
+        if (!free(x, z, act === "sit_around" ? 0.32 : 0.26, taken)) continue;
+        taken.push({ x, z }); spots.push({ x, z, ok: true });
+      }
+    }
+    // sitio pequeño (piso diminuto, baño…): si detrás no cabe casi nadie, también a los lados a su altura (nunca delante de él)
+    if (spots.length < Math.min(n, 5)) for (let r = 1.0; r < 4 && spots.length < n; r += 0.5) for (const sd of [-1, 1]) for (const dz of [-1.2, -0.6, 0, 0.3]) {
+      const x = X + sd * r, z = Z + dz; if (spots.length < n && free(x, z, 0.24, taken)) { taken.push({ x, z }); spots.push({ x, z, ok: true }); } }
+    if (spots.length < Math.min(n, 4) && act !== "lineup") seats(X, Z, taken);   // sala llena de muebles: la gente, sentada en las sillas
+  };
+  const update: CrowdObj["update"] = (on, X, Z, heading, t, bt, avoid) => {
+    group.visible = on; if (!on) { members.forEach((m) => { if (m) m.root.visible = false; }); return; }
+    if (!boxes) { boxes = obstacles(scene, [group, ...skip]); const S = new THREE.Vector3();
+      // la caja de la sala entera (paredes y techo en una pieza) no es un obstáculo: marca por dónde se puede estar
+      rooms = boxes.filter((bx) => { bx.getSize(S); return S.x > 6 && S.z > 6 && X > bx.min.x && X < bx.max.x && Z > bx.min.z && Z < bx.max.z; });
+      solids = boxes.filter((bx) => !rooms.includes(bx)); }
+    const key = `${Math.round(X * 2)}|${Math.round(Z * 2)}`;
+    if (key !== anchorKey) { anchorKey = key; layout(X, Z, avoid); }
+    const appear = Math.min(1, bt / 0.35), ease = appear * appear * (3 - 2 * appear);
+    people.forEach((p, i) => {
+      let x: number, z: number, ok = true;
+      if (act === "follow") {   // conga: en fila detrás, siguiendo hacia donde va él, cada uno con su paso
+        // la fila va hacia atrás de por donde viene, pero SIEMPRE hacia el fondo (nunca entre él y la cámara)
+        let dx = -Math.sin(heading), dz = -Math.abs(Math.cos(heading)) - 0.45; const L = Math.hypot(dx, dz); dx /= L; dz /= L;
+        const back = 0.8 * (i + 1), side = 0.15 * Math.sin(i * 1.7);
+        x = X + dx * back - dz * side; z = Z + dz * back + dx * side;
+        if (Math.abs(x - X) < 0.75 && z > Z - 0.9) z = Z - 0.9;   // el primero, bien detrás de él
+        PB.set(V0.set(x - 0.22, 0.05, z - 0.22), V1.set(x + 0.22, 1.8, z + 0.22)); ok = !solids.some((bx) => bx.intersectsBox(PB));
+      } else { const s = spots[i]; if (!s) { p.g.visible = false; if (p.chair) p.chair.visible = false; return; } x = s.x; z = s.z; if (s.seat && p.chair) { p.chair.removeFromParent(); p.chair = undefined; } }
+      p.g.visible = ok && !detailed; if (p.chair) p.chair.visible = ok && act === "sit_around";
+      const sf = act === "follow" ? undefined : spots[i]?.face;
+      const face = act === "follow" ? heading : act === "lineup" ? 0 : sf ?? Math.atan2(X - x, Z - z);
+      const ph = p.ph, sp = 0.9 + 0.25 * Math.sin(ph * 3);
+      let y = 0, lean = 0, sway = 0, aL = 0.15, aR = 0.15, fL = 0, fR = 0, legA = 0, mouthO = 0.3;
+      if (act === "dance") {
+        y = 0.07 * Math.abs(Math.sin(t * 6 * sp + ph)); sway = 0.13 * Math.sin(t * 3 * sp + ph);
+        const up = Math.floor(t * 1.1 + ph) % 2; aL = up ? 2.7 + 0.25 * Math.sin(t * 6 + ph) : 0.9; aR = up ? 0.9 : 2.7 + 0.25 * Math.sin(t * 6 + ph); legA = 0.25 * Math.sin(t * 6 * sp + ph); mouthO = 0.8;
+      } else if (act === "cheer") { y = 0.1 * Math.max(0, Math.sin(t * 7 + ph)); aL = aR = 2.6 + 0.3 * Math.sin(t * 9 + ph); mouthO = 1.2; }
+      else if (act === "chant") { const b = Math.max(0, Math.sin(t * 5.2)); aL = 0.2; aR = 2.0 + 0.8 * b; y = 0.04 * b; mouthO = 0.6 + 0.6 * b; }
+      else if (act === "stare") { lean = -0.05; aL = aR = 0.1; mouthO = 0.15; }
+      else if (act === "laugh") { lean = 0.22 + 0.06 * Math.sin(t * 15 + ph); fL = -1.15; aL = 0.4; fR = -1.45; aR = 0.2; mouthO = 1.3; }
+      else if (act === "point") { fR = -1.5; aR = 0.1; aL = 0.15; mouthO = 0.9; }
+      else if (act === "clap") { fL = fR = -1.2; aL = aR = -0.35 + 0.25 * Math.abs(Math.sin(t * 9 + ph)); }
+      else if (act === "panic") { aL = 2.2 + 0.9 * Math.sin(t * 13 + ph); aR = 2.2 + 0.9 * Math.sin(t * 11 + ph + 2); y = 0.05 * Math.abs(Math.sin(t * 12 + ph)); mouthO = 1.4; }
+      else if (act === "follow") { fL = fR = -1.35; aL = aR = 0.15; y = 0.06 * Math.abs(Math.sin(t * 5 + ph)); sway = 0.16 * Math.sin(t * 2.5 + i * 0.6); legA = 0.3 * Math.sin(t * 5 + i * 0.9); mouthO = 0.8; }
+      else if (act === "lift") { aL = aR = 2.95 + 0.08 * Math.sin(t * 6 + ph); y = 0.03 * Math.sin(t * 4 + ph); mouthO = 1.0; }
+      else if (act === "sit_around") { fL = fR = -0.6; aL = aR = 0.1; mouthO = 0.2; }
+      else if (act === "lineup") { aL = aR = 0.08; lean = 0.02 * Math.sin(t * 1.3 + ph); mouthO = 0.1; }
+      const sit = act === "sit_around" || !!spots[i]?.seat;
+      p.g.position.set(x, y, z); p.g.rotation.set(0, face, 0); p.g.scale.setScalar(p.h * Math.max(0.001, ease * (1 + 0.12 * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));   // aparecen con un rebote
+      if (sit && p.chair) { p.chair.position.set(x, 0, z); p.chair.rotation.y = face; p.chair.scale.setScalar(1); }
+      p.torso.rotation.set(lean, 0, sway);
+      p.armL.rotation.set(fL, 0, -aL); p.armR.rotation.set(fR, 0, aR);
+      p.legL.rotation.x = sit ? -1.45 : legA; p.legR.rotation.x = sit ? -1.45 : -legA;
+      p.head.rotation.set(act === "stare" ? -0.05 : 0, 0, act === "laugh" ? 0.15 * Math.sin(t * 7 + ph) : 0);
+      p.mouth.scale.set(1, 0.25 + 0.45 * Math.min(1.4, mouthO) * (0.7 + 0.3 * Math.abs(Math.sin(t * 8 + ph))), 0.4);
+      if (sit) p.g.position.y = 0.46 - 0.82 * p.g.scale.y;   // caderas a la altura del asiento
+      const m = members[i];
+      if (m) {   // personaje completo: su pose y su cara, cada uno con su ritmo
+        const [pz, moods] = ACT_POSE[act] ?? ["stand", ["neutral"]], seated = sit;
+        const mood = moods[(i * 7 + 3) % moods.length];
+        m.root.visible = ok;
+        if (ok) {
+          m.pose({ fx: 0.5, pose: seated ? "sit" : pz, mood, bt: bt + 0.13 * i, turn: face, fixed: sf !== undefined, from: "stand", heading: act === "follow" ? heading : undefined,
+            dist: act === "follow" ? t * 1.3 + i * 0.4 : undefined }, t + i * 0.37, act === "chant" || act === "cheer" || act === "laugh" ? 0.5 + 0.5 * Math.abs(Math.sin(t * 7 + i)) : 0, x, z);
+          if (seated) m.root.position.z += -0.06 * Math.cos(face);
+          const s0 = m.root.userData.s0 as number; m.root.scale.setScalar(s0 * Math.max(0.001, ease * (1 + 0.1 * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));
+        }
+      }
+    });
+  };
+  return { group, act, lift: act === "lift" ? 1.85 : 0, update, members };
+}

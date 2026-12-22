@@ -12,7 +12,7 @@ def _moods():
 
 def test_every_mood_has_a_face():
     moods = _moods() - {"neutral"}
-    assert {"happy", "angry", "sad", "love", "evil", "cry", "disgust", "confused", "bored"} <= moods
+    assert {"happy", "angry", "sad", "love", "evil", "cry", "disgust", "confused", "bored", "stoned"} <= moods
     eyes = (SRC / "ClayEyes.ts").read_text(encoding="utf-8")
     mouth = (SRC / "ClaySpeech.ts").read_text(encoding="utf-8")
     brows = eyes[eyes.index("const BROW"):eyes.index("};", eyes.index("const BROW"))]

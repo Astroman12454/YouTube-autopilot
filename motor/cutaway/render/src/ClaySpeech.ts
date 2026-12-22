@@ -99,6 +99,9 @@ export function closedMouth(c: CanvasRenderingContext2D, mood: string, width: nu
     c.stroke();
   } else if (mood === "bored") {
     c.beginPath(); c.moveTo(-w * 0.7, 3); c.lineTo(w * 0.7, 0); c.stroke();
+  } else if (mood === "stoned") {   // fumado: sonrisa bobalicona torcida y medio abierta, con la lengua asomando (sin dientes)
+    c.fillStyle = "#431020"; c.beginPath(); c.moveTo(-w * 1.15, -6); c.quadraticCurveTo(-w * 0.1, 30, w * 1.05, -14); c.quadraticCurveTo(0, 4, -w * 1.15, -6); c.fill(); c.stroke();
+    c.fillStyle = "#ff7a8a"; c.beginPath(); c.ellipse(w * 0.15, 11, w * 0.32, 7, 0.15, 0, Math.PI * 2); c.fill();
   } else {   // neutra: casi recta, un poco hacia abajo
     c.beginPath(); c.moveTo(-w, 3); c.quadraticCurveTo(0, -6, w, 3); c.stroke();
   }

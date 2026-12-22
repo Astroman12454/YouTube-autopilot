@@ -246,7 +246,7 @@ export function buildSmash(scene: THREE.Scene, kind: string) {
 
 /** Vehículos con el protagonista dentro (campo `ride` de la mascota): carrito del súper (de pie dentro), patinete, coche de choque y
  *  carrito de golf. Se mueven con él (walk/run/path) y las ruedas giran con la distancia. `lift` = cuánto sube el personaje. */
-export const RIDES = ["cart", "scooter", "bumper", "golf"] as const;
+export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table"] as const;
 export function buildRide(scene: THREE.Scene, kind: string) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
   const metal = toon(0xc8ccd4), dark = toon(0x1d1d22), red = toon(0xd6262e), white = toon(0xffffff), green = toon(0x2a8a4a);
@@ -265,11 +265,22 @@ export function buildRide(scene: THREE.Scene, kind: string) {
     lift = 0.05; const body = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.66, 0.5, 24), red); body.position.y = 0.38; g.add(body);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.08, 10, 32), dark); ring.rotation.x = Math.PI / 2; ring.position.y = 0.2; g.add(ring);
     const pole = box(0.03, 1.6, 0.03, metal, 0, 1.1, -0.5); void pole; box(0.3, 0.04, 0.04, dark, 0, 0.75, 0.42); const spark = new THREE.Mesh(new THREE.OctahedronGeometry(0.06), toon(0xffd23a, 0.9)); spark.position.set(0, 1.92, -0.5); g.add(spark);
+  } else if (kind === "truck") {   // subirse a una pickup (22-12-2026: «dice que se sube a una camioneta y no se sube»): de pie en la caja
+    lift = 1.02; const red = toon(0xc0202a), glass = toon(0x9ad0f0);
+    box(1.9, 0.55, 4.6, red, 0, 0.62, -0.4); box(1.86, 0.72, 1.5, red, 0, 1.22, -1.55); box(1.7, 0.42, 0.05, glass, 0, 1.3, -0.79);
+    box(1.9, 0.06, 2.4, dark, 0, 0.98, 0.55); [-0.93, 0.93].forEach((x) => box(0.06, 0.4, 2.4, red, x, 1.15, 0.55)); box(1.9, 0.4, 0.06, red, 0, 1.15, 1.75);
+    [[-0.9, 1.1], [0.9, 1.1], [-0.9, -1.6], [0.9, -1.6]].forEach(([x, z]) => wheel(0.42, x, z));
+    box(0.3, 0.12, 0.05, toon(0xffe9a0, 0.6), -0.7, 0.7, -2.72); box(0.3, 0.12, 0.05, toon(0xffe9a0, 0.6), 0.7, 0.7, -2.72);
+  } else if (kind === "bar" || kind === "table") {   // subirse a la barra o a una mesa
+    const hgt = kind === "bar" ? 1.08 : 0.76; lift = hgt;
+    box(kind === "bar" ? 2.6 : 1.4, 0.08, kind === "bar" ? 0.75 : 0.9, toon(0x6a4022), 0, hgt - 0.04, 0);
+    if (kind === "bar") box(2.5, hgt - 0.08, 0.6, toon(0x3a2416), 0, (hgt - 0.08) / 2, -0.02); else [[-0.6, -0.38], [0.6, -0.38], [-0.6, 0.38], [0.6, 0.38]].forEach(([x, z]) => box(0.06, hgt - 0.08, 0.06, toon(0x4a2c18), x, (hgt - 0.08) / 2, z));
   } else {   // golf: carrito con techo blanco
     lift = 0.22; box(0.95, 0.35, 1.3, white, 0, 0.38, 0); box(0.9, 0.05, 1.3, white, 0, 1.95, 0); [[-0.42, 0.6], [0.42, 0.6], [-0.42, -0.6], [0.42, -0.6]].forEach(([x, z]) => { box(0.04, 1.4, 0.04, metal, x, 1.25, z); wheel(0.16, x, z); });
     box(0.9, 0.08, 0.5, green, 0, 0.6, -0.3); box(0.35, 0.04, 0.04, dark, 0, 0.95, 0.5);
   }
-  return { lift, update(on: boolean, X: number, Z: number, heading: number, dist: number) {
+  const climb = kind === "truck" || kind === "bar" || kind === "table";   // subirse: sube en 0,5 s al empezar el beat
+  return { lift, climb, update(on: boolean, X: number, Z: number, heading: number, dist: number) {
     g.visible = on; if (!on) return; g.position.set(X, 0, Z); g.rotation.y = heading;
     wheels.forEach((w) => { w.rotation.x = dist / 0.12; });
   } };
@@ -437,6 +448,37 @@ export function buildZap(scene: THREE.Scene, hide: Set<THREE.Material>) {
   } };
 }
 
+/** Peste de dibujos (`fx: "stink"`, 21-12-2026, vídeo de la discoteca): líneas verdes onduladas que suben desde detrás de él, nubecillas
+ *  verdes que se hinchan y se deshacen alrededor del culo y tres moscas que le dan vueltas con las alas batiendo. Las moscas van a
+ *  la altura de la cadera y de la cabeza para que se vean en cualquier plano. Suena con un zumbido (sfx2: «stink»). */
+function wispTex() {
+  const cv = document.createElement("canvas"); cv.width = 96; cv.height = 256; const c = cv.getContext("2d")!;
+  const path = () => { c.beginPath(); for (let y = 240; y >= 16; y -= 4) { const x = 48 + 22 * Math.sin((240 - y) / 34); if (y === 240) c.moveTo(x, y); else c.lineTo(x, y); } };
+  c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = "#2f4a12"; c.lineWidth = 22; path(); c.stroke();
+  c.strokeStyle = "#9ad83a"; c.lineWidth = 12; path(); c.stroke();
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+export function buildStink(scene: THREE.Scene, hide: Set<THREE.Material>) {
+  const tex = wispTex(), ws = [...Array(7)].map(() => sprite(tex, hide, scene));
+  const pm = new THREE.MeshBasicMaterial({ color: 0x9ad83a, transparent: true, opacity: 0.22, depthWrite: false, toneMapped: false }); hide.add(pm);
+  const puffs = [...Array(6)].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 10), pm); m.visible = false; m.userData.air = true; scene.add(m); return m; });
+  const fb = new THREE.MeshBasicMaterial({ color: 0x15151a }), fw = new THREE.MeshBasicMaterial({ color: 0xb8c4d0, transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthWrite: false }); hide.add(fw);
+  const flies = [...Array(3)].map(() => { const g = new THREE.Group(); g.visible = false; g.userData.air = true;
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.038, 10, 8), fb); b.scale.set(0.9, 0.8, 1.5); g.add(b); const hd = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 6), fb); hd.position.z = 0.055; g.add(hd);
+    const wings = [-1, 1].map((sd) => { const w = new THREE.Mesh(new THREE.CircleGeometry(0.028, 10), fw); w.scale.set(1, 1.6, 1); w.position.set(sd * 0.03, 0.03, -0.01); g.add(w); return w; });
+    scene.add(g); return { g, wings }; });
+  return { update(on: boolean, X: number, Z: number, t: number) {
+    ws.forEach((s, i) => { s.visible = on; if (!on) return; const u = (t * 0.45 + i / 7) % 1, sd = (i % 2 ? 1 : -1) * (0.18 + 0.06 * (i % 3));
+      s.position.set(X + sd + 0.08 * Math.sin(t * 2 + i), 0.75 + 1.25 * u, Z - 0.15 + 0.05 * (i % 3)); const k = u < 0.2 ? u / 0.2 : u > 0.75 ? (1 - u) / 0.25 : 1;
+      s.scale.set(0.26 * k, 0.7 * k, 1); (s.material as THREE.SpriteMaterial).rotation = 0.25 * Math.sin(t * 1.7 + i); });
+    puffs.forEach((m, i) => { m.visible = on; if (!on) return; const u = (t * 0.6 + i / 6) % 1, a = i * 1.05;
+      m.position.set(X + (i % 2 ? 1 : -1) * (0.3 + 0.25 * u), 0.55 + 0.45 * u, Z - 0.45 - 0.2 * u); m.scale.setScalar(0.35 + 0.8 * u); });   // detrás y a los lados: nunca le tapan
+    flies.forEach((f, i) => { f.g.visible = on; if (!on) return; const w = t * (2.3 + 0.4 * i) + i * 2.1, h = i === 2 ? 1.95 : 0.9 + 0.15 * i;
+      f.g.position.set(X + 0.48 * Math.sin(w), h + 0.12 * Math.sin(w * 2.7), Z + 0.32 * Math.cos(w * 1.3)); f.g.rotation.y = -w;
+      f.wings.forEach((wg, j) => { wg.rotation.y = (j ? 1 : -1) * (0.5 + 0.9 * Math.abs(Math.sin(t * 60 + i))); }); });
+  } };
+}
+
 /** 7. Cosas que suben flotando a su alrededor (`fx: "hearts|notes|zzz|cash"`): corazones, notas, zetas de dormir o billetes. */
 export const STREAMS: Record<string, [string, string]> = { hearts: ["♥", "#ff3a7a"], notes: ["♪", "#7a3ad6"], zzz: ["Z", "#2a6ad6"], cash: ["$", "#2a9a4a"] };
 export function buildStream(scene: THREE.Scene, hide: Set<THREE.Material>, kind: string) {
@@ -559,7 +601,7 @@ export function buildStepDust(scene: THREE.Scene) {
 
 /** Sombreros y gafas (campo `hat` de la mascota, 19-12-2026): cowboy, chef, party, helmet (casco de astronauta), grad (birrete),
  *  sunglasses. Van pegados a la cabeza (siguen cada gesto); salvo las gafas, sustituyen a la gorra mientras duran. */
-export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses"] as const;
+export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa"] as const;
 export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: number) {
   const head = memo(root, "head", () => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h as THREE.Object3D | null; });
   if (!head) return;
@@ -586,6 +628,10 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
     { const g = mk(); g.position.set(c.x, c.y + 0.12 * R, c.z + 0.98 * R); const blk = toon(0x111114);
       [-1, 1].forEach((sd) => { const l = new THREE.Mesh(new THREE.BoxGeometry(0.34 * R, 0.2 * R, 0.04 * R), blk); l.position.x = sd * 0.2 * R; g.add(l); });
       const br = new THREE.Mesh(new THREE.BoxGeometry(0.1 * R, 0.04 * R, 0.03 * R), blk); g.add(br); out.sunglasses = g; }
+    { const g = mk(); const red = toon(0xd6262e), w = toon(0xf6f6f2);   // gorro de Papá Noel (21-12-2026): cono rojo caído, ribete blanco y borla
+      const brim = new THREE.Mesh(new THREE.TorusGeometry(0.4 * R, 0.1 * R, 10, 26), w); brim.rotation.x = Math.PI / 2; g.add(brim);
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.4 * R, 1.0 * R, 22), red); cone.position.set(0.12 * R, 0.42 * R, -0.05 * R); cone.rotation.z = -0.5; g.add(cone);
+      const pom = ball(0.14 * R, w); pom.position.set(0.55 * R, 0.72 * R, -0.08 * R); g.add(pom); out.santa = g; }
     return out;
   });
   if (cap) cap.visible = !hat || hat === "sunglasses";

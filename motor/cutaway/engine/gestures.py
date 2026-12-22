@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-CAST2 = {"secondary", "dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma", "mocker"}
+CAST2 = {"secondary", "dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma", "mocker", "santa"}
 TALKY = {None, "stand", "talk", "point", "shrug", "plead", "think"}
 NUM = r"(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|hundred|first|second|third|twice|\d[\d,.]*)"
 # (expresión sobre la palabra en minúsculas sin puntuación, gesto); el orden es la prioridad
