@@ -37,6 +37,8 @@ se come (seta brillante, perrito de gasolinera, muestra gratis sin etiqueta, bur
 real de SU historia (gasolinera, almacén, cocina, centro comercial, restaurante… del kit). Varía el jefe (casero, encargado, HOA, guarda del
 centro comercial, la cuenta…), los giros y el final; nunca dos iguales.
 
+- **Vídeo que falla = se sube igual y se avisa** (Luis, 22-12-2026 19:26, norma fija en los DOS canales): ningún vídeo se queda sin subir. Antes de avisar se prueban todas las vías: Buffer (premium en los dos canales) y, en Earl, la API de YouTube (`youtube_via=direct`; ORYNAX aún no tiene API). Ojo con el tope de Buffer para Shorts de YouTube: **3 por canal en 24 h móviles** (el 22-12 Papá Noel de Earl rebotó porque las 00:00 salieron tarde y duplicadas; el 4.º de ORYNAX también): si un vídeo choca, se reprograma unos minutos después de que caduque el más antiguo de las 24 h, o por la API. Y SIEMPRE un mensaje a Luis cuando algo falla, diciendo qué falló y cómo quedó.
+
 ## Mapa
 - `video_engine/` motor: `generator.py` (orquestador), `animation_director.py` (escenas vivas), `sound_design.py`,
   `motion_qa.py`, `visual_gate.py`, `retention.py` (guion/historias), `qa_score.py` (QA por niveles), `learning/` (estadísticas), `config.yaml`. Render Remotion en `video_engine/render3d/src/` (`Scene2D.tsx`,
