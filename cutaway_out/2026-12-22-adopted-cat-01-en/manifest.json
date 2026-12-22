@@ -1,0 +1,74 @@
+{
+  "episode_id": "2026-12-22-adopted-cat-01-en",
+  "title": "My New Family Thinks I'm A Cat",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 28.37,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.0
+    },
+    {
+      "id": "s2",
+      "start_s": 3.0,
+      "seconds": 4.3
+    },
+    {
+      "id": "s3",
+      "start_s": 7.3,
+      "seconds": 4.53
+    },
+    {
+      "id": "s4",
+      "start_s": 11.83,
+      "seconds": 4.47
+    },
+    {
+      "id": "s5",
+      "start_s": 16.3,
+      "seconds": 4.37
+    },
+    {
+      "id": "s6",
+      "start_s": 20.67,
+      "seconds": 3.83
+    },
+    {
+      "id": "s7",
+      "start_s": 24.5,
+      "seconds": 3.87
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 3.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 74.6,
+      "local_moving_pct": 74.5,
+      "dead_pct": 25.4,
+      "longest_dead_s": 0.43,
+      "moving_area_pct": 9.1,
+      "composition_change_s": 2.18,
+      "hard_cuts": 1
+    },
+    "duration_s": 28.37,
+    "lufs": -14.4,
+    "size_mb": 14.8
+  },
+  "audio_sync": {
+    "cuts": 6,
+    "on_beat_pct": 83.3,
+    "median_offset_ms": 58
+  }
+}
