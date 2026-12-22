@@ -3968,6 +3968,18 @@ export const CROWD_ROLES: Record<string, Record<string, string[]>> = {
   club: { dance: ["dance", "dance", "dance_cup", "dance", "film", "dance", "dance_cup", "cheer"], cheer: ["cheer", "dance_cup", "film", "cheer", "clap"],
     stare: ["cup", "stand", "phone", "stand"], laugh: ["laugh", "laugh_cup", "point", "film"], point: ["point", "film", "point", "cup"],
     clap: ["clap", "cup", "clap", "film"], panic: ["panic", "cup_drop", "panic", "phone"], sit_around: ["cup", "phone", "cup", "stand"], chant: ["cheer", "dance_cup", "clap", "cup"] },
+  class: { sit_around: ["notes", "raise_hand", "book", "phone", "notes", "think", "laptop", "raise_hand"], stare: ["book", "stand", "notes", "phone"],
+    laugh: ["laugh", "point", "laugh", "book"], point: ["point", "raise_hand", "point", "notes"], clap: ["clap", "book", "clap", "notes"],
+    panic: ["panic", "papers_drop", "panic", "phone"], cheer: ["cheer", "raise_hand", "clap", "book"], dance: ["dance", "dance", "clap", "film"], chant: ["cheer", "raise_hand", "clap"] },
+  wedding: { sit_around: ["toast", "film", "clap", "cup", "think", "toast"], stare: ["toast", "stand", "film", "cup"], clap: ["clap", "toast", "clap", "film"],
+    cheer: ["toast", "cheer", "film", "clap", "toast", "cheer"], laugh: ["laugh", "laugh_cup", "point", "film"], point: ["point", "film", "point", "toast"],
+    dance: ["dance", "dance_cup", "dance", "toast", "film"], panic: ["panic", "cup_drop", "panic", "film"], chant: ["cheer", "toast", "clap"] },
+  restaurant: { sit_around: ["eat", "cup", "eat", "phone", "eat", "toast"], stare: ["eat", "stand", "cup", "phone"], laugh: ["laugh", "eat", "laugh_cup", "point"],
+    point: ["point", "eat", "point", "cup"], clap: ["clap", "cup", "clap", "eat"], cheer: ["cheer", "toast", "clap", "eat"], dance: ["dance", "dance_cup", "clap", "film"],
+    panic: ["panic", "cup_drop", "panic", "eat"], chant: ["cheer", "cup", "clap"] },
+  gym: { stare: ["dumbbell", "stand", "cup", "dumbbell", "phone"], cheer: ["cheer", "dumbbell", "clap", "flex"], clap: ["clap", "dumbbell", "clap", "cup"],
+    laugh: ["laugh", "dumbbell", "point", "laugh_cup"], point: ["point", "dumbbell", "point", "film"], dance: ["dance", "dumbbell", "dance", "clap"],
+    panic: ["panic", "dumbbell", "panic", "cup_drop"], sit_around: ["cup", "dumbbell", "phone", "cup"], chant: ["cheer", "dumbbell", "clap"] },
   casual: { dance: ["dance", "dance", "dance_cup", "clap", "film", "dance"], cheer: ["cheer", "cup", "clap", "film", "cheer", "hotdog"],
     stare: ["stand", "cup", "phone", "hotdog"], laugh: ["laugh", "laugh_cup", "point", "film"], point: ["point", "film", "point", "cup"],
     clap: ["clap", "cup", "clap", "film"], panic: ["panic", "cup_drop", "panic", "phone"], sit_around: ["cup", "phone", "papers", "stand", "hotdog"], chant: ["cheer", "cup", "clap"] },
@@ -3976,6 +3988,10 @@ export function crowdKind(place: string, spec: string) {
   if (spec.startsWith("lineup")) return "suspect";
   if (/board|office|meeting|ceo|cubicle|class|court|council|hoa|dmv|bank|lab|newsroom|interview/.test(place)) return "office";
   if (/stadium|arena|stands|tailgate|nascar|wrestl|rodeo|bowl|field|court_|ballpark|race|gym_|pickle/.test(place)) return "stadium";
+  if (/class|lecture|exam|library|college/.test(place)) return "class";
+  if (/wedding|chapel|church|reception|banquet|gala|prom/.test(place)) return "wedding";
+  if (/restaurant|diner|cafe|food|kitchen|bbq|buffet|pizza|taco|burger|picnic|thanksgiving|xmasden|dining/.test(place)) return "restaurant";
+  if (/gym|fitness|crossfit|yoga/.test(place)) return "gym";
   if (/club|disco|party|bar|wedding|festival|concert|vegas|prom|rave|karaoke|springbreak/.test(place)) return "club";
   return "casual";
 }
@@ -4016,14 +4032,18 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "") => (i: nu
   if (/notes/.test(role)) { const g = hold(LA, -0.9); k.box(0.2, 0.27, 0.012, 0x8a5a2a, 0, 0.05, 0, 0.006, g); k.box(0.17, 0.22, 0.006, 0xfbf8ee, 0, 0.04, 0.008, 0.002, g);
     [0, 1, 2, 3].forEach((r) => k.box(0.12, 0.008, 0.002, 0x6a8ad8, 0, 0.1 - r * 0.04, 0.012, 0.001, g)); const pen = hold(RA, -0.4); k.cyl(0.008, 0.008, 0.15, 0x2a4ac8, 0, 0.05, 0, pen, 6); }
   if (/papers/.test(role)) { const g = hold(LA, -0.5); k.box(0.22, 0.29, 0.01, 0xfbf8ee, 0.08, 0.06, 0, 0.004, g); [0, 1, 2, 3, 4].forEach((r) => k.box(0.15, 0.008, 0.002, 0x3a3e46, 0.08, 0.14 - r * 0.04, 0.006, 0.001, g)); }
+  if (role === "eat") { const g = hold(RA); k.mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.07, 14), 0xe8a050, 0, 0.03, 0, 0.012, g); k.cyl(0.075, 0.075, 0.012, 0x3a9a4a, 0, 0.0, 0, g, 14); k.cyl(0.074, 0.074, 0.02, 0x6a3a1e, 0, 0.012, 0, g, 14); }   // hamburguesa
+  if (role === "toast") { const g = hold(RA); k.cyl(0.035, 0.02, 0.09, 0xe8f0f4, 0, 0.13, 0, g, 12); k.cyl(0.03, 0.02, 0.06, 0xf2d060, 0, 0.12, 0, g, 12); k.cyl(0.006, 0.006, 0.09, 0xe8f0f4, 0, 0.04, 0, g, 6); k.cyl(0.035, 0.035, 0.008, 0xe8f0f4, 0, -0.005, 0, g, 12); }   // copa de champán
+  if (role === "book") { const g = hold(LA, -0.6); k.box(0.17, 0.23, 0.04, [0x8a2a2a, 0x2a4a8a, 0x3a6a3a][i % 3], 0.07, 0.05, 0, 0.01, g); k.box(0.16, 0.21, 0.035, 0xfbf8ee, 0.07, 0.05, 0.004, 0.004, g); }
+  if (role === "dumbbell") { const g = hold(RA); k.cyl(0.015, 0.015, 0.22, 0x8a8e96, 0, 0, 0, g, 8).rotation.z = Math.PI / 2; [-1, 1].forEach((s2) => { const w = k.cyl(0.055, 0.055, 0.06, 0x2a2a30, s2 * 0.1, 0, 0, g, 12); w.rotation.z = Math.PI / 2; }); }
   if (role === "flag") { const g = hold(RA); k.cyl(0.01, 0.01, 0.75, 0x5a3a1a, 0, 0.3, 0, g, 6); k.box(0.36, 0.22, 0.01, col4, 0.19, 0.56, 0, 0.004, g); }
   let laptop: THREE.Object3D | null = null;
   if (role === "laptop") { laptop = k.group(0, 0, 0, body); k.box(0.34, 0.02, 0.24, 0x9aa0aa, 0, 0, 0, 0.008, laptop); const scr = k.box(0.34, 0.23, 0.012, 0x3a3e46, 0, 0.11, -0.12, 0.008, laptop); scr.rotation.x = -0.25;
     k.box(0.3, 0.19, 0.002, 0x7ab8e8, 0, 0.11, -0.112, 0, laptop).rotation.x = -0.25; }
   const sign = role === "sign" ? signBoard(k, body, i) : null;
-  const BASE: Record<string, string> = { laptop: "stand", notes: "stand", coffee: "stand", phone: "stand", papers: "stand", think: "think", cup: "stand", hotdog: "stand",
+  const BASE: Record<string, string> = { eat: "stand", toast: "stand", book: "stand", dumbbell: "stand", raise_hand: "stand", flex: "flex", laptop: "stand", notes: "stand", coffee: "stand", phone: "stand", papers: "stand", think: "think", cup: "stand", hotdog: "stand",
     popcorn: "stand", sign: "stand", foam: "cheer", flag: "stand", film: "stand", dance_cup: "dance", laugh_cup: "laugh", laugh_coffee: "laugh", papers_drop: "panic", popcorn_drop: "panic", cup_drop: "panic" };
-  const MOOD: Record<string, string> = { laptop: "bored", notes: "confused", coffee: "bored", phone: "bored", papers: "confused", cup: "happy", hotdog: "happy", popcorn: "happy", sign: "happy", foam: "happy", flag: "happy", film: "smug" };
+  const MOOD: Record<string, string> = { eat: "happy", toast: "happy", book: "bored", dumbbell: "angry", raise_hand: "happy", laptop: "bored", notes: "confused", coffee: "bored", phone: "bored", papers: "confused", cup: "happy", hotdog: "happy", popcorn: "happy", sign: "happy", foam: "happy", flag: "happy", film: "smug" };
   const pose = (p: Person3D, t0: number, open: number, X: number, Z: number) => {
     const t = t0 * spd + ph, seated = p.pose === "sit";
     const base = role in BASE ? (seated && BASE[role] === "stand" ? "sit" : BASE[role]) : role && role !== "stand" && !seated ? role : p.pose;
@@ -4046,6 +4066,11 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "") => (i: nu
       case "sign": LA.sh.rotation.set(-0.2, 0, -2.75); LA.el.rotation.set(0, 0, -0.25); RA.sh.rotation.set(-0.2, 0, 2.75); RA.el.rotation.set(0, 0, 0.25); break;
       case "foam": RA.sh.rotation.set(-0.3, 0, 2.5 + 0.25 * Math.sin(t * 8)); RA.el.rotation.set(0, 0, 0.2); break;
       case "flag": RA.sh.rotation.set(-0.2, 0, 2.3 + 0.35 * Math.sin(t * 4)); RA.el.rotation.set(0, 0, 0.3 * Math.sin(t * 4 + 1)); break;
+      case "eat": up(RA, 1, -0.55 - 0.95 * sipU, -1.2 - 0.85 * sipU); head.rotation.x = -0.1 * sipU; break;   // bocado de vez en cuando
+      case "toast": { const u = (t * 0.33) % 1, cl = u < 0.25 ? Math.sin((u / 0.25) * Math.PI) : 0; up(RA, 1, -0.7 - 0.9 * cl - 0.6 * sipU, -1.2 + 0.6 * cl - 0.6 * sipU); break; }   // brinda (alza la copa) y bebe
+      case "book": up(LA, -1, -0.85, -1.0, 0.05); up(RA, 1, -0.7, -1.1, 0.1); head.rotation.x = 0.35; break;
+      case "raise_hand": { const u = Math.min(1, Math.max(0, (bt - 0.2 - 0.3 * (i % 3)) / 0.3)); RA.sh.rotation.set(-0.15, 0, (0.15 + 2.6 * u) + 0.12 * Math.sin(t * 6) * u); RA.el.rotation.set(0, 0, 0.15); break; }   // levanta la mano con ganas
+      case "dumbbell": { const c = 0.5 + 0.5 * Math.sin(t * 3.2); up(RA, 1, -0.35, -0.3 - 1.9 * c, 0.15); head.rotation.x = -0.05; break; }   // curl de bíceps
       case "think": break;
     }
     held.forEach((h) => { h.g.rotation.set(-(h.A.sh.rotation.x + h.A.el.rotation.x) + h.tilt, 0, -(h.A.sh.rotation.z + h.A.el.rotation.z)); });   // el objeto, derecho

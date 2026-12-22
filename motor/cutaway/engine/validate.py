@@ -2011,6 +2011,9 @@ def _crowd_rules(ep: dict, errs: list[str]) -> None:
                 errs.append(f"escena {sc.get('id')}: crowd «{c}» no vale (acto: {', '.join(CROWD_ACTS)}; opcional «:n» 3–40)")
             if not str(b.get("bg") or v.get("bg") or "").startswith("toon_"):
                 errs.append(f"escena {sc.get('id')}: crowd solo en escenarios 3D (toon_)")
+            if act == "lineup" and "lineup" not in str(b.get("bg") or v.get("bg") or ""):
+                # en la comisaría normal el mostrador no deja sitio a la fila y salía Earl solo (22-12-2026)
+                errs.append(f"escena {sc.get('id')}: la rueda de reconocimiento (crowd lineup) va en «toon_lineup», la sala con la pared de alturas")
         if str(ep.get("episode_id", ""))[:10] < CROWD_FROM or ep.get("seen_legacy"):
             continue
         if not any(str(b.get("bg") or v.get("bg") or "").startswith("toon_") for b in beats):

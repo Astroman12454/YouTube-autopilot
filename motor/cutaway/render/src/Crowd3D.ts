@@ -176,7 +176,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       } else { const s = spots[i]; if (!s) { p.g.visible = false; if (p.chair) p.chair.visible = false; return; } x = s.x; z = s.z; if (s.seat && p.chair) { p.chair.removeFromParent(); p.chair = undefined; } }
       p.g.visible = ok && !detailed; if (p.chair) p.chair.visible = ok && act === "sit_around";
       const sf = act === "follow" ? undefined : spots[i]?.face;
-      const face = act === "follow" ? heading : act === "lineup" ? 0 : sf ?? Math.atan2(X - x, Z - z);
+      const face = act === "follow" ? heading : act === "lineup" ? 0 : sf ?? Math.max(-1.2, Math.min(1.2, Math.atan2(X - x, Z - z)));   // de pie, nunca de espaldas a cámara (los de su lado miraban hacia el fondo)
       const ph = p.ph, sp = 0.9 + 0.25 * Math.sin(ph * 3);
       let y = 0, lean = 0, sway = 0, aL = 0.15, aR = 0.15, fL = 0, fR = 0, legA = 0, mouthO = 0.3;
       if (act === "dance") {

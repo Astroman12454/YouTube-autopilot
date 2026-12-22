@@ -90,3 +90,18 @@ def test_group_members_do_their_own_thing():
     assert "held.forEach" in t3   # el vaso y el papel se quedan derechos en la mano
     assert "c.f" in ts and "Math.cos(b.f ?? 0)" in ts   # sentados mirando a la mesa, primero los del otro lado
     assert "q.userData.air || skip.includes(q)" in ts   # las piernas de la gente no cuentan como sillas
+
+
+def test_more_places_and_lineup_room():
+    """22-12-2026 (Luis: «sigue con este tipo de mejoras»): clase, boda, restaurante y gimnasio con sus papeles; la rueda solo en su sala;
+    de pie nadie da la espalda a cámara."""
+    t3 = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    ts = (SRC / "Crowd3D.ts").read_text(encoding="utf-8")
+    roles = t3.split("export const CROWD_ROLES")[1].split("\n};")[0]
+    for kind, need in (("class", "raise_hand"), ("wedding", "toast"), ("restaurant", "eat"), ("gym", "dumbbell")):
+        assert f"  {kind}: {{" in roles and f'"{need}"' in roles and f'case "{need}"' in t3
+    assert "Math.max(-1.2, Math.min(1.2, Math.atan2(X - x, Z - z)))" in ts
+    ep = _ep("They line you up.", beat_extra={"crowd": "lineup"}, bg="toon_police")
+    assert any("toon_lineup" in e for e in _errs(ep))
+    ep = _ep("They line you up.", beat_extra={"crowd": "lineup"}, bg="toon_lineup")
+    assert not any("toon_lineup" in e for e in _errs(ep))
