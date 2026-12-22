@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-22-mattress-back-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2ad4a1686d599fa8741768",
+      "cover_s": 8.4
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2ad4a1686d599fa8741771",
+      "cover_s": 8.4
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2ad4a297b6cc5521546955",
+      "cover_s": 8.4
+    }
+  },
+  "due_at": "2026-12-22T21:57:55.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797969055/mayday/episodes/2026-12-22-mattress-back-01-en/65069cc2f2d030cf2e97.mp4"
+}
