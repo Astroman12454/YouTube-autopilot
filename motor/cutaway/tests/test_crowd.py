@@ -116,3 +116,11 @@ def test_crowd_stays_between_beats_and_flinches():
     assert "crowdT={crowdT}" in info and "st[j].at <= 0.001 ? 99" in info
     assert "crowdT ?? bt" in t3
     assert "jumpy ? \"recoil\"" in ts and "const jumpy = p.pose === \"recoil\"" in t3
+
+
+def test_crowd_glances_and_chats():
+    """22-12-2026: cada uno a su reloj mira lo suyo, le mira a él o charla con el de al lado; la cara nunca de espaldas."""
+    t3 = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    ts = (SRC / "Crowd3D.ts").read_text(encoding="utf-8")
+    assert "lookYaw, lookW" in ts and "chatOpen" in ts and "(t + i * 1.37) / per" in ts
+    assert "Math.max(-1.3 - by, Math.min(1.3 - by" in t3

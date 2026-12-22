@@ -4074,6 +4074,10 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "") => (i: nu
       case "dumbbell": { const c = 0.5 + 0.5 * Math.sin(t * 3.2); up(RA, 1, -0.35, -0.3 - 1.9 * c, 0.15); head.rotation.x = -0.05; break; }   // curl de bíceps
       case "think": break;
     }
+    const lk = p as Person3D & { lookYaw?: number; lookW?: number };   // mira a él o al de al lado (lo decide Crowd3D)
+    if (lk.lookYaw !== undefined && lk.lookW) { let rel = lk.lookYaw - body.rotation.y; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
+      const by = body.rotation.y, hy = Math.max(-1.3 - by, Math.min(1.3 - by, Math.max(-1.0, Math.min(1.0, rel))));   // la cara nunca más de 1,3 rad de la cámara: sin nuca
+      head.rotation.y += hy * lk.lookW; head.rotation.x *= 1 - 0.7 * lk.lookW; }   // moodBody la pone a cero en cada fotograma
     held.forEach((h) => { h.g.rotation.set(-(h.A.sh.rotation.x + h.A.el.rotation.x) + h.tilt, 0, -(h.A.sh.rotation.z + h.A.el.rotation.z)); });   // el objeto, derecho
     void bt;
   };

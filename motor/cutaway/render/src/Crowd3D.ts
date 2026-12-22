@@ -210,9 +210,21 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
         const jd = 0.08 + 0.05 * (i % 5), ju = jolt >= 0 ? (jolt - jd) / 1.3 : -1, jumpy = ju > 0 && ju < 1 && act !== "lift" && act !== "panic";
         const mood = jumpy ? (i % 3 === 0 ? "scared" : "shock") : moods[(i * 7 + 3) % moods.length];
         m.root.visible = ok;
+        // vida entre ellos (22-12-2026): a ratos cada uno mira lo suyo, a ratos le mira a él y a ratos charla con el de al lado (gira la cabeza,
+        // uno habla y el otro asiente), cada uno con su propio reloj: nunca todos a la vez
+        let lookYaw: number | undefined, lookW = 0, chatOpen = 0;
+        if (ok && !jumpy && act !== "follow" && act !== "lift" && act !== "lineup" && act !== "panic") {
+          const per = 2.4 + 0.9 * ((i * 0.61) % 1), u = (t + i * 1.37) / per, sg = Math.floor(u), fr = u - sg;
+          const hsh = (() => { const v = Math.sin((i + 1) * 12.9898 + sg * 78.233) * 43758.5453; return v - Math.floor(v); })();
+          const w = Math.max(0, Math.min(1, fr / 0.18, (1 - fr) / 0.18)), wE = w * w * (3 - 2 * w);
+          let nb: { x: number; z: number } | undefined, nd = 1.7;
+          spots.forEach((o, j) => { if (j === i || !o) return; const d = Math.hypot(o.x - x, o.z - z); if (d < nd) { nd = d; nb = o; } });
+          if (hsh < 0.3) { lookYaw = Math.atan2(X - x, Z - z); lookW = wE; }
+          else if (hsh < 0.62 && nb) { lookYaw = Math.atan2(nb.x - x, nb.z - z); lookW = wE; if (sg % 2 === i % 2) chatOpen = wE * (0.25 + 0.45 * Math.abs(Math.sin(t * 9.5 + i * 2.1))); }
+        }
         if (ok) {
-          m.pose({ fx: 0.5, pose: seated ? "sit" : jumpy ? "recoil" : pz, mood, bt: bt + 0.13 * i, turn: face, fixed: sf !== undefined, from: "stand", heading: act === "follow" ? heading : undefined,
-            dist: act === "follow" ? t * 1.3 + i * 0.4 : undefined }, t + i * 0.37, act === "chant" || act === "cheer" || act === "laugh" ? 0.5 + 0.5 * Math.abs(Math.sin(t * 7 + i)) : 0, x, z);
+          m.pose({ lookYaw, lookW, fx: 0.5, pose: seated ? "sit" : jumpy ? "recoil" : pz, mood, bt: bt + 0.13 * i, turn: face, fixed: sf !== undefined, from: "stand", heading: act === "follow" ? heading : undefined,
+            dist: act === "follow" ? t * 1.3 + i * 0.4 : undefined }, t + i * 0.37, act === "chant" || act === "cheer" || act === "laugh" ? 0.5 + 0.5 * Math.abs(Math.sin(t * 7 + i)) : chatOpen, x, z);
           if (seated) m.root.position.z += -0.06 * Math.cos(face);
           const s0 = m.root.userData.s0 as number; m.root.scale.setScalar(s0 * Math.max(0.001, ease * (1 + 0.1 * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));
         }
