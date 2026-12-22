@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-22-raccoon-bank-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2a7cf1f1249cda282880a7",
+      "cover_s": 18.47
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2a7cf2cd5d97e09bc0aeb7",
+      "cover_s": 18.47
+    }
+  },
+  "due_at": "2026-12-22T15:57:46.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797946607/mayday/episodes/2026-12-22-raccoon-bank-01-en/cbb8e521ef52a2968ab4.mp4"
+}
