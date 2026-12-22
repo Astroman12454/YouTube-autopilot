@@ -1361,10 +1361,10 @@
   },
   {
    "id": "2026-12-22-mall-santa-01-en",
-   "status": "scheduled",
+   "status": "published",
    "slot": "20:30",
    "title": "POV: Rocco Becomes The Mall Santa",
-   "note": "Producción Claude 20:30; QA superado; sitio nuevo toon_mallsanta",
+   "note": "Producción Claude 20:30; QA superado; sitio nuevo toon_mallsanta; YouTube reprogramado en Buffer (id 6b2ac0eb203a5e2566722ae9) para 19:44Z, pendiente de enlace",
    "scheduled_at": "2026-12-22T20:30+0100",
    "render": {
     "qa": "passed",
@@ -1380,6 +1380,10 @@
      "tiktok": "6b2ab8568172c626b1a07836",
      "youtube": "6b2ab857ebb2a1830b5ba157"
     }
+   },
+   "links": {
+    "instagram": "https://www.instagram.com/reel/DhQzeGeNl5m/",
+    "tiktok": "https://tiktok.com/@orynaxx/video/7722212492251843873"
    }
   },
   {
