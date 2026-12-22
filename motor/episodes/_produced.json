@@ -1390,10 +1390,21 @@
    "id": "2026-12-22-mattress-back-01-en",
    "pillar": "comedy",
    "style": "infographic",
-   "status": "queued",
+   "status": "scheduled",
    "slot": "23:00",
    "title": "POV: You Accidentally Buy A Mattress Store",
-   "note": "Producción Claude 23:00"
+   "note": "Producción Claude 23:00; QA superado; 1.er lanzamiento falló sin renderizar (main sin episodio), relanzado desde prod/<id>",
+   "scheduled_at": "2026-12-22T23:00+0100",
+   "render_run": 51148390130,
+   "render": {
+    "qa": "passed",
+    "duration_s": 19.53
+   },
+   "published": {
+    "instagram": "6b2ad4a1686d599fa8741768",
+    "tiktok": "6b2ad4a1686d599fa8741771",
+    "youtube": "6b2ad4a297b6cc5521546955"
+   }
   }
  ]
 }
