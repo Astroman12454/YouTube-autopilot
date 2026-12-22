@@ -150,8 +150,8 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
         taken.push({ x, z }); spots.push({ x, z, ok: true });
       }
     }
-    // sitio pequeño (piso diminuto, baño…): si detrás no cabe casi nadie, también a los lados a su altura (nunca delante de él)
-    if (spots.length < Math.min(n, 5)) for (let r = 1.0; r < 4 && spots.length < n; r += 0.5) for (const sd of [-1, 1]) for (const dz of [-1.2, -0.6, 0, 0.3]) {
+    // sitio pequeño (piso diminuto, baño…): si detrás no cabe casi nadie, también a los lados, un poco por detrás de él (a su altura o delante salían de espaldas a cámara)
+    if (spots.length < Math.min(n, 5)) for (let r = 1.0; r < 4 && spots.length < n; r += 0.5) for (const sd of [-1, 1]) for (const dz of [-0.7, -1.2, -1.7, -0.35]) {
       const x = X + sd * r, z = Z + dz; if (spots.length < n && free(x, z, 0.24, taken)) { taken.push({ x, z }); spots.push({ x, z, ok: true }); } }
     if (spots.length < Math.min(n, 4) && act !== "lineup") seats(X, Z, taken);   // sala llena de muebles: la gente, sentada en las sillas
   };
@@ -176,7 +176,12 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       } else { const s = spots[i]; if (!s) { p.g.visible = false; if (p.chair) p.chair.visible = false; return; } x = s.x; z = s.z; if (s.seat && p.chair) { p.chair.removeFromParent(); p.chair = undefined; } }
       p.g.visible = ok && !detailed; if (p.chair) p.chair.visible = ok && act === "sit_around";
       const sf = act === "follow" ? undefined : spots[i]?.face;
-      const face = act === "follow" ? heading : act === "lineup" ? 0 : sf ?? Math.max(-1.2, Math.min(1.2, Math.atan2(X - x, Z - z)));   // de pie, nunca de espaldas a cámara (los de su lado miraban hacia el fondo)
+      // bailando se emparejan (22-12-2026: «que cada uno baile distinto»): el que tiene al lado baila con él, medio girados el uno hacia el
+      // otro (nunca de espaldas a cámara); los que se quedan solos bailan hacia Earl
+      const pi = act === "dance" ? (i % 2 ? i - 1 : i + 1) : -1, pt = pi >= 0 ? spots[pi] : undefined;
+      const lim = act === "dance" ? 0.85 : 1.2;   // bailando el tronco ya gira ±0,42: con más se veía la espalda
+      const toHero = Math.atan2(X - x, Z - z), toMate = pt && Math.hypot(pt.x - x, pt.z - z) < 1.8 ? Math.atan2(pt.x - x, pt.z - z) : undefined;
+      const face = act === "follow" ? heading : act === "lineup" ? 0 : sf ?? Math.max(-lim, Math.min(lim, toMate !== undefined ? toMate : toHero));   // de pie, nunca de espaldas a cámara (los de su lado miraban hacia el fondo)
       const ph = p.ph, sp = 0.9 + 0.25 * Math.sin(ph * 3);
       let y = 0, lean = 0, sway = 0, aL = 0.15, aR = 0.15, fL = 0, fR = 0, legA = 0, mouthO = 0.3;
       if (act === "dance") {

@@ -100,7 +100,7 @@ def test_more_places_and_lineup_room():
     roles = t3.split("export const CROWD_ROLES")[1].split("\n};")[0]
     for kind, need in (("class", "raise_hand"), ("wedding", "toast"), ("restaurant", "eat"), ("gym", "dumbbell")):
         assert f"  {kind}: {{" in roles and f'"{need}"' in roles and f'case "{need}"' in t3
-    assert "Math.max(-1.2, Math.min(1.2, Math.atan2(X - x, Z - z)))" in ts
+    assert "Math.max(-lim, Math.min(lim," in ts and 'act === "dance" ? 0.85 : 1.2' in ts
     ep = _ep("They line you up.", beat_extra={"crowd": "lineup"}, bg="toon_police")
     assert any("toon_lineup" in e for e in _errs(ep))
     ep = _ep("They line you up.", beat_extra={"crowd": "lineup"}, bg="toon_lineup")
@@ -134,3 +134,8 @@ def test_wall_posters_fit_the_place():
         assert f"  {th}: [[" in art
     assert "posterTheme(text)" in dr and "drawPoster(c, theme" in dr
     assert "fillRect(20 + j * 45" not in dr and "fillRect(30 + j * 52" not in dr   # sin barras
+
+
+def test_dancers_pair_up():
+    ts = (SRC / "Crowd3D.ts").read_text(encoding="utf-8")
+    assert 'act === "dance" ? (i % 2 ? i - 1 : i + 1)' in ts and "toMate" in ts
