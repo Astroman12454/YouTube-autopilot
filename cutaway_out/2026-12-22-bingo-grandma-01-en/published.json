@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-22-bingo-grandma-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2a8b89a250282f1de80ec5",
+      "cover_s": 14.53
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2a8b8ae9ccb92061e85b9f",
+      "cover_s": 14.53
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2a8b8becd38c6af97968f6",
+      "cover_s": 14.53
+    }
+  },
+  "due_at": "2026-12-22T17:00:03.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797950344/mayday/episodes/2026-12-22-bingo-grandma-01-en/22b31471b61c17b5a2e9.mp4"
+}
