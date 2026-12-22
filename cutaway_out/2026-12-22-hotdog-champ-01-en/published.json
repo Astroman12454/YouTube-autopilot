@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-22-hotdog-champ-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2a882952db676440bd376b",
+      "cover_s": 4.13
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2a8829f3df2518881982eb",
+      "cover_s": 4.13
+    }
+  },
+  "due_at": "2026-12-22T17:57:38.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797949282/mayday/episodes/2026-12-22-hotdog-champ-01-en/7ad884e49e302f8ab103.mp4"
+}
