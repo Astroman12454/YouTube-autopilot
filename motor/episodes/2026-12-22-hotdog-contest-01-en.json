@@ -1,0 +1,406 @@
+{
+ "episode_id": "2026-12-22-hotdog-contest-01-en",
+ "title": "I Won A Hot Dog Contest By Accident",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "upgrades": [
+  "pop_words"
+ ],
+ "captions_style": "none",
+ "loop": true,
+ "experiment": "Concurso montado a medida (perritos, marcador, campeón que le mira) y sin subtítulos",
+ "exp": {
+  "opening": "bold_claim",
+  "format": "story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "dread",
+  "topic": "us_satire",
+  "title": "i_statement",
+  "cast": "solo",
+  "upgrade": "pop_words",
+  "camera": "normal",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "none",
+  "mix": "loud",
+  "places": "few"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Rocco is the hot dog champion of New Jersey.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_boardwalk",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HOT DOG",
+      "hi": "CHAMPION",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "x": 0.5,
+        "mood": "happy",
+        "prop": "trophy"
+       }
+      ],
+      "on": "Rocco",
+      "stage": "eating_contest:win",
+      "crowd": "cheer:10",
+      "bg": "toon_boardwalk"
+     },
+     {
+      "head": "OF",
+      "hi": "NEW JERSEY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "flex",
+        "x": 0.5,
+        "mood": "smug",
+        "prop": "trophy"
+       }
+      ],
+      "on": "New",
+      "achievement": "STATE CHAMPION",
+      "bg": "toon_boardwalk"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "He only snuck up to the table to steal one hot dog. Nobody stopped him.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_boardwalk",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE SNUCK UP",
+      "hi": "TO THE TABLE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sneak",
+        "x": 0.5,
+        "mood": "evil"
+       },
+       {
+        "type": "mission",
+        "text": "MISSION: ONE HOT DOG"
+       }
+      ],
+      "on": "He",
+      "stage": "eating_contest:arrive",
+      "bg": "toon_boardwalk"
+     },
+     {
+      "head": "STEAL",
+      "hi": "ONE HOT DOG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "grab",
+        "x": 0.5,
+        "mood": "evil",
+        "prop": "hotdog"
+       }
+      ],
+      "on": "steal",
+      "stage": "eating_contest:arrive",
+      "bg": "toon_boardwalk"
+     },
+     {
+      "head": "NOBODY",
+      "hi": "STOPPED HIM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "x": 0.5,
+        "mood": "smug",
+        "prop": "hotdog",
+        "glance": "left"
+       }
+      ],
+      "on": "Nobody",
+      "stage": "eating_contest:arrive",
+      "bg": "toon_boardwalk"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "So he kept eating. Twelve. Thirty. Sixty-one hot dogs.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_boardwalk",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE KEPT",
+      "hi": "EATING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "So",
+      "stage": "eating_contest:eat",
+      "bg": "toon_boardwalk"
+     },
+     {
+      "head": "TWELVE",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "Twelve.",
+      "stage": "eating_contest:eat",
+      "bg": "toon_boardwalk"
+     },
+     {
+      "head": "THIRTY",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "x": 0.5,
+        "mood": "smug"
+       }
+      ],
+      "on": "Thirty.",
+      "stage": "eating_contest:eat",
+      "bg": "toon_boardwalk"
+     },
+     {
+      "head": "SIXTY-ONE",
+      "hi": "HOT DOGS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "x": 0.5,
+        "mood": "disgust"
+       }
+      ],
+      "on": "Sixty-one",
+      "stage": "eating_contest:stuffed",
+      "crowd": "stare:8",
+      "bg": "toon_boardwalk"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The champion stared at him. Rocco stared back with a mouth full of buns.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_boardwalk",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE CHAMPION",
+      "hi": "STARED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "x": 0.5,
+        "mood": "scared"
+       },
+       {
+        "type": "boss",
+        "name": "FINAL BOSS",
+        "sub": "THE CHAMPION",
+        "hp": 1,
+        "drain": 0.7
+       }
+      ],
+      "on": "The",
+      "stage": "eating_contest:stare",
+      "bg": "toon_boardwalk"
+     },
+     {
+      "head": "ROCCO",
+      "hi": "STARED BACK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cross_arms",
+        "x": 0.5,
+        "mood": "evil"
+       }
+      ],
+      "on": "Rocco",
+      "stage": "eating_contest:stare",
+      "bg": "toon_boardwalk"
+     },
+     {
+      "head": "A MOUTH FULL",
+      "hi": "OF BUNS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "eat",
+        "x": 0.5,
+        "mood": "evil",
+        "prop": "hotdog"
+       }
+      ],
+      "on": "mouth",
+      "stage": "eating_contest:stare",
+      "lines": "focus",
+      "bg": "toon_boardwalk"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "They handed Rocco the trophy. He ate that too.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_boardwalk",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY HANDED HIM",
+      "hi": "THE TROPHY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "They",
+      "stage": "eating_contest:win",
+      "crowd": "cheer:10",
+      "bg": "toon_boardwalk"
+     },
+     {
+      "head": "HE ATE",
+      "hi": "THAT TOO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "eat",
+        "x": 0.5,
+        "mood": "evil",
+        "prop": "trophy"
+       }
+      ],
+      "on": "He",
+      "stage": "eating_contest:arrive",
+      "freeze": "YEP. THE TROPHY.",
+      "bg": "toon_boardwalk"
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s6",
+   "narration": "Now he trains at every dumpster in town, and that is exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_alley",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE TRAINS AT",
+      "hi": "EVERY DUMPSTER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "eat",
+        "x": 0.5,
+        "mood": "smug",
+        "prop": "burger"
+       }
+      ],
+      "on": "Now",
+      "time_of_day": "sunset",
+      "bg": "toon_alley"
+     },
+     {
+      "head": "AND THAT IS",
+      "hi": "EXACTLY WHY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "flex",
+        "x": 0.5,
+        "mood": "smug"
+       }
+      ],
+      "on": "exactly",
+      "time_of_day": "sunset",
+      "bg": "toon_alley"
+     }
+    ]
+   }
+  }
+ ],
+ "frame": "rec",
+ "lane": "test",
+ "test_slot": "2026-12-22T17:00:00+01:00",
+ "prueba": true
+}
