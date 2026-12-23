@@ -109,3 +109,8 @@ def test_cocina_con_detalle_y_cartel_luminoso_tras_el_titular():
         assert word in run
     assert "g.userData.wallSign = true;   // como los demás letreros" in kit
     assert "export const SIGN_SIDE = 260;" in SRC
+
+
+def test_primer_plano_de_dos_caben_las_dos_caras():
+    assert "const two = faceSep > 0 ? (faceSep / 2 + FACE_HEAD_HALF) / FACE_TAN_X : 0;" in SRC
+    assert "faceSep = person2 && w1 && w2 ? Math.hypot(w1.X - w2.X, w1.Z - w2.Z) : 0;" in SRC

@@ -4840,6 +4840,8 @@ const drop_ = (o: { __nodes?: THREE.Object3D[] } | null) => o?.__nodes?.forEach(
  *  Si el beat lleva un rótulo de franja, la cámara se retira FACE_BAND_BACK m y la cabeza baja hasta quedar por debajo del rótulo. */
 export const FACE_BAND_BACK = 0.55, FACE_BAND_LOW = 15;   // px de más para la gorra, que de cerca abulta más
 let faceBand = false;
+export const FACE_HEAD_HALF = 0.5, FACE_TAN_X = Math.tan(33 * Math.PI / 180) * 9 / 16;   // media cabeza con aire (m) y medio ancho por metro de distancia a 66° en vertical
+let faceSep = 0;   // separación entre los dos personajes del plano (0 = uno solo)
 /** EL GESTO CABE EN EL PRIMER PLANO (23-12-2026, vídeo del pavo: en el primer plano de la abuela el pulgar arriba quedaba fuera de
  *  cuadro). En el plano de cara, los gestos de una mano (pulgar, saludo, señalar, saludo militar) se hacen junto a la mejilla. */
 let faceShot = false;
@@ -4886,7 +4888,11 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
     const head = new THREE.Vector3(pivot.x, pivot.y + 0.3, pivot.z), back = c.position.clone().sub(head).setY(0).normalize();   // altura de los ojos de Earl
     // 23-12-2026 (vídeo real de Costco): con el cuerpo nuevo de cabeza grande, a 1,15 m la cara no cabía: se veían solo ojos y nariz, la
     // corona quedaba detrás del titular y el subtítulo tapaba la boca. FACE_DIST deja la cabeza entera entre el titular y los subtítulos.
-    const dist = (has("body_v2") ? FACE_DIST : 1.15) + (faceBand ? FACE_BAND_BACK : 0) - 0.12 * easeIO(u / q);   // se acerca un poco durante el beat
+    // PRIMER PLANO DE DOS (23-12-2026, vista previa de «encerrado en Costco»: con el encargado al lado, la cámara se ponía entre los dos a
+    // distancia de una sola cara y a Earl se le veía media cara, cortada por el borde). Con dos personajes se retira lo justo para que
+    // quepan las dos cabezas enteras: media separación + FACE_HEAD_HALF a cada lado, con el ancho que da este objetivo (FACE_TAN_X).
+    const two = faceSep > 0 ? (faceSep / 2 + FACE_HEAD_HALF) / FACE_TAN_X : 0;
+    const dist = Math.max(two, (has("body_v2") ? FACE_DIST : 1.15) + (faceBand ? FACE_BAND_BACK : 0)) - 0.12 * easeIO(u / q);   // se acerca un poco durante el beat
     c.position.copy(head).addScaledVector(back, dist); c.position.y = head.y - 0.08; look.copy(head); look.y += 0.11; c.fov = 66;   // dejar la frente por debajo del titular
   }
   else if (move === "track") { const off = 1.0 * (easeIO(u / q) - 0.5); c.position.x += off; look.x += off; }
@@ -5365,7 +5371,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
       if (move) applyMove(c, move, btq, bd, p.clone(), p.clone(), true, room); else { confine(c.position, room); c.lookAt(p); c.updateMatrixWorld(); }
     } else if (move) {
       const look = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion).multiplyScalar(c.position.distanceTo(pivot ?? new THREE.Vector3(0, 1, 0))).add(c.position);
-      faceBand = !!wide;
+      faceBand = !!wide; faceSep = person2 && w1 && w2 ? Math.hypot(w1.X - w2.X, w1.Z - w2.Z) : 0;
       applyMove(c, move, btq, bd, pivot ?? look.clone(), look, false, room);
     }
     // Plano y contraplano en las conversaciones (21-12-2026, Luis: «ponte a probar eso»): con `says`, mientras el otro dice su frase la cámara

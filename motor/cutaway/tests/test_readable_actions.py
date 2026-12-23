@@ -122,6 +122,6 @@ def test_face_closeup_fits_the_whole_head_and_long_timecards_fit():
     y «YESTERDAY 8:58 PM» se salía de la tarjeta y de la pantalla."""
     import re
     assert float(re.search(r"export const FACE_DIST = ([\d.]+);", SRC).group(1)) >= 1.5
-    assert 'const dist = (has("body_v2") ? FACE_DIST : 1.15)' in SRC
+    assert '(has("body_v2") ? FACE_DIST : 1.15) + (faceBand ? FACE_BAND_BACK : 0)' in SRC
     info = (Path(__file__).resolve().parents[1] / "render" / "src" / "InfoScene.tsx").read_text(encoding="utf-8")
     assert "export const timeFont = (text: string) => Math.round(Math.min(72, 640 / (" in info and "fontSize={timeFont(text)}" in info
