@@ -3220,7 +3220,7 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
 // En un corte ya vemos la intención del gesto. Frenada suave sin depender del fotograma anterior.
 /** Objetos de mano comunes (18-12-2026) para Earl, Rocco y Gary: `prop` del gráfico mascota. Comida y cosas de la sátira de EE. UU.,
  *  a escala real (la mano mide ~15 cm) y hechos de piezas, como el resto. Cada personaje conserva además los suyos. */
-export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries"] as const;
+export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey"] as const;
 /** Pala de pickleball (22-12-2026): mango y cara redonda con borde; cuelga de la mano y sigue al brazo. */
 function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) {
   const g = k.group(0, y, 0.08, parent); k.cyl(0.016, 0.016, 0.1, 0x1d1d22, 0, -0.02, 0, g, 8);
@@ -3268,7 +3268,11 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const fries = g(0.1); k.box(0.11, 0.1, 0.06, 0xd6262e, 0, -0.03, 0, 0.012, fries);   // patatas fritas en su cucurucho (23-12-2026)
   for (let i = 0; i < 7; i++) k.box(0.014, 0.09, 0.014, 0xf2c84a, -0.04 + i * 0.013, 0.04 + (i % 3) * 0.012, (i % 2 ? 0.01 : -0.01), 0.003, fries).rotation.z = (i - 3) * 0.06;
   const paddle = paddleMesh(k, el, y);
-  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape, fries };
+  const turkey = g(0.14); k.cyl(0.2, 0.18, 0.02, 0xd8dce2, 0, -0.1, 0, turkey, 24);   // pavo asado en su bandeja (23-12-2026)
+  k.ball(0.12, 0xb8692a, 0, -0.02, 0, turkey).scale.set(1.25, 0.8, 1);
+  for (const sx of [-1, 1]) { const d = k.cyl(0.025, 0.04, 0.12, 0xa85a22, sx * 0.13, -0.02, 0.05, turkey, 10); d.rotation.z = sx * 1.1; k.ball(0.022, 0xf4ead8, sx * 0.19, 0.01, 0.05, turkey); }
+  k.ball(0.02, 0x6ac04a, -0.09, -0.08, 0.1, turkey); k.ball(0.02, 0xd6262e, 0.09, -0.08, 0.1, turkey);
+  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey };
   Object.values(out).forEach((o) => { o.visible = false; o.scale.multiplyScalar(1.7); });   // tamaño de dibujo animado (a escala real no se leían en el móvil)
   return out;
 }

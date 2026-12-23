@@ -63,4 +63,15 @@ def test_moon_and_fries():
     assert "moon" in kit and '"toon_moon"' in (ROOT / "cutaway/spec.json").read_text()
     ks = (SRC / "KitSets.ts").read_text()
     assert "lunar_lander(A" in ks and "crater(A" in ks and "earth_sky(A" in ks
-    assert '"duct_tape", "fries"] as const' in (SRC / "Toon3D.tsx").read_text()
+    assert '"duct_tape", "fries"' in (SRC / "Toon3D.tsx").read_text()
+
+
+def test_firefighters_and_turkey():
+    """Bomberos que apagan el pavo y se quedan a cenar (E5, 23-12-2026) y pavo asado de mano."""
+    import json
+    from pathlib import Path
+    src = Path(__file__).resolve().parents[1] / "render" / "src"
+    st = json.loads((src / "stages.json").read_text())["stages"]["firefighters"]
+    assert [s["n"] for s in st["steps"]] == ["arrive", "spray", "dinner"]
+    assert "firefighter" in (src / "Stage3D.ts").read_text()
+    assert '"turkey"] as const' in (src / "Toon3D.tsx").read_text()

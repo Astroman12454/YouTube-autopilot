@@ -1637,6 +1637,51 @@ def _opening_errors(ep: dict) -> list[str]:
     return errs
 
 
+# ── El arranque enseña la situación entera (Luis, 23-12-2026: «analiza por qué los vídeos no se están haciendo virales y haz los
+# cambios necesarios»). Datos del 12 al 22-12 de los dos canales: YouTube clava ~1.000 visitas por vídeo (la tanda de prueba) y
+# TikTok ~250; en TikTok la gente se va a los 3,5 s (Earl) y 5,8 s (Rocco) sin importar el guion, y las 56 aperturas medidas
+# empezaban igual: el protagonista SOLO, de pie, mientras la voz termina la primera frase. Lo que provoca el lío llegaba a los ~2,5 s,
+# cuando ya se habían ido. Desde OPEN_FROM: fotograma 0 con la situación completa, segunda imagen antes de la 6.ª palabra, primera
+# frase corta. La duración sigue libre (Luis, 19-12): solo se deja de PLANIFICAR «long» (retirada en experiments.json), porque los
+# de 96+ palabras retienen 10–20 puntos menos en Instagram en los dos canales.
+OPEN_FROM = "2026-12-24"
+OPEN_FIRST_MAX = 10     # palabras de la primera frase
+OPEN_SECOND_BY = 6      # la segunda imagen entra como tarde en esta palabra
+
+
+def opening_alone(ep: dict) -> bool:
+    """¿El primer plano enseña solo al protagonista? Acompañan: otro personaje, gente (crowd), un stage/shows o un objeto del
+    gancho declarado en `seen` de la escena 1."""
+    s1 = (ep.get("scenes") or [{}])[0]
+    b = ((s1.get("visual") or {}).get("beats") or [{}])[0]
+    g = b.get("graphic")
+    cast = [x for x in (g if isinstance(g, list) else [g]) if isinstance(x, dict) and x.get("type") == "mascot"]
+    return not (len(cast) >= 2 or b.get("crowd") or b.get("stage") or b.get("shows") or (isinstance(s1.get("seen"), dict) and s1["seen"]))
+
+
+def _opening_scene_rules(ep: dict, errs: list[str]) -> None:
+    if ep.get("format") != "humor" or str(ep.get("episode_id", ""))[:10] < OPEN_FROM:
+        return
+    s1 = (ep.get("scenes") or [{}])[0]
+    v = s1.get("visual") or {}
+    beats = v.get("beats") or []
+    nar = str(s1.get("narration") or "")
+    if v.get("kind") != "info" or not beats:
+        return
+    if opening_alone(ep):
+        errs.append("arranque: el protagonista sale solo en el fotograma 0. Enseña la situación entera desde el principio: él Y lo que "
+                    "provoca el lío (el otro personaje, gente con crowd, un stage, o el objeto del gancho declarado en \"seen\" de la escena 1). "
+                    "Si falta el personaje, el objeto o la acción, se construye en el motor")
+    first = re.split(r"(?<=[.?!])\s+", nar.strip())[0] if nar.strip() else ""
+    if len(words(first)) > OPEN_FIRST_MAX:
+        errs.append(f"arranque: la primera frase tiene {len(words(first))} palabras (máximo {OPEN_FIRST_MAX}: tiene que acabar antes de los 3 s)")
+    if len(words(nar)) > OPEN_SECOND_BY:
+        idx = beat_word_indices(nar, beats)
+        if len(beats) < 2 or idx[1] is None or idx[1] > OPEN_SECOND_BY:
+            errs.append(f"arranque: la segunda imagen tiene que entrar como tarde en la palabra {OPEN_SECOND_BY} de la escena 1 "
+                        "(un segundo beat con otra pose, otro plano o lo siguiente que pasa); una sola imagen quieta durante toda la primera frase es donde se van")
+
+
 def _humor_rules(ep: dict, errs: list[str]) -> None:
     """Humor de Earl (Luis, 11-12-2026, referencia @elrizoloco): de tú al espectador, corto, cortes secos, subtítulos karaoke."""
     if ep.get("format") != "humor":
@@ -1692,6 +1737,7 @@ def validate(ep: dict) -> list[str]:
     _says_rules(ep, errs)
     _seen_rules(ep, errs)
     _object_rules(ep, errs)
+    _opening_scene_rules(ep, errs)
     _face_rules(ep, errs)
     _crowd_rules(ep, errs)
     _no_facts(ep, errs)
@@ -1944,10 +1990,28 @@ def _action_seen(row: tuple, beats: list[dict]) -> bool:
                 return True
             if row[0].startswith("trepar") and g.get("ride") in ("truck", "bar", "table"):   # subirse encima (22-12-2026)
                 return True
+        if _stage_role_shows(row[0], str(b.get("stage") or "")):   # lo hace la gente de la acción (bomberos cenando, 23-12-2026)
+            return True
         act = str(b.get("crowd") or "").split(":")[0]   # lo hace la gente de alrededor (22-12-2026)
         if act and act in _CROWD_SHOWS.get(row[0], ()):
             return True
     return False
+
+
+_STAGE_ROLE_ACTS = {"comer": ("eat",), "beber": ("drink",), "bailar": ("dance",), "aplaudir / celebrar": ("clap", "cheer"), "llorar": ("cry",)}
+
+
+def _stage_role_shows(act: str, spec: str) -> bool:
+    """¿Algún papel del paso de la acción (`stage: nombre:paso`) hace ese gesto? Sin paso, cualquiera de sus pasos."""
+    want = _STAGE_ROLE_ACTS.get(act)
+    if not want or not spec:
+        return False
+    try:
+        st = json.loads(STAGES_FILE.read_text(encoding="utf-8")).get("stages", {}).get(spec.split(":")[0]) or {}
+    except (OSError, ValueError):
+        return False
+    step = spec.split(":")[1] if ":" in spec else None
+    return any(g in want for s in st.get("steps") or [] if step in (None, s.get("n")) for g in (s.get("roles") or {}).values())
 
 
 _CROWD_SHOWS = {"gritar": ("panic", "cheer", "chant"), "bailar": ("dance", "follow"), "reírse": ("laugh",), "aplaudir / celebrar": ("clap", "cheer", "dance"),

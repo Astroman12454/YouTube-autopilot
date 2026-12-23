@@ -62,6 +62,7 @@ const COSTUMES: Record<string, { o: O; acc?: string[] }> = {
   granny: { o: { dress: true, c: "#8a5ab0", style: "bun", hairC: "#e8e8e8", glasses: true, skin: "#f0c8b0" } },   // la abuela del pickleball (como Grandma June)
   champ: { o: { c: "#f2c84a", pants: "#1d1d22", style: "spiky", beard: true, glasses: false }, acc: ["number"] },   // el campeón del concurso de comer
   barista: { o: { c: "#2a6a4a", pants: "#2a2a35", cap: true, capC: "#2a6a4a", beard: false }, acc: ["tag"] },
+  firefighter: { o: { c: "#b8904a", pants: "#b8904a", beard: false, glasses: false }, acc: ["reflect", "fire_helmet"] },   // bomberos (23-12-2026, prueba de Earl del pavo)
   soldier: { o: { c: "#4a5a32", pants: "#4a5a32", cap: true, capC: "#3a4a28", fixedSize: true, beard: false, glasses: false }, acc: ["badge"] },
 };
 export const STAGE_COSTUMES = Object.keys(COSTUMES);
@@ -85,6 +86,9 @@ function accessory(k: KitLike, g: THREE.Object3D, a: string) {
   else if (a === "whistle") { k.box(0.01, 0.2, 0.01, 0x2a6ad6, 0, 1.25, f + 0.02, 0.002, g); k.box(0.05, 0.03, 0.03, 0xc8ccd4, 0, 1.14, f + 0.03, 0.006, g); }
   else if (a === "scarf") { k.box(0.14, 0.06, 0.03, 0xd6262e, 0, 1.34, f + 0.02, 0.01, g); k.box(0.05, 0.12, 0.02, 0xd6262e, 0.04, 1.27, f + 0.025, 0.01, g); }
   else if (a === "book") k.box(0.2, 0.26, 0.05, 0x5a1a1a, -0.13, 1.08, f + 0.04, 0.01, g);
+  else if (a === "reflect") { [1.02, 1.3].forEach((y) => k.box(0.4, 0.045, 0.02, 0xf2e84a, 0, y, f + 0.012, 0.004, g)); k.box(0.36, 0.035, 0.015, 0xd8dce4, 0, 1.02, f + 0.024, 0.003, g); }
+  else if (a === "fire_helmet") { const hm = new THREE.Mesh(new THREE.SphereGeometry(0.17, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshToonMaterial({ color: 0xd6262e })); hm.position.set(0, 1.74, 0); hm.scale.set(1.05, 0.9, 1.15); g.add(hm);
+    k.cyl(0.25, 0.27, 0.03, 0xd6262e, 0, 1.72, -0.03, g, 20); k.box(0.07, 0.09, 0.02, 0xf2c84a, 0, 1.81, 0.17, 0.006, g); }
 }
 
 /** Objeto en la mano del brazo que gesticula (tamaño de dibujo animado, como los del protagonista). */
@@ -96,6 +100,8 @@ function holdItem(k: KitLike, hand: THREE.Object3D, kind: string, T: Ctx["T"]) {
     const gem = new THREE.Mesh(new THREE.SphereGeometry(0.024, 16, 12), T(0xcfeeff, 0.6)); gem.position.y = 0.135; h.add(gem); }
   else if (kind === "bouquet") { k.cyl(0.03, 0.05, 0.22, 0x3a8a3a, 0, -0.06, 0, h, 10); [0xff7aa8, 0xffffff, 0xffd23a, 0xff3a6a, 0xc88aff].forEach((c, i) => k.ball(0.055, c, 0.06 * Math.sin(i * 1.3), 0.08 + 0.02 * (i % 2), 0.06 * Math.cos(i * 1.3), h)); }
   else if (kind === "book") k.box(0.2, 0.26, 0.05, 0x5a1a1a, 0, 0, 0.02, 0.01, h);
+  else if (kind === "hose") { k.cyl(0.035, 0.035, 0.3, 0x1d1d22, 0, -0.06, 0, h, 10); k.cyl(0.03, 0.045, 0.12, 0xc89a3a, 0, 0.14, 0, h, 10); }   // manguera con boquilla de latón
+  else if (kind === "drumstick") { k.cyl(0.015, 0.015, 0.08, 0xf4ecd8, 0, -0.05, 0, h, 8); k.ball(0.055, 0xa8642a, 0, 0.03, 0, h).scale.set(1, 1.35, 1); }   // muslo de pavo
   else if (kind === "cuffs") [-0.05, 0.05].forEach((x) => { const r = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.012, 8, 18), T(0xc8ccd4, 0.2)); r.position.set(x, 0, 0); h.add(r); });
   else if (kind === "notepad" || kind === "clipboard" || kind === "folder") { k.box(0.2, 0.27, 0.02, kind === "folder" ? 0xd8b04a : 0xa8743a, 0, 0, 0, 0.01, h); k.box(0.17, 0.22, 0.005, 0xffffff, 0, -0.01, 0.012, 0.002, h); }
   else if (kind === "pinkslip") k.box(0.2, 0.12, 0.008, 0xff8ab0, 0, 0, 0, 0.003, h);

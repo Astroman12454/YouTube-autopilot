@@ -154,11 +154,12 @@
      ]
     },
     "long": {
-     "how": "95–130 palabras (≈35–45 s).",
+     "how": "95–130 palabras (≈35–45 s). Desde el 23-12-2026 ya no se planifica (retirada reversible): del 12 al 22-12 los de 96+ palabras retuvieron 10–20 puntos menos en Instagram en los dos canales. La duración libre (free) sigue en producción.",
      "words": [
       95,
       130
-     ]
+     ],
+     "retired": true
     },
     "xlong": {
      "how": "135–500 palabras (≈45 s–2 min 50 s): solo se apunta al medir (lo pone el motor según lo que salió).",

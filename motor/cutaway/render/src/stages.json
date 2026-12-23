@@ -2917,6 +2917,73 @@
           "burst": "confetti"
         }
       ]
+    },
+    "firefighters": {
+      "desc": "llegan los bomberos: dos con traje de faena, casco rojo y bandas reflectantes, uno con la manguera; apagan el desastre y acaban sentados a cenar con un muslo de pavo",
+      "triggers": [
+        "\\bfirefighters?\\b",
+        "\\bfire department\\b",
+        "\\bfire (crew|truck)\\b"
+      ],
+      "pieces": [],
+      "roles": {
+        "ff1": {
+          "at": [
+            -0.9,
+            -0.5,
+            0.8
+          ],
+          "costume": "firefighter",
+          "hold": "hose"
+        },
+        "ff2": {
+          "at": [
+            0.95,
+            -0.65,
+            -0.8
+          ],
+          "costume": "firefighter",
+          "hold": "drumstick"
+        }
+      },
+      "steps": [
+        {
+          "n": "arrive",
+          "shot": "wide",
+          "hero": {
+            "pose": "panic",
+            "mood": "scared"
+          },
+          "roles": {
+            "ff1": "point",
+            "ff2": "talk"
+          }
+        },
+        {
+          "n": "spray",
+          "shot": "wide",
+          "hero": {
+            "pose": "cover",
+            "mood": "shock"
+          },
+          "roles": {
+            "ff1": "raise",
+            "ff2": "point"
+          }
+        },
+        {
+          "n": "dinner",
+          "shot": "wide",
+          "hero": {
+            "pose": "shrug",
+            "mood": "happy"
+          },
+          "roles": {
+            "ff1": "eat",
+            "ff2": "eat"
+          }
+        }
+      ]
     }
   }
 }
