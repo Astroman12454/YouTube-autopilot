@@ -8,7 +8,7 @@ HERO = {"type": "mascot", "who": "earl", "pose": "recoil", "mood": "scared", "x"
 SANTA = {"type": "mascot", "who": "santa", "pose": "fall", "mood": "shock", "x": 0.68}
 
 
-def _ep(day="2026-12-24", narration="You tackled a burglar by the fireplace tonight.", beats=None, **kw):
+def _ep(day="2026-12-23", narration="You tackled a burglar by the fireplace tonight.", beats=None, **kw):
     beats = beats or [{"head": "YOU TACKLED", "hi": "A BURGLAR", "graphic": [HERO, SANTA], "bg": "toon_xmasden"},
                       {"head": "BY THE", "hi": "FIREPLACE", "graphic": [HERO, SANTA], "on": "burglar", "bg": "toon_xmasden"}]
     return {"episode_id": f"{day}-x-01-en", "format": "humor",
@@ -42,16 +42,11 @@ def test_crowd_stage_or_seen_object_count_as_company():
     assert not any("sale solo" in e for e in _errs(ep))
 
 
-def test_second_image_by_word_six():
-    ep = _ep()
-    ep["scenes"][0]["visual"]["beats"][1]["on"] = "tonight"   # palabra 7
-    assert any("segunda imagen" in e for e in _errs(ep))
+def test_no_rule_on_when_the_second_image_enters():
+    """Medido el 23-12 en los 57 vídeos: que la imagen cambie antes o después de 1 s no mueve la retención. No se bloquea por eso."""
     one = _ep()
     one["scenes"][0]["visual"]["beats"].pop()
-    assert any("segunda imagen" in e for e in _errs(one))
-    short = _ep(narration="You tackled Santa. Oops.")
-    short["scenes"][0]["visual"]["beats"].pop()
-    assert not any("segunda imagen" in e for e in _errs(short))
+    assert _errs(one) == []
 
 
 def test_first_sentence_is_short():
@@ -60,7 +55,7 @@ def test_first_sentence_is_short():
 
 
 def test_older_episodes_keep_their_validation():
-    ep = _ep(day="2026-12-23")
+    ep = _ep(day="2026-12-22")
     ep["scenes"][0]["visual"]["beats"] = [{"head": "A", "graphic": [HERO], "bg": "toon_xmasden"}]
     assert _errs(ep) == []
 
@@ -80,6 +75,19 @@ def test_first_frame_is_already_mid_gesture_for_both_characters():
     assert "person3d(cur.gr, worldT - cur.gAt + lead0)" in info
     assert info.count("person3d2(cur.gr, worldT - cur.gAt + lead0)") == 2 and "person3d2(cur.gr, worldT - cur.gAt)" not in info
     assert "hookReady" in (src / "Episode.tsx").read_text(encoding="utf-8")
-    assert validate.opening_ready(_ep()) and not validate.opening_ready(_ep(day="2026-12-23"))
+    assert validate.opening_ready(_ep()) and not validate.opening_ready(_ep(day="2026-12-22"))
     for mod in ("run.py", "preview.py"):
         assert '"hookReady": opening_ready(ep)' in (Path(validate.__file__).parent / mod).read_text(encoding="utf-8")
+
+
+def test_object_in_hand_counts_and_rule_applies_today():
+    """Luis, 23-12 09:15: «que los cambios se produzcan al instante». Lo que lleva en la mano o en lo que va metido es la situación."""
+    assert validate.OPEN_FROM == "2026-12-23"
+    for extra in ({"prop": "cookies"}, {"ride": "chimney"}):
+        ep = _ep()
+        ep["scenes"][0]["visual"]["beats"][0]["graphic"] = [{**HERO, **extra}]
+        assert not any("sale solo" in e for e in _errs(ep))
+    done = _ep()
+    done["episode_id"] = "2026-12-23-doorbell-dance-01-en"
+    done["scenes"][0]["visual"]["beats"][0]["graphic"] = [HERO]
+    assert _errs(done) == [] and not validate.opening_ready(done)

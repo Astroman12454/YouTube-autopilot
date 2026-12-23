@@ -1641,31 +1641,36 @@ def _opening_errors(ep: dict) -> list[str]:
 # cambios necesarios»). Datos del 12 al 22-12 de los dos canales: YouTube clava ~1.000 visitas por vídeo (la tanda de prueba) y
 # TikTok ~250; en TikTok la gente se va a los 3,5 s (Earl) y 5,8 s (Rocco) sin importar el guion, y las 56 aperturas medidas
 # empezaban igual: el protagonista SOLO, de pie, mientras la voz termina la primera frase. Lo que provoca el lío llegaba a los ~2,5 s,
-# cuando ya se habían ido. Desde OPEN_FROM: fotograma 0 con la situación completa, segunda imagen antes de la 6.ª palabra, primera
+# cuando ya se habían ido. Desde OPEN_FROM: fotograma 0 con la situación completa y primera
 # frase corta. La duración sigue libre (Luis, 19-12): solo se deja de PLANIFICAR «long» (retirada en experiments.json), porque los
 # de 96+ palabras retienen 10–20 puntos menos en Instagram en los dos canales.
-OPEN_FROM = "2026-12-24"
+# «Segunda imagen antes de la 6.ª palabra» estuvo unas horas como norma y se quitó el mismo 23-12: medido en los 57 vídeos reales
+# (diferencia de imagen cada 0,25 s en los 3 primeros segundos), que la imagen cambie antes o después de 1 s no mueve la retención
+# (TikTok 3,57 s frente a 3,19 s en Earl; 5,84 s frente a 6,38 s en Rocco). No se bloquea un guion por algo que los datos no apoyan.
+OPEN_FROM = "2026-12-23"   # Luis, 23-12 09:15: «quiero que los cambios se produzcan al instante, no te esperes a mañana»
+OPEN_DONE = {"2026-12-23-doorbell-dance-01-en"}   # ya renderizado y programado cuando entró la norma: la ficha refleja lo que salió
 OPEN_FIRST_MAX = 10     # palabras de la primera frase
-OPEN_SECOND_BY = 6      # la segunda imagen entra como tarde en esta palabra
 
 
 def opening_alone(ep: dict) -> bool:
-    """¿El primer plano enseña solo al protagonista? Acompañan: otro personaje, gente (crowd), un stage/shows o un objeto del
-    gancho declarado en `seen` de la escena 1."""
+    """¿El primer plano enseña solo al protagonista? Acompañan: otro personaje, gente (crowd), un stage/shows, el objeto que lleva
+    o en el que va (prop, ride), lo que cae (drop) o un objeto del gancho declarado en `seen` de la escena 1."""
     s1 = (ep.get("scenes") or [{}])[0]
     b = ((s1.get("visual") or {}).get("beats") or [{}])[0]
     g = b.get("graphic")
     cast = [x for x in (g if isinstance(g, list) else [g]) if isinstance(x, dict) and x.get("type") == "mascot"]
-    return not (len(cast) >= 2 or b.get("crowd") or b.get("stage") or b.get("shows") or (isinstance(s1.get("seen"), dict) and s1["seen"]))
+    held = any(x.get("prop") or x.get("ride") for x in cast)   # lo lleva en la mano o va metido en ello (atascado en la chimenea)
+    return not (len(cast) >= 2 or held or b.get("crowd") or b.get("stage") or b.get("shows") or b.get("drop")
+                or (isinstance(s1.get("seen"), dict) and s1["seen"]))
 
 
 def opening_ready(ep: dict) -> bool:
     """Desde OPEN_FROM el render pone los gestos del primer plano ya enteros en el fotograma 0 (protagonista y acompañante)."""
-    return ep.get("format") == "humor" and str(ep.get("episode_id", ""))[:10] >= OPEN_FROM
+    return ep.get("format") == "humor" and str(ep.get("episode_id", ""))[:10] >= OPEN_FROM and ep.get("episode_id") not in OPEN_DONE
 
 
 def _opening_scene_rules(ep: dict, errs: list[str]) -> None:
-    if ep.get("format") != "humor" or str(ep.get("episode_id", ""))[:10] < OPEN_FROM:
+    if ep.get("format") != "humor" or str(ep.get("episode_id", ""))[:10] < OPEN_FROM or ep.get("episode_id") in OPEN_DONE:
         return
     s1 = (ep.get("scenes") or [{}])[0]
     v = s1.get("visual") or {}
@@ -1675,16 +1680,11 @@ def _opening_scene_rules(ep: dict, errs: list[str]) -> None:
         return
     if opening_alone(ep):
         errs.append("arranque: el protagonista sale solo en el fotograma 0. Enseña la situación entera desde el principio: él Y lo que "
-                    "provoca el lío (el otro personaje, gente con crowd, un stage, o el objeto del gancho declarado en \"seen\" de la escena 1). "
+                    "provoca el lío (el otro personaje, gente con crowd, un stage, el objeto en la mano con prop, o declarado en \"seen\" de la escena 1). "
                     "Si falta el personaje, el objeto o la acción, se construye en el motor")
     first = re.split(r"(?<=[.?!])\s+", nar.strip())[0] if nar.strip() else ""
     if len(words(first)) > OPEN_FIRST_MAX:
         errs.append(f"arranque: la primera frase tiene {len(words(first))} palabras (máximo {OPEN_FIRST_MAX}: tiene que acabar antes de los 3 s)")
-    if len(words(nar)) > OPEN_SECOND_BY:
-        idx = beat_word_indices(nar, beats)
-        if len(beats) < 2 or idx[1] is None or idx[1] > OPEN_SECOND_BY:
-            errs.append(f"arranque: la segunda imagen tiene que entrar como tarde en la palabra {OPEN_SECOND_BY} de la escena 1 "
-                        "(un segundo beat con otra pose, otro plano o lo siguiente que pasa); una sola imagen quieta durante toda la primera frase es donde se van")
 
 
 def _humor_rules(ep: dict, errs: list[str]) -> None:
