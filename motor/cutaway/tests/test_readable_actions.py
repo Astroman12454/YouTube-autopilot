@@ -57,7 +57,7 @@ def test_night_is_readable_and_head_clears_the_card_under_the_title():
     m = re.search(r"export const NIGHT_OUT = \{ sun: ([\d.]+), hemi: ([\d.]+) \}", at)
     assert m and float(m.group(1)) >= 0.6 and float(m.group(2)) >= 0.75      # antes 0,42 y 0,5
     fr = (src / "Framing.ts").read_text(encoding="utf-8")
-    assert "export const TITLE_CARD_SAFE_Y = 850;" in fr and "safeY = TITLE_SAFE_Y" in fr
+    assert "export const TITLE_CARD_SAFE_Y = 950;" in fr and "safeY = TITLE_SAFE_Y" in fr
     assert "lowTitle ? TITLE_CARD_SAFE_Y : undefined" in SRC
     assert 'lowTitle={cur.gr.some((g) => String(g.type) === "mission")}' in (src / "InfoScene.tsx").read_text(encoding="utf-8")
 
@@ -106,3 +106,12 @@ def test_low_overlays_moved_under_the_title_and_lying_reads_from_the_side():
     assert "export const BAND_K = 0.62;" in info and info.count("* BAND_K}") == 2 and "translate(${SW / 2},1370)" not in info and "translate(${SW / 2},1440)" not in info
     assert "if (LIE_ACROSS) { body.rotation.z = 1.48 * k;" in SRC and 'setLieAcross(!bedAt && crowd?.act !== "lift");' in SRC
     assert "torso.rotation.z = 0; body.position.x = 0;" in SRC          # el paso lateral del baile no se queda puesto
+
+
+def test_videos_without_captions_use_the_empty_bottom_third():
+    """23-12-2026 (vídeo real de la cita de Rocco, sin subtítulos): el tercio de abajo de la pantalla salía vacío en todos los planos."""
+    src = Path(__file__).resolve().parents[1] / "render" / "src"
+    fr = (src / "Framing.ts").read_text(encoding="utf-8")
+    assert "export const NOCAP_K = 1.16;" in fr and "export const setNoCaptions" in fr
+    assert "setNoCaptions(!p.captions);" in (src / "Episode.tsx").read_text(encoding="utf-8")
+    assert "if (noCaptions() && !insert && !hero?.pov && cast.length) punchIn(c, cast, PERSON_M, NOCAP_K);" in SRC

@@ -1,4 +1,5 @@
 import { karaoke } from "./Karaoke";
+import { setNoCaptions } from "./Framing";
 import { ClayCaptions, captionAt } from "./ClayCaptions";
 import { setNarrator, setSecondary } from "./Toon3D";
 import { has, setUpgrades } from "./upgrades";
@@ -320,6 +321,7 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
   const titleFrames = Math.round((p.title?.seconds ?? 2.4) * p.fps);
   const frame = useCurrentFrame();
   setUpgrades(p.upgrades, frame, p.fps);
+  setNoCaptions(!p.captions);   // sin subtítulos el encuadre usa el hueco de abajo (Framing.NOCAP_K)
   const words = React.useMemo(() => p.scenes.flatMap((s) => s.words ?? []), [p.scenes]);
   setViseme(visemeAt(words, frame));   // forma de la boca del sonido que suena (19-12-2026)
   return (

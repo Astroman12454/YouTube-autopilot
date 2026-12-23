@@ -43,10 +43,17 @@ export const BIG = 1.2;
  *  personajes) con la coronilla como punto fijo, así la cabeza no sube hacia el titular y el cuerpo crece hacia abajo (plano medio).
  *  No mueve la cámara ni a nadie. */
 export const PUNCH = 1.3, PUNCH_TWO = 1.15;
-export function punchIn(c: THREE.PerspectiveCamera, actors: Mark[], heightM: number) {
+/** VÍDEO SIN SUBTÍTULOS (23-12-2026, vídeo real de la cita de Rocco): los pies se quedan donde irían los subtítulos y el tercio de
+ *  abajo de la pantalla salía vacío en todos los planos. Sin subtítulos el personaje crece ×NOCAP_K hacia abajo (la coronilla no se
+ *  mueve) y ocupa ese hueco; los pies quedan en y ≈ 1510, por encima de lo que tapan las apps. Lo activa Episode.tsx. */
+export const NOCAP_K = 1.16;
+let NO_CAPTIONS = false;
+export const setNoCaptions = (v: boolean) => { NO_CAPTIONS = v; };
+export const noCaptions = () => NO_CAPTIONS;
+export function punchIn(c: THREE.PerspectiveCamera, actors: Mark[], heightM: number, k?: number) {
   if (!actors.length) return;
   const tops = actors.map(({X, Z}) => new THREE.Vector3(X, heightM, Z).project(c));
-  const cx = tops.reduce((a, p) => a + p.x, 0) / tops.length, cy = Math.max(...tops.map(p => p.y)), z = actors.length > 1 ? PUNCH_TWO : PUNCH;
+  const cx = tops.reduce((a, p) => a + p.x, 0) / tops.length, cy = Math.max(...tops.map(p => p.y)), z = k ?? (actors.length > 1 ? PUNCH_TWO : PUNCH);
   const e = c.projectionMatrix.elements;
   // NDC' = z·NDC + (1 − z)·centro; con la división por −w de la perspectiva, el término constante va en la columna 3 con signo contrario
   e[0] *= z; e[5] *= z; e[8] = z * e[8] - (1 - z) * cx; e[9] = z * e[9] - (1 - z) * cy;
@@ -65,7 +72,7 @@ export const setWideFrame = (w: boolean) => { WIDE = w; };
 export const TITLE_SAFE_Y = 655, HEAD_TOP_M = 0.44, TITLE_SHIFT_MAX = 0.62;
 /** Con una tarjeta debajo del titular («MISSION: …») la cabeza tiene que quedar por debajo de la tarjeta (23-12-2026: al subir los
  *  pies 80 px, la tarjeta tapaba los ojos de Rocco en la portada del apagón). */
-export const TITLE_CARD_SAFE_Y = 850;   // la tarjeta acaba en y ≈ 760; + ~80 px de orejas o gorra que la medida de la coronilla no cuenta
+export const TITLE_CARD_SAFE_Y = 950;   // la tarjeta acaba en y ≈ 760; + ~80 px de orejas o gorra que la medida de la coronilla no cuenta
 /** Con un rótulo 2D entre el titular y la cabeza (reloj, mensaje, chat… ≈ y 610–885) la cabeza se queda donde estaba antes de subir
  *  los pies: el rótulo tapaba la gorra y los ojos («3 HOURS EARLIER», vídeo del pavo). En esos planos los pies bajan hasta ~120 px (quedan detrás de los subtítulos). */
 export const OVERLAY_SAFE_Y = 1010;   // el rótulo acaba en y ≈ 885; la medida de la coronilla se queda ~80 px por debajo de la gorra o las orejas, más 45 px de aire
