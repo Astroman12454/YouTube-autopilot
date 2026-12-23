@@ -60,3 +60,14 @@ def test_night_is_readable_and_head_clears_the_card_under_the_title():
     assert "export const TITLE_CARD_SAFE_Y = 770;" in fr and "safeY = TITLE_SAFE_Y" in fr
     assert "lowTitle ? TITLE_CARD_SAFE_Y : undefined" in SRC
     assert 'lowTitle={cur.gr.some((g) => String(g.type) === "mission")}' in (src / "InfoScene.tsx").read_text(encoding="utf-8")
+
+
+def test_wall_sign_hides_behind_the_headline_and_overlays_clear_the_head():
+    """23-12-2026 (vídeo real del pavo): «THANKFUL» y «COOKIE HQ» asomaban cortados bajo el titular en casi todos los planos, y al
+    subir los pies el reloj «3 HOURS EARLIER» tapaba la gorra."""
+    src = Path(__file__).resolve().parents[1] / "render" / "src"
+    assert "panel.userData.wallSign = true" in (src / "KitSets.ts").read_text(encoding="utf-8")
+    assert "(inZone(top) || top.userData.wallSign)" in SRC                 # pieza propia: si se funde con el escenario no se puede ocultar
+    assert "if (o.userData.wallSign) {" in SRC and "export const SIGN_BAND" in SRC
+    fr = (src / "Framing.ts").read_text(encoding="utf-8")
+    assert "export const OVERLAY_SAFE_Y = 885;" in fr and "wide ? OVERLAY_SAFE_Y : lowTitle ? TITLE_CARD_SAFE_Y : undefined" in SRC

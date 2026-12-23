@@ -22,7 +22,7 @@ import { roomKey, lightGrid, panelCeiling } from "./ClayInterior";
 import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
 import { coverage } from "./RayCoverage";
 import { sweep, SWEEP } from "./CutMotion";
-import { frameCast, BIG, keepHeadsBelowTitle, setWideFrame, punchIn, TITLE_CARD_SAFE_Y } from "./Framing";
+import { frameCast, BIG, keepHeadsBelowTitle, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { hatPass, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, throwArc, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
@@ -296,6 +296,8 @@ const SUN: Record<string, [number, number, number]> = {
   toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7], toon_garage: [4, 9, 6], toon_trailer: [6, 10, 6], toon_mall: [6, 10, 6], toon_oval: [3, 9, 7], toon_kitchen: [4, 9, 6], toon_gas: [6, 10, 6], toon_bowling: [3, 9, 6], toon_laundro: [4, 9, 6], toon_rodeo: [-6, 12, 4], toon_xmasyard: [5, 10, 7], toon_hardware: [3, 9, 6], toon_substation: [-5, 10, 6], toon_checkout: [3, 9, 6], toon_lot: [6, 10, 6], toon_dmv: [3, 9, 6], toon_heaven: [5, 10, 7], toon_cabin: [2, 9, 8], toon_baggage: [3, 9, 6], toon_hoa: [6, 10, 6], toon_clubhouse: [3, 9, 6], toon_carwash: [3, 9, 6], toon_washlot: [6, 10, 6], toon_curb: [5, 10, 7], toon_attic: [3, 9, 6], toon_saucerlot: [5, 10, 7], toon_stash: [3, 9, 6],
 };
 export const sunOf = (name: string) => SUN[toonBase(name)] ?? SUN.toon_suburb;
+const SIGN_V = new THREE.Vector3();
+export const SIGN_BAND: [number, number] = [150, 760];   // px de alto (de 1920) que ocupa el titular con su paño
 export const PERSON_M = 1.8, MAX_PERSON_FRAC = 0.25;   // = world_rules.py: persona de 1,8 m y nunca más de 1/4 del alto de pantalla
 /** Variantes «_tip»: el mismo escenario con la pantalla de propinas que persigue al personaje (vídeo de las propinas). */
 export const toonBase = (name: string) => name.replace(/^(toon_[a-z]+)_[a-z]+$/, "$1");   // variantes: toon_<sitio>_<variante>
@@ -647,7 +649,7 @@ function mergeStatic(k: Kit) {
   const pieceOf = (m: THREE.Mesh): THREE.Object3D | null => {
     let top: THREE.Object3D = m; while (top.parent && top.parent !== k.s) top = top.parent;
     if (top === m || !top.userData.kind || top.parent !== k.s) return null;
-    if (!pieceC.has(top)) pieceC.set(top, span(top) <= 6 && inZone(top) ? top : null);
+    if (!pieceC.has(top)) pieceC.set(top, span(top) <= 6 && (inZone(top) || top.userData.wallSign) ? top : null);   // el letrero de pared siempre es pieza propia: se oculta bajo el titular
     const t = pieceC.get(top); if (!t) return null;
     if (!(top.children.length > 3 && span(top) > 2)) return top;
     let ch: THREE.Object3D = m; while (ch.parent && ch.parent !== top) ch = ch.parent;   // conjunto grande (mesa con sus sillas): pieza = cada hijo
@@ -5183,7 +5185,14 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
     if (!insert && !stF && !talkFocus && move !== "face" && (cutFix() || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M);   // en el plano del que habla no se abre para meter a los dos
     if (punch && !wide && !insert && !stF && !stS && !talkFocus && !move && !hero?.pov && cast.length && cast.length <= 2) punchIn(c, cast, PERSON_M);   // corte de relleno = plano medio
     if (!insert) { cheatToCamera(e3.root, c); if (e2) cheatToCamera(e2.root, c); }   // la cara, hacia el público (23-12-2026)
-    if (!insert && !hero?.pov) keepHeadsBelowTitle(c, [person ? e3.root : null, person2 && e2 ? e2.root : null], 1920, lowTitle ? TITLE_CARD_SAFE_Y : undefined);   // nadie con la cabeza debajo del titular
+    if (!insert && !hero?.pov) keepHeadsBelowTitle(c, [person ? e3.root : null, person2 && e2 ? e2.root : null], 1920, wide ? OVERLAY_SAFE_Y : lowTitle ? TITLE_CARD_SAFE_Y : undefined);   // nadie con la cabeza debajo del titular
+    // LETRERO DE PARED DETRÁS DEL TITULAR (23-12-2026, pendiente desde el 22-12): en 132 interiores el rótulo del sitio («THANKFUL»,
+    // «COOKIE HQ», «FIRST BANK») queda justo en la franja del titular y asomaba cortado por debajo de las letras en casi todos los
+    // planos. Cuando su centro cae en esa franja se quita; en los planos donde se ve entero (más abajo o de lado) se queda.
+    for (const o of b.s.children) if (o.userData.wallSign) {
+      const q = SIGN_V.setFromMatrixPosition(o.matrixWorld).project(c), sy = (1 - q.y) / 2 * H, sx = (q.x + 1) / 2 * W;
+      o.visible = !(q.z > -1 && q.z < 1 && sy > SIGN_BAND[0] && sy < SIGN_BAND[1] && sx > 60 && sx < W - 60);
+    }
     // cámara en mano: tiembla un poco con el pánico, al huir y con los sustos (19-12-2026)
     const boomShake = fxKind === "boom" && bt > BOOM_AT && bt < BOOM_AT + 0.6 ? 0.08 * (1 - (bt - BOOM_AT) / 0.6) : 0;
     if (hero && !insert && !stF && (boomShake > 0 || fxKind === "zap" || ["panic", "run", "scream", "shiver"].includes(String(hero.pose)) || ["scared", "shock"].includes(String(hero.mood)))) {

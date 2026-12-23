@@ -133,7 +133,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
         const panel = shopSign(p.sign, signWidth(w, x, y, p.windows ? winX : []), signLayout(p.props));
         panel.position.set(x, y, z0 + 0.16);
         k.s.add(panel);
-        k.focus = k.solid(panel, "sign");
+        k.focus = k.solid(panel, "sign"); panel.userData.wallSign = true;   // Toon3D lo quita cuando cae detrás del titular
       } else k.focus = A.label(k, [p.sign[0]], w, 0.6, p.sign[1], p.sign[2], x, y, z0 + 0.16);
     }
   } else {
