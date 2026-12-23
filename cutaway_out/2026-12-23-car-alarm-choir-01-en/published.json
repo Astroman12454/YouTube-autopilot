@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-23-car-alarm-choir-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2c15400b6ec8a29c94d467",
+      "cover_s": 3.8
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2c1541071dcb71b3705f41",
+      "cover_s": 3.8
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2c1541fed285a1a8f6dfd7",
+      "cover_s": 3.8
+    }
+  },
+  "due_at": "2026-12-23T21:59:53.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798051134/mayday/episodes/2026-12-23-car-alarm-choir-01-en/e6ebe51b7958a92a506c.mp4"
+}
