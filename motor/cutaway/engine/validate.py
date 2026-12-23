@@ -1659,6 +1659,11 @@ def opening_alone(ep: dict) -> bool:
     return not (len(cast) >= 2 or b.get("crowd") or b.get("stage") or b.get("shows") or (isinstance(s1.get("seen"), dict) and s1["seen"]))
 
 
+def opening_ready(ep: dict) -> bool:
+    """Desde OPEN_FROM el render pone los gestos del primer plano ya enteros en el fotograma 0 (protagonista y acompañante)."""
+    return ep.get("format") == "humor" and str(ep.get("episode_id", ""))[:10] >= OPEN_FROM
+
+
 def _opening_scene_rules(ep: dict, errs: list[str]) -> None:
     if ep.get("format") != "humor" or str(ep.get("episode_id", ""))[:10] < OPEN_FROM:
         return

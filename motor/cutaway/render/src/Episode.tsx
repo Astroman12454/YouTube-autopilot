@@ -160,7 +160,7 @@ const SceneBody: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = 
     <AbsoluteFill style={{ opacity, transform: tf, filter: blur, clipPath: clip }}>
       {tr === "flash" && frame < 8 ? <AbsoluteFill style={{ background: "#fff", opacity: 1 - frame / 8, zIndex: 5 }} /> : null}
       {v.kind === "world" ? <World v={v} t={t} dur={dur} uid={s.id} chars={p.characters} /> : null}
-      {v.kind === "info" ? <InfoScene v={v} t={t} dur={dur} uid={s.id} opener={first} action={first && !!(p as { hookAction?: boolean }).hookAction} fps={fps} upperCaption={!!p.captions && p.captionsStyle === "word" && p.captionsPosition === "top"} /> : null}
+      {v.kind === "info" ? <InfoScene v={v} t={t} dur={dur} uid={s.id} opener={first} action={first && !!(p as { hookAction?: boolean }).hookAction} ready={first && !!(p as { hookReady?: boolean }).hookReady} fps={fps} upperCaption={!!p.captions && p.captionsStyle === "word" && p.captionsPosition === "top"} /> : null}
       {v.kind === "inv" ? <InvScene v={v} t={t} dur={dur} uid={s.id} opener={first} /> : null}
       {v.kind === "map" || v.kind === "card" ? <AbsoluteFill style={{ transform: drift(t, dur, s.id) }}>
         {v.kind === "map" ? <MapScene v={v} t={t} dur={dur} /> : null}

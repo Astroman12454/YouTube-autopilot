@@ -32,6 +32,19 @@ def hashtag_sets() -> dict[str, list[str]]:
     return json.loads((ROOT / "channel.json").read_text(encoding="utf-8"))["hashtag_sets"]
 
 
+def sets_for(rid: str, rel: dict) -> dict[str, list[str]]:
+    """Conjuntos con los que se comprueba una ficha. Las fichas ya publicadas con los conjuntos antiguos del canal
+    (channel.json → hashtag_sets_legacy: {"until": "AAAA-MM-DD", "sets": {...}}) se siguen comprobando con ellos: la ficha refleja
+    lo que salió. Las nuevas, con los actuales."""
+    ch = json.loads((ROOT / "channel.json").read_text(encoding="utf-8"))
+    old = ch.get("hashtag_sets_legacy") or {}
+    if old and str(rid)[:10] <= str(old.get("until", "")):
+        txt = " ".join(str((rel.get(n) or {}).get("text", "")) for n in NETS).lower()
+        if any(t.lower() in txt for v in old["sets"].values() for t in v):
+            return old["sets"]
+    return ch["hashtag_sets"]
+
+
 def _case(rid: str) -> str:
     return re.sub(r"-\d\d-en$", "", rid[11:])
 
@@ -108,7 +121,7 @@ def check(rid: str, rel: dict, ep: dict | None = None) -> list[str]:
         last = (_sentences((ep.get("scenes") or [{}])[-1].get("narration", "")) or [""])[-1]
         if _plain(q) != _plain(last):
             errs.append("question: debe ser la misma pregunta que se dice al final del vídeo (última frase de la narración)")
-    sets = hashtag_sets()
+    sets = sets_for(rid, rel)
     s = rel.get("hashtag_set")
     if s not in sets:
         errs.append(f"hashtag_set: {' o '.join(sets)} (alternando con la ficha anterior)")

@@ -38,5 +38,5 @@ def test_render_wiring():
     from pathlib import Path
     src = Path(__file__).resolve().parents[1] / "render/src"
     info = (src / "InfoScene.tsx").read_text()
-    assert "const actionOpen = open0 && action" in info and "(actionOpen ? 0.4 : 0)" in info
+    assert "const actionOpen = open0 && action" in info and "const lead0 = open0 && (action || ready)" in info   # 23-12: el adelanto del gesto vale también para el acompañante
     assert "hookAction" in (src / "Episode.tsx").read_text()

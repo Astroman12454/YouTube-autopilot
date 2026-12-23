@@ -23,7 +23,7 @@ from video_engine.log import RunLogger, write_job_summary
 
 from . import qa, timeline
 from video_engine.voice import audio_duration
-from .validate import action_open, hook_header, hook_upgrades, load_and_validate, words
+from .validate import action_open, hook_header, opening_ready, hook_upgrades, load_and_validate, words
 
 ROOT = Path(__file__).resolve().parents[2]
 RENDER = ROOT / "cutaway" / "render"
@@ -407,7 +407,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
              "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None, "seconds": ep.get("title_seconds", 2.4)} if ep.get("title_card", ep.get("style") not in ("infographic", "investigation")) else None,
              "captions": ep.get("captions", True) and ep.get("captions_style") != "none", "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"), "loop": bool(ep.get("loop")), "frame": ep.get("frame"),
              "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True),
-             "scenes": tl["scenes"], "watermark": ep.get("watermark"), "header": ep.get("header"), "hookHeader": hook_header(ep), "countdown": ep.get("format") == "humor", "narrator": narrator(), "secondary": secondary().get("character"), "upgrades": hook_upgrades(ep), "hookAction": action_open(ep), "teaser": tl.get("teaser")}
+             "scenes": tl["scenes"], "watermark": ep.get("watermark"), "header": ep.get("header"), "hookHeader": hook_header(ep), "countdown": ep.get("format") == "humor", "narrator": narrator(), "secondary": secondary().get("character"), "upgrades": hook_upgrades(ep), "hookAction": action_open(ep), "hookReady": opening_ready(ep), "teaser": tl.get("teaser")}
     if ep.get("format") == "humor" and engine != "silence":
         from .lips import envelope
         props["voiceLevel"] = envelope(voice_wav, FPS, tl["total_frames"], tl["lead_s"])

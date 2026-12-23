@@ -74,4 +74,4 @@ def test_firefighters_and_turkey():
     st = json.loads((src / "stages.json").read_text())["stages"]["firefighters"]
     assert [s["n"] for s in st["steps"]] == ["arrive", "spray", "dinner"]
     assert "firefighter" in (src / "Stage3D.ts").read_text()
-    assert '"turkey"] as const' in (src / "Toon3D.tsx").read_text()
+    assert '"fries", "turkey"' in (src / "Toon3D.tsx").read_text()

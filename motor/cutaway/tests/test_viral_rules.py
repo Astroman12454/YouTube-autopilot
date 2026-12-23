@@ -126,3 +126,18 @@ def test_first_frame_is_readable():
     assert "bt={open0 ? bt + 1 :" in info
     assert "cur.b.flash && !open0" in info
     assert "uid={s.id} opener={first}" in next(x for x in (src / "Episode.tsx").read_text(encoding="utf-8").splitlines() if "<InfoScene" in x)
+
+
+def test_humor_channel_is_not_tagged_as_disaster_or_true_story():
+    """23-12-2026: los conjuntos fijos seguían siendo los del canal de desastres y cada vídeo de humor salía como #TrueStory o
+    #Documentary. Los actuales dicen lo que es el vídeo; las fichas ya publicadas se comprueban con los antiguos."""
+    import json
+    ch = json.loads((rr.ROOT / "channel.json").read_text(encoding="utf-8"))
+    if not ch.get("hashtag_sets_legacy"):
+        return   # otro canal
+    now = {t.lower() for v in ch["hashtag_sets"].values() for t in v}
+    assert not now & {"#truestory", "#disasterstory", "#documentary", "#maydayatlas", "#disaster", "#survival"}
+    old = {"tiktok": {"text": "x #TrueStory #MaydayAtlas"}}
+    assert rr.sets_for("2026-12-22-x-01-en", old) == ch["hashtag_sets_legacy"]["sets"]
+    assert rr.sets_for("2026-12-24-x-01-en", old) == ch["hashtag_sets"]
+    assert rr.sets_for("2026-12-23-x-01-en", {"tiktok": {"text": "x #Cartoon #WhatIfEarl"}}) == ch["hashtag_sets"]

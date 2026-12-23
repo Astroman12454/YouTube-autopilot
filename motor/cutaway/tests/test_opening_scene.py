@@ -69,3 +69,17 @@ def test_long_scripts_no_longer_planned_and_free_stays():
     opts = experiments.bank()["length"]["options"]
     assert opts["long"].get("retired") and not opts["free"].get("test_only")
     assert copy.deepcopy(opts["free"]["words"]) == [25, 500]   # duración libre (Luis, 19-12-2026) intacta
+
+
+def test_first_frame_is_already_mid_gesture_for_both_characters():
+    """23-12-2026: con el arranque nuevo, en el fotograma 0 salían los dos de pie y el gesto llegaba a los 0,3 s."""
+    from pathlib import Path
+    src = Path(validate.__file__).resolve().parents[1] / "render" / "src"
+    info = (src / "InfoScene.tsx").read_text(encoding="utf-8")
+    assert "const lead0 = open0 && (action || ready)" in info and "export const OPEN_LEAD = 0.4" in info
+    assert "person3d(cur.gr, worldT - cur.gAt + lead0)" in info
+    assert info.count("person3d2(cur.gr, worldT - cur.gAt + lead0)") == 2 and "person3d2(cur.gr, worldT - cur.gAt)" not in info
+    assert "hookReady" in (src / "Episode.tsx").read_text(encoding="utf-8")
+    assert validate.opening_ready(_ep()) and not validate.opening_ready(_ep(day="2026-12-23"))
+    for mod in ("run.py", "preview.py"):
+        assert '"hookReady": opening_ready(ep)' in (Path(validate.__file__).parent / mod).read_text(encoding="utf-8")

@@ -1226,9 +1226,10 @@ export const INFO_GRAPHICS = Object.keys(GRAPHICS);
 const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? (Array.isArray(g) ? g : [g]) : []) as G[];
 
 // --------------------------------------------------------------------------------- escena
+export const OPEN_LEAD = 0.4;   // s que se adelanta el gesto en el primer plano del vídeo
 /** opener = primera escena del vídeo (14-12-2026): el fotograma 0 es la portada en TikTok/Reels y decide si la gente sigue. En su
  *  primer beat no hay latigazo de cámara (en el fotograma 0 miraba a un lado y Earl no salía), ni destello, y el titular ya está entero. */
-export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: string; opener?: boolean; action?: boolean; fps?: number; upperCaption?: boolean }> = ({ v, t, dur, uid, opener, action = false, fps = 30, upperCaption = false }) => {
+export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: string; opener?: boolean; action?: boolean; ready?: boolean; fps?: number; upperCaption?: boolean }> = ({ v, t, dur, uid, opener, action = false, ready = false, fps = 30, upperCaption = false }) => {
   const noTitles = useContext(NoTitlesCtx);
   const beats = v.beats;
   const timed = cutFix() && v.bg?.startsWith("toon_");
@@ -1288,7 +1289,11 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const worldT0 = freeze ? 2 / 15 + Math.max(0, t - 0.4) + (0.4 - 2 / 15) * recover : t;
   const tbc = in3d && !!(cur.b as { tbc?: boolean }).tbc;   // «TO BE CONTINUED» (19-12-2026): se congela a los 0,35 s en sepia con la flecha
   const worldT = tbc ? Math.min(worldT0, cur.at + 0.35) : fz ? Math.min(worldT0, cur.at + 0.45) : slowmo ? cur.at + Math.min(bt, 0.15) + Math.max(0, bt - 0.15) * 0.25 : worldT0;
-  const hero0 = person3d(cur.gr, worldT - cur.gAt + (actionOpen ? 0.4 : 0));   // action_open: el gesto ya está completo en el fotograma 0
+  // Portada en plena acción (23-12-2026): en el primer plano del vídeo los gestos ya están enteros en el fotograma 0, el del
+  // protagonista y el de quien le acompaña (antes solo con la entrada action_open y solo el protagonista; el resto de vídeos
+  // abría con los dos de pie, quietos, y el gesto llegaba a los 0,3 s). OPEN_LEAD = lo que tarda el muelle en asentarse.
+  const lead0 = open0 && (action || ready) && cur.bg.startsWith("toon_") && camMove === undefined ? OPEN_LEAD : 0;
+  const hero0 = person3d(cur.gr, worldT - cur.gAt + lead0);   // action_open: el gesto ya está completo en el fotograma 0
   // movimiento de dibujos (19-12-2026): la pose nueva sale desde la del beat anterior (o desde estar de pie), con muelle
   const prevKit = prv ? person3d(prv.gr, 0)?.outfit?.kind : undefined;
   const hero = hero0 ? { ...hero0, from: (prv ? person3d(prv.gr, 0)?.pose : undefined) ?? "stand",
@@ -1308,7 +1313,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     </svg>
     {/* escenarios 3D de dibujos: lienzo transparente entre el cielo (SVG de detrás) y los personajes (SVG de delante) */}
     {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") && !camMove ? <Toon3D name={prv.bg} t={t} shot={k - 1} size={personSize(prv.gr)} person={person3d(prv.gr, t - prv.gAt)} person2={person3d2(prv.gr, t - prv.gAt)} who2={who2Of(prv.gr)} /> : null}
-    {cur.bg.startsWith("toon_") ? <Toon3D wide={overlay2d(cur.b)} name={cur.bg} t={worldT} shot={shot?.k ?? k} insert={shot?.extra ? undefined : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={slowmo ? bt : Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={((q) => q ? { ...q, from: (prv ? person3d2(prv.gr, 0)?.pose : undefined) ?? "stand" } : q)(person3d2(cur.gr, worldT - cur.gAt))} who2={who2Of(cur.gr)} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} door={(cur.b as { door?: string }).door} egg={(v as { egg?: { kind: string; seed: number } }).egg} grade={tbc && bt >= 0.35 ? "sepia" : (cur.b as { grade?: string }).grade} smash={(cur.b as { smash?: string }).smash} fx={(cur.b as { fx?: string }).fx} crowd={(cur.b as { crowd?: string }).crowd} crowdT={crowdT} ball={(cur.b as { ball?: string }).ball} spotlight={!!(cur.b as { spotlight?: boolean }).spotlight} tv={(cur.b as { tv?: string }).tv} stage={(cur.b as { stage?: string }).stage ? { spec: (cur.b as { stage?: string }).stage!, bt: Math.max(0, worldT - cur.at), bd: nextAt - cur.at, partner: (cur.b as { stage_partner?: string }).stage_partner } : undefined} drop={(cur.b as { drop?: string }).drop ? { kind: (cur.b as { drop?: string }).drop!, bt, seed: k * 7 + uid.length } : undefined} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
+    {cur.bg.startsWith("toon_") ? <Toon3D wide={overlay2d(cur.b)} name={cur.bg} t={worldT} shot={shot?.k ?? k} insert={shot?.extra ? undefined : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={slowmo ? bt : Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={((q) => q ? { ...q, from: (prv ? person3d2(prv.gr, 0)?.pose : undefined) ?? "stand" } : q)(person3d2(cur.gr, worldT - cur.gAt + lead0))} who2={who2Of(cur.gr)} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} door={(cur.b as { door?: string }).door} egg={(v as { egg?: { kind: string; seed: number } }).egg} grade={tbc && bt >= 0.35 ? "sepia" : (cur.b as { grade?: string }).grade} smash={(cur.b as { smash?: string }).smash} fx={(cur.b as { fx?: string }).fx} crowd={(cur.b as { crowd?: string }).crowd} crowdT={crowdT} ball={(cur.b as { ball?: string }).ball} spotlight={!!(cur.b as { spotlight?: boolean }).spotlight} tv={(cur.b as { tv?: string }).tv} stage={(cur.b as { stage?: string }).stage ? { spec: (cur.b as { stage?: string }).stage!, bt: Math.max(0, worldT - cur.at), bd: nextAt - cur.at, partner: (cur.b as { stage_partner?: string }).stage_partner } : undefined} drop={(cur.b as { drop?: string }).drop ? { kind: (cur.b as { drop?: string }).drop!, bt, seed: k * 7 + uid.length } : undefined} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={in3d ? undefined : `${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
         {prv && cur.changed && xfade < 1 ? <g transform={in3d ? undefined : `translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}
@@ -1355,7 +1360,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
       return <div key={`pnl${j}`} style={{ position: "absolute", left: bx.x, top: 1000, width: w, height: h, overflow: "hidden", border: "10px solid #fff", outline: "6px solid #111",
         transform: `rotate(${bx.r}deg) scale(${kk})`, background: "#202028", boxShadow: "0 18px 40px rgba(0,0,0,.5)" }}>
         <div style={{ position: "absolute", left: w / 2 - 540 * sc, top: h / 2 - 900 * sc, width: 1080, height: 1920, transform: `scale(${sc})`, transformOrigin: "0 0" }}>
-          <Toon3D name={cur.bg} t={worldT} shot={k} size={personSize(cur.gr)} person={hero} person2={person3d2(cur.gr, worldT - cur.gAt)} who2={who2Of(cur.gr)}
+          <Toon3D name={cur.bg} t={worldT} shot={k} size={personSize(cur.gr)} person={hero} person2={person3d2(cur.gr, worldT - cur.gAt + lead0)} who2={who2Of(cur.gr)}
             move={j === 1 ? "face" : "dutch"} bt={bt} bd={nextAt - cur.at} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} />
         </div></div>;
     }) : null}
