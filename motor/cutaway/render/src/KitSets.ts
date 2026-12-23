@@ -976,11 +976,12 @@ export const PROPS: Record<string, PropFn> = {
     for (let i = 0; i < 9; i++) { const l = k.mesh(new A.THREE.TorusGeometry(0.05, 0.014, 6, 10), 0xb8bcc4, -0.5 + i * 0.12, 0.38 + 0.08 * Math.sin(i * 0.7), 0.14, 0.004, g); l.rotation.y = i % 2 ? Math.PI / 2 : 0; }   // cadena
     A.label(k, [o.text ?? "CLOSED"], 1.6, 0.5, "#d6262e", "#ffffff", x + Math.sin(ry) * 0.12, 1.9, z + Math.cos(ry) * 0.12, ry); },
   towel_castle(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pile"), roll = (xx: number, y: number, zz: number) => { k.cyl(0.18, 0.18, 0.3, 0xfbf8f2, xx, y, zz, g, 16); k.cyl(0.185, 0.185, 0.05, 0x7ac0e8, xx, y, zz, g, 16); };
-    for (let i = 0; i < 7; i++) for (let j = 0; j < 3; j++) if (i !== 3 || j > 1) roll(-1.08 + i * 0.36, 0.15 + j * 0.3, 0);   // muralla con la puerta
-    [-1, 1].forEach((s2) => { for (let j = 0; j < 7; j++) for (let q = 0; q < 2; q++) roll(s2 * 1.35 + (q - 0.5) * 0.36, 0.15 + j * 0.3, 0.15);   // torres
-      k.cyl(0.02, 0.02, 0.8, 0x6a4a2a, s2 * 1.35, 2.45, 0.15, g, 6); k.box(0.36, 0.22, 0.01, s2 > 0 ? 0xd6262e : 0x2a6ad6, s2 * 1.35 + 0.18, 2.7, 0.15, 0.004, g); });
-    for (let i = 0; i < 7; i += 2) roll(-1.08 + i * 0.36, 1.05, 0);   // almenas
-    const cr = k.group(0, 1.4, 0, g); k.cyl(0.22, 0.22, 0.14, 0xf2c22a, 0, 0, 0, cr, 16); for (let i = 0; i < 5; i++) k.cyl(0, 0.05, 0.14, 0xf2c22a, Math.sin(i * 1.26) * 0.2, 0.13, Math.cos(i * 1.26) * 0.2, cr, 4); void o; },
+    // bajo y ancho (23-12-2026): con la cámara del humor lo alto queda bajo el titular; así se lee como castillo al lado del protagonista
+    for (let i = 0; i < 7; i++) for (let j = 0; j < 2; j++) if (i !== 3 || j > 0) roll(-1.08 + i * 0.36, 0.15 + j * 0.3, 0);   // muralla con la puerta
+    for (let i = 0; i < 7; i += 2) roll(-1.08 + i * 0.36, 0.75, 0);   // almenas
+    [-1, 1].forEach((s2) => { for (let j = 0; j < 4; j++) for (let q = 0; q < 2; q++) roll(s2 * 1.35 + (q - 0.5) * 0.36, 0.15 + j * 0.3, 0.15);   // torres
+      roll(s2 * 1.35, 1.35, 0.15); k.cyl(0.02, 0.02, 0.6, 0x6a4a2a, s2 * 1.35, 1.75, 0.15, g, 6); k.box(0.4, 0.26, 0.01, s2 > 0 ? 0xd6262e : 0x2a6ad6, s2 * 1.35 + 0.2, 1.92, 0.15, 0.004, g); });
+    const cr = k.group(0, 0.98, 0, g); k.cyl(0.2, 0.2, 0.13, 0xf2c22a, 0, 0, 0, cr, 16); for (let i = 0; i < 5; i++) k.cyl(0, 0.05, 0.14, 0xf2c22a, Math.sin(i * 1.26) * 0.18, 0.13, Math.cos(i * 1.26) * 0.18, cr, 4); g.scale.setScalar(o.s ?? 1); },
   suitcase_pile(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "boxes"); const n = o.n ?? 11, cols = [0xd6262e, 0x2a6ad6, 0x6ac04a, 0xd8a838, 0x8a2ad6, 0xf28ab8, 0x3a3a40, 0xe86a1a];   // maletas de la suegra (23-12-2026)
     let i = 0; for (let row = 0; i < n; row++) { const m = Math.max(1, 4 - row); for (let j = 0; j < m && i < n; j++, i++) { const xx = (j - (m - 1) / 2) * 0.62, y = 0.2 + row * 0.42, c = cols[i % cols.length];
       k.box(0.58, 0.38, 0.4, c, xx, y, (row % 2) * 0.05, 0.06, g); k.box(0.2, 0.05, 0.05, 0x1d1d22, xx, y + 0.22, (row % 2) * 0.05, 0.02, g); k.box(0.6, 0.04, 0.41, 0x1d1d22, xx, y, (row % 2) * 0.05, 0.01, g); } } void o; },

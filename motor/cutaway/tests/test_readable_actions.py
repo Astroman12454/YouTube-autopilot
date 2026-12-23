@@ -36,3 +36,13 @@ def test_fright_scream_and_shrug_have_their_own_silhouette():
     arms = SRC[SRC.index("export function actArms"):SRC.index("export function actArms") + 7000]
     for pose in ("recoil", "scream", "shrug"):
         assert f'case "{pose}": {{' in arms, pose
+
+
+def test_filler_cuts_punch_in_to_a_medium_shot():
+    """23-12-2026: el corte de relleno de una frase larga dejaba la misma imagen 3–4 s (la cámara solo se movía de lado)."""
+    src = Path(__file__).resolve().parents[1] / "render" / "src"
+    fr = (src / "Framing.ts").read_text(encoding="utf-8")
+    assert "export const PUNCH = 1.3, PUNCH_TWO = 1.15;" in fr and "export function punchIn(" in fr
+    assert "e[9] = z * e[9] - (1 - z) * cy" in fr                       # la coronilla es el punto fijo: la cabeza no sube al titular
+    assert "punch={!!shot?.extra}" in (src / "InfoScene.tsx").read_text(encoding="utf-8")
+    assert "if (punch && !wide && !insert && !stF && !stS && !talkFocus && !move && !hero?.pov" in SRC   # nunca con rótulos 2D, acciones de grupo ni cámara en movimiento

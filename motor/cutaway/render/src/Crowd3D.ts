@@ -183,7 +183,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
         if (Math.abs(x - X) < 0.75 && z > Z - 0.9) z = Z - 0.9;   // el primero, bien detrás de él
         PB.set(V0.set(x - 0.22, 0.05, z - 0.22), V1.set(x + 0.22, 1.8, z + 0.22)); ok = !solids.some((bx) => bx.intersectsBox(PB));
       } else { const s = spots[i]; if (!s) { p.g.visible = false; if (p.chair) p.chair.visible = false; return; } x = s.x; z = s.z; if (s.seat && p.chair) { p.chair.removeFromParent(); p.chair = undefined; }
-        if (flee) { x += X - hx; z += Z - hz; const go = Math.max(0, bt - 0.25 - 0.06 * (i % 4)), sd = x >= X ? 1 : -1; x += sd * Math.min(2.4, go * 2.2); } }   // pegados a donde está él ahora y salen corriendo hacia su lado (sin salirse del plano)
+        if (flee) { x += X - hx; z += Z - hz; const go = Math.max(0, bt - 0.25 - 0.06 * (i % 4)), sd = x >= X ? 1 : -1; x += sd * Math.min(1.0, go * 1.0); z -= Math.min(3.2, go * 2.6); } }   // en diagonal hacia el fondo: se alejan sin salirse del plano   // pegados a donde está él ahora y salen corriendo hacia su lado (sin salirse del plano)
       p.g.visible = ok && !detailed; if (p.chair) p.chair.visible = ok && act === "sit_around";
       const sf = act === "follow" ? undefined : spots[i]?.face;
       // bailando se emparejan (22-12-2026: «que cada uno baile distinto»): el que tiene al lado baila con él, medio girados el uno hacia el
@@ -191,7 +191,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       const pi = act === "dance" ? (i % 2 ? i - 1 : i + 1) : -1, pt = pi >= 0 ? spots[pi] : undefined;
       const lim = act === "dance" ? 0.85 : 1.2;   // bailando el tronco ya gira ±0,42: con más se veía la espalda
       const toHero = Math.atan2(X - x, Z - z), toMate = pt && Math.hypot(pt.x - x, pt.z - z) < 1.8 ? Math.atan2(pt.x - x, pt.z - z) : undefined;
-      const face = flee ? (x >= X ? 1 : -1) * Math.PI / 2 * 0.8 : act === "follow" ? heading : act === "lineup" ? 0 : sf ?? Math.max(-lim, Math.min(lim, toMate !== undefined ? toMate : toHero));   // de pie, nunca de espaldas a cámara (los de su lado miraban hacia el fondo)
+      const face = flee ? (x >= X ? 1 : -1) * 2.2 : act === "follow" ? heading : act === "lineup" ? 0 : sf ?? Math.max(-lim, Math.min(lim, toMate !== undefined ? toMate : toHero));   // de pie, nunca de espaldas a cámara (los de su lado miraban hacia el fondo)
       const ph = p.ph, sp = 0.9 + 0.25 * Math.sin(ph * 3);
       let y = 0, lean = 0, sway = 0, aL = 0.15, aR = 0.15, fL = 0, fR = 0, legA = 0, mouthO = 0.3;
       if (act === "dance") {

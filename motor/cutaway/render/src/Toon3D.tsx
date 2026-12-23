@@ -22,7 +22,7 @@ import { roomKey, lightGrid, panelCeiling } from "./ClayInterior";
 import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
 import { coverage } from "./RayCoverage";
 import { sweep, SWEEP } from "./CutMotion";
-import { frameCast, BIG, keepHeadsBelowTitle, setWideFrame } from "./Framing";
+import { frameCast, BIG, keepHeadsBelowTitle, setWideFrame, punchIn } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { hatPass, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, throwArc, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
@@ -3301,7 +3301,7 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   k.box(0.08, 0.06, 0.02, 0xf2d23a, 0.1, -0.24, 0.15, 0.005, trash_bag);   // un calcetín amarillo que asoma
   const card = g(0.09); k.box(0.13, 0.085, 0.006, 0x2a6ad6, 0, 0.02, 0, 0.008, card); k.box(0.13, 0.018, 0.007, 0xd6262e, 0, 0.045, 0, 0.002, card); k.box(0.04, 0.03, 0.007, 0xf2c84a, -0.035, 0.005, 0.001, 0.003, card);
   const scanner = g(0.08); k.box(0.05, 0.13, 0.05, 0x2a2a30, 0, -0.02, 0, 0.012, scanner); const hd = k.box(0.09, 0.06, 0.07, 0xf2c22a, 0, 0.07, 0.03, 0.015, scanner); void hd;
-  const beam = k.box(0.004, 0.004, 0.5, 0xff2a2a, 0, 0.07, 0.32, 0, scanner); (beam as THREE.Mesh).material = new THREE.MeshBasicMaterial({ color: 0xff2a2a, transparent: true, opacity: 0.85 });
+  const beam = k.box(0.07, 0.012, 0.006, 0xff2a2a, 0, 0.1, 0.067, 0, scanner); (beam as THREE.Mesh).material = new THREE.MeshBasicMaterial({ color: 0xff2a2a });   // ventanita roja encendida (un rayo largo se leía como un palo)
   const string_lights = g(0.06); { const cs = [0xff3a3a, 0x3ad06a, 0xffd23a, 0x3a8aff, 0xff7ad0]; for (let q = 0; q < 14; q++) { const yy = -0.05 - q * 0.05, xx = 0.05 * Math.sin(q * 0.9);
     k.cyl(0.004, 0.004, 0.055, 0x2a5a2a, xx, yy, 0, string_lights, 5); const bl = k.ball(0.02, cs[q % 5], xx + 0.02, yy, 0.01, string_lights); bl.scale.set(0.8, 1.3, 0.8); (bl as THREE.Mesh).material = new THREE.MeshBasicMaterial({ color: cs[q % 5] }); } }
   const mug = g(0.1); k.cyl(0.055, 0.05, 0.12, 0xd6262e, 0, 0.02, 0, mug, 16); k.cyl(0.05, 0.05, 0.01, 0x6a3a1e, 0, 0.08, 0, mug, 16); [0, 1, 2].forEach((q) => k.ball(0.016, 0xffffff, -0.018 + q * 0.018, 0.09, 0.01 * (q - 1), mug));
@@ -4749,10 +4749,10 @@ export const ON_TWOS = true;
 type Toon3DProps = {
   /** Plano normal SIN el zoom del plano lleno (23-12-2026): cuando el beat lleva un rótulo 2D colocado para el personaje a 1/3
    *  (sello, VS, chat, recibo, llamada…). Con el zoom la cabeza subía a la franja del sello y el rótulo caía sobre la cara. */
-  wide?: boolean; name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean; crowd?: string; crowdT?: number; ball?: string; launch?: string };
+  wide?: boolean; punch?: boolean; name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean; crowd?: string; crowdT?: number; ball?: string; launch?: string };
 // Rapier (física 3D, rapier3d.ts) se carga antes de construir ningún escenario: así un escenario puede usar physicsDrop().
 export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
-const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, crowdT, spotlight, ball, launch, wide }) => {
+const Toon3DInner: React.FC<Toon3DProps> = ({ punch, name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, crowdT, spotlight, ball, launch, wide }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
   const fastSweep = cutFix() && move === "whip" && bt < SWEEP;
@@ -5181,6 +5181,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     }
     setWideFrame(!!wide);
     if (!insert && !stF && !talkFocus && move !== "face" && (cutFix() || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M);   // en el plano del que habla no se abre para meter a los dos
+    if (punch && !wide && !insert && !stF && !stS && !talkFocus && !move && !hero?.pov && cast.length && cast.length <= 2) punchIn(c, cast, PERSON_M);   // corte de relleno = plano medio
     if (!insert) { cheatToCamera(e3.root, c); if (e2) cheatToCamera(e2.root, c); }   // la cara, hacia el público (23-12-2026)
     if (!insert && !hero?.pov) keepHeadsBelowTitle(c, [person ? e3.root : null, person2 && e2 ? e2.root : null]);   // nadie con la cabeza debajo del titular
     // cámara en mano: tiembla un poco con el pánico, al huir y con los sustos (19-12-2026)

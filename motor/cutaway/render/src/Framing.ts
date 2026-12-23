@@ -36,6 +36,22 @@ export function frameCast(c: THREE.PerspectiveCamera, actors: Mark[], heightM: n
   c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
 }
 export const BIG = 1.2;
+
+/** PLANO MEDIO DE RELLENO (23-12-2026, revisión de fotogramas de vídeos reales): cuando una frase dura más de 2 s el plan de planos
+ *  mete un corte «de relleno», pero la cámara solo se movía de lado con el personaje al mismo tamaño y en pantalla seguía la misma
+ *  imagen 3–4 s («The app texts the owner», vídeo del timbre). Ahora ese corte se acerca: zoom óptico ×PUNCH (×PUNCH_TWO con dos
+ *  personajes) con la coronilla como punto fijo, así la cabeza no sube hacia el titular y el cuerpo crece hacia abajo (plano medio).
+ *  No mueve la cámara ni a nadie. */
+export const PUNCH = 1.3, PUNCH_TWO = 1.15;
+export function punchIn(c: THREE.PerspectiveCamera, actors: Mark[], heightM: number) {
+  if (!actors.length) return;
+  const tops = actors.map(({X, Z}) => new THREE.Vector3(X, heightM, Z).project(c));
+  const cx = tops.reduce((a, p) => a + p.x, 0) / tops.length, cy = Math.max(...tops.map(p => p.y)), z = actors.length > 1 ? PUNCH_TWO : PUNCH;
+  const e = c.projectionMatrix.elements;
+  // NDC' = z·NDC + (1 − z)·centro; con la división por −w de la perspectiva, el término constante va en la columna 3 con signo contrario
+  e[0] *= z; e[5] *= z; e[8] = z * e[8] - (1 - z) * cx; e[9] = z * e[9] - (1 - z) * cy;
+  c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+}
 // Plano sin el zoom del plano lleno para el beat actual (rótulos 2D: sello, VS, chat…). Lo fija Toon3D antes de encuadrar.
 let WIDE = false;
 export const setWideFrame = (w: boolean) => { WIDE = w; };
