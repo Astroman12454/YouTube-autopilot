@@ -6,66 +6,64 @@
   "voice_engine": "gemini-3.8-flash-tts",
   "alignment": "forced",
   "alignment_match": 1.0,
-  "duration_s": 20.87,
+  "duration_s": 20.9,
   "scenes": [
     {
       "id": "s1",
       "start_s": 0.0,
-      "seconds": 4.0
+      "seconds": 2.93
     },
     {
       "id": "s2",
-      "start_s": 4.0,
-      "seconds": 1.97
+      "start_s": 2.93,
+      "seconds": 2.53
     },
     {
       "id": "s3",
-      "start_s": 5.97,
-      "seconds": 3.87
+      "start_s": 5.47,
+      "seconds": 3.8
     },
     {
       "id": "s4",
-      "start_s": 9.83,
-      "seconds": 2.67
+      "start_s": 9.27,
+      "seconds": 2.97
     },
     {
       "id": "s5",
-      "start_s": 12.5,
-      "seconds": 3.5
+      "start_s": 12.23,
+      "seconds": 4.13
     },
     {
       "id": "s6",
-      "start_s": 16.0,
-      "seconds": 4.87
+      "start_s": 16.37,
+      "seconds": 4.53
     }
   ],
   "sources": [],
   "claims": [],
   "metadata": {},
   "synthetic_media": true,
-  "cover_s": 6.47,
+  "cover_s": 12.73,
   "qa": {
-    "passed": false,
-    "problems": [
-      "movimiento: tramo quieto más largo s = 1.67 (objetivo <= 0.9)"
-    ],
+    "passed": true,
+    "problems": [],
     "warnings": [],
     "motion": {
-      "any_moving_pct": 73.1,
-      "local_moving_pct": 73.1,
-      "dead_pct": 26.9,
-      "longest_dead_s": 1.67,
-      "moving_area_pct": 17.0,
-      "composition_change_s": 1.89,
-      "hard_cuts": 0
+      "any_moving_pct": 80.0,
+      "local_moving_pct": 79.6,
+      "dead_pct": 20.0,
+      "longest_dead_s": 0.8,
+      "moving_area_pct": 16.2,
+      "composition_change_s": 2.09,
+      "hard_cuts": 1
     },
-    "duration_s": 20.87,
-    "lufs": -14.0,
-    "size_mb": 21.4
+    "duration_s": 20.9,
+    "lufs": -14.2,
+    "size_mb": 21.6
   },
   "audio_sync": {
     "cuts": 5,
     "on_beat_pct": 60.0,
-    "median_offset_ms": 71
+    "median_offset_ms": 50
   }
 }
