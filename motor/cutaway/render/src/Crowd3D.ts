@@ -11,7 +11,7 @@ import * as THREE from "three";
 export const CROWD_ACTS = ["dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee", "sing", "sled"] as const;
 // 23-12-2026 (Luis: «que todo lo que se dice aparezca»): vote = de pie a su alrededor levantando la mano (votaciones, reuniones), offer = de pie
 // tendiéndole una taza (le traen chocolate, café…), flee = gritan y salen corriendo hacia los lados (de perfil, nunca de espaldas).
-const ACT_BASE: Record<string, string> = { vote: "sit_around", offer: "stare", flee: "panic", sing: "stare", sled: "follow" };   // sled: le persiguen en trineos, en fila detrás de él (23-12-2026)   // sing: coro de pie a su alrededor con el cancionero (23-12-2026)   // votan de pie a su alrededor: sentados a la mesa no se veían las manos
+const ACT_BASE: Record<string, string> = { vote: "sit_around", offer: "stare", flee: "panic", sing: "stare", sled: "stare" };   // sled: le persiguen en trineos a sus lados y detrás (en fila quedaban tapados por él), mirando hacia donde va (23-12-2026)   // sing: coro de pie a su alrededor con el cancionero (23-12-2026)   // votan de pie a su alrededor: sentados a la mesa no se veían las manos
 
 const SKINS = [0xf2c8a0, 0xe0a878, 0xc68a5a, 0x8a5a3a, 0x5a3a24, 0xf6d6b8];
 const HAIRS = [0x2a1a10, 0x5a3a1a, 0xc8a060, 0x1d1d22, 0x8a4a2a, 0xd8d8d8];
@@ -201,7 +201,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       if (act === "follow") {   // conga: en fila detrás, siguiendo hacia donde va él, cada uno con su paso
         // la fila va hacia atrás de por donde viene, pero SIEMPRE hacia el fondo (nunca entre él y la cámara)
         let dx = -Math.sin(heading), dz = -Math.abs(Math.cos(heading)) - 0.45; const L = Math.hypot(dx, dz); dx /= L; dz /= L;
-        const back = (act0 === "sled" ? 1.5 : 0.8) * (i + 1) + (act0 === "sled" ? 0.6 : 0), side = (act0 === "sled" ? 0.6 : 0.15) * Math.sin(i * 1.7);
+        const back = 0.8 * (i + 1), side = 0.15 * Math.sin(i * 1.7);
         x = X + dx * back - dz * side; z = Z + dz * back + dx * side;
         if (Math.abs(x - X) < 0.75 && z > Z - 0.9) z = Z - 0.9;   // el primero, bien detrás de él
         PB.set(V0.set(x - 0.22, 0.05, z - 0.22), V1.set(x + 0.22, 1.8, z + 0.22)); ok = !solids.some((bx) => bx.intersectsBox(PB));
@@ -214,7 +214,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       const pi = act === "dance" ? (i % 2 ? i - 1 : i + 1) : -1, pt = pi >= 0 ? spots[pi] : undefined;
       const lim = act === "dance" ? 0.85 : 1.2;   // bailando el tronco ya gira ±0,42: con más se veía la espalda
       const toHero = Math.atan2(X - x, Z - z), toMate = pt && Math.hypot(pt.x - x, pt.z - z) < 1.8 ? Math.atan2(pt.x - x, pt.z - z) : undefined;
-      const face = flee ? (x >= X ? 1 : -1) * 2.2 : act === "follow" ? heading : act === "lineup" ? 0 : sf ?? Math.max(-lim, Math.min(lim, toMate !== undefined ? toMate : toHero));   // de pie, nunca de espaldas a cámara (los de su lado miraban hacia el fondo)
+      const face = flee ? (x >= X ? 1 : -1) * 2.2 : act === "follow" || act0 === "sled" ? heading : act === "lineup" ? 0 : sf ?? Math.max(-lim, Math.min(lim, toMate !== undefined ? toMate : toHero));   // de pie, nunca de espaldas a cámara (los de su lado miraban hacia el fondo)
       const ph = p.ph, sp = 0.9 + 0.25 * Math.sin(ph * 3);
       let y = 0, lean = 0, sway = 0, aL = 0.15, aR = 0.15, fL = 0, fR = 0, legA = 0, mouthO = 0.3;
       if (act === "dance") {

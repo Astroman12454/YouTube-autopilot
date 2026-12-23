@@ -4367,7 +4367,7 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: st
   const k = new Kit(); k.s = scene;
   // crowd_cast (23-12-2026, cena de Nochebuena): los primeros del grupo son personajes del reparto (abuela, madre, padre, hermano…),
   // sentados a la mesa con los papeles del sitio, en vez de gente cualquiera
-  const w = cast?.[i], fam = w ? FAMILY[w] ?? CROWD_CAST[w] : undefined;
+  const w = cast?.[j], fam = w ? FAMILY[w] ?? CROWD_CAST[w] : undefined;
   const m = buildFamily3D(k, fam ? w! : "crowd", fam ?? crowdSpec(i, kind)); if (!m) return null;
   const role = crowdRole(j, kind, act), { LA, RA, head, body } = m;
   const inHand = (A: { el: THREE.Object3D }) => A.el;
