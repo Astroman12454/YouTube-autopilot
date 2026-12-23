@@ -1468,6 +1468,13 @@
       "note": "Producción automática (GitHub) 13:00. QA superado (20.23 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-23-raccoon-dating-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: el render falló"
     }
   ]
 }
