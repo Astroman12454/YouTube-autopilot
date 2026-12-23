@@ -150,6 +150,7 @@ const VersusCard: React.FC<{ a: string; b: string; bt: number }> = ({ a, b, bt }
   </g></svg>;
 };
 /** Rótulo de salto de tiempo (`"timecard": "THURSDAY 3:12 AM"`): tarjeta con reloj cuyas agujas giran a toda velocidad. */
+export const timeFont = (text: string) => Math.round(Math.min(72, 640 / (Math.max(1, Math.min(18, text.length)) * 0.66)));   // ancho útil 640 px
 const TimeCard: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
   const k = EASE.out(clamp(bt / 0.2)) * (1 - EASE.inOut(clamp((bt - 2.3) / 0.3))), spin = Math.min(bt, 0.9) * 2400;
   return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},790) scale(${0.7 + 0.3 * k})`} opacity={k}>
@@ -157,7 +158,8 @@ const TimeCard: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
     <circle cx={-335} cy={0} r={66} fill="#fff" stroke="#ffd21a" strokeWidth={6} />
     <line x1={-335} y1={0} x2={-335} y2={-50} stroke="#1d1d22" strokeWidth={8} strokeLinecap="round" transform={`rotate(${spin} -335 0)`} />
     <line x1={-335} y1={0} x2={-335} y2={-32} stroke="#d6262e" strokeWidth={10} strokeLinecap="round" transform={`rotate(${spin / 12} -335 0)`} />
-    <text x={-240} y={26} fontFamily="Montserrat" fontWeight={900} fontSize={72} fill="#fff">{text.toUpperCase().slice(0, 18)}</text>
+    {/* 23-12-2026 (vídeo real de Costco): «YESTERDAY 8:58 PM» se salía de la tarjeta y de la pantalla; la letra se encoge para caber */}
+    <text x={-240} y={26 - (72 - timeFont(text)) * 0.3} fontFamily="Montserrat" fontWeight={900} fontSize={timeFont(text)} fill="#fff">{text.toUpperCase().slice(0, 18)}</text>
   </g></svg>;
 };
 /** Llamada entrante (`"call": "MOM"`): pantalla de móvil que vibra con colgar y descolgar; a los 1,6 s la cuelga él (botón rojo pulsado). */

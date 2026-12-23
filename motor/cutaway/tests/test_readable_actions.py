@@ -115,3 +115,13 @@ def test_videos_without_captions_use_the_empty_bottom_third():
     assert "export const NOCAP_K = 1.16;" in fr and "export const setNoCaptions" in fr
     assert "setNoCaptions(!p.captions);" in (src / "Episode.tsx").read_text(encoding="utf-8")
     assert "if (noCaptions() && !insert && !hero?.pov && cast.length) punchIn(c, cast, PERSON_M, NOCAP_K);" in SRC
+
+
+def test_face_closeup_fits_the_whole_head_and_long_timecards_fit():
+    """23-12-2026 (vídeo real de Costco): en el primer plano solo cabían ojos y nariz (corona tras el titular, subtítulo sobre la boca)
+    y «YESTERDAY 8:58 PM» se salía de la tarjeta y de la pantalla."""
+    import re
+    assert float(re.search(r"export const FACE_DIST = ([\d.]+);", SRC).group(1)) >= 1.5
+    assert 'const dist = (has("body_v2") ? FACE_DIST : 1.15)' in SRC
+    info = (Path(__file__).resolve().parents[1] / "render" / "src" / "InfoScene.tsx").read_text(encoding="utf-8")
+    assert "export const timeFont = (text: string) => Math.round(Math.min(72, 640 / (" in info and "fontSize={timeFont(text)}" in info

@@ -4665,6 +4665,7 @@ const drop_ = (o: { __nodes?: THREE.Object3D[] } | null) => o?.__nodes?.forEach(
 /** Movimientos de cámara dentro del plano (Luis, 12-12-2026: «cambios de cámara en el mismo plano, mucho dinamismo, dopamina pura»).
  *  Todos mantienen a Earl a su tamaño (≤ 1/3): giran, inclinan o estiran el fondo alrededor de él; los acercamientos fuertes solo van a
  *  objetos (plano de detalle). u = segundos desde el inicio del beat, d = duración del beat. */
+export const FACE_DIST = 1.62;   // m de la cámara a la cara en el primer plano (cuerpo nuevo)
 export const CAM_MOVES = ["orbit", "vertigo", "crane", "dutch", "whip", "crash", "push", "spin", "track", "face"] as const;
 const easeIO = (x: number) => { const v = Math.min(1, Math.max(0, x)); return v * v * (3 - 2 * v); };
 const easeOut = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
@@ -4704,7 +4705,9 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
   else if (move === "spin") yawAround(-0.9 * easeOut(u / q) + 0.45);
   else if (move === "face" && !insert) {   // primer plano de la cara de Earl con gran angular (pieza camera closeup, 15-12-2026): la cara llena la pantalla
     const head = new THREE.Vector3(pivot.x, pivot.y + 0.3, pivot.z), back = c.position.clone().sub(head).setY(0).normalize();   // altura de los ojos de Earl
-    const dist = 1.15 - 0.12 * easeIO(u / q);   // se acerca un poco durante el beat
+    // 23-12-2026 (vídeo real de Costco): con el cuerpo nuevo de cabeza grande, a 1,15 m la cara no cabía: se veían solo ojos y nariz, la
+    // corona quedaba detrás del titular y el subtítulo tapaba la boca. FACE_DIST deja la cabeza entera entre el titular y los subtítulos.
+    const dist = (has("body_v2") ? FACE_DIST : 1.15) - 0.12 * easeIO(u / q);   // se acerca un poco durante el beat
     c.position.copy(head).addScaledVector(back, dist); c.position.y = head.y - 0.08; look.copy(head); look.y += 0.11; c.fov = 66;   // dejar la frente por debajo del titular
   }
   else if (move === "track") { const off = 1.0 * (easeIO(u / q) - 0.5); c.position.x += off; look.x += off; }
