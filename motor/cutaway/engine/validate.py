@@ -1102,7 +1102,7 @@ def _path_rules(ep: dict, errs: list[str]) -> None:
 LIGHTS = ("party",)
 
 
-DOORS = ("slide", "swing")
+DOORS = ("slide", "swing", "enter")   # enter (23-12-2026): entra por la puerta del fondo y anda hacia la cámara
 
 
 def _door_rules(ep: dict, errs: list[str]) -> None:
@@ -2071,6 +2071,7 @@ def _seen_rules(ep: dict, errs: list[str]) -> None:
 # discoteca empezó a bailar y nadie empieza a bailar; dice que hay una reunión y no hay nadie»). Campo del beat «crowd» (Crowd3D.ts):
 # gente alrededor y detrás del protagonista haciendo el acto; «ride: truck|bar|table» le sube encima. Control: si la frase de una escena
 # 3D cuenta que un grupo hace algo, que se sube a algo o que hay una reunión/clase/fiesta, algún beat de esa escena lo tiene que enseñar.
+CROWD_CAST = {"n_dad", "n_mom", "n_brother", "n_sister"}   # = Toon3D.CROWD_CAST
 CROWD_ACTS = ("dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee")   # = Crowd3D.CROWD_ACTS
 CROWD_FROM = "2026-12-22"
 _GROUP = (r"\b(?:every(?:body|one)|the (?:whole |entire )?(?:crowd|room|club|party|bar|office|stadium|lot|parking lot|team|class|town|audience|"
@@ -2112,6 +2113,10 @@ def _crowd_rules(ep: dict, errs: list[str]) -> None:
         v = sc.get("visual") or {}
         beats = [b for b in v.get("beats") or [] if isinstance(b, dict)]
         for b in beats:
+            cc = b.get("crowd_cast")   # 23-12-2026: los primeros del grupo son personajes del reparto o vecinos (Toon3D.CROWD_CAST)
+            if cc is not None and (not b.get("crowd") or not isinstance(cc, list)
+                                   or any(w not in set(FAMILY_WHO) | CROWD_CAST for w in cc)):
+                errs.append(f"escena {sc.get('id')}: crowd_cast = lista de {sorted(set(FAMILY_WHO) | CROWD_CAST)} y necesita crowd")
             c = b.get("crowd")
             if c is None:
                 continue

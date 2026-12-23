@@ -368,9 +368,19 @@ export const PROPS: Record<string, PropFn> = {
     const l = A.label(k, [o.text ?? "62°"], 0.3, 0.2, "#10202c", "#7ae8ff", 0, 0, 0, 0, true); l.removeFromParent(); l.position.set(0, 0, 0.055); g.add(l); l.userData.dist = 2.4 * (o.s ?? 1); k.focus = l; },
   towel_rack(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "rack"); const c = C(o, "c", 0xf2c84a); [-0.6, 0.6].forEach((s) => { k.box(0.06, 1.5, 0.06, 0xd8b04a, s, 0.75, 0, 0.01, g); k.box(0.3, 0.04, 0.3, 0xd8b04a, s, 0.02, 0, 0.01, g); }); k.box(1.26, 0.05, 0.05, 0xd8b04a, 0, 1.5, 0, 0.01, g);
     [-0.34, 0.06, 0.4].forEach((px, i) => { k.box(0.32, 0.72, 0.09, i === 1 ? 0xfaf6ee : c, px, 1.17, 0, 0.03, g); k.box(0.33, 0.07, 0.1, 0xb0202a, px, 0.95, 0, 0.01, g); }); },
+  family_table(A, k, x, z, ry, o) {   // cena familiar (23-12-2026): 4 sillas al otro lado mirando a cámara y 1 en cada cabecera, todas hacia la mesa; el lado de la cámara, libre
+    const w = o.w ?? 3.4, g = G(k, x, z, ry, "table"); k.box(w, 0.07, 1.1, 0xb0202a, 0, 0.76, 0, 0.02, g); k.box(w + 0.02, 0.18, 0.02, 0xf4f4f2, 0, 0.67, 0.56, 0.01, g); legs4(k, g, w - 0.1, 1.0, 0.74, 0x6a3a1e, 0.07);
+    const n = 4; for (let i = 0; i < n; i++) { const cx = -w / 2 + 0.5 + i * (w - 1.0) / (n - 1); chairIn(k, g, cx, -0.85, 0, 0x6a3a1e);
+      k.cyl(0.16, 0.16, 0.015, 0xf4f4f2, cx, 0.8, -0.32, g, 20); k.cyl(0.03, 0.025, 0.12, 0xdff4ff, cx + 0.22, 0.86, -0.36, g, 10); }   // plato y vaso de cada uno
+    if (o.endL !== false) chairIn(k, g, -w / 2 - 0.42, 0, Math.PI / 2, 0x6a3a1e); chairIn(k, g, w / 2 + 0.42, 0, -Math.PI / 2, 0x6a3a1e);   // endL: false = paso libre por la izquierda (entra por la puerta)
+    const hx = o.hx ?? 0; k.cyl(0.36, 0.36, 0.03, 0xe8e8f0, hx, 0.81, 0.12, g, 24); const ham = k.ball(0.24, 0xc8605a, hx, 0.99, 0.12, g); ham.scale.set(1.25, 0.8, 0.95); const glaze = k.ball(0.2, 0xa8482a, hx, 1.06, 0.12, g); glaze.scale.set(1.2, 0.6, 0.9);   // del tamaño de un jamón: no tapa las caras de los que cenan
+    const bone = k.cyl(0.045, 0.045, 0.22, 0xfaf4e4, hx + 0.33, 1.06, 0.12, g, 10); bone.rotation.z = -1.0; k.ball(0.06, 0xfaf4e4, hx + 0.43, 1.12, 0.12, g);
+    if (o.focus) { k.focus = ham; ham.userData.dist = 2.2; }   // insert: el jamón de cerca con su bandeja y la mesa
+    [[-1.0, 0x3f9a44], [0.95, 0xf2e2b0], [1.35, 0x8a2a6a]].forEach(([px, c]) => { k.cyl(0.2, 0.15, 0.13, 0xffffff, px, 0.86, 0.15, g, 16); k.ball(0.14, c, px, 0.93, 0.15, g).scale.set(1, 0.55, 1); });
+    [-0.55, 0.6].forEach((px) => { k.cyl(0.025, 0.025, 0.32, 0xfaf4e4, px, 0.96, 0.3, g, 8); const f = glow(A, k.ball(0.04, 0xffc41a, px, 1.17, 0.3, g), 0xffc41a, 1.0); k.ups.push((t: number) => f.scale.set(1, 1.5 + 0.3 * Math.sin(t * 9 + px), 1)); }); },
   holiday_table(A, k, x, z, ry, o) { const w = o.w ?? 3.4, g = G(k, x, z, ry, "table"); k.box(w, 0.07, 1.0, 0xb0202a, 0, 0.76, 0, 0.02, g); legs4(k, g, w - 0.1, 0.9, 0.74, 0x6a3a1e, 0.07);
     [-w / 2 + 0.45, w / 2 - 0.45].forEach((cx) => chairIn(k, g, cx, -0.8, 0, 0x6a3a1e));
-    const hx = o.hx ?? -1.0; k.cyl(0.55, 0.55, 0.04, 0xe8e8f0, hx, 0.82, 0, g, 24); const ham = k.ball(0.4, 0xc8605a, hx, 1.14, 0, g); ham.scale.set(1.25, 0.85, 0.95); const glaze = k.ball(0.34, 0xa8482a, hx, 1.26, 0, g); glaze.scale.set(1.2, 0.6, 0.9);
+    const hx = o.hx ?? -1.0; k.cyl(0.55, 0.55, 0.04, 0xe8e8f0, hx, 0.82, 0, g, 24); const ham = k.ball(0.4, 0xc8605a, hx, 1.14, 0, g); ham.scale.set(1.25, 0.85, 0.95); if (o.focus) { k.focus = ham; ham.userData.dist = 3.2; }   // insert: el jamón de cerca (23-12-2026) const glaze = k.ball(0.34, 0xa8482a, hx, 1.26, 0, g); glaze.scale.set(1.2, 0.6, 0.9);
     const bone = k.cyl(0.07, 0.07, 0.36, 0xfaf4e4, hx + 0.55, 1.3, 0, g, 10); bone.rotation.z = -1.0; k.ball(0.1, 0xfaf4e4, hx + 0.71, 1.4, 0, g);
     [[0.3, 0x3f9a44], [0.9, 0xf2e2b0], [1.35, 0x8a2a6a]].forEach(([px, c]) => { k.cyl(0.2, 0.15, 0.13, 0xffffff, px, 0.86, 0.05, g, 16); k.ball(0.14, c, px, 0.93, 0.05, g).scale.set(1, 0.55, 1); });
     [-0.3, 0.6].forEach((px) => { k.cyl(0.025, 0.025, 0.32, 0xfaf4e4, px, 0.96, -0.3, g, 8); const f = glow(A, k.ball(0.04, 0xffc41a, px, 1.17, -0.3, g), 0xffc41a, 1.0); k.ups.push((t: number) => f.scale.set(1, 1.5 + 0.3 * Math.sin(t * 9 + px), 1)); }); },
@@ -770,6 +780,17 @@ export const PROPS: Record<string, PropFn> = {
     k.box(w, 0.7, 0.35, c, 0, 1.95, -0.12, 0.03, g); const sk = k.box(0.6, 0.02, 0.4, 0xb8bcc4, -w / 4, 0.94, 0, 0.01, g); void sk; k.cyl(0.02, 0.02, 0.3, 0xb8bcc4, -w / 4, 1.1, -0.2, g, 8); },
   lockers(A, k, x, z, ry, o) { const n = o.n ?? 6, c = C(o, "c", 0x3a6ad6); const g = G(k, x, z, ry, "lockers"); for (let i = 0; i < n; i++) { const xx = (i - (n - 1) / 2) * 0.42; k.box(0.4, 1.85, 0.45, i % 2 ? c : A.shade(c, 0.93), xx, 0.925, 0, 0.02, g);
     [1.55, 1.5, 1.45].forEach((y) => k.box(0.22, 0.015, 0.01, A.shade(c, 0.7), xx, y, 0.23, 0.002, g)); k.box(0.03, 0.1, 0.02, 0xd8d8d4, xx + 0.14, 1.0, 0.235, 0.005, g); } },
+  coat_rack(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop");   // perchero de la entrada con abrigos y bufanda (23-12-2026)
+    k.cyl(0.03, 0.03, 1.8, 0x6a3a1e, 0, 0.9, 0, g, 8); k.cyl(0.22, 0.25, 0.04, 0x6a3a1e, 0, 0.02, 0, g, 16);
+    [[0.0, 0x2a4a8a], [2.1, 0x8a2a2a], [4.2, 0x3a6a3a]].forEach(([a, c]) => { const cg = k.group(Math.sin(a) * 0.12, 1.25, Math.cos(a) * 0.12, g); cg.rotation.y = a; k.box(0.34, 0.75, 0.12, c, 0, 0, 0.04, 0.05, cg); });
+    k.box(0.08, 0.6, 0.03, 0xf4f4f2, 0.12, 1.3, 0.18, 0.02, g); void o; },
+  family_photos(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "fixture");   // fotos de familia en la pared: la de los vecinos, no la suya (23-12-2026)
+    [[-0.42, 1.75, 0.36, 0.46], [0.08, 1.55, 0.44, 0.34], [0.5, 1.85, 0.3, 0.38]].forEach(([px, py, w, h], i) => { k.box(w + 0.06, h + 0.06, 0.03, 0x5a3a24, px, py, 0, 0.01, g);
+      k.box(w, h, 0.01, [0xdfeaf4, 0xf4e4d0, 0xe4f0dc][i], px, py, 0.02, 0.005, g);
+      const n = i === 1 ? 3 : 2; for (let j = 0; j < n; j++) { const fx = px + (j - (n - 1) / 2) * w / (n + 0.4); k.ball(0.045, [0xf0c8a0, 0xd9a07a, 0xf2c8a8][j % 3], fx, py + 0.04, 0.03, g); k.box(0.07, 0.08, 0.01, [0xd6262e, 0x2e7a3e, 0x2a6ad6][(i + j) % 3], fx, py - 0.07, 0.03, 0.005, g); } }); void o; },
+  wreath(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "fixture"); const y = o.y ?? 1.9;   // corona de Navidad colgada (23-12-2026)
+    const r = k.mesh(new A.THREE.TorusGeometry(0.28, 0.09, 10, 24), 0x2a7a3a, 0, y, 0, 0.01, g); void r;
+    [0, 1, 2, 3, 4, 5].forEach((i) => k.ball(0.035, 0xd6262e, Math.sin(i * 1.05) * 0.28, y + Math.cos(i * 1.05) * 0.28, 0.08, g)); k.box(0.16, 0.1, 0.05, 0xd6262e, 0, y - 0.3, 0.08, 0.02, g); },
   bench(A, k, x, z, ry, o) { const w = o.w ?? 1.8, c = C(o, "c", 0xb07a48); const g = G(k, x, z, ry, "bench"); k.box(w, 0.06, 0.4, c, 0, 0.45, 0, 0.02, g); [-1, 1].forEach((s) => k.box(0.06, 0.43, 0.36, 0x6a6e76, s * (w / 2 - 0.15), 0.215, 0, 0.01, g)); if (o.back !== false) { k.box(w, 0.35, 0.05, c, 0, 0.82, -0.18, 0.02, g); [-1, 1].forEach((s) => k.box(0.05, 0.4, 0.05, 0x6a6e76, s * (w / 2 - 0.15), 0.65, -0.18, 0.01, g)); } },
   pew(A, k, x, z, ry, o) { const w = o.w ?? 3.2, c = C(o, "c", 0x7a4a2a); const g = G(k, x, z, ry, "bench"); k.box(w, 0.07, 0.45, c, 0, 0.45, 0, 0.02, g); k.box(w, 0.6, 0.06, c, 0, 0.78, -0.2, 0.02, g); [-1, 1].forEach((s) => k.box(0.07, 1.0, 0.5, A.shade(c, 0.85), s * w / 2, 0.5, 0, 0.03, g)); },
   podium(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "podium"); k.box(0.7, 1.15, 0.5, C(o, "c", 0x7a4a2a), 0, 0.575, 0, 0.04, g); k.box(0.8, 0.06, 0.55, A.shade(C(o, "c", 0x7a4a2a), 1.15), 0, 1.18, -0.02, 0.02, g); if (o.text) A.label(k, [o.text], 0.6, 0.2, o.bg ?? "#1d3a6a", "#ffffff", x, 0.8, z + 0.26, ry);

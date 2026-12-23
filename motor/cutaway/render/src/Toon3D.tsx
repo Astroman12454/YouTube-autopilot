@@ -3871,6 +3871,13 @@ export const FAMILY: Record<string, FamSpec> = {
   grandma: { h: 1.6, skin: 0xf0c8b0, top: 0xe8d8f0, top2: 0x8a5ab0, bottom: 0x8a5ab0, skirt: true, shoes: 0x5a3a2a, belly: 1.05, hair: "bun", hairC: 0xe8e8e8, glasses: true, pearls: true, lips: "#c8607a" },
 };
 export const CAST_NEW = ["cop", "boss", "doctor", "cashier", "grandma", "mocker", "santa"] as const;
+// Vecinos para crowd_cast (23-12-2026, Nochebuena en la casa equivocada): otra familia con jersey de Navidad, distinta de la de Earl
+export const CROWD_CAST: Record<string, FamSpec> = {
+  n_dad: { h: 1.84, skin: 0xd9a07a, top: 0x2e7a3e, top2: 0xd6262e, bottom: 0x3a3a48, shoes: 0x2a2a2e, belly: 1.3, hair: "short", hairC: 0x3a2a1a, stache: 0x3a2a1a },
+  n_mom: { h: 1.66, skin: 0xf2c8a8, top: 0xd6262e, top2: 0x2e7a3e, bottom: 0x2e4a7a, skirt: true, shoes: 0x2a2a2e, belly: 1.02, hair: "long", hairC: 0xe8c86a, lashes: true, lips: "#c8406a", earrings: 0xffd23a },
+  n_brother: { h: 1.5, skin: 0xd9a07a, top: 0x2a6ad6, top2: 0xf4f4f2, bottom: 0x5a6a7a, shoes: 0xd6262e, belly: 0.95, hair: "spiky", hairC: 0x3a2a1a, hoodie: true },
+  n_sister: { h: 1.45, skin: 0xf2c8a8, top: 0xf28ab8, top2: 0xf4f4f2, bottom: 0x8a5ab0, skirt: true, shoes: 0xf4f4f2, belly: 0.95, hair: "ponytail", hairC: 0xe8c86a },
+};
 const A_shade = (c: number) => shade(c, 0.8);
 function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
   const sp = spec ?? FAMILY[who] ?? FAMILY.brother;
@@ -4204,9 +4211,12 @@ function signBoard(k: Kit, parent: THREE.Object3D, i: number) {
   const face = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.36), new THREE.MeshLambertMaterial({ map: new THREE.CanvasTexture(c) }));
   face.position.set(0, 0, 0.012); board.add(face); return board;
 }
-export const crowdMaker = (scene: THREE.Scene, kind: string, act = "") => (i: number, j = 0) => {
+export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: string[]) => (i: number, j = 0) => {
   const k = new Kit(); k.s = scene;
-  const m = buildFamily3D(k, "crowd", crowdSpec(i, kind)); if (!m) return null;
+  // crowd_cast (23-12-2026, cena de Nochebuena): los primeros del grupo son personajes del reparto (abuela, madre, padre, hermano…),
+  // sentados a la mesa con los papeles del sitio, en vez de gente cualquiera
+  const w = cast?.[i], fam = w ? FAMILY[w] ?? CROWD_CAST[w] : undefined;
+  const m = buildFamily3D(k, fam ? w! : "crowd", fam ?? crowdSpec(i, kind)); if (!m) return null;
   const role = crowdRole(j, kind, act), { LA, RA, head, body } = m;
   const inHand = (A: { el: THREE.Object3D }) => A.el;
   const HY = -0.33;   // la mano, en el antebrazo
@@ -4765,10 +4775,10 @@ export const ON_TWOS = true;
 type Toon3DProps = {
   /** Plano normal SIN el zoom del plano lleno (23-12-2026): cuando el beat lleva un rótulo 2D colocado para el personaje a 1/3
    *  (sello, VS, chat, recibo, llamada…). Con el zoom la cabeza subía a la franja del sello y el rótulo caía sobre la cara. */
-  wide?: boolean; punch?: boolean; lowTitle?: boolean; name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean; crowd?: string; crowdT?: number; ball?: string; launch?: string };
+  wide?: boolean; punch?: boolean; lowTitle?: boolean; name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean; crowd?: string; crowdCast?: string[]; crowdT?: number; ball?: string; launch?: string };
 // Rapier (física 3D, rapier3d.ts) se carga antes de construir ningún escenario: así un escenario puede usar physicsDrop().
 export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
-const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, crowdT, spotlight, ball, launch, wide }) => {
+const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, crowdCast, crowdT, spotlight, ball, launch, wide }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
   const fastSweep = cutFix() && move === "whip" && bt < SWEEP;
@@ -4812,7 +4822,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
   const poof = useMemo(() => buildPoof(b.s), [b]);
   const smashObj = useMemo(() => owned(b.s, () => smash ? buildSmash(b.s, smash) : null), [b, smash]);
   const rideKind = person?.ride;
-  const crowd = useMemo(() => owned(b.s, () => crowdSpec ? buildCrowd(b.s, crowdSpec, [], crowdMaker(b.s, crowdKind(name, crowdSpec), crowdSpec.split(":")[0])) : null), [b, crowdSpec, name]);   // gente que hace lo que dice la frase (22-12-2026)
+  const crowd = useMemo(() => owned(b.s, () => crowdSpec ? buildCrowd(b.s, crowdSpec, [], crowdMaker(b.s, crowdKind(name, crowdSpec), crowdSpec.split(":")[0], crowdCast)) : null), [b, crowdSpec, name, (crowdCast ?? []).join()]);   // gente que hace lo que dice la frase (22-12-2026)
   const ride = useMemo(() => owned(b.s, () => rideKind ? buildRide(b.s, rideKind) : null), [b, rideKind]);
   // al cambiar de beat dentro de la misma escena, lo del beat anterior se quita del todo (si no, se quedaba congelado a la vista)
   useLayoutEffect(() => () => { [fireworks, boom, zap, stream, clones, smashObj, ride].forEach((o) => drop_(o)); crowd?.group.removeFromParent(); crowd?.members?.forEach((m) => m?.root.removeFromParent()); }, [fireworks, boom, zap, stream, clones, smashObj, ride, crowd]);
@@ -4910,7 +4920,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
   const obst = useMemo(() => solids.filter((q) => q.min.y < 1.0 && q.max.x - q.min.x < 14 && q.max.z - q.min.z < 14).map((q) => ({ x0: q.min.x, x1: q.max.x, z0: q.min.z, z1: q.max.z })), [solids]);
   const seat = useMemo(() => buildSeat(T), [b]);
   const seat2 = useMemo(() => buildSeat(T), [b]);   // silla del segundo personaje (22-12-2026)
-  const doorObj = useMemo(() => (door === "slide" || door === "swing" ? buildDoor(T, door as DoorKind, INDOOR.has(toonBase(b.name))) : null), [b, door]);
+  const doorObj = useMemo(() => (door === "slide" || door === "swing" || door === "enter" ? buildDoor(T, (door === "enter" ? "swing" : door) as DoorKind, INDOOR.has(toonBase(b.name))) : null), [b, door]);
   useLayoutEffect(() => { b.s.add(seat); b.s.add(seat2); if (doorObj) b.s.add(doorObj.g); return () => { seat.removeFromParent(); seat2.removeFromParent(); doorObj?.g.removeFromParent(); }; }, [b, seat, seat2, doorObj]);
   useLayoutEffect(() => () => { rRef.current?.dispose(); rRef.current = null; }, []);
   useLayoutEffect(() => {
@@ -4936,7 +4946,9 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
     if (doorObj && person && !insert) {
       const st = personWorld(b.name, person.fx, person.size ?? size, 0, shot);
       doorAt = { X: Math.max(-3, Math.min(3, st.X)), Z: roomT ? roomT.z0 + 0.26 : st.Z - 4.5 };   // dentro: pegada a la pared (por delante)
-      if ((person.pose === "walk" || person.pose === "run") && !person.path) person = { ...person, path: [[person.fx, 0], [person.fx, doorAt.Z - st.Z + (roomT ? 0.95 : 0.9)]] };
+      // «enter» (23-12-2026, Luis: «que se le vea entrar en casa»): la puerta del fondo se abre y él entra andando hacia la cámara
+      if (door === "enter") { if (!person.path) person = { ...person, pose: person.pose === "run" ? "run" : "walk", path: [[person.fx, doorAt.Z - st.Z + 0.55], [person.fx, 0]] }; }
+      else if ((person.pose === "walk" || person.pose === "run") && !person.path) person = { ...person, path: [[person.fx, 0], [person.fx, doorAt.Z - st.Z + (roomT ? 0.95 : 0.9)]] };
     }
     const stOn = !!stObj && !!person && !!w1 && !insert;
     const stS = stOn && stage ? stageStep(stage.spec, stage.bt, stage.bd) : null;
@@ -5006,7 +5018,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
       doorObj.g.visible = !!doorAt;
       if (doorAt && hero && w1) {
         doorObj.g.position.set(doorAt.X, 0, doorAt.Z);
-        if (door === "slide") { doorObj.update((2.3 - Math.hypot(w1.X - doorAt.X, w1.Z - doorAt.Z)) / 0.9); if (trav?.arrived) hero = { ...hero, pose: "stand", turn: Math.PI }; }   // al llegar, de cara a la puerta
+        if (door === "enter") doorObj.update(Math.min(1, (person?.bt ?? 0) / 0.35));   // ya se está abriendo cuando empieza el plano
+        else if (door === "slide") { doorObj.update((2.3 - Math.hypot(w1.X - doorAt.X, w1.Z - doorAt.Z)) / 0.9); if (trav?.arrived) hero = { ...hero, pose: "stand", turn: Math.PI }; }   // al llegar, de cara a la puerta
         else {
           // alarga la mano medio segundo antes de llegar y la puerta empieza a abrirse justo al llegar
           const t0 = trav ? trav.tArrive - 0.45 : 0, bt0 = (person?.bt ?? 0) - t0, reach = trav ? bt0 >= 0 : hero.pose === "open_door";
