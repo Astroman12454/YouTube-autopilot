@@ -42,7 +42,7 @@
   "scenes": [
    {
     "id": "s1",
-    "narration": "Rocco crashed a reality dating show with one trash bag of clothes.",
+    "narration": "Rocco crashed a dating show with a trash bag.",
     "framing": true,
     "pace": "fast",
     "visual": {
@@ -67,8 +67,8 @@
        "bg": "toon_villa"
       },
       {
-       "head": "ONE TRASH BAG",
-       "hi": "OF CLOTHES",
+       "head": "WITH A",
+       "hi": "TRASH BAG",
        "graphic": [
         {
          "type": "mascot",

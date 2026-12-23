@@ -59,7 +59,8 @@
          "who": "earl",
          "x": 0.5,
          "pose": "cheer",
-         "mood": "happy"
+         "mood": "happy",
+         "prop": "string_lights"
         },
         {
          "type": "mission",
