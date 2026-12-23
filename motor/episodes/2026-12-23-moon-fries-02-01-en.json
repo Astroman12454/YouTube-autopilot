@@ -1,0 +1,354 @@
+{
+ "episode_id": "2026-12-23-moon-fries-02-01-en",
+ "title": "I Snuck Into NASA And Ended Up On The Moon",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "upgrades": [
+  "pop_words"
+ ],
+ "captions_style": "none",
+ "loop": true,
+ "experiment": "Elegida por Luis (R17). Plan: entrada action_open, sin subtítulos, marco REC, rótulos de videojuego, 2 sitios (plataforma de lanzamiento…",
+ "exp": {
+  "opening": "action_open",
+  "format": "story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "dread",
+  "topic": "us_satire",
+  "title": "i_statement",
+  "cast": "solo",
+  "upgrade": "pop_words",
+  "camera": "normal",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "none",
+  "mix": "loud",
+  "places": "few"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Rocco snuck into NASA for one thing: french fries.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_launchpad",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SNUCK INTO",
+      "hi": "NASA",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "mood": "happy",
+        "prop": "fries"
+       }
+      ],
+      "on": "Rocco",
+      "bg": "toon_launchpad"
+     },
+     {
+      "head": "ONE THING:",
+      "hi": "FRENCH FRIES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "sneak",
+        "mood": "evil",
+        "prop": "fries"
+       },
+       {
+        "type": "mission",
+        "text": "MISSION: FRIES"
+       }
+      ],
+      "on": "french",
+      "bg": "toon_launchpad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Forty scientists stare at him.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_launchpad",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "40 SCIENTISTS",
+      "hi": "STARE AT HIM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "on": "Forty",
+      "bg": "toon_launchpad",
+      "crowd": "stare:14"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "He hides in a rocket and wakes up on the Moon.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_launchpad",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE HIDES",
+      "hi": "IN A ROCKET",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "hide",
+        "mood": "scared",
+        "prop": "fries"
+       }
+      ],
+      "on": "hides",
+      "bg": "toon_launchpad"
+     },
+     {
+      "head": "3, 2, 1...",
+      "hi": "LIFTOFF",
+      "graphic": [
+       {
+        "type": "mission",
+        "text": "LIFTOFF"
+       }
+      ],
+      "on": "rocket",
+      "bg": "toon_launchpad",
+      "launch": "go"
+     },
+     {
+      "head": "WAKES UP",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "lie",
+        "mood": "confused",
+        "hat": "helmet"
+       }
+      ],
+      "on": "wakes",
+      "bg": "toon_moon"
+     },
+     {
+      "head": "ON THE",
+      "hi": "MOON",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock",
+        "hat": "helmet"
+       }
+      ],
+      "on": "Moon",
+      "bg": "toon_moon"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The only snack up there is a bag of fries from 1969.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_moon",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE ONLY SNACK",
+      "hi": "UP THERE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "think",
+        "mood": "confused",
+        "hat": "helmet"
+       }
+      ],
+      "on": "only",
+      "bg": "toon_moon"
+     },
+     {
+      "head": "A BAG OF FRIES",
+      "hi": "FROM 1969",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "love",
+        "hat": "helmet",
+        "prop": "fries"
+       },
+       {
+        "type": "scan",
+        "text": "FRIES: 1969",
+        "x": 0.5,
+        "y": 0.5,
+        "w": 360,
+        "h": 640,
+        "color": "green"
+       }
+      ],
+      "on": "bag",
+      "bg": "toon_moon"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "He eats them anyway. All of NASA watches it live.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_moon",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE EATS",
+      "hi": "THEM ANYWAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "eat",
+        "mood": "disgust",
+        "hat": "helmet",
+        "prop": "fries"
+       }
+      ],
+      "on": "eats",
+      "bg": "toon_moon",
+      "cam": "orbit"
+     },
+     {
+      "head": "ALL OF NASA",
+      "hi": "WATCHES LIVE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "point",
+        "mood": "shock"
+       }
+      ],
+      "on": "NASA",
+      "bg": "toon_launchpad",
+      "crowd": "point:14",
+      "tv": "LIVE: RACCOON ON MOON"
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s6",
+   "narration": "Now NASA ships him fries every week, and that's exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_moon",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "NASA SHIPS HIM",
+      "hi": "FRIES WEEKLY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "happy",
+        "hat": "helmet",
+        "prop": "fries"
+       },
+       {
+        "type": "mission",
+        "text": "MISSION COMPLETE"
+       }
+      ],
+      "on": "Now",
+      "bg": "toon_moon",
+      "drop": "fries"
+     },
+     {
+      "head": "EXACTLY",
+      "hi": "WHY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "smug",
+        "hat": "helmet"
+       }
+      ],
+      "on": "exactly",
+      "bg": "toon_moon"
+     }
+    ]
+   }
+  }
+ ],
+ "frame": "rec",
+ "lane": "test",
+ "test_slot": "2026-12-23T17:00:00",
+ "prueba": true
+}
