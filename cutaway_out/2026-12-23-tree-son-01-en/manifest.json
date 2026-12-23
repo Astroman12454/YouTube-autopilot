@@ -1,0 +1,74 @@
+{
+  "episode_id": "2026-12-23-tree-son-01-en",
+  "title": "POV: Rocco Adopted A Christmas Tree",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 19.17,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.9
+    },
+    {
+      "id": "s2",
+      "start_s": 2.9,
+      "seconds": 3.1
+    },
+    {
+      "id": "s3",
+      "start_s": 6.0,
+      "seconds": 2.17
+    },
+    {
+      "id": "s4",
+      "start_s": 8.17,
+      "seconds": 2.23
+    },
+    {
+      "id": "s5",
+      "start_s": 10.4,
+      "seconds": 1.57
+    },
+    {
+      "id": "s6",
+      "start_s": 11.97,
+      "seconds": 3.3
+    },
+    {
+      "id": "s7",
+      "start_s": 15.27,
+      "seconds": 3.9
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 5.87,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 78.0,
+      "local_moving_pct": 78.0,
+      "dead_pct": 22.0,
+      "longest_dead_s": 0.33,
+      "moving_area_pct": 13.7,
+      "composition_change_s": 1.37,
+      "hard_cuts": 2
+    },
+    "duration_s": 19.17,
+    "lufs": -13.9,
+    "size_mb": 20.2
+  },
+  "audio_sync": {
+    "cuts": 6,
+    "on_beat_pct": 50.0,
+    "median_offset_ms": 90
+  }
+}

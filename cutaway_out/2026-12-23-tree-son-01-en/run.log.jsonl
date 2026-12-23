@@ -1,0 +1,11 @@
+{"ts": "2026-12-23T17:24:01", "event": "episode_valid", "episode": "2026-12-23-tree-son-01-en", "scenes": 7, "words": 58}
+{"ts": "2026-12-23T17:24:01", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-23T17:24:10", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-23T17:24:10", "event": "voice_pauses", "before_s": 20.2, "after_s": 18.25, "removed_s": 1.95, "longest_gap_s": 0.39}
+{"ts": "2026-12-23T17:24:10", "event": "voice_paced", "raw_s": 20.2, "tight_s": 18.25, "tempo": 1.0, "wps": 3.18}
+{"ts": "2026-12-23T17:24:15", "event": "subtitles_forced", "match": 1.0, "words": 58}
+{"ts": "2026-12-23T17:24:15", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-23T17:24:15", "event": "timeline", "method": "forced", "duration_s": 19.17, "cuts": [2.9, 6.0, 8.17, 10.4, 11.97, 15.27]}
+{"ts": "2026-12-23T17:24:16", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-23T17:41:10", "event": "render_done", "seconds": 1013.8}
+{"ts": "2026-12-23T17:42:23", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 78.0, "local_moving_pct": 78.0, "dead_pct": 22.0, "longest_dead_s": 0.33, "moving_area_pct": 13.7, "composition_change_s": 1.37, "hard_cuts": 2}, "duration_s": 19.17, "lufs": -13.9, "size_mb": 20.2}
