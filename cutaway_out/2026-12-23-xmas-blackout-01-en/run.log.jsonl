@@ -1,0 +1,13 @@
+{"ts": "2026-12-23T07:47:51", "event": "episode_valid", "episode": "2026-12-23-xmas-blackout-01-en", "scenes": 6, "words": 54}
+{"ts": "2026-12-23T07:47:51", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-23T07:47:59", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-23T07:47:59", "event": "voice_pauses", "before_s": 22.04, "after_s": 20.54, "removed_s": 1.5, "longest_gap_s": 0.46}
+{"ts": "2026-12-23T07:47:59", "event": "voice_paced", "raw_s": 22.04, "tight_s": 20.54, "tempo": 1.084, "wps": 2.85}
+{"ts": "2026-12-23T07:48:07", "event": "subtitles_forced", "match": 1.0, "words": 54}
+{"ts": "2026-12-23T07:48:07", "event": "voice_acted", "duration_s": 19.25}
+{"ts": "2026-12-23T07:48:07", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-23T07:48:07", "event": "timeline", "method": "forced", "duration_s": 20.23, "cuts": [2.53, 5.87, 8.47, 13.17, 15.77]}
+{"ts": "2026-12-23T07:48:08", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-23T07:48:08", "event": "payoff", "at": [13.17]}
+{"ts": "2026-12-23T08:16:38", "event": "render_done", "seconds": 1710.1}
+{"ts": "2026-12-23T08:17:42", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 81.4, "local_moving_pct": 81.4, "dead_pct": 18.6, "longest_dead_s": 0.23, "moving_area_pct": 15.1, "composition_change_s": 1.68, "hard_cuts": 1}, "duration_s": 20.23, "lufs": -14.3, "size_mb": 17.8}
