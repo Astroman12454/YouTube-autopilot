@@ -97,3 +97,12 @@ def test_crowd_fills_rows_inside_the_frame_first():
     assert "export const ROWS = { n: 6, z0: 1.25, dz: 0.8, dx: 0.62, half: 1.2, grow: 0.22 };" in cr
     assert cr.index("for (let row = 0; row < ROWS.n") < cr.index("for (let ring = 0; ring < 8")     # primero las filas, luego el abanico
     assert "if (Math.abs(x - X) < 0.5 && row < 2) continue;" in cr                                   # nadie justo detrás de él
+
+
+def test_low_overlays_moved_under_the_title_and_lying_reads_from_the_side():
+    """23-12-2026 (vista previa del vídeo de la suegra): la encuesta tapaba los cuerpos y los subtítulos, y «I sleep on the porch»
+    era un bulto visto desde los pies."""
+    info = (Path(__file__).resolve().parents[1] / "render" / "src" / "InfoScene.tsx").read_text(encoding="utf-8")
+    assert "export const BAND_K = 0.62;" in info and info.count("* BAND_K}") == 2 and "translate(${SW / 2},1370)" not in info and "translate(${SW / 2},1440)" not in info
+    assert "if (LIE_ACROSS) { body.rotation.z = 1.48 * k;" in SRC and 'setLieAcross(!bedAt && crowd?.act !== "lift");' in SRC
+    assert "torso.rotation.z = 0; body.position.x = 0;" in SRC          # el paso lateral del baile no se queda puesto

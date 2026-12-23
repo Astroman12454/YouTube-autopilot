@@ -32,6 +32,11 @@ const Newspaper: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
  *  protagonista (piernas y torso tapados en los 3 vídeos). Norma: ningún rótulo sobre el personaje. La franja libre está entre el
  *  titular y la cabeza (≈ y 610–860 de 1920, donde ya iba el reloj de `timecard`); el logro va arriba, como un aviso de consola. */
 export const OVER_BAND_Y = 835, OVER_TOP_Y = 250;
+/** La gráfica va en la franja entre el titular y la cabeza, como el reloj y los mensajes (23-12-2026). Antes iba en y = 1390 a ×0,8
+ *  (de 1238 a 1542): encima de las piernas del protagonista en todos los vídeos reales y, desde hoy, también encima de los subtítulos. */
+export const CHART_Y = 786, CHART_K = 0.52;
+// La encuesta, el GPS y la barra de carga iban igual de abajo (y ≈ 1220–1530): sobre el cuerpo y sobre los subtítulos. Misma franja.
+export const BAND_K = 0.62;
 /** Rótulos 2D que se dibujan encima de la escena en posiciones fijas, pensadas para el personaje a 1/3 del alto (norma del 21-12:
  *  «los rótulos nunca encima del personaje»). En esos beats el plano va sin el zoom del plano lleno (`Toon3D wide`): el sello cae en
  *  su franja libre entre el titular y la cabeza, no sobre la gorra (revisión del 23-12: «FINED» y «GUILTY» tapaban la cara). */
@@ -98,7 +103,7 @@ const LiveChat: React.FC<{ msgs: string[]; bt: number }> = ({ msgs, bt }) => {
 /** Barra de carga (`"loading": "BRAIN"`): «LOADING BRAIN…» sube a 99 %, se atasca, parpadea y sale «ERROR». */
 const Loading: React.FC<{ what: string; bt: number }> = ({ what, bt }) => {
   const pct = Math.min(99, Math.floor(99 * EASE.out(clamp((bt - 0.1) / 1.1)))), err = bt > 1.7, blink = err && Math.floor(bt * 8) % 2 === 0;
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},1440)`} opacity={EASE.out(clamp(bt / 0.15))}>
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},${CHART_Y + 8}) scale(0.9)`} opacity={EASE.out(clamp(bt / 0.15))}>
     <rect x={-430} y={-110} width={860} height={200} rx={20} fill="#1d1d22" opacity={0.9} stroke={err ? "#e8202c" : "#fff"} strokeWidth={5} />
     <text x={-390} y={-48} fontFamily="monospace" fontWeight={900} fontSize={40} fill={err ? "#ff5b5b" : "#fff"}>{err ? `ERROR: ${what.toUpperCase().slice(0, 18)} NOT FOUND` : `LOADING ${what.toUpperCase().slice(0, 18)}...`}</text>
     <rect x={-390} y={-10} width={780} height={60} rx={8} fill="#333" />
@@ -109,7 +114,7 @@ const Loading: React.FC<{ what: string; bt: number }> = ({ what, bt }) => {
 /** Encuesta tipo sticker (`"poll": {"q": "SHOULD EARL?", "a": ["YES", "NO"], "win": 0}`): barras que se llenan y gana una. */
 const Poll: React.FC<{ q: string; a: string[]; win: number; bt: number }> = ({ q, a, win, bt }) => {
   const k = EASE.out(clamp(bt / 0.22)), f = EASE.out(clamp((bt - 0.5) / 0.9)), ans = a.slice(0, 2), pct = (i: number) => Math.round((i === win ? 87 : 13) * f);
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},1370) scale(${(0.6 + 0.4 * k) * 0.92}) rotate(-2)`} opacity={k}>
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},${CHART_Y}) scale(${(0.6 + 0.4 * k) * BAND_K}) rotate(-2)`} opacity={k}>
     <rect x={-360} y={-150} width={720} height={300} rx={34} fill="#fff" stroke="#1d1d22" strokeWidth={6} />
     <text y={-82} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={46} fill="#1d1d22">{q.toUpperCase().slice(0, 22)}</text>
     {ans.map((t, i) => <g key={i} transform={`translate(0,${-20 + i * 92})`}>
@@ -120,9 +125,6 @@ const Poll: React.FC<{ q: string; a: string[]; win: number; bt: number }> = ({ q
   </g></svg>;
 };
 /** Gráfica de bolsa (`"chart": "up|down|crash"`): línea que avanza en zigzag con flecha; en crash cae a pique y se pone roja. */
-/** La gráfica va en la franja entre el titular y la cabeza, como el reloj y los mensajes (23-12-2026). Antes iba en y = 1390 a ×0,8
- *  (de 1238 a 1542): encima de las piernas del protagonista en todos los vídeos reales y, desde hoy, también encima de los subtítulos. */
-export const CHART_Y = 786, CHART_K = 0.52;
 const StockChart: React.FC<{ kind: string; bt: number; at?: { x: number; y: number; h: number } | null }> = ({ kind, bt, at }) => {
   void at;   // sitio fijo: moverla según la posición calculada del personaje la ponía sobre la cara cuando la cámara se mueve (23-12-2026)
   const up = kind === "up", n = 12, k = clamp((bt - 0.1) / 1.1), pts: [number, number][] = [];
@@ -183,7 +185,7 @@ const Typing: React.FC<{ who: string; bt: number }> = ({ who, bt }) => {
 /** GPS que se pierde (`"gps": "RECALCULATING"`): pantalla de navegador con flecha que da vueltas y el aviso parpadeando. */
 const GpsCard: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
   const k = EASE.out(clamp(bt / 0.2)), turn = bt * 520 + Math.sin(bt * 7) * 40, blink = Math.floor(bt * 3) % 2 === 0;
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},1370) scale(${0.7 + 0.3 * k})`} opacity={k}>
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},${CHART_Y}) scale(${(0.7 + 0.3 * k) * BAND_K})`} opacity={k}>
     <rect x={-360} y={-150} width={720} height={300} rx={30} fill="#1d1d22" stroke="#555" strokeWidth={8} />
     <rect x={-336} y={-126} width={672} height={252} rx={18} fill="#9bd4a0" />
     {[-1, 0, 1].map((i) => <path key={i} d={`M ${-336} ${i * 70} Q 0 ${i * 70 + 60 * Math.sin(i + 1)} 336 ${i * 70 - 20}`} stroke="#fff" strokeWidth={22} fill="none" opacity={0.9} />)}

@@ -3155,18 +3155,25 @@ export const SIT_DROP = 0.3;   // cuánto baja la cadera al sentarse (medidas de
  *  mira el personaje y nunca pasa de 0,95 rad (21-12-2026): el acompañante girado hacia Earl (faceTurn −0,65) sumaba −0,75 y enseñaba
  *  la nuca a la cámara en toda la frase. Solo se pone un tope (el giro sigue siendo el mismo); antes forzarlo hacia donde miraba ponía de
  *  espaldas al que miraba al otro lado (Earl con «flex» en el botón rojo). */
+let LIE_ACROSS = false;
+export const setLieAcross = (v: boolean) => { LIE_ACROSS = v; };
 function bigPose(pose0: string, bt: number, t: number, body: THREE.Object3D, torso: THREE.Object3D, L: Leg, R: Leg, X = 0) {
   const y0 = body.rotation.y; bigPoseInner(pose0, bt, t, body, torso, L, R, X);
   const d = body.rotation.y - y0, pose = POSE_ALIAS[pose0] ?? pose0;
   if (d !== 0 && pose !== "spin") body.rotation.y = Math.max(-0.95, Math.min(0.95, y0 + d));   // tope: nunca de espaldas
 }
 function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D, torso: THREE.Object3D, L: Leg, R: Leg, X = 0) {
-  body.rotation.x = 0; body.rotation.z = 0; torso.rotation.y = 0; torso.rotation.z = 0;
+  body.rotation.x = 0; body.rotation.z = 0; torso.rotation.y = 0; torso.rotation.z = 0; body.position.x = 0;   // el paso lateral del baile no se queda puesto al cambiar de pose
   for (const lg of [L, R]) if (lg.knee.userData.foot) flatFoot(lg.knee, 0, 0);   // el pie vuelve a su sitio al dejar de andar
   const pose = POSE_ALIAS[pose0] ?? pose0, e = spring(Math.max(0, bt) + 0.06), ez = Math.min(1, Math.max(0, bt / 0.35));
   switch (pose) {   // cuerpo y piernas de los movimientos nuevos (19-12-2026)
     case "lie": {   // tumbado boca arriba (desmayarse, dormir, «muerto»): cae hacia atrás y respira
-      const k = ez * ez * (3 - 2 * ez); body.rotation.x = -1.5 * k; body.position.y = 0.17 * k + 0.004 * Math.sin(t * 2); L.hip.rotation.x = R.hip.rotation.x = -0.05 * k; return; }
+      const k = ez * ez * (3 - 2 * ez);
+      // TUMBADO DE LADO A LA CÁMARA (23-12-2026, vista previa del vídeo de la suegra: «I sleep on the porch» era un bulto visto desde los
+      // pies, con la cabeza al fondo). En el suelo cae de costado y queda atravesado en la pantalla, con la cara hacia el público. En la
+      // cama y en volandas sigue boca arriba (LIE_ACROSS lo decide Toon3D).
+      if (LIE_ACROSS) { body.rotation.z = 1.48 * k; body.position.y = 0.3 * k + 0.004 * Math.sin(t * 2); body.position.x = 0.8 * k; L.hip.rotation.x = -0.25 * k; R.hip.rotation.x = 0.15 * k; L.knee.rotation.x = 0.5 * k; return; }
+      body.rotation.x = -1.5 * k; body.position.y = 0.17 * k + 0.004 * Math.sin(t * 2); L.hip.rotation.x = R.hip.rotation.x = -0.05 * k; return; }
     case "hang": body.position.y = 0.22 * e + 0.02 * Math.sin(t * 1.9); body.rotation.z = 0.07 * Math.sin(t * 1.9);
       L.hip.rotation.x = 0.18 * Math.sin(t * 1.9 + 0.5); R.hip.rotation.x = 0.18 * Math.sin(t * 1.9 + 1.5); L.knee.rotation.x = R.knee.rotation.x = 0.25; return;
     case "clench": {   // aguantarse (21-12-2026): rodillas juntas, un poco agachado, de puntillas a ratos y temblando de arriba abajo
@@ -5041,7 +5048,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
       // la cama, toda la historia). Si se tumba y hay una cama cerca, se tumba encima: cabeza hacia el cabecero, pies hacia la cámara.
       const bedAt = !insert && !crowd && !(trav && !trav.arrived) && (POSE_ALIAS[String(posed.pose)] ?? posed.pose) === "lie" ? nearestBed(b.s, w1) : null;
       if (bedAt) w1 = { X: bedAt.x, Z: bedAt.z };
-      e3.pose(posed, t, mouth, w1.X, w1.Z); pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
+      setLieAcross(!bedAt && crowd?.act !== "lift");   // en el suelo, tumbado de lado a la cámara
+      e3.pose(posed, t, mouth, w1.X, w1.Z); setLieAcross(false); pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
       if (bedAt) e3.root.position.y += bedAt.y;
       fitSeat(seat, e3.root, undefined, undefined, posed.pose === "stand_up");
       if (ride && !insert) { const c = Math.min(1, bt / 0.5); e3.root.position.y += ride.lift * (ride.climb ? c * c * (3 - 2 * c) : 1); }
