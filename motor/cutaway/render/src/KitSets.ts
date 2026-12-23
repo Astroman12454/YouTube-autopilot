@@ -1257,6 +1257,78 @@ export const PROPS: Record<string, PropFn> = {
     [-0.18, 0.08].forEach((a) => k.ball(0.06, 0x1d1d22, a, 0.11, -0.06, g)); k.cyl(0.24, 0.24, 0.05, 0x1d1d22, -0.62, 0.1, -0.2, g, 16); k.cyl(0.15, 0.15, 0.2, 0x1d1d22, -0.62, 0.22, -0.2, g, 16); void o; },
   // ---- «hasta arriba de zaza» (Earl, 18-12-2026): nachos policía, lámpara de lava, humo de colores, luces de sirena, alce, arco de boda
   // Nacho del tamaño de una persona con piernas, brazos, ojos y gorra de policía (o velo y ramo: `bride`). Se balancea un poco.
+  tree_kid(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); const s = o.s ?? 1, b = k.group(0, 0, 0, g); b.scale.setScalar(s);   // el abeto-hijo de Rocco (23-12-2026): cara de dibujos, maceta y adornos
+    k.cyl(0.26, 0.2, 0.3, 0xc86a3a, 0, 0.15, 0, b, 16); k.cyl(0.27, 0.27, 0.05, 0xa8542a, 0, 0.3, 0, b, 16); k.cyl(0.05, 0.05, 0.2, 0x6a4a2a, 0, 0.4, 0, b, 8);
+    [[0.48, 0.5, 0.42], [0.4, 0.82, 0.38], [0.3, 1.1, 0.32]].forEach(([r, y, h]) => k.cyl(0, r, h, 0x2e8a4a, 0, y + h / 2 - 0.02, 0, b, 18));
+    k.cyl(0.47, 0.5, 0.04, 0x26783e, 0, 0.5, 0, b, 18);
+    [[-0.1, 0.68], [0.1, 0.68]].forEach(([dx, dy]) => { const w = k.ball(0.075, 0xffffff, dx, dy, 0.27, b); w.scale.set(1, 1.15, 0.6); k.ball(0.035, 0x1d1d22, dx + 0.01, dy - 0.005, 0.31, b); k.ball(0.012, 0xffffff, dx + 0.022, dy + 0.012, 0.335, b); });   // la cara en el piso de abajo: la junta de los pisos no cruza los ojos
+    const m = k.mesh(new A.THREE.TorusGeometry(0.09, 0.022, 6, 14, Math.PI), 0x8a1a2a, 0, 0.57, 0.37, 0.004, b); m.rotation.z = Math.PI;   // sonrisa
+    [[0.34, 0.6, 0xd6262e], [-0.33, 0.62, 0xffd23a], [0.22, 0.98, 0x2a6ad6], [-0.18, 1.0, 0xd6262e], [0.05, 0.86, 0xffd23a]].forEach(([dx, dy, c]) => k.ball(0.04, c, dx, dy, 0.2 + 0.1 * Math.abs(dx), b));
+    if (!o.grad) { const st = k.ball(0.07, 0xffd23a, 0, 1.3, 0, b); st.scale.set(1, 1, 0.4); }
+    [-1, 1].forEach((sd) => { const a = k.group(sd * 0.34, 0.68, 0.05, b); k.cyl(0.02, 0.02, 0.26, 0x6a4a2a, 0, -0.1, 0, a, 6); k.ball(0.045, 0x2e8a4a, 0, -0.24, 0, a); a.rotation.z = sd * (o.wave ? -2.2 : 0.9); });   // bracitos de rama
+    if (o.grad) { const cap = k.group(0, 1.3, 0, b); cap.scale.setScalar(1.5); k.cyl(0.12, 0.13, 0.07, 0x1d1d22, 0, 0, 0, cap, 14); const bd = k.box(0.34, 0.02, 0.34, 0x1d1d22, 0, 0.05, 0, 0.004, cap); bd.rotation.y = Math.PI / 4; k.ball(0.025, 0xffd23a, 0.14, 0.04, 0.12, cap); }
+    if (o.tie) k.box(0.06, 0.18, 0.02, 0xd6262e, 0, 0.5, 0.42, 0.01, b);
+    if (o.focus) { const f = k.group(0, 0.9 * s, 0.3 * s, g); f.userData.dist = 3.6 * s; k.focus = f; }   // insert: la carita del abeto
+    k.ups.push((t: number) => { b.rotation.z = 0.04 * Math.sin(t * 2.1 + x); });
+  },
+  tree_grad(A, k, x, z, ry, o) { PROPS.tree_kid(A, k, x, z, ry, { ...o, s: o.s ?? 1.7, grad: true }); },   // el abeto ya mayor, con birrete
+  tree_lawyer(A, k, x, z, ry, o) { PROPS.tree_kid(A, k, x, z, ry, { ...o, s: o.s ?? 1.8, tie: true }); },   // el abeto abogado, con corbata
+  ladder(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); const h = o.h ?? 2.6, al = 0xc8ccd4;   // escalera de tijera de aluminio
+    [-1, 1].forEach((sd) => { [-0.28, 0.28].forEach((xx) => { const r = k.box(0.05, h, 0.05, al, xx, h / 2, sd * 0.32, 0.01, g); r.rotation.x = -sd * 0.13; }); });
+    for (let i = 1; i < 7; i++) k.box(0.56, 0.04, 0.1, 0x8a8e96, 0, (i * h) / 7, 0.32 - (i * 0.32) / 7 + 0.02, 0.01, g); k.box(0.62, 0.06, 0.3, 0xd6262e, 0, h, 0, 0.01, g); },
+  alarm_car(A, k, x, z, ry, o) { const g = k.car(C(o, "c", 0x2a6ad6), x, z, ry, !!o.truck).g;   // coche con la alarma saltando (23-12-2026): intermitentes naranjas y ondas sobre el techo
+    const on = o.alarm !== false, lights = [[2.17, 0.62, 0.72], [2.17, 0.62, -0.72], [-2.17, 0.62, 0.72], [-2.17, 0.62, -0.72], [0.9, 0.85, 0.91], [0.9, 0.85, -0.91]].map(([lx, ly, lz]) => k.ball(0.11, 0xffa020, lx, ly, lz, g));
+    const air = k.group(x, 1.75, z); air.userData.air = true; air.rotation.y = ry;   // ondas de la sirena: en el aire, no cuentan como alto del coche
+    const waves = [0, 1, 2].map((i) => { const w = k.mesh(new A.THREE.TorusGeometry(0.35 + i * 0.28, 0.035, 6, 20, Math.PI * 0.8), i % 2 ? 0xff3b30 : 0xffd23a, -0.2, i * 0.12, 0, 0.01, air); w.rotation.set(0, Math.PI / 2, Math.PI * 0.1); return w; });
+    k.ups.push((t: number) => { const b = on && Math.floor(t * 5) % 2 === 0; lights.forEach((l) => l.scale.setScalar(b ? 1.4 : 0.6)); waves.forEach((w, i) => { const ph = ((t * 1.6 + i / 3) % 1); w.scale.setScalar(on ? 0.7 + ph * 0.9 : 0.001); }); }); },
+  mega_house(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"); g.scale.setScalar(o.s ?? 1); const W = o.w ?? 16, D = 8, H = 7.6, WH = 0xf4f2ec;   // casa enorme y blanca del vecino, con columnas y LLENA de luces de Navidad (parodia: ni águila ni bandera ni el edificio real)
+    k.box(W, H, D, WH, 0, H / 2, 0, 0.1, g); k.box(W + 0.6, 0.5, D + 0.6, 0xd8d6d0, 0, H + 0.25, 0, 0.05, g); const rf = k.box(W - 1, 1.4, D - 1, 0x5a6a7a, 0, H + 1.1, 0, 0.2, g); void rf;
+    k.box(W * 0.55, 0.35, 3.2, 0xe4e2dc, 0, 0.18, D / 2 + 1.5, 0.03, g); k.box(W * 0.55 - 0.8, 0.35, 2.6, 0xe4e2dc, 0, 0.5, D / 2 + 1.3, 0.03, g);   // escalinata
+    const cols = 6, cw = W * 0.5; for (let i = 0; i < cols; i++) { const cx = -cw / 2 + (i * cw) / (cols - 1); k.cyl(0.32, 0.36, 6.4, WH, cx, 3.5, D / 2 + 2.4, g, 16); k.box(0.8, 0.3, 0.8, 0xe4e2dc, cx, 6.85, D / 2 + 2.4, 0.03, g); }
+    k.box(cw + 1.4, 0.6, 3.0, WH, 0, 7.2, D / 2 + 1.5, 0.05, g); const ped = k.cyl(cw / 2 + 0.9, cw / 2 + 0.9, 2.9, WH, 0, 7.5, D / 2 + 1.5, g, 3); ped.rotation.x = Math.PI / 2; ped.rotation.z = Math.PI / 2; ped.scale.set(0.42, 1, 1); ped.position.y = 7.5 + 0.0;
+    for (let r = 0; r < 2; r++) for (let i = 0; i < 6; i++) { const wx = -W / 2 + 1.3 + i * ((W - 2.6) / 5); if (Math.abs(wx) < cw / 2 && r === 0 && Math.abs(wx) < 1.2) continue; k.box(1.1, 1.7, 0.08, 0xffe08a, wx, 2.0 + r * 3.3, D / 2 + 0.03, 0.02, g); k.box(1.25, 0.12, 0.14, 0xd8d6d0, wx, 1.1 + r * 3.3, D / 2 + 0.06, 0.01, g); }
+    k.box(1.6, 2.8, 0.1, 0x2a4a3a, 0, 1.4, D / 2 + 0.05, 0.03, g); k.mesh(new A.THREE.TorusGeometry(0.42, 0.12, 8, 20), 0x2e7a3e, 0, 2.0, D / 2 + 0.14, 0.01, g);
+    k.mesh(new A.THREE.TorusGeometry(1.2, 0.3, 10, 28), 0x2e7a3e, 0, 7.6, D / 2 + 3.05, 0.01, g); k.ball(0.25, 0xd6262e, 0, 6.5, D / 2 + 3.1, g);   // corona gigante en el frontón
+    const COL = [0xff3b30, 0x3ad06a, 0xffd23a, 0x2a8af6, 0xf28ab8], bulbs: { m: { scale: { setScalar(v: number): void } }; i: number }[] = []; let bi = 0;
+    const bulb = (bx: number, by: number, bz: number) => { const m = k.ball(0.09, COL[bi % 5], bx, by, bz, g); bulbs.push({ m, i: bi++ }); };
+    for (let i = 0; i <= 44; i++) bulb(-W / 2 - 0.3 + (i * (W + 0.6)) / 44, H + 0.02, D / 2 + 0.32);   // cornisa
+    for (let i = 0; i <= 24; i++) { const f = i / 24, bx = (f - 0.5) * (cw + 1.6), by = 7.55 + (1 - Math.abs(f - 0.5) * 2) * 1.35; bulb(bx, by, D / 2 + 3.05); }   // frontón
+    for (let c = 0; c < cols; c++) { const cx = -cw / 2 + (c * cw) / (cols - 1); for (let i = 0; i < 14; i++) { const a = i * 1.1; bulb(cx + Math.cos(a) * 0.4, 0.5 + i * 0.44, D / 2 + 2.4 + Math.sin(a) * 0.4); } }   // espiral en cada columna
+    for (let i = 0; i <= 30; i++) bulb(-W / 2 + (i * W) / 30, 4.05, D / 2 + 0.12);   // entre plantas
+    k.ups.push((t: number) => { const ph = Math.floor(t * 3); bulbs.forEach(({ m, i }) => m.scale.setScalar((i + ph) % 3 === 0 ? 0.55 : 1.25)); });
+    void A; },
+  ice_hole(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop");   // agujero de pesca en el hielo (23-12-2026): agua oscura, bloques de hielo alrededor y cubo
+    const w = k.cyl(0.42, 0.42, 0.02, 0x0e2a4a, 0, 0.012, 0, g, 28); void w; k.mesh(new A.THREE.TorusGeometry(0.44, 0.06, 8, 28), 0xe8f4fb, 0, 0.03, 0, 0.01, g).rotation.x = Math.PI / 2;
+    [[0.7, 0.2], [-0.6, 0.45], [0.2, -0.75]].forEach(([dx, dz], i) => { const c = k.box(0.22, 0.12, 0.18, 0xdff0fa, dx, 0.06, dz, 0.03, g); c.rotation.y = i; });
+    if (o.rod) { const bite = !!o.bite, SG = o.rod === "left" ? -1 : 1, hold = k.group(0.78 * SG, 0, 0.1, g), RA = 0.55 * SG; k.box(0.12, 0.25, 0.12, 0x5a3a20, 0, 0.12, 0, 0.02, hold);   // caña en su soporte, sobre el agujero; con bite se dobla y tiembla
+      const rg = k.group(0, 0.22, 0, hold); rg.rotation.z = RA; k.cyl(0.02, 0.035, 1.5, 0x6a3a1e, 0, 0.75, 0, rg, 10); const rl = k.cyl(0.06, 0.06, 0.06, 0xc9c9cf, 0.05 * SG, 0.2, 0, rg, 14); rl.rotation.x = Math.PI / 2;
+      const tipX = -1.5 * Math.sin(RA), tipY = 0.22 + 1.5 * Math.cos(RA); const ln = k.cyl(0.006, 0.006, tipY, 0xf4f4f2, tipX, tipY / 2, 0, hold, 4); void ln;
+      const bob = k.ball(0.06, 0xd6262e, tipX, 0.05, 0, hold);
+      if (bite) { [0.5, 0.75].forEach((r) => k.mesh(new A.THREE.TorusGeometry(r * 0.5, 0.015, 6, 24), 0xbfe6ff, 0.78 * SG + tipX, 0.03, 0.1, 0.01, g).rotation.x = Math.PI / 2);
+        k.ups.push((t: number) => { rg.rotation.z = RA + SG * (0.15 + 0.1 * Math.sin(t * 22)); bob.position.y = 0.0 + 0.05 * Math.sin(t * 17); }); } }
+    if (!o.nobucket) { k.cyl(0.15, 0.12, 0.3, 0xd6262e, -0.85, 0.15, -0.2, g, 14); k.cyl(0.155, 0.155, 0.02, 0x9a1a22, -0.85, 0.3, -0.2, g, 14); } },
+  ice_tent(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "booth"); const c = C(o, "c", 0x2a6ad6);   // caseta de pesca en el hielo
+    k.box(1.8, 1.7, 1.6, c, 0, 0.85, 0, 0.06, g); const r = k.box(2.0, 0.12, 1.8, 0x3a3a40, 0, 1.75, 0, 0.03, g); r.rotation.z = 0.08; k.box(0.6, 1.2, 0.04, 0x1d1d22, -0.3, 0.6, 0.81, 0.02, g); k.cyl(0.06, 0.06, 0.6, 0x5a5a60, 0.6, 2.0, 0, g, 8); },
+  shark(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); const s = o.s ?? 1, b = k.group(0, 0, 0, g); b.scale.setScalar(s);   // tiburón blanco de dibujos (23-12-2026)
+    const burst = o.mode !== "buddy", body = k.group(0, burst ? 1.0 : 0.55, 0, b); if (burst) body.rotation.z = 0.85;   // de perfil, morro arriba a la derecha: se ven los dientes
+    const tm = k.ball(0.55, 0x7a8a9a, 0, 0, 0, body); tm.scale.set(1.9, 0.85, 0.8); const bel = k.ball(0.5, 0xf4f4f2, 0.05, -0.16, 0.05, body); bel.scale.set(1.8, 0.62, 0.78);
+    const fin = k.cyl(0, 0.3, 0.55, 0x6a7a8a, -0.1, 0.62, 0, body, 4); fin.scale.z = 0.25;
+    const tail = k.group(-1.05, 0, 0, body); const t1 = k.cyl(0, 0.28, 0.6, 0x6a7a8a, 0, 0.25, 0, tail, 4); t1.scale.z = 0.25; t1.rotation.z = -0.6; const t2 = k.cyl(0, 0.24, 0.5, 0x6a7a8a, 0, -0.22, 0, tail, 4); t2.scale.z = 0.25; t2.rotation.z = Math.PI + 0.6;
+    [-1, 1].forEach((sd) => { const pf = k.cyl(0, 0.22, 0.5, 0x6a7a8a, 0.2, -0.35, sd * 0.35, body, 4); pf.scale.z = 0.3; pf.rotation.x = sd * 1.1; });
+    const mo = burst ? 0.26 : 0.05, near = 0.37;   // boca, dientes, ojo y agallas en el lado que ve la cámara (de perfil)
+    [near, -near].forEach((zz) => { k.box(0.42, mo + 0.04, 0.05, 0x7a1222, 0.84, -0.17, zz, 0.02, body);
+      for (let i = 0; i < 6; i++) { const xx = 0.66 + i * 0.07; const tu = k.cyl(0, 0.03, 0.08, 0xffffff, xx, -0.17 + mo / 2 - 0.02, zz * 1.04, body, 3); tu.rotation.z = Math.PI;
+        k.cyl(0, 0.03, 0.08, 0xffffff, xx, -0.17 - mo / 2 + 0.02, zz * 1.04, body, 3); } });
+    [near - 0.02, -near + 0.02].forEach((zz) => { const sc = Math.sign(zz); k.ball(0.1, 0xffffff, 0.68, 0.14, zz, body).scale.set(1, 1, 0.5); k.ball(0.05, 0x1d1d22, 0.71, 0.13, zz + sc * 0.04, body);
+      const br = k.box(0.2, 0.035, 0.03, 0x1d1d22, 0.68, 0.27, zz + sc * 0.02, 0.01, body); br.rotation.z = burst ? -0.45 : 0.2;
+      for (let i = 0; i < 3; i++) { const gl = k.box(0.025, 0.24, 0.02, 0x4a5a6a, 0.36 - i * 0.08, -0.02, zz * 1.02, 0.01, body); gl.rotation.z = 0.15; } });
+    if (!burst) { const hat = k.group(0.55, 0.5, 0, body); k.ball(0.26, 0xd6262e, 0, 0, 0, hat).scale.set(1, 0.7, 1); k.ball(0.09, 0xf4f4f2, 0, 0.2, 0, hat); k.cyl(0.27, 0.27, 0.08, 0xf4f4f2, 0, -0.07, 0, hat, 16);   // gorro de lana
+      const mg = k.group(0.95, -0.22, 0.46, body); k.cyl(0.08, 0.07, 0.17, 0xd6262e, 0, 0, 0, mg, 14); k.cyl(0.075, 0.075, 0.01, 0xfff2cf, 0, 0.085, 0, mg, 14); }   // su taza de ponche
+    if (burst && o.mug) { const mg = k.group(0.15, 1.45, -0.62, b); k.cyl(0.11, 0.09, 0.22, 0xd6262e, 0, 0, 0, mg, 14); k.cyl(0.1, 0.1, 0.01, 0xfff2cf, 0, 0.11, 0, mg, 14); const hd = k.mesh(new A.THREE.TorusGeometry(0.06, 0.018, 6, 14), 0xd6262e, 0.11, 0, 0, 0.01, mg); void hd; }   // la taza de ponche que le ha dado Rocco
+    if (burst) { k.cyl(0.62, 0.62, 0.02, 0x0e2a4a, 0, 0.012, 0, b, 28); k.mesh(new A.THREE.TorusGeometry(0.64, 0.07, 8, 28), 0xe8f4fb, 0, 0.03, 0, 0.01, b).rotation.x = Math.PI / 2; }   // su propio agujero en el hielo
+    if (burst) { const sp = k.group(0, 0.05, 0, b); for (let i = 0; i < 12; i++) { const a = i * 0.52; const d = k.ball(0.07 + 0.03 * (i % 3), 0xbfe6ff, Math.sin(a) * 0.65, 0.1 + 0.15 * (i % 4), Math.cos(a) * 0.5, sp); d.scale.y = 1.6; } }   // salpicadura de agua y hielo
+    k.ups.push((t: number) => { body.position.y = (burst ? 1.0 : 0.55) + (burst ? 0.06 : 0.02) * Math.sin(t * (burst ? 5 : 1.8)); });
+  },
   nacho_cop(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); const s = o.s ?? 1, body = k.group(0, 0, 0, g); body.scale.setScalar(s);
     const tri = new A.THREE.Shape(); tri.moveTo(0, 0.72); tri.quadraticCurveTo(0.06, 0.74, 0.58, -0.52); tri.quadraticCurveTo(0, -0.6, -0.58, -0.52); tri.quadraticCurveTo(-0.06, 0.74, 0, 0.72);
     const chipM = (A.T(0xf2a83a) as { clone: () => O }).clone(); chipM.side = A.THREE.DoubleSide;

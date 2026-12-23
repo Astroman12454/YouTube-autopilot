@@ -65,6 +65,14 @@ def siren(dur, seed):
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.35
 
 
+def car_alarm(dur, seed):
+    """Alarma de coche de dibujos (23-12-2026): «wee-oo» de dos tonos y barrido que sube, en bucle."""
+    n = _n(dur); t = _t(n); ph = (t % 1.2) / 1.2
+    f = np.where(ph < 0.5, 900 + 900 * (ph / 0.5), np.where((t * 6).astype(int) % 2 == 0, 1150.0, 1450.0))
+    w = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.6 + np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.4
+    return S._lp(w, 4200) * 0.22
+
+
 def alarm_bell(dur, seed):
     n = _n(dur); t = _t(n)
     ring = np.sin(2 * np.pi * 2400 * t) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 18 * t)))
@@ -388,6 +396,10 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                 place(S.crack(sd0), at + 0.25, 0.55); place(_fade(S.rubble(sd0, 0.9)), at + 0.3, 0.35)
             if b.get("fx") == "boom":   # = Cartoon.BOOM_AT
                 place(S.boom(sd0) , at + 0.15, 0.7); place(_fade(S.rubble(sd0, 1.2)), at + 0.3, 0.3)
+            if b.get("fx") == "siren" or b.get("bg") == "toon_carolalarm":   # alarma de coche mientras dura el beat (23-12-2026)
+                beats = v.get("beats") or []
+                end = float(beats[k + 1].get("at", dur)) if k + 1 < len(beats) else dur
+                place(_fade(car_alarm(max(0.6, end - at), sd0 + 5), 0.15), at, 0.2)
             if b.get("fx") == "stink":   # moscas mientras dura el beat (21-12-2026)
                 beats = v.get("beats") or []
                 end = float(beats[k + 1].get("at", dur)) if k + 1 < len(beats) else dur

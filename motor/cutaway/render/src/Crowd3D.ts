@@ -8,10 +8,10 @@ import * as THREE from "three";
  * volandas: va tumbado encima de sus manos), sit_around (sentados en sillas alrededor: reuniones, clases) y lineup (rueda de
  * reconocimiento: en fila a sus lados, de frente, con gorra roja como la suya).
  */
-export const CROWD_ACTS = ["dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee"] as const;
+export const CROWD_ACTS = ["dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee", "sing", "sled"] as const;
 // 23-12-2026 (Luis: «que todo lo que se dice aparezca»): vote = de pie a su alrededor levantando la mano (votaciones, reuniones), offer = de pie
 // tendiéndole una taza (le traen chocolate, café…), flee = gritan y salen corriendo hacia los lados (de perfil, nunca de espaldas).
-const ACT_BASE: Record<string, string> = { vote: "sit_around", offer: "stare", flee: "panic" };   // votan de pie a su alrededor: sentados a la mesa no se veían las manos
+const ACT_BASE: Record<string, string> = { vote: "sit_around", offer: "stare", flee: "panic", sing: "stare", sled: "follow" };   // sled: le persiguen en trineos, en fila detrás de él (23-12-2026)   // sing: coro de pie a su alrededor con el cancionero (23-12-2026)   // votan de pie a su alrededor: sentados a la mesa no se veían las manos
 
 const SKINS = [0xf2c8a0, 0xe0a878, 0xc68a5a, 0x8a5a3a, 0x5a3a24, 0xf6d6b8];
 const HAIRS = [0x2a1a10, 0x5a3a1a, 0xc8a060, 0x1d1d22, 0x8a4a2a, 0xd8d8d8];
@@ -51,6 +51,14 @@ function chairFor(): THREE.Group {
   box(0.48, 0.06, 0.46, 0, 0.46, 0); box(0.48, 0.5, 0.05, 0, 0.74, -0.21); [[-0.2, -0.19], [0.2, -0.19], [-0.2, 0.19], [0.2, 0.19]].forEach(([x, z]) => box(0.04, 0.46, 0.04, x, 0.23, z));
   return c;
 }
+function sledFor(i: number): THREE.Group {   // trineo de madera con patines curvos y asiento a la altura de una silla (la pose sentada va a 0,46 m)
+  const c = new THREE.Group(), wood = toon([0xc0302a, 0x2a6ad6, 0x2e8a4a, 0xd8a03a][i % 4]), run = toon(0x3a3a40);
+  const box = (w: number, hh: number, d: number, x: number, y: number, z: number, m: THREE.Material) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, hh, d), m); o.position.set(x, y, z); o.castShadow = true; c.add(o); return o; };
+  box(0.56, 0.06, 1.05, 0, 0.43, 0.08, wood); box(0.56, 0.36, 0.05, 0, 0.62, -0.42, wood); box(0.6, 0.18, 0.05, 0, 0.5, 0.6, wood);
+  [-0.26, 0.26].forEach((x) => { box(0.04, 0.03, 1.3, x, 0.03, 0.05, run); const cu = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.02, 6, 12, Math.PI), run); cu.rotation.y = Math.PI / 2; cu.position.set(x, 0.22, 0.7); c.add(cu);
+    [-0.3, 0.1, 0.45].forEach((z) => box(0.035, 0.4, 0.035, x, 0.22, z, run)); });
+  return c;
+}
 
 /** Cajas del escenario con las que la gente no puede chocar (sin suelo, alfombras, paredes lejanas ni lo que vuela). */
 function obstacles(scene: THREE.Scene, skip: THREE.Object3D[]): THREE.Box3[] {
@@ -78,7 +86,7 @@ const ACT_POSE: Record<string, [string, string[]]> = {   // acto → pose y cara
   stare: ["stand", ["shock", "confused", "disgust", "bored"]], laugh: ["laugh", ["happy"]], point: ["point", ["happy", "smug"]],
   clap: ["clap", ["happy", "smug"]], panic: ["panic", ["scared", "shock"]], follow: ["walk", ["happy", "love"]], lift: ["cheer", ["happy", "shock"]],
   sit_around: ["sit", ["bored", "confused", "smug", "bored"]], lineup: ["stand", ["bored", "angry", "confused"]],
-  vote: ["sit", ["smug", "angry", "happy"]], offer: ["stand", ["sad", "happy"]], flee: ["run", ["scared", "shock"]],
+  vote: ["sit", ["smug", "angry", "happy"]], offer: ["stand", ["sad", "happy"]], flee: ["run", ["scared", "shock"]], sing: ["stand", ["happy", "love", "happy"]], sled: ["sit", ["angry", "shock", "angry"]],
 };
 
 export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3D[], maker?: (i: number, j: number) => Member | null): CrowdObj | null {
@@ -92,7 +100,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
   const n = maker ? Math.min(n0, DETAIL_MAX) : n0;
   const group = new THREE.Group(); group.userData.air = true; scene.add(group);
   const detailed = !!maker && n <= DETAIL_MAX;
-  const people = Array.from({ length: n }, (_, i) => { const p = person(i * 7 + act.length, act === "lineup"); if (!detailed) group.add(p.g); if (act === "sit_around") { p.chair = chairFor(); group.add(p.chair); } return p; });
+  const people = Array.from({ length: n }, (_, i) => { const p = person(i * 7 + act.length, act === "lineup"); if (!detailed) group.add(p.g); if (act === "sit_around") { p.chair = chairFor(); group.add(p.chair); } if (act0 === "sled") { p.chair = sledFor(i); group.add(p.chair); } return p; });
   const members = detailed ? Array.from({ length: n }, (_, i) => { const m = maker!(i * 3 + act.length, i); if (m) { m.root.userData.s0 = m.root.scale.x; skip.push(m.root); } return m; }) : [];
   let rooms: THREE.Box3[] = [], solids: THREE.Box3[] = [];
   let boxes: THREE.Box3[] | null = null, anchorKey = "", spots: { x: number; z: number; ok: boolean; seat?: boolean; face?: number }[] = [];
@@ -193,13 +201,13 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       if (act === "follow") {   // conga: en fila detrás, siguiendo hacia donde va él, cada uno con su paso
         // la fila va hacia atrás de por donde viene, pero SIEMPRE hacia el fondo (nunca entre él y la cámara)
         let dx = -Math.sin(heading), dz = -Math.abs(Math.cos(heading)) - 0.45; const L = Math.hypot(dx, dz); dx /= L; dz /= L;
-        const back = 0.8 * (i + 1), side = 0.15 * Math.sin(i * 1.7);
+        const back = (act0 === "sled" ? 1.5 : 0.8) * (i + 1) + (act0 === "sled" ? 0.6 : 0), side = (act0 === "sled" ? 0.6 : 0.15) * Math.sin(i * 1.7);
         x = X + dx * back - dz * side; z = Z + dz * back + dx * side;
         if (Math.abs(x - X) < 0.75 && z > Z - 0.9) z = Z - 0.9;   // el primero, bien detrás de él
         PB.set(V0.set(x - 0.22, 0.05, z - 0.22), V1.set(x + 0.22, 1.8, z + 0.22)); ok = !solids.some((bx) => bx.intersectsBox(PB));
       } else { const s = spots[i]; if (!s) { p.g.visible = false; if (p.chair) p.chair.visible = false; return; } x = s.x; z = s.z; if (s.seat && p.chair) { p.chair.removeFromParent(); p.chair = undefined; }
         if (flee) { x += X - hx; z += Z - hz; const go = Math.max(0, bt - 0.25 - 0.06 * (i % 4)), sd = x >= X ? 1 : -1; x += sd * Math.min(1.0, go * 1.0); z -= Math.min(3.2, go * 2.6); } }   // en diagonal hacia el fondo: se alejan sin salirse del plano   // pegados a donde está él ahora y salen corriendo hacia su lado (sin salirse del plano)
-      p.g.visible = ok && !detailed; if (p.chair) p.chair.visible = ok && act === "sit_around";
+      p.g.visible = ok && !detailed; if (p.chair) p.chair.visible = ok && (act === "sit_around" || act0 === "sled");
       const sf = act === "follow" ? undefined : spots[i]?.face;
       // bailando se emparejan (22-12-2026: «que cada uno baile distinto»): el que tiene al lado baila con él, medio girados el uno hacia el
       // otro (nunca de espaldas a cámara); los que se quedan solos bailan hacia Earl
@@ -223,7 +231,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       else if (act === "lift") { aL = aR = 2.95 + 0.08 * Math.sin(t * 6 + ph); y = 0.03 * Math.sin(t * 4 + ph); mouthO = 1.0; }
       else if (act === "sit_around") { fL = fR = -0.6; aL = aR = 0.1; mouthO = 0.2; }
       else if (act === "lineup") { aL = aR = 0.08; lean = 0.02 * Math.sin(t * 1.3 + ph); mouthO = 0.1; }
-      const sit = act === "sit_around" || !!spots[i]?.seat;
+      const sit = act === "sit_around" || !!spots[i]?.seat || act0 === "sled";
       p.g.position.set(x, y, z); p.g.rotation.set(0, face, 0); p.g.scale.setScalar(p.h * Math.max(0.001, ease * (1 + 0.12 * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));   // aparecen con un rebote
       if (sit && p.chair) { p.chair.position.set(x, 0, z); p.chair.rotation.y = face; p.chair.scale.setScalar(1); }
       p.torso.rotation.set(lean, 0, sway);

@@ -141,5 +141,5 @@ def test_cut_fixes_always_on_without_clay_look():
     up = (RENDER / "src/upgrades.ts").read_text()
     assert "export const cutFix = () => true" in up
     toon = (RENDER / "src/Toon3D.tsx").read_text()
-    assert 'move === "whip" && cutFix()' in toon and "frameCast(c, cast, PERSON_M)" in toon
+    assert 'move === "whip" && cutFix()' in toon and "frameCast(c, cast, PERSON_M" in toon   # con gigante: PERSON_M * giantFrame(hero)
     assert 'has("clay_depth") && move === "whip"' not in toon

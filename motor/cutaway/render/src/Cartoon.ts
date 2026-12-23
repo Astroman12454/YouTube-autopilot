@@ -114,7 +114,7 @@ const rnd = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7
 /** Reacciones extremas de dibujos sobre la cabeza: ojos que se salen, mandíbula al suelo, vapor por las orejas, ojos de corazón o de
  *  dinero; y `flat` (aplastado como una tortita, vuelve con «boing»). Campo `take` del gráfico mascota. */
 export const JAW_DROP = 0.5;   // cuánto cae la mandíbula de `take: jaw_drop`, en radios de cabeza
-export const TAKES = ["eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny"] as const;
+export const TAKES = ["eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow"] as const;
 function iconTex(kind: "heart" | "money") {
   const cv = document.createElement("canvas"); cv.width = cv.height = 128; const c = cv.getContext("2d")!;
   if (kind === "heart") { c.fillStyle = "#ff2a5a"; c.beginPath(); c.moveTo(64, 112); c.bezierCurveTo(-20, 50, 30, -10, 64, 34); c.bezierCurveTo(98, -10, 148, 50, 64, 112); c.fill(); c.lineWidth = 8; c.strokeStyle = "#1d1d22"; c.stroke(); }
@@ -157,7 +157,7 @@ export function takePass(root: THREE.Object3D, take: string | undefined, bt: num
   if (take === "tiny") root.scale.setScalar(base * (1 - 0.6 * popScale(bt)));   // se encoge (sale con rebote)
   if (!head) return;
   const hs = memo(head, "hs", () => head.scale.x); head.scale.setScalar(take === "bighead" ? hs * bigHeadScale(bt) : hs);   // cabezón
-  if (!take || ["flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny"].includes(take)) { const r0 = MEMO.get(root)?.take as TakeRig | undefined; if (r0) r0.g.visible = false; return; }
+  if (!take || ["flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow"].includes(take)) { const r0 = MEMO.get(root)?.take as TakeRig | undefined; if (r0) r0.g.visible = false; return; }
   const rig = memo(root, "take", () => takeRig(head));
   rig.g.visible = !!take && take !== "flat";
   if (!rig.g.visible) return;
@@ -247,7 +247,7 @@ export function buildSmash(scene: THREE.Scene, kind: string) {
 
 /** Vehículos con el protagonista dentro (campo `ride` de la mascota): carrito del súper (de pie dentro), patinete, coche de choque y
  *  carrito de golf. Se mueven con él (walk/run/path) y las ruedas giran con la distancia. `lift` = cuánto sube el personaje. */
-export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney"] as const;
+export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski"] as const;
 export function buildRide(scene: THREE.Scene, kind: string) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
   const metal = toon(0xc8ccd4), dark = toon(0x1d1d22), red = toon(0xd6262e), white = toon(0xffffff), green = toon(0x2a8a4a);
@@ -281,14 +281,24 @@ export function buildRide(scene: THREE.Scene, kind: string) {
     box(0.92, 1.0, 0.92, brick, 0, 0.5, 0); for (let r = 0; r < 5; r++) box(0.94, 0.025, 0.94, mortar, 0, 0.18 + r * 0.19, 0);
     for (let r = 0; r < 5; r++) for (const sx of [-0.23, 0.23]) box(0.025, 0.17, 0.95, mortar, sx + (r % 2 ? 0.23 : 0), 0.27 + r * 0.19, 0);
     box(1.08, 0.12, 1.08, cap, 0, 1.04, 0); const soot = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), toon(0x3a3a40)); soot.position.set(0.28, 1.15, 0.3); soot.scale.set(1, 0.6, 1); g.add(soot);
+  } else if (kind === "jetski") {   // moto de agua de pie (23-12-2026, el regalo de la abuela): casco amarillo y blanco, manillar, y hielo que sale disparado detrás
+    lift = 0.33; const yel = toon(0xffc21a), wht = toon(0xf4f4f2); g.scale.setScalar(0.68);
+    const ball = (r: number, m: THREE.Material, x: number, y: number, z: number, sx: number, sy: number, sz: number) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 14), m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.castShadow = true; g.add(o); return o; };
+    ball(1, wht, 0, 0.22, 0, 0.48, 0.24, 1.25); ball(1, yel, 0, 0.36, 0.05, 0.44, 0.17, 1.12); ball(1, red, 0, 0.3, 0.55, 0.46, 0.12, 0.55);   // casco redondeado: blanco abajo, amarillo arriba y franja roja delante
+    box(0.5, 0.06, 1.0, dark, 0, 0.5, -0.15);   // plataforma para ir de pie (él va en el centro)
+    const pod = ball(1, yel, 0, 0.62, 0.62, 0.22, 0.2, 0.3); void pod; const col = box(0.1, 1.15, 0.1, dark, 0, 1.12, 0.52); col.rotation.x = -0.22;
+    box(0.78, 0.06, 0.06, dark, 0, 1.68, 0.4); box(0.11, 0.11, 0.11, red, -0.4, 1.68, 0.4); box(0.11, 0.11, 0.11, red, 0.4, 1.68, 0.4);   // manillar a la altura de sus manos
+    const spray = [...Array(10)].map((_, i) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.07 + 0.03 * (i % 3), 0), toon(0xdff2ff)); g.add(m); return m; });
+    wheels.length = 0; const upd = (d: number) => spray.forEach((m, i) => { const u = (d * 0.9 + i / 10) % 1; m.position.set(0.45 * Math.sin(i * 2.3) * (0.4 + u), 0.15 + 0.7 * u - 0.9 * u * u, -1.3 - 1.4 * u); m.scale.setScalar(1 - u * 0.7); });
+    upd(0); (g.userData as { spray?: (d: number) => void }).spray = upd;
   } else {   // golf: carrito con techo blanco
     lift = 0.22; box(0.95, 0.35, 1.3, white, 0, 0.38, 0); box(0.9, 0.05, 1.3, white, 0, 1.95, 0); [[-0.42, 0.6], [0.42, 0.6], [-0.42, -0.6], [0.42, -0.6]].forEach(([x, z]) => { box(0.04, 1.4, 0.04, metal, x, 1.25, z); wheel(0.16, x, z); });
     box(0.9, 0.08, 0.5, green, 0, 0.6, -0.3); box(0.35, 0.04, 0.04, dark, 0, 0.95, 0.5);
   }
   const climb = kind === "truck" || kind === "bar" || kind === "table";   // subirse: sube en 0,5 s al empezar el beat
   return { lift, climb, update(on: boolean, X: number, Z: number, heading: number, dist: number) {
-    g.visible = on; if (!on) return; g.position.set(X, 0, Z); g.rotation.y = heading;
-    wheels.forEach((w) => { w.rotation.x = dist / 0.12; });
+    g.visible = on; if (!on) return; g.position.set(X, 0, Z); g.rotation.y = kind === "jetski" ? heading : heading;   // la moto de agua siempre de perfil: así se lee
+    wheels.forEach((w) => { w.rotation.x = dist / 0.12; }); (g.userData as { spray?: (d: number) => void }).spray?.(dist);
   } };
 }
 
@@ -486,9 +496,18 @@ export function buildStink(scene: THREE.Scene, hide: Set<THREE.Material>) {
 }
 
 /** 7. Cosas que suben flotando a su alrededor (`fx: "hearts|notes|zzz|cash"`): corazones, notas, zetas de dormir o billetes. */
-export const STREAMS: Record<string, [string, string]> = { hearts: ["♥", "#ff3a7a"], notes: ["♪", "#7a3ad6"], zzz: ["Z", "#2a6ad6"], cash: ["$", "#2a9a4a"] };
+export const STREAMS: Record<string, [string, string]> = { hearts: ["♥", "#ff3a7a"], notes: ["♪", "#7a3ad6"], zzz: ["Z", "#2a6ad6"], cash: ["$", "#2a9a4a"], siren: ["WEE-OO", "#ff3b30"] };   // siren: le sale una alarma de coche por la boca (23-12-2026)
 export function buildStream(scene: THREE.Scene, hide: Set<THREE.Material>, kind: string) {
   const [txt, col] = STREAMS[kind] ?? STREAMS.hearts, tex = glyphTex(txt, col);
+  if (kind === "siren") {   // «WEE-OO» que salen disparados de la boca a los dos lados, rojo y naranja alternos, con ondas
+    const wide = (c2: string) => { const cv = document.createElement("canvas"); cv.width = 384; cv.height = 128; const c = cv.getContext("2d")!; c.font = "900 92px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+      c.lineWidth = 14; c.strokeStyle = "#ffffff"; c.strokeText(txt, 192, 68); c.fillStyle = c2; c.fillText(txt, 192, 68); const t2 = new THREE.CanvasTexture(cv); t2.colorSpace = THREE.SRGBColorSpace; return t2; };
+    const T = [wide("#ff3b30"), wide("#ff8a00")], ws = [...Array(4)].map((_, i) => sprite(T[i % 2], hide, scene));
+    return { update(on: boolean, p: THREE.Vector3 | null, t: number) {
+      ws.forEach((s, i) => { s.visible = on && !!p; if (!s.visible || !p) return; const u = (t * 1.1 + i / 4) % 1, sd = i % 2 ? 1 : -1, row = Math.floor(i / 2) - 0.5;
+        s.position.set(p.x + sd * (0.75 + 1.0 * u), p.y - 0.55 + row * 0.3 + 0.06 * Math.sin(t * 9 + i), p.z + 0.2); const k = u < 0.12 ? u / 0.12 : u > 0.82 ? (1 - u) / 0.18 : 1;
+        s.scale.set(0.72 * k, 0.24 * k, 1); }); } };
+  }
   const ss = [...Array(9)].map(() => sprite(tex, hide, scene));
   return { update(on: boolean, p: THREE.Vector3 | null, t: number) {
     ss.forEach((s, i) => { s.visible = on && !!p; if (!s.visible || !p) return; const u = (t * 0.55 + i / 9) % 1, sd = (i % 3) - 1;

@@ -28,3 +28,21 @@ def test_comer_y_beber_llegan_a_la_boca():
     assert "export const MOUTH_AT" in SRC and "SIP_TILT" in SRC and "o.userData.mouthK" in SRC
     assert "export const CONTAINERS" in SRC and "CONTAINERS.has(prop)) return true" in SRC   # el cubo, en la otra mano
     assert "hotdog: [0, 0, Math.PI / 2]" in SRC      # el perrito, atravesado
+
+
+INFO = (Path(__file__).resolve().parents[1] / "render" / "src" / "InfoScene.tsx").read_text(encoding="utf-8")
+
+
+def test_lo_que_se_lleva_no_baja_al_empezar_cada_frase():
+    line = [l for l in SRC.splitlines() if "TWO_HANDS.has(held) && CARRY_IDLE.has(p.pose)" in l][0]
+    assert "A.sh.rotation.set(-0.5, 0, s * 0.06)" in line     # sin multiplicar por la entrada del beat
+
+
+def test_quien_come_prueba_lo_que_lleva_el_otro():
+    assert 'turkey: "drumstick"' in INFO and "eat: tasteOf(grAll ?? gr, g)" in INFO
+    assert '"drumstick", "cookie"]' in SRC and "const drumstick = g(" in SRC
+
+
+def test_primer_plano_con_rotulo_deja_la_cabeza_debajo():
+    assert "FACE_BAND_BACK" in SRC and "faceBand = !!wide" in SRC
+    assert 'OVERLAY_SAFE_Y + (move === "face" ? FACE_BAND_LOW : 0)' in SRC
