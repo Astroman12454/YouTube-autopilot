@@ -24469,6 +24469,143 @@
    ]
   },
   {
+   "name": "roccodennight",
+   "desc": "Rocco's living room at night: the tiny tree son in its pot listening to a bedtime story",
+   "indoor": true,
+   "wall": "#5a4a7a",
+   "side": "#4e406c",
+   "floor": "#8a5a34",
+   "floorTex": [
+    "planks",
+    "#8a5a34",
+    "#7a4e2c"
+   ],
+   "light": [
+    "#ffe2b8",
+    "#ffd8a0",
+    "#5a4a3a",
+    1.9
+   ],
+   "props": [
+    [
+     "fireplace",
+     -2.6,
+     -2.75,
+     0,
+     {}
+    ],
+    [
+     "sofa",
+     2.9,
+     -2.3,
+     -0.2,
+     {
+      "c": "#c8823a"
+     }
+    ],
+    [
+     "bookshelf",
+     -4.8,
+     -2.7,
+     0,
+     {
+      "w": 1.2,
+      "h": 1.8,
+      "c": "#6a3a1e",
+      "seed": 4
+     }
+    ],
+    [
+     "plant",
+     4.9,
+     -2.9,
+     0,
+     {
+      "s": 0.9
+     }
+    ],
+    [
+     "tree_kid",
+     0.95,
+     -0.7,
+     -0.35,
+     {
+      "focus": true
+     }
+    ]
+   ],
+   "dress": false
+  },
+  {
+   "name": "roccodenwater",
+   "desc": "Rocco's living room in the morning: the tiny tree son in its pot being watered from a green watering can",
+   "indoor": true,
+   "wall": "#5a4a7a",
+   "side": "#4e406c",
+   "floor": "#8a5a34",
+   "floorTex": [
+    "planks",
+    "#8a5a34",
+    "#7a4e2c"
+   ],
+   "light": [
+    "#ffe2b8",
+    "#ffd8a0",
+    "#5a4a3a",
+    1.9
+   ],
+   "props": [
+    [
+     "fireplace",
+     -2.6,
+     -2.75,
+     0,
+     {}
+    ],
+    [
+     "sofa",
+     2.9,
+     -2.3,
+     -0.2,
+     {
+      "c": "#c8823a"
+     }
+    ],
+    [
+     "bookshelf",
+     -4.8,
+     -2.7,
+     0,
+     {
+      "w": 1.2,
+      "h": 1.8,
+      "c": "#6a3a1e",
+      "seed": 4
+     }
+    ],
+    [
+     "plant",
+     4.9,
+     -2.9,
+     0,
+     {
+      "s": 0.9
+     }
+    ],
+    [
+     "tree_kid",
+     0.95,
+     -0.7,
+     -0.35,
+     {
+      "focus": true,
+      "water": true
+     }
+    ]
+   ],
+   "dress": false
+  },
+  {
    "name": "treegrad",
    "dress": false,
    "desc": "college graduation on the lawn: stage with CLASS OF 2044 banner, graduates cheering, and the grown-up tree in a cap and gown",

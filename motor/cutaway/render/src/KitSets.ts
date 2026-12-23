@@ -1269,6 +1269,10 @@ export const PROPS: Record<string, PropFn> = {
     if (o.grad) { const cap = k.group(0, 1.3, 0, b); cap.scale.setScalar(1.5); k.cyl(0.12, 0.13, 0.07, 0x1d1d22, 0, 0, 0, cap, 14); const bd = k.box(0.34, 0.02, 0.34, 0x1d1d22, 0, 0.05, 0, 0.004, cap); bd.rotation.y = Math.PI / 4; k.ball(0.025, 0xffd23a, 0.14, 0.04, 0.12, cap); }
     if (o.tie) k.box(0.06, 0.18, 0.02, 0xd6262e, 0, 0.5, 0.42, 0.01, b);
     if (o.focus) { const f = k.group(0, 0.9 * s, 0.3 * s, g); f.userData.dist = 3.6 * s; k.focus = f; }   // insert: la carita del abeto
+    if (o.water) { const cg = k.group(0.62 * s, 1.75 * s, 0.25 * s, g); cg.rotation.z = 0.55; k.cyl(0.13, 0.15, 0.26, 0x3a9a4a, 0, 0, 0, cg, 16);   // la regadera inclinada sobre él y el chorro que le cae (23-12-2026)
+      const sp = k.cyl(0.02, 0.035, 0.36, 0x3a9a4a, -0.2, 0.06, 0, cg, 8); sp.rotation.z = 1.1; k.cyl(0.06, 0.035, 0.05, 0x2a7a3a, -0.36, -0.02, 0, cg, 10);
+      const drops = [...Array(14)].map(() => k.ball(0.035, 0x6ac8ff, 0, 0, 0, g));
+      k.ups.push((t: number) => { drops.forEach((d, i) => { const u = (t * 1.6 + i / 14) % 1; d.position.set(0.3 * s + 0.06 * Math.sin(i * 2.7), (1.62 - 0.55 * u) * s, 0.25 * s + 0.05 * Math.cos(i * 1.9)); d.scale.set(1, 1.6, 1); }); }); }
     k.ups.push((t: number) => { b.rotation.z = 0.04 * Math.sin(t * 2.1 + x); });
   },
   tree_grad(A, k, x, z, ry, o) { PROPS.tree_kid(A, k, x, z, ry, { ...o, s: o.s ?? 1.7, grad: true }); },   // el abeto ya mayor, con birrete

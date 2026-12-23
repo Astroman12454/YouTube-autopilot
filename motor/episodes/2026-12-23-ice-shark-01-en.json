@@ -1,0 +1,298 @@
+{
+ "episode_id": "2026-12-23-ice-shark-01-en",
+ "title": "POV: Rocco Caught A Shark Ice Fishing",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [
+  "squash_stretch"
+ ],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Idea elegida por Luis (Rocco 6): espiral corta con pez imposible; música mystery y sitios a medida",
+ "exp": {
+  "opening": "action_open",
+  "format": "story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "squash_stretch",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Rocco goes ice fishing, hammered on eggnog.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_icelake",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ICE FISHING",
+      "hi": "ON EGGNOG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "cheer",
+        "prop": "mug",
+        "mood": "stoned"
+       }
+      ],
+      "on": "ice",
+      "bg": "toon_icelake"
+     }
+    ]
+   },
+   "seen": {
+    "eggnog": "mug"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Six hours. Nothing.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_icelake",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "6 HOURS",
+      "hi": "LATER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "sit",
+        "prop": "mug",
+        "mood": "bored"
+       }
+      ],
+      "on": "Six",
+      "bg": "toon_icelake",
+      "timecard": "6 HOURS LATER"
+     },
+     {
+      "head": "NOTHING.",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "sit",
+        "mood": "sad"
+       }
+      ],
+      "on": "Nothing",
+      "bg": "toon_icelake"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Then something bites.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_icelakebite",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SOMETHING",
+      "hi": "BITES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "bites",
+      "bg": "toon_icelakebite",
+      "lines": "speed"
+     }
+    ]
+   },
+   "figurative": [
+    "bites"
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "He pulls out a great white shark. In Minnesota.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_icelakeshark",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A GREAT",
+      "hi": "WHITE SHARK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "recoil",
+        "mood": "shock",
+        "take": "eyes_pop"
+       }
+      ],
+      "on": "shark",
+      "bg": "toon_icelakeshark",
+      "crowd": "flee:4"
+     },
+     {
+      "head": "IN",
+      "hi": "MINNESOTA",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "shrug",
+        "mood": "stoned"
+       }
+      ],
+      "on": "Minnesota",
+      "bg": "toon_icelakeshark",
+      "news": "GREAT WHITE CAUGHT IN MINNESOTA LAKE"
+     }
+    ]
+   },
+   "seen": {
+    "shark": "shark"
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "The shark stares at his eggnog. He shares it.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_icelakeshark",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE SHARK",
+      "hi": "WANTS EGGNOG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "plead",
+        "prop": "mug",
+        "mood": "scared"
+       }
+      ],
+      "on": "stares",
+      "bg": "toon_icelakeshark"
+     },
+     {
+      "head": "HE",
+      "hi": "SHARES IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "give",
+        "mood": "happy"
+       }
+      ],
+      "on": "shares",
+      "bg": "toon_icelakeshare"
+     }
+    ]
+   },
+   "seen": {
+    "eggnog": "mug",
+    "shark": "shark"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Now they ice fish together every Sunday, and that's how",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_icelakebuddy",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "EVERY",
+      "hi": "SUNDAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "sit",
+        "prop": "mug",
+        "mood": "happy"
+       }
+      ],
+      "on": "Sunday",
+      "bg": "toon_icelakebuddy"
+     },
+     {
+      "head": "AND THAT'S",
+      "hi": "HOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "cheer",
+        "prop": "mug",
+        "mood": "stoned"
+       }
+      ],
+      "on": "how",
+      "bg": "toon_icelakebuddy"
+     }
+    ]
+   },
+   "seen": {
+    "shark": "shark"
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

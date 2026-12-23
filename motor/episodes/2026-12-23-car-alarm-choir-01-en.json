@@ -1,0 +1,328 @@
+{
+ "episode_id": "2026-12-23-car-alarm-choir-01-en",
+ "title": "POV: Rocco Sings Like A Car Alarm",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "upgrades": [
+  "squash_stretch"
+ ],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Idea elegida por Luis (Rocco 8): espiral de coro con voz de alarma; sitios y alarma a medida",
+ "exp": {
+  "opening": "action_open",
+  "format": "story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "squash_stretch",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Rocco joins the neighborhood Christmas choir, cooked on zaza.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_carolstreet",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "CHOIR",
+      "hi": "ON ZAZA",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "prop": "book",
+        "mood": "stoned"
+       }
+      ],
+      "on": "choir",
+      "bg": "toon_carolstreet",
+      "crowd": "sing:6",
+      "weather": "snow",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "He opens his mouth, and out comes a car alarm.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_carolstreet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE OPENS",
+      "hi": "HIS MOUTH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "prop": "book",
+        "mood": "shock"
+       }
+      ],
+      "on": "mouth",
+      "bg": "toon_carolstreet",
+      "crowd": "sing:6",
+      "weather": "snow",
+      "time_of_day": "night"
+     },
+     {
+      "head": "OUT COMES",
+      "hi": "A CAR ALARM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "scream",
+        "mood": "stoned"
+       }
+      ],
+      "on": "alarm",
+      "bg": "toon_carolstreet",
+      "crowd": "stare:6",
+      "fx": "siren",
+      "weather": "snow",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "figurative": [
+    "comes"
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "Every car on the street answers him.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_carolalarm",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "EVERY CAR",
+      "hi": "ANSWERS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "scream",
+        "mood": "stoned"
+       }
+      ],
+      "on": "answers",
+      "bg": "toon_carolalarm",
+      "fx": "siren",
+      "weather": "snow",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The choir runs for their lives.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_carolalarm",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE CHOIR",
+      "hi": "RUNS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "stoned"
+       }
+      ],
+      "on": "runs",
+      "bg": "toon_carolalarm",
+      "crowd": "flee:6",
+      "weather": "snow",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "The neighbor with the giant white house runs over.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_megahouse",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE NEIGHBOR",
+      "hi": "WITH THE GIANT HOUSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stand",
+        "mood": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.75,
+        "pose": "run",
+        "path": [
+         [
+          0.85,
+          -3.0
+         ],
+         [
+          0.72,
+          -0.4
+         ]
+        ],
+        "mood": "shock"
+       }
+      ],
+      "on": "neighbor",
+      "bg": "toon_megahouse",
+      "weather": "snow",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "He hires Rocco on the spot.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_megahouse",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE HIRES",
+      "hi": "ROCCO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "cheer",
+        "mood": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.72,
+        "pose": "give",
+        "prop": "cash",
+        "mood": "happy"
+       }
+      ],
+      "on": "hires",
+      "bg": "toon_megahouse",
+      "achievement": "NEW JOB: LIGHT SHOW",
+      "weather": "snow",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Now Rocco is his Christmas light show every night, and that's how",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_megashow",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "EVERY NIGHT",
+      "hi": "ROCCO IS THE SHOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "scream",
+        "mood": "stoned"
+       }
+      ],
+      "on": "show",
+      "bg": "toon_megashow",
+      "fx": "siren",
+      "crowd": "cheer:8",
+      "weather": "snow",
+      "time_of_day": "night"
+     },
+     {
+      "head": "AND THAT'S",
+      "hi": "HOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "stoned"
+       }
+      ],
+      "on": "how",
+      "bg": "toon_megashow",
+      "crowd": "cheer:8",
+      "weather": "snow",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}
