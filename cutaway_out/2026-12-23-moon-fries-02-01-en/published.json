@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-23-moon-fries-02-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2bc3d4eabbcce40bd33df8",
+      "cover_s": 3.43
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2bc3d4cdc497646c7c287c",
+      "cover_s": 3.43
+    }
+  },
+  "due_at": "2026-12-23T15:59:29.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798030290/mayday/episodes/2026-12-23-moon-fries-02-01-en/e3d7fec81e9a5226ef07.mp4"
+}
