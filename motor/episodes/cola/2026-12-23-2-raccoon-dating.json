@@ -91,7 +91,7 @@
    },
    {
     "id": "s2",
-    "narration": "Twelve contestants scream and run.",
+    "narration": "Twelve contestants scream in panic.",
     "framing": true,
     "pace": "fast",
     "visual": {
@@ -122,7 +122,7 @@
        ],
        "on": "Twelve",
        "bg": "toon_villa",
-       "crowd": "flee:12"
+       "crowd": "panic:12"
       }
      ]
     }

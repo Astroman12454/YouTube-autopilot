@@ -2020,7 +2020,7 @@ def _stage_role_shows(act: str, spec: str) -> bool:
 
 
 _CROWD_SHOWS = {"gritar": ("panic", "cheer", "chant", "flee"), "bailar": ("dance", "follow"), "reírse": ("laugh",), "aplaudir / celebrar": ("clap", "cheer", "dance"),
-                "correr": ("panic", "follow", "flee"), "sentarse": ("sit_around", "vote")}
+                "correr": ("panic", "follow", "flee"), "sentarse": ("sit_around",)}
 
 
 def _unseen_actions(ep: dict) -> list[str]:

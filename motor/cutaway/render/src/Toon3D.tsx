@@ -2892,6 +2892,9 @@ export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPa
       LA.sh.rotation.set(-0.8 * e, 0, -0.1); LA.el.rotation.set(-1.3 * e, 0, 0); return;
     // como «beber» (probado): la mano a la cara por delante
     case "phone": RA.sh.rotation.set(-1.0 * e - 0.1, 0, 0.42 * e); RA.el.rotation.set(-2.05 * e, 0, -0.35 * e); hold(RA, 1, 0.35); return;
+    // de puntillas (23-12-2026): las manos recogidas delante del pecho, colgando, y suben y bajan con cada paso. Antes los brazos
+    // iban abiertos a los lados (RIG) y se leía como un «tachán», igual que casi todas las demás poses
+    case "sneak": { const c = Math.sin(bt * 3.2); both((A, s) => { A.sh.rotation.set((-0.72 + 0.14 * c * s) * e, 0, s * 0.16 * e); A.el.rotation.set((-1.75 - 0.12 * c * s) * e, 0, -s * 0.28 * e); }); return; }
     case "cover": both((A, s) => { A.sh.rotation.set(-1.05 * e - 0.1, 0, s * 0.22 * e); A.el.rotation.set(-1.95 * e, 0, -s * 0.32 * e); }); return;
     case "clap": { const k = Math.abs(Math.sin(bt * 11)); both((A, s) => { A.sh.rotation.set(-1.0 * e, 0, s * (0.12 + 0.18 * k) * e); A.el.rotation.set(-1.0 * e, 0, -s * (0.55 - 0.25 * k) * e); }); return; }
     case "shiver": both((A, s) => { A.sh.rotation.set(-0.75 * e, 0, s * 0.1); A.el.rotation.set(-1.7 * e, 0, -s * 0.75 * e); }); return;
@@ -3091,6 +3094,7 @@ export function legsToTravel(lh: THREE.Object3D, rh: THREE.Object3D, p: { headin
 }
 export function cheat3q(h: number) { const a = Math.atan2(Math.sin(h), Math.cos(h)); return Math.abs(a) < 1.75 ? a * 0.68 : a; }
 /** Brazos del baile (19-12-2026): tres coreografías que se turnan cada 2 s (brazos alternos, «disco» y manos arriba), fundidas 0,3 s. */
+export const DANCE_SPIN_S = 3.2;   // s entre vuelta y vuelta del baile
 function danceArms(t: number, sd = 0): [number, number, number, number, number, number] {
   const b = t * 7.5, rou = (k: number): number[] => k === 0 ? [95 + 55 * Math.sin(b), 70, 95 - 55 * Math.sin(b), 70, 9 * Math.sin(b)]
     : k === 1 ? [100 + 62 * Math.sin(b * 0.5), 12, 100 - 62 * Math.sin(b * 0.5), 12, -10 * Math.sin(b * 0.5)]
@@ -3158,8 +3162,9 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
       body.position.y = -0.03 * k2 + 0.035 * sq + 0.006 * Math.sin(bt * 41); torso.rotation.x = 0.1 * e; torso.rotation.z = 0.02 * Math.sin(bt * 33); return; }
     case "hide": body.position.y = -0.4 * e; L.hip.rotation.x = R.hip.rotation.x = -1.25 * e; L.knee.rotation.x = R.knee.rotation.x = 2.0 * e;
       torso.rotation.x = 0.35 * e; torso.rotation.z = 0.012 * Math.sin(t * 50); return;
-    case "sneak": { const c = Math.sin(t * 3.2); body.position.y = -0.07 + 0.02 * Math.abs(c); torso.rotation.x = 0.22;
-      L.hip.rotation.x = -0.35 - 0.45 * Math.max(0, c); R.hip.rotation.x = -0.35 - 0.45 * Math.max(0, -c); L.knee.rotation.x = 0.55 + 0.6 * Math.max(0, c); R.knee.rotation.x = 0.55 + 0.6 * Math.max(0, -c); return; }
+    // de puntillas (23-12-2026): de medio perfil, agachado, con la rodilla arriba en cada paso largo y el cuerpo que se hunde al pisar
+    case "sneak": { const c = Math.sin(t * 3.2), up = Math.abs(c); body.rotation.y += -0.62 * e; body.position.y = (-0.13 + 0.05 * up) * e; torso.rotation.x = 0.26 * e;
+      L.hip.rotation.x = -0.3 - 1.0 * Math.max(0, c); R.hip.rotation.x = -0.3 - 1.0 * Math.max(0, -c); L.knee.rotation.x = 0.5 + 1.25 * Math.max(0, c); R.knee.rotation.x = 0.5 + 1.25 * Math.max(0, -c); return; }
     case "spin": body.rotation.y += Math.max(0, bt) * 9; body.position.y = 0.03 * Math.abs(Math.sin(t * 9)); return;
     case "bow": { const c = bt % 2.6, sm = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); };
       // 21-12-2026: se inclina y vuelve a subir (antes se quedaba doblado todo el beat y no se le veía la cara); repite cada 2,6 s
@@ -3212,9 +3217,14 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
     body.position.y = -SIT_DROP * 1.15; torso.rotation.x = -0.05;
   } else if (pose === "dance") {
     const b = Math.abs(Math.sin(t * 7.5)), dip = 1 - b;   // bote en cada golpe de música: baja doblando rodillas y sube
-    body.position.y = 0.09 * b - 0.05 * dip; body.rotation.z = 0.16 * Math.sin(t * 3.75); torso.rotation.y = 0.42 * Math.sin(t * 3.75); torso.rotation.x = 0.06 * dip;
-    body.position.x = 0.06 * Math.sin(t * 3.75);   // paso a un lado y al otro
-    L.hip.rotation.x = 0.4 * Math.sin(t * 7.5) - 0.2 * dip; R.hip.rotation.x = -0.4 * Math.sin(t * 7.5) - 0.2 * dip; L.knee.rotation.x = 0.25 + 0.45 * dip; R.knee.rotation.x = 0.25 + 0.45 * dip;
+    // 23-12-2026: el baile no se leía (en los vídeos reales parecía estar de pie con los brazos abiertos). Más cadera, paso lateral
+    // largo, la pierna de fuera sale a un lado en cada compás y una vuelta entera cada DANCE_SPIN_S
+    const sw = Math.sin(t * 3.75), u = (Math.max(0, t) % DANCE_SPIN_S) / DANCE_SPIN_S, sp = u > 0.8 ? (u - 0.8) / 0.2 : 0;
+    body.position.y = 0.13 * b - 0.07 * dip; body.rotation.z = 0.24 * sw; torso.rotation.y = 0.55 * sw; torso.rotation.x = 0.08 * dip;
+    body.position.x = 0.14 * sw;   // paso a un lado y al otro
+    body.rotation.y += Math.PI * 2 * sp * sp * (3 - 2 * sp);
+    L.hip.rotation.x = 0.4 * Math.sin(t * 7.5) - 0.25 * dip; R.hip.rotation.x = -0.4 * Math.sin(t * 7.5) - 0.25 * dip; L.knee.rotation.x = 0.25 + 0.7 * dip; R.knee.rotation.x = 0.25 + 0.7 * dip;
+    L.hip.rotation.z = -0.5 * Math.max(0, -sw); R.hip.rotation.z = 0.5 * Math.max(0, sw);
   }
 }
 // En un corte ya vemos la intención del gesto. Frenada suave sin depender del fotograma anterior.
@@ -3283,7 +3293,7 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   [[-0.03, 0.03], [0.03, 0.025]].forEach(([x, y]) => { const e = k.ball(0.035, 0x2a2a30, x, y, 0, trash_bag); e.scale.set(0.6, 1.4, 0.6); e.rotation.z = x * 12; });
   k.box(0.08, 0.06, 0.02, 0xf2d23a, 0.1, -0.24, 0.15, 0.005, trash_bag);   // un calcetín amarillo que asoma
   const card = g(0.09); k.box(0.13, 0.085, 0.006, 0x2a6ad6, 0, 0.02, 0, 0.008, card); k.box(0.13, 0.018, 0.007, 0xd6262e, 0, 0.045, 0, 0.002, card); k.box(0.04, 0.03, 0.007, 0xf2c84a, -0.035, 0.005, 0.001, 0.003, card);
-  const scanner = g(0.08); scanner.rotation.z = Math.PI; k.box(0.05, 0.13, 0.05, 0x2a2a30, 0, -0.02, 0, 0.012, scanner); const hd = k.box(0.09, 0.06, 0.07, 0xf2c22a, 0, 0.07, 0.03, 0.015, scanner); void hd;
+  const scanner = g(0.08); k.box(0.05, 0.13, 0.05, 0x2a2a30, 0, -0.02, 0, 0.012, scanner); const hd = k.box(0.09, 0.06, 0.07, 0xf2c22a, 0, 0.07, 0.03, 0.015, scanner); void hd;
   const beam = k.box(0.004, 0.004, 0.5, 0xff2a2a, 0, 0.07, 0.32, 0, scanner); (beam as THREE.Mesh).material = new THREE.MeshBasicMaterial({ color: 0xff2a2a, transparent: true, opacity: 0.85 });
   const string_lights = g(0.06); { const cs = [0xff3a3a, 0x3ad06a, 0xffd23a, 0x3a8aff, 0xff7ad0]; for (let q = 0; q < 14; q++) { const yy = -0.05 - q * 0.05, xx = 0.05 * Math.sin(q * 0.9);
     k.cyl(0.004, 0.004, 0.055, 0x2a5a2a, xx, yy, 0, string_lights, 5); const bl = k.ball(0.02, cs[q % 5], xx + 0.02, yy, 0.01, string_lights); bl.scale.set(0.8, 1.3, 0.8); (bl as THREE.Mesh).material = new THREE.MeshBasicMaterial({ color: cs[q % 5] }); } }
@@ -4192,7 +4202,7 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "") => (i: nu
   if (/popcorn/.test(role)) { const g = hold(LA); const bk = k.cyl(0.09, 0.065, 0.18, 0xf4f4f2, 0, 0.06, 0, g, 16); [0, 1, 2, 3, 4, 5].forEach((s) => { const st = k.box(0.03, 0.18, 0.004, 0xd6262e, Math.sin(s * 1.047) * 0.079, 0, Math.cos(s * 1.047) * 0.079, 0, bk); st.rotation.y = s * 1.047; });
     for (let j = 0; j < 11; j++) k.ball(0.03, 0xffe08a, Math.sin(j * 2.4) * 0.055, 0.1 + 0.02 * (j % 3), Math.cos(j * 2.4) * 0.055, bk); }
   if (role === "tray") { const g = hold(LA, 0); k.cyl(0.17, 0.17, 0.015, 0xb8bcc4, 0, 0.0, 0, g, 22); for (let q = 0; q < 6; q++) { const a = q * 1.047; k.cyl(0.025, 0.02, 0.04, 0xfbf8ee, Math.sin(a) * 0.1, 0.03, Math.cos(a) * 0.1, g, 10); k.ball(0.018, 0xc8603a, Math.sin(a) * 0.1, 0.055, Math.cos(a) * 0.1, g); } }   // bandeja de muestras con vasitos y albóndigas
-  if (/^offer/.test(role)) { const g = hold(RA); k.cyl(0.05, 0.045, 0.11, role === "offer_cocoa" ? 0xd6262e : 0xf4f4f2, 0, 0.03, 0, g, 14); k.cyl(0.044, 0.044, 0.01, 0x6a3a1e, 0, 0.085, 0, g, 14); [0, 1, 2].forEach((q) => k.ball(0.014, 0xffffff, -0.015 + q * 0.015, 0.095, 0.01 * (q - 1), g)); const h = k.mesh(new THREE.TorusGeometry(0.028, 0.009, 6, 12), role === "offer_cocoa" ? 0xd6262e : 0xf4f4f2, 0.055, 0.03, 0, 0.004, g); void h; }   // taza de chocolate con nubes
+  if (/^offer/.test(role)) { const g = hold(RA); g.scale.setScalar(1.9); k.cyl(0.05, 0.045, 0.11, role === "offer_cocoa" ? 0xd6262e : 0xf4f4f2, 0, 0.03, 0, g, 14); k.cyl(0.044, 0.044, 0.01, 0x6a3a1e, 0, 0.085, 0, g, 14); [0, 1, 2].forEach((q) => k.ball(0.014, 0xffffff, -0.015 + q * 0.015, 0.095, 0.01 * (q - 1), g)); const h = k.mesh(new THREE.TorusGeometry(0.028, 0.009, 6, 12), role === "offer_cocoa" ? 0xd6262e : 0xf4f4f2, 0.055, 0.03, 0, 0.004, g); void h; }   // taza de chocolate con nubes
   if (role === "foam") { const g = hold(RA); k.box(0.17, 0.26, 0.07, col4, 0, 0.12, 0, 0.03, g); k.box(0.065, 0.22, 0.06, col4, 0, 0.35, 0, 0.03, g); }
   if (/phone|film/.test(role)) { const g = hold(RA, role === "film" ? 0 : -0.5); k.box(0.075, 0.15, 0.014, 0x1d1d22, 0, 0.05, 0, 0.006, g); }
   if (/notes/.test(role)) { const g = hold(LA, -0.9); k.box(0.2, 0.27, 0.012, 0x8a5a2a, 0, 0.05, 0, 0.006, g); k.box(0.17, 0.22, 0.006, 0xfbf8ee, 0, 0.04, 0.008, 0.002, g);
@@ -4215,7 +4225,7 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "") => (i: nu
     const jumpy = p.pose === "recoil";   // se sobresalta con lo gordo que le pasa a él (lo decide Crowd3D)
     const base = jumpy ? "recoil" : role in BASE ? (seated && BASE[role] === "stand" ? "sit" : BASE[role]) : role && role !== "stand" && !seated ? role : p.pose;
     const bt = p.bt;
-    const busy = role in BASE && !/dance|laugh|drop/.test(role);   // con algo en las manos: de cara, apenas girado hacia él (si no, se ve la espalda y no el objeto)
+    const busy = role in BASE && !/dance|laugh|drop|offer/.test(role);   // quien le tiende la taza se gira hacia él   // con algo en las manos: de cara, apenas girado hacia él (si no, se ve la espalda y no el objeto)
     m.pose({ ...p, pose: base, mood: jumpy ? p.mood : MOOD[role] ?? p.mood, fx: seed, turn: busy && !p.fixed ? (p.turn || 0) * 0.3 : p.turn }, t, open, X, Z);
     head.rotation.x = 0;
     if (laptop) { laptop.visible = true; laptop.position.set(0, seated ? (p.fixed ? 0.8 : 0.62) : 0.95, seated && p.fixed ? 0.4 : 0.28); }   // en la reunión, encima de la mesa
@@ -4240,7 +4250,7 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "") => (i: nu
       case "dumbbell": { const c = 0.5 + 0.5 * Math.sin(t * 3.2); up(RA, 1, -0.35, -0.3 - 1.9 * c, 0.15); head.rotation.x = -0.05; break; }   // curl de bíceps
       case "think": break;
       case "tray": up(LA, -1, -1.0, -0.55, 0.15); break;   // la bandeja delante, a la altura del pecho
-      case "offer": case "offer_cocoa": up(RA, 1, -1.25 - 0.08 * Math.sin(t * 2.2), -0.2, 0.05); break;   // le tiende la taza
+      case "offer": case "offer_cocoa": up(RA, 1, -1.5 - 0.08 * Math.sin(t * 2.2), -0.1, 0.05); break;   // le tiende la taza
     }
     const lk = p as Person3D & { lookYaw?: number; lookW?: number };   // mira a él o al de al lado (lo decide Crowd3D)
     if (lk.lookYaw !== undefined && lk.lookW) { let rel = lk.lookYaw - body.rotation.y; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
@@ -4998,10 +5008,10 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       animateStage(stObj!, stS.step, t, stS.sbt, w1);
       if (stS.i === 0) stObj!.pieces.forEach((q) => { const s0 = (q.g.userData.s0 ??= q.g.scale.x) as number; q.g.scale.setScalar(s0 * Math.max(0.001, popScale(stage!.bt))); });   // las piezas aparecen con rebote
     }
-    { const go = launch === "go" ? Math.max(0, bt - 0.35) : 0;   // `"launch": "go"`: humo, llamarada y el cohete sube cada vez más rápido
-      rocketParts.forEach((o) => { if (o.userData.rocketBody) o.position.y = 2.2 * go * go + 0.6 * go + (go > 0 ? 0.04 * Math.sin(t * 60) : 0);
+    { const go = launch === "go" ? Math.max(0, bt - 0.05) : 0;   // `"launch": "go"`: humo, llamarada y el cohete sube cada vez más rápido
+      rocketParts.forEach((o) => { if (o.userData.rocketBody) o.position.y = 14 * go * go + 4 * go + (go > 0 ? 0.04 * Math.sin(t * 60) : 0);
         else if (o.userData.rocketFlame) { o.visible = go > 0; o.scale.set(1, 0.8 + 0.25 * Math.sin(t * 45), 1); }
-        else if (o.userData.rocketSmoke) { o.visible = launch === "go" && bt > 0.15; const u = Math.min(1, Math.max(0, bt - 0.15) / 1.6); o.children.forEach((c, j) => { const p0 = c.userData.p0 as THREE.Vector3 | undefined; if (!p0) return; c.position.set(p0.x * (1 + 1.4 * u), p0.y + 0.6 * u * (j % 3), p0.z * (1 + 0.8 * u)); c.scale.setScalar(0.3 + 1.1 * u); }); } }); }
+        else if (o.userData.rocketSmoke) { o.visible = launch === "go"; const u = Math.min(1, 0.35 + bt / 1.2); o.children.forEach((c, j) => { const p0 = c.userData.p0 as THREE.Vector3 | undefined; if (!p0) return; c.position.set(p0.x * (1 + 1.4 * u), p0.y + 0.6 * u * (j % 3), p0.z * (1 + 0.8 * u)); c.scale.setScalar(0.3 + 1.1 * u); }); } }); }
     nyeBalls.forEach((o) => { const u = ball === "drop" ? Math.min(1, Math.max(0, (bt - 0.3) / 2.4)) : ball === "down" ? 1 : 0, e = u * u * (3 - 2 * u);   // `"ball": "drop"`: baja por el mástil
       o.position.y = (o.userData.y0 as number) + ((o.userData.y1 as number) - (o.userData.y0 as number)) * e; });
     if (hero && w1) {

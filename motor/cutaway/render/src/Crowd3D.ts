@@ -9,9 +9,9 @@ import * as THREE from "three";
  * reconocimiento: en fila a sus lados, de frente, con gorra roja como la suya).
  */
 export const CROWD_ACTS = ["dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee"] as const;
-// 23-12-2026 (Luis: «que todo lo que se dice aparezca»): vote = sentados alrededor levantando la mano (votaciones, reuniones), offer = de pie
+// 23-12-2026 (Luis: «que todo lo que se dice aparezca»): vote = de pie a su alrededor levantando la mano (votaciones, reuniones), offer = de pie
 // tendiéndole una taza (le traen chocolate, café…), flee = gritan y salen corriendo hacia los lados (de perfil, nunca de espaldas).
-const ACT_BASE: Record<string, string> = { vote: "sit_around", offer: "stare", flee: "panic" };
+const ACT_BASE: Record<string, string> = { vote: "sit_around", offer: "stare", flee: "panic" };   // votan de pie a su alrededor: sentados a la mesa no se veían las manos
 
 const SKINS = [0xf2c8a0, 0xe0a878, 0xc68a5a, 0x8a5a3a, 0x5a3a24, 0xf6d6b8];
 const HAIRS = [0x2a1a10, 0x5a3a1a, 0xc8a060, 0x1d1d22, 0x8a4a2a, 0xd8d8d8];
@@ -183,7 +183,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
         if (Math.abs(x - X) < 0.75 && z > Z - 0.9) z = Z - 0.9;   // el primero, bien detrás de él
         PB.set(V0.set(x - 0.22, 0.05, z - 0.22), V1.set(x + 0.22, 1.8, z + 0.22)); ok = !solids.some((bx) => bx.intersectsBox(PB));
       } else { const s = spots[i]; if (!s) { p.g.visible = false; if (p.chair) p.chair.visible = false; return; } x = s.x; z = s.z; if (s.seat && p.chair) { p.chair.removeFromParent(); p.chair = undefined; }
-        if (flee) { const go = Math.max(0, bt - 0.25 - 0.06 * (i % 4)), sd = x >= X ? 1 : -1; x += sd * Math.min(6, go * 3.4); } }   // salen corriendo hacia su lado
+        if (flee) { x += X - hx; z += Z - hz; const go = Math.max(0, bt - 0.25 - 0.06 * (i % 4)), sd = x >= X ? 1 : -1; x += sd * Math.min(2.4, go * 2.2); } }   // pegados a donde está él ahora y salen corriendo hacia su lado (sin salirse del plano)
       p.g.visible = ok && !detailed; if (p.chair) p.chair.visible = ok && act === "sit_around";
       const sf = act === "follow" ? undefined : spots[i]?.face;
       // bailando se emparejan (22-12-2026: «que cada uno baile distinto»): el que tiene al lado baila con él, medio girados el uno hacia el
@@ -238,8 +238,8 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
           else if (hsh < 0.62 && nb) { lookYaw = Math.atan2(nb.x - x, nb.z - z); lookW = wE; if (sg % 2 === i % 2) chatOpen = wE * (0.25 + 0.45 * Math.abs(Math.sin(t * 9.5 + i * 2.1))); }
         }
         if (ok) {
-          m.pose({ lookYaw, lookW, fx: 0.5, pose: seated ? "sit" : jumpy ? "recoil" : pz, mood, bt: bt + 0.13 * i, turn: face, fixed: sf !== undefined, from: "stand", heading: act === "follow" ? heading : flee ? face : undefined,
-            dist: act === "follow" ? t * 1.3 + i * 0.4 : flee ? t * 3.4 + i * 0.5 : undefined }, t + i * 0.37, act === "chant" || act === "cheer" || act === "laugh" ? 0.5 + 0.5 * Math.abs(Math.sin(t * 7 + i)) : chatOpen, x, z);
+          m.pose({ lookYaw, lookW, fx: 0.5, pose: seated ? "sit" : jumpy ? "recoil" : pz, mood, bt: bt + 0.13 * i, turn: face, fixed: sf !== undefined, from: "stand", heading: act === "follow" ? heading : undefined,
+            dist: act === "follow" ? t * 1.3 + i * 0.4 : undefined }, t + i * 0.37, act === "chant" || act === "cheer" || act === "laugh" ? 0.5 + 0.5 * Math.abs(Math.sin(t * 7 + i)) : chatOpen, x, z);
           if (seated) m.root.position.z += -0.06 * Math.cos(face);
           const s0 = m.root.userData.s0 as number; m.root.scale.setScalar(s0 * Math.max(0.001, ease * (1 + 0.1 * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));
         }
