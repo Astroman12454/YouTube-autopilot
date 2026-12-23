@@ -72,3 +72,17 @@ def test_sello_legible_y_jamon_asado():
     assert "k: 0.62" not in INFO.split("export function stampSpot")[1].split("const Stamp")[0]   # ya no se encoge ni se va a un lado
     kit = (Path(__file__).resolve().parents[1] / "render" / "src" / "KitSets.ts").read_text(encoding="utf-8")
     assert "function roastHam(" in kit and kit.count("roastHam(A, k, g, hx") == 2
+
+
+def test_entrar_por_la_puerta_de_cerca_y_ojos_saltones_con_compania():
+    fr = (Path(__file__).resolve().parents[1] / "render" / "src" / "Framing.ts").read_text(encoding="utf-8")
+    assert "export function followIn(" in fr and "FOLLOW_MAX = 2.0, FOLLOW_FILL = 0.4" in fr
+    assert 'if (door === "enter" && !insert && cast.length === 1 && move !== "face") followIn(c, cast[0], PERSON_M);' in SRC
+    cartoon = (Path(__file__).resolve().parents[1] / "render" / "src" / "Cartoon.ts").read_text(encoding="utf-8")
+    assert "export const EYES_NEAR: [number, number] = [0.7, 0.45];" in cartoon and "setTakeNear(!!person2);" in SRC
+
+
+def test_moto_de_agua_con_forma_de_moto_de_agua():
+    cartoon = (Path(__file__).resolve().parents[1] / "render" / "src" / "Cartoon.ts").read_text(encoding="utf-8")
+    jet = cartoon.split('kind === "jetski") {')[1][:2600]
+    assert "ConeGeometry" in jet and "parabrisas" in jet and "asiento" in jet     # proa en punta, parabrisas y asiento

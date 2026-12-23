@@ -22,9 +22,9 @@ import { roomKey, lightGrid, panelCeiling } from "./ClayInterior";
 import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
 import { coverage } from "./RayCoverage";
 import { sweep, SWEEP } from "./CutMotion";
-import { frameCast, BIG, keepHeadsBelowTitle, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K } from "./Framing";
+import { frameCast, followIn, BIG, keepHeadsBelowTitle, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
-import { hatPass, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, throwArc, THROW_AT } from "./Cartoon";
+import { hatPass, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
 import { installKitSets, kitPiece, CROWD, WEATHER, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
@@ -5259,6 +5259,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
       poof.update(!insert && pu >= 0, w1.X, w1.Z, pu);
       smashObj?.update(!insert, w1.X + (hero.fx > 0.5 ? -0.85 : 0.85), w1.Z - 0.1, bt);
       if (tvObj) { tvObj.visible = !insert; tvObj.position.set(w1.X + (hero.fx > 0.5 ? -1.1 : 1.1) * (smashObj ? -1 : 1), 0, w1.Z - 0.4); tvObj.rotation.y = (hero.fx > 0.5 ? 1 : -1) * (smashObj ? -0.35 : 0.35); }
+      setTakeNear(!!person2);
       takePass(e3.root, hero.take, hero.bt, t);   // reacciones extremas y aplastado
       if (hero.scale && !insert) {   // GIGANTE (23-12-2026, Earl y las 47 galletas): «scale» = cuántas veces su tamaño; con take «grow» crece en 1,1 s con rebote
         e3.root.scale.multiplyScalar(giantK(hero)); }
@@ -5393,6 +5394,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
     }
     setWideFrame(!!wide);
     if (!insert && !stF && !talkFocus && move !== "face" && (cutFix() || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M * (insert ? 1 : giantFrame(hero)));
+    if (door === "enter" && !insert && cast.length === 1 && move !== "face") followIn(c, cast[0], PERSON_M);   // quien entra por la puerta se ve de cerca
       if (!insert && giantK(hero) > 1 && cast[0]) { const f = new THREE.Vector3(cast[0].X, 0, cast[0].Z).project(c), d = Math.max(0, f.y + 0.56); c.projectionMatrix.elements[9] += d; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }   // gigante: los pies abajo, sin suelo vacío debajo   // en el plano del que habla no se abre para meter a los dos
     if (punch && !insert && !stF && !stS && !talkFocus && !move && !hero?.pov && cast.length && cast.length <= 2) punchIn(c, cast, PERSON_M * giantFrame(hero));   // corte de relleno = plano medio (con rótulos de franja también: lo decide InfoScene.bandOnly)
     if (noCaptions() && !insert && !hero?.pov && cast.length && giantK(hero) <= 1) punchIn(c, cast, PERSON_M, NOCAP_K);   // sin subtítulos, el personaje ocupa el hueco de abajo

@@ -117,6 +117,11 @@ const rnd = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7
 /** Reacciones extremas de dibujos sobre la cabeza: ojos que se salen, mandíbula al suelo, vapor por las orejas, ojos de corazón o de
  *  dinero; y `flat` (aplastado como una tortita, vuelve con «boing»). Campo `take` del gráfico mascota. */
 export const JAW_DROP = 0.5;   // cuánto cae la mandíbula de `take: jaw_drop`, en radios de cabeza
+/** OJOS SALTONES CON ALGUIEN AL LADO (23-12-2026, «la casa equivocada»: los ojos salían hacia la abuela y le tapaban la cabeza). Con un
+ *  segundo personaje en el plano salen menos y crecen menos: [cuánto salen, cuánto crecen] (solo: 1,6 y 0,9). */
+export const EYES_NEAR: [number, number] = [0.7, 0.45];
+let takeNear = false;
+export const setTakeNear = (v: boolean) => { takeNear = v; };
 export const TAKES = ["eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow"] as const;
 function iconTex(kind: "heart" | "money") {
   const cv = document.createElement("canvas"); cv.width = cv.height = 128; const c = cv.getContext("2d")!;
@@ -165,7 +170,7 @@ export function takePass(root: THREE.Object3D, take: string | undefined, bt: num
   rig.g.visible = !!take && take !== "flat";
   if (!rig.g.visible) return;
   const sp = popScale(bt), R = rig.R, c = rig.c;
-  rig.pop.forEach((e, i) => { e.visible = take === "eyes_pop"; e.position.z = c.z + 0.8 * R + 1.6 * R * sp; e.scale.setScalar(0.7 + 0.9 * sp + 0.05 * Math.sin(t * 30 + i)); });
+  rig.pop.forEach((e, i) => { e.visible = take === "eyes_pop"; e.position.z = c.z + 0.8 * R + (takeNear ? EYES_NEAR[0] : 1.6) * R * sp; e.scale.setScalar(0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp + 0.05 * Math.sin(t * 30 + i)); });
   rig.jaw.visible = take === "jaw_drop";
   if (take === "jaw_drop") { const ws = head.getWorldScale(new THREE.Vector3()).x, hy = head.getWorldPosition(new THREE.Vector3()).y; const drop = Math.min(JAW_DROP * R, Math.max(0, (hy - 0.15) / ws - 0.55 * R)) * sp; /* hasta el pecho (23-12-2026: con 2,2 llegaba por debajo de las rodillas y se leía como una mancha negra tapando el cuerpo) */ rig.jaw.position.y = c.y - 0.5 * R - drop / 2; rig.jaw.position.z = c.z + 1.05 * R; const H = drop + 0.4 * R; const [mo, tg] = rig.jaw.children; mo.scale.set(1, H / (0.84 * R), 0.45); tg.position.y = -H / 2 + 0.25 * R; }
   rig.steam.forEach((m, i) => { m.visible = take === "steam"; if (!m.visible) return; const u = ((t * 1.6 + i * 0.25) % 1); m.position.set(c.x + m.userData.side * (1.25 * R + 0.5 * R * u), c.y + 1.8 * R * u, c.z + 0.2 * R); m.scale.setScalar((0.7 + 1.6 * u) * (u > 0.8 ? (1 - u) * 5 : 1)); });
@@ -287,9 +292,20 @@ export function buildRide(scene: THREE.Scene, kind: string) {
   } else if (kind === "jetski") {   // moto de agua de pie (23-12-2026, el regalo de la abuela): casco amarillo y blanco, manillar, y hielo que sale disparado detrás
     lift = 0.33; const yel = toon(0xffc21a), wht = toon(0xf4f4f2); g.scale.setScalar(0.68);
     const ball = (r: number, m: THREE.Material, x: number, y: number, z: number, sx: number, sy: number, sz: number) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 14), m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.castShadow = true; g.add(o); return o; };
-    ball(1, wht, 0, 0.22, 0, 0.48, 0.24, 1.25); ball(1, yel, 0, 0.36, 0.05, 0.44, 0.17, 1.12); ball(1, red, 0, 0.3, 0.55, 0.46, 0.12, 0.55);   // casco redondeado: blanco abajo, amarillo arriba y franja roja delante
+    // CASCO CON FORMA DE MOTO DE AGUA (23-12-2026, vista previa de «la abuela en moto de agua»: tres elipses planas se leían como un huevo
+    // frito o una pulidora). Quilla blanca con la proa en punta y levantada, cubierta amarilla, capó alto delante, parabrisas, asiento
+    // detrás de él, franjas rojas a los lados y tobera atrás.
+    ball(1, wht, 0, 0.24, -0.12, 0.5, 0.26, 1.12);
+    { const bow = new THREE.Mesh(new THREE.ConeGeometry(0.5, 1.0, 20), wht); bow.rotation.x = Math.PI / 2 - 0.16; bow.position.set(0, 0.32, 1.2); bow.scale.set(1, 1, 0.5); bow.castShadow = true; g.add(bow);
+      const nose = new THREE.Mesh(new THREE.ConeGeometry(0.4, 0.85, 20), yel); nose.rotation.x = Math.PI / 2 - 0.2; nose.position.set(0, 0.47, 1.1); nose.scale.set(1, 1, 0.45); g.add(nose); }
+    ball(1, yel, 0, 0.44, 0.0, 0.43, 0.2, 1.0);
+    ball(1, yel, 0, 0.68, 0.66, 0.31, 0.3, 0.52);   // capó
+    { const ws = box(0.42, 0.26, 0.04, toon(0x24384c), 0, 1.0, 0.7); ws.rotation.x = -0.5; }   // parabrisas
+    box(0.3, 0.16, 0.5, dark, 0, 0.64, -0.6); box(0.32, 0.14, 0.14, dark, 0, 0.7, -0.84);   // asiento y su respaldo
+    [-1, 1].forEach((sx) => { const st = box(0.03, 0.11, 1.7, red, sx * 0.45, 0.36, 0.0); void st; });   // franjas
+    box(0.22, 0.12, 0.12, dark, 0, 0.3, -1.1);   // tobera
     box(0.5, 0.06, 1.0, dark, 0, 0.5, -0.15);   // plataforma para ir de pie (él va en el centro)
-    const pod = ball(1, yel, 0, 0.62, 0.62, 0.22, 0.2, 0.3); void pod; const col = box(0.1, 1.15, 0.1, dark, 0, 1.12, 0.52); col.rotation.x = -0.22;
+    const col = box(0.1, 0.95, 0.1, dark, 0, 1.22, 0.5); col.rotation.x = -0.22;
     box(0.78, 0.06, 0.06, dark, 0, 1.68, 0.4); box(0.11, 0.11, 0.11, red, -0.4, 1.68, 0.4); box(0.11, 0.11, 0.11, red, 0.4, 1.68, 0.4);   // manillar a la altura de sus manos
     const spray = [...Array(10)].map((_, i) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.07 + 0.03 * (i % 3), 0), toon(0xdff2ff)); g.add(m); return m; });
     wheels.length = 0; const upd = (d: number) => spray.forEach((m, i) => { const u = (d * 0.9 + i / 10) % 1; m.position.set(0.45 * Math.sin(i * 2.3) * (0.4 + u), 0.15 + 0.7 * u - 0.9 * u * u, -1.3 - 1.4 * u); m.scale.setScalar(1 - u * 0.7); });

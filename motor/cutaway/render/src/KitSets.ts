@@ -392,12 +392,14 @@ export const PROPS: Record<string, PropFn> = {
     if (o.endL !== false) chairIn(k, g, -w / 2 - 0.42, 0, Math.PI / 2, 0x6a3a1e); chairIn(k, g, w / 2 + 0.42, 0, -Math.PI / 2, 0x6a3a1e);   // endL: false = paso libre por la izquierda (entra por la puerta)
     const hx = o.hx ?? 0; k.cyl(0.36, 0.36, 0.03, 0xe8e8f0, hx, 0.81, 0.12, g, 24); const ham = roastHam(A, k, g, hx, 0.99, 0.12, 0.24);   // del tamaño de un jamón: no tapa las caras de los que cenan
     if (o.focus) { k.focus = ham; ham.userData.dist = 2.2; }   // insert: el jamón de cerca con su bandeja y la mesa
-    [[-1.0, 0x3f9a44], [0.95, 0xf2e2b0], [1.35, 0x8a2a6a]].forEach(([px, c]) => { k.cyl(0.2, 0.15, 0.13, 0xffffff, px, 0.86, 0.15, g, 16); k.ball(0.14, c, px, 0.93, 0.15, g).scale.set(1, 0.55, 1); });
+    [[-1.0, 0x3f9a44], [0.95, 0xf2e2b0], [1.35, 0x8a2a6a]].forEach(([px, c]) => { if (Math.abs(px - hx) < 0.75) px = hx + (hx > 0 ? -0.85 : 0.85);   // ninguna fuente metida en el jamón (tapaba su parte de delante en el plano de cerca)
+      k.cyl(0.2, 0.15, 0.13, 0xffffff, px, 0.86, 0.15, g, 16); k.ball(0.14, c, px, 0.93, 0.15, g).scale.set(1, 0.55, 1); });
     [-0.55, 0.6].forEach((px) => { k.cyl(0.025, 0.025, 0.32, 0xfaf4e4, px, 0.96, 0.3, g, 8); const f = glow(A, k.ball(0.04, 0xffc41a, px, 1.17, 0.3, g), 0xffc41a, 1.0); k.ups.push((t: number) => f.scale.set(1, 1.5 + 0.3 * Math.sin(t * 9 + px), 1)); }); },
   holiday_table(A, k, x, z, ry, o) { const w = o.w ?? 3.4, g = G(k, x, z, ry, "table"); k.box(w, 0.07, 1.0, 0xb0202a, 0, 0.76, 0, 0.02, g); legs4(k, g, w - 0.1, 0.9, 0.74, 0x6a3a1e, 0.07);
     [-w / 2 + 0.45, w / 2 - 0.45].forEach((cx) => chairIn(k, g, cx, -0.8, 0, 0x6a3a1e));
     const hx = o.hx ?? -1.0; k.cyl(0.55, 0.55, 0.04, 0xe8e8f0, hx, 0.82, 0, g, 24); const ham = roastHam(A, k, g, hx, 1.14, 0, 0.4); if (o.focus) { k.focus = ham; ham.userData.dist = 3.2; }   // insert: el jamón de cerca (23-12-2026) const glaze = k.ball(0.34, 0xa8482a, hx, 1.26, 0, g); glaze.scale.set(1.2, 0.6, 0.9);
-    [[0.3, 0x3f9a44], [0.9, 0xf2e2b0], [1.35, 0x8a2a6a]].forEach(([px, c]) => { k.cyl(0.2, 0.15, 0.13, 0xffffff, px, 0.86, 0.05, g, 16); k.ball(0.14, c, px, 0.93, 0.05, g).scale.set(1, 0.55, 1); });
+    [[0.3, 0x3f9a44], [0.9, 0xf2e2b0], [1.35, 0x8a2a6a]].forEach(([px, c]) => { if (Math.abs(px - hx) < 1.1) px = hx + (hx > 0 ? -1.2 : 1.2);
+      k.cyl(0.2, 0.15, 0.13, 0xffffff, px, 0.86, 0.05, g, 16); k.ball(0.14, c, px, 0.93, 0.05, g).scale.set(1, 0.55, 1); });
     [-0.3, 0.6].forEach((px) => { k.cyl(0.025, 0.025, 0.32, 0xfaf4e4, px, 0.96, -0.3, g, 8); const f = glow(A, k.ball(0.04, 0xffc41a, px, 1.17, -0.3, g), 0xffc41a, 1.0); k.ups.push((t: number) => f.scale.set(1, 1.5 + 0.3 * Math.sin(t * 9 + px), 1)); }); },
   /** Escalera contra la pared con la puerta de arriba encendida y el padre en bata en el rellano. */
   dad_stairs(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); const n = 6, sw = 0.28, sh = 0.17, x0 = -1.7;

@@ -37,6 +37,22 @@ export function frameCast(c: THREE.PerspectiveCamera, actors: Mark[], heightM: n
 }
 export const BIG = 1.2;
 
+/** ENTRAR POR LA PUERTA SE VE DE CERCA (23-12-2026, vista previa de «la casa equivocada»: al entrar, el personaje salía al fondo, a un
+ *  cuarto del alto, y medio plano era suelo vacío; el plano duraba 0,6 s y no le daba tiempo a acercarse). Mientras está lejos, la
+ *  imagen se acerca a él (zoom óptico alrededor de sus pies, como mucho ×FOLLOW_MAX) hasta que ocupa lo mismo que en un plano normal,
+ *  y lo trae a medias hacia el centro. Según avanza hacia la cámara el zoom se deshace solo. No mueve a nadie ni cambia el decorado. */
+export const FOLLOW_MAX = 2.0, FOLLOW_FILL = 0.4, FOLLOW_FEET = 1 - 2 * 1400 / 1920;
+export function followIn(c: THREE.PerspectiveCamera, a: Mark, heightM: number): number {
+  const f = new THREE.Vector3(a.X, 0, a.Z).project(c), h = new THREE.Vector3(a.X, heightM, a.Z).project(c);
+  const tall = Math.abs(h.y - f.y) / 2; if (!(tall > 0.01)) return 1;
+  const k = Math.min(FOLLOW_MAX, FOLLOW_FILL / tall); if (k <= 1.02) return 1;
+  const e = c.projectionMatrix.elements, cx = f.x * 0.5 - k * f.x;   // tras el zoom queda a mitad de camino del centro
+  const fy = Math.min(f.y, FOLLOW_FEET);   // y los pies bajan a donde van siempre, justo sobre los subtítulos
+  e[0] *= k; e[5] *= k; e[8] = k * e[8] - cx; e[9] = k * e[9] - (fy - k * f.y);
+  c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+  return k;
+}
+
 /** PLANO MEDIO DE RELLENO (23-12-2026, revisión de fotogramas de vídeos reales): cuando una frase dura más de 2 s el plan de planos
  *  mete un corte «de relleno», pero la cámara solo se movía de lado con el personaje al mismo tamaño y en pantalla seguía la misma
  *  imagen 3–4 s («The app texts the owner», vídeo del timbre). Ahora ese corte se acerca: zoom óptico ×PUNCH (×PUNCH_TWO con dos
