@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-23-ice-shark-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2c0a9328a704705db87e6b",
+      "cover_s": 6.37
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2c0a94bec2c2a8542e5924",
+      "cover_s": 6.37
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2c0a9445634be0ca29f47c",
+      "cover_s": 6.37
+    }
+  },
+  "due_at": "2026-12-23T19:29:21.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798048402/mayday/episodes/2026-12-23-ice-shark-01-en/09d8833c4e172ad60828.mp4"
+}
