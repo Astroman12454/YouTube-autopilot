@@ -1819,9 +1819,9 @@ function xmasyard(): Built {
   const mb = k.group(HX + 2.1, 1.3, HZ + 1.13 * S + 0.06); mb.userData.air = true; k.box(0.82, 1.1, 0.12, 0x8a8e96, 0, 0, 0, 0.03, mb);
   const ms = xmasScreen(k, 0.72, 0.98, "meter"); ms.position.z = 0.07; mb.add(ms); if (mode === "on") k.focus = ms;
   // pinos
-  const PINES: [number, number, number][] = [[6.6, -3.2, 1.6], [-6.5, -4.6, 1.4], [6.0, -6.8, 1.6], [-6.2, -12, 1.9]];
+  const PINES: [number, number, number][] = [...(mode === "wrap" || mode === "on" || mode === "blackout" ? [[2.3, -1.75, 1.25] as [number, number, number]] : []), [6.6, -3.2, 1.6], [-6.5, -4.6, 1.4], [6.0, -6.8, 1.6], [-6.2, -12, 1.9]];   // el primero, junto a él: «wraps the trees» se ve en el plano cerrado (23-12-2026)
   PINES.forEach(([x, z, s], i) => k.pine(x, z, s, 0x2e7a4a, i));
-  if (mode) stringLights(k, PINES.slice(0, 3).flatMap(([x, z, s]) => pineSpiral(x, z, s)), lit, 0.22, 0.06, 2);
+  if (mode) stringLights(k, PINES.slice(0, PINES.length - 1).flatMap(([x, z, s]) => pineSpiral(x, z, s)), lit, 0.22, 0.06, 2);
   // coche de Earl en la entrada (en «wrap» y después, cubierto de luces)
   const car = k.car(0xd6262e, -5.0, -0.9, Math.PI / 2);
   if (mode) { const cw = (lx: number, ly: number, lz: number): [number, number, number] => [-5.0 + lz, ly, -0.9 - lx];
@@ -1829,7 +1829,9 @@ function xmasyard(): Built {
       [cw(0.9, 1.47, 0.82), cw(-1.3, 1.47, 0.82), cw(-1.3, 1.47, -0.82), cw(0.9, 1.47, -0.82), cw(0.9, 1.47, 0.82)]], lit, 0.22, 0.06, 3); }
   void car;
   snowman(k, 4.6, -1.0);
-  const post = k.solid(k.group(2.6, 0, -0.4), "mailbox"); k.cyl(0.05, 0.05, 1.0, 0x5a3a24, 0, 0.5, 0, post); k.box(0.5, 0.36, 0.3, 0x1d1d22, 0, 1.1, 0, 0.14, post);
+  const post = k.solid(k.group(-1.5, 0, -1.2), "mailbox"); k.cyl(0.05, 0.05, 1.0, 0x5a3a24, 0, 0.5, 0, post); k.box(0.5, 0.36, 0.3, 0x1d1d22, 0, 1.1, 0, 0.14, post);
+  if (mode) stringLights(k, [Array.from({ length: 9 }, (_, i) => [-1.5 + 0.09 * Math.cos(i * 2.1), 0.1 + i * 0.11, -1.2 + 0.09 * Math.sin(i * 2.1)] as [number, number, number]),
+    [[-1.76, 0.92, -1.03], [-1.24, 0.92, -1.03], [-1.24, 1.29, -1.03], [-1.76, 1.29, -1.03], [-1.76, 0.92, -1.03]]], lit, 0.22, 0.06, 4);   // el buzón, envuelto en luces
   streetLamp(k, -7.4, 1.2, !dark); streetLamp(k, 8.8, 0.4, !dark);
   if (!mode) {   // antes de colgarlas: cajas de luces apiladas y escalera apoyada en la casa
     const bx = k.solid(k.group(3.0, 0, -2.4), "prop"); [[0, 0], [0.62, 0], [0.3, 1]].forEach(([x, r], i) => { k.box(0.6, 0.36, 0.42, 0x2a8a4a, x, 0.18 + r * 0.36, 0, 0.03, bx); label(k, ["LIGHTS"], 0.5, 0.16, "#2a8a4a", "#ffffff", 3.0 + x, 0.2 + r * 0.36, -2.18); void i; });

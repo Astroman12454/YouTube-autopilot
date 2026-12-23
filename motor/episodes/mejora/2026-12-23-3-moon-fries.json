@@ -135,15 +135,14 @@
         {
          "type": "mascot",
          "who": "earl",
-         "x": 0.5,
+         "x": 0.3,
          "pose": "hide",
          "mood": "scared",
          "prop": "fries"
         }
        ],
        "on": "hides",
-       "bg": "toon_launchpad",
-       "timecard": "LIFTOFF IN 3, 2, 1"
+       "bg": "toon_launchpad"
       },
       {
        "head": "3, 2, 1...",

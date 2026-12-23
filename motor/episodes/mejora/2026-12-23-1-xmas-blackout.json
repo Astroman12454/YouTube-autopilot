@@ -108,8 +108,8 @@
         {
          "type": "mascot",
          "who": "earl",
-         "x": 0.5,
-         "pose": "give",
+         "x": 0.32,
+         "pose": "point",
          "mood": "happy",
          "prop": "string_lights"
         }
@@ -125,7 +125,7 @@
         {
          "type": "mascot",
          "who": "earl",
-         "x": 0.5,
+         "x": 0.88,
          "pose": "point",
          "mood": "happy",
          "prop": "string_lights"

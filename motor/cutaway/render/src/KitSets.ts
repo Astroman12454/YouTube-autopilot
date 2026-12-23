@@ -980,7 +980,10 @@ export const PROPS: Record<string, PropFn> = {
     for (let i = 0; i < 7; i++) for (let j = 0; j < 2; j++) if (i !== 3 || j > 0) roll(-1.08 + i * 0.36, 0.15 + j * 0.3, 0);   // muralla con la puerta
     for (let i = 0; i < 7; i += 2) roll(-1.08 + i * 0.36, 0.75, 0);   // almenas
     [-1, 1].forEach((s2) => { for (let j = 0; j < 4; j++) for (let q = 0; q < 2; q++) roll(s2 * 1.35 + (q - 0.5) * 0.36, 0.15 + j * 0.3, 0.15);   // torres
-      roll(s2 * 1.35, 1.35, 0.15); k.cyl(0.02, 0.02, 0.6, 0x6a4a2a, s2 * 1.35, 1.75, 0.15, g, 6); k.box(0.4, 0.26, 0.01, s2 > 0 ? 0xd6262e : 0x2a6ad6, s2 * 1.35 + 0.2, 1.92, 0.15, 0.004, g); });
+      roll(s2 * 1.35, 1.35, 0.15); k.cyl(0, 0.44, 0.62, s2 > 0 ? 0xd6262e : 0x2a6ad6, s2 * 1.35, 1.81, 0.15, g, 16);   // tejado cónico: se lee como castillo
+      k.cyl(0.02, 0.02, 0.5, 0x6a4a2a, s2 * 1.35, 2.3, 0.15, g, 6); k.box(0.4, 0.26, 0.01, s2 > 0 ? 0xd6262e : 0x2a6ad6, s2 * 1.35 + 0.2, 2.42, 0.15, 0.004, g); });
+    k.box(0.32, 0.36, 0.02, 0x2a1d14, 0, 0.19, 0.19, 0.05, g);   // puerta
+    A.label(k, ["KINGDOM"], 1.3, 0.26, "#ffd23a", "#2a1d14", x + Math.sin(ry) * 0.25 * (o.s ?? 1), 1.28 * (o.s ?? 1), z + Math.cos(ry) * 0.25 * (o.s ?? 1), ry);
     const cr = k.group(0, 0.98, 0, g); k.cyl(0.2, 0.2, 0.13, 0xf2c22a, 0, 0, 0, cr, 16); for (let i = 0; i < 5; i++) k.cyl(0, 0.05, 0.14, 0xf2c22a, Math.sin(i * 1.26) * 0.18, 0.13, Math.cos(i * 1.26) * 0.18, cr, 4); g.scale.setScalar(o.s ?? 1); },
   suitcase_pile(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "boxes"); const n = o.n ?? 11, cols = [0xd6262e, 0x2a6ad6, 0x6ac04a, 0xd8a838, 0x8a2ad6, 0xf28ab8, 0x3a3a40, 0xe86a1a];   // maletas de la suegra (23-12-2026)
     let i = 0; for (let row = 0; i < n; row++) { const m = Math.max(1, 4 - row); for (let j = 0; j < m && i < n; j++, i++) { const xx = (j - (m - 1) / 2) * 0.62, y = 0.2 + row * 0.42, c = cols[i % cols.length];
