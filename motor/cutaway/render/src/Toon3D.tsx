@@ -3031,9 +3031,14 @@ export const MOUTH_AT: [number, number, number] = [0.02, 0.12, 0.37], MOUTH_REAC
 export const SIP_TILT = 0.85, SIP_LOW = 0.07;   // el vaso se inclina hacia la cara y queda bajo la nariz, sin taparla
 const UP_Q = new THREE.Quaternion(), UP_P = new THREE.Quaternion(), UP_E = new THREE.Euler(), UP_W = new THREE.Vector3(), UP_T = new THREE.Vector3();
 export function uprightProps(root: THREE.Object3D) {
-  let head: THREE.Object3D | undefined; const list: THREE.Object3D[] = [];
-  root.traverse((o) => { if (o.userData.head && !head) head = o; if (o.userData.upright && o.parent) list.push(o); });
+  const list: THREE.Object3D[] = [];
+  root.traverse((o) => { if (o.userData.upright && o.parent) list.push(o); });
   for (const o of list) {
+    // la cabeza de SU cuerpo: el acompañante guarda varios cuerpos bajo la misma raíz (familia, Gary, mascotas) y la primera cabeza podía ser de otro
+    if (o.userData.headRef === undefined) { let a: THREE.Object3D | null = o.parent, h: THREE.Object3D | null = null;
+      while (a && !h) { a.traverse((q) => { if (!h && q.userData.head) h = q; }); if (a === root) break; a = a.parent; }
+      o.userData.headRef = h; }
+    const head = o.userData.headRef as THREE.Object3D | null;
     if (!o.userData.p0) o.userData.p0 = o.position.clone();
     o.position.copy(o.userData.p0);
     if (!o.visible) continue;
@@ -3058,7 +3063,15 @@ function chew(p: { pose?: string; bt: number }, open: number) {
   const u = (Math.max(0, p.bt) % 1.6) / 1.6;
   return u > 0.55 ? Math.max(open, 0.32 * Math.abs(Math.sin(p.bt * 11))) : u > 0.25 ? Math.max(open, 0.55) : open;   // mano abajo: mastica; mano en la boca: abierta
 }
-function bite(p: { pose?: string; bt: number; prop?: string }, props: Record<string, THREE.Object3D>) {
+/** EL TROZO QUE SE COME (23-12-2026, vista previa de las patatas en la luna: con el cucurucho en una mano, la otra subía VACÍA a la boca
+ *  y «he eats them anyway» no se leía). Al comer de un recipiente, en la mano que sube aparece el trozo: una patata, una palomita,
+ *  una galleta, un muslo. Se ve al cogerlo y en la boca; al bajar la mano ya se lo ha comido. */
+export const PIECE: Record<string, string> = { fries: "fry", popcorn: "kernel", cookies: "cookie", sample_tray: "cookie", turkey: "drumstick", ham: "drumstick", bag: "fry" };
+function bite(p: { pose?: string; bt: number; prop?: string }, props: Record<string, THREE.Object3D>, other?: Record<string, THREE.Object3D>) {
+  for (const n of ["fry", "kernel"]) { if (props[n]) props[n].visible = false; if (other?.[n]) other[n].visible = false; }
+  const pc = p.prop && isEat(p.pose) ? other?.[PIECE[p.prop]] : undefined;
+  if (pc) { const u = (Math.max(0, p.bt) % 1.6) / 1.6;
+    pc.visible = u < 0.6; pc.userData.sip = false; pc.userData.mouthK = u < 0.25 ? u / 0.25 : u < 0.6 ? 1 : 0; }
   const o = p.prop ? props[p.prop] : undefined; if (!o) return;
   if (o.userData.s0 === undefined) o.userData.s0 = o.scale.x;
   const bites = isEat(p.pose) ? Math.floor(Math.max(0, p.bt) / 1.6 + 0.45) : 0;
@@ -3456,7 +3469,9 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   // muslo de pavo y galleta sueltos (23-12-2026): lo que come quien prueba el pavo o las galletas de otro (antes sacaba una hamburguesa)
   const drumstick = g(0.09); k.ball(0.07, 0xa85a22, 0, 0.05, 0, drumstick).scale.set(1, 1.35, 1); k.cyl(0.018, 0.018, 0.13, 0xf2ead8, 0, -0.08, 0, drumstick, 8); k.ball(0.028, 0xf2ead8, 0, -0.15, 0, drumstick);
   const cookie = g(0.09); const ck = k.cyl(0.075, 0.075, 0.02, 0xc98a4a, 0, 0, 0, cookie, 18); ck.rotation.x = Math.PI / 2; [[-0.03, 0.02], [0.03, 0.03], [0.0, -0.03], [0.035, -0.02]].forEach(([x, y]) => k.ball(0.013, 0x4a2a14, x, y, 0.012, cookie));
-  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey, cookies, ham, trash_bag, card, scanner, string_lights, mug, sample_tray, bomb, book, watering_can, fishing_rod, gift, drumstick, cookie };
+  const fry = g(0.09); [[-0.02, 0.3], [0.02, -0.25]].forEach(([x, r]) => { k.box(0.022, 0.16, 0.022, 0xf2c84a, x, 0.02, 0, 0.004, fry).rotation.z = r; });   // un par de patatas en la mano
+  const kernel = g(0.09); [[0, 0], [0.03, 0.02], [-0.02, 0.03], [0.01, -0.03]].forEach(([x, y]) => k.ball(0.028, 0xfff6d8, x, y, 0, kernel));   // puñado de palomitas
+  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey, cookies, ham, trash_bag, card, scanner, string_lights, mug, sample_tray, bomb, book, watering_can, fishing_rod, gift, drumstick, cookie, fry, kernel };
   Object.entries(out).forEach(([n, o]) => { o.visible = false; o.scale.multiplyScalar(1.7); o.userData.upright = !FOLLOW_HAND.has(n); o.userData.propName = n; });   // tamaño de dibujo animado (a escala real no se leían en el móvil)
   return out;
 }
@@ -3691,7 +3706,7 @@ function buildEarl3D(k: Kit) {
     beard.position.y = 0.3 - 0.03 * open;
     const useL = propInLeft(p.pose, run || walk, (p as { prop?: string }).prop), Pp = useL ? PL : PR, Po = useL ? PR : PL;
     crown.visible = p.prop === "crown"; halo.visible = p.prop === "halo"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Pp.banana.visible = p.prop === "banana"; Pp.ruler.visible = p.prop === "ruler"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = Po.banana.visible = Po.ruler.visible = false; for (const n of COMMON_PROPS) { Pp[n].visible = p.prop === n; Po[n].visible = false; }
-    bite(p, Pp as unknown as Record<string, THREE.Object3D>);
+    bite(p, Pp as unknown as Record<string, THREE.Object3D>, Po as unknown as Record<string, THREE.Object3D>);
     kit(p.outfit, t); armor(p.outfit?.kind === "armor");
     drawFace(faceOf(p), chew(p, open), t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
@@ -3851,7 +3866,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     nose.position.y = 0.24 + 0.01 * open;
     const useL = propInLeft(p.pose, run || walk, (p as { prop?: string }).prop), Pp = useL ? PL : PR, Po = useL ? PR : PL;
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = p.prop === n; Po[n].visible = false; });
-    bite(p, Pp as unknown as Record<string, THREE.Object3D>);
+    bite(p, Pp as unknown as Record<string, THREE.Object3D>, Po as unknown as Record<string, THREE.Object3D>);
     kit(p.outfit, t); armor(p.outfit?.kind === "armor");
     drawFace(faceOf(p), chew(p, open), t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
@@ -3963,6 +3978,7 @@ function buildGary3D(k: Kit) {
     const standClip = !(run || walk) && r[0] < 25 && r[2] < 25 && prop === "clipboard";
     const useL = standClip ? true : propInLeft(p.pose, run || walk, (p as { prop?: string }).prop), Pp = useL ? PL : PR, Po = useL ? PR : PL;
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = prop === n; Po[n].visible = false; });
+    bite({ pose: p.pose, bt: p.bt, prop: prop as string | undefined }, Pp as unknown as Record<string, THREE.Object3D>, Po as unknown as Record<string, THREE.Object3D>);   // la familia y el reparto también se lo llevan a la boca
     drawFace(faceOf(p).mood, open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
@@ -4161,7 +4177,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
   const deg = (a: number) => (a * Math.PI) / 180;
   const pose = (p: Person3D, t: number, open: number, X: number, Z: number) => {
     const run = p.pose === "run", walk = p.pose === "walk";
-    root.position.set(X, 0, Z); famPaddle.visible = p.prop === "paddle"; Object.entries(famProps).forEach(([kk, o]) => { o.visible = kk === p.prop; });
+    root.position.set(X, 0, Z); famPaddle.visible = p.prop === "paddle"; Object.entries(famProps).forEach(([kk, o]) => { o.visible = kk === p.prop; }); bite(p as { pose?: string; bt: number; prop?: string }, famProps);   // también se lo llevan a la boca
     body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? cheat3q(p.heading ?? -Math.PI / 2.4) : (p.turn ?? -0.12) - 0.1 * Math.sin(t * 0.6 + who.length);   // mira un poco hacia Earl
     const r = alive(rigFor(p, t), p, t, open), kk = gesture(p.bt, t, p.from);
     if (run || walk) {

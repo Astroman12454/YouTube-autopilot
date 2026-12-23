@@ -46,3 +46,10 @@ def test_quien_come_prueba_lo_que_lleva_el_otro():
 def test_primer_plano_con_rotulo_deja_la_cabeza_debajo():
     assert "FACE_BAND_BACK" in SRC and "faceBand = !!wide" in SRC
     assert 'OVERLAY_SAFE_Y + (move === "face" ? FACE_BAND_LOW : 0)' in SRC
+
+
+def test_el_trozo_sube_a_la_boca_al_comer_de_un_recipiente():
+    assert 'export const PIECE: Record<string, string> = { fries: "fry", popcorn: "kernel"' in SRC
+    assert "const fry = g(" in SRC and "const kernel = g(" in SRC
+    assert SRC.count("bite(") >= 5          # Earl, Rocco, Gary y reparto, familia (y su definición)
+    assert "o.userData.headRef" in SRC      # la boca es la de su propio cuerpo, no la primera cabeza de la raíz

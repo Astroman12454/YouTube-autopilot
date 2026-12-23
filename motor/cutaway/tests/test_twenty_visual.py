@@ -25,7 +25,7 @@ def test_face_follows_the_action_unless_the_script_sets_a_mood():
 
 def test_eating_chews_and_the_food_shrinks():
     assert "export const EAT_MIN = 0.4, EAT_BITE = 0.15;" in T3
-    assert T3.count("drawFace(faceOf(p), chew(p, open), t);") == 3 and T3.count("bite(p, Pp as unknown as Record<string, THREE.Object3D>);") == 2
+    assert T3.count("drawFace(faceOf(p), chew(p, open), t);") == 3 and T3.count("bite(p, Pp as unknown as Record<string, THREE.Object3D>, Po as unknown as Record<string, THREE.Object3D>);") == 2
 
 
 def test_second_character_reacts_to_every_action():
