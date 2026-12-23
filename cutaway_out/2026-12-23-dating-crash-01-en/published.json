@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-23-dating-crash-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2bc312cdc497646c7bd3f8",
+      "cover_s": 12.73
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2bc313ddcefce61a006451",
+      "cover_s": 12.73
+    }
+  },
+  "due_at": "2026-12-23T13:59:15.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798030096/mayday/episodes/2026-12-23-dating-crash-01-en/fc9bc211ac64658387e9.mp4"
+}
