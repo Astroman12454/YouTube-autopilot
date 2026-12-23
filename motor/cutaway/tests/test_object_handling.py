@@ -100,3 +100,12 @@ def test_carro_camioneta_y_coche_de_golf_rehechos():
     cart = cartoon.split('if (kind === "cart") {')[1].split('kind === "scooter"')[0]
     assert "opacity: 0.55" not in cart and "barrotes" in cart        # alambre, no paneles translúcidos
     assert "TorusGeometry(0.11" in cartoon.split("// golf")[1][:2600]   # volante
+
+
+def test_cocina_con_detalle_y_cartel_luminoso_tras_el_titular():
+    kit = (Path(__file__).resolve().parents[1] / "render" / "src" / "KitSets.ts").read_text(encoding="utf-8")
+    run = kit.split("  kitchen_run(A, k, x, z, ry, o) {")[1].split("  lockers(A, k, x, z, ry, o) {")[0]
+    for word in ("azulejos", "tostadora", "hervidor", "fregadero", "muebles altos"):
+        assert word in run
+    assert "g.userData.wallSign = true;   // como los demás letreros" in kit
+    assert "export const SIGN_SIDE = 260;" in SRC

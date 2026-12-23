@@ -426,7 +426,8 @@ export const PROPS: Record<string, PropFn> = {
     k.ups.push((t: number) => { const s = Math.floor(t * 2.5); tiles.forEach(([m, q]) => { m.material = A.T(cs[(q + s) % cs.length], 0.6); }); }); void ry; },
   disco_ball(A, k, x, z, ry, o) { const y = o.y ?? 3.2; const g = k.group(x, y, z); g.userData.air = true; k.box(0.02, (o.ceil ?? 4.6) - y, 0.02, 0x8a8e96, 0, ((o.ceil ?? 4.6) - y) / 2, 0, 0.001, g);
     const b = new A.THREE.Mesh(new A.THREE.IcosahedronGeometry(o.r ?? 0.45, 1), A.T(0xd8dce4, 0.35)); b.castShadow = true; g.add(b); k.ups.push((t: number) => { b.rotation.y = t * 1.2; }); void ry; },
-  neon(A, k, x, z, ry, o) { const w = o.w ?? 2.4, h = o.h ?? 0.8; const g = k.group(x, o.y ?? 2.6, z); g.userData.air = true; g.rotation.y = ry;
+  neon(A, k, x, z, ry, o) { const w = o.w ?? 2.4, h = o.h ?? 0.8; const g = k.group(x, o.y ?? 2.6, z); g.userData.air = true; g.userData.wallSign = true;   // como los demás letreros: si cae detrás del titular, se quita en ese plano
+    g.rotation.y = ry;
     const l = A.label(k, Array.isArray(o.text) ? o.text : [o.text ?? "OPEN"], w, h, o.bg ?? "#14101c", o.fg ?? "#ff3ad0", 0, 0, 0, 0, true); l.removeFromParent(); g.add(l); if (o.focus !== false) k.focus = l;
     k.ups.push((t: number) => { l.visible = !(o.flicker && Math.sin(t * 13) > 0.97); }); },
   velvet_rope(A, k, x, z, ry, o) { const w = o.w ?? 3, n = Math.max(2, Math.round(w / 1.2) + 1), g = G(k, x, z, ry, "barrier");
@@ -792,9 +793,30 @@ export const PROPS: Record<string, PropFn> = {
     if (o.items) for (let i = 0; i < 4; i++) k.cyl(0.06, 0.05, 0.18, [0xd6262e, 0xffd23a, 0x3a9a4a, 0xffffff][i], -w / 2 + 0.4 + i * 0.25, 1.15, 0.05, g, 10); },
   fridge(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "appliance"); k.box(0.8, 1.85, 0.7, C(o, "c", 0xf4f4f2), 0, 0.925, 0, 0.06, g); k.box(0.78, 0.02, 0.02, 0xb8bcc4, 0, 1.25, 0.36, 0.005, g); [0.9, 1.5].forEach((y) => k.box(0.04, 0.3, 0.04, 0xb8bcc4, 0.3, y, 0.37, 0.01, g)); },
   stove(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "appliance"); k.box(0.75, 0.9, 0.65, C(o, "c", 0xf4f4f2), 0, 0.45, 0, 0.04, g); k.box(0.6, 0.4, 0.02, 0x1d1d22, 0, 0.45, 0.33, 0.02, g); [[-0.18, -0.15], [0.18, -0.15], [-0.18, 0.15], [0.18, 0.15]].forEach(([a, b]) => k.cyl(0.1, 0.1, 0.02, 0x2a2a30, a, 0.91, b, g, 14)); k.box(0.75, 0.15, 0.05, 0xe8e8e4, 0, 1.0, -0.3, 0.02, g); },
-  kitchen_run(A, k, x, z, ry, o) { const w = o.w ?? 4.0, c = C(o, "c", 0xf2f2ee), top = C(o, "top", 0x8a8e96); const g = G(k, x, z, ry, "counter"); k.box(w, 0.9, 0.62, c, 0, 0.45, 0, 0.03, g); k.box(w + 0.04, 0.05, 0.66, top, 0, 0.925, 0, 0.01, g);
-    for (let xx = -w / 2 + 0.3; xx < w / 2 - 0.2; xx += 0.6) k.box(0.02, 0.6, 0.01, A.shade(c, 0.85), xx, 0.45, 0.315, 0.002, g);
-    k.box(w, 0.7, 0.35, c, 0, 1.95, -0.12, 0.03, g); const sk = k.box(0.6, 0.02, 0.4, 0xb8bcc4, -w / 4, 0.94, 0, 0.01, g); void sk; k.cyl(0.02, 0.02, 0.3, 0xb8bcc4, -w / 4, 1.1, -0.2, g, 8); },
+  // MUEBLE DE COCINA CON DETALLE (23-12-2026, vista previa de «galletas gigantes»: era un cajón liso con rayas, una losa gris arriba y nada
+  // en la encimera; en plano solo se veían dos bloques grises). Puertas con marco y tirador, fila de cajones, zócalo, encimera, azulejos,
+  // muebles altos por módulos, fregadero con grifo de cuello y cosas de cocina encima: tostadora, hervidor, tabla, bote de utensilios y frutero.
+  kitchen_run(A, k, x, z, ry, o) { const w = o.w ?? 4.0, c = C(o, "c", 0xf2f2ee), top = C(o, "top", 0x8a8e96); const g = G(k, x, z, ry, "counter");
+    const n = Math.max(2, Math.round(w / 0.6)), mw = w / n, dk = A.shade(c, 0.8), lt = A.shade(c, 1.04), steel = 0xb8bcc4, sx = -w / 4;
+    k.box(w, 0.8, 0.62, c, 0, 0.5, 0, 0.02, g); k.box(w, 0.1, 0.56, 0x3a3a40, 0, 0.05, -0.02, 0.005, g);   // cuerpo y zócalo
+    for (let i = 0; i < n; i++) { const xx = -w / 2 + mw * (i + 0.5);
+      k.box(mw - 0.05, 0.14, 0.015, lt, xx, 0.8, 0.315, 0.004, g); k.box(0.12, 0.02, 0.025, steel, xx, 0.8, 0.33, 0.004, g);   // cajón y su tirador
+      k.box(mw - 0.05, 0.56, 0.015, lt, xx, 0.42, 0.315, 0.004, g); k.box(mw - 0.17, 0.42, 0.006, dk, xx, 0.42, 0.324, 0.002, g); k.box(mw - 0.21, 0.38, 0.006, lt, xx, 0.42, 0.328, 0.002, g);   // puerta con marco
+      k.box(0.02, 0.14, 0.025, steel, xx + (i % 2 ? -1 : 1) * (mw / 2 - 0.07), 0.56, 0.335, 0.004, g); }
+    k.box(w + 0.04, 0.05, 0.66, top, 0, 0.925, 0, 0.01, g);   // encimera
+    k.box(w, 0.6, 0.02, 0xf6f2ea, 0, 1.26, -0.3, 0.002, g); for (let yy = 1.1; yy < 1.55; yy += 0.15) k.box(w, 0.008, 0.004, 0xd8d0c0, 0, yy, -0.288, 0.001, g);   // azulejos
+    for (let xx = -w / 2 + 0.15; xx < w / 2; xx += 0.15) k.box(0.008, 0.6, 0.004, 0xd8d0c0, xx, 1.26, -0.288, 0.001, g);
+    for (let i = 0; i < n; i++) { const xx = -w / 2 + mw * (i + 0.5);   // muebles altos, por módulos
+      k.box(mw - 0.02, 0.7, 0.35, c, xx, 1.95, -0.12, 0.02, g); k.box(mw - 0.1, 0.6, 0.012, lt, xx, 1.95, 0.06, 0.004, g); k.box(mw - 0.2, 0.5, 0.006, dk, xx, 1.95, 0.068, 0.002, g); k.box(mw - 0.24, 0.46, 0.006, lt, xx, 1.95, 0.072, 0.002, g);
+      k.box(0.02, 0.12, 0.022, steel, xx + (i % 2 ? -1 : 1) * (mw / 2 - 0.09), 1.72, 0.075, 0.004, g); }
+    k.box(0.6, 0.02, 0.4, steel, sx, 0.955, 0, 0.01, g); k.box(0.5, 0.012, 0.3, 0x7c8088, sx, 0.968, 0, 0.004, g);   // fregadero
+    k.cyl(0.02, 0.024, 0.3, steel, sx, 1.1, -0.2, g, 8); const sp = k.cyl(0.016, 0.016, 0.18, steel, sx, 1.25, -0.12, g, 8); sp.rotation.x = Math.PI / 2; k.cyl(0.016, 0.016, 0.06, steel, sx, 1.22, -0.035, g, 8);
+    const ix = (f: number) => (sx < 0 ? 1 : -1) * w * f + w * 0.02;   // lo de la encimera va al lado contrario del fregadero
+    const tx = ix(0.1); k.box(0.3, 0.2, 0.2, 0xd8dce2, tx, 1.05, -0.08, 0.04, g); k.box(0.2, 0.012, 0.035, 0x2a2a30, tx, 1.152, -0.12, 0.003, g); k.box(0.2, 0.012, 0.035, 0x2a2a30, tx, 1.152, -0.04, 0.003, g); k.box(0.02, 0.07, 0.03, 0x2a2a30, tx + 0.16, 1.08, -0.08, 0.004, g);   // tostadora
+    const kx = ix(0.22); k.cyl(0.085, 0.11, 0.2, 0xd6262e, kx, 1.05, -0.1, g, 14); k.cyl(0.03, 0.085, 0.05, 0xd6262e, kx, 1.175, -0.1, g, 14); k.ball(0.025, 0x2a2a30, kx, 1.21, -0.1, g); k.box(0.03, 0.14, 0.03, 0x2a2a30, kx + 0.13, 1.08, -0.1, 0.01, g);   // hervidor
+    const bx = ix(0.34); const board = k.box(0.3, 0.38, 0.025, 0xc99a5a, bx, 1.14, -0.25, 0.008, g); board.rotation.x = -0.18;   // tabla de cortar apoyada
+    k.cyl(0.06, 0.055, 0.15, 0xf2ead8, bx - 0.26, 1.025, -0.16, g, 12); [[-0.02, 0.2], [0.02, -0.15], [0.0, 0.05]].forEach(([dx, r], u) => { const st = k.box(0.014, 0.22, 0.014, [0x8a5a2e, 0xb8bcc4, 0x8a5a2e][u], bx - 0.26 + dx, 1.17, -0.16, 0.003, g); st.rotation.z = r; });   // bote de utensilios
+    if (w >= 2.4) { const fx = ix(0.44); k.cyl(0.14, 0.09, 0.07, 0x3a6aa8, fx, 0.985, 0.04, g, 16); [[-0.05, 0xd6262e], [0.04, 0xf2a01a], [0.0, 0x4a9a3a]].forEach(([dx, cc], u) => k.ball(0.05, cc, fx + dx, 1.05 + (u === 2 ? 0.035 : 0), 0.04 + (u === 2 ? -0.03 : 0.02), g)); } },   // frutero
   lockers(A, k, x, z, ry, o) { const n = o.n ?? 6, c = C(o, "c", 0x3a6ad6); const g = G(k, x, z, ry, "lockers"); for (let i = 0; i < n; i++) { const xx = (i - (n - 1) / 2) * 0.42; k.box(0.4, 1.85, 0.45, i % 2 ? c : A.shade(c, 0.93), xx, 0.925, 0, 0.02, g);
     [1.55, 1.5, 1.45].forEach((y) => k.box(0.22, 0.015, 0.01, A.shade(c, 0.7), xx, y, 0.23, 0.002, g)); k.box(0.03, 0.1, 0.02, 0xd8d8d4, xx + 0.14, 1.0, 0.235, 0.005, g); } },
   coat_rack(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop");   // perchero de la entrada con abrigos y bufanda (23-12-2026)
