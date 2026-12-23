@@ -42,7 +42,7 @@
   "scenes": [
    {
     "id": "s1",
-    "narration": "Rocco crashed a reality dating show with one trash bag.",
+    "narration": "Rocco crashed a reality dating show with one trash bag of clothes.",
     "framing": true,
     "pace": "fast",
     "visual": {
@@ -60,15 +60,15 @@
          "x": 0.5,
          "pose": "run",
          "mood": "happy",
-         "prop": "bag"
+         "prop": "trash_bag"
         }
        ],
        "on": "Rocco",
        "bg": "toon_villa"
       },
       {
-       "head": "WITH ONE",
-       "hi": "TRASH BAG",
+       "head": "ONE TRASH BAG",
+       "hi": "OF CLOTHES",
        "graphic": [
         {
          "type": "mascot",
@@ -76,7 +76,7 @@
          "x": 0.5,
          "pose": "point",
          "mood": "smug",
-         "prop": "bag"
+         "prop": "trash_bag"
         },
         {
          "type": "mission",
@@ -122,7 +122,7 @@
        ],
        "on": "Twelve",
        "bg": "toon_villa",
-       "crowd": "panic:12"
+       "crowd": "flee:12"
       }
      ]
     }
@@ -168,7 +168,7 @@
        ],
        "on": "eats",
        "bg": "toon_villa",
-       "stage": "date:awkward"
+       "stage": "date:steal"
       }
      ]
     }
@@ -196,6 +196,23 @@
         }
        ],
        "on": "America",
+       "bg": "toon_villa",
+       "tv": "VOTE: FAN FAVORITE"
+      },
+      {
+       "head": "FAN",
+       "hi": "FAVORITE",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
+         "pose": "flex",
+         "mood": "smug",
+         "prop": "trophy"
+        }
+       ],
+       "on": "favorite",
        "bg": "toon_villa",
        "poll": {
         "q": "FAN FAVORITE?",

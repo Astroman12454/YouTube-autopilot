@@ -137,7 +137,8 @@
          "who": "earl",
          "x": 0.5,
          "pose": "hide",
-         "mood": "scared"
+         "mood": "scared",
+         "prop": "fries"
         }
        ],
        "on": "hides",
@@ -145,19 +146,48 @@
        "timecard": "LIFTOFF IN 3, 2, 1"
       },
       {
+       "head": "3, 2, 1...",
+       "hi": "LIFTOFF",
+       "graphic": [
+        {
+         "type": "mission",
+         "text": "LIFTOFF"
+        }
+       ],
+       "on": "rocket",
+       "bg": "toon_launchpad",
+       "launch": "go"
+      },
+      {
        "head": "WAKES UP",
-       "hi": "ON THE MOON",
+       "hi": "",
        "graphic": [
         {
          "type": "mascot",
          "who": "earl",
          "x": 0.5,
-         "pose": "stand_up",
+         "pose": "lie",
          "mood": "confused",
          "hat": "helmet"
         }
        ],
        "on": "wakes",
+       "bg": "toon_moon"
+      },
+      {
+       "head": "ON THE",
+       "hi": "MOON",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
+         "pose": "recoil",
+         "mood": "shock",
+         "hat": "helmet"
+        }
+       ],
+       "on": "Moon",
        "bg": "toon_moon"
       }
      ]
@@ -297,7 +327,7 @@
        ],
        "on": "Now",
        "bg": "toon_moon",
-       "drop": "boxes"
+       "drop": "fries"
       },
       {
        "head": "EXACTLY",
