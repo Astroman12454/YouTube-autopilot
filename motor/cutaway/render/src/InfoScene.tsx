@@ -120,14 +120,17 @@ const Poll: React.FC<{ q: string; a: string[]; win: number; bt: number }> = ({ q
   </g></svg>;
 };
 /** Gráfica de bolsa (`"chart": "up|down|crash"`): línea que avanza en zigzag con flecha; en crash cae a pique y se pone roja. */
+/** La gráfica va en la franja entre el titular y la cabeza, como el reloj y los mensajes (23-12-2026). Antes iba en y = 1390 a ×0,8
+ *  (de 1238 a 1542): encima de las piernas del protagonista en todos los vídeos reales y, desde hoy, también encima de los subtítulos. */
+export const CHART_Y = 786, CHART_K = 0.52;
 const StockChart: React.FC<{ kind: string; bt: number; at?: { x: number; y: number; h: number } | null }> = ({ kind, bt, at }) => {
-  void at;   // la gráfica sigue en su sitio: moverla según la posición calculada del personaje la ponía sobre la cara cuando la cámara se mueve (23-12-2026)
+  void at;   // sitio fijo: moverla según la posición calculada del personaje la ponía sobre la cara cuando la cámara se mueve (23-12-2026)
   const up = kind === "up", n = 12, k = clamp((bt - 0.1) / 1.1), pts: [number, number][] = [];
   for (let i = 0; i <= n; i++) { const u = i / n, base = up ? u : kind === "crash" ? (u < 0.75 ? u * 0.8 : 0.6 - (u - 0.75) * 3.2) : 1 - u;
     pts.push([-320 + 640 * u, 120 - 230 * base + (i % 2 ? -22 : 22) * (i < n ? 1 : 0)]); }
   const m = Math.max(1, Math.round(k * n)), vis = pts.slice(0, m + 1), last = vis[vis.length - 1], prev = vis[vis.length - 2] ?? last;
   const col = up ? "#2bd46a" : "#ff3b3b", ang = Math.atan2(last[1] - prev[1], last[0] - prev[0]) * 180 / Math.PI;
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},1390) scale(0.8)`} opacity={EASE.out(clamp(bt / 0.15))}>
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},${CHART_Y}) scale(${CHART_K})`} opacity={EASE.out(clamp(bt / 0.15))}>
     <rect x={-380} y={-190} width={760} height={380} rx={22} fill="#0d1420" opacity={0.92} />
     {[0, 1, 2, 3].map((i) => <line key={i} x1={-340} x2={340} y1={-130 + i * 80} y2={-130 + i * 80} stroke="#24324a" strokeWidth={3} />)}
     <polyline points={vis.map((p) => p.join(",")).join(" ")} fill="none" stroke={col} strokeWidth={12} strokeLinejoin="round" />

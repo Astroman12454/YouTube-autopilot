@@ -119,7 +119,7 @@ function sideGround(A: O, k: O, stand: number, seed: number) {
 /** Suelo de DELANTE del protagonista (21-12-2026, auditoría de los 406 escenarios: el 40 % de abajo del vertical era un color liso
  *  —asfalto, pista, suelo— entre los pies y los subtítulos). Una calcomanía plana de 8 × 4,6 m desde sus pies hacia la cámara con lo que
  *  hay en ese suelo de verdad: grietas, manchas de aceite, una tapa de alcantarilla y una raya pintada en el asfalto; tréboles, flores y
- *  hojas en la hierba; huellas y conchas en la arena; pisadas en la nieve; rozaduras, un papel caído y un charco de luz en un interior.
+ *  hojas en la hierba; huellas y conchas en la arena; pisadas en la nieve; rozaduras y un charco de luz en un interior.
  *  Sutil (no compite con el personaje) y plana (no tapa nada). Determinista por sitio. */
 export type SurfaceKind = "paved" | "grass" | "sand" | "snow" | "dirt" | "court" | "floor" | "none";
 export function surfaceOf(text: string, indoor: boolean, ground?: number, floor?: number): SurfaceKind {
@@ -169,7 +169,8 @@ export function foreGround(A: O, k: O, stand: number, seed: number, kind: Surfac
     } else {   // interior
       for (let i = 0; i < 10; i++) dot(R(i) * 512, R(i + 9) * 296, 20 + R(i + 3) * 26, 3, "rgba(0,0,0,.08)", R(i + 5) * 3);   // rozaduras
       const g = c.createRadialGradient?.(256, 150, 10, 256, 150, 230); if (g?.addColorStop) { g.addColorStop(0, "rgba(255,236,190,.16)"); g.addColorStop(1, "rgba(255,236,190,0)"); c.fillStyle = g; c.fillRect(0, 0, 512, 296); }   // charco de luz (sin canvas de verdad, nada)
-      c.save(); c.translate(120 + R(90) * 260, 70 + R(91) * 150); c.rotate(R(92) * 3); c.fillStyle = "rgba(255,255,250,.85)"; c.fillRect(-18, -24, 36, 48); c.fillStyle = "rgba(60,60,70,.35)"; for (let j = 0; j < 6; j++) c.fillRect(-12, -16 + j * 6, 24 - (j % 3) * 4, 2); c.restore();   // papel caído
+      // 23-12-2026: aquí se pintaba «un papel caído» de 36 × 48 px; estirado sobre 8 × 4,6 m era una hoja borrosa de medio metro en
+      // primer término, en todos los interiores (vídeos reales del pavo y del banco). Fuera: quedan las rozaduras y el charco de luz.
     }
   }, 512, 296);
   m.rotation.x = -Math.PI / 2; m.position.set(0, y, stand + 2.3); m.receiveShadow = true; m.userData.plane = true; m.name = "suelo_delante"; k.s.add(m);

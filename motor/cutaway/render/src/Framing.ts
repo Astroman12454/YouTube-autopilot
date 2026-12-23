@@ -65,10 +65,10 @@ export const setWideFrame = (w: boolean) => { WIDE = w; };
 export const TITLE_SAFE_Y = 655, HEAD_TOP_M = 0.44, TITLE_SHIFT_MAX = 0.62;
 /** Con una tarjeta debajo del titular («MISSION: …») la cabeza tiene que quedar por debajo de la tarjeta (23-12-2026: al subir los
  *  pies 80 px, la tarjeta tapaba los ojos de Rocco en la portada del apagón). */
-export const TITLE_CARD_SAFE_Y = 770;
+export const TITLE_CARD_SAFE_Y = 850;   // la tarjeta acaba en y ≈ 760; + ~80 px de orejas o gorra que la medida de la coronilla no cuenta
 /** Con un rótulo 2D entre el titular y la cabeza (reloj, mensaje, chat… ≈ y 610–885) la cabeza se queda donde estaba antes de subir
  *  los pies: el rótulo tapaba la gorra y los ojos («3 HOURS EARLIER», vídeo del pavo). En esos planos los pies bajan hasta ~120 px (quedan detrás de los subtítulos). */
-export const OVERLAY_SAFE_Y = 885;
+export const OVERLAY_SAFE_Y = 1010;   // el rótulo acaba en y ≈ 885; la medida de la coronilla se queda ~80 px por debajo de la gorra o las orejas, más 45 px de aire
 export function keepHeadsBelowTitle(c: THREE.PerspectiveCamera, roots: (THREE.Object3D | null | undefined)[], screenH = 1920, safeY = TITLE_SAFE_Y): number {
   // si nadie ha recalculado la proyección desde la última vez (planos que no pasan por frameCast), se quita antes el desplazamiento anterior
   const prev = c.userData.titleShift as { d: number; sig: string } | undefined;

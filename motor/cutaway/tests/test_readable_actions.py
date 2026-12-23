@@ -57,7 +57,7 @@ def test_night_is_readable_and_head_clears_the_card_under_the_title():
     m = re.search(r"export const NIGHT_OUT = \{ sun: ([\d.]+), hemi: ([\d.]+) \}", at)
     assert m and float(m.group(1)) >= 0.6 and float(m.group(2)) >= 0.75      # antes 0,42 y 0,5
     fr = (src / "Framing.ts").read_text(encoding="utf-8")
-    assert "export const TITLE_CARD_SAFE_Y = 770;" in fr and "safeY = TITLE_SAFE_Y" in fr
+    assert "export const TITLE_CARD_SAFE_Y = 850;" in fr and "safeY = TITLE_SAFE_Y" in fr
     assert "lowTitle ? TITLE_CARD_SAFE_Y : undefined" in SRC
     assert 'lowTitle={cur.gr.some((g) => String(g.type) === "mission")}' in (src / "InfoScene.tsx").read_text(encoding="utf-8")
 
@@ -70,4 +70,15 @@ def test_wall_sign_hides_behind_the_headline_and_overlays_clear_the_head():
     assert "(inZone(top) || top.userData.wallSign)" in SRC                 # pieza propia: si se funde con el escenario no se puede ocultar
     assert "if (o.userData.wallSign) {" in SRC and "export const SIGN_BAND" in SRC
     fr = (src / "Framing.ts").read_text(encoding="utf-8")
-    assert "export const OVERLAY_SAFE_Y = 885;" in fr and "wide ? OVERLAY_SAFE_Y : lowTitle ? TITLE_CARD_SAFE_Y : undefined" in SRC
+    assert "export const OVERLAY_SAFE_Y = 1010;" in fr and "wide ? OVERLAY_SAFE_Y : lowTitle ? TITLE_CARD_SAFE_Y : undefined" in SRC
+
+
+def test_chart_sits_under_the_title_and_no_blurry_paper_on_the_floor():
+    """23-12-2026 (vídeos reales del timbre, el banco y el pavo): la gráfica tapaba las piernas y los subtítulos, y en todos los
+    interiores había una hoja borrosa de medio metro en primer término."""
+    import re
+    src = Path(__file__).resolve().parents[1] / "render" / "src"
+    info = (src / "InfoScene.tsx").read_text(encoding="utf-8")
+    y, k = re.search(r"export const CHART_Y = (\d+), CHART_K = ([\d.]+);", info).groups()
+    assert int(y) + 190 * float(k) <= 900 and int(y) - 190 * float(k) >= 660      # entre el titular y la cabeza
+    assert "fillRect(-18, -24, 36, 48)" not in (src / "Dressing.ts").read_text(encoding="utf-8")
