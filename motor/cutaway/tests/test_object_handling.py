@@ -137,3 +137,9 @@ def test_treinta_mejoras_tanda_a():
     assert "0x1a1a22, 0, H / 2, -0.06, g);" not in act and "un pasillo en penumbra" in act                                       # 18
     assert 'export const DROP_POSES = new Set(["fall", "lie", "faint"])' in SRC                                                  # 3
     assert 'export const HOT_PROPS = ["coffee", "mug"]' in SRC and "ch.userData.steam" in SRC and "ch.userData.crumb" in SRC     # 1 y 2
+
+
+def test_treinta_mejoras_muebles():
+    kit = (Path(__file__).resolve().parents[1] / "render" / "src" / "KitSets.ts").read_text(encoding="utf-8")
+    assert "cojines de respaldo, un cojín suelto" in kit and "imanes, un dibujo sujeto con imán" in kit      # 20 y 24
+    assert "una olla en el fuego" in kit and "la tele echa algo" in kit                                      # 24 y 25

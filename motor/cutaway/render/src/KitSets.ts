@@ -755,7 +755,12 @@ export const PROPS: Record<string, PropFn> = {
     const ch = k.group(0, 0, 0.62, g); k.box(0.5, 0.08, 0.5, 0x2a2a30, 0, 0.48, 0, 0.03, ch); k.box(0.48, 0.6, 0.08, 0x2a2a30, 0, 0.82, 0.22, 0.03, ch); k.cyl(0.03, 0.03, 0.4, 0x8a8e96, 0, 0.24, 0, ch, 8); k.box(0.56, 0.04, 0.06, 0x3a3a40, 0, 0.03, 0, 0.01, ch); k.box(0.06, 0.04, 0.56, 0x3a3a40, 0, 0.03, 0, 0.01, ch); },
   school_desk(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "desk"); k.box(0.7, 0.04, 0.5, C(o, "c", 0xd8b888), 0, 0.7, 0, 0.01, g); legs4(k, g, 0.7, 0.5, 0.68, 0x6a6e76, 0.03); chairIn(k, g, 0, 0.5, Math.PI, C(o, "chair", 0x2a6ad6)); },
   sofa(A, k, x, z, ry, o) { const c = C(o, "c", 0x6a8ab8), w = o.w ?? 2.0; const g = G(k, x, z, ry, "sofa"); k.box(w, 0.42, 0.85, c, 0, 0.25, 0, 0.1, g); k.box(w, 0.55, 0.2, c, 0, 0.7, -0.33, 0.08, g);
-    [-1, 1].forEach((s) => k.box(0.2, 0.6, 0.85, A.shade(c, 0.9), s * (w / 2 - 0.1), 0.3, 0, 0.08, g)); for (let i = 0; i < 2; i++) k.box(w / 2 - 0.25, 0.12, 0.6, A.shade(c, 1.08), (i - 0.5) * (w / 2 - 0.2), 0.52, 0.05, 0.05, g); },
+    [-1, 1].forEach((s) => k.box(0.2, 0.6, 0.85, A.shade(c, 0.9), s * (w / 2 - 0.1), 0.3, 0, 0.08, g)); for (let i = 0; i < 2; i++) k.box(w / 2 - 0.25, 0.12, 0.6, A.shade(c, 1.08), (i - 0.5) * (w / 2 - 0.2), 0.52, 0.05, 0.05, g);
+    // 24-12-2026 (30 mejoras, n.º 20): cojines de respaldo, un cojín suelto de otro color, patas y la costura del frente
+    const nb = w > 1.4 ? 2 : 1; for (let i = 0; i < nb; i++) k.box((w - 0.5) / nb - 0.04, 0.4, 0.14, A.shade(c, 1.05), nb === 1 ? 0 : (i - 0.5) * ((w - 0.5) / nb), 0.78, -0.2, 0.07, g);
+    const pil = k.box(0.34, 0.3, 0.12, C(o, "pillow", w > 1.4 ? 0xe8a23a : 0xd6485a), w / 2 - 0.42, 0.72, 0.0, 0.07, g); pil.rotation.set(-0.25, 0, 0.28);
+    k.box(w - 0.4, 0.012, 0.01, A.shade(c, 0.8), 0, 0.3, 0.43, 0.003, g);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => k.cyl(0.035, 0.028, 0.06, 0x4a3020, sx * (w / 2 - 0.12), 0.03, sz * 0.34, g, 8)); },
   armchair(A, k, x, z, ry, o) { PROPS.sofa(A, k, x, z, ry, { ...o, w: 1.0 }); },
   bed(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "bed"); const w = o.w ?? 1.6; k.box(w + 0.1, 0.35, 2.1, C(o, "frame", 0x8a5a34), 0, 0.18, 0, 0.04, g); k.box(w + 0.1, 1.0, 0.1, C(o, "frame", 0x8a5a34), 0, 0.5, -1.05, 0.04, g);
     k.box(w, 0.22, 2.0, 0xf4f4f2, 0, 0.45, 0.02, 0.06, g); k.box(w + 0.02, 0.12, 1.3, C(o, "c", 0x3a8ad6), 0, 0.58, 0.35, 0.05, g); [-1, 1].forEach((s) => k.box(w / 2 - 0.15, 0.14, 0.4, 0xffffff, s * w / 4, 0.62, -0.7, 0.06, g)); },
@@ -791,8 +796,18 @@ export const PROPS: Record<string, PropFn> = {
     if (o.register) { k.box(0.4, 0.22, 0.35, 0x2a2a30, w / 2 - 0.5, 1.17, 0, 0.03, g); glow(A, k.box(0.28, 0.14, 0.02, 0x3ad06a, w / 2 - 0.5, 1.36, -0.05, 0.005, g), 0x3ad06a, 0.7); }
     if (o.bell) k.ball(0.06, 0xd8a838, -w / 2 + 0.4, 1.08, 0.1, g);
     if (o.items) for (let i = 0; i < 4; i++) k.cyl(0.06, 0.05, 0.18, [0xd6262e, 0xffd23a, 0x3a9a4a, 0xffffff][i], -w / 2 + 0.4 + i * 0.25, 1.15, 0.05, g, 10); },
-  fridge(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "appliance"); k.box(0.8, 1.85, 0.7, C(o, "c", 0xf4f4f2), 0, 0.925, 0, 0.06, g); k.box(0.78, 0.02, 0.02, 0xb8bcc4, 0, 1.25, 0.36, 0.005, g); [0.9, 1.5].forEach((y) => k.box(0.04, 0.3, 0.04, 0xb8bcc4, 0.3, y, 0.37, 0.01, g)); },
-  stove(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "appliance"); k.box(0.75, 0.9, 0.65, C(o, "c", 0xf4f4f2), 0, 0.45, 0, 0.04, g); k.box(0.6, 0.4, 0.02, 0x1d1d22, 0, 0.45, 0.33, 0.02, g); [[-0.18, -0.15], [0.18, -0.15], [-0.18, 0.15], [0.18, 0.15]].forEach(([a, b]) => k.cyl(0.1, 0.1, 0.02, 0x2a2a30, a, 0.91, b, g, 14)); k.box(0.75, 0.15, 0.05, 0xe8e8e4, 0, 1.0, -0.3, 0.02, g); },
+  // 24-12-2026 (30 mejoras, n.º 24): dos puertas marcadas, tiradores largos, imanes, un dibujo sujeto con imán, rejilla y patas
+  fridge(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "appliance"), c = C(o, "c", 0xf4f4f2); k.box(0.8, 1.8, 0.7, c, 0, 0.95, 0, 0.06, g); k.box(0.76, 0.06, 0.6, 0x3a3a40, 0, 0.03, 0, 0.005, g);
+    k.box(0.76, 1.16, 0.02, A.shade(c, 1.03), 0, 0.66, 0.355, 0.02, g); k.box(0.76, 0.56, 0.02, A.shade(c, 1.03), 0, 1.55, 0.355, 0.02, g); k.box(0.78, 0.02, 0.03, 0x9a9ea6, 0, 1.255, 0.36, 0.004, g);
+    k.box(0.035, 0.5, 0.045, 0xb8bcc4, 0.31, 0.95, 0.385, 0.012, g); k.box(0.035, 0.3, 0.045, 0xb8bcc4, 0.31, 1.5, 0.385, 0.012, g);
+    if (o.plain !== true) { [[-0.2, 1.62, 0xd6262e], [-0.05, 1.7, 0xf2c84a], [-0.24, 1.45, 0x2a6ad6]].forEach(([mx, my, mc]) => k.cyl(0.028, 0.028, 0.012, mc, mx, my, 0.372, g, 10).rotation.x = Math.PI / 2);
+      const dr = k.box(0.26, 0.32, 0.006, 0xfffdf4, -0.12, 0.92, 0.37, 0.002, g); dr.rotation.z = 0.06; k.cyl(0.024, 0.024, 0.012, 0x2e9b5a, -0.12, 1.05, 0.376, g, 10).rotation.x = Math.PI / 2;
+      k.ball(0.05, 0xf2a01a, -0.16, 0.95, 0.372, g).scale.z = 0.1; k.box(0.14, 0.012, 0.004, 0x3a8ad6, -0.1, 0.84, 0.374, 0.001, g); k.box(0.012, 0.1, 0.004, 0x4a9a3a, -0.05, 0.9, 0.374, 0.001, g); } },
+  stove(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "appliance"); k.box(0.75, 0.9, 0.65, C(o, "c", 0xf4f4f2), 0, 0.45, 0, 0.04, g); k.box(0.6, 0.4, 0.02, 0x1d1d22, 0, 0.45, 0.33, 0.02, g); [[-0.18, -0.15], [0.18, -0.15], [-0.18, 0.15], [0.18, 0.15]].forEach(([a, b]) => k.cyl(0.1, 0.1, 0.02, 0x2a2a30, a, 0.91, b, g, 14)); k.box(0.75, 0.15, 0.05, 0xe8e8e4, 0, 1.0, -0.3, 0.02, g);
+    // 24-12-2026 (30 mejoras, n.º 24): mandos, tirador del horno, cristal con luz dentro y una olla en el fuego
+    [-0.27, -0.09, 0.09, 0.27].forEach((kx) => k.cyl(0.03, 0.03, 0.03, 0x2a2a30, kx, 0.8, 0.335, g, 10).rotation.x = Math.PI / 2); k.box(0.52, 0.03, 0.04, 0xb8bcc4, 0, 0.7, 0.35, 0.008, g);
+    k.box(0.46, 0.26, 0.006, 0x5a3a1e, 0, 0.44, 0.342, 0.004, g); k.box(0.3, 0.04, 0.004, 0xf2a01a, 0, 0.36, 0.346, 0.002, g);
+    if (o.pot !== false) { k.cyl(0.13, 0.12, 0.14, 0xc8ccd4, -0.18, 0.99, -0.15, g, 16); k.cyl(0.135, 0.135, 0.015, 0x8a8e96, -0.18, 1.065, -0.15, g, 16); k.ball(0.022, 0x2a2a30, -0.18, 1.09, -0.15, g); [-1, 1].forEach((sd) => k.box(0.05, 0.02, 0.04, 0x2a2a30, -0.18 + sd * 0.15, 1.03, -0.15, 0.005, g)); } },
   // MUEBLE DE COCINA CON DETALLE (23-12-2026, vista previa de «galletas gigantes»: era un cajón liso con rayas, una losa gris arriba y nada
   // en la encimera; en plano solo se veían dos bloques grises). Puertas con marco y tirador, fila de cajones, zócalo, encimera, azulejos,
   // muebles altos por módulos, fregadero con grifo de cuello y cosas de cocina encima: tostadora, hervidor, tabla, bote de utensilios y frutero.
@@ -859,7 +874,10 @@ export const PROPS: Record<string, PropFn> = {
   mirror_station(A, k, x, z, ry, o) { const w = o.w ?? 1.4; const g = G(k, x, z, ry, "counter"); k.box(w, 0.85, 0.45, C(o, "c", 0xf2f2ee), 0, 0.425, 0, 0.03, g); k.box(w, 1.1, 0.05, 0xd8dade, 0, 1.6, -0.2, 0.03, g); glow(A, k.box(w - 0.1, 1.0, 0.02, 0xcfe9ff, 0, 1.6, -0.17, 0.01, g), 0xcfe9ff, 0.35);
     for (let i = 0; i < 3; i++) k.cyl(0.04, 0.04, 0.18, [0xff7ab4, 0x3a8ad6, 0xffd23a][i], -w / 2 + 0.3 + i * 0.2, 0.94, 0.05, g, 10); },
   tv(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "tv"); k.box(1.6, 0.55, 0.45, C(o, "c", 0x5a3a24), 0, 0.275, 0, 0.03, g); k.box(1.3, 0.75, 0.06, 0x1d1d22, 0, 1.0, 0, 0.02, g); k.box(0.3, 0.1, 0.2, 0x1d1d22, 0, 0.6, 0, 0.01, g);
-    glow(A, k.box(1.2, 0.66, 0.01, 0x3a8ad6, 0, 1.0, 0.035, 0.005, g), C(o, "screen", 0x5ab0f0), 0.75); },
+    glow(A, k.box(1.2, 0.66, 0.01, 0x3a8ad6, 0, 1.0, 0.035, 0.005, g), C(o, "screen", 0x5ab0f0), 0.75);
+    // 24-12-2026 (30 mejoras, n.º 25): la tele echa algo (un paisaje con sol y un rótulo de noticias), no un rectángulo azul liso
+    if (o.blank !== true) { glow(A, k.box(1.2, 0.26, 0.004, 0x4a9a4a, 0, 0.8, 0.042, 0.002, g), 0x4a9a4a, 0.5); glow(A, k.cyl(0.1, 0.1, 0.004, 0xffd23a, 0.32, 1.14, 0.043, g, 18), 0xffd23a, 0.8).rotation.x = Math.PI / 2;
+      const hill = k.ball(0.3, 0x3a7a3a, -0.25, 0.8, 0.03, g); hill.scale.set(1.3, 0.55, 0.04); glow(A, k.box(1.2, 0.1, 0.005, 0xd6262e, 0, 0.72, 0.046, 0.002, g), 0xd6262e, 0.6); k.box(0.7, 0.03, 0.004, 0xffffff, -0.18, 0.72, 0.05, 0.001, g); } },
   board(A, k, x, z, ry, o) { const w = o.w ?? 2.8, h = o.h ?? 1.2, ys = o.y ?? 1.6; const g = G(k, x, z, ry, "board"); g.userData.wallSign = true; g.userData.signY = ys;   // pizarra con texto: si cae detrás del titular se quita en ese plano (24-12-2026, «SYNERGY» de la oficina) k.box(w + 0.1, h + 0.1, 0.06, C(o, "frame", 0xb8bcc4), 0, ys, 0, 0.02, g);
     k.box(w, h, 0.02, C(o, "c", 0xf8f8f4), 0, ys, 0.035, 0.005, g); [-1, 1].forEach((s) => k.box(0.06, ys - h / 2, 0.06, 0x8a8e96, s * w / 3, (ys - h / 2) / 2, 0, 0.01, g));
     if (o.text) { const bl = A.label(k, Array.isArray(o.text) ? o.text : [o.text], w * 0.9, h * 0.7, o.bg ?? "#f8f8f4", o.fg ?? "#1d3a6a", x + Math.sin(ry) * 0.05, ys, z + Math.cos(ry) * 0.05, ry); if (bl) bl.userData.wallSign = true; } },
