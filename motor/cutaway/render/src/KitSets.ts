@@ -954,11 +954,33 @@ export const PROPS: Record<string, PropFn> = {
   luggage_cart(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "cart"); k.box(1.0, 0.06, 0.55, 0xd8a838, 0, 0.25, 0, 0.01, g); [-1, 1].forEach((s) => k.box(0.04, 1.6, 0.04, 0xd8a838, s * 0.48, 1.05, 0, 0.01, g)); k.box(1.0, 0.04, 0.04, 0xd8a838, 0, 1.85, 0, 0.01, g);
     [[-0.25, 0.45, 0x2a6ad6], [0.25, 0.42, 0xd6262e], [0, 0.85, 0x3a3a40]].forEach(([xx, y, c]) => k.box(0.42, 0.36, 0.45, c as number, xx as number, (y as number) + 0.05, 0, 0.05, g)); [-1, 1].forEach((s) => k.cyl(0.1, 0.1, 0.05, 0x1d1d22, s * 0.4, 0.1, 0, g, 12).rotation.z = Math.PI / 2); void o; },
   rocket(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"), h = o.h ?? 16;   // cohete en su plataforma, sin marcas (23-12-2026)
-    k.cyl(1.0, 1.0, h * 0.72, 0xf2f2f4, 0, h * 0.36 + 0.4, 0, g, 24); k.cyl(1.02, 1.02, 0.5, 0x1d1d22, 0, h * 0.2, 0, g, 24); k.cyl(1.02, 1.02, 0.5, 0x1d1d22, 0, h * 0.55, 0, g, 24);
-    k.cyl(0.05, 1.0, h * 0.24, 0xd6262e, 0, h * 0.72 + 0.4 + h * 0.12, 0, g, 24); k.cyl(0.75, 1.0, 0.8, 0x3a3a40, 0, 0.4, 0, g, 20);
-    for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2, f = k.box(0.12, 2.2, 1.3, 0xd6262e, Math.sin(a) * 1.3, 1.6, Math.cos(a) * 1.3, 0.03, g); f.rotation.y = a; }
-    const w = k.cyl(0.32, 0.32, 0.06, 0x7ad0ff, 0, h * 0.62, 0.99, g, 18); w.rotation.x = Math.PI / 2; glow(A, w, 0x7ad0ff, 0.4);
+    // el cuerpo va en su propio grupo para despegar con el campo del beat `"launch": "go"` (Toon3D: userData.rocketBody)
+    const bd = k.group(0, 0, 0, g); bd.userData.rocketBody = true;
+    k.cyl(1.0, 1.0, h * 0.72, 0xf2f2f4, 0, h * 0.36 + 0.4, 0, bd, 24); k.cyl(1.02, 1.02, 0.5, 0x1d1d22, 0, h * 0.2, 0, bd, 24); k.cyl(1.02, 1.02, 0.5, 0x1d1d22, 0, h * 0.55, 0, bd, 24);
+    k.cyl(0.05, 1.0, h * 0.24, 0xd6262e, 0, h * 0.72 + 0.4 + h * 0.12, 0, bd, 24); k.cyl(0.75, 1.0, 0.8, 0x3a3a40, 0, 0.4, 0, bd, 20);
+    for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2, f = k.box(0.12, 2.2, 1.3, 0xd6262e, Math.sin(a) * 1.3, 1.6, Math.cos(a) * 1.3, 0.03, bd); f.rotation.y = a; }
+    const w = k.cyl(0.32, 0.32, 0.06, 0x7ad0ff, 0, h * 0.62, 0.99, bd, 18); w.rotation.x = Math.PI / 2; glow(A, w, 0x7ad0ff, 0.4);
+    const fl = k.group(0, 0, 0, bd); fl.userData.rocketFlame = true; fl.visible = false;   // llamarada bajo las toberas
+    [[1.0, 3.2, 0xff8a1a], [0.7, 4.4, 0xffd23a], [0.4, 5.2, 0xfff6c0]].forEach(([r, hh, c]) => { const cn = new A.THREE.Mesh(new A.THREE.ConeGeometry(r, hh, 18), new A.THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.9 })); cn.rotation.x = Math.PI; cn.position.y = -hh / 2 + 0.05; fl.add(cn); });
+    const sm = k.group(0, 0, 0, g); sm.userData.rocketSmoke = true; sm.visible = false;   // nube de humo en la plataforma
+    for (let i = 0; i < 12; i++) { const a = i * 0.52, r = 1.6 + (i % 3) * 0.9; const b = k.ball(1.0 + (i % 4) * 0.35, i % 2 ? 0xf2f2f4 : 0xdcdcde, Math.sin(a) * r, 0.7 + (i % 3) * 0.4, Math.cos(a) * r * 0.6, sm); b.userData.p0 = b.position.clone(); }
+    k.ups.push((t: number) => { bd.position.x = 0.002 * Math.sin(t * 40); sm.position.x = 0.002 * Math.sin(t * 33); });   // así no se funde con lo quieto (despega)
     k.box(1.4, h * 0.95, 1.4, 0x9a6a2a, 3.0, h * 0.475, 0, 0.02, g); for (let y = 2; y < h; y += 2.5) k.box(1.9, 0.15, 0.15, 0x9a6a2a, 2.0, y, 0, 0.02, g); void o; },
+  // 23-12-2026 (E10, «las luces se apagan, las puertas se cierran», «un reino de papel de cocina»): persiana metálica bajada con candado y
+  // cadena en la entrada del almacén, y castillo hecho de rollos de papel de cocina con torres, almenas y banderas
+  shutter_door(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "wallunit"), w = o.w ?? 4.2, h = o.h ?? 3.4;
+    k.box(w + 0.5, 0.5, 0.4, 0x3a3e46, 0, h + 0.25, 0, 0.03, g); [-1, 1].forEach((s2) => k.box(0.22, h, 0.3, 0x4a4e56, s2 * (w / 2 + 0.11), h / 2, 0, 0.02, g));
+    for (let y = 0.15; y < h; y += 0.22) k.box(w, 0.2, 0.08, y % 0.44 < 0.22 ? 0xa8adb5 : 0x9aa0a8, 0, y, 0.02, 0.01, g);   // lamas
+    k.box(w, 0.12, 0.12, 0x6a6e76, 0, 0.06, 0.03, 0.01, g); k.box(0.5, 0.08, 0.06, 0x2a2a30, 0, 0.35, 0.1, 0.01, g);
+    const pl = k.group(0, 0.32, 0.16, g); k.box(0.26, 0.22, 0.1, 0xf2c22a, 0, 0, 0, 0.03, pl); const sh = k.mesh(new A.THREE.TorusGeometry(0.09, 0.025, 8, 16, Math.PI), 0xb8bcc4, 0, 0.11, 0, 0.005, pl); void sh;   // candado
+    for (let i = 0; i < 9; i++) { const l = k.mesh(new A.THREE.TorusGeometry(0.05, 0.014, 6, 10), 0xb8bcc4, -0.5 + i * 0.12, 0.38 + 0.08 * Math.sin(i * 0.7), 0.14, 0.004, g); l.rotation.y = i % 2 ? Math.PI / 2 : 0; }   // cadena
+    A.label(k, [o.text ?? "CLOSED"], 1.6, 0.5, "#d6262e", "#ffffff", x + Math.sin(ry) * 0.12, 1.9, z + Math.cos(ry) * 0.12, ry); },
+  towel_castle(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pile"), roll = (xx: number, y: number, zz: number) => { k.cyl(0.18, 0.18, 0.3, 0xfbf8f2, xx, y, zz, g, 16); k.cyl(0.185, 0.185, 0.05, 0x7ac0e8, xx, y, zz, g, 16); };
+    for (let i = 0; i < 7; i++) for (let j = 0; j < 3; j++) if (i !== 3 || j > 1) roll(-1.08 + i * 0.36, 0.15 + j * 0.3, 0);   // muralla con la puerta
+    [-1, 1].forEach((s2) => { for (let j = 0; j < 7; j++) for (let q = 0; q < 2; q++) roll(s2 * 1.35 + (q - 0.5) * 0.36, 0.15 + j * 0.3, 0.15);   // torres
+      k.cyl(0.02, 0.02, 0.8, 0x6a4a2a, s2 * 1.35, 2.45, 0.15, g, 6); k.box(0.36, 0.22, 0.01, s2 > 0 ? 0xd6262e : 0x2a6ad6, s2 * 1.35 + 0.18, 2.7, 0.15, 0.004, g); });
+    for (let i = 0; i < 7; i += 2) roll(-1.08 + i * 0.36, 1.05, 0);   // almenas
+    const cr = k.group(0, 1.4, 0, g); k.cyl(0.22, 0.22, 0.14, 0xf2c22a, 0, 0, 0, cr, 16); for (let i = 0; i < 5; i++) k.cyl(0, 0.05, 0.14, 0xf2c22a, Math.sin(i * 1.26) * 0.2, 0.13, Math.cos(i * 1.26) * 0.2, cr, 4); void o; },
   suitcase_pile(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "boxes"); const n = o.n ?? 11, cols = [0xd6262e, 0x2a6ad6, 0x6ac04a, 0xd8a838, 0x8a2ad6, 0xf28ab8, 0x3a3a40, 0xe86a1a];   // maletas de la suegra (23-12-2026)
     let i = 0; for (let row = 0; i < n; row++) { const m = Math.max(1, 4 - row); for (let j = 0; j < m && i < n; j++, i++) { const xx = (j - (m - 1) / 2) * 0.62, y = 0.2 + row * 0.42, c = cols[i % cols.length];
       k.box(0.58, 0.38, 0.4, c, xx, y, (row % 2) * 0.05, 0.06, g); k.box(0.2, 0.05, 0.05, 0x1d1d22, xx, y + 0.22, (row % 2) * 0.05, 0.02, g); k.box(0.6, 0.04, 0.41, 0x1d1d22, xx, y, (row % 2) * 0.05, 0.01, g); } } void o; },

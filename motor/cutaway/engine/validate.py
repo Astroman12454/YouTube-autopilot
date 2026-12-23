@@ -1042,7 +1042,7 @@ def _channel_humor_rules(ep: dict, errs: list[str], ch: dict | None = None) -> N
         errs.append(f"channel.json: humor.secondary necesita character construido ({sorted(SECONDARIES)}) y voice")
 
 
-DROPS = {"boxes", "cans", "balls", "presents", "money", "pizza", "tp"}   # = Toon3D.tsx DROPS (caídas con física, 18-12-2026)
+DROPS = {"boxes", "cans", "balls", "presents", "money", "pizza", "tp", "samples", "suitcases", "fries", "drumsticks"}   # = Toon3D.tsx DROPS (caídas con física, 18-12-2026)
 
 
 def _drop_rules(ep: dict, errs: list[str]) -> None:
@@ -1158,7 +1158,7 @@ GLANCES = ("left", "right", "up", "down", "cam")
 TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny")
 FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones", "stink")   # stink: peste con moscas (21-12-2026)   # fireworks/boom/zap + Cartoon.STREAMS
 LINES = ("speed", "focus")
-HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor")   # = Cartoon.HATS   # = Cartoon.TAKES
+HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown")   # = Cartoon.HATS   # = Cartoon.TAKES
 RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney")   # = Cartoon.RIDES
 SMASHES = ("vase", "tv", "cake", "plate")   # = Cartoon.SMASHES
 
@@ -2019,8 +2019,8 @@ def _stage_role_shows(act: str, spec: str) -> bool:
     return any(g in want for s in st.get("steps") or [] if step in (None, s.get("n")) for g in (s.get("roles") or {}).values())
 
 
-_CROWD_SHOWS = {"gritar": ("panic", "cheer", "chant"), "bailar": ("dance", "follow"), "reírse": ("laugh",), "aplaudir / celebrar": ("clap", "cheer", "dance"),
-                "correr": ("panic", "follow"), "sentarse": ("sit_around",)}
+_CROWD_SHOWS = {"gritar": ("panic", "cheer", "chant", "flee"), "bailar": ("dance", "follow"), "reírse": ("laugh",), "aplaudir / celebrar": ("clap", "cheer", "dance"),
+                "correr": ("panic", "follow", "flee"), "sentarse": ("sit_around", "vote")}
 
 
 def _unseen_actions(ep: dict) -> list[str]:
@@ -2071,7 +2071,7 @@ def _seen_rules(ep: dict, errs: list[str]) -> None:
 # discoteca empezó a bailar y nadie empieza a bailar; dice que hay una reunión y no hay nadie»). Campo del beat «crowd» (Crowd3D.ts):
 # gente alrededor y detrás del protagonista haciendo el acto; «ride: truck|bar|table» le sube encima. Control: si la frase de una escena
 # 3D cuenta que un grupo hace algo, que se sube a algo o que hay una reunión/clase/fiesta, algún beat de esa escena lo tiene que enseñar.
-CROWD_ACTS = ("dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup")   # = Crowd3D.CROWD_ACTS
+CROWD_ACTS = ("dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee")   # = Crowd3D.CROWD_ACTS
 CROWD_FROM = "2026-12-22"
 _GROUP = (r"\b(?:every(?:body|one)|the (?:whole |entire )?(?:crowd|room|club|party|bar|office|stadium|lot|parking lot|team|class|town|audience|"
           r"neighborhood|street|internet|restaurant|store|plane|bus)|people|the fans|fans|strangers|they all|all of them|the guests|coworkers|"
@@ -2079,13 +2079,15 @@ _GROUP = (r"\b(?:every(?:body|one)|the (?:whole |entire )?(?:crowd|room|club|par
 _CROWD_VERBS = [   # (verbo narrado, actos que lo enseñan)
     (r"danc\w*|conga|party|parties|twerk\w*", ("dance", "follow")),
     (r"cheer\w*|chant\w*|scream\w* your name|go(?:es)? wild|celebrat\w*", ("cheer", "chant", "dance")),
-    (r"star(?:e|es|ed|ing)|look\w* at|watch\w*|turn\w* around|gasp\w*|freez\w*", ("stare", "laugh", "point", "sit_around")),
+    (r"star(?:e|es|ed|ing)|look\w* at|watch\w*|turn\w* around|gasp\w*|freez\w*", ("stare", "laugh", "point", "sit_around", "offer", "vote")),
     (r"laugh\w*|crying laughing|giggl\w*", ("laugh",)),
     (r"point\w*", ("point", "laugh")),
     (r"clap\w*|applaud\w*", ("clap", "cheer")),
     (r"follow\w*|chas\w*", ("follow", "panic")),
     (r"carr(?:y|ies|ied)|lift\w*|crowd.?surf\w*", ("lift",)),
-    (r"panic\w*|run\w*|flee\w*|scream\w*", ("panic", "cheer")),
+    (r"panic\w*|run\w*|flee\w*|scream\w*", ("panic", "cheer", "flee")),
+    (r"vot(?:e|es|ed|ing)", ("vote", "sit_around")),   # 23-12-2026: votan a mano alzada
+    (r"bring\w*|brought|hand\w* (?:me|him|her)", ("offer",)),   # le traen algo (chocolate, café…)
     (r"lines? up|line-?up|squeez\w*|pack\w* into|flood\w*|pile\w* into", ("lineup", "dance", "stare", "panic", "cheer", "follow")),
 ]
 _CLIMB = re.compile(r"\b(?:climb|jump|hop|stand|get|got)s?(?:ed|ing)? (?:up )?on(?:to)? (?:\w+'s |a |an |the |your |some )*\w*\s*(truck|pickup|car|bar|counter|table|desk|hood)\b", re.I)

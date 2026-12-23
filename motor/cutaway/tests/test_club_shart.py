@@ -34,7 +34,7 @@ def test_validator_rejects_bad_pants_and_gait():
 
 def test_render_pieces_exist():
     assert "export function soilPants(" in TOON and TOON.count("soil(p, t);") == 2 and TOON.count("waddle(p, body, torso, L, R, LA, RA);") == 4
-    assert 'case "clench":' in TOON and "WADDLE_MS = 0.8" in TOON and '"tp"] as const' in TOON
+    assert 'case "clench":' in TOON and "WADDLE_MS = 0.8" in TOON and '"tp", "samples"' in TOON
     assert "export function buildStink(" in CART and "CROWD.stink" in TOON and "F.stink" in KIT
     for prop in ("loo_stalls(A, k", "hand_dryer(A, k", "attendant_tray(A, k", "pants_display(A, k"):
         assert prop in KIT

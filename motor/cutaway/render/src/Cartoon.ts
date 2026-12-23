@@ -608,7 +608,7 @@ export function buildStepDust(scene: THREE.Scene) {
 
 /** Sombreros y gafas (campo `hat` de la mascota, 19-12-2026): cowboy, chef, party, helmet (casco de astronauta), grad (birrete),
  *  sunglasses. Van pegados a la cabeza (siguen cada gesto); salvo las gafas, sustituyen a la gorra mientras duran. */
-export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor"] as const;
+export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown"] as const;
 export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: number) {
   const head = memo(root, "head", () => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h as THREE.Object3D | null; });
   if (!head) return;
@@ -651,6 +651,12 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
       const tipB = ball(0.07 * R, toon(0x3ad06a)); tipB.position.set(0.62 * R, Y1 + 0.69 * R, -0.3 * R); g.add(tipB);
       const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.1 * R, 0.08 * R, 0.4 * R, 12), toon(0x2a2a30)); lamp.rotation.x = Math.PI / 2; lamp.position.set(-X - 0.1 * R, 0.55 * R, 0.4 * R); g.add(lamp);   // linterna pegada con cinta
       box(0.06 * R, 0.24 * R, 0.24 * R, -X - 0.03 * R, 0.55 * R, 0.4 * R, tp); out.armor = g; }
+    { const g = mk(); const gold = toon(0xf2c22a);   // corona de rey (23-12-2026): aro dorado con puntas, bolitas y piedras rojas
+      const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.4 * R, 0.4 * R, 0.22 * R, 24, 1, true), gold); ring.position.y = 0.06 * R; (ring.material as THREE.Material).side = THREE.DoubleSide; g.add(ring);
+      for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, sp = new THREE.Mesh(new THREE.ConeGeometry(0.1 * R, 0.3 * R, 4), gold); sp.position.set(Math.sin(a) * 0.38 * R, 0.3 * R, Math.cos(a) * 0.38 * R); g.add(sp);
+        const tip = ball(0.045 * R, gold); tip.position.set(Math.sin(a) * 0.38 * R, 0.47 * R, Math.cos(a) * 0.38 * R); g.add(tip);
+        const gem = ball(0.05 * R, toon(i % 2 ? 0xd6262e : 0x2a6ad6)); gem.position.set(Math.sin(a) * 0.405 * R, 0.06 * R, Math.cos(a) * 0.405 * R); g.add(gem); }
+      g.rotation.z = -0.12; out.crown = g; }
     return out;
   });
   if (cap) cap.visible = !hat || hat === "sunglasses";

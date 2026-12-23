@@ -3220,7 +3220,7 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
 // En un corte ya vemos la intención del gesto. Frenada suave sin depender del fotograma anterior.
 /** Objetos de mano comunes (18-12-2026) para Earl, Rocco y Gary: `prop` del gráfico mascota. Comida y cosas de la sátira de EE. UU.,
  *  a escala real (la mano mide ~15 cm) y hechos de piezas, como el resto. Cada personaje conserva además los suyos. */
-export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies", "ham"] as const;
+export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies", "ham", "trash_bag", "card", "scanner", "string_lights", "mug", "sample_tray", "bomb"] as const;
 /** Pala de pickleball (22-12-2026): mango y cara redonda con borde; cuelga de la mano y sigue al brazo. */
 function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) {
   const g = k.group(0, y, 0.08, parent); k.cyl(0.016, 0.016, 0.1, 0x1d1d22, 0, -0.02, 0, g, 8);
@@ -3277,7 +3277,25 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const ham = g(0.12); k.ball(0.11, 0xe07a7a, 0, 0, 0, ham).scale.set(1.3, 0.9, 1);   // jamón de Navidad con hueso y piña (23-12-2026)
   k.ball(0.105, 0xc05a4a, 0, 0.02, 0, ham).scale.set(1.25, 0.6, 0.95); const bone = k.cyl(0.018, 0.018, 0.12, 0xf4ead8, 0.16, 0.02, 0, ham, 8); bone.rotation.z = Math.PI / 2; k.ball(0.028, 0xf4ead8, 0.22, 0.02, 0, ham);
   [[-0.05, 0.08], [0.04, 0.09], [0, 0.1]].forEach(([x, y]) => k.cyl(0.025, 0.025, 0.01, 0xf2d23a, x, y, 0.02, ham, 10));
-  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey, cookies, ham };
+  // 23-12-2026 (Luis: «cada cosa que se menciona, que aparezca»): bolsa de basura negra con nudo, tarjeta de socio, pistola lectora con
+  // su rayo rojo, ristra de luces de Navidad que cuelga de la mano y taza de chocolate con nubes
+  const trash_bag = g(0.1); k.ball(0.17, 0x1d1d22, 0, -0.22, 0, trash_bag).scale.set(1, 1.15, 0.9); k.ball(0.05, 0x1d1d22, 0, -0.03, 0, trash_bag).scale.set(1, 1.6, 1);
+  [[-0.03, 0.03], [0.03, 0.025]].forEach(([x, y]) => { const e = k.ball(0.035, 0x2a2a30, x, y, 0, trash_bag); e.scale.set(0.6, 1.4, 0.6); e.rotation.z = x * 12; });
+  k.box(0.08, 0.06, 0.02, 0xf2d23a, 0.1, -0.24, 0.15, 0.005, trash_bag);   // un calcetín amarillo que asoma
+  const card = g(0.09); k.box(0.13, 0.085, 0.006, 0x2a6ad6, 0, 0.02, 0, 0.008, card); k.box(0.13, 0.018, 0.007, 0xd6262e, 0, 0.045, 0, 0.002, card); k.box(0.04, 0.03, 0.007, 0xf2c84a, -0.035, 0.005, 0.001, 0.003, card);
+  const scanner = g(0.08); scanner.rotation.z = Math.PI; k.box(0.05, 0.13, 0.05, 0x2a2a30, 0, -0.02, 0, 0.012, scanner); const hd = k.box(0.09, 0.06, 0.07, 0xf2c22a, 0, 0.07, 0.03, 0.015, scanner); void hd;
+  const beam = k.box(0.004, 0.004, 0.5, 0xff2a2a, 0, 0.07, 0.32, 0, scanner); (beam as THREE.Mesh).material = new THREE.MeshBasicMaterial({ color: 0xff2a2a, transparent: true, opacity: 0.85 });
+  const string_lights = g(0.06); { const cs = [0xff3a3a, 0x3ad06a, 0xffd23a, 0x3a8aff, 0xff7ad0]; for (let q = 0; q < 14; q++) { const yy = -0.05 - q * 0.05, xx = 0.05 * Math.sin(q * 0.9);
+    k.cyl(0.004, 0.004, 0.055, 0x2a5a2a, xx, yy, 0, string_lights, 5); const bl = k.ball(0.02, cs[q % 5], xx + 0.02, yy, 0.01, string_lights); bl.scale.set(0.8, 1.3, 0.8); (bl as THREE.Mesh).material = new THREE.MeshBasicMaterial({ color: cs[q % 5] }); } }
+  const mug = g(0.1); k.cyl(0.055, 0.05, 0.12, 0xd6262e, 0, 0.02, 0, mug, 16); k.cyl(0.05, 0.05, 0.01, 0x6a3a1e, 0, 0.08, 0, mug, 16); [0, 1, 2].forEach((q) => k.ball(0.016, 0xffffff, -0.018 + q * 0.018, 0.09, 0.01 * (q - 1), mug));
+  k.mesh(new THREE.TorusGeometry(0.03, 0.01, 6, 12), 0xd6262e, 0.06, 0.02, 0, 0.004, mug);
+  const sample_tray = g(0.1); k.cyl(0.15, 0.15, 0.012, 0xb8bcc4, 0, -0.05, 0, sample_tray, 22);   // bandeja de muestras: vasitos y albóndigas con palillo
+  for (let q = 0; q < 7; q++) { const a = q * 0.9, rr = q ? 0.095 : 0; k.cyl(0.022, 0.017, 0.035, 0xfbf8ee, Math.sin(a) * rr, -0.025, Math.cos(a) * rr, sample_tray, 10); k.ball(0.017, 0xc8603a, Math.sin(a) * rr, -0.0, Math.cos(a) * rr, sample_tray); }
+  const bomb = g(0.12); k.ball(0.13, 0x1d1d22, 0, 0, 0, bomb); k.cyl(0.04, 0.04, 0.05, 0x3a3a40, 0, 0.14, 0, bomb, 10);   // bomba de dibujos con mecha, temporizador y cables
+  const fuse = k.cyl(0.008, 0.008, 0.1, 0xc8a060, 0.02, 0.2, 0, bomb, 6); fuse.rotation.z = -0.4; const spark = k.ball(0.025, 0xffd23a, 0.045, 0.25, 0, bomb); (spark as THREE.Mesh).material = new THREE.MeshBasicMaterial({ color: 0xffd23a });
+  k.box(0.1, 0.05, 0.02, 0x2a2a30, 0, 0.02, 0.13, 0.005, bomb); const tm = k.box(0.08, 0.03, 0.005, 0xff2a2a, 0, 0.02, 0.142, 0.002, bomb); (tm as THREE.Mesh).material = new THREE.MeshBasicMaterial({ color: 0xff2a2a });
+  [[0xd6262e, -0.05], [0x2a6ad6, 0.05]].forEach(([c, x]) => { const w = k.mesh(new THREE.TorusGeometry(0.06, 0.008, 6, 14, Math.PI), c as number, x as number, -0.04, 0.12, 0.003, bomb); w.rotation.z = Math.PI; });
+  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey, cookies, ham, trash_bag, card, scanner, string_lights, mug, sample_tray, bomb };
   Object.values(out).forEach((o) => { o.visible = false; o.scale.multiplyScalar(1.7); });   // tamaño de dibujo animado (a escala real no se leían en el móvil)
   return out;
 }
@@ -3887,6 +3905,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
     const el = k.group(0, -0.29, 0, sh); k.cyl(0.047, 0.043, 0.27, sp.hoodie ? sp.top : SK, 0, -0.135, 0, el); const hand = k.ball(0.062, SK, 0, -0.29, 0, el); return { sh, el, hand }; };
   const LA = arm(BODY2 ? -0.3 : -0.27), RA = arm(BODY2 ? 0.3 : 0.27);
   const famPaddle = paddleMesh(k, RA.el, -0.36); famPaddle.scale.setScalar(1.7); famPaddle.visible = false;   // la familia también juega (22-12-2026)
+  const famProps = commonProps(k, RA.el) as Record<string, THREE.Object3D>; delete famProps.paddle;   // y lleva lo que diga el guion (23-12-2026: el lector del encargado, la bolsa de la suegra…)
   if (BODY2) [LA, RA].forEach((A) => { const h = (A as { hand?: THREE.Object3D }).hand; if (!h) return; h.scale.multiplyScalar(1.22);   // manos de dibujo un poco más grandes
     const r = HAND_RIG.get(h); if (r) { r.sx *= 1.22; r.sy *= 1.22; r.sz *= 1.22; } });
   if (BODY2) [-1, 1].forEach((sd) => { const cap = k.ball(0.09, sp.coat ?? (sp.top2 && !sp.hoodie && !sp.suspenders ? sp.top2 : sp.top), 0.27 * sd * sp.belly, 0.6, 0, torso); cap.scale.set(1, 0.85, 0.95); });   // hombros
@@ -3972,7 +3991,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
   const deg = (a: number) => (a * Math.PI) / 180;
   const pose = (p: Person3D, t: number, open: number, X: number, Z: number) => {
     const run = p.pose === "run", walk = p.pose === "walk";
-    root.position.set(X, 0, Z); famPaddle.visible = p.prop === "paddle";
+    root.position.set(X, 0, Z); famPaddle.visible = p.prop === "paddle"; Object.entries(famProps).forEach(([kk, o]) => { o.visible = kk === p.prop; });
     body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? cheat3q(p.heading ?? -Math.PI / 2.4) : (p.turn ?? -0.12) - 0.1 * Math.sin(t * 0.6 + who.length);   // mira un poco hacia Earl
     const r = alive(rigFor(p, t), p, t, open), kk = gesture(p.bt, t, p.from);
     if (run || walk) {
@@ -4083,6 +4102,8 @@ export function crowdSpec(i: number, kind: string): FamSpec {
   if (office) { if (!fem || r(17) < 0.5) { sp.coat = pick([0x3a3e46, 0x2a3a5a, 0x5a4a3a, 0x1d1d22], 18); sp.top2 = undefined; if (!fem) sp.tie = pick([0xc8202a, 0x2a6ad6, 0x3a9a4a, 0x8a4ac8], 19); } }
   else if (r(20) < 0.3) { sp.hoodie = true; sp.top2 = A_shade(top); }
   else if (r(21) < 0.3) sp.top2 = pick(CR_TOPS, 22);
+  if (kind === "samples") { sp.top = 0xf4f4f2; sp.coat = undefined; sp.top2 = undefined; sp.apron = 0xd6262e; sp.hoodie = false; sp.bottom = 0x2a2a35; sp.hat = "cap"; sp.hatC = 0xd6262e; sp.tie = undefined; sp.tag = true; }   // polo blanco con delantal rojo y gorra de la tienda
+  if (kind === "lab") { sp.coat = 0xf6f6f4; sp.top = pick([0xdfe8f4, 0xf2e8d8, 0xc8d8e8], 24); sp.hoodie = false; sp.glasses = r(25) < 0.55; sp.tie = r(26) < 0.4 ? pick([0x2a4a8a, 0x8a2a2a], 27) : undefined; }   // bata blanca de científico
   if (kind === "suspect") { sp.hat = "cap"; sp.hatC = 0xd02a2a; sp.top = pick([0x3a3a40, 0x5a6a7a, 0x2a3a5a, 0x6a4a3a], 23); sp.hoodie = false; sp.skirt = false; sp.lashes = false; sp.lips = undefined; sp.earrings = undefined; if (sp.hair === "long" || sp.hair === "bun" || sp.hair === "ponytail") sp.hair = "short"; }
   return sp;
 }
@@ -4113,12 +4134,19 @@ export const CROWD_ROLES: Record<string, Record<string, string[]>> = {
   gym: { stare: ["dumbbell", "stand", "cup", "dumbbell", "phone"], cheer: ["cheer", "dumbbell", "clap", "flex"], clap: ["clap", "dumbbell", "clap", "cup"],
     laugh: ["laugh", "dumbbell", "point", "laugh_cup"], point: ["point", "dumbbell", "point", "film"], dance: ["dance", "dumbbell", "dance", "clap"],
     panic: ["panic", "dumbbell", "panic", "cup_drop"], sit_around: ["cup", "dumbbell", "phone", "cup"], chant: ["cheer", "dumbbell", "clap"] },
+  samples: { cheer: ["tray", "cheer", "tray", "clap", "tray", "cheer"], clap: ["clap", "tray", "clap"], stare: ["tray", "stand", "tray"], point: ["point", "tray", "point"],
+    laugh: ["laugh", "tray", "laugh"], dance: ["dance", "tray", "dance"], panic: ["panic", "tray", "panic"], chant: ["cheer", "tray", "clap"], sit_around: ["tray", "cup", "stand"] },
+  lab: { stare: ["notes", "stand", "coffee", "notes", "phone", "papers"], point: ["point", "notes", "point", "coffee", "point"], cheer: ["cheer", "notes", "clap", "cheer"],
+    clap: ["clap", "notes", "clap", "coffee"], laugh: ["laugh", "notes", "laugh_coffee"], panic: ["panic", "papers_drop", "panic"], sit_around: ["laptop", "notes", "coffee", "laptop"],
+    dance: ["dance", "dance", "clap"], chant: ["cheer", "notes", "clap"] },
   casual: { dance: ["dance", "dance", "dance_cup", "clap", "film", "dance"], cheer: ["cheer", "cup", "clap", "film", "cheer", "hotdog"],
     stare: ["stand", "cup", "phone", "hotdog"], laugh: ["laugh", "laugh_cup", "point", "film"], point: ["point", "film", "point", "cup"],
     clap: ["clap", "cup", "clap", "film"], panic: ["panic", "cup_drop", "panic", "phone"], sit_around: ["cup", "phone", "papers", "stand", "hotdog"], chant: ["cheer", "cup", "clap"] },
 };
 export function crowdKind(place: string, spec: string) {
   if (spec.startsWith("lineup")) return "suspect";
+  if (/meatthrone|sample/.test(place)) return "samples";   // las señoras de las muestras del almacén (23-12-2026)
+  if (/launch|space|nasa|mission|rocket|moon/.test(place)) return "lab";   // científicos con bata (23-12-2026)
   if (/board|office|meeting|ceo|cubicle|class|court|council|hoa|dmv|bank|lab|newsroom|interview/.test(place)) return "office";
   if (/stadium|arena|stands|tailgate|nascar|wrestl|rodeo|bowl|field|court_|ballpark|race|gym_|pickle/.test(place)) return "stadium";
   if (/class|lecture|exam|library|college/.test(place)) return "class";
@@ -4129,6 +4157,9 @@ export function crowdKind(place: string, spec: string) {
   return "casual";
 }
 export function crowdRole(j: number, kind: string, act: string) {   // j = puesto en el grupo (0 = el más cercano: lo más vistoso primero)
+  if (act === "vote") return "raise_hand";   // votan a mano alzada (23-12-2026)
+  if (act === "offer") return j % 3 === 2 ? "offer_cocoa" : "offer";   // le traen una taza
+  if (act === "flee") return "";
   const L = CROWD_ROLES[kind === "suspect" ? "casual" : kind]?.[act];
   if (!L || kind === "suspect") return "";
   return L[j % L.length];   // las listas no tienen dos papeles iguales seguidos (salvo bailar, que va con semilla propia)
@@ -4160,6 +4191,8 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "") => (i: nu
   if (role === "hotdog") { const g = hold(RA); const b = k.mesh(new THREE.CapsuleGeometry(0.03, 0.13, 4, 8), 0xe8b060, 0, 0.02, 0, 0.01, g); b.rotation.z = Math.PI / 2; const s = k.mesh(new THREE.CapsuleGeometry(0.018, 0.15, 4, 8), 0xc84a2a, 0, 0.045, 0, 0.005, g); s.rotation.z = Math.PI / 2; k.box(0.12, 0.008, 0.01, 0xffd23a, 0, 0.065, 0, 0.004, g); }
   if (/popcorn/.test(role)) { const g = hold(LA); const bk = k.cyl(0.09, 0.065, 0.18, 0xf4f4f2, 0, 0.06, 0, g, 16); [0, 1, 2, 3, 4, 5].forEach((s) => { const st = k.box(0.03, 0.18, 0.004, 0xd6262e, Math.sin(s * 1.047) * 0.079, 0, Math.cos(s * 1.047) * 0.079, 0, bk); st.rotation.y = s * 1.047; });
     for (let j = 0; j < 11; j++) k.ball(0.03, 0xffe08a, Math.sin(j * 2.4) * 0.055, 0.1 + 0.02 * (j % 3), Math.cos(j * 2.4) * 0.055, bk); }
+  if (role === "tray") { const g = hold(LA, 0); k.cyl(0.17, 0.17, 0.015, 0xb8bcc4, 0, 0.0, 0, g, 22); for (let q = 0; q < 6; q++) { const a = q * 1.047; k.cyl(0.025, 0.02, 0.04, 0xfbf8ee, Math.sin(a) * 0.1, 0.03, Math.cos(a) * 0.1, g, 10); k.ball(0.018, 0xc8603a, Math.sin(a) * 0.1, 0.055, Math.cos(a) * 0.1, g); } }   // bandeja de muestras con vasitos y albóndigas
+  if (/^offer/.test(role)) { const g = hold(RA); k.cyl(0.05, 0.045, 0.11, role === "offer_cocoa" ? 0xd6262e : 0xf4f4f2, 0, 0.03, 0, g, 14); k.cyl(0.044, 0.044, 0.01, 0x6a3a1e, 0, 0.085, 0, g, 14); [0, 1, 2].forEach((q) => k.ball(0.014, 0xffffff, -0.015 + q * 0.015, 0.095, 0.01 * (q - 1), g)); const h = k.mesh(new THREE.TorusGeometry(0.028, 0.009, 6, 12), role === "offer_cocoa" ? 0xd6262e : 0xf4f4f2, 0.055, 0.03, 0, 0.004, g); void h; }   // taza de chocolate con nubes
   if (role === "foam") { const g = hold(RA); k.box(0.17, 0.26, 0.07, col4, 0, 0.12, 0, 0.03, g); k.box(0.065, 0.22, 0.06, col4, 0, 0.35, 0, 0.03, g); }
   if (/phone|film/.test(role)) { const g = hold(RA, role === "film" ? 0 : -0.5); k.box(0.075, 0.15, 0.014, 0x1d1d22, 0, 0.05, 0, 0.006, g); }
   if (/notes/.test(role)) { const g = hold(LA, -0.9); k.box(0.2, 0.27, 0.012, 0x8a5a2a, 0, 0.05, 0, 0.006, g); k.box(0.17, 0.22, 0.006, 0xfbf8ee, 0, 0.04, 0.008, 0.002, g);
@@ -4174,9 +4207,9 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "") => (i: nu
   if (role === "laptop") { laptop = k.group(0, 0, 0, body); k.box(0.34, 0.02, 0.24, 0x9aa0aa, 0, 0, 0, 0.008, laptop); const scr = k.box(0.34, 0.23, 0.012, 0x3a3e46, 0, 0.11, -0.12, 0.008, laptop); scr.rotation.x = -0.25;
     k.box(0.3, 0.19, 0.002, 0x7ab8e8, 0, 0.11, -0.112, 0, laptop).rotation.x = -0.25; }
   const sign = role === "sign" ? signBoard(k, body, i) : null;
-  const BASE: Record<string, string> = { eat: "stand", toast: "stand", book: "stand", dumbbell: "stand", raise_hand: "stand", flex: "flex", laptop: "stand", notes: "stand", coffee: "stand", phone: "stand", papers: "stand", think: "think", cup: "stand", hotdog: "stand",
+  const BASE: Record<string, string> = { tray: "stand", offer: "stand", offer_cocoa: "stand", eat: "stand", toast: "stand", book: "stand", dumbbell: "stand", raise_hand: "stand", flex: "flex", laptop: "stand", notes: "stand", coffee: "stand", phone: "stand", papers: "stand", think: "think", cup: "stand", hotdog: "stand",
     popcorn: "stand", sign: "stand", foam: "cheer", flag: "stand", film: "stand", dance_cup: "dance", laugh_cup: "laugh", laugh_coffee: "laugh", papers_drop: "panic", popcorn_drop: "panic", cup_drop: "panic" };
-  const MOOD: Record<string, string> = { eat: "happy", toast: "happy", book: "bored", dumbbell: "angry", raise_hand: "happy", laptop: "bored", notes: "confused", coffee: "bored", phone: "bored", papers: "confused", cup: "happy", hotdog: "happy", popcorn: "happy", sign: "happy", foam: "happy", flag: "happy", film: "smug" };
+  const MOOD: Record<string, string> = { tray: "happy", offer: "sad", offer_cocoa: "sad", eat: "happy", toast: "happy", book: "bored", dumbbell: "angry", raise_hand: "happy", laptop: "bored", notes: "confused", coffee: "bored", phone: "bored", papers: "confused", cup: "happy", hotdog: "happy", popcorn: "happy", sign: "happy", foam: "happy", flag: "happy", film: "smug" };
   const pose = (p: Person3D, t0: number, open: number, X: number, Z: number) => {
     const t = t0 * spd + ph, seated = p.pose === "sit";
     const jumpy = p.pose === "recoil";   // se sobresalta con lo gordo que le pasa a él (lo decide Crowd3D)
@@ -4206,6 +4239,8 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "") => (i: nu
       case "raise_hand": { const u = Math.min(1, Math.max(0, (bt - 0.2 - 0.3 * (i % 3)) / 0.3)); RA.sh.rotation.set(-0.15, 0, (0.15 + 2.6 * u) + 0.12 * Math.sin(t * 6) * u); RA.el.rotation.set(0, 0, 0.15); break; }   // levanta la mano con ganas
       case "dumbbell": { const c = 0.5 + 0.5 * Math.sin(t * 3.2); up(RA, 1, -0.35, -0.3 - 1.9 * c, 0.15); head.rotation.x = -0.05; break; }   // curl de bíceps
       case "think": break;
+      case "tray": up(LA, -1, -1.0, -0.55, 0.15); break;   // la bandeja delante, a la altura del pecho
+      case "offer": case "offer_cocoa": up(RA, 1, -1.25 - 0.08 * Math.sin(t * 2.2), -0.2, 0.05); break;   // le tiende la taza
     }
     const lk = p as Person3D & { lookYaw?: number; lookW?: number };   // mira a él o al de al lado (lo decide Crowd3D)
     if (lk.lookYaw !== undefined && lk.lookW) { let rel = lk.lookYaw - body.rotation.y; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
@@ -4666,7 +4701,7 @@ export const moveBlur = (move: string | undefined, u: number) => (move === "whip
 /** Caídas con física de verdad (18-12-2026, punto 4: «objetos que caen y rebotan»): campo `drop` del beat. Una lluvia de objetos del
  *  chiste cae desde 3–5 m a los lados y por detrás del protagonista (nunca delante ni encima de él), rebota en el suelo y se queda.
  *  La simulación (Rapier) se calcula entera al construir: mismo resultado en cada trozo del render y en Actions. */
-export const DROPS = ["boxes", "cans", "balls", "presents", "money", "pizza", "tp"] as const;
+export const DROPS = ["boxes", "cans", "balls", "presents", "money", "pizza", "tp", "samples", "suitcases", "fries", "drumsticks"] as const;
 function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number) {
   const g = k.group(0, 0, 0); g.userData.air = true;
   const r = (i: number) => { const v = Math.sin((seed + 1) * 91.7 + i * 12.9898) * 43758.5453; return v - Math.floor(v); };
@@ -4681,6 +4716,11 @@ function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number) {
     else if (kind === "money") m = k.box(0.3, 0.02, 0.14, 0x5aa04a, x, y, z, 0.005, g);
     else if (kind === "pizza") m = k.box(0.5, 0.06, 0.5, 0xd8b08a, x, y, z, 0.02, g);
     else if (kind === "tp") { m = k.cyl(0.075, 0.075, 0.12, 0xfaf8f2, x, y, z, g, 16); k.cyl(0.026, 0.026, 0.125, 0x9a7a5a, 0, 0, 0, m as THREE.Group, 10); }   // rollos de papel higiénico (21-12-2026)
+    // 23-12-2026: vasitos de muestras, maletas, cucuruchos de patatas y muslos de pavo
+    else if (kind === "samples") { m = k.cyl(0.06, 0.045, 0.08, 0xfbf8ee, x, y, z, g, 12); k.ball(0.035, 0xc8603a, 0, 0.04, 0, m as THREE.Group); }
+    else if (kind === "suitcases") { const c = [0xd6262e, 0x2a6ad6, 0x3a9a4a, 0x8a4ac8, 0xffb02a][i % 5]; m = k.box(0.5, 0.36, 0.2, c, x, y, z, 0.04, g); k.box(0.16, 0.05, 0.04, 0x2a2a30, 0, 0.2, 0, 0.01, m); k.box(0.52, 0.03, 0.21, A_shade(c), 0, 0, 0, 0.005, m); }
+    else if (kind === "fries") { m = k.box(0.2, 0.18, 0.11, 0xd6262e, x, y, z, 0.02, g); for (let q = 0; q < 6; q++) k.box(0.025, 0.15, 0.025, 0xf2c84a, -0.07 + q * 0.028, 0.12, (q % 2 ? 0.02 : -0.02), 0.005, m); }
+    else if (kind === "drumsticks") { m = k.group(x, y, z, g); k.ball(0.1, 0xa85a22, 0, 0, 0, m as THREE.Group).scale.set(1, 1.4, 1); k.cyl(0.025, 0.025, 0.14, 0xf4ead8, 0, 0.17, 0, m as THREE.Group, 8); k.ball(0.035, 0xf4ead8, 0, 0.25, 0, m as THREE.Group); }
     else m = k.box(0.42, 0.34, 0.42, 0xc8955a, x, y, z, 0.03, g);   // cajas de cartón
     m.rotation.set(r(i + 5) * 3, r(i + 7) * 3, r(i + 9) * 3);
     objs.push(m);
@@ -4692,10 +4732,10 @@ export const ON_TWOS = true;
 type Toon3DProps = {
   /** Plano normal SIN el zoom del plano lleno (23-12-2026): cuando el beat lleva un rótulo 2D colocado para el personaje a 1/3
    *  (sello, VS, chat, recibo, llamada…). Con el zoom la cabeza subía a la franja del sello y el rótulo caía sobre la cara. */
-  wide?: boolean; name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean; crowd?: string; crowdT?: number; ball?: string };
+  wide?: boolean; name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean; crowd?: string; crowdT?: number; ball?: string; launch?: string };
 // Rapier (física 3D, rapier3d.ts) se carga antes de construir ningún escenario: así un escenario puede usar physicsDrop().
 export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
-const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, crowdT, spotlight, ball, wide }) => {
+const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, crowdT, spotlight, ball, launch, wide }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
   const fastSweep = cutFix() && move === "whip" && bt < SWEEP;
@@ -4732,7 +4772,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   const clones = useMemo(() => owned(b.s, () => e3 && fxKind === "clones" ? buildClones(b.s, e3.root) : null), [b, e3, fxKind]);
   const costumes = useMemo(() => e3 ? buildCostumes(b.s, e3.root) : null, [b, e3]);
   const jets = useMemo(() => e3 ? buildJets(b.s, e3.root) : null, [b, e3]);
-  const nyeBalls = useMemo(() => { const out: THREE.Object3D[] = []; b.s.traverse((o) => { if (o.userData.nyeBall) out.push(o); }); return out; }, [b]);   // bola de Nochevieja   // chorros de los sopladores (vuelo, 22-12-2026)
+  const nyeBalls = useMemo(() => { const out: THREE.Object3D[] = []; b.s.traverse((o) => { if (o.userData.nyeBall) out.push(o); }); return out; }, [b]);
+  const rocketParts = useMemo(() => { const out: THREE.Object3D[] = []; b.s.traverse((o) => { if (o.userData.rocketBody || o.userData.rocketFlame || o.userData.rocketSmoke) out.push(o); }); return out; }, [b]);   // despegue del cohete (23-12-2026)   // bola de Nochevieja   // chorros de los sopladores (vuelo, 22-12-2026)
   const thrown = useMemo(() => { const k = new Kit(); k.s = b.s; const g = k.group(0, 0, 0, b.s); g.visible = false; g.userData.air = true;
     const props = commonProps(k, g, 0) as Record<string, THREE.Object3D>; g.scale.setScalar(1.3); return { g, props }; }, [b]);
   const poof = useMemo(() => buildPoof(b.s), [b]);
@@ -4957,6 +4998,10 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       animateStage(stObj!, stS.step, t, stS.sbt, w1);
       if (stS.i === 0) stObj!.pieces.forEach((q) => { const s0 = (q.g.userData.s0 ??= q.g.scale.x) as number; q.g.scale.setScalar(s0 * Math.max(0.001, popScale(stage!.bt))); });   // las piezas aparecen con rebote
     }
+    { const go = launch === "go" ? Math.max(0, bt - 0.35) : 0;   // `"launch": "go"`: humo, llamarada y el cohete sube cada vez más rápido
+      rocketParts.forEach((o) => { if (o.userData.rocketBody) o.position.y = 2.2 * go * go + 0.6 * go + (go > 0 ? 0.04 * Math.sin(t * 60) : 0);
+        else if (o.userData.rocketFlame) { o.visible = go > 0; o.scale.set(1, 0.8 + 0.25 * Math.sin(t * 45), 1); }
+        else if (o.userData.rocketSmoke) { o.visible = launch === "go" && bt > 0.15; const u = Math.min(1, Math.max(0, bt - 0.15) / 1.6); o.children.forEach((c, j) => { const p0 = c.userData.p0 as THREE.Vector3 | undefined; if (!p0) return; c.position.set(p0.x * (1 + 1.4 * u), p0.y + 0.6 * u * (j % 3), p0.z * (1 + 0.8 * u)); c.scale.setScalar(0.3 + 1.1 * u); }); } }); }
     nyeBalls.forEach((o) => { const u = ball === "drop" ? Math.min(1, Math.max(0, (bt - 0.3) / 2.4)) : ball === "down" ? 1 : 0, e = u * u * (3 - 2 * u);   // `"ball": "drop"`: baja por el mástil
       o.position.y = (o.userData.y0 as number) + ((o.userData.y1 as number) - (o.userData.y0 as number)) * e; });
     if (hero && w1) {
@@ -4977,7 +5022,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       if (bedAt) e3.root.position.y += bedAt.y;
       fitSeat(seat, e3.root, undefined, undefined, posed.pose === "stand_up");
       if (ride && !insert) { const c = Math.min(1, bt / 0.5); e3.root.position.y += ride.lift * (ride.climb ? c * c * (3 - 2 * c) : 1); }
-      if (crowd && !insert) { crowd.update(true, w1.X, w1.Z, moving ? (hero.heading ?? 0) : 0, t, crowdT ?? bt, w2 ? [{ x: w2.X, z: w2.Z }] : [], !!drop || !!hero.take || ["fall", "scream", "panic", "punch", "throw"].includes(String(hero.pose)) ? bt : -1); e3.root.position.y += crowd.lift * Math.min(1, (crowdT ?? bt) / 0.4); }
+      if (crowd && !insert) { crowd.update(true, w1.X, w1.Z, moving ? (hero.heading ?? 0) : 0, t, crowd.act === "flee" ? bt : crowdT ?? bt, w2 ? [{ x: w2.X, z: w2.Z }] : [], !!drop || !!hero.take || ["fall", "scream", "panic", "punch", "throw"].includes(String(hero.pose)) ? bt : -1); e3.root.position.y += crowd.lift * Math.min(1, (crowdT ?? bt) / 0.4); }
       if (costumes && !insert) e3.root.position.y += costumes.lift(hero.take, hero.bt);   // globos: se lo llevan hacia arriba
       const fly = !insert ? hero.fly : undefined;   // vuela con los sopladores (22-12-2026)
       if (fly) e3.root.position.y += flyLift(fly, hero.bt, t);
@@ -5033,7 +5078,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     { // la gente del sitio mira al protagonista cuando hace algo gordo (19-12-2026)
       const gagBig = !!hero && (!!hero.take || ["boom", "zap", "clones", "fireworks", "stink"].includes(String(fxKind)) || !!smash);   // los gags también hacen girarse a la gente (19-12-2026)
       const big = !!hero && !insert && (gagBig || ["fall", "dance", "jump", "cheer", "scared"].includes(String(hero.pose)) || ["shock", "angry", "scared", "evil", "love"].includes(String(hero.mood)) || !!drop);
-      CROWD.act = crowd && !insert ? crowd.act : "";   // la gente del escenario también hace lo que dice la frase (22-12-2026)
+      CROWD.act = crowd && !insert ? ({ vote: "sit_around", offer: "stare", flee: "panic" } as Record<string, string>)[crowd.act] ?? crowd.act : "";   // la gente del escenario también hace lo que dice la frase (22-12-2026)
       CROWD.on = (big || !!CROWD.act) && !!w1; CROWD.x = w1?.X ?? 0; CROWD.z = w1?.Z ?? 0; CROWD.since = t - (hero?.bt ?? 0);
       CROWD.stink = !!hero && !insert && fxKind === "stink";   // con peste la gente se aparta tapándose la nariz (21-12-2026)
       CROWD.strong = !CROWD.stink && !!hero && (hero.pose === "fall" || hero.mood === "shock" || !!drop || fxKind === "boom" || fxKind === "zap" || !!smash);
@@ -5063,6 +5108,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       const fb = hero.bt - 0.32, f = Math.floor(fb * 30);
       if (fb >= 0 && f < 7) { const k = (1 - f / 7) * (f % 2 ? -1 : 1); c.position.x += 0.035 * k; c.position.y += 0.02 * k; c.rotateZ(0.006 * k); c.updateMatrixWorld(); }
     }
+    if (launch === "go" && !insert) { const body = rocketParts.find((o) => o.userData.rocketBody);   // despegue: plano general del cohete que sube (23-12-2026)
+      if (body) { const P = body.getWorldPosition(new THREE.Vector3()), up = Math.max(0, body.position.y); c.position.set(P.x - 4, 1.7, P.z + 30); c.lookAt(P.x, 8 + up * 0.75, P.z); c.updateMatrixWorld(); } }
     const stF = stS && stS.step.shot === "detail" ? stageFocus(stObj!, stS.step.focus) : null;
     const stOcc: THREE.Object3D[] = [];
     if (stF) {   // paso de detalle de la acción: de frente a quien enseña el objeto (anillos, mazo, esposas, bebé), cara y objeto en plano

@@ -8,7 +8,10 @@ import * as THREE from "three";
  * volandas: va tumbado encima de sus manos), sit_around (sentados en sillas alrededor: reuniones, clases) y lineup (rueda de
  * reconocimiento: en fila a sus lados, de frente, con gorra roja como la suya).
  */
-export const CROWD_ACTS = ["dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup"] as const;
+export const CROWD_ACTS = ["dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee"] as const;
+// 23-12-2026 (Luis: «que todo lo que se dice aparezca»): vote = sentados alrededor levantando la mano (votaciones, reuniones), offer = de pie
+// tendiéndole una taza (le traen chocolate, café…), flee = gritan y salen corriendo hacia los lados (de perfil, nunca de espaldas).
+const ACT_BASE: Record<string, string> = { vote: "sit_around", offer: "stare", flee: "panic" };
 
 const SKINS = [0xf2c8a0, 0xe0a878, 0xc68a5a, 0x8a5a3a, 0x5a3a24, 0xf6d6b8];
 const HAIRS = [0x2a1a10, 0x5a3a1a, 0xc8a060, 0x1d1d22, 0x8a4a2a, 0xd8d8d8];
@@ -73,11 +76,13 @@ const ACT_POSE: Record<string, [string, string[]]> = {   // acto → pose y cara
   stare: ["stand", ["shock", "confused", "disgust", "bored"]], laugh: ["laugh", ["happy"]], point: ["point", ["happy", "smug"]],
   clap: ["clap", ["happy", "smug"]], panic: ["panic", ["scared", "shock"]], follow: ["walk", ["happy", "love"]], lift: ["cheer", ["happy", "shock"]],
   sit_around: ["sit", ["bored", "confused", "smug", "bored"]], lineup: ["stand", ["bored", "angry", "confused"]],
+  vote: ["sit", ["smug", "angry", "happy"]], offer: ["stand", ["sad", "happy"]], flee: ["run", ["scared", "shock"]],
 };
 
 export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3D[], maker?: (i: number, j: number) => Member | null): CrowdObj | null {
-  const [act, nTxt] = spec.split(":");
-  if (!(CROWD_ACTS as readonly string[]).includes(act)) return null;
+  const [act0, nTxt] = spec.split(":");
+  if (!(CROWD_ACTS as readonly string[]).includes(act0)) return null;
+  const act = ACT_BASE[act0] ?? act0, flee = act0 === "flee";
   // Nunca monigotes (revisión del 23-12-2026: «cheer:30» y «stare:30» en los vídeos de Rocco sacaban maniquíes sin cara al lado del
   // protagonista, porque por encima de DETAIL_MAX se pasaba a figuras simples). Con reparto disponible, el grupo se queda en
   // DETAIL_MAX personas y TODAS son personajes completos; la sensación de multitud la da el sitio (gradas, fondo), no los maniquíes.
@@ -177,7 +182,8 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
         x = X + dx * back - dz * side; z = Z + dz * back + dx * side;
         if (Math.abs(x - X) < 0.75 && z > Z - 0.9) z = Z - 0.9;   // el primero, bien detrás de él
         PB.set(V0.set(x - 0.22, 0.05, z - 0.22), V1.set(x + 0.22, 1.8, z + 0.22)); ok = !solids.some((bx) => bx.intersectsBox(PB));
-      } else { const s = spots[i]; if (!s) { p.g.visible = false; if (p.chair) p.chair.visible = false; return; } x = s.x; z = s.z; if (s.seat && p.chair) { p.chair.removeFromParent(); p.chair = undefined; } }
+      } else { const s = spots[i]; if (!s) { p.g.visible = false; if (p.chair) p.chair.visible = false; return; } x = s.x; z = s.z; if (s.seat && p.chair) { p.chair.removeFromParent(); p.chair = undefined; }
+        if (flee) { const go = Math.max(0, bt - 0.25 - 0.06 * (i % 4)), sd = x >= X ? 1 : -1; x += sd * Math.min(6, go * 3.4); } }   // salen corriendo hacia su lado
       p.g.visible = ok && !detailed; if (p.chair) p.chair.visible = ok && act === "sit_around";
       const sf = act === "follow" ? undefined : spots[i]?.face;
       // bailando se emparejan (22-12-2026: «que cada uno baile distinto»): el que tiene al lado baila con él, medio girados el uno hacia el
@@ -185,7 +191,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       const pi = act === "dance" ? (i % 2 ? i - 1 : i + 1) : -1, pt = pi >= 0 ? spots[pi] : undefined;
       const lim = act === "dance" ? 0.85 : 1.2;   // bailando el tronco ya gira ±0,42: con más se veía la espalda
       const toHero = Math.atan2(X - x, Z - z), toMate = pt && Math.hypot(pt.x - x, pt.z - z) < 1.8 ? Math.atan2(pt.x - x, pt.z - z) : undefined;
-      const face = act === "follow" ? heading : act === "lineup" ? 0 : sf ?? Math.max(-lim, Math.min(lim, toMate !== undefined ? toMate : toHero));   // de pie, nunca de espaldas a cámara (los de su lado miraban hacia el fondo)
+      const face = flee ? (x >= X ? 1 : -1) * Math.PI / 2 * 0.8 : act === "follow" ? heading : act === "lineup" ? 0 : sf ?? Math.max(-lim, Math.min(lim, toMate !== undefined ? toMate : toHero));   // de pie, nunca de espaldas a cámara (los de su lado miraban hacia el fondo)
       const ph = p.ph, sp = 0.9 + 0.25 * Math.sin(ph * 3);
       let y = 0, lean = 0, sway = 0, aL = 0.15, aR = 0.15, fL = 0, fR = 0, legA = 0, mouthO = 0.3;
       if (act === "dance") {
@@ -213,7 +219,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       if (sit) p.g.position.y = 0.46 - 0.82 * p.g.scale.y;   // caderas a la altura del asiento
       const m = members[i];
       if (m) {   // personaje completo: su pose y su cara, cada uno con su ritmo
-        const [pz, moods] = ACT_POSE[act] ?? ["stand", ["neutral"]], seated = sit;
+        const [pz, moods] = ACT_POSE[act0] ?? ACT_POSE[act] ?? ["stand", ["neutral"]], seated = sit;
         // el grupo se sobresalta con lo gordo que le pasa a él (caída, grito, golpe, lo que cae, un «take»): respingo y cara de susto,
         // cada uno con su retraso, y vuelve a lo suyo (22-12-2026: el mundo le acompaña)
         const jd = 0.08 + 0.05 * (i % 5), ju = jolt >= 0 ? (jolt - jd) / 1.3 : -1, jumpy = ju > 0 && ju < 1 && act !== "lift" && act !== "panic";
@@ -232,13 +238,13 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
           else if (hsh < 0.62 && nb) { lookYaw = Math.atan2(nb.x - x, nb.z - z); lookW = wE; if (sg % 2 === i % 2) chatOpen = wE * (0.25 + 0.45 * Math.abs(Math.sin(t * 9.5 + i * 2.1))); }
         }
         if (ok) {
-          m.pose({ lookYaw, lookW, fx: 0.5, pose: seated ? "sit" : jumpy ? "recoil" : pz, mood, bt: bt + 0.13 * i, turn: face, fixed: sf !== undefined, from: "stand", heading: act === "follow" ? heading : undefined,
-            dist: act === "follow" ? t * 1.3 + i * 0.4 : undefined }, t + i * 0.37, act === "chant" || act === "cheer" || act === "laugh" ? 0.5 + 0.5 * Math.abs(Math.sin(t * 7 + i)) : chatOpen, x, z);
+          m.pose({ lookYaw, lookW, fx: 0.5, pose: seated ? "sit" : jumpy ? "recoil" : pz, mood, bt: bt + 0.13 * i, turn: face, fixed: sf !== undefined, from: "stand", heading: act === "follow" ? heading : flee ? face : undefined,
+            dist: act === "follow" ? t * 1.3 + i * 0.4 : flee ? t * 3.4 + i * 0.5 : undefined }, t + i * 0.37, act === "chant" || act === "cheer" || act === "laugh" ? 0.5 + 0.5 * Math.abs(Math.sin(t * 7 + i)) : chatOpen, x, z);
           if (seated) m.root.position.z += -0.06 * Math.cos(face);
           const s0 = m.root.userData.s0 as number; m.root.scale.setScalar(s0 * Math.max(0.001, ease * (1 + 0.1 * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));
         }
       }
     });
   };
-  return { group, act, lift: act === "lift" ? 1.85 : 0, update, members };
+  return { group, act: act0, lift: act === "lift" ? 1.85 : 0, update, members };
 }

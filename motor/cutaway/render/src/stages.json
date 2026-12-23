@@ -985,6 +985,19 @@
             "partner": "facepalm",
             "waiter": "hold"
           }
+        },
+        {
+          "n": "steal",
+          "shot": "two",
+          "hero": {
+            "pose": "eat",
+            "mood": "happy",
+            "prop": "burger"
+          },
+          "roles": {
+            "partner": "gasp",
+            "waiter": "hold"
+          }
         }
       ]
     },
