@@ -1,0 +1,69 @@
+{
+  "episode_id": "2026-12-23-xmas-lights-01-en",
+  "title": "I Accidentally Blacked Out My Entire Street",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 20.23,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.1
+    },
+    {
+      "id": "s2",
+      "start_s": 3.1,
+      "seconds": 3.27
+    },
+    {
+      "id": "s3",
+      "start_s": 6.37,
+      "seconds": 3.13
+    },
+    {
+      "id": "s4",
+      "start_s": 9.5,
+      "seconds": 3.67
+    },
+    {
+      "id": "s5",
+      "start_s": 13.17,
+      "seconds": 2.77
+    },
+    {
+      "id": "s6",
+      "start_s": 15.93,
+      "seconds": 4.3
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 6.87,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 85.3,
+      "local_moving_pct": 85.3,
+      "dead_pct": 14.7,
+      "longest_dead_s": 0.3,
+      "moving_area_pct": 17.3,
+      "composition_change_s": 1.12,
+      "hard_cuts": 2
+    },
+    "duration_s": 20.23,
+    "lufs": -14.3,
+    "size_mb": 20.7
+  },
+  "audio_sync": {
+    "cuts": 5,
+    "on_beat_pct": 80.0,
+    "median_offset_ms": 58
+  }
+}

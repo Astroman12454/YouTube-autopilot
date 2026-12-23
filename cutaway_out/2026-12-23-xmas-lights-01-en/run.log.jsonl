@@ -1,0 +1,13 @@
+{"ts": "2026-12-23T10:15:26", "event": "episode_valid", "episode": "2026-12-23-xmas-lights-01-en", "scenes": 6, "words": 54}
+{"ts": "2026-12-23T10:15:26", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-23T10:15:34", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-23T10:15:34", "event": "voice_pauses", "before_s": 21.97, "after_s": 20.12, "removed_s": 1.85, "longest_gap_s": 0.46}
+{"ts": "2026-12-23T10:15:35", "event": "voice_paced", "raw_s": 21.97, "tight_s": 20.12, "tempo": 1.062, "wps": 2.85}
+{"ts": "2026-12-23T10:15:39", "event": "subtitles_forced", "match": 1.0, "words": 54}
+{"ts": "2026-12-23T10:15:39", "event": "voice_acted", "duration_s": 19.25}
+{"ts": "2026-12-23T10:15:39", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-23T10:15:39", "event": "timeline", "method": "forced", "duration_s": 20.23, "cuts": [3.1, 6.37, 9.5, 13.17, 15.93]}
+{"ts": "2026-12-23T10:15:40", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-23T10:15:40", "event": "payoff", "at": [13.17]}
+{"ts": "2026-12-23T10:31:00", "event": "render_done", "seconds": 919.7}
+{"ts": "2026-12-23T10:31:43", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 85.3, "local_moving_pct": 85.3, "dead_pct": 14.7, "longest_dead_s": 0.3, "moving_area_pct": 17.3, "composition_change_s": 1.12, "hard_cuts": 2}, "duration_s": 20.23, "lufs": -14.3, "size_mb": 20.7}
