@@ -53,3 +53,15 @@ def test_el_trozo_sube_a_la_boca_al_comer_de_un_recipiente():
     assert "const fry = g(" in SRC and "const kernel = g(" in SRC
     assert SRC.count("bite(") >= 5          # Earl, Rocco, Gary y reparto, familia (y su definición)
     assert "o.userData.headRef" in SRC      # la boca es la de su propio cuerpo, no la primera cabeza de la raíz
+
+
+def test_coger_un_objeto_es_un_solo_gesto_y_el_objeto_llega_al_agarrar():
+    assert "export const GRAB_AT = 0.3;" in SRC and "export function grabReach(" in SRC
+    assert "g0.visible = b >= GRAB_AT" in SRC
+
+
+def test_gesto_de_mano_en_primer_plano_y_pulgar_que_se_ve():
+    assert 'export const FACE_HAND = new Set(["thumbs_up", "wave", "point", "salute"]);' in SRC
+    assert "if (faceShot && FACE_HAND.has(p.pose))" in SRC
+    cartoon = (Path(__file__).resolve().parents[1] / "render" / "src" / "Cartoon.ts").read_text(encoding="utf-8")
+    assert "export const THUMB_UP: [number, number] = [0.04, 0.085];" in cartoon

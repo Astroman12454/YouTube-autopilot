@@ -17,6 +17,7 @@ type Cache = { hands: THREE.Mesh[]; arms: THREE.Object3D[]; jig: THREE.Object3D[
 const FIST = new Set(["punch", "flex", "scream", "shiver", "grab", "pull", "hang", "panic", "salute_fist", "run", "cheer"]);
 const STRIDE = new Set(["walk", "run", "sit", "lie", "fall", "dance", "spin"]);
 
+export const THUMB_UP: [number, number] = [0.04, 0.085];   // grosor y largo del pulgar en el gesto de pulgar arriba
 export type HandShape = "fist" | "point" | "thumb" | "open";
 export function handShapeFor(pose: string, prop: string | undefined, raised: boolean): HandShape {
   if (prop && raised) return "fist";   // agarra lo que lleva
@@ -56,6 +57,8 @@ export function cartoonPass(root: THREE.Object3D, p: P, t: number, rig: (q: P, t
       h.scale.set(r.sx * f[0], r.sy * f[1], r.sz * f[2]);
       r.index.visible = s === "point"; r.thumb.visible = s === "thumb" || s === "open";
       r.thumb.rotation.z = (s === "thumb" ? 2.6 : 0.6) * -r.side;
+      // pulgar arriba que se lee en el móvil (23-12-2026): con su tamaño de dedo normal no se distinguía del puño ni en primer plano
+      if (s === "thumb") r.thumb.scale.set(THUMB_UP[0], THUMB_UP[1], THUMB_UP[0]); else r.thumb.scale.set(.02, .017, .02);
     });
   }
   // estirones en los gestos rápidos

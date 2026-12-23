@@ -2913,6 +2913,7 @@ export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPa
   // Si lleva algo de TWO_HANDS y está de pie, hablando o mirando, lo sujeta delante con los dos antebrazos, a la altura de la barriga.
   const held = (p0 as { prop?: string }).prop;
   if (held && TWO_HANDS.has(held) && CARRY_IDLE.has(p.pose)) { both((A, s) => { A.sh.rotation.set(-0.5, 0, s * 0.06); A.el.rotation.set(-1.2, 0, -s * 0.42); hold(A, s, 0.3); }); return; }   // sin «subida» al empezar el beat: lo lleva ya cogido (si no, el pavo caía al suelo en cada cambio de frase)
+  if (faceShot && FACE_HAND.has(p.pose)) { RA.sh.rotation.set(-1.2, 0, 0.3); RA.el.rotation.set(-2.1, 0, -0.1 + (p.pose === "wave" ? 0.25 * Math.sin(bt * 9) : 0)); return; }
   switch (p.pose) {   // movimientos con los brazos hacia delante (19-12-2026)
     case "punch": { const c = (bt * 3.2) % 1, jab = c < 0.25 ? c / 0.25 : 1 - (c - 0.25) / 0.75;
       RA.sh.rotation.set(-1.5 * e, 0, 0.05); RA.el.rotation.set(-(1 - jab) * 1.7 * e, 0, 0); LA.sh.rotation.set(-0.95 * e, 0, -0.18); LA.el.rotation.set(-1.9 * e, 0, 0); return; }
@@ -2923,7 +2924,9 @@ export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPa
       return; }
     case "give": { RA.sh.rotation.set(-1.45 * e, 0, 0.1); RA.el.rotation.set(-0.15 * e, 0, 0); hold(RA, 1);
       const c = (((bt - 1.1) % 1.9) + 1.9) % 1.9; if (bt > 1.1 && c < 0.45) RA.sh.rotation.x -= 0.16 * Math.sin((Math.PI * c) / 0.45); return; }   // insiste: vuelve a ofrecerlo
-    case "grab": { const c = (bt * 1.4) % 1, r = c < 0.3 ? c / 0.3 : 1 - (c - 0.3) / 0.7;
+    case "grab": { if (held) {   // COGER ALGO (23-12-2026): alarga el brazo UNA vez, lo coge y se lo acerca; antes repetía el manotazo con el objeto ya en la mano
+        const r = grabReach(bt); RA.sh.rotation.set(-1.55 * r * e - 0.1, 0, 0.12); RA.el.rotation.set(-(1 - r) * 1.3, 0, 0); return; }
+      const c = (bt * 1.4) % 1, r = c < 0.3 ? c / 0.3 : 1 - (c - 0.3) / 0.7;
       RA.sh.rotation.set(-1.55 * r * e - 0.1, 0, 0.12); RA.el.rotation.set(-(1 - r) * 1.3, 0, 0); return; }
     case "write": RA.sh.rotation.set(-0.95 * e, 0, 0.12); RA.el.rotation.set(-1.15 * e + 0.09 * Math.sin(bt * 18), 0, 0.06 * Math.sin(bt * 11));
       LA.sh.rotation.set(-0.8 * e, 0, -0.1); LA.el.rotation.set(-1.3 * e, 0, 0); return;
@@ -3004,6 +3007,9 @@ export const EAT_MIN = 0.4, EAT_BITE = 0.15;
 /** De lo que se come cogiendo de dentro: el recipiente se queda en la otra mano y a la boca solo va la mano. */
 export const CONTAINERS = new Set(["popcorn", "fries", "cookies", "sample_tray", "turkey", "ham", "bag"]);
 export const EAT_IN: [number, number] = [0.5, 0.55];   // cuánto cruza el brazo hacia el centro al llevar algo a la boca (hombro, codo)
+/** Coger un objeto: el brazo sale (0–GRAB_AT s), agarra, y vuelve a media altura con él. El objeto no existe en la mano hasta GRAB_AT. */
+export const GRAB_AT = 0.3;
+export function grabReach(bt: number) { const b = Math.max(0, bt); return b < GRAB_AT ? b / GRAB_AT : b < GRAB_AT + 0.2 ? 1 : Math.max(0.45, 1 - (b - GRAB_AT - 0.2) / 0.5 * 0.55); }
 export const TWO_HANDS = new Set(["turkey", "sample_tray", "ham", "cookies", "bomb", "trophy", "gift"]);
 export const CARRY_IDLE = new Set(["stand", "talk", "think", "look", "shrug", "walk", "plead", "recoil", "sit"]);
 /** EN QUÉ MANO VA EL OBJETO (Luis, 23-12-2026: «pasa de mano a mano rapidísimo»). Se elegía en CADA fotograma el brazo que en ese
@@ -3069,13 +3075,15 @@ function chew(p: { pose?: string; bt: number }, open: number) {
 export const PIECE: Record<string, string> = { fries: "fry", popcorn: "kernel", cookies: "cookie", sample_tray: "cookie", turkey: "drumstick", ham: "drumstick", bag: "fry" };
 function bite(p: { pose?: string; bt: number; prop?: string }, props: Record<string, THREE.Object3D>, other?: Record<string, THREE.Object3D>) {
   for (const n of ["fry", "kernel"]) { if (props[n]) props[n].visible = false; if (other?.[n]) other[n].visible = false; }
+  { const g0 = p.prop ? props[p.prop] : undefined;   // al coger, el objeto aparece en la mano cuando llega (con un pequeño «pop»), no antes
+    if (g0 && (POSE_ALIAS[p.pose ?? ""] ?? p.pose) === "grab") { const b = Math.max(0, p.bt); g0.visible = b >= GRAB_AT; g0.userData.pop = b < GRAB_AT + 0.16 ? 0.6 + 0.55 * Math.sin(Math.min(1, (b - GRAB_AT) / 0.16) * Math.PI * 0.75) / Math.sin(Math.PI * 0.75) * 0.73 : 1; } else if (g0) g0.userData.pop = 1; }
   const pc = p.prop && isEat(p.pose) ? other?.[PIECE[p.prop]] : undefined;
   if (pc) { const u = (Math.max(0, p.bt) % 1.6) / 1.6;
     pc.visible = u < 0.6; pc.userData.sip = false; pc.userData.mouthK = u < 0.25 ? u / 0.25 : u < 0.6 ? 1 : 0; }
   const o = p.prop ? props[p.prop] : undefined; if (!o) return;
   if (o.userData.s0 === undefined) o.userData.s0 = o.scale.x;
   const bites = isEat(p.pose) ? Math.floor(Math.max(0, p.bt) / 1.6 + 0.45) : 0;
-  o.scale.setScalar(o.userData.s0 * Math.max(EAT_MIN, 1 - EAT_BITE * bites));
+  o.scale.setScalar(o.userData.s0 * Math.max(EAT_MIN, 1 - EAT_BITE * bites) * ((o.userData.pop as number) ?? 1));
   const ps = POSE_ALIAS[p.pose ?? ""] ?? p.pose, bt = Math.max(0, p.bt);   // cuánto está el objeto en la boca (mismos tiempos que el brazo)
   const ue = (bt % 1.6) / 1.6, ud = (bt % 2.2) / 2.2;
   o.userData.sip = ps === "drink";
@@ -3979,7 +3987,7 @@ function buildGary3D(k: Kit) {
     const useL = standClip ? true : propInLeft(p.pose, run || walk, (p as { prop?: string }).prop), Pp = useL ? PL : PR, Po = useL ? PR : PL;
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = prop === n; Po[n].visible = false; });
     bite({ pose: p.pose, bt: p.bt, prop: prop as string | undefined }, Pp as unknown as Record<string, THREE.Object3D>, Po as unknown as Record<string, THREE.Object3D>);   // la familia y el reparto también se lo llevan a la boca
-    drawFace(faceOf(p).mood, open, t);
+    drawFace(faceOf(p).mood, chew(p, open), t);   // Gary y el reparto también mastican
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
     settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
@@ -4831,6 +4839,10 @@ const drop_ = (o: { __nodes?: THREE.Object3D[] } | null) => o?.__nodes?.forEach(
  *  Si el beat lleva un rótulo de franja, la cámara se retira FACE_BAND_BACK m y la cabeza baja hasta quedar por debajo del rótulo. */
 export const FACE_BAND_BACK = 0.55, FACE_BAND_LOW = 120;   // px de más para la gorra, que de cerca abulta más
 let faceBand = false;
+/** EL GESTO CABE EN EL PRIMER PLANO (23-12-2026, vídeo del pavo: en el primer plano de la abuela el pulgar arriba quedaba fuera de
+ *  cuadro). En el plano de cara, los gestos de una mano (pulgar, saludo, señalar, saludo militar) se hacen junto a la mejilla. */
+let faceShot = false;
+export const FACE_HAND = new Set(["thumbs_up", "wave", "point", "salute"]);
 export const FACE_DIST = 1.62;   // m de la cámara a la cara en el primer plano (cuerpo nuevo)
 export const CAM_MOVES = ["orbit", "vertigo", "crane", "dutch", "whip", "crash", "push", "spin", "track", "face"] as const;
 const easeIO = (x: number) => { const v = Math.min(1, Math.max(0, x)); return v * v * (3 - 2 * v); };
@@ -5229,7 +5241,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
       const bedAt = !insert && !crowd && !(trav && !trav.arrived) && (POSE_ALIAS[String(posed.pose)] ?? posed.pose) === "lie" ? nearestBed(b.s, w1) : null;
       if (bedAt) w1 = { X: bedAt.x, Z: bedAt.z };
       setLieAcross(!bedAt && crowd?.act !== "lift");   // en el suelo, tumbado de lado a la cámara
-      e3.pose(posed, t, mouth, w1.X, w1.Z); setLieAcross(false); pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
+      faceShot = move === "face" && !insert;
+      e3.pose(posed, t, mouth, w1.X, w1.Z); setLieAcross(false); faceShot = false; pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
       if (bedAt) e3.root.position.y += bedAt.y;
       fitSeat(seat, e3.root, undefined, undefined, posed.pose === "stand_up");
       if (ride && !insert) { const c = Math.min(1, bt / 0.5); e3.root.position.y += ride.lift * (ride.climb ? c * c * (3 - 2 * c) : 1); }

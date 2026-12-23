@@ -6,7 +6,7 @@ SRC = (Path(__file__).resolve().parents[1] / "render" / "src" / "Toon3D.tsx").re
 
 
 def test_sneak_tucks_the_hands_and_goes_in_profile():
-    arms = SRC[SRC.index("export function actArms"):SRC.index("export function actArms") + 7000]
+    arms = SRC[SRC.index("export function actArms"):SRC.index("export function actArms") + 9000]
     assert 'case "sneak": { const c = Math.sin(bt * 3.2); both(' in arms          # manos recogidas delante, no abiertas a los lados
     body = SRC[SRC.index('case "sneak": { const c = Math.sin(t * 3.2), up'):][:500]
     assert "body.rotation.y += -0.62 * e" in body and "L.knee.rotation.x = 0.5 + 1.25" in body   # medio perfil y rodilla arriba
