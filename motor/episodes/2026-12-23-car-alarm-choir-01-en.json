@@ -114,7 +114,7 @@
       ],
       "on": "alarm",
       "bg": "toon_carolstreet",
-      "crowd": "stare:6",
+      "crowd": "sing:6",
       "fx": "siren",
       "weather": "snow",
       "time_of_day": "night"
@@ -292,6 +292,7 @@
         "who": "earl",
         "x": 0.5,
         "pose": "scream",
+        "lights": true,
         "mood": "stoned"
        }
       ],
@@ -311,6 +312,7 @@
         "who": "earl",
         "x": 0.5,
         "pose": "cheer",
+        "lights": true,
         "mood": "stoned"
        }
       ],
