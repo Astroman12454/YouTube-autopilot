@@ -1,0 +1,69 @@
+{
+  "episode_id": "2026-12-23-moon-fries-02-01-en",
+  "title": "I Snuck Into NASA And Ended Up On The Moon",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.983,
+  "duration_s": 20.17,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.17
+    },
+    {
+      "id": "s2",
+      "start_s": 4.17,
+      "seconds": 1.97
+    },
+    {
+      "id": "s3",
+      "start_s": 6.13,
+      "seconds": 2.87
+    },
+    {
+      "id": "s4",
+      "start_s": 9.0,
+      "seconds": 2.0
+    },
+    {
+      "id": "s5",
+      "start_s": 11.0,
+      "seconds": 4.57
+    },
+    {
+      "id": "s6",
+      "start_s": 15.57,
+      "seconds": 4.6
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 3.43,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 85.1,
+      "local_moving_pct": 85.1,
+      "dead_pct": 14.9,
+      "longest_dead_s": 0.3,
+      "moving_area_pct": 20.5,
+      "composition_change_s": 1.44,
+      "hard_cuts": 2
+    },
+    "duration_s": 20.17,
+    "lufs": -14.2,
+    "size_mb": 21.8
+  },
+  "audio_sync": {
+    "cuts": 5,
+    "on_beat_pct": 80.0,
+    "median_offset_ms": 47
+  }
+}

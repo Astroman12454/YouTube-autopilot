@@ -1,0 +1,13 @@
+{"ts": "2026-12-23T10:26:42", "event": "episode_valid", "episode": "2026-12-23-moon-fries-02-01-en", "scenes": 6, "words": 58}
+{"ts": "2026-12-23T10:26:42", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-23T10:26:49", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-23T10:26:49", "event": "voice_pauses", "before_s": 20.18, "after_s": 18.92, "removed_s": 1.26, "longest_gap_s": 0.46}
+{"ts": "2026-12-23T10:26:49", "event": "voice_paced", "raw_s": 20.18, "tight_s": 18.92, "tempo": 1.0, "wps": 3.07}
+{"ts": "2026-12-23T10:26:55", "event": "subtitles_forced", "match": 0.983, "words": 58}
+{"ts": "2026-12-23T10:26:55", "event": "voice_acted", "duration_s": 19.22}
+{"ts": "2026-12-23T10:26:55", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-23T10:26:55", "event": "timeline", "method": "forced", "duration_s": 20.17, "cuts": [4.17, 6.13, 9.0, 11.0, 15.57]}
+{"ts": "2026-12-23T10:26:56", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-23T10:26:56", "event": "payoff", "at": [11.0]}
+{"ts": "2026-12-23T10:47:50", "event": "render_done", "seconds": 1254.0}
+{"ts": "2026-12-23T10:49:20", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 85.1, "local_moving_pct": 85.1, "dead_pct": 14.9, "longest_dead_s": 0.3, "moving_area_pct": 20.5, "composition_change_s": 1.44, "hard_cuts": 2}, "duration_s": 20.17, "lufs": -14.2, "size_mb": 21.8}
