@@ -61,7 +61,7 @@ const Captions: React.FC<{ scenes: SceneProps[]; mode?: string; pos?: string }> 
       const text = word.w.replace(/[.,;:!?"]+$/g, "").toUpperCase();
       const elapsed = frame - word.s;
       const pop = 1 + 0.12 * Math.sin(Math.min(1, elapsed / 7) * Math.PI);
-      return <div style={{ position: "absolute", top: 1550, width: 1080, textAlign: "center",
+      return <div style={{ position: "absolute", top: 1450, width: 1080, textAlign: "center",
         transform: `scale(${pop}) rotate(-3deg)` }}>
         <span style={{ display: "inline-block", background: "#ffd536", color: "#161022",
           border: "9px solid #161022", borderRadius: 28, padding: "4px 26px",

@@ -18,3 +18,14 @@ def test_dance_moves_the_whole_body():
     assert "DANCE_SPIN_S" in body and "body.rotation.y += Math.PI * 2" in body    # una vuelta entera cada pocos segundos
     assert "L.hip.rotation.z" in body and "body.position.x = 0.14 * sw" in body   # la pierna sale a un lado y el paso lateral es largo
     assert "export const DANCE_SPIN_S = 3.2" in SRC
+
+
+def test_captions_and_feet_sit_above_what_the_apps_cover():
+    """23-12-2026: los subtítulos iban de y=1536 a 1664 en un vídeo de 1920, dentro de la franja que TikTok, Reels y Shorts tapan con
+    la cuenta y la descripción (≈ 320 px desde abajo como mínimo). Ahora acaban en 1564 y los pies suben lo mismo."""
+    import re
+    cap = (Path(__file__).resolve().parents[1] / "render" / "src" / "ClayCaptions.tsx").read_text(encoding="utf-8")
+    top = int(re.search(r"export const CAPTION_TOP = (\d+);", cap).group(1))
+    feet = int(re.search(r"export const FEET_Y = (\d+);", SRC).group(1))
+    assert top + 128 <= 1600 and "top: top ? 229 : CAPTION_TOP" in cap
+    assert feet <= top and top - feet <= 60      # los pies, justo encima de los subtítulos

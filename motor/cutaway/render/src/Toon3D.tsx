@@ -322,7 +322,7 @@ function poseCamera(c: THREE.PerspectiveCamera, d: CamDef, t: number, dy = 0, sh
 }
 /** Personaje más grande (Luis, 11-12-2026: «lo veo muy pequeño»): se acerca a la cámara (sigue midiendo 1,8 m junto a casas y coches)
  *  y la cámara baja o sube para que sus pies sigan en y ≈ FEET_Y (encima de los subtítulos). Devuelve profundidad y ajuste de altura. */
-export const FEET_Y = 1480;
+export const FEET_Y = 1400;   // 23-12-2026: 80 px más arriba (antes 1480) para que los subtítulos quepan por encima de lo que tapan TikTok, Reels y Shorts
 const FIT = new Map<string, { Z: number; dy: number }>();
 function fitPerson(name: string, frac: number) {
   const key = `${name}|${frac}`; const hit = FIT.get(key); if (hit) return hit;

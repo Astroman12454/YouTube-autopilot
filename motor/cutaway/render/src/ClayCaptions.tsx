@@ -75,12 +75,16 @@ export function captionAt(scenes: SceneProps[], frame: number, fps: number, mode
 }
 
 const ink = "#10162d", gold = "#ffda45";
+/** Los subtítulos acaban en y = 1564 (23-12-2026; antes 1536–1664). En los vídeos reales quedaban en la franja de abajo que las
+ *  apps tapan con el nombre de la cuenta y la descripción (TikTok ≈ 320 px desde abajo, y más con descripción larga). Los pies del
+ *  personaje suben lo mismo (Toon3D.FEET_Y) para seguir justo encima. */
+export const CAPTION_TOP = 1436;
 export function ClayCaptions({cue, top}: {cue: Cue; top: boolean}) {
   const { labels, active, size, progress, single } = cue;
   const fontSize = top ? Math.min(size,94) : size;
   // El acento se dibuja fuera del flujo. Las otras palabras no se desplazan.
   return <div style={{
-    position: "absolute", left: 102, width: safeWidth, height: 128, top: top ? 229 : 1536,
+    position: "absolute", left: 102, width: safeWidth, height: 128, top: top ? 229 : CAPTION_TOP,
     display: "flex", justifyContent: "center", alignItems: "center", gap,
     fontFamily: "Montserrat", fontWeight: 900, fontSize, fontKerning: "none",
     fontStyle: single ? "italic" : "normal", lineHeight: 1, whiteSpace: "nowrap",
