@@ -250,6 +250,7 @@
       "on": "On",
       "bg": "toon_villa",
       "stage": "proposal:kneel",
+      "fx": "hearts",
       "time_of_day": "night"
      },
      {
