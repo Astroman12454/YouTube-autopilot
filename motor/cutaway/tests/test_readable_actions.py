@@ -29,3 +29,10 @@ def test_captions_and_feet_sit_above_what_the_apps_cover():
     feet = int(re.search(r"export const FEET_Y = (\d+);", SRC).group(1))
     assert top + 128 <= 1600 and "top: top ? 229 : CAPTION_TOP" in cap
     assert feet <= top and top - feet <= 60      # los pies, justo encima de los subtítulos
+
+
+def test_fright_scream_and_shrug_have_their_own_silhouette():
+    """23-12-2026: asustarse, gritar y encogerse de hombros salían con los brazos abiertos o en V, como celebrar y saltar."""
+    arms = SRC[SRC.index("export function actArms"):SRC.index("export function actArms") + 7000]
+    for pose in ("recoil", "scream", "shrug"):
+        assert f'case "{pose}": {{' in arms, pose

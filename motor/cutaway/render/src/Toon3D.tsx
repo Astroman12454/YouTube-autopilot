@@ -2892,6 +2892,13 @@ export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPa
       LA.sh.rotation.set(-0.8 * e, 0, -0.1); LA.el.rotation.set(-1.3 * e, 0, 0); return;
     // como «beber» (probado): la mano a la cara por delante
     case "phone": RA.sh.rotation.set(-1.0 * e - 0.1, 0, 0.42 * e); RA.el.rotation.set(-2.05 * e, 0, -0.35 * e); hold(RA, 1, 0.35); return;
+    // Siluetas distintas (23-12-2026): en los vídeos reales asustarse, gritar, encogerse de hombros, celebrar y saltar eran la misma
+    // figura (brazos abiertos o en V). Ahora: susto = manos delante, palmas fuera; grito = manos en las mejillas; hombros = codos
+    // pegados al cuerpo y antebrazos hacia fuera con las palmas arriba.
+    case "recoil": { const q = 0.05 * Math.sin(bt * 31); both((A, s) => { A.sh.rotation.set((-1.18 + q) * e, 0, s * 0.5 * e); A.el.rotation.set((-0.95 - q) * e, 0, -s * 0.12 * e); }); return; }
+    case "scream": { const q = 0.04 * Math.sin(bt * 38); both((A, s) => { A.sh.rotation.set(-0.98 * e - 0.08, 0, s * (0.46 + q) * e); A.el.rotation.set(-2.15 * e, 0, -s * 0.56 * e); }); return; }
+    case "shrug": { const u = (bt % 1.7) / 1.7, e2 = u < 0.18 ? u / 0.18 : u < 0.62 ? 1 : u < 0.8 ? 1 - (u - 0.62) / 0.18 : 0;
+      both((A, s) => { A.sh.rotation.set(-0.12 * e, 0, s * (0.2 + 0.16 * e2) * e); A.el.rotation.set((-1.2 - 0.2 * e2) * e, 0, s * 0.95 * e); }); return; }
     // de puntillas (23-12-2026): las manos recogidas delante del pecho, colgando, y suben y bajan con cada paso. Antes los brazos
     // iban abiertos a los lados (RIG) y se leía como un «tachán», igual que casi todas las demás poses
     case "sneak": { const c = Math.sin(bt * 3.2); both((A, s) => { A.sh.rotation.set((-0.72 + 0.14 * c * s) * e, 0, s * 0.16 * e); A.el.rotation.set((-1.75 - 0.12 * c * s) * e, 0, -s * 0.28 * e); }); return; }
