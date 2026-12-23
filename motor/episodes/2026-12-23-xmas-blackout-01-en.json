@@ -67,7 +67,8 @@
       ],
       "on": "Rocco",
       "bg": "toon_xmasyard_on",
-      "time_of_day": "night"
+      "time_of_day": "night",
+      "crowd": "stare:6"
      }
     ]
    }
