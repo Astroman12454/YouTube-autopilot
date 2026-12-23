@@ -40,7 +40,7 @@ def test_lo_que_se_lleva_no_baja_al_empezar_cada_frase():
 
 def test_quien_come_prueba_lo_que_lleva_el_otro():
     assert 'turkey: "drumstick"' in INFO and "eat: tasteOf(grAll ?? gr, g)" in INFO
-    assert '"drumstick", "cookie"]' in SRC and "const drumstick = g(" in SRC
+    assert '"drumstick", "cookie", "notepad"]' in SRC and "const drumstick = g(" in SRC
 
 
 def test_primer_plano_con_rotulo_deja_la_cabeza_debajo():
@@ -143,3 +143,10 @@ def test_treinta_mejoras_muebles():
     kit = (Path(__file__).resolve().parents[1] / "render" / "src" / "KitSets.ts").read_text(encoding="utf-8")
     assert "cojines de respaldo, un cojín suelto" in kit and "imanes, un dibujo sujeto con imán" in kit      # 20 y 24
     assert "una olla en el fuego" in kit and "la tele echa algo" in kit                                      # 24 y 25
+
+
+def test_treinta_mejoras_dar_flecha_y_libreta():
+    assert "export const GIVE_AT = 0.5, GIVE_HOLD = 0.45;" in SRC and "const takes = !!hero && hero.pose === \"give\"" in SRC   # 4
+    assert "castMark?: number;" in SRC and "b.s.userData.castArrow" in SRC                                                  # 11
+    assert "export function castNamed(" in INFO and "castMark={castNamed(" in INFO
+    assert 'write: "notepad" }' in INFO and "const notepad = g(" in SRC                                                     # 10
