@@ -1,0 +1,11 @@
+{"ts": "2026-12-23T17:32:34", "event": "episode_valid", "episode": "2026-12-23-ice-shark-01-en", "scenes": 6, "words": 41}
+{"ts": "2026-12-23T17:32:34", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-23T17:32:41", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-23T17:32:41", "event": "voice_pauses", "before_s": 18.93, "after_s": 16.52, "removed_s": 2.41, "longest_gap_s": 0.46}
+{"ts": "2026-12-23T17:32:41", "event": "voice_paced", "raw_s": 18.93, "tight_s": 16.52, "tempo": 1.1, "wps": 2.73}
+{"ts": "2026-12-23T17:32:47", "event": "subtitles_forced", "match": 1.0, "words": 41}
+{"ts": "2026-12-23T17:32:47", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-23T17:32:47", "event": "timeline", "method": "forced", "duration_s": 15.87, "cuts": [2.73, 4.27, 5.87, 9.17, 12.03]}
+{"ts": "2026-12-23T17:32:48", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-23T17:43:55", "event": "render_done", "seconds": 667.3}
+{"ts": "2026-12-23T17:44:34", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 80.6, "local_moving_pct": 80.4, "dead_pct": 19.4, "longest_dead_s": 0.37, "moving_area_pct": 14.7, "composition_change_s": 1.13, "hard_cuts": 1}, "duration_s": 15.87, "lufs": -13.9, "size_mb": 17.0}
