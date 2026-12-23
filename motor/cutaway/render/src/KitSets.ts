@@ -473,6 +473,11 @@ export const PROPS: Record<string, PropFn> = {
   crater(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; const r = o.r ?? 1.4;   // plano en el suelo: no cuenta como sólido
     const rim = new A.THREE.Mesh(new A.THREE.TorusGeometry(r, 0.18 * r, 6, 28), A.T(0x8a8a92)); rim.rotation.x = -Math.PI / 2; rim.scale.z = 0.4; rim.position.y = 0.04; g.add(rim);
     const pit = new A.THREE.Mesh(new A.THREE.CircleGeometry(r * 0.95, 28), A.T(0x6a6a72)); pit.rotation.x = -Math.PI / 2; pit.position.y = 0.012; g.add(pit); },
+  ice_rink(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; const rx = o.rx ?? 7, rz = o.rz ?? 5;   // pista de hielo plana: no cuenta como sólido (23-12-2026)
+    const ice = new A.THREE.Mesh(new A.THREE.CircleGeometry(1, 48), A.T(0xcfeefc)); ice.rotation.x = -Math.PI / 2; ice.scale.set(rx, rz, 1); ice.position.y = 0.015; g.add(ice);
+    for (let i = 0; i < 14; i++) { const a = i * 2.39, r = 0.3 + (i % 5) * 0.14; const m = new A.THREE.Mesh(new A.THREE.PlaneGeometry(1.6 + (i % 3) * 0.7, 0.03), A.T(0xffffff)); m.rotation.x = -Math.PI / 2; m.rotation.z = a; m.position.set(Math.cos(a) * rx * r, 0.02, Math.sin(a) * rz * r); g.add(m); }
+    for (let i = 0; i <= 14; i++) { const a = Math.PI + (i / 14) * Math.PI, bx = Math.cos(a) * rx, bz = Math.sin(a) * rz;   // tablas solo en la mitad del fondo
+      const bg = G(k, x + bx, z + bz, -Math.atan2(rz * Math.cos(a), -rx * Math.sin(a)) + Math.PI / 2, "barrier"); k.box(1.15, 1.0, 0.12, i % 2 ? 0xd6262e : 0xf4f4f8, 0, 0.5, 0, 0.02, bg); } void o; },
   earth_sky(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.air = true; const r = o.r ?? 14;
     const e = new A.THREE.Mesh(new A.THREE.SphereGeometry(r, 32, 20), A.T(0x2a6ad6, 0.35)); e.position.y = o.y ?? 42; g.add(e);
     [[0.3, 0.4, 0.5], [-0.4, -0.1, 0.45], [0.1, -0.5, 0.35]].forEach(([a, b, c]) => { const l = new A.THREE.Mesh(new A.THREE.SphereGeometry(r * c, 16, 12), A.T(0x3ab05a, 0.3)); l.position.set(a * r * 0.75, (o.y ?? 42) + b * r * 0.75, r * 0.7); l.scale.z = 0.35; g.add(l); }); },

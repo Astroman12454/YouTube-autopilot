@@ -3220,7 +3220,7 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
 // En un corte ya vemos la intención del gesto. Frenada suave sin depender del fotograma anterior.
 /** Objetos de mano comunes (18-12-2026) para Earl, Rocco y Gary: `prop` del gráfico mascota. Comida y cosas de la sátira de EE. UU.,
  *  a escala real (la mano mide ~15 cm) y hechos de piezas, como el resto. Cada personaje conserva además los suyos. */
-export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies"] as const;
+export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies", "ham"] as const;
 /** Pala de pickleball (22-12-2026): mango y cara redonda con borde; cuelga de la mano y sigue al brazo. */
 function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) {
   const g = k.group(0, y, 0.08, parent); k.cyl(0.016, 0.016, 0.1, 0x1d1d22, 0, -0.02, 0, g, 8);
@@ -3274,7 +3274,10 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   k.ball(0.02, 0x6ac04a, -0.09, -0.08, 0.1, turkey); k.ball(0.02, 0xd6262e, 0.09, -0.08, 0.1, turkey);
   const cookies = g(0.12); k.cyl(0.16, 0.14, 0.015, 0xf4f4f8, 0, -0.06, 0, cookies, 22);   // plato de galletas de Papá Noel (23-12-2026)
   [[-0.07, 0, -0.04], [0.06, 0, -0.05], [0, 0, 0.05], [-0.02, 0.02, -0.01], [0.07, 0.01, 0.04]].forEach(([x, yy, z]) => { const c = k.cyl(0.045, 0.045, 0.014, 0xc8843a, x, -0.045 + yy, z, cookies, 14); c.rotation.x = 0.15; [[-0.015, 0.01], [0.015, -0.01], [0.0, 0.018]].forEach(([dx, dz]) => k.ball(0.007, 0x3a1e0e, x + dx, -0.036 + yy, z + dz, cookies)); });
-  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey, cookies };
+  const ham = g(0.12); k.ball(0.11, 0xe07a7a, 0, 0, 0, ham).scale.set(1.3, 0.9, 1);   // jamón de Navidad con hueso y piña (23-12-2026)
+  k.ball(0.105, 0xc05a4a, 0, 0.02, 0, ham).scale.set(1.25, 0.6, 0.95); const bone = k.cyl(0.018, 0.018, 0.12, 0xf4ead8, 0.16, 0.02, 0, ham, 8); bone.rotation.z = Math.PI / 2; k.ball(0.028, 0xf4ead8, 0.22, 0.02, 0, ham);
+  [[-0.05, 0.08], [0.04, 0.09], [0, 0.1]].forEach(([x, y]) => k.cyl(0.025, 0.025, 0.01, 0xf2d23a, x, y, 0.02, ham, 10));
+  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey, cookies, ham };
   Object.values(out).forEach((o) => { o.visible = false; o.scale.multiplyScalar(1.7); });   // tamaño de dibujo animado (a escala real no se leían en el móvil)
   return out;
 }
