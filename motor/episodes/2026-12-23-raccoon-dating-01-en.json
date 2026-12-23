@@ -1,0 +1,331 @@
+{
+ "episode_id": "2026-12-23-raccoon-dating-01-en",
+ "title": "I Crashed A Reality Dating Show And Won",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "upgrades": [
+  "pop_words"
+ ],
+ "captions_style": "none",
+ "loop": true,
+ "experiment": "Elegida por Luis (R12). Plan: entrada action_open, sin subtítulos, marco REC y rótulos de videojuego, cita y pedida a medida, final en bucle",
+ "exp": {
+  "opening": "action_open",
+  "format": "story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "dread",
+  "topic": "us_satire",
+  "title": "i_statement",
+  "cast": "solo",
+  "upgrade": "pop_words",
+  "camera": "normal",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "none",
+  "mix": "loud",
+  "places": "few"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Rocco crashed a dating show with a trash bag.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_villa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "CRASHED",
+      "hi": "DATING SHOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "mood": "happy",
+        "prop": "trash_bag"
+       }
+      ],
+      "on": "Rocco",
+      "bg": "toon_villa"
+     },
+     {
+      "head": "WITH A",
+      "hi": "TRASH BAG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "point",
+        "mood": "smug",
+        "prop": "trash_bag"
+       },
+       {
+        "type": "mission",
+        "text": "MISSION: FIND LOVE"
+       }
+      ],
+      "on": "trash",
+      "bg": "toon_villa"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Twelve contestants scream in panic.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_villa",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "12 CONTESTANTS",
+      "hi": "SCREAM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "wave",
+        "mood": "happy"
+       },
+       {
+        "type": "scan",
+        "text": "INTRUDER",
+        "x": 0.5,
+        "y": 0.5,
+        "w": 360,
+        "h": 640,
+        "color": "red"
+       }
+      ],
+      "on": "Twelve",
+      "bg": "toon_villa",
+      "crowd": "panic:12"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "His first date is at a candlelit table. He eats her dinner.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_villa",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "FIRST DATE",
+      "hi": "CANDLELIT TABLE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "talk",
+        "mood": "love"
+       }
+      ],
+      "on": "His",
+      "bg": "toon_villa",
+      "stage": "date:talk"
+     },
+     {
+      "head": "HE EATS",
+      "hi": "HER DINNER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "burger"
+       }
+      ],
+      "on": "eats",
+      "bg": "toon_villa",
+      "stage": "date:steal"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "America votes him fan favorite anyway.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_villa",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "AMERICA",
+      "hi": "VOTES HIM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "smug"
+       }
+      ],
+      "on": "America",
+      "bg": "toon_villa",
+      "tv": "VOTE: FAN FAVORITE"
+     },
+     {
+      "head": "FAN",
+      "hi": "FAVORITE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "flex",
+        "mood": "smug",
+        "prop": "trophy"
+       }
+      ],
+      "on": "favorite",
+      "bg": "toon_villa",
+      "poll": {
+       "q": "FAN FAVORITE?",
+       "a": [
+        "ROCCO",
+        "THE REST"
+       ],
+       "win": 0
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "On finale night, he gets down on one knee. She says yes.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_villa",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "FINALE NIGHT",
+      "hi": "ONE KNEE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "kneel",
+        "mood": "love"
+       }
+      ],
+      "on": "On",
+      "bg": "toon_villa",
+      "stage": "proposal:kneel",
+      "time_of_day": "night"
+     },
+     {
+      "head": "SHE SAYS",
+      "hi": "YES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "shock"
+       }
+      ],
+      "on": "She",
+      "bg": "toon_villa",
+      "stage": "proposal:yes",
+      "cam": "orbit",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s6",
+   "narration": "Now Rocco lives in the love villa forever, and that's exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_villa",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "LIVES IN THE VILLA",
+      "hi": "FOREVER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "type": "mission",
+        "text": "MISSION COMPLETE"
+       }
+      ],
+      "on": "Now",
+      "bg": "toon_villa",
+      "time_of_day": "night"
+     },
+     {
+      "head": "EXACTLY",
+      "hi": "WHY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "smug"
+       }
+      ],
+      "on": "exactly",
+      "bg": "toon_villa",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  }
+ ],
+ "frame": "rec",
+ "lane": "test",
+ "test_slot": "2026-12-23T15:00:00+01:00",
+ "prueba": true
+}
