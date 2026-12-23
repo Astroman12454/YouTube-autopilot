@@ -44,8 +44,8 @@ def test_filler_cuts_punch_in_to_a_medium_shot():
     fr = (src / "Framing.ts").read_text(encoding="utf-8")
     assert "export const PUNCH = 1.3, PUNCH_TWO = 1.15;" in fr and "export function punchIn(" in fr
     assert "e[9] = z * e[9] - (1 - z) * cy" in fr                       # la coronilla es el punto fijo: la cabeza no sube al titular
-    assert "punch={!!shot?.extra}" in (src / "InfoScene.tsx").read_text(encoding="utf-8")
-    assert "if (punch && !wide && !insert && !stF && !stS && !talkFocus && !move && !hero?.pov" in SRC   # nunca con rótulos 2D, acciones de grupo ni cámara en movimiento
+    assert "punch={!!shot?.extra && (!overlay2d(cur.b) || bandOnly(cur.b))}" in (src / "InfoScene.tsx").read_text(encoding="utf-8")   # con rótulos de franja sí; con los que van junto al personaje, no
+    assert "if (punch && !insert && !stF && !stS && !talkFocus && !move && !hero?.pov" in SRC   # nunca con acciones de grupo ni cámara en movimiento
 
 
 def test_night_is_readable_and_head_clears_the_card_under_the_title():
@@ -67,8 +67,8 @@ def test_wall_sign_hides_behind_the_headline_and_overlays_clear_the_head():
     subir los pies el reloj «3 HOURS EARLIER» tapaba la gorra."""
     src = Path(__file__).resolve().parents[1] / "render" / "src"
     assert "panel.userData.wallSign = true" in (src / "KitSets.ts").read_text(encoding="utf-8")
-    assert "(inZone(top) || top.userData.wallSign)" in SRC                 # pieza propia: si se funde con el escenario no se puede ocultar
-    assert "if (o.userData.wallSign) {" in SRC and "export const SIGN_BAND" in SRC
+    assert "(inZone(top) || top.userData.wallSign || top.userData.kind === \"sign\")" in SRC                 # pieza propia: si se funde con el escenario no se puede ocultar
+    assert "if (o.userData.wallSign || o.userData.kind === \"sign\") {" in SRC and "export const SIGN_BAND" in SRC
     fr = (src / "Framing.ts").read_text(encoding="utf-8")
     assert "export const OVERLAY_SAFE_Y = 1010;" in fr and "wide ? OVERLAY_SAFE_Y : lowTitle ? TITLE_CARD_SAFE_Y : undefined" in SRC
 
@@ -94,7 +94,7 @@ def test_crowd_members_cut_by_the_frame_edge_are_removed():
 def test_crowd_fills_rows_inside_the_frame_first():
     """23-12-2026 (vídeo real del apagón): «fifty angry neighbors» y en plano salían 3; el abanico ponía a casi todos fuera del vertical."""
     cr = (Path(__file__).resolve().parents[1] / "render" / "src" / "Crowd3D.ts").read_text(encoding="utf-8")
-    assert "export const ROWS = { n: 6, z0: 1.25, dz: 0.8, dx: 0.62, half: 1.2, grow: 0.22 };" in cr
+    assert "export const ROWS = { n: 6, z0: 1.5, dz: 0.8, dx: 0.62, half: 1.2, grow: 0.22 };" in cr and "export const SIDE_R0 = 0.86;" in cr
     assert cr.index("for (let row = 0; row < ROWS.n") < cr.index("for (let ring = 0; ring < 8")     # primero las filas, luego el abanico
     assert "if (Math.abs(x - X) < 0.5 && row < 2) continue;" in cr                                   # nadie justo detrás de él
 

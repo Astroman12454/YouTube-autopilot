@@ -651,7 +651,7 @@ function mergeStatic(k: Kit) {
   const pieceOf = (m: THREE.Mesh): THREE.Object3D | null => {
     let top: THREE.Object3D = m; while (top.parent && top.parent !== k.s) top = top.parent;
     if (top === m || !top.userData.kind || top.parent !== k.s) return null;
-    if (!pieceC.has(top)) pieceC.set(top, span(top) <= 6 && (inZone(top) || top.userData.wallSign) ? top : null);   // el letrero de pared siempre es pieza propia: se oculta bajo el titular
+    if (!pieceC.has(top)) pieceC.set(top, span(top) <= 6 && (inZone(top) || top.userData.wallSign || top.userData.kind === "sign") ? top : null);   // el letrero de pared siempre es pieza propia: se oculta bajo el titular
     const t = pieceC.get(top); if (!t) return null;
     if (!(top.children.length > 3 && span(top) > 2)) return top;
     let ch: THREE.Object3D = m; while (ch.parent && ch.parent !== top) ch = ch.parent;   // conjunto grande (mesa con sus sillas): pieza = cada hijo
@@ -2898,6 +2898,18 @@ export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPa
       LA.sh.rotation.set(-0.8 * e, 0, -0.1); LA.el.rotation.set(-1.3 * e, 0, 0); return;
     // como «beber» (probado): la mano a la cara por delante
     case "phone": RA.sh.rotation.set(-1.0 * e - 0.1, 0, 0.42 * e); RA.el.rotation.set(-2.05 * e, 0, -0.35 * e); hold(RA, 1, 0.35); return;
+    // SEGUNDA TANDA DE SILUETAS (23-12-2026, hoja de las 49 poses). Pánico = manos a la cabeza; estirarse = un brazo arriba y la otra mano
+    // a la boca (bostezo); sacar músculo = brazos en jarra alta con los puños junto a la cabeza; reír = manos a la barriga; besar = manos
+    // juntas al pecho; saludo militar = mano a la visera; brazos cruzados = cruzados de verdad; mirar = mano de visera sobre los ojos.
+    case "panic": { const q = 0.09 * Math.sin(bt * 17); both((A, s) => { A.sh.rotation.set(-0.35 * e, 0, s * (2.05 + q * s) * e); A.el.rotation.set(0, 0, s * 2.0 * e); }); return; }
+    case "stretch": { const u = Math.min(1, bt / 0.5); LA.sh.rotation.set(-0.2 * e, 0, -2.75 * u); LA.el.rotation.set(0, 0, -0.25 * u);
+      RA.sh.rotation.set(-1.05 * e - 0.1, 0, 0.3 * e); RA.el.rotation.set(-2.1 * e, 0, -0.5 * e); return; }
+    case "flex": { const q = 0.12 * Math.max(0, Math.sin(bt * 4.2)); both((A, s) => { A.sh.rotation.set(0, 0, s * 1.5 * e); A.el.rotation.set(0, 0, s * (1.75 + q) * e); }); return; }
+    case "laugh": { const q = 0.06 * Math.sin(bt * 15); both((A, s) => { A.sh.rotation.set((-0.5 + q) * e, 0, s * 0.28 * e); A.el.rotation.set(-1.55 * e, 0, -s * 0.75 * e); }); return; }
+    case "kiss": both((A, s) => { A.sh.rotation.set(-0.75 * e, 0, s * 0.2 * e); A.el.rotation.set(-1.85 * e, 0, -s * 0.62 * e); hold(A, s, 0.3); }); return;
+    case "salute": RA.sh.rotation.set(-0.35 * e, 0, 1.55 * e); RA.el.rotation.set(0, 0, 2.25 * e); LA.sh.rotation.set(0, 0, -0.08); LA.el.rotation.set(0, 0, 0); return;
+    case "cross_arms": both((A, s) => { A.sh.rotation.set(-0.72 * e, 0, s * 0.12 * e); A.el.rotation.set(-1.45 * e, 0, -s * 1.25 * e); hold(A, s, 0.25); }); return;
+    case "look": { const sw = Math.sin(bt * 1.4); RA.sh.rotation.set(-0.5 * e, 0, 1.45 * e); RA.el.rotation.set(0, 0, 2.2 * e + 0.05 * sw); LA.sh.rotation.set(0.1, 0, -0.2 * e); LA.el.rotation.set(-0.3 * e, 0, 0); return; }
     // Siluetas distintas (23-12-2026): en los vídeos reales asustarse, gritar, encogerse de hombros, celebrar y saltar eran la misma
     // figura (brazos abiertos o en V). Ahora: susto = manos delante, palmas fuera; grito = manos en las mejillas; hombros = codos
     // pegados al cuerpo y antebrazos hacia fuera con las palmas arriba.
@@ -2915,9 +2927,6 @@ export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPa
     case "lie": both((A, s) => { A.sh.rotation.set(0.2, 0, s * 0.5); A.el.rotation.set(0, 0, 0); }); return;
     // gestos que antes no se entendían (19-12-2026): la mano llega de verdad a la cara / a la barbilla, como al beber
     // reírse de alguien (20-12-2026, personaje burlón): una mano en la barriga y la otra le señala, temblando de la risa
-    case "laugh": { const sh = 0.07 * Math.sin(bt * 15);
-      RA.sh.rotation.set(-1.35 * e + sh, 0, 0.18 * e); RA.el.rotation.set(-0.12 * e, 0, 0);
-      LA.sh.rotation.set(-0.45 * e, 0, -0.18 * e); LA.el.rotation.set(-1.6 * e + sh, 0, 0.5 * e); return; }
     case "facepalm": RA.sh.rotation.set(-1.12 * e - 0.12, 0, 0.3 * e); RA.el.rotation.set(-2.12 * e, 0, -0.32 * e);
       LA.sh.rotation.set(-0.1 * e, 0, -0.2); LA.el.rotation.set(-0.35 * e, 0, 0); return;   // la palma en la frente; el otro brazo cuelga
     case "think": RA.sh.rotation.set(-0.88 * e - 0.1, 0, 0.3 * e); RA.el.rotation.set(-2.2 * e + 0.06 * Math.sin(bt * 5), 0, -0.4 * e);   // la mano en la barbilla, dando golpecitos
@@ -2958,7 +2967,30 @@ export function rigFor(p: { pose: string; bt: number; from?: string }, t: number
 /** Vida en las poses quietas: los brazos nunca están congelados (deriva lenta de 2–4°), y al hablar el brazo del gesto marca el ritmo
  *  de la voz (sube con cada sílaba fuerte, como los presentadores de dibujos). */
 /** La cara del personaje en este instante: la del gesto con significado si hay uno, si no la del beat (Natural.cueMood). */
-const faceOf = <P extends { mood: string; bt: number; cues?: [number, string][] }>(p: P): P => { const m = cueMood(p.bt, p.cues, p.mood); return m === p.mood ? p : { ...p, mood: m }; };
+/** COMER DE VERDAD (23-12-2026): entre bocado y bocado mastica (la boca se abre y se cierra con la mano abajo) y lo que come mengua
+ *  un poco con cada bocado (ciclo de 1,6 s, el mismo de actArms «eat»), hasta EAT_MIN de su tamaño. */
+export const EAT_MIN = 0.4, EAT_BITE = 0.15;
+const isEat = (pose?: string) => (POSE_ALIAS[pose ?? ""] ?? pose) === "eat";
+function chew(p: { pose?: string; bt: number }, open: number) {
+  if (!isEat(p.pose)) return open;
+  const u = (Math.max(0, p.bt) % 1.6) / 1.6;
+  return u > 0.55 ? Math.max(open, 0.32 * Math.abs(Math.sin(p.bt * 11))) : u > 0.25 ? Math.max(open, 0.55) : open;   // mano abajo: mastica; mano en la boca: abierta
+}
+function bite(p: { pose?: string; bt: number; prop?: string }, props: Record<string, THREE.Object3D>) {
+  const o = p.prop ? props[p.prop] : undefined; if (!o) return;
+  if (o.userData.s0 === undefined) o.userData.s0 = o.scale.x;
+  const bites = isEat(p.pose) ? Math.floor(Math.max(0, p.bt) / 1.6 + 0.45) : 0;
+  o.scale.setScalar(o.userData.s0 * Math.max(EAT_MIN, 1 - EAT_BITE * bites));
+}
+/** LA CARA ACOMPAÑA A LA ACCIÓN (23-12-2026, hoja de las 49 poses: con ánimo neutro todas salían con la misma cara, también reír,
+ *  gritar o besar). Si el guion no pone ánimo (o pone «neutral»), la pose trae el suyo. Un ánimo escrito en el guion manda siempre. */
+export const POSE_MOOD: Record<string, string> = { cheer: "happy", dance: "happy", laugh: "happy", clap: "happy", thumbs_up: "happy", wave: "happy", flex: "smug",
+  jump: "happy", hug: "love", kiss: "love", panic: "scared", scream: "scared", recoil: "shock", hide: "scared", shiver: "scared", sneak: "smug", cover: "sad",
+  plead: "sad", facepalm: "sad", cross_arms: "angry", punch: "angry", clench: "angry", pull: "angry", think: "confused", shrug: "confused", look: "confused",
+  stretch: "bored", lie: "bored", fall: "shock", eat: "happy", drink: "happy", salute: "smug" };
+const faceOf = <P extends { mood: string; bt: number; cues?: [number, string][]; pose?: string }>(p: P): P => {
+  const base = (!p.mood || p.mood === "neutral") && p.pose ? POSE_MOOD[POSE_ALIAS[p.pose] ?? p.pose] ?? p.mood : p.mood;
+  const m = cueMood(p.bt, p.cues, base); return m === p.mood ? p : { ...p, mood: m }; };
 export function alive(r: [number, number, number, number, number, number], p: { pose: string; bt: number; fx?: number; cues?: [number, string][] }, t: number, open: number) {
   if (BIG_POSES.includes(p.pose as never) || p.pose === "run" || p.pose === "walk") return r;
   // 20-12-2026 (Luis: «que no repitan el mismo gesto»): gestos al hablar a intervalos irregulares y distintos cada vez (Natural.ts)
@@ -3190,7 +3222,7 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
       // 21-12-2026: se inclina y vuelve a subir (antes se quedaba doblado todo el beat y no se le veía la cara); repite cada 2,6 s
       const k = c < 0.35 ? sm(c / 0.35) : c < 0.9 ? 1 : sm(1 - (c - 0.9) / 0.4);
       torso.rotation.x = 0.75 * (bt < 0.35 ? e : k); return; }
-    case "kiss": torso.rotation.x = 0.28 * e; body.position.y = 0.04 * e; return;
+    case "kiss": torso.rotation.x = 0.1 * e; body.position.y = 0.04 * e; return;   // 0,28 escondía la cara bajo la gorra (23-12-2026)
     case "pull": body.rotation.y += -0.75 * e; body.rotation.x = -0.28 * e; torso.rotation.z = 0.02 * Math.sin(t * 30); L.hip.rotation.x = -0.55 * e; L.knee.rotation.x = 0.3 * e; R.hip.rotation.x = 0.35 * e; return;
     // 21-12-2026 (Luis: «se mueven sin estar haciendo nada»): los temblores van en el tronco (torso), no en el cuerpo entero: los pies no resbalan
     case "shiver": body.rotation.y += -0.35 * e; torso.rotation.z = 0.016 * Math.sin(t * 55); torso.rotation.x = 0.1; L.knee.rotation.x = R.knee.rotation.x = 0.12; return;
@@ -3560,8 +3592,9 @@ function buildEarl3D(k: Kit) {
     beard.position.y = 0.3 - 0.03 * open;
     const useL = (run || walk || p.pose === "dance" || p.pose === "jump") ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     crown.visible = p.prop === "crown"; halo.visible = p.prop === "halo"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Pp.banana.visible = p.prop === "banana"; Pp.ruler.visible = p.prop === "ruler"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = Po.banana.visible = Po.ruler.visible = false; for (const n of COMMON_PROPS) { Pp[n].visible = p.prop === n; Po[n].visible = false; }
+    bite(p, Pp as unknown as Record<string, THREE.Object3D>);
     kit(p.outfit, t); armor(p.outfit?.kind === "armor");
-    drawFace(faceOf(p), open, t);
+    drawFace(faceOf(p), chew(p, open), t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
     settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
@@ -3719,8 +3752,9 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     nose.position.y = 0.24 + 0.01 * open;
     const useL = (run || walk || p.pose === "dance" || p.pose === "jump") ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = p.prop === n; Po[n].visible = false; });
+    bite(p, Pp as unknown as Record<string, THREE.Object3D>);
     kit(p.outfit, t); armor(p.outfit?.kind === "armor");
-    drawFace(faceOf(p), open, t);
+    drawFace(faceOf(p), chew(p, open), t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
     settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
@@ -4047,7 +4081,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
     waddle(p, body, torso, L, R, LA, RA);   // andar de pato (21-12-2026)
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.02 * Math.sin(t * 2.4); head.position.y = 0.62 + 0.006 * Math.sin(t * 2.0);
     torso.scale.set(1, 1 + 0.012 * Math.sin(t * 2.0), 1);
-    drawFace(faceOf(p), open, t);
+    drawFace(faceOf(p), chew(p, open), t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
     settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
@@ -5211,14 +5245,14 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
     }
     setWideFrame(!!wide);
     if (!insert && !stF && !talkFocus && move !== "face" && (cutFix() || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M);   // en el plano del que habla no se abre para meter a los dos
-    if (punch && !wide && !insert && !stF && !stS && !talkFocus && !move && !hero?.pov && cast.length && cast.length <= 2) punchIn(c, cast, PERSON_M);   // corte de relleno = plano medio
+    if (punch && !insert && !stF && !stS && !talkFocus && !move && !hero?.pov && cast.length && cast.length <= 2) punchIn(c, cast, PERSON_M);   // corte de relleno = plano medio (con rótulos de franja también: lo decide InfoScene.bandOnly)
     if (noCaptions() && !insert && !hero?.pov && cast.length) punchIn(c, cast, PERSON_M, NOCAP_K);   // sin subtítulos, el personaje ocupa el hueco de abajo
     if (!insert) { cheatToCamera(e3.root, c); if (e2) cheatToCamera(e2.root, c); }   // la cara, hacia el público (23-12-2026)
     if (!insert && !hero?.pov) keepHeadsBelowTitle(c, [person ? e3.root : null, person2 && e2 ? e2.root : null], 1920, wide ? OVERLAY_SAFE_Y : lowTitle ? TITLE_CARD_SAFE_Y : undefined);   // nadie con la cabeza debajo del titular
     // LETRERO DE PARED DETRÁS DEL TITULAR (23-12-2026, pendiente desde el 22-12): en 132 interiores el rótulo del sitio («THANKFUL»,
     // «COOKIE HQ», «FIRST BANK») queda justo en la franja del titular y asomaba cortado por debajo de las letras en casi todos los
     // planos. Cuando su centro cae en esa franja se quita; en los planos donde se ve entero (más abajo o de lado) se queda.
-    for (const o of b.s.children) if (o.userData.wallSign) {
+    for (const o of b.s.children) if (o.userData.wallSign || o.userData.kind === "sign") {   // letrero del sitio, carteles del decorado y cuadros
       const q = SIGN_V.setFromMatrixPosition(o.matrixWorld).project(c), sy = (1 - q.y) / 2 * H, sx = (q.x + 1) / 2 * W;
       o.visible = !(q.z > -1 && q.z < 1 && sy > SIGN_BAND[0] && sy < SIGN_BAND[1] && sx > 60 && sx < W - 60);
     }

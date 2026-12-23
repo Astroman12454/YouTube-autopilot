@@ -20,7 +20,7 @@ const Newspaper: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
   const k = EASE.out(clamp(bt / 0.55)), rot = (1 - k) * 720 - 4, sc = 0.08 + 0.92 * k;
   const words = text.toUpperCase().slice(0, 40).split(" "); const lines: string[] = []; let l = "";
   for (const w of words) { if ((l + " " + w).trim().length > 14) { lines.push(l.trim()); l = w; } else l += " " + w; } lines.push(l.trim());
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},900) rotate(${rot}) scale(${sc})`}>
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},${NEWS_Y}) rotate(${rot}) scale(${sc * NEWS_K})`}>
     <rect x={-400} y={-300} width={800} height={600} fill="#f4efe2" stroke="#2a2a2a" strokeWidth={6} />
     <text y={-225} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={900} fontSize={64} fill="#1d1d22">THE DAILY GAZETTE</text>
     <line x1={-370} x2={370} y1={-195} y2={-195} stroke="#1d1d22" strokeWidth={5} />
@@ -37,9 +37,24 @@ export const OVER_BAND_Y = 835, OVER_TOP_Y = 250;
 export const CHART_Y = 786, CHART_K = 0.52;
 // La encuesta, el GPS y la barra de carga iban igual de abajo (y ≈ 1220–1530): sobre el cuerpo y sobre los subtítulos. Misma franja.
 export const BAND_K = 0.62;
+// REPASO DE TODOS LOS RÓTULOS (23-12-2026, hoja con los 19): el periódico y el mapa de viaje tapaban la cabeza y el pecho del
+// protagonista; la valoración y el «escribiendo» caían sobre las piernas y los subtítulos; el móvil de la llamada bajaba hasta los
+// subtítulos. Periódico y mapa van a la mitad de tamaño bajo el titular (la cabeza queda debajo: OVERLAY_SAFE_Y); el resto, a la franja.
+export const NEWS_Y = 795, NEWS_K = 0.43, MAP_K = 0.41;
 /** Rótulos 2D que se dibujan encima de la escena en posiciones fijas, pensadas para el personaje a 1/3 del alto (norma del 21-12:
  *  «los rótulos nunca encima del personaje»). En esos beats el plano va sin el zoom del plano lleno (`Toon3D wide`): el sello cae en
  *  su franja libre entre el titular y la cabeza, no sobre la gorra (revisión del 23-12: «FINED» y «GUILTY» tapaban la cara). */
+/** Rótulos que van en la franja fija bajo el titular: con ellos el corte de relleno también puede acercarse (los que se colocan junto
+ *  al personaje —sello, recibo, chat, calendario, llamada— no, porque se descolocarían). */
+export const BAND_KEYS = ["gps", "poll", "chart", "timecard", "loading", "travel", "texts", "news", "rating", "typing", "achievement", "freeze", "vs"];
+export const bandOnly = (b: unknown): boolean => { const o = (b ?? {}) as Record<string, unknown>;
+  return OVERLAY_KEYS.every((k) => { const v = o[k]; const on = v !== undefined && v !== null && v !== false && v !== "" && !(Array.isArray(v) && !v.length); return !on || BAND_KEYS.includes(k); }); };
+const NO_FACE_POSES = ["lie", "sit", "fall", "run", "walk", "kneel", "hide", "bow", "sleep", "dead", "faint", "spin", "dance"];
+export const autoFaceOk = (b: unknown, gr: Record<string, unknown>[], bg: string): boolean => {
+  const o = (b ?? {}) as Record<string, unknown>, cast = gr.filter((g) => g.type === "mascot");
+  return bg.startsWith("toon_") && cast.length === 1 && !overlay2d(b) && !o.crowd && !o.stage && !o.insert && !o.shows && !o.drop && !cast[0].ride && !cast[0].pov
+    && !NO_FACE_POSES.includes(String(cast[0].pose ?? "")) && gr.every((g) => g.type === "mascot");
+};
 export const OVERLAY_KEYS = ["stamp", "vs", "chat", "rating", "receipt", "call", "typing", "gps", "calendar", "poll", "chart", "timecard", "loading", "travel", "texts", "freeze", "panels", "achievement", "news"] as const;
 export const overlay2d = (b: unknown): boolean => { const o = (b ?? {}) as Record<string, unknown>; return OVERLAY_KEYS.some((k) => { const v = o[k]; return v !== undefined && v !== null && v !== false && v !== "" && !(Array.isArray(v) && !v.length); }); };
 /** Logro desbloqueado (`"achievement": "ATE THE MYSTERY SAMPLE"`): aviso que sube por abajo con trofeo y su sonido. */
@@ -80,7 +95,7 @@ const Rating: React.FC<{ stars: number; text?: string; bt: number }> = ({ stars,
   const star = (cx: number, on: boolean, j: number) => { const pop = 1 + 0.35 * Math.exp(-Math.max(0, bt - 0.35 - j * 0.18) * 10) * (bt >= 0.35 + j * 0.18 ? 1 : 0);
     const pts = [...Array(10)].map((_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 19 : 44; return `${Math.cos(a) * r},${Math.sin(a) * r}`; }).join(" ");
     return <polygon key={j} points={pts} transform={`translate(${cx},-20) scale(${on && bt >= 0.35 + j * 0.18 ? pop : 1})`} fill={on && bt >= 0.35 + j * 0.18 ? "#ffc21a" : "#d9d4c8"} stroke="#1d1d22" strokeWidth={4} />; };
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2 + 700 * (1 - k)},1360) rotate(-3) scale(0.92)`}>
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2 + 700 * (1 - k)},${CHART_Y - 12}) rotate(-3) scale(${0.92 * 0.72})`}>
     <rect x={-290} y={-90} width={580} height={text ? 210 : 150} rx={26} fill="#fff" stroke="#1d1d22" strokeWidth={6} />
     {[0, 1, 2, 3, 4].map((j) => star(-200 + j * 100, j < stars, j))}
     {text ? <text y={78} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={40} fill="#1d1d22">“{text.toUpperCase().slice(0, 22)}”</text> : null}
@@ -165,7 +180,7 @@ const TimeCard: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
 /** Llamada entrante (`"call": "MOM"`): pantalla de móvil que vibra con colgar y descolgar; a los 1,6 s la cuelga él (botón rojo pulsado). */
 const IncomingCall: React.FC<{ who: string; bt: number }> = ({ who, bt }) => {
   const k = EASE.out(clamp(bt / 0.2)), buzz = bt < 1.6 ? Math.sin(bt * 90) * 7 * (Math.floor(bt * 3) % 2) : 0, dec = bt >= 1.6;
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW - 250 + buzz},${1200 + 500 * (1 - k)}) rotate(${4 + buzz * 0.3})`}>
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW - 190 + buzz},${1070 + 500 * (1 - k)}) rotate(${4 + buzz * 0.3}) scale(0.78)`}>
     <rect x={-190} y={-330} width={380} height={660} rx={54} fill="#111" stroke="#2a2a2e" strokeWidth={10} />
     <rect x={-170} y={-305} width={340} height={610} rx={40} fill={dec ? "#3a0d10" : "#1c2a44"} />
     <text y={-200} textAnchor="middle" fontFamily="Montserrat" fontWeight={700} fontSize={30} fill="#aab">{dec ? "CALL DECLINED" : "INCOMING CALL"}</text>
@@ -178,7 +193,7 @@ const IncomingCall: React.FC<{ who: string; bt: number }> = ({ who, bt }) => {
 /** «MOM is typing…» (`"typing": "MOM"`): bocadillo con los tres puntos que no termina nunca; el contador de minutos sube. */
 const Typing: React.FC<{ who: string; bt: number }> = ({ who, bt }) => {
   const k = EASE.out(clamp(bt / 0.2)), mins = Math.floor(bt * 9);
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(60,${1330 + 200 * (1 - k)}) scale(1.35)`} opacity={k}>
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(70,${700 - 200 * (1 - k)}) scale(1.1)`} opacity={k}>
     <text x={10} y={150} fontFamily="Montserrat" fontWeight={700} fontSize={32} fill="#fff" stroke="#000" strokeWidth={6} paintOrder="stroke">{who.toUpperCase().slice(0, 10)} IS TYPING... ({mins} MIN)</text>
     <rect x={0} y={0} width={230} height={110} rx={55} fill="#e9e9ee" stroke="#1d1d22" strokeWidth={4} />
     {[0, 1, 2].map((i) => <circle key={i} cx={65 + i * 50} cy={55 - 12 * Math.max(0, Math.sin(bt * 9 - i * 0.9))} r={17} fill="#8a8a94" />)}
@@ -233,7 +248,7 @@ const TravelMap: React.FC<{ stops: string[]; bt: number }> = ({ stops, bt }) => 
   const k = clamp((bt - 0.2) / 1.2), seg = k * (st.length - 1), j = Math.min(st.length - 2, Math.floor(seg)), u = seg - j;
   const plane = st.length > 1 ? [pts[j][0] + (pts[j + 1][0] - pts[j][0]) * u, pts[j][1] + (pts[j + 1][1] - pts[j][1]) * u] : pts[0];
   const len = (a: number[], b: number[]) => Math.hypot(b[0] - a[0], b[1] - a[1]);
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g opacity={EASE.out(clamp(bt / 0.2))}>
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g opacity={EASE.out(clamp(bt / 0.2))} transform={`translate(${SW / 2},${NEWS_Y}) scale(${MAP_K}) translate(${-SW / 2},-1030)`}>
     <rect x={60} y={720} width={960} height={620} rx={18} fill="#efe1b8" stroke="#8a6a3a" strokeWidth={8} opacity={0.95} />
     <path d="M 140 820 Q 300 760 460 830 T 820 800 Q 960 860 940 1000 Q 900 1150 980 1260 L 140 1260 Q 100 1100 160 1000 Z" fill="#cfe0a0" stroke="#8a9a5a" strokeWidth={4} opacity={0.8} />
     {pts.slice(0, -1).map((p, i) => { const q = pts[i + 1], L = len(p, q), d = clamp(seg - i) * L;
@@ -346,6 +361,13 @@ const REACT: Record<string, [string, string]> = {
   fall: ["recoil", "shock"], jump: ["cheer", "happy"], dance: ["dance", "happy"],
   panic: ["recoil", "shock"], recoil: ["facepalm", "smug"], cheer: ["cheer", "happy"], point: ["look", "smug"], facepalm: ["shrug", "smug"],
   shrug: ["facepalm", "angry"], plead: ["cross_arms", "smug"], run: ["panic", "shock"], think: ["look", "smug"], wave: ["wave", "happy"],
+  // 23-12-2026: el acompañante solo reaccionaba a 13 de las 49 acciones; con las demás se quedaba de pie mirando a cámara
+  punch: ["recoil", "scared"], scream: ["cover", "scared"], laugh: ["laugh", "happy"], kiss: ["recoil", "shock"], hug: ["hug", "love"], lie: ["look", "confused"],
+  eat: ["look", "disgust"], drink: ["cross_arms", "angry"], sneak: ["point", "angry"], hide: ["look", "confused"], flex: ["facepalm", "bored"],
+  clap: ["cheer", "happy"], thumbs_up: ["thumbs_up", "happy"], throw: ["recoil", "shock"], grab: ["recoil", "angry"], give: ["grab", "happy"],
+  cross_arms: ["plead", "sad"], sit: ["look", "neutral"], kneel: ["recoil", "shock"], shiver: ["look", "confused"], salute: ["salute", "smug"],
+  stretch: ["look", "bored"], spin: ["clap", "happy"], bow: ["clap", "happy"], cover: ["point", "smug"], clench: ["recoil", "scared"], phone: ["cross_arms", "bored"],
+  write: ["look", "confused"], pull: ["pull", "angry"], walk: ["look", "neutral"], open_door: ["look", "confused"], stand_up: ["look", "neutral"], hang: ["point", "shock"],
 };
 const person3d2 = (gr: Record<string, unknown>[], bt: number) => {
   const hero = gr.find((x) => x.type === "mascot" && !isCast(x.who));
@@ -1236,7 +1258,7 @@ const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? 
 export const OPEN_LEAD = 0.4;   // s que se adelanta el gesto en el primer plano del vídeo
 /** opener = primera escena del vídeo (14-12-2026): el fotograma 0 es la portada en TikTok/Reels y decide si la gente sigue. En su
  *  primer beat no hay latigazo de cámara (en el fotograma 0 miraba a un lado y Earl no salía), ni destello, y el titular ya está entero. */
-export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: string; opener?: boolean; action?: boolean; ready?: boolean; fps?: number; upperCaption?: boolean }> = ({ v, t, dur, uid, opener, action = false, ready = false, fps = 30, upperCaption = false }) => {
+export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: string; opener?: boolean; closer?: boolean; action?: boolean; ready?: boolean; fps?: number; upperCaption?: boolean }> = ({ v, t, dur, uid, opener, closer, action = false, ready = false, fps = 30, upperCaption = false }) => {
   const noTitles = useContext(NoTitlesCtx);
   const beats = v.beats;
   const timed = cutFix() && v.bg?.startsWith("toon_");
@@ -1268,7 +1290,10 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const nextAt = k + 1 < st.length ? st[k + 1].at : dur;
   const xfade = worldMix(cur.bg, v.transition, cutFix(), bt);
   const open0 = !!opener && k === 0;
-  const beatCam = shot?.extra ? undefined : (cur.b as { cam?: string }).cam;   // movimiento de cámara del beat (Toon3D.CAM_MOVES); con él, corte seco en vez de fundido
+  // PRIMER PLANO DE REACCIÓN EN EL REMATE (23-12-2026): si el guion no puso ningún `cam: face` en todo el vídeo (el de la suegra no
+  // llevaba ninguno), el último beat del vídeo lo lleva solo, cuando es un plano limpio del protagonista (autoFaceOk).
+  const autoFace = !!closer && k === st.length - 1 && autoFaceOk(cur.b, cur.gr, cur.bg);
+  const beatCam = shot?.extra ? undefined : ((cur.b as { cam?: string }).cam ?? (autoFace ? "face" : undefined));   // movimiento de cámara del beat (Toon3D.CAM_MOVES); con él, corte seco en vez de fundido
   const slowmo = !!(cur.b as { slowmo?: boolean }).slowmo && cur.bg.startsWith("toon_");   // cámara lenta (19-12-2026): la acción a 1/4 y la cámara gira
   const camMove = open0 && beatCam === "whip" ? undefined : beatCam ?? (slowmo ? "orbit" : undefined);
   const punch = 1 + 0.025 * Math.exp(-bt * 5) * (k > 0 ? 1 : 0);
@@ -1320,7 +1345,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     </svg>
     {/* escenarios 3D de dibujos: lienzo transparente entre el cielo (SVG de detrás) y los personajes (SVG de delante) */}
     {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") && !camMove ? <Toon3D name={prv.bg} t={t} shot={k - 1} size={personSize(prv.gr)} person={person3d(prv.gr, t - prv.gAt)} person2={person3d2(prv.gr, t - prv.gAt)} who2={who2Of(prv.gr)} /> : null}
-    {cur.bg.startsWith("toon_") ? <Toon3D wide={overlay2d(cur.b)} punch={!!shot?.extra} lowTitle={cur.gr.some((g) => String(g.type) === "mission")} name={cur.bg} t={worldT} shot={shot?.k ?? k} insert={shot?.extra ? undefined : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={slowmo ? bt : Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={((q) => q ? { ...q, from: (prv ? person3d2(prv.gr, 0)?.pose : undefined) ?? "stand" } : q)(person3d2(cur.gr, worldT - cur.gAt + lead0))} who2={who2Of(cur.gr)} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} door={(cur.b as { door?: string }).door} egg={(v as { egg?: { kind: string; seed: number } }).egg} grade={tbc && bt >= 0.35 ? "sepia" : (cur.b as { grade?: string }).grade} smash={(cur.b as { smash?: string }).smash} fx={(cur.b as { fx?: string }).fx} crowd={(cur.b as { crowd?: string }).crowd} crowdCast={(cur.b as { crowd_cast?: string[] }).crowd_cast} crowdT={crowdT} ball={(cur.b as { ball?: string }).ball} launch={(cur.b as { launch?: string }).launch} spotlight={!!(cur.b as { spotlight?: boolean }).spotlight} tv={(cur.b as { tv?: string }).tv} stage={(cur.b as { stage?: string }).stage ? { spec: (cur.b as { stage?: string }).stage!, bt: Math.max(0, worldT - cur.at), bd: nextAt - cur.at, partner: (cur.b as { stage_partner?: string }).stage_partner } : undefined} drop={(cur.b as { drop?: string }).drop ? { kind: (cur.b as { drop?: string }).drop!, bt, seed: k * 7 + uid.length } : undefined} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
+    {cur.bg.startsWith("toon_") ? <Toon3D wide={overlay2d(cur.b)} punch={!!shot?.extra && (!overlay2d(cur.b) || bandOnly(cur.b))} lowTitle={cur.gr.some((g) => String(g.type) === "mission")} name={cur.bg} t={worldT} shot={shot?.k ?? k} insert={shot?.extra ? undefined : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={slowmo ? bt : Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={((q) => q ? { ...q, from: (prv ? person3d2(prv.gr, 0)?.pose : undefined) ?? "stand" } : q)(person3d2(cur.gr, worldT - cur.gAt + lead0))} who2={who2Of(cur.gr)} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} door={(cur.b as { door?: string }).door} egg={(v as { egg?: { kind: string; seed: number } }).egg} grade={tbc && bt >= 0.35 ? "sepia" : (cur.b as { grade?: string }).grade} smash={(cur.b as { smash?: string }).smash} fx={(cur.b as { fx?: string }).fx} crowd={(cur.b as { crowd?: string }).crowd} crowdCast={(cur.b as { crowd_cast?: string[] }).crowd_cast} crowdT={crowdT} ball={(cur.b as { ball?: string }).ball} launch={(cur.b as { launch?: string }).launch} spotlight={!!(cur.b as { spotlight?: boolean }).spotlight} tv={(cur.b as { tv?: string }).tv} stage={(cur.b as { stage?: string }).stage ? { spec: (cur.b as { stage?: string }).stage!, bt: Math.max(0, worldT - cur.at), bd: nextAt - cur.at, partner: (cur.b as { stage_partner?: string }).stage_partner } : undefined} drop={(cur.b as { drop?: string }).drop ? { kind: (cur.b as { drop?: string }).drop!, bt, seed: k * 7 + uid.length } : undefined} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={in3d ? undefined : `${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
         {prv && cur.changed && xfade < 1 ? <g transform={in3d ? undefined : `translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}

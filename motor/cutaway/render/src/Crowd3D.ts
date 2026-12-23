@@ -71,7 +71,8 @@ export type CrowdObj = { group: THREE.Group; act: string; lift: number; members?
 type Member = { root: THREE.Object3D; pose: (p: any, t: number, open: number, X: number, Z: number) => void };   // eslint-disable-line @typescript-eslint/no-explicit-any
 /** Grupos de hasta DETAIL_MAX personas: cada uno es un personaje completo del reparto (cara, peinado, ropa), no un monigote. */
 export const DETAIL_MAX = 24;
-export const ROWS = { n: 6, z0: 1.25, dz: 0.8, dx: 0.62, half: 1.2, grow: 0.22 };   // filas de gente detrás del protagonista, dentro del encuadre
+export const ROWS = { n: 6, z0: 1.5, dz: 0.8, dx: 0.62, half: 1.2, grow: 0.22 };   // filas de gente detrás del protagonista, dentro del encuadre (z0 1,5: a 1,25 quedaban pegados a su espalda)
+export const SIDE_R0 = 0.86;
 const ACT_POSE: Record<string, [string, string[]]> = {   // acto → pose y caras posibles (cada uno la suya)
   dance: ["dance", ["happy", "smug", "happy", "love", "happy"]], cheer: ["cheer", ["happy", "shock", "happy"]], chant: ["cheer", ["happy", "angry"]],
   stare: ["stand", ["shock", "confused", "disgust", "bored"]], laugh: ["laugh", ["happy"]], point: ["point", ["happy", "smug"]],
@@ -172,7 +173,9 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       }
     }
     // sitio pequeño (piso diminuto, baño…): si detrás no cabe casi nadie, también a los lados, un poco por detrás de él (a su altura o delante salían de espaldas a cámara)
-    if (spots.length < Math.min(n, 5)) for (let r = 1.0; r < 4 && spots.length < n; r += 0.5) for (const sd of [-1, 1]) for (const dz of [-0.7, -1.2, -1.7, -0.35]) {
+    // 23-12-2026 (vídeo real de Costco, «the sample ladies cheer»): a 1 m de él quedaban cortadas por el borde del vertical (a su altura
+    // el plano mide ~2,5 m). Empiezan a SIDE_R0 y primero las de más atrás, que son las que caben enteras.
+    if (spots.length < Math.min(n, 5)) for (let r = SIDE_R0; r < 4 && spots.length < n; r += 0.5) for (const sd of [-1, 1]) for (const dz of [-1.2, -0.75, -1.7, -0.4]) {
       const x = X + sd * r, z = Z + dz; if (spots.length < n && free(x, z, 0.24, taken)) { taken.push({ x, z }); spots.push({ x, z, ok: true }); } }
     if (spots.length < Math.min(n, 4) && act !== "lineup") seats(X, Z, taken);   // sala llena de muebles: la gente, sentada en las sillas
   };

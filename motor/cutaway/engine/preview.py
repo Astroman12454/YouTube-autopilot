@@ -12,7 +12,7 @@ from pathlib import Path
 
 from . import timeline
 from .run import RENDER, ROOT, narration_text, narrator, secondary
-from .validate import SPEC, action_open, hook_header, opening_ready, hook_upgrades, load_and_validate, words
+from .validate import SPEC, action_open, hook_header, opening_ready, auto_face, hook_upgrades, load_and_validate, words
 
 
 def main(argv=None) -> int:
@@ -45,7 +45,7 @@ def main(argv=None) -> int:
     ep.setdefault("_id", Path(a.episode).stem)
     tl = timeline.build(ep, timeline.proportional(ws, len(ws) / 3.0), 30)
     props = {"fps": 30, "width": 1080, "height": 1920, "total_frames": tl["total_frames"], "captions": ep.get("captions", True) and ep.get("captions_style") != "none", "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"), "loop": bool(ep.get("loop")), "frame": ep.get("frame"),
-             "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None} if ep.get("title_card", ep.get("style") not in ("infographic", "investigation")) else None, "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True), "scenes": tl["scenes"], "header": ep.get("header"), "hookHeader": hook_header(ep), "countdown": ep.get("format") == "humor", "narrator": narrator(), "secondary": secondary().get("character"), "upgrades": hook_upgrades(ep), "hookAction": action_open(ep), "hookReady": opening_ready(ep), "teaser": tl.get("teaser")}
+             "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None} if ep.get("title_card", ep.get("style") not in ("infographic", "investigation")) else None, "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True), "scenes": tl["scenes"], "header": ep.get("header"), "hookHeader": hook_header(ep), "countdown": ep.get("format") == "humor", "narrator": narrator(), "secondary": secondary().get("character"), "upgrades": hook_upgrades(ep), "hookAction": action_open(ep), "hookReady": opening_ready(ep), "autoFace": auto_face(ep), "teaser": tl.get("teaser")}
     (out / "props.json").write_text(json.dumps(props), encoding="utf-8")
     from . import review   # hoja anotada (un fotograma por titular con la frase que suena) + comprobaciones automáticas
     rep = review.run(ep, tl, out / "props.json", out, RENDER)

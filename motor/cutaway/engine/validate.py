@@ -1669,6 +1669,13 @@ def opening_ready(ep: dict) -> bool:
     return ep.get("format") == "humor" and str(ep.get("episode_id", ""))[:10] >= OPEN_FROM and ep.get("episode_id") not in OPEN_DONE
 
 
+def auto_face(ep: dict) -> bool:
+    """El render pone un primer plano de reacción en el último beat cuando el guion no lleva ningún `cam: face` (desde OPEN_FROM)."""
+    if not opening_ready(ep):
+        return False
+    return not any((b or {}).get("cam") == "face" for sc in ep.get("scenes") or [] for b in ((sc.get("visual") or {}).get("beats") or []))
+
+
 def _opening_scene_rules(ep: dict, errs: list[str]) -> None:
     if ep.get("format") != "humor" or str(ep.get("episode_id", ""))[:10] < OPEN_FROM or ep.get("episode_id") in OPEN_DONE:
         return

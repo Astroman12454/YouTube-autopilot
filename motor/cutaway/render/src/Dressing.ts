@@ -189,7 +189,7 @@ function wallDecor(A: O, k: O, b: DressBounds, seed: number, theme = ""): number
     const me = new THREE.Box3(new THREE.Vector3(x - w / 2 - 0.15, y - h / 2 - 0.15, wallZ - 0.1), new THREE.Vector3(x + w / 2 + 0.15, y + h / 2 + 0.15, wallZ + 0.6));
     if (busy.some((bx) => bx.intersectsBox(me))) continue;
     const pal = ART[(seed + i) % ART.length], style = (seed + i * 7) % 3;
-    const g = k.group(x, y, wallZ); g.userData.air = true; g.name = "cuadro";
+    const g = k.group(x, y, wallZ); g.userData.air = true; g.name = "cuadro"; g.userData.wallSign = true;   // se quita cuando cae detrás del titular (Toon3D, 23-12-2026)
     k.box(w + 0.08, h + 0.08, 0.04, 0x3a2a1e, 0, 0, 0, 0.01, g);
     const pic = canvasMesh(A, w, h, (c) => {
       if (drawPoster(c, theme, seed + n, pal)) return;   // lo que tendría ese sitio en la pared
