@@ -8,6 +8,10 @@ import * as THREE from "three";
  * volandas: va tumbado encima de sus manos), sit_around (sentados en sillas alrededor: reuniones, clases) y lineup (rueda de
  * reconocimiento: en fila a sus lados, de frente, con gorra roja como la suya).
  */
+/** SENTADOS A LA MESA, SOBRE UN COJÍN (23-12-2026, «la casa equivocada»: con la familia cenando, el jamón, las fuentes y las velas tapaban
+ *  la boca y la nariz de quien quedaba detrás; los personajes son cabezones y, sentados, la cara les queda a la altura de lo que hay en
+ *  la mesa). Quien se sienta en una silla con mesa a menos de TABLE_NEAR m sube TABLE_BOOST m, y debajo lleva un cojín de ese grosor. */
+export const TABLE_BOOST = 0.22, TABLE_NEAR = 1.5;
 export const CROWD_ACTS = ["dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee", "sing", "sled"] as const;
 // 23-12-2026 (Luis: «que todo lo que se dice aparezca»): vote = de pie a su alrededor levantando la mano (votaciones, reuniones), offer = de pie
 // tendiéndole una taza (le traen chocolate, café…), flee = gritan y salen corriendo hacia los lados (de perfil, nunca de espaldas).
@@ -20,7 +24,7 @@ const LEGS = [0x2a3a5a, 0x3a3a40, 0x6a7a8a, 0x2a2a2e, 0x5a4a3a];
 const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const toon = (c: number) => new THREE.MeshToonMaterial({ color: c });
 
-type Body = { g: THREE.Group; torso: THREE.Group; head: THREE.Group; armL: THREE.Group; armR: THREE.Group; legL: THREE.Group; legR: THREE.Group; mouth: THREE.Mesh; chair?: THREE.Group; ph: number; h: number };
+type Body = { g: THREE.Group; torso: THREE.Group; head: THREE.Group; armL: THREE.Group; armR: THREE.Group; legL: THREE.Group; legR: THREE.Group; mouth: THREE.Mesh; chair?: THREE.Group; cushion?: THREE.Mesh; ph: number; h: number };
 
 function person(i: number, cap = false): Body {
   const g = new THREE.Group(), h = 0.92 + 0.16 * rnd(i + 1), ph = rnd(i) * 6.28;
@@ -103,7 +107,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
   const people = Array.from({ length: n }, (_, i) => { const p = person(i * 7 + act.length, act === "lineup"); if (!detailed) group.add(p.g); if (act === "sit_around") { p.chair = chairFor(); group.add(p.chair); } if (act0 === "sled") { p.chair = sledFor(i); group.add(p.chair); } return p; });
   const members = detailed ? Array.from({ length: n }, (_, i) => { const m = maker!(i * 3 + act.length, i); if (m) { m.root.userData.s0 = m.root.scale.x; skip.push(m.root); } return m; }) : [];
   let rooms: THREE.Box3[] = [], solids: THREE.Box3[] = [];
-  let boxes: THREE.Box3[] | null = null, anchorKey = "", spots: { x: number; z: number; ok: boolean; seat?: boolean; face?: number }[] = [];
+  let boxes: THREE.Box3[] | null = null, anchorKey = "", spots: { x: number; z: number; ok: boolean; seat?: boolean; face?: number; table?: boolean }[] = [];
   const PB = new THREE.Box3(), V0 = new THREE.Vector3(), V1 = new THREE.Vector3();
   const RAY = new THREE.Ray(), HIT = new THREE.Vector3();
   let hx = 0, hz = 0;
@@ -118,7 +122,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
     return !others.some((o) => Math.hypot(o.x - x, o.z - z) < 0.72);
   };
   const seats = (X: number, Z: number, taken: { x: number; z: number }[]) => {   // reunión, clase: en las sillas que ya tiene el sitio (las más cercanas)
-      const C = new THREE.Vector3(), SZ = new THREE.Vector3(), BB = new THREE.Box3(), found: { x: number; z: number; f?: number }[] = [], tables: { x: number; z: number }[] = [];
+      const C = new THREE.Vector3(), SZ = new THREE.Vector3(), BB = new THREE.Box3(), found: { x: number; z: number; f?: number; tab?: boolean }[] = [], tables: { x: number; z: number }[] = [];
       scene.traverse((o) => {   // una silla = grupo pequeño (asiento + respaldo + patas) de ~0,45 × 0,95 m
         if ((o as THREE.Mesh).isMesh || o === group || o.children.length < 4) return;
         for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q.userData.air || skip.includes(q)) return;   // ni personas ni objetos en el aire (las piernas de la gente parecían sillas)
@@ -128,7 +132,8 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
           let top: THREE.Object3D | null = null, ty = -1; const PB2 = new THREE.Box3(), BC = new THREE.Vector3();
           o.children.forEach((ch) => { PB2.setFromObject(ch); if (!PB2.isEmpty() && PB2.max.y > ty) { ty = PB2.max.y; top = ch; } });
           let f: number | undefined; if (top) { PB2.setFromObject(top).getCenter(BC); const dx = C.x - BC.x, dz = C.z - BC.z; if (Math.hypot(dx, dz) > 0.08) f = Math.atan2(dx, dz); }
-          found.push({ x: C.x, z: C.z, f }); }
+          let tab = false; for (let q: THREE.Object3D | null = o.parent; q; q = q.parent) if (q.userData.kind === "table") tab = true;   // silla que forma parte de una mesa del decorado
+          found.push({ x: C.x, z: C.z, f, tab }); }
         else if (SZ.y > 0.55 && SZ.y < 0.95 && BB.min.y < 0.12 && Math.max(SZ.x, SZ.z) > 1.0) { BB.getCenter(C); tables.push({ x: C.x, z: C.z }); }   // mesa
       });
       found.filter((c) => c.z < Z - 0.3 && Math.hypot(c.x - X, c.z - Z) < 7)
@@ -138,7 +143,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
           // sentado mirando a la mesa que tiene al lado, como en una reunión de verdad (Luis, 22-12-2026 09:55: «todos orientados a la mesa,
           // no mirando a cámara: el mundo le acompaña con normalidad»); sin mesa, hacia el centro del grupo
           const tb = tables.filter((tt) => Math.hypot(tt.x - c.x, tt.z - c.z) < 2.6).sort((a, b) => Math.hypot(a.x - c.x, a.z - c.z) - Math.hypot(b.x - c.x, b.z - c.z))[0];
-          spots.push({ x: c.x, z: c.z, ok: true, seat: true, face: tb ? Math.atan2(tb.x - c.x, tb.z - c.z) : c.f }); });
+          spots.push({ x: c.x, z: c.z, ok: true, seat: true, face: tb ? Math.atan2(tb.x - c.x, tb.z - c.z) : c.f, table: !!c.tab || (!!tb && Math.hypot(tb.x - c.x, tb.z - c.z) < TABLE_NEAR) }); });
   };
   const layout = (X: number, Z: number, avoid: { x: number; z: number }[]) => {
     hx = X; hz = Z;
@@ -239,7 +244,11 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       p.legL.rotation.x = sit ? -1.45 : legA; p.legR.rotation.x = sit ? -1.45 : -legA;
       p.head.rotation.set(act === "stare" ? -0.05 : 0, 0, act === "laugh" ? 0.15 * Math.sin(t * 7 + ph) : 0);
       p.mouth.scale.set(1, 0.25 + 0.45 * Math.min(1.4, mouthO) * (0.7 + 0.3 * Math.abs(Math.sin(t * 8 + ph))), 0.4);
-      if (sit) p.g.position.y = 0.46 - 0.82 * p.g.scale.y;   // caderas a la altura del asiento
+      const boost = sit && spots[i]?.table ? TABLE_BOOST : 0;   // sentado a una mesa: sobre un cojín, para que la comida no le tape la cara
+      if (sit) p.g.position.y = 0.46 + boost - 0.82 * p.g.scale.y;   // caderas a la altura del asiento
+      if (boost) { if (!p.cushion) { p.cushion = new THREE.Mesh(new THREE.BoxGeometry(0.42, TABLE_BOOST, 0.42), new THREE.MeshToonMaterial({ color: [0xb0202a, 0x2e7a3e, 0xd9a441][i % 3] })); group.add(p.cushion); }
+        p.cushion.position.set(x, 0.46 + TABLE_BOOST / 2, z); p.cushion.rotation.y = face; }
+      if (p.cushion) p.cushion.visible = !!boost && ok;
       const m = members[i];
       if (m) {   // personaje completo: su pose y su cara, cada uno con su ritmo
         const [pz, moods] = ACT_POSE[act0] ?? ACT_POSE[act] ?? ["stand", ["neutral"]], seated = sit;
@@ -264,6 +273,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
           m.pose({ lookYaw, lookW, fx: 0.5, pose: seated ? "sit" : jumpy ? "recoil" : pz, mood, bt: bt + 0.13 * i, turn: face, fixed: sf !== undefined, from: "stand", heading: act === "follow" ? heading : undefined,
             dist: act === "follow" ? t * 1.3 + i * 0.4 : undefined }, t + i * 0.37, act === "chant" || act === "cheer" || act === "laugh" ? 0.5 + 0.5 * Math.abs(Math.sin(t * 7 + i)) : chatOpen, x, z);
           if (seated) m.root.position.z += -0.06 * Math.cos(face);
+          if (boost) m.root.position.y += boost;
           const s0 = m.root.userData.s0 as number; m.root.scale.setScalar(s0 * Math.max(0.001, ease * (1 + 0.1 * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));
         }
       }

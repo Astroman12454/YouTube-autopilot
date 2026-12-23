@@ -2925,8 +2925,8 @@ export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPa
       return; }
     case "give": { RA.sh.rotation.set(-1.45 * e, 0, 0.1); RA.el.rotation.set(-0.15 * e, 0, 0); hold(RA, 1);
       const c = (((bt - 1.1) % 1.9) + 1.9) % 1.9; if (bt > 1.1 && c < 0.45) RA.sh.rotation.x -= 0.16 * Math.sin((Math.PI * c) / 0.45); return; }   // insiste: vuelve a ofrecerlo
-    case "grab": { if (held) {   // COGER ALGO (23-12-2026): alarga el brazo UNA vez, lo coge y se lo acerca; antes repetía el manotazo con el objeto ya en la mano
-        const r = grabReach(bt); RA.sh.rotation.set(-1.55 * r * e - 0.1, 0, 0.12); RA.el.rotation.set(-(1 - r) * 1.3, 0, 0); return; }
+    case "grab": { if (held) {   // recoger del suelo: la mano baja con el cuerpo doblado y sube con el objeto a media altura
+        const r = pickBend(bt); RA.sh.rotation.set(-0.45 - 0.55 * r, 0, 0.1); RA.el.rotation.set(-1.0 * (1 - r), 0, 0); return; }
       const c = (bt * 1.4) % 1, r = c < 0.3 ? c / 0.3 : 1 - (c - 0.3) / 0.7;
       RA.sh.rotation.set(-1.55 * r * e - 0.1, 0, 0.12); RA.el.rotation.set(-(1 - r) * 1.3, 0, 0); return; }
     case "write": RA.sh.rotation.set(-0.95 * e, 0, 0.12); RA.el.rotation.set(-1.15 * e + 0.09 * Math.sin(bt * 18), 0, 0.06 * Math.sin(bt * 11));
@@ -3008,9 +3008,15 @@ export const EAT_MIN = 0.4, EAT_BITE = 0.15;
 /** De lo que se come cogiendo de dentro: el recipiente se queda en la otra mano y a la boca solo va la mano. */
 export const CONTAINERS = new Set(["popcorn", "fries", "cookies", "sample_tray", "turkey", "ham", "bag"]);
 export const EAT_IN: [number, number] = [0.5, 0.55];   // cuánto cruza el brazo hacia el centro al llevar algo a la boca (hombro, codo)
-/** Coger un objeto: el brazo sale (0–GRAB_AT s), agarra, y vuelve a media altura con él. El objeto no existe en la mano hasta GRAB_AT. */
-export const GRAB_AT = 0.3;
-export function grabReach(bt: number) { const b = Math.max(0, bt); return b < GRAB_AT ? b / GRAB_AT : b < GRAB_AT + 0.2 ? 1 : Math.max(0.45, 1 - (b - GRAB_AT - 0.2) / 0.5 * 0.55); }
+/** COGER UN OBJETO ES RECOGERLO (23-12-2026 noche, Luis: «cómo coge las cosas»; antes el objeto salía de la nada en la mano). Con un
+ *  objeto, «grab» es agacharse a por él: el objeto está en el suelo a su lado desde el primer fotograma, él se dobla y baja la mano
+ *  (0–GRAB_AT s), lo agarra, y se incorpora con él hasta dejarlo a media altura. pickBend = cuánto está agachado (0–1);
+ *  pickFloor = cuánto sigue el objeto en el suelo (1) o ya en la mano (0). */
+export const GRAB_AT = 0.38, PICK_UP_S = 0.34, PICK_FLOOR_Y = 0.1;
+const sm01 = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); };
+export function pickBend(bt: number) { const b = Math.max(0, bt); return b < GRAB_AT ? sm01(b / GRAB_AT) : b < GRAB_AT + 0.08 ? 1 : 1 - sm01((b - GRAB_AT - 0.08) / PICK_UP_S); }
+export function pickFloor(bt: number) { const b = Math.max(0, bt); return b < GRAB_AT ? 1 : 1 - sm01((b - GRAB_AT) / 0.12); }
+let pickProp: string | undefined;   // objeto que lleva quien se está posando (lo necesita la postura de cuerpo entero)
 export const TWO_HANDS = new Set(["turkey", "sample_tray", "ham", "cookies", "bomb", "trophy", "gift"]);
 export const CARRY_IDLE = new Set(["stand", "talk", "think", "look", "shrug", "walk", "plead", "recoil", "sit"]);
 /** EN QUÉ MANO VA EL OBJETO (Luis, 23-12-2026: «pasa de mano a mano rapidísimo»). Se elegía en CADA fotograma el brazo que en ese
@@ -3039,28 +3045,38 @@ export const SIP_TILT = 0.85, SIP_LOW = 0.07;   // el vaso se inclina hacia la c
 const UP_Q = new THREE.Quaternion(), UP_P = new THREE.Quaternion(), UP_E = new THREE.Euler(), UP_W = new THREE.Vector3(), UP_T = new THREE.Vector3();
 export function uprightProps(root: THREE.Object3D) {
   const list: THREE.Object3D[] = [];
-  root.traverse((o) => { if (o.userData.upright && o.parent) list.push(o); });
+  root.traverse((o) => { if ((o.userData.upright || o.userData.propName) && o.parent) list.push(o); });
   for (const o of list) {
     // la cabeza de SU cuerpo: el acompañante guarda varios cuerpos bajo la misma raíz (familia, Gary, mascotas) y la primera cabeza podía ser de otro
     if (o.userData.headRef === undefined) { let a: THREE.Object3D | null = o.parent, h: THREE.Object3D | null = null;
       while (a && !h) { a.traverse((q) => { if (!h && q.userData.head) h = q; }); if (a === root) break; a = a.parent; }
       o.userData.headRef = h; }
     const head = o.userData.headRef as THREE.Object3D | null;
-    if (!o.userData.p0) o.userData.p0 = o.position.clone();
+    if (!o.userData.p0) { o.userData.p0 = o.position.clone(); o.userData.q0 = o.quaternion.clone(); }
     o.position.copy(o.userData.p0);
     if (!o.visible) continue;
-    const k = (o.userData.mouthK as number) || 0, b = UP_BASE[o.userData.propName as string] ?? [0, 0, 0];
+    const k = (o.userData.mouthK as number) || 0, fk = (o.userData.floorK as number) || 0, jolt = (o.userData.jolt as number) || 0, wob = (o.userData.wob as number) || 0;
+    const b = UP_BASE[o.userData.propName as string] ?? [0, 0, 0];
     o.parent!.updateWorldMatrix(true, false);
-    o.parent!.getWorldQuaternion(UP_P);
-    UP_Q.setFromEuler(UP_E.set(b[0] - (o.userData.sip ? SIP_TILT * k : 0), b[1], b[2], "YXZ"));
-    o.quaternion.copy(UP_P.invert()).multiply(UP_Q);   // derecho en el mundo, se mueva como se mueva el brazo
+    if (o.userData.upright) {
+      o.parent!.getWorldQuaternion(UP_P);
+      UP_Q.setFromEuler(UP_E.set(b[0] - (o.userData.sip ? SIP_TILT * k : 0), b[1], b[2] + JOLT_TILT * wob, "YXZ"));
+      o.quaternion.copy(UP_P.invert()).multiply(UP_Q);   // derecho en el mundo, se mueva como se mueva el brazo
+    } else if (fk > 0) { o.parent!.getWorldQuaternion(UP_P); UP_Q.identity(); o.quaternion.copy(UP_P.invert()).multiply(UP_Q).slerp(o.userData.q0 as THREE.Quaternion, 1 - fk); }   // en el suelo descansa derecho
+    else o.quaternion.copy(o.userData.q0 as THREE.Quaternion);
     if (k > 0 && head) {
       head.updateWorldMatrix(true, false);
       o.getWorldPosition(UP_W); UP_T.set(MOUTH_AT[0], MOUTH_AT[1] - (o.userData.sip ? SIP_LOW : 0), MOUTH_AT[2]); head.localToWorld(UP_T);
       UP_W.lerp(UP_T, MOUTH_REACH * k * k * (3 - 2 * k)); o.position.copy(o.parent!.worldToLocal(UP_W));
     }
+    if (fk > 0 || jolt > 0) {   // en el suelo hasta que lo agarra, o dando un bote con el susto
+      o.getWorldPosition(UP_W); UP_W.y += (PICK_FLOOR_Y - UP_W.y) * fk + JOLT_UP * jolt; o.position.copy(o.parent!.worldToLocal(UP_W));
+    }
   }
+  const held = list.find((o) => o.visible); if (held && root.userData.heldTrack) { held.getWorldPosition(HELD_AT); heldOn = true; }
 }
+/** Dónde está, en el mundo, el objeto que lleva el protagonista (para el plano corto del objeto). */
+export const HELD_AT = new THREE.Vector3(); let heldOn = false;
 /** Poses cuyo gesto hace SIEMPRE el brazo derecho (actArms): el objeto va en esa mano. Antes se elegía la mano por la pose de reposo y,
  *  comiendo, la hamburguesa se quedaba en la cadera en la otra mano mientras el puño vacío subía a la boca (23-12-2026). */
 export const RIGHT_HAND = new Set(["eat", "drink", "phone", "give", "grab", "write", "throw", "thumbs_up", "salute", "punch"]);
@@ -3073,11 +3089,16 @@ function chew(p: { pose?: string; bt: number }, open: number) {
 /** EL TROZO QUE SE COME (23-12-2026, vista previa de las patatas en la luna: con el cucurucho en una mano, la otra subía VACÍA a la boca
  *  y «he eats them anyway» no se leía). Al comer de un recipiente, en la mano que sube aparece el trozo: una patata, una palomita,
  *  una galleta, un muslo. Se ve al cogerlo y en la boca; al bajar la mano ya se lo ha comido. */
+export const JOLT_POSES = new Set(["recoil", "scream", "panic", "jump", "fall", "faint", "cover"]), JOLT_S = 0.55, JOLT_UP = 0.16, JOLT_TILT = 0.5;   // con qué gestos salta el objeto, cuánto dura, cuánto sube (m) y cuánto se ladea (rad)
 export const PIECE: Record<string, string> = { fries: "fry", popcorn: "kernel", cookies: "cookie", sample_tray: "cookie", turkey: "drumstick", ham: "drumstick", bag: "fry" };
 function bite(p: { pose?: string; bt: number; prop?: string }, props: Record<string, THREE.Object3D>, other?: Record<string, THREE.Object3D>) {
   for (const n of ["fry", "kernel"]) { if (props[n]) props[n].visible = false; if (other?.[n]) other[n].visible = false; }
-  { const g0 = p.prop ? props[p.prop] : undefined;   // al coger, el objeto aparece en la mano cuando llega (con un pequeño «pop»), no antes
-    if (g0 && (POSE_ALIAS[p.pose ?? ""] ?? p.pose) === "grab") { const b = Math.max(0, p.bt); g0.visible = b >= GRAB_AT; g0.userData.pop = b < GRAB_AT + 0.16 ? 0.6 + 0.55 * Math.sin(Math.min(1, (b - GRAB_AT) / 0.16) * Math.PI * 0.75) / Math.sin(Math.PI * 0.75) * 0.73 : 1; } else if (g0) g0.userData.pop = 1; }
+  { const g0 = p.prop ? props[p.prop] : undefined, ps0 = POSE_ALIAS[p.pose ?? ""] ?? p.pose;   // al coger, el objeto espera en el suelo y sube con la mano
+    for (const q of Object.values(props)) if (q?.userData) { q.userData.floorK = 0; q.userData.jolt = 0; }
+    if (g0) { g0.userData.pop = 1; g0.userData.floorK = ps0 === "grab" ? pickFloor(p.bt) : 0;
+      // LO QUE LLEVA REACCIONA (mejora 10 de las 20): con un susto, un grito, un salto o una caída, el objeto da un bote y se ladea; corriendo, se bambolea
+      const b = Math.max(0, p.bt); g0.userData.jolt = JOLT_POSES.has(ps0 ?? "") ? (b < JOLT_S ? Math.sin(b / JOLT_S * Math.PI) * (1 - b / JOLT_S) : 0) : 0;
+      g0.userData.wob = JOLT_POSES.has(ps0 ?? "") && b < JOLT_S * 1.6 ? Math.sin(b * 26) * (1 - b / (JOLT_S * 1.6)) : ps0 === "run" ? 0.35 * Math.sin(b * 14) : ps0 === "shiver" ? 0.25 * Math.sin(b * 38) : 0; } }
   const pc = p.prop && isEat(p.pose) ? other?.[PIECE[p.prop]] : undefined;
   if (pc) { const u = (Math.max(0, p.bt) % 1.6) / 1.6;
     pc.visible = u < 0.6; pc.userData.sip = false; pc.userData.mouthK = u < 0.25 ? u / 0.25 : u < 0.6 ? 1 : 0; }
@@ -3332,6 +3353,8 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
       // 21-12-2026: se inclina y vuelve a subir (antes se quedaba doblado todo el beat y no se le veía la cara); repite cada 2,6 s
       const k = c < 0.35 ? sm(c / 0.35) : c < 0.9 ? 1 : sm(1 - (c - 0.9) / 0.4);
       torso.rotation.x = 0.75 * (bt < 0.35 ? e : k); return; }
+    case "grab": { if (!pickProp) return; const r = pickBend(bt);   // se agacha a por el objeto: tronco hacia delante y rodillas flexionadas
+      torso.rotation.x = 0.85 * r; body.position.y = -0.2 * r; for (const lg of [L, R]) { lg.hip.rotation.x = -0.75 * r; lg.knee.rotation.x = 1.3 * r; } return; }
     case "kiss": torso.rotation.x = 0.1 * e; body.position.y = 0.04 * e; return;   // 0,28 escondía la cara bajo la gorra (23-12-2026)
     case "pull": body.rotation.y += -0.75 * e; body.rotation.x = -0.28 * e; torso.rotation.z = 0.02 * Math.sin(t * 30); L.hip.rotation.x = -0.55 * e; L.knee.rotation.x = 0.3 * e; R.hip.rotation.x = 0.35 * e; return;
     // 21-12-2026 (Luis: «se mueven sin estar haciendo nada»): los temblores van en el tronco (torso), no en el cuerpo entero: los pies no resbalan
@@ -3718,6 +3741,7 @@ function buildEarl3D(k: Kit) {
     bite(p, Pp as unknown as Record<string, THREE.Object3D>, Po as unknown as Record<string, THREE.Object3D>);
     kit(p.outfit, t); armor(p.outfit?.kind === "armor");
     drawFace(faceOf(p), chew(p, open), t);
+    pickProp = (p as { prop?: string }).prop;
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
     settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
@@ -3878,6 +3902,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     bite(p, Pp as unknown as Record<string, THREE.Object3D>, Po as unknown as Record<string, THREE.Object3D>);
     kit(p.outfit, t); armor(p.outfit?.kind === "armor");
     drawFace(faceOf(p), chew(p, open), t);
+    pickProp = (p as { prop?: string }).prop;
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
     settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
@@ -3989,6 +4014,7 @@ function buildGary3D(k: Kit) {
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = prop === n; Po[n].visible = false; });
     bite({ pose: p.pose, bt: p.bt, prop: prop as string | undefined }, Pp as unknown as Record<string, THREE.Object3D>, Po as unknown as Record<string, THREE.Object3D>);   // la familia y el reparto también se lo llevan a la boca
     drawFace(faceOf(p).mood, chew(p, open), t);   // Gary y el reparto también mastican
+    pickProp = (p as { prop?: string }).prop;
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
     settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
@@ -4206,6 +4232,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.02 * Math.sin(t * 2.4); head.position.y = 0.62 + 0.006 * Math.sin(t * 2.0);
     torso.scale.set(1, 1 + 0.012 * Math.sin(t * 2.0), 1);
     drawFace(faceOf(p), chew(p, open), t);
+    pickProp = (p as { prop?: string }).prop;
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
     settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
@@ -4839,6 +4866,7 @@ const drop_ = (o: { __nodes?: THREE.Object3D[] } | null) => o?.__nodes?.forEach(
 /** PRIMER PLANO CON RÓTULO (23-12-2026, vista previa del vídeo del pavo: la tarjeta «40 MINUTES LEFT» tapaba la gorra y media frente).
  *  Si el beat lleva un rótulo de franja, la cámara se retira FACE_BAND_BACK m y la cabeza baja hasta quedar por debajo del rótulo. */
 export const FACE_BAND_BACK = 0.55, FACE_BAND_LOW = 15;   // px de más para la gorra, que de cerca abulta más
+export const PROP_DIST = 1.35, PROP_LOOK_UP = -0.08;   // distancia de la cámara al objeto y cuánto mira por encima de él (el objeto queda bajo el centro)
 let faceBand = false;
 export const FACE_HEAD_HALF = 0.5, FACE_TAN_X = Math.tan(33 * Math.PI / 180) * 9 / 16;   // media cabeza con aire (m) y medio ancho por metro de distancia a 66° en vertical
 let faceSep = 0;   // separación entre los dos personajes del plano (0 = uno solo)
@@ -4847,7 +4875,7 @@ let faceSep = 0;   // separación entre los dos personajes del plano (0 = uno so
 let faceShot = false;
 export const FACE_HAND = new Set(["thumbs_up", "wave", "point", "salute"]);
 export const FACE_DIST = 1.62;   // m de la cámara a la cara en el primer plano (cuerpo nuevo)
-export const CAM_MOVES = ["orbit", "vertigo", "crane", "dutch", "whip", "crash", "push", "spin", "track", "face"] as const;
+export const CAM_MOVES = ["orbit", "vertigo", "crane", "dutch", "whip", "crash", "push", "spin", "track", "face", "prop"] as const;
 const easeIO = (x: number) => { const v = Math.min(1, Math.max(0, x)); return v * v * (3 - 2 * v); };
 const easeOut = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 /** Piezas del escenario que envuelven o rozan la cámara (caja + 15 cm): se ocultan en ese fotograma. Paredes, suelos y techos (dos
@@ -4894,6 +4922,13 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
     const two = faceSep > 0 ? (faceSep / 2 + FACE_HEAD_HALF) / FACE_TAN_X : 0;
     const dist = Math.max(two, (has("body_v2") ? FACE_DIST : 1.15) + (faceBand ? FACE_BAND_BACK : 0)) - 0.12 * easeIO(u / q);   // se acerca un poco durante el beat
     c.position.copy(head).addScaledVector(back, dist); c.position.y = head.y - 0.08; look.copy(head); look.y += 0.11; c.fov = 66;   // dejar la frente por debajo del titular
+  }
+  else if (move === "prop" && !insert && heldOn) {
+    // PLANO CORTO DEL OBJETO (mejora 11 de las 20; el intento de la tarde, un zoom sobre el plano general, metía la cabeza en el titular).
+    // Aquí la cámara SE ACERCA de verdad al objeto que lleva en la mano: a PROP_DIST m, de frente, con el objeto en el centro de la
+    // parte libre de la pantalla (entre el titular y los subtítulos). Se ven el objeto, la mano y el pecho; la cara queda fuera.
+    const back = c.position.clone().sub(HELD_AT).setY(0).normalize();
+    c.position.copy(HELD_AT).addScaledVector(back, PROP_DIST - 0.08 * easeIO(u / q)); c.position.y = HELD_AT.y + 0.1; look.copy(HELD_AT); look.y += PROP_LOOK_UP; c.fov = 40;
   }
   else if (move === "track") { const off = 1.0 * (easeIO(u / q) - 0.5); c.position.x += off; look.x += off; }
   else if (move === "crane") { const h = -1.1 + 2.2 * easeIO(u / q); c.position.y = Math.max(0.45, c.position.y + h); look.y += h * 0.35; }
@@ -4955,7 +4990,8 @@ type Toon3DProps = {
 export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
 const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, crowdCast, crowdT, spotlight, ball, launch, wide }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
-  const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
+  const move1 = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
+  const move = move1 === "prop" && !(person as { prop?: string } | null | undefined)?.prop ? undefined : move1;   // plano del objeto sin objeto en la mano: plano normal
   const fastSweep = cutFix() && move === "whip" && bt < SWEEP;
   const onTwos = ON_TWOS && !has("smooth_30") && !fastSweep;
   const t = onTwos ? Math.floor(tRaw * 15 + 1e-4) / 15 : tRaw;
@@ -5248,6 +5284,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
       const bedAt = !insert && !crowd && !(trav && !trav.arrived) && (POSE_ALIAS[String(posed.pose)] ?? posed.pose) === "lie" ? nearestBed(b.s, w1) : null;
       if (bedAt) w1 = { X: bedAt.x, Z: bedAt.z };
       setLieAcross(!bedAt && crowd?.act !== "lift");   // en el suelo, tumbado de lado a la cámara
+      heldOn = false; e3.root.userData.heldTrack = true;
       faceShot = move === "face" && !insert;
       e3.pose(posed, t, mouth, w1.X, w1.Z); setLieAcross(false); faceShot = false; pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
       if (bedAt) e3.root.position.y += bedAt.y;
@@ -5400,13 +5437,13 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
       cast.push({X: x, Z: z});
     }
     setWideFrame(!!wide);
-    if (!insert && !stF && !talkFocus && move !== "face" && (cutFix() || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M * (insert ? 1 : giantFrame(hero)));
+    if (!insert && !stF && !talkFocus && move !== "face" && move !== "prop" && (cutFix() || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M * (insert ? 1 : giantFrame(hero)));
     if (door === "enter" && !insert && cast.length === 1 && move !== "face") followIn(c, cast[0], PERSON_M);   // quien entra por la puerta se ve de cerca
       if (!insert && giantK(hero) > 1 && cast[0]) { const f = new THREE.Vector3(cast[0].X, 0, cast[0].Z).project(c), d = Math.max(0, f.y + 0.56); c.projectionMatrix.elements[9] += d; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }   // gigante: los pies abajo, sin suelo vacío debajo   // en el plano del que habla no se abre para meter a los dos
     if (punch && !insert && !stF && !stS && !talkFocus && !move && !hero?.pov && cast.length && cast.length <= 2) punchIn(c, cast, PERSON_M * giantFrame(hero));   // corte de relleno = plano medio (con rótulos de franja también: lo decide InfoScene.bandOnly)
-    if (noCaptions() && !insert && !hero?.pov && cast.length && giantK(hero) <= 1) punchIn(c, cast, PERSON_M, NOCAP_K);   // sin subtítulos, el personaje ocupa el hueco de abajo
+    if (noCaptions() && !insert && !hero?.pov && move !== "prop" && cast.length && giantK(hero) <= 1) punchIn(c, cast, PERSON_M, NOCAP_K);   // sin subtítulos, el personaje ocupa el hueco de abajo
     if (!insert) { cheatToCamera(e3.root, c); if (e2) cheatToCamera(e2.root, c); }   // la cara, hacia el público (23-12-2026)
-    if (!insert && !hero?.pov) keepHeadsBelowTitle(c, [person ? e3.root : null, person2 && e2 ? e2.root : null], 1920, wide ? OVERLAY_SAFE_Y + (move === "face" ? FACE_BAND_LOW : 0) : lowTitle ? TITLE_CARD_SAFE_Y : undefined);   // nadie con la cabeza debajo del titular
+    if (!insert && !hero?.pov && move !== "prop") keepHeadsBelowTitle(c, [person ? e3.root : null, person2 && e2 ? e2.root : null], 1920, wide ? OVERLAY_SAFE_Y + (move === "face" ? FACE_BAND_LOW : 0) : lowTitle ? TITLE_CARD_SAFE_Y : undefined);   // nadie con la cabeza debajo del titular
     // LETRERO DE PARED DETRÁS DEL TITULAR (23-12-2026, pendiente desde el 22-12): en 132 interiores el rótulo del sitio («THANKFUL»,
     // «COOKIE HQ», «FIRST BANK») queda justo en la franja del titular y asomaba cortado por debajo de las letras en casi todos los
     // planos. Cuando su centro cae en esa franja se quita; en los planos donde se ve entero (más abajo o de lado) se queda.

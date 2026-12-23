@@ -367,7 +367,7 @@ def _published_ids(root: Path) -> set[str]:
         return set()
 
 
-CAM_MOVES = ("orbit", "vertigo", "crane", "dutch", "whip", "crash", "push", "spin", "track", "face")   # = Toon3D.CAM_MOVES (test)
+CAM_MOVES = ("orbit", "vertigo", "crane", "dutch", "whip", "crash", "push", "spin", "track", "face", "prop")   # = Toon3D.CAM_MOVES (test)
 
 
 # Primer plano de reacción también en YouTube (Luis, 22-12-2026 19:13, al aprobar las 6 mejoras de imagen: «más variedad de plano:

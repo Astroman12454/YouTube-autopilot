@@ -114,7 +114,7 @@ def test_videos_without_captions_use_the_empty_bottom_third():
     fr = (src / "Framing.ts").read_text(encoding="utf-8")
     assert "export const NOCAP_K = 1.16;" in fr and "export const setNoCaptions" in fr
     assert "setNoCaptions(!p.captions);" in (src / "Episode.tsx").read_text(encoding="utf-8")
-    assert "if (noCaptions() && !insert && !hero?.pov && cast.length && giantK(hero) <= 1) punchIn(c, cast, PERSON_M, NOCAP_K);" in SRC   # el gigante no se acerca: se le vería cortado
+    assert "if (noCaptions() && !insert && !hero?.pov && move !== \"prop\" && cast.length && giantK(hero) <= 1) punchIn(c, cast, PERSON_M, NOCAP_K);" in SRC   # el gigante no se acerca: se le vería cortado
 
 
 def test_face_closeup_fits_the_whole_head_and_long_timecards_fit():

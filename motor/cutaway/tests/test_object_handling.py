@@ -55,9 +55,8 @@ def test_el_trozo_sube_a_la_boca_al_comer_de_un_recipiente():
     assert "o.userData.headRef" in SRC      # la boca es la de su propio cuerpo, no la primera cabeza de la raíz
 
 
-def test_coger_un_objeto_es_un_solo_gesto_y_el_objeto_llega_al_agarrar():
-    assert "export const GRAB_AT = 0.3;" in SRC and "export function grabReach(" in SRC
-    assert "g0.visible = b >= GRAB_AT" in SRC
+def test_coger_un_objeto_es_un_solo_gesto():
+    assert "export const GRAB_AT = 0.38" in SRC and "pickBend(bt)" in SRC
 
 
 def test_gesto_de_mano_en_primer_plano_y_pulgar_que_se_ve():
@@ -114,3 +113,18 @@ def test_cocina_con_detalle_y_cartel_luminoso_tras_el_titular():
 def test_primer_plano_de_dos_caben_las_dos_caras():
     assert "const two = faceSep > 0 ? (faceSep / 2 + FACE_HEAD_HALF) / FACE_TAN_X : 0;" in SRC
     assert "faceSep = person2 && w1 && w2 ? Math.hypot(w1.X - w2.X, w1.Z - w2.Z) : 0;" in SRC
+
+
+def test_las_tres_pendientes_de_la_noche_del_23():
+    crowd = (Path(__file__).resolve().parents[1] / "render" / "src" / "Crowd3D.ts").read_text(encoding="utf-8")
+    assert "export const TABLE_BOOST = 0.22, TABLE_NEAR = 1.5;" in crowd and "p.cushion" in crowd and "m.root.position.y += boost" in crowd
+    # recoger del suelo: el objeto está visible desde el principio y sube con la mano
+    assert "export function pickBend(" in SRC and "export function pickFloor(" in SRC and "g0.visible = b >= GRAB_AT" not in SRC
+    assert 'case "grab": { if (!pickProp) return;' in SRC and SRC.count("pickProp = (p as { prop?: string }).prop;") == 4
+    # el objeto reacciona
+    assert "export const JOLT_POSES = new Set([" in SRC and "JOLT_UP * jolt" in SRC
+    # plano corto del objeto
+    assert '"face", "prop"] as const;' in SRC and 'move === "prop" && !insert && heldOn' in SRC
+    assert "export function propNamed(" in INFO and 'const camMove = propCut ? "prop"' in INFO
+    val = (Path(__file__).resolve().parents[1] / "engine" / "validate.py").read_text(encoding="utf-8")
+    assert '"track", "face", "prop")' in val

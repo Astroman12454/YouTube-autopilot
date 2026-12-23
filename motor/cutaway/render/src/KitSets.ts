@@ -390,7 +390,7 @@ export const PROPS: Record<string, PropFn> = {
     const n = 4; for (let i = 0; i < n; i++) { const cx = -w / 2 + 0.5 + i * (w - 1.0) / (n - 1); chairIn(k, g, cx, -0.85, 0, 0x6a3a1e);
       k.cyl(0.16, 0.16, 0.015, 0xf4f4f2, cx, 0.8, -0.32, g, 20); k.cyl(0.03, 0.025, 0.12, 0xdff4ff, cx + 0.22, 0.86, -0.36, g, 10); }   // plato y vaso de cada uno
     if (o.endL !== false) chairIn(k, g, -w / 2 - 0.42, 0, Math.PI / 2, 0x6a3a1e); chairIn(k, g, w / 2 + 0.42, 0, -Math.PI / 2, 0x6a3a1e);   // endL: false = paso libre por la izquierda (entra por la puerta)
-    const hx = o.hx ?? 0; k.cyl(0.36, 0.36, 0.03, 0xe8e8f0, hx, 0.81, 0.12, g, 24); const ham = roastHam(A, k, g, hx, 0.99, 0.12, 0.24);   // del tamaño de un jamón: no tapa las caras de los que cenan
+    const hx = o.hx ?? 0; k.cyl(0.36, 0.36, 0.03, 0xe8e8f0, hx, 0.81, 0.12, g, 24); const ham = roastHam(A, k, g, hx, 0.975, 0.12, 0.2);   // algo más bajo: no tapa a quien cena detrás   // del tamaño de un jamón: no tapa las caras de los que cenan
     if (o.focus) { k.focus = ham; ham.userData.dist = 2.2; }   // insert: el jamón de cerca con su bandeja y la mesa
     [[-1.0, 0x3f9a44], [0.95, 0xf2e2b0], [1.35, 0x8a2a6a]].forEach(([px, c]) => { if (Math.abs(px - hx) < 0.75) px = hx + (hx > 0 ? -0.85 : 0.85);   // ninguna fuente metida en el jamón (tapaba su parte de delante en el plano de cerca)
       k.cyl(0.2, 0.15, 0.13, 0xffffff, px, 0.86, 0.15, g, 16); k.ball(0.14, c, px, 0.93, 0.15, g).scale.set(1, 0.55, 1); });

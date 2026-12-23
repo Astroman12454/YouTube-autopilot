@@ -342,6 +342,14 @@ const FreezeTag: React.FC<{ text: string; at: { x: number; y: number; h: number 
     </svg>
   </>;
 };
+/** ¿La frase nombra el objeto que lleva el protagonista? Compara el nombre del objeto (y su plural o singular) con el titular, la palabra
+ *  resaltada y el texto del beat. */
+export function propNamed(gr: Record<string, unknown>[], b: Record<string, unknown>): boolean {
+  const m = gr.find((g) => g.type === "mascot" && typeof g.prop === "string"); if (!m) return false;
+  const name = String(m.prop).replace(/_/g, " ").toLowerCase(), words = [name, name.replace(/s$/, ""), name + "s", name.replace(/ /g, "")];
+  const txt = [b.head, b.hi, b.on, b.say].filter((x) => typeof x === "string").join(" ").toLowerCase().replace(/[^a-z0-9 ]/g, " ");
+  return words.some((w) => w.length >= 3 && (" " + txt + " ").includes(" " + w + " "));
+}
 /** COME DE LO QUE HAY (23-12-2026, vídeo del pavo: «Grandma takes one bite» y la abuela mordía una hamburguesa junto al pavo). Quien come
  *  sin objeto propio prueba lo que lleva el otro personaje del beat: un muslo del pavo, una galleta del plato… Solo si no hay nada, hamburguesa. */
 export const TASTE: Record<string, string> = { turkey: "drumstick", cookies: "cookie", ham: "drumstick", fries: "fries", popcorn: "popcorn", hotdog: "hotdog", taco: "taco", sample_tray: "cookie" };
@@ -1304,7 +1312,10 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const autoFace = !!closer && k === st.length - 1 && autoFaceOk(cur.b, cur.gr, cur.bg);
   const beatCam = shot?.extra ? undefined : ((cur.b as { cam?: string }).cam ?? (autoFace ? "face" : undefined));   // movimiento de cámara del beat (Toon3D.CAM_MOVES); con él, corte seco en vez de fundido
   const slowmo = !!(cur.b as { slowmo?: boolean }).slowmo && cur.bg.startsWith("toon_");   // cámara lenta (19-12-2026): la acción a 1/4 y la cámara gira
-  const camMove = open0 && beatCam === "whip" ? undefined : beatCam ?? (slowmo ? "orbit" : undefined);
+  // PLANO CORTO DEL OBJETO, SOLO (mejora 11): en un corte de relleno, si la frase nombra lo que lleva en la mano («cookies», «hot dog»), ese
+  // corte se acerca al objeto en vez de repetir el plano medio. El guion también puede pedirlo con `cam: "prop"`.
+  const propCut = !!shot?.extra && !overlay2d(cur.b) && propNamed(cur.gr, cur.b as Record<string, unknown>);
+  const camMove = propCut ? "prop" : open0 && beatCam === "whip" ? undefined : beatCam ?? (slowmo ? "orbit" : undefined);
   const punch = 1 + 0.025 * Math.exp(-bt * 5) * (k > 0 ? 1 : 0);
   const impact = has("impact_frame") && !open0 && cur.bg.startsWith("toon_") && k === (v.reveal ? 0 : st.length - 1);
   // Entrada action_open (18-12-2026, el primer segundo de TikTok): en el fotograma 0 el protagonista ya está en plena acción
