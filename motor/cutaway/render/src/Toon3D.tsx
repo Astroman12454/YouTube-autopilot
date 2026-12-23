@@ -297,6 +297,8 @@ const SUN: Record<string, [number, number, number]> = {
 };
 export const sunOf = (name: string) => SUN[toonBase(name)] ?? SUN.toon_suburb;
 const SIGN_V = new THREE.Vector3();
+const SIGN_V2 = new THREE.Vector3();
+export const EDGE_MIN = 0.6, EDGE_HALF_M = 0.38;   // fracción mínima del cuerpo en plano y medio ancho de una persona (m)
 export const SIGN_BAND: [number, number] = [150, 760];   // px de alto (de 1920) que ocupa el titular con su paño
 export const PERSON_M = 1.8, MAX_PERSON_FRAC = 0.25;   // = world_rules.py: persona de 1,8 m y nunca más de 1/4 del alto de pantalla
 /** Variantes «_tip»: el mismo escenario con la pantalla de propinas que persigue al personaje (vídeo de las propinas). */
@@ -5194,6 +5196,16 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
     for (const o of b.s.children) if (o.userData.wallSign) {
       const q = SIGN_V.setFromMatrixPosition(o.matrixWorld).project(c), sy = (1 - q.y) / 2 * H, sx = (q.x + 1) / 2 * W;
       o.visible = !(q.z > -1 && q.z < 1 && sy > SIGN_BAND[0] && sy < SIGN_BAND[1] && sx > 60 && sx < W - 60);
+    }
+    // GENTE CORTADA POR EL BORDE (23-12-2026, pendiente desde el 22-12; vídeo real del apagón: los vecinos de los lados salían con
+    // media cara). Quien enseña menos de EDGE_MIN de su cuerpo por un lateral se quita en ese plano; el que cabe casi entero se queda.
+    if (crowd?.members && !insert && crowd.act !== "sit_around" && crowd.act !== "lineup" && crowd.act !== "follow" && crowd.act !== "flee") {
+      const right = SIGN_V2.set(1, 0, 0).applyQuaternion(c.quaternion);
+      for (const m of crowd.members) { if (!m || !m.root.visible) continue;
+        const q = SIGN_V.copy(m.root.position).setY(1.0); const x0 = q.clone().project(c), x1 = q.addScaledVector(right, EDGE_HALF_M).project(c);
+        if (x0.z < -1 || x0.z > 1) continue;
+        const hw = Math.abs(x1.x - x0.x), f = (1 + hw - Math.abs(x0.x)) / (2 * hw);
+        if (f > 0 && f < EDGE_MIN) m.root.visible = false; }
     }
     // cámara en mano: tiembla un poco con el pánico, al huir y con los sustos (19-12-2026)
     const boomShake = fxKind === "boom" && bt > BOOM_AT && bt < BOOM_AT + 0.6 ? 0.08 * (1 - (bt - BOOM_AT) / 0.6) : 0;

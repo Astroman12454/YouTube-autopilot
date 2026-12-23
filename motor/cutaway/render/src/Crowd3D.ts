@@ -71,6 +71,7 @@ export type CrowdObj = { group: THREE.Group; act: string; lift: number; members?
 type Member = { root: THREE.Object3D; pose: (p: any, t: number, open: number, X: number, Z: number) => void };   // eslint-disable-line @typescript-eslint/no-explicit-any
 /** Grupos de hasta DETAIL_MAX personas: cada uno es un personaje completo del reparto (cara, peinado, ropa), no un monigote. */
 export const DETAIL_MAX = 24;
+export const ROWS = { n: 6, z0: 1.25, dz: 0.8, dx: 0.62, half: 1.2, grow: 0.22 };   // filas de gente detrás del protagonista, dentro del encuadre
 const ACT_POSE: Record<string, [string, string[]]> = {   // acto → pose y caras posibles (cada uno la suya)
   dance: ["dance", ["happy", "smug", "happy", "love", "happy"]], cheer: ["cheer", ["happy", "shock", "happy"]], chant: ["cheer", ["happy", "angry"]],
   stare: ["stand", ["shock", "confused", "disgust", "bored"]], laugh: ["laugh", ["happy"]], point: ["point", ["happy", "smug"]],
@@ -147,6 +148,17 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       return;
     }
     if (act === "sit_around") { seats(X, Z, taken); if (spots.length >= Math.min(n, 3)) return; }
+    // LA GENTE, DONDE SE VE (23-12-2026, vídeo real del apagón: «fifty angry neighbors» y en plano salían 3). El abanico de ±79° ponía a
+    // casi todos a los lados, fuera del encuadre vertical (a su altura el plano mide ~2,5 m de ancho). Primero se llenan filas detrás
+    // de él, del centro hacia fuera, dentro del pasillo que ve la cámara (se ensancha hacia el fondo); los que sobren van al abanico.
+    if (act !== "sit_around") for (let row = 0; row < ROWS.n && spots.length < n; row++) {
+      const z = Z - ROWS.z0 - row * ROWS.dz, half = ROWS.half + ROWS.grow * row, off = row % 2 ? ROWS.dx / 2 : 0;
+      for (let i = 0; off + i * ROWS.dx <= half && spots.length < n; i++) for (const sd of (off + i * ROWS.dx === 0 ? [1] : [-1, 1])) {
+        const x = X + sd * (off + i * ROWS.dx);
+        if (Math.abs(x - X) < 0.5 && row < 2) continue;   // justo detrás de él no se le vería
+        if (spots.length < n && free(x, z, 0.26, taken)) { taken.push({ x, z }); spots.push({ x, z, ok: true }); }
+      }
+    }
     const r0 = act === "sit_around" ? 1.7 : 1.9;
     for (let ring = 0; ring < 8 && spots.length < n; ring++) {
       const r = r0 + ring * 0.75, k = Math.max(5, Math.round(r * 2.6));

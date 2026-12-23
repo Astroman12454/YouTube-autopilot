@@ -82,3 +82,18 @@ def test_chart_sits_under_the_title_and_no_blurry_paper_on_the_floor():
     y, k = re.search(r"export const CHART_Y = (\d+), CHART_K = ([\d.]+);", info).groups()
     assert int(y) + 190 * float(k) <= 900 and int(y) - 190 * float(k) >= 660      # entre el titular y la cabeza
     assert "fillRect(-18, -24, 36, 48)" not in (src / "Dressing.ts").read_text(encoding="utf-8")
+
+
+def test_crowd_members_cut_by_the_frame_edge_are_removed():
+    """23-12-2026 (vídeo real del apagón): los vecinos de los lados salían con media cara."""
+    assert "export const EDGE_MIN = 0.6, EDGE_HALF_M = 0.38;" in SRC
+    assert "if (f > 0 && f < EDGE_MIN) m.root.visible = false;" in SRC
+    assert 'crowd.act !== "sit_around" && crowd.act !== "lineup"' in SRC       # las filas y los sentados se quedan como están
+
+
+def test_crowd_fills_rows_inside_the_frame_first():
+    """23-12-2026 (vídeo real del apagón): «fifty angry neighbors» y en plano salían 3; el abanico ponía a casi todos fuera del vertical."""
+    cr = (Path(__file__).resolve().parents[1] / "render" / "src" / "Crowd3D.ts").read_text(encoding="utf-8")
+    assert "export const ROWS = { n: 6, z0: 1.25, dz: 0.8, dx: 0.62, half: 1.2, grow: 0.22 };" in cr
+    assert cr.index("for (let row = 0; row < ROWS.n") < cr.index("for (let ring = 0; ring < 8")     # primero las filas, luego el abanico
+    assert "if (Math.abs(x - X) < 0.5 && row < 2) continue;" in cr                                   # nadie justo detrás de él
