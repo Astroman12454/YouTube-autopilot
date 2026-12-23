@@ -165,7 +165,7 @@
       "steps": [
         {
           "n": "kneel",
-          "shot": "wide",
+          "shot": "two",
           "hero": {
             "pose": "kneel",
             "mood": "love",
