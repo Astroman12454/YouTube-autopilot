@@ -1,0 +1,13 @@
+{"ts": "2026-12-23T10:35:53", "event": "episode_valid", "episode": "2026-12-23-dating-crash-01-en", "scenes": 6, "words": 56}
+{"ts": "2026-12-23T10:35:53", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-23T10:36:01", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-23T10:36:01", "event": "voice_pauses", "before_s": 22.19, "after_s": 20.44, "removed_s": 1.75, "longest_gap_s": 0.46}
+{"ts": "2026-12-23T10:36:01", "event": "voice_paced", "raw_s": 22.19, "tight_s": 20.44, "tempo": 1.04, "wps": 2.85}
+{"ts": "2026-12-23T10:36:07", "event": "subtitles_forced", "match": 1.0, "words": 56}
+{"ts": "2026-12-23T10:36:07", "event": "voice_acted", "duration_s": 19.89}
+{"ts": "2026-12-23T10:36:07", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-23T10:36:08", "event": "timeline", "method": "forced", "duration_s": 20.87, "cuts": [4.0, 5.97, 9.83, 12.5, 16.0]}
+{"ts": "2026-12-23T10:36:08", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-23T10:36:09", "event": "payoff", "at": [12.5]}
+{"ts": "2026-12-23T11:03:04", "event": "render_done", "seconds": 1615.7}
+{"ts": "2026-12-23T11:04:33", "event": "qa", "passed": false, "problems": ["movimiento: tramo quieto más largo s = 1.67 (objetivo <= 0.9)"], "warnings": [], "motion": {"any_moving_pct": 73.1, "local_moving_pct": 73.1, "dead_pct": 26.9, "longest_dead_s": 1.67, "moving_area_pct": 17.0, "composition_change_s": 1.89, "hard_cuts": 0}, "duration_s": 20.87, "lufs": -14.0, "size_mb": 21.4}

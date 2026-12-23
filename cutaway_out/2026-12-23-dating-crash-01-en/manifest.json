@@ -1,0 +1,71 @@
+{
+  "episode_id": "2026-12-23-dating-crash-01-en",
+  "title": "I Crashed A Reality Dating Show And Won",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 20.87,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.0
+    },
+    {
+      "id": "s2",
+      "start_s": 4.0,
+      "seconds": 1.97
+    },
+    {
+      "id": "s3",
+      "start_s": 5.97,
+      "seconds": 3.87
+    },
+    {
+      "id": "s4",
+      "start_s": 9.83,
+      "seconds": 2.67
+    },
+    {
+      "id": "s5",
+      "start_s": 12.5,
+      "seconds": 3.5
+    },
+    {
+      "id": "s6",
+      "start_s": 16.0,
+      "seconds": 4.87
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 6.47,
+  "qa": {
+    "passed": false,
+    "problems": [
+      "movimiento: tramo quieto más largo s = 1.67 (objetivo <= 0.9)"
+    ],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 73.1,
+      "local_moving_pct": 73.1,
+      "dead_pct": 26.9,
+      "longest_dead_s": 1.67,
+      "moving_area_pct": 17.0,
+      "composition_change_s": 1.89,
+      "hard_cuts": 0
+    },
+    "duration_s": 20.87,
+    "lufs": -14.0,
+    "size_mb": 21.4
+  },
+  "audio_sync": {
+    "cuts": 5,
+    "on_beat_pct": 60.0,
+    "median_offset_ms": 71
+  }
+}
