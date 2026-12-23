@@ -1,0 +1,11 @@
+{"ts": "2026-12-23T17:54:01", "event": "episode_valid", "episode": "2026-12-23-car-alarm-choir-01-en", "scenes": 7, "words": 59}
+{"ts": "2026-12-23T17:54:01", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-23T17:54:15", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-23T17:54:15", "event": "voice_pauses", "before_s": 19.52, "after_s": 17.86, "removed_s": 1.67, "longest_gap_s": 0.38}
+{"ts": "2026-12-23T17:54:15", "event": "voice_paced", "raw_s": 19.52, "tight_s": 17.86, "tempo": 1.0, "wps": 3.3}
+{"ts": "2026-12-23T17:54:21", "event": "subtitles_forced", "match": 1.0, "words": 59}
+{"ts": "2026-12-23T17:54:21", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-23T17:54:21", "event": "timeline", "method": "forced", "duration_s": 18.73, "cuts": [3.3, 6.67, 8.6, 10.6, 12.97, 14.6]}
+{"ts": "2026-12-23T17:54:22", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-23T18:19:25", "event": "render_done", "seconds": 1503.0}
+{"ts": "2026-12-23T18:20:56", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 99.8, "local_moving_pct": 99.8, "dead_pct": 0.2, "longest_dead_s": 0.03, "moving_area_pct": 31.7, "composition_change_s": 1.44, "hard_cuts": 1}, "duration_s": 18.73, "lufs": -14.1, "size_mb": 24.8}

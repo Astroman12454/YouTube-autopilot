@@ -1,0 +1,74 @@
+{
+  "episode_id": "2026-12-23-car-alarm-choir-01-en",
+  "title": "POV: Rocco Sings Like A Car Alarm",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 18.73,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.3
+    },
+    {
+      "id": "s2",
+      "start_s": 3.3,
+      "seconds": 3.37
+    },
+    {
+      "id": "s3",
+      "start_s": 6.67,
+      "seconds": 1.93
+    },
+    {
+      "id": "s4",
+      "start_s": 8.6,
+      "seconds": 2.0
+    },
+    {
+      "id": "s5",
+      "start_s": 10.6,
+      "seconds": 2.37
+    },
+    {
+      "id": "s6",
+      "start_s": 12.97,
+      "seconds": 1.63
+    },
+    {
+      "id": "s7",
+      "start_s": 14.6,
+      "seconds": 4.13
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 3.8,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 99.8,
+      "local_moving_pct": 99.8,
+      "dead_pct": 0.2,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 31.7,
+      "composition_change_s": 1.44,
+      "hard_cuts": 1
+    },
+    "duration_s": 18.73,
+    "lufs": -14.1,
+    "size_mb": 24.8
+  },
+  "audio_sync": {
+    "cuts": 6,
+    "on_beat_pct": 66.7,
+    "median_offset_ms": 70
+  }
+}
