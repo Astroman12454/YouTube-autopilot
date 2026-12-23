@@ -256,18 +256,23 @@ export function buildSmash(scene: THREE.Scene, kind: string) {
 /** Vehículos con el protagonista dentro (campo `ride` de la mascota): carrito del súper (de pie dentro), patinete, coche de choque y
  *  carrito de golf. Se mueven con él (walk/run/path) y las ruedas giran con la distancia. `lift` = cuánto sube el personaje. */
 export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski"] as const;
+export const TRUCK_K = 0.68;   // tamaño de la camioneta respecto a una real
 export function buildRide(scene: THREE.Scene, kind: string) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
   const metal = toon(0xc8ccd4), dark = toon(0x1d1d22), red = toon(0xd6262e), white = toon(0xffffff), green = toon(0x2a8a4a);
   const box = (w: number, h: number, d: number, m: THREE.Material, x: number, y: number, z: number) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = true; g.add(b); return b; };
   const wheels: THREE.Mesh[] = []; const wheel = (r: number, x: number, z: number) => { const w = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.06, 16), dark); w.rotation.z = Math.PI / 2; w.position.set(x, r, z); g.add(w); wheels.push(w); };
   let lift = 0;
-  if (kind === "cart") {   // carrito del súper: cesta de rejilla (marcos), él de pie dentro
-    lift = 0.42; const y0 = 0.42;
-    [[0, y0, 0, 0.62, 0.03, 0.9], [-0.3, y0 + 0.28, 0, 0.03, 0.56, 0.9], [0.3, y0 + 0.28, 0, 0.03, 0.56, 0.9], [0, y0 + 0.28, 0.44, 0.62, 0.56, 0.03], [0, y0 + 0.28, -0.44, 0.62, 0.56, 0.03]]
-      .forEach(([x, y, z, w, h, d]) => { const p = box(w, h, d, new THREE.MeshToonMaterial({ color: 0xc8ccd4, transparent: true, opacity: 0.55 }), x, y, z); void p; });
-    [-0.12, 0.12].forEach((x) => box(0.012, 0.56, 0.9, metal, x, y0 + 0.28, 0)); box(0.66, 0.04, 0.04, red, 0, y0 + 0.65, -0.5); box(0.03, 0.4, 0.03, metal, -0.28, 0.2, 0.4); box(0.03, 0.4, 0.03, metal, 0.28, 0.2, 0.4);
-    box(0.03, 0.4, 0.03, metal, -0.28, 0.2, -0.4); box(0.03, 0.4, 0.03, metal, 0.28, 0.2, -0.4); [[-0.28, 0.4], [0.28, 0.4], [-0.28, -0.4], [0.28, -0.4]].forEach(([x, z]) => wheel(0.06, x, z));
+  if (kind === "cart") {   // carrito del súper
+    // CESTA DE ALAMBRE DE VERDAD (23-12-2026, hoja de vehículos: cinco paneles grises translúcidos se leían como una jaula blanca maciza).
+    // Fondo, aro superior, barrotes finos en las cuatro caras con un travesaño, asa roja, bandeja inferior y cuatro ruedas.
+    lift = 0.42; const y0 = 0.42, h = 0.5, wire = toon(0xaeb6c2);
+    box(0.62, 0.025, 0.9, wire, 0, y0, 0);
+    [-0.45, 0.45].forEach((z) => { box(0.66, 0.035, 0.035, metal, 0, y0 + h, z); box(0.62, 0.014, 0.014, wire, 0, y0 + h * 0.5, z); for (let x = -0.3; x <= 0.301; x += 0.1) box(0.014, h, 0.014, wire, x, y0 + h / 2, z); });
+    [-0.31, 0.31].forEach((x) => { box(0.035, 0.035, 0.93, metal, x, y0 + h, 0); box(0.014, 0.014, 0.9, wire, x, y0 + h * 0.5, 0); for (let z = -0.4; z <= 0.401; z += 0.1) box(0.014, h, 0.014, wire, x, y0 + h / 2, z); });
+    box(0.7, 0.05, 0.05, red, 0, y0 + h + 0.1, -0.56); [-0.31, 0.31].forEach((x) => { const st = box(0.03, 0.2, 0.03, metal, x, y0 + h + 0.04, -0.51); st.rotation.x = 0.6; });   // asa
+    box(0.56, 0.025, 0.8, metal, 0, 0.15, 0);   // bandeja de abajo
+    [[-0.28, 0.4], [0.28, 0.4], [-0.28, -0.4], [0.28, -0.4]].forEach(([x, z]) => { box(0.03, 0.4, 0.03, metal, x, 0.22, z); wheel(0.07, x, z); });
   } else if (kind === "scooter") {
     lift = 0.12; box(0.2, 0.05, 0.8, red, 0, 0.1, 0); box(0.04, 0.95, 0.04, metal, 0, 0.55, 0.38); box(0.5, 0.04, 0.04, dark, 0, 1.02, 0.38); wheel(0.08, 0, 0.42); wheel(0.08, 0, -0.38);
   } else if (kind === "bumper") {   // coche de choque: carrocería redonda con goma, le tapa las piernas
@@ -275,10 +280,17 @@ export function buildRide(scene: THREE.Scene, kind: string) {
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.08, 10, 32), dark); ring.rotation.x = Math.PI / 2; ring.position.y = 0.2; g.add(ring);
     const pole = box(0.03, 1.6, 0.03, metal, 0, 1.1, -0.5); void pole; box(0.3, 0.04, 0.04, dark, 0, 0.75, 0.42); const spark = new THREE.Mesh(new THREE.OctahedronGeometry(0.06), toon(0xffd23a, 0.9)); spark.position.set(0, 1.92, -0.5); g.add(spark);
   } else if (kind === "truck") {   // subirse a una pickup (22-12-2026: «dice que se sube a una camioneta y no se sube»): de pie en la caja
-    lift = 1.02; const red = toon(0xc0202a), glass = toon(0x9ad0f0);
-    box(1.9, 0.55, 4.6, red, 0, 0.62, -0.4); box(1.86, 0.72, 1.5, red, 0, 1.22, -1.55); box(1.7, 0.42, 0.05, glass, 0, 1.3, -0.79);
-    box(1.9, 0.06, 2.4, dark, 0, 0.98, 0.55); [-0.93, 0.93].forEach((x) => box(0.06, 0.4, 2.4, red, x, 1.15, 0.55)); box(1.9, 0.4, 0.06, red, 0, 1.15, 1.75);
-    [[-0.9, 1.1], [0.9, 1.1], [-0.9, -1.6], [0.9, -1.6]].forEach(([x, z]) => wheel(0.42, x, z));
+    // CAMIONETA QUE CABE EN EL PLANO (23-12-2026, hoja de vehículos: a tamaño real, 1,9 × 4,6 m, llenaba la pantalla de cajas rojas y la
+    // cabeza de él se iba al titular). A TRUCK_K de su tamaño —los personajes miden poco más de un metro—, y con lo que la hace
+    // camioneta visto desde atrás: portón con tirador, pilotos, matrícula, parachoques, cabina con luna trasera y techo, y pasos de rueda.
+    g.scale.setScalar(TRUCK_K); lift = 1.02 * TRUCK_K; const red = toon(0xc0202a), deep = toon(0x8e1620), glass = toon(0x9ad0f0), chrome = toon(0xd8dce4);
+    box(1.9, 0.55, 4.6, red, 0, 0.62, -0.4); box(1.86, 0.72, 1.5, red, 0, 1.22, -1.55); box(1.9, 0.08, 1.56, deep, 0, 1.62, -1.55);   // chasis, cabina y techo
+    box(1.6, 0.42, 0.05, glass, 0, 1.3, -0.79); [-0.94, 0.94].forEach((x) => box(0.04, 0.4, 0.9, glass, x, 1.32, -1.5));   // luna trasera y ventanillas
+    box(1.9, 0.06, 2.4, dark, 0, 0.98, 0.55); [-0.93, 0.93].forEach((x) => { box(0.06, 0.4, 2.4, red, x, 1.15, 0.55); box(0.1, 0.05, 2.4, deep, x, 1.37, 0.55); });   // caja y sus barandas
+    box(1.9, 0.4, 0.06, red, 0, 1.15, 1.75); box(1.5, 0.22, 0.02, deep, 0, 1.15, 1.79); box(0.3, 0.05, 0.04, chrome, 0, 1.28, 1.8);   // portón, su panel y el tirador
+    [-0.82, 0.82].forEach((x) => box(0.14, 0.42, 0.04, toon(0xff5a3a), x, 0.72, 1.91)); box(0.42, 0.2, 0.03, white, 0, 0.66, 1.91);   // pilotos y matrícula
+    box(2.0, 0.14, 0.14, chrome, 0, 0.34, 1.94); box(2.0, 0.14, 0.14, chrome, 0, 0.34, -2.74);   // parachoques
+    [[-0.9, 1.1], [0.9, 1.1], [-0.9, -1.6], [0.9, -1.6]].forEach(([x, z]) => { wheel(0.42, x, z); box(0.12, 0.1, 1.05, deep, x * 1.04, 0.9, z); });   // ruedas y pasos de rueda
     box(0.3, 0.12, 0.05, toon(0xffe9a0, 0.6), -0.7, 0.7, -2.72); box(0.3, 0.12, 0.05, toon(0xffe9a0, 0.6), 0.7, 0.7, -2.72);
   } else if (kind === "bar" || kind === "table") {   // subirse a la barra o a una mesa
     const hgt = kind === "bar" ? 1.08 : 0.76; lift = hgt;
@@ -310,9 +322,22 @@ export function buildRide(scene: THREE.Scene, kind: string) {
     const spray = [...Array(10)].map((_, i) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.07 + 0.03 * (i % 3), 0), toon(0xdff2ff)); g.add(m); return m; });
     wheels.length = 0; const upd = (d: number) => spray.forEach((m, i) => { const u = (d * 0.9 + i / 10) % 1; m.position.set(0.45 * Math.sin(i * 2.3) * (0.4 + u), 0.15 + 0.7 * u - 0.9 * u * u, -1.3 - 1.4 * u); m.scale.setScalar(1 - u * 0.7); });
     upd(0); (g.userData as { spray?: (d: number) => void }).spray = upd;
-  } else {   // golf: carrito con techo blanco
-    lift = 0.22; box(0.95, 0.35, 1.3, white, 0, 0.38, 0); box(0.9, 0.05, 1.3, white, 0, 1.95, 0); [[-0.42, 0.6], [0.42, 0.6], [-0.42, -0.6], [0.42, -0.6]].forEach(([x, z]) => { box(0.04, 1.4, 0.04, metal, x, 1.25, z); wheel(0.16, x, z); });
-    box(0.9, 0.08, 0.5, green, 0, 0.6, -0.3); box(0.35, 0.04, 0.04, dark, 0, 0.95, 0.5);
+  } else {   // golf
+    // COCHE DE GOLF (23-12-2026, hoja de vehículos: un cubo blanco con cuatro palos y una tapa). Morro en cuña con faros, suelo, asiento
+    // verde con respaldo, volante, parabrisas, techo sobre cuatro postes, ruedas con guardabarros y la bolsa de palos detrás.
+    lift = 0.22; const glass = new THREE.MeshToonMaterial({ color: 0xbfe6ff, transparent: true, opacity: 0.1 }), tan = toon(0x8a5a2e);
+    box(1.0, 0.3, 1.7, white, 0, 0.42, 0); const nose = box(0.92, 0.26, 0.5, white, 0, 0.56, 0.86); nose.rotation.x = 0.42;
+    box(0.98, 0.08, 0.07, dark, 0, 0.3, 0.9); [-0.3, 0.3].forEach((x) => box(0.16, 0.09, 0.04, toon(0xffe9a0), x, 0.5, 1.05));   // parachoques y faros
+    box(0.9, 0.14, 0.42, green, 0, 0.68, -0.42); box(0.9, 0.42, 0.1, green, 0, 0.95, -0.64);   // asiento y respaldo
+    box(0.98, 0.14, 0.42, white, 0, 0.62, -0.92);   // repisa trasera
+    { const bag = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.12, 0.72, 14), tan); bag.position.set(0.27, 1.02, -0.95); bag.rotation.x = -0.12; bag.castShadow = true; g.add(bag);
+      [[-0.05, 0.0], [0.05, 0.03], [0.0, -0.05]].forEach(([dx, dz], i) => { box(0.02, 0.36, 0.02, metal, 0.27 + dx, 1.5 + i * 0.03, -1.0 + dz); box(0.07, 0.045, 0.03, metal, 0.29 + dx, 1.69 + i * 0.03, -1.0 + dz); }); }
+    const roofY = lift + 1.78;   // por encima de la gorra de quien va de pie
+    box(1.08, 0.07, 1.6, white, 0, roofY, -0.05); box(1.1, 0.03, 1.62, green, 0, roofY - 0.05, -0.05);
+    [[-0.47, 0.66], [0.47, 0.66], [-0.47, -0.72], [0.47, -0.72]].forEach(([x, z]) => box(0.04, roofY - 0.56, 0.04, dark, x, (roofY + 0.56) / 2, z));
+    box(0.9, 0.62, 0.02, glass, 0, roofY - 0.36, 0.67);   // parabrisas
+    { const colm = box(0.03, 0.42, 0.03, dark, -0.22, 0.86, 0.52); colm.rotation.x = -0.6; const sw = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.022, 8, 18), dark); sw.position.set(-0.22, 1.04, 0.4); sw.rotation.x = -0.95; g.add(sw); }
+    [[-0.5, 0.6], [0.5, 0.6], [-0.5, -0.6], [0.5, -0.6]].forEach(([x, z]) => { wheel(0.2, x, z); box(0.14, 0.05, 0.5, dark, x, 0.43, z); });
   }
   const climb = kind === "truck" || kind === "bar" || kind === "table";   // subirse: sube en 0,5 s al empezar el beat
   return { lift, climb, update(on: boolean, X: number, Z: number, heading: number, dist: number) {

@@ -92,3 +92,11 @@ def test_la_cabeza_se_mide_con_gorra_y_orejas():
     fr = (Path(__file__).resolve().parents[1] / "render" / "src" / "Framing.ts").read_text(encoding="utf-8")
     assert "export function headTopPx(" in fr and "top = Math.min(top, headTopPx(c, h, screenH));" in fr
     assert "HEAD_TOP_M * h.getWorldScale" not in fr      # la estimación «cuello + 0,44 m» ya no decide el encuadre
+
+
+def test_carro_camioneta_y_coche_de_golf_rehechos():
+    cartoon = (Path(__file__).resolve().parents[1] / "render" / "src" / "Cartoon.ts").read_text(encoding="utf-8")
+    assert "export const TRUCK_K = 0.68;" in cartoon and "g.scale.setScalar(TRUCK_K); lift = 1.02 * TRUCK_K;" in cartoon
+    cart = cartoon.split('if (kind === "cart") {')[1].split('kind === "scooter"')[0]
+    assert "opacity: 0.55" not in cart and "barrotes" in cart        # alambre, no paneles translúcidos
+    assert "TorusGeometry(0.11" in cartoon.split("// golf")[1][:2600]   # volante
