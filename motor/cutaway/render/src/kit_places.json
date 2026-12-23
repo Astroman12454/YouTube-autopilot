@@ -8646,7 +8646,7 @@
    ]
   },
   {"name": "launchpad", "desc": "rocket launch pad at the space center: a tall white rocket on its pad with the service tower, concrete apron, fences and cones", "indoor": false, "ground": "#b8b4a8", "sign": ["LAUNCH PAD 39", "#1a2a3a", "#ffffff"], "props": [["rocket", 0, -9.5, 0, {"h": 16}], ["fence", -6, -5, 0, {}], ["fence", 6, -5, 0, {}], ["cone", -2.2, -1.5, 0, {}], ["cone", 2.6, -1.8, 0, {}], ["barrier", -5.5, -1.0, 0.3, {}], ["barrier", 5.5, -1.2, -0.3, {}]]},
-  {"name": "icerink", "desc": "outdoor city ice rink at Christmas: ice with skate marks, red and white boards, a giant Christmas tree behind, skaters and a snack hut", "indoor": false, "ground": "#e8eef4", "sky": ["#0a1030", "#2a3a7a"], "props": [["ice_rink", 0, -3, 0, {"rx": 7, "rz": 5.5}], ["xmas_tree", 0, -14, 0, {"s": 4.2}], ["stall", -7.5, -11, 0.4, {"c": "#d6262e"}], ["lamp", 8.2, -6, 0, {}], ["lamp", -8.4, -5, 0, {}], ["pine", 9.5, -13, 0, {}], ["pine", -10.5, -14, 0, {}], ["snowman", 9, -2, -0.4, {}]]},
+  {"name": "icerink", "desc": "outdoor city ice rink at Christmas: ice with skate marks, red and white boards, a giant Christmas tree behind, skaters and a snack hut", "indoor": false, "ground": "#e8eef4", "sky": ["#0a1030", "#2a3a7a"], "props": [["ice_rink", 0, -3, 0, {"rx": 7, "rz": 4.5}], ["xmas_tree", 0, -11, 0, {"s": 2.4}], ["stall", -7.5, -11, 0.4, {"c": "#d6262e"}], ["lamp", 8.2, -6, 0, {}], ["lamp", -8.4, -5, 0, {}], ["pine", 9.5, -13, 0, {}], ["pine", -10.5, -14, 0, {}], ["snowman", 9, -2, -0.4, {}]]},
   {
    "name": "moon",
    "desc": "surface of the Moon: grey dust with craters and rocks, a lunar lander on its legs, black sky full of stars and the Earth hanging above",

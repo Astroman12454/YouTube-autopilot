@@ -247,7 +247,7 @@ export function buildSmash(scene: THREE.Scene, kind: string) {
 
 /** Vehículos con el protagonista dentro (campo `ride` de la mascota): carrito del súper (de pie dentro), patinete, coche de choque y
  *  carrito de golf. Se mueven con él (walk/run/path) y las ruedas giran con la distancia. `lift` = cuánto sube el personaje. */
-export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table"] as const;
+export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney"] as const;
 export function buildRide(scene: THREE.Scene, kind: string) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
   const metal = toon(0xc8ccd4), dark = toon(0x1d1d22), red = toon(0xd6262e), white = toon(0xffffff), green = toon(0x2a8a4a);
@@ -276,6 +276,11 @@ export function buildRide(scene: THREE.Scene, kind: string) {
     const hgt = kind === "bar" ? 1.08 : 0.76; lift = hgt;
     box(kind === "bar" ? 2.6 : 1.4, 0.08, kind === "bar" ? 0.75 : 0.9, toon(0x6a4022), 0, hgt - 0.04, 0);
     if (kind === "bar") box(2.5, hgt - 0.08, 0.6, toon(0x3a2416), 0, (hgt - 0.08) / 2, -0.02); else [[-0.6, -0.38], [0.6, -0.38], [-0.6, 0.38], [0.6, 0.38]].forEach(([x, z]) => box(0.06, hgt - 0.08, 0.06, toon(0x4a2c18), x, (hgt - 0.08) / 2, z));
+  } else if (kind === "chimney") {   // atascado en la chimenea (23-12-2026): columna de ladrillo hasta la cintura que le tapa las piernas
+    lift = 0; const brick = toon(0xa8442e), mortar = toon(0xd8c8b0), cap = toon(0x5a5a62);
+    box(0.92, 1.0, 0.92, brick, 0, 0.5, 0); for (let r = 0; r < 5; r++) box(0.94, 0.025, 0.94, mortar, 0, 0.18 + r * 0.19, 0);
+    for (let r = 0; r < 5; r++) for (const sx of [-0.23, 0.23]) box(0.025, 0.17, 0.95, mortar, sx + (r % 2 ? 0.23 : 0), 0.27 + r * 0.19, 0);
+    box(1.08, 0.12, 1.08, cap, 0, 1.04, 0); const soot = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), toon(0x3a3a40)); soot.position.set(0.28, 1.15, 0.3); soot.scale.set(1, 0.6, 1); g.add(soot);
   } else {   // golf: carrito con techo blanco
     lift = 0.22; box(0.95, 0.35, 1.3, white, 0, 0.38, 0); box(0.9, 0.05, 1.3, white, 0, 1.95, 0); [[-0.42, 0.6], [0.42, 0.6], [-0.42, -0.6], [0.42, -0.6]].forEach(([x, z]) => { box(0.04, 1.4, 0.04, metal, x, 1.25, z); wheel(0.16, x, z); });
     box(0.9, 0.08, 0.5, green, 0, 0.6, -0.3); box(0.35, 0.04, 0.04, dark, 0, 0.95, 0.5);
