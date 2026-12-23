@@ -113,6 +113,7 @@ const rnd = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7
 
 /** Reacciones extremas de dibujos sobre la cabeza: ojos que se salen, mandíbula al suelo, vapor por las orejas, ojos de corazón o de
  *  dinero; y `flat` (aplastado como una tortita, vuelve con «boing»). Campo `take` del gráfico mascota. */
+export const JAW_DROP = 0.5;   // cuánto cae la mandíbula de `take: jaw_drop`, en radios de cabeza
 export const TAKES = ["eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny"] as const;
 function iconTex(kind: "heart" | "money") {
   const cv = document.createElement("canvas"); cv.width = cv.height = 128; const c = cv.getContext("2d")!;
@@ -163,7 +164,7 @@ export function takePass(root: THREE.Object3D, take: string | undefined, bt: num
   const sp = popScale(bt), R = rig.R, c = rig.c;
   rig.pop.forEach((e, i) => { e.visible = take === "eyes_pop"; e.position.z = c.z + 0.8 * R + 1.6 * R * sp; e.scale.setScalar(0.7 + 0.9 * sp + 0.05 * Math.sin(t * 30 + i)); });
   rig.jaw.visible = take === "jaw_drop";
-  if (take === "jaw_drop") { const ws = head.getWorldScale(new THREE.Vector3()).x, hy = head.getWorldPosition(new THREE.Vector3()).y; const drop = Math.min(2.2 * R, Math.max(0, (hy - 0.15) / ws - 0.55 * R)) * sp; /* hasta la barriga: se ve entera */ rig.jaw.position.y = c.y - 0.5 * R - drop / 2; rig.jaw.position.z = c.z + 1.05 * R; const H = drop + 0.6 * R; const [mo, tg] = rig.jaw.children; mo.scale.set(1, H / (0.84 * R), 0.45); tg.position.y = -H / 2 + 0.25 * R; }
+  if (take === "jaw_drop") { const ws = head.getWorldScale(new THREE.Vector3()).x, hy = head.getWorldPosition(new THREE.Vector3()).y; const drop = Math.min(JAW_DROP * R, Math.max(0, (hy - 0.15) / ws - 0.55 * R)) * sp; /* hasta el pecho (23-12-2026: con 2,2 llegaba por debajo de las rodillas y se leía como una mancha negra tapando el cuerpo) */ rig.jaw.position.y = c.y - 0.5 * R - drop / 2; rig.jaw.position.z = c.z + 1.05 * R; const H = drop + 0.4 * R; const [mo, tg] = rig.jaw.children; mo.scale.set(1, H / (0.84 * R), 0.45); tg.position.y = -H / 2 + 0.25 * R; }
   rig.steam.forEach((m, i) => { m.visible = take === "steam"; if (!m.visible) return; const u = ((t * 1.6 + i * 0.25) % 1); m.position.set(c.x + m.userData.side * (1.25 * R + 0.5 * R * u), c.y + 1.8 * R * u, c.z + 0.2 * R); m.scale.setScalar((0.7 + 1.6 * u) * (u > 0.8 ? (1 - u) * 5 : 1)); });
   rig.icons.forEach((pair, k) => pair.forEach((m, i) => { m.visible = take === (k ? "money_eyes" : "heart_eyes"); m.scale.setScalar(sp * (1 + 0.18 * Math.abs(Math.sin(t * 9 + i)))); }));
 }
@@ -519,8 +520,9 @@ export function buildSoul(scene: THREE.Scene, root: THREE.Object3D) {
   } };
 }
 
-/** 10. Cabezón (`take: "bighead"`): la cabeza crece de golpe ×1,8 con rebote. Se aplica dentro de takePass. */
-export function bigHeadScale(bt: number): number { return 1 + 0.8 * popScale(bt); }
+/** 10. Cabezón (`take: "bighead"`): la cabeza crece de golpe ×1,4 con rebote. Se aplica dentro de takePass. */
+export const BIGHEAD = 0.4;   // 23-12-2026: con ×1,8 y el plano lleno la cabeza se metía debajo del titular; ×1,4 cabe entre el titular y los hombros
+export function bigHeadScale(bt: number): number { return 1 + BIGHEAD * popScale(bt); }
 
 
 // ======================= Quinta tanda (Luis, 19-12-2026 19:55: «sigue») =======================

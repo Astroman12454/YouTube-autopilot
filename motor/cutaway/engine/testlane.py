@@ -110,6 +110,15 @@ def _state() -> dict:
 
 def _save_state(st: dict) -> None:
     cut = (datetime.now(MADRID) - timedelta(days=7)).isoformat()
+    # Se guarda una semana contada desde el hueco más reciente apuntado, no solo desde el reloj (23-12-2026): las pruebas del motor
+    # usan huecos fijos del 15-12 y desde el 22-12 la limpieza los borraba al guardarlos, así que fallaban solas y `launch_render.sh`
+    # (pytest -x) se paraba en ellas. En producción el hueco más reciente es el de hoy y no cambia nada.
+    keys = [k for key in ("rounds", "fails", "pubfails") for k in st.get(key, {}) if re.match(r"\d{4}-\d{2}-\d{2}", str(k))]
+    if keys:
+        try:
+            cut = min(cut, (date.fromisoformat(max(keys)[:10]) - timedelta(days=7)).isoformat())
+        except ValueError:
+            pass
     for key in ("rounds", "fails", "pubfails"):
         st[key] = {k: v for k, v in st.get(key, {}).items() if k >= cut[:10]}
     STATE.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

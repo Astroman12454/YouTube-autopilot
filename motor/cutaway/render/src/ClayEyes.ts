@@ -6,7 +6,7 @@ type Eyes = {
   x: number; y: number; rx: number; ry: number;
   iris: string; brow: string; thickness: number;
 };
-type Cue = { pose: string; mood: string; bt: number; fx: number; glance?: string; pauses?: number[] };
+type Cue = { pose: string; mood: string; bt: number; fx: number; glance?: string; pauses?: number[]; take?: string };
 
 /** Levanta dos casquetes en la misma superficie UV que ya sigue la cabeza.
  * Solo al construirla. La nariz, la boca y los límites de la cara quedan intactos. */
@@ -133,6 +133,9 @@ export function drawEyes(c: CanvasRenderingContext2D, eyes: Eyes, p: Cue, t: num
     c.translate(side < 0 ? eyes.x : 256 - eyes.x, eyes.y);
     c.scale(pop, pop);
     c.lineCap = "round"; c.strokeStyle = "#191722"; c.lineWidth = 6;
+    // Ojos saltones (Luis, 22-12-2026: «se separan los ojos del cuerpo, pero debajo sigue teniendo ojos y queda raro»): mientras los
+    // ojos de `take: eyes_pop` están fuera, en la cara quedan las cuencas vacías, no un segundo par de ojos mirando.
+    if (p.take === "eyes_pop") { oval(0, 0, rx * 0.92, (eyes.ry + 4) * 0.92, "#3a2230"); c.stroke(); c.restore(); continue; }
     const ryS = mood === "disgust" && side === 1 ? ry * 0.45 : ry;   // asco: un ojo entornado
     if (ryS > 3) {
       c.save();

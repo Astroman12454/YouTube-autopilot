@@ -464,6 +464,18 @@ export const PROPS: Record<string, PropFn> = {
     const r = new A.THREE.Mesh(new A.THREE.TorusGeometry(0.3, 0.04, 8, 28), A.T(0xffffff, 1.2)); r.position.y = 1.75; g.add(r); void o; },
   // bola de Nochevieja (22-12-2026, vídeo de Times Square): mástil de acero sobre la azotea, bola de cristales que brilla con luces de
   // colores y los números «2027» abajo. La bola baja por el mástil con el campo del beat `"ball": "drop"` (Toon3D: userData.nyeBall).
+  // Luna (23-12-2026, prueba de Rocco «la NASA y la Luna»): módulo lunar de patas abiertas con lámina dorada, cráteres planos y la Tierra en el cielo
+  lunar_lander(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); const s = o.s ?? 1;
+    k.box(1.6 * s, 0.9 * s, 1.6 * s, 0xd8b04a, 0, 1.25 * s, 0, 0.06, g); k.box(1.2 * s, 0.8 * s, 1.2 * s, 0xc8ccd2, 0, 2.1 * s, 0, 0.08, g);
+    k.box(0.36 * s, 0.3 * s, 0.05, 0x1d2a3a, 0, 2.15 * s, 0.61 * s, 0.02, g); k.cyl(0.05, 0.05, 0.7 * s, 0x9aa0a8, 0, 2.85 * s, 0, g, 8);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const leg = k.cyl(0.05, 0.05, 1.5 * s, 0x9aa0a8, a * 0.95 * s, 0.75 * s, b * 0.95 * s, g, 8); leg.rotation.z = -a * 0.35; leg.rotation.x = b * 0.35; k.cyl(0.22 * s, 0.26 * s, 0.06, 0xb8bcc4, a * 1.2 * s, 0.03, b * 1.2 * s, g, 12); });
+    k.box(0.5 * s, 0.05, 0.9 * s, 0x9aa0a8, 0, 0.6 * s, 0.95 * s, 0.01, g).rotation.x = 0.6; },
+  crater(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; const r = o.r ?? 1.4;   // plano en el suelo: no cuenta como sólido
+    const rim = new A.THREE.Mesh(new A.THREE.TorusGeometry(r, 0.18 * r, 6, 28), A.T(0x8a8a92)); rim.rotation.x = -Math.PI / 2; rim.scale.z = 0.4; rim.position.y = 0.04; g.add(rim);
+    const pit = new A.THREE.Mesh(new A.THREE.CircleGeometry(r * 0.95, 28), A.T(0x6a6a72)); pit.rotation.x = -Math.PI / 2; pit.position.y = 0.012; g.add(pit); },
+  earth_sky(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.air = true; const r = o.r ?? 14;
+    const e = new A.THREE.Mesh(new A.THREE.SphereGeometry(r, 32, 20), A.T(0x2a6ad6, 0.35)); e.position.y = o.y ?? 42; g.add(e);
+    [[0.3, 0.4, 0.5], [-0.4, -0.1, 0.45], [0.1, -0.5, 0.35]].forEach(([a, b, c]) => { const l = new A.THREE.Mesh(new A.THREE.SphereGeometry(r * c, 16, 12), A.T(0x3ab05a, 0.3)); l.position.set(a * r * 0.75, (o.y ?? 42) + b * r * 0.75, r * 0.7); l.scale.z = 0.35; g.add(l); }); },
   nye_ball(A, k, x, z, ry, o) { const H = o.h ?? 7.2, g = G(k, x, z, ry, "building"), T3 = A.THREE;
     k.box(3.6, 0.5, 2.4, 0x2a2e36, 0, 0.25, 0, 0.05, g); k.cyl(0.16, 0.2, H, 0x9a9ea8, 0, H / 2, 0, g, 12); k.ball(0.22, 0xd8dce4, 0, H + 0.1, 0, g);
     for (let i = 1; i < 9; i++) k.box(0.5, 0.04, 0.04, 0x6a6e76, 0, (H / 9) * i, 0, 0.01, g);   // peldaños del mástil

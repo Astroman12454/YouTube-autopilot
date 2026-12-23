@@ -32,6 +32,11 @@ const Newspaper: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
  *  protagonista (piernas y torso tapados en los 3 vídeos). Norma: ningún rótulo sobre el personaje. La franja libre está entre el
  *  titular y la cabeza (≈ y 610–860 de 1920, donde ya iba el reloj de `timecard`); el logro va arriba, como un aviso de consola. */
 export const OVER_BAND_Y = 835, OVER_TOP_Y = 250;
+/** Rótulos 2D que se dibujan encima de la escena en posiciones fijas, pensadas para el personaje a 1/3 del alto (norma del 21-12:
+ *  «los rótulos nunca encima del personaje»). En esos beats el plano va sin el zoom del plano lleno (`Toon3D wide`): el sello cae en
+ *  su franja libre entre el titular y la cabeza, no sobre la gorra (revisión del 23-12: «FINED» y «GUILTY» tapaban la cara). */
+export const OVERLAY_KEYS = ["stamp", "vs", "chat", "rating", "receipt", "call", "typing", "gps", "calendar", "poll", "chart", "timecard", "loading", "travel", "texts", "freeze", "panels", "achievement", "news"] as const;
+export const overlay2d = (b: unknown): boolean => { const o = (b ?? {}) as Record<string, unknown>; return OVERLAY_KEYS.some((k) => { const v = o[k]; return v !== undefined && v !== null && v !== false && v !== "" && !(Array.isArray(v) && !v.length); }); };
 /** Logro desbloqueado (`"achievement": "ATE THE MYSTERY SAMPLE"`): aviso que sube por abajo con trofeo y su sonido. */
 const Achievement: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
   const k = EASE.out(clamp((bt - 0.1) / 0.25)) * (1 - EASE.inOut(clamp((bt - 2.4) / 0.3)));
@@ -43,11 +48,21 @@ const Achievement: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
   </g></svg>;
 };
 /** Sello de goma que cae de golpe (`"stamp": "DENIED"`): rojo (verde si es APPROVED/PASSED/OK), tinta irregular, rebote. */
-const Stamp: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
+// El sello esquiva la cabeza (revisión del 23-12-2026: «CLOSED», «ON SALE», «FINED» y «GUILTY» caían sobre la gorra y la cara cuando la
+// cámara sube o se acerca). `at` es dónde está el protagonista en pantalla: el sello va justo encima de su cabeza si cabe bajo el
+// titular; si no cabe, al lado contrario de la cabeza y más pequeño. Nunca sobre la cara ni sobre el cuerpo.
+export function stampSpot(at: { x: number; y: number; h: number } | null | undefined): { x: number; y: number; k: number } | null {
+  if (!at) return null;
+  const top = at.y - at.h;
+  if (top - 115 >= 690) return { x: SW / 2, y: Math.min(OVER_BAND_Y - 12, top - 115), k: 1 };
+  return { x: at.x > SW / 2 ? Math.max(215, at.x - 0.62 * at.h) : Math.min(SW - 215, at.x + 0.62 * at.h), y: Math.max(760, top + 70), k: 0.62 };
+}
+const Stamp: React.FC<{ text: string; bt: number; at?: { x: number; y: number; h: number } | null }> = ({ text, bt, at }) => {
+  const spot = stampSpot(at);
   const u = clamp((bt - 0.15) / 0.16), sc = u < 1 ? 2.6 - 1.6 * EASE.inOut(u) : 1 + 0.08 * Math.exp(-(bt - 0.31) * 9) * Math.cos((bt - 0.31) * 40);
   const ok = /approv|pass|ok|accept|hired|winner|legal/i.test(text), col = ok ? "#1f9a46" : "#d6262e", tx = text.toUpperCase().slice(0, 14);
   const w = Math.max(360, tx.length * 62 + 90);
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},${OVER_BAND_Y - 12}) rotate(-12) scale(${sc * 0.8})`} opacity={bt < 0.15 ? 0 : Math.min(1, u * 3) * 0.9}>
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={spot ? `translate(${spot.x},${spot.y}) rotate(-12) scale(${sc * 0.8 * spot.k})` : `translate(${SW / 2},${OVER_BAND_Y - 12}) rotate(-12) scale(${sc * 0.8})`} opacity={bt < 0.15 ? 0 : Math.min(1, u * 3) * 0.9}>
     <rect x={-w / 2} y={-95} width={w} height={190} rx={22} fill="none" stroke={col} strokeWidth={16} strokeDasharray="70 6 40 5 90 7" />
     <rect x={-w / 2 + 20} y={-75} width={w - 40} height={150} rx={12} fill="none" stroke={col} strokeWidth={5} />
     <text y={42} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={118} letterSpacing={6} fill={col}>{tx}</text>
@@ -105,7 +120,8 @@ const Poll: React.FC<{ q: string; a: string[]; win: number; bt: number }> = ({ q
   </g></svg>;
 };
 /** Gráfica de bolsa (`"chart": "up|down|crash"`): línea que avanza en zigzag con flecha; en crash cae a pique y se pone roja. */
-const StockChart: React.FC<{ kind: string; bt: number }> = ({ kind, bt }) => {
+const StockChart: React.FC<{ kind: string; bt: number; at?: { x: number; y: number; h: number } | null }> = ({ kind, bt, at }) => {
+  void at;   // la gráfica sigue en su sitio: moverla según la posición calculada del personaje la ponía sobre la cara cuando la cámara se mueve (23-12-2026)
   const up = kind === "up", n = 12, k = clamp((bt - 0.1) / 1.1), pts: [number, number][] = [];
   for (let i = 0; i <= n; i++) { const u = i / n, base = up ? u : kind === "crash" ? (u < 0.75 ? u * 0.8 : 0.6 - (u - 0.75) * 3.2) : 1 - u;
     pts.push([-320 + 640 * u, 120 - 230 * base + (i % 2 ? -22 : 22) * (i < n ? 1 : 0)]); }
@@ -186,9 +202,16 @@ const Calendar: React.FC<{ days: string[]; bt: number }> = ({ days, bt }) => {
   </g></svg>;
 };
 /** Ticket de compra que sale de la impresora línea a línea (`"receipt": [["PRETZEL", "$9"], ["TOTAL", "$84"]]`). */
-const Receipt: React.FC<{ items: [string, string][]; bt: number }> = ({ items, bt }) => {
+// El recibo va AL LADO de la cabeza (revisión del 23-12-2026: tapaba la cara de Rocco en el bingo y en la tienda de colchones).
+export function sideSpot(at: { x: number; y: number; h: number } | null | undefined, halfW: number): { x: number; left: boolean } | null {
+  if (!at) return null;
+  const left = at.x > SW / 2 + 30, gap = 0.2 * at.h + halfW + 14;
+  return { x: left ? Math.max(halfW + 14, Math.min(at.x - gap, SW / 2 - halfW)) : Math.min(SW - halfW - 14, Math.max(at.x + gap, SW / 2 + halfW)), left };
+}
+const Receipt: React.FC<{ items: [string, string][]; bt: number; at?: { x: number; y: number; h: number } | null }> = ({ items, bt, at }) => {
+  void at; const sp = { x: SW - 190, left: false };   // pegado al borde derecho y al 80 %: con el protagonista en el centro deja la cara libre
   const its = items.slice(0, 5), shown = Math.min(its.length, Math.floor(bt / 0.3) + 1), h = 140 + shown * 70;
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW - 330},640) rotate(3)`}>
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${sp.x},640) rotate(3) scale(0.8)`}>
     <rect x={-220} y={0} width={440} height={h} fill="#fbfbf6" stroke="#cfcfc4" strokeWidth={3} />
     <path d={`M -220 ${h} ${[...Array(11)].map((_, i) => `L ${-220 + (i + 0.5) * 40} ${h + 16} L ${-220 + (i + 1) * 40} ${h}`).join(" ")}`} fill="#fbfbf6" stroke="#cfcfc4" strokeWidth={3} />
     <text y={62} textAnchor="middle" fontFamily="monospace" fontWeight={900} fontSize={38} fill="#1d1d22">*** RECEIPT ***</text>
@@ -1285,7 +1308,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     </svg>
     {/* escenarios 3D de dibujos: lienzo transparente entre el cielo (SVG de detrás) y los personajes (SVG de delante) */}
     {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") && !camMove ? <Toon3D name={prv.bg} t={t} shot={k - 1} size={personSize(prv.gr)} person={person3d(prv.gr, t - prv.gAt)} person2={person3d2(prv.gr, t - prv.gAt)} who2={who2Of(prv.gr)} /> : null}
-    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={worldT} shot={shot?.k ?? k} insert={shot?.extra ? undefined : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={slowmo ? bt : Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={((q) => q ? { ...q, from: (prv ? person3d2(prv.gr, 0)?.pose : undefined) ?? "stand" } : q)(person3d2(cur.gr, worldT - cur.gAt))} who2={who2Of(cur.gr)} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} door={(cur.b as { door?: string }).door} egg={(v as { egg?: { kind: string; seed: number } }).egg} grade={tbc && bt >= 0.35 ? "sepia" : (cur.b as { grade?: string }).grade} smash={(cur.b as { smash?: string }).smash} fx={(cur.b as { fx?: string }).fx} crowd={(cur.b as { crowd?: string }).crowd} crowdT={crowdT} ball={(cur.b as { ball?: string }).ball} spotlight={!!(cur.b as { spotlight?: boolean }).spotlight} tv={(cur.b as { tv?: string }).tv} stage={(cur.b as { stage?: string }).stage ? { spec: (cur.b as { stage?: string }).stage!, bt: Math.max(0, worldT - cur.at), bd: nextAt - cur.at, partner: (cur.b as { stage_partner?: string }).stage_partner } : undefined} drop={(cur.b as { drop?: string }).drop ? { kind: (cur.b as { drop?: string }).drop!, bt, seed: k * 7 + uid.length } : undefined} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
+    {cur.bg.startsWith("toon_") ? <Toon3D wide={overlay2d(cur.b)} name={cur.bg} t={worldT} shot={shot?.k ?? k} insert={shot?.extra ? undefined : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={slowmo ? bt : Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={((q) => q ? { ...q, from: (prv ? person3d2(prv.gr, 0)?.pose : undefined) ?? "stand" } : q)(person3d2(cur.gr, worldT - cur.gAt))} who2={who2Of(cur.gr)} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} door={(cur.b as { door?: string }).door} egg={(v as { egg?: { kind: string; seed: number } }).egg} grade={tbc && bt >= 0.35 ? "sepia" : (cur.b as { grade?: string }).grade} smash={(cur.b as { smash?: string }).smash} fx={(cur.b as { fx?: string }).fx} crowd={(cur.b as { crowd?: string }).crowd} crowdT={crowdT} ball={(cur.b as { ball?: string }).ball} spotlight={!!(cur.b as { spotlight?: boolean }).spotlight} tv={(cur.b as { tv?: string }).tv} stage={(cur.b as { stage?: string }).stage ? { spec: (cur.b as { stage?: string }).stage!, bt: Math.max(0, worldT - cur.at), bd: nextAt - cur.at, partner: (cur.b as { stage_partner?: string }).stage_partner } : undefined} drop={(cur.b as { drop?: string }).drop ? { kind: (cur.b as { drop?: string }).drop!, bt, seed: k * 7 + uid.length } : undefined} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={in3d ? undefined : `${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
         {prv && cur.changed && xfade < 1 ? <g transform={in3d ? undefined : `translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}
@@ -1313,16 +1336,16 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     {tbc && bt >= 0.35 ? <ToBeContinued bt={bt - 0.35} /> : null}
     {in3d && (cur.b as { news?: string }).news ? <Newspaper text={(cur.b as { news?: string }).news!} bt={bt} /> : null}
     {in3d && (cur.b as { achievement?: string }).achievement ? <Achievement text={(cur.b as { achievement?: string }).achievement!} bt={bt} /> : null}
-    {in3d && (cur.b as { receipt?: [string, string][] }).receipt ? <Receipt items={(cur.b as { receipt?: [string, string][] }).receipt!} bt={bt} /> : null}
+    {in3d && (cur.b as { receipt?: [string, string][] }).receipt ? <Receipt items={(cur.b as { receipt?: [string, string][] }).receipt!} bt={bt} at={hero ? personOnSet(cur.bg, worldT, hero.fx, personSize(cur.gr), shot?.k ?? k) : null} /> : null}
     {in3d && (cur.b as { call?: string }).call ? <IncomingCall who={(cur.b as { call?: string }).call!} bt={bt} /> : null}
     {in3d && (cur.b as { typing?: string }).typing ? <Typing who={(cur.b as { typing?: string }).typing!} bt={bt} /> : null}
     {in3d && (cur.b as { gps?: string }).gps ? <GpsCard text={(cur.b as { gps?: string }).gps!} bt={bt} /> : null}
     {in3d && (cur.b as { calendar?: string[] }).calendar ? <Calendar days={(cur.b as { calendar?: string[] }).calendar!} bt={bt} /> : null}
     {in3d && (cur.b as { poll?: { q: string; a: string[]; win?: number } }).poll ? (() => { const pl = (cur.b as { poll: { q: string; a: string[]; win?: number } }).poll; return <Poll q={pl.q} a={pl.a} win={pl.win ?? 0} bt={bt} />; })() : null}
-    {in3d && (cur.b as { chart?: string }).chart ? <StockChart kind={(cur.b as { chart?: string }).chart!} bt={bt} /> : null}
+    {in3d && (cur.b as { chart?: string }).chart ? <StockChart kind={(cur.b as { chart?: string }).chart!} bt={bt} at={hero ? personOnSet(cur.bg, worldT, hero.fx, personSize(cur.gr), shot?.k ?? k) : null} /> : null}
     {in3d && (cur.b as { vs?: string[] }).vs ? <VersusCard a={(cur.b as { vs: string[] }).vs[0]} b={(cur.b as { vs: string[] }).vs[1]} bt={bt} /> : null}
     {in3d && (cur.b as { timecard?: string }).timecard ? <TimeCard text={(cur.b as { timecard?: string }).timecard!} bt={bt} /> : null}
-    {in3d && (cur.b as { stamp?: string }).stamp && bt >= 0.15 ? <Stamp text={(cur.b as { stamp?: string }).stamp!} bt={bt} /> : null}
+    {in3d && (cur.b as { stamp?: string }).stamp && bt >= 0.15 ? <Stamp text={(cur.b as { stamp?: string }).stamp!} bt={bt} at={hero ? personOnSet(cur.bg, worldT, hero.fx, personSize(cur.gr), shot?.k ?? k) : null} /> : null}
     {in3d && (cur.b as { rating?: { stars: number; text?: string } }).rating ? <Rating stars={(cur.b as { rating?: { stars: number } }).rating!.stars} text={(cur.b as { rating?: { text?: string } }).rating!.text} bt={bt} /> : null}
     {in3d && (cur.b as { chat?: string[] }).chat ? <LiveChat msgs={(cur.b as { chat?: string[] }).chat!} bt={bt} /> : null}
     {in3d && (cur.b as { loading?: string }).loading ? <Loading what={(cur.b as { loading?: string }).loading!} bt={bt} /> : null}

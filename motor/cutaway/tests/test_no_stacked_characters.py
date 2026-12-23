@@ -52,7 +52,7 @@ def test_set_extras_right_behind_a_main_character_are_hidden():
     """Sala de juntas: el jefe quedaba justo delante de dos figurantes sentados y en el móvil se leía como personajes encimados."""
     toon = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     assert "export function stackedBehind(" in toon and 'o.userData.kind !== "person" && o.userData.kind !== "seated"' in toon
-    assert "cwHidden.current = { key: ck, objs: stackedBehind(b.s, mains) }" in toon
+    assert "cwHidden.current = { key: ck, objs: stackedBehind(b.s, mains, " in toon   # 23-12-2026: además recibe la cámara (línea de visión)
     assert "cwHidden.current.objs.forEach((o) => { o.visible = true; })" in toon   # al cambiar de escenario vuelven
 
 

@@ -5,7 +5,7 @@ type Mark = { X: number; Z: number };
 
 /** Corrección óptica tras el movimiento de cámara. No desplaza pies ni decorado.
  * Cada plano parte de poseCamera, que restaura la proyección en cada fotograma. */
-export function frameCast(c: THREE.PerspectiveCamera, actors: Mark[], heightM: number) {
+export function frameCast(c: THREE.PerspectiveCamera, actors: Mark[], heightM: number, big = true) {
   if (!actors.length) return;
   const points = actors.flatMap(({X, Z}) => [0, heightM].map(y => new THREE.Vector3(X, y, Z).project(c)));
   let height = 0;
@@ -15,7 +15,9 @@ export function frameCast(c: THREE.PerspectiveCamera, actors: Mark[], heightM: n
   const left = Math.min(...points.map(p => p.x)), right = Math.max(...points.map(p => p.x));
   // Cuando abre los brazos, la mano llega más lejos que la cabeza.
   // Los bordes quedan como mínimo a 324 px del eje de una figura aislada.
-  const pad = has("clay_depth") ? (actors.length > 1 ? .47 : .40) : (actors.length > 1 ? .6 : .53);
+  const pad0 = has("clay_depth") ? (actors.length > 1 ? .47 : .40) : (actors.length > 1 ? .6 : .53);
+  // con el zoom del plano lleno el margen lateral se reserva antes: tras el zoom queda donde estaba (324 px del eje de una figura sola)
+  const pad = big && !WIDE && BIG > 1 && has("tight_frame") ? pad0 / BIG * (actors.length > 1 ? 1.06 : 1) : pad0;   // el margen de los brazos se reserva antes del zoom
   const widen = Math.max(1, height * 3, (right - left) / (2 * pad));
   if (widen > 1) {
     c.fov = Math.atan(Math.tan(c.fov * Math.PI / 360) * widen) * 360 / Math.PI;
@@ -23,5 +25,46 @@ export function frameCast(c: THREE.PerspectiveCamera, actors: Mark[], heightM: n
   }
   // Corrección de centro de proyección en coordenadas normalizadas (−1…1).
   c.projectionMatrix.elements[8] += Math.max(right / widen - pad, Math.min(0, left / widen + pad));
+  // Plano más lleno (NORMA desde el 22-12-2026, aprobado por Luis 19:35 con el antes y después): zoom óptico ×BIG alrededor de los pies.
+  // El personaje pasa de ~1/3 a ~0,40 del alto; los pies no se mueven (siguen sobre los subtítulos), la cabeza sube hacia el
+  // titular y sobra menos suelo. No mueve a nadie en el mundo ni cambia el escenario: solo recorta los lados un 17 %.
+  if (big && !WIDE && BIG > 1 && has("tight_frame")) {
+    const e = c.projectionMatrix.elements;
+    let fy = 1; for (let i = 0; i < points.length; i += 2) fy = Math.min(fy, points[i].y / widen);
+    e[0] *= BIG; e[5] *= BIG; e[8] *= BIG; e[9] = BIG * e[9] - (1 - BIG) * fy;
+  }
   c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+}
+export const BIG = 1.2;
+// Plano sin el zoom del plano lleno para el beat actual (rótulos 2D: sello, VS, chat…). Lo fija Toon3D antes de encuadrar.
+let WIDE = false;
+export const setWideFrame = (w: boolean) => { WIDE = w; };
+
+
+/** LA CABEZA, SIEMPRE POR DEBAJO DEL TITULAR (revisión del 23-12-2026 de los vídeos del 22: Earl volando con el traje de cajas salía
+ *  en la PORTADA con la cabeza tapada por el titular; el jefe y la novia, en su primer plano, con la frente debajo; la cabeza gigante,
+ *  igual). El encuadre se calcula con los pies en el suelo: si el personaje sube (vuela, salta, crece) o el plano es de cara, nadie
+ *  miraba dónde quedaba la cabeza. Después de encuadrar se mide la coronilla de cada protagonista en pantalla y, si queda por encima de
+ *  TITLE_SAFE_Y px, la imagen entera baja lo justo (desplazamiento de lente: no mueve la cámara ni a nadie). */
+export const TITLE_SAFE_Y = 655, HEAD_TOP_M = 0.44, TITLE_SHIFT_MAX = 0.62;
+export function keepHeadsBelowTitle(c: THREE.PerspectiveCamera, roots: (THREE.Object3D | null | undefined)[], screenH = 1920): number {
+  // si nadie ha recalculado la proyección desde la última vez (planos que no pasan por frameCast), se quita antes el desplazamiento anterior
+  const prev = c.userData.titleShift as { d: number; sig: string } | undefined;
+  if (prev && prev.sig === c.projectionMatrix.elements.join(",")) { c.projectionMatrix.elements[9] -= prev.d; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }
+  c.userData.titleShift = undefined;
+  let top = Infinity; const v = new THREE.Vector3();
+  for (const r of roots) {
+    if (!r || !r.visible) continue;
+    let head: THREE.Object3D | null = null; r.traverse((o) => { if (!head && o.userData.head) head = o; });
+    if (!head) continue;
+    const h = head as THREE.Object3D; h.updateWorldMatrix(true, false);
+    h.getWorldPosition(v); v.y += HEAD_TOP_M * h.getWorldScale(new THREE.Vector3()).y / 1.38; v.project(c);
+    if (v.z < -1 || v.z > 1 || Math.abs(v.x) > 1.15) continue;
+    top = Math.min(top, (1 - v.y) / 2 * screenH);
+  }
+  if (!(top < TITLE_SAFE_Y)) return 0;
+  const d = Math.min(TITLE_SHIFT_MAX, (TITLE_SAFE_Y - top) / screenH * 2);
+  c.projectionMatrix.elements[9] += d; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+  c.userData.titleShift = { d, sig: c.projectionMatrix.elements.join(",") };
+  return d;
 }

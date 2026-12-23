@@ -8646,6 +8646,152 @@
    ]
   },
   {
+   "name": "moon",
+   "desc": "surface of the Moon: grey dust with craters and rocks, a lunar lander on its legs, black sky full of stars and the Earth hanging above",
+   "indoor": false,
+   "bare": true,
+   "dress": false,
+   "ground": "#a8a8ae",
+   "sky": [
+    "#04040a",
+    "#0a0a18"
+   ],
+   "horizon": "#14142a",
+   "props": [
+    [
+     "lunar_lander",
+     2.6,
+     -5.2,
+     -0.3,
+     {}
+    ],
+    [
+     "crater",
+     -2.4,
+     -3.2,
+     0,
+     {
+      "r": 1.3
+     }
+    ],
+    [
+     "crater",
+     3.4,
+     -1.2,
+     0,
+     {
+      "r": 0.9
+     }
+    ],
+    [
+     "crater",
+     -4.6,
+     -7.5,
+     0,
+     {
+      "r": 2.0
+     }
+    ],
+    [
+     "crater",
+     0.8,
+     -9.0,
+     0,
+     {
+      "r": 1.6
+     }
+    ],
+    [
+     "rock",
+     -3.6,
+     -5.6,
+     0.4,
+     {
+      "s": 0.8,
+      "c": "#8a8a90"
+     }
+    ],
+    [
+     "rock",
+     5.6,
+     -2.2,
+     1.2,
+     {
+      "s": 0.6,
+      "c": "#9a9aa0"
+     }
+    ],
+    [
+     "rock",
+     -1.2,
+     -11,
+     0.2,
+     {
+      "s": 1.4,
+      "c": "#8a8a90"
+     }
+    ],
+    [
+     "rock",
+     6.5,
+     -9,
+     0,
+     {
+      "s": 1.1,
+      "c": "#7a7a82"
+     }
+    ],
+    [
+     "rock",
+     -6.8,
+     -2.5,
+     0.8,
+     {
+      "s": 0.9,
+      "c": "#8a8a90"
+     }
+    ],
+    [
+     "rock",
+     7.2,
+     -1.5,
+     0.5,
+     {
+      "s": 0.7,
+      "c": "#9a9aa0"
+     }
+    ],
+    [
+     "crater",
+     -7.0,
+     1.0,
+     0,
+     {
+      "r": 1.1
+     }
+    ],
+    [
+     "crater",
+     6.8,
+     0.8,
+     0,
+     {
+      "r": 1.0
+     }
+    ],
+    [
+     "earth_sky",
+     -20,
+     -140,
+     0,
+     {
+      "r": 16,
+      "y": 55
+     }
+    ]
+   ]
+  },
+  {
    "name": "speedway",
    "desc": "oval race track: stock cars with numbers, concrete wall, huge grandstand",
    "indoor": false,

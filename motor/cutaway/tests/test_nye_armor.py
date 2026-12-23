@@ -55,3 +55,12 @@ def test_ball_drop_only_on_the_roof():
 def test_leaf_blower_sound():
     x = sfx2.leaf_blower(0.8, 1)
     assert len(x) > 1000 and abs(x).max() <= 1.0001
+
+
+def test_moon_and_fries():
+    """Prueba de Rocco «la NASA y la Luna» (23-12-2026): sitio toon_moon con módulo lunar, cráteres planos y la Tierra; patatas fritas en la mano."""
+    kit = {p["name"] for p in json.loads((SRC / "kit_places.json").read_text())["places"]}
+    assert "moon" in kit and '"toon_moon"' in (ROOT / "cutaway/spec.json").read_text()
+    ks = (SRC / "KitSets.ts").read_text()
+    assert "lunar_lander(A" in ks and "crater(A" in ks and "earth_sky(A" in ks
+    assert '"duct_tape", "fries"] as const' in (SRC / "Toon3D.tsx").read_text()
