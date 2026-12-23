@@ -65,3 +65,10 @@ def test_gesto_de_mano_en_primer_plano_y_pulgar_que_se_ve():
     assert "if (faceShot && FACE_HAND.has(p.pose))" in SRC
     cartoon = (Path(__file__).resolve().parents[1] / "render" / "src" / "Cartoon.ts").read_text(encoding="utf-8")
     assert "export const THUMB_UP: [number, number] = [0.04, 0.085];" in cartoon
+
+
+def test_sello_legible_y_jamon_asado():
+    assert "STAMP_PAPER = 0.9, STAMP_CH = 90" in INFO and 'fill="#fff8ec" opacity={STAMP_PAPER}' in INFO
+    assert "k: 0.62" not in INFO.split("export function stampSpot")[1].split("const Stamp")[0]   # ya no se encoge ni se va a un lado
+    kit = (Path(__file__).resolve().parents[1] / "render" / "src" / "KitSets.ts").read_text(encoding="utf-8")
+    assert "function roastHam(" in kit and kit.count("roastHam(A, k, g, hx") == 2

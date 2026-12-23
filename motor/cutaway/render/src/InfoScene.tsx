@@ -52,7 +52,7 @@ export const bandOnly = (b: unknown): boolean => { const o = (b ?? {}) as Record
 const NO_FACE_POSES = ["lie", "sit", "fall", "run", "walk", "kneel", "hide", "bow", "sleep", "dead", "faint", "spin", "dance"];
 export const autoFaceOk = (b: unknown, gr: Record<string, unknown>[], bg: string): boolean => {
   const o = (b ?? {}) as Record<string, unknown>, cast = gr.filter((g) => g.type === "mascot");
-  return bg.startsWith("toon_") && cast.length === 1 && !overlay2d(b) && !o.crowd && !o.stage && !o.insert && !o.shows && !o.drop && !cast[0].ride && !cast[0].pov
+  return bg.startsWith("toon_") && cast.length === 1 && !overlay2d(b) && !o.crowd && !o.stage && !o.insert && !o.shows && !o.drop && !cast[0].ride && !cast[0].pov && !cast[0].scale
     && !NO_FACE_POSES.includes(String(cast[0].pose ?? "")) && gr.every((g) => g.type === "mascot");
 };
 export const OVERLAY_KEYS = ["stamp", "vs", "chat", "rating", "receipt", "call", "typing", "gps", "calendar", "poll", "chart", "timecard", "loading", "travel", "texts", "freeze", "panels", "achievement", "news"] as const;
@@ -74,15 +74,20 @@ const Achievement: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
 export function stampSpot(at: { x: number; y: number; h: number } | null | undefined): { x: number; y: number; k: number } | null {
   if (!at) return null;
   const top = at.y - at.h;
-  if (top - 115 >= 690) return { x: SW / 2, y: Math.min(OVER_BAND_Y - 12, top - 115), k: 1 };
-  return { x: at.x > SW / 2 ? Math.max(215, at.x - 0.62 * at.h) : Math.min(SW - 215, at.x + 0.62 * at.h), y: Math.max(760, top + 70), k: 0.62 };
+  // 23-12-2026 («WRONG HOUSE» pequeño y encima de la vecina): en los planos con sello las cabezas ya bajan por debajo de la franja
+  // (OVERLAY_SAFE_Y), así que el sello va SIEMPRE en la franja bajo el titular, a tamaño completo; antes, si la estimación de la cabeza
+  // salía alta, se encogía al 62 % y se iba a un lado, donde podía caer sobre el segundo personaje.
+  return { x: SW / 2, y: Math.min(OVER_BAND_Y - 12, Math.max(OVER_BAND_Y - 60, top - 115)), k: 1 };
 }
+export const STAMP_PAPER = 0.9, STAMP_CH = 90;   // opacidad del papel y ancho por letra del marco (62 dejaba fuera la primera y la última)
 const Stamp: React.FC<{ text: string; bt: number; at?: { x: number; y: number; h: number } | null }> = ({ text, bt, at }) => {
   const spot = stampSpot(at);
   const u = clamp((bt - 0.15) / 0.16), sc = u < 1 ? 2.6 - 1.6 * EASE.inOut(u) : 1 + 0.08 * Math.exp(-(bt - 0.31) * 9) * Math.cos((bt - 0.31) * 40);
   const ok = /approv|pass|ok|accept|hired|winner|legal/i.test(text), col = ok ? "#1f9a46" : "#d6262e", tx = text.toUpperCase().slice(0, 14);
-  const w = Math.max(360, tx.length * 62 + 90);
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={spot ? `translate(${spot.x},${spot.y}) rotate(-12) scale(${sc * 0.8 * spot.k})` : `translate(${SW / 2},${OVER_BAND_Y - 12}) rotate(-12) scale(${sc * 0.8})`} opacity={bt < 0.15 ? 0 : Math.min(1, u * 3) * 0.9}>
+  const w = Math.max(360, tx.length * STAMP_CH + 110), fit = Math.min(1, (SW - 110) / (w * 0.8));   // el marco abarca todas las letras y el sello entero cabe en pantalla
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={spot ? `translate(${spot.x},${spot.y}) rotate(-12) scale(${sc * 0.8 * spot.k * fit})` : `translate(${SW / 2},${OVER_BAND_Y - 12}) rotate(-12) scale(${sc * 0.8 * fit})`} opacity={bt < 0.15 ? 0 : Math.min(1, u * 3)}>
+    {/* papel bajo la tinta (23-12-2026, «WRONG HOUSE» sobre la casa nevada no se leía): el sello se lee sobre cualquier fondo */}
+    <rect x={-w / 2 - 14} y={-109} width={w + 28} height={218} rx={30} fill="#fff8ec" opacity={STAMP_PAPER} />
     <rect x={-w / 2} y={-95} width={w} height={190} rx={22} fill="none" stroke={col} strokeWidth={16} strokeDasharray="70 6 40 5 90 7" />
     <rect x={-w / 2 + 20} y={-75} width={w - 40} height={150} rx={12} fill="none" stroke={col} strokeWidth={5} />
     <text y={42} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={118} letterSpacing={6} fill={col}>{tx}</text>

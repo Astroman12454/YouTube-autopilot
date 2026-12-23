@@ -263,6 +263,23 @@ const CASES = [0xd6262e, 0x2a6ad6, 0x3a3a40, 0x3a9a4a, 0xffb02a, 0x8a4ac8, 0x2ab
 const suitcase = (k: O, parent: O, w: number, h: number, d: number, c: number) => { const g = k.group(0, 0, 0, parent); k.box(w, h, d, c, 0, h / 2, 0, 0.06, g);
   k.box(w * 0.34, 0.035, 0.05, 0x1d1d22, 0, h + 0.045, 0, 0.008, g); [-1, 1].forEach((s) => { k.box(0.03, 0.05, 0.04, 0x1d1d22, s * w * 0.14, h + 0.02, 0, 0.004, g); k.box(0.05, h + 0.005, d + 0.01, 0x1d1d22, s * w * 0.28, h / 2, 0, 0.004, g); }); return g; };
 
+/** JAMÓN ASADO de las mesas de fiesta (23-12-2026, vista previa de «la casa equivocada»: en el plano de cerca era una cúpula rosa lisa).
+ *  Corteza glaseada con rombos y clavos, la cara del corte en rosa con su borde de grasa y el hueso, y una rodaja de piña con guinda.
+ *  Devuelve el cuerpo, que es lo que enfoca el plano de detalle. r = radio del cuerpo. */
+function roastHam(A: O, k: O, g: O, x: number, y: number, z: number, r: number): O {
+  const body = k.ball(r, 0xb85a26, x, y, z, g); body.scale.set(1.3, 0.82, 0.98);
+  const shine = k.ball(r * 0.8, 0xd9883a, x - r * 0.12, y + r * 0.2, z + r * 0.1, g); shine.scale.set(1.2, 0.6, 0.9);   // brillo del glaseado
+  for (let i = -2; i <= 2; i++) for (const d of [-1, 1]) {   // rombos de la corteza
+    const l = k.box(r * 1.5, r * 0.035, r * 0.035, 0x7a3412, x + i * r * 0.3, y + r * 0.58 - Math.abs(i) * r * 0.07, z + r * 0.42, 0.004, g); l.rotation.set(-0.55, 0, d * 0.75); l.scale.x = 0.55; }
+  for (let i = -2; i <= 2; i++) k.ball(r * 0.05, 0x3a1c0c, x + i * r * 0.3, y + r * 0.62 - Math.abs(i) * r * 0.08, z + r * 0.5, g);   // clavos
+  const cut = k.cyl(r * 0.72, r * 0.72, r * 0.06, 0xf2ded0, x + r * 1.22, y, z, g, 22); cut.rotation.z = Math.PI / 2; cut.scale.set(1, 1, 0.95);   // borde de grasa
+  const meat = k.cyl(r * 0.6, r * 0.6, r * 0.07, 0xf08a8a, x + r * 1.24, y, z, g, 22); meat.rotation.z = Math.PI / 2;
+  const bone = k.cyl(r * 0.16, r * 0.16, r * 0.9, 0xfaf4e4, x + r * 1.6, y, z, g, 10); bone.rotation.z = Math.PI / 2; k.ball(r * 0.22, 0xfaf4e4, x + r * 2.05, y + r * 0.08, z, g); k.ball(r * 0.22, 0xfaf4e4, x + r * 2.05, y - r * 0.1, z, g);
+  const pine = new A.THREE.Mesh(new A.THREE.TorusGeometry(r * 0.26, r * 0.1, 8, 20), A.T(0xf6d04a)); pine.position.set(x - r * 0.35, y + r * 0.5, z + r * 0.72); pine.rotation.x = -0.6; g.add(pine);
+  k.ball(r * 0.1, 0xd6262e, x - r * 0.35, y + r * 0.52, z + r * 0.78, g);   // guinda
+  return body;
+}
+
 export const PROPS: Record<string, PropFn> = {
   // ---- videojuego retro INVENTADO (Luis, 19-12-2026: Earl se come unas setas y acaba dentro de un videojuego). Todo original: setas de
   // fantasía turquesa/violeta con rayas (nunca la roja de puntos blancos), cristales en vez de monedas, plataformas de hierba flotantes,
@@ -373,15 +390,13 @@ export const PROPS: Record<string, PropFn> = {
     const n = 4; for (let i = 0; i < n; i++) { const cx = -w / 2 + 0.5 + i * (w - 1.0) / (n - 1); chairIn(k, g, cx, -0.85, 0, 0x6a3a1e);
       k.cyl(0.16, 0.16, 0.015, 0xf4f4f2, cx, 0.8, -0.32, g, 20); k.cyl(0.03, 0.025, 0.12, 0xdff4ff, cx + 0.22, 0.86, -0.36, g, 10); }   // plato y vaso de cada uno
     if (o.endL !== false) chairIn(k, g, -w / 2 - 0.42, 0, Math.PI / 2, 0x6a3a1e); chairIn(k, g, w / 2 + 0.42, 0, -Math.PI / 2, 0x6a3a1e);   // endL: false = paso libre por la izquierda (entra por la puerta)
-    const hx = o.hx ?? 0; k.cyl(0.36, 0.36, 0.03, 0xe8e8f0, hx, 0.81, 0.12, g, 24); const ham = k.ball(0.24, 0xc8605a, hx, 0.99, 0.12, g); ham.scale.set(1.25, 0.8, 0.95); const glaze = k.ball(0.2, 0xa8482a, hx, 1.06, 0.12, g); glaze.scale.set(1.2, 0.6, 0.9);   // del tamaño de un jamón: no tapa las caras de los que cenan
-    const bone = k.cyl(0.045, 0.045, 0.22, 0xfaf4e4, hx + 0.33, 1.06, 0.12, g, 10); bone.rotation.z = -1.0; k.ball(0.06, 0xfaf4e4, hx + 0.43, 1.12, 0.12, g);
+    const hx = o.hx ?? 0; k.cyl(0.36, 0.36, 0.03, 0xe8e8f0, hx, 0.81, 0.12, g, 24); const ham = roastHam(A, k, g, hx, 0.99, 0.12, 0.24);   // del tamaño de un jamón: no tapa las caras de los que cenan
     if (o.focus) { k.focus = ham; ham.userData.dist = 2.2; }   // insert: el jamón de cerca con su bandeja y la mesa
     [[-1.0, 0x3f9a44], [0.95, 0xf2e2b0], [1.35, 0x8a2a6a]].forEach(([px, c]) => { k.cyl(0.2, 0.15, 0.13, 0xffffff, px, 0.86, 0.15, g, 16); k.ball(0.14, c, px, 0.93, 0.15, g).scale.set(1, 0.55, 1); });
     [-0.55, 0.6].forEach((px) => { k.cyl(0.025, 0.025, 0.32, 0xfaf4e4, px, 0.96, 0.3, g, 8); const f = glow(A, k.ball(0.04, 0xffc41a, px, 1.17, 0.3, g), 0xffc41a, 1.0); k.ups.push((t: number) => f.scale.set(1, 1.5 + 0.3 * Math.sin(t * 9 + px), 1)); }); },
   holiday_table(A, k, x, z, ry, o) { const w = o.w ?? 3.4, g = G(k, x, z, ry, "table"); k.box(w, 0.07, 1.0, 0xb0202a, 0, 0.76, 0, 0.02, g); legs4(k, g, w - 0.1, 0.9, 0.74, 0x6a3a1e, 0.07);
     [-w / 2 + 0.45, w / 2 - 0.45].forEach((cx) => chairIn(k, g, cx, -0.8, 0, 0x6a3a1e));
-    const hx = o.hx ?? -1.0; k.cyl(0.55, 0.55, 0.04, 0xe8e8f0, hx, 0.82, 0, g, 24); const ham = k.ball(0.4, 0xc8605a, hx, 1.14, 0, g); ham.scale.set(1.25, 0.85, 0.95); if (o.focus) { k.focus = ham; ham.userData.dist = 3.2; }   // insert: el jamón de cerca (23-12-2026) const glaze = k.ball(0.34, 0xa8482a, hx, 1.26, 0, g); glaze.scale.set(1.2, 0.6, 0.9);
-    const bone = k.cyl(0.07, 0.07, 0.36, 0xfaf4e4, hx + 0.55, 1.3, 0, g, 10); bone.rotation.z = -1.0; k.ball(0.1, 0xfaf4e4, hx + 0.71, 1.4, 0, g);
+    const hx = o.hx ?? -1.0; k.cyl(0.55, 0.55, 0.04, 0xe8e8f0, hx, 0.82, 0, g, 24); const ham = roastHam(A, k, g, hx, 1.14, 0, 0.4); if (o.focus) { k.focus = ham; ham.userData.dist = 3.2; }   // insert: el jamón de cerca (23-12-2026) const glaze = k.ball(0.34, 0xa8482a, hx, 1.26, 0, g); glaze.scale.set(1.2, 0.6, 0.9);
     [[0.3, 0x3f9a44], [0.9, 0xf2e2b0], [1.35, 0x8a2a6a]].forEach(([px, c]) => { k.cyl(0.2, 0.15, 0.13, 0xffffff, px, 0.86, 0.05, g, 16); k.ball(0.14, c, px, 0.93, 0.05, g).scale.set(1, 0.55, 1); });
     [-0.3, 0.6].forEach((px) => { k.cyl(0.025, 0.025, 0.32, 0xfaf4e4, px, 0.96, -0.3, g, 8); const f = glow(A, k.ball(0.04, 0xffc41a, px, 1.17, -0.3, g), 0xffc41a, 1.0); k.ups.push((t: number) => f.scale.set(1, 1.5 + 0.3 * Math.sin(t * 9 + px), 1)); }); },
   /** Escalera contra la pared con la puerta de arriba encendida y el padre en bata en el rellano. */
