@@ -86,3 +86,9 @@ def test_moto_de_agua_con_forma_de_moto_de_agua():
     cartoon = (Path(__file__).resolve().parents[1] / "render" / "src" / "Cartoon.ts").read_text(encoding="utf-8")
     jet = cartoon.split('kind === "jetski") {')[1][:2600]
     assert "ConeGeometry" in jet and "parabrisas" in jet and "asiento" in jet     # proa en punta, parabrisas y asiento
+
+
+def test_la_cabeza_se_mide_con_gorra_y_orejas():
+    fr = (Path(__file__).resolve().parents[1] / "render" / "src" / "Framing.ts").read_text(encoding="utf-8")
+    assert "export function headTopPx(" in fr and "top = Math.min(top, headTopPx(c, h, screenH));" in fr
+    assert "HEAD_TOP_M * h.getWorldScale" not in fr      # la estimación «cuello + 0,44 m» ya no decide el encuadre

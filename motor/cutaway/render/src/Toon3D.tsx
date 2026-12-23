@@ -4837,7 +4837,7 @@ const drop_ = (o: { __nodes?: THREE.Object3D[] } | null) => o?.__nodes?.forEach(
  *  objetos (plano de detalle). u = segundos desde el inicio del beat, d = duración del beat. */
 /** PRIMER PLANO CON RÓTULO (23-12-2026, vista previa del vídeo del pavo: la tarjeta «40 MINUTES LEFT» tapaba la gorra y media frente).
  *  Si el beat lleva un rótulo de franja, la cámara se retira FACE_BAND_BACK m y la cabeza baja hasta quedar por debajo del rótulo. */
-export const FACE_BAND_BACK = 0.55, FACE_BAND_LOW = 120;   // px de más para la gorra, que de cerca abulta más
+export const FACE_BAND_BACK = 0.55, FACE_BAND_LOW = 15;   // px de más para la gorra, que de cerca abulta más
 let faceBand = false;
 /** EL GESTO CABE EN EL PRIMER PLANO (23-12-2026, vídeo del pavo: en el primer plano de la abuela el pulgar arriba quedaba fuera de
  *  cuadro). En el plano de cara, los gestos de una mano (pulgar, saludo, señalar, saludo militar) se hacen junto a la mejilla. */

@@ -85,13 +85,34 @@ export const setWideFrame = (w: boolean) => { WIDE = w; };
  *  igual). El encuadre se calcula con los pies en el suelo: si el personaje sube (vuela, salta, crece) o el plano es de cara, nadie
  *  miraba dónde quedaba la cabeza. Después de encuadrar se mide la coronilla de cada protagonista en pantalla y, si queda por encima de
  *  TITLE_SAFE_Y px, la imagen entera baja lo justo (desplazamiento de lente: no mueve la cámara ni a nadie). */
-export const TITLE_SAFE_Y = 655, HEAD_TOP_M = 0.44, TITLE_SHIFT_MAX = 0.62;
+export const TITLE_SAFE_Y = 640, HEAD_TOP_M = 0.44, TITLE_SHIFT_MAX = 0.62;
 /** Con una tarjeta debajo del titular («MISSION: …») la cabeza tiene que quedar por debajo de la tarjeta (23-12-2026: al subir los
  *  pies 80 px, la tarjeta tapaba los ojos de Rocco en la portada del apagón). */
-export const TITLE_CARD_SAFE_Y = 950;   // la tarjeta acaba en y ≈ 760; + ~80 px de orejas o gorra que la medida de la coronilla no cuenta
+export const TITLE_CARD_SAFE_Y = 800;   // la tarjeta acaba en y ≈ 760; + 40 px de aire (desde el 23-12 tarde se mide la cabeza de verdad, con gorra y orejas)
 /** Con un rótulo 2D entre el titular y la cabeza (reloj, mensaje, chat… ≈ y 610–885) la cabeza se queda donde estaba antes de subir
  *  los pies: el rótulo tapaba la gorra y los ojos («3 HOURS EARLIER», vídeo del pavo). En esos planos los pies bajan hasta ~120 px (quedan detrás de los subtítulos). */
-export const OVERLAY_SAFE_Y = 1010;   // el rótulo acaba en y ≈ 885; la medida de la coronilla se queda ~80 px por debajo de la gorra o las orejas, más 45 px de aire
+export const OVERLAY_SAFE_Y = 905;   // el rótulo acaba en y ≈ 885; + 20 px de aire (la cabeza ya se mide de verdad)
+/** DÓNDE ACABA DE VERDAD LA CABEZA (23-12-2026, hoja de vehículos: en el carro, el coche de golf, la camioneta y la moto de agua la gorra
+ *  quedaba debajo del titular). Antes se estimaba «el cuello + 0,44 m», que se queda unos 150 px corto: no cuenta el cráneo entero, la
+ *  gorra, el moño ni las orejas, y los márgenes se habían ido subiendo a ojo para compensar. Ahora se mide lo que se dibuja: el punto
+ *  más alto en pantalla de todas las piezas visibles de la cabeza (gorra, sombrero, orejas y pelo incluidos). */
+const HB = new THREE.Box3(), HV = new THREE.Vector3();
+export function headTopPx(c: THREE.PerspectiveCamera, head: THREE.Object3D, screenH = 1920): number {
+  let top = Infinity;
+  const walk = (o: THREE.Object3D) => {
+    if (!o.visible) return;
+    const m = o as THREE.Mesh;
+    if (m.isMesh && m.geometry) {
+      if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+      HB.copy(m.geometry.boundingBox!);
+      for (let i = 0; i < 8; i++) { HV.set(i & 1 ? HB.max.x : HB.min.x, i & 2 ? HB.max.y : HB.min.y, i & 4 ? HB.max.z : HB.min.z).applyMatrix4(m.matrixWorld).project(c);
+        if (HV.z > -1 && HV.z < 1) top = Math.min(top, (1 - HV.y) / 2 * screenH); }
+    }
+    for (const ch of o.children) walk(ch);
+  };
+  walk(head);
+  return top;
+}
 export function keepHeadsBelowTitle(c: THREE.PerspectiveCamera, roots: (THREE.Object3D | null | undefined)[], screenH = 1920, safeY = TITLE_SAFE_Y): number {
   // si nadie ha recalculado la proyección desde la última vez (planos que no pasan por frameCast), se quita antes el desplazamiento anterior
   const prev = c.userData.titleShift as { d: number; sig: string } | undefined;
@@ -102,10 +123,10 @@ export function keepHeadsBelowTitle(c: THREE.PerspectiveCamera, roots: (THREE.Ob
     if (!r || !r.visible) continue;
     let head: THREE.Object3D | null = null; r.traverse((o) => { if (!head && o.userData.head) head = o; });
     if (!head) continue;
-    const h = head as THREE.Object3D; h.updateWorldMatrix(true, false);
-    h.getWorldPosition(v); v.y += HEAD_TOP_M * h.getWorldScale(new THREE.Vector3()).y / 1.38; v.project(c);
+    const h = head as THREE.Object3D; h.updateWorldMatrix(true, true);
+    h.getWorldPosition(v); v.project(c);
     if (v.z < -1 || v.z > 1 || Math.abs(v.x) > 1.15) continue;
-    top = Math.min(top, (1 - v.y) / 2 * screenH);
+    top = Math.min(top, headTopPx(c, h, screenH));
   }
   if (!(top < safeY)) return 0;
   const d = Math.min(TITLE_SHIFT_MAX, (safeY - top) / screenH * 2);

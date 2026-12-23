@@ -57,7 +57,7 @@ def test_night_is_readable_and_head_clears_the_card_under_the_title():
     m = re.search(r"export const NIGHT_OUT = \{ sun: ([\d.]+), hemi: ([\d.]+) \}", at)
     assert m and float(m.group(1)) >= 0.6 and float(m.group(2)) >= 0.75      # antes 0,42 y 0,5
     fr = (src / "Framing.ts").read_text(encoding="utf-8")
-    assert "export const TITLE_CARD_SAFE_Y = 950;" in fr and "safeY = TITLE_SAFE_Y" in fr
+    assert "export const TITLE_CARD_SAFE_Y = 800;" in fr and "safeY = TITLE_SAFE_Y" in fr
     assert "lowTitle ? TITLE_CARD_SAFE_Y : undefined" in SRC
     assert 'lowTitle={cur.gr.some((g) => String(g.type) === "mission")}' in (src / "InfoScene.tsx").read_text(encoding="utf-8")
 
@@ -70,7 +70,7 @@ def test_wall_sign_hides_behind_the_headline_and_overlays_clear_the_head():
     assert "(inZone(top) || top.userData.wallSign || top.userData.kind === \"sign\")" in SRC                 # pieza propia: si se funde con el escenario no se puede ocultar
     assert "if (o.userData.wallSign || o.userData.kind === \"sign\") {" in SRC and "export const SIGN_BAND" in SRC
     fr = (src / "Framing.ts").read_text(encoding="utf-8")
-    assert "export const OVERLAY_SAFE_Y = 1010;" in fr and "wide ? OVERLAY_SAFE_Y + (move === \"face\" ? FACE_BAND_LOW : 0) : lowTitle ? TITLE_CARD_SAFE_Y : undefined" in SRC
+    assert "export const OVERLAY_SAFE_Y = 905;" in fr and "wide ? OVERLAY_SAFE_Y + (move === \"face\" ? FACE_BAND_LOW : 0) : lowTitle ? TITLE_CARD_SAFE_Y : undefined" in SRC
 
 
 def test_chart_sits_under_the_title_and_no_blurry_paper_on_the_floor():
