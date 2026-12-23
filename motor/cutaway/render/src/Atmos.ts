@@ -8,6 +8,7 @@ import * as THREE from "three";
  *  El escenario se comparte entre beats: cada fotograma se parte del estado original guardado y se aplica lo de ese beat. */
 export const WEATHERS = ["rain", "snow", "storm", "wind"] as const;
 export const TIMES = ["sunset", "night"] as const;
+export const NIGHT_OUT = { sun: 0.64, hemi: 0.8 };   // luz de luna en exteriores
 export type Weather = (typeof WEATHERS)[number];
 export type TimeOfDay = (typeof TIMES)[number];
 
@@ -23,7 +24,7 @@ function gradient(top: string, bot: string) {
 }
 let SKIES: Record<string, THREE.Texture> | null = null;
 const skies = () => (SKIES ??= {
-  sunset: gradient("#4b3f8f", "#ffae6b"), night: gradient("#070d24", "#22325e"),
+  sunset: gradient("#4b3f8f", "#ffae6b"), night: gradient("#0c1946", "#3d5cae"),
   rain: gradient("#6f7c8c", "#b9c3cd"), storm: gradient("#3a414b", "#6d7681"), snow: gradient("#a9b7c6", "#eef2f6"),
 });
 
@@ -135,8 +136,11 @@ export function buildAtmos() {
     if (w === "snow") { tint(0xdfe8f4, 0xe8eef6, 0xf4f6fa, 0.7, 1.0); sky = "snow"; fog = 0xdfe6ee; sv.grounds.forEach(({ m }) => m.color.setHex(0xeef3f8)); }
     if (tod === "sunset") { tint(0xffc49a, 0x5a4a5a, 0xffa25a, 0.95, 0.85); sv.lights.forEach(({ l, p }) => { if (l instanceof THREE.DirectionalLight && p) l.position.set(p.x * 1.6, p.y * 0.4, p.z * 1.6); });
       if (!w || w === "wind") { sky = "sunset"; fog = 0xf2b38c; } }
-    if (tod === "night") { tint(indoor ? 0xffe2b8 : 0x5a6aa0, 0x1c2030, indoor ? 0xffd9a0 : 0xa8bcff, indoor ? 0.5 : 0.42, indoor ? 0.7 : 0.5);
-      sky = "night"; fog = 0x18213a;
+    // Noche de dibujos (23-12-2026): en los vídeos reales de noche (timbre, apagón) todo salía azul marino casi negro, sin contraste;
+    // «la casa más iluminada de América» no se veía iluminada y la miniatura quedaba apagada. La noche sigue siendo azul y con
+    // estrellas, pero con luz de luna de verdad: exteriores con el sol al NIGHT_OUT.sun (antes 0,42) y el ambiente al NIGHT_OUT.hemi (antes 0,5).
+    if (tod === "night") { tint(indoor ? 0xffe2b8 : 0x8296dc, indoor ? 0x1c2030 : 0x2e3757, indoor ? 0xffd9a0 : 0xb4c6ff, indoor ? 0.5 : NIGHT_OUT.sun, indoor ? 0.7 : NIGHT_OUT.hemi);
+      sky = "night"; fog = 0x27376c;
       if (!indoor) { sv.glass.forEach(({ m }) => { m.color.setHex(0xffcf6e); m.opacity = 0.85; }); sv.lit.forEach(({ m }) => { m.emissive.setHex(0xffc25a); m.emissiveIntensity = 1.1; }); }   // ventanas encendidas
       stars.visible = !indoor && w !== "storm" && w !== "rain"; }
     if (w === "storm") { const f = flash(t); if (f > 0) scale(1 + 1.6 * f); }

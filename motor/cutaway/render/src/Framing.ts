@@ -63,7 +63,10 @@ export const setWideFrame = (w: boolean) => { WIDE = w; };
  *  miraba dónde quedaba la cabeza. Después de encuadrar se mide la coronilla de cada protagonista en pantalla y, si queda por encima de
  *  TITLE_SAFE_Y px, la imagen entera baja lo justo (desplazamiento de lente: no mueve la cámara ni a nadie). */
 export const TITLE_SAFE_Y = 655, HEAD_TOP_M = 0.44, TITLE_SHIFT_MAX = 0.62;
-export function keepHeadsBelowTitle(c: THREE.PerspectiveCamera, roots: (THREE.Object3D | null | undefined)[], screenH = 1920): number {
+/** Con una tarjeta debajo del titular («MISSION: …») la cabeza tiene que quedar por debajo de la tarjeta (23-12-2026: al subir los
+ *  pies 80 px, la tarjeta tapaba los ojos de Rocco en la portada del apagón). */
+export const TITLE_CARD_SAFE_Y = 770;
+export function keepHeadsBelowTitle(c: THREE.PerspectiveCamera, roots: (THREE.Object3D | null | undefined)[], screenH = 1920, safeY = TITLE_SAFE_Y): number {
   // si nadie ha recalculado la proyección desde la última vez (planos que no pasan por frameCast), se quita antes el desplazamiento anterior
   const prev = c.userData.titleShift as { d: number; sig: string } | undefined;
   if (prev && prev.sig === c.projectionMatrix.elements.join(",")) { c.projectionMatrix.elements[9] -= prev.d; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }
@@ -78,8 +81,8 @@ export function keepHeadsBelowTitle(c: THREE.PerspectiveCamera, roots: (THREE.Ob
     if (v.z < -1 || v.z > 1 || Math.abs(v.x) > 1.15) continue;
     top = Math.min(top, (1 - v.y) / 2 * screenH);
   }
-  if (!(top < TITLE_SAFE_Y)) return 0;
-  const d = Math.min(TITLE_SHIFT_MAX, (TITLE_SAFE_Y - top) / screenH * 2);
+  if (!(top < safeY)) return 0;
+  const d = Math.min(TITLE_SHIFT_MAX, (safeY - top) / screenH * 2);
   c.projectionMatrix.elements[9] += d; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
   c.userData.titleShift = { d, sig: c.projectionMatrix.elements.join(",") };
   return d;

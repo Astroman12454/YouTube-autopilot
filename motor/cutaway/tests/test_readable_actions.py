@@ -46,3 +46,17 @@ def test_filler_cuts_punch_in_to_a_medium_shot():
     assert "e[9] = z * e[9] - (1 - z) * cy" in fr                       # la coronilla es el punto fijo: la cabeza no sube al titular
     assert "punch={!!shot?.extra}" in (src / "InfoScene.tsx").read_text(encoding="utf-8")
     assert "if (punch && !wide && !insert && !stF && !stS && !talkFocus && !move && !hero?.pov" in SRC   # nunca con rótulos 2D, acciones de grupo ni cámara en movimiento
+
+
+def test_night_is_readable_and_head_clears_the_card_under_the_title():
+    """23-12-2026: los vídeos reales de noche salían azul marino casi negro; y con los pies 80 px más arriba la tarjeta «MISSION»
+    tapaba los ojos del protagonista en la portada."""
+    import re
+    src = Path(__file__).resolve().parents[1] / "render" / "src"
+    at = (src / "Atmos.ts").read_text(encoding="utf-8")
+    m = re.search(r"export const NIGHT_OUT = \{ sun: ([\d.]+), hemi: ([\d.]+) \}", at)
+    assert m and float(m.group(1)) >= 0.6 and float(m.group(2)) >= 0.75      # antes 0,42 y 0,5
+    fr = (src / "Framing.ts").read_text(encoding="utf-8")
+    assert "export const TITLE_CARD_SAFE_Y = 770;" in fr and "safeY = TITLE_SAFE_Y" in fr
+    assert "lowTitle ? TITLE_CARD_SAFE_Y : undefined" in SRC
+    assert 'lowTitle={cur.gr.some((g) => String(g.type) === "mission")}' in (src / "InfoScene.tsx").read_text(encoding="utf-8")
