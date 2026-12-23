@@ -1,0 +1,330 @@
+{
+ "episode_id": "2026-12-23-ham-heist-01-en",
+ "title": "POV: A Raccoon Stole Your Christmas Ham",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "upgrades": [
+  "squash_stretch"
+ ],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "R1 robar el jam\u00f3n; \u00fanico cambio: narrador en tercera persona",
+ "exp": {
+  "opening": "action_open",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "third",
+  "joke": "two_sides",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "squash_stretch",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "few"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Rocco is running off with the neighbors' ham.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_inlawdining",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ROCCO STOLE",
+      "hi": "THE HAM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "mood": "evil",
+        "prop": "ham"
+       }
+      ],
+      "on": "Rocco",
+      "bg": "toon_inlawdining",
+      "crowd": "sit_around:6",
+      "time_of_day": "night"
+     },
+     {
+      "head": "THE FAMILY",
+      "hi": "SEES HIM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock",
+        "prop": "ham"
+       }
+      ],
+      "on": "running",
+      "bg": "toon_inlawdining",
+      "crowd": "panic:6",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "His stomach says run. His conscience says put it back.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_inlawdining",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "STOMACH:",
+      "hi": "RUN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "mood": "evil",
+        "prop": "ham",
+        "sides": {
+         "left": "STOMACH",
+         "right": "CONSCIENCE",
+         "talk": "left"
+        }
+       }
+      ],
+      "on": "stomach",
+      "bg": "toon_inlawdining",
+      "time_of_day": "night"
+     },
+     {
+      "head": "CONSCIENCE:",
+      "hi": "PUT IT BACK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "plead",
+        "mood": "sad",
+        "sides": {
+         "left": "STOMACH",
+         "right": "CONSCIENCE",
+         "talk": "right"
+        }
+       }
+      ],
+      "on": "conscience",
+      "bg": "toon_inlawdining",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "He takes one bite. Then he eats the whole ham.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_suburbstreet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ONE",
+      "hi": "BITE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "eat",
+        "mood": "love",
+        "prop": "ham"
+       }
+      ],
+      "on": "bite",
+      "bg": "toon_suburbstreet",
+      "time_of_day": "night"
+     },
+     {
+      "head": "THE WHOLE",
+      "hi": "HAM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "ham",
+        "take": "bighead"
+       }
+      ],
+      "on": "whole",
+      "bg": "toon_suburbstreet",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The whole family chases him down the street.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_suburbstreet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE FAMILY",
+      "hi": "CHASES HIM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ],
+      "on": "family",
+      "bg": "toon_suburbstreet",
+      "crowd": "follow:6",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "They catch him and give him the leftovers.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_suburbstreet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY",
+      "hi": "CATCH HIM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "scared"
+       }
+      ],
+      "on": "catch",
+      "bg": "toon_suburbstreet",
+      "crowd": "stare:6",
+      "time_of_day": "night"
+     },
+     {
+      "head": "AND GIVE HIM",
+      "hi": "THE LEFTOVERS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "love",
+        "prop": "turkey"
+       }
+      ],
+      "on": "leftovers",
+      "bg": "toon_suburbstreet",
+      "crowd": "clap:6",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "figurative": [
+    "give"
+   ],
+   "reveal": true
+  },
+  {
+   "id": "s6",
+   "narration": "Now he's invited every Christmas, and that's exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_inlawdining",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "INVITED",
+      "hi": "EVERY CHRISTMAS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "smug",
+        "prop": "ham"
+       }
+      ],
+      "on": "invited",
+      "bg": "toon_inlawdining",
+      "crowd": "sit_around:6",
+      "time_of_day": "night"
+     },
+     {
+      "head": "EXACTLY",
+      "hi": "WHY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "happy"
+       }
+      ],
+      "on": "exactly",
+      "bg": "toon_inlawdining",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo v\u00eddeos de humor en 3D hasta nuevo aviso (norma fija), todos infographic/comedy",
+ "set_reuse": {
+  "inlawdining": "la mesa de Navidad de los vecinos con el jam\u00f3n enorme",
+  "suburbstreet": "la calle del barrio por donde le persigue la familia"
+ }
+}

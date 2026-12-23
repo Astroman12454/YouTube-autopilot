@@ -1,0 +1,337 @@
+{
+ "episode_id": "2026-12-23-chimney-cookies-01-en",
+ "title": "POV: You Got Stuck In The Chimney For Cookies",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "upgrades": [
+  "squash_stretch"
+ ],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "R3 chimenea; \u00fanico cambio: tema de temporada (Navidad) con est\u00f3mago contra cerebro",
+ "exp": {
+  "opening": "action_open",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "two_sides",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "seasonal",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "squash_stretch",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "few"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're stuck in the chimney with Santa's cookies.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STUCK IN",
+      "hi": "THE CHIMNEY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "panic",
+        "mood": "scared",
+        "prop": "cookies",
+        "ride": "chimney"
+       }
+      ],
+      "on": "You're",
+      "bg": "toon_xmasden",
+      "time_of_day": "night"
+     },
+     {
+      "head": "WITH SANTA'S",
+      "hi": "COOKIES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "love",
+        "prop": "cookies",
+        "ride": "chimney",
+        "sides": {
+         "left": "STOMACH",
+         "right": "BRAIN",
+         "talk": "left"
+        }
+       }
+      ],
+      "on": "chimney",
+      "bg": "toon_xmasden",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Your stomach says eat them. Your brain says call for help.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "STOMACH:",
+      "hi": "EAT THEM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "eat",
+        "mood": "love",
+        "prop": "cookies",
+        "ride": "chimney",
+        "sides": {
+         "left": "STOMACH",
+         "right": "BRAIN",
+         "talk": "left"
+        }
+       }
+      ],
+      "on": "stomach",
+      "bg": "toon_xmasden",
+      "time_of_day": "night"
+     },
+     {
+      "head": "BRAIN:",
+      "hi": "CALL FOR HELP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "phone",
+        "mood": "scared",
+        "ride": "chimney",
+        "sides": {
+         "left": "STOMACH",
+         "right": "BRAIN",
+         "talk": "right"
+        }
+       }
+      ],
+      "on": "brain",
+      "bg": "toon_xmasden",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You eat all forty cookies. Now you're too full to move.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ALL 40",
+      "hi": "COOKIES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "cookies",
+        "ride": "chimney"
+       }
+      ],
+      "on": "eat",
+      "bg": "toon_xmasden",
+      "time_of_day": "night"
+     },
+     {
+      "head": "TOO FULL",
+      "hi": "TO MOVE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "pull",
+        "mood": "cry",
+        "take": "bighead",
+        "ride": "chimney"
+       }
+      ],
+      "on": "full",
+      "bg": "toon_xmasden",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The whole family comes downstairs and stares at you.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE WHOLE FAMILY",
+      "hi": "STARES AT YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "scared",
+        "prop": "cookies",
+        "ride": "chimney"
+       }
+      ],
+      "on": "family",
+      "bg": "toon_xmasden",
+      "crowd": "stare:8",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Firefighters show up and hose you out on live TV.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_santayard",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "FIREFIGHTERS",
+      "hi": "SHOW UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "panic",
+        "mood": "shock"
+       }
+      ],
+      "on": "Firefighters",
+      "bg": "toon_santayard",
+      "stage": "firefighters:arrive",
+      "time_of_day": "night"
+     },
+     {
+      "head": "HOSED OUT",
+      "hi": "ON LIVE TV",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cover",
+        "mood": "cry"
+       }
+      ],
+      "on": "hose",
+      "bg": "toon_santayard",
+      "stage": "firefighters:spray",
+      "tv": "LIVE: CHIMNEY RACCOON",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s6",
+   "narration": "Now the family does it every year, and that's exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "EVERY YEAR",
+      "hi": "A TRADITION",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "smug",
+        "prop": "cookies"
+       }
+      ],
+      "on": "family",
+      "bg": "toon_xmasden",
+      "crowd": "cheer:8",
+      "time_of_day": "night"
+     },
+     {
+      "head": "EXACTLY",
+      "hi": "WHY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "happy"
+       }
+      ],
+      "on": "exactly",
+      "bg": "toon_xmasden",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo v\u00eddeos de humor en 3D hasta nuevo aviso (norma fija), todos infographic/comedy",
+ "set_reuse": {
+  "xmasden": "el sal\u00f3n de Nochebuena con la chimenea donde se queda atascado",
+  "santayard": "el jard\u00edn nevado con el tejado y la chimenea donde llegan los bomberos"
+ }
+}

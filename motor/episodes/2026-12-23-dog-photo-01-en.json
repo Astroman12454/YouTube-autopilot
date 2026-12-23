@@ -1,0 +1,303 @@
+{
+ "episode_id": "2026-12-23-dog-photo-01-en",
+ "title": "POV: The Family Thinks You're The Dog",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "upgrades": [
+  "squash_stretch"
+ ],
+ "captions_style": "none",
+ "loop": true,
+ "experiment": "R25 le confunden con el perro; \u00fanico cambio: sin subt\u00edtulos",
+ "exp": {
+  "opening": "action_open",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "two_sides",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "squash_stretch",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "none",
+  "mix": "loud",
+  "places": "few"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You photobombed a family's Christmas card.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU",
+      "hi": "PHOTOBOMBED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "happy",
+        "prop": "cookies"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_xmasden",
+      "crowd": "cheer:6"
+     },
+     {
+      "head": "THEIR",
+      "hi": "CHRISTMAS CARD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "on": "family's",
+      "bg": "toon_xmasden",
+      "crowd": "cheer:6",
+      "stamp": "SAY CHEESE"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Now they think you're the dog.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY THINK",
+      "hi": "YOU'RE THE DOG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "shrug",
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.72
+       }
+      ],
+      "on": "dog",
+      "bg": "toon_xmasden"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Your brain says run. Your stomach says stay for dinner.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "BRAIN:",
+      "hi": "RUN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "mood": "scared",
+        "sides": {
+         "left": "BRAIN",
+         "right": "STOMACH",
+         "talk": "left"
+        }
+       }
+      ],
+      "on": "brain",
+      "bg": "toon_xmasden"
+     },
+     {
+      "head": "STOMACH:",
+      "hi": "STAY FOR DINNER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "eat",
+        "mood": "love",
+        "prop": "ham",
+        "sides": {
+         "left": "BRAIN",
+         "right": "STOMACH",
+         "talk": "right"
+        }
+       }
+      ],
+      "on": "stomach",
+      "bg": "toon_xmasden"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "You sleep in the dog bed for a week.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE DOG BED",
+      "hi": "FOR A WEEK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "lie",
+        "mood": "happy"
+       }
+      ],
+      "on": "sleep",
+      "bg": "toon_xmasden",
+      "calendar": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU"
+      ],
+      "fx": "zzz"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "The real dog sends you a text.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_santayard",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE REAL DOG",
+      "hi": "TEXTS YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "phone",
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.72
+       }
+      ],
+      "on": "text",
+      "bg": "toon_santayard",
+      "texts": [
+       {
+        "from": "THE DOG",
+        "msg": "GET OUT OF MY BED"
+       }
+      ],
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s6",
+   "narration": "Now the card says Merry Christmas from Rocco, and that's exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "MERRY CHRISTMAS",
+      "hi": "FROM ROCCO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "smug"
+       }
+      ],
+      "on": "card",
+      "bg": "toon_xmasden",
+      "crowd": "clap:6",
+      "news": "MERRY CHRISTMAS FROM ROCCO"
+     },
+     {
+      "head": "EXACTLY",
+      "hi": "WHY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "happy"
+       }
+      ],
+      "on": "exactly",
+      "bg": "toon_xmasden"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo v\u00eddeos de humor en 3D hasta nuevo aviso (norma fija), todos infographic/comedy",
+ "set_reuse": {
+  "xmasden": "el sal\u00f3n de Navidad de la familia donde se hacen la foto",
+  "santayard": "el jard\u00edn nevado de la casa donde le escribe el perro"
+ }
+}
