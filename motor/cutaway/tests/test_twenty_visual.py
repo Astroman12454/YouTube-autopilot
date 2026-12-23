@@ -67,4 +67,4 @@ def test_contact_actions_bring_the_two_together_and_food_stays_in_the_eating_han
     assert gaps["hug"] < 0.7 and gaps["punch"] <= 1.0 and set(gaps) >= {"hug", "kiss", "punch", "give"}
     assert "if (want && gap0 > want)" in T3                       # solo acerca; nunca separa ni cruza a nadie
     assert 'export const RIGHT_HAND = new Set(["eat", "drink", "phone"' in T3
-    assert T3.count("RIGHT_HAND.has(POSE_ALIAS[p.pose] ?? p.pose)) ? false : r[0] > r[2]") == 2
+    assert T3.count("propInLeft(p.pose, run || walk") == 3 and "RIGHT_HAND.has(ps)) return false" in T3   # desde el 23-12 tarde, la mano la decide propInLeft

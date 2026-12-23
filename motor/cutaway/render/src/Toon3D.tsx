@@ -2885,12 +2885,18 @@ export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPa
   // Tras llegar, deriva suave sin ritmo fijo y, pasado ~1 s, baja un poco como si pesara (k = cuánto: menos si la mano está en la cara).
   const hold = (A: ArmPair, sd: number, k = 1) => { const settle = 0.12 * Math.min(1, Math.max(0, (bt - 0.9) / 1.6));
     A.sh.rotation.x += k * (0.07 * noise(bt * 0.7, 31 + sd) + settle); A.el.rotation.x += k * 0.08 * noise(bt * 1.05, 57 + sd); };
+  // LO GRANDE SE LLEVA CON LAS DOS MANOS (23-12-2026): una bandeja con un pavo colgando de una mano junto a la cadera no se sostiene.
+  // Si lleva algo de TWO_HANDS y está de pie, hablando o mirando, lo sujeta delante con los dos antebrazos, a la altura de la barriga.
+  const held = (p0 as { prop?: string }).prop;
+  if (held && TWO_HANDS.has(held) && CARRY_IDLE.has(p.pose)) { both((A, s) => { A.sh.rotation.set(-0.5 * e, 0, s * 0.06 * e); A.el.rotation.set(-1.2 * e, 0, -s * 0.42 * e); hold(A, s, 0.3); }); return; }
   switch (p.pose) {   // movimientos con los brazos hacia delante (19-12-2026)
     case "punch": { const c = (bt * 3.2) % 1, jab = c < 0.25 ? c / 0.25 : 1 - (c - 0.25) / 0.75;
       RA.sh.rotation.set(-1.5 * e, 0, 0.05); RA.el.rotation.set(-(1 - jab) * 1.7 * e, 0, 0); LA.sh.rotation.set(-0.95 * e, 0, -0.18); LA.el.rotation.set(-1.9 * e, 0, 0); return; }
     case "hug": both((A, s) => { A.sh.rotation.set(-1.2 * e, 0, s * 0.42 * e); A.el.rotation.set(-0.55 * e, 0, -s * 0.6 * e); hold(A, s, 0.5); }); return;
     case "eat": { const u = (bt % 1.6) / 1.6, up = u < 0.25 ? u / 0.25 : u < 0.55 ? 1 : u < 0.75 ? 1 - (u - 0.55) / 0.2 : 0;
-      RA.sh.rotation.set(-1.0 * up - 0.2, 0, 0.2); RA.el.rotation.set(-1.9 * up - 0.2, 0, -0.2 * up); return; }
+      RA.sh.rotation.set(-1.0 * up - 0.2, 0, 0.2 - EAT_IN[0] * up); RA.el.rotation.set(-1.9 * up - 0.2, 0, -EAT_IN[1] * up);   // la mano llega delante de la boca, no a la mejilla
+      if (held && CONTAINERS.has(held)) { LA.sh.rotation.set(-0.5 * e, 0, -0.06 * e); LA.el.rotation.set(-1.2 * e, 0, 0.42 * e); }   // el cubo o el plato, en la otra mano
+      return; }
     case "give": { RA.sh.rotation.set(-1.45 * e, 0, 0.1); RA.el.rotation.set(-0.15 * e, 0, 0); hold(RA, 1);
       const c = (((bt - 1.1) % 1.9) + 1.9) % 1.9; if (bt > 1.1 && c < 0.45) RA.sh.rotation.x -= 0.16 * Math.sin((Math.PI * c) / 0.45); return; }   // insiste: vuelve a ofrecerlo
     case "grab": { const c = (bt * 1.4) % 1, r = c < 0.3 ? c / 0.3 : 1 - (c - 0.3) / 0.7;
@@ -2938,7 +2944,7 @@ export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPa
   }
   if (p.pose === "drink") {
     const u = (Math.max(0, p.bt) % 2.2) / 2.2, up = u < 0.22 ? u / 0.22 : u < 0.68 ? 1 : u < 0.9 ? 1 - (u - 0.68) / 0.22 : 0, e = up * up * (3 - 2 * up);
-    RA.sh.rotation.set(-1.05 * e - 0.15, 0, 0.18 + 0.1 * e); RA.el.rotation.set(-1.85 * e - 0.2, 0, -0.25 * e);
+    RA.sh.rotation.set(-1.05 * e - 0.15, 0, 0.18 - EAT_IN[0] * e); RA.el.rotation.set(-1.85 * e - 0.2, 0, -EAT_IN[1] * e);
   } else if (p.pose === "open_door") {
     const e = Math.min(1, Math.max(0, p.bt / 0.45));
     RA.sh.rotation.set(-1.35 * e, 0, 0.1); RA.el.rotation.set(-0.25 * e, 0, 0);
@@ -2971,6 +2977,54 @@ export function rigFor(p: { pose: string; bt: number; from?: string }, t: number
 /** COMER DE VERDAD (23-12-2026): entre bocado y bocado mastica (la boca se abre y se cierra con la mano abajo) y lo que come mengua
  *  un poco con cada bocado (ciclo de 1,6 s, el mismo de actArms «eat»), hasta EAT_MIN de su tamaño. */
 export const EAT_MIN = 0.4, EAT_BITE = 0.15;
+/** De lo que se come cogiendo de dentro: el recipiente se queda en la otra mano y a la boca solo va la mano. */
+export const CONTAINERS = new Set(["popcorn", "fries", "cookies", "sample_tray", "turkey", "ham", "bag"]);
+export const EAT_IN: [number, number] = [0.5, 0.55];   // cuánto cruza el brazo hacia el centro al llevar algo a la boca (hombro, codo)
+export const TWO_HANDS = new Set(["turkey", "sample_tray", "ham", "cookies", "bomb", "trophy"]);
+export const CARRY_IDLE = new Set(["stand", "talk", "think", "look", "shrug", "walk", "plead", "recoil", "sit"]);
+/** EN QUÉ MANO VA EL OBJETO (Luis, 23-12-2026: «pasa de mano a mano rapidísimo»). Se elegía en CADA fotograma el brazo que en ese
+ *  instante estaba más alto; con los brazos moviéndose (hablar, bailar, celebrar) el objeto saltaba de una mano a otra varias veces por
+ *  segundo. Ahora depende solo de la pose: la mano que esa pose levanta en reposo, y la derecha si las dos están igual. No cambia
+ *  dentro de un mismo gesto. */
+export function propInLeft(pose: string, moving = false, prop?: string): boolean {
+  const ps = POSE_ALIAS[pose] ?? pose;
+  if (ps === "eat" && prop && CONTAINERS.has(prop)) return true;
+  if (moving || ps === "dance" || ps === "jump" || RIGHT_HAND.has(ps)) return false;
+  const r = RIG[ps] ?? RIG.stand;
+  return r[0] > r[2] + 12;   // solo si la pose levanta claramente el brazo izquierdo (grados de hombro)
+}
+/** OBJETOS QUE NO SE VUELCAN (Luis, 23-12-2026: «parece que lleva el pavo dado la vuelta»). Los objetos van sujetos al antebrazo y giraban
+ *  con él: al levantar el brazo, la bandeja del pavo, el vaso o la hamburguesa quedaban boca abajo. Los de UPRIGHT se mantienen derechos
+ *  en el mundo se mueva como se mueva el brazo; los que se empuñan (bandera, micro, móvil, pala…) siguen a la mano. */
+export const FOLLOW_HAND = new Set(["flag", "megaphone", "paddle", "foam_finger", "mic", "smartphone", "phone", "card", "scanner", "ruler", "banana", "diploma",
+  "string_lights", "pbank", "selfie", "bat", "sign", "clipboard", "duct_tape"]);
+/** CÓMO SE TUMBA CADA COSA al sujetarla derecha: el perrito va atravesado (no de pie como un palo) y el taco enseña su cara, no el canto. */
+const UP_BASE: Record<string, [number, number, number]> = { hotdog: [0, 0, Math.PI / 2], taco: [0, Math.PI / 2, 0] };
+/** A LA BOCA DE VERDAD (23-12-2026, hoja de comer y beber: la mano subía a la mejilla y el vaso desaparecía detrás de la cabeza; el
+ *  perrito se quedaba junto a la oreja). Al comer o beber, el objeto viaja hasta delante de la boca (MOUTH_AT, en medidas de la cabeza)
+ *  y, si es bebida, se inclina hacia la cara (SIP_TILT). Entre bocado y bocado vuelve a la mano. */
+export const MOUTH_AT: [number, number, number] = [0.02, 0.12, 0.37], MOUTH_REACH = 0.88;   // no del todo: se queda pegado a la mano que lo sujeta
+export const SIP_TILT = 0.85, SIP_LOW = 0.07;   // el vaso se inclina hacia la cara y queda bajo la nariz, sin taparla
+const UP_Q = new THREE.Quaternion(), UP_P = new THREE.Quaternion(), UP_E = new THREE.Euler(), UP_W = new THREE.Vector3(), UP_T = new THREE.Vector3();
+export function uprightProps(root: THREE.Object3D) {
+  let head: THREE.Object3D | undefined; const list: THREE.Object3D[] = [];
+  root.traverse((o) => { if (o.userData.head && !head) head = o; if (o.userData.upright && o.parent) list.push(o); });
+  for (const o of list) {
+    if (!o.userData.p0) o.userData.p0 = o.position.clone();
+    o.position.copy(o.userData.p0);
+    if (!o.visible) continue;
+    const k = (o.userData.mouthK as number) || 0, b = UP_BASE[o.userData.propName as string] ?? [0, 0, 0];
+    o.parent!.updateWorldMatrix(true, false);
+    o.parent!.getWorldQuaternion(UP_P);
+    UP_Q.setFromEuler(UP_E.set(b[0] - (o.userData.sip ? SIP_TILT * k : 0), b[1], b[2], "YXZ"));
+    o.quaternion.copy(UP_P.invert()).multiply(UP_Q);   // derecho en el mundo, se mueva como se mueva el brazo
+    if (k > 0 && head) {
+      head.updateWorldMatrix(true, false);
+      o.getWorldPosition(UP_W); UP_T.set(MOUTH_AT[0], MOUTH_AT[1] - (o.userData.sip ? SIP_LOW : 0), MOUTH_AT[2]); head.localToWorld(UP_T);
+      UP_W.lerp(UP_T, MOUTH_REACH * k * k * (3 - 2 * k)); o.position.copy(o.parent!.worldToLocal(UP_W));
+    }
+  }
+}
 /** Poses cuyo gesto hace SIEMPRE el brazo derecho (actArms): el objeto va en esa mano. Antes se elegía la mano por la pose de reposo y,
  *  comiendo, la hamburguesa se quedaba en la cadera en la otra mano mientras el puño vacío subía a la boca (23-12-2026). */
 export const RIGHT_HAND = new Set(["eat", "drink", "phone", "give", "grab", "write", "throw", "thumbs_up", "salute", "punch"]);
@@ -2985,6 +3039,12 @@ function bite(p: { pose?: string; bt: number; prop?: string }, props: Record<str
   if (o.userData.s0 === undefined) o.userData.s0 = o.scale.x;
   const bites = isEat(p.pose) ? Math.floor(Math.max(0, p.bt) / 1.6 + 0.45) : 0;
   o.scale.setScalar(o.userData.s0 * Math.max(EAT_MIN, 1 - EAT_BITE * bites));
+  const ps = POSE_ALIAS[p.pose ?? ""] ?? p.pose, bt = Math.max(0, p.bt);   // cuánto está el objeto en la boca (mismos tiempos que el brazo)
+  const ue = (bt % 1.6) / 1.6, ud = (bt % 2.2) / 2.2;
+  o.userData.sip = ps === "drink";
+  o.userData.mouthK = p.prop && CONTAINERS.has(p.prop) ? 0 : ps === "eat" ? (ue < 0.25 ? ue / 0.25 : ue < 0.55 ? 1 : ue < 0.75 ? 1 - (ue - 0.55) / 0.2 : 0)
+    : ps === "drink" ? (ud < 0.22 ? ud / 0.22 : ud < 0.68 ? 1 : ud < 0.9 ? 1 - (ud - 0.68) / 0.22 : 0) : 0;
+  for (const q of Object.values(props)) if (q !== o && q.userData) q.userData.mouthK = 0;
 }
 /** LA CARA ACOMPAÑA A LA ACCIÓN (23-12-2026, hoja de las 49 poses: con ánimo neutro todas salían con la misma cara, también reír,
  *  gritar o besar). Si el guion no pone ánimo (o pone «neutral»), la pose trae el suyo. Un ánimo escrito en el guion manda siempre. */
@@ -3362,7 +3422,7 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   k.box(0.1, 0.05, 0.02, 0x2a2a30, 0, 0.02, 0.13, 0.005, bomb); const tm = k.box(0.08, 0.03, 0.005, 0xff2a2a, 0, 0.02, 0.142, 0.002, bomb); (tm as THREE.Mesh).material = new THREE.MeshBasicMaterial({ color: 0xff2a2a });
   [[0xd6262e, -0.05], [0x2a6ad6, 0.05]].forEach(([c, x]) => { const w = k.mesh(new THREE.TorusGeometry(0.06, 0.008, 6, 14, Math.PI), c as number, x as number, -0.04, 0.12, 0.003, bomb); w.rotation.z = Math.PI; });
   const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey, cookies, ham, trash_bag, card, scanner, string_lights, mug, sample_tray, bomb };
-  Object.values(out).forEach((o) => { o.visible = false; o.scale.multiplyScalar(1.7); });   // tamaño de dibujo animado (a escala real no se leían en el móvil)
+  Object.entries(out).forEach(([n, o]) => { o.visible = false; o.scale.multiplyScalar(1.7); o.userData.upright = !FOLLOW_HAND.has(n); o.userData.propName = n; });   // tamaño de dibujo animado (a escala real no se leían en el móvil)
   return out;
 }
 
@@ -3507,7 +3567,7 @@ function buildEarl3D(k: Kit) {
     const banana = k.group(0, -0.36, 0.07, A.el); const bb = k.mesh(new THREE.TorusGeometry(0.1, 0.026, 8, 12, 2.0), 0xffd23a, 0, 0.05, 0, 0.01, banana); bb.rotation.set(0, Math.PI / 2, 2.2); banana.scale.setScalar(1.7);
     const ruler = k.group(0, -0.36, 0.07, A.el); k.box(0.035, 0.32, 0.008, 0xf2d24a, 0, -0.1, 0, 0.003, ruler);   // regla de 30 cm (vídeo de la HOA)
     for (let q = 0; q < 6; q++) k.box(0.014, 0.003, 0.01, 0x1d1d22, 0.008, -0.24 + q * 0.05, 0.002, 0.001, ruler);
-    return { beer, flag, phone, pbank, banana, ruler, ...commonProps(k, A.el) };
+    beer.userData.upright = true; return { beer, flag, phone, pbank, banana, ruler, ...commonProps(k, A.el) };
   };
   const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza
@@ -3594,7 +3654,7 @@ function buildEarl3D(k: Kit) {
     const squeeze = has("squash_stretch") ? squash(p.bt, p.pose, p.mood) : 0;
     torso.scale.set(1 + squeeze * 0.4, 1 + 0.012 * Math.sin(t * 2.2) - squeeze, 1 + squeeze * 0.4);
     beard.position.y = 0.3 - 0.03 * open;
-    const useL = (run || walk || p.pose === "dance" || p.pose === "jump" || RIGHT_HAND.has(POSE_ALIAS[p.pose] ?? p.pose)) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
+    const useL = propInLeft(p.pose, run || walk, (p as { prop?: string }).prop), Pp = useL ? PL : PR, Po = useL ? PR : PL;
     crown.visible = p.prop === "crown"; halo.visible = p.prop === "halo"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Pp.banana.visible = p.prop === "banana"; Pp.ruler.visible = p.prop === "ruler"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = Po.banana.visible = Po.ruler.visible = false; for (const n of COMMON_PROPS) { Pp[n].visible = p.prop === n; Po[n].visible = false; }
     bite(p, Pp as unknown as Record<string, THREE.Object3D>);
     kit(p.outfit, t); armor(p.outfit?.kind === "armor");
@@ -3754,7 +3814,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     const squeeze = has("squash_stretch") ? squash(p.bt, p.pose, p.mood) : 0;
     torso.scale.set(1 + squeeze * 0.4, 1 + 0.012 * Math.sin(t * 2.2) - squeeze, 1 + squeeze * 0.4);
     nose.position.y = 0.24 + 0.01 * open;
-    const useL = (run || walk || p.pose === "dance" || p.pose === "jump" || RIGHT_HAND.has(POSE_ALIAS[p.pose] ?? p.pose)) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
+    const useL = propInLeft(p.pose, run || walk, (p as { prop?: string }).prop), Pp = useL ? PL : PR, Po = useL ? PR : PL;
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = p.prop === n; Po[n].visible = false; });
     bite(p, Pp as unknown as Record<string, THREE.Object3D>);
     kit(p.outfit, t); armor(p.outfit?.kind === "armor");
@@ -3866,7 +3926,7 @@ function buildGary3D(k: Kit) {
     torso.scale.set(1, 1 + 0.01 * Math.sin(t * 2.0), 1);
     const prop = p.prop ?? "clipboard";
     const standClip = !(run || walk) && r[0] < 25 && r[2] < 25 && prop === "clipboard";
-    const useL = standClip ? true : (run || walk || p.pose === "dance" || p.pose === "jump") ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
+    const useL = standClip ? true : propInLeft(p.pose, run || walk, (p as { prop?: string }).prop), Pp = useL ? PL : PR, Po = useL ? PR : PL;
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = prop === n; Po[n].visible = false; });
     drawFace(faceOf(p).mood, open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
@@ -5128,6 +5188,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
       smashObj?.update(!insert, w1.X + (hero.fx > 0.5 ? -0.85 : 0.85), w1.Z - 0.1, bt);
       if (tvObj) { tvObj.visible = !insert; tvObj.position.set(w1.X + (hero.fx > 0.5 ? -1.1 : 1.1) * (smashObj ? -1 : 1), 0, w1.Z - 0.4); tvObj.rotation.y = (hero.fx > 0.5 ? 1 : -1) * (smashObj ? -0.35 : 0.35); }
       takePass(e3.root, hero.take, hero.bt, t);   // reacciones extremas y aplastado
+      uprightProps(e3.root);   // lo que lleva en la mano no se vuelca al mover el brazo
       hatPass(e3.root, insert ? undefined : hero.hat ?? (hero.outfit?.kind === "armor" ? "armor" : undefined), hero.bt);   // con la armadura, su casco de caja   // sombrero o gafas
       const hw = headWorld(e3.root);
       dizzy.update(!insert && dizzyOn(String(hero.pose), hero.take, hero.bt), hw, t);
@@ -5187,7 +5248,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
     if (e2 && person2 && w2) {   // el secundario: mismo suelo, misma escala; la cámara mira al punto medio entre los dos
       const m2 = mate ?? person2;
       const p2 = w1 && !(m2.pose === "walk" || m2.pose === "run") ? { ...m2, turn: faceTurn(w1.X - w2.X, w1.Z - w2.Z), glance: m2.glance ?? (w1.X > w2.X ? "right" : "left") } : m2;
-      e2.pose(p2, t, mouth2, w2.X, w2.Z); cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t);
+      e2.pose(p2, t, mouth2, w2.X, w2.Z); cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t); uprightProps(e2.root);
       fitSeat(seat2, e2.root, undefined, undefined, p2.pose === "stand_up");
       pivot = pivot ? pivot.add(new THREE.Vector3(w2.X, 1.0, w2.Z)).multiplyScalar(0.5) : new THREE.Vector3(w2.X, 1.0, w2.Z);
     }

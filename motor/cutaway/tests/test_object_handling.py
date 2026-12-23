@@ -1,0 +1,30 @@
+"""Cómo se cogen, se llevan y se comen las cosas (Luis, 23-12-2026: «parece que lleva el pavo dado la vuelta o que pasa de mano a
+mano rapidísimo»). Pruebas sobre el texto del motor, como el resto de esta carpeta."""
+from pathlib import Path
+
+SRC = (Path(__file__).resolve().parents[1] / "render" / "src" / "Toon3D.tsx").read_text(encoding="utf-8")
+
+
+def test_la_mano_del_objeto_no_se_elige_en_cada_fotograma():
+    assert "export function propInLeft(" in SRC
+    assert "? false : r[0] > r[2]" not in SRC          # la regla antigua: el brazo más alto en ese instante
+    assert SRC.count("propInLeft(p.pose, run || walk") == 3
+
+
+def test_lo_que_se_lleva_no_se_vuelca():
+    assert "export function uprightProps(" in SRC and "export const FOLLOW_HAND" in SRC
+    assert "o.userData.upright = !FOLLOW_HAND.has(n)" in SRC
+    assert "uprightProps(e3.root)" in SRC and "uprightProps(e2.root)" in SRC   # protagonista y acompañante
+    for name in ("turkey", "coffee", "burger", "cup"):
+        assert f'"{name}"' not in SRC.split("export const FOLLOW_HAND")[1].split(";")[0]
+
+
+def test_lo_grande_con_las_dos_manos():
+    assert 'export const TWO_HANDS = new Set(["turkey"' in SRC
+    assert "TWO_HANDS.has(held) && CARRY_IDLE.has(p.pose)" in SRC
+
+
+def test_comer_y_beber_llegan_a_la_boca():
+    assert "export const MOUTH_AT" in SRC and "SIP_TILT" in SRC and "o.userData.mouthK" in SRC
+    assert "export const CONTAINERS" in SRC and "CONTAINERS.has(prop)) return true" in SRC   # el cubo, en la otra mano
+    assert "hotdog: [0, 0, Math.PI / 2]" in SRC      # el perrito, atravesado
