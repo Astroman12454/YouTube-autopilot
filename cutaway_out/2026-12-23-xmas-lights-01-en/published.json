@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-23-xmas-lights-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2bc241b7d50c6fa2b639a7",
+      "cover_s": 6.87
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2bc24d93abdf75b0ff763f",
+      "cover_s": 6.87
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798029888/mayday/episodes/2026-12-23-xmas-lights-01-en/70b85c91225b676aea99.mp4"
+}
