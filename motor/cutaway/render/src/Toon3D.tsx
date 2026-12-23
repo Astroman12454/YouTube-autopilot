@@ -395,6 +395,7 @@ export function personWorld(name: string, fx: number, frac?: number, t = 0, shot
 /** Dos personajes en el mismo plano (cast: secondary): se colocan con la cámara de ESE plano (no la del plano 0, que con los planos laterales
  *  los mandaba a los dos al mismo borde), a ≥ PAIR_GAP m, los dos enteros en pantalla y sin salir de la acera (walk). Fijos dentro del plano. */
 export const PAIR_GAP = 1.0;
+export const CONTACT: Record<string, number> = { hug: 0.56, kiss: 0.62, punch: 0.9, give: 0.86, grab: 0.8, pull: 0.8 };   // m entre los dos en las acciones de contacto
 /** Dos personajes principales nunca se pisan: si quedan a menos de PAIR_GAP (misma fila), se separan a partes iguales manteniendo quién
  *  va a la izquierda; si la pared no deja (`lim` = medio ancho útil de la sala), cede el otro, y si ni así cabe, el acompañante se echa
  *  0,9 m atrás. Función pura: mismo resultado en cada fotograma. */
@@ -2970,6 +2971,9 @@ export function rigFor(p: { pose: string; bt: number; from?: string }, t: number
 /** COMER DE VERDAD (23-12-2026): entre bocado y bocado mastica (la boca se abre y se cierra con la mano abajo) y lo que come mengua
  *  un poco con cada bocado (ciclo de 1,6 s, el mismo de actArms «eat»), hasta EAT_MIN de su tamaño. */
 export const EAT_MIN = 0.4, EAT_BITE = 0.15;
+/** Poses cuyo gesto hace SIEMPRE el brazo derecho (actArms): el objeto va en esa mano. Antes se elegía la mano por la pose de reposo y,
+ *  comiendo, la hamburguesa se quedaba en la cadera en la otra mano mientras el puño vacío subía a la boca (23-12-2026). */
+export const RIGHT_HAND = new Set(["eat", "drink", "phone", "give", "grab", "write", "throw", "thumbs_up", "salute", "punch"]);
 const isEat = (pose?: string) => (POSE_ALIAS[pose ?? ""] ?? pose) === "eat";
 function chew(p: { pose?: string; bt: number }, open: number) {
   if (!isEat(p.pose)) return open;
@@ -3590,7 +3594,7 @@ function buildEarl3D(k: Kit) {
     const squeeze = has("squash_stretch") ? squash(p.bt, p.pose, p.mood) : 0;
     torso.scale.set(1 + squeeze * 0.4, 1 + 0.012 * Math.sin(t * 2.2) - squeeze, 1 + squeeze * 0.4);
     beard.position.y = 0.3 - 0.03 * open;
-    const useL = (run || walk || p.pose === "dance" || p.pose === "jump") ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
+    const useL = (run || walk || p.pose === "dance" || p.pose === "jump" || RIGHT_HAND.has(POSE_ALIAS[p.pose] ?? p.pose)) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     crown.visible = p.prop === "crown"; halo.visible = p.prop === "halo"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Pp.banana.visible = p.prop === "banana"; Pp.ruler.visible = p.prop === "ruler"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = Po.banana.visible = Po.ruler.visible = false; for (const n of COMMON_PROPS) { Pp[n].visible = p.prop === n; Po[n].visible = false; }
     bite(p, Pp as unknown as Record<string, THREE.Object3D>);
     kit(p.outfit, t); armor(p.outfit?.kind === "armor");
@@ -3750,7 +3754,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     const squeeze = has("squash_stretch") ? squash(p.bt, p.pose, p.mood) : 0;
     torso.scale.set(1 + squeeze * 0.4, 1 + 0.012 * Math.sin(t * 2.2) - squeeze, 1 + squeeze * 0.4);
     nose.position.y = 0.24 + 0.01 * open;
-    const useL = (run || walk || p.pose === "dance" || p.pose === "jump") ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
+    const useL = (run || walk || p.pose === "dance" || p.pose === "jump" || RIGHT_HAND.has(POSE_ALIAS[p.pose] ?? p.pose)) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = p.prop === n; Po[n].visible = false; });
     bite(p, Pp as unknown as Record<string, THREE.Object3D>);
     kit(p.outfit, t); armor(p.outfit?.kind === "armor");
@@ -5032,6 +5036,13 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
     // 21-12-2026 (Luis: «de repente aparecen dos personajes uno encima de otro»): al andar los dos (`walk`/`path`) los límites de la sala
     // podían llevarlos al MISMO punto (pasillo: los dos acababan en el centro, fundidos). Nunca a menos de PAIR_GAP, anden o no.
     if (w1 && w2 && person && person2 && !stOn) [w1, w2] = keepApart(w1, w2, person.fx <= person2.fx, roomT ? roomT.hx - 0.7 : undefined);
+    // QUE SE TOQUEN (23-12-2026): abrazo, beso, empujón, puñetazo, dar y coger se hacían a 1 m, cada uno en su sitio, sin llegar al otro.
+    // En esas acciones se acercan hasta CONTACT (m entre los dos) durante el gesto y vuelven a su sitio al cambiar de pose.
+    if (w1 && w2 && person && person2 && !stOn && !trav && Math.abs(w1.Z - w2.Z) < 0.85) {
+      const gap0 = Math.abs(w2.X - w1.X), want = CONTACT[POSE_ALIAS[person.pose] ?? person.pose] ?? CONTACT[POSE_ALIAS[person2.pose] ?? person2.pose];
+      if (want && gap0 > want) { const kk = Math.min(1, Math.max(0, person.bt) / 0.3), d = (gap0 - want) * kk * kk * (3 - 2 * kk) / 2, sg = Math.sign(w2.X - w1.X) || 1;
+        w1 = { X: w1.X + sg * d, Z: w1.Z }; w2 = { X: w2.X - sg * d, Z: w2.Z }; }
+    }
     {
       // Un figurante (de pie o sentado) pegado detrás de Earl o de su acompañante se lee en el móvil como «dos personajes encimados»
       // (sala de juntas, 21-12-2026: el jefe tapaba a dos sentados). Se ocultan mientras el personaje está ahí; se decide una vez por

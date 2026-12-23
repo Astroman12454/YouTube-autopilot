@@ -57,3 +57,14 @@ def test_side_people_fit_and_wall_pictures_hide_behind_the_title():
     cr = (SRC / "Crowd3D.ts").read_text(encoding="utf-8")
     assert "for (let r = SIDE_R0; r < 4" in cr
     assert 'g.name = "cuadro"; g.userData.wallSign = true;' in (SRC / "Dressing.ts").read_text(encoding="utf-8")
+
+
+def test_contact_actions_bring_the_two_together_and_food_stays_in_the_eating_hand():
+    """23-12-2026: abrazo, beso y puñetazo se hacían a 1 m, sin llegar al otro; y comiendo, la hamburguesa se quedaba en la otra mano
+    mientras el puño vacío subía a la boca."""
+    m = re.search(r"export const CONTACT: Record<string, number> = \{(.*?)\};", T3)
+    gaps = {k: float(v) for k, v in re.findall(r"(\w+): ([\d.]+)", m.group(1))}
+    assert gaps["hug"] < 0.7 and gaps["punch"] <= 1.0 and set(gaps) >= {"hug", "kiss", "punch", "give"}
+    assert "if (want && gap0 > want)" in T3                       # solo acerca; nunca separa ni cruza a nadie
+    assert 'export const RIGHT_HAND = new Set(["eat", "drink", "phone"' in T3
+    assert T3.count("RIGHT_HAND.has(POSE_ALIAS[p.pose] ?? p.pose)) ? false : r[0] > r[2]") == 2
