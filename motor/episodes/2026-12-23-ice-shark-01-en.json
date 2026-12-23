@@ -105,13 +105,13 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.4,
-        "pose": "sit",
+        "x": 0.5,
         "mood": "sad"
        }
       ],
       "on": "Nothing",
-      "bg": "toon_icelake"
+      "bg": "toon_icelakewait",
+      "insert": "ice_hole"
      }
     ]
    }
@@ -172,8 +172,7 @@
        }
       ],
       "on": "shark",
-      "bg": "toon_icelakeshark",
-      "crowd": "flee:4"
+      "bg": "toon_icelakeshark"
      },
      {
       "head": "IN",

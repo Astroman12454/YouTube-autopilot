@@ -1307,7 +1307,7 @@ export const PROPS: Record<string, PropFn> = {
     if (o.rod) { const bite = !!o.bite, SG = o.rod === "left" ? -1 : 1, hold = k.group(0.78 * SG, 0, 0.1, g), RA = 0.55 * SG; k.box(0.12, 0.25, 0.12, 0x5a3a20, 0, 0.12, 0, 0.02, hold);   // caña en su soporte, sobre el agujero; con bite se dobla y tiembla
       const rg = k.group(0, 0.22, 0, hold); rg.rotation.z = RA; k.cyl(0.02, 0.035, 1.5, 0x6a3a1e, 0, 0.75, 0, rg, 10); const rl = k.cyl(0.06, 0.06, 0.06, 0xc9c9cf, 0.05 * SG, 0.2, 0, rg, 14); rl.rotation.x = Math.PI / 2;
       const tipX = -1.5 * Math.sin(RA), tipY = 0.22 + 1.5 * Math.cos(RA); const ln = k.cyl(0.006, 0.006, tipY, 0xf4f4f2, tipX, tipY / 2, 0, hold, 4); void ln;
-      const bob = k.ball(0.06, 0xd6262e, tipX, 0.05, 0, hold);
+      const bob = k.ball(0.06, 0xd6262e, tipX, 0.05, 0, hold); if (o.focus) { const f = k.group(0.78 * SG + tipX, 0.25, 0.1, g); f.userData.dist = 2.4; k.focus = f; }   // insert: el flotador quieto en el agujero
       if (bite) { [0.5, 0.75].forEach((r) => k.mesh(new A.THREE.TorusGeometry(r * 0.5, 0.015, 6, 24), 0xbfe6ff, 0.78 * SG + tipX, 0.03, 0.1, 0.01, g).rotation.x = Math.PI / 2);
         k.ups.push((t: number) => { rg.rotation.z = RA + SG * (0.15 + 0.1 * Math.sin(t * 22)); bob.position.y = 0.0 + 0.05 * Math.sin(t * 17); }); } }
     if (!o.nobucket) { k.cyl(0.15, 0.12, 0.3, 0xd6262e, -0.85, 0.15, -0.2, g, 14); k.cyl(0.155, 0.155, 0.02, 0x9a1a22, -0.85, 0.3, -0.2, g, 14); } },
