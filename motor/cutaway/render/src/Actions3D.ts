@@ -51,7 +51,13 @@ export function buildDoor(M: Mat, kind: DoorKind, indoor: boolean) {
   box(M, post, H + post, 0.2, frameC, -W / 2 - post / 2, (H + post) / 2, 0, g); box(M, post, H + post, 0.2, frameC, W / 2 + post / 2, (H + post) / 2, 0, g);
   box(M, W + 2 * post, post, 0.2, frameC, 0, H + post / 2, 0, g);
   // lo de dentro: oscuro (una sala que no vemos), para que la puerta lleve a algún sitio
-  box(M, W, H, 0.04, 0x1a1a22, 0, H / 2, -0.06, g);
+  // 24-12-2026 (vista previa de «la casa equivocada»): un rectángulo negro se leía como un hueco, no como otra habitación. Ahora se ve
+  // un pasillo en penumbra: pared, zócalo, suelo, un cuadro y la luz de un aplique. Sigue siendo más oscuro que la sala, para que
+  // quien está en la puerta destaque.
+  box(M, W, H, 0.04, 0x4a4038, 0, H / 2, -0.06, g); box(M, W, 0.5, 0.045, 0x5a3c26, 0, 0.25, -0.058, g); box(M, W, 0.07, 0.05, 0x8a8074, 0, 0.535, -0.056, g);
+  box(M, 0.34, 0.44, 0.05, 0x2e2620, W * 0.18, 1.5, -0.056, g); box(M, 0.27, 0.37, 0.052, 0x7a8a9a, W * 0.18, 1.5, -0.054, g);
+  { const glow = new THREE.Mesh(new THREE.CircleGeometry(0.3, 20), new THREE.MeshBasicMaterial({ color: 0xffd9a0, transparent: true, opacity: 0.28 })); glow.position.set(-W * 0.22, 1.72, -0.035); g.add(glow);
+    box(M, 0.08, 0.14, 0.05, 0xf2d8a8, -W * 0.22, 1.72, -0.05, g); }
   if (!indoor) {   // fachada a los lados en la calle (dentro ya está la pared de la sala)
     const fw = 2.2; box(M, fw, 3.0, 0.24, 0xd8c8a8, -W / 2 - post - fw / 2, 1.5, -0.02, g); box(M, fw, 3.0, 0.24, 0xd8c8a8, W / 2 + post + fw / 2, 1.5, -0.02, g);
     box(M, W + 2 * post + 2 * fw, 0.5, 0.26, 0xc8b898, 0, 3.0, -0.02, g);

@@ -14,7 +14,7 @@ def test_la_mano_del_objeto_no_se_elige_en_cada_fotograma():
 def test_lo_que_se_lleva_no_se_vuelca():
     assert "export function uprightProps(" in SRC and "export const FOLLOW_HAND" in SRC
     assert "o.userData.upright = !FOLLOW_HAND.has(n)" in SRC
-    assert "uprightProps(e3.root)" in SRC and "uprightProps(e2.root)" in SRC   # protagonista y acompañante
+    assert "uprightProps(e3.root, t)" in SRC and "uprightProps(e2.root, t)" in SRC   # protagonista y acompañante
     for name in ("turkey", "coffee", "burger", "cup"):
         assert f'"{name}"' not in SRC.split("export const FOLLOW_HAND")[1].split(";")[0]
 
@@ -128,3 +128,12 @@ def test_las_tres_pendientes_de_la_noche_del_23():
     assert "export function propNamed(" in INFO and 'const camMove = propCut ? "prop"' in INFO
     val = (Path(__file__).resolve().parents[1] / "engine" / "validate.py").read_text(encoding="utf-8")
     assert '"track", "face", "prop")' in val
+
+
+def test_treinta_mejoras_tanda_a():
+    kit = (Path(__file__).resolve().parents[1] / "render" / "src" / "KitSets.ts").read_text(encoding="utf-8")
+    act = (Path(__file__).resolve().parents[1] / "render" / "src" / "Actions3D.ts").read_text(encoding="utf-8")
+    assert "g.userData.wallSign = true; g.userData.signY = ys;" in kit and "SIGN_V.y += (o.userData.signY as number) ?? 0;" in SRC   # 17
+    assert "0x1a1a22, 0, H / 2, -0.06, g);" not in act and "un pasillo en penumbra" in act                                       # 18
+    assert 'export const DROP_POSES = new Set(["fall", "lie", "faint"])' in SRC                                                  # 3
+    assert 'export const HOT_PROPS = ["coffee", "mug"]' in SRC and "ch.userData.steam" in SRC and "ch.userData.crumb" in SRC     # 1 y 2

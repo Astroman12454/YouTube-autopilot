@@ -3043,7 +3043,9 @@ const UP_BASE: Record<string, [number, number, number]> = { hotdog: [0, 0, Math.
 export const MOUTH_AT: [number, number, number] = [0.02, 0.12, 0.37], MOUTH_REACH = 0.88;   // no del todo: se queda pegado a la mano que lo sujeta
 export const SIP_TILT = 0.85, SIP_LOW = 0.07;   // el vaso se inclina hacia la cara y queda bajo la nariz, sin taparla
 const UP_Q = new THREE.Quaternion(), UP_P = new THREE.Quaternion(), UP_E = new THREE.Euler(), UP_W = new THREE.Vector3(), UP_T = new THREE.Vector3();
-export function uprightProps(root: THREE.Object3D) {
+let upT = 0;   // tiempo del plano, para el vapor
+export function uprightProps(root: THREE.Object3D, t = 0) {
+  upT = t;
   const list: THREE.Object3D[] = [];
   root.traverse((o) => { if ((o.userData.upright || o.userData.propName) && o.parent) list.push(o); });
   for (const o of list) {
@@ -3069,6 +3071,13 @@ export function uprightProps(root: THREE.Object3D) {
       o.getWorldPosition(UP_W); UP_T.set(MOUTH_AT[0], MOUTH_AT[1] - (o.userData.sip ? SIP_LOW : 0), MOUTH_AT[2]); head.localToWorld(UP_T);
       UP_W.lerp(UP_T, MOUTH_REACH * k * k * (3 - 2 * k)); o.position.copy(o.parent!.worldToLocal(UP_W));
     }
+    for (const ch of o.children) {   // vapor que sube y migas que caen al morder
+      const si = ch.userData.steam as number | undefined, ci = ch.userData.crumb as number | undefined;
+      if (si !== undefined) { const u = (upT * 0.55 + si / 3) % 1; ch.visible = fk === 0; ch.position.set(0.03 * Math.sin(si * 2.1 + upT * 2.2) * u, 0.1 + 0.2 * u, 0); ch.scale.setScalar((0.7 + 1.1 * u) * (1 - u * 0.85)); }
+      if (ci !== undefined) { const u = k >= 0.92 ? (((o.userData.bt as number) ?? 0) % 1.6) / 1.6 : -1, v = (u - 0.25) / 0.3;   // mientras está en la boca
+        const w = v - ci * 0.14;   // cada miga sale un poco después y cae por su lado, no en fila
+        ch.visible = w > 0 && w < 0.7; if (ch.visible) { ch.position.set([-0.05, 0.03, 0.075, -0.015][ci] * (0.5 + 1.6 * w), -0.03 - (0.5 + 0.12 * ci) * w * w, 0.05); ch.scale.setScalar(1 - w); } }
+    }
     if (fk > 0 || jolt > 0) {   // en el suelo hasta que lo agarra, o dando un bote con el susto
       o.getWorldPosition(UP_W); UP_W.y += (PICK_FLOOR_Y - UP_W.y) * fk + JOLT_UP * jolt; o.position.copy(o.parent!.worldToLocal(UP_W));
     }
@@ -3089,26 +3098,28 @@ function chew(p: { pose?: string; bt: number }, open: number) {
 /** EL TROZO QUE SE COME (23-12-2026, vista previa de las patatas en la luna: con el cucurucho en una mano, la otra subía VACÍA a la boca
  *  y «he eats them anyway» no se leía). Al comer de un recipiente, en la mano que sube aparece el trozo: una patata, una palomita,
  *  una galleta, un muslo. Se ve al cogerlo y en la boca; al bajar la mano ya se lo ha comido. */
+export const HOT_PROPS = ["coffee", "mug"], CRUMB_PROPS = ["burger", "hotdog", "taco", "cookie", "drumstick", "fry", "kernel"];   // con vapor / con migas al morder
+export const DROP_POSES = new Set(["fall", "lie", "faint"]), DROP_AT = 0.12;   // con estos gestos lo que lleva acaba en el suelo, a su lado
 export const JOLT_POSES = new Set(["recoil", "scream", "panic", "jump", "fall", "faint", "cover"]), JOLT_S = 0.55, JOLT_UP = 0.16, JOLT_TILT = 0.5;   // con qué gestos salta el objeto, cuánto dura, cuánto sube (m) y cuánto se ladea (rad)
 export const PIECE: Record<string, string> = { fries: "fry", popcorn: "kernel", cookies: "cookie", sample_tray: "cookie", turkey: "drumstick", ham: "drumstick", bag: "fry" };
 function bite(p: { pose?: string; bt: number; prop?: string }, props: Record<string, THREE.Object3D>, other?: Record<string, THREE.Object3D>) {
   for (const n of ["fry", "kernel"]) { if (props[n]) props[n].visible = false; if (other?.[n]) other[n].visible = false; }
   { const g0 = p.prop ? props[p.prop] : undefined, ps0 = POSE_ALIAS[p.pose ?? ""] ?? p.pose;   // al coger, el objeto espera en el suelo y sube con la mano
     for (const q of Object.values(props)) if (q?.userData) { q.userData.floorK = 0; q.userData.jolt = 0; }
-    if (g0) { g0.userData.pop = 1; g0.userData.floorK = ps0 === "grab" ? pickFloor(p.bt) : 0;
+    if (g0) { g0.userData.pop = 1; g0.userData.floorK = ps0 === "grab" ? pickFloor(p.bt) : DROP_POSES.has(ps0 ?? "") ? sm01((Math.max(0, p.bt) - DROP_AT) / 0.22) : 0;   // al caerse o desmayarse, se le cae
       // LO QUE LLEVA REACCIONA (mejora 10 de las 20): con un susto, un grito, un salto o una caída, el objeto da un bote y se ladea; corriendo, se bambolea
       const b = Math.max(0, p.bt); g0.userData.jolt = JOLT_POSES.has(ps0 ?? "") ? (b < JOLT_S ? Math.sin(b / JOLT_S * Math.PI) * (1 - b / JOLT_S) : 0) : 0;
       g0.userData.wob = JOLT_POSES.has(ps0 ?? "") && b < JOLT_S * 1.6 ? Math.sin(b * 26) * (1 - b / (JOLT_S * 1.6)) : ps0 === "run" ? 0.35 * Math.sin(b * 14) : ps0 === "shiver" ? 0.25 * Math.sin(b * 38) : 0; } }
   const pc = p.prop && isEat(p.pose) ? other?.[PIECE[p.prop]] : undefined;
   if (pc) { const u = (Math.max(0, p.bt) % 1.6) / 1.6;
-    pc.visible = u < 0.6; pc.userData.sip = false; pc.userData.mouthK = u < 0.25 ? u / 0.25 : u < 0.6 ? 1 : 0; }
+    pc.visible = u < 0.6; pc.userData.sip = false; pc.userData.bt = p.bt; pc.userData.mouthK = u < 0.25 ? u / 0.25 : u < 0.6 ? 1 : 0; }
   const o = p.prop ? props[p.prop] : undefined; if (!o) return;
   if (o.userData.s0 === undefined) o.userData.s0 = o.scale.x;
   const bites = isEat(p.pose) ? Math.floor(Math.max(0, p.bt) / 1.6 + 0.45) : 0;
   o.scale.setScalar(o.userData.s0 * Math.max(EAT_MIN, 1 - EAT_BITE * bites) * ((o.userData.pop as number) ?? 1));
   const ps = POSE_ALIAS[p.pose ?? ""] ?? p.pose, bt = Math.max(0, p.bt);   // cuánto está el objeto en la boca (mismos tiempos que el brazo)
   const ue = (bt % 1.6) / 1.6, ud = (bt % 2.2) / 2.2;
-  o.userData.sip = ps === "drink";
+  o.userData.sip = ps === "drink"; o.userData.bt = bt;
   o.userData.mouthK = p.prop && CONTAINERS.has(p.prop) ? 0 : ps === "eat" ? (ue < 0.25 ? ue / 0.25 : ue < 0.55 ? 1 : ue < 0.75 ? 1 - (ue - 0.55) / 0.2 : 0)
     : ps === "drink" ? (ud < 0.22 ? ud / 0.22 : ud < 0.68 ? 1 : ud < 0.9 ? 1 - (ud - 0.68) / 0.22 : 0) : 0;
   for (const q of Object.values(props)) if (q !== o && q.userData) q.userData.mouthK = 0;
@@ -3504,6 +3515,11 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const fry = g(0.09); [[-0.02, 0.3], [0.02, -0.25]].forEach(([x, r]) => { k.box(0.022, 0.16, 0.022, 0xf2c84a, x, 0.02, 0, 0.004, fry).rotation.z = r; });   // un par de patatas en la mano
   const kernel = g(0.09); [[0, 0], [0.03, 0.02], [-0.02, 0.03], [0.01, -0.03]].forEach(([x, y]) => k.ball(0.028, 0xfff6d8, x, y, 0, kernel));   // puñado de palomitas
   const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey, cookies, ham, trash_bag, card, scanner, string_lights, mug, sample_tray, bomb, book, watering_can, fishing_rod, gift, drumstick, cookie, fry, kernel };
+  // VAPOR en lo caliente y MIGAS en lo que se muerde (24-12-2026): piezas pequeñas que anima uprightProps
+  for (const n of HOT_PROPS) { const o = (out as Record<string, THREE.Group>)[n]; if (!o) continue;
+    [0, 1, 2].forEach((i) => { const pf = k.ball(0.022, 0xffffff, 0, 0.12, 0, o); (pf.material as THREE.Material) = (pf.material as THREE.Material).clone(); (pf.material as THREE.Material).transparent = true; (pf.material as THREE.Material).opacity = 0.55; pf.userData.steam = i; pf.castShadow = false; }); }
+  for (const n of CRUMB_PROPS) { const o = (out as Record<string, THREE.Group>)[n]; if (!o) continue;
+    [0, 1, 2, 3].forEach((i) => { const cr = k.ball(0.009, 0xe2c08a, 0, 0, 0.03, o); cr.userData.crumb = i; cr.visible = false; cr.castShadow = false; }); }
   Object.entries(out).forEach(([n, o]) => { o.visible = false; o.scale.multiplyScalar(1.7); o.userData.upright = !FOLLOW_HAND.has(n); o.userData.propName = n; });   // tamaño de dibujo animado (a escala real no se leían en el móvil)
   return out;
 }
@@ -5308,7 +5324,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
       if (hero.scale && !insert) {   // GIGANTE (23-12-2026, Earl y las 47 galletas): «scale» = cuántas veces su tamaño; con take «grow» crece en 1,1 s con rebote
         e3.root.scale.multiplyScalar(giantK(hero)); }
       bodyLights(e3.root, !insert && !!hero.lights, hero.bt, t);   // las luces de Navidad que le cuelgan los vecinos
-      uprightProps(e3.root);   // lo que lleva en la mano no se vuelca al mover el brazo
+      uprightProps(e3.root, t);   // lo que lleva en la mano no se vuelca al mover el brazo
       hatPass(e3.root, insert ? undefined : hero.hat ?? (hero.outfit?.kind === "armor" ? "armor" : undefined), hero.bt);   // con la armadura, su casco de caja   // sombrero o gafas
       const hw = headWorld(e3.root);
       dizzy.update(!insert && dizzyOn(String(hero.pose), hero.take, hero.bt), hw, t);
@@ -5368,7 +5384,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
     if (e2 && person2 && w2) {   // el secundario: mismo suelo, misma escala; la cámara mira al punto medio entre los dos
       const m2 = mate ?? person2;
       const p2 = w1 && !(m2.pose === "walk" || m2.pose === "run") ? { ...m2, turn: faceTurn(w1.X - w2.X, w1.Z - w2.Z), glance: m2.glance ?? (w1.X > w2.X ? "right" : "left") } : m2;
-      e2.pose(p2, t, mouth2, w2.X, w2.Z); cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t); uprightProps(e2.root);
+      e2.pose(p2, t, mouth2, w2.X, w2.Z); cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t); uprightProps(e2.root, t);
       fitSeat(seat2, e2.root, undefined, undefined, p2.pose === "stand_up");
       pivot = pivot ? pivot.add(new THREE.Vector3(w2.X, 1.0, w2.Z)).multiplyScalar(0.5) : new THREE.Vector3(w2.X, 1.0, w2.Z);
     }
@@ -5448,7 +5464,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
     // «COOKIE HQ», «FIRST BANK») queda justo en la franja del titular y asomaba cortado por debajo de las letras en casi todos los
     // planos. Cuando su centro cae en esa franja se quita; en los planos donde se ve entero (más abajo o de lado) se queda.
     for (const o of b.s.children) if (o.userData.wallSign || o.userData.kind === "sign") {   // letrero del sitio, carteles del decorado y cuadros
-      const q = SIGN_V.setFromMatrixPosition(o.matrixWorld).project(c), sy = (1 - q.y) / 2 * H, sx = (q.x + 1) / 2 * W;
+      SIGN_V.setFromMatrixPosition(o.matrixWorld); SIGN_V.y += (o.userData.signY as number) ?? 0;   // los que cuelgan de un pie llevan apuntada su altura
+      const q = SIGN_V.project(c), sy = (1 - q.y) / 2 * H, sx = (q.x + 1) / 2 * W;
       o.visible = !(q.z > -1 && q.z < 1 && sy > SIGN_BAND[0] && sy < SIGN_BAND[1] && sx > -SIGN_SIDE && sx < W + SIGN_SIDE);   // también el que asoma cortado por un lado
     }
     // GENTE CORTADA POR EL BORDE (23-12-2026, pendiente desde el 22-12; vídeo real del apagón: los vecinos de los lados salían con
