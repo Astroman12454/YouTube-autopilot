@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-23-tree-son-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2c0996b3be36d863aca99a",
+      "cover_s": 5.87
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2c0997ff53bdb879a61b7b",
+      "cover_s": 5.87
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2c09970dc2c75ea70e5771",
+      "cover_s": 5.87
+    }
+  },
+  "due_at": "2026-12-23T17:59:07.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798048148/mayday/episodes/2026-12-23-tree-son-01-en/db7534dd532e5ab6ca0d.mp4"
+}
