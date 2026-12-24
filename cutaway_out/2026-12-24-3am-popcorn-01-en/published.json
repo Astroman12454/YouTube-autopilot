@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-24-3am-popcorn-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2d0c102880381f1955772b",
+      "cover_s": 24.73
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2d0c102880381f19557843",
+      "cover_s": 24.73
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2d0c11fbf01ead730f5b88",
+      "cover_s": 24.73
+    }
+  },
+  "due_at": "2026-12-24T19:29:57.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798114317/mayday/episodes/2026-12-24-3am-popcorn-01-en/5e08bf9858fa349318aa.mp4"
+}
