@@ -69,17 +69,17 @@
     "problems": [],
     "warnings": [],
     "motion": {
-      "any_moving_pct": 87.6,
-      "local_moving_pct": 87.4,
-      "dead_pct": 12.4,
+      "any_moving_pct": 86.5,
+      "local_moving_pct": 86.4,
+      "dead_pct": 13.5,
       "longest_dead_s": 0.43,
-      "moving_area_pct": 15.3,
-      "composition_change_s": 1.83,
-      "hard_cuts": 5
+      "moving_area_pct": 14.8,
+      "composition_change_s": 1.9,
+      "hard_cuts": 3
     },
     "duration_s": 51.2,
     "lufs": -14.2,
-    "size_mb": 51.4
+    "size_mb": 51.8
   },
   "audio_sync": {
     "cuts": 9,

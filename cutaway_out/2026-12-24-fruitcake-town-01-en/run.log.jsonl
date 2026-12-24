@@ -1,11 +1,10 @@
-{"ts": "2026-12-24T10:24:09", "event": "episode_valid", "episode": "2026-12-24-fruitcake-town-01-en", "scenes": 10, "words": 133}
-{"ts": "2026-12-24T10:24:09", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
-{"ts": "2026-12-24T10:24:27", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
-{"ts": "2026-12-24T10:24:27", "event": "voice_pauses", "before_s": 69.76, "after_s": 55.32, "removed_s": 14.44, "longest_gap_s": 0.46}
-{"ts": "2026-12-24T10:24:27", "event": "voice_paced", "raw_s": 69.76, "tight_s": 55.32, "tempo": 1.1, "wps": 2.64}
-{"ts": "2026-12-24T10:24:36", "event": "subtitles_forced", "match": 0.992, "words": 133}
-{"ts": "2026-12-24T10:24:36", "event": "photos", "available": 0, "requested": 0}
-{"ts": "2026-12-24T10:24:36", "event": "timeline", "method": "forced", "duration_s": 51.2, "cuts": [4.4, 8.9, 15.43, 20.13, 27.07, 33.07, 37.27, 41.93, 46.33]}
-{"ts": "2026-12-24T10:24:38", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
-{"ts": "2026-12-24T10:55:20", "event": "render_done", "seconds": 1842.6}
-{"ts": "2026-12-24T10:57:11", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 87.6, "local_moving_pct": 87.4, "dead_pct": 12.4, "longest_dead_s": 0.43, "moving_area_pct": 15.3, "composition_change_s": 1.83, "hard_cuts": 5}, "duration_s": 51.2, "lufs": -14.2, "size_mb": 51.4}
+{"ts": "2026-12-24T11:08:50", "event": "episode_valid", "episode": "2026-12-24-fruitcake-town-01-en", "scenes": 10, "words": 133}
+{"ts": "2026-12-24T11:08:50", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-24T11:08:50", "event": "voice_pauses", "before_s": 69.76, "after_s": 55.32, "removed_s": 14.44, "longest_gap_s": 0.46}
+{"ts": "2026-12-24T11:08:52", "event": "voice_paced", "raw_s": 69.76, "tight_s": 55.32, "tempo": 1.1, "wps": 2.64}
+{"ts": "2026-12-24T11:09:01", "event": "subtitles_forced", "match": 0.992, "words": 133}
+{"ts": "2026-12-24T11:09:01", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-24T11:09:01", "event": "timeline", "method": "forced", "duration_s": 51.2, "cuts": [4.4, 8.9, 15.43, 20.13, 27.07, 33.07, 37.27, 41.93, 46.33]}
+{"ts": "2026-12-24T11:09:03", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-24T11:55:40", "event": "render_done", "seconds": 2797.4}
+{"ts": "2026-12-24T11:58:56", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 86.5, "local_moving_pct": 86.4, "dead_pct": 13.5, "longest_dead_s": 0.43, "moving_area_pct": 14.8, "composition_change_s": 1.9, "hard_cuts": 3}, "duration_s": 51.2, "lufs": -14.2, "size_mb": 51.8}
