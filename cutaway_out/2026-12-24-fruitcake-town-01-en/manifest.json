@@ -1,0 +1,89 @@
+{
+  "episode_id": "2026-12-24-fruitcake-town-01-en",
+  "title": "What If Lying About A Gift Made You A Fruitcake?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.992,
+  "duration_s": 51.2,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.4
+    },
+    {
+      "id": "s2",
+      "start_s": 4.4,
+      "seconds": 4.5
+    },
+    {
+      "id": "s3",
+      "start_s": 8.9,
+      "seconds": 6.53
+    },
+    {
+      "id": "s4",
+      "start_s": 15.43,
+      "seconds": 4.7
+    },
+    {
+      "id": "s5",
+      "start_s": 20.13,
+      "seconds": 6.93
+    },
+    {
+      "id": "s6",
+      "start_s": 27.07,
+      "seconds": 6.0
+    },
+    {
+      "id": "s7",
+      "start_s": 33.07,
+      "seconds": 4.2
+    },
+    {
+      "id": "s8",
+      "start_s": 37.27,
+      "seconds": 4.67
+    },
+    {
+      "id": "s9",
+      "start_s": 41.93,
+      "seconds": 4.4
+    },
+    {
+      "id": "s10",
+      "start_s": 46.33,
+      "seconds": 4.87
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 0.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 87.6,
+      "local_moving_pct": 87.4,
+      "dead_pct": 12.4,
+      "longest_dead_s": 0.43,
+      "moving_area_pct": 15.3,
+      "composition_change_s": 1.83,
+      "hard_cuts": 5
+    },
+    "duration_s": 51.2,
+    "lufs": -14.2,
+    "size_mb": 51.4
+  },
+  "audio_sync": {
+    "cuts": 9,
+    "on_beat_pct": 77.8,
+    "median_offset_ms": 61
+  }
+}
