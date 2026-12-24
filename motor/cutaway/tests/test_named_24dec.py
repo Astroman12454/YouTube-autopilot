@@ -16,7 +16,7 @@ import { build } from "esbuild"; import path from "node:path"; import { mkdtempS
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "named-")), "s.mjs");
-await build({ stdin: { contents: 'export {__rigTest as R, touchOne, shotFor, namedSide, SIDE_FROM, NAMED_OK, handWorld} from "./Toon3D"; export {namedPieces, wordsIn} from "./Named"; export {heap, HEAPS} from "./Heaps"; export {rocked, mouthFor} from "./Gestures"; export {twoLines, signHeight} from "./ClaySigns"; export {setGestureMouth} from "./ClaySpeech"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src"), loader: "ts" }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
+await build({ stdin: { contents: 'export {__rigTest as R, touchOne, shotFor, namedSide, SIDE_FROM, NAMED_OK, handWorld} from "./Toon3D"; export {namedPieces, wordsIn} from "./Named"; export {heap, HEAPS} from "./Heaps"; export {rocked, mouthFor} from "./Gestures"; export {twoLines, signHeight} from "./ClaySigns"; export {setGestureMouth} from "./ClaySpeech"; export {BEAT} from "./Beat"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src"), loader: "ts" }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const M = await import(pathToFileURL(out).href), { R, THREE } = M; M.setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d"]);
 const res = { heaps: {}, shots: {}, touch: {} };
@@ -26,6 +26,9 @@ try { M.heap({ mesh: () => {} }, new THREE.Group(), { of: "dragons" }, 1); res.b
 const set = (n) => { const b = R.SETS[n](); b.s.updateMatrixWorld(true); return b.s; };
 const cn = set("toon_cakenews"); res.kinds = M.namedPieces(cn.userData.piezas, "THE MAYOR LIVE ON TV").map((p) => p.kind); res.none = M.namedPieces(cn.userData.piezas, "NOBODY SAYS A WORD").length;
 res.shots.tv = R.shotFor(cn, "toon_cakenews", 0, "THE MAYOR LIVE ON TV", [0.35], 0.33); res.shots.quiet = R.shotFor(cn, "toon_cakenews", 0, "NOBODY SAYS A WORD", [0.35], 0.33); res.side = M.namedSide(cn, "toon_cakenews", res.shots.tv.shot, "LIVE ON TV", 0.35, 0.33);
+// el mismo sitio, montado con el protagonista de otra escena todavía puesto: tiene que salir igual y elegir el mismo plano
+{ const T = "THE REINDEER LOOK AT YOU", pick = (q) => [0, 1, 2, 3].map((k) => R.shotFor(q, "toon_napsleigh", k, T, [0.55], 0.33, 1.3, true).shot), a = pick(set("toon_napsleigh")); Object.assign(M.BEAT, { on: true, x: 3.1, z: 1.4, bt: 2, close: 0.5 }); const dirty = set("toon_napsleigh"), b2 = pick(dirty); M.BEAT.on = false;
+  res.same = [a, b2]; res.faces = [set("toon_napsleigh"), dirty].map((q) => q.userData.piezas.filter((p) => p.face).map((p) => [p.kind, p.face.x.toFixed(3), p.face.z.toFixed(3)].join())); }
 const nap = set("toon_napcouch"), w = { X: -0.9, Z: 1 }, room = { hx: 4.5, z0: -3, z1: 4 };
 const slim = (q) => q && { X: q.X, Z: q.Z, pair: q.pair, gap: q.gap, dz: q.dz, dy: q.dy, at: q.at };
 res.touch = { shake: slim(M.touchOne(nap, "shake", w, "YOU SHAKE HIM", room)), hug: slim(M.touchOne(nap, "hug", w, "", room)), stand: M.touchOne(nap, "stand", w, "HIM", room), cord: M.touchOne(nap, "pull", w, "YOU PULL THE CORD", room), pull: slim(M.touchOne(nap, "pull", w, "YOU PULL HIM", room)), empty: M.touchOne(set("toon_living"), "hug", w, "", room) };
@@ -119,3 +122,11 @@ def test_long_names_split_in_two_balanced_lines(eng):
     for q in (two[0], two[1], two[3]):
         assert len(q) == 2 and max(map(len, q)) <= 2.6 * min(map(len, q)), q
     assert eng["high"][1] > 1.4 * eng["high"][0]
+
+
+def test_a_set_is_the_same_whoever_painted_before(eng):
+    """Visto en el vídeo entero: el reno salía o no según qué fotograma hubiera pintado antes la misma pestaña."""
+    assert eng["same"][0] == eng["same"][1] and eng["faces"][0] == eng["faces"][1] and len(eng["faces"][0]) == 2
+    toon = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert "setCamAngle(0); setWideFrame(false); freshBeat(); return (SETS[name]" in toon
+    assert "const shot = useMemo(() => (mine()," in toon and "const saidSide = useMemo(() => (mine()," in toon

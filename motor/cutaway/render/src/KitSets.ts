@@ -42,6 +42,9 @@ const nearHim = (k: O, g: O, o: O, x: number, z: number) => { if (o.near === und
 export const CROWD = { on: false, x: 0, z: 0, since: 0, strong: false, stink: false, act: "" };   // act: el acto del campo «crowd» del beat (22-12-2026)   // stink: se apartan tapándose la nariz (21-12-2026)
 /** Clima del beat en un exterior (lo pone Toon3D antes de animar el sitio): la gente de fondo reacciona a la lluvia, la nieve y el viento. */
 export const WEATHER = { w: "" };
+/** Sin nadie delante: un sitio se monta siempre igual, lo pinte la pestaña que lo pinte. Si quedaba puesto el protagonista de la escena anterior, los animales
+ *  nacían mirándole a él, y el plano que enseña al reno salía distinto según qué fotograma se hubiera hecho antes (24-12-2026, visto en el vídeo entero). */
+export const freshBeat = () => { Object.assign(BEAT, { on: false, x: 0, z: 0, bt: 0, close: 1 }); Object.assign(CROWD, { on: false, x: 0, z: 0, since: 0, strong: false, stink: false, act: "" }); WEATHER.w = ""; ALARM.bt = 99; };
 export type CrowdUp = ((t: number) => void) & { crowd?: boolean };
 
 export type KitPlace = {
@@ -81,7 +84,7 @@ export function installKitSets(A: O) {
       A.HORIZON[name] = hex(p.horizon ?? p.sky?.[1], 0xe2f3ff);
       if (p.bare) A.BARE.add(name);
     }
-    A.SETS[name] = () => build(A, p, name, z0, hx);
+    A.SETS[name] = () => { freshBeat(); return build(A, p, name, z0, hx); };
   }
   void THREE;
 }
@@ -1662,7 +1665,7 @@ export const PROPS: Record<string, PropFn> = {
     k.box(2.7, 0.34, 0.95, d, 0, 0.21, 0, 0.09, g); [-0.62, 0.62].forEach((q) => k.box(1.2, 0.2, 0.86, c, q, 0.46, 0.03, 0.09, g)); k.box(2.7, 0.66, 0.24, c, 0, 0.72, -0.4, 0.1, g); [-1.32, 1.32].forEach((q) => { k.box(0.26, 0.66, 0.98, d, q, 0.36, 0, 0.1, g); }); [-1.2, 1.2].forEach((a) => [-0.36, 0.36].forEach((b) => k.cyl(0.035, 0.025, 0.08, 0x3a2414, a, 0.04, b, g, 8))); if (o.empty) return;
     const rl = k.group(0, 0, 0, g), m = k.group(0.62, 0.6, 0.06, rl), e = A.setActor?.(k, "santa", { pose: "lie", mood: "dead", fx: 0.3 }); if (!e) return; g.userData.touch = { x: -0.46, y: 0.84, z: 0.16, front: 0.56, feet: 1 }; g.userData.roll = rl; m.rotation.y = Math.PI / 2; e.root.removeFromParent(); m.add(e.root); e.run(0);
     const bu = new A.THREE.Mesh(new A.THREE.SphereGeometry(0.09, 16, 12), new A.THREE.MeshBasicMaterial({ color: 0xdff2ff, transparent: true, opacity: 0.55, depthWrite: false })); g.add(bu); const Z = [0, 1, 2].map(() => { const l = k.group(0, 0, 0, g); l.userData.air = true; k.box(0.18, 0.045, 0.03, 0xffffff, 0, 0.08, 0, 0.008, l); k.box(0.18, 0.045, 0.03, 0xffffff, 0, -0.08, 0, 0.008, l); const dg = k.box(0.2, 0.045, 0.03, 0xffffff, 0, 0, 0, 0.008, l); dg.rotation.z = 0.82; return l; });
-    k.ups.push((t: number) => { e.run(t); const u = 0.5 + 0.5 * Math.sin(t * 2.4); m.scale.set(1, 1 + 0.045 * u, 1); bu.position.set(-0.62, 1.0, 0.3); bu.scale.setScalar(0.35 + 0.95 * u); Z.forEach((l: O, i: number) => { const v = (t * 0.45 + i / 3) % 1; l.position.set(-0.8 - 0.35 * v + 0.08 * Math.sin(v * 9), 1.16 + 0.95 * v, 0.3); l.scale.setScalar(0.5 + 0.9 * v); l.visible = v < 0.95; }); }); if (o.focus) { const f = k.group(-0.25, 1.0, 0.3, g); f.userData.dist = 4.6; k.focus = f; } },
+    k.ups.push((t: number) => { e.run(t); const u = 0.5 + 0.5 * Math.sin(t * 2.4); m.scale.set(1, 1 + 0.045 * u, 1); bu.position.set(-0.62, 1.0, 0.3); bu.scale.setScalar(0.35 + 0.95 * u); Z.forEach((l: O, i: number) => { const v = (t * 0.45 + i / 3) % 1; l.position.set(-0.8 - 0.62 * v + 0.08 * Math.sin(v * 9), 1.16 + 0.62 * v, 0.3); l.scale.setScalar((0.5 + 0.8 * v) * Math.min(1, (1 - v) / 0.16)); l.visible = v < 0.97; }); }); /* se quedan debajo del titular y se van encogiendo, no de golpe */ if (o.focus) { const f = k.group(-0.25, 1.0, 0.3, g); f.userData.dist = 4.6; k.focus = f; } },
   popcorn_oven(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "counter"); nearHim(k, g, o, x, z); k.box(1.5, 0.9, 0.65, 0x8a5a34, 0, 0.45, 0, 0.02, g); k.box(1.6, 0.06, 0.72, 0xe8e4da, 0, 0.93, 0, 0.02, g); [-0.38, 0.38].forEach((q) => { k.box(0.68, 0.72, 0.03, 0xa06a3e, q, 0.46, 0.33, 0.02, g); k.ball(0.03, 0xc8ccd4, q * 0.3, 0.6, 0.36, g); });   // microondas con las palomitas estallando y el reloj (24-12-2026)
     const m = k.group(0, 0.96, 0, g); k.box(1.12, 0.66, 0.5, 0x2a2d36, 0, 0.33, 0, 0.04, m); const win = k.box(0.72, 0.5, 0.02, 0xffc860, -0.15, 0.33, 0.255, 0.02, m); (win.material as O).emissive = new A.THREE.Color(0xffa030); (win.material as O).emissiveIntensity = 0.7; const bag = k.box(0.3, 0.2, 0.05, 0xf8f4ea, -0.15, 0.22, 0.28, 0.04, m); k.box(0.31, 0.05, 0.055, 0xd6262e, -0.15, 0.22, 0.281, 0.01, m);
     const l = A.label(k, [o.time ?? "0:59"], 0.24, 0.13, "#0a140c", o.time === "0:01" ? "#ff4a3a" : "#4aff8a", 0, 0, 0); if (l) { l.removeFromParent(); l.position.set(0.41, 0.5, 0.262); m.add(l); } for (let i = 0; i < 9; i++) k.box(0.05, 0.035, 0.02, 0x8a909c, 0.34 + (i % 3) * 0.07, 0.36 - Math.floor(i / 3) * 0.06, 0.255, 0.006, m);

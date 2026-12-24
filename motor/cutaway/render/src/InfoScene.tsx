@@ -1206,7 +1206,9 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const bigProp = (Array.isArray(cur.b.graphic) ? cur.b.graphic : [cur.b.graphic]).some((g) => ["gift", "turkey", "ham", "vacuum", "six_socks", "three_sweater", "trash_bag", "pizza_box", "fruitcake"].includes(String((g as { prop?: string } | undefined)?.prop)));   // lo grande no se acerca (24-12-2026): el regalo llenaba la pantalla de rojo y tapaba la cara 2,5 s en el gancho
   const propCut = !!shot?.extra && !bigProp && !overlay2d(cur.b) && propNamed(cur.gr, cur.b as Record<string, unknown>);
   // PLANO CORTO DE UN OBJETO DEL DECORADO, SOLO (n.º 28): igual que el de la mano, pero con el objeto de detalle del sitio (el jamón de la mesa…)
-  const setCut = !!shot?.extra && !propCut && !overlay2d(cur.b) && !(cur.b as { insert?: string }).insert && cur.bg.startsWith("toon_") && namesAny(focusWords(cur.bg), cur.b as Record<string, unknown>);
+  // …salvo que la frase de al lado ya lo enseñe de cerca: «SANTA IS ASLEEP / ON YOUR COUCH» eran dos segundos de la misma imagen (24-12-2026)
+  const shownNear = [k - 1, k + 1].some((j) => !!st[j] && st[j].bg === cur.bg && !!(st[j].b as { insert?: string }).insert);
+  const setCut = !!shot?.extra && !propCut && !shownNear && !overlay2d(cur.b) && !(cur.b as { insert?: string }).insert && cur.bg.startsWith("toon_") && namesAny(focusWords(cur.bg), cur.b as Record<string, unknown>);
   const camMove = propCut ? "prop" : open0 && beatCam === "whip" ? undefined : beatCam ?? (slowmo ? "orbit" : undefined);
   const punch = 1 + 0.025 * Math.exp(-bt * 5) * (k > 0 ? 1 : 0);
   const impact = has("impact_frame") && !open0 && cur.bg.startsWith("toon_") && k === (v.reveal ? 0 : st.length - 1);
