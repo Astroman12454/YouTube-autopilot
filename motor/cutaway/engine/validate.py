@@ -2224,6 +2224,10 @@ def _toks(x) -> set[str]:
     return set(re.findall(r"[a-z]{3,}", str(x).lower().replace("_", " ")))
 
 
+# Papeles que se leen (pieza `paper`, render/src/Papers.ts): cómo los llama un guion
+PAPER_IS = {"note": "note", "receipt": "receipt bill invoice check", "letter": "letter notice mail contract lawsuit", "fine": "fine ticket citation", "list": "list"}
+
+
 def _place_words(bg: str) -> set[str]:
     global _PLACE_WORDS
     if _PLACE_WORDS is None:
@@ -2233,6 +2237,8 @@ def _place_words(bg: str) -> set[str]:
                 w = _toks(pl.get("name", "")) | _toks(pl.get("desc", "")) | _toks(pl.get("sign", ""))
                 for pr in pl.get("props") or []:
                     w |= _toks(pr[0] if isinstance(pr, list) and pr else pr)
+                    if isinstance(pr, list) and pr[:1] == ["paper"]:   # papel que se lee: cuenta por lo que es (24-12-2026)
+                        w |= _toks(PAPER_IS.get(str((pr[-1] if isinstance(pr[-1], dict) else {}).get("of", "note")), ""))
                 _PLACE_WORDS["toon_" + str(pl.get("name"))] = w
         except (OSError, ValueError):
             pass

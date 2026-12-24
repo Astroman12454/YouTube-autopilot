@@ -16,7 +16,7 @@ import { build } from "esbuild"; import path from "node:path"; import { mkdtempS
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "named-")), "s.mjs");
-await build({ stdin: { contents: 'export {__rigTest as R, touchOne, shotFor, namedSide, SIDE_FROM, NAMED_OK, handWorld} from "./Toon3D"; export {namedPieces, wordsIn} from "./Named"; export {heap, HEAPS} from "./Heaps"; export {rocked, mouthFor} from "./Gestures"; export {twoLines, signHeight} from "./ClaySigns"; export {setGestureMouth} from "./ClaySpeech"; export {BEAT} from "./Beat"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src"), loader: "ts" }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
+await build({ stdin: { contents: 'export {__rigTest as R, touchOne, shotFor, namedSide, SIDE_FROM, NAMED_OK, handWorld} from "./Toon3D"; export {namedPieces, wordsIn} from "./Named"; export {heap, HEAPS} from "./Heaps"; export {rocked, mouthFor, donLift} from "./Gestures"; export {hatPass} from "./Cartoon"; export {headTopPx} from "./Framing"; export {twoLines, signHeight} from "./ClaySigns"; export {setGestureMouth} from "./ClaySpeech"; export {BEAT} from "./Beat"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src"), loader: "ts" }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const M = await import(pathToFileURL(out).href), { R, THREE } = M; M.setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d"]);
 const res = { heaps: {}, shots: {}, touch: {} };
@@ -35,6 +35,9 @@ res.touch = { shake: slim(M.touchOne(nap, "shake", w, "YOU SHAKE HIM", room)), h
 { const k = new R.Kit(); k.s = new THREE.Scene(); const e = R.buildRocco3D(k), q = res.touch.shake; e.root.visible = true; e.pose({ fx: 0.5, mood: "angry", pose: "shake", bt: 0.9, from: "stand", pair: q.pair, gap: q.gap, wrap: 0.2, dz: q.dz, dy: q.dy, turn: -1 }, 3, 0, q.X, q.Z);
   e.root.updateMatrixWorld(true); const hs = []; e.root.traverse((o) => { if (o.userData.handRig) { const p = o.getWorldPosition(new THREE.Vector3()); hs.push([p.x, p.y, p.z]); } }); res.hands = hs; }
 res.two = ["THE PRIZE TEAM", "MEGA CLUB WAREHOUSE", "BAR", "FIRST NATIONAL BANK", "ACME"].map((q) => M.twoLines(q)); res.high = [M.signHeight(1), M.signHeight(2)];
+// ponerse el sombrero: las manos van en el ala mientras baja, y la altura que se mide para el encuadre no cambia
+{ const k = new R.Kit(); k.s = new THREE.Scene(); const e = R.buildRocco3D(k); e.root.visible = true; let head = null; e.root.traverse((o) => { if (!head && o.userData.head) head = o; }); const cam = new THREE.PerspectiveCamera(37, 9 / 16, 0.1, 100); cam.position.set(0, 1.6, 7); cam.lookAt(0, 1.2, 0); cam.updateMatrixWorld(); res.don = [];
+  for (const bt of [0.12, 0.3, 0.46, 0.55]) { e.pose({ fx: 0.5, mood: "smug", pose: "stand", bt, from: "stand", don: true }, 3 + bt, 0, 0, 0); M.hatPass(e.root, "santa", bt, true); k.s.updateMatrixWorld(true); const hands = []; e.root.traverse((o) => { if (o.userData.handRig) hands.push(head.worldToLocal(o.getWorldPosition(new THREE.Vector3())).toArray()); }); res.don.push({ bt, lift: M.donLift(bt), hands, top: M.headTopPx(cam, head) }); } }
 res.rock = [0.2, 0.35, 0.5, 0.65].map((t) => M.rocked("shake", t)); res.rockStand = M.rocked("stand", 1); res.shove = [M.rocked("shove", 0.1), M.rocked("shove", 0.4)];
 console.log("JSON" + JSON.stringify(res));
 """
@@ -130,3 +133,19 @@ def test_a_set_is_the_same_whoever_painted_before(eng):
     toon = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     assert "setCamAngle(0); setWideFrame(false); freshBeat(); return (SETS[name]" in toon
     assert "const shot = useMemo(() => (mine()," in toon and "const saidSide = useMemo(() => (mine()," in toon
+
+
+def test_he_puts_the_hat_on_with_his_hands(eng):
+    """«YOU PUT ON THE HAT» y salía ya puesto."""
+    d = eng["don"]
+    assert d[0]["lift"] > 0.2 and d[2]["lift"] == 0 and d[3]["lift"] == 0
+    for q in d[1:3]:                                                                          # antes de 0,26 s aún viene del gesto anterior
+        for x, y, _ in q["hands"]:
+            assert 0.2 < abs(x) < 0.62 and abs(y - (0.44 + q["lift"])) < 0.24, q     # cada mano a su lado del ala
+    assert max(q["top"] for q in d) - min(q["top"] for q in d) < 30, [q["top"] for q in d]   # la imagen no sube y baja con el gorro
+    info = (SRC / "InfoScene.tsx").read_text(encoding="utf-8")
+    rx = re.compile(re.search(r"export const DON = /(.+)/i;", info).group(1), re.I)
+    for t in ("you put on the hat", "he puts the crown on", "you slap it on", "they crown you king", "you try on a hat"):
+        assert rx.search(t), t
+    for t in ("you put the cookies away", "crown jewels", "you wear a mask", "he puts it down"):
+        assert not rx.search(t), t

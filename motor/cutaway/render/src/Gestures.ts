@@ -12,7 +12,7 @@ import { hash, noise } from "./Natural";
 import type { BodyParts } from "./Body";
 
 type Arm = { sh?: THREE.Object3D; el: THREE.Object3D };
-export type GP = { pose: string; bt: number; fx?: number; from?: string; mood?: string; prop?: string; turn?: number; heading?: number; dur?: number; nib?: boolean; pair?: number; gap?: number; wrap?: number; dz?: number; dy?: number; knock?: number; pole?: boolean; cues?: unknown[] };
+export type GP = { pose: string; bt: number; fx?: number; from?: string; mood?: string; prop?: string; turn?: number; heading?: number; dur?: number; nib?: boolean; pair?: number; gap?: number; wrap?: number; dz?: number; dy?: number; knock?: number; pole?: boolean; don?: boolean; cues?: unknown[] };
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const sm = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); };
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -130,6 +130,14 @@ export function holdOne({ p, q, t, e, open }: H, ps: string) {
   else if (p.prop === "foam_finger") handTo(A, V(sd * (0.4 + 0.1 * Math.sin(t * 5.4)), 1.22, 0.1), sd, k, V(1, 0, -0.2));
   else handTo(A, V(sd * 0.34, (HELD_FLAT.has(p.prop) ? 0.17 : 0.27) + 0.018 * noise(t * 0.9, 3 + s) + 0.03 * open, HELD_FLAT.has(p.prop) ? 0.36 : 0.4), sd, k, V(0.7, -1, -0.4));
   if (ps === "talk" && !p.cues?.length) { const a = t * 1.5 + s; handTo(free, V(-sd * (0.36 + 0.12 * noise(a, 41)), 0.26 + 0.2 * noise(a * 1.2, 7) + 0.1 * open, 0.36 + 0.07 * noise(a, 19)), -sd, 0.9 * k, V(0.9, -0.6, -0.1)); }
+}
+/** PONERSE EL SOMBRERO (24-12-2026, vídeo de Papá Noel: «YOU PUT ON THE HAT» y salía ya puesto). Con las dos manos en el ala lo baja desde encima de la cabeza, se lo
+ *  encaja de golpe a los DON_S y luego hace el gesto que tocaba. `donLift` = a qué altura va (unidades de la cabeza): lo usan las manos y el sombrero (Cartoon.hatPass). */
+export const DON_S = 0.46;
+export const donLift = (bt: number) => { const u = Math.max(0, Math.min(1, (bt - 0.12) / (DON_S - 0.12))); return 0.27 * (1 - u * u * (3 - 2 * u)); };
+export function donHat({ q, bt, p }: H) {
+  if (!p.don || bt > DON_S + 0.5) return; const k = 1 - sm((bt - DON_S - 0.14) / 0.3), y = 0.44 + donLift(bt), hit = bt > DON_S ? Math.exp(-(bt - DON_S) * 9) : 0; q.head.rotation.x += 0.13 * hit; q.torso.position.y -= 0.02 * hit;
+  handTo(q.LA, at(q, -0.36, y, 0.14), -1, k, V(1, 0.1, -0.2)); handTo(q.RA, at(q, 0.36, y, 0.14), 1, k, V(1, 0.1, -0.2));
 }
 // ------------------------------------------------------------------ gestos A DOS
 /** ENTRE DOS, HACIA EL OTRO (24-12-2026, vídeo real del pavo: «IT HUGS YOU» y el mapache abrazaba el aire del lado contrario; hoja de parejas:

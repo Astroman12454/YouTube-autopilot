@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { FALL_AT } from "./Gestures";
+import { FALL_AT, donLift, DON_S } from "./Gestures";
 import { cloudShape, dropGeo, flameGeo, puffScale, streakGeo } from "./FxShapes";
 import { HAND_RIG } from "./ClayArms";
 import { buildHats, skullOf } from "./Hats";
@@ -420,8 +420,12 @@ export function buildEmanata(scene: THREE.Scene, hide: Set<THREE.Material>) {
       const sp = popScale(bt * 1.4), out = bt > 0.85 ? Math.max(0, 1 - (bt - 0.85) / 0.25) : 1;
       s.position.set(p.x + side * 0.54, p.y - 0.32 + 0.1 * sp, p.z + 0.1); s.scale.setScalar((k === "angry" || k === "scared" ? 0.62 : 0.54) * sp * out);   // al lado de la cabeza (24-12-2026): encima caía detrás del titular y se leía «#I FLY IN»
     });
-  } };
+  },
+  /** Con la cámara ya puesta: el signo que asomaba cortado por el borde se arrima a la cabeza lo justo para caber (24-12-2026, el «?» de la cena con la suegra). */
+  fit(cam: THREE.Camera) { Object.values(sprites).forEach((s) => { if (!s.visible) return; const h = s.scale.x * 0.37, y = s.position.y, z = s.position.z, a = EM_V.set(s.position.x - h, y, z).project(cam).x, b = EM_V.set(s.position.x + h, y, z).project(cam).x, w = b - a;
+    if (w > 0.01) s.position.x += (a < -0.97 ? (-0.97 - a) / w : b > 0.97 ? (0.97 - b) / w : 0) * 2 * h; }); } };
 }
+const EM_V = new THREE.Vector3();
 
 /** ¡ZAS! Estrella de golpe de tebeo (24-12-2026): sale donde da algo que se lanza o un puñetazo, 0,26 s. Amarilla con el centro blanco y el
  *  borde de tinta, como las de los dibujos; antes el objeto llegaba al otro y no pasaba nada en pantalla. */
@@ -794,7 +798,7 @@ export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", 
 /** Con qué se construyen los sombreros (el Kit de Toon3D: mismo material y mismo contorno que el resto del cuerpo). */
 let hatKit: (() => Tailor) | null = null;
 export const setHatKit = (f: () => Tailor) => { hatKit = f; };
-export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: number) {
+export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: number, don = false) {
   const head = memo(root, "head", () => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h as THREE.Object3D | null; });
   if (!head) return;
   const cap = memo(root, "cap", () => { let c: THREE.Object3D | null = null; head.traverse((o) => { if (!c && o.userData.jig === "hat") c = o; }); return c as THREE.Object3D | null; });
@@ -820,6 +824,8 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
       box(0.06 * R, 0.24 * R, 0.24 * R, -X - 0.03 * R, 0.55 * R, 0.4 * R, tp); out.armor = g; }
     return out;
   });
-  if (cap) cap.visible = !hat || hat === "sunglasses";
-  Object.entries(hats).forEach(([k, g]) => { g.visible = k === hat; if (g.visible) g.scale.setScalar(Math.max(0.01, popScale(bt + 0.3))); });
+  if (cap) cap.visible = !hat || hat === "sunglasses" || (don && bt < DON_S - 0.04);   // la gorra de antes, hasta que le cae el otro encima
+  Object.entries(hats).forEach(([k, g]) => { g.visible = k === hat; const y0 = (g.userData.y0 ??= g.position.y) as number; g.position.y = y0; g.userData.donUp = don && g.visible ? donLift(bt) : 0; if (!g.visible) return;
+    if (!don) { g.scale.setScalar(Math.max(0.01, popScale(bt + 0.3))); return; }
+    const a = bt - DON_S, sq = a > 0 ? Math.exp(-a * 7) * Math.cos(a * 24) : 0; g.position.y = y0 + g.userData.donUp; g.scale.set(1 + 0.1 * sq, 1 - 0.2 * sq, 1 + 0.1 * sq); });   // se lo baja él con las manos y al encajar se achafa y rebota
 }

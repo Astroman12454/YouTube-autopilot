@@ -493,7 +493,8 @@ pegar, dar, quitar y tirar, necesitan al otro personaje en el mismo beat (o un p
 se prepara para salir corriendo → ready y en el beat siguiente run). El `mood` cambia cómo anda, corre, se sienta y grita: ponlo siempre. Perro y gato
 (`who: dog|cat`): run, walk, sit, plead (pide), wave (da la pata), cheer (botes), eat, lie.
 Busca antes de escribir: `python3 -m cutaway.engine.catalogo <palabras de la frase>` lista todo lo que el motor ya sabe enseñar y cómo se pide. Si dices una
-cantidad enorme (forty waffles, a million cookies), el sitio lleva la montaña: pieza `heap`.
+cantidad enorme (forty waffles, a million cookies), el sitio lleva la montaña: pieza `heap`. Si hay una nota, un tique, una carta, una multa o una lista que leer,
+el sitio lleva `["paper", 0, 1, 0, {{"of": "note|receipt|letter|fine|list", "text": ["WE NEED", "*TO TALK", "- MOM"]}}]` y el beat `"insert": "paper"`: se ve en sus manos.
 Recursos de dibujos (úsalos cuando encajen, como mucho 1–2 de cada por vídeo): en un beat `"freeze": "YEP. THAT'S ME."` (imagen congelada con
 rótulo y flecha, para el giro); en la mascota `"pov": true` (plano en primera persona: «you grab…», «you eat…»), `"sides": {{"left": "EGO",
 "right": "WALLET", "talk": "left"}}` (dos bandos discutiendo sobre sus hombros), `"glance": "left|right|up|down|cam"`; y `"grade": "party|boss|power|sad|night|sunset|warm|cool"`

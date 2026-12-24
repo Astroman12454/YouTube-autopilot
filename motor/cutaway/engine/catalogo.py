@@ -42,7 +42,7 @@ def pieces() -> dict[str, list[str]]:
     body = src[src.index("export const PROPS"):]
     found = list(re.finditer(r"^  ([a-z][a-z0-9_]*)\(A, k, x, z, ry, o\)", body, re.M))
     return {m.group(1): sorted(set(re.findall(r"\bo\.([a-zA-Z][a-zA-Z0-9]*)\b", body[m.end():(found[i + 1].start() if i + 1 < len(found) else m.end() + 4000)])) - {"near"})
-            for i, m in enumerate(found)}
+            for i, m in enumerate(found) if m.group(1) != "gift_note"}   # nombre viejo de `paper`
 
 
 @lru_cache(maxsize=1)
@@ -69,6 +69,8 @@ def entries() -> list[tuple[str, str, str]]:
     out += [("Escenas montadas (`stage`, con `:paso`)", k, f'"stage": "{k}"' + (f' — pasos: {", ".join(str(s.get("n")) for s in st["steps"])}' if st.get("steps") else "")) for k, st in V.STAGES.items()]
     heaps = re.findall(r"^  ([a-z_]+): \{ size:", (SRC / "Heaps.ts").read_text(encoding="utf-8"), re.M)
     out += [("Montañas de algo (pieza `heap`)", h, f'["heap", x, z, 0, {{"of": "{h}", "w": 4, "h": 3}}]') for h in heaps]
+    out += [("Papeles que se leen (pieza `paper`; de cerca con `\"insert\": \"paper\"` en el beat)", says.replace(" ", "_"), f'["paper", 0, 1, 0, {{"of": "{k}", "text": ["WE NEED", "*TO TALK", "- MOM"]}}] en el sitio + "insert": "paper" en el beat')
+            for k, says in V.PAPER_IS.items()]
     out += [("Piezas de los sitios (en `props` de kit_places.json)", k, f'["{k}", x, z, giro{", {" + ", ".join(o) + "}" if o else ""}]') for k, o in pieces().items()]
     try:
         out += [("Sitios (`bg`)", "toon_" + str(p["name"]), f'{p.get("desc", "")}') for p in json.loads((SRC / "kit_places.json").read_text(encoding="utf-8"))["places"]]

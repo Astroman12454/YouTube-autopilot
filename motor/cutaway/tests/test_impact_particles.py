@@ -18,4 +18,6 @@ def test_only_with_upgrade_and_never_on_cover():
     toon = (ROOT / "render/src/Toon3D.tsx").read_text()
     assert "fx.update(sb && w1 && !insert" in toon and "!stF ?" in toon     # nunca en los planos de detalle (ni en los de la acción)
     p = (ROOT / "render/src/Particles.ts").read_text()
-    assert "nunca delante de la cara" in p and "BURST_S = 0.7" in p
+    assert "nunca delante de la cara" in p and "BURST_S = 0.7 + FALL_AT" in p
+    # 24-12-2026: nubes con forma de dibujo en los pies; nada al llevarse la mano a la frente, y sin estrellas ni chispas
+    assert "cloudShape(i)" in p and "SphereGeometry" not in p and '"facepalm"' not in p and "starGeo" not in p and '"sparks"' not in p

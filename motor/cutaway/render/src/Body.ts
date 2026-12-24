@@ -9,7 +9,7 @@
 import * as THREE from "three";
 import { hash, hits, noise, seedOf, type Arms } from "./Natural";
 import { RUN_K, WALK_K } from "./Gait";
-import { CLAP_W, HANDS, WHOLE, armShot, blendArm, chinUp, duo, enter, holdOne, laughFold, stretchArm } from "./Gestures";
+import { CLAP_W, HANDS, WHOLE, armShot, blendArm, chinUp, donHat, duo, enter, holdOne, laughFold, stretchArm } from "./Gestures";
 
 type LegP = { hip: THREE.Object3D; knee: THREE.Object3D };
 type ArmP = { sh?: THREE.Object3D; el: THREE.Object3D };
@@ -158,7 +158,7 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
   else if (ps === "scream" && mood === "angry") { torso.rotation.x = 0.2 + 0.08 * Math.max(0, Math.sin(bt * 9)); head.rotation.x -= 0.12; torso.rotation.z += 0.014 * Math.sin(t * 44); dy += 0.05 + 0.04 * Math.max(0, Math.sin(bt * 9)); }
   if (p.knock !== undefined && p.knock >= 0) { const im = Math.exp(-p.knock * 8) * Math.sin(Math.min(Math.PI, p.knock * 22) + 0.35); torso.rotation.x -= 0.2 * im; head.rotation.x -= 0.3 * im; head.rotation.z += (p.pair ?? 1) * 0.12 * im; }   // le acaba de llegar un golpe
   if (!sit) plant(q, dx, dy, tap, flat);
-  chinUp(q, ps); if (D) D.hands(); else HANDS[ps]?.(H); holdOne(H, ps);
+  chinUp(q, ps); if (D) D.hands(); else HANDS[ps]?.(H); holdOne(H, ps); donHat(H);
 }
 
 /** Articulaciones de un personaje: los grupos (no las mallas ni los objetos que lleva en la mano, que tienen su propia lógica). */

@@ -29,6 +29,7 @@ import { screenShow, showFor, type Show } from "./ScreenShows";
 import { paintPlate } from "./Art";
 import { noise } from "./Natural";
 import { heap } from "./Heaps";
+import { heldPaper, paperMesh, PAPERS, type Paper } from "./Papers";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -44,7 +45,7 @@ export const CROWD = { on: false, x: 0, z: 0, since: 0, strong: false, stink: fa
 export const WEATHER = { w: "" };
 /** Sin nadie delante: un sitio se monta siempre igual, lo pinte la pestaña que lo pinte. Si quedaba puesto el protagonista de la escena anterior, los animales
  *  nacían mirándole a él, y el plano que enseña al reno salía distinto según qué fotograma se hubiera hecho antes (24-12-2026, visto en el vídeo entero). */
-export const freshBeat = () => { Object.assign(BEAT, { on: false, x: 0, z: 0, bt: 0, close: 1 }); Object.assign(CROWD, { on: false, x: 0, z: 0, since: 0, strong: false, stink: false, act: "" }); WEATHER.w = ""; ALARM.bt = 99; };
+export const freshBeat = () => { Object.assign(BEAT, { on: false, x: 0, z: 0, bt: 0, close: 1, insert: false }); Object.assign(CROWD, { on: false, x: 0, z: 0, since: 0, strong: false, stink: false, act: "" }); WEATHER.w = ""; ALARM.bt = 99; };
 export type CrowdUp = ((t: number) => void) & { crowd?: boolean };
 
 export type KitPlace = {
@@ -231,7 +232,7 @@ const faceOf = (A: O, o: O) => { let h = o.userData.cara as O | undefined; const
 /** Qué hay en el sitio y dónde, antes de fundir las mallas: para colocar la cámara según lo que nombra el titular (Named.ts). */
 function listPieces(A: O, k: O) {
   k.s.updateMatrixWorld(true); const out: O[] = [];
-  for (const o of k.s.children as O[]) { const kind = o.userData.pieza ?? o.userData.kind; if (!kind || o.userData.near || o.userData.plane || o.userData.dome) continue; const box = new A.THREE.Box3().setFromObject(o); if (!box.isEmpty()) out.push({ kind: String(kind), box, own: !!o.userData.pieza, obj: o, face: faceOf(A, o) }); }
+  for (const o of k.s.children as O[]) { const kind = o.userData.pieza ?? o.userData.kind; if (!kind || o.userData.near || o.userData.onlyInsert || o.userData.plane || o.userData.dome) continue; const box = new A.THREE.Box3().setFromObject(o); if (!box.isEmpty()) out.push({ kind: String(kind), box, own: !!o.userData.pieza, obj: o, face: faceOf(A, o) }); }
   k.s.userData.piezas = out;
 }
 /** NADA DELANTE DE UN CARTEL (24-12-2026, repaso entero del motor). Medido con rayos en los 546 sitios (`tools/sign_view.mjs`): en 90 algo
@@ -373,12 +374,13 @@ const C = (o: O, key: string, d: number) => hex(o[key], d);
 /** PALABRAS DEL OBJETO DE DETALLE de un sitio (30 mejoras, n.º 28): los objetos marcados `focus: true` en kit_places.json, con cómo se les
  *  suele llamar. InfoScene las compara con la frase para acercarse solo al objeto en un corte de relleno. */
 const FOCUS_ALIAS: Record<string, string[]> = { family_table: ["ham"], holiday_table: ["ham"], ice_hole: ["hole", "ice"], snow_missile: ["missile", "snowball"], tree_kid: ["tree"], tree_grad: ["tree"] };
+const PAPER_WORDS: Record<string, string[]> = { note: ["note"], receipt: ["receipt", "bill"], letter: ["letter", "notice", "mail"], fine: ["fine", "ticket"], list: ["list"] };
 export function focusWords(bg: string): string[] {
   const name = bg.replace(/^toon_/, ""), pl = (placesData as { places: { name: string; props?: unknown[][] }[] }).places.find((q) => q.name === name); if (!pl) return [];
   const out: string[] = [];
   for (const pr of pl.props ?? []) { const o = pr[pr.length - 1] as { focus?: unknown; item?: unknown } | undefined, kind = String(pr[0]);
     if (!o || typeof o !== "object" || o.focus !== true || kind === "figure") continue;
-    out.push(...(FOCUS_ALIAS[kind] ?? kind.split("_").filter((w) => w.length >= 4))); if (typeof o.item === "string") out.push(o.item); }
+    out.push(...(kind === "paper" ? PAPER_WORDS[String((o as { of?: unknown }).of ?? "note")] ?? [] : FOCUS_ALIAS[kind] ?? kind.split("_").filter((w) => w.length >= 4))); if (typeof o.item === "string") out.push(o.item); }
   return out;
 }
 const G = (k: O, x: number, z: number, ry: number, kind: string) => { const g = k.solid(k.group(x, 0, z), kind); g.rotation.y = ry; return g; };
@@ -1671,7 +1673,14 @@ export const PROPS: Record<string, PropFn> = {
     const l = A.label(k, [o.time ?? "0:59"], 0.24, 0.13, "#0a140c", o.time === "0:01" ? "#ff4a3a" : "#4aff8a", 0, 0, 0); if (l) { l.removeFromParent(); l.position.set(0.41, 0.5, 0.262); m.add(l); } for (let i = 0; i < 9; i++) k.box(0.05, 0.035, 0.02, 0x8a909c, 0.34 + (i % 3) * 0.07, 0.36 - Math.floor(i / 3) * 0.06, 0.255, 0.006, m);
     const P = [...Array(10)].map(() => { const q = k.group(0, 0, 0, m); [[0, 0], [0.025, 0.015], [-0.02, 0.022]].forEach(([a, b]) => k.ball(0.026, 0xfff4cc, a, b, 0, q)); return q; }); k.ups.push((t: number) => { const j = o.time === "DONE" ? 0 : 1; bag.scale.set(1 + 0.06 * j * Math.sin(t * 31), 1.15 + 0.1 * j * Math.sin(t * 23), 1); m.position.x = 0.008 * j * Math.sin(t * 50); P.forEach((q, i) => { const u = (t * 1.5 + i * 0.137) % 1; q.visible = !!j; q.position.set(-0.15 + 0.3 * Math.sin(i * 2.7) * u, 0.3 + 0.9 * u * (1 - u) - 0.12 * u, 0.29); }); });
     if (o.focus) { const f = k.group(0.06, 1.42, 0.25, g); f.userData.dist = 2.95; k.focus = f; } },
-  gift_note(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sign"); g.userData.air = true; const y = o.y ?? 1.5; k.box(1.75, 2.0, 0.04, 0xfff6e0, 0, y, 0, 0.02, g); k.box(1.75, 0.1, 0.045, 0xd6262e, 0, y + 0.95, 0.002, 0.01, g); k.box(1.75, 0.1, 0.045, 0xd6262e, 0, y - 0.95, 0.002, 0.01, g); const T0 = (o.text ?? ["YOU'RE HIRED", "FOREVER", "- SANTA"]) as string[]; T0.forEach((q: string, i: number) => { const l = A.label(k, [q], 1.5, 0.34, "#fff6e0", i === 1 ? "#d6262e" : "#2a2a35", 0, 0, 0); if (l) { l.removeFromParent(); l.position.set(0, y + 0.42 - i * 0.46, 0.03); g.add(l); } }); if (o.focus) { const f = k.group(0, y, 0, g); f.userData.dist = 4.6; k.focus = f; } },
+/** Papel que se lee (Papers.ts): `of` note | receipt | letter | fine | list. En la mano solo se ve en el plano de detalle; con `on` (fridge, door, wall…) queda pegado ahí. */
+  paper(A, k, x, z, ry, o) { const of = (o.of in PAPERS ? o.of : "note") as Paper, tx = (Array.isArray(o.text) ? o.text : [o.text ?? "*READ THIS"]).map(String), look = A.heroLook(), extra = { title: o.title, stamp: o.stamp, seed: 1 + seedAt(x, z) };
+    if (o.on) { const s = o.s ?? 0.62, g = G(k, x, z, ry, "decor"), m = paperMesh(of, tx, { ...extra, flat: true }), q = k.group(0, o.y ?? 1.45, 0.012, g); g.userData.air = true; m.scale.setScalar(s); q.add(m); q.rotation.z = 0.05 * Math.sin(1 + seedAt(x, z));
+      const top = PAPERS[of].h * s / 2 - 0.02; if (o.on === "fridge") { const b = k.ball(0.026, 0xe23b3b, 0, top - 0.015, 0.016, q); b.scale.z = 0.5; } else for (const a of [-1, 1]) { const t = k.box(0.075, 0.03, 0.004, 0xe8dcae, a * PAPERS[of].w * s * 0.38, top + 0.012, 0.01, 0.001, q); t.rotation.z = -a * 0.5; }
+      if (o.focus) { const f = k.group(0, (o.y ?? 1.45) + 0.045, 0.02, g); f.userData.dist = 1.6 * s * (PAPERS[of].w / 0.5) + 0.12; k.focus = f; } return; }
+    const g = G(k, x, Math.max(z, 0.7), ry, "prop"), y = o.y ?? 1.5, h = k.group(0, y, 0, g); g.userData.air = true; g.userData.onlyInsert = true; heldPaper(k as Parameters<typeof heldPaper>[0], h, of, tx, { hand: C(o, "skin", look.hand), arm: C(o, "skin", look.arm), sleeve: C(o, "sleeve", look.sleeve) }, extra);
+    k.ups.push(Object.assign(() => { g.visible = BEAT.insert; }, { near: true })); g.visible = false; const f = k.group(0, y + 0.05, 0, g); f.userData.dist = 1.72; k.focus = f; },
+  gift_note(A, k, x, z, ry, o) { PROPS.paper(A, k, x, z, ry, { of: "note", focus: true, text: ((o.text ?? ["YOU'RE HIRED", "FOREVER", "- SANTA"]) as string[]).map((q, i) => (i === 1 ? `*${q}` : q)) }); },
   traffic_jam(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); const C0 = [0xd6262e, 0x2a6ad6, 0xf4f4f2, 0xffc21a, 0x2a8a4a, 0x8a4ad6, 0x3a3f4a, 0xf28a2a]; const n = o.n ?? 6, rows = o.rows ?? 5;   // atasco: filas de coches hasta el horizonte, con las luces y dando botes de rabia
     const cs: O[] = []; for (let r = 0; r < rows; r++) for (let i = 0; i < n; i++) { const q = k.group((i - (n - 1) / 2) * 2.35 + (r % 2 ? 0.5 : -0.3), 0, -r * 4.6, g); const c = C0[(i * 3 + r * 5) % 8]; if (r < 2 && Math.abs(q.position.x) < 4.4 - 1.2 * r) { const h = k.group(0, 0, 0, q), body = k.group(0, 0, 0, h); h.rotation.y = -Math.PI / 2; buildCar(k, h as never, body as never, c, anyCar(i * 5 + r * 3), { seed: i + r }); body.userData.p = i * 1.7 + r; if (r === 0 && Math.abs(q.position.x) < 2.6) cs.push(body); continue; } k.box(1.7, 0.55, 3.6, c, 0, 0.62, 0, 0.16, q); k.box(1.45, 0.55, 1.9, c, 0, 1.12, -0.2, 0.16, q); k.box(1.3, 0.38, 0.05, 0x7ab8e8, 0, 1.14, 0.76, 0.03, q); [-0.6, 0.6].forEach((a) => { k.ball(0.13, 0xfff3b0, a, 0.66, 1.8, q); [-1.1, 1.1].forEach((b) => { const w = k.cyl(0.3, 0.3, 0.2, 0x1d1d22, a * 1.35, 0.3, b, q, 14); w.rotation.z = Math.PI / 2; }); }); k.box(0.7, 0.12, 0.04, 0x2a2a30, 0, 0.52, 1.82, 0.01, q); }   // solo se menean los de delante: los de detrás se funden en una malla (24-12-2026: 42 coches moviéndose llevaron el render a más de una hora)
     k.ups.push((t: number) => cs.forEach((q) => { q.position.y = 0.05 * Math.max(0, Math.sin(t * 6 + q.userData.p)); q.rotation.z = 0.012 * Math.sin(t * 9 + q.userData.p); })); },

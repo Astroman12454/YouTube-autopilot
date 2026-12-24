@@ -104,7 +104,8 @@ export function headTopPx(c: THREE.PerspectiveCamera, head: THREE.Object3D, scre
   let top = Infinity;
   const walk = (o: THREE.Object3D) => {
     if (!o.visible) return;
-    if (o.userData.addon && o !== head) { const keep = top; top = Infinity; o.children.forEach(walk); const y = top; top = keep; if (y < Infinity) { const base = (1 - o.getWorldPosition(HV).project(c).y) / 2 * screenH; top = Math.min(top, y + HAT_BEHIND * Math.max(0, base - y)); } return; }
+    const up = o !== head ? (o.userData.donUp as number) || 0 : 0; if (up) { o.position.y -= up; o.updateMatrixWorld(true); }   // el gorro que aún baja cuenta donde se va a quedar: si no, la imagen entera subía con él
+    if (o.userData.addon && o !== head) { const keep = top; top = Infinity; o.children.forEach(walk); const y = top; top = keep; if (y < Infinity) { const base = (1 - o.getWorldPosition(HV).project(c).y) / 2 * screenH; top = Math.min(top, y + HAT_BEHIND * Math.max(0, base - y)); } if (up) { o.position.y += up; o.updateMatrixWorld(true); } return; }
     const m = o as THREE.Mesh;
     if (m.isMesh && m.geometry) {
       if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();

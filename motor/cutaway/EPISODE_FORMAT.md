@@ -685,4 +685,6 @@ pieza del kit como pareja. `"shows": "<acción>"` solo si el escenario hecho a m
 que narra una acción del catálogo sin montarla.
 
 ### Cámara dinámica en el humor 3D (12-12-2026)
+Papel que se lee (24-12-2026): pieza `["paper", 0, 1, 0, {"of": "note|receipt|letter|fine|list", "text": ["WE NEED", "*TO TALK", "- MOM"], "title": …, "stamp": …}]` en el sitio y `"insert": "paper"` en el beat; lo sostiene el protagonista. Con `"on": "fridge|door|wall"` queda pegado ahí.
+
 Cada beat sobre un `toon_*` puede llevar `"cam"`: `whip`, `orbit`, `spin`, `track`, `crane`, `dutch`, `vertigo`; con `"insert"` también `crash` (zoom de choque) y `push`. Variar el movimiento en cada beat; el validador rechaza nombres desconocidos y acercamientos sin `insert` (Earl nunca pasa de 1/3).

@@ -217,6 +217,8 @@ export function namesAny(words: string[], b: Record<string, unknown>): boolean {
   return words.some((w) => w.length >= 3 && (txt.includes(" " + w + " ") || txt.includes(" " + w + "s ")));
 }
 /** Lo que dice el beat, para que el plano enseñe la pieza que nombra (Named.ts): titular, palabra resaltada, en qué palabra entra y texto. */
+/** «You put on the hat», «he tries on the crown», «they crown you king»: se lo pone delante de la cámara (Gestures.donHat). */
+export const DON = /\b(?:put(?:s|ting)?|slap(?:s|ped)?|throw(?:s|n)?|pop(?:s|ped)?|tr(?:y|ies|ied)) (?:it on\b|on\b|(?:the|a|an|his|her|your|my|that|this) (?:\w+ )?\w+ on\b)|\bcrown(?:s|ed)? (?:you|him|her|me)\b/i;
 export const saysOf = (b: Record<string, unknown>) => [b.head, b.hi, b.on, b.say].filter((x) => typeof x === "string").join(" ");
 /** ¿El titular nombra a alguien del reparto sentado en el grupo? Devuelve su puesto en `crowd_cast` (−1 si no). «Mom» ↔ n_mom, mom… */
 const CAST_WORDS: Record<string, string[]> = { mom: ["mom", "mother", "mama"], dad: ["dad", "father", "papa"], grandma: ["grandma", "granny", "nana"], grandpa: ["grandpa", "granddad"],
@@ -1245,7 +1247,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const hero0 = person3d(cur.gr, worldT - cur.gAt + (lead0 || cutLead));   // action_open: el gesto ya está completo en el fotograma 0
   // movimiento de dibujos (19-12-2026): la pose nueva sale desde la del beat anterior (o desde estar de pie), con muelle
   const prevKit = prv ? person3d(prv.gr, 0)?.outfit?.kind : undefined;
-  const hero = hero0 ? { ...hero0, from: (prv ? person3d(prv.gr, 0)?.pose : undefined) ?? "stand", fromBt: prv && prv.bg === cur.bg ? worldT - prv.gAt : undefined,   // el gesto anterior, tal como iba (Body.blended)
+  const hero = hero0 ? { ...hero0, don: !!hero0.hat && !shot?.extra && DON.test(saysOf(cur.b as Record<string, unknown>)) || undefined, from: (prv ? person3d(prv.gr, 0)?.pose : undefined) ?? "stand", fromBt: prv && prv.bg === cur.bg ? worldT - prv.gAt : undefined,   // el gesto anterior, tal como iba (Body.blended)
     poof: prv && (hero0.outfit?.kind ?? "") !== (prevKit ?? "") ? bt : undefined } : hero0;   // ¡puf! al cambiar de traje
   const anchor = cover && hero && camMove !== "face"
     ? personOnSet(cur.bg, worldT, cur.b.extras?.length ? 0.5 : hero.fx, personSize(cur.gr)) : null;

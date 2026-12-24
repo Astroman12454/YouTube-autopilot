@@ -3,6 +3,7 @@
 // todo depende de `t`, nada de relojes ni azar sin semilla, así el render es determinista y paralelizable.
 import React, { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { checkGl, dropGl, guardGl } from "./GlGuard";
 
 export type InvSet = string;   // escenario base: ver BASES más abajo y cutaway/engine/locations.py
 export type { InvSky } from "./invkit";
@@ -607,11 +608,11 @@ export const Inv3D: React.FC<Inv3DProps> = (p) => {
     return m;
   }, [p.set, p.sky, p.uid, p.alert, p.lost, p.air, p.breach, p.capsule, p.landing, p.rescue, p.dur, p.level?.[0], p.level?.[1], locKey]);   // eslint-disable-line react-hooks/exhaustive-deps
   useLayoutEffect(() => () => builts.forEach((b) => b.dispose()), [builts]);
-  useLayoutEffect(() => () => { rRef.current?.dispose(); rRef.current = null; }, []);
+  useLayoutEffect(() => () => { dropGl(rRef.current); rRef.current = null; }, []);
   useLayoutEffect(() => {
     if (!ref.current) return;
     if (!rRef.current) {
-      const r = new THREE.WebGLRenderer({ canvas: ref.current, antialias: true, preserveDrawingBuffer: true });
+      const r = guardGl(new THREE.WebGLRenderer({ canvas: ref.current, antialias: true, preserveDrawingBuffer: true }));
       r.setSize(W * Q, H * Q, false); r.setPixelRatio(1); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
       r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.15; rRef.current = r;
     }
@@ -632,7 +633,7 @@ export const Inv3D: React.FC<Inv3DProps> = (p) => {
     cur.update(p.t);
     const cp = cameraPose(cur, cam, p.t, p.dur, shots); applyCamera(cur, cp.pose, cp.prog, p.t);
     if (fading) cur.camera.fov += 6 * (1 - lt / FADE), cur.camera.updateProjectionMatrix();   // entra con un leve zoom hacia dentro
-    r.render(cur.scene, cur.camera);
+    r.render(cur.scene, cur.camera); checkGl(r);
   });
   const filt = p.dim ? `blur(${4 * p.dim}px) brightness(${1 - 0.5 * p.dim})` : undefined;
   return <>
