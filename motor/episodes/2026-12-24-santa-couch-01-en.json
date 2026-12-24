@@ -478,7 +478,7 @@
   },
   {
    "id": "s8",
-   "narration": "By sunrise, you delivered everything. To the wrong houses. A baby got a jet ski.",
+   "narration": "By sunrise, you delivered everything. To the wrong houses. Some grandma got a cow.",
    "framing": true,
    "pace": "fast",
    "visual": {
@@ -521,25 +521,21 @@
       "time_of_day": "sunset"
      },
      {
-      "head": "A BABY GOT",
-      "hi": "A JET SKI",
+      "head": "GRANDMA GOT",
+      "hi": "A COW",
       "graphic": [
        {
         "type": "mascot",
         "who": "grandma",
-        "x": 0.45,
-        "pose": "cheer",
-        "mood": "shock",
-        "ride": "jetski"
+        "x": 0.22,
+        "pose": "recoil",
+        "mood": "shock"
        }
       ],
-      "on": "jet",
-      "bg": "toon_napbaby"
+      "on": "cow",
+      "bg": "toon_napcow"
      }
     ]
-   },
-   "seen": {
-    "jet ski": "jetski"
    }
   },
   {
@@ -676,5 +672,6 @@
    }
   }
  ],
+ "auto_gags": false,
  "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
 }
