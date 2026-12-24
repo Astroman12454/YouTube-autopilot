@@ -1,0 +1,79 @@
+{
+  "episode_id": "2026-12-24-trash-can-01-en",
+  "title": "POV: You Hide From Animal Control In The Trash",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 36.7,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.5
+    },
+    {
+      "id": "s2",
+      "start_s": 3.5,
+      "seconds": 3.37
+    },
+    {
+      "id": "s3",
+      "start_s": 6.87,
+      "seconds": 6.07
+    },
+    {
+      "id": "s4",
+      "start_s": 12.93,
+      "seconds": 5.07
+    },
+    {
+      "id": "s5",
+      "start_s": 18.0,
+      "seconds": 4.03
+    },
+    {
+      "id": "s6",
+      "start_s": 22.03,
+      "seconds": 4.07
+    },
+    {
+      "id": "s7",
+      "start_s": 26.1,
+      "seconds": 4.7
+    },
+    {
+      "id": "s8",
+      "start_s": 30.8,
+      "seconds": 5.9
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.63,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 98.3,
+      "local_moving_pct": 98.1,
+      "dead_pct": 1.7,
+      "longest_dead_s": 0.07,
+      "moving_area_pct": 17.5,
+      "composition_change_s": 2.04,
+      "hard_cuts": 2
+    },
+    "duration_s": 36.7,
+    "lufs": -14.2,
+    "size_mb": 40.8
+  },
+  "audio_sync": {
+    "cuts": 7,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 69
+  }
+}
