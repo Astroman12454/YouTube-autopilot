@@ -1,0 +1,11 @@
+{"ts": "2026-12-24T10:33:36", "event": "episode_valid", "episode": "2026-12-24-3am-popcorn-01-en", "scenes": 10, "words": 141}
+{"ts": "2026-12-24T10:33:36", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-24T10:33:56", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-24T10:33:56", "event": "voice_pauses", "before_s": 77.73, "after_s": 53.92, "removed_s": 23.81, "longest_gap_s": 0.46}
+{"ts": "2026-12-24T10:33:56", "event": "voice_paced", "raw_s": 77.73, "tight_s": 53.92, "tempo": 1.09, "wps": 2.85}
+{"ts": "2026-12-24T10:34:05", "event": "subtitles_forced", "match": 0.972, "words": 141}
+{"ts": "2026-12-24T10:34:05", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-24T10:34:06", "event": "timeline", "method": "forced", "duration_s": 50.37, "cuts": [4.53, 9.97, 13.83, 19.43, 25.17, 30.6, 34.87, 39.0, 44.0]}
+{"ts": "2026-12-24T10:34:08", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-24T11:17:50", "event": "render_done", "seconds": 2622.6}
+{"ts": "2026-12-24T11:20:27", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 96.2, "local_moving_pct": 96.2, "dead_pct": 3.8, "longest_dead_s": 0.3, "moving_area_pct": 18.9, "composition_change_s": 1.57, "hard_cuts": 6}, "duration_s": 50.37, "lufs": -14.9, "size_mb": 55.9}
