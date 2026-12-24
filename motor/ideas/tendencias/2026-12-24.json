@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-24",
+ "trends": [
+  "faa ground stop",
+  "moderna stock",
+  "metro",
+  "trabzonspor vs sebat gençlikspor",
+  "john wayne",
+  "the debut",
+  "mstr stock",
+  "verrazano bridge"
+ ],
+ "ideas": [
+  {
+   "title": "POV: You try to beat the FAA Ground Stop",
+   "premise": "Rocco attempts to bypass holiday flight cancellations by mailing himself to Florida as 'Fragile Glass.'",
+   "cold_open": "Flights are canceled? I’m mailing myself!",
+   "beats": [
+    "Rocco crawls into a cardboard box and pays for 'Overnight Air' with a stack of arcade tokens.",
+    "The sorting facility treats him like a basketball, and he ends up in a shipping container headed for a cargo ship.",
+    "To stay warm, he opens a nearby crate of 'Zaza' brand aromatherapy candles and accidentally becomes a zen master.",
+    "A group of pirates intercepts the ship, but Rocco convinces them he’s a high-tech AI hologram sent to optimize their looting.",
+    "He helps the pirates reorganize their pantry so efficiently that they give up crime entirely."
+   ],
+   "trend": "faa ground stop",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "What if you took 'Moonshot' stocks too literally?",
+   "premise": "Rocco hears Moderna and Bitcoin are 'going to the moon' and tries to build a rocket in his backyard using only 700% gains logic.",
+   "cold_open": "My portfolio is literally a spaceship!",
+   "beats": [
+    "Rocco staples his printed stock charts to a trash can to create 'aerodynamic wealth fins.'",
+    "He tries to use 'market volatility' as fuel by shouting fluctuating stock prices into the gas tank.",
+    "A local hedge fund manager sees the 'launch' and thinks it's a piece of avant-garde performance art about inflation.",
+    "Rocco accidentally 'shorts' his own rocket, causing it to implode into a very stylish outdoor pizza oven.",
+    "The pizza oven becomes the highest-rated restaurant on Yelp for 'industrial-flavored crust.'"
+   ],
+   "trend": "moderna stock",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "POV: Fighting the 'Difficult to Impossible' Snow",
+   "premise": "Rocco refuses to let a Michigan blizzard stop him from getting a taco, so he tries to 'cancel' the weather with a hair dryer.",
+   "cold_open": "Snow? Not on my watch, Michigan!",
+   "beats": [
+    "Rocco tapes sixteen hair dryers to a hula hoop to create a 'heat shield' around his body.",
+    "The massive power draw causes a local blackout, so he tries to 'crank' the neighborhood power grid using a stationary bike.",
+    "He accidentally generates so much static electricity that he becomes a human magnet for metal patio furniture.",
+    "A local university mistakes his 'furniture suit' for a new species of migratory metal-bird.",
+    "He gets a full scholarship to study 'Applied Magnetism' while still trapped in a lawn chair."
+   ],
+   "trend": "metro",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  }
+ ]
+}
