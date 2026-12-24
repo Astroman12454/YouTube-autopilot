@@ -73,13 +73,13 @@
       "local_moving_pct": 96.2,
       "dead_pct": 3.8,
       "longest_dead_s": 0.3,
-      "moving_area_pct": 18.9,
+      "moving_area_pct": 18.2,
       "composition_change_s": 1.57,
-      "hard_cuts": 6
+      "hard_cuts": 5
     },
     "duration_s": 50.37,
     "lufs": -14.9,
-    "size_mb": 55.9
+    "size_mb": 55.7
   },
   "audio_sync": {
     "cuts": 9,
