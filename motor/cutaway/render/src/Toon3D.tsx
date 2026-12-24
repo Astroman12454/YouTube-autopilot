@@ -5282,7 +5282,20 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
   const crowd = useMemo(() => owned(b.s, () => crowdSpec ? buildCrowd(b.s, crowdSpec, [], crowdMaker(b.s, crowdKind(name, crowdSpec), crowdSpec.split(":")[0], crowdCast)) : null), [b, crowdSpec, name, (crowdCast ?? []).join()]);   // gente que hace lo que dice la frase (22-12-2026)
   const ride = useMemo(() => owned(b.s, () => rideKind ? buildRide(b.s, rideKind) : null), [b, rideKind]);
   // al cambiar de beat dentro de la misma escena, lo del beat anterior se quita del todo (si no, se quedaba congelado a la vista)
-  useLayoutEffect(() => () => { [fireworks, boom, zap, stream, clones, smashObj, ride, stink, breach, dustFx, poleObj, feetFx].forEach((o) => drop_(o)); crowd?.group.removeFromParent(); crowd?.members?.forEach((m) => m?.root.removeFromParent()); }, [fireworks, boom, zap, stream, clones, smashObj, ride, crowd, stink, breach, dustFx, poleObj, feetFx]);
+  // Cada cosa se quita SOLO cuando cambia ella (24-12-2026): con una limpieza común, al aparecer el público desaparecía el cubo en el que iba metido.
+  useLayoutEffect(() => () => drop_(fireworks), [fireworks]);
+  useLayoutEffect(() => () => drop_(boom), [boom]);
+  useLayoutEffect(() => () => drop_(zap), [zap]);
+  useLayoutEffect(() => () => drop_(stream), [stream]);
+  useLayoutEffect(() => () => drop_(clones), [clones]);
+  useLayoutEffect(() => () => drop_(smashObj), [smashObj]);
+  useLayoutEffect(() => () => drop_(ride), [ride]);
+  useLayoutEffect(() => () => drop_(stink), [stink]);
+  useLayoutEffect(() => () => drop_(breach), [breach]);
+  useLayoutEffect(() => () => drop_(dustFx), [dustFx]);
+  useLayoutEffect(() => () => drop_(poleObj), [poleObj]);
+  useLayoutEffect(() => () => drop_(feetFx), [feetFx]);
+  useLayoutEffect(() => () => { crowd?.group.removeFromParent(); crowd?.members?.forEach((m) => m?.root.removeFromParent()); }, [crowd]);
   const signKey = person?.sign ?? "";
   const signObj = useMemo(() => { if (!signKey) return null; const k = new Kit(); k.s = b.s; const g = k.group(0, 0, 0, b.s); g.userData.air = true;
     const board = label(k, [signKey.toUpperCase().slice(0, 18)], 0.9, 0.5, "#ffffff", "#1d1d22", 0, 0, 0); board.removeFromParent(); board.position.y = 0.3; g.add(board);
