@@ -1,4 +1,6 @@
 import * as THREE from "three";
+import { ballTop, cartoonHand, limb, rings } from "./Limbs";
+import { has } from "./upgrades";
 
 type Builder = {
   group(x: number, y: number, z: number, parent: THREE.Group): THREE.Group;
@@ -28,6 +30,7 @@ const fingerShape = new THREE.CapsuleGeometry(1, 1, 4, 8);
 export function clayArm(k: Builder, torso: THREE.Group, x: number, y: number, length: number,
                         sleeve: number, forearm: number, palm: number) {
   const grip = length + .01;
+  if (has("cel_look")) return hoseArm(k, torso, x, y, length, grip, sleeve, forearm, palm);
   if (!profiles.has(length)) profiles.set(length, shapes(length, grip));
   const parts = profiles.get(length)!;
   const sh = k.group(x, y, 0, torso);
@@ -41,6 +44,17 @@ export function clayArm(k: Builder, torso: THREE.Group, x: number, y: number, le
   const thumb = k.mesh(fingerShape, palm, .06 * (Math.sign(x) || 1), -grip + .02, .03, .1, el); thumb.scale.set(.02, .017, .02); thumb.rotation.z = -.6 * (Math.sign(x) || 1); thumb.visible = false;
   HAND_RIG.set(hand, { index, thumb, sx: .075, sy: .082, sz: .071, side: Math.sign(x) || 1 }); hand.userData.handRig = true;
   sh.userData.armSide = Math.sign(x) || 1;
+  return { sh, el, hand };
+}
+
+/** Brazo de dibujo (Limbs.ts, 24-12-2026): la manga y el antebrazo son un tubo que se curva, y la mano tiene dedos. Mismas articulaciones de siempre. */
+function hoseArm(k: Builder, torso: THREE.Group, x: number, y: number, length: number, grip: number, sleeve: number, forearm: number, palm: number) {
+  const side = Math.sign(x) || 1, sh = k.group(x - side * .022, y - .012, 0, torso), el = k.group(0, -length, 0, sh), hand = cartoonHand(k, el, grip, palm, side), L = length, W = L + grip;
+  if (sleeve === forearm) limb(k, sh, el, hand, L, grip, sleeve, rings([...ballTop(.09, .95), [0, .092], [.1, .087], [L, .076], [W - .1, .068], [W - .096, .075], [W - .052, .075], [W - .049, .035]]));   // manga larga con su puño
+  else { limb(k, sh, el, hand, L, grip, sleeve, rings([...ballTop(.09, .95), [0, .092], [.1, .087], [L - .052, .08], [L - .047, .089], [L - .002, .089], [L + .001, .05]]));   // manga corta con dobladillo
+    limb(k, sh, el, hand, L, grip, forearm, rings([[L - .1, .045], [L - .06, .064], [L + .07, .063], [W - .07, .05], [W - .035, .05], [W - .02, .03]])); }
+  const none = () => { const o = new THREE.Object3D(); o.visible = false; return o; };
+  HAND_RIG.set(hand, { index: none(), thumb: none(), sx: 1, sy: 1, sz: 1, side }); sh.userData.armSide = side;
   return { sh, el, hand };
 }
 

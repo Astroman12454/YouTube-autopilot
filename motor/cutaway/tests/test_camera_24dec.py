@@ -15,7 +15,7 @@ globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext:
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "cam-")), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest as R, personOnSet, setCamAngle, angleOf, EYE_PITCH, ANGLE_LOW, ANGLE_HIGH, FEET_Y, nearestBed} from "./Toon3D"; export {dizzyOn, hatPass, headWorld} from "./Cartoon"; export {gaze, setAsleep} from "./ClayEyes"; export {buildCrowd} from "./Crowd3D"; export {headTopPx} from "./Framing"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.resolve("src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
-const M = await import(pathToFileURL(out).href), { R, THREE } = M; M.setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d"]);
+const M = await import(pathToFileURL(out).href), { R, THREE } = M; M.setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look"]);
 const res = { rows: [], onset: [], ang: [] };
 for (const name of ["toon_kitchen", "toon_living", "toon_classroom", "toon_farmersmkt", "toon_townsquare", "toon_checkout", "toon_suburb"]) for (const a of [0, M.ANGLE_LOW, M.ANGLE_HIGH]) for (const shot of [0, 1, 2, 3]) {
   M.setCamAngle(a); const d = R.camDef(name), f = R.fitPerson(name, 0.33), w = R.personWorld(name, 0.45, 0.33, 0, shot), c = new THREE.PerspectiveCamera(30, 9 / 16, 0.1, 900); R.poseCamera(c, d, 0, f.dy, shot, undefined);

@@ -4,11 +4,13 @@ import * as THREE from "three";
 import { beardGeo, CUTS, fringeGeo, hairGeo, tuftGeo } from "./Hair";
 import { jacket, collar, hoodieBits, necktie, type Tailor } from "./Roles";
 import { patch, profile, type Trunk } from "./Wear";
+import { stillHand } from "./Limbs";
+import { has } from "./upgrades";
 
 type Shape = { dress?: boolean; hair?: boolean; cap?: boolean; veil?: boolean; phone?: boolean; ketchup?: boolean;
   style?: string; glasses?: boolean; beard?: boolean; beardC?: number; mood?: number; wear?: number; wearC?: number };
 type Point = [number, number, number];
-const dark = 0x252131, white = 0xfffbef, up = new THREE.Vector3(0, 1, 0);
+const dark = 0x252131, white = 0xfffbef, up = new THREE.Vector3(0, 1, 0), DOWN = new THREE.Vector3(0, -1, 0);
 const oval = new THREE.SphereGeometry(1, 16, 12);
 const limb = new THREE.CylinderGeometry(1, 1, 1, 12);
 const sole = new THREE.CylinderGeometry(1, 0.96, 1, 16);
@@ -129,7 +131,10 @@ export function clayFigure(groupIn: THREE.Group, o: Shape, material: (color: num
     arm("brazo", top, rel(shoulder), rel(elbow), .069);
     part("codo", oval, top, rel(elbow), [.069, .069, .069]);
     arm("antebrazo", skin, rel(elbow), rel(palm), .051);
-    part("mano", oval, skin, rel(palm), [.065, .06, .066]);
+    if (has("cel_look")) {   // mano con dedos, en la dirección del antebrazo; cerrada si sujeta algo
+      const a = new THREE.Vector3(...rel(elbow)), b = new THREE.Vector3(...rel(palm)), d = b.clone().sub(a).normalize(); b.addScaledVector(d, .012);
+      part("mano", stillHand(s, phone || bottle ? "grip" : "soft"), skin, [b.x, b.y, b.z], [.92, .92, .92]).quaternion.setFromUnitVectors(DOWN, d);
+    } else part("mano", oval, skin, rel(palm), [.065, .06, .066]);
     group = host;
 
     part("oreja", oval, skin, [s * .207, 1.564, 0], [.036, .054, .033]);

@@ -13,7 +13,7 @@ const out = path.join(mkdtempSync(path.join(os.tmpdir(), "orden-")), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest, initPhysics} from "./Toon3D"; export {setUpgrades} from "./upgrades";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", jsx: "automatic",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const { __rigTest: R, initPhysics, setUpgrades } = await import(pathToFileURL(out).href);
-await initPhysics(); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d"]);
+await initPhysics(); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look"]);
 const names = process.argv[2] ? process.argv[2].split(",") : Object.keys(R.SETS);
 const print = (n) => { const b = R.SETS[n](); b.s.updateMatrixWorld(true); let h = 0, c = 0; const list = [];
   b.s.traverse((o) => { if (!o.isMesh) return; c++; const e = o.matrixWorld.elements, col = o.material?.color?.getHex?.() ?? 0; const k = [e[12], e[13], e[14], e[0], e[5], e[10]].map((v) => v.toFixed(3)).join() + "," + col; list.push(k); for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) | 0; });

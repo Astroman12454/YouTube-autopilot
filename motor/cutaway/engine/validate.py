@@ -479,6 +479,8 @@ def hook_upgrades(ep: dict) -> list:
         ups.append("hero_body")
     if clay_on(ep) and "hd_3d" not in ups:   # 3D dibujado a 1080×1920 (antes al 75 % y ampliado): norma desde el 21-12-2026 (aprobado por Luis, 15:57)
         ups.append("hd_3d")
+    if clay_on(ep) and "cel_look" not in ups:   # acabado de serie de dibujos (color plano, una sola línea, manos con dedos): norma desde el 24-12-2026 (Luis, 20:08)
+        ups.append("cel_look")
     return ups
 
 

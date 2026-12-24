@@ -427,6 +427,11 @@
       "ready": false,
       "since": "2026-12-21",
       "how": "NORMA desde el 21-12-2026 (aprobado por Luis, 15:57; validate.hook_upgrades lo pone siempre en el humor 3D): el 3D se dibuja a 1080×1920 en vez de a 810×1440 ampliado; letras, ojos y bordes más nítidos, la tinta un poco más fina. Cuesta ~+50 % de tiempo por fotograma 3D (medido en local: 0,34 → 0,50 s)."
+    },
+    "cel_look": {
+     "ready": false,
+     "since": "2026-12-24",
+     "how": "Acabado de serie de dibujos (Luis, 24-12-2026: «mejorar los gráficos hasta que parezca una serie de dibujos animados»): cada color con dos tonos y el corte limpio, una sola línea de tinta sacada de la imagen (gorda en la silueta, fina por dentro, suave en el fondo), brazos y piernas que se curvan de una pieza, manos con tres dedos y pulgar que cambian con el gesto, y reacciones de dibujo (calambrazo con esqueleto, alma con cola, cara roja con vapor por las orejas, tizne y hielo de cuerpo entero). NORMA desde el 24-12-2026: el motor lo pone siempre en el humor 3D (validate.hook_upgrades). Mismo tiempo de render."
     }
    }
   },

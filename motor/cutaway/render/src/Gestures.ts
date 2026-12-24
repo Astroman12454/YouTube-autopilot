@@ -10,6 +10,7 @@ import * as THREE from "three";
 import { HAND_RIG } from "./ClayArms";
 import { hash, noise } from "./Natural";
 import type { BodyParts } from "./Body";
+import { has } from "./upgrades";
 
 type Arm = { sh?: THREE.Object3D; el: THREE.Object3D };
 export type GP = { pose: string; bt: number; fx?: number; from?: string; mood?: string; prop?: string; turn?: number; heading?: number; dur?: number; nib?: boolean; pair?: number; gap?: number; wrap?: number; dz?: number; dy?: number; knock?: number; pole?: boolean; don?: boolean; cues?: unknown[] };
@@ -19,19 +20,19 @@ const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 const bell = (x: number, a: number, b: number) => (x <= a || x >= b ? 0 : Math.sin(((x - a) / (b - a)) * Math.PI));
 
 // ------------------------------------------------------------------ brazo que llega a un punto
-type Base = { L1: number; L2: number; up: { m: THREE.Object3D; y: number; s: number }[]; lo: { m: THREE.Object3D; y: number; s: number }[]; tips: { m: THREE.Object3D; y: number }[]; s: number };
+type Base = { L1: number; L2: number; up: { m: THREE.Object3D; y: number; s: number }[]; lo: { m: THREE.Object3D; y: number; s: number }[]; tips: { m: THREE.Object3D; y: number }[]; s: number; /** antebrazo estirado aparte (brazos cruzados) */ f: number };
 const BASES = new WeakMap<THREE.Object3D, Base>();
 function baseOf(A: Arm): Base {
   const hit = BASES.get(A.el); if (hit) return hit;
   const hand = A.el.children.find((c) => c.userData.handRig) ?? [...A.el.children].filter((c) => (c as THREE.Mesh).isMesh && Math.abs(c.position.y + 0.3) < 0.06).pop(), rig = hand ? HAND_RIG.get(hand as THREE.Mesh) : undefined;
   const L1 = -A.el.position.y, L2 = hand ? -hand.position.y : 0.3, tips = [hand, rig?.index, rig?.thumb].filter((o): o is THREE.Object3D => !!o).map((m) => ({ m, y: m.position.y }));
-  const seg = (o: THREE.Object3D, min: number) => o.children.filter((c) => (c as THREE.Mesh).isMesh && !tips.some((t) => t.m === c) && c.position.y > min && c.position.y < 0.1).map((m) => ({ m, y: m.position.y, s: m.scale.y }));
-  const b = { L1, L2, up: seg(A.sh!, -L1 - 0.05), lo: seg(A.el, -L2 - 0.02), tips, s: 1 }; BASES.set(A.el, b); return b;
+  const seg = (o: THREE.Object3D, min: number) => o.children.filter((c) => (c as THREE.Mesh).isMesh && !c.userData.limb && !tips.some((t) => t.m === c) && c.position.y > min && c.position.y < 0.1).map((m) => ({ m, y: m.position.y, s: m.scale.y }));
+  const b = { L1, L2, up: seg(A.sh!, -L1 - 0.05), lo: seg(A.el, -L2 - 0.02), tips, s: 1, f: 1 }; BASES.set(A.el, b); return b;
 }
 /** Brazo de goma: alarga hombro-codo y codo-mano a la vez (1 = como se construyó). */
-export function stretchArm(A: Arm | undefined, s: number) {
-  if (!A?.sh) return; const b = baseOf(A); if (b.s === s) return; b.s = s;
-  A.el.position.y = -b.L1 * s; for (const q of [...b.up, ...b.lo]) { q.m.position.y = q.y * s; q.m.scale.y = q.s * s; } for (const q of b.tips) q.m.position.y = q.y - b.L2 * (s - 1);
+export function stretchArm(A: Arm | undefined, s: number, f = 1) {
+  if (!A?.sh) return; const b = baseOf(A); if (b.s === s && b.f === f) return; b.s = s; b.f = f;
+  A.el.position.y = -b.L1 * s; for (const q of [...b.up, ...b.lo]) { q.m.position.y = q.y * s; q.m.scale.y = q.s * s; } for (const q of b.tips) q.m.position.y = q.y - b.L2 * (s * f - 1);
 }
 const DOWN = V(0, -1, 0), Q1 = new THREE.Quaternion(), Q2 = new THREE.Quaternion();
 export const ARM_STRETCH = 1.24;
@@ -47,22 +48,29 @@ export function handTo(A: Arm | undefined, to: THREE.Vector3, sd: number, k = 1,
 }
 /** CAMBIO DE GESTO DEL BRAZO: la MANO va de un sitio al otro por un arco (hacia fuera y hacia delante) y el brazo la sigue. Interpolar los
  *  ángulos daba latigazos cuando el hombro tenía que girar casi media vuelta (de abrazarse a los brazos en alto: 0,95 m en un fotograma). */
-export type ArmShot = { sh: THREE.Quaternion; el: THREE.Quaternion; hand: THREE.Vector3; elbow: THREE.Vector3; s: number };
+export type ArmShot = { sh: THREE.Quaternion; el: THREE.Quaternion; hand: THREE.Vector3; elbow: THREE.Vector3; s: number; f: number };
 export function armShot(A: Arm): ArmShot {
-  const b = baseOf(A), sh = A.sh!, elbow = V(0, A.el.position.y, 0).applyQuaternion(sh.quaternion).add(sh.position), hand = V(0, -b.L2 * b.s, 0).applyQuaternion(A.el.quaternion).applyQuaternion(sh.quaternion).add(elbow);
-  return { sh: sh.quaternion.clone(), el: A.el.quaternion.clone(), hand, elbow, s: b.s };
+  const b = baseOf(A), sh = A.sh!, elbow = V(0, A.el.position.y, 0).applyQuaternion(sh.quaternion).add(sh.position), hand = V(0, -b.L2 * b.s * b.f, 0).applyQuaternion(A.el.quaternion).applyQuaternion(sh.quaternion).add(elbow);
+  return { sh: sh.quaternion.clone(), el: A.el.quaternion.clone(), hand, elbow, s: b.s, f: b.f };
 }
 export const HAND_S = 0.24, HAND_FAR = 0.16;   // s que tarda la mano: más cuanto más lejos va
 export function blendArm(A: Arm, sd: number, from: ArmShot, bt: number) {
   if (!A.sh) return; const to = armShot(A), far = to.hand.distanceTo(from.hand), T = HAND_S + HAND_FAR * Math.min(1, far / 1.1), x = Math.min(1, (bt + 1 / 60) / T); if (x >= 1) return;
   const w = sm(x), p = from.hand.clone().lerp(to.hand, w), arc = 0.2 * far * Math.sin(Math.PI * w); p.x += sd * 0.55 * arc; p.z += 0.8 * arc;
   const pole = from.elbow.clone().lerp(to.elbow, w).sub(A.sh.position); pole.x *= sd; handTo(A, p, sd, 1, pole);
-  const a = 1 - sm(x / 0.35), b = sm((x - 0.6) / 0.4), s = BASES.get(A.el)!.s;   // al salir y al llegar, el giro propio de cada gesto (importa para lo que lleva en la mano)
-  if (a > 0) { A.sh.quaternion.slerp(from.sh, a); A.el.quaternion.slerp(from.el, a); stretchArm(A, mix(s, from.s, a)); }
-  if (b > 0) { A.sh.quaternion.slerp(to.sh, b); A.el.quaternion.slerp(to.el, b); stretchArm(A, mix(s, to.s, b)); }
+  const a = 1 - sm(x / 0.35), b = sm((x - 0.6) / 0.4), { s, f } = BASES.get(A.el)!;   // al salir y al llegar, el giro propio de cada gesto (importa para lo que lleva en la mano)
+  if (a > 0) { A.sh.quaternion.slerp(from.sh, a); A.el.quaternion.slerp(from.el, a); stretchArm(A, mix(s, from.s, a), mix(f, from.f, a)); }
+  if (b > 0) { A.sh.quaternion.slerp(to.sh, b); A.el.quaternion.slerp(to.el, b); stretchArm(A, mix(s, to.s, b), mix(f, to.f, b)); }
 }
 /** Dónde está la mano ahora mismo, en el mundo. */
-export const handWorld = (A: Arm) => { const b = baseOf(A); A.el.updateWorldMatrix(true, false); return A.el.localToWorld(V(0, -b.L2 * b.s, 0)); };
+export const handWorld = (A: Arm) => { const b = baseOf(A); A.el.updateWorldMatrix(true, false); return A.el.localToWorld(V(0, -b.L2 * b.s * b.f, 0)); };
+/** BRAZOS CRUZADOS de verdad (24-12-2026): a su largo, las manos solo se juntaban en el pecho, como rezando. En los dibujos el antebrazo se estira lo que haga
+ *  falta: uno pasa por encima del otro y cada mano llega al brazo contrario. `deep`: cuánto sobresale el pecho. */
+export function crossArms(LA: Arm | undefined, RA: Arm | undefined, e: number, deep = 0.29) {
+  ([[LA, -1, 0.05, 0], [RA, 1, -0.07, 0.07]] as [Arm | undefined, number, number, number][]).forEach(([A, sd, up, out]) => { if (!A?.sh) return; const b = baseOf(A), S = A.sh.position, w = Math.abs(S.x);
+    const arm = V(sd * (w + 0.05), S.y - 0.27, 0.1).sub(S).normalize(), elbow = arm.clone().multiplyScalar(b.L1).add(S), fore = V(-sd * w * 0.52, S.y - 0.2 + up, deep + out).sub(elbow), far = fore.length(); fore.divideScalar(far);
+    Q1.setFromUnitVectors(DOWN, arm); Q2.setFromUnitVectors(DOWN, fore); const el = Q1.clone().invert().multiply(Q2); A.sh.quaternion.slerp(Q1, e); A.el.quaternion.slerp(el, e); stretchArm(A, 1, 1 + (far / b.L2 - 1) * e); });
+}
 /** Lo grande que se lleva con las dos manos: cuánto queda por encima y por delante del punto medio de las manos en la postura de llevarlo (medidas del tronco). */
 export function carryOffset(LA: Arm, RA: Arm, inLeft: boolean, p0: THREE.Vector3) {
   const pt = (A: Arm, s: number, v: THREE.Vector3) => { const b = baseOf(A), sh = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.5, 0, s * 0.06)), el = new THREE.Quaternion().setFromEuler(new THREE.Euler(-1.2, 0, -s * 0.42)); return v.clone().applyQuaternion(el).add(V(0, -b.L1, 0)).applyQuaternion(sh).add(A.sh!.position); };
@@ -83,6 +91,7 @@ export const enter = (bt: number) => { const u = Math.max(0, bt) / 0.28; return 
 // ------------------------------------------------------------------ manos que se colocan al final
 export const CLAP_W = 8.5, HOP_W = 6.2, SNEAK_W = 3.2;   // rad/s de las palmadas, de los botes de «cheer» y de los pasos de puntillas: foley.py pone ahí cada sonido
 export const HANDS: Record<string, (h: H) => void> = {
+  cross_arms: ({ p, q, e }) => { if (p.prop || !has("cel_look")) return; crossArms(q.LA, q.RA, Math.min(1, e)); },
   facepalm: ({ p, q, bt, e }) => {   // se tapa los ojos y se arrastra la mano por la cara, resoplando
     const c = Math.max(0, bt - 0.7) % 2.9, drag = sm((c - 0.35) / 0.9) * (1 - sm((c - 2.3) / 0.4)), y = mix(0.34, 0.15, drag), sd = p.prop ? -1 : 1, A = sd > 0 ? q.RA : q.LA;
     if (p.prop) carry(q.RA, 1); handTo(A, at(q, 0.09 * sd, y, 0.42), sd, Math.min(1, e), V(0.35, -1, 0.3)); },   // codo abajo: con el codo fuera el antebrazo cruzaba la cara

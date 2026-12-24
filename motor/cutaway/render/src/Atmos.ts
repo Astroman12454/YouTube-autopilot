@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { has } from "./upgrades";
 import { landTint } from "./ClaySky";
 
 /** Clima y hora del día en el humor 3D (18-12-2026, «sigamos mejorando el motor»). Campos del beat:
@@ -87,9 +88,9 @@ export const NIGHT_KEY = { outdoor: 9, indoor: 3.4 };
 export function buildAtmos() {
   const root = new THREE.Group(); root.userData.air = true; root.userData.atmos = true; root.visible = false;
   const mk = (c: number, op: number) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: op, depthWrite: false, side: THREE.DoubleSide });
-  const rainM = mk(0xd6e4ff, 0.38), snowM = mk(0xffffff, 0.92), leafM = new THREE.MeshBasicMaterial({ vertexColors: false, color: 0xffffff, transparent: true, opacity: 0.95, side: THREE.DoubleSide, depthWrite: false });
+  const CEL = has("cel_look"), rainM = mk(0xd6e4ff, 0.38), snowM = mk(0xffffff, 0.92), leafM = new THREE.MeshBasicMaterial({ vertexColors: false, color: 0xffffff, transparent: true, opacity: 0.95, side: THREE.DoubleSide, depthWrite: false });
   const rain = new THREE.InstancedMesh(new THREE.BoxGeometry(0.014, 0.55, 0.014), rainM, N_RAIN);
-  const snow = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 6, 4), snowM, N_SNOW);
+  const snow = new THREE.InstancedMesh(CEL ? new THREE.CircleGeometry(0.036, 14) : new THREE.SphereGeometry(0.035, 6, 4), snowM, N_SNOW);   // con el acabado de serie, redondos: de cerca se les veían las esquinas
   const leafShape = new THREE.Shape(); leafShape.moveTo(0, -0.06); leafShape.quadraticCurveTo(0.05, 0, 0, 0.06); leafShape.quadraticCurveTo(-0.05, 0, 0, -0.06);
   const leaves = new THREE.InstancedMesh(new THREE.ShapeGeometry(leafShape), leafM, N_LEAF);
   const LEAF_C = [0xd8762a, 0xe6a33a, 0xb5482a, 0x8fb84a, 0xf0c64a].map((c) => new THREE.Color(c));
@@ -176,8 +177,8 @@ export function buildAtmos() {
         S.setScalar(1); splash.instanceMatrix.needsUpdate = true;
       } else if (w === "snow") {
         snow.visible = true;
-        for (let i = 0; i < N_SNOW; i++) { const L = lane(i, 0.9); P.set(L.x + 0.35 * Math.sin(t * 0.9 + i), L.y + 0.05, L.z + 0.25 * Math.cos(t * 0.7 + i * 1.3)); M.compose(P, Q.identity(), S); snow.setMatrixAt(i, M); }
-        snow.instanceMatrix.needsUpdate = true;
+        for (let i = 0; i < N_SNOW; i++) { const L = lane(i, 0.9); P.set(L.x + 0.35 * Math.sin(t * 0.9 + i), L.y + 0.05, L.z + 0.25 * Math.cos(t * 0.7 + i * 1.3)); if (CEL) S.setScalar(0.6 + 0.9 * rnd(i + 9000)); M.compose(P, CEL ? cam.quaternion : Q.identity(), S); snow.setMatrixAt(i, M); }
+        S.setScalar(1); snow.instanceMatrix.needsUpdate = true;
       } else if (w === "wind") {
         leaves.visible = true;
         for (let i = 0; i < N_LEAF; i++) {   // cruzan de izquierda a derecha dando vueltas, a 0,3–4 m de altura

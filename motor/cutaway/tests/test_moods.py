@@ -25,4 +25,4 @@ def test_marks_and_body_always_on():
     ts = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     assert 'if (has("cartoon_face")) expression(' not in ts
     # 20-12-2026: el cuerpo usa la cara del gesto con significado si lo hay (faceOf, Natural.cueMood); si no, la del beat
-    assert ts.count("expression(c, mood, t);") == 4 and ts.count("moodBody(faceOf(p).mood, t, head, torso);") == 4
+    assert ts.count("expression(c, mood, t") == 4 and ts.count("moodBody(faceOf(p).mood, t, head, torso);") == 4

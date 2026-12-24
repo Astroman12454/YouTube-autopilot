@@ -118,6 +118,13 @@ export function headTopPx(c: THREE.PerspectiveCamera, head: THREE.Object3D, scre
   walk(head);
   return top;
 }
+/** LAS CEJAS, A LA VISTA (24-12-2026, Rocco comiéndose las galletas): en el plano corto de comer, el titular le tapaba la frente y las cejas, que son media
+ *  cara. La imagen baja lo justo para que las cejas queden por debajo de las letras. Devuelve cuánto (en parte del alto de la pantalla × 2). */
+export function keepBrowsClear(c: THREE.PerspectiveCamera, root: THREE.Object3D, screenH = 1920, safeY = TITLE_SAFE_Y): number {
+  let eyes: number[][] | null = null, M: THREE.Object3D | null = null, r = 0; root.traverse((o) => { const f = (o as THREE.Mesh).geometry?.userData?.face as { eyes: number[][]; r: number } | undefined; if (f && !eyes) { eyes = f.eyes; r = f.r; M = o; } });
+  if (!eyes || !M) return 0; let top = Infinity; atRest(root, () => { (M as unknown as THREE.Object3D).updateWorldMatrix(true, false); for (const e of eyes as unknown as number[][]) { HV.set(e[0], e[1] + 2.1 * r, e[2]).applyMatrix4((M as unknown as THREE.Object3D).matrixWorld).project(c); if (HV.z > -1 && HV.z < 1) top = Math.min(top, (1 - HV.y) / 2 * screenH); } });
+  if (!(top < safeY)) return 0; const d = Math.min(0.3, (safeY - top) / screenH * 2); c.projectionMatrix.elements[9] += d; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return d;
+}
 export function keepHeadsBelowTitle(c: THREE.PerspectiveCamera, roots: (THREE.Object3D | null | undefined)[], screenH = 1920, safeY = TITLE_SAFE_Y): number {
   // si nadie ha recalculado la proyección desde la última vez (planos que no pasan por frameCast), se quita antes el desplazamiento anterior
   const prev = c.userData.titleShift as { d: number; sig: string } | undefined;

@@ -1,11 +1,30 @@
 import * as THREE from "three";
+import { softMaterial } from "./Cel";
+import { has } from "./upgrades";
 
+/** Nubes de serie de dibujos (24-12-2026): cúmulos planos de base recta, blancos, con una media luna de sombra azulada por debajo y sin línea. Las de antes
+ *  eran un mismo bulto gris con la panza celeste, como una ballena. Tres siluetas, catorce nubes, tres llamadas de dibujo. */
+function toonCloud(seed: number, white: THREE.Color, shade: THREE.Color) {
+  const R = (i: number, k = 0) => { const v = Math.sin(seed * 91.7 + i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); }, pos: number[] = [], col: number[] = [], idx: number[] = [];
+  const discs = [...Array(6)].map((_, i) => { const u = (i / 5) * 2 - 1; return [u * 0.88 + 0.06 * (R(i) - 0.5), 0.05 * (1 - u * u), 0.15 + 0.14 * (1 - u * u) + 0.05 * R(i, 1)]; });   // la hilera de abajo, más gorda en medio
+  for (let i = 0; i < 4; i++) discs.push([-0.44 + 0.29 * i + 0.12 * (R(i, 2) - 0.5), 0.17 + 0.17 * R(i, 3) * (i === 1 || i === 2 ? 1.3 : 0.6), 0.2 + 0.11 * R(i, 4)]);   // los copetes
+  const put = (k: number, dy: number, floor: number, z: number, c: THREE.Color) => discs.forEach(([x, y, r]) => { const n = 26, at = pos.length / 3; for (let j = 0; j <= n; j++) { const a = (j / n) * Math.PI * 2, q = j === n ? 0 : 1; pos.push(x + q * r * k * Math.cos(a), Math.max(floor, y + dy + q * r * k * Math.sin(a)), z); col.push(c.r, c.g, c.b); if (j < n) idx.push(at + n, at + j, at + ((j + 1) % n)); } });
+  put(1, 0, -0.13, 0, shade); put(0.87, 0.045, -0.055, 0.05, white);
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); return g;
+}
+function toonClouds(sky: THREE.Color, zenith: THREE.Color) {
+  const root = new THREE.Group(); root.userData.decor = true; root.userData.air = true; const white = new THREE.Color(0xffffff).lerp(sky, 0.06), shade = new THREE.Color(0xffffff).lerp(sky.clone().lerp(zenith, 0.45), 0.58), m = softMaterial(new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, side: THREE.DoubleSide }));
+  [3, 11, 24].forEach((seed, k) => { const mine = [...Array(14)].map((_, i) => i).filter((i) => i % 3 === k), im = new THREE.InstancedMesh(toonCloud(seed, white, shade), m, mine.length); im.userData.decor = true; im.userData.air = true;
+    mine.forEach((i, j) => { const a = ((i + 0.46) * 2 * Math.PI) / 14, r = i % 2 ? 146 : 168, s = 13 + ((i * 3) % 8) * 1.2, M = new THREE.Matrix4().makeRotationY(-a); M.scale(new THREE.Vector3(i % 4 === 1 ? -s : s, s * 0.78, 8)); M.setPosition(Math.sin(a) * r, 23 + ((i * 7) % 14), -Math.cos(a) * r); im.setMatrixAt(j, M); }); root.add(im); });
+  return root;
+}
 /** Nubes del kit a 146–168 metros. Cada nube es una superficie cerrada y el
  * anillo entero se dibuja en una sola llamada. El color queda en los vértices. */
 export function cloudRing(top: string, bottom: string) {
   const zenith = new THREE.Color(top), sky = new THREE.Color(bottom);
   // Mantener las paletas nocturnas y de madrugada sin nubes blancas.
   if (zenith.r + zenith.g + zenith.b < 0.26 || sky.r + sky.g + sky.b < 0.5) return;
+  if (has("cel_look")) return toonClouds(sky, zenith);
   const g = new THREE.SphereGeometry(1, 36, 16);
   const position = g.getAttribute("position");
   const colors = new THREE.Float32BufferAttribute(new Float32Array(position.count * 3), 3);

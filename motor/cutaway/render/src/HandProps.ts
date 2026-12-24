@@ -5,6 +5,8 @@
 import * as THREE from "three";
 import { slab, softShape } from "./Cars";
 import { bow } from "./Pieces3";
+import { cloudShape } from "./FxShapes";
+import { has } from "./upgrades";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -84,8 +86,8 @@ export function coffee(k: O, g: O) {
   sticker(g, art("grano", (x) => { x.clearRect(0, 0, 256, 256); x.fillStyle = "#4a2e1e"; x.save?.(); x.translate?.(128, 128); x.rotate?.(0.5); x.beginPath(); x.ellipse(0, 0, 66, 96, 0, 0, PI * 2); x.fill(); x.strokeStyle = "#e8c79a"; x.lineWidth = 16; x.beginPath(); x.moveTo(8, -92); x.bezierCurveTo(-46, -30, 46, 30, -8, 92); x.stroke(); x.restore?.(); }), 0.034, 0.034, 0, -0.003, 0.0455);
 }
 /** Vapor: bocanadas blancas sin contorno (llevaban la línea de tinta y parecían burbujas negras). */
-let STEAM: THREE.Material | null = null;
+let STEAM: THREE.Material | null = null, PUFF: THREE.BufferGeometry | null = null, PUFF_M: THREE.Material | null = null;
 export function steamPuff(g: O, i: number): THREE.Mesh {
   STEAM ??= new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, depthWrite: false, toneMapped: false });
-  const m = new THREE.Mesh(new THREE.SphereGeometry(0.03, 14, 10), STEAM); m.userData.steam = i; m.castShadow = m.receiveShadow = false; m.scale.set(1, 1.3, 1); g.add(m); return m;
+  const m = has("cel_look") ? new THREE.Mesh((PUFF ??= cloudShape(1).clone().scale(0.085, 0.085, 0.085)), (PUFF_M ??= new THREE.MeshToonMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.4 }))) : new THREE.Mesh(new THREE.SphereGeometry(0.03, 14, 10), STEAM); m.userData.steam = i; m.castShadow = m.receiveShadow = false; m.scale.set(1, 1.3, 1); g.add(m); return m;
 }

@@ -26,7 +26,7 @@ const file = path.join(mkdtempSync(path.join(os.tmpdir(), "rig-")), "r.mjs");
 await build({ stdin: { contents: 'export {__rigTest as R, initPhysics} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as Cars from "./Cars"; export * as Sky from "./ClaySky"; export {handWorld} from "./Gestures"; export {faceTurn, nearOne} from "./Toon3D"; export {takePass, hatPass, HATS} from "./Cartoon"; export {PROPS, kitPiece} from "./KitSets"; export * as Atmos from "./Atmos"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error", jsx: "automatic",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const { R, initPhysics, setUpgrades, Cars, Sky, Atmos, PROPS, kitPiece, THREE, handWorld, faceTurn, nearOne, takePass, hatPass, HATS } = await import(pathToFileURL(file).href);
-await initPhysics(); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d"]);
+await initPhysics(); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look"]);
 const Duo = { handWorld, faceTurn, nearOne }, out = {}, V = (o) => new THREE.Box3().setFromObject(o); void V;
 """ + code + "\nconsole.log(JSON.stringify(out));"], cwd=RENDER, capture_output=True, text=True)
     assert p.returncode == 0, p.stderr[-2000:]
@@ -43,7 +43,7 @@ def test_glow_is_a_real_blur_not_twelve_ghosts():
 
 def test_soft_exposure_fits_the_three_shaders():
     """El tope de luz por superficie se mete en los sombreadores de Three: si una versión nueva les cambia los nombres, se nota aquí."""
-    assert "luzTope" in TOON and "if (ink) softExposure();" in TOON
+    assert "luzTope" in TOON and "if (ink && !cel) softExposure();" in TOON
     out = rig("""for (const k of ["physical", "standard", "toon"]) { const f = THREE.ShaderLib[k].fragmentShader;
       out[k] = ["#include <opaque_fragment>", "totalEmissiveRadiance", "vec3 outgoingLight", "vec4 diffuseColor"].every((s) => f.includes(s)); }""")
     assert out == {"physical": True, "standard": True, "toon": True}

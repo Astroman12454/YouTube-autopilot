@@ -1,6 +1,7 @@
 import React from "react";
 import type { InfoBeat, InfoTone } from "./types";
 import { headlineBand } from "./HeadlineBand";
+import { has } from "./upgrades";
 
 // Avances de Anton Regular local de espacio a comilla invertida, en 1/2048 em.
 // Los fotogramas sueltos comparten el encaje del vídeo, incluso al cargar la fuente.
@@ -70,9 +71,9 @@ export function ClayTitles({b,tag,uid,protect,compact,upperCaption,frame,fps,ope
           const top = t0.cy - t0.size*.62, h = t1.cy + t1.size*.6 - top, fid = prefix + "-plate";
           // 24-12-2026: difuminado en sRGB (en luz lineal el borde se redondeaba a un tono más claro y se veía el contorno de un rectángulo
           // de humo alrededor del titular) y más ancho y suave: sombra, no placa. Y a la mitad de oscura (en una pared clara era un manchurrón):
-          // los letreros que caían detrás ya se apartan solos; solo se refuerza donde no se pueden mover (`protect`)
+          // los letreros que caían detrás ya se apartan solos; solo se refuerza donde no se pueden mover (`protect`). Con el acabado de serie, casi nada: sobre color plano se veía humo
           return <><defs><filter id={fid} x="-45%" y="-110%" width="190%" height="320%" colorInterpolationFilters="sRGB"><feGaussianBlur stdDeviation="54 38" /></filter></defs>
-            <rect x={540-wMax/2-60} y={top-4} width={wMax+120} height={h+8} rx={h*.5} fill="#090c1b" opacity={protect ? .62 : .34} filter={`url(#${fid})`} /></>; })()}
+            <rect x={540-wMax/2-60} y={top-4} width={wMax+120} height={h+8} rx={h*.5} fill="#090c1b" opacity={has("cel_look") ? (protect ? .44 : .1) : protect ? .62 : .34} filter={`url(#${fid})`} /></>; })()}
         {lines.map(({text,part,badge,tone,size,cy,w},i)=>{
           const cue = part === "hi" && b.head && !opener ? b.hiFrame : undefined;
           if (cue !== undefined && frame < cue) return null;

@@ -86,7 +86,7 @@ export function santaHat(k: Tailor, head: P, y: number, r: number) {
 }
 /** Barba y bigote blancos. `R` = radios de la calavera; `cy` = su centro. */
 export function santaBeard(k: Tailor, head: P, R: [number, number, number], cy: number, my: number, mz: number, len = 1.75) {
-  k.mesh(beardGeo(len, 9, 0.2).clone().scale(...R), 0xf6f6f2, 0, cy, 0, 0.026, head); mustache(k, head, 0xf6f6f2, 0.17, 0, my, mz);
+  k.mesh(beardGeo(len, 7, 0.22, -0.34, false, 0.35).clone().scale(...R), 0xf6f6f2, 0, cy, 0, 0.026, head); mustache(k, head, 0xf6f6f2, 0.17, 0, my, mz);
 }
 /** Lazo: dos vueltas gordas y su nudo. */
 export function ribbon(k: Tailor, head: P, color: number, x: number, y: number, z: number, s = 1) {

@@ -24,7 +24,7 @@ const out = path.join(mkdtempSync(path.join(os.tmpdir(), "sets-")), "sets.mjs");
 await build({ stdin: { contents: 'export {checkAllSets, initPhysics, TOON_SETS} from "./Toon3D"; export {setUpgrades} from "./upgrades";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", jsx: "automatic" });
 const { checkAllSets, initPhysics, setUpgrades, TOON_SETS } = await import(pathToFileURL(out).href);
 await initPhysics();   // Rapier (rapier3d.ts): los escenarios con escombros lo necesitan
-setUpgrades(args[0] === "--base" ? [] : ["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d"]);   // tight_frame: norma desde el 20-12-2026
+setUpgrades(args[0] === "--base" ? [] : ["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look"]);   // tight_frame: norma desde el 20-12-2026
 const res = checkAllSets(part ? (only ?? TOON_SETS).filter((_, i) => i % part[1] === part[0]) : only);
 const bad = res.filter((r) => r.error);
 for (const r of res) console.log(`${r.error ? "FALLA" : "ok   "} ${r.name}${r.error ? " — " + r.error : ""}`);

@@ -37,6 +37,9 @@ export function trunkGeo(T: Trunk, lift = 0, cols = 40, rows = 26) {
   for (let j = 0; j <= rows; j++) { const a = j * (cols + 1), b = a + cols, v = new THREE.Vector3(N.getX(a) + N.getX(b), N.getY(a) + N.getY(b), N.getZ(a) + N.getZ(b)).normalize(); N.setXYZ(a, v.x, v.y, v.z); N.setXYZ(b, v.x, v.y, v.z); }
   return g;
 }
+/** CADERA DEL PANTALÓN (24-12-2026): une el cinturón con las dos piernas. Sin ella la camisa asomaba por debajo del cinturón y las piernas salían de
+ *  la nada. `rx`, `rz`: medio ancho y medio fondo en la cintura; `top`: hasta dónde sube por debajo del cinturón. Va con las piernas, no con el tronco. */
+export const pelvisGeo = (rx: number, rz: number, top: number) => trunkGeo({ r: profile([[0.32, -0.18], [0.62, -0.155], [0.86, -0.105], [0.97, -0.045], [1, 0.005], [0.985, top]]), sx: rx, sz: rz, y0: -0.18, y1: top }, 0, 28, 14);
 /** Chaqueta, rebeca, bata o camisa abierta: envuelve el tronco y se abre por delante `gap(u)` radianes a cada lado (u = 0 abajo, 1 en el
  *  cuello). Tiene grosor, así que el borde se ve redondo y la tinta le saca una sola línea limpia. */
 export function openCoat(T: Trunk, y0: number, y1: number, gap: (u: number) => number, thick = 0.02, cols = 36, rows = 24) {

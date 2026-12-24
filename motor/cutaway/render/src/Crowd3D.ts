@@ -89,6 +89,7 @@ type Member = { root: THREE.Object3D; pose: (p: any, t: number, open: number, X:
 export const DETAIL_MAX = 24;
 export const ROWS = { n: 6, z0: 1.5, dz: 0.8, dx: 0.62, half: 1.2, grow: 0.22 };   // filas de gente detrás del protagonista, dentro del encuadre (z0 1,5: a 1,25 quedaban pegados a su espalda)
 export const SIDE_R0 = 0.86;
+const SHOULDER = 0.86;   // en la misma fila, una cabeza entera de separación: con menos se montaban las caras (24-12-2026)
 const PERSON_HALF = 0.34;   // medio ancho de alguien del reparto (la cabeza es lo más ancho)
 const ACT_POSE: Record<string, [string, string[]]> = {   // acto → pose y caras posibles (cada uno la suya)
   dance: ["dance", ["happy", "smug", "happy", "love", "happy"]], cheer: ["cheer", ["happy", "shock", "happy"]], chant: ["cheer", ["happy", "angry"]],
@@ -107,7 +108,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
   // DETAIL_MAX personas y TODAS son personajes completos; la sensación de multitud la da el sitio (gradas, fondo), no los maniquíes.
   const n0 = Math.max(3, Math.min(40, Number(nTxt) || (act === "lift" ? 8 : act === "follow" ? 10 : act === "sit_around" ? 6 : 16)));
   const n = maker ? Math.min(n0, DETAIL_MAX) : n0;
-  const group = new THREE.Group(); group.userData.air = true; scene.add(group);
+  const group = new THREE.Group(); group.userData.air = true; group.userData.celExtra = true; scene.add(group);
   const detailed = !!maker && n <= DETAIL_MAX;
   const people = Array.from({ length: n }, (_, i) => { const p = person(i * 7 + act.length, act === "lineup"); if (!detailed) group.add(p.g); if (act === "sit_around") { p.chair = chairFor(); group.add(p.chair); } if (act0 === "sled") { p.chair = sledFor(i); group.add(p.chair); } return p; });
   const members = detailed ? Array.from({ length: n }, (_, i) => { const m = maker!(i * 3 + act.length, i); if (m) { m.root.userData.s0 = m.root.scale.x; skip.push(m.root); } return m; }) : [];
@@ -180,7 +181,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
     // de él, del centro hacia fuera, dentro del pasillo que ve la cámara (se ensancha hacia el fondo); los que sobren van al abanico.
     if (view && act !== "sit_around") for (const pass of [0, 1]) for (let row = 0; row < ROWS.n + 2 && spots.length < n; row++) {
       const z = Z - 1.3 - row * 0.62, cand = [...Array(53)].map((_, i) => ({ x: X + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.13, z }));   // de cerca de él hacia fuera
-      for (const p of cand) { if (spots.length >= n) break; const q = seen(pass, p.x, p.z); if (!q || !free(p.x, p.z, 0.26, taken)) continue; taken.push(p); spots.push({ ...p, ok: true }); blk.push(q); }
+      for (const p of cand) { if (spots.length >= n) break; const q = seen(pass, p.x, p.z); if (!q || !pass && taken.some((o) => Math.abs(o.z - p.z) < 0.45 && Math.abs(o.x - p.x) < SHOULDER) || !free(p.x, p.z, 0.26, taken)) continue; taken.push(p); spots.push({ ...p, ok: true }); blk.push(q); }
     }
     if (act !== "sit_around") for (let row = 0; row < ROWS.n && spots.length < n; row++) {
       const z = Z - ROWS.z0 - row * ROWS.dz, half = ROWS.half + ROWS.grow * row, off = row % 2 ? ROWS.dx / 2 : 0;
@@ -287,7 +288,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
           let nb: { x: number; z: number } | undefined, nd = 1.7;
           spots.forEach((o, j) => { if (j === i || !o) return; const d = Math.hypot(o.x - x, o.z - z); if (d < nd) { nd = d; nb = o; } });
           if (hsh < 0.3) { lookYaw = Math.atan2(X - x, Z - z); lookW = wE; }
-          else if (hsh < 0.62 && nb) { lookYaw = Math.atan2(nb.x - x, nb.z - z); lookW = wE; if (sg % 2 === i % 2) chatOpen = wE * (0.25 + 0.45 * Math.abs(Math.sin(t * 9.5 + i * 2.1))); }
+          else if (hsh < 0.62 && nb) { lookYaw = Math.atan2(nb.x - x, nb.z - z); lookW = wE * Math.max(0.3, Math.min(1, (nd - 0.7) / 0.5));   /* a un palmo no se giran del todo: las dos caras se montaban y parecía un beso */ if (sg % 2 === i % 2) chatOpen = wE * (0.25 + 0.45 * Math.abs(Math.sin(t * 9.5 + i * 2.1))); }
         }
         if (ok) {
           // sentados a la mesa, de vez en cuando alguno pica algo (30 mejoras, n.º 13): cada uno a su ritmo, nunca todos a la vez

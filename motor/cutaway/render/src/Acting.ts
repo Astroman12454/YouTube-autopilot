@@ -1,3 +1,4 @@
+import { has } from "./upgrades";
 /** La cadera no se desplaza. Recupera la altura máxima sin superarla en el rebote. */
 export function squash(bt: number, pose: string, mood: string) {
   if (bt < 0 || bt >= 0.6 || !["panic", "cheer", "recoil"].includes(pose) && !["shock", "scared"].includes(mood)) return 0;
@@ -6,13 +7,13 @@ export function squash(bt: number, pose: string, mood: string) {
 }
 
 /** En la propia textura de la cara. Sigue el giro de la cabeza y no añade mallas. */
-export function expression(c: CanvasRenderingContext2D, mood: string, t: number) {
+export function expression(c: CanvasRenderingContext2D, mood: string, t: number, cap = false) {
   c.save();
   c.lineWidth = 5;
   c.lineCap = "round";
   if (mood === "angry") {
     c.strokeStyle = "#ff4034";
-    c.translate(185, 42);
+    if (cap) c.translate(214, 86); else c.translate(185, 42);   // con gorra, en la sien: en la frente solo asomaban dos rayitas por debajo de la visera
     c.scale(1 + 0.1 * Math.sin(t * 14), 1 + 0.1 * Math.sin(t * 14));
     for (let i = 0; i < 4; i++) {
       c.rotate(Math.PI / 2);
@@ -35,13 +36,15 @@ export function expression(c: CanvasRenderingContext2D, mood: string, t: number)
       const y = 125 + 70 * ((t * (mood === "cry" ? 2.4 : 0.9) + x * 0.01) % 1);
       c.beginPath(); c.moveTo(x, y - 12); c.bezierCurveTo(x + 18, y + 14, x - 18, y + 14, x, y - 12); c.fill(); c.stroke();
     }
-  } else if (mood === "confused") {   // interrogación en la frente
+  } else if (mood === "confused") {   // interrogación en la frente (con el acabado de serie sobra: ya sale la grande al lado de la cabeza)
+    if (has("cel_look")) { c.restore(); return; }
     c.fillStyle = "#1d1d22"; c.font = "bold 46px sans-serif"; c.textAlign = "center";
     c.fillText("?", 222, 112 + 3 * Math.sin(t * 4));   // junto al ojo (la frente la tapa la gorra)
   } else if (mood === "disgust") {   // sombra verdosa bajo los ojos
     c.strokeStyle = "rgba(90,170,60,0.75)"; c.lineWidth = 4;
     for (const x of [66, 190]) for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(x - 16, 140 + i * 7); c.lineTo(x + 16, 140 + i * 7); c.stroke(); }
   } else if (mood === "evil") {   // frente en sombra
+    if (has("cel_look")) { c.restore(); return; }   // sobre color plano parecía un parche: con las cejas y los párpados basta
     const g = c.createLinearGradient(0, 20, 0, 90); g.addColorStop(0, "rgba(40,10,60,0.55)"); g.addColorStop(1, "rgba(40,10,60,0)");
     c.fillStyle = g; c.fillRect(20, 20, 216, 70);
   }
