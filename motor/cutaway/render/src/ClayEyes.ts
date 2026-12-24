@@ -13,6 +13,9 @@ type Cue = { pose: string; mood: string; bt: number; fx: number; glance?: string
 export function faceSurface(eyes: Eyes, radius: number, phi: number, width: number, theta: number, height: number) {
   const active = has("clay_depth");
   const g = new THREE.SphereGeometry(radius, active ? 48 : 24, active ? 40 : 16, phi, width, theta, height);
+  // dónde caen los ojos y la boca pintados, en la propia superficie (24-12-2026): ahí van los ojos saltones, los corazones y los dólares
+  const at = (u: number, v: number) => { const p = phi + (u / 256) * width, q = theta + (v / 256) * height; return [-radius * Math.cos(p) * Math.sin(q), radius * Math.cos(q), radius * Math.sin(p) * Math.sin(q)]; };
+  g.userData.face = { eyes: [at(eyes.x, eyes.y), at(256 - eyes.x, eyes.y)], r: (eyes.ry / 256) * height * radius, mouth: at(128, 200), R: radius };
   if (!active) return g;
   const { position, uv } = g.attributes;
   for (let i = 0; i < position.count; i++) {
@@ -136,6 +139,7 @@ export function drawEyes(c: CanvasRenderingContext2D, eyes: Eyes, p: Cue, t: num
     // Ojos saltones (Luis, 22-12-2026: «se separan los ojos del cuerpo, pero debajo sigue teniendo ojos y queda raro»): mientras los
     // ojos de `take: eyes_pop` están fuera, en la cara quedan las cuencas vacías, no un segundo par de ojos mirando.
     if (p.take === "eyes_pop") { oval(0, 0, rx * 0.92, (eyes.ry + 4) * 0.92, "#3a2230"); c.stroke(); c.restore(); continue; }
+    if (p.take === "money_eyes" || p.take === "heart_eyes") { oval(0, 0, rx, ry, "#f7f3ea"); c.stroke(); c.restore(); continue; }   // debajo del dólar o del corazón, solo el blanco del ojo
     const ryS = mood === "disgust" && side === 1 ? ry * 0.45 : ry;   // asco: un ojo entornado
     if (ryS > 3) {
       c.save();

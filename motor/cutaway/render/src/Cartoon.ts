@@ -2,6 +2,8 @@ import * as THREE from "three";
 import { FALL_AT } from "./Gestures";
 import { cloudShape, dropGeo, flameGeo, puffScale, streakGeo } from "./FxShapes";
 import { HAND_RIG } from "./ClayArms";
+import { buildHats, skullOf } from "./Hats";
+import type { Tailor } from "./Roles";
 const MEMO = new WeakMap<THREE.Object3D, Record<string, unknown>>();   // cachés por personaje (fuera de userData: clonable)
 const memo = <T,>(o: THREE.Object3D, k: string, f: () => T): T => { const m = MEMO.get(o) ?? {}; MEMO.set(o, m); if (!(k in m)) m[k] = f(); return m[k] as T; };
 
@@ -133,7 +135,7 @@ function iconTex(kind: "heart" | "money") {
   else { c.fillStyle = "#3ad06a"; c.beginPath(); c.arc(64, 64, 56, 0, Math.PI * 2); c.fill(); c.lineWidth = 8; c.strokeStyle = "#1d1d22"; c.stroke(); c.fillStyle = "#fff"; c.font = "900 92px Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("$", 64, 70); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-type TakeRig = { g: THREE.Group; pop: THREE.Group[]; jaw: THREE.Group; steam: THREE.Mesh[]; icons: THREE.Mesh[][]; R: number; c: THREE.Vector3 };
+type TakeRig = { g: THREE.Group; pop: THREE.Group[]; jaw: THREE.Group; steam: THREE.Mesh[]; icons: THREE.Mesh[][]; R: number; c: THREE.Vector3; er: number; my: number; mz: number };
 /** Caja de la cabeza con lo que SE VE (sin los añadidos ocultos: ojos que saltan, mandíbula, sombreros…), o el centro sale desplazado. */
 function headBox(head: THREE.Object3D): THREE.Box3 {
   head.updateWorldMatrix(true, true);   // con los padres al día
@@ -146,14 +148,23 @@ function takeRig(head: THREE.Object3D): TakeRig {
   const c = head.worldToLocal(wc.clone()), R = (box.max.y - box.min.y) / 2 / ws;
   const g = new THREE.Group(); g.userData.addon = true; head.add(g); g.visible = false;
   const white = toon(0xffffff), black = toon(0x1d1d22), dark = toon(0x431020), pink = toon(0xf36c77), steamM = toon(0xf4f4f8);
-  const pop = [-1, 1].map((sd) => { const e = new THREE.Group(); e.position.set(c.x + sd * 0.33 * R, c.y + 0.12 * R, c.z + 0.8 * R); const w = ball(0.17 * R, white); e.add(w);
-    const pu = ball(0.08 * R, black); pu.position.z = 0.13 * R; e.add(pu); g.add(e); return e; });
-  const jaw = new THREE.Group(); jaw.position.set(c.x, c.y - 0.55 * R, c.z + 1.05 * R); g.add(jaw);
+  // 24-12-2026: iban a ojo, según la altura de la cabeza, que cuenta las orejas, el pelo y la gorra: a la madre le salían 12 cm por encima de los
+  // suyos, y debajo de los dólares se veían los ojos de verdad. Ahora, justo donde están pintados (faceSurface).
+  let F: { eyes: number[][]; r: number; mouth: number[] } | null = null, FM: THREE.Object3D | null = null; head.traverse((o) => { const f = (o as THREE.Mesh).geometry?.userData?.face; if (f && !F) { F = f; FM = o; } });
+  const loc = (p: number[]) => head.worldToLocal(FM!.localToWorld(new THREE.Vector3(p[0], p[1], p[2]))), real = F as { eyes: number[][]; r: number; mouth: number[] } | null;
+  const eye = real ? real.eyes.map(loc) : [-1, 1].map((sd) => new THREE.Vector3(c.x + sd * 0.33 * R, c.y + 0.12 * R, c.z + 0.8 * R));
+  const er = real ? (real.r * eye[0].distanceTo(eye[1])) / Math.hypot(real.eyes[0][0] - real.eyes[1][0], real.eyes[0][1] - real.eyes[1][1], real.eyes[0][2] - real.eyes[1][2]) : 0.155 * R;
+  const pop = eye.map((q) => { const e = new THREE.Group(); e.position.copy(q); e.userData.z = q.z; const w = ball(1.12 * er, white); e.add(w);
+    const pu = ball(0.52 * er, black); pu.position.z = 0.84 * er; e.add(pu);
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.8 * er, 0.62 * er, 1, 14), white); st.rotation.x = Math.PI / 2; e.add(st); e.userData.st = st;   // el ojo sale estirado desde su cuenca: con la cabeza girada parecían dos bolas sueltas en el aire
+    g.add(e); return e; });
+  const jaw = new THREE.Group(); const lip = real ? loc(real.mouth) : null, my = lip ? lip.y : c.y - 0.5 * R, mz = lip ? lip.z + 0.14 : c.z + 1.05 * R; jaw.position.set(c.x, my, mz); g.add(jaw);
   const mouth = ball(0.42 * R, dark); mouth.scale.set(1, 1.7, 0.45); jaw.add(mouth); const tongue = ball(0.3 * R, pink); tongue.position.set(0, -0.45 * R, 0.1 * R); tongue.scale.set(1, 0.6, 0.5); jaw.add(tongue);
+  const teeth = new THREE.Mesh(new THREE.CapsuleGeometry(0.085 * R, 0.36 * R, 4, 12), white); teeth.rotation.z = Math.PI / 2; jaw.add(teeth);   // la fila de dientes de arriba: sin ella era una bola negra
   const steam = [...Array(10)].map((_, i) => { const m = ball(0.26 * R, steamM); g.add(m); m.userData.side = i % 2 ? 1 : -1; return m; });
-  const icons = (["heart", "money"] as const).map((k) => [-1, 1].map((sd) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.42 * R, 0.42 * R), new THREE.MeshBasicMaterial({ map: iconTex(k), transparent: true, alphaTest: 0.5, toneMapped: false }));   // alphaTest: las esquinas transparentes dejaban un cuadrado de tinta alrededor de cada ojo (24-12-2026)
-    m.position.set(c.x + sd * 0.33 * R, c.y + 0.12 * R, c.z + 1.02 * R); g.add(m); return m; }));
-  return { g, pop, jaw, steam, icons, R, c };
+  const icons = (["heart", "money"] as const).map((k) => eye.map((q) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.8 * er, 2.8 * er), new THREE.MeshBasicMaterial({ map: iconTex(k), transparent: true, alphaTest: 0.5, toneMapped: false }));   // alphaTest: las esquinas transparentes dejaban un cuadrado de tinta alrededor de cada ojo (24-12-2026)
+    m.position.set(q.x, q.y, Math.max(q.z + 0.75 * er, c.z + 0.95 * R)); g.add(m); return m; }));
+  return { g, pop, jaw, steam, icons, R, c, er, my, mz };
 }
 /** Escala vertical del aplastado: baja de golpe, se queda plano y vuelve con rebote a los 0,8 s. */
 export function flatScale(bt: number): number {
@@ -174,9 +185,9 @@ export function takePass(root: THREE.Object3D, take: string | undefined, bt: num
   rig.g.visible = !!take && take !== "flat";
   if (!rig.g.visible) return;
   const sp = popScale(bt), R = rig.R, c = rig.c;
-  rig.pop.forEach((e, i) => { e.visible = take === "eyes_pop"; e.position.z = c.z + 0.8 * R + (takeNear ? EYES_NEAR[0] : 1.6) * R * sp; e.scale.setScalar(0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp + 0.05 * Math.sin(t * 30 + i)); });
+  rig.pop.forEach((e, i) => { e.visible = take === "eyes_pop"; const far = (takeNear ? EYES_NEAR[0] : 1.6) * rig.er * 6.4 * sp; e.position.z = (e.userData.z as number) + far; const st = e.userData.st as THREE.Mesh, k = 0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp; st.scale.y = Math.max(0.001, far / k); st.position.z = -far / k / 2; e.scale.setScalar(0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp + 0.05 * Math.sin(t * 30 + i)); });
   rig.jaw.visible = take === "jaw_drop";
-  if (take === "jaw_drop") { const ws = head.getWorldScale(new THREE.Vector3()).x, hy = head.getWorldPosition(new THREE.Vector3()).y; const drop = Math.min(JAW_DROP * R, Math.max(0, (hy - 0.15) / ws - 0.55 * R)) * sp; /* hasta el pecho (23-12-2026: con 2,2 llegaba por debajo de las rodillas y se leía como una mancha negra tapando el cuerpo) */ rig.jaw.position.y = c.y - 0.5 * R - drop / 2; rig.jaw.position.z = c.z + 1.05 * R; const H = drop + 0.4 * R; const [mo, tg] = rig.jaw.children; mo.scale.set(1, H / (0.84 * R), 0.45); tg.position.y = -H / 2 + 0.25 * R; }
+  if (take === "jaw_drop") { const ws = head.getWorldScale(new THREE.Vector3()).x, hy = head.getWorldPosition(new THREE.Vector3()).y; const drop = Math.min(JAW_DROP * R, Math.max(0, (hy - 0.15) / ws - 0.55 * R)) * sp; /* hasta el pecho (23-12-2026: con 2,2 llegaba por debajo de las rodillas y se leía como una mancha negra tapando el cuerpo) */ const H = drop + 0.4 * R; rig.jaw.position.y = rig.my + 0.14 * R - H / 2; rig.jaw.position.z = rig.mz; const [mo, tg, te] = rig.jaw.children; mo.scale.set(1, H / (0.84 * R), 0.45); tg.position.y = -H / 2 + 0.25 * R; te.position.set(0, H / 2 - 0.15 * R, 0.1 * R); }
   rig.steam.forEach((m, i) => { m.visible = take === "steam"; if (!m.visible) return; const u = ((t * 1.6 + i * 0.25) % 1); m.position.set(c.x + m.userData.side * (1.25 * R + 0.5 * R * u), c.y + 1.8 * R * u, c.z + 0.2 * R); m.scale.setScalar((0.7 + 1.6 * u) * (u > 0.8 ? (1 - u) * 5 : 1)); });
   rig.icons.forEach((pair, k) => pair.forEach((m, i) => { m.visible = take === (k ? "money_eyes" : "heart_eyes"); m.scale.setScalar(sp * (1 + 0.18 * Math.abs(Math.sin(t * 9 + i)))); }));
 }
@@ -773,6 +784,9 @@ export function buildStepDust(scene: THREE.Scene) {
 /** Sombreros y gafas (campo `hat` de la mascota, 19-12-2026): cowboy, chef, party, helmet (casco de astronauta), grad (birrete),
  *  sunglasses. Van pegados a la cabeza (siguen cada gesto); salvo las gafas, sustituyen a la gorra mientras duran. */
 export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown"] as const;
+/** Con qué se construyen los sombreros (el Kit de Toon3D: mismo material y mismo contorno que el resto del cuerpo). */
+let hatKit: (() => Tailor) | null = null;
+export const setHatKit = (f: () => Tailor) => { hatKit = f; };
 export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: number) {
   const head = memo(root, "head", () => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h as THREE.Object3D | null; });
   if (!head) return;
@@ -784,25 +798,7 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
     const box = headBox(head), ws = head.getWorldScale(new THREE.Vector3()).x, c = head.worldToLocal(box.getCenter(new THREE.Vector3())), R = (box.max.y - box.min.y) / 2 / ws;
     const top = c.y + 0.55 * R, mk = (): THREE.Group => { const g = new THREE.Group(); g.userData.addon = true; g.position.set(c.x, top, c.z); g.visible = false; head.add(g); return g; };
     const out: Record<string, THREE.Object3D> = {};
-    { const g = mk(); const brown = toon(0x8a5a2a); const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.62 * R, 0.62 * R, 0.04 * R, 28), brown); brim.scale.z = 0.8; g.add(brim);
-      const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.3 * R, 0.36 * R, 0.42 * R, 20), brown); crown.position.y = 0.21 * R; g.add(crown);
-      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.365 * R, 0.365 * R, 0.07 * R, 20), toon(0x3a2a14)); band.position.y = 0.05 * R; g.add(band); out.cowboy = g; }
-    { const g = mk(); const w = toon(0xffffff); const band = new THREE.Mesh(new THREE.CylinderGeometry(0.38 * R, 0.38 * R, 0.25 * R, 20), w); band.position.y = 0.1 * R; g.add(band);
-      [[0, 0.42, 0], [-0.22, 0.36, 0.05], [0.22, 0.36, 0.05], [0, 0.36, -0.2]].forEach(([x, y, z]) => { const p = ball(0.26 * R, w); p.position.set(x * R, y * R, z * R); g.add(p); }); out.chef = g; }
-    { const g = mk(); const cone = new THREE.Mesh(new THREE.ConeGeometry(0.34 * R, 0.95 * R, 20), toon(0xff3a8a)); cone.position.y = 0.47 * R; cone.rotation.z = 0.15; g.add(cone);
-      const pom = ball(0.08 * R, toon(0xffd23a)); pom.position.set(-0.07 * R, 0.96 * R, 0); pom.scale.setScalar(1.5); g.add(pom); out.party = g; }
-    { const g = mk(); g.position.y = c.y; const glass = new THREE.Mesh(new THREE.SphereGeometry(1.12 * R, 24, 18), new THREE.MeshToonMaterial({ color: 0xbfe6ff, transparent: true, opacity: 0.32, depthWrite: false })); g.add(glass);
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.75 * R, 0.08 * R, 10, 28), toon(0xe8e8ee)); ring.rotation.x = Math.PI / 2; ring.position.y = -0.85 * R; g.add(ring); out.helmet = g; }
-    { const g = mk(); const blk = toon(0x1d1d22); const cap0 = new THREE.Mesh(new THREE.CylinderGeometry(0.34 * R, 0.36 * R, 0.16 * R, 20), blk); g.add(cap0);
-      const board = new THREE.Mesh(new THREE.BoxGeometry(0.85 * R, 0.04 * R, 0.85 * R), blk); board.position.y = 0.1 * R; board.rotation.y = Math.PI / 4; g.add(board);
-      const tas = ball(0.05 * R, toon(0xffd23a)); tas.position.set(0.3 * R, 0.08 * R, 0.3 * R); g.add(tas); out.grad = g; }
-    { const g = mk(); g.position.set(c.x, c.y + 0.12 * R, c.z + 0.98 * R); const blk = toon(0x111114);
-      [-1, 1].forEach((sd) => { const l = new THREE.Mesh(new THREE.BoxGeometry(0.34 * R, 0.2 * R, 0.04 * R), blk); l.position.x = sd * 0.2 * R; g.add(l); });
-      const br = new THREE.Mesh(new THREE.BoxGeometry(0.1 * R, 0.04 * R, 0.03 * R), blk); g.add(br); out.sunglasses = g; }
-    { const g = mk(); const red = toon(0xd6262e), w = toon(0xf6f6f2);   // gorro de Papá Noel (21-12-2026): cono rojo caído, ribete blanco y borla
-      const brim = new THREE.Mesh(new THREE.TorusGeometry(0.4 * R, 0.1 * R, 10, 26), w); brim.rotation.x = Math.PI / 2; g.add(brim);
-      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.4 * R, 1.0 * R, 22), red); cone.position.set(0.12 * R, 0.42 * R, -0.05 * R); cone.rotation.z = -0.5; g.add(cone);
-      const pom = ball(0.14 * R, w); pom.position.set(0.55 * R, 0.72 * R, -0.08 * R); g.add(pom); out.santa = g; }
+    const skull = skullOf(head); if (skull && hatKit) Object.assign(out, buildHats(hatKit(), head, skull));   // a la medida de la calavera (24-12-2026)
     { const g = mk(); g.position.y = c.y; const cb = toon(0xc49a62), tp = toon(0xa8adb5);   // casco de la armadura casera (22-12-2026): caja con la cara al aire
       const X = 1.08 * R, Y0 = -0.62 * R, Y1 = 1.0 * R, Z0 = -1.02 * R, Z1 = 1.04 * R, th = 0.05 * R, hy = Y1 - Y0, dz = Z1 - Z0;
       const box = (w: number, h: number, d: number, x: number, y: number, z: number, m = cb) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); g.add(b); return b; };
@@ -815,12 +811,6 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
       const tipB = ball(0.07 * R, toon(0x3ad06a)); tipB.position.set(0.62 * R, Y1 + 0.69 * R, -0.3 * R); g.add(tipB);
       const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.1 * R, 0.08 * R, 0.4 * R, 12), toon(0x2a2a30)); lamp.rotation.x = Math.PI / 2; lamp.position.set(-X - 0.1 * R, 0.55 * R, 0.4 * R); g.add(lamp);   // linterna pegada con cinta
       box(0.06 * R, 0.24 * R, 0.24 * R, -X - 0.03 * R, 0.55 * R, 0.4 * R, tp); out.armor = g; }
-    { const g = mk(); const gold = toon(0xf2c22a);   // corona de rey (23-12-2026): aro dorado con puntas, bolitas y piedras rojas
-      const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.4 * R, 0.4 * R, 0.22 * R, 24, 1, true), gold); ring.position.y = 0.06 * R; (ring.material as THREE.Material).side = THREE.DoubleSide; g.add(ring);
-      for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, sp = new THREE.Mesh(new THREE.ConeGeometry(0.1 * R, 0.3 * R, 4), gold); sp.position.set(Math.sin(a) * 0.38 * R, 0.3 * R, Math.cos(a) * 0.38 * R); g.add(sp);
-        const tip = ball(0.045 * R, gold); tip.position.set(Math.sin(a) * 0.38 * R, 0.47 * R, Math.cos(a) * 0.38 * R); g.add(tip);
-        const gem = ball(0.05 * R, toon(i % 2 ? 0xd6262e : 0x2a6ad6)); gem.position.set(Math.sin(a) * 0.405 * R, 0.06 * R, Math.cos(a) * 0.405 * R); g.add(gem); }
-      g.rotation.z = -0.12; out.crown = g; }
     return out;
   });
   if (cap) cap.visible = !hat || hat === "sunglasses";

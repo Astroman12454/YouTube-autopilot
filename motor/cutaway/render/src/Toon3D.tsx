@@ -13,6 +13,7 @@ import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { foreGround, surfaceOf } from "./Dressing";
 import { groundKind, groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
+import * as HP from "./HandProps";
 import { cueArms, cueMood, hash, headNod, listenNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
 import { buildAtmos, buildNightKey } from "./Atmos";
 import { buildParty } from "./Party";
@@ -33,7 +34,7 @@ import { leafShape } from "./FxShapes";
 import { carryOffset, FALL_AT, FREE_HANDS, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS } from "./Gestures";
 import { frameCast, followIn, BIG, keepHeadsBelowTitle, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
-import { hatPass, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
+import { hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
 import { installKitSets, kitPiece, ALARM, BEAT, CROWD, WEATHER, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
@@ -694,7 +695,7 @@ function mergeStatic(k: Kit) {
   const pieceC = new Map<THREE.Object3D, THREE.Object3D | null>();
   const pieceOf = (m: THREE.Mesh): THREE.Object3D | null => {
     let top: THREE.Object3D = m; while (top.parent && top.parent !== k.s) top = top.parent;
-    if (top === m || !top.userData.kind || top.parent !== k.s) return null;
+    if (top === m || !(top.userData.kind || top.userData.wallSign) || top.parent !== k.s) return null;   // los cuadros también (24-12-2026): el marco se fundía con el resto y, al quitar el cuadro de detrás del titular, quedaba una tabla marrón vacía en la pared
     if (!pieceC.has(top)) pieceC.set(top, span(top) <= 6 && (inZone(top) || top.userData.wallSign || top.userData.kind === "sign") ? top : null);   // el letrero de pared siempre es pieza propia: se oculta bajo el titular
     const t = pieceC.get(top); if (!t) return null;
     if (!(top.children.length > 3 && span(top) > 2)) return top;
@@ -2877,7 +2878,20 @@ const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_dr
   toon_attic: withBin(attic, ""), toon_attic_plate: withBin(attic, "plate"),
   toon_saucerlot: withUfo(saucerlot, ""), toon_saucerlot_film: withUfo(saucerlot, "film"), toon_saucerlot_owner: withUfo(saucerlot, "owner"), toon_stash: withUfo(stash, ""), toon_stash_tax: withUfo(stash, "tax"), toon_stash_raid: withUfo(stash, "raid") };
 // Kit de escenarios (Luis, 14-12-2026): 80 sitios descritos como datos (kit_places.json) y construidos con piezas a escala (KitSets.ts)
-installKitSets({ THREE, Kit, camera, label, T, shade, flat, tiles, wallWithHoles, skyDome, streetLamp, policeCar, SETS, CAMS, ROOMS, INDOOR, SUN, HORIZON, BARE });
+/** Cámara del plano base de un sitio, con el protagonista en el centro: para colocar las piezas según lo que se ve de verdad. */
+function baseCam(name: string): THREE.PerspectiveCamera { const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 900), f = fitPerson(name, 0.33), at = personWorld(name, 0.5, 0.33, 0, 0); poseCamera(cam, camDef(name), 0, f.dy, 0); frameCast(cam, [at], 1.98); cam.updateMatrixWorld(); return cam; }
+/** Un personaje del reparto (con su cuerpo, su cara y sus gestos) para ponerlo dentro de un sitio: pieza `actor` del kit (24-12-2026). `t` = tiempo
+ *  del plano; hace su pose en bucle. */
+function setActor(k: Kit, who: string, o: { pose?: string; mood?: string; prop?: string; hat?: string; talk?: boolean; fx?: number }) {
+  const e = FAMILY[who] || CROWD_CAST[who] ? buildFamily3D(k, who, FAMILY[who] ? undefined : CROWD_CAST[who]) : buildCast2(k, who); if (!e) return null;
+  const p = { fx: o.fx ?? 0.4, mood: o.mood ?? "neutral", pose: o.pose ?? "stand", prop: o.prop } as unknown as Person3D;
+  (e.root as THREE.Object3D).visible = true;
+  const run = (t: number) => { (e as { pose: (p: Person3D, t: number, open: number, X: number, Z: number) => void }).pose({ ...p, bt: t + 2 }, t, o.talk ? Math.max(0, Math.sin(t * 9) * Math.sin(t * 3.1)) : 0, 0, 0); uprightProps(e.root, t); if (o.hat) hatPass(e.root, o.hat, 2); };
+  // su pose no cambia: lo que no usa (los cincuenta objetos de mano, otros gorros) se quita, que contaba para el tamaño de la pieza y pesaba
+  const off = (t: number) => { run(t); const q = new Set<THREE.Object3D>(); const walk = (n: THREE.Object3D) => { if (!n.visible) { q.add(n); return; } n.children.forEach(walk); }; walk(e.root); return q; }, a = off(0), b = off(1.7), c = off(4.1); a.forEach((n) => { if (b.has(n) && c.has(n)) n.removeFromParent(); });
+  return { root: e.root as THREE.Object3D, run };
+}
+installKitSets({ THREE, Kit, camera, baseCam, setActor, label, T, shade, flat, tiles, wallWithHoles, skyDome, streetLamp, policeCar, SETS, CAMS, ROOMS, INDOOR, SUN, HORIZON, BARE });
 export const TOON_SETS = Object.keys(SETS);
 
 
@@ -3620,6 +3634,16 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
 // En un corte ya vemos la intención del gesto. Frenada suave sin depender del fotograma anterior.
 /** Objetos de mano comunes (18-12-2026) para Earl, Rocco y Gary: `prop` del gráfico mascota. Comida y cosas de la sátira de EE. UU.,
  *  a escala real (la mano mide ~15 cm) y hechos de piezas, como el resto. Cada personaje conserva además los suyos. */
+/** Un billete dibujado: marco, óvalo y un «$» que se lee (24-12-2026: el $ eran tres tablitas y parecía una cruz). */
+let BILL: THREE.MeshToonMaterial | null = null;
+function billMat() {
+  if (BILL) return BILL; const cv = document.createElement("canvas"); cv.width = 256; cv.height = 492; const c = cv.getContext("2d")!;
+  c.fillStyle = "#a6e09e"; c.fillRect(0, 0, 256, 492); c.strokeStyle = "#2a7d3e"; c.lineWidth = 12; c.strokeRect(14, 14, 228, 464); c.lineWidth = 4; c.strokeRect(30, 30, 196, 432);
+  c.fillStyle = "#e9f9e2"; c.beginPath(); c.ellipse(128, 246, 80, 96, 0, 0, Math.PI * 2); c.fill(); c.lineWidth = 8; c.stroke();
+  c.fillStyle = "#1f6b33"; c.textAlign = "center"; c.textBaseline = "middle"; c.font = "900 150px Montserrat, Arial"; c.fillText("$", 128, 252); c.font = "900 44px Montserrat, Arial"; c.fillText("100", 128, 92); c.save?.(); c.translate?.(128, 400); c.rotate?.(Math.PI); c.fillText("100", 0, 0); c.restore?.();
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return (BILL = new THREE.MeshToonMaterial({ map: t, gradientMap: grad() }));
+}
+setHatKit(() => new Kit());
 export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies", "ham", "trash_bag", "card", "scanner", "string_lights", "mug", "sample_tray", "bomb", "book", "watering_can", "fishing_rod", "gift", "phone_light", "phone_dead", "drumstick", "cookie", "notepad", "smoke_alarm", "tv_remote", "toothbrush", "fruitcake", "tiny_shirt", "lint", "catch_net", "meatball", "pizza_box", "candle", "three_sweater", "purse", "six_socks", "vacuum"] as const;
 /** Pala de pickleball (22-12-2026): mango y cara redonda con borde; cuelga de la mano y sigue al brazo. */
 function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) {
@@ -3630,14 +3654,11 @@ function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) {
 }
 function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const g = (z = 0.08) => k.group(0, y, z, el);
-  const burger = g(); [[0.085, 0.035, 0xd89a4a, 0.05], [0.09, 0.012, 0x6ac04a, 0.025], [0.09, 0.03, 0x6a3a1a, 0.0], [0.09, 0.008, 0xf2c84a, -0.02], [0.085, 0.03, 0xd89a4a, -0.04]]
-    .forEach(([r, h, c, yy]) => k.cyl(r, r, h, c, 0, yy, 0, burger, 18)); k.ball(0.085, 0xd89a4a, 0, 0.065, 0, burger).scale.set(1, 0.45, 1);
+  const burger = g(); HP.burger(k, burger);
   burger.position.y -= 0.06;   // de lado: se ven las capas
-  const hotdog = g(); const bun = k.cyl(0.035, 0.035, 0.2, 0xe0a860, 0, 0, 0, hotdog, 12); bun.scale.set(1.25, 1, 0.8);
-  k.cyl(0.022, 0.022, 0.23, 0xb8442a, 0, 0, 0.022, hotdog, 10); k.box(0.012, 0.18, 0.008, 0xf2c82a, 0, 0, 0.045, 0.004, hotdog);
-  const coffee = g(0.09); k.cyl(0.045, 0.036, 0.15, 0xffffff, 0, 0, 0, coffee, 16); k.cyl(0.047, 0.047, 0.05, 0x2e7a4a, 0, 0.005, 0, coffee, 16); k.cyl(0.048, 0.048, 0.015, 0xf2f2f2, 0, 0.08, 0, coffee, 16);
-  const taco = g(); const sh = k.mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.05, 16, 1, false, 0, Math.PI), 0xf2c060, 0, 0, 0, 0.01, taco); sh.rotation.z = Math.PI / 2;
-  k.box(0.04, 0.12, 0.03, 0x6ac04a, 0, 0.02, 0.0, 0.01, taco); k.box(0.03, 0.1, 0.02, 0xc8282e, 0.01, 0.03, 0.01, 0.01, taco);
+  const hotdog = g(); HP.hotdog(k, hotdog);
+  const coffee = g(0.09); HP.coffee(k, coffee);
+  const taco = g(); HP.taco(k, taco);
   const bag = g(0.1); k.box(0.26, 0.3, 0.12, 0xd8b07a, 0, -0.18, 0, 0.01, bag); k.mesh(new THREE.TorusGeometry(0.06, 0.008, 6, 14, Math.PI), 0x6a4a2a, 0, -0.03, 0, 0.005, bag);
   const megaphone = g(0.06); const cone = k.mesh(new THREE.CylinderGeometry(0.035, 0.11, 0.32, 18, 1, true), 0xf2f2f2, 0, -0.2, 0, 0.01, megaphone); cone.material = T(0xf2f2f2);
   k.cyl(0.115, 0.115, 0.03, 0xd6262e, 0, -0.36, 0, megaphone, 18); k.box(0.04, 0.12, 0.04, 0x2a2e36, 0, 0.0, 0.05, 0.01, megaphone);   // apunta como el brazo
@@ -3645,15 +3666,12 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const cup = k.mesh(new THREE.CylinderGeometry(0.09, 0.04, 0.14, 18, 1, true), 0xf2c84a, 0, 0.07, 0, 0.01, trophy); cup.material = T(0xf2c84a, 0.25);
   [-1, 1].forEach((sd) => { const hd = k.mesh(new THREE.TorusGeometry(0.035, 0.009, 6, 12, Math.PI), 0xf2c84a, sd * 0.09, 0.08, 0, 0.005, trophy); hd.rotation.z = sd > 0 ? -Math.PI / 2 : Math.PI / 2; });
   const cash = g(0.08); for (let q = 0; q < 4; q++) { const f = k.group(0, -0.05, 0.004 * q, cash); f.rotation.z = 0.62 - q * 0.42;   // abanico de billetes con su marco y su $ (24-12-2026: se leía un trébol)
-    k.box(0.1, 0.19, 0.004, 0x9ad894, 0, 0.12, 0, 0.002, f); [[0, 0.21, 0.1, 0.012], [0, 0.03, 0.1, 0.012], [-0.045, 0.12, 0.01, 0.19], [0.045, 0.12, 0.01, 0.19]].forEach(([x, yy, w, h]) => k.box(w, h, 0.006, 0x2f8a44, x, yy, 0, 0.001, f));
-    k.cyl(0.027, 0.027, 0.007, 0xe4f7de, 0, 0.13, 0, f, 16).rotation.x = Math.PI / 2; k.box(0.01, 0.05, 0.01, 0x2f8a44, 0, 0.13, 0, 0.001, f); k.box(0.026, 0.009, 0.01, 0x2f8a44, 0, 0.142, 0, 0.001, f); k.box(0.026, 0.009, 0.01, 0x2f8a44, 0, 0.118, 0, 0.001, f); }
+    k.box(0.106, 0.2, 0.004, 0x8fd08a, 0, 0.12, 0, 0.002, f); [1, -1].forEach((sd) => { const m = k.mesh(new THREE.PlaneGeometry(0.102, 0.196), 0xffffff, 0, 0.12, sd * 0.0036, 0, f); m.material = billMat(); if (sd < 0) m.rotation.y = Math.PI; m.castShadow = false; }); }
   k.box(0.06, 0.05, 0.03, 0xf2d23a, 0, -0.03, 0.006, 0.006, cash);   // la goma que los sujeta
   const popcorn = g(0.1); const tub = k.mesh(new THREE.CylinderGeometry(0.09, 0.065, 0.2, 16, 1, true), 0xffffff, 0, 0, 0, 0.01, popcorn);
   for (let q = 0; q < 8; q++) k.box(0.02, 0.2, 0.004, 0xd6262e, 0.085 * Math.sin((q / 8) * 6.28) * 0.9, 0, 0.085 * Math.cos((q / 8) * 6.28) * 0.9, 0.001, popcorn).rotation.y = (q / 8) * 6.28;
   for (let q = 0; q < 14; q++) k.ball(0.022, 0xfff2c0, 0.06 * Math.sin(q * 2.4), 0.11 + 0.02 * (q % 3), 0.06 * Math.cos(q * 2.4), popcorn); void tub;
-  const foam_finger = g(0.08); foam_finger.rotation.z = Math.PI;   // el dedo sigue al brazo
-  k.box(0.22, 0.24, 0.08, 0x2a6ad6, 0, -0.04, 0, 0.035, foam_finger); k.box(0.075, 0.3, 0.07, 0x2a6ad6, 0.045, 0.22, 0, 0.03, foam_finger);
-  k.box(0.07, 0.08, 0.06, 0x2a6ad6, -0.12, 0.02, 0, 0.025, foam_finger);
+  const foam_finger = g(0.08); HP.foamFinger(k, foam_finger);
   // botella de agua y vaso (19-12-2026: `drink`); la boca de la botella hacia la punta del brazo, para beber
   const water = g(0.09); water.rotation.z = Math.PI; const wb = k.mesh(new THREE.CylinderGeometry(0.04, 0.042, 0.2, 16), 0xbfe6ff, 0, 0.02, 0, 0.008, water); wb.material = T(0xbfe6ff, 0.15);
   k.cyl(0.043, 0.043, 0.06, 0x2a7ad6, 0, 0.0, 0, water, 16); k.cyl(0.018, 0.022, 0.04, 0xbfe6ff, 0, 0.14, 0, water, 12); k.cyl(0.02, 0.02, 0.02, 0x2a6ad6, 0, 0.17, 0, water, 12);
@@ -3663,7 +3681,7 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const diploma = g(0.08); k.cyl(0.026, 0.026, 0.24, 0xfaf6e8, 0, 0, 0, diploma, 12).rotation.z = Math.PI / 2; k.cyl(0.029, 0.029, 0.03, 0xc8282e, 0, 0, 0, diploma, 12).rotation.z = Math.PI / 2;
   const mic = g(0.08); mic.rotation.z = Math.PI; k.cyl(0.018, 0.014, 0.14, 0x1d1d22, 0, 0, 0, mic, 10); k.ball(0.036, 0x3a3a40, 0, 0.09, 0, mic);
   const ball = g(0.11); k.ball(0.12, 0xe8761a, 0, 0, 0, ball); [0, Math.PI / 2].forEach((r) => { const l = k.mesh(new THREE.TorusGeometry(0.121, 0.006, 6, 24), 0x1d1d22, 0, 0, 0, 0.002, ball); l.rotation.y = r; });
-  const football = g(0.1); const fb = k.ball(0.1, 0x7a3e1a, 0, 0, 0, football); fb.scale.set(0.62, 1, 0.62); k.box(0.012, 0.09, 0.012, 0xffffff, 0, 0, 0.062, 0.002, football);
+  const football = g(0.1); HP.football(k, football);
   const smartphone = g(0.09); k.box(0.075, 0.15, 0.012, 0x1d1d22, 0, 0, 0.0, 0.01, smartphone); k.box(0.064, 0.13, 0.004, 0x5ac8fa, 0, 0, 0.008, 0.002, smartphone);
   const phone_light = g(0.09); { k.box(0.085, 0.17, 0.014, 0x1d1d22, 0, 0, 0, 0.01, phone_light); k.box(0.072, 0.15, 0.004, 0x3a4a6a, 0, 0, 0.009, 0.002, phone_light);   // móvil con la LINTERNA encendida (24-12-2026): luz blanca y un cono de luz
     k.ball(0.022, 0xffffff, 0, 0.06, -0.012, phone_light);   // sin cono (24-12-2026: lavaba el cuerpo de Earl); destello con halo que se lee de lejos
@@ -3673,8 +3691,7 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const phone_dead = g(0.09); { k.box(0.085, 0.17, 0.014, 0x1d1d22, 0, 0, 0, 0.01, phone_dead); k.box(0.072, 0.15, 0.004, 0x0a0a0c, 0, 0, 0.009, 0.002, phone_dead);   // móvil sin batería: pantalla negra con la pila roja vacía
     k.box(0.036, 0.018, 0.002, 0xd6262e, 0, 0.0, 0.012, 0.001, phone_dead); k.box(0.006, 0.008, 0.002, 0xd6262e, 0.021, 0.0, 0.012, 0.001, phone_dead); }
   const mushroom = g(0.1); k.cyl(0.028, 0.035, 0.09, 0xf4ecd8, 0, -0.02, 0, mushroom, 10); const mc = new THREE.Mesh(new THREE.SphereGeometry(0.07, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), T(0x3ad6c8, 0.6)); mc.position.y = 0.025; mc.scale.y = 0.8; mushroom.add(mc);
-  const duct_tape = g(0.1); const tr = k.mesh(new THREE.TorusGeometry(0.06, 0.03, 10, 22), 0xa8adb5, 0, 0, 0, 0.01, duct_tape); tr.scale.z = 1.6;   // rollo de cinta americana (22-12-2026, armadura casera)
-  k.box(0.07, 0.006, 0.05, 0xa8adb5, 0.05, -0.08, 0, 0.002, duct_tape).rotation.z = -0.9;   // tira que cuelga
+  const duct_tape = g(0.1); HP.ductTape(k, duct_tape);
   const fries = g(0.1); k.box(0.11, 0.1, 0.06, 0xd6262e, 0, -0.03, 0, 0.012, fries);   // patatas fritas en su cucurucho (23-12-2026)
   for (let i = 0; i < 7; i++) k.box(0.014, 0.09, 0.014, 0xf2c84a, -0.04 + i * 0.013, 0.04 + (i % 3) * 0.012, (i % 2 ? 0.01 : -0.01), 0.003, fries).rotation.z = (i - 3) * 0.06;
   const paddle = paddleMesh(k, el, y);
@@ -3693,8 +3710,7 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   [[-0.03, 0.03], [0.03, 0.025]].forEach(([x, y]) => { const e = k.ball(0.035, 0x2a2a30, x, y, 0, trash_bag); e.scale.set(0.6, 1.4, 0.6); e.rotation.z = x * 12; });
   k.box(0.08, 0.06, 0.02, 0xf2d23a, 0.1, -0.24, 0.15, 0.005, trash_bag);   // un calcetín amarillo que asoma
   const card = g(0.09); k.box(0.13, 0.085, 0.006, 0x2a6ad6, 0, 0.02, 0, 0.008, card); k.box(0.13, 0.018, 0.007, 0xd6262e, 0, 0.045, 0, 0.002, card); k.box(0.04, 0.03, 0.007, 0xf2c84a, -0.035, 0.005, 0.001, 0.003, card);
-  const scanner = g(0.08); k.box(0.05, 0.13, 0.05, 0x2a2a30, 0, -0.02, 0, 0.012, scanner); const hd = k.box(0.09, 0.06, 0.07, 0xf2c22a, 0, 0.07, 0.03, 0.015, scanner); void hd;
-  const beam = k.box(0.07, 0.012, 0.006, 0xff2a2a, 0, 0.1, 0.067, 0, scanner); (beam as THREE.Mesh).material = new THREE.MeshBasicMaterial({ color: 0xff2a2a });   // ventanita roja encendida (un rayo largo se leía como un palo)
+  const scanner = g(0.08); HP.scanner(k, scanner);
   const string_lights = g(0.06); { const cs = [0xff3a3a, 0x3ad06a, 0xffd23a, 0x3a8aff, 0xff7ad0]; for (let q = 0; q < 14; q++) { const yy = -0.05 - q * 0.05, xx = 0.05 * Math.sin(q * 0.9);
     k.cyl(0.004, 0.004, 0.055, 0x2a5a2a, xx, yy, 0, string_lights, 5); const bl = k.ball(0.02, cs[q % 5], xx + 0.02, yy, 0.01, string_lights); bl.scale.set(0.8, 1.3, 0.8); (bl as THREE.Mesh).material = new THREE.MeshBasicMaterial({ color: cs[q % 5] }); } }
   const mug = g(0.1); k.cyl(0.055, 0.05, 0.12, 0xd6262e, 0, 0.02, 0, mug, 16); k.cyl(0.05, 0.05, 0.01, 0x6a3a1e, 0, 0.08, 0, mug, 16); [0, 1, 2].forEach((q) => k.ball(0.016, 0xffffff, -0.018 + q * 0.018, 0.09, 0.01 * (q - 1), mug));
@@ -3711,8 +3727,7 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const fishing_rod = g(0.04); { const rg = k.group(0, 0.02, 0, fishing_rod); rg.rotation.x = 0.85; k.cyl(0.026, 0.042, 1.4, 0xb8743a, 0, 0.7, 0, rg, 10); k.cyl(0.045, 0.045, 0.3, 0x1d1d22, 0, 0.12, 0, rg, 10);   // caña gruesa con mango
     const rl = k.cyl(0.06, 0.06, 0.06, 0xc9c9cf, 0.06, 0.3, 0, rg, 14); rl.rotation.z = Math.PI / 2; const ty = 0.02 + 1.4 * Math.cos(0.85), tz = 1.4 * Math.sin(0.85);
     k.cyl(0.005, 0.005, 0.7, 0xf4f4f2, 0, ty - 0.35, tz, fishing_rod, 4); k.ball(0.045, 0xd6262e, 0, ty - 0.72, tz, fishing_rod); k.ball(0.04, 0xf4f4f2, 0, ty - 0.68, tz, fishing_rod).scale.y = 0.6; }   // caña de pescar con carrete y sedal
-  const gift = g(0.2); gift.scale.setScalar(0.68); { k.box(0.5, 0.4, 0.42, 0xd6262e, 0, 0, 0, 0.03, gift); k.box(0.08, 0.41, 0.43, 0xffd23a, 0, 0, 0, 0.01, gift); k.box(0.51, 0.41, 0.08, 0xffd23a, 0, 0, 0, 0.01, gift);
-    [-1, 1].forEach((sd) => { const lp = k.mesh(new THREE.TorusGeometry(0.07, 0.025, 6, 14), 0xffd23a, sd * 0.07, 0.24, 0, 0.005, gift); lp.rotation.y = Math.PI / 2; lp.rotation.x = sd * 0.5; }); }   // el regalo de la abuela: caja roja con lazo dorado
+  const gift = g(0.2); gift.scale.setScalar(0.68); HP.gift(k, gift);   // el regalo de la abuela: caja roja con tapa y lazo dorado
   // muslo de pavo y galleta sueltos (23-12-2026): lo que come quien prueba el pavo o las galletas de otro (antes sacaba una hamburguesa)
   const drumstick = g(0.09); k.ball(0.07, 0xa85a22, 0, 0.05, 0, drumstick).scale.set(1, 1.35, 1); k.cyl(0.018, 0.018, 0.13, 0xf2ead8, 0, -0.08, 0, drumstick, 8); k.ball(0.028, 0xf2ead8, 0, -0.15, 0, drumstick);
   const cookie = g(0.09); const ck = k.cyl(0.075, 0.075, 0.02, 0xc98a4a, 0, 0, 0, cookie, 18); ck.rotation.x = Math.PI / 2; [[-0.03, 0.02], [0.03, 0.03], [0.0, -0.03], [0.035, -0.02]].forEach(([x, y]) => k.ball(0.013, 0x4a2a14, x, y, 0.012, cookie));
@@ -3741,7 +3756,7 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const out = { six_socks, vacuum, purse, candle, three_sweater, pizza_box, catch_net, meatball, smoke_alarm, tv_remote, toothbrush, fruitcake, tiny_shirt, lint, burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey, cookies, ham, trash_bag, card, scanner, string_lights, mug, sample_tray, bomb, book, watering_can, fishing_rod, gift, drumstick, cookie, fry, kernel, notepad, phone_light, phone_dead };
   // VAPOR en lo caliente y MIGAS en lo que se muerde (24-12-2026): piezas pequeñas que anima uprightProps
   for (const n of HOT_PROPS) { const o = (out as Record<string, THREE.Group>)[n]; if (!o) continue;
-    [0, 1, 2].forEach((i) => { const pf = k.ball(0.022, 0xffffff, 0, 0.12, 0, o); (pf.material as THREE.Material) = (pf.material as THREE.Material).clone(); (pf.material as THREE.Material).transparent = true; (pf.material as THREE.Material).opacity = 0.55; (pf.material as THREE.Material).depthWrite = false; pf.userData.steam = i; pf.castShadow = false; }); }
+    [0, 1, 2].forEach((i) => HP.steamPuff(o, i)); }
   for (const n of DRINKS) { const o = (out as Record<string, THREE.Group>)[n]; if (!o) continue;   // gotas que saltan al correr o con un susto
     [0, 1, 2].forEach((i) => { const dr = k.ball(0.014, n === "coffee" || n === "mug" ? 0x6a3a1e : 0x8fd0f4, 0, 0.1, 0, o); dr.userData.splash = i; dr.visible = false; dr.castShadow = false; }); }
   for (const o of Object.values(out as Record<string, THREE.Group>)) {   // sombra de contacto: solo cuando el objeto está en el suelo o en una mesa

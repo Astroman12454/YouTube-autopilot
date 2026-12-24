@@ -17,16 +17,19 @@ const rnd = (n: number) => { const x = Math.sin(n * 91.3458 + 17.17) * 47453.545
 const N_RAIN = 1600, N_SNOW = 1100, N_LEAF = 90, N_SPLASH = 220;
 const BOX = { w: 20, h: 11, d: 18 };   // volumen de lluvia que acompaña a la cámara (m)
 
-function gradient(top: string, bot: string) {
-  const cv = document.createElement("canvas"); cv.width = 4; cv.height = 64; const c = cv.getContext("2d")!;
-  const A = new THREE.Color(top), B = new THREE.Color(bot);
-  for (let y = 0; y < 64; y++) { c.fillStyle = `#${A.clone().lerp(B, THREE.MathUtils.smoothstep(y, 18, 36)).getHexString()}`; c.fillRect(0, y, 4, 1); }
+/** Cielo por alturas (24-12-2026): [grados sobre el horizonte, color]. Con dos colores mezclados de arriba abajo, lo que entra en el plano vertical
+ *  (de 0 a 16°) era siempre el mismo tono liso: el atardecer, naranja plano, y la noche, azul rey. Ahora el cambio se ve dentro del cuadro. */
+function gradient(stops: [number, string][]) {
+  const H = 512, cv = document.createElement("canvas"); cv.width = 4; cv.height = H; const c = cv.getContext("2d")!, S = stops.map(([e, col]) => [e, new THREE.Color(col)] as [number, THREE.Color]);
+  for (let y = 0; y < H; y++) { const e = (0.5 - (y + 0.5) / H) * 180, i = Math.max(0, S.findIndex(([q]) => q >= e)), a = S[Math.max(0, i - 1)], b = e >= S[S.length - 1][0] ? S[S.length - 1] : S[i], u = b[0] === a[0] ? 0 : THREE.MathUtils.clamp((e - a[0]) / (b[0] - a[0]), 0, 1);
+    c.fillStyle = `#${a[1].clone().lerp(b[1], u).getHexString()}`; c.fillRect(0, y, 4, 1); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 let SKIES: Record<string, THREE.Texture> | null = null;
 const skies = () => (SKIES ??= {
-  sunset: gradient("#4b3f8f", "#ffae6b"), night: gradient("#0c1946", "#3d5cae"),
-  rain: gradient("#6f7c8c", "#b9c3cd"), storm: gradient("#3a414b", "#6d7681"), snow: gradient("#a9b7c6", "#eef2f6"),
+  sunset: gradient([[0, "#ffb974"], [5, "#ff9f6e"], [11, "#ee8184"], [20, "#b468a6"], [38, "#6a4fa3"], [90, "#3b357f"]]),
+  night: gradient([[0, "#4b6cba"], [5, "#35549f"], [12, "#22397f"], [24, "#14245f"], [90, "#0a1338"]]),
+  rain: gradient([[0, "#c3ccd6"], [18, "#98a4b1"], [60, "#6f7c8c"]]), storm: gradient([[0, "#7b8592"], [10, "#5d6671"], [38, "#3a414b"]]), snow: gradient([[0, "#f2f6fa"], [16, "#d3dde8"], [60, "#a9b7c6"]]),
 });
 
 type Saved = {
@@ -140,7 +143,9 @@ export function buildAtmos() {
     if (w === "storm") { tint(0x8a94a2, 0x3a4038, 0xc8d0dc, 0.35, 0.7); sky = "storm"; fog = 0x6d7681; }
     if (w === "rain" || w === "storm") sv.grounds.forEach(({ m, c }) => m.color.copy(c).multiply(WET));   // suelo mojado: más oscuro y frío
     if (w === "snow") { tint(0xdfe8f4, 0xe8eef6, 0xf4f6fa, 0.7, 1.0); sky = "snow"; fog = 0xdfe6ee; sv.grounds.forEach(({ m }) => m.color.setHex(0xeef3f8)); }
-    if (tod === "sunset") { tint(0xffc49a, 0x5a4a5a, 0xffa25a, 0.95, 0.85); sv.lights.forEach(({ l, p }) => { if (l instanceof THREE.DirectionalLight && p) l.position.set(p.x * 1.6, p.y * 0.4, p.z * 1.6); });
+    // atardecer (24-12-2026): el cielo, el sol y el suelo eran del mismo naranja y salía todo de un color —la nieve, el mapache, el árbol—. Sol cálido
+    // y sombra lila: lo que da la luz, dorado; lo que no, violeta. Cada cosa conserva su color
+    if (tod === "sunset") { tint(0xe2c6ee, 0x6c5a86, 0xffc07e, 0.95, 0.9); sv.lights.forEach(({ l, p }) => { if (l instanceof THREE.DirectionalLight && p) l.position.set(p.x * 1.6, p.y * 0.4, p.z * 1.6); });
       if (!w || w === "wind") { sky = "sunset"; fog = 0xf2b38c; } }
     // Noche de dibujos (23-12-2026): en los vídeos reales de noche (timbre, apagón) todo salía azul marino casi negro, sin contraste;
     // «la casa más iluminada de América» no se veía iluminada y la miniatura quedaba apagada. La noche sigue siendo azul y con
