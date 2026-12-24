@@ -86,9 +86,8 @@
         "type": "mascot",
         "who": "cop",
         "x": 0.76,
-        "pose": "look",
-        "mood": "confused",
-        "prop": "catch_net"
+        "pose": "think",
+        "mood": "confused"
        }
       ],
       "on": "hide",
@@ -499,7 +498,8 @@
         "who": "brother",
         "x": 0.74,
         "pose": "panic",
-        "mood": "scared"
+        "mood": "scared",
+        "ride": "trashcan"
        }
       ],
       "on": "raccoon",
