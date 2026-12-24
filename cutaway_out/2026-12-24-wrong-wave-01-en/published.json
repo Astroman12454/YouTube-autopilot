@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-24-wrong-wave-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2cfe58f4651c6202f279c8",
+      "cover_s": 1.97
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2cfe58f3f624c49fd859ec",
+      "cover_s": 1.97
+    }
+  },
+  "due_at": "2026-12-24T16:00:25.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798110806/mayday/episodes/2026-12-24-wrong-wave-01-en/1ed2647b258594e92d27.mp4"
+}
