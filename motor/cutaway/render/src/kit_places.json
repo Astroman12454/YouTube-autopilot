@@ -33150,6 +33150,55 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2c8d8",
+   "side": "#e8b8cc",
+   "floor": "#8a5a34",
+   "floorTex": [
+    "planks",
+    "#8a5a34",
+    "#7a4e2c"
+   ],
+   "light": [
+    "#ffffff",
+    "#fff0e0",
+    "#c8b8c0",
+    2.0
+   ],
+   "name": "napcow",
+   "desc": "a grandma living room in the morning, a whole cow standing on the carpet",
+   "props": [
+    [
+     "cow",
+     1.1,
+     -1.3,
+     -0.15
+    ],
+    [
+     "fireplace",
+     -0.6,
+     -2.95
+    ],
+    [
+     "bookshelf",
+     3.6,
+     -2.85,
+     0,
+     {
+      "w": 1.2,
+      "h": 1.6,
+      "seed": 9
+     }
+    ],
+    [
+     "plant",
+     -3.6,
+     -2.6
+    ]
+   ]
   }
  ]
 }

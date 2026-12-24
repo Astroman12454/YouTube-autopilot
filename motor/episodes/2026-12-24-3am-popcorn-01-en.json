@@ -536,7 +536,7 @@
   },
   {
    "id": "s9",
-   "narration": "You turn around. Forty people are staring at you. It's three PM. It's Christmas dinner.",
+   "narration": "You turn around. A whole family is staring at you. It's three PM. It's Christmas dinner.",
    "framing": true,
    "pace": "fast",
    "visual": {
@@ -561,7 +561,7 @@
       "bg": "toon_popdone"
      },
      {
-      "head": "PEOPLE ARE",
+      "head": "A FAMILY IS",
       "hi": "STARING",
       "graphic": [
        {
