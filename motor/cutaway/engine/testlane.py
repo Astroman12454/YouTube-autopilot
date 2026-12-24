@@ -487,7 +487,9 @@ Cámara: deja la cámara QUIETA (beat sin "cam") en la mitad de los beats, sobre
 cae, baila, stage, drop, take); usa "cam" solo en los beats que la necesitan y nunca en más del 60 % (los virales la dejan fija la mitad).
 Poses del personaje (pose del gráfico mascota): {", ".join(POSES_3D)}; elige la que haga literalmente lo que dice la frase (llama → phone,
 paga → give, firma → write, se desmaya/duerme → lie, se esconde → hide, abraza → hug, besa → kiss, grita → scream, tiene frío → shiver,
-roba → grab, tira de algo → pull, come → eat, saluda militar → salute, presume → flex, aplaude → clap, de puntillas → sneak, aprueba → thumbs_up).
+roba → grab, tira de algo → pull, come → eat, saluda militar → salute, presume → flex, aplaude → clap, de puntillas → sneak, aprueba → thumbs_up,
+se prepara para salir corriendo → ready y en el beat siguiente run). El `mood` cambia cómo anda, corre, se sienta y grita: ponlo siempre. Perro y gato
+(`who: dog|cat`): run, walk, sit, plead (pide), wave (da la pata), cheer (botes), eat, lie.
 Recursos de dibujos (úsalos cuando encajen, como mucho 1–2 de cada por vídeo): en un beat `"freeze": "YEP. THAT'S ME."` (imagen congelada con
 rótulo y flecha, para el giro); en la mascota `"pov": true` (plano en primera persona: «you grab…», «you eat…»), `"sides": {{"left": "EGO",
 "right": "WALLET", "talk": "left"}}` (dos bandos discutiendo sobre sus hombros), `"glance": "left|right|up|down|cam"`; y `"grade": "party|boss|power|sad|night|sunset|warm|cool"`

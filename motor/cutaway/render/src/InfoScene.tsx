@@ -11,43 +11,24 @@ import { InfoBeat, InfoGraphic, InfoTone, InfoVisual } from "./types";
 import { ClayTitles } from "./ClayTitles";
 import { onFrame, worldMix } from "./CutMotion";
 import { EASE, clamp, rand } from "./util";
+import { Achievement, GpsCard, LiveChat, Newspaper, Poll, Rating, Receipt, StockChart, TravelMap, Typing } from "./BandCards";
 import { Vehicle, VEHICLE_LEN } from "./Vehicles";
 import { LEN2 } from "./Vehicles2";
 import { COMEDY_GRAPHICS, ComedyLayer, GroundCtx, EARL_SIZE } from "./Comedy";
-// tamaño del personaje del plano (o el elegido para Earl): la cámara 3D se ajusta a él
-// Earl en 3D (prototipo 11-12-2026): el gráfico mascota con look "3d" lo dibuja el escenario 3D, no el SVG
-/** Periódico que entra girando y se para de golpe con el titular (`"news": "EARL BANNED FROM COSTCO"`), como en las pelis antiguas. */
-const Newspaper: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
-  const k = EASE.out(clamp(bt / 0.55)), rot = (1 - k) * 720 - 4, sc = 0.08 + 0.92 * k;
-  const words = text.toUpperCase().slice(0, 40).split(" "); const lines: string[] = []; let l = "";
-  for (const w of words) { if ((l + " " + w).trim().length > 14) { lines.push(l.trim()); l = w; } else l += " " + w; } lines.push(l.trim());
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},${NEWS_Y}) rotate(${rot}) scale(${sc * NEWS_K})`}>
-    <rect x={-400} y={-300} width={800} height={600} fill="#f4efe2" stroke="#2a2a2a" strokeWidth={6} />
-    <text y={-225} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={900} fontSize={64} fill="#1d1d22">THE DAILY GAZETTE</text>
-    <line x1={-370} x2={370} y1={-195} y2={-195} stroke="#1d1d22" strokeWidth={5} />
-    {lines.slice(0, 3).map((ln, i) => <text key={i} y={-110 + i * 92} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={82} fill="#111">{ln}</text>)}
-    {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={-370} y={170 + i * 22} width={i % 2 ? 720 : 610} height={10} fill="#9a958a" />)}
-  </g></svg>;
-};
 /** 21-12-2026 (revisión de los vídeos del día, Luis: «ser más detallista»): el sello, el cartel VS y el logro caían sobre el cuerpo del
  *  protagonista (piernas y torso tapados en los 3 vídeos). Norma: ningún rótulo sobre el personaje. La franja libre está entre el
  *  titular y la cabeza (≈ y 610–860 de 1920, donde ya iba el reloj de `timecard`); el logro va arriba, como un aviso de consola. */
-export const OVER_BAND_Y = 835, OVER_TOP_Y = 250;
+export const OVER_BAND_Y = 835;
 /** La gráfica va en la franja entre el titular y la cabeza, como el reloj y los mensajes (23-12-2026). Antes iba en y = 1390 a ×0,8
  *  (de 1238 a 1542): encima de las piernas del protagonista en todos los vídeos reales y, desde hoy, también encima de los subtítulos. */
-export const CHART_Y = 786, CHART_K = 0.52;
-// La encuesta, el GPS y la barra de carga iban igual de abajo (y ≈ 1220–1530): sobre el cuerpo y sobre los subtítulos. Misma franja.
-export const BAND_K = 0.62;
-// REPASO DE TODOS LOS RÓTULOS (23-12-2026, hoja con los 19): el periódico y el mapa de viaje tapaban la cabeza y el pecho del
-// protagonista; la valoración y el «escribiendo» caían sobre las piernas y los subtítulos; el móvil de la llamada bajaba hasta los
-// subtítulos. Periódico y mapa van a la mitad de tamaño bajo el titular (la cabeza queda debajo: OVERLAY_SAFE_Y); el resto, a la franja.
-export const NEWS_Y = 795, NEWS_K = 0.43, MAP_K = 0.41;
+export const CHART_Y = 786;
+// Los rótulos de la franja (GPS, encuesta, reseña, gráfica, periódico, mapa, chat, «escribiendo…», logro y recibo) están en BandCards.tsx.
 /** Rótulos 2D que se dibujan encima de la escena en posiciones fijas, pensadas para el personaje a 1/3 del alto (norma del 21-12:
  *  «los rótulos nunca encima del personaje»). En esos beats el plano va sin el zoom del plano lleno (`Toon3D wide`): el sello cae en
  *  su franja libre entre el titular y la cabeza, no sobre la gorra (revisión del 23-12: «FINED» y «GUILTY» tapaban la cara). */
 /** Rótulos que van en la franja fija bajo el titular: con ellos el corte de relleno también puede acercarse (los que se colocan junto
  *  al personaje —sello, recibo, chat, calendario, llamada— no, porque se descolocarían). */
-export const BAND_KEYS = ["gps", "poll", "chart", "timecard", "loading", "travel", "texts", "news", "rating", "typing", "achievement", "freeze", "vs"];
+export const BAND_KEYS = ["gps", "poll", "chart", "timecard", "loading", "travel", "texts", "news", "rating", "typing", "achievement", "freeze", "vs", "chat"];
 export const bandOnly = (b: unknown): boolean => { const o = (b ?? {}) as Record<string, unknown>;
   return OVERLAY_KEYS.every((k) => { const v = o[k]; const on = v !== undefined && v !== null && v !== false && v !== "" && !(Array.isArray(v) && !v.length); return !on || BAND_KEYS.includes(k); }); };
 const NO_FACE_POSES = ["lie", "sit", "fall", "run", "walk", "kneel", "hide", "bow", "sleep", "dead", "faint", "spin", "dance"];
@@ -58,16 +39,6 @@ export const autoFaceOk = (b: unknown, gr: Record<string, unknown>[], bg: string
 };
 export const OVERLAY_KEYS = ["stamp", "vs", "chat", "rating", "receipt", "call", "typing", "gps", "calendar", "poll", "chart", "timecard", "loading", "travel", "texts", "freeze", "panels", "achievement", "news"] as const;
 export const overlay2d = (b: unknown): boolean => { const o = (b ?? {}) as Record<string, unknown>; return OVERLAY_KEYS.some((k) => { const v = o[k]; return v !== undefined && v !== null && v !== false && v !== "" && !(Array.isArray(v) && !v.length); }); };
-/** Logro desbloqueado (`"achievement": "ATE THE MYSTERY SAMPLE"`): aviso que sube por abajo con trofeo y su sonido. */
-const Achievement: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
-  const k = EASE.out(clamp((bt - 0.1) / 0.25)) * (1 - EASE.inOut(clamp((bt - 2.4) / 0.3)));
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},${OVER_TOP_Y - 200 * (1 - k)}) scale(0.8)`} opacity={k}>
-    <rect x={-440} y={-75} width={880} height={150} rx={75} fill="#1d1d22" opacity={0.92} stroke="#3ad06a" strokeWidth={5} />
-    <circle cx={-365} cy={0} r={54} fill="#3ad06a" /><text x={-365} y={22} textAnchor="middle" fontSize={62}>🏆</text>
-    <text x={-290} y={-14} fontFamily="Montserrat" fontWeight={700} fontSize={30} fill="#9ae8b0">ACHIEVEMENT UNLOCKED</text>
-    <text x={-290} y={34} fontFamily="Montserrat" fontWeight={900} fontSize={38} fill="#fff">{text.toUpperCase().slice(0, 30)}</text>
-  </g></svg>;
-};
 /** Sello de goma que cae de golpe (`"stamp": "DENIED"`): rojo (verde si es APPROVED/PASSED/OK), tinta irregular, rebote. */
 // El sello esquiva la cabeza (revisión del 23-12-2026: «CLOSED», «ON SALE», «FINED» y «GUILTY» caían sobre la gorra y la cara cuando la
 // cámara sube o se acerca). `at` es dónde está el protagonista en pantalla: el sello va justo encima de su cabeza si cabe bajo el
@@ -95,32 +66,6 @@ const Stamp: React.FC<{ text: string; bt: number; at?: { x: number; y: number; h
     {[...Array(9)].map((_, i) => <circle key={i} cx={(((i * 97) % 100) / 100 - 0.5) * w} cy={((i * 53) % 160) - 80} r={4 + (i % 3) * 3} fill="#fff" opacity={0.55} />)}
   </g></svg>;
 };
-/** Reseña de estrellas (`"rating": {"stars": 1, "text": "WORST NAP EVER"}`): tarjeta que entra por la derecha, estrellas que se llenan una a una. */
-const Rating: React.FC<{ stars: number; text?: string; bt: number }> = ({ stars, text, bt }) => {
-  const k = EASE.out(clamp((bt - 0.05) / 0.25)) * (1 - EASE.inOut(clamp((bt - 2.6) / 0.3)));
-  const star = (cx: number, on: boolean, j: number) => { const pop = 1 + 0.35 * Math.exp(-Math.max(0, bt - 0.35 - j * 0.18) * 10) * (bt >= 0.35 + j * 0.18 ? 1 : 0);
-    const pts = [...Array(10)].map((_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 19 : 44; return `${Math.cos(a) * r},${Math.sin(a) * r}`; }).join(" ");
-    return <polygon key={j} points={pts} transform={`translate(${cx},-20) scale(${on && bt >= 0.35 + j * 0.18 ? pop : 1})`} fill={on && bt >= 0.35 + j * 0.18 ? "#ffc21a" : "#d9d4c8"} stroke="#1d1d22" strokeWidth={4} />; };
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2 + 700 * (1 - k)},${CHART_Y - 12}) rotate(-3) scale(${0.92 * 0.72})`}>
-    <rect x={-290} y={-90} width={580} height={text ? 210 : 150} rx={26} fill="#fff" stroke="#1d1d22" strokeWidth={6} />
-    {[0, 1, 2, 3, 4].map((j) => star(-200 + j * 100, j < stars, j))}
-    {text ? <text y={78} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={40} fill="#1d1d22">“{text.toUpperCase().slice(0, 22)}”</text> : null}
-  </g></svg>;
-};
-/** Chat de directo (`"chat": ["W EARL", "ratio", "bro is cooked"]`): panel con LIVE y mensajes que suben cada 0,35 s con nombres inventados. */
-const LiveChat: React.FC<{ msgs: string[]; bt: number }> = ({ msgs, bt }) => {
-  const NAMES = ["xXgamerXx", "taco_luvr", "mom_of_3", "chad99", "bigdawg", "kevin", "user8812", "nana_rose"], COLS = ["#ff5b5b", "#4fb3ff", "#ffc21a", "#5be07a", "#c77dff", "#ff8a3d"];
-  const ms = msgs.slice(0, 6), n = Math.min(ms.length, Math.floor(Math.max(0, bt - 0.15) / 0.35) + (bt >= 0.15 ? 1 : 0)), k = EASE.out(clamp(bt / 0.2));
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${16 - 300 * (1 - k)},1010) scale(0.68)`}>
-    <rect x={0} y={0} width={470} height={470} rx={20} fill="#111" opacity={0.78} />
-    <rect x={22} y={20} width={96} height={42} rx={8} fill="#e8202c" /><text x={70} y={52} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={28} fill="#fff">LIVE</text>
-    <text x={136} y={52} fontFamily="Montserrat" fontWeight={700} fontSize={26} fill="#bbb">👁 {(12400 + Math.floor(bt * 3100)).toLocaleString("en-US")}</text>
-    {ms.slice(Math.max(0, n - 5), n).map((m, i, arr) => { const j = ms.indexOf(m), y = 450 - (arr.length - 1 - i) * 74, fresh = clamp((bt - 0.15 - j * 0.35) / 0.15);
-      return <g key={j} opacity={fresh} transform={`translate(0,${(1 - fresh) * 30})`}>
-        <text x={24} y={y - 26} fontFamily="Montserrat" fontWeight={900} fontSize={26} fill={COLS[j % COLS.length]}>{NAMES[(j * 3 + msgs.length) % NAMES.length]}</text>
-        <text x={24} y={y + 6} fontFamily="Montserrat" fontWeight={700} fontSize={32} fill="#fff">{String(m).slice(0, 22)}</text></g>; })}
-  </g></svg>;
-};
 /** Barra de carga (`"loading": "BRAIN"`): «LOADING BRAIN…» sube a 99 %, se atasca, parpadea y sale «ERROR». */
 const Loading: React.FC<{ what: string; bt: number }> = ({ what, bt }) => {
   const pct = Math.min(99, Math.floor(99 * EASE.out(clamp((bt - 0.1) / 1.1)))), err = bt > 1.7, blink = err && Math.floor(bt * 8) % 2 === 0;
@@ -130,35 +75,6 @@ const Loading: React.FC<{ what: string; bt: number }> = ({ what, bt }) => {
     <rect x={-390} y={-10} width={780} height={60} rx={8} fill="#333" />
     <rect x={-384} y={-4} width={768 * pct / 100} height={48} rx={6} fill={err ? (blink ? "#e8202c" : "#7a1016") : "#3ad06a"} />
     <text x={0} y={36} textAnchor="middle" fontFamily="monospace" fontWeight={900} fontSize={38} fill="#fff">{pct}%</text>
-  </g></svg>;
-};
-/** Encuesta tipo sticker (`"poll": {"q": "SHOULD EARL?", "a": ["YES", "NO"], "win": 0}`): barras que se llenan y gana una. */
-const Poll: React.FC<{ q: string; a: string[]; win: number; bt: number }> = ({ q, a, win, bt }) => {
-  const k = EASE.out(clamp(bt / 0.22)), f = EASE.out(clamp((bt - 0.5) / 0.9)), ans = a.slice(0, 2), pct = (i: number) => Math.round((i === win ? 87 : 13) * f);
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},${CHART_Y}) scale(${(0.6 + 0.4 * k) * BAND_K}) rotate(-2)`} opacity={k}>
-    <rect x={-360} y={-150} width={720} height={300} rx={34} fill="#fff" stroke="#1d1d22" strokeWidth={6} />
-    <text y={-82} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={46} fill="#1d1d22">{q.toUpperCase().slice(0, 22)}</text>
-    {ans.map((t, i) => <g key={i} transform={`translate(0,${-20 + i * 92})`}>
-      <rect x={-320} y={0} width={640} height={74} rx={37} fill="#eee" />
-      <rect x={-320} y={0} width={Math.max(74, 640 * pct(i) / 100)} height={74} rx={37} fill={i === win ? "#7b3cff" : "#c9c3d6"} />
-      <text x={-290} y={50} fontFamily="Montserrat" fontWeight={900} fontSize={38} fill={i === win && pct(i) > 25 ? "#fff" : "#1d1d22"}>{String(t).toUpperCase().slice(0, 12)}</text>
-      <text x={290} y={50} textAnchor="end" fontFamily="Montserrat" fontWeight={900} fontSize={38} fill="#1d1d22">{pct(i)}%</text></g>)}
-  </g></svg>;
-};
-/** Gráfica de bolsa (`"chart": "up|down|crash"`): línea que avanza en zigzag con flecha; en crash cae a pique y se pone roja. */
-const StockChart: React.FC<{ kind: string; bt: number; at?: { x: number; y: number; h: number } | null }> = ({ kind, bt, at }) => {
-  void at;   // sitio fijo: moverla según la posición calculada del personaje la ponía sobre la cara cuando la cámara se mueve (23-12-2026)
-  const up = kind === "up", n = 12, k = clamp((bt - 0.1) / 1.1), pts: [number, number][] = [];
-  for (let i = 0; i <= n; i++) { const u = i / n, base = up ? u : kind === "crash" ? (u < 0.75 ? u * 0.8 : 0.6 - (u - 0.75) * 3.2) : 1 - u;
-    pts.push([-320 + 640 * u, 120 - 230 * base + (i % 2 ? -22 : 22) * (i < n ? 1 : 0)]); }
-  const m = Math.max(1, Math.round(k * n)), vis = pts.slice(0, m + 1), last = vis[vis.length - 1], prev = vis[vis.length - 2] ?? last;
-  const col = up ? "#2bd46a" : "#ff3b3b", ang = Math.atan2(last[1] - prev[1], last[0] - prev[0]) * 180 / Math.PI;
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},${CHART_Y}) scale(${CHART_K})`} opacity={EASE.out(clamp(bt / 0.15))}>
-    <rect x={-380} y={-190} width={760} height={380} rx={22} fill="#0d1420" opacity={0.92} />
-    {[0, 1, 2, 3].map((i) => <line key={i} x1={-340} x2={340} y1={-130 + i * 80} y2={-130 + i * 80} stroke="#24324a" strokeWidth={3} />)}
-    <polyline points={vis.map((p) => p.join(",")).join(" ")} fill="none" stroke={col} strokeWidth={12} strokeLinejoin="round" />
-    <polygon points="0,-26 46,0 0,26" fill={col} transform={`translate(${last[0]},${last[1]}) rotate(${ang})`} />
-    <text x={-350} y={-150} fontFamily="monospace" fontWeight={900} fontSize={34} fill={col}>{up ? "▲ +4,200%" : kind === "crash" ? "▼ -99.9%" : "▼ -62%"}</text>
   </g></svg>;
 };
 /** Cartel VS de juego de lucha inventado (`"vs": ["EGO", "WALLET"]`): dos franjas que entran por los lados y el «VS» de golpe. */
@@ -196,27 +112,6 @@ const IncomingCall: React.FC<{ who: string; bt: number; out?: boolean }> = ({ wh
     {out ? null : <><circle cx={90} cy={200} r={52} fill="#2bd46a" opacity={dec ? 0.3 : 1} /><rect x={62} y={192} width={56} height={16} rx={8} fill="#fff" transform="rotate(-35 90 200)" /></>}
   </g></svg>;
 };
-/** «MOM is typing…» (`"typing": "MOM"`): bocadillo con los tres puntos que no termina nunca; el contador de minutos sube. */
-const Typing: React.FC<{ who: string; bt: number }> = ({ who, bt }) => {
-  const k = EASE.out(clamp(bt / 0.2)), mins = Math.floor(bt * 9);
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(70,${700 - 200 * (1 - k)}) scale(1.1)`} opacity={k}>
-    <text x={10} y={150} fontFamily="Montserrat" fontWeight={700} fontSize={32} fill="#fff" stroke="#000" strokeWidth={6} paintOrder="stroke">{who.toUpperCase().slice(0, 10)} IS TYPING... ({mins} MIN)</text>
-    <rect x={0} y={0} width={230} height={110} rx={55} fill="#e9e9ee" stroke="#1d1d22" strokeWidth={4} />
-    {[0, 1, 2].map((i) => <circle key={i} cx={65 + i * 50} cy={55 - 12 * Math.max(0, Math.sin(bt * 9 - i * 0.9))} r={17} fill="#8a8a94" />)}
-  </g></svg>;
-};
-/** GPS que se pierde (`"gps": "RECALCULATING"`): pantalla de navegador con flecha que da vueltas y el aviso parpadeando. */
-const GpsCard: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
-  const k = EASE.out(clamp(bt / 0.2)), turn = bt * 520 + Math.sin(bt * 7) * 40, blink = Math.floor(bt * 3) % 2 === 0;
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},${CHART_Y}) scale(${(0.7 + 0.3 * k) * BAND_K})`} opacity={k}>
-    <rect x={-360} y={-150} width={720} height={300} rx={30} fill="#1d1d22" stroke="#555" strokeWidth={8} />
-    <rect x={-336} y={-126} width={672} height={252} rx={18} fill="#9bd4a0" />
-    {[-1, 0, 1].map((i) => <path key={i} d={`M ${-336} ${i * 70} Q 0 ${i * 70 + 60 * Math.sin(i + 1)} 336 ${i * 70 - 20}`} stroke="#fff" strokeWidth={22} fill="none" opacity={0.9} />)}
-    <polygon points="0,-46 32,36 0,18 -32,36" fill="#1f6bff" stroke="#fff" strokeWidth={6} transform={`translate(-180,0) rotate(${turn})`} />
-    <rect x={-80} y={-112} width={400} height={70} rx={14} fill={blink ? "#ffd21a" : "#fff"} />
-    <text x={120} y={-64} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={34} fill="#1d1d22">{text.toUpperCase().slice(0, 16)}...</text>
-  </g></svg>;
-};
 /** Calendario que pierde hojas (`"calendar": ["MON", "TUE", "WED"]`): cada 0,35 s se arranca una hoja que sale volando. */
 const Calendar: React.FC<{ days: string[]; bt: number }> = ({ days, bt }) => {
   const ds = days.slice(0, 5), k = EASE.out(clamp(bt / 0.2)), cur = Math.min(ds.length - 1, Math.floor(Math.max(0, bt - 0.3) / 0.35)), page = (d: string) => <>
@@ -236,34 +131,6 @@ export function sideSpot(at: { x: number; y: number; h: number } | null | undefi
   const left = at.x > SW / 2 + 30, gap = 0.2 * at.h + halfW + 14;
   return { x: left ? Math.max(halfW + 14, Math.min(at.x - gap, SW / 2 - halfW)) : Math.min(SW - halfW - 14, Math.max(at.x + gap, SW / 2 + halfW)), left };
 }
-const Receipt: React.FC<{ items: [string, string][]; bt: number; at?: { x: number; y: number; h: number } | null }> = ({ items, bt, at }) => {
-  void at; const sp = { x: SW - 190, left: false };   // pegado al borde derecho y al 80 %: con el protagonista en el centro deja la cara libre
-  const its = items.slice(0, 5), shown = Math.min(its.length, Math.floor(bt / 0.3) + 1), h = 140 + shown * 70;
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${sp.x},640) rotate(3) scale(0.8)`}>
-    <rect x={-220} y={0} width={440} height={h} fill="#fbfbf6" stroke="#cfcfc4" strokeWidth={3} />
-    <path d={`M -220 ${h} ${[...Array(11)].map((_, i) => `L ${-220 + (i + 0.5) * 40} ${h + 16} L ${-220 + (i + 1) * 40} ${h}`).join(" ")}`} fill="#fbfbf6" stroke="#cfcfc4" strokeWidth={3} />
-    <text y={62} textAnchor="middle" fontFamily="monospace" fontWeight={900} fontSize={38} fill="#1d1d22">*** RECEIPT ***</text>
-    {its.slice(0, shown).map(([a, b], i) => { const tot = /total/i.test(a); return <g key={i}>
-      <text x={-190} y={138 + i * 70} fontFamily="monospace" fontWeight={tot ? 900 : 700} fontSize={tot ? 40 : 34} fill={tot ? "#d6262e" : "#1d1d22"}>{String(a).toUpperCase().slice(0, 12)}</text>
-      <text x={190} y={138 + i * 70} textAnchor="end" fontFamily="monospace" fontWeight={900} fontSize={tot ? 40 : 34} fill={tot ? "#d6262e" : "#1d1d22"}>{String(b).slice(0, 9)}</text></g>; })}
-  </g></svg>;
-};
-/** Mapa de viaje (`"travel": ["VEGAS", "OHIO"]`): papel de mapa inventado, línea roja de puntos que avanza y un avioncito, como en las pelis de aventuras. */
-const TravelMap: React.FC<{ stops: string[]; bt: number }> = ({ stops, bt }) => {
-  const st = stops.slice(0, 4), pts = st.map((_, i) => [180 + (i * 720) / Math.max(1, st.length - 1), 1050 + (i % 2 ? -170 : 120) - i * 30]);
-  const k = clamp((bt - 0.2) / 1.2), seg = k * (st.length - 1), j = Math.min(st.length - 2, Math.floor(seg)), u = seg - j;
-  const plane = st.length > 1 ? [pts[j][0] + (pts[j + 1][0] - pts[j][0]) * u, pts[j][1] + (pts[j + 1][1] - pts[j][1]) * u] : pts[0];
-  const len = (a: number[], b: number[]) => Math.hypot(b[0] - a[0], b[1] - a[1]);
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g opacity={EASE.out(clamp(bt / 0.2))} transform={`translate(${SW / 2},${NEWS_Y}) scale(${MAP_K}) translate(${-SW / 2},-1030)`}>
-    <rect x={60} y={720} width={960} height={620} rx={18} fill="#efe1b8" stroke="#8a6a3a" strokeWidth={8} opacity={0.95} />
-    <path d="M 140 820 Q 300 760 460 830 T 820 800 Q 960 860 940 1000 Q 900 1150 980 1260 L 140 1260 Q 100 1100 160 1000 Z" fill="#cfe0a0" stroke="#8a9a5a" strokeWidth={4} opacity={0.8} />
-    {pts.slice(0, -1).map((p, i) => { const q = pts[i + 1], L = len(p, q), d = clamp(seg - i) * L;
-      return <line key={i} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke="#d6262e" strokeWidth={10} strokeDasharray={`${d} ${L}`} strokeLinecap="round" />; })}
-    {pts.map((p, i) => <g key={`p${i}`}><circle cx={p[0]} cy={p[1]} r={16} fill="#d6262e" stroke="#fff" strokeWidth={5} />
-      <text x={p[0]} y={p[1] - 32} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={40} fill="#3a2a14">{String(st[i]).toUpperCase().slice(0, 12)}</text></g>)}
-    <text x={plane[0]} y={plane[1] + 18} textAnchor="middle" fontSize={56}>✈️</text>
-  </g></svg>;
-};
 /** Pantalla rota (19-12-2026, `"crack_screen": true`): el cristal de la cámara se raja desde un punto, con astillas blancas. */
 const ScreenCrack: React.FC<{ bt: number }> = ({ bt }) => {
   const cx = SW * 0.63, cy = 760, k = Math.min(1, bt / 0.08), r = (i: number, j: number) => { const v = Math.sin(i * 91.7 + j * 47.3) * 43758.5453; return v - Math.floor(v); };
@@ -1414,13 +1281,13 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     {tbc && bt >= 0.35 ? <ToBeContinued bt={bt - 0.35} /> : null}
     {in3d && (cur.b as { news?: string }).news ? <Newspaper text={(cur.b as { news?: string }).news!} bt={bt} /> : null}
     {in3d && (cur.b as { achievement?: string }).achievement ? <Achievement text={(cur.b as { achievement?: string }).achievement!} bt={bt} /> : null}
-    {in3d && (cur.b as { receipt?: [string, string][] }).receipt ? <Receipt items={(cur.b as { receipt?: [string, string][] }).receipt!} bt={bt} at={hero ? personOnSet(cur.bg, worldT, hero.fx, personSize(cur.gr), shot?.k ?? k) : null} /> : null}
+    {in3d && (cur.b as { receipt?: [string, string][] }).receipt ? <Receipt items={(cur.b as { receipt?: [string, string][] }).receipt!} bt={bt} /> : null}
     {in3d && (cur.b as { call?: string }).call ? <IncomingCall out={!!(cur.b as { call_out?: boolean }).call_out} who={(cur.b as { call?: string }).call!} bt={bt} /> : null}
     {in3d && (cur.b as { typing?: string }).typing ? <Typing who={(cur.b as { typing?: string }).typing!} bt={bt} /> : null}
     {in3d && (cur.b as { gps?: string }).gps ? <GpsCard text={(cur.b as { gps?: string }).gps!} bt={bt} /> : null}
     {in3d && (cur.b as { calendar?: string[] }).calendar ? <Calendar days={(cur.b as { calendar?: string[] }).calendar!} bt={bt} /> : null}
     {in3d && (cur.b as { poll?: { q: string; a: string[]; win?: number } }).poll ? (() => { const pl = (cur.b as { poll: { q: string; a: string[]; win?: number } }).poll; return <Poll q={pl.q} a={pl.a} win={pl.win ?? 0} bt={bt} />; })() : null}
-    {in3d && (cur.b as { chart?: string }).chart ? <StockChart kind={(cur.b as { chart?: string }).chart!} bt={bt} at={hero ? personOnSet(cur.bg, worldT, hero.fx, personSize(cur.gr), shot?.k ?? k) : null} /> : null}
+    {in3d && (cur.b as { chart?: string }).chart ? <StockChart kind={(cur.b as { chart?: string }).chart!} bt={bt} /> : null}
     {in3d && (cur.b as { vs?: string[] }).vs ? <VersusCard a={(cur.b as { vs: string[] }).vs[0]} b={(cur.b as { vs: string[] }).vs[1]} bt={bt} /> : null}
     {in3d && (cur.b as { timecard?: string }).timecard ? <TimeCard text={(cur.b as { timecard?: string }).timecard!} bt={bt} /> : null}
     {in3d && (cur.b as { stamp?: string }).stamp && bt >= 0.15 ? <Stamp text={(cur.b as { stamp?: string }).stamp!} bt={bt} at={hero ? personOnSet(cur.bg, worldT, hero.fx, personSize(cur.gr), shot?.k ?? k) : null} /> : null}

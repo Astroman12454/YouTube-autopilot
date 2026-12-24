@@ -11,24 +11,19 @@ globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext:
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "skate-")), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".json": "json" } });
 const { __rigTest, setUpgrades, THREE } = await import(pathToFileURL(out).href);
-setUpgrades(["clay_depth", "tight_frame"]);
-const res = {};
-for (const pose of ["walk", "run"]) for (const heading of [0.0, 0.8, Math.PI / 2, -2.2]) {
-  const k = new __rigTest.Kit(), e = __rigTest.buildEarl3D(k), speed = pose === "run" ? 3.4 : 1.3, body = e.root.children[0];
-  const legs = body.children.filter((c) => !c.isMesh && c.children.some((g) => !g.isMesh && g.position.y < -0.2) && c.position.y > 0.5 && c.position.y < 0.8);
-  const S = 0.36;
-  let prev = [null, null], slide = 0, n = 0, sink = 0;
-  for (let f = 30; f < 150; f++) {
-    const t = f / 30, dist = speed * (t - 1), X = Math.sin(heading) * dist, Z = Math.cos(heading) * dist;
-    e.pose({ pose, heading, dist, bt: t, fx: 0.5, from: pose }, t, 0, X, Z); e.root.updateMatrixWorld(true);
-    legs.forEach((h, i) => {
-      const kn = h.children.find((c) => !c.isMesh && c.position.y < -0.2), a = kn.localToWorld(new THREE.Vector3(0, -S, 0));
-      sink = Math.min(sink, a.y);
-      const down = a.y < 0.004;
-      if (down && prev[i]) { slide += Math.hypot(a.x - prev[i].x, a.z - prev[i].z); n++; }
-      prev[i] = down ? a : null;
-    });
-  }
-  res[`${pose} rumbo ${heading.toFixed(2)}`] = `${((slide / Math.max(1, n)) * 30).toFixed(2)} m/s resbala (avanza ${speed}), hunde ${(-sink * 100).toFixed(1)} cm, ${n} fotogramas apoyado`;
+setUpgrades(["clay_depth", "tight_frame", "hero_body", "body_v2"]);
+// 24-12-2026: lo que tiene que estar quieto es el punto de la SUELA que toca el suelo (talón al caer, punta al despegar), no el tobillo.
+const res = {}, V = (x, y, z) => new THREE.Vector3(x, y, z);
+for (const who of (process.argv[2] ?? "earl").split(",")) for (const pose of ["walk", "run"]) for (const heading of [0.0, 0.8, Math.PI / 2, -2.2]) {
+  const k = new __rigTest.Kit(), e = who === "earl" ? __rigTest.buildEarl3D(k) : who === "rocco" ? __rigTest.buildRocco3D(k) : who === "gary" ? __rigTest.buildGary3D(k) : __rigTest.buildFamily3D(k, who), speed = pose === "run" ? 3.4 : 1.3;
+  const put = (t) => { const d = speed * (t - 1), X = Math.sin(heading) * d, Z = Math.cos(heading) * d; e.pose({ pose, heading, dist: d, bt: t, fx: 0.5, from: pose }, t, 0, X, Z); e.root.updateMatrixWorld(true); };
+  put(1); const knees = []; e.root.traverse((o) => { if (o.userData.shoe) knees.push(o); }); if (!knees.length) throw new Error("sin zapatos"); const L = knees[0], legs = [L, ...L.parent.parent.children.flatMap((h) => h.children.filter((c) => c !== L && !c.isMesh && c.userData.foot))];
+  const corners = legs.map((kn) => { const s = L.userData.shoe, m = kn.userData.foot[kn.userData.foot.length - 1]; return { kn, m, pts: [s.toe, s.heel].map((z) => V(0, -s.b, z)), ay: s.ay }; });
+  const prev = legs.map(() => null); let slide = 0, n = 0, sink = 0, low = 9, high = -9;
+  for (let f = 30; f < 150; f++) { put(f / 30); const hipY = legs[0].parent.getWorldPosition(V()).y; low = Math.min(low, hipY); high = Math.max(high, hipY);
+    corners.forEach((c, i) => { const ang = c.m.o.rotation.x - c.m.rx, w = c.pts.map((q) => { const p = q.clone().applyAxisAngle(V(1, 0, 0), ang); p.y += c.ay; return c.kn.localToWorld(p); });
+      const j = w[0].y <= w[1].y ? 0 : 1, a = w[j]; sink = Math.min(sink, a.y); const down = a.y < 0.006;
+      if (down && prev[i] && prev[i].j === j) { slide += Math.hypot(a.x - prev[i].a.x, a.z - prev[i].a.z); n++; } prev[i] = down ? { a, j } : null; }); }
+  res[`${who === "earl" ? "" : who + " "}${pose} rumbo ${heading.toFixed(2)}`] = `${((slide / Math.max(1, n)) * 30).toFixed(2)} m/s resbala (avanza ${speed}), hunde ${(-sink * 100).toFixed(1)} cm, ${n} fotogramas apoyado, cadera ${((high - low) * 100).toFixed(0)} cm`;
 }
 console.log(JSON.stringify(res, null, 1));

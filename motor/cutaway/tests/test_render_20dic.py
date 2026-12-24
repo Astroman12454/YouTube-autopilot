@@ -135,8 +135,9 @@ def test_house_planks_and_drive_in_movie():
 def test_parking_lots_get_their_own_dressing_theme():
     dr = (Path(__file__).parents[1] / "render/src/Dressing.ts").read_text(encoding="utf-8")
     i = dr.index("const THEMES: Theme[] = [")
-    first = dr[i:dr.index("\n  {", dr.index("\n  {", i) + 1)]
-    assert "parking|" in first and '"car"' in first     # primero de la lista: gana a «tienda» y a «estadio»
+    themes = [t for t in dr[i:dr.index("];\n", i)].split("\n  {") if "keys:" in t and "in: true" not in t]
+    at = {w: next(j for j, t in enumerate(themes) if w in t) for w in ("parking|", "store|shop", "concourse|stadium")}
+    assert '"car"' in themes[at["parking|"]] and at["parking|"] < at["store|shop"] and at["parking|"] < at["concourse|stadium"]     # al aire libre gana a «tienda» y a «estadio»
 
 
 def test_base_camera_is_still_without_cam():
@@ -177,7 +178,7 @@ def test_feet_stay_planted_when_walking_and_running():
 
 def test_held_gestures_live_and_partner_never_shows_the_back_of_the_head():
     """21-12-2026: el jefe con «give» sostenía el brazo 3 s como un maniquí y, girado hacia Earl + giro del gesto, enseñaba la nuca."""
-    assert "const hold = (A: ArmPair" in TOON and 'case "give": { RA.sh.rotation.set(-1.45 * e, 0, 0.1); RA.el.rotation.set(-0.15 * e, 0, 0); hold(RA, 1);' in TOON
+    assert "const hold = (A: ArmPair" in TOON and 'case "give": { if (held && TWO_HANDS.has(held)) {' in TOON and "RA.sh.rotation.set(-1.45 * e, 0, 0.1); RA.el.rotation.set(-0.15 * e, 0, 0); hold(RA, 1);" in TOON
     i = TOON.index("function bigPose(")
     assert "bigPoseInner(" in TOON[i:i + 900] and "Math.min(0.95, y0 + d)" in TOON[i:i + 1100]
 

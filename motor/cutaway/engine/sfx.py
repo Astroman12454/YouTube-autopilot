@@ -545,6 +545,32 @@ def _rec_hit(name: str, synth: np.ndarray, seed: int) -> np.ndarray:
     return synth if x is None else x
 
 
+STEP_K, STEP_MS, STEP_RAMP, WALK_BRISK, SCREEN_M = {"walk": 6.0, "run": 3.5}, {"walk": 1.3, "run": 3.4, "waddle": 0.8}, 0.25, 2.3, 3.1   # = Gait.ts (rad/m) y travelWorld
+FALL_AT = 0.38   # s: cuándo da con la espalda en el suelo (= Gestures.ts)
+
+
+def step_times(pose: str, stop: float, h: dict | None = None, dur: float = 0.0) -> list[float]:
+    """Instantes (s del beat) en que cada pie TOCA el suelo, calculados con el mismo andar que se ve (24-12-2026: los pasos sonaban a ritmo
+    fijo desde 0,08 s y no coincidían con los pies; con el paso apretado, menos). Medio ciclo = un paso; arranca en STEP_RAMP."""
+    h = h or {}
+    walk = pose == "walk"
+    k, v = STEP_K["walk" if walk else "run"], STEP_MS["waddle" if walk and h.get("gait") == "waddle" else "walk" if walk else "run"]
+    pts = [(float(q[0]), float(q[1]) if len(q) > 1 and q[1] is not None else 0.0) for q in h.get("path") or [] if isinstance(q, (list, tuple)) and q]
+    length = sum(math.hypot((b[0] - a[0]) * SCREEN_M, b[1] - a[1]) for a, b in zip(pts, pts[1:]))
+    if walk and length and h.get("gait") != "waddle" and dur:
+        v = min(WALK_BRISK, max(v, length / max(0.5, dur - 0.15)))
+        k *= math.sqrt(STEP_MS["walk"] / v) if v > STEP_MS["walk"] else 1.0
+    if length:
+        stop = min(stop, length / v + STEP_RAMP / 2 + 0.05)
+    out: list[float] = []
+    while True:
+        d = (len(out) + 0.5) * math.pi / k
+        t = math.sqrt(2 * STEP_RAMP * d / v) if d < v * STEP_RAMP / 2 else d / v + STEP_RAMP / 2
+        if t >= stop:
+            return out
+        out.append(t)
+
+
 STEP_HZ = {"walk": 2.5, "run": 3.8}   # pasos por segundo = cadencia de Toon3D (WALK_K 6,0 y 3,5 rad/m a 1,3 y 3,4 m/s; 21-12-2026)
 DROP_SFX = {"boxes": "box", "presents": "box", "pizza": "box", "balls": "ball", "cans": "ball"}
 
@@ -691,26 +717,23 @@ def _toon_foley(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[f
         thud = "fall" if inside else "fall_soft"
         if pose in STEP_HZ or (pose == "fall" and h.get("path")):
             surf = ("step_tile" if seed % 2 else "step_wood") if inside else ("step_grass" if seed % 2 else "step_gravel")
-            hz = STEP_HZ.get(pose, STEP_HZ["run"])
             if pose == "fall":
                 stop = a + min(z - a - 0.4, float(h.get("move_s") or 1.2))
             else:
                 stop = z - 0.05
                 if h.get("path") and h.get("move_s"):
                     stop = min(stop, a + float(h["move_s"]))
-            t, j = a + 0.08, 0
-            while t < stop:
+            for j, tt in enumerate(step_times(str(pose), stop - a, h, float(h.get("dur") or z - a))):
+                t = a + tt
                 x = sfx_lib.hit(surf, seed + j, 0.9)
                 if x is None:
                     break
                 _place(buf, x, start + t, 0.10 if pose == "walk" else 0.13, pan=0.12 * (1 if j % 2 else -1))
                 done.append((round(start + t, 2), surf))
-                t += 1 / hz
-                j += 1
             if pose == "fall":
-                _hits(buf, done, [("skid", stop, 0.22), (thud, min(stop + 0.32, z - 0.05), 0.34)], seed, start)
+                _hits(buf, done, [("skid", stop, 0.22), (thud, min(stop + FALL_AT, z - 0.05), 0.34)], seed, start)
         elif pose == "fall":
-            _hits(buf, done, [(nm, at, g) for nm, at, g in (("skid", a + 0.02, 0.2), (thud, a + 0.32, 0.34)) if at < z], seed, start)
+            _hits(buf, done, [(nm, at, g) for nm, at, g in (("skid", a + 0.02, 0.2), (thud, a + FALL_AT, 0.34)) if at < z], seed, start)
         drop = DROP_SFX.get(str(b.get("drop") or ""))
         if drop:
             for j in range(4):

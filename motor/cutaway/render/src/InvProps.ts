@@ -159,7 +159,7 @@ export const PROPS: Record<string, P> = {
     for (let i = 0; i < 6; i++) mesh(g, new THREE.DodecahedronGeometry((o.s ?? 0.6) * 0.18, 0), M(0x7a4a2a), (k.r() - 0.5) * (o.s ?? 0.6) * 1.6, -(o.s ?? 0.6) * 0.7, (k.r() - 0.5) * (o.s ?? 0.6)); },
   fallingrock: (k, g, o) => { const r = mesh(g, new THREE.DodecahedronGeometry(o.s ?? 0.6, 1), M(0x8a5a38, { roughness: 1 }), 0, o.from ?? 3, 0); r.scale.set(1.15, 0.9, 1);
     const dust: THREE.Mesh[] = []; const dm = M(0xc8a070, { transparent: true, opacity: 0.5 }); for (let i = 0; i < 20; i++) dust.push(mesh(g, new THREE.IcosahedronGeometry(0.12, 0), dm));
-    return (t0: number) => { const t = t0 % (o.period ?? 2.2); const d = Math.min(1, t / (o.dur ?? 0.7));   // en bucle: cae en cada plano que lo muestre r.position.y = (o.from ?? 3) * (1 - d * d); r.rotation.x = 0.4 + d * 1.5;
+    return (t0: number) => { const t = t0 % (o.period ?? 2.2); const d = Math.min(1, t / (o.dur ?? 0.7)); r.position.y = (o.from ?? 3) * (1 - d * d); r.rotation.x = 0.4 + d * 1.5;   // en bucle: cae en cada plano que lo muestre
       dust.forEach((m, i) => { const q = Math.max(0, t - (o.dur ?? 0.7)); const a = i * 2.4; m.visible = q > 0; m.position.set(Math.cos(a) * q * 1.2, 0.2 + q * 0.6 + (i % 3) * 0.1, Math.sin(a) * q * 0.5); m.scale.setScalar(1 + q * 2); }); }; },
   carving: (k, g, o) => { const { pl } = canvasPlane(k, g, o.w ?? 1.4, o.h ?? 0.9, 512, 330, (x, W, H) => { x.fillStyle = o.bg ?? "#b8784a"; x.fillRect(0, 0, W, H);
       for (let i = 0; i < 400; i++) { x.fillStyle = `rgba(80,40,20,${0.08 + Math.random() * 0.1})`; x.fillRect(Math.random() * W, Math.random() * H, 3, 3); }

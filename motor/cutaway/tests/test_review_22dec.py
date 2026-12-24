@@ -54,4 +54,4 @@ def test_crowds_are_never_mannequins_and_cards_go_beside_the_hero():
     """«cheer:30»/«stare:30» sacaban maniquíes sin cara junto a Rocco; el recibo le tapaba la cara y la gráfica las piernas."""
     crowd = (SRC / "Crowd3D.ts").read_text(encoding="utf-8")
     assert "const n = maker ? Math.min(n0, DETAIL_MAX) : n0;" in crowd
-    assert "translate(${sp.x},640) rotate(3) scale(0.8)" in info and "x: SW - 190" in info   # recibo al borde, no sobre la cara
+    assert "translate(${SW - W2 - 6},606) rotate(2)" in (SRC / "BandCards.tsx").read_text(encoding="utf-8")   # recibo al borde, no sobre la cara

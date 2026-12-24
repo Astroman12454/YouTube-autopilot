@@ -54,6 +54,17 @@ MAX_TEMPO = 1.25      # nunca acelerar más que esto (suena natural hasta ~1,25 
 MIN_TEMPO = 0.9       # ni frenar más que esto
 
 
+# GUIONES LARGOS (24-12-2026, Earl y el borracho a la carrera: 191 palabras en 47 s = 4,1 palabras/s; los de 50–85 salen a 2,6–3,1): en
+# un texto largo Gemini va cogiendo carrerilla y el estilo de la espiral le pide además «quick» y sin pausas. Ritmo tranquilo desde el
+# principio y, si aun así pasa de FAST_WPS, se repite la toma (se queda la más pausada) y se alargan las respiraciones entre frases.
+LONG_WORDS = 90
+FAST_WPS = 3.3
+CALM_STYLE = ("Tell a friend a ridiculous true-sounding story in conversational American English, amused and a bit sarcastic, no announcer "
+              "voice. Slow, relaxed, unhurried pace from the first word to the last, about two and a half words per second: never speed up as "
+              "the story goes on. Stop and take a full breath after every single sentence so each joke lands. Stress one unexpected word per "
+              "line and stay deadpan on the punchline. No added words.")
+
+
 def narrator() -> str:
     """Personaje de humor del canal (channel.json → humor.narrator; motor común para 2 canales, 13-12-2026)."""
     return (channel().get("humor") or {}).get("narrator") or "earl"
@@ -124,6 +135,8 @@ def delivery(ep: dict) -> str:
         return ep["voice"]["style"]
     if ep.get("format") != "humor":
         return STYLE
+    if ep.get("_calm") or (ep.get("scenes") and len(words(narration_text(ep))) > LONG_WORDS):
+        return CALM_STYLE
     fmt = (ep.get("exp") or {}).get("format")
     if fmt == "spiral":
         return ("Tell a friend what just happened in conversational American English. Start mid-crisis, "
@@ -151,7 +164,7 @@ def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, s
         def turns() -> tuple[list[Path], list[str]]:
             ps, es = [], []
             for i, (who, scs) in enumerate(runs):
-                sub = {**ep, "scenes": [{**s, "speaker": None} for s in scs]}   # un tramo = una sola voz
+                sub = {**ep, "scenes": [{**s, "speaker": None} for s in scs], "_calm": ep.get("_calm") or len(words(narration_text(ep))) > LONG_WORDS}   # un tramo = una sola voz; el ritmo lo decide el guion ENTERO
                 if who != "main":
                     ov = other_voice(who)
                     sub["voice"] = {**(ep.get("voice") or {}), "name": ov["voice"], "style": ov.get("style") or HUMOR_STYLE}
@@ -244,6 +257,30 @@ def tighten(voice_wav: Path, n_words: int, dest: Path, log: RunLogger, target_wp
     log.log("voice_paced", raw_s=round(audio_duration(voice_wav), 2), tight_s=round(dur, 2), tempo=round(tempo, 3),
             wps=round(n_words / max(audio_duration(dest), 0.1), 2))
     return dest
+
+
+def calm_down(ep: dict, voice_wav: Path, engine: str, out: Path, mode: str, log: RunLogger) -> Path:
+    """Voz demasiado rápida (> FAST_WPS): otra toma pausada con el MISMO motor y, si no basta, más respiración entre frases. Nunca atempo < 1."""
+    n = len(words(narration_text(ep)))
+    rate = lambda p: n / max(audio_duration(p), 0.1)
+    if rate(voice_wav) <= FAST_WPS:
+        return voice_wav
+    first = rate(voice_wav)
+    try:
+        raw, eng = synthesize({**ep, "_calm": True}, out / "voice_raw_calm.wav", mode, log)
+        if eng == engine:
+            calm = tighten(raw, n, out / "voice_calm.wav", log, HUMOR_WPS, HUMOR_KEEP_PAUSE, HUMOR_MAX_TEMPO, HUMOR_MIN_TEMPO, True)
+            if rate(calm) < rate(voice_wav):
+                voice_wav = calm
+    except Exception as err:  # noqa: BLE001 — sin cupo de voz: vale la primera toma, con más respiración
+        log.log("voice_calm_error", error=str(err)[:200])
+    if rate(voice_wav) > FAST_WPS - 0.2:
+        from . import pauses
+        slow = out / "voice_breath.wav"
+        log.log("voice_breaths", **pauses.breathe(voice_wav, slow, n / (FAST_WPS - 0.2)))
+        voice_wav = slow
+    log.log("voice_calmed", before=round(first, 2), after=round(rate(voice_wav), 2))
+    return voice_wav
 
 
 def needs_webgl(props: Path) -> bool:
@@ -384,6 +421,8 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     log.log("voice_done", engine=engine)
     voice_wav = (tighten(voice_raw, len(words(narration_text(ep))), out / "voice.wav", log, *((HUMOR_WPS, HUMOR_KEEP_PAUSE, HUMOR_MAX_TEMPO, HUMOR_MIN_TEMPO, True) if ep.get("format") == "humor" else ()))
                  if engine != "silence" else voice_raw)
+    if ep.get("format") == "humor" and engine != "silence":
+        voice_wav = calm_down(ep, voice_wav, engine, out, voice_mode, log)
     timed, method = word_times(ep, voice_wav, log)
     from . import acting   # pausas antes de revelaciones y ritmo por escena, sobre la voz ya alineada
     if engine != "silence" and acting.needed(ep):

@@ -33,7 +33,7 @@ def test_captions_and_feet_sit_above_what_the_apps_cover():
 
 def test_fright_scream_and_shrug_have_their_own_silhouette():
     """23-12-2026: asustarse, gritar y encogerse de hombros salían con los brazos abiertos o en V, como celebrar y saltar."""
-    arms = SRC[SRC.index("export function actArms"):SRC.index("export function actArms") + 7000]
+    arms = SRC[SRC.index("export function actArms"):SRC.index("export function actArms") + 9000]
     for pose in ("recoil", "scream", "shrug"):
         assert f'case "{pose}": {{' in arms, pose
 
@@ -79,8 +79,9 @@ def test_chart_sits_under_the_title_and_no_blurry_paper_on_the_floor():
     import re
     src = Path(__file__).resolve().parents[1] / "render" / "src"
     info = (src / "InfoScene.tsx").read_text(encoding="utf-8")
-    y, k = re.search(r"export const CHART_Y = (\d+), CHART_K = ([\d.]+);", info).groups()
-    assert int(y) + 190 * float(k) <= 900 and int(y) - 190 * float(k) >= 660      # entre el titular y la cabeza
+    cards = (src / "BandCards.tsx").read_text(encoding="utf-8")
+    y, h = map(int, re.search(r"export const BAND_MID = (\d+), BAND_H = (\d+);", cards).groups())
+    assert y + h / 2 <= 900 and y - h / 2 >= 615 and "StockChart" in info      # entre el titular y la cabeza
     assert "fillRect(-18, -24, 36, 48)" not in (src / "Dressing.ts").read_text(encoding="utf-8")
 
 
@@ -103,7 +104,8 @@ def test_low_overlays_moved_under_the_title_and_lying_reads_from_the_side():
     """23-12-2026 (vista previa del vídeo de la suegra): la encuesta tapaba los cuerpos y los subtítulos, y «I sleep on the porch»
     era un bulto visto desde los pies."""
     info = (Path(__file__).resolve().parents[1] / "render" / "src" / "InfoScene.tsx").read_text(encoding="utf-8")
-    assert "export const BAND_K = 0.62;" in info and info.count("* BAND_K}") == 2 and "translate(${SW / 2},1370)" not in info and "translate(${SW / 2},1440)" not in info
+    cards = (Path(__file__).resolve().parents[1] / "render" / "src" / "BandCards.tsx").read_text(encoding="utf-8")
+    assert "translate(${SW / 2 + dx},${BAND_MID})" in cards and "translate(${SW / 2},1370)" not in info + cards and "translate(${SW / 2},1440)" not in info + cards
     assert "if (LIE_ACROSS) { body.rotation.z = 1.48 * k;" in SRC and 'setLieAcross(!bedAt && crowd?.act !== "lift");' in SRC
     assert "torso.rotation.z = 0; body.position.x = 0;" in SRC          # el paso lateral del baile no se queda puesto
 

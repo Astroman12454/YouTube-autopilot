@@ -55,22 +55,30 @@ export function paintPlate(plate: THREE.Object3D, base: string, seed: number, pl
     if (m && "map" in m) { const n = m.clone(); n.map = t; n.color = new THREE.Color(0xffffff); n.needsUpdate = true; (o as THREE.Mesh).material = n; } });
 }
 
+/** Frases que engañan a las palabras clave (24-12-2026, repaso entero del motor, mirando los 373 sitios): el tema se elegía por trozos de
+ *  palabra y el cementerio salía con altavoces de discoteca («gRAVEstones»), la sala de fotocopias con sombrillas y palmeras («coPIER»), el
+ *  juzgado con estanterías de tienda («sMALL claims»), la cocina del avión con contenedores de basura («gALLEY»), la bolera con una boca de
+ *  incendios («bowling ALLEY»), el dormitorio de la niña con puestos de feria («FAIRy lights») y la comisaría con gente bebiendo («cell BARS»). */
+const MISLEAD: [RegExp, string][] = [[/\b(holding cell|cell|health|overhead|grab) ?-?bars?\b/gi, "cell"], [/\bsmall\b/gi, "little"], [/gravestones?/gi, "graveyard"], [/\bcopier\b/gi, "copy machine"], [/copy room/gi, "office copy room"],
+  [/\bgalley\b/gi, "cabin"], [/bowling alley|bowlalley/gi, "bowling lanes"], [/fairy[- ]?lights?/gi, "string lights"], [/fairy-?tale/gi, "storybook"], [/(photo|ticket|voting|toll|dj) booth/gi, "kiosk"], [/school gym: booths/gi, "polling hall: tables"],
+  [/yoga ?studio/gi, "yoga room"], [/studio apartment/gi, "apartment"], [/intersection/gi, "street corner"], [/food court/gi, "food hall"]];
+export const plainWords = (text: string) => MISLEAD.reduce((q, [a, b]) => q.replace(a, b), text);
 /** Pósteres y cuadros que pegan con el sitio (22-12-2026, «que el mundo le acompañe con normalidad»): en las paredes salían cuadros de
  *  barras de colores en todas partes (parecían gráficas en el gimnasio, la cafetería o la boda). Ahora cada sitio cuelga lo que tendría
  *  de verdad: el gimnasio, carteles de motivación con pesas; la cafetería, su hamburguesa y sus batidos; la oficina, el «TEAMWORK» y la
  *  gráfica; el colegio, el mapa y el abecedario; la boda, corazones y fotos; la comisaría, los «WANTED»; la discoteca, carteles de
  *  conciertos inventados; el hospital, los avisos; la tienda, ofertas. Todo texto inventado, sin marcas. */
 export function posterTheme(text: string): string {
-  const t = text.toLowerCase();
+  const t = plainWords(text).toLowerCase();
   if (/gym|fitness|crossfit|boxing|weights/.test(t)) return "gym";
   if (/wedding|chapel|church|reception|banquet/.test(t)) return "wedding";
   if (/police|lineup|jail|court|dmv|sheriff|precinct|interrogation/.test(t)) return "police";
-  if (/club|disco|concert|karaoke|rave|bar\b|pub|festival/.test(t)) return "club";
+  if (/club|disco|concert|karaoke|\brave\b|\bbar\b|sportsbar|\bpub\b|festival/.test(t)) return "club";
   if (/diner|restaurant|kitchen|cafe|coffee|pizza|taco|burger|bbq|food|bakery|buffet/.test(t)) return "food";
   if (/class|school|library|college|lecture|kindergarten/.test(t)) return "school";
-  if (/hospital|doctor|clinic|dental|dentist|pharmacy|er\b|waiting room/.test(t)) return "clinic";
-  if (/office|boardroom|cubicle|corporate|bank|meeting|hr\b|startup|accounting/.test(t)) return "office";
-  if (/store|shop|mall|market|costco|warehouse|black friday|outlet/.test(t)) return "store";
+  if (/hospital|doctor|clinic|dental|dentist|pharmacy|\ber\b|emergency room|orthodontist|medical/.test(t)) return "clinic";
+  if (/office|boardroom|cubicle|corporate|bank|meeting|\bhr\b|startup|accounting/.test(t)) return "office";
+  if (/store|shop|\bmall|market|costco|warehouse|black friday|outlet/.test(t)) return "store";
   return "";
 }
 const POSTERS: Record<string, string[][]> = {

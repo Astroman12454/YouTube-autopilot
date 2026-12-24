@@ -5,37 +5,49 @@
  *  las sigue comprobando `camera()` como siempre. En interiores pone además una alfombra o marcas en el suelo de delante (plana: no tapa).
  *  Determinista (semilla = nombre del sitio). El sitio puede pedir `"dress": false` para quedarse como está. */
 import * as THREE from "three";
-import { drawPoster, posterTheme } from "./Art";
+import { drawPoster, plainWords, posterTheme } from "./Art";
 import { groundKind } from "./Ground";
 
 type O = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
-type Theme = { keys: RegExp; props: string[]; figs: O[]; rug?: string[] | null };
+type Theme = { keys: RegExp; props: string[]; figs: O[]; rug?: string[] | null; in?: boolean };   // in: solo en interiores
 
+const isLaw = (text: string) => /courtroom|courthouse|courtclerk|\bjudge bench|\bjury\b/i.test(text);
+
+const HOME_RUG = ["#7a3a5a", "#e8c8a0"], OFFICE_FIGS: O[] = [{ sit: true }, { act: "drink" }, { dress: true }, { phone: true }];
 const THEMES: Theme[] = [
+  // lo que el sitio ES manda sobre las palabras sueltas de su descripción (24-12-2026)
+  { keys: /^(?!.*\blake\b).*\b(living room|bedroom|apartment)\b/i, props: ["plant", "armchair", "bookshelf", "plant"], figs: [{}], rug: HOME_RUG, in: true },
+  { keys: /courtroom|courthouse|\bjudge bench|\bjury\b/i, props: ["bench", "plant", "bookshelf", "bench"], figs: [{ sit: true }, { dress: true }, { sit: true, dress: true }, {}], rug: ["#6a1a2a", "#e8c07a"], in: true },
+  { keys: /police station|\bjail\b|precinct/i, props: ["bench", "plant", "water_cooler", "desk_pc"], figs: [{ sit: true }, {}, { phone: true }], rug: null, in: true },
+  { keys: /\bclassroom|\bdaycare|kindergarten|lecture hall/i, props: ["school_desk", "bookshelf", "plant", "school_desk"], figs: [{ sit: true, act: "read" }, { dress: true }, { sit: true }], rug: ["#2a4a8a", "#f2c84a"], in: true },
+  { keys: /\boffice\b.*\bparty\b|\bparty\b.*\boffice\b|office (white elephant|holiday)/i, props: ["plant", "water_cooler", "desk_pc", "plant"], figs: [{ act: "drink" }, { dress: true, act: "drink" }, { phone: true }, {}], rug: ["#3a4a6a", "#8aa0c8"], in: true },
+  { keys: /\bdiner\b|\bpizza|\bbuffet\b|\bbistro\b/i, props: ["table", "plant", "chair", "table"], figs: [{ sit: true, act: "eat" }, { dress: true, act: "drink" }, { sit: true, act: "drink" }, { phone: true }], rug: null, in: true },
+  { keys: /emergency room|\bpharmacy\b|blood donation|\bmedical\b|orthodontist|\bdental\b|\bdentist\b/i, props: ["plant", "water_cooler", "bench"], figs: [{ sit: true, act: "read" }, { dress: true }, { sit: true }], rug: ["#2a8a7a", "#bfe8e0"], in: true },
+  { keys: /\bzoo\b/i, props: ["tree", "bush", "rock", "park_bench", "pine"], figs: [{ phone: true }, {}, { cap: true }], rug: null },
   // aparcamientos (21-12-2026: el del centro comercial caía en «tienda» y el del estadio en «pasillo del estadio»: casi vacíos)
   { keys: /parking|\blot\b|tailgate|drive-?in/i, props: ["car", "shopping_cart", "car", "lamp", "cone", "car", "trash_can"], figs: [{ phone: true }, { act: "drink" }, {}, { cap: true }], rug: null },
   { keys: /\b(bar|pub|beer|saloon|tavern|lounge|wine|cocktails?)s?\b/i, props: ["stool", "table", "plant", "stool", "bench"], figs: [{ act: "drink" }, { sit: true, act: "drink" }, { dress: true, act: "drink" }, { phone: true }], rug: null },
-  { keys: /club|disco|rave|dance|party|prom/i, props: ["speaker", "plant", "velvet_rope", "speaker"], figs: [{ act: "drink" }, { dress: true, act: "drink" }, {}, { phone: true }], rug: null },
+  { keys: /club|disco|\brave\b|\bdance|party|\bprom\b|promgym/i, props: ["speaker", "plant", "velvet_rope", "speaker"], figs: [{ act: "drink" }, { dress: true, act: "drink" }, {}, { phone: true }], rug: null },
   { keys: /desert|canyon|dune|mesa/i, props: ["cactus", "rock", "cactus", "rock", "cactus"], figs: [{ cap: true }], rug: null },
   { keys: /construction|building site|work site|roadwork/i, props: ["cone", "barrier", "girders", "porta_potty", "cone"], figs: [{ cap: true, capC: "#f2c21a" }, { cap: true, capC: "#f2c21a" }], rug: null },
-  { keys: /concourse|stadium|arena|ballpark|food court|section/i, props: ["trash_can", "vending", "plant", "trash_can"], figs: [{ phone: true }, { act: "eat" }, { ketchup: true }, { dress: true, act: "drink" }], rug: null },
+  { keys: /concourse|stadium|arena|ballpark|food hall|\bsection \d/i, props: ["trash_can", "vending", "plant", "trash_can"], figs: [{ phone: true }, { act: "eat" }, { ketchup: true }, { dress: true, act: "drink" }], rug: null },
   { keys: /basement|garage|attic|storage/i, props: ["case_stack", "plant", "armchair", "tire_stack"], figs: [{}], rug: ["#7a4a3a", "#c89a6a"] },
-  { keys: /alley|back street|dumpster/i, props: ["dumpster", "trash_can", "cone", "hydrant"], figs: [{ phone: true }], rug: null },
-  { keys: /convention|comic|expo|con\b|booth|fair/i, props: ["stall", "display_case", "plant", "stall"], figs: [{ phone: true }, { dress: true }, {}, { cap: true }], rug: ["#2a3a8a", "#ffd23a"] },
+  { keys: /\balley\b|back street|dumpster/i, props: ["dumpster", "trash_can", "cone", "hydrant"], figs: [{ phone: true }], rug: null },
+  { keys: /convention|comic|\bexpo\b|\bcon\b|\bbooths?\b|\bfair\b|countyfair|themepark/i, props: ["stall", "display_case", "plant", "stall"], figs: [{ phone: true }, { dress: true }, {}, { cap: true }], rug: ["#2a3a8a", "#ffd23a"] },
   { keys: /baseball|field|football|soccer|pitch/i, props: ["bench", "cooler", "cone", "bench"], figs: [{ cap: true }, { cap: true }], rug: null },
   { keys: /\b(arcade|gamer|gaming)\b/i, props: ["arcade", "arcade", "vending", "plant"], figs: [{}, { cap: true }, {}], rug: ["#3a1a6a", "#35e0ff"] },
-  { keys: /backstage|studio|tv |news/i, props: ["road_case", "rack", "mic_stand", "studio_light", "road_case"], figs: [{ phone: true }, {}], rug: null },
+  { keys: /backstage|\bstudio\b|tvstudio|\btv (news|game|courtroom|infomercial)|infomercial|newsroom|soundstage/i, props: ["road_case", "rack", "mic_stand", "studio_light", "road_case"], figs: [{ phone: true }, {}], rug: null },
   { keys: /cinema|theater|theatre|movie/i, props: ["plant", "ticket_booth", "trash_can"], figs: [{ dress: true }, {}, {}], rug: ["#8a1a24", "#f2c84a"] },
   { keys: /\b(camp|campsite|forest|woods|lake|park|picnic)\b/i, props: ["tree", "bush", "logs", "rock", "pine"], figs: [{ cap: true }, {}], rug: null },
-  { keys: /beach|boardwalk|pier|shore|coast|spring break/i, props: ["umbrella", "towel", "cooler", "palm", "lounger"], figs: [{}, { dress: true }, { cap: true }], rug: null },
+  { keys: /beach|boardwalk|\bpier\b|\bshore|\bcoast\b|spring break/i, props: ["umbrella", "towel", "cooler", "palm", "lounger"], figs: [{}, { dress: true }, { cap: true }], rug: null },
   { keys: /casino|vegas|slot/i, props: ["slot_machine", "slot_machine", "plant", "stool"], figs: [{ dress: true }, {}, { phone: true }], rug: ["#6a1424", "#f2c84a"] },
-  { keys: /\b(basketball|gym|court|fitness)\b/i, props: ["bench", "cooler", "weight_bench", "water_cooler"], figs: [{}, { cap: true }], rug: null },
+  { keys: /\b(basketball|gym|fitness|crossfit|tennis court|volleyball court)\b/i, props: ["bench", "cooler", "weight_bench", "water_cooler"], figs: [{}, { cap: true }], rug: null },
   { keys: /\b(bus|street|city|sidewalk|town|downtown|square|plaza|suburb)\b/i, props: ["lamp", "trash_can", "hydrant", "mailbox", "park_bench", "tree"], figs: [{ phone: true }, {}, { dress: true }], rug: null },
   { keys: /cemetery|graveyard|funeral/i, props: ["gravestone", "gravestone", "tree", "gravestone", "bush"], figs: [{ dress: true }, {}], rug: null },
   { keys: /church|chapel|wedding/i, props: ["pew", "plant", "pew", "plant"], figs: [{ dress: true }, {}, { dress: true }], rug: ["#a01a2a", "#f2e2b0"] },
   { keys: /\b(office|cubicle|corporate|hr|accounting|accountants?|meeting|boardroom|desks?)\b/i, props: ["plant", "water_cooler", "desk_pc", "bookshelf"], figs: [{ sit: true }, { act: "drink" }, { dress: true }, { phone: true }], rug: ["#3a4a6a", "#8aa0c8"] },
   { keys: /kitchen|restaurant|diner|bistro|cafe|café|bakery|fast ?food|burger|pizza|taco|nacho/i, props: ["table", "plant", "chair", "table"], figs: [{ sit: true, act: "eat" }, { dress: true, act: "drink" }, { sit: true, act: "drink" }, { phone: true }], rug: null },
-  { keys: /store|shop|mall|market|costco|warehouse|black friday|aisle/i, props: ["store_shelf", "shopping_cart", "plant", "store_shelf"], figs: [{ phone: true }, {}, { dress: true }], rug: null },
+  { keys: /store|shop|\bmall|market|costco|warehouse|black friday|aisle/i, props: ["store_shelf", "shopping_cart", "plant", "store_shelf"], figs: [{ phone: true }, {}, { dress: true }], rug: null },
   { keys: /hospital|clinic|dentist|doctor/i, props: ["plant", "water_cooler", "bench"], figs: [{ sit: true, act: "read" }, { dress: true }, { sit: true }], rug: ["#2a8a7a", "#bfe8e0"] },
   { keys: /school|class|college|graduat/i, props: ["school_desk", "bookshelf", "plant", "school_desk"], figs: [{ sit: true, act: "read" }, { dress: true }, { sit: true }], rug: ["#2a4a8a", "#f2c84a"] },
   { keys: /hotel|lobby|reception/i, props: ["plant", "armchair", "luggage_cart", "bench"], figs: [{ phone: true }, { dress: true }], rug: ["#6a1a2a", "#e8c07a"] },
@@ -52,7 +64,7 @@ const seedOf = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0))
 function solidBoxes(root: THREE.Object3D): THREE.Box3[] {
   const out: THREE.Box3[] = [];
   root.updateMatrixWorld(true);
-  root.traverse((o) => { if (o.userData.kind && o.userData.kind !== "crowd") { const b = new THREE.Box3().setFromObject(o); if (!b.isEmpty()) out.push(b); } });
+  root.traverse((o) => { if (o.userData.kind && o.userData.kind !== "crowd") { const b = new THREE.Box3().setFromObject(o); if (!b.isEmpty()) out.push(o.userData.kind === "mascot" ? b.expandByScalar(0.4) : b); } });   // las mascotas gesticulan: con aire alrededor
   root.traverse((o) => { if (o.userData.kind === "crowd") { const b = new THREE.Box3().setFromObject(o); if (!b.isEmpty()) out.push(b); } });
   return out;
 }
@@ -121,11 +133,14 @@ function sideGround(A: O, k: O, stand: number, seed: number) {
  *  hay en ese suelo de verdad: grietas, manchas de aceite, una tapa de alcantarilla y una raya pintada en el asfalto; tréboles, flores y
  *  hojas en la hierba; huellas y conchas en la arena; pisadas en la nieve; rozaduras y un charco de luz en un interior.
  *  Sutil (no compite con el personaje) y plana (no tapa nada). Determinista por sitio. */
-export type SurfaceKind = "paved" | "grass" | "sand" | "snow" | "dirt" | "court" | "floor" | "none";
+export type SurfaceKind = "moon" | "roof" | "paved" | "grass" | "sand" | "snow" | "dirt" | "court" | "floor" | "none";
 export function surfaceOf(text: string, indoor: boolean, ground?: number, floor?: number): SurfaceKind {
   if (/openocean|oceanrace|oceanlose/i.test(text)) return "none";   // en alta mar no hay alcantarillas ni grietas (24-12-2026)
+  if (/(?:^|[^a-z])moon(?:[^a-z]|$)|lunar/i.test(text)) return "moon";   // en la Luna no hay alcantarillas ni rayas pintadas
+  if (!indoor && /rooftop|\broof\b|cruise ?ship|\bdeck\b/i.test(text)) return "roof";   // en una azotea o la cubierta de un barco, tampoco
   if (/pickleball/i.test(text)) return "none";   // la pista de pickleball pinta su propio suelo reglamentario: sin calcomanía de «pista» (arco de baloncesto) delante
-  if (/court|tennis|gym|rink|arena|stadium field/i.test(text)) return "court";
+  // pista pintada solo donde se juega: ni juzgados («COURTroom»), ni bares («dRINK»), ni la guarida del jefe final o el rodeo («ARENA»)
+  if (/basketball|tennis|volleyball|\bgym\b|promgym|crossfit/i.test(text) && !/polling|\bbeach\b/i.test(text)) return "court";
   if (indoor) return "floor";
   const g = groundKind(floor ?? ground ?? 0x7cc95a);
   if (g === "sand" && !/beach|sea|coast|island|ocean|shore|lake|pool|spring/i.test(text)) return "dirt";   // arena de rodeo o desierto: sin conchas
@@ -138,7 +153,15 @@ export function foreGround(A: O, k: O, stand: number, seed: number, kind: Surfac
     c.clearRect(0, 0, 512, 296);
     const dot = (x: number, y: number, rx: number, ry: number, col: string, a = 0) => { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, a, 0, Math.PI * 2); c.fill(); };
     const crack = (x: number, y: number, n: number, col: string) => { c.strokeStyle = col; c.lineWidth = 4; c.beginPath(); c.moveTo(x, y); for (let q = 0; q < n; q++) { x += 14 + R(x + q) * 18; y += (R(y + q * 3) - 0.5) * 26; c.lineTo(x, y); } c.stroke(); };
-    if (kind === "paved") {
+    if (kind === "moon") {   // cráteres con su borde iluminado, polvo y huellas de bota
+      for (let i = 0; i < 60; i++) dot(R(i) * 512, R(i + 60) * 296, 3 + R(i + 5) * 9, 2 + R(i + 6) * 5, i % 2 ? "rgba(255,255,255,.10)" : "rgba(0,0,0,.10)", R(i) * 3);
+      for (let i = 0; i < 5; i++) { const x = 40 + R(i + 11) * 430, y = 40 + R(i + 21) * 220, r = 16 + R(i + 31) * 30; dot(x, y, r * 1.15, r * 0.66, "rgba(255,255,255,.24)"); dot(x, y - 2, r, r * 0.55, "rgba(30,32,48,.38)"); dot(x + r * 0.14, y + r * 0.1, r * 0.72, r * 0.36, "rgba(255,255,255,.08)"); }
+      for (let i = 0; i < 7; i++) { const x = 90 + i * 52, y = 226 + (i % 2) * 26; dot(x, y, 11, 6, "rgba(20,22,36,.34)", -0.2); c.fillStyle = "rgba(255,255,255,.16)"; for (let j = -1; j < 2; j++) c.fillRect(x - 7, y + j * 3.4, 14, 1.4); }
+    } else if (kind === "roof") {   // tela asfáltica con sus juntas, parches y charquitos
+      for (let j = 1; j < 4; j++) { c.fillStyle = "rgba(0,0,0,.20)"; c.fillRect(0, j * 74, 512, 3); c.fillStyle = "rgba(255,255,255,.10)"; c.fillRect(0, j * 74 + 3, 512, 2); }
+      for (let i = 0; i < 5; i++) { c.fillStyle = "rgba(0,0,0,.12)"; c.fillRect(R(i) * 440, R(i + 7) * 240, 50 + R(i + 3) * 50, 30 + R(i + 4) * 24); }
+      for (let i = 0; i < 26; i++) dot(R(i + 100) * 512, R(i + 110) * 296, 6 + R(i + 120) * 14, 4 + R(i + 130) * 7, i % 2 ? "rgba(255,255,255,.07)" : "rgba(0,0,0,.08)", R(i)); dot(380, 200, 58, 20, "rgba(150,200,235,.28)"); dot(366, 194, 26, 7, "rgba(255,255,255,.30)");
+    } else if (kind === "paved") {
       for (let i = 0; i < 5; i++) crack(R(i) * 400, 40 + R(i + 9) * 220, 7, "rgba(0,0,0,.32)");
       for (let i = 0; i < 4; i++) dot(60 + R(i + 20) * 390, 50 + R(i + 30) * 200, 40 + R(i + 40) * 40, 18 + R(i + 50) * 14, "rgba(20,20,30,.2)", R(i));   // manchas de aceite
       for (let i = 0; i < 30; i++) dot(R(i + 100) * 512, R(i + 110) * 296, 8 + R(i + 120) * 16, 5 + R(i + 130) * 8, i % 2 ? "rgba(255,255,255,.08)" : "rgba(0,0,0,.09)", R(i));   // matices del asfalto
@@ -314,12 +337,14 @@ export type DressBounds = { indoor: boolean; hx: number; z0: number; stand: numb
 export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, z: number, ry: number, o: O) => void>,
                       p: { name: string; desc: string; dress?: boolean; fore?: boolean; props: unknown[]; ground?: string; floor?: string }, b: DressBounds): number {
   if (p.dress === false || !k.s || !k.ups) return 0;   // kits de prueba sin escena: nada que rellenar
-  const text = `${p.name} ${p.desc}`;
-  const th = THEMES.find((t) => t.keys.test(text)) ?? (b.indoor ? GENERIC_IN : GENERIC_OUT);
+  const text = plainWords(`${p.name} ${p.desc}`), law = isLaw(text);
+  const th = THEMES.find((t) => (b.indoor || !t.in) && t.keys.test(text)) ?? (b.indoor ? GENERIC_IN : GENERIC_OUT);
   const seed = seedOf(p.name);
   // franja visible detrás del protagonista (pantalla vertical: ±2,3 m a 1 m de él, ±3 m al fondo)
   const zMax = b.stand - 1.1, zMin = b.indoor ? b.z0 + 0.7 : -9, xLim = b.indoor ? b.hx - 0.7 : 4.2;
-  const inBand = (bx: THREE.Box3) => bx.max.z > zMin && bx.min.z < zMax && bx.max.x > -3.2 && bx.min.x < 3.2;
+  // lo que de verdad cabe en el plano vertical a esa profundidad (24-12-2026: contaba ±3,2 m y las piezas que quedaban fuera del cuadro
+  // hacían creer que la sala ya estaba llena): 1,6 m a cada lado junto al protagonista y algo más cuanto más al fondo
+  const half = (z: number) => 1.6 * (8.45 + b.stand - z) / 8.45, inBand = (bx: THREE.Box3) => { const h = half((bx.min.z + bx.max.z) / 2) - 0.25; return bx.max.z > zMin && bx.min.z < zMax && bx.max.x > -h && bx.min.x < h; };
   let boxes = solidBoxes(k.s);
   const have = boxes.filter(inBand).length;
   const want = b.indoor ? 10 : 11;
@@ -327,8 +352,8 @@ export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, 
   if (have < want) {
     const slots: [number, number][] = [];
     for (let i = 0; i < 40; i++) {
-      const x = (rnd(seed + i * 3) * 2 - 1) * Math.min(xLim, 3.1), z = zMin + rnd(seed + i * 3 + 1) * (zMax - zMin);
-      if (Math.abs(x) < 0.9 && z > zMax - 1.6) continue;   // justo detrás del protagonista no: le taparía o quedaría tapado
+      const z = zMin + rnd(seed + i * 3 + 1) * (zMax - zMin), x = (rnd(seed + i * 3) * 2 - 1) * Math.min(xLim, half(z) + (i % 3 === 2 ? 0.7 : 0));
+      if (Math.abs(x) < 0.9 && z > zMax - 1.6 || Math.abs(x) < 0.7 && b.indoor) continue;   // justo detrás del protagonista no: le taparía o quedaría tapado
       slots.push([x, z]);
     }
     const queue: [string, O][] = [];
@@ -344,7 +369,7 @@ export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, 
       const TALL = /^(tree|pine|palm|lamp|bookshelf|store_shelf|vending|arcade|slot_machine|porta_potty|dumpster|stall|display_case|ticket_booth|studio_light|rack)$/.test(kind);
       for (let tries = 0; tries < 6 && si < slots.length; tries++, si++) {
         const [x, z] = slots[si];
-        if (TALL && Math.abs(x) < 1.8) continue;   // lo alto a los lados: el centro del fondo (casa, cartel, escenario) se tiene que ver
+        if (TALL && Math.abs(x) < Math.min(1.8, half(z) - 0.45)) continue;   // lo alto a los lados: el centro del fondo (casa, cartel, escenario) se tiene que ver
         const n0 = k.s.children.length, u0 = k.ups.length;
         const NAT = /^(tree|bush|pine|palm|cactus|rock|plant)$/;   // la vegetación usa el 4.º dato como variante (entero), no como giro
         const ry = kind === "figure" ? Math.atan2(-x, 6 - z) * 0.7 + (rnd(seed + si) - 0.5) * 0.6 : NAT.test(kind) ? si % 3 : (rnd(seed + si * 5) - 0.5) * 0.5;
@@ -361,7 +386,7 @@ export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, 
   added += sideFill(A, k, PROPS, b, seed, boxes, th);
   added += walkers(A, k, PROPS, b, seed, boxes, th);
   // suelo de delante (lo que más se ve vacío en vertical): alfombra, marcas pintadas o camino. Siempre plano (no tapa al personaje)
-  const big = /concourse|stadium|arena|gym|court|garage|warehouse|parking|station|terminal|hangar|server|lab|factory|bowling|rink/i.test(text);
+  const big = !law && /concourse|stadium|basketball|\bgym\b|promgym|garage|warehouse|parking|train station|terminal|hangar|\bserver|factory|bowling/i.test(text);
   if (b.indoor) {
     if (big || !th.rug) floorMarks(A, k, b.stand, seed, big);
     else rug(A, k, th.rug ?? GENERIC_IN.rug!, 0, b.stand - 0.2, 4.6, 3.2);

@@ -135,7 +135,7 @@ def test_fifth_batch():
 def test_sixth_batch_overlays():
     info = (SRC / "InfoScene.tsx").read_text()
     for k in ("Newspaper", "Achievement", "Receipt", "TravelMap"):
-        assert f"const {k}: React.FC" in info, k
+        assert f"const {k}: React.FC" in info + (SRC / "BandCards.tsx").read_text(), k
     e = lambda ep: (lambda errs: (V._look_rules(ep, errs), errs)[1])([])
     assert e(_ep({"news": "EARL BANNED FROM COSTCO"})) == [] and e(_ep({"news": "x" * 60}))
     assert e(_ep({"achievement": "ATE THE SAMPLE"})) == []
@@ -168,7 +168,7 @@ def test_beat_objects_are_removed():
     toon = (SRC / "Toon3D.tsx").read_text()
     for n in ("fireworks", "boom", "zap", "stream", "clones", "smashObj", "ride"):
         assert f"const {n} = useMemo(() => owned(b.s," in toon, n
-    assert "[fireworks, boom, zap, stream, clones, smashObj, ride].forEach((o) => drop_(o))" in toon
+    assert "[fireworks, boom, zap, stream, clones, smashObj, ride, stink, breach, dustFx, poleObj, feetFx].forEach((o) => drop_(o))" in toon
 
 
 def test_gags_drive_cover():
@@ -203,7 +203,7 @@ def test_hats():
 def test_tenth_batch_overlays():
     info = (SRC / "InfoScene.tsx").read_text()
     for k in ("Stamp", "Rating", "LiveChat", "Loading"):
-        assert f"const {k}: React.FC" in info, k
+        assert f"const {k}: React.FC" in info + (SRC / "BandCards.tsx").read_text(), k
     e = lambda ep: (lambda errs: (V._look_rules(ep, errs), errs)[1])([])
     assert e(_ep({"stamp": "DENIED"})) == [] and e(_ep({"stamp": "x" * 20}))
     assert e(_ep({"rating": {"stars": 1, "text": "WORST NAP EVER"}})) == [] and e(_ep({"rating": {"stars": 7}}))
@@ -214,7 +214,7 @@ def test_tenth_batch_overlays():
 def test_eleventh_batch_overlays():
     info = (SRC / "InfoScene.tsx").read_text()
     for k in ("Poll", "StockChart", "VersusCard", "TimeCard"):
-        assert f"const {k}: React.FC" in info, k
+        assert f"const {k}: React.FC" in info + (SRC / "BandCards.tsx").read_text(), k
     e = lambda ep: (lambda errs: (V._look_rules(ep, errs), errs)[1])([])
     assert e(_ep({"poll": {"q": "SHOULD EARL?", "a": ["YES", "NO"], "win": 1}})) == [] and e(_ep({"poll": {"q": "X?", "a": ["A"]}}))
     assert e(_ep({"chart": "crash"})) == [] and e(_ep({"chart": "sideways"}))
@@ -225,7 +225,7 @@ def test_eleventh_batch_overlays():
 def test_twelfth_batch_overlays():
     info = (SRC / "InfoScene.tsx").read_text()
     for k in ("IncomingCall", "Typing", "GpsCard", "Calendar"):
-        assert f"const {k}: React.FC" in info, k
+        assert f"const {k}: React.FC" in info + (SRC / "BandCards.tsx").read_text(), k
     e = lambda ep: (lambda errs: (V._look_rules(ep, errs), errs)[1])([])
     assert e(_ep({"call": "MOM"})) == [] and e(_ep({"call": "M"}))
     assert e(_ep({"typing": "MOM"})) == [] and e(_ep({"gps": "RECALCULATING"})) == []
@@ -239,7 +239,8 @@ def test_better_motion():
     assert toon.count("cheat3q(p.heading") >= 4   # Earl, Gary, familia/reparto: 3/4 de frente al andar
     assert 'ps === "dance" || ps === "jump" || RIGHT_HAND.has(ps)) return false' in toon   # el objeto no cambia de mano al bailar (desde el 23-12, ni en ningún otro gesto: propInLeft)
     assert "strideArms(LA, RA, run, s1)" in toon and "s1 = 0" in (SRC / "ClayArms.ts").read_text()
-    assert "n = 2) {" in (SRC / "Cartoon.ts").read_text()   # estela discreta
+    sp = (SRC / "Cartoon.ts").read_text(); sp = sp[sp.index("export function buildSpeed("):sp.index("export function buildSmash(")]
+    assert "clone(" not in sp and "TorusGeometry" not in sp and "streakGeo()" in sp   # rayas y polvo; ni copias transparentes ni aro en las piernas (24-12-2026)
 
 
 def test_finish_glow_vignette_and_no_dupe_banner():

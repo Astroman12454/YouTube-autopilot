@@ -62,11 +62,11 @@ def test_overlays_never_sit_on_the_character():
     entre el titular y la cabeza (sello y VS) o arriba del todo (logro), nunca en la zona del cuerpo (y ≈ 900–1600 de 1920)."""
     info = (SRC / "InfoScene.tsx").read_text(encoding="utf-8")
     import re
-    band = int(re.search(r"export const OVER_BAND_Y = (\d+)", info).group(1)); top = int(re.search(r"OVER_TOP_Y = (\d+)", info).group(1))
+    band = int(re.search(r"export const OVER_BAND_Y = (\d+)", info).group(1)); cards = (SRC / "BandCards.tsx").read_text(encoding="utf-8"); top = int(re.search(r"OVER_TOP_Y = (\d+)", cards).group(1))
     assert 700 <= band <= 860 and top <= 300
     assert "translate(${SW / 2},${OVER_BAND_Y - 12}) rotate(-12)" in info          # sello
     assert "translate(0,${OVER_BAND_Y - 110})" in info                             # VS
-    assert "translate(${SW / 2},${OVER_TOP_Y - 200 * (1 - k)}) scale(0.8)" in info  # logro
+    assert "translate(${SW / 2 - 56},${OVER_TOP_Y - 240 * (1 - k)})" in cards  # logro: arriba y sin pisar la cuenta atrás
     for old in ("translate(${SW / 2},1370) rotate(-12)", '<g transform="translate(0,1230)">', "${1580 - 200 * k}"):
         assert old not in info, f"rótulo otra vez sobre el personaje: {old}"
 

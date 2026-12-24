@@ -8,10 +8,13 @@
  *  Todo es función pura del tiempo: Remotion pinta los fotogramas sueltos y desordenados. */
 import * as THREE from "three";
 import { hash, hits, noise, seedOf, type Arms } from "./Natural";
+import { RUN_K, WALK_K } from "./Gait";
+import { HANDS, WHOLE, armShot, blendArm, chinUp, enter, holdOne, laughFold, stretchArm } from "./Gestures";
 
 type LegP = { hip: THREE.Object3D; knee: THREE.Object3D };
-export type BodyParts = { body: THREE.Object3D; torso: THREE.Object3D; head: THREE.Object3D; L: LegP; R: LegP; LA?: { el: THREE.Object3D }; RA?: { el: THREE.Object3D } };
-type P = { pose: string; bt: number; fx?: number; from?: string; mood?: string };
+type ArmP = { sh?: THREE.Object3D; el: THREE.Object3D };
+export type BodyParts = { body: THREE.Object3D; torso: THREE.Object3D; head: THREE.Object3D; L: LegP; R: LegP; LA?: ArmP; RA?: ArmP; open?: number; inLeft?: boolean; big?: boolean };
+type P = { pose: string; bt: number; fx?: number; from?: string; mood?: string; dist?: number; gait?: string; prop?: string };
 
 /** Poses que ya mueven todo el cuerpo o no están de pie: aquí no se toca nada. */
 export const OWN_BODY = new Set(["walk", "run", "jump", "fall", "dance", "lie", "hang", "sneak", "hide", "clench", "spin", "panic", "kneel", "stand_up"]);
@@ -45,6 +48,52 @@ export function plant(q: BodyParts, dx: number, dy: number, tap = 0, flat?: (kne
   });
 }
 
+/** ANDAR Y CORRER CON CARÁCTER (24-12-2026): en «borracho a la carrera» corría 30 s con el mismo gesto en 14 planos. Las piernas son las de
+ *  Gait.ts; aquí, brazos, tronco y cabeza según el ánimo. Con las manos ocupadas (bandeja, pavo…) los brazos no se tocan. */
+export const BOTH_HANDS = new Set(["turkey", "sample_tray", "ham", "cookies", "bomb", "trophy", "gift"]);   // = Toon3D.TWO_HANDS
+export function stride(p: P, t: number, q: BodyParts, mood: string) {
+  const run = p.pose === "run", c = p.dist !== undefined ? p.dist * (run ? RUN_K : WALK_K) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, s = Math.sin(c), up = Math.abs(Math.cos(c));   // up = 1 al pisar
+  const { torso, head, LA, RA } = q, who = Math.round((p.fx ?? 0.5) * 97), n = noise(t * 0.9, who + 5);
+  if (p.gait === "waddle") return;
+  const busy = BOTH_HANDS.has(p.prop ?? ""), arm = (A: ArmP | undefined, x: number, z: number, e: number, ez = 0) => { if (A?.sh && !busy) { A.sh.rotation.set(x, 0, z); A.el.rotation.set(e, 0, ez); } };
+  const hx = head.rotation.x, lean = (x: number, look = 0.85) => { torso.rotation.x = x; head.rotation.x = hx - look * x; };   // la cabeza compensa: la visera tapaba los ojos en media carrera
+  const w = Math.min(1, Math.max(0, p.bt / 0.18));   // en el arranque, del gesto normal al del ánimo
+  if (run) {
+    lean(0.24 + 0.05 * up); torso.rotation.y = 0.24 * s; torso.rotation.z = 0.04 * Math.cos(c); head.rotation.y -= 0.16 * s; head.rotation.z += 0.03 * Math.cos(c);
+    const pump = (A: ArmP | undefined, d: number, sd: number) => arm(A, 0.12 - 1.15 * d, sd * (0.16 + 0.1 * Math.max(0, -d)), -1.45 - 0.35 * d, -sd * 0.25 * Math.max(0, d));
+    if (mood === "scared" || mood === "shock") {   // huye con los brazos en alto, echado hacia atrás y mirando por encima del hombro
+      lean(-0.06 + 0.04 * up, 0.4); torso.rotation.y = 0.12 * s;
+      const fl = (sd: number, f: number) => [-3.05 + 0.42 * Math.sin(c + f), sd * (0.72 + 0.2 * Math.sin(c * 1.5 + f))] as const;
+      const [lx, lz] = fl(-1, 0), [rx, rz] = fl(1, 2.6); arm(LA, lx * w, lz, -0.35 - 0.3 * Math.max(0, Math.sin(c + 1)), 0); arm(RA, rx * w, rz, -0.35 - 0.3 * Math.max(0, Math.sin(c + 3.6)), 0);
+      const back = Math.max(0, noise(t * 0.8, who + 31)); head.rotation.y -= 0.55 * smooth(back * 2.2) * Math.sign(q.body.rotation.y || 1);
+    } else if (mood === "stoned") {   // los brazos hacia atrás, el tronco delante y la cabeza flotando
+      lean(0.5 + 0.03 * up, 0.95); torso.rotation.y = 0.07 * s; torso.rotation.z = 0.07 * Math.sin(t * 2.1);
+      arm(LA, 0.95 * w + 0.07 * s, -0.2, -0.12, 0); arm(RA, 0.95 * w - 0.07 * s, 0.2, -0.12, 0); head.rotation.z += 0.12 * Math.sin(t * 2.1 - 0.7);
+    } else if (mood === "happy" || mood === "love") {   // a saltos, con los brazos abiertos
+      lean(0.1 + 0.05 * up); torso.rotation.z = 0.1 * Math.cos(c); const sw = (d: number, sd: number) => [-0.25 - 1.15 * d, sd * (0.62 + 0.2 * up), -0.75 - 0.3 * d] as const;
+      const l = sw(s, -1), r = sw(-s, 1); arm(LA, l[0], l[1], l[2]); arm(RA, r[0], r[1], r[2]); head.rotation.z -= 0.09 * Math.cos(c);
+    } else if (mood === "smug") {   // trote de presumido: pecho fuera, codos pegados, barbilla alta y saludo al público
+      lean(-0.1 + 0.03 * up, 0.2); arm(LA, 0.25 - 0.55 * s, -0.12, -1.75, 0.2); const hi = smooth((((t + who) % 3.4) - 0.5) / 0.25) * smooth((2.1 - ((t + who) % 3.4)) / 0.25);
+      arm(RA, (0.25 + 0.55 * s) * (1 - hi) - 0.5 * hi, 0.12 + 1.5 * hi, -1.75 * (1 - hi), hi * (1.7 + 0.35 * Math.sin(t * 11)));
+    } else if (mood === "sad" || mood === "cry") {   // sin fuerzas: tronco vencido y brazos que cuelgan y se balancean
+      lean(0.38, 0.35); arm(LA, -0.5 - 0.35 * Math.sin(c - 0.6), -0.1, -0.25); arm(RA, -0.5 + 0.35 * Math.sin(c - 0.6), 0.1, -0.25); head.rotation.z += 0.1 * Math.sin(c - 0.8);
+    } else { pump(LA, s, -1); pump(RA, -s, 1); if (mood === "angry") lean(0.36 + 0.05 * up, 0.75); }
+    return;
+  }
+  // andando
+  const dip = 0.5 - 0.5 * Math.cos(2 * c);
+  torso.rotation.y = 0.14 * s; torso.rotation.z = 0.045 * Math.cos(c); head.rotation.y -= 0.09 * s; head.rotation.x += 0.035 * dip;
+  const swing = (k: number, open: number, e: number) => { arm(LA, 0.06 - k * s, -open, e - 0.3 * Math.max(0, s)); arm(RA, 0.06 + k * s, open, e - 0.3 * Math.max(0, -s)); };
+  if (mood === "stoned") {   // flota: el tronco llega tarde a cada paso y los brazos cuelgan
+    lean(-0.09, 0.3); torso.rotation.z = 0.13 * Math.sin(c - 0.5); head.rotation.z += 0.16 * Math.sin(c - 1.3); swing(0.4, 0.16, -0.12);
+  } else if (mood === "happy" || mood === "love") { lean(-0.03, 0); torso.rotation.z = 0.08 * Math.cos(c); head.rotation.z -= 0.08 * Math.cos(c); swing(0.85, 0.2, -0.35); }
+  else if (mood === "angry") { lean(0.17, 0.4); torso.rotation.y = 0.2 * s; swing(0.6, 0.24, -0.55); head.rotation.x += 0.06; }
+  else if (mood === "sad" || mood === "cry" || mood === "bored") { lean(0.2, 0); swing(0.22, 0.03, -0.1); head.rotation.z += 0.05 * Math.sin(c - 0.6); }
+  else if (mood === "smug") { lean(-0.1, 0.1); torso.rotation.z = 0.1 * Math.cos(c); torso.rotation.y = 0.24 * s; swing(0.5, 0.34, -0.5); }
+  else if (mood === "scared") { lean(0.12, 0.2); torso.rotation.z += 0.015 * Math.sin(t * 43); arm(LA, -0.75 + 0.06 * n, -0.05, -1.75, 0.45); arm(RA, -0.75 - 0.06 * n, 0.05, -1.75, -0.45); head.rotation.y += 0.45 * weight(t * 1.7, who + 3).w; }
+  else { torso.rotation.x = 0.03; swing(0.62, 0.08, -0.28); }
+}
+
 /** Lo que el cuerpo hace mientras los brazos gesticulan. `rigAt(d)` = los brazos dentro de `d` segundos (para que el tronco se adelante). */
 export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arms | number[], alias: (s: string) => string, mood: string,
                         flat?: (knee: THREE.Object3D, ang: number, S: number) => void) {
@@ -52,7 +101,11 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
   q.torso.position.y = (q.torso.userData.y0 ??= q.torso.position.y) as number;   // se suma cada fotograma: siempre desde su altura
   if (ps === "walk" || ps === "run") q.body.position.x = 0;
   const root = q.body.parent; if (root) root.userData.steady = undefined;
-  if (OWN_BODY.has(ps)) return;
+  stretchArm(q.LA, 1); stretchArm(q.RA, 1); if (root) { root.userData.arms = [q.LA, q.RA]; root.userData.legs = [q.L, q.R]; }
+  if (ps === "walk" || ps === "run") return stride(p, t, q, mood);
+  const H = { p, q, t, bt: Math.max(0, p.bt), e: enter(p.bt), mood, who: Math.round((p.fx ?? 0.5) * 97), open: q.open ?? 0 };
+  if (WHOLE[ps]?.(H, flat)) { chinUp(q, ps); return; }
+  if (OWN_BODY.has(ps)) { if (ps === "hang") HANDS.hang(H); return; }
   if (root && !UPPER_ONLY.has(ps)) root.userData.steady = { q, lift: ps === "cheer" ? 0.1 : 0 };   // el encuadre mide la cabeza en reposo (atRest)
   const bt = Math.max(0, p.bt), seed = seedOf(p.fx, t - p.bt) % 997, sit = UPPER_ONLY.has(ps);
   const { torso, head } = q; let dx = 0, dy = 0;
@@ -100,7 +153,10 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
   else if (ps === "cross_arms") head.rotation.y += 0.13 * Math.sin(bt * 4.6) * (noise(t * 0.5, who + 77) > 0 ? 1 : 0) * Math.abs(noise(t * 0.5, who + 77));   // niega a ratos
   const tap = TAP.has(ps) && bt > 0.5 ? 0.3 * Math.max(0, Math.sin(t * 11)) * (noise(t * 0.5, who + 19) > -0.2 ? 1 : 0) : 0;
 
+  if (ps === "laugh") { const f = laughFold(bt), ha = Math.abs(Math.sin(bt * 10)); torso.rotation.x = -0.18 + 0.62 * f + 0.05 * ha; head.rotation.x = -0.04 * (1 - f) - 0.42 * f - 0.05 * ha; dy += 0.12 * f + 0.025 * ha; }   // se echa atrás a carcajadas y se dobla
+  else if (ps === "scream" && mood === "angry") { torso.rotation.x = 0.2 + 0.08 * Math.max(0, Math.sin(bt * 9)); head.rotation.x -= 0.12; torso.rotation.z += 0.014 * Math.sin(t * 44); dy += 0.05 + 0.04 * Math.max(0, Math.sin(bt * 9)); }
   if (!sit) plant(q, dx, dy, tap, flat);
+  chinUp(q, ps); HANDS[ps]?.(H); holdOne(H, ps);
 }
 
 /** Articulaciones de un personaje: los grupos (no las mallas ni los objetos que lleva en la mano, que tienen su propia lógica). */
@@ -109,19 +165,20 @@ function joints(root: THREE.Object3D): THREE.Object3D[] {
   const walk = (o: THREE.Object3D) => { for (const c of o.children) { if (c.userData.propName || c.userData.upright) continue; if (!(c as THREE.Mesh).isMesh && c.children.length) { out.push(c); walk(c); } } };
   walk(root); return out;
 }
-export const BLEND_S = 0.26;
+export const BLEND_S = 0.26, BLEND_FAR = 0.15;   // los giros grandes de una articulación tardan hasta BLEND_FAR más: del abrazo a los brazos en alto daba un latigazo (0,95 m en un fotograma)
 const NO_BLEND = new Set(["walk", "run"]);
 /** De un gesto al siguiente sin tirones: durante BLEND_S se calcula también el gesto anterior tal como iba y se pasa de uno a otro. */
 export function blended<Q extends { pose: string; bt: number; from?: string; fromBt?: number }, A extends unknown[]>(root: THREE.Object3D, pose: (p: Q, ...a: A) => void) {
   let js: THREE.Object3D[] | null = null;
   return (p: Q, ...a: A) => {
-    if (p.fromBt === undefined || p.from === undefined || p.bt >= BLEND_S || p.bt < 0 || NO_BLEND.has(p.pose) || NO_BLEND.has(p.from)) return pose(p, ...a);
-    js ??= joints(root);
+    if (p.fromBt === undefined || p.from === undefined || p.bt >= BLEND_S + BLEND_FAR || p.bt < 0 || NO_BLEND.has(p.pose) || NO_BLEND.has(p.from)) return pose(p, ...a);
     pose({ ...p, pose: p.from, bt: p.fromBt, from: undefined, fromBt: undefined }, ...a);
-    const was = js.map((o) => ({ q: o.quaternion.clone(), p: o.position.clone(), s: o.scale.clone() }));
+    const arms = ((root.userData.arms as (ArmP | undefined)[] | undefined) ?? []).filter((A): A is ArmP => !!A?.sh), mine = new Set<THREE.Object3D>(arms.flatMap((A) => [A.sh!, A.el]));
+    js ??= joints(root); const body = js.filter((o) => !mine.has(o));
+    const was = body.map((o) => ({ q: o.quaternion.clone(), p: o.position.clone(), s: o.scale.clone() })), hands = arms.map((A) => armShot(A));
     pose(p, ...a);
-    const w = smooth((p.bt + 1 / 60) / BLEND_S);
-    js.forEach((o, i) => { const b = was[i]; o.quaternion.copy(b.q.slerp(o.quaternion, w)); o.position.lerpVectors(b.p, o.position.clone(), w); o.scale.lerpVectors(b.s, o.scale.clone(), w); });
+    body.forEach((o, i) => { const b = was[i], w = smooth((p.bt + 1 / 60) / (BLEND_S + BLEND_FAR * smooth((b.q.angleTo(o.quaternion) - 0.9) / 1.3))); o.quaternion.copy(b.q.slerp(o.quaternion, w)); o.position.lerpVectors(b.p, o.position.clone(), w); o.scale.lerpVectors(b.s, o.scale.clone(), w); });
+    arms.forEach((A, i) => blendArm(A, A.sh!.position.x < 0 ? -1 : 1, hands[i], p.bt));
   };
 }
 

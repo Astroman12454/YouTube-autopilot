@@ -123,7 +123,7 @@ export function wallTexture(wallH: number) {
 /** Aplica el acabado de interior a la pared del fondo y al suelo (copias del material, para no tocar el color compartido). */
 export function finishPlainRoom(back: THREE.Mesh, floor: THREE.Mesh, rawFloor: number, wallW: number, wallH: number, floorW: number, floorD: number) {
   const ft = floorTexture(floorKind(rawFloor)), wt = wallTexture(wallH); if (!ft || !wt) return false;
-  const base = floor.material as THREE.MeshStandardMaterial, fm = base.clone(); if (!base.map) fm.color.multiplyScalar(1.12);   // el color ya viene apagado (mute) del material del sitio const f2 = ft.clone(); f2.needsUpdate = true; f2.repeat.set(floorW / 4, floorD / 4); fm.map = f2; floor.material = fm;
+  const base = floor.material as THREE.MeshStandardMaterial, fm = base.clone(); if (!base.map) fm.color.multiplyScalar(1.12); const f2 = ft.clone(); f2.needsUpdate = true; f2.repeat.set(floorW / 4, floorD / 4); fm.map = f2; floor.material = fm;   // el color ya viene apagado (mute) del material del sitio
   const wm = (back.material as THREE.MeshStandardMaterial).clone(); wm.color.multiplyScalar(1.1); const w2 = wt.clone(); w2.needsUpdate = true; w2.repeat.set(wallW / 4, 1); wm.map = w2; back.material = wm;
   return true;
 }

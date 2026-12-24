@@ -11,7 +11,7 @@ def test_kit_sets_are_dressed():
     # cada pieza añadida se prueba y se quita si choca, se sale o queda delante del personaje
     assert "intersectsBox(nb)" in d and "nb.max.z < b.stand - 0.6" in d
     assert "function walkers" in d and "function wallDecor" in d and "function floorMarks" in d
-    assert 'if (TALL && Math.abs(x) < 1.8) continue' in d          # lo alto no tapa el centro del fondo
+    assert 'if (TALL && Math.abs(x) < Math.min(1.8, half(z) - 0.45)) continue' in d          # lo alto no tapa el centro del fondo
 
 
 def test_background_people_vary_and_move():

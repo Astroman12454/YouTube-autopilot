@@ -36,10 +36,11 @@ def test_second_character_reacts_to_every_action():
 
 
 def test_overlays_never_sit_on_the_body_or_the_captions():
-    assert "export const NEWS_Y = 795, NEWS_K = 0.43, MAP_K = 0.41;" in INFO
+    cards = (SRC / "BandCards.tsx").read_text(encoding="utf-8")
+    assert "translate(${SW / 2},${BAND_MID}) rotate(${rot})" in cards
     for old in ("translate(${SW / 2},900) rotate(${rot}) scale(${sc})", "},1360) rotate(-3) scale(0.92)", "translate(60,${1330 + 200 * (1 - k)}) scale(1.35)",
                 "translate(${SW - 250 + buzz},${1200 + 500 * (1 - k)})"):
-        assert old not in INFO, old
+        assert old not in INFO + cards, old
 
 
 def test_filler_cut_also_punches_in_with_band_overlays_and_last_beat_gets_a_face_closeup():

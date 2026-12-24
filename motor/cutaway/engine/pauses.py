@@ -99,3 +99,26 @@ def compress(src: Path, dest: Path) -> dict:
 def longest_gap(path: Path) -> float:
     y, sr = read(path)
     return max([(b - a) / sr for a, b in gaps(y, sr)] or [0.0])
+
+
+BREATH_GAP = 0.28    # solo los huecos de punto (las comas se quedan cortas)
+BREATH_ADD = 0.45    # lo más que se alarga cada uno
+
+
+def breathe(src: Path, dest: Path, target_s: float) -> dict:
+    """Al revés que `compress` (24-12-2026): si la voz va muy seguida, alarga los huecos de final de frase hasta acercarse a `target_s`.
+    El silencio se mete en el centro del hueco, donde ya no hay voz: no se corta ni se estira ninguna palabra."""
+    y, sr = read(src)
+    spots = [(a, b) for a, b in gaps(y, sr) if (b - a) / sr >= BREATH_GAP]
+    need = target_s - len(y) / sr
+    if not spots or need <= 0:
+        write(dest, y, sr); return {"added_s": 0.0, "gaps": len(spots)}
+    add = min(BREATH_ADD, need / len(spots)); pad = np.zeros(int(add * sr), dtype=np.float32)
+    n = int(XFADE * sr); out, last = [], 0
+    for a, b in spots:
+        m = (a + b) // 2; seg = y[last:m].copy(); k = min(n, len(seg))
+        seg[len(seg) - k:] *= np.linspace(1, 0, k, dtype=np.float32)
+        out += [seg, pad]; last = m
+        k = min(n, len(y) - m); y = y.copy(); y[m:m + k] *= np.linspace(0, 1, k, dtype=np.float32)
+    out.append(y[last:]); write(dest, np.concatenate(out), sr)
+    return {"added_s": round(add * len(spots), 2), "gaps": len(spots), "each_s": round(add, 2)}

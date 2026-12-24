@@ -1126,7 +1126,7 @@ STAGE_FROM = "2026-12-19"
 POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
             "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write",
-            "pull", "eat", "thumbs_up", "throw", "laugh", "clench")
+            "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready")   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
 PANTS = ("soiling", "soiled")
 FLY = ("up", "hover", "launch", "land", "sputter", "crash")   # = Flight.FLY (22-12-2026): vuela con los sopladores de la armadura casera   # pantalón manchado (21-12-2026): crece en el beat / ya está
 GAITS = ("waddle",)   # andar de pato con pose walk (21-12-2026)
@@ -1964,6 +1964,7 @@ _SEEN = (
      ("run",), (), ("path", "ride"), (), '"pose": "run" (con "path" si va a un sitio)'),
     ("andar / entrar", r"\b(?:walk(?:s|ed)?|stroll(?:s|ed)?|march(?:es|ed)?|wander(?:s|ed)?|storm(?:s|ed)?|burst(?:s)?) (?:in|into|to|out|up|over|through|across|away|back|past|down)\b|\benter(?:s|ed)?\b",
      ("walk", "run", "sneak", "open_door"), ("door",), ("path", "ride"), (), '"pose": "walk" (+ "door": "slide"|"swing" si entra en un sitio)'),
+    ("salida de carrera", r"\b(?:olympic sprinter|starting (?:blocks?|line)|on your marks?|get set|sprinter'?s? stance)\b", ("ready", "run"), (), ("path",), (), '"pose": "ready" (agachado en la salida; el beat siguiente, "run")'),
     ("saltar", r"\b(?:jump(?:s|ed)?|leap(?:s|ed|t)?|hop(?:s|ped)?)\b", ("jump",), (), (), (), '"pose": "jump"'),
     ("caerse", r"\b(?:falls?|fell|slip(?:s|ped)?|trip(?:s|ped)?|face-?plant(?:s|ed)?|collaps(?:e|es|ed))\b(?! in love| asleep| for | behind| apart| short)",
      ("fall", "lie", "dead", "faint"), (), (), (), '"pose": "fall"'),

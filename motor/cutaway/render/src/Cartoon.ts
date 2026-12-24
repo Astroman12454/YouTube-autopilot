@@ -1,4 +1,6 @@
 import * as THREE from "three";
+import { FALL_AT } from "./Gestures";
+import { cloudShape, dropGeo, flameGeo, puffScale, streakGeo } from "./FxShapes";
 import { HAND_RIG } from "./ClayArms";
 const MEMO = new WeakMap<THREE.Object3D, Record<string, unknown>>();   // cachés por personaje (fuera de userData: clonable)
 const memo = <T,>(o: THREE.Object3D, k: string, f: () => T): T => { const m = MEMO.get(o) ?? {}; MEMO.set(o, m); if (!(k in m)) m[k] = f(); return m[k] as T; };
@@ -111,6 +113,8 @@ export function buildMotes(scene: THREE.Scene) {
 
 // ======================= Segunda tanda (Luis, 19-12-2026 19:14: «mete todo») =======================
 const toon = (c: number, emissive = 0) => new THREE.MeshToonMaterial({ color: c, emissive: emissive ? c : 0x000000, emissiveIntensity: emissive });
+/** Material de nube de dibujos: claro, con la sombra del propio color (nunca gris sucio). */
+const puffMat = (c: number, glow = 0.42) => new THREE.MeshToonMaterial({ color: c, emissive: c, emissiveIntensity: glow });
 const ball = (r: number, m: THREE.Material) => new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), m);
 const rnd = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
 
@@ -180,43 +184,35 @@ export function takePass(root: THREE.Object3D, take: string | undefined, bt: num
 /** Nube de humo «¡puf!» con estrellas (transformación, cambio de traje): 0,55 s. */
 export function buildPoof(scene: THREE.Scene) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
-  const m = toon(0xffffff), st = toon(0xffd23a, 0.6);
-  const puffs = [...Array(16)].map((_, i) => { const b = ball(0.22, m); g.add(b); b.userData.d = new THREE.Vector3(Math.cos(i * 2.4), 0.3 + 1.1 * rnd(i, 1), Math.sin(i * 2.4) * 0.6); return b; });
-  const stars = [...Array(6)].map((_, i) => { const s = new THREE.Mesh(new THREE.OctahedronGeometry(0.09), st); g.add(s); s.userData.d = new THREE.Vector3(Math.cos(i * 1.05), 1.2 + rnd(i, 3), Math.sin(i * 1.05) * 0.5); return s; });
+  const m = puffMat(0xffffff), st = toon(0xffd23a, 0.6);
+  const puffs = [...Array(11)].map((_, i) => { const b = new THREE.Mesh(cloudShape(i), m); g.add(b); b.userData.d = new THREE.Vector3(Math.cos(i * 2.4) * (i ? 1 : 0), 0.3 + 1.1 * rnd(i, 1), Math.sin(i * 2.4) * 0.6); return b; });
+  const stars = [...Array(6)].map((_, i) => { const s = new THREE.Mesh(starGeo(), st); g.add(s); s.userData.d = new THREE.Vector3(Math.cos(i * 1.05), 1.2 + rnd(i, 3), Math.sin(i * 1.05) * 0.5); return s; });
   return { update(on: boolean, X: number, Z: number, u: number) {
-    g.visible = on && u >= 0 && u < 0.6; if (!g.visible) return; g.position.set(X, 0, Z + 0.15);
-    const k = Math.min(1, u / 0.18), fade = u < 0.35 ? 1 : Math.max(0, 1 - (u - 0.35) / 0.25);
-    puffs.forEach((b, i) => { const d = b.userData.d as THREE.Vector3; b.position.set(d.x * 0.7 * k, 0.9 + (d.y - 0.6) * k, d.z * 0.5 * k); b.scale.setScalar((0.6 + 1.1 * k) * fade * (0.8 + 0.4 * rnd(i, 2))); });
-    stars.forEach((s) => { const d = s.userData.d as THREE.Vector3; s.position.set(d.x * 1.2 * k, 0.4 + d.y * k, d.z * k); s.rotation.set(u * 9, u * 7, 0); s.scale.setScalar(fade); });
+    g.visible = on && u >= 0 && u < 0.7; if (!g.visible) return; g.position.set(X, 0, Z + 0.15);
+    const k = Math.min(1, u / 0.18), fade = u < 0.35 ? 1 : Math.max(0, 1 - (u - 0.35) / 0.35);
+    puffs.forEach((b, i) => { const d = b.userData.d as THREE.Vector3; b.position.set(d.x * (0.6 + 0.25 * u) * k, 0.9 + (d.y - 0.6) * k + 0.25 * u, d.z * 0.5 * k); b.rotation.z = (rnd(i, 4) - 0.5) * (0.6 + u); b.scale.setScalar(Math.max(0.01, (0.42 + 0.55 * k) * Math.sqrt(fade) * (0.8 + 0.4 * rnd(i, 2)))); });
+    stars.forEach((s) => { const d = s.userData.d as THREE.Vector3; s.position.set(d.x * 1.2 * k, 0.4 + d.y * k, d.z * k + 0.3); s.rotation.set(0, 0, u * 7); s.scale.setScalar(Math.max(0.01, 1.6 * fade)); });
   } };
 }
 
-/** Velocidad de dibujos al correr: tres copias suyas detrás (cada vez más transparentes), nube de polvo al arrancar y un remolino en las piernas. */
-export function buildSpeed(scene: THREE.Scene, root: THREE.Object3D, n = 2) {
-  const ghosts = [...Array(n)].map((_, i) => {
-    const mat = new THREE.MeshBasicMaterial({ color: 0xdcecff, transparent: true, opacity: 0.14 - i * 0.06, depthWrite: false });
-    let cl: THREE.Object3D; try { cl = root.clone(true); } catch { return null; }
-    const pairs: [THREE.Object3D, THREE.Object3D][] = [];
-    const a: THREE.Object3D[] = [], b: THREE.Object3D[] = []; root.traverse((o) => a.push(o)); cl.traverse((o) => b.push(o));
-    a.forEach((o, j) => { pairs.push([o, b[j]]); const mm = (b[j] as THREE.Mesh).material as THREE.Material | undefined;
-      if (mm) { if (mm.side === THREE.BackSide || (b[j] as unknown as THREE.Points).isPoints) b[j].visible = false; else (b[j] as THREE.Mesh).material = mat; } });
-    cl.visible = false; cl.userData.air = true; scene.add(cl); return { cl, pairs, mat };
-  }).filter((x): x is NonNullable<typeof x> => !!x);
-  const dustM = toon(0xd8c8a8), dust = new THREE.Group(); dust.visible = false; dust.userData.air = true; scene.add(dust);
-  const puffs = [...Array(9)].map((_, i) => { const b = ball(0.14, dustM); dust.add(b); return b; });
-  const swirlM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide });
-  const swirl = new THREE.Group(); swirl.visible = false; swirl.userData.air = true; scene.add(swirl);
-  [0, 1, 2].forEach((i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.025, 6, 24, 2.2), swirlM); m.rotation.z = i * 2.1; swirl.add(m); });
+/** Velocidad de dibujos al ARRANCAR a correr (rehecha el 24-12-2026): rayas que salen de su espalda y se estiran hacia atrás, y tres nubes de
+ *  polvo que se quedan donde ha salido disparado. Antes eran copias transparentes suyas (se leía un casco flotando) y un aro blanco en las piernas. */
+export function buildSpeed(scene: THREE.Scene, root: THREE.Object3D, n = 9) {
+  void root; const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
+  const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, depthWrite: false, toneMapped: false }), geo = streakGeo();
+  const rays = [...Array(n)].map(() => { const m = new THREE.Mesh(geo, mat); g.add(m); return m; });
+  const dustM = puffMat(0xf1e6d2), dust = new THREE.Group(); dust.visible = false; dust.userData.air = true; scene.add(dust);
+  const puffs = [...Array(5)].map((_, i) => { const m = new THREE.Mesh(cloudShape(i), dustM); dust.add(m); return m; });
   return { update(on: boolean, X: number, Z: number, heading: number, bt: number, t: number) {
-    const dir = new THREE.Vector3(Math.sin(heading), 0, Math.cos(heading));
-    const env = Math.max(0, Math.min(1, (0.85 - bt) / 0.4));   // la estela y el remolino son del ARRANQUE (24-12-2026): en carreras largas ensuciaban el plano entero
-    ghosts.forEach((gh, i) => { gh.cl.visible = on && env > 0; if (!gh.cl.visible) return; gh.mat.opacity = Math.max(0.02, 0.14 - i * 0.06) * env;
-      gh.pairs.forEach(([o, c]) => { c.position.copy(o.position); c.quaternion.copy(o.quaternion); c.scale.copy(o.scale); if (c !== gh.cl && (c as THREE.Mesh).material === gh.mat) c.visible = o.visible; });
-      gh.cl.position.set(X - dir.x * 0.5 * (i + 1), root.position.y, Z - dir.z * 0.5 * (i + 1)); });
-    swirl.visible = on && env > 0; swirlM.opacity = 0.3 * env; if (swirl.visible) { swirl.position.set(X, 0.38, Z); swirl.rotation.set(0, heading + Math.PI / 2, 0); swirl.children.forEach((m, i) => { m.rotation.z = -t * 22 + i * 2.1; }); }
-    dust.visible = on && bt < 0.7; if (!dust.visible) return;
-    dust.position.set(X - dir.x * 0.3, 0, Z - dir.z * 0.3); const k = bt / 0.7;
-    puffs.forEach((b, i) => { b.position.set((rnd(i, 4) - 0.5) * 0.9 * k - dir.x * k * 0.6, 0.1 + 0.35 * k * rnd(i, 5), (rnd(i, 6) - 0.5) * 0.6 * k - dir.z * k * 0.6); b.scale.setScalar((0.6 + 1.4 * k) * (1 - k)); });
+    const env = Math.max(0, Math.min(1, (0.95 - bt) / 0.35));   // solo en el arranque: en carreras largas ensuciaba el plano entero
+    g.visible = on && env > 0; mat.opacity = 0.6 * env;
+    if (g.visible) { g.position.set(X, 0, Z); g.rotation.y = heading;
+      rays.forEach((m, i) => { const u = (t * 3.2 + rnd(i, 2)) % 1, L = (0.35 + 0.75 * rnd(i, 5)) * Math.sin(Math.PI * Math.min(1, u * 1.25));
+        m.visible = L > 0.05; m.position.set((rnd(i, 7) - 0.5) * 0.5, 0.28 + 1.5 * ((i + 0.5) / n), -0.24 - 0.7 * u); m.scale.set(0.045, 0.045, Math.max(0.01, L)); }); }
+    dust.visible = on && bt < 0.75; if (!dust.visible) return;
+    dust.position.set(X - Math.sin(heading) * 3.1 * bt, 0, Z - Math.cos(heading) * 3.1 * bt); dust.rotation.y = heading;   // se queda donde ha salido
+    puffs.forEach((b, i) => { const u = Math.max(0, bt - 0.05 * i) / 0.6, s = (0.42 + 0.3 * rnd(i, 5)) * puffScale(u);
+      b.visible = s > 0.02; b.position.set((i - 2) * 0.16, 0.16 + 0.3 * Math.min(1, u) * (0.5 + rnd(i, 6)), -0.15 - 0.55 * Math.min(1, u) * (0.4 + rnd(i, 8))); b.scale.setScalar(Math.max(0.01, s)); });
   } };
 }
 
@@ -403,7 +399,7 @@ export function buildCrack(scene: THREE.Scene, hide: Set<THREE.Material>) {
 }
 export function crackAt(pose: string, take: string | undefined, bt: number): number {
   if (take === "flat") return bt - 0.06;
-  if (pose === "fall") return bt - 0.32;
+  if (pose === "fall") return bt - FALL_AT;
   return -1;
 }
 
@@ -473,12 +469,13 @@ export function buildThink(scene: THREE.Scene, hide: Set<THREE.Material>, text: 
 /** 2. Gotas de sudor que salen volando de la cabeza (solas con susto, pánico, huida o temblor). */
 export function buildSweat(scene: THREE.Scene) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
-  const m = new THREE.MeshToonMaterial({ color: 0x7ad0ff, emissive: 0x2a8ad6, emissiveIntensity: 0.3 });
-  const drops = [...Array(6)].map(() => { const d = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), m); d.scale.set(1, 1.5, 1); g.add(d); return d; });
+  const m = new THREE.MeshToonMaterial({ color: 0x9adcff, emissive: 0x2a9ae6, emissiveIntensity: 0.45 }), geo = dropGeo();
+  const drops = [...Array(6)].map(() => { const d = new THREE.Mesh(geo, m); g.add(d); return d; });
   return { update(on: boolean, p: THREE.Vector3 | null, t: number) {
     g.visible = on && !!p; if (!g.visible || !p) return; g.position.copy(p);
-    drops.forEach((d, i) => { const u = (t * 1.8 + i / 6) % 1, sd = i % 2 ? 1 : -1, a = 0.6 + 0.5 * rnd(i, 3);
-      d.position.set(sd * (0.15 + 0.45 * u * a), -0.05 + 0.35 * u - 0.6 * u * u, 0.12); d.scale.setScalar(u > 0.85 ? (1 - u) * 6 : 1); d.scale.y *= 1.5; });
+    drops.forEach((d, i) => { const q = t * 1.8 + i / 6, u = q % 1, n = Math.floor(q), sd = i % 2 ? 1 : -1, a = 0.6 + 0.5 * rnd(i + n * 7, 3), vx = sd * 0.45 * a, vy = 0.35 - 1.2 * u;
+      d.position.set(sd * 0.15 + vx * u, -0.05 + 0.35 * u - 0.6 * u * u, 0.12); d.rotation.z = Math.atan2(vx, -vy);   // la punta mira hacia atrás en su vuelo
+      const k = u < 0.12 ? u / 0.12 : u > 0.85 ? (1 - u) / 0.15 : 1; d.scale.setScalar(Math.max(0.001, (0.11 + 0.05 * rnd(i + n * 3, 1)) * k)); });
   } };
 }
 export const sweatOn = (pose: string, mood: string) => mood === "scared" || pose === "panic" || pose === "shiver" || (pose === "run" && mood !== "happy");
@@ -486,13 +483,13 @@ export const sweatOn = (pose: string, mood: string) => mood === "scared" || pose
 /** 5. Explosión de dibujos (`fx: "boom"`): bola de fuego naranja que crece detrás, se vuelve humo negro y se va. */
 export function buildBoom(scene: THREE.Scene) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
-  const cols = [0xffd23a, 0xff8a1a, 0xff3a1a], fire = cols.map((c) => new THREE.MeshToonMaterial({ color: c, emissive: c, emissiveIntensity: 0.8 })), smoke = new THREE.MeshToonMaterial({ color: 0x3a3a40 });
-  const balls = [...Array(14)].map((_, i) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.45, 14, 10), fire[i % 3]); g.add(b); b.userData.d = new THREE.Vector3(rnd(i, 1) - 0.5, rnd(i, 2) * 0.8 + 0.1, rnd(i, 3) - 0.5).multiplyScalar(2.4); return b; });
+  const cols = [0xffd23a, 0xff8a1a, 0xff3a1a], fire = cols.map((c) => new THREE.MeshToonMaterial({ color: c, emissive: c, emissiveIntensity: 0.8 })), smoke = [0x4a4a52, 0x5c5c66].map((c) => puffMat(c, 0.25));
+  const balls = [...Array(14)].map((_, i) => { const b = new THREE.Mesh(cloudShape(i), fire[i % 3]); g.add(b); b.userData.d = new THREE.Vector3(rnd(i, 1) - 0.5, rnd(i, 2) * 0.8 + 0.1, rnd(i, 3) - 0.5).multiplyScalar(2.4); return b; });
   return { update(on: boolean, X: number, Z: number, side: number, bt: number) {
-    const u = bt - 0.15; g.visible = on && u >= 0 && u < 1.6; if (!g.visible) return; g.position.set(X + side * 1.4, 0, Z - 1.6);
-    const k = 1 - Math.exp(-u * 7), fade = u < 0.9 ? 1 : Math.max(0, 1 - (u - 0.9) / 0.7);
-    balls.forEach((b, i) => { const d = b.userData.d as THREE.Vector3; b.position.set(d.x * k, 0.6 + d.y * k + u * 0.6, d.z * k);
-      b.material = u > 0.45 + 0.05 * (i % 4) ? smoke : fire[i % 3]; b.scale.setScalar((0.4 + 1.4 * k) * fade * (0.7 + 0.5 * rnd(i, 5))); });
+    const u = bt - 0.15; g.visible = on && u >= 0 && u < 1.8; if (!g.visible) return; g.position.set(X + side * 1.4, 0, Z - 1.6);
+    const k = 1 - Math.exp(-u * 7), fade = u < 1.0 ? 1 : Math.max(0, 1 - (u - 1.0) / 0.8);
+    balls.forEach((b, i) => { const d = b.userData.d as THREE.Vector3; b.position.set(d.x * k, 0.6 + d.y * k + u * 0.7, d.z * k); b.rotation.z = (rnd(i, 7) - 0.5) * (1 + 1.6 * u);
+      b.material = u > 0.32 + 0.05 * (i % 4) ? smoke[i % 2] : fire[i % 3]; b.scale.setScalar(Math.max(0.01, (0.45 + 1.25 * k) * Math.sqrt(fade) * (0.7 + 0.5 * rnd(i, 5)))); });
   } };
 }
 export const BOOM_AT = 0.15;
@@ -523,17 +520,31 @@ function wispTex() {
  *  parpadean en los dos pies con humo detrás, o salpicaduras y una estela de espuma. Sigue al protagonista (X, Z). */
 export function buildFeetFx(scene: THREE.Scene, hide: Set<THREE.Material>, kind: string) {
   const fire = kind === "feetfire", g = new THREE.Group(); g.userData.air = true; g.visible = false; scene.add(g);
-  const mats = fire ? [0xff3b10, 0xff8a00, 0xffd23a].map((c) => { const m = new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.9, toneMapped: false }); hide.add(m); return m; })
-    : [0xffffff, 0xcfeeff].map((c) => { const m = new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.85, toneMapped: false }); hide.add(m); return m; });
-  const n = fire ? 14 : 16, bits = [...Array(n)].map((_, i) => { const m = new THREE.Mesh(fire ? new THREE.ConeGeometry(0.09, 0.32, 7) : new THREE.SphereGeometry(0.06, 8, 6), mats[i % mats.length]); g.add(m); return m; });
-  const sm = new THREE.MeshBasicMaterial({ color: fire ? 0x55555a : 0xffffff, transparent: true, opacity: fire ? 0.35 : 0.5, depthWrite: false, toneMapped: false }); hide.add(sm);
-  const puffs = [...Array(8)].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), sm); g.add(m); return m; });
-  return { update(on: boolean, X: number, Z: number, t: number, heading = 0) {
-    g.visible = on; if (!on) return; g.position.set(X, 0, Z); g.rotation.y = heading;
-    bits.forEach((m, i) => { const foot = i % 2 ? 0.14 : -0.14, ph = (t * (fire ? 3.4 : 2.6) + i / n) % 1;
-      if (fire) { m.position.set(foot + 0.05 * Math.sin(i * 3.1), 0.12 + ph * 0.45, 0.04 * Math.cos(i * 2.3) - ph * 0.15); m.scale.setScalar(1.25 * (1 - ph) + 0.2); m.rotation.z = 0.25 * Math.sin(t * 13 + i); }
-      else { const a = i * 2.39; m.position.set(foot + Math.cos(a) * 0.3 * ph, 0.05 + 0.5 * ph - 0.6 * ph * ph, -0.1 - 0.5 * ph + Math.sin(a) * 0.1); m.scale.setScalar(1.2 - ph); } });
-    puffs.forEach((m, i) => { const ph = (t * 1.2 + i / 8) % 1; m.position.set(0.15 * Math.sin(i * 1.9), 0.15 + ph * (fire ? 0.9 : 0.15), -0.3 - ph * 1.6); m.scale.setScalar(0.6 + ph * (fire ? 1.6 : 1.2)); (m.material as THREE.MeshBasicMaterial).opacity = (fire ? 0.35 : 0.5) * (1 - ph); });
+  const M = (c: number) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
+  if (fire) {   // en cada zapato, cinco lenguas de fuego que nacen de la suela y se van hacia atrás; detrás, humo
+    const outer = [flameGeo(0.2), flameGeo(-0.16)], mo = [M(0xff4a12), M(0xff7a14)], mi = M(0xffd83a);
+    const feet = [0, 1].map((f) => [...Array(5)].map((_, i) => { const q = new THREE.Group(); const a = new THREE.Mesh(outer[(i + f) % 2], mo[(i + f) % 2]), b = new THREE.Mesh(outer[(i + f) % 2], mi); b.scale.set(0.5, 0.6, 0.5); b.position.set(0, 0.01, 0.17); const b2 = b.clone(); b2.position.z = -0.17; q.add(a, b, b2); g.add(q); return q; }));
+    const smM = puffMat(0x6a6a72, 0.3), smoke = [...Array(6)].map((_, i) => { const m = new THREE.Mesh(cloudShape(i), smM); g.add(m); return m; });
+    return { update(on: boolean, X: number, Z: number, t: number, heading = 0, soles?: THREE.Vector3[], v = 0) {
+      g.visible = on; if (!on) return; const sx = Math.sin(heading), sz = Math.cos(heading);
+      feet.forEach((tongues, f) => { const o = soles?.[f] ?? new THREE.Vector3(X + (f ? 0.14 : -0.14) * sz, 0.05, Z - (f ? 0.14 : -0.14) * sx);
+        tongues.forEach((q, i) => { const ph = (t * 3.1 + i / 5 + f * 0.37) % 1, k = Math.sin(Math.PI * Math.min(1, ph * 1.15 + 0.08)), back = 0.06 + (0.1 + 0.05 * v) * ph + 0.05 * i;
+          q.position.set(o.x - sx * back + (rnd(i, f) - 0.5) * 0.12 * sz, Math.max(0.01, o.y - 0.03) + 0.05 * ph, o.z - sz * back - (rnd(i, f) - 0.5) * 0.12 * sx);
+          const h = (0.34 + 0.2 * rnd(i, f + 4)) * (0.45 + 0.65 * k) * (1 + 0.12 * Math.sin(t * 31 + i * 2 + f)); q.scale.set(0.36 * (0.6 + 0.5 * k), Math.max(0.02, h), 0.36 * (0.6 + 0.5 * k)); q.visible = k > 0.06;
+          q.rotation.set(0, heading + Math.PI / 2, 0, "YXZ"); q.rotation.z = (0.25 + 0.16 * Math.min(3, v)) * (0.5 + 0.7 * ph); }); });   // la punta, hacia atrás
+      smoke.forEach((m, i) => { const q = t * 1.5 + i / 6, u = q % 1, age = u / 1.5, n = Math.floor(q) + i * 5; m.position.set(X - sx * (0.35 + v * age) + (rnd(n, 2) - 0.5) * 0.25 * sz, 0.35 + 0.75 * u, Z - sz * (0.35 + v * age) - (rnd(n, 2) - 0.5) * 0.25 * sx);
+        m.rotation.set(0, heading + Math.PI / 2, 0.7 * (rnd(n, 4) - 0.5)); m.scale.setScalar(Math.max(0.01, 0.42 * puffScale(u) * (0.7 + 0.5 * rnd(n, 6)))); });
+    } };
+  }
+  // salpicaduras: cada pisada levanta una corona de gotas y deja una mancha de espuma detrás
+  const wm = [0xe9f8ff, 0x9fdcff].map((c) => new THREE.MeshToonMaterial({ color: c, emissive: c, emissiveIntensity: 0.35 })), foamM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, depthWrite: false, toneMapped: false }); hide.add(foamM);
+  const dg = dropGeo(), N = 9, crowns = [0, 1, 2].map(() => [...Array(N)].map((_, i) => { const m = new THREE.Mesh(dg, wm[i % 2]); g.add(m); return m; })), rg = new THREE.RingGeometry(0.62, 1, 28), foam = crowns.map(() => { const m = new THREE.Mesh(rg, foamM); m.rotation.x = -Math.PI / 2; g.add(m); return m; });
+  return { update(on: boolean, X: number, Z: number, t: number, heading = 0, soles?: THREE.Vector3[], v = 0) {
+    void soles; g.visible = on; if (!on) return; const p = 0.2, sx = Math.sin(heading), sz = Math.cos(heading);
+    crowns.forEach((c, j) => { const n = Math.floor(t / p) - j, age = t - n * p, side = n % 2 ? 0.13 : -0.13, bx = X - sx * v * age + side * sz, bz = Z - sz * v * age - side * sx;
+      c.forEach((m, i) => { const a = (i / N) * Math.PI * 2 + n, vy = 2.3 + 1.2 * rnd(i, n), vr = 0.7 + 0.6 * rnd(i, n + 3), y = 0.03 + vy * age - 6.5 * age * age; m.visible = y > 0; if (!m.visible) return;
+        m.position.set(bx + Math.cos(a) * (0.1 + vr * age), y, bz + Math.sin(a) * (0.1 + vr * age)); m.rotation.set(0, -a, 0, "YXZ"); m.rotation.z = Math.PI - Math.atan2(vr, vy - 13 * age); m.scale.setScalar(0.14 * (0.7 + 0.6 * rnd(i, n + 5))); });
+      foam[j].position.set(bx, 0.025 + 0.004 * j, bz); foam[j].scale.setScalar(0.12 + 0.75 * age); foam[j].visible = age < 0.6; });
   } };
 }
 
@@ -556,14 +567,12 @@ export function buildBreach(scene: THREE.Scene) {
 }
 /** Nube de polvo de dibujos (24-12-2026): bolas que ruedan alrededor de quien se queda atrás; las de delante, bajas, para no taparle la cara. */
 export function buildDustCloud(scene: THREE.Scene, hide: Set<THREE.Material>) {
-  const g = new THREE.Group(); g.userData.air = true; g.visible = false; scene.add(g);
-  // cada nube = 7 bolas fundidas que se mueven juntas: se lee como una nube y no como pelotas sueltas
-  void hide; const L: [number, number, number, number][] = [[0, 0, 0, 0.34], [-0.34, -0.06, 0.02, 0.25], [0.34, -0.05, 0.03, 0.26], [-0.16, 0.2, 0, 0.25], [0.18, 0.22, -0.02, 0.23], [-0.55, -0.13, 0, 0.16], [0.56, -0.12, 0, 0.17]];
-  const mats = [[0xd8b078, 0x6a4a22], [0xcfa66c, 0x60421e], [0xe2c08c, 0x72522a]].map(([color, emissive]) => new THREE.MeshToonMaterial({ color, emissive }));
-  const puffs = [...Array(16)].map((_, i) => { const c = new THREE.Group(); L.forEach(([x, y, z, r]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), mats[i % 3]); m.position.set(x, y, z); c.add(m); }); g.add(c); return c; });
+  const g = new THREE.Group(); g.userData.air = true; g.visible = false; scene.add(g); void hide;
+  const mats = [0xe6cfa4, 0xd9bd8c, 0xefdcb8].map((c) => puffMat(c));
+  const puffs = [...Array(16)].map((_, i) => { const m = new THREE.Mesh(cloudShape(i), mats[i % 3]); g.add(m); return m; });
   return { update(on: boolean, X: number, Z: number, t: number) { g.visible = on; if (!on) return; g.position.set(X, 0, Z);
     puffs.forEach((m, i) => { const a = i * 2.39996 + t * 0.3, front = Math.sin(a) > 0, ph = (t * 0.42 + i * 0.137) % 1, r = 0.75 + 0.8 * ph;
-      m.position.set(Math.cos(a) * r * 1.4, (front ? 0.14 : 0.4) + ph * (front ? 0.22 : 1.4), Math.sin(a) * r * 0.8); m.rotation.z = 0.12 * Math.sin(t * 2 + i); m.scale.setScalar(Math.max(0.01, (front ? 0.85 : 1.25) * Math.sin(Math.PI * ph))); }); } };
+      m.position.set(Math.cos(a) * r * 1.4, (front ? 0.14 : 0.4) + ph * (front ? 0.22 : 1.4), Math.sin(a) * r * 0.8); m.rotation.z = 0.12 * Math.sin(t * 2 + i); m.scale.setScalar(Math.max(0.01, (front ? 0.95 : 1.4) * Math.sin(Math.PI * ph))); }); } };
 }
 
 export function buildStink(scene: THREE.Scene, hide: Set<THREE.Material>) {
@@ -706,14 +715,14 @@ export function buildBirds(scene: THREE.Scene) {
 
 /** Polvo de los pasos: una nubecita en cada pisada al andar o correr, que se queda atrás y se deshace. */
 export function buildStepDust(scene: THREE.Scene) {
-  const m = toon(0xd8d0c0); const puffs = [...Array(4)].map(() => { const b = ball(0.07, m); b.visible = false; b.userData.air = true; scene.add(b); return b; });
+  const m = puffMat(0xe9dfcd); const puffs = [...Array(4)].map((_, i) => { const b = new THREE.Mesh(cloudShape(i), m); b.visible = false; b.userData.air = true; scene.add(b); return b; });
   return { update(on: boolean, X: number, Z: number, heading: number, run: boolean, t: number) {
-    const p = run ? 0.16 : 0.3, v = run ? 3.4 : 1.3;
-    puffs.forEach((b, i) => { b.visible = on; if (!on) return; const tk = Math.floor(t / p) * p - i * p, age = t - tk, life = 0.5;
-      if (age > life) { b.visible = false; return; }
-      const side = Math.round(tk / p) % 2 ? 0.1 : -0.1;
-      b.position.set(X - Math.sin(heading) * v * age + Math.cos(heading) * side, 0.06 + 0.12 * age, Z - Math.cos(heading) * v * age - Math.sin(heading) * side);
-      b.scale.setScalar((0.6 + 2.2 * age / life) * (1 - age / life)); });
+    const p = run ? 0.2 : 0.3, v = run ? 3.4 : 1.3;
+    puffs.forEach((b, i) => { b.visible = on; if (!on) return; const tk = Math.floor(t / p) * p - i * p, age = t - tk, life = run ? 0.55 : 0.45, u = age / life;
+      if (u >= 1) { b.visible = false; return; }
+      const n = Math.round(tk / p), side = n % 2 ? 0.1 : -0.1, s = (run ? 0.3 : 0.13) * (0.8 + 0.4 * rnd(n, 3)) * puffScale(u);
+      b.visible = s > 0.01; b.position.set(X - Math.sin(heading) * (v * age + 0.12) + Math.cos(heading) * side, 0.05 + (run ? 0.22 : 0.1) * u, Z - Math.cos(heading) * (v * age + 0.12) - Math.sin(heading) * side);
+      b.rotation.set(0, heading + Math.PI / 2, 0.5 * (rnd(n, 9) - 0.5)); b.scale.setScalar(Math.max(0.01, s)); });
   } };
 }
 
