@@ -1,0 +1,139 @@
+/** ACTUACIÓN DE CUERPO ENTERO (Luis, 24-12-2026: «quiero que veas cómo se ven los vídeos y lo mejores todo lo posible»).
+ *  Visto en los vídeos reales fotograma a fotograma, no en capturas sueltas: pasado el primer medio segundo de cada gesto el personaje era
+ *  una estatua que solo movía los brazos (piernas, cadera y tronco clavados), y al cambiar de gesto cada articulación arrancaba de cero.
+ *  Dos piezas, comunes a Earl, Rocco, Gary, la familia y el reparto:
+ *   1. `perform`: la cadera pasa el peso de un pie al otro, el tronco se adelanta y acompaña al brazo que gesticula, la cabeza llega un
+ *      poco después, el cuerpo se hunde en los golpes de la frase y coge impulso antes de cada gesto. Con los PIES PLANTADOS (`plant`).
+ *   2. `blended`: al cambiar de gesto, cada articulación sale de donde estaba de verdad (el gesto anterior en ese instante).
+ *  Todo es función pura del tiempo: Remotion pinta los fotogramas sueltos y desordenados. */
+import * as THREE from "three";
+import { hash, hits, noise, seedOf, type Arms } from "./Natural";
+
+type LegP = { hip: THREE.Object3D; knee: THREE.Object3D };
+export type BodyParts = { body: THREE.Object3D; torso: THREE.Object3D; head: THREE.Object3D; L: LegP; R: LegP; LA?: { el: THREE.Object3D }; RA?: { el: THREE.Object3D } };
+type P = { pose: string; bt: number; fx?: number; from?: string; mood?: string };
+
+/** Poses que ya mueven todo el cuerpo o no están de pie: aquí no se toca nada. */
+export const OWN_BODY = new Set(["walk", "run", "jump", "fall", "dance", "lie", "hang", "sneak", "hide", "clench", "spin", "panic", "kneel", "stand_up"]);
+/** De cintura para arriba sí, piernas no. */
+export const UPPER_ONLY = new Set(["sit"]);
+/** Gestos con fuerza: cogen más impulso. */
+const STRONG = new Set(["cheer", "scream", "recoil", "point", "punch", "throw", "flex", "clap", "laugh", "pull"]);
+/** Espera o impaciencia: tamborilea con la punta del pie. */
+const TAP = new Set(["cross_arms", "think", "phone"]);
+
+const smooth = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); };
+const bell = (x: number, a: number, b: number) => (x <= a || x >= b ? 0 : Math.sin(((x - a) / (b - a)) * Math.PI));
+
+/** Peso de un pie al otro: −1…1, cambia de lado cada 1,5–2,6 s y se queda ahí (la gente no se balancea como un péndulo). `move` = cuánto
+ *  dura el cambio ahora mismo (0–1–0): en ese momento la cadera baja un poco, como al dar un paso en el sitio. */
+export const WEIGHT_S = 2.1;
+export function weight(t: number, seed: number): { w: number; move: number } {
+  const x = t / WEIGHT_S + hash(seed, 91) + 0.12 * noise(t * 0.3, seed + 61), i = Math.floor(x), f = x - i, u = Math.min(1, f / 0.32);
+  const side = (k: number) => (k % 2 ? 1 : -1) * (0.55 + 0.45 * hash(k, seed + 7)), a = side(i - 1), b = side(i);
+  return { w: a + (b - a) * smooth(u), move: u < 1 ? Math.sin(u * Math.PI) : 0 };
+}
+
+/** Mueve la cadera (dx a un lado, dy hacia abajo) sin que los pies se muevan del suelo: las piernas compensan. */
+export function plant(q: BodyParts, dx: number, dy: number, tap = 0, flat?: (knee: THREE.Object3D, ang: number, S: number) => void) {
+  const len = q.L.hip.position.y || 0.7, down = Math.max(0, Math.min(0.3 * len, dy));
+  q.body.position.x += dx; q.body.position.y -= down;
+  const th = Math.asin(Math.max(-0.4, Math.min(0.4, dx / len))), a = Math.acos(1 - down / len);
+  ([[q.L, 0], [q.R, tap]] as const).forEach(([lg, tp]) => {
+    lg.hip.rotation.z -= th; lg.hip.rotation.x -= a; lg.knee.rotation.x += 2 * a;
+    if (flat) flat(lg.knee, -(lg.hip.rotation.x + lg.knee.rotation.x) - tp, lg.hip.position.y + lg.knee.position.y);
+  });
+}
+
+/** Lo que el cuerpo hace mientras los brazos gesticulan. `rigAt(d)` = los brazos dentro de `d` segundos (para que el tronco se adelante). */
+export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arms | number[], alias: (s: string) => string, mood: string,
+                        flat?: (knee: THREE.Object3D, ang: number, S: number) => void) {
+  const ps = alias(p.pose);
+  q.torso.position.y = (q.torso.userData.y0 ??= q.torso.position.y) as number;   // se suma cada fotograma: siempre desde su altura
+  if (ps === "walk" || ps === "run") q.body.position.x = 0;
+  const root = q.body.parent; if (root) root.userData.steady = undefined;
+  if (OWN_BODY.has(ps)) return;
+  if (root && !UPPER_ONLY.has(ps)) root.userData.steady = { q, lift: ps === "cheer" ? 0.1 : 0 };   // el encuadre mide la cabeza en reposo (atRest)
+  const bt = Math.max(0, p.bt), seed = seedOf(p.fx, t - p.bt) % 997, sit = UPPER_ONLY.has(ps);
+  const { torso, head } = q; let dx = 0, dy = 0;
+
+  // 1) el peso: cadera a un lado, hombros al contrario, cabeza que compensa
+  const who = Math.round((p.fx ?? 0.5) * 97), W = weight(t, who);
+  const calm = STRONG.has(ps) ? 0.5 : 1;
+  dx += 0.07 * W.w * calm; dy += 0.035 * W.move * calm;
+  torso.rotation.z += 0.03 * W.w * calm; head.rotation.z -= 0.07 * weight(t - 0.12, who).w * calm;
+
+  // 2) el tronco acompaña al brazo, y va un poco POR DELANTE de él; la cadera contrapesa
+  const r = rigAt(0.07), d = Math.max(-1.2, Math.min(1.2, (r[2] - r[0]) / 100)), up = Math.max(0, Math.min(1, (r[0] + r[2]) / 300));
+  torso.rotation.y += -0.26 * d; torso.rotation.z += 0.09 * d; dx -= 0.04 * d; torso.rotation.x -= 0.07 * up;
+  const rh = rigAt(-0.07), dh = Math.max(-1.2, Math.min(1.2, (rh[2] - rh[0]) / 100));
+  head.rotation.y += 0.13 * dh;   // la cara sigue hacia el público, y llega después
+
+  // 3) golpes de la frase: el cuerpo se hunde y rebota con cada gesto al hablar (los mismos golpes que mueven las manos)
+  for (const h of hits(bt, seedOf(p.fx, t - p.bt))) { const u = (bt - h.at) / 0.6; if (u <= 0 || u >= 1) continue;
+    const s = Math.sin(u * Math.PI * 2) * (1 - u); dy += 0.075 * h.amp * Math.max(0, s); torso.rotation.x += 0.1 * h.amp * s; torso.position.y += 0.02 * h.amp * Math.max(0, -s); }
+
+  // 4) impulso al empezar el gesto: se agacha un instante, sale y se asienta
+  if (p.from !== undefined && p.from !== p.pose) { const k = STRONG.has(ps) ? 1 : 0.5; dy += k * (0.085 * bell(bt, 0, 0.16) + 0.035 * bell(bt, 0.27, 0.5)); torso.position.y += 0.03 * k * bell(bt, 0.12, 0.32); }
+
+  // 5) el ánimo se nota en el cuerpo, no solo en la cara
+  if (mood === "stoned") {   // flota: círculo lento de caderas, y tronco y cabeza que van llegando tarde
+    dx += 0.055 * Math.sin(t * 1.25); torso.rotation.z += 0.075 * Math.sin(t * 1.25 - 0.55); head.rotation.z += 0.07 * Math.sin(t * 1.25 - 1.3); dy += 0.018 * (1 + Math.sin(t * 2.5)); }
+  else if (mood === "happy" || mood === "love") dy += 0.03 * Math.abs(Math.sin(t * 4.6));
+  else if (mood === "angry") { torso.rotation.x += 0.03 + 0.03 * Math.sin(t * 5.2); torso.scale.y *= 1 + 0.018 * Math.sin(t * 5.2); }   // resopla
+  else if (mood === "sad" || mood === "cry") { dy += 0.03; torso.rotation.x += 0.05; const sob = Math.max(0, noise(t * 1.1, who + 3)); torso.position.y += 0.014 * sob * Math.sin(t * 24); head.rotation.x += 0.03 * sob * Math.sin(t * 24 - 0.8); }
+  else if (mood === "scared") { dy += 0.035; torso.rotation.z += 0.012 * Math.sin(t * 47); }
+
+  // 6) detalles de cada gesto que se quedaban en una foto
+  if (ps === "point") { const u = (bt % 1.25) / 1.25, jab = bt > 0.4 ? bell(u, 0, 0.3) : 0; torso.rotation.y += (r[2] > r[0] ? -1 : 1) * 0.12 * jab; torso.rotation.x += 0.09 * jab; dy += 0.04 * jab; const right = r[2] > r[0], A = right ? q.RA : q.LA; if (A) A.el.rotation.z += (right ? 1 : -1) * 0.6 * jab; }   // insiste con el dedo: recoge el brazo y lo vuelve a estirar
+  else if (ps === "look") { const s = weight(t * 1.5, who + 31).w; torso.rotation.y += 0.16 * s; head.rotation.y += 0.14 * weight(t * 1.5 + 0.12, who + 31).w; }   // busca a un lado y a otro
+  else if (ps === "clap") dy += 0.03 * Math.abs(Math.sin(t * 8));
+  const tap = TAP.has(ps) && bt > 0.5 ? 0.3 * Math.max(0, Math.sin(t * 11)) * (noise(t * 0.5, who + 19) > -0.2 ? 1 : 0) : 0;
+
+  if (!sit) plant(q, dx, dy, tap, flat);
+}
+
+/** Articulaciones de un personaje: los grupos (no las mallas ni los objetos que lleva en la mano, que tienen su propia lógica). */
+function joints(root: THREE.Object3D): THREE.Object3D[] {
+  const out: THREE.Object3D[] = [];
+  const walk = (o: THREE.Object3D) => { for (const c of o.children) { if (c.userData.propName || c.userData.upright) continue; if (!(c as THREE.Mesh).isMesh && c.children.length) { out.push(c); walk(c); } } };
+  walk(root); return out;
+}
+export const BLEND_S = 0.26;
+const NO_BLEND = new Set(["walk", "run"]);
+/** De un gesto al siguiente sin tirones: durante BLEND_S se calcula también el gesto anterior tal como iba y se pasa de uno a otro. */
+export function blended<Q extends { pose: string; bt: number; from?: string; fromBt?: number }, A extends unknown[]>(root: THREE.Object3D, pose: (p: Q, ...a: A) => void) {
+  let js: THREE.Object3D[] | null = null;
+  return (p: Q, ...a: A) => {
+    if (p.fromBt === undefined || p.from === undefined || p.bt >= BLEND_S || p.bt < 0 || NO_BLEND.has(p.pose) || NO_BLEND.has(p.from)) return pose(p, ...a);
+    js ??= joints(root);
+    pose({ ...p, pose: p.from, bt: p.fromBt, from: undefined, fromBt: undefined }, ...a);
+    const was = js.map((o) => ({ q: o.quaternion.clone(), p: o.position.clone(), s: o.scale.clone() }));
+    pose(p, ...a);
+    const w = smooth((p.bt + 1 / 60) / BLEND_S);
+    js.forEach((o, i) => { const b = was[i]; o.quaternion.copy(b.q.slerp(o.quaternion, w)); o.position.lerpVectors(b.p, o.position.clone(), w); o.scale.lerpVectors(b.s, o.scale.clone(), w); });
+  };
+}
+
+/** EL ENCUADRE NO PERSIGUE LOS BOTES (24-12-2026): la cámara se recoloca en cada fotograma para que la cabeza no se meta bajo el titular;
+ *  con el cuerpo en movimiento iría detrás de cada bote y lo anularía. Para medir, el personaje se pone un instante en reposo. */
+export function atRest<T>(root: THREE.Object3D, f: () => T): T {
+  const st = root.userData.steady as { q: BodyParts; lift: number } | undefined; if (!st) return f();
+  const js = [st.q.body, st.q.torso, st.q.head], keep = js.map((o) => ({ q: o.quaternion.clone(), p: o.position.clone(), s: o.scale.clone() }));
+  const yaw = st.q.body.rotation.y; st.q.body.rotation.set(0, yaw, 0); st.q.body.position.set(0, st.lift, 0);
+  st.q.torso.rotation.set(0, 0, 0); st.q.torso.scale.setScalar(1); st.q.torso.position.y = st.q.torso.userData.y0 ?? st.q.torso.position.y; st.q.head.rotation.set(0, 0, 0);
+  st.q.body.updateWorldMatrix(true, true); const out = f();
+  js.forEach((o, i) => { o.quaternion.copy(keep[i].q); o.position.copy(keep[i].p); o.scale.copy(keep[i].s); }); st.q.body.updateWorldMatrix(true, true);
+  return out;
+}
+/** CÁMARA VIVA (24-12-2026): en los vídeos reales la cámara estaba clavada en casi todos los planos (0,01 px por fotograma). Ahora se acerca
+ *  despacio a la cara, sin moverla de su sitio en pantalla, y se desplaza un poco de lado para que el fondo se separe del personaje. */
+export const DRIFT_IN = 0.026, DRIFT_MAX = 0.085, DRIFT_SIDE = 0.07;
+export function liveCamera(c: THREE.PerspectiveCamera, target: THREE.Vector3, bt: number, shot: number) {
+  const b = Math.max(0, bt), k = Math.min(DRIFT_MAX, DRIFT_IN * b), D = c.position.distanceTo(target); if (!(D > 1.2)) return;
+  const back = shot % 3 === 2, z = back ? Math.max(0, 0.05 - k) : k;   // uno de cada tres planos se aleja en vez de acercarse
+  const side = (shot % 2 ? -1 : 1) * DRIFT_SIDE * Math.min(3.5, b) * (D / 6);
+  c.position.lerp(target, z); c.updateMatrixWorld();
+  const right = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion); c.position.addScaledVector(right, side);
+  c.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), Math.atan2(side, D * (1 - z))); c.updateMatrixWorld();
+}

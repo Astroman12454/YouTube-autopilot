@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { atRest } from "./Body";
 import { has } from "./upgrades";
 
 type Mark = { X: number; Z: number };
@@ -123,10 +124,11 @@ export function keepHeadsBelowTitle(c: THREE.PerspectiveCamera, roots: (THREE.Ob
     if (!r || !r.visible) continue;
     let head: THREE.Object3D | null = null; r.traverse((o) => { if (!head && o.userData.head) head = o; });
     if (!head) continue;
-    const h = head as THREE.Object3D; h.updateWorldMatrix(true, true);
-    h.getWorldPosition(v); v.project(c);
-    if (v.z < -1 || v.z > 1 || Math.abs(v.x) > 1.15) continue;
-    top = Math.min(top, headTopPx(c, h, screenH));
+    const h = head as THREE.Object3D;
+    atRest(r, () => { h.updateWorldMatrix(true, true);   // en reposo: la cámara no persigue los botes del cuerpo (Body.atRest)
+      h.getWorldPosition(v); v.project(c);
+      if (v.z < -1 || v.z > 1 || Math.abs(v.x) > 1.15) return;
+      top = Math.min(top, headTopPx(c, h, screenH)); });
   }
   if (!(top < safeY)) return 0;
   const d = Math.min(TITLE_SHIFT_MAX, (safeY - top) / screenH * 2);

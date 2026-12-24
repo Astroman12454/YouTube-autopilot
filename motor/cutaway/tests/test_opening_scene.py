@@ -72,8 +72,8 @@ def test_first_frame_is_already_mid_gesture_for_both_characters():
     src = Path(validate.__file__).resolve().parents[1] / "render" / "src"
     info = (src / "InfoScene.tsx").read_text(encoding="utf-8")
     assert "const lead0 = open0 && (action || ready)" in info and "export const OPEN_LEAD = 0.4" in info
-    assert "person3d(cur.gr, worldT - cur.gAt + lead0)" in info
-    assert info.count("person3d2(cur.gr, worldT - cur.gAt + lead0)") == 2 and "person3d2(cur.gr, worldT - cur.gAt)" not in info
+    assert "person3d(cur.gr, worldT - cur.gAt + (lead0 || cutLead))" in info   # cutLead: cada escena nueva entra con el gesto en marcha (24-12-2026)
+    assert "person3d2(cur.gr, worldT - cur.gAt + (lead0 || cutLead))" in info and "person3d2(cur.gr, worldT - cur.gAt + lead0)" in info and "person3d2(cur.gr, worldT - cur.gAt)" not in info
     assert "hookReady" in (src / "Episode.tsx").read_text(encoding="utf-8")
     assert validate.opening_ready(_ep()) and not validate.opening_ready(_ep(day="2026-12-22"))
     for mod in ("run.py", "preview.py"):

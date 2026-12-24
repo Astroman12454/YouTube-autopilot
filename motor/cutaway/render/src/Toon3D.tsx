@@ -22,6 +22,7 @@ import { roomKey, lightGrid, panelCeiling } from "./ClayInterior";
 import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
 import { coverage } from "./RayCoverage";
 import { sweep, SWEEP } from "./CutMotion";
+import { perform, blended, liveCamera } from "./Body";
 import { frameCast, followIn, BIG, keepHeadsBelowTitle, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { hatPass, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, THROW_AT } from "./Cartoon";
@@ -2759,7 +2760,7 @@ export const TOON_SETS = Object.keys(SETS);
 // escenarios: así le da la misma luz, el mismo contorno y proyecta sombra de verdad. Mide 1,8 m. Cara en una textura que se redibuja
 // (ojos, cejas y boca que habla con la voz).
 export type Outfit = { kind?: "jersey" | "hero" | "hero_plus" | "armor"; c1?: string; c2?: string; num?: string; scarf?: boolean };
-export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; face?: number; outfit?: Outfit;
+export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; fromBt?: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; fixed?: boolean; turn?: number;
   from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; pauses?: number[]; hat?: string; think?: string; take?: string; ride?: string; poof?: number; sign?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string }; pants?: string; gait?: string; fly?: string };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
@@ -3049,6 +3050,18 @@ export const SIP_TILT = 0.85, SIP_LOW = 0.07;   // el vaso se inclina hacia la c
 const UP_H = new THREE.Quaternion();
 const UP_Q = new THREE.Quaternion(), UP_P = new THREE.Quaternion(), UP_E = new THREE.Euler(), UP_W = new THREE.Vector3(), UP_T = new THREE.Vector3();
 let upT = 0;   // tiempo del plano, para el vapor
+/** Dobla hombro y codo del brazo que lleva `o` hasta que el objeto llega a `to` (mundo), partiendo del gesto que ya tenía. */
+export function reachWith(o: THREE.Object3D, head: THREE.Object3D, to: THREE.Vector3) {
+  const chain: THREE.Object3D[] = []; for (let a = o.parent; a && a !== head.parent; a = a.parent) chain.push(a);
+  if (chain.length < 2 || !head.parent || chain[chain.length - 1].parent !== head.parent) return;
+  const sh = chain[chain.length - 1], el = chain[chain.length - 2], at = new THREE.Vector3(), j = new THREE.Vector3(), q = new THREE.Quaternion(), pq = new THREE.Quaternion();
+  for (let i = 0; i < 8; i++) for (const J of [el, sh]) {
+    sh.updateWorldMatrix(true, true); o.getWorldPosition(at); if (at.distanceTo(to) < 0.008) return;
+    J.getWorldPosition(j); q.setFromUnitVectors(at.sub(j).normalize(), to.clone().sub(j).normalize());
+    J.parent!.getWorldQuaternion(pq); J.quaternion.premultiply(pq.clone().invert().multiply(q).multiply(pq));   // el giro, pasado al espacio del padre
+  }
+  sh.updateWorldMatrix(true, true);
+}
 export function uprightProps(root: THREE.Object3D, t = 0) {
   upT = t;
   const list: THREE.Object3D[] = [];
@@ -3065,6 +3078,12 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
     const k = (o.userData.mouthK as number) || 0, fk = (o.userData.floorK as number) || 0, jolt = (o.userData.jolt as number) || 0, wob = (o.userData.wob as number) || 0;
     const b = UP_BASE[o.userData.propName as string] ?? [0, 0, 0];
     o.parent!.updateWorldMatrix(true, false);
+    const ear = (o.userData.earK as number) || 0;
+    if (head && fk === 0 && (k > 0 || ear > 0)) {   // LA MANO VA CON LA COMIDA (24-12-2026): el objeto llegaba a la boca y la mano se quedaba atrás o dentro de la cara
+      head.updateWorldMatrix(true, false); o.getWorldPosition(UP_W);
+      if (k > 0) UP_T.set(MOUTH_AT[0], MOUTH_AT[1] - (o.userData.sip ? SIP_LOW : 0), MOUTH_AT[2]); else UP_T.set(EAR_AT[0] * (head.worldToLocal(UP_T.copy(UP_W)).x >= 0 ? 1 : -1), EAR_AT[1], EAR_AT[2]);
+      head.localToWorld(UP_T); reachWith(o, head, UP_W.clone().lerp(UP_T, k > 0 ? k * k * (3 - 2 * k) : ear)); o.parent!.updateWorldMatrix(true, false);
+    }
     if (o.userData.upright) {
       o.parent!.getWorldQuaternion(UP_P);
       UP_Q.setFromEuler(UP_E.set(b[0] - (o.userData.sip ? SIP_TILT * k : 0), b[1], b[2] + JOLT_TILT * wob, "YXZ"));
@@ -3103,10 +3122,11 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
   const held = list.find((o) => o.visible); if (held && root.userData.heldTrack) { held.getWorldPosition(HELD_AT); heldOn = true; }
 }
 /** Dónde está, en el mundo, el objeto que lleva el protagonista (para el plano corto del objeto). */
-export const HELD_AT = new THREE.Vector3(); let heldOn = false;
+export const HELD_AT = new THREE.Vector3(); let heldOn = false, heldEats = false;
 /** Poses cuyo gesto hace SIEMPRE el brazo derecho (actArms): el objeto va en esa mano. Antes se elegía la mano por la pose de reposo y,
  *  comiendo, la hamburguesa se quedaba en la cadera en la otra mano mientras el puño vacío subía a la boca (23-12-2026). */
 export const RIGHT_HAND = new Set(["eat", "drink", "phone", "give", "grab", "write", "throw", "thumbs_up", "salute", "punch"]);
+const aliasOf = (s: string) => POSE_ALIAS[s] ?? s;
 const isEat = (pose?: string) => (POSE_ALIAS[pose ?? ""] ?? pose) === "eat";
 function chew(p: { pose?: string; bt: number }, open: number) {
   if (!isEat(p.pose)) return open;
@@ -3416,7 +3436,8 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
     case "hug": case "give": case "grab": case "write": case "eat": body.rotation.y += -0.75 * e; return;
     case "panic": { const f = t * 13; body.position.y = 0.035 * Math.abs(Math.sin(f)); torso.rotation.z = 0.02 * Math.sin(t * 37); body.rotation.z = 0.05 * Math.sin(t * 6.5);
       L.hip.rotation.x = -0.45 * Math.max(0, Math.sin(f)); R.hip.rotation.x = -0.45 * Math.max(0, -Math.sin(f)); L.knee.rotation.x = 0.8 * Math.max(0, Math.sin(f)); R.knee.rotation.x = 0.8 * Math.max(0, -Math.sin(f)); return; }   // patalea en el sitio
-    case "cheer": { const s2 = Math.abs(Math.sin(t * 6.2)); body.position.y = 0.045 * s2; L.knee.rotation.x = R.knee.rotation.x = 0.18 * (1 - s2); L.hip.rotation.x = R.hip.rotation.x = -0.09 * (1 - s2); torso.rotation.x = -0.05 * s2; return; }
+    case "cheer": { const s2 = Math.abs(Math.sin(t * 6.2)), dn = (1 - s2) * (1 - s2);   // salta de verdad (24-12-2026): despega, y al caer flexiona; antes subía 4 cm con las piernas tiesas
+      body.position.y = 0.13 * s2 - 0.055 * dn; L.knee.rotation.x = R.knee.rotation.x = 0.8 * dn + 0.25 * s2; L.hip.rotation.x = R.hip.rotation.x = -0.4 * dn - 0.06 * s2; torso.rotation.x = 0.1 * dn - 0.08 * s2; return; }
     case "shrug": { const u = (Math.max(0, bt) % 1.7) / 1.7, e2 = u < 0.18 ? u / 0.18 : u < 0.62 ? 1 : u < 0.8 ? 1 - (u - 0.62) / 0.18 : 0; body.position.y = 0.025 * e2; torso.rotation.x = -0.04 * e2; return; }
     case "phone": case "clap": case "cover": body.rotation.y += -0.4 * e; return;
     case "laugh": { const k = Math.abs(Math.sin(t * 15)); torso.rotation.x = (-0.16 - 0.07 * k) * e;   // se echa atrás a carcajadas
@@ -3679,7 +3700,7 @@ function buildEarl3D(k: Kit) {
   const SK = 0xf2b88f, JE = 0x3d5f99, BO = 0x7a4a22, HA = 0x7a4a22;
   const HB = has("hero_body");   // propuesta 21-12-2026: piernas con volumen, botas redondas, hombros y manos de dibujo
   const leg = (x: number) => { const hip = k.group(x, 0.7, 0, body); const th = k.cyl(HB ? 0.118 : 0.095, HB ? 0.1 : 0.09, 0.34, JE, 0, -0.17, 0, hip); th.castShadow = true;
-    const knee = k.group(0, -0.34, 0, hip); k.cyl(HB ? 0.1 : 0.09, HB ? 0.088 : 0.085, 0.3, JE, 0, -0.15, 0, knee);
+    const knee = k.group(0, -0.34, 0, hip); k.ball(HB ? 0.104 : 0.094, JE, 0, 0, 0, knee);   /* rodilla redonda: doblada, los dos cilindros se veían partidos (24-12-2026) */ k.cyl(HB ? 0.1 : 0.09, HB ? 0.088 : 0.085, 0.3, JE, 0, -0.15, 0, knee);
     if (HB) roundShoe(k, knee, BO, -0.36, 0.07, 0.08, 0.17); else k.box(0.18, 0.1, 0.3, BO, 0, -0.31, 0.07, 0.05, knee); return { hip, knee }; };
   const L = leg(-0.11), R = leg(0.11);
   const soil = soilPants(k, body, L, R, 0.7, 0.11, HB ? 0.118 : 0.095, 0.34);   // pantalón manchado (21-12-2026)
@@ -3806,12 +3827,13 @@ function buildEarl3D(k: Kit) {
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
     settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
+    perform(p, t, { body, torso, head, L, R, LA, RA }, (d) => alive(rigFor({ ...p, bt: p.bt + d }, t + d), { ...p, bt: p.bt + d }, t + d, open), aliasOf, faceOf(p).mood, flatFoot);   // cuerpo entero (24-12-2026)
   };
   root.updateMatrixWorld(true);
   const hgt = new THREE.Box3().setFromObject(root).max.y;
   root.scale.setScalar(PERSON_M / hgt);   // norma común: mide 1,8 m de las botas a la gorra
   root.visible = false;
-  return { root, pose };
+  return { root, pose: blended(root, pose) };
 }
 
 // ------------------------------------------------------------------ Rocco, el mapache de ORYNAX (Luis, 13-12-2026: personaje propio, «muy distinto de Earl»)
@@ -3840,7 +3862,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
   const FUR = v.fur ?? 0x8e939c, DARK = 0x3a3d44, LIGHT = 0xe6e3da, HOOD = v.hood ?? 0x22a39a, SCARF = v.scarf === undefined ? 0xff8a1a : v.scarf;
   const HB = has("hero_body");   // propuesta 21-12-2026
   const leg = (x: number) => { const hip = k.group(x, 0.62, 0, body); const th = k.cyl(HB ? 0.115 : 0.1, HB ? 0.1 : 0.095, 0.3, FUR, 0, -0.15, 0, hip); th.castShadow = true;
-    const knee = k.group(0, -0.3, 0, hip); k.cyl(HB ? 0.1 : 0.095, HB ? 0.085 : 0.08, 0.26, FUR, 0, -0.13, 0, knee);
+    const knee = k.group(0, -0.3, 0, hip); k.ball(HB ? 0.104 : 0.099, FUR, 0, 0, 0, knee);   /* rodilla redonda: doblada, los dos cilindros se veían partidos (24-12-2026) */ k.cyl(HB ? 0.1 : 0.095, HB ? 0.085 : 0.08, 0.26, FUR, 0, -0.13, 0, knee);
     if (HB) roundShoe(k, knee, DARK, -0.31, 0.06, 0.068, 0.15); else k.box(0.17, 0.08, 0.26, DARK, 0, -0.27, 0.06, 0.04, knee); return { hip, knee }; };
   const L = leg(-0.12), R = leg(0.12);
   const soil = soilPants(k, body, L, R, 0.62, 0.12, HB ? 0.115 : 0.1, 0.3);   // pantalón manchado (21-12-2026)
@@ -3967,12 +3989,13 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
     settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
+    perform(p, t, { body, torso, head, L, R, LA, RA }, (d) => alive(rigFor({ ...p, bt: p.bt + d }, t + d), { ...p, bt: p.bt + d }, t + d, open), aliasOf, faceOf(p).mood, flatFoot);   // cuerpo entero (24-12-2026)
   };
   root.updateMatrixWorld(true);
   const hgt = new THREE.Box3().setFromObject(root).max.y;
   root.scale.setScalar((PERSON_M * (v.h ?? 1)) / hgt);
   root.visible = false;
-  return { root, pose };
+  return { root, pose: blended(root, pose) };
 }
 // ------------------------------------------------------------------ Gary, el personaje secundario de What If Earl (Luis, 14-12-2026: diseño aprobado)
 // El vecino perfecto que denuncia a Earl: lo contrario de Earl en silueta y color. Estrecho y recto, polo salmón metido por dentro, caquis con
@@ -3984,7 +4007,7 @@ function buildGary3D(k: Kit) {
   const SK = 0xf2c8a8, POLO = 0xf4a38c, COL = 0xf8c4b4, KH = 0xd8c08f, SH = 0xf6f6f2, HAIR = 0xc9b27a;
   const HB = has("hero_body");   // propuesta 21-12-2026: torso con forma, piernas con volumen, zapatillas redondas, hombros y manos
   const leg = (x: number) => { const hip = k.group(x, 0.74, 0, body); const th = k.cyl(HB ? 0.1 : 0.08, HB ? 0.084 : 0.075, 0.36, KH, 0, -0.18, 0, hip); th.castShadow = true;
-    const knee = k.group(0, -0.36, 0, hip); k.cyl(HB ? 0.084 : 0.075, HB ? 0.072 : 0.07, 0.32, KH, 0, -0.16, 0, knee);
+    const knee = k.group(0, -0.36, 0, hip); k.ball(HB ? 0.088 : 0.079, KH, 0, 0, 0, knee);   /* rodilla redonda: doblada, los dos cilindros se veían partidos (24-12-2026) */ k.cyl(HB ? 0.084 : 0.075, HB ? 0.072 : 0.07, 0.32, KH, 0, -0.16, 0, knee);
     if (HB) { roundShoe(k, knee, SH, -0.385, 0.065, 0.068, 0.16); return { hip, knee }; }
     k.box(0.15, 0.08, 0.28, SH, 0, -0.34, 0.06, 0.04, knee);
     k.box(0.152, 0.02, 0.282, 0xbfbfbf, 0, -0.375, 0.06, 0.008, knee); return { hip, knee }; };   // suela gris de la zapatilla
@@ -4079,12 +4102,13 @@ function buildGary3D(k: Kit) {
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
     settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
+    perform(p, t, { body, torso, head, L, R, LA, RA }, (d) => alive(rigFor({ ...p, bt: p.bt + d }, t + d), { ...p, bt: p.bt + d }, t + d, open), aliasOf, faceOf(p).mood, flatFoot);   // cuerpo entero (24-12-2026)
   };
   root.updateMatrixWorld(true);
   const hgt = new THREE.Box3().setFromObject(root).max.y;
   root.scale.setScalar(PERSON_M / hgt);   // norma común: 1,8 m
   root.visible = false;
-  return { root, pose };
+  return { root, pose: blended(root, pose) };
 }
 
 // ------------------------------------------------------------------ familia (Luis, 18-12-2026: «unos personajes como su padre, su madre,
@@ -4132,7 +4156,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
   const leg = (x: number) => { const hip = k.group(x, 0.74, 0, body);
     const B2 = has("body_v2"), tk = B2 ? 1.25 : 1;   // body_v2: piernas con volumen (muslo más grueso arriba, gemelo)
     const th = sp.skirt ? k.cyl(0.05 * tk, 0.048 * tk, 0.36, SK, 0, -0.18, 0, hip) : k.cyl(B2 ? 0.108 : 0.085, B2 ? 0.088 : 0.078, 0.36, sp.bottom, 0, -0.18, 0, hip); th.castShadow = true;
-    const knee = k.group(0, -0.36, 0, hip); sp.skirt ? k.cyl(0.048 * tk, 0.042 * tk, 0.32, SK, 0, -0.16, 0, knee) : k.cyl(B2 ? 0.088 : 0.078, B2 ? 0.074 : 0.07, 0.32, sp.bottom, 0, -0.16, 0, knee);
+    const knee = k.group(0, -0.36, 0, hip); k.ball(sp.skirt ? 0.05 * tk : B2 ? 0.092 : 0.081, sp.skirt ? SK : sp.bottom, 0, 0, 0, knee);   /* rodilla redonda: doblada, los dos cilindros se veían partidos (24-12-2026) */ sp.skirt ? k.cyl(0.048 * tk, 0.042 * tk, 0.32, SK, 0, -0.16, 0, knee) : k.cyl(B2 ? 0.088 : 0.078, B2 ? 0.074 : 0.07, 0.32, sp.bottom, 0, -0.16, 0, knee);
     if (has("body_v2")) {   // zapato de dibujo: puntera redonda y suela
       const sh = k.mesh(new THREE.CapsuleGeometry(0.068, 0.16, 6, 12), sp.shoes, 0, -0.335, 0.065, 0.03, knee); sh.rotation.x = Math.PI / 2; sh.scale.set(1.1, 1, 0.72);
       k.box(0.15, 0.025, 0.3, A_shade(sp.shoes), 0, -0.368, 0.065, 0.01, knee);
@@ -4297,11 +4321,12 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
     settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
+    perform(p, t, { body, torso, head, L, R, LA, RA }, (d) => alive(rigFor({ ...p, bt: p.bt + d }, t + d), { ...p, bt: p.bt + d }, t + d, open), aliasOf, faceOf(p).mood, flatFoot);   // cuerpo entero (24-12-2026)
   };
   root.updateMatrixWorld(true);
   root.scale.setScalar(sp.h / new THREE.Box3().setFromObject(root).max.y);   // altura real de cada uno
   root.visible = false;
-  return { root, pose, body, head, LA, RA };
+  return { root, pose: blended(root, pose), body, head, LA, RA };
 }
 
 /** Perro y gato (Luis, 18-12-2026: «un perrete y un gato»): a cuatro patas y a su tamaño real (perro 0,6 m, gato 0,38 m hasta las
@@ -4989,8 +5014,11 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
     // PLANO CORTO DEL OBJETO (mejora 11 de las 20; el intento de la tarde, un zoom sobre el plano general, metía la cabeza en el titular).
     // Aquí la cámara SE ACERCA de verdad al objeto que lleva en la mano: a PROP_DIST m, de frente, con el objeto en el centro de la
     // parte libre de la pantalla (entre el titular y los subtítulos). Se ven el objeto, la mano y el pecho; la cara queda fuera.
+    // 24-12-2026: comiendo, la mano baja a la cintura entre mordisco y mordisco y la cámara la perseguía 60 cm abajo (se veían las piernas).
+    // Ahora mira a la altura de la boca y solo acompaña un poco: es la hamburguesa la que entra y sale de cuadro, no el mundo entero.
+    if (heldEats) { HELD_AT.y = pivot.y + 0.3 + 0.2 * (HELD_AT.y - pivot.y - 0.02); HELD_AT.x = pivot.x + 0.35 * (HELD_AT.x - pivot.x); }
     const back = c.position.clone().sub(HELD_AT).setY(0).normalize();
-    c.position.copy(HELD_AT).addScaledVector(back, PROP_DIST - 0.08 * easeIO(u / q)); c.position.y = HELD_AT.y + 0.1; look.copy(HELD_AT); look.y += PROP_LOOK_UP; c.fov = 40;
+    c.position.copy(HELD_AT).addScaledVector(back, PROP_DIST + (heldEats ? 0.45 : 0) - 0.08 * easeIO(u / q)); c.position.y = HELD_AT.y + 0.1; look.copy(HELD_AT); look.y += PROP_LOOK_UP; c.fov = 40;
   }
   else if (move === "track") { const off = 1.0 * (easeIO(u / q) - 0.5); c.position.x += off; look.x += off; }
   else if (move === "crane") { const h = -1.1 + 2.2 * easeIO(u / q); c.position.y = Math.max(0.45, c.position.y + h); look.y += h * 0.35; }
@@ -5352,7 +5380,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
       const bedAt = !insert && !crowd && !(trav && !trav.arrived) && (POSE_ALIAS[String(posed.pose)] ?? posed.pose) === "lie" ? nearestBed(b.s, w1) : null;
       if (bedAt) w1 = { X: bedAt.x, Z: bedAt.z };
       setLieAcross(!bedAt && crowd?.act !== "lift");   // en el suelo, tumbado de lado a la cámara
-      heldOn = false; e3.root.userData.heldTrack = true;
+      heldOn = false; heldEats = person?.pose === "eat" || person?.pose === "drink"; e3.root.userData.heldTrack = true;
       pickAt = null; pickLow = 1;
       if (hero.pose === "grab" && hero.prop && !insert) { const tops = (b.s.userData.tops ??= surfTops(b.s)) as THREE.Box3[]; pickAt = nearestTop(tops, w1.X, w1.Z); if (pickAt) pickLow = PICK_TABLE_BEND; }
       faceShot = move === "face" && !insert;
@@ -5551,6 +5579,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
       const keep = boomShake > 0 || fxKind === "zap" || ["panic", "run"].includes(String(hero.pose)), burst = keep ? 1 : Math.max(0, 1 - hero.bt / 0.7);
       const a = (0.016 + (fxKind === "zap" ? 0.012 : 0)) * burst + boomShake; c.position.x += a * (Math.sin(t * 13.1) + 0.5 * Math.sin(t * 27.3)); c.position.y += a * 0.7 * Math.sin(t * 17.7 + 1); c.rotateZ(0.004 * burst * Math.sin(t * 11)); c.updateMatrixWorld();
     }
+    if (hero && w1 && !insert && !stF && !stS && !hero.pov && !move && hero.pose !== "walk" && hero.pose !== "run" && !REACT_ZOOM.has(String(hero.take)))
+      liveCamera(c, new THREE.Vector3(w2 && person2 ? (w1.X + w2.X) / 2 : w1.X, 1.5, w2 && person2 ? (w1.Z + w2.Z) / 2 : w1.Z), hero.bt, shot);
     // zoom de reacción (19-12-2026): con una reacción extrema la cámara se acerca de golpe a su cara y se queda ahí
     if (hero && w1 && !insert && !stF && !hero.pov && REACT_ZOOM.has(String(hero.take))) {
       const k = 0.24 * Math.min(1, hero.bt / 0.1); c.position.lerp(new THREE.Vector3(w1.X, 1.55, w1.Z), k); c.updateMatrixWorld();
@@ -5684,4 +5714,4 @@ export function checkAllSets(only?: string[]): { name: string; error: string }[]
   });
 }
 /** Solo para pruebas en Node (tools/foot_skate.mjs): construir un personaje y posarlo sin navegador. */
-export const __rigTest = { Kit, buildEarl3D };
+export const __rigTest = { POSES: Object.keys(RIG), buildFamily3D, buildGary3D, buildRocco3D, Kit, buildEarl3D };
