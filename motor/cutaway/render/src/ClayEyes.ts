@@ -89,8 +89,12 @@ export function saccade(bt: number, seed = 0): { x: number; y: number } {
   }
   return { x, y };
 }
+/** Dormido (24-12-2026): con las zetas y tumbado, los ojos se quedaban abiertos de par en par. Lo pone Toon3D justo antes de su pose. */
+let ASLEEP = false;
+export const setAsleep = (v: boolean) => { ASLEEP = v; };
 /** Los ojos se anticipan al brazo y vuelven al público. Sin estado entre fotogramas. */
 export function gaze({ pose, mood, bt, fx }: Cue, t: number) {
+  if (ASLEEP) return { x: 0, y: 2, aperture: 1 - ease((bt - 0.55) / 0.35), iris: 14, lift: 0 };
   const fear = mood === "scared" || mood === "shock";
   const point = pose === "point" || pose === "wave";
   const think = pose === "think";

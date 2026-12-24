@@ -98,10 +98,13 @@ export const OVERLAY_SAFE_Y = 905;   // el rótulo acaba en y ≈ 885; + 20 px d
  *  gorra, el moño ni las orejas, y los márgenes se habían ido subiendo a ojo para compensar. Ahora se mide lo que se dibuja: el punto
  *  más alto en pantalla de todas las piezas visibles de la cabeza (gorra, sombrero, orejas y pelo incluidos). */
 const HB = new THREE.Box3(), HV = new THREE.Vector3();
+/** El sombrero sí puede asomar por detrás del titular (24-12-2026): contándolo entero, un gorro de Papá Noel bajaba toda la imagen y los pies se salían. */
+export const HAT_BEHIND = 0.45;   // parte del alto del sombrero que puede quedar detrás del titular
 export function headTopPx(c: THREE.PerspectiveCamera, head: THREE.Object3D, screenH = 1920): number {
   let top = Infinity;
   const walk = (o: THREE.Object3D) => {
     if (!o.visible) return;
+    if (o.userData.addon && o !== head) { const keep = top; top = Infinity; o.children.forEach(walk); const y = top; top = keep; if (y < Infinity) { const base = (1 - o.getWorldPosition(HV).project(c).y) / 2 * screenH; top = Math.min(top, y + HAT_BEHIND * Math.max(0, base - y)); } return; }
     const m = o as THREE.Mesh;
     if (m.isMesh && m.geometry) {
       if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();

@@ -56,7 +56,7 @@ const hex = (s: string | undefined, d: number) => (s ? parseInt(s.replace("#", "
 let KA: O | null = null;
 /** Una pieza del kit fuera de un sitio (acciones narradas, Stage3D). */
 export function kitPiece(kind: string, k: O, x: number, z: number, ry: number, o: O) {
-  const f = PROPS[kind]; if (!f || !KA) throw new Error(`kitPiece: «${kind}» no existe en el kit`); withFaceLife(k, Math.round(x * 7 + z * 13), () => f(KA as O, k, x, z, ry, o));
+  const f = PROPS[kind]; if (!f || !KA) throw new Error(`kitPiece: «${kind}» no existe en el kit`); withFaceLife(k, Math.round(x * 7 + z * 13), () => f(KA as O, k, x, z, ry, o), BEAT);
 }
 export function installKitSets(A: O) {
   KA = A;
@@ -134,7 +134,7 @@ function wallTint(A: O, wall: number, sign: number | null): number {
 const CURTAINS = [0xd8584a, 0x3f7fb8, 0xe0a83a, 0x4f9a68, 0x8a5fb0];
 function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   const { Kit, THREE } = A;
-  const k = new Kit(), deep = !!p.deep;
+  const k = new Kit(), deep = !!p.deep, winAt: number[] = [];
   const L = p.light;
   if (p.indoor) {
     k.light(hex(L?.[0], 0xfff4e0), hex(L?.[1], 0xe8eef6), hex(L?.[2], 0x8a8478), 4, 9, 6, L?.[3] ?? 1.8);
@@ -150,6 +150,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     // de cada uno, cortada por el borde. Más adentro si hay sitio; en las salas hondas, a ±2,5 m (estaban a ±3,6: ni se veían).
     const near = (v: number) => [-1, 1].flatMap((sd) => { const x = [v, 1.9].map((q) => q * sd).find(free); return x === undefined ? [] : [x]; });
     const winX = deep ? [-2.5, 2.5] : near(1.6);
+    if (p.windows) winAt.push(...winX);
     const wh = p.size === "arena" ? 18 : 10;   // sala enorme: la pared del fondo llega al techo alto
     if (p.windows && winX.length) A.wallWithHoles(k, 2 * hx + 3, wh, z0, wall, winX.map((x) => [x, 1.75, deep ? 1.5 : 1.3, 1.3]), undefined,
       /\b(living ?room|bedroom|den|nursery|dining ?room|hotel|home|house|grandma|apartment|lounge)\b/i.test(p.desc ?? "") && !/office|kitchen|firehouse|white house/i.test(p.desc ?? "") ? CURTAINS[Math.abs(Math.round(hex(p.wall, 0) * 7 + hex(p.floor, 0))) % CURTAINS.length] : undefined);
@@ -167,7 +168,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     if (!deep) {   // la pared nunca lisa: cuadros y un reloj donde no hay ventana ni mueble alto
       const pics = near(1.45).filter((x) => !(p.windows && winX.some((q) => Math.sign(q) === Math.sign(x))));
       const art = ["#8ac0e0", "#f2c84a", "#e88a6a", "#9ad08a"];
-      pics.forEach((x, i) => { const f = k.group(x, 2.05, z0 + 0.17); f.name = "cuadro"; f.userData.air = true; f.userData.wallSign = true; k.box(1.0, 0.75, 0.05, 0x5a3a24, 0, 0, 0, 0.01, f); const pc = A.label(k, [""], 0.86, 0.6, art[(i + p.name.length) % 4], "#000", 0, 0, 0); pc.removeFromParent(); pc.position.set(0, 0, 0.03); f.add(pc); if (has("clay_depth")) paintPlate(pc, art[(i + p.name.length) % 4], p.name.length * 3 + i, `${p.name} ${p.desc ?? ""}`); });
+      pics.forEach((x, i) => { const f = k.group(x, 1.8, z0 + 0.17); f.name = "cuadro"; f.userData.air = true; f.userData.wallSign = true; k.box(1.0, 0.75, 0.05, 0x5a3a24, 0, 0, 0, 0.01, f); const pc = A.label(k, [""], 0.86, 0.6, art[(i + p.name.length) % 4], "#000", 0, 0, 0); pc.removeFromParent(); pc.position.set(0, 0, 0.03); f.add(pc); if (has("clay_depth")) paintPlate(pc, art[(i + p.name.length) % 4], p.name.length * 3 + i, `${p.name} ${p.desc ?? ""}`); });
       if (free(0) && !p.sign) { const ck = k.group(0, 2.35, z0 + 0.17); ck.name = "reloj"; ck.userData.air = true; ck.userData.wallSign = true; k.cyl(0.22, 0.22, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; k.box(0.02, 0.14, 0.01, 0x1d1d22, 0, 0.05, 0.03, 0.002, ck); k.box(0.1, 0.02, 0.01, 0x1d1d22, 0.04, 0, 0.03, 0.002, ck); }
     }
     if (p.sign) {
@@ -178,6 +179,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
         panel.position.set(x, y, z0 + 0.16);
         k.s.add(panel);
         k.focus = k.solid(panel, "sign"); panel.userData.wallSign = true;   // Toon3D lo quita cuando cae detrás del titular
+        Object.assign(panel.userData, { placeSign: true, texto: p.sign[0], tw: panel.geometry.boundingBox?.max?.x ? 2 * panel.geometry.boundingBox.max.x : w, th: 0.6 });
       } else k.focus = A.label(k, [p.sign[0]], w, 0.6, p.sign[1], p.sign[2], x, y, z0 + 0.16);
     }
   } else {
@@ -186,7 +188,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     if (p.floor) A.flat(k, hex(p.floor, 0x9a9a9e), 90, 60, 0, 0.008, -12);   // explanada (plaza, pista…) hasta detrás de la cámara
     // cartel del sitio: Toon3D.fitPole lo mete en plano (a x −4,6 no salía casi nunca en el central)
     if (p.sign) { const sx = p.signX ?? -4.6; const g = k.solid(k.group(sx, 0, -5.4), "pole"); if (p.signX === undefined || p.name === "motel") g.userData.poleSign = true; [-0.9, 0.9].forEach((xx) => k.box(0.16, 2.8, 0.1, 0x6a6e76, xx, 1.4, 0, 0.02, g));
-      k.box(2.8, 0.85, 0.12, 0x3a3a40, 0, 3.1, 0, 0.02, g); k.focus = A.label(k, [p.sign[0]], 2.6, 0.7, p.sign[1], p.sign[2], sx, 3.1, -5.33); if (g.userData.poleSign) { k.focus!.removeFromParent(); k.focus!.position.set(0, 3.1, 0.07); g.add(k.focus!); } }
+      k.box(2.8, 0.85, 0.12, 0x3a3a40, 0, 3.1, 0, 0.02, g); k.focus = A.label(k, [p.sign[0]], 2.6, 0.7, p.sign[1], p.sign[2], sx, 3.1, -5.33); g.userData.placeSign = true; k.focus!.removeFromParent(); k.focus!.position.set(0, 3.1, 0.07); g.add(k.focus!); }
   }
   ROOM = p.indoor ? { z0, hx } : null; SNOWY = !p.indoor && surfaceOf(`${p.name} ${p.desc ?? ""}`, false, hex(p.ground, 0x7cc95a), p.floor ? hex(p.floor, 0x9a9a9e) : undefined) === "snow";
   PLACE = `${p.name} ${p.desc ?? ""}`;   // las pantallas echan lo que toca en este sitio
@@ -200,13 +202,14 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     const X = fixed ? fixed.get(pr) ?? x : tuck && Math.abs(x) >= 2.2 && z > z0 && z < -0.9 && !o?.stay ? tuckIn(A, k, f, x, z, ry ?? 0, o ?? {}, z0, sight) : x;   // en vertical solo se ven ±2 m: lo propio del sitio, arrimado al centro
     const Z = kind === "neon" && p.indoor && !ry && z - z0 < 0.32 ? z0 + 0.3 : z;   // colgado de la pared, no dentro de ella (salía a rayas)
     const n0 = k.s?.children?.length ?? 0;
-    withFaceLife(k, Math.round(x * 7 + z * 13), () => f(A, k, X, Z, ry ?? 0, o ?? {}));
+    withFaceLife(k, Math.round(x * 7 + z * 13), () => f(A, k, X, Z, ry ?? 0, o ?? {}), BEAT);
     if (k.s?.children) made.push({ pr, x: X, objs: k.s.children.slice(n0) });
   }
   if (sight) {   // nada delante de un cartel: si algo lo tapa, se monta otra vez con esa pieza a un lado
     const xs = new Map<unknown, number>(made.map((m) => [m.pr, m.x])), moved = stepAside(A, name, made, p.indoor ? hx - 0.2 : 9);
     ASIDE.set(name, xs); if (moved.size) { moved.forEach((x, pr) => xs.set(pr, x)); return build(A, p, name, z0, hx); }
   }
+  if (has("tight_frame") && k.s?.children && A.baseCam) seatSigns(A, k, name, made, { z0, hx, indoor: !!p.indoor, win: winAt });
   // relleno automático si la franja que se ve detrás del protagonista está pobre (19-12-2026)
   const cam = A.CAMS[name] as { stand: number; pos?: [number, number, number] };
   if (p.indoor && p.sign && k.focus?.userData.kind === "sign") clearSign(A, k, k.focus, cam?.pos ?? [0, 1.5, (cam?.stand ?? 0.8) + 7]);
@@ -233,9 +236,9 @@ function sightOf(A: O, name: string) {
   const corners = (b: O, dx = 0) => [b.min.x + dx, b.max.x + dx].flatMap((x: number) => [b.min.y, b.max.y].flatMap((y: number) => [b.min.z, b.max.z].map((z: number) => new THREE.Vector3(x, y, z))));
   const parts = (objs: O[]): Part[] => { const out: Part[] = []; objs.forEach((o) => { o.updateMatrixWorld(true); o.traverse((q: O) => { if (!q.isMesh || q.userData.plane || !q.visible || (q.parent?.isMesh && q.geometry === q.parent.geometry) || (q.material?.transparent && (q.material.opacity ?? 1) < 0.5)) return; const b = new THREE.Box3().setFromObject(q); if (!b.isEmpty()) out.push({ b, r: rect(corners(b)) }); }); }); return out; };
   /** carteles de verdad (0,85 m o más, de cara y casi enteros en el cuadro) */
-  const signs = (objs: O[]): Rect[] => { const out: Rect[] = []; objs.forEach((o) => { o.updateMatrixWorld(true); o.traverse((q: O) => { if (typeof q.userData.texto !== "string" || q.userData.texto.trim().length < 3 || q.userData.noInk) return; const g = q.geometry.parameters, sc = q.getWorldScale(new THREE.Vector3()); if (g.width * sc.x < 0.85) return;
+  const signs = (objs: O[]): Rect[] => { const out: Rect[] = []; objs.forEach((o) => { o.updateMatrixWorld(true); o.traverse((q: O) => { if (typeof q.userData.texto !== "string" || q.userData.texto.trim().length < 3 || q.userData.noInk) return; const [gw, gh] = plate(q), sc = q.getWorldScale(new THREE.Vector3()); if (gw * sc.x < 0.85) return;
     const nrm = new THREE.Vector3(0, 0, 1).transformDirection(q.matrixWorld), c = q.getWorldPosition(new THREE.Vector3()); if (nrm.dot(eye.clone().sub(c).normalize()) < 0.6) return;
-    const r = rect([[-1, -1], [1, 1], [-1, 1], [1, -1]].map(([a, b]) => q.localToWorld(new THREE.Vector3(a * g.width * 0.47, b * g.height * 0.42, 0)))); if (Math.min(r.u1, 1) - Math.max(r.u0, -1) > 0.6 * (r.u1 - r.u0) && r.v1 < 1.02) out.push(r); }); }); return out; };
+    const r = rect([[-1, -1], [1, 1], [-1, 1], [1, -1]].map(([a, b]) => q.localToWorld(new THREE.Vector3(a * gw * 0.47, b * gh * 0.42, 0)))); if (Math.min(r.u1, 1) - Math.max(r.u0, -1) > 0.6 * (r.u1 - r.u0) && r.v1 < 1.02) out.push(r); }); }); return out; };
   /** trozos que quedan por delante de un cartel y, de 65 puntos del cartel, cuántos tapan (más de 3 = un 6 %) */
   const before = (r: Rect, ps: Rect[]) => ps.filter((q) => q.d < r.d - 0.1 && q.u1 > r.u0 && q.u0 < r.u1 && q.v1 > r.v0 && q.v0 < r.v1);
   const covers = (r: Rect, ps: Rect[]) => { const f = before(r, ps); let hit = 0; if (f.length) for (let a = 0; a < 13; a++) for (let b = 0; b < 5; b++) { const u = r.u0 + ((a + 0.5) / 13) * (r.u1 - r.u0), v = r.v0 + ((b + 0.5) / 5) * (r.v1 - r.v0); if (f.some((q) => u > q.u0 && u < q.u1 && v > q.v0 && v < q.v1)) hit++; } return hit; };
@@ -253,6 +256,52 @@ function stepAside(A: O, name: string, made: Placed[], xMax: number): Map<unknow
     const moved = m.parts.map((q) => S.rect(S.corners(q.b, dx))); if (signs.some((g) => g.i !== j && g.i !== i && S.covers(g.r, moved) >= 4)) return;   // ni que tape otro cartel
     out.set(m.pr, +(m.x + dx).toFixed(2)); });
   return out;
+}
+
+/** Ancho y alto de la chapa de un letrero. */
+const plate = (q: O): [number, number] => [q.userData.tw ?? q.geometry.parameters?.width ?? 1, q.userData.th ?? q.geometry.parameters?.height ?? 0.5];
+/** CADA CARTEL, DONDE SE LEE (24-12-2026, repaso entero del motor). El cartel del sitio colgaba a 2,55 m (3,1 en las salas hondas y en los postes de la
+ *  calle): en el plano cae justo detrás del titular, así que en 153 sitios no se leía nunca, y el nombre del sitio suele ser medio chiste. Ahora
+ *  cada cartel colgado (el del sitio, un neón, un póster) prueba alturas, lados y, si es ancho, tamaños, y se queda donde más se lee: debajo del
+ *  titular, dentro del cuadro, sin una pieza delante, sin pisar una ventana ni un mueble, y fuera de los sitios donde se pone él (casi
+ *  siempre a la izquierda del centro). Si ya se lee, no se mueve. Se calcula una vez por sitio y siempre sale lo mismo. */
+const STANDS: [number, number][] = [[0.3, 0.5], [0.45, 0.35], [0.7, 0.15]];   // dónde se coloca él (x en pantalla) y cuántas veces
+const SEATS = new Map<string, Map<number, [number, number, number]>>();
+export const signSeats = (name: string) => SEATS.get(name);
+function seatSigns(A: O, k: O, name: string, made: Placed[], room: { z0: number; hx: number; indoor: boolean; win: number[] }) {
+  const { THREE } = A, main = (k.s.children as O[]).find((o) => o.userData.placeSign) ?? null;
+  const put = (objs: O[], [dx, dy, sc]: [number, number, number], isMain: boolean) => objs.forEach((o) => {
+    if (isMain) { o.position.x += dx; o.position.y += dy; o.scale.multiplyScalar(sc); return; }
+    const w = new THREE.Group(); w.position.set(dx, dy, 0); w.userData = { ...o.userData }; ["texto", "tw", "th", "sign"].forEach((q) => delete w.userData[q]); ["kind", "wallSign"].forEach((q) => delete o.userData[q]); w.name = o.name; k.s.remove(o); w.add(o); k.s.add(w); });   // envuelta: si la pieza se mueve sola, sigue moviéndose desde aquí
+  const known = SEATS.get(name), seat = known ?? new Map<number, [number, number, number]>(); if (!known) SEATS.set(name, seat);
+  if (!known) {
+    k.s.updateMatrixWorld(true);
+    const S = sightOf(A, name), cam = A.baseCam(name), me = A.personWorld(name, 0.5, 0.33, 0, 0), at = (y: number) => new THREE.Vector3(me.X, y, me.Z).project(cam), hd = at(1.36), rv = at(1.74).y - hd.y, ru = rv * 1.12 * 16 / 9, feet = at(0).y;
+    const hid = (u: number, v: number) => STANDS.reduce((a, [fx, w]) => { const du = u - hd.x - (fx - 0.5) * 2; return a + (Math.hypot(du / ru, (v - hd.y) / rv) < 1 || (v < hd.y && v > feet && Math.abs(du) < 0.95 * ru) ? w : 0); }, 0);
+    const hull = (ps: Part[]) => { const b = new THREE.Box3(); ps.forEach((q) => b.union(q.b)); return b; };
+    const TOP = 1 - 2 * 672 / 1920, pieces = made.map((m) => ({ objs: m.objs, parts: S.parts(m.objs) }));
+    const wins = room.win.map((x) => { const b = new THREE.Box3(new THREE.Vector3(x - 0.86, 0.95, room.z0), new THREE.Vector3(x + 0.86, 2.55, room.z0 + 0.35)); return { b, r: { ...S.rect(S.corners(b)), d: 1e9 } }; });
+    const text = (objs: O[]) => { const out: O[] = []; objs.forEach((o) => o.traverse((q: O) => { if (q.isMesh && typeof q.userData.texto === "string" && q.userData.texto.trim().length > 1 && !q.userData.noInk) out.push(q); })); return out; };
+    const jobs = [...(main ? [{ i: -1, objs: [main], parts: S.parts([main]) }] : []), ...pieces.map((q, i) => ({ i, ...q }))].filter((j) => { if (!text(j.objs).length) return false; if (j.i < 0) return true;
+      const b = hull(j.parts); return room.indoor && !b.isEmpty() && b.min.y > 0.6 && b.min.z < room.z0 + 0.7; });
+    let whole: O[] | undefined;   // cada pieza entera: un poste no se mete en el hueco de un puesto
+    for (const j of jobs) {
+      const pole = j.i < 0 && !room.indoor, box = hull(j.parts), o0 = j.objs[0], c = pole ? new THREE.Vector3(o0.position.x, 0, o0.position.z) : box.getCenter(new THREE.Vector3());
+      const pts = text(j.objs).filter((q) => new THREE.Vector3(0, 0, 1).transformDirection(q.matrixWorld).z > 0.5).flatMap((q) => { const [w, h] = plate(q); return [...Array(11)].flatMap((_, a) => [-0.36, 0, 0.36].map((b) => q.localToWorld(new THREE.Vector3(((a + 0.5) / 11 - 0.5) * 0.92 * w, b * h, 0)))); }); if (!pts.length) continue;
+      const rest = [...pieces.filter((_, i) => i !== j.i).flatMap((q) => q.parts), ...wins, ...jobs.filter((q) => q.i < 0 && q !== j).flatMap((q) => q.parts)], mv = (v: O, dx: number, dy: number, sc: number) => new THREE.Vector3(c.x + (v.x - c.x) * sc + dx, c.y + (v.y - c.y) * sc + dy, v.z);
+      const alive = made.filter((m) => m.objs.some((o) => ["animal", "person", "vehicle", "crowd"].includes(o.userData.kind))).map((m) => hull(S.parts(m.objs)).expandByVector(new THREE.Vector3(1.6, 0, 0.5)));   // lo que se mueve, con sitio para moverse
+      const zc = pts[0].z, dl = S.eye.distanceTo(new THREE.Vector3(c.x, 1.6, zc)), front = rest.filter((q) => q.r.d < dl - 0.1).map((q) => q.r);
+      const score = (dx: number, dy: number, sc: number) => { let ok = 0, cut = 0; for (const q of pts) { const n = mv(q, dx, dy, sc).project(cam); if (Math.abs(n.x) > 0.95) { cut++; continue; } if (n.y > TOP) continue; if (front.some((r) => n.x > r.u0 && n.x < r.u1 && n.y > r.v0 && n.y < r.v1)) { cut++; continue; } ok += 1 - hid(n.x, n.y); } return cut > 0.1 * pts.length ? -1 : ok / pts.length; };   // a medias detrás de un mueble queda peor que detrás del titular
+      const fits = (dx: number, dy: number, sc: number) => { if (mv(new THREE.Vector3(c.x, box.max.y, zc), dx, dy, sc).project(cam).y > 0.316) return false; const b = new THREE.Box3(mv(box.min, dx, dy, sc), mv(box.max, dx, dy, sc)); if (room.indoor && (b.min.y < 1.0 || b.max.x > room.hx - 0.1 || b.min.x < 0.1 - room.hx)) return false; if (pole) { b.expandByScalar(0.06); if (alive.some((q) => q.intersectsBox(b)) || (whole ??= pieces.map((q) => hull(q.parts))).some((q) => !q.isEmpty() && q.intersectsBox(b))) return false; } else b.expandByScalar(-0.012); return !rest.some((q) => q.b.intersectsBox(b)); };
+      const now = Math.max(0, score(0, 0, 1)); let best: [number, number, number] | null = null, top = now + 0.14; if (now > 0.86) continue;
+      for (const sc of j.i < 0 ? [1, 0.85, 0.72, 0.6, 0.5] : [1]) for (let a = -15; a <= 15; a++) for (let b = 0; b <= 16; b++) { const dx = pole ? 0.25 * a - c.x : 0.2 * a, dy = -0.1 * b, r = score(dx, dy, sc) - 0.035 * Math.abs(pole ? 0 : dx) - 0.03 * Math.abs(dy) - 0.35 * (1 - sc); if (r > top && fits(dx, dy, sc)) { top = r; best = [+dx.toFixed(2), +dy.toFixed(2), sc]; } }
+      if (best) { seat.set(j.i, best); const B = best; j.parts = j.parts.map((q) => { const b = new THREE.Box3(mv(q.b.min, ...B), mv(q.b.max, ...B)); return { b, r: S.rect(S.corners(b)) }; }); if (j.i >= 0) pieces[j.i].parts = j.parts; }
+    }
+  }
+  seat.forEach((d, i) => put(i < 0 ? [main as O] : made[i].objs, d, i < 0)); if (!seat.size && !main) return; k.s.updateMatrixWorld(true);
+  if (main && seat.has(-1)) { main.userData.poleSign = false; }
+  if (!room.indoor) return; const taken = [...(main ? [main] : []), ...[...seat.keys()].flatMap((i) => (i < 0 ? [] : made[i].objs.map((o) => o.parent as O)))].map((o) => new THREE.Box3().setFromObject(o).expandByScalar(0.05));
+  for (const o of [...k.s.children] as O[]) if (o.name === "cuadro" || o.name === "reloj") { const b = new THREE.Box3().setFromObject(o); if (taken.some((q) => q.intersectsBox(b))) o.removeFromParent(); }
 }
 
 /** LO PROPIO DEL SITIO, A LA VISTA (24-12-2026, repaso de los 468 escenarios): en unas 60 salas las piezas que dicen dónde estamos (el horno de la
@@ -1572,7 +1621,7 @@ export const PROPS: Record<string, PropFn> = {
    *  duerme en el sofá, espera sentado, mira o vigila: nada de personajes hechos con bolas y cajas. `who`: santa, dad, mom, grandma, brother,
    *  sister, cop, boss, doctor, cashier, dog, cat…; `pose` y `mood`, los de los beats; `y` = altura del asiento o la cama; `ry` = hacia dónde mira. */
   actor(A, k, x, z, ry, o) { const g = G(k, x, z, ry, o.y ? "mascot" : "person"); g.userData.air = true; const q = k.group(0, o.y ?? 0, 0, g); if (o.s) q.scale.setScalar(o.s); if (!A.setActor || !k.s) return; const e = A.setActor(k, String(o.who ?? "dad"), { ...o, fx: (((x * 7.3 + z * 3.1) % 1) + 1) % 1 }); if (!e) return; e.root.removeFromParent(); q.add(e.root); e.run(0); k.ups.push((t: number) => e.run(t)); },
-  santa_couch(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sofa"), c = C(o, "c", 0x3a7a8a), d = A.shade(c, 0.86);   // Papá Noel dormido a pierna suelta (24-12-2026): el del reparto, tumbado, con la barriga que sube y baja y su burbuja
+  santa_couch(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sofa"); g.userData.busy = !o.empty; const c = C(o, "c", 0x3a7a8a), d = A.shade(c, 0.86);   // Papá Noel dormido a pierna suelta (24-12-2026): el del reparto, tumbado, con la barriga que sube y baja y su burbuja
     k.box(2.7, 0.34, 0.95, d, 0, 0.21, 0, 0.09, g); [-0.62, 0.62].forEach((q) => k.box(1.2, 0.2, 0.86, c, q, 0.46, 0.03, 0.09, g)); k.box(2.7, 0.66, 0.24, c, 0, 0.72, -0.4, 0.1, g); [-1.32, 1.32].forEach((q) => { k.box(0.26, 0.66, 0.98, d, q, 0.36, 0, 0.1, g); }); [-1.2, 1.2].forEach((a) => [-0.36, 0.36].forEach((b) => k.cyl(0.035, 0.025, 0.08, 0x3a2414, a, 0.04, b, g, 8))); if (o.empty) return;
     const m = k.group(0.62, 0.6, 0.06, g), e = A.setActor?.(k, "santa", { pose: "lie", mood: "dead", fx: 0.3 }); if (!e) return; m.rotation.y = Math.PI / 2; e.root.removeFromParent(); m.add(e.root); e.run(0);
     const bu = new A.THREE.Mesh(new A.THREE.SphereGeometry(0.09, 16, 12), new A.THREE.MeshBasicMaterial({ color: 0xdff2ff, transparent: true, opacity: 0.55, depthWrite: false })); g.add(bu); const Z = [0, 1, 2].map(() => { const l = k.group(0, 0, 0, g); l.userData.air = true; k.box(0.18, 0.045, 0.03, 0xffffff, 0, 0.08, 0, 0.008, l); k.box(0.18, 0.045, 0.03, 0xffffff, 0, -0.08, 0, 0.008, l); const dg = k.box(0.2, 0.045, 0.03, 0xffffff, 0, 0, 0, 0.008, l); dg.rotation.z = 0.82; return l; });

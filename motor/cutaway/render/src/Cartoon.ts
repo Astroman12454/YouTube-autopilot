@@ -366,7 +366,9 @@ export function buildRide(scene: THREE.Scene, kind: string) {
 export function headWorld(root: THREE.Object3D): THREE.Vector3 | null {
   const head = memo(root, "head", () => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h as THREE.Object3D | null; });
   if (!head) return null; head.updateWorldMatrix(true, false);
-  const box = new THREE.Box3().setFromObject(head); return new THREE.Vector3((box.min.x + box.max.x) / 2, box.max.y, (box.min.z + box.max.z) / 2);
+  // solo lo que se ve y sin sombreros (24-12-2026): `setFromObject` cuenta también lo invisible, así que en cuanto un vídeo usaba un sombrero, los ocho
+  // que se construyen contaban en todos los planos siguientes y los signos, el sudor y las estrellas subían detrás del titular
+  const box = headBox(head); return new THREE.Vector3((box.min.x + box.max.x) / 2, box.max.y, (box.min.z + box.max.z) / 2);
 }
 function starGeo() { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 0.035 : 0.08; (i ? s.lineTo : s.moveTo).call(s, Math.cos(a) * r, -Math.sin(a) * r); } return new THREE.ExtrudeGeometry(s, { depth: 0.02, bevelEnabled: false }); }
 
@@ -379,8 +381,10 @@ export function buildDizzy(scene: THREE.Scene) {
     stars.forEach((s, i) => { const a = t * 5 + (i * Math.PI * 2) / 5; s.position.set(Math.cos(a) * 0.32, 0.05 * Math.sin(a * 2), Math.sin(a) * 0.32); s.rotation.set(0, -a, 0); });
   } };
 }
-export const dizzyOn = (pose: string, take: string | undefined, bt: number) =>
-  (pose === "fall" && bt > 0.9) || pose === "lie" || (take === "flat" && bt > 0.75 && bt < 2.5);
+/** Tumbado a gusto (contento, chulo, aburrido, colocado) o durmiendo no se ven estrellas: son del que se ha dado un golpe (24-12-2026). */
+const COMFY = new Set(["happy", "smug", "bored", "love", "stoned", "neutral"]);
+export const dizzyOn = (pose: string, take: string | undefined, bt: number, mood = "", asleep = false) =>
+  (pose === "fall" && bt > 0.9) || (pose === "lie" && !asleep && !COMFY.has(mood)) || (take === "flat" && bt > 0.75 && bt < 2.5);
 
 /** Lo que se dibuja DESPUÉS de la tinta (24-12-2026): los signos y la estrella de golpe no dejan huella de profundidad, así que las líneas de tinta de
  *  lo que hay detrás (ladrillos, guirnaldas) les pasaban por encima. Van en su capa y se pintan al final, sobre la imagen terminada. */
@@ -659,15 +663,18 @@ export function buildStream(scene: THREE.Scene, hide: Set<THREE.Material>, kind:
     const wide = (c2: string) => { const cv = document.createElement("canvas"); cv.width = 384; cv.height = 128; const c = cv.getContext("2d")!; c.font = "900 92px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
       c.lineWidth = 14; c.strokeStyle = "#ffffff"; c.strokeText(txt, 192, 68); c.fillStyle = c2; c.fillText(txt, 192, 68); const t2 = new THREE.CanvasTexture(cv); t2.colorSpace = THREE.SRGBColorSpace; return t2; };
     const T = [wide("#ff3b30"), wide("#ff8a00")], ws = [...Array(4)].map((_, i) => sprite(T[i % 2], hide, scene));
-    return { update(on: boolean, p: THREE.Vector3 | null, t: number) {
+    return { update(on: boolean, p: THREE.Vector3 | null, t: number, side = 1) { void side;
       ws.forEach((s, i) => { s.visible = on && !!p; if (!s.visible || !p) return; const u = (t * 1.1 + i / 4) % 1, sd = i % 2 ? 1 : -1, row = Math.floor(i / 2) - 0.5;
         s.position.set(p.x + sd * (0.75 + 1.0 * u), p.y - 0.55 + row * 0.3 + 0.06 * Math.sin(t * 9 + i), p.z + 0.2); const k = u < 0.12 ? u / 0.12 : u > 0.82 ? (1 - u) / 0.18 : 1;
         s.scale.set(0.72 * k, 0.24 * k, 1); }); } };
   }
-  const ss = [...Array(9)].map(() => sprite(tex, hide, scene));
-  return { update(on: boolean, p: THREE.Vector3 | null, t: number) {
-    ss.forEach((s, i) => { s.visible = on && !!p; if (!s.visible || !p) return; const u = (t * 0.55 + i / 9) % 1, sd = (i % 3) - 1;
-      s.position.set(p.x + sd * 0.35 + 0.12 * Math.sin(t * 3 + i), p.y - 0.3 + 1.4 * u, p.z + 0.15); const k = u < 0.15 ? u / 0.15 : u > 0.8 ? (1 - u) / 0.2 : 1; s.scale.setScalar(0.4 * k * (kind === "zzz" ? 0.7 + u : 1)); });
+  // 24-12-2026 (vídeo real de las palomitas: nueve zetas enormes detrás del titular y encima de su cara). Las zetas salen de una en una de la cabeza,
+  // crecen y se van en diagonal hacia el lado libre del cuadro; corazones, notas y billetes suben a los lados. Nada llega al titular ni pisa la cara.
+  const zz = kind === "zzz", N = zz ? 4 : 8, ss = [...Array(N)].map(() => sprite(tex, hide, scene));
+  return { update(on: boolean, p: THREE.Vector3 | null, t: number, side = 1) {
+    ss.forEach((s, i) => { s.visible = on && !!p; if (!s.visible || !p) return; const u = (t * (zz ? 0.42 : 0.5) + i / N) % 1, k = u < 0.12 ? u / 0.12 : u > 0.82 ? (1 - u) / 0.18 : 1;
+      if (zz) { s.position.set(p.x + side * (0.42 + 0.75 * u + 0.05 * Math.sin(u * 9 + i)), p.y + 0.02 + 0.4 * Math.sin(u * Math.PI / 2), p.z + 0.2); s.scale.setScalar(k * (0.17 + 0.3 * u)); (s.material as THREE.SpriteMaterial).rotation = side * -0.16 * Math.sin(u * 6 + i); return; }
+      const sd = i % 2 ? 1 : -1, col = Math.floor(i / 2) % 2; s.position.set(p.x + sd * (0.6 + 0.3 * col + 0.07 * Math.sin(t * 2.6 + i * 1.7)), p.y - 0.85 + 1.2 * u, p.z + 0.2); s.scale.setScalar(k * (0.24 + 0.06 * ((i * 5) % 3)) * (1 + 0.1 * Math.sin(t * 7 + i))); (s.material as THREE.SpriteMaterial).rotation = 0.22 * Math.sin(t * 2.2 + i * 2.1); });
   } };
 }
 

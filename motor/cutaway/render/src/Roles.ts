@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { openCoat, patch, stick, strap, type Trunk } from "./Wear";
 import { beardGeo, mustache, tuftGeo } from "./Hair";
+import { floppyHat } from "./Hats";
 
 type P = THREE.Object3D;
 export type Tailor = {
@@ -81,9 +82,7 @@ export function policeCap(k: Tailor, head: P, y: number, r: number, color: numbe
 }
 /** Gorro de Papá Noel: ribete de algodón, capucha que se dobla hacia un lado y la borla en la misma punta. */
 export function santaHat(k: Tailor, head: P, y: number, r: number) {
-  const W = 0xf6f6f2, brim = k.mesh(new THREE.TorusGeometry(r, 0.065, 12, 32), W, 0, y, -0.01, 0.01, head); brim.rotation.x = Math.PI / 2 - 0.08;
-  const cone = k.mesh(tuftGeo(0.52, r * 1.01, 0.85), 0xd6262e, 0, y + 0.08, -0.02, 0.028, head); cone.rotation.set(-0.1, 0, -0.08);
-  k.mesh(new THREE.SphereGeometry(0.085, 20, 14), W, 0.52 * 0.85, 0.52, 0, 0.035, cone);
+  const g = k.group(0, y, -0.01, head); g.rotation.set(-0.08, 0, 0.04); floppyHat(k, g, r / 0.93);   // el mismo que se pone cualquiera (Hats.ts)
 }
 /** Barba y bigote blancos. `R` = radios de la calavera; `cy` = su centro. */
 export function santaBeard(k: Tailor, head: P, R: [number, number, number], cy: number, my: number, mz: number, len = 1.75) {

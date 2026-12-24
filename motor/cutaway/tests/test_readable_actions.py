@@ -106,7 +106,7 @@ def test_low_overlays_moved_under_the_title_and_lying_reads_from_the_side():
     info = (Path(__file__).resolve().parents[1] / "render" / "src" / "InfoScene.tsx").read_text(encoding="utf-8")
     cards = (Path(__file__).resolve().parents[1] / "render" / "src" / "BandCards.tsx").read_text(encoding="utf-8")
     assert "translate(${SW / 2 + dx},${BAND_MID})" in cards and "translate(${SW / 2},1370)" not in info + cards and "translate(${SW / 2},1440)" not in info + cards
-    assert "if (LIE_ACROSS) { body.rotation.z = 1.48 * k;" in SRC and 'setLieAcross(!bedAt && crowd?.act !== "lift");' in SRC
+    assert "if (LIE_ACROSS) { body.rotation.z = 1.48 * k;" in SRC and 'setLieAcross((!bedAt || !!bedAt.across) && crowd?.act !== "lift");' in SRC
     assert "torso.rotation.z = 0; body.position.x = 0;" in SRC          # el paso lateral del baile no se queda puesto
 
 

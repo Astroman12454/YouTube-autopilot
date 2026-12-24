@@ -80,13 +80,16 @@ function obstacles(scene: THREE.Scene, skip: THREE.Object3D[]): THREE.Box3[] {
   return out;
 }
 
-export type CrowdObj = { group: THREE.Group; act: string; lift: number; members?: ({ root: THREE.Object3D } | null)[]; update(on: boolean, X: number, Z: number, heading: number, t: number, bt: number, avoid: { x: number; z: number }[], jolt?: number): void };
+export type CrowdObj = { group: THREE.Group; act: string; lift: number; members?: ({ root: THREE.Object3D } | null)[]; update(on: boolean, X: number, Z: number, heading: number, t: number, bt: number, avoid: { x: number; z: number }[], jolt?: number, view?: CrowdView): void };
+/** Cómo se ve el plano: `u(x, y, z)` = dónde cae un punto del mundo, de lado a lado (−1…1); `id` cambia cuando cambia el plano. */
+export type CrowdView = { id: string; u: (x: number, y: number, z: number) => number };
 
 type Member = { root: THREE.Object3D; pose: (p: any, t: number, open: number, X: number, Z: number) => void };   // eslint-disable-line @typescript-eslint/no-explicit-any
 /** Grupos de hasta DETAIL_MAX personas: cada uno es un personaje completo del reparto (cara, peinado, ropa), no un monigote. */
 export const DETAIL_MAX = 24;
 export const ROWS = { n: 6, z0: 1.5, dz: 0.8, dx: 0.62, half: 1.2, grow: 0.22 };   // filas de gente detrás del protagonista, dentro del encuadre (z0 1,5: a 1,25 quedaban pegados a su espalda)
 export const SIDE_R0 = 0.86;
+const PERSON_HALF = 0.34;   // medio ancho de alguien del reparto (la cabeza es lo más ancho)
 const ACT_POSE: Record<string, [string, string[]]> = {   // acto → pose y caras posibles (cada uno la suya)
   dance: ["dance", ["happy", "smug", "happy", "love", "happy"]], cheer: ["cheer", ["happy", "shock", "happy"]], chant: ["cheer", ["happy", "angry"]],
   stare: ["stand", ["shock", "confused", "disgust", "bored"]], laugh: ["laugh", ["happy"]], point: ["point", ["happy", "smug"]],
@@ -147,26 +150,38 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
           const tb = tables.filter((tt) => Math.hypot(tt.x - c.x, tt.z - c.z) < 2.6).sort((a, b) => Math.hypot(a.x - c.x, a.z - c.z) - Math.hypot(b.x - c.x, b.z - c.z))[0];
           spots.push({ x: c.x, z: c.z, ok: true, seat: true, face: tb ? Math.atan2(tb.x - c.x, tb.z - c.z) : c.f, table: !!c.tab || (!!tb && Math.hypot(tb.x - c.x, tb.z - c.z) < TABLE_NEAR) }); });
   };
-  const layout = (X: number, Z: number, avoid: { x: number; z: number }[]) => {
+  const layout = (X: number, Z: number, avoid: { x: number; z: number }[], view?: CrowdView) => {
     hx = X; hz = Z;
     spots = []; const taken = avoid.map((a) => ({ ...a }));
+    // CADA UNO, DONDE SE LE VE (24-12-2026, vídeo real de las palomitas: «a family is staring» y el padre estaba justo detrás de Rocco, con un brazo
+    // asomando; a los de la izquierda los cortaba el borde y se quitaban). Las filas iban centradas en él, y él casi nunca está en el centro. Ahora
+    // cada sitio se mira con la cámara del plano: dentro del cuadro, sin él ni su pareja delante y sin taparse unos a otros.
+    const blk: { u: number; h: number }[] = [], span = (x: number, z: number, m: number) => { const u = view!.u(x, 1.3, z); return { u, h: Math.max(0.02, Math.abs(view!.u(x + m, 1.3, z) - u)) }; };
+    const seen = (pass: number, x: number, z: number) => { const q = span(x, z, PERSON_HALF); if (Math.abs(q.u) + 0.85 * q.h > 0.97) return null;
+      const over = (b: { u: number; h: number }) => Math.max(0, Math.min(q.u + q.h, b.u + b.h) - Math.max(q.u - q.h, b.u - b.h)) / (2 * q.h);
+      return blk.some((b, i) => over(b) > (i <= avoid.length ? [0.22, 0.4][pass] : [0.4, 0.78][pass])) ? null : q; };
+    if (view) [{ x: X, z: Z }, ...avoid].forEach((a) => blk.push(span(a.x, a.z, 0.5)));
     if (act === "lift") {   // en volandas: debajo de él, en dos filas, pegados
       for (let i = 0; i < n; i++) { const x = X + (i % 4 - 1.5) * 0.48, z = Z + (i < 4 ? -0.32 : 0.32) - 0.1; spots.push({ x, z, ok: true }); }
       return;
     }
     if (act === "follow") return;   // la conga se coloca en cada fotograma detrás de él
     if (act === "lineup") {   // en fila a los dos lados, a su altura, de frente
-      for (const dz of [-0.1, 0.35, 0.7, -0.6]) {   // la fila a su altura; si choca con el mostrador, un poco más hacia la cámara (nunca delante de él)
+      for (const inside of view ? [true, false] : [false]) { if (spots.length) break; for (const dz of [-0.1, 0.35, 0.7, -0.6]) {   // la fila a su altura; si choca con el mostrador, un poco más hacia la cámara (nunca delante de él)
         const row: { x: number; z: number }[] = [];
-        for (let k = 1; row.length < n && k < 10; k++) for (const sd of [-1, 1]) { const x = X + sd * 0.95 * k, z = Z + dz; if (row.length < n && free(x, z, 0.24, [...taken, ...row])) row.push({ x, z }); }
-        if (row.length >= Math.min(n, 4)) { row.forEach((r) => { taken.push(r); spots.push({ ...r, ok: true }); }); break; }
-      }
+        for (let k = 1; row.length < n && k < 10; k++) for (const sd of [-1, 1]) { const x = X + sd * 0.95 * k, z = Z + dz; if (row.length < n && (!inside || Math.abs(view!.u(x, 1.3, z)) < 0.86) && free(x, z, 0.24, [...taken, ...row])) row.push({ x, z }); }
+        if (row.length >= Math.min(n, inside ? 2 : 4)) { row.forEach((r) => { taken.push(r); spots.push({ ...r, ok: true }); }); break; }
+      } }
       return;
     }
     if (act === "sit_around") { seats(X, Z, taken); if (spots.length >= Math.min(n, 3)) return; }
     // LA GENTE, DONDE SE VE (23-12-2026, vídeo real del apagón: «fifty angry neighbors» y en plano salían 3). El abanico de ±79° ponía a
     // casi todos a los lados, fuera del encuadre vertical (a su altura el plano mide ~2,5 m de ancho). Primero se llenan filas detrás
     // de él, del centro hacia fuera, dentro del pasillo que ve la cámara (se ensancha hacia el fondo); los que sobren van al abanico.
+    if (view && act !== "sit_around") for (const pass of [0, 1]) for (let row = 0; row < ROWS.n + 2 && spots.length < n; row++) {
+      const z = Z - 1.3 - row * 0.62, cand = [...Array(53)].map((_, i) => ({ x: X + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.13, z }));   // de cerca de él hacia fuera
+      for (const p of cand) { if (spots.length >= n) break; const q = seen(pass, p.x, p.z); if (!q || !free(p.x, p.z, 0.26, taken)) continue; taken.push(p); spots.push({ ...p, ok: true }); blk.push(q); }
+    }
     if (act !== "sit_around") for (let row = 0; row < ROWS.n && spots.length < n; row++) {
       const z = Z - ROWS.z0 - row * ROWS.dz, half = ROWS.half + ROWS.grow * row, off = row % 2 ? ROWS.dx / 2 : 0;
       for (let i = 0; off + i * ROWS.dx <= half && spots.length < n; i++) for (const sd of (off + i * ROWS.dx === 0 ? [1] : [-1, 1])) {
@@ -194,14 +209,14 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       const x = X + sd * r, z = Z + dz; if (spots.length < n && free(x, z, 0.24, taken)) { taken.push({ x, z }); spots.push({ x, z, ok: true }); } }
     if (spots.length < Math.min(n, 4) && act !== "lineup") seats(X, Z, taken);   // sala llena de muebles: la gente, sentada en las sillas
   };
-  const update: CrowdObj["update"] = (on, X, Z, heading, t, bt, avoid, jolt = -1) => {
+  const update: CrowdObj["update"] = (on, X, Z, heading, t, bt, avoid, jolt = -1, view) => {
     group.visible = on; if (!on) { members.forEach((m) => { if (m) m.root.visible = false; }); return; }
     if (!boxes) { boxes = obstacles(scene, [group, ...skip]); const S = new THREE.Vector3();
       // la caja de la sala entera (paredes y techo en una pieza) no es un obstáculo: marca por dónde se puede estar
       rooms = boxes.filter((bx) => { bx.getSize(S); return S.x > 6 && S.z > 6 && X > bx.min.x && X < bx.max.x && Z > bx.min.z && Z < bx.max.z; });
       solids = boxes.filter((bx) => !rooms.includes(bx)); }
-    const key = `${Math.round(X * 2)}|${Math.round(Z * 2)}`;
-    if (key !== anchorKey) { anchorKey = key; layout(X, Z, avoid); }
+    const key = `${Math.round(X * 2)}|${Math.round(Z * 2)}|${view?.id ?? ""}`;
+    if (key !== anchorKey) { anchorKey = key; layout(X, Z, avoid, view); }
     const appear = Math.min(1, bt / 0.35), ease = appear * appear * (3 - 2 * appear);
     people.forEach((p, i) => {
       let x: number, z: number, ok = true;

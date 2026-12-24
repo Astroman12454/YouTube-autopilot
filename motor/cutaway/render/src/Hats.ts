@@ -4,7 +4,7 @@
  *  la propia superficie de la cara) y el bulto del pelo, y cada sombrero se apoya donde va, a su tamaño y con su dibujo. */
 import * as THREE from "three";
 import { slab, softShape } from "./Cars";
-import { santaHat, type Tailor } from "./Roles";
+import { type Tailor } from "./Roles";
 
 type P = THREE.Object3D;
 type Rnd = [number, number, number?];
@@ -23,12 +23,31 @@ export function skullOf(head: P): Skull | null {
 }
 const lathe = (pts: [number, number][], w: number, seg = 48) => new THREE.LatheGeometry(pts.map(([r, h]) => new THREE.Vector2(Math.max(0.0005, r * w), h * w)), seg);
 const bend = (g: THREE.BufferGeometry, fn: (v: THREE.Vector3) => void) => { const p = g.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); fn(v); p.setXYZ(i, v.x, v.y, v.z); } g.computeVertexNormals(); return g; };
+/** Tela con forma de cuerno: tubo que sigue unos puntos y se va estrechando, con un par de pliegues donde se dobla. */
+function taper(pts: [number, number, number][], rad: number[], w: number, rings = 30, seg = 36): THREE.BufferGeometry {
+  const c = new THREE.CatmullRomCurve3(pts.map(([x, y, z]) => new THREE.Vector3(x * w, y * w, z * w))), pos: number[] = [], idx: number[] = [], up = new THREE.Vector3(0, 0, 1), n = new THREE.Vector3(), b = new THREE.Vector3();
+  for (let i = 0; i <= rings; i++) { const u = i / rings, P = c.getPoint(u), T = c.getTangent(u), q = u * (rad.length - 1), j = Math.min(rad.length - 2, Math.floor(q)), r = (rad[j] + (rad[j + 1] - rad[j]) * (q - j)) * w;
+    n.crossVectors(T, up).normalize(); b.crossVectors(n, T).normalize(); const fold = 0.05 * Math.sin(u * PI) * Math.sin(u * 26);
+    for (let a = 0; a <= seg; a++) { const t = (a / seg) * PI * 2, R = r * (1 + fold * (0.5 - 0.5 * Math.cos(t))); pos.push(P.x + R * (Math.cos(t) * n.x + Math.sin(t) * b.x), P.y + R * (Math.cos(t) * n.y + Math.sin(t) * b.y), P.z + R * (Math.cos(t) * n.z + Math.sin(t) * b.z)); }
+    if (i) for (let a = 0; a < seg; a++) { const k0 = (i - 1) * (seg + 1) + a, k1 = k0 + seg + 1; idx.push(k0, k1, k0 + 1, k0 + 1, k1, k1 + 1); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const N = g.attributes.normal; for (let i = 0; i <= rings; i++) { const p = i * (seg + 1), q = p + seg; const x = N.getX(p) + N.getX(q), y = N.getY(p) + N.getY(q), z = N.getZ(p) + N.getZ(q), L = Math.hypot(x, y, z) || 1; [p, q].forEach((e) => N.setXYZ(e, x / L, y / L, z / L)); }   // sin costura
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); return g;
+}
 const sm = (a: number, b: number, x: number) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
 const glassy = (color: number, opacity: number) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, toneMapped: false });
 
 /** Cristal de burbuja: casi invisible de frente y blanco azulado en el borde, que es donde se ve una pecera. */
 const bubble = () => { const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: "varying float f; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.); f = 1. - abs(dot(normalize(normalMatrix * normal), normalize(-p.xyz))); gl_Position = projectionMatrix * p; }", fragmentShader: "varying float f; void main(){ gl_FragColor = vec4(mix(vec3(.72, .9, 1.), vec3(1.), f), .08 + .72 * pow(f, 3.2)); }" }); m.opacity = 0.5; return m; };
 
+/** Gorro de Papá Noel de radio `w`, con la punta caída a un lado. Lo llevan él (Roles) y quien se lo ponga. */
+export function floppyHat(k: Tailor, g: P, w: number) {
+  const red = 0xd6262e, W = 0xf6f6f2;
+  const dome = k.mesh(new THREE.SphereGeometry(0.9 * w, 32, 12, 0, PI * 2, 0, PI / 2), red, 0, 0, 0, 0.012, g); dome.scale.y = 0.6;   // lo que hay debajo del doblez: sin él se veían el pelo y las orejas
+  k.mesh(taper([[0, -0.04, 0], [-0.03, 0.22, 0], [0.04, 0.46, 0.01], [0.3, 0.68, 0.05], [0.68, 0.68, 0.12], [1.0, 0.42, 0.2], [1.16, 0.04, 0.25]], [0.93, 0.87, 0.68, 0.42, 0.29, 0.2, 0.12], w), red, 0, 0, 0, 0.026, g);
+  const br = k.mesh(new THREE.TorusGeometry(0.93 * w, 0.17 * w, 14, 44), W, 0, 0, 0, 0.012, g); br.rotation.x = PI / 2; br.scale.z = 1.12;
+  k.mesh(new THREE.SphereGeometry(0.215 * w, 18, 12), W, 1.19 * w, -0.1 * w, 0.27 * w, 0.012, g);
+}
 export function buildHats(k: Tailor, head: P, S: Skull): Record<string, P> {
   const { c, R } = S, w = R * S.f, out: Record<string, P> = {}, up = (h: number) => { const g = k.group(c.x, c.y + h * R, c.z, head); g.userData.addon = true; g.visible = false; return g; };
   const ball = (r: number, col: number, x: number, y: number, z: number, g: P, line = 0.012) => k.mesh(new THREE.SphereGeometry(r, 18, 12), col, x, y, z, line, g);
@@ -61,7 +80,9 @@ export function buildHats(k: Tailor, head: P, S: Skull): Record<string, P> {
       k.mesh(slab(softShape(pp), 0.022, 0.006), blk, 0, 0, 0, 0.012, L); [[-0.32, 0.2], [0.02, 0.09]].forEach(([x, t]) => { const q = new THREE.Mesh(new THREE.ShapeGeometry(softShape(([[x * a - 0.3 * a, -b * 0.5], [x * a - 0.3 * a + t * a * 1.6, -b * 0.5], [x * a + 0.3 * a + t * a * 1.6, b * 0.62], [x * a + 0.3 * a, b * 0.62]] as Rnd[]).map(([u, v]) => [u, v, 0.003] as Rnd)), 6), glassy(0xffffff, 0.42)); q.position.z = 0.0135; L.add(q); });
       const x0 = s * (off + a * 0.98), x1 = s * R * 1.02, z0 = 0, z1 = c.z - z + 0.02, len = Math.hypot(x1 - x0, z1 - z0), t = k.box(0.018, 0.03, len, blk, (x0 + x1) / 2, b * 0.62, (z0 + z1) / 2, 0.006, root); t.rotation.y = Math.atan2(x1 - x0, z1 - z0); });
     k.box(Math.max(0.02, 2 * (off - a * 0.9)), 0.022, 0.02, blk, 0, b * 0.55, 0.004, 0.006, root); out.sunglasses = g; }
-  { const g = up(0.6), q = k.group(0, 0, 0, g); q.scale.set(1, 0.8, 1); santaHat(k, q, 0, 0.8 * w); out.santa = g; }   // el mismo gorro de algodón de Papá Noel, con la borla en la punta
+  { // Papá Noel: gorro de tela que se dobla y cae a un lado, con la borla colgando. De pie medía lo que otra cabeza: empujaba toda la imagen
+    // hacia abajo y los pies se salían del cuadro (vídeo del sofá, 24-12-2026)
+    const g = up(0.52); g.rotation.set(-0.1, 0, 0.05); floppyHat(k, g, w); out.santa = g; }
   { // corona: aro con siete puntas, bolas, piedras y forro rojo
     const g = up(0.56), r = 0.86 * w, n = 7, N = n * 10, pos: number[] = [], idx: number[] = [], gold = 0xffc62a; g.rotation.z = -0.1; for (let i = 0; i <= N; i++) { const a = (i / N) * PI * 2, q = 1 - Math.abs((((i / N) * n) % 1) * 2 - 1), top = (0.24 + 0.4 * q) * w; pos.push(Math.sin(a) * r, 0, Math.cos(a) * r, Math.sin(a) * r * 1.09, top, Math.cos(a) * r * 1.09); if (i < N) { const b = i * 2; idx.push(b, b + 2, b + 1, b + 1, b + 2, b + 3); } }
     const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals(); const band = k.mesh(geo, gold, 0, 0, 0, 0, g); band.material = (band.material as THREE.Material).clone(); (band.material as THREE.Material).side = THREE.DoubleSide; band.castShadow = band.receiveShadow = false;

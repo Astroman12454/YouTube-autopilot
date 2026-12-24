@@ -261,7 +261,7 @@ function wallDecor(A: O, k: O, b: DressBounds, seed: number, theme = ""): number
   const ART = [["#f2a65a", "#e85a4a", "#ffe2a8"], ["#5aa8e8", "#2a5aa8", "#dff1ff"], ["#9ad08a", "#3a8a4a", "#f4f2d8"], ["#c88ae8", "#6a3aa8", "#ffd6f0"], ["#ffd23a", "#e8862a", "#2a2a35"]];
   let n = 0;
   for (let i = 0; i < 8 && n < 4; i++) {
-    const x = -2.6 + ((i * 3 + seed) % 8) * 0.74, y = 1.85 + ((seed + i) % 3) * 0.22, w = 0.7 + ((seed + i) % 3) * 0.15, h = w * 0.75;
+    const w = 0.7 + ((seed + i) % 3) * 0.15, h = w * 0.75, x = -2.6 + ((i * 3 + seed) % 8) * 0.74, y = (b.z0 < -8 ? 2.6 : 2.17) - h / 2 - ((seed + i) % 3) * 0.09;   // con el borde de arriba por debajo del titular (24-12-2026: colgaban a 1,85–2,3 m y no se veían nunca)
     const me = new THREE.Box3(new THREE.Vector3(x - w / 2 - 0.15, y - h / 2 - 0.15, wallZ - 0.1), new THREE.Vector3(x + w / 2 + 0.15, y + h / 2 + 0.15, wallZ + 0.6));
     if (busy.some((bx) => bx.intersectsBox(me))) continue;
     const pal = ART[(seed + i) % ART.length], style = (seed + i * 7) % 3;

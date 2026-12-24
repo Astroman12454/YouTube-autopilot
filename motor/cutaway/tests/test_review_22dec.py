@@ -46,7 +46,7 @@ def test_takes_do_not_cover_the_body_or_the_title():
 
 def test_lying_down_uses_the_bed_and_the_chair_does_not_grow():
     """«I lie down» en la tienda de colchones: tumbado en el suelo delante de la cama. «The boss stands up»: de pie sobre la silla."""
-    assert "export function nearestBed(" in toon and "nearestBed(b.s, w1)" in toon
+    assert "export function nearestBed(" in toon and "nearestBed(b.s, w1, " in toon
     assert "rising = false" in actions and 'posed.pose === "stand_up"' in toon and 'p2.pose === "stand_up"' in toon
 
 
