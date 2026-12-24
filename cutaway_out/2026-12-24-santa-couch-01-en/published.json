@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-24-santa-couch-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2d02cbf3f624c49fd9a549",
+      "cover_s": 19.3
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2d02cb2880381f19521415",
+      "cover_s": 19.3
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2d02cbf4651c6202f3fce3",
+      "cover_s": 19.3
+    }
+  },
+  "due_at": "2026-12-24T21:59:23.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798111944/mayday/episodes/2026-12-24-santa-couch-01-en/587ad1743f9b44e135c9.mp4"
+}
