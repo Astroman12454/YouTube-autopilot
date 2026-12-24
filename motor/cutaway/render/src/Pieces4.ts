@@ -3,6 +3,7 @@
  *  tornillo, la cafetería que se mueve al empujar la puerta, el gato que tira la luna… Reglas de Pieces.ts: de frente es +z, medidas reales,
  *  y lo que se mueve es función pura del tiempo (`k.ups`) o del beat (`BEAT.bt`). */
 import * as THREE from "three";
+import { puff } from "./FxShapes";
 import { slab, softShape } from "./Cars";
 import { BEAT } from "./Beat";
 import { bow } from "./Pieces3";
@@ -46,7 +47,7 @@ export function stinkCandle(A: O, k: O, g: O, o: O) {
   const s = o.s ?? 1, q = k.group(0, 0, 0, g); q.scale.setScalar(s); k.cyl(0.5, 0.42, 0.62, 0x6a4a2e, 0, 0.31, 0, q, 24); k.cyl(0.56, 0.56, 0.05, 0x8a6238, 0, 0.64, 0, q, 28);
   turn(k, q, [[0, 0], [0.2, 0], [0.22, 0.03], [0.22, 0.42], [0.2, 0.45], [0.17, 0.42], [0, 0.41]], 0xb0487e, 0, 0.67, 0, 28); k.box(0.28, 0.17, 0.02, CREAM, 0, 0.88, 0.215, 0.01, q); rod(k, q, [0, 1.08, 0], [0, 1.17, 0], 0.012, INK, 0);
   const f = lit(A, turn(k, q, [[0, 0], [0.045, 0.05], [0.05, 0.1], [0.025, 0.18], [0, 0.25]], 0xffb02a, 0, 1.14, 0, 14, 0), 0xffb02a, 1.0);
-  const W = [0, 1, 2, 3, 4, 5].map((i) => { const m = see(k.ball(0.09, 0x9ad04a, 0, 0, 0, q), 0.62); m.userData.air = true; m.castShadow = false; m.userData.i = i; return m; });
+  const W = [0, 1, 2, 3, 4, 5].map((i) => { const m = puff(q, i, 0.1, 0xa9d650); m.castShadow = false; m.userData.i = i; return m; });
   k.ups.push((t: number) => { f.scale.set(1 + 0.12 * Math.sin(t * 13), 1 + 0.18 * Math.sin(t * 17 + 1), 1); f.rotation.z = 0.12 * Math.sin(t * 5); W.forEach((m, i) => { const u = (t * 0.32 + i / 6) % 1; m.position.set(0.32 * Math.sin(u * 7 + i * 2), 1.4 + 1.15 * u, 0.05 * Math.cos(i)); m.scale.setScalar(Math.max(0.01, 1.5 * Math.sin(PI * u))); }); });
   focus(k, g, o, 1.0 * s, 3.2 * s);
 }
@@ -76,11 +77,19 @@ export function bikeThing(k: O, g: O, o: O) {
   k.ups.push((t: number) => { rt.rotation.y = t * 17; tr.rotation.z = t * 15; h.position.y = 0.42 + 0.14 * Math.sin(t * 2.3) + 0.35 * sm(BEAT.bt / 0.8); h.rotation.z = 0.06 * Math.sin(t * 1.7); });
 }
 /** La casa en el suelo: tablas, tejado caído, la puerta en pie y polvo. */
+/** Váter de loza: pie, taza, asiento con la tapa levantada, cisterna y su manecilla. Mira a +z. */
+export function toilet(k: O, g: O) {
+  const W = 0xf8f8f6; turn(k, g, [[0, 0], [0.15, 0], [0.14, 0.05], [0.11, 0.14], [0.15, 0.24], [0.21, 0.32], [0.225, 0.39], [0.2, 0.4], [0.16, 0.36], [0, 0.3]], W, 0, 0, 0.04, 26, 0.015).scale.z = 1.18;
+  const st = ring(k, g, 0.2, 0.032, 0xffffff, 0, 0.415, 0.04); st.rotation.x = PI / 2; st.scale.set(1, 1.18, 0.7); const lid = disc(k, g, 0.215, 0.03, 0xffffff, 0, 0.62, -0.2, 28, 0.012); lid.scale.set(1, 1, 1.1); lid.rotation.x = PI / 2 - 0.16;
+  k.box(0.46, 0.38, 0.18, W, 0, 0.62, -0.33, 0.04, g); k.box(0.5, 0.05, 0.22, 0xffffff, 0, 0.83, -0.33, 0.018, g); k.box(0.09, 0.025, 0.02, CHROME, -0.13, 0.73, -0.23, 0.006, g);
+}
 export function rubbleHouse(k: O, g: O, o: O) {
   const cs = [0xf2e2c4, 0xe4cfa6, 0xd8b98a, 0x8a5a34, 0xb0764a, 0x8a3a2a]; for (let i = 0; i < 34; i++) { const a = i * 2.4, r = 0.45 + 2.3 * Math.sqrt(rnd(i)), h = 0.95 * (1 - r / 3.1), b = k.box(0.9 + 0.9 * rnd(i + 9), 0.09, 0.24, cs[i % 6], Math.cos(a) * r, 0.08 + h * rnd(i + 4), Math.sin(a) * r * 0.42, 0.01, g); b.rotation.set(0.7 * (rnd(i + 2) - 0.5), rnd(i) * 3, 0.9 * (rnd(i + 7) - 0.5)); }
   const rf = k.group(-1.35, 0.35, -0.5, g); rf.rotation.set(0.1, 0.35, 0.5); k.box(2.3, 0.1, 1.5, 0x8a3a2a, 0, 0, 0, 0.02, rf); for (let i = 0; i < 4; i++) k.box(2.32, 0.05, 0.06, 0x6a2a1e, 0, 0.06, -0.55 + i * 0.37, 0.01, rf);
-  const d = k.group(1.35, 0, -0.5, g); d.rotation.z = 0.05; k.box(1.0, 2.0, 0.12, CREAM, 0, 1.0, 0, 0.02, d); k.box(0.78, 1.8, 0.1, 0x2a7ab0, 0, 0.92, 0.05, 0.02, d); k.ball(0.05, GOLD, 0.3, 0.95, 0.13, d); if (o.plunger !== false) { const tb = k.group(-0.1, 0.55, -0.95, g); k.box(0.44, 0.44, 0.5, 0xf8f8f6, 0, 0.2, 0, 0.12, tb); k.box(0.46, 0.42, 0.18, 0xf8f8f6, 0, 0.6, -0.2, 0.05, tb); }
-  const P = [...Array(9)].map((_, i) => { const m = k.ball(0.3, 0xe8dcc6, 0, 0, 0, g); m.userData.air = true; m.userData.i = i; m.castShadow = false; return m; }); k.ups.push(() => { const u = cl(BEAT.bt / 1.1); P.forEach((m, i) => { const a = i * 0.7; m.visible = u < 1; m.position.set(Math.cos(a) * (0.6 + 2.0 * u), 0.3 + 0.8 * u * rnd(i), 0.6 + 0.3 * Math.sin(a)); m.scale.setScalar(Math.max(0.01, 1.7 * (1 - u))); }); });
+  const d = k.group(1.35, 0, -0.5, g); d.rotation.z = 0.05; k.box(1.0, 2.0, 0.12, CREAM, 0, 1.0, 0, 0.02, d); k.box(0.78, 1.8, 0.1, 0x2a7ab0, 0, 0.92, 0.05, 0.02, d); k.ball(0.05, GOLD, 0.3, 0.95, 0.13, d); if (o.plunger !== false) { const tb = k.group(-0.1, 0.62, -0.85, g); tb.rotation.set(0.04, -0.35, 0.1); toilet(k, tb); }
+  { const ch = k.group(-2.05, 0.42, 0.1, g); ch.rotation.set(0.1, 0.3, -0.55); k.box(0.56, 0.7, 0.46, 0xb0503a, 0, 0, 0, 0.012, ch); for (let r = 0; r < 4; r++) for (let q = 0; q < 2; q++) k.box(0.24, 0.13, 0.02, r + q & 1 ? 0xc4654a : 0x9a4230, -0.13 + 0.27 * q + (r & 1 ? 0.03 : -0.03), -0.26 + 0.17 * r, 0.235, 0.004, ch); k.box(0.66, 0.1, 0.56, 0xd8d0c4, 0, 0.4, 0, 0.012, ch); }   // un trozo de chimenea
+  { const w = k.group(0.55, 0.36, 0.72, g); w.rotation.set(-0.5, 0.2, 0.28); k.box(0.7, 0.62, 0.03, 0x9fd4ee, 0, 0, 0, 0.004, w); for (const s of [-1, 1]) { k.box(0.07, 0.76, 0.07, CREAM, s * 0.36, 0, 0, 0.012, w); k.box(0.78, 0.07, 0.07, CREAM, 0, s * 0.345, 0, 0.012, w); } k.box(0.045, 0.66, 0.05, CREAM, 0, 0, 0.005, 0.008, w); k.box(0.7, 0.045, 0.05, CREAM, 0, 0, 0.005, 0.008, w); }   // y una ventana entera
+  const P = [...Array(9)].map((_, i) => { const m = puff(g, i, 0.3, 0xefe4d0); m.userData.i = i; m.castShadow = false; return m; }); k.ups.push(() => { const u = cl(BEAT.bt / 1.1); P.forEach((m, i) => { const a = i * 0.7; m.visible = u < 1; m.position.set(Math.cos(a) * (0.6 + 2.0 * u), 0.3 + 0.8 * u * rnd(i), 0.6 + 0.3 * Math.sin(a)); m.scale.setScalar(Math.max(0.01, 1.7 * (1 - u))); }); });
 }
 /** Caja de cartón de la bici con la hermana pequeña dentro (el actor lo pone el kit) y su cara impresa. */
 export function bikeBox(A: O, k: O, g: O, o: O) {
@@ -106,7 +115,7 @@ export function cafe(A: O, k: O, g: O, o: O) {
   k.box(1.4, 0.92, 0.06, CREAM, 0.5, 0.88, f + 0.02, 0.02, q); k.box(1.28, 0.8, 0.05, GLASS, 0.5, 0.88, f + 0.04, 0.01, q); [-0.3, 0.2].forEach((x, i) => cut(k, q, [[x - 0.2, -0.32], [x - 0.09 + i * 0.05, -0.32], [x + 0.17, 0.32], [x + 0.06 - i * 0.05, 0.32]], 0.01, 0xe6f7ff, 0.5, 0.88, f + 0.07, 0.002, 0)); [0.15, 0.5, 0.85].forEach((x) => { turn(k, q, [[0, 0], [0.07, 0], [0.09, 0.13], [0, 0.13]], 0xffffff, x, 0.5, f + 0.08, 16, 0.01); });
   const dx = -0.74, dw = 0.92, dh = 1.76; k.box(dw + 0.16, dh + 0.14, 0.08, CREAM, dx, dh / 2 + 0.04, f + 0.02, 0.02, q); k.box(dw, dh, 0.05, o.open ? 0xffe2a8 : 0x2a3440, dx, dh / 2, f + 0.05, 0.01, q);
   const lf = k.group(dx + dw / 2, 0, f + 0.1, q), L = k.group(-dw / 2, 0, 0, lf); [-1, 1].forEach((s) => k.box(0.1, dh, 0.07, gr, s * (dw / 2 - 0.05), dh / 2, 0, 0.01, L)); [0.09, dh - 0.07].forEach((y) => k.box(dw, 0.16, 0.07, gr, 0, y, 0, 0.01, L)); see(k.box(dw - 0.18, dh - 0.3, 0.02, 0xbfe6fa, 0, dh / 2, 0, 0.004, L), 0.45); rod(k, L, [-0.32, 0.6, 0.1], [-0.32, 0.95, 0.1], 0.028, GOLD); k.box(0.78, 0.4, 0.04, RED, 0, 1.36, 0.05, 0.03, L); tag(A, k, L, ["PULL"], 0.7, 0.33, "#d6262e", "#ffffff", 0, 1.36, 0.08);
-  const P = [...Array(12)].map((_, i) => { const m = see(k.ball(0.12, 0xe8e2d4, 0, 0, 0, q), 0.8); m.userData.air = true; m.userData.i = i; return m; });
+  const P = [...Array(12)].map((_, i) => { const m = puff(q, i, 0.14, 0xf0e8d8); m.userData.i = i; return m; });
   k.ups.push((t: number) => { lf.rotation.y = o.open ? 1.35 * sm((BEAT.bt - 0.25) / 0.5) : 0; const s = !!o.slide; q.position.y = s ? 0.014 * Math.abs(Math.sin(t * 27)) : 0; q.rotation.z = s ? 0.007 * Math.sin(t * 31) : 0; if (o.push) L.position.x = -dw / 2 + 0.008 * Math.sin(t * 40);
     P.forEach((m, i) => { m.visible = s; const u = (t * 1.5 + i / 12) % 1; m.position.set(-W / 2 + ((i * 0.37) % 1) * W - 0.6 * u, 0.06 + 0.26 * u, f + 0.12 + 0.35 * u); m.scale.setScalar(Math.max(0.01, 1.1 * Math.sin(PI * u))); }); });
 }
@@ -156,7 +165,11 @@ export function dryLake(A: O, k: O, g: O) {
 }
 /** Llamarada que le sale de la boca hacia `dir`. Va con `near: 0`. */
 export function fireBreath(A: O, k: O, g: O, o: O) {
-  const d = o.dir ?? 1, y = o.y ?? 1.28, P = [...Array(22)].map((_, i) => { const c = [0xff5a1a, 0xffb02a, 0xffe27a][i % 3], m = lit(A, k.ball(0.15, c, 0, 0, 0, g), c, 1.0); m.userData.air = true; m.castShadow = false; return m; }); k.ups.push((t: number) => { const on = sm((BEAT.bt - 0.12) / 0.2); P.forEach((m, i) => { const u = (t * 1.7 + i / 22) % 1; m.visible = on > 0.02; m.position.set(d * (0.3 + 2.3 * u * on), y + 0.35 * u * Math.sin(i * 2.1) + 0.12 * Math.sin(t * 9 + i), 0.3 + 0.3 * u * Math.cos(i * 1.7)); m.scale.setScalar(Math.max(0.01, on * (0.5 + 2.0 * u) * (1 - 0.55 * u))); }); });
+  // llamarada de dragón: tres capas de nubes, roja, naranja y amarilla, cada una más corta y más fina que la de detrás. Las de un mismo color van a la misma
+  // distancia, así que se funden en una sola silueta con su línea (eran veintidós bolas de colores: parecía una guirnalda)
+  const d = o.dir ?? 1, y = o.y ?? 1.28, L = [[12, 0xff4a16, 1, 1, 0], [11, 0xff9a1f, 0.68, 0.9, 0.09], [9, 0xffe066, 0.38, 0.74, 0.18]].map(([n, c, w, reach, z]) => ({ w, reach, z, m: [...Array(n)].map((_, i) => puff(g, i + Math.round(z * 100), 0.5, c, 0.7)) }));
+  k.ups.push(Object.assign((t: number) => { const on = sm((BEAT.bt - 0.12) / 0.2), M = BEAT.mouth, X = M ? M.x - g.position.x : d * 0.22, Y = M ? M.y : y, Z = M ? M.z - g.position.z + 0.06 : 0.3; L.forEach((l) => l.m.forEach((m, i) => { const u = (t * 1.5 + i / l.m.length) % 1, x = u * l.reach, r = (0.075 + 0.47 * Math.pow(u, 0.85)) * l.w * (1 - Math.pow(cl((u - 0.8) / 0.2), 2)); m.visible = on > 0.02;
+    m.position.set(X + d * 2.6 * x * on, Y + 0.13 * x * Math.sin(i * 2.4 + t * 5) + 0.12 * x, Z + l.z * (0.4 + 0.6 * u)); m.rotation.z = 0.8 * Math.sin(i * 3.1) + t * 1.2 * (i % 2 ? 1 : -1); m.scale.setScalar(Math.max(0.01, 2 * r * on)); })); }, { near: true })); void A;
 }
 
 // ------------------------------------------------------------------------------------------------ la puerta que no se puede soltar

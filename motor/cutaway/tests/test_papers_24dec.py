@@ -17,7 +17,7 @@ def test_a_note_is_a_paper_in_his_hands():
     assert all(float(w) <= 0.5 and float(h) <= 0.72 for w, h in re.findall(r"\{ w: ([\d.]+), h: ([\d.]+), bg:", p))   # tamaño de papel, no de cartel
     assert "heldPaper(" in k and "g.visible = BEAT.insert" in k and "BEAT.insert = !!insert; BEAT.bt = bt; b.ups.forEach" in t      # en la mano solo en el plano de detalle
     assert k.count("gift_note(A, k, x, z, ry, o) { PROPS.paper(") == 1                                                # el tablero viejo ya es un papel
-    assert "insert: false }" in src("Beat.ts") and "insert: false });" in k                                           # cada sitio se monta sin el plano anterior
+    assert "insert: false, mouth: null" in src("Beat.ts") and "insert: false });" in k                                           # cada sitio se monta sin el plano anterior
 
 
 def test_scripts_find_the_paper():

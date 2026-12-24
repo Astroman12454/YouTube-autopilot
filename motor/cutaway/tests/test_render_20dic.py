@@ -240,7 +240,7 @@ def test_hero_body_proposal_behind_its_name():
     import json, pathlib
     root = pathlib.Path(__file__).resolve().parents[1]
     assert TOON.count('const HB = has("hero_body")') == 3
-    assert TOON.count("roundShoe(k, knee,") == 6 and "bigHands([LA, RA]" in TOON
+    assert TOON.count("roundShoe(k, knee,") == 3 and TOON.count("cartoonShoe(k, ") == 5 and "bigHands([LA, RA]" in TOON   # con el acabado de serie, zapato de Shoes.ts
     exp = json.loads((root / "experiments.json").read_text())
     assert '"hero_body"' in (root / "spec.json").read_text()
     from cutaway.engine import validate

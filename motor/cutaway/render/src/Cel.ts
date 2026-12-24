@@ -227,7 +227,7 @@ export function celLines(w: number, h: number, color: THREE.Texture, normals: TH
     void main(){
       vec2 X = vec2(px.x, 0.), Y = vec2(0., px.y);
       float d0 = texture2D(tD, vUv).x, dr = texture2D(tD, vUv + X).x, dl = texture2D(tD, vUv - X).x, du = texture2D(tD, vUv + Y).x, dd = texture2D(tD, vUv - Y).x;
-      float i0 = texture2D(tC, vUv).a, ir = texture2D(tC, vUv + X).a, il = texture2D(tC, vUv - X).a, iu = texture2D(tC, vUv + Y).a, id = texture2D(tC, vUv - Y).a;
+      vec4 c0 = texture2D(tC, vUv), cr = texture2D(tC, vUv + X), cl = texture2D(tC, vUv - X), cu = texture2D(tC, vUv + Y), cd = texture2D(tC, vUv - Y); float i0 = c0.a, ir = cr.a, il = cl.a, iu = cu.a, id = cd.a;
       if (i0 > 2.5) { gl_FragColor = vec4(0.); return; } bool paint = max(max(ir, il), max(iu, id)) > 2.5; ir = ir > 2.5 ? i0 : ir; il = il > 2.5 ? i0 : il; iu = iu > 2.5 ? i0 : iu; id = id > 2.5 ? i0 : id;   // la pintura de la cara no cuenta
       float dn = min(d0, min(min(dr, dl), min(du, dd))), zn = 1. / (zk.x + zk.y * dn);
       gl_FragColor = vec4(0.); if (dn >= 1.) return;
@@ -235,16 +235,19 @@ export function celLines(w: number, h: number, color: THREE.Texture, normals: TH
       float jump = max(abs(dr + dl - 2. * d0), abs(du + dd - 2. * d0)) * abs(zk.y) * zn;   // salto, en parte de la distancia
       float metres = jump * zn, hi = max(i0, max(max(ir, il), max(iu, id))), lo = min(i0, min(min(ir, il), min(iu, id)));
       bool who = hi >= 2., some = hi >= 1.5, edge = some && lo < (who ? 2. : 1.5), other = hi - lo > 0.0015, gap = jump > (paint ? 0.0013 : 0.0042), soft = lo > 0.3 && lo < 0.5;
+      // dos piezas del sitio pegadas y del mismo color son una sola para el ojo: el rótulo pintado en una caja de cartón no lleva un recuadro alrededor
+      if (other && !some && !gap) { vec3 v = max(max(abs(cr.rgb - c0.rgb), abs(cl.rgb - c0.rgb)), max(abs(cu.rgb - c0.rgb), abs(cd.rgb - c0.rgb))); if (max(v.r, max(v.g, v.b)) < 0.05 * max(c0.r, max(c0.g, c0.b)) + 0.003) other = false; }
       float t = 0., ink = 0., far = smoothstep(7., 30., zn); vec4 n0 = texture2D(tN, vUv), nr = texture2D(tN, vUv + X), nl = texture2D(tN, vUv - X), nu = texture2D(tN, vUv + Y), nd = texture2D(tN, vUv - Y);
       if (some) { float k = who ? 1. : mix(0.72, 0.5, far);
-        if (edge && gap || gap && metres > 0.3) { t = ${LINE.out.toFixed(2)} * k; ink = 1.; } else if (other || gap) { t = ${LINE.in.toFixed(2)} * k; ink = other || paint ? 0.96 : 0.92; }
+        if (edge && gap || gap && metres > 0.3) { t = ${LINE.out.toFixed(2)} * k; ink = 1.; } else { float g = other ? 1. : smoothstep(paint ? 0.0009 : 0.0026, paint ? 0.0019 : 0.0058, jump); if (g > 0.03) { t = ${LINE.in.toFixed(2)} * k * mix(0.42, 1., g); ink = other || paint ? 0.96 : 0.92; } }
       } else if (soft) return; else if (gap || other && lo > 0.5) {
         // dos colores pegados y los dos mirando al techo (o con un par de centímetros de escalón): una mancha, una huella, una alfombra o una junta del suelo, no el borde de nada
         bool flatTop = metres < 0.5 && n0.a > 0.5 && dot(n0.xyz * 2. - 1., up) > 0.97 && min(min(dot(nr.xyz * 2. - 1., up), dot(nl.xyz * 2. - 1., up)), min(dot(nu.xyz * 2. - 1., up), dot(nd.xyz * 2. - 1., up))) > 0.97;
         if (!flatTop) { t = mix(${LINE.setNear.toFixed(2)}, ${LINE.setFar.toFixed(2)}, far); ink = mix(0.62, 0.3, far) * (gap ? 1. : 0.85); } else return; }
       if (t == 0. && n0.a > 0.5) { vec3 a = n0.xyz * 2. - 1.;
         float c = min(min(nr.a > 0.5 ? dot(a, nr.xyz * 2. - 1.) : 1., nl.a > 0.5 ? dot(a, nl.xyz * 2. - 1.) : 1.), min(nu.a > 0.5 ? dot(a, nu.xyz * 2. - 1.) : 1., nd.a > 0.5 ? dot(a, nd.xyz * 2. - 1.) : 1.));
-        if (some) { if (c < 0.62) { t = ${LINE.fold.toFixed(2)} * (who ? 1. : 0.7); ink = 0.9; } } else if (c < 0.8) { t = mix(1.05, 0.55, far); ink = mix(0.45, 0.2, far); } }
+        /* el trazo de un pliegue nace fino y engorda donde el pliegue es más hondo, como con pincel; de golpe, donde el ángulo rozaba el límite salía a puntadas */
+        if (some) { float f = smoothstep(0.7, 0.5, c); if (f > 0.02) { t = ${LINE.fold.toFixed(2)} * (who ? 1. : 0.7) * mix(0.5, 1.08, f); ink = 0.9; } } else { float f = smoothstep(0.84, 0.7, c); if (f > 0.02) { t = mix(1.05, 0.55, far) * mix(0.5, 1., f); ink = mix(0.45, 0.2, far); } } }
       gl_FragColor = vec4(t * ${k.toFixed(4)} / 8., ink, 0., 1.);
     }`, { tC: { value: color }, tN: { value: normals }, tD: { value: depth }, px, zk, up });
   const R = Math.max(2, Math.ceil(LINE.out * k)), taps = [...Array(2 * R + 1)].map((_, i) => i - R);
@@ -261,7 +264,10 @@ export function celLines(w: number, h: number, color: THREE.Texture, normals: TH
 
 /** La línea sobre el color ya iluminado: la del personaje, negra; la del fondo, del color de la pieza oscurecido. */
 export const CEL_INK_GLSL = `uniform sampler2D tL;
-  vec3 inked(vec3 c){ vec4 e = texture2D(tL, vUv); float a = clamp(e.x / (2. * max(e.z, 0.5)) + 0.5, 0., 1.); if (a <= 0.) return c;
+  float inkAt(vec2 o){ vec4 q = texture2D(tL, vUv + o * pn); return clamp(q.x / (2. * max(q.z, 0.5)) + 0.5, 0., 1.); }
+  vec3 inked(vec3 c){ vec4 e = texture2D(tL, vUv); if (e.x < -50.) return c;
+    // el borde se encuentra de píxel en píxel y una línea casi vertical va dando saltos: la media con los cuatro vecinos quita los dientes y el corte la deja igual de firme
+    float a = smoothstep(0.1, 0.84, 0.36 * inkAt(vec2(0.)) + 0.16 * (inkAt(vec2(1., 0.)) + inkAt(vec2(-1., 0.)) + inkAt(vec2(0., 1.)) + inkAt(vec2(0., -1.)))); if (a <= 0.) return c;
     // por dentro de algo casi negro (unas manos negras, un traje, el pelo) la línea va clara, como en los dibujos: negra no se vería dónde acaba cada dedo
     float dark = (1. - smoothstep(0.028, 0.06, dot(c, vec3(0.2126, 0.7152, 0.0722)))) * (1. - smoothstep(0.93, 0.95, e.y));
     vec3 self = c * vec3(0.2, 0.15, 0.2), black = mix(vec3(0.012, 0.008, 0.016), c * 2.4 + vec3(0.03, 0.03, 0.045), dark); return mix(c, mix(self, black, smoothstep(0.62, 0.96, e.y)), a * mix(e.y * 1.35, 1., smoothstep(0.5, 0.75, e.y))); }`;

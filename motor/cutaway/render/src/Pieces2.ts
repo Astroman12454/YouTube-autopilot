@@ -4,6 +4,7 @@
  *  se recolocó cada sitio (kit_places.json) con lo principal dentro de ese hueco. Mismas reglas que Pieces.ts: de frente es +z y todo es
  *  función pura del tiempo. */
 import * as THREE from "three";
+import { puff as cloudPuff } from "./FxShapes";
 import { slab, softShape } from "./Cars";
 import { turnsTo } from "./FaceLife";
 import { sided } from "./Pieces";
@@ -164,7 +165,7 @@ export function bull(k: O, g: O, buck: boolean) {
   const c = 0x5a3420, d = 0x3a2014, r = k.group(0, 0, 0, g), b = k.group(0, 1.0, 0, r); k.ball(0.5, c, 0, 0, 0, b).scale.set(1.6, 0.92, 0.88); k.ball(0.42, tint(c, 0.86), 0.42, 0.2, 0, b).scale.set(1.0, 1.0, 0.95); k.ball(0.14, d, -0.4, -0.38, 0, b);
   const h = k.group(0.92, 0.1, 0, b); k.ball(0.24, tint(c, 0.86), 0, 0, 0, h).scale.set(1.1, 1.05, 1); const mz = k.ball(0.155, 0xe8b8a0, 0.2, -0.12, 0, h); mz.scale.set(0.95, 0.8, 1.15); [-1, 1].forEach((s) => { k.ball(0.026, d, 0.335, -0.1, s * 0.06, h); pipe(k, h, [[-0.02, 0.16, s * 0.15], [0.0, 0.24, s * 0.34], [0.1, 0.42, s * 0.42]], 0.06, 0xf4ead0, 0.012, 12); k.ball(0.062, 0xffffff, 0.15, 0.08, s * 0.115, h); k.ball(0.032, INK, 0.2, 0.07, s * 0.12, h); const br = k.box(0.05, 0.035, 0.14, d, 0.18, 0.155, s * 0.115, 0.01, h); br.rotation.x = s * 0.55; const e = k.ball(0.07, c, -0.1, 0.1, s * 0.27, h); e.scale.set(0.6, 0.6, 1.4); }); const ring = k.mesh(new THREE.TorusGeometry(0.06, 0.014, 8, 18), 0xe8b23a, 0.34, -0.2, 0, 0.008, h) as THREE.Mesh; ring.rotation.y = PI / 2;
   const legs = [[0.5, 0.24], [0.5, -0.24], [-0.52, 0.24], [-0.52, -0.24]].map(([x, z]) => { const l = k.group(x, 0.86, z, r); turn(k, l, [[0.08, -0.86], [0.07, -0.5], [0.13, -0.1], [0.14, 0.08]], c, 0, 0, 0, 12); k.cyl(0.08, 0.095, 0.1, INK, 0, -0.81, 0, l, 12); return l; });
-  const tail = k.group(-0.78, 0.16, 0, b); pipe(k, tail, [[0, 0, 0], [-0.1, -0.05, 0], [-0.14, -0.4, 0]], 0.024, c, 0.014, 12); k.ball(0.055, d, -0.14, -0.46, 0, tail).scale.y = 1.5; const puff = [0, 1].map((i) => { const p = k.ball(0.09, 0xf4f4f4, 1.35, 0.9, i ? 0.12 : -0.12, r); p.castShadow = false; p.userData.air = true; return p; });
+  const tail = k.group(-0.78, 0.16, 0, b); pipe(k, tail, [[0, 0, 0], [-0.1, -0.05, 0], [-0.14, -0.4, 0]], 0.024, c, 0.014, 12); k.ball(0.055, d, -0.14, -0.46, 0, tail).scale.y = 1.5; const puff = [0, 1].map((i) => { const p = cloudPuff(r, i, 0.09, 0xf4f4f4); p.userData.air = true; return p; });
   k.ups.push((t: number) => { const u = (t % 1.9) / 1.9; tail.rotation.x = 0.7 * Math.sin(t * 5); puff.forEach((p, i) => { const q = Math.min(1, Math.max(0, (u - 0.15) / 0.3)); p.position.set(1.3 + 0.35 * q, 0.86 + 0.06 * q, (i ? 1 : -1) * (0.08 + 0.12 * q)); p.scale.setScalar(q > 0 && q < 1 ? 0.4 + 1.1 * Math.sin(q * PI) : 0.001); });
     if (buck) { const a = Math.sin(t * 5.2); r.position.y = 0.26 * Math.max(0, a); r.rotation.z = -0.3 * a; h.rotation.z = -0.25 + 0.3 * a; legs[2].rotation.z = legs[3].rotation.z = -0.9 * Math.max(0, a); legs[0].rotation.z = legs[1].rotation.z = 0.35 * Math.max(0, -a); } else { h.rotation.z = -0.25 + 0.1 * Math.sin(t * 2.1); legs[0].rotation.z = 0.7 * Math.max(0, Math.sin(t * 5.5)) * (u > 0.4 ? 1 : 0); b.rotation.z = 0.02 * Math.sin(t * 3.3); } });
   if (!buck) turnsTo(k, h, 0.8);

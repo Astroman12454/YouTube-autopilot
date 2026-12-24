@@ -111,6 +111,7 @@ export function cartoonPass(root: THREE.Object3D, p: P, t: number, rig: (q: P, t
     const s = jiggle(p, t, airY);
     c.jig.forEach((o) => {
       const base = memo(o, "jig", () => ({ rx: o.rotation.x, sx: o.scale.x, sy: o.scale.y, sz: o.scale.z }));
+      if (o.userData.jig === "pony") { o.rotation.set(0.1 * Math.sin(t * 2.3 + 1), 0, 0.05 * Math.sin(t * 1.9) + 0.34 * s); return; }   // la coleta se queda atrás en cada arranque y se mece
       if (o.userData.jig === "hat") o.rotation.x = base.rx - 0.16 * s;
       else { o.scale.set(base.sx * (1 - 0.03 * s), base.sy * (1 + 0.06 * s), base.sz * (1 - 0.03 * s)); }
     });

@@ -174,7 +174,7 @@ function sideGround(A: O, k: O, stand: number, seed: number, kind: SurfaceKind) 
         c.fillStyle = i % 3 === 0 ? `rgba(255,255,255,${.10 + (i % 4) * .03})` : `rgba(0,0,0,${.07 + (i % 5) * .02})`;
         c.beginPath(); c.ellipse(x, y, 0.9 + (i % 7) * .45, 0.5 + (i % 4) * .22, i % 3 * 0.3, 0, Math.PI * 2); c.fill(); }
       c.strokeStyle = "rgba(0,0,0,.14)"; c.lineWidth = 1;
-      if (kind === "paved" || kind === "roof") for (let j = 0; j < 6; j++) { c.beginPath(); let x = 30 + j * 40, y = 20 + (j * 37) % 200; c.moveTo(x, y); for (let q = 0; q < 5; q++) { x += 10 + (q * 7 + j) % 14 - 7; y += 14; c.lineTo(x, y); } c.stroke(); }
+      if (kind === "paved" || kind === "path" || kind === "roof") for (let j = 0; j < 6; j++) { c.beginPath(); let x = 30 + j * 40, y = 20 + (j * 37) % 200; c.moveTo(x, y); for (let q = 0; q < 5; q++) { x += 10 + (q * 7 + j) % 14 - 7; y += 14; c.lineTo(x, y); } c.stroke(); }
     }, 256 * K, 256 * K);
     m.rotation.x = -Math.PI / 2; m.position.set(side * 7.2, 0.013, stand - 6); m.receiveShadow = true; m.userData.plane = true; m.name = "suelo_lado"; k.s.add(m);
   }
@@ -185,7 +185,7 @@ function sideGround(A: O, k: O, stand: number, seed: number, kind: SurfaceKind) 
  *  hay en ese suelo de verdad: grietas, manchas de aceite, una tapa de alcantarilla y una raya pintada en el asfalto; tréboles, flores y
  *  hojas en la hierba; huellas y conchas en la arena; pisadas en la nieve; rozaduras y un charco de luz en un interior.
  *  Sutil (no compite con el personaje) y plana (no tapa nada). Determinista por sitio. */
-export type SurfaceKind = "moon" | "roof" | "paved" | "grass" | "sand" | "snow" | "dirt" | "court" | "floor" | "none";
+export type SurfaceKind = "moon" | "roof" | "paved" | "path" | "grass" | "sand" | "snow" | "dirt" | "court" | "floor" | "none";
 export function surfaceOf(text: string, indoor: boolean, ground?: number, floor?: number): SurfaceKind {
   if (/openocean|oceanrace|oceanlose/i.test(text)) return "none";   // en alta mar no hay alcantarillas ni grietas (24-12-2026)
   if (/(?:^|[^a-z])moon(?:[^a-z]|$)|lunar/i.test(text)) return "moon";   // en la Luna no hay alcantarillas ni rayas pintadas
@@ -196,7 +196,8 @@ export function surfaceOf(text: string, indoor: boolean, ground?: number, floor?
   if (indoor) return "floor";
   const g = groundKind(floor ?? ground ?? 0x7cc95a);
   if (g === "sand" && !/beach|sea|coast|island|ocean|shore|lake|pool|spring/i.test(text)) return "dirt";   // arena de rodeo o desierto: sin conchas
-  return g === "paved" ? "paved" : g;
+  if (g === "paved" && /yard|porch|lawn|garden|patio|villa|pool|zoo|market|square|plaza|\bpark\b|fair|boardwalk|harbor|wedding|castle|temple|cemetery|great ?wall/i.test(text) && !/junk|ship|rail|lumber|parking/i.test(text)) return "path";   // paseos y caminos de casa: ni alcantarilla ni rayas de aparcamiento
+  return g;
 }
 export function foreGround(A: O, k: O, stand: number, seed: number, kind: SurfaceKind, y = 0.016) {
   if (kind === "none" || kind === "floor") return;
@@ -213,14 +214,14 @@ export function foreGround(A: O, k: O, stand: number, seed: number, kind: Surfac
       for (let j = 1; j < 4; j++) { c.fillStyle = "rgba(0,0,0,.20)"; c.fillRect(0, j * 74, 512, 3); c.fillStyle = "rgba(255,255,255,.10)"; c.fillRect(0, j * 74 + 3, 512, 2); }
       for (let i = 0; i < 5; i++) { c.fillStyle = "rgba(0,0,0,.12)"; c.fillRect(R(i) * 440, R(i + 7) * 240, 50 + R(i + 3) * 50, 30 + R(i + 4) * 24); }
       for (let i = 0; i < 26; i++) dot(R(i + 100) * 512, R(i + 110) * 296, 6 + R(i + 120) * 14, 4 + R(i + 130) * 7, i % 2 ? "rgba(255,255,255,.07)" : "rgba(0,0,0,.08)", R(i)); dot(380, 200, 58, 20, "rgba(150,200,235,.28)"); dot(366, 194, 26, 7, "rgba(255,255,255,.30)");
-    } else if (kind === "paved") {
+    } else if (kind === "paved" || kind === "path") { const road = kind === "paved";
       // 24-12-2026 (vídeo del cubo de basura): las manchas de aceite eran óvalos oscuros de dos metros que parecían agujeros, y la alcantarilla, una sombra
       for (let i = 0; i < 4; i++) crack(R(i) * 400, 40 + R(i + 9) * 220, 7, "rgba(0,0,0,.26)", 1.8);
-      for (let i = 0; i < 5; i++) { const x = 50 + R(i + 20) * 410, y = 40 + R(i + 30) * 215, r = 7 + R(i + 40) * 9; for (let j = 0; j < 5; j++) dot(x + (R(i * 9 + j) - 0.5) * r * 2, y + (R(i * 9 + j + 4) - 0.5) * r * 1.3, r * (0.35 + 0.5 * R(i * 9 + j + 2)), r * (0.25 + 0.35 * R(i * 9 + j + 7)), "rgba(20,20,30,.075)", R(i + j)); }   // goterones de aceite
+      if (road) for (let i = 0; i < 5; i++) { const x = 50 + R(i + 20) * 410, y = 40 + R(i + 30) * 215, r = 7 + R(i + 40) * 9; for (let j = 0; j < 5; j++) dot(x + (R(i * 9 + j) - 0.5) * r * 2, y + (R(i * 9 + j + 4) - 0.5) * r * 1.3, r * (0.35 + 0.5 * R(i * 9 + j + 2)), r * (0.25 + 0.35 * R(i * 9 + j + 7)), "rgba(20,20,30,.075)", R(i + j)); }   // goterones de aceite
       for (let i = 0; i < 60; i++) dot(R(i + 100) * 512, R(i + 110) * 296, 1 + R(i + 120) * 2.6, 0.8 + R(i + 130) * 1.8, i % 2 ? "rgba(255,255,255,.20)" : "rgba(0,0,0,.16)", R(i));   // gravilla
-      { const X = 404, Y = 206; dot(X, Y, 24, 24, "rgba(18,20,30,.34)"); dot(X, Y, 22, 22, "rgba(124,130,146,.95)"); c.strokeStyle = "rgba(30,33,46,.9)"; c.lineWidth = 1.6; for (const r of [22, 18.4]) { c.beginPath(); c.arc(X, Y, r, 0, Math.PI * 2); c.stroke(); }
+      if (road) { const X = 404, Y = 206; dot(X, Y, 24, 24, "rgba(18,20,30,.34)"); dot(X, Y, 22, 22, "rgba(124,130,146,.95)"); c.strokeStyle = "rgba(30,33,46,.9)"; c.lineWidth = 1.6; for (const r of [22, 18.4]) { c.beginPath(); c.arc(X, Y, r, 0, Math.PI * 2); c.stroke(); }
         for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) if (Math.hypot(a * 5, b * 5) < 16) { c.fillStyle = "rgba(30,33,46,.62)"; c.fillRect(X + a * 5 - 1.5, Y + b * 5 - 1.5, 3, 3); } c.strokeStyle = "rgba(255,255,255,.42)"; c.lineWidth = 1.3; c.beginPath(); c.arc(X, Y, 20.2, Math.PI * 1.05, Math.PI * 1.6); c.stroke(); }   // tapa de alcantarilla con su aro y su dibujo
-      c.fillStyle = seed % 3 ? "rgba(255,255,255,.5)" : "rgba(255,206,58,.62)"; c.fillRect(20, 246, 200, 11); for (let i = 0; i < 26; i++) { c.fillStyle = "rgba(110,114,128,.5)"; c.fillRect(20 + R(i + 300) * 198, 246 + R(i + 310) * 9, 1 + R(i + 320) * 5, 0.8 + R(i + 330) * 1.6); }   // raya pintada, con la pintura desgastada
+      if (road) { c.fillStyle = seed % 3 ? "rgba(255,255,255,.5)" : "rgba(255,206,58,.62)"; c.fillRect(20, 246, 200, 11); } if (road) for (let i = 0; i < 26; i++) { c.fillStyle = "rgba(110,114,128,.5)"; c.fillRect(20 + R(i + 300) * 198, 246 + R(i + 310) * 9, 1 + R(i + 320) * 5, 0.8 + R(i + 330) * 1.6); }   // raya pintada, con la pintura desgastada
       for (let i = 0; i < 8; i++) dot(R(i + 60) * 512, R(i + 70) * 296, 6, 4, ["rgba(255,255,255,.6)", "rgba(214,38,46,.6)", "rgba(240,200,60,.6)"][i % 3], R(i));   // chapitas y papelitos
     } else if (kind === "court") {
       c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 8; c.beginPath(); c.moveTo(0, 230); c.lineTo(512, 230); c.stroke();

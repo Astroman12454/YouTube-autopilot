@@ -18,8 +18,8 @@ import { finishRoom, roomFinish, type RoomFinish } from "./KitSurfaces";
 import { clayFigure } from "./ClayFigures";
 import { billGeo } from "./Hair";
 import { dress, surfaceOf } from "./Dressing";
-import { finishPlainRoom } from "./Ground";
-import { frondGeo, leafShape } from "./FxShapes";
+import { finishPlainRoom, deckFloor, floorKind } from "./Ground";
+import { frondGeo, leafShape, puff, puffGeo } from "./FxShapes";
 import { anyCar, buildCar } from "./Cars";
 import { snowCaps } from "./Snow";
 import * as PC from "./Pieces";
@@ -159,9 +159,11 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     const winX = deep ? [-2.5, 2.5] : near(1.6);
     if (p.windows) winAt.push(...winX);
     const wh = p.size === "arena" ? 18 : 10;   // sala enorme: la pared del fondo llega al techo alto
-    if (p.windows && winX.length) A.wallWithHoles(k, 2 * hx + 3, wh, z0, wall, winX.map((x) => [x, 1.75, deep ? 1.5 : 1.3, 1.3]), undefined,
+    if (p.windows && winX.length) { const back = A.wallWithHoles(k, 2 * hx + 3, wh, z0, wall, winX.map((x) => [x, 1.75, deep ? 1.5 : 1.3, 1.3]), undefined,
       /\b(living ?room|bedroom|den|nursery|dining ?room|hotel|home|house|grandma|apartment|lounge)\b/i.test(p.desc ?? "") && !/office|kitchen|firehouse|white house/i.test(p.desc ?? "") ? CURTAINS[Math.abs(Math.round(hex(p.wall, 0) * 7 + hex(p.floor, 0))) % CURTAINS.length] : undefined);
-    else {
+      // 24-12-2026: las salas CON ventanas se quedaban sin acabado y su suelo llevaba la textura de la calle (tierra con manchas de dos metros, losas de hormigón con grietas)
+      if (has("clay_depth") && !p.floorTex && (fl.material as O).isMeshStandardMaterial && back && (back.material as O).isMeshStandardMaterial) finishPlainRoom(back, fl, hex(p.floor, 0xd8c8a8), 2 * hx + 3, wh, floorSize[0], floorSize[1]);
+    } else {
       const back = k.box(2 * hx + 3, wh, 0.3, wall, 0, wh / 2, z0, 0.05);
       const finish = has("clay_depth") ? roomFinish(p) : undefined;
       if (finish) {
@@ -192,7 +194,8 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   } else {
     k.light(); k.ground(hex(p.ground, 0x7cc95a));
     A.skyDome(k, p.sky?.[0] ?? "#5aa8e8", p.sky?.[1] ?? "#dff1ff", true, { text: `${name} ${p.desc ?? ""}${BARRIO(p) ? " neighborhood" : ""}`, ground: hex(p.ground, 0x7cc95a), seed: [...name].reduce((a: number, ch: string) => a * 31 + ch.charCodeAt(0) | 0, 7) >>> 0 });
-    if (p.floor) A.flat(k, hex(p.floor, 0x9a9a9e), 90, 60, 0, 0.008, -12);   // explanada (plaza, pista…) hasta detrás de la cámara
+    if (p.floor) { const fl = A.flat(k, hex(p.floor, 0x9a9a9e), 90, 60, 0, 0.008, -12);   // explanada (plaza, pista…) hasta detrás de la cámara
+      if (/cruise ?ship|\b(deck|dock|pier|boardwalk)\b/i.test(`${name} ${p.desc ?? ""}`) && floorKind(hex(p.floor, 0x9a9a9e)) === "wood") deckFloor(fl, 90, 60); }
     // cartel del sitio: Toon3D.fitPole lo mete en plano (a x −4,6 no salía casi nunca en el central)
     if (p.sign) { const sx = p.signX ?? -4.6; const g = k.solid(k.group(sx, 0, -5.4), "pole"); if (p.signX === undefined || p.name === "motel") g.userData.poleSign = true; [-0.9, 0.9].forEach((xx) => k.box(0.16, 2.8, 0.1, 0x6a6e76, xx, 1.4, 0, 0.02, g));
       k.box(2.8, 0.85, 0.12, 0x3a3a40, 0, 3.1, 0, 0.02, g); k.focus = A.label(k, [p.sign[0]], 2.6, 0.7, p.sign[1], p.sign[2], sx, 3.1, -5.33); g.userData.placeSign = true; k.focus!.removeFromParent(); k.focus!.position.set(0, 3.1, 0.07); g.add(k.focus!); }
@@ -775,7 +778,7 @@ export const PROPS: Record<string, PropFn> = {
   // efectos de escenario (backlog S7 stage_fx, 18-12-2026): humo bajo que se mueve, chorros de fuego que se encienden a ritmo y cañones de
   // confeti que disparan cada 4 s. w = ancho del escenario; todo «air» (no cuenta como sólido) y nada a la altura del personaje delante.
   stage_fx(A, k, x, z, ry, o) { const { THREE } = A; const w = o.w ?? 10, g = G(k, x, z, ry, "fx"); g.userData.air = true;
-    const smoke = Array.from({ length: 9 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.9, 12, 8), new THREE.MeshBasicMaterial({ color: 0xd8dcf0, transparent: true, opacity: 0.22, depthWrite: false }));
+    const smoke = Array.from({ length: 9 }, (_, i) => { const m = new THREE.Mesh(puffGeo(i, 0.9), new THREE.MeshBasicMaterial({ color: 0xd8dcf0, transparent: true, opacity: 0.22, depthWrite: false }));
       m.scale.set(1.6, 0.45, 1.0); g.add(m); return m; });
     const jets = [-1, 1].map((sd) => { const base = k.box(0.5, 0.3, 0.5, 0x1d1d22, sd * (w / 2 - 0.4), 0.15, -0.4, 0.02, g);
       const fl = new THREE.Mesh(new THREE.ConeGeometry(0.28, 2.2, 10), new THREE.MeshBasicMaterial({ color: 0xffa21a, transparent: true, opacity: 0.85, depthWrite: false }));
@@ -1819,7 +1822,7 @@ export const PROPS: Record<string, PropFn> = {
     for (let r = 0; r * bh < h; r++) for (let c2 = -w / 2 + (r % 2) * bw / 2; c2 < w / 2; c2 += bw, i++) { const cy = r * bh + bh / 2; if (Math.abs(c2 - hx) < hw / 2 && cy > hb && cy < ht) continue; k.box(bw - 0.03, bh - 0.03, 0.3, i % 7 ? br : 0x9a4026, c2, cy, 0, 0.01, g); }
     k.box(w, h, 0.25, mo, 0, h / 2, -0.06, 0.01, g); const hm = new A.THREE.Mesh(new A.THREE.CircleGeometry(0.78, 9), new A.THREE.MeshBasicMaterial({ color: 0x0b1228 })); hm.scale.y = 1.35; hm.position.set(hx, 1.35, 0.17); g.add(hm);   // mortero detrás y el boquete: se ve la noche
     const bits = [...Array(o.n ?? 22)].map((_, j) => { const b = k.box(0.42, 0.2, 0.26, j % 3 ? br : 0x9a4026, 0, 0, 0, 0.01, g); b.userData.v = [(Math.sin(j * 2.3)) * 2.2, 2.5 + (j % 5) * 0.6, 3.2 + (j % 4) * 0.8]; return b; });
-    const dust = [...Array(10)].map((_, j) => { const d = k.ball(0.25 + (j % 3) * 0.1, 0xd8c8b0, 0, 0, 0, g); return d; });
+    const dust = [...Array(10)].map((_, j) => { return puff(g, j, 0.25 + (j % 3) * 0.1, 0xe2d4bc); });
     k.ups.push((t: number) => { const u = o.done ? 1.6 : o.loop ? t % 1.6 : Math.min(t, 1.6); bits.forEach((b, j) => { const v = b.userData.v as number[], tt = Math.min(u, 0.9 + (j % 4) * 0.15);
         b.position.set(hx + v[0] * tt * 0.6, Math.max(0.1, 1.5 + v[1] * tt - 4.9 * tt * tt), 0.2 + v[2] * tt * 0.6); b.rotation.set(tt * 6 + j, tt * 4, tt * 3); });
       dust.forEach((d, j) => { const tt = Math.min(u, 1.2); d.position.set(hx + Math.sin(j * 1.7) * (0.4 + tt), 0.8 + (j % 4) * 0.4 + tt * 0.5, 0.3 + tt * 1.2); d.scale.setScalar(Math.max(0.001, 1.1 * Math.sin(Math.PI * Math.min(1, u / 1.1 + 0.08)))); d.visible = u < 1.0; }); }); },   // el polvo se deshace (antes quedaban bolas enormes tapando la pared)
@@ -1922,7 +1925,7 @@ export const PROPS: Record<string, PropFn> = {
     k.ups.push((t: number) => blobs.forEach((b, i) => { b.position.y = 0.66 + 0.22 * (1 + Math.sin(t * 0.8 + i * 2.1)); b.scale.set(1, 1.2 + 0.3 * Math.sin(t * 1.3 + i), 1); })); },
   // humo de colores (violeta y verde) que flota y gira despacio, siempre por detrás del personaje
   haze(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.userData.air = true; const n = o.n ?? 16, w = o.w ?? 7;
-    const puffs = Array.from({ length: n }, (_, i) => { const m = new A.THREE.Mesh(new A.THREE.SphereGeometry(0.35 + 0.35 * ((i * 37) % 5) / 5, 16, 12), new A.THREE.MeshBasicMaterial({ color: [0xb07ae0, 0x7ad08a, 0xd0a0ff][i % 3], transparent: true, opacity: 0.13, depthWrite: false }));
+    const puffs = Array.from({ length: n }, (_, i) => { const m = new A.THREE.Mesh(puffGeo(i, 0.35 + 0.35 * ((i * 37) % 5) / 5), new A.THREE.MeshBasicMaterial({ color: [0xb07ae0, 0x7ad08a, 0xd0a0ff][i % 3], transparent: true, opacity: 0.13, depthWrite: false }));
       m.position.set(-w / 2 + (i + 0.5) * w / n, 2.2 + (i % 3) * 0.5, -((i * 53) % 7) / 7 * 2); g.add(m); return m; });
     k.ups.push((t: number) => puffs.forEach((m, i) => { m.position.x += 0; m.position.y = 2.2 + (i % 3) * 0.5 + 0.25 * Math.sin(t * 0.5 + i); m.scale.setScalar(1 + 0.15 * Math.sin(t * 0.7 + i * 1.3)); })); void ry; },
   // luces de sirena que entran por la ventana: dos focos rojo y azul que se alternan (colgados en la pared, de adorno)
