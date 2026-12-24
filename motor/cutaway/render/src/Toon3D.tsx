@@ -811,6 +811,7 @@ function camera(k: Kit, name: string): Built {
   // El personaje se dibuja delante: nada puede quedar delante de él (si no, una valla le «atravesaría»). Se simulan 40 s del escenario.
   for (let tt = 0; tt <= 40; tt += 0.5) {
     if (tt > 0 && !k.ups.length) break;
+    BEAT.on = false; BEAT.x = 0; BEAT.bt = 0;   // en su sitio, no donde estaba él en la escena anterior (24-12-2026: el pavo caía dentro del árbol y tumbaba el render)
     k.ups.forEach((u) => u(tt)); k.s.updateMatrixWorld(true);
     const now = items.map((x) => ({ ...x, b: bodyBox(x.o) }));
     const phys = physNow();   // escombros con física (rapier3d.ts): tampoco pueden acabar delante del personaje

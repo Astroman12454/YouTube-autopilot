@@ -1,0 +1,726 @@
+{
+ "episode_id": "2026-12-24-fruitcake-town-01-en",
+ "title": "What If Lying About A Gift Made You A Fruitcake?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Mundo con una regla absurda aplicada vecino a vecino y luego a él (construcción del viral de «en este mundo»); historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "If you lie about a gift, you become a fruitcake.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cakeroom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "LIE ABOUT",
+      "hi": "A GIFT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "recoil",
+        "mood": "shock",
+        "prop": "gift"
+       }
+      ],
+      "on": "lie",
+      "bg": "toon_cakeroom"
+     },
+     {
+      "head": "BECOME A",
+      "hi": "FRUITCAKE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "point",
+        "mood": "scared"
+       }
+      ],
+      "on": "fruitcake",
+      "bg": "toon_cakeroom"
+     }
+    ]
+   },
+   "seen": {
+    "fruitcake": "fruitcake_guy"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Those are the rules in this town. So Christmas morning is very tense.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cakestreet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE RULES",
+      "hi": "IN THIS TOWN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "shrug",
+        "mood": "sad"
+       }
+      ],
+      "on": "rules",
+      "bg": "toon_cakestreet"
+     },
+     {
+      "head": "CHRISTMAS",
+      "hi": "MORNING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "look",
+        "mood": "scared"
+       }
+      ],
+      "on": "Christmas",
+      "bg": "toon_cakeplain"
+     },
+     {
+      "head": "CHRISTMAS IS",
+      "hi": "VERY TENSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shiver",
+        "mood": "scared"
+       }
+      ],
+      "on": "tense",
+      "bg": "toon_cakeplain",
+      "crowd": "stare:4",
+      "crowd_cast": [
+       "grandma",
+       "dad",
+       "mom",
+       "sister"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Grandma gives Dad six socks. Not pairs. Six. Dad claims he loves them. Poof.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cakeplain",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "GRANDMA GIVES DAD",
+      "hi": "SOCKS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.5,
+        "pose": "give",
+        "mood": "happy",
+        "prop": "gift"
+       }
+      ],
+      "on": "gives",
+      "bg": "toon_cakeplain"
+     },
+     {
+      "head": "NOT PAIRS.",
+      "hi": "SIX.",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "confused",
+        "prop": "gift"
+       }
+      ],
+      "on": "pairs",
+      "bg": "toon_cakeplain"
+     },
+     {
+      "head": "I LOVE",
+      "hi": "THEM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.5,
+        "pose": "shiver",
+        "mood": "happy",
+        "prop": "gift"
+       }
+      ],
+      "on": "claims",
+      "bg": "toon_cakeplain"
+     },
+     {
+      "head": "POOF",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "Poof",
+      "bg": "toon_cakedad",
+      "insert": "fruitcake_guy"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Mom opens a vacuum. She smiles. She says, just what I wanted. Poof.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cakeplain",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "MOM GETS",
+      "hi": "A VACUUM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock",
+        "prop": "gift"
+       }
+      ],
+      "on": "opens",
+      "bg": "toon_cakeplain",
+      "seen": {
+       "vacuum": "gift"
+      }
+     },
+     {
+      "head": "SHE",
+      "hi": "SMILES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.5,
+        "pose": "shiver",
+        "mood": "happy",
+        "prop": "gift"
+       }
+      ],
+      "on": "smiles",
+      "bg": "toon_cakeplain"
+     },
+     {
+      "head": "JUST WHAT",
+      "hi": "I WANTED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.5,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ],
+      "on": "wanted",
+      "bg": "toon_cakeplain"
+     },
+     {
+      "head": "POOF",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "Poof",
+      "bg": "toon_cakemom",
+      "insert": "fruitcake_guy"
+     }
+    ]
+   },
+   "seen": {
+    "vacuum": "gift"
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Your sister gets a candle. She says, wow. Just, wow. Technically not a lie. She lives.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cakeplain",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOUR SISTER",
+      "hi": "GETS A CANDLE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "sister",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "bored",
+        "prop": "candle"
+       }
+      ],
+      "on": "candle",
+      "bg": "toon_cakeplain"
+     },
+     {
+      "head": "WOW. JUST,",
+      "hi": "WOW.",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "sister",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "scared",
+        "prop": "candle"
+       }
+      ],
+      "on": "wow",
+      "bg": "toon_cakeplain"
+     },
+     {
+      "head": "NOT",
+      "hi": "A LIE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "thumbs_up",
+        "mood": "shock"
+       }
+      ],
+      "on": "Technically",
+      "bg": "toon_cakeplain"
+     },
+     {
+      "head": "SHE",
+      "hi": "LIVES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "sister",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "happy",
+        "prop": "candle"
+       }
+      ],
+      "on": "lives",
+      "bg": "toon_cakeplain"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "The mayor goes on live TV. He thanks everyone for the beautiful gifts. We need a new mayor.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cakenews",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE MAYOR",
+      "hi": "LIVE ON TV",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.35,
+        "pose": "talk",
+        "mood": "happy",
+        "prop": "mic"
+       }
+      ],
+      "on": "mayor",
+      "bg": "toon_cakenews"
+     },
+     {
+      "head": "HE THANKS",
+      "hi": "EVERYONE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.35,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ],
+      "on": "thanks",
+      "bg": "toon_cakenews"
+     },
+     {
+      "head": "WE NEED A",
+      "hi": "NEW MAYOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "new",
+      "bg": "toon_cakemayor",
+      "insert": "fruitcake_guy"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Now it's your turn. Grandma knitted you a sweater. It has three arms.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cakeplain",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT'S YOUR",
+      "hi": "TURN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "recoil",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.72,
+        "pose": "give",
+        "mood": "love",
+        "prop": "gift"
+       }
+      ],
+      "on": "turn",
+      "bg": "toon_cakeplain"
+     },
+     {
+      "head": "GRANDMA KNITTED",
+      "hi": "A SWEATER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "stand",
+        "mood": "shock",
+        "prop": "three_sweater"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.72,
+        "pose": "clap",
+        "mood": "love"
+       }
+      ],
+      "on": "sweater",
+      "bg": "toon_cakeplain"
+     },
+     {
+      "head": "THREE",
+      "hi": "ARMS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "shock",
+        "prop": "three_sweater"
+       }
+      ],
+      "on": "three",
+      "bg": "toon_cakeplain",
+      "cam": "prop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Everybody stares. You sweat. You say, Grandma, it's hideous.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cakeplain",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "EVERYBODY",
+      "hi": "STARES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shiver",
+        "mood": "scared",
+        "prop": "three_sweater"
+       }
+      ],
+      "on": "Everybody",
+      "bg": "toon_cakeplain",
+      "crowd": "stare:3",
+      "crowd_cast": [
+       "grandma",
+       "sister",
+       "brother"
+      ]
+     },
+     {
+      "head": "IT'S",
+      "hi": "HIDEOUS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "cover",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.72,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "hideous",
+      "bg": "toon_cakeplain"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "She smiles. Finally, an honest man. She hands you a slice of fruitcake.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cakeplain",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SHE",
+      "hi": "SMILES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "recoil",
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.72,
+        "pose": "cheer",
+        "mood": "love"
+       }
+      ],
+      "on": "smiles",
+      "bg": "toon_cakeplain"
+     },
+     {
+      "head": "AN HONEST",
+      "hi": "MAN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "flex",
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.72,
+        "pose": "clap",
+        "mood": "love"
+       }
+      ],
+      "on": "honest",
+      "bg": "toon_cakeplain"
+     },
+     {
+      "head": "HAVE SOME",
+      "hi": "FRUITCAKE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.72,
+        "pose": "give",
+        "mood": "evil",
+        "prop": "fruitcake"
+       }
+      ],
+      "on": "slice",
+      "bg": "toon_cakeplain"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "It has Dad's glasses in it. She asks, do you like it? Careful, because",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_caketable",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT HAS DAD'S",
+      "hi": "GLASSES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "glasses",
+      "bg": "toon_caketable",
+      "insert": "fruitcake_guy"
+     },
+     {
+      "head": "DO YOU",
+      "hi": "LIKE IT?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "shiver",
+        "mood": "scared",
+        "prop": "fruitcake"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.72,
+        "pose": "plead",
+        "mood": "evil"
+       }
+      ],
+      "on": "like",
+      "bg": "toon_cakeplain"
+     },
+     {
+      "head": "CAREFUL",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "scared",
+        "prop": "fruitcake"
+       }
+      ],
+      "on": "Careful",
+      "bg": "toon_cakeplain"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

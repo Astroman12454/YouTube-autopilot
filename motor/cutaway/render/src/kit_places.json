@@ -30129,11 +30129,11 @@
     ],
     [
      "printer_stand",
-     0,
-     -0.9,
+     0.5,
+     -0.75,
      0,
      {
-      "near": 0
+      "near": 0.72
      }
     ]
    ]
@@ -30736,11 +30736,11 @@
     ],
     [
      "wave_statue",
-     0.9,
+     0.8,
      -3.2,
      0,
      {
-      "near": 0.9,
+      "near": 0.8,
       "focus": true
      }
     ]
@@ -30776,7 +30776,7 @@
      -1.5,
      0,
      {
-      "near": 0.75
+      "near": 0.66
      }
     ],
     [
@@ -30839,13 +30839,13 @@
   {
    "indoor": false,
    "dress": false,
-   "ground": "#c08a50",
-   "floor": "#c08a50",
+   "ground": "#aebac6",
+   "floor": "#aebac6",
    "sky": [
-    "#e8d8c0",
-    "#f4ead8"
+    "#9cc0d8",
+    "#cfe2ee"
    ],
-   "horizon": "#f4ead8",
+   "horizon": "#cfe2ee",
    "name": "drygiant",
    "desc": "the laundry seen from nine inches tall: the dryer is a skyscraper",
    "props": [
@@ -30878,13 +30878,13 @@
   {
    "indoor": false,
    "dress": false,
-   "ground": "#c08a50",
-   "floor": "#c08a50",
+   "ground": "#aebac6",
+   "floor": "#aebac6",
    "sky": [
-    "#e8d8c0",
-    "#f4ead8"
+    "#9cc0d8",
+    "#cfe2ee"
    ],
-   "horizon": "#f4ead8",
+   "horizon": "#cfe2ee",
    "name": "drycat",
    "desc": "a gigantic orange cat looking down at him",
    "props": [
@@ -30913,47 +30913,6 @@
    "desc": "under the couch: a hidden town of lost socks with faces, crumbs and a coin",
    "props": [
     [
-     "sock_guy",
-     -3.6,
-     -3.6,
-     0.2,
-     {
-      "c": "#5ab0e8",
-      "s": 1.1
-     }
-    ],
-    [
-     "sock_guy",
-     -5.4,
-     -5.0,
-     0.3,
-     {
-      "c": "#ffd23a",
-      "st": "#d6262e",
-      "s": 1.2
-     }
-    ],
-    [
-     "sock_guy",
-     3.6,
-     -3.8,
-     -0.2,
-     {
-      "c": "#5ac07a",
-      "s": 1.1
-     }
-    ],
-    [
-     "sock_guy",
-     5.4,
-     -5.2,
-     -0.3,
-     {
-      "c": "#d86a3a",
-      "s": 1.15
-     }
-    ],
-    [
      "crumbs",
      -1.4,
      -4.2,
@@ -30976,6 +30935,67 @@
      0,
      {
       "on": true
+     }
+    ],
+    [
+     "sock_guy",
+     -1,
+     -1.5,
+     0.3,
+     {
+      "c": "#5ab0e8",
+      "near": -0.85
+     }
+    ],
+    [
+     "sock_guy",
+     1,
+     -1.3,
+     -0.3,
+     {
+      "c": "#ffd23a",
+      "st": "#d6262e",
+      "near": 0.85
+     }
+    ],
+    [
+     "sock_guy",
+     -0.5,
+     -3.2,
+     0.1,
+     {
+      "c": "#5ac07a",
+      "near": -0.45
+     }
+    ],
+    [
+     "sock_guy",
+     0.6,
+     -3.0,
+     -0.1,
+     {
+      "c": "#d86a3a",
+      "near": 0.5
+     }
+    ],
+    [
+     "sock_guy",
+     1.7,
+     -3.4,
+     -0.2,
+     {
+      "c": "#b07ae0",
+      "near": 1.45
+     }
+    ],
+    [
+     "sock_guy",
+     -1.7,
+     -3.0,
+     0.2,
+     {
+      "c": "#f4a0c0",
+      "near": -1.5
      }
     ]
    ]
@@ -31184,12 +31204,12 @@
     [
      "giant_vacuum",
      0.4,
-     -5.2
+     -3.6
     ],
     [
      "sock_guy",
-     -3.4,
-     -2.0,
+     -3.6,
+     -1.2,
      0.2,
      {
       "c": "#5ab0e8"
@@ -31198,7 +31218,7 @@
     [
      "sock_guy",
      4.2,
-     -2.2,
+     -1.2,
      -0.2,
      {
       "c": "#5ac07a"
