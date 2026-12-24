@@ -73,6 +73,16 @@ def car_alarm(dur, seed):
     return S._lp(w, 4200) * 0.22
 
 
+def chirp(dur, seed):
+    """Pitido de detector de humo sin pila (24-12-2026): un «chip» agudo y seco de 3,1 kHz con su eco corto."""
+    n = _n(dur); t = _t(n); env = np.where(t < 0.09, 1.0, np.exp(-(t - 0.09) * 60))
+    w = (np.sin(2 * np.pi * 3100 * t) + 0.35 * np.sin(2 * np.pi * 6200 * t)) * env
+    k = int(0.11 * SR); e = np.zeros_like(w)
+    if k < n:
+        e[k:] = w[:-k] * 0.16
+    return (w + e) * 0.32
+
+
 def alarm_bell(dur, seed):
     n = _n(dur); t = _t(n)
     ring = np.sin(2 * np.pi * 2400 * t) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 18 * t)))
@@ -242,7 +252,7 @@ def footsteps(dur, seed, rate=1.9, surface="ground"):
 SOUNDS = {
     # (función, ¿necesita duración?)
     "stall_warning": stall_warning, "master_caution": master_caution, "cockpit_alarm": cockpit_alarm, "klaxon": klaxon,
-    "siren": siren, "alarm_bell": alarm_bell, "beeps": beeps, "engine_out": engine_out, "engine_start": engine_start,
+    "siren": siren, "chirp": chirp, "alarm_bell": alarm_bell, "beeps": beeps, "engine_out": engine_out, "engine_start": engine_start,
     "sputter": sputter, "ship_horn": ship_horn, "train_horn": train_horn, "bell": bell, "heartbeat": heartbeat,
     "clock_tick": clock_tick, "breathing": breathing, "radio_static": radio_static, "metal_creak": metal_creak,
     "rushing_water": rushing_water, "ice_groan": ice_groan,
@@ -396,6 +406,8 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                 place(S.crack(sd0), at + 0.25, 0.55); place(_fade(S.rubble(sd0, 0.9)), at + 0.3, 0.35)
             if b.get("fx") == "boom":   # = Cartoon.BOOM_AT
                 place(S.boom(sd0) , at + 0.15, 0.7); place(_fade(S.rubble(sd0, 1.2)), at + 0.3, 0.3)
+            if b.get("fx") == "chirp":   # detector de humo sin pila (24-12-2026)
+                place(chirp(0.35, sd0), at + 0.12, 0.5)
             if b.get("fx") == "siren" or b.get("bg") == "toon_carolalarm":   # alarma de coche mientras dura el beat (23-12-2026)
                 beats = v.get("beats") or []
                 end = float(beats[k + 1].get("at", dur)) if k + 1 < len(beats) else dur
@@ -410,7 +422,9 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                     beats = v.get("beats") or []
                     end = float(beats[k + 1].get("at", dur)) if k + 1 < len(beats) else dur
                     run = max(0.5, end - at)
-                    if fl == "sputter":
+                    if (g.get("outfit") or {}).get("kind") != "armor" and fl not in ("crash",):   # el superhéroe vuela con capa, sin sopladores (24-12-2026)
+                        place(_fade(S.whoosh(sd0 + 24, 0.8)), at + 0.1, 0.5)
+                    elif fl == "sputter":
                         place(leaf_blower(min(run, 1.7), sd0 + 21), at, 0.3); place(sputter(min(run, 1.7), sd0 + 22), at + 0.3, 0.35)
                         if run > 1.75:
                             place(S.hit(sd0 + 23), at + 1.9, 0.6)

@@ -28442,6 +28442,4350 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a3038",
+   "side": "#6a2830",
+   "floor": "#a8743e",
+   "floorTex": [
+    "planks",
+    "#a8743e",
+    "#986634"
+   ],
+   "name": "turkeydining",
+   "desc": "a dining room at Christmas, the roast turkey just grew legs and stands on the floor in sneakers",
+   "props": [
+    [
+     "wreath",
+     0.2,
+     -3.1,
+     0,
+     {
+      "y": 2.2
+     }
+    ],
+    [
+     "night_window",
+     -2.2,
+     -3.12
+    ],
+    [
+     "night_window",
+     2.6,
+     -3.12
+    ],
+    [
+     "xmas_tree",
+     -4.4,
+     -2.4,
+     0,
+     {
+      "s": 0.85
+     }
+    ],
+    [
+     "bookshelf",
+     4.7,
+     -2.75,
+     0,
+     {
+      "w": 1.2,
+      "h": 1.5,
+      "seed": 9,
+      "c": "#6a3a1e"
+     }
+    ],
+    [
+     "family_table",
+     0.4,
+     -2.1,
+     0,
+     {
+      "w": 3.4,
+      "hx": 0.95
+     }
+    ],
+    [
+     "turkey_guy",
+     1.1,
+     -0.5,
+     -0.25,
+     {
+      "s": 1.05,
+      "smug": true,
+      "near": 0.88
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a3038",
+   "side": "#6a2830",
+   "floor": "#a8743e",
+   "floorTex": [
+    "planks",
+    "#a8743e",
+    "#986634"
+   ],
+   "name": "turkeydash",
+   "desc": "the same dining room, the turkey with legs running out",
+   "props": [
+    [
+     "wreath",
+     0.2,
+     -3.1,
+     0,
+     {
+      "y": 2.2
+     }
+    ],
+    [
+     "night_window",
+     -2.2,
+     -3.12
+    ],
+    [
+     "night_window",
+     2.6,
+     -3.12
+    ],
+    [
+     "xmas_tree",
+     -4.4,
+     -2.4,
+     0,
+     {
+      "s": 0.85
+     }
+    ],
+    [
+     "bookshelf",
+     4.7,
+     -2.75,
+     0,
+     {
+      "w": 1.2,
+      "h": 1.5,
+      "seed": 9,
+      "c": "#6a3a1e"
+     }
+    ],
+    [
+     "family_table",
+     0.4,
+     -2.1,
+     0,
+     {
+      "w": 3.4,
+      "hx": 0.95
+     }
+    ],
+    [
+     "turkey_guy",
+     0.5,
+     -0.7,
+     0,
+     {
+      "s": 1.05,
+      "run": 0.9,
+      "near": 0.9
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#eef3fa",
+   "sky": [
+    "#8ac0ee",
+    "#e8f4ff"
+   ],
+   "horizon": "#e8f4ff",
+   "name": "turkeystreet",
+   "desc": "a snowy street with houses, a roast turkey in sneakers running ahead",
+   "props": [
+    [
+     "house",
+     -9,
+     -11,
+     0,
+     {
+      "c": "#d8a878",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "house",
+     0,
+     -12,
+     0,
+     {
+      "c": "#a8c0d8",
+      "roof": "#f4f6fa"
+     }
+    ],
+    [
+     "house",
+     9,
+     -11,
+     0,
+     {
+      "c": "#d8c8a8",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "snowman",
+     -5,
+     -5
+    ],
+    [
+     "snowman",
+     6.5,
+     -5.2
+    ],
+    [
+     "pine",
+     -13,
+     -8,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "pine",
+     13.5,
+     -8,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "mailbox",
+     2.2,
+     -4.6
+    ],
+    [
+     "lamp",
+     -2,
+     -4.6
+    ],
+    [
+     "lamp",
+     11,
+     -4.6
+    ],
+    [
+     "turkey_guy",
+     0.75,
+     -0.3,
+     0,
+     {
+      "s": 1.05,
+      "run": 1,
+      "near": 1.05,
+      "pair": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#eef3fa",
+   "sky": [
+    "#8ac0ee",
+    "#e8f4ff"
+   ],
+   "horizon": "#e8f4ff",
+   "name": "turkeypodium",
+   "desc": "marathon finish line in the snow, the turkey on top of the podium with a gold medal",
+   "props": [
+    [
+     "finish_arch",
+     0,
+     -6.5
+    ],
+    [
+     "podium123",
+     0.5,
+     -1.5,
+     0,
+     {
+      "near": 0.9
+     }
+    ],
+    [
+     "turkey_guy",
+     0.5,
+     -1.45,
+     0,
+     {
+      "y": 0.7,
+      "s": 0.95,
+      "near": 0.9,
+      "medal": true,
+      "cheer": true,
+      "smug": true
+     }
+    ],
+    [
+     "fans",
+     -9.8,
+     -9.5,
+     0.4,
+     {
+      "n": 14,
+      "anim": "cheer"
+     }
+    ],
+    [
+     "fans",
+     10.5,
+     -9.5,
+     -0.4,
+     {
+      "n": 14,
+      "anim": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a3038",
+   "side": "#6a2830",
+   "floor": "#a8743e",
+   "floorTex": [
+    "planks",
+    "#a8743e",
+    "#986634"
+   ],
+   "name": "turkeypeek",
+   "desc": "the dining room, the turkey peeks back in with tears in its eyes",
+   "props": [
+    [
+     "wreath",
+     0.2,
+     -3.1,
+     0,
+     {
+      "y": 2.2
+     }
+    ],
+    [
+     "night_window",
+     -2.2,
+     -3.12
+    ],
+    [
+     "night_window",
+     2.6,
+     -3.12
+    ],
+    [
+     "xmas_tree",
+     -4.4,
+     -2.4,
+     0,
+     {
+      "s": 0.85
+     }
+    ],
+    [
+     "bookshelf",
+     4.7,
+     -2.75,
+     0,
+     {
+      "w": 1.2,
+      "h": 1.5,
+      "seed": 9,
+      "c": "#6a3a1e"
+     }
+    ],
+    [
+     "turkey_guy",
+     1.35,
+     -1.1,
+     -0.35,
+     {
+      "s": 1.05,
+      "sad": true,
+      "near": 0.88
+     }
+    ],
+    [
+     "fireplace",
+     0.2,
+     -3.2
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a3038",
+   "side": "#6a2830",
+   "floor": "#a8743e",
+   "floorTex": [
+    "planks",
+    "#a8743e",
+    "#986634"
+   ],
+   "name": "turkeyhug",
+   "desc": "the dining room, the turkey right beside him crying and hugging",
+   "props": [
+    [
+     "wreath",
+     0.2,
+     -3.1,
+     0,
+     {
+      "y": 2.2
+     }
+    ],
+    [
+     "night_window",
+     -2.2,
+     -3.12
+    ],
+    [
+     "night_window",
+     2.6,
+     -3.12
+    ],
+    [
+     "xmas_tree",
+     -4.4,
+     -2.4,
+     0,
+     {
+      "s": 0.85
+     }
+    ],
+    [
+     "bookshelf",
+     4.7,
+     -2.75,
+     0,
+     {
+      "w": 1.2,
+      "h": 1.5,
+      "seed": 9,
+      "c": "#6a3a1e"
+     }
+    ],
+    [
+     "turkey_guy",
+     0.78,
+     -0.6,
+     -0.5,
+     {
+      "s": 1.15,
+      "sad": true,
+      "cheer": true,
+      "near": 0.6
+     }
+    ],
+    [
+     "fireplace",
+     0.2,
+     -3.2
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "name": "turkeybed",
+   "desc": "your bedroom, the turkey in a Christmas sweater asleep in your bed",
+   "wall": "#2f4a7a",
+   "side": "#28406a",
+   "floor": "#8a6a4a",
+   "floorTex": [
+    "planks",
+    "#8a6a4a",
+    "#7a5a3e"
+   ],
+   "props": [
+    [
+     "bed",
+     0.75,
+     -1.9,
+     0,
+     {
+      "c": "#c8202c"
+     }
+    ],
+    [
+     "turkey_guy",
+     0.75,
+     -1.55,
+     0,
+     {
+      "y": 0.55,
+      "seat": true,
+      "decor": true,
+      "s": 0.95,
+      "smug": true
+     }
+    ],
+    [
+     "table",
+     -0.4,
+     -2.7,
+     0,
+     {
+      "w": 0.5,
+      "d": 0.5,
+      "h": 0.6,
+      "c": "#6a4a2a"
+     }
+    ],
+    [
+     "bookshelf",
+     -2.4,
+     -2.85,
+     0,
+     {
+      "w": 1.4,
+      "h": 1.2,
+      "seed": 6
+     }
+    ],
+    [
+     "plant",
+     -4.4,
+     -2.6
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a3038",
+   "side": "#6a2830",
+   "floor": "#a8743e",
+   "floorTex": [
+    "planks",
+    "#a8743e",
+    "#986634"
+   ],
+   "name": "turkeymom",
+   "desc": "the living room, the turkey wearing your Christmas sweater",
+   "props": [
+    [
+     "wreath",
+     0.2,
+     -3.1,
+     0,
+     {
+      "y": 2.2
+     }
+    ],
+    [
+     "night_window",
+     -2.2,
+     -3.12
+    ],
+    [
+     "night_window",
+     2.6,
+     -3.12
+    ],
+    [
+     "xmas_tree",
+     -4.4,
+     -2.4,
+     0,
+     {
+      "s": 0.85
+     }
+    ],
+    [
+     "bookshelf",
+     4.7,
+     -2.75,
+     0,
+     {
+      "w": 1.2,
+      "h": 1.5,
+      "seed": 9,
+      "c": "#6a3a1e"
+     }
+    ],
+    [
+     "turkey_guy",
+     0.95,
+     -0.5,
+     -0.3,
+     {
+      "s": 1.1,
+      "sweater": true,
+      "smug": true,
+      "near": 0.88
+     }
+    ],
+    [
+     "fireplace",
+     0.2,
+     -3.2
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a3038",
+   "side": "#6a2830",
+   "floor": "#a8743e",
+   "floorTex": [
+    "planks",
+    "#a8743e",
+    "#986634"
+   ],
+   "name": "turkeythrone",
+   "desc": "Christmas dinner, the turkey sits in your chair wearing a crown",
+   "props": [
+    [
+     "wreath",
+     0.2,
+     -3.1,
+     0,
+     {
+      "y": 2.2
+     }
+    ],
+    [
+     "night_window",
+     -2.2,
+     -3.12
+    ],
+    [
+     "night_window",
+     2.6,
+     -3.12
+    ],
+    [
+     "xmas_tree",
+     -4.4,
+     -2.4,
+     0,
+     {
+      "s": 0.85
+     }
+    ],
+    [
+     "bookshelf",
+     4.7,
+     -2.75,
+     0,
+     {
+      "w": 1.2,
+      "h": 1.5,
+      "seed": 9,
+      "c": "#6a3a1e"
+     }
+    ],
+    [
+     "family_table",
+     0.4,
+     -2.1,
+     0,
+     {
+      "w": 3.4,
+      "hx": 0.95
+     }
+    ],
+    [
+     "turkey_guy",
+     0.4,
+     -0.75,
+     0,
+     {
+      "s": 1.1,
+      "sweater": true,
+      "crown": true,
+      "smug": true,
+      "focus": true,
+      "near": 0.95
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a3038",
+   "side": "#6a2830",
+   "floor": "#a8743e",
+   "floorTex": [
+    "planks",
+    "#a8743e",
+    "#986634"
+   ],
+   "name": "turkeyplate",
+   "desc": "Christmas dinner, a giant plate with peas and carrots on the floor, the turkey with a crown watching",
+   "props": [
+    [
+     "wreath",
+     0.2,
+     -3.1,
+     0,
+     {
+      "y": 2.2
+     }
+    ],
+    [
+     "night_window",
+     -2.2,
+     -3.12
+    ],
+    [
+     "night_window",
+     2.6,
+     -3.12
+    ],
+    [
+     "xmas_tree",
+     -4.4,
+     -2.4,
+     0,
+     {
+      "s": 0.85
+     }
+    ],
+    [
+     "bookshelf",
+     4.7,
+     -2.75,
+     0,
+     {
+      "w": 1.2,
+      "h": 1.5,
+      "seed": 9,
+      "c": "#6a3a1e"
+     }
+    ],
+    [
+     "family_table",
+     0.4,
+     -2.1,
+     0,
+     {
+      "w": 3.4,
+      "hx": 0.95
+     }
+    ],
+    [
+     "dinner_plate",
+     0,
+     0.6,
+     0,
+     {
+      "s": 0.72,
+      "near": 0
+     }
+    ],
+    [
+     "turkey_guy",
+     1.75,
+     -0.75,
+     -0.4,
+     {
+      "s": 1.0,
+      "sweater": true,
+      "crown": true,
+      "smug": true,
+      "near": 1.0
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#eef3fa",
+   "sky": [
+    "#8ac0ee",
+    "#e8f4ff"
+   ],
+   "horizon": "#e8f4ff",
+   "name": "turkeyaway",
+   "desc": "the snowy street, he runs away past the houses",
+   "props": [
+    [
+     "house",
+     -9,
+     -11,
+     0,
+     {
+      "c": "#d8a878",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "house",
+     0,
+     -12,
+     0,
+     {
+      "c": "#a8c0d8",
+      "roof": "#f4f6fa"
+     }
+    ],
+    [
+     "house",
+     9,
+     -11,
+     0,
+     {
+      "c": "#d8c8a8",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "snowman",
+     -5,
+     -5
+    ],
+    [
+     "snowman",
+     6.5,
+     -5.2
+    ],
+    [
+     "pine",
+     -13,
+     -8,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "pine",
+     13.5,
+     -8,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "mailbox",
+     2.2,
+     -4.6
+    ],
+    [
+     "lamp",
+     -2,
+     -4.6
+    ],
+    [
+     "lamp",
+     11,
+     -4.6
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#eef3fa",
+   "sky": [
+    "#8ac0ee",
+    "#e8f4ff"
+   ],
+   "horizon": "#e8f4ff",
+   "name": "turkeyporch",
+   "desc": "the front of the house in the snow, the whole family and the turkey with a crown outside",
+   "props": [
+    [
+     "house",
+     0,
+     -9,
+     0,
+     {
+      "c": "#d8a878",
+      "roof": "#f4f6fa",
+      "chimney": true,
+      "s": 1.5
+     }
+    ],
+    [
+     "snowman",
+     -5,
+     -5
+    ],
+    [
+     "pine",
+     -8,
+     -8,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "pine",
+     8,
+     -8,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "turkey_guy",
+     0,
+     -0.9,
+     0,
+     {
+      "s": 1.1,
+      "sweater": true,
+      "crown": true,
+      "cheer": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3a4a78",
+   "side": "#304068",
+   "floor": "#7a5a42",
+   "floorTex": [
+    "planks",
+    "#7a5a42",
+    "#6a4c36"
+   ],
+   "ceil": "#26305a",
+   "light": [
+    "#c8d4ff",
+    "#90a4e0",
+    "#3a4468",
+    1.7
+   ],
+   "name": "chirpbed",
+   "desc": "a bedroom at 3 AM, a smug little smoke alarm on the wall over the bed",
+   "props": [
+    [
+     "bed",
+     1.3,
+     -1.9,
+     0,
+     {
+      "c": "#3a8ad6"
+     }
+    ],
+    [
+     "bookshelf",
+     -2.5,
+     -2.85,
+     0,
+     {
+      "w": 1.4,
+      "h": 1.2,
+      "seed": 6
+     }
+    ],
+    [
+     "night_window",
+     -1.1,
+     -3.12
+    ],
+    [
+     "plant",
+     -4.4,
+     -2.6
+    ],
+    [
+     "smoke_alarm",
+     0.6,
+     -3.02,
+     0,
+     {
+      "y": 2.0,
+      "s": 1.2,
+      "focus": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3a4a78",
+   "side": "#304068",
+   "floor": "#7a5a42",
+   "floorTex": [
+    "planks",
+    "#7a5a42",
+    "#6a4c36"
+   ],
+   "ceil": "#26305a",
+   "light": [
+    "#c8d4ff",
+    "#90a4e0",
+    "#3a4468",
+    1.7
+   ],
+   "name": "chirpladder",
+   "desc": "the bedroom at 3 AM, a step ladder under the smoke alarm",
+   "props": [
+    [
+     "bookshelf",
+     -2.5,
+     -2.85,
+     0,
+     {
+      "w": 1.4,
+      "h": 1.2,
+      "seed": 6
+     }
+    ],
+    [
+     "night_window",
+     -1.1,
+     -3.12
+    ],
+    [
+     "plant",
+     -4.4,
+     -2.6
+    ],
+    [
+     "smoke_alarm",
+     0.75,
+     -3.02,
+     0,
+     {
+      "y": 2.0,
+      "s": 1.2,
+      "focus": true
+     }
+    ],
+    [
+     "ladder",
+     -0.15,
+     -2.3
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3a4a78",
+   "side": "#304068",
+   "floor": "#7a5a42",
+   "floorTex": [
+    "planks",
+    "#7a5a42",
+    "#6a4c36"
+   ],
+   "ceil": "#26305a",
+   "light": [
+    "#c8d4ff",
+    "#90a4e0",
+    "#3a4468",
+    1.7
+   ],
+   "name": "chirpbare",
+   "desc": "the bedroom at 3 AM, the alarm gone from the wall, a window",
+   "props": [
+    [
+     "bed",
+     1.3,
+     -1.9,
+     0,
+     {
+      "c": "#3a8ad6"
+     }
+    ],
+    [
+     "bookshelf",
+     -2.5,
+     -2.85,
+     0,
+     {
+      "w": 1.4,
+      "h": 1.2,
+      "seed": 6
+     }
+    ],
+    [
+     "plant",
+     -4.4,
+     -2.6
+    ],
+    [
+     "night_window",
+     1.0,
+     -3.12
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "name": "chirpyard",
+   "desc": "a snowy front yard at night, the smoke alarm stuck in the snow, still chirping",
+   "ground": "#dfe8f4",
+   "sky": [
+    "#0a1230",
+    "#2a3a6a"
+   ],
+   "horizon": "#2a3a6a",
+   "props": [
+    [
+     "house",
+     -6,
+     -10,
+     0,
+     {
+      "roof": "#f4f6fa"
+     }
+    ],
+    [
+     "pine",
+     5,
+     -9
+    ],
+    [
+     "snow_pile",
+     0.0,
+     -1.6
+    ],
+    [
+     "smoke_alarm",
+     0,
+     -0.75,
+     0,
+     {
+      "y": 0.95,
+      "s": 1.3,
+      "focus": true
+     }
+    ],
+    [
+     "mailbox",
+     3,
+     -4
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a3a6a",
+   "side": "#40325c",
+   "floor": "#7a5a42",
+   "floorTex": [
+    "planks",
+    "#7a5a42",
+    "#6a4c36"
+   ],
+   "ceil": "#26305a",
+   "light": [
+    "#c8d4ff",
+    "#90a4e0",
+    "#3a4468",
+    1.7
+   ],
+   "name": "chirppile",
+   "desc": "the living room at 4 AM with a mountain of batteries, the smoke alarm on the wall",
+   "props": [
+    [
+     "sofa",
+     -3.6,
+     -1.6,
+     0.6,
+     {
+      "c": "#c86a3a"
+     }
+    ],
+    [
+     "battery_pile",
+     1.45,
+     -0.9,
+     0,
+     {
+      "n": 110,
+      "near": 1.15
+     }
+    ],
+    [
+     "tv",
+     3.6,
+     -2.4,
+     -0.4
+    ],
+    [
+     "smoke_alarm",
+     0.9,
+     -3.02,
+     0,
+     {
+      "y": 2.0,
+      "s": 1.2,
+      "focus": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "name": "chirphotel",
+   "desc": "a hotel room at night with a smoke alarm on the wall",
+   "wall": "#a8784a",
+   "side": "#98683c",
+   "floor": "#7a3040",
+   "light": [
+    "#ffe0b8",
+    "#ffd0a0",
+    "#5a4030",
+    1.6
+   ],
+   "props": [
+    [
+     "bed",
+     1.3,
+     -1.9,
+     0,
+     {
+      "c": "#8a2a3a",
+      "frame": "#5a3a24",
+      "w": 1.8
+     }
+    ],
+    [
+     "tv",
+     -2.4,
+     -2.7,
+     0,
+     {
+      "c": "#5a3a24"
+     }
+    ],
+    [
+     "table",
+     3.6,
+     -2.6,
+     0,
+     {
+      "w": 0.8,
+      "d": 0.6,
+      "h": 0.6,
+      "c": "#5a3a24"
+     }
+    ],
+    [
+     "night_window",
+     -0.9,
+     -3.12
+    ],
+    [
+     "smoke_alarm",
+     0.4,
+     -3.02,
+     0,
+     {
+      "y": 2.0,
+      "s": 1.2,
+      "focus": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "name": "chirpdoc",
+   "desc": "a doctor's office with an x-ray light box: the smoke alarm is inside the belly",
+   "wall": "#d8ece8",
+   "side": "#c8e0da",
+   "floor": "#c0d0cc",
+   "floorTex": [
+    "check",
+    "#d8e4e0",
+    "#c0d0cc"
+   ],
+   "props": [
+    [
+     "alarm_xray",
+     0.0,
+     -2.85,
+     0,
+     {
+      "focus": true,
+      "y": 1.8
+     }
+    ],
+    [
+     "hosp_bed",
+     3.3,
+     -2.0,
+     0,
+     {
+      "c": "#8ac8e8"
+     }
+    ],
+    [
+     "plant",
+     -4.4,
+     -2.6
+    ],
+    [
+     "chair",
+     -2.6,
+     -2.2,
+     0.4,
+     {
+      "c": "#5a8aa8"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a3a6a",
+   "side": "#40325c",
+   "floor": "#7a5a42",
+   "floorTex": [
+    "planks",
+    "#7a5a42",
+    "#6a4c36"
+   ],
+   "ceil": "#26305a",
+   "light": [
+    "#c8d4ff",
+    "#90a4e0",
+    "#3a4468",
+    1.7
+   ],
+   "name": "chirpdoor",
+   "desc": "the front door at night with a doorbell camera",
+   "props": [
+    [
+     "doorbell_door",
+     0,
+     -3.05,
+     0,
+     {
+      "focus": true
+     }
+    ],
+    [
+     "plant",
+     -3.6,
+     -2.6
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7ab85a",
+   "floor": "#8a8e96",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "cancurb",
+   "desc": "the curb in front of the house, an ANIMAL CONTROL van parked behind",
+   "props": [
+    [
+     "house",
+     -4.8,
+     -10,
+     0,
+     {
+      "c": "#d8a878",
+      "roof": "#8a3a2a"
+     }
+    ],
+    [
+     "house",
+     4.8,
+     -10,
+     0,
+     {
+      "c": "#a8c0d8",
+      "roof": "#4a5a7a"
+     }
+    ],
+    [
+     "tree",
+     -9.5,
+     -8
+    ],
+    [
+     "tree",
+     10,
+     -8
+    ],
+    [
+     "animal_van",
+     0.9,
+     -3.6,
+     0
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#3a5a44",
+   "floor": "#5a5e6a",
+   "sky": [
+    "#0a1230",
+    "#2a3a6a"
+   ],
+   "horizon": "#2a3a6a",
+   "name": "cannight",
+   "desc": "the curb at night, street lamp, the animal control van still parked",
+   "props": [
+    [
+     "house",
+     -4.8,
+     -10,
+     0,
+     {
+      "c": "#d8a878",
+      "roof": "#8a3a2a"
+     }
+    ],
+    [
+     "house",
+     4.8,
+     -10,
+     0,
+     {
+      "c": "#a8c0d8",
+      "roof": "#4a5a7a"
+     }
+    ],
+    [
+     "tree",
+     -9.5,
+     -8
+    ],
+    [
+     "tree",
+     10,
+     -8
+    ],
+    [
+     "animal_van",
+     0.9,
+     -4.2,
+     0
+    ],
+    [
+     "lamp",
+     -3.4,
+     -3.4,
+     0,
+     {
+      "on": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7ab85a",
+   "floor": "#8a8e96",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "cancozy",
+   "desc": "the trash can on the curb now has a round rug, a floor lamp and a HOME SWEET CAN mat",
+   "props": [
+    [
+     "house",
+     -4.8,
+     -10,
+     0,
+     {
+      "c": "#d8a878",
+      "roof": "#8a3a2a"
+     }
+    ],
+    [
+     "house",
+     4.8,
+     -10,
+     0,
+     {
+      "c": "#a8c0d8",
+      "roof": "#4a5a7a"
+     }
+    ],
+    [
+     "tree",
+     -9.5,
+     -8
+    ],
+    [
+     "tree",
+     10,
+     -8
+    ],
+    [
+     "fence",
+     0,
+     -6.5,
+     0,
+     {
+      "w": 6
+     }
+    ],
+    [
+     "mailbox",
+     3.4,
+     -3.9
+    ],
+    [
+     "cozy_corner",
+     0,
+     0.6,
+     0,
+     {
+      "near": 0
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7ab85a",
+   "floor": "#8a8e96",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "canrent",
+   "desc": "the curb with a FOR RENT sign next to the trash can home",
+   "props": [
+    [
+     "house",
+     -4.8,
+     -10,
+     0,
+     {
+      "c": "#d8a878",
+      "roof": "#8a3a2a"
+     }
+    ],
+    [
+     "house",
+     4.8,
+     -10,
+     0,
+     {
+      "c": "#a8c0d8",
+      "roof": "#4a5a7a"
+     }
+    ],
+    [
+     "tree",
+     -9.5,
+     -8
+    ],
+    [
+     "tree",
+     10,
+     -8
+    ],
+    [
+     "cozy_corner",
+     0,
+     0.6,
+     0,
+     {
+      "near": 0
+     }
+    ],
+    [
+     "sign_post",
+     -1.5,
+     -1.8,
+     0,
+     {
+      "text": "$2,000/MO"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7ab85a",
+   "floor": "#8a8e96",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "canvan",
+   "desc": "the animal control van, now his home and his job",
+   "props": [
+    [
+     "house",
+     -4.8,
+     -10,
+     0,
+     {
+      "c": "#d8a878",
+      "roof": "#8a3a2a"
+     }
+    ],
+    [
+     "house",
+     4.8,
+     -10,
+     0,
+     {
+      "c": "#a8c0d8",
+      "roof": "#4a5a7a"
+     }
+    ],
+    [
+     "tree",
+     -9.5,
+     -8
+    ],
+    [
+     "tree",
+     10,
+     -8
+    ],
+    [
+     "animal_van",
+     0.3,
+     -2.6,
+     0
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": true,
+   "wall": "#e8e4da",
+   "side": "#d8dce4",
+   "floor": "#9aa4b0",
+   "floorTex": [
+    "check",
+    "#9aa4b0",
+    "#8e98a4"
+   ],
+   "name": "heroffice",
+   "desc": "an office with a jammed printer spitting paper everywhere",
+   "props": [
+    [
+     "desk_pc",
+     -3.2,
+     -2.3
+    ],
+    [
+     "desk_pc",
+     3.2,
+     -2.3
+    ],
+    [
+     "plant",
+     -5,
+     -2.6
+    ],
+    [
+     "water_cooler",
+     5.0,
+     -2.6
+    ],
+    [
+     "printer_stand",
+     0,
+     -0.9,
+     0,
+     {
+      "near": 0
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": true,
+   "wall": "#e8e4da",
+   "side": "#d8dce4",
+   "floor": "#9aa4b0",
+   "floorTex": [
+    "check",
+    "#9aa4b0",
+    "#8e98a4"
+   ],
+   "name": "heroplain",
+   "desc": "the same office",
+   "props": [
+    [
+     "desk_pc",
+     -3.2,
+     -2.3
+    ],
+    [
+     "desk_pc",
+     3.2,
+     -2.3
+    ],
+    [
+     "plant",
+     -5,
+     -2.6
+    ],
+    [
+     "water_cooler",
+     5.0,
+     -2.6
+    ],
+    [
+     "bookshelf",
+     0,
+     -2.8,
+     0,
+     {
+      "w": 1.6,
+      "h": 1.3,
+      "seed": 4
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": true,
+   "wall": "#e8e4da",
+   "side": "#d8dce4",
+   "floor": "#9aa4b0",
+   "floorTex": [
+    "check",
+    "#9aa4b0",
+    "#8e98a4"
+   ],
+   "name": "heroposter",
+   "desc": "her desk with a big poster of CAPTAIN LEFTOVERS on the wall",
+   "props": [
+    [
+     "desk_pc",
+     -3.2,
+     -2.3
+    ],
+    [
+     "desk_pc",
+     3.2,
+     -2.3
+    ],
+    [
+     "plant",
+     -5,
+     -2.6
+    ],
+    [
+     "water_cooler",
+     5.0,
+     -2.6
+    ],
+    [
+     "hero_poster",
+     0.1,
+     -3.0,
+     0,
+     {
+      "focus": true,
+      "y": 1.7
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#4a4e5a",
+   "floor": "#4a4e5a",
+   "sky": [
+    "#0a0f2e",
+    "#3a3a7a"
+   ],
+   "horizon": "#3a3a7a",
+   "name": "heronight",
+   "desc": "a city street at night with shops",
+   "props": [
+    [
+     "storefront",
+     -5.5,
+     -9,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#a86a5a"
+     }
+    ],
+    [
+     "storefront",
+     5.5,
+     -9,
+     0,
+     {
+      "text": "BOOKS",
+      "c": "#7a8aa8"
+     }
+    ],
+    [
+     "lamp",
+     -3.3,
+     -3.8,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "lamp",
+     4.3,
+     -3.8,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "trash_can",
+     -1.9,
+     -3.4
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#4a4e5a",
+   "floor": "#4a4e5a",
+   "sky": [
+    "#0a0f2e",
+    "#3a3a7a"
+   ],
+   "horizon": "#3a3a7a",
+   "name": "herowall",
+   "desc": "a brick wall at night with a hole in the shape of a hero",
+   "props": [
+    [
+     "brick_burst",
+     0,
+     -4.7,
+     0,
+     {
+      "done": true
+     }
+    ],
+    [
+     "lamp",
+     -5.6,
+     -2.8,
+     0,
+     {
+      "on": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#4a4e5a",
+   "floor": "#4a4e5a",
+   "sky": [
+    "#0a0f2e",
+    "#3a3a7a"
+   ],
+   "horizon": "#3a3a7a",
+   "name": "herolot",
+   "desc": "an empty parking lot at night with one lamp",
+   "props": [
+    [
+     "storefront",
+     0,
+     -13,
+     0,
+     {
+      "text": "OFFICE",
+      "c": "#7a8aa8"
+     }
+    ],
+    [
+     "lamp",
+     1.8,
+     -3.0,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "car",
+     -5.5,
+     -7,
+     0.3,
+     {
+      "c": "#6a7a8a"
+     }
+    ],
+    [
+     "shopping_cart",
+     3.6,
+     -4
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#8a8e96",
+   "floor": "#8a8e96",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "wavestreet",
+   "desc": "a sunny downtown street with shops",
+   "props": [
+    [
+     "storefront",
+     -7.6,
+     -9,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#d8a878"
+     }
+    ],
+    [
+     "storefront",
+     0,
+     -10,
+     0,
+     {
+      "text": "COFFEE",
+      "c": "#a8c0d8",
+      "awning": "#d6262e"
+     }
+    ],
+    [
+     "storefront",
+     7.6,
+     -9,
+     0,
+     {
+      "text": "SHOES",
+      "c": "#c8b8a0",
+      "awning": "#2a6ad6"
+     }
+    ],
+    [
+     "hydrant",
+     -3.4,
+     -3.6
+    ],
+    [
+     "mailbox",
+     5.0,
+     -4.0
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#8a8e96",
+   "floor": "#8a8e96",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "wavetaxi",
+   "desc": "the same street, a yellow taxi stops right behind him",
+   "props": [
+    [
+     "storefront",
+     -7.6,
+     -9,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#d8a878"
+     }
+    ],
+    [
+     "storefront",
+     0,
+     -10,
+     0,
+     {
+      "text": "COFFEE",
+      "c": "#a8c0d8",
+      "awning": "#d6262e"
+     }
+    ],
+    [
+     "storefront",
+     7.6,
+     -9,
+     0,
+     {
+      "text": "SHOES",
+      "c": "#c8b8a0",
+      "awning": "#2a6ad6"
+     }
+    ],
+    [
+     "taxi",
+     0.6,
+     -2.6,
+     0
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": true,
+   "name": "waveport",
+   "desc": "an airport check-in counter with a departures board: ALASKA, ONE WAY",
+   "wall": "#dfe6ee",
+   "side": "#cfd8e4",
+   "floor": "#b8c0cc",
+   "floorTex": [
+    "check",
+    "#c0c8d4",
+    "#b0b8c4"
+   ],
+   "props": [
+    [
+     "ticket_booth",
+     2.6,
+     -2.2
+    ],
+    [
+     "board",
+     -0.4,
+     -2.95,
+     0,
+     {
+      "text": [
+       "ALASKA",
+       "ONE WAY"
+      ],
+      "w": 2.0,
+      "h": 0.9,
+      "y": 2.0,
+      "bg": "#1d1d22",
+      "fg": "#ffd23a",
+      "c": "#1d1d22"
+     }
+    ],
+    [
+     "luggage_cart",
+     -3.0,
+     -2.0
+    ],
+    [
+     "plant",
+     -5,
+     -2.6
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#eef3fa",
+   "floor": "#eef3fa",
+   "sky": [
+    "#8ac0ee",
+    "#e8f4ff"
+   ],
+   "horizon": "#e8f4ff",
+   "name": "wavetown",
+   "desc": "a snowy town square in Alaska",
+   "props": [
+    [
+     "pine",
+     -9,
+     -9,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.3
+     }
+    ],
+    [
+     "pine",
+     9,
+     -9,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.3
+     }
+    ],
+    [
+     "house",
+     -5.2,
+     -11,
+     0,
+     {
+      "c": "#8a5a3a",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "house",
+     5.2,
+     -11,
+     0,
+     {
+      "c": "#a8442e",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "snowman",
+     -4,
+     -5
+    ],
+    [
+     "sign_post",
+     2.4,
+     -3.4,
+     0,
+     {
+      "text": "ALASKA"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#eef3fa",
+   "floor": "#eef3fa",
+   "sky": [
+    "#8ac0ee",
+    "#e8f4ff"
+   ],
+   "horizon": "#e8f4ff",
+   "name": "wavewed",
+   "desc": "a wedding arch in the snow, the bride is a moose in a veil",
+   "props": [
+    [
+     "pine",
+     -9,
+     -9,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.3
+     }
+    ],
+    [
+     "pine",
+     9,
+     -9,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.3
+     }
+    ],
+    [
+     "house",
+     -5.2,
+     -11,
+     0,
+     {
+      "c": "#8a5a3a",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "house",
+     5.2,
+     -11,
+     0,
+     {
+      "c": "#a8442e",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "wedding_arch",
+     0.3,
+     -2.6
+    ],
+    [
+     "bride_moose",
+     0.8,
+     -0.6,
+     -0.3,
+     {
+      "near": 0.85
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#eef3fa",
+   "floor": "#eef3fa",
+   "sky": [
+    "#8ac0ee",
+    "#e8f4ff"
+   ],
+   "horizon": "#e8f4ff",
+   "name": "wavestatue",
+   "desc": "the snowy square with a golden statue of him waving, plaque OUR MAYOR",
+   "props": [
+    [
+     "pine",
+     -9,
+     -9,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.3
+     }
+    ],
+    [
+     "pine",
+     9,
+     -9,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.3
+     }
+    ],
+    [
+     "house",
+     -5.2,
+     -11,
+     0,
+     {
+      "c": "#8a5a3a",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "house",
+     5.2,
+     -11,
+     0,
+     {
+      "c": "#a8442e",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "snowman",
+     -4,
+     -5
+    ],
+    [
+     "wave_statue",
+     0.9,
+     -3.2,
+     0,
+     {
+      "near": 0.9,
+      "focus": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#bcd8e8",
+   "side": "#a8c8dc",
+   "floor": "#c8d0d8",
+   "floorTex": [
+    "check",
+    "#d8dee4",
+    "#c0c8d0"
+   ],
+   "name": "drylaundry",
+   "desc": "a laundry room with a white dryer and a washer",
+   "props": [
+    [
+     "washer_shelf",
+     0.4,
+     -2.95
+    ],
+    [
+     "plant",
+     -4.4,
+     -2.6
+    ],
+    [
+     "dryer",
+     0.75,
+     -1.5,
+     0,
+     {
+      "near": 0.75
+     }
+    ],
+    [
+     "dryer",
+     -2.4,
+     -2.5,
+     0,
+     {
+      "c": "#d8e4f0"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#bcd8e8",
+   "side": "#a8c8dc",
+   "floor": "#c8d0d8",
+   "floorTex": [
+    "check",
+    "#d8dee4",
+    "#c0c8d0"
+   ],
+   "name": "dryspin",
+   "desc": "the dryer running on high heat with him spinning inside",
+   "props": [
+    [
+     "washer_shelf",
+     0.4,
+     -2.95
+    ],
+    [
+     "plant",
+     -4.4,
+     -2.6
+    ],
+    [
+     "dryer",
+     0,
+     -1.4,
+     0,
+     {
+      "spin": true,
+      "hot": true,
+      "focus": true
+     }
+    ],
+    [
+     "dryer",
+     -2.4,
+     -2.5,
+     0,
+     {
+      "c": "#d8e4f0"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#c08a50",
+   "floor": "#c08a50",
+   "sky": [
+    "#e8d8c0",
+    "#f4ead8"
+   ],
+   "horizon": "#f4ead8",
+   "name": "drygiant",
+   "desc": "the laundry seen from nine inches tall: the dryer is a skyscraper",
+   "props": [
+    [
+     "dryer",
+     1.5,
+     -7,
+     0,
+     {
+      "s": 5.2
+     }
+    ],
+    [
+     "dryer",
+     -4.8,
+     -8,
+     0,
+     {
+      "s": 5.2,
+      "c": "#d8e4f0"
+     }
+    ],
+    [
+     "crumbs",
+     -2.4,
+     -2.8
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#c08a50",
+   "floor": "#c08a50",
+   "sky": [
+    "#e8d8c0",
+    "#f4ead8"
+   ],
+   "horizon": "#f4ead8",
+   "name": "drycat",
+   "desc": "a gigantic orange cat looking down at him",
+   "props": [
+    [
+     "giant_cat",
+     1.2,
+     -4.0,
+     -0.15,
+     {
+      "focus": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7a5a40",
+   "floor": "#7a5a40",
+   "sky": [
+    "#1d1424",
+    "#4a3040"
+   ],
+   "horizon": "#4a3040",
+   "name": "drytown",
+   "desc": "under the couch: a hidden town of lost socks with faces, crumbs and a coin",
+   "props": [
+    [
+     "sock_guy",
+     -3.6,
+     -3.6,
+     0.2,
+     {
+      "c": "#5ab0e8",
+      "s": 1.1
+     }
+    ],
+    [
+     "sock_guy",
+     -5.4,
+     -5.0,
+     0.3,
+     {
+      "c": "#ffd23a",
+      "st": "#d6262e",
+      "s": 1.2
+     }
+    ],
+    [
+     "sock_guy",
+     3.6,
+     -3.8,
+     -0.2,
+     {
+      "c": "#5ac07a",
+      "s": 1.1
+     }
+    ],
+    [
+     "sock_guy",
+     5.4,
+     -5.2,
+     -0.3,
+     {
+      "c": "#d86a3a",
+      "s": 1.15
+     }
+    ],
+    [
+     "crumbs",
+     -1.4,
+     -4.2,
+     0,
+     {}
+    ],
+    [
+     "lamp",
+     -7.5,
+     -6,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "lamp",
+     7.5,
+     -6,
+     0,
+     {
+      "on": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7a5a40",
+   "floor": "#7a5a40",
+   "sky": [
+    "#1d1424",
+    "#4a3040"
+   ],
+   "horizon": "#4a3040",
+   "name": "drymayor",
+   "desc": "under the couch, the mayor is a ball of lint with a top hat and a sash",
+   "props": [
+    [
+     "sock_guy",
+     -3.6,
+     -3.6,
+     0.2,
+     {
+      "c": "#5ab0e8",
+      "s": 1.1
+     }
+    ],
+    [
+     "sock_guy",
+     -5.4,
+     -5.0,
+     0.3,
+     {
+      "c": "#ffd23a",
+      "st": "#d6262e",
+      "s": 1.2
+     }
+    ],
+    [
+     "sock_guy",
+     3.6,
+     -3.8,
+     -0.2,
+     {
+      "c": "#5ac07a",
+      "s": 1.1
+     }
+    ],
+    [
+     "sock_guy",
+     5.4,
+     -5.2,
+     -0.3,
+     {
+      "c": "#d86a3a",
+      "s": 1.15
+     }
+    ],
+    [
+     "crumbs",
+     -1.4,
+     -4.2,
+     0,
+     {}
+    ],
+    [
+     "lamp",
+     -7.5,
+     -6,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "lamp",
+     7.5,
+     -6,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "lint_mayor",
+     0.9,
+     -0.8,
+     -0.25,
+     {
+      "near": 0.88,
+      "s": 1.05
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7a5a40",
+   "floor": "#7a5a40",
+   "sky": [
+    "#1d1424",
+    "#4a3040"
+   ],
+   "horizon": "#4a3040",
+   "name": "drywed",
+   "desc": "under the couch, his bride is a pink sock with a veil",
+   "props": [
+    [
+     "sock_guy",
+     -3.6,
+     -3.6,
+     0.2,
+     {
+      "c": "#5ab0e8",
+      "s": 1.1
+     }
+    ],
+    [
+     "sock_guy",
+     -5.4,
+     -5.0,
+     0.3,
+     {
+      "c": "#ffd23a",
+      "st": "#d6262e",
+      "s": 1.2
+     }
+    ],
+    [
+     "sock_guy",
+     3.6,
+     -3.8,
+     -0.2,
+     {
+      "c": "#5ac07a",
+      "s": 1.1
+     }
+    ],
+    [
+     "sock_guy",
+     5.4,
+     -5.2,
+     -0.3,
+     {
+      "c": "#d86a3a",
+      "s": 1.15
+     }
+    ],
+    [
+     "crumbs",
+     -1.4,
+     -4.2,
+     0,
+     {}
+    ],
+    [
+     "lamp",
+     -7.5,
+     -6,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "lamp",
+     7.5,
+     -6,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "wedding_arch",
+     0.3,
+     -2.6
+    ],
+    [
+     "sock_guy",
+     0.8,
+     -0.5,
+     -0.2,
+     {
+      "near": 0.75,
+      "s": 1.2,
+      "bride": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7a5a40",
+   "floor": "#7a5a40",
+   "sky": [
+    "#1d1424",
+    "#4a3040"
+   ],
+   "horizon": "#4a3040",
+   "name": "dryvac",
+   "desc": "a gigantic red vacuum cleaner roaring into the sock town",
+   "props": [
+    [
+     "giant_vacuum",
+     0.4,
+     -5.2
+    ],
+    [
+     "sock_guy",
+     -3.4,
+     -2.0,
+     0.2,
+     {
+      "c": "#5ab0e8"
+     }
+    ],
+    [
+     "sock_guy",
+     4.2,
+     -2.2,
+     -0.2,
+     {
+      "c": "#5ac07a"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a3a52",
+   "side": "#6a3046",
+   "floor": "#8a5a34",
+   "floorTex": [
+    "planks",
+    "#8a5a34",
+    "#7a4e2c"
+   ],
+   "name": "cakeroom",
+   "desc": "a cozy Christmas living room, his brother is already a fruitcake with a face",
+   "props": [
+    [
+     "xmas_tree",
+     -3.9,
+     -2.2,
+     0,
+     {
+      "s": 0.9
+     }
+    ],
+    [
+     "fireplace",
+     0.4,
+     -2.9,
+     0,
+     {}
+    ],
+    [
+     "mega_gift",
+     -2.6,
+     -1.4,
+     0.3,
+     {
+      "s": 0.28
+     }
+    ],
+    [
+     "mega_gift",
+     -3.3,
+     -0.8,
+     -0.2,
+     {
+      "s": 0.24,
+      "c": "#2a8a5a"
+     }
+    ],
+    [
+     "night_window",
+     -2.2,
+     -3.12
+    ],
+    [
+     "night_window",
+     2.6,
+     -3.12
+    ],
+    [
+     "fruitcake_guy",
+     0.85,
+     -0.45,
+     -0.2,
+     {
+      "who": "kid",
+      "near": 0.85,
+      "s": 1.15
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a3a52",
+   "side": "#6a3046",
+   "floor": "#8a5a34",
+   "floorTex": [
+    "planks",
+    "#8a5a34",
+    "#7a4e2c"
+   ],
+   "name": "cakeplain",
+   "desc": "the cozy Christmas living room",
+   "props": [
+    [
+     "xmas_tree",
+     -3.9,
+     -2.2,
+     0,
+     {
+      "s": 0.9
+     }
+    ],
+    [
+     "fireplace",
+     0.4,
+     -2.9,
+     0,
+     {}
+    ],
+    [
+     "mega_gift",
+     -2.6,
+     -1.4,
+     0.3,
+     {
+      "s": 0.28
+     }
+    ],
+    [
+     "mega_gift",
+     -3.3,
+     -0.8,
+     -0.2,
+     {
+      "s": 0.24,
+      "c": "#2a8a5a"
+     }
+    ],
+    [
+     "night_window",
+     -2.2,
+     -3.12
+    ],
+    [
+     "night_window",
+     2.6,
+     -3.12
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a3a52",
+   "side": "#6a3046",
+   "floor": "#8a5a34",
+   "floorTex": [
+    "planks",
+    "#8a5a34",
+    "#7a4e2c"
+   ],
+   "name": "cakedad",
+   "desc": "the living room, where Dad was there is a fruitcake with glasses and a mustache",
+   "props": [
+    [
+     "xmas_tree",
+     -3.9,
+     -2.2,
+     0,
+     {
+      "s": 0.9
+     }
+    ],
+    [
+     "fireplace",
+     0.4,
+     -2.9,
+     0,
+     {}
+    ],
+    [
+     "mega_gift",
+     -2.6,
+     -1.4,
+     0.3,
+     {
+      "s": 0.28
+     }
+    ],
+    [
+     "mega_gift",
+     -3.3,
+     -0.8,
+     -0.2,
+     {
+      "s": 0.24,
+      "c": "#2a8a5a"
+     }
+    ],
+    [
+     "night_window",
+     -2.2,
+     -3.12
+    ],
+    [
+     "night_window",
+     2.6,
+     -3.12
+    ],
+    [
+     "fruitcake_guy",
+     0,
+     -0.6,
+     0,
+     {
+      "who": "dad",
+      "s": 1.3,
+      "poof": true,
+      "focus": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a3a52",
+   "side": "#6a3046",
+   "floor": "#8a5a34",
+   "floorTex": [
+    "planks",
+    "#8a5a34",
+    "#7a4e2c"
+   ],
+   "name": "cakemom",
+   "desc": "the living room, where Mom was there is a fruitcake with a pink bow",
+   "props": [
+    [
+     "xmas_tree",
+     -3.9,
+     -2.2,
+     0,
+     {
+      "s": 0.9
+     }
+    ],
+    [
+     "fireplace",
+     0.4,
+     -2.9,
+     0,
+     {}
+    ],
+    [
+     "mega_gift",
+     -2.6,
+     -1.4,
+     0.3,
+     {
+      "s": 0.28
+     }
+    ],
+    [
+     "mega_gift",
+     -3.3,
+     -0.8,
+     -0.2,
+     {
+      "s": 0.24,
+      "c": "#2a8a5a"
+     }
+    ],
+    [
+     "night_window",
+     -2.2,
+     -3.12
+    ],
+    [
+     "night_window",
+     2.6,
+     -3.12
+    ],
+    [
+     "fruitcake_guy",
+     0,
+     -0.6,
+     0,
+     {
+      "who": "mom",
+      "s": 1.3,
+      "poof": true,
+      "focus": true
+     }
+    ],
+    [
+     "fruitcake_guy",
+     -1.7,
+     -1.4,
+     0.2,
+     {
+      "who": "dad",
+      "s": 1.1
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "name": "cakenews",
+   "desc": "a town hall stage with a podium, the mayor on live TV",
+   "wall": "#2a4a7a",
+   "side": "#24406a",
+   "floor": "#8a5a34",
+   "props": [
+    [
+     "podium",
+     0.9,
+     -0.6,
+     0,
+     {}
+    ],
+    [
+     "flag",
+     -2.6,
+     -2.4
+    ],
+    [
+     "tv_camera",
+     3.0,
+     -1.4,
+     -0.6
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "name": "cakemayor",
+   "desc": "the town hall stage, the mayor is a fruitcake behind the podium",
+   "wall": "#2a4a7a",
+   "side": "#24406a",
+   "floor": "#8a5a34",
+   "props": [
+    [
+     "fruitcake_guy",
+     0,
+     -0.6,
+     0,
+     {
+      "who": "cop",
+      "s": 1.5,
+      "poof": true,
+      "focus": true
+     }
+    ],
+    [
+     "flag",
+     -2.6,
+     -2.4
+    ],
+    [
+     "flag",
+     2.6,
+     -2.4
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#eef3fa",
+   "floor": "#eef3fa",
+   "sky": [
+    "#8ac0ee",
+    "#e8f4ff"
+   ],
+   "horizon": "#e8f4ff",
+   "name": "cakestreet",
+   "desc": "the snowy main street, half the town are fruitcakes standing around",
+   "props": [
+    [
+     "house",
+     -9,
+     -11,
+     0,
+     {
+      "c": "#d8a878",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "house",
+     0,
+     -12,
+     0,
+     {
+      "c": "#a8c0d8",
+      "roof": "#f4f6fa"
+     }
+    ],
+    [
+     "house",
+     9,
+     -11,
+     0,
+     {
+      "c": "#d8c8a8",
+      "roof": "#f4f6fa"
+     }
+    ],
+    [
+     "fruitcake_guy",
+     -2.0,
+     -2.4,
+     0.2,
+     {
+      "who": "cop",
+      "s": 1.2
+     }
+    ],
+    [
+     "fruitcake_guy",
+     1.7,
+     -1.6,
+     -0.2,
+     {
+      "who": "gran",
+      "s": 1.15
+     }
+    ],
+    [
+     "fruitcake_guy",
+     -4.0,
+     -4.6,
+     0.2,
+     {
+      "who": "mom",
+      "s": 1.2
+     }
+    ],
+    [
+     "fruitcake_guy",
+     3.9,
+     -4.2,
+     -0.2,
+     {
+      "who": "kid",
+      "s": 1.1
+     }
+    ],
+    [
+     "fruitcake_guy",
+     0.2,
+     -5.0,
+     0,
+     {
+      "who": "dad",
+      "s": 1.25
+     }
+    ],
+    [
+     "lamp",
+     -6.5,
+     -6
+    ],
+    [
+     "lamp",
+     6.5,
+     -6
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a3a52",
+   "side": "#6a3046",
+   "floor": "#8a5a34",
+   "floorTex": [
+    "planks",
+    "#8a5a34",
+    "#7a4e2c"
+   ],
+   "name": "caketable",
+   "desc": "the living room, a slice of fruitcake with Dad's glasses and mustache on a plate",
+   "props": [
+    [
+     "xmas_tree",
+     -3.9,
+     -2.2,
+     0,
+     {
+      "s": 0.9
+     }
+    ],
+    [
+     "fireplace",
+     0.4,
+     -2.9,
+     0,
+     {}
+    ],
+    [
+     "night_window",
+     -2.2,
+     -3.12
+    ],
+    [
+     "night_window",
+     2.6,
+     -3.12
+    ],
+    [
+     "fruitcake_guy",
+     0,
+     -0.7,
+     0,
+     {
+      "who": "dad",
+      "s": 1.2,
+      "focus": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#34427a",
+   "side": "#2c3868",
+   "floor": "#6a5a52",
+   "floorTex": [
+    "check",
+    "#5e6684",
+    "#525a78"
+   ],
+   "ceil": "#1e2650",
+   "light": [
+    "#c0ccff",
+    "#8a9ce0",
+    "#303a66",
+    1.5
+   ],
+   "name": "popkitchen",
+   "desc": "a dark kitchen at 3 AM with a fridge",
+   "props": [
+    [
+     "fridge",
+     -3.4,
+     -2.5
+    ],
+    [
+     "kitchen_run",
+     3.4,
+     -2.45,
+     0,
+     {
+      "w": 2.4
+     }
+    ],
+    [
+     "night_window",
+     -1.3,
+     -3.12
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#34427a",
+   "side": "#2c3868",
+   "floor": "#6a5a52",
+   "floorTex": [
+    "check",
+    "#5e6684",
+    "#525a78"
+   ],
+   "ceil": "#1e2650",
+   "light": [
+    "#c0ccff",
+    "#8a9ce0",
+    "#303a66",
+    1.5
+   ],
+   "name": "popfridge",
+   "desc": "the dark kitchen, the fridge is open and blinding",
+   "props": [
+    [
+     "open_fridge",
+     0.2,
+     -2.3,
+     0,
+     {
+      "focus": true
+     }
+    ],
+    [
+     "kitchen_run",
+     3.4,
+     -2.45,
+     0,
+     {
+      "w": 2.4
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#34427a",
+   "side": "#2c3868",
+   "floor": "#6a5a52",
+   "floorTex": [
+    "check",
+    "#5e6684",
+    "#525a78"
+   ],
+   "ceil": "#1e2650",
+   "light": [
+    "#c0ccff",
+    "#8a9ce0",
+    "#303a66",
+    1.5
+   ],
+   "name": "popoven",
+   "desc": "the dark kitchen, popcorn exploding in the microwave, 0:59 on the clock",
+   "props": [
+    [
+     "fridge",
+     -3.4,
+     -2.5
+    ],
+    [
+     "kitchen_run",
+     3.4,
+     -2.45,
+     0,
+     {
+      "w": 2.4
+     }
+    ],
+    [
+     "night_window",
+     -1.3,
+     -3.12
+    ],
+    [
+     "popcorn_oven",
+     0.95,
+     -1.2,
+     -0.1,
+     {
+      "near": 0.95,
+      "focus": true,
+      "time": "0:59"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#34427a",
+   "side": "#2c3868",
+   "floor": "#6a5a52",
+   "floorTex": [
+    "check",
+    "#5e6684",
+    "#525a78"
+   ],
+   "ceil": "#1e2650",
+   "light": [
+    "#c0ccff",
+    "#8a9ce0",
+    "#303a66",
+    1.5
+   ],
+   "name": "popone",
+   "desc": "the dark kitchen, the microwave says 0:01 in red",
+   "props": [
+    [
+     "fridge",
+     -3.4,
+     -2.5
+    ],
+    [
+     "kitchen_run",
+     3.4,
+     -2.45,
+     0,
+     {
+      "w": 2.4
+     }
+    ],
+    [
+     "night_window",
+     -1.3,
+     -3.12
+    ],
+    [
+     "popcorn_oven",
+     0.95,
+     -1.2,
+     -0.1,
+     {
+      "near": 0.95,
+      "focus": true,
+      "time": "0:01"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#34427a",
+   "side": "#2c3868",
+   "floor": "#6a5a52",
+   "floorTex": [
+    "check",
+    "#5e6684",
+    "#525a78"
+   ],
+   "ceil": "#1e2650",
+   "light": [
+    "#c0ccff",
+    "#8a9ce0",
+    "#303a66",
+    1.5
+   ],
+   "name": "popdone",
+   "desc": "the dark kitchen, the microwave is off",
+   "props": [
+    [
+     "fridge",
+     -3.4,
+     -2.5
+    ],
+    [
+     "kitchen_run",
+     3.4,
+     -2.45,
+     0,
+     {
+      "w": 2.4
+     }
+    ],
+    [
+     "night_window",
+     -1.3,
+     -3.12
+    ],
+    [
+     "popcorn_oven",
+     0.95,
+     -1.2,
+     -0.1,
+     {
+      "near": 0.95,
+      "focus": true,
+      "time": "DONE"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8b070",
+   "side": "#caa060",
+   "floor": "#a8743e",
+   "floorTex": [
+    "planks",
+    "#a8743e",
+    "#986634"
+   ],
+   "name": "popdinner",
+   "windows": true,
+   "desc": "a bright dining room in the middle of the day: a full Christmas dinner, a whole family he has never met",
+   "props": [
+    [
+     "family_table",
+     0.3,
+     -2.1,
+     0,
+     {
+      "w": 3.4,
+      "hx": 0.95
+     }
+    ],
+    [
+     "xmas_tree",
+     -4.4,
+     -2.3,
+     0,
+     {
+      "s": 0.85
+     }
+    ],
+    [
+     "bookshelf",
+     4.8,
+     -2.8,
+     0,
+     {
+      "w": 1.2,
+      "h": 1.5,
+      "seed": 4
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3a4a7a",
+   "side": "#324068",
+   "floor": "#8a5a34",
+   "floorTex": [
+    "planks",
+    "#8a5a34",
+    "#7a4e2c"
+   ],
+   "light": [
+    "#ffe2b8",
+    "#ffd8a0",
+    "#4a4a6a",
+    1.8
+   ],
+   "name": "napcouch",
+   "desc": "your living room on Christmas Eve, Santa fast asleep on the couch",
+   "props": [
+    [
+     "santa_couch",
+     0.95,
+     -1.5,
+     0,
+     {
+      "focus": true
+     }
+    ],
+    [
+     "xmas_tree",
+     -3.6,
+     -2.2,
+     0,
+     {
+      "s": 0.9
+     }
+    ],
+    [
+     "wreath",
+     0.2,
+     -3.1,
+     0,
+     {
+      "y": 2.3
+     }
+    ],
+    [
+     "night_window",
+     2.7,
+     -3.12
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3a4a7a",
+   "side": "#324068",
+   "floor": "#8a5a34",
+   "floorTex": [
+    "planks",
+    "#8a5a34",
+    "#7a4e2c"
+   ],
+   "light": [
+    "#ffe2b8",
+    "#ffd8a0",
+    "#4a4a6a",
+    1.8
+   ],
+   "name": "napempty",
+   "desc": "your living room in the morning, the couch is empty",
+   "windows": true,
+   "props": [
+    [
+     "santa_couch",
+     0.95,
+     -1.5,
+     0,
+     {
+      "empty": true
+     }
+    ],
+    [
+     "xmas_tree",
+     -3.6,
+     -2.2,
+     0,
+     {
+      "s": 0.9
+     }
+    ],
+    [
+     "wreath",
+     0.2,
+     -3.1,
+     0,
+     {
+      "y": 2.3
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3a4a7a",
+   "side": "#324068",
+   "floor": "#8a5a34",
+   "floorTex": [
+    "planks",
+    "#8a5a34",
+    "#7a4e2c"
+   ],
+   "light": [
+    "#ffe2b8",
+    "#ffd8a0",
+    "#4a4a6a",
+    1.8
+   ],
+   "name": "napnote",
+   "desc": "a big note from Santa: YOU'RE HIRED FOREVER",
+   "props": [
+    [
+     "gift_note",
+     0,
+     -1.6,
+     0,
+     {
+      "focus": true
+     }
+    ],
+    [
+     "xmas_tree",
+     -3.6,
+     -2.2,
+     0,
+     {
+      "s": 0.9
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#eef3fa",
+   "floor": "#eef3fa",
+   "sky": [
+    "#0b1430",
+    "#3a4a7a"
+   ],
+   "horizon": "#2a3a6a",
+   "name": "napsleigh",
+   "desc": "the snowy lawn at night with the sleigh, a mountain of presents and two angry reindeer",
+   "props": [
+    [
+     "house",
+     -9,
+     -12,
+     0,
+     {
+      "c": "#d8a878",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "house",
+     9,
+     -12,
+     0,
+     {
+      "c": "#a8c0d8",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "pine",
+     -13,
+     -9,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "pine",
+     13,
+     -9,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "sleigh",
+     4.2,
+     -6.0,
+     0,
+     {
+      "y": 0.02
+     }
+    ],
+    [
+     "reindeer",
+     -2.1,
+     -2.6,
+     0.6,
+     {
+      "angry": true
+     }
+    ],
+    [
+     "reindeer",
+     -3.9,
+     -4.0,
+     0.6,
+     {
+      "angry": true
+     }
+    ],
+    [
+     "mega_gift",
+     0.6,
+     -3.4,
+     0,
+     {
+      "s": 0.6
+     }
+    ],
+    [
+     "mega_gift",
+     0.3,
+     -5.2,
+     0.2,
+     {
+      "s": 0.7,
+      "c": "#2a8a5a"
+     }
+    ],
+    [
+     "mega_gift",
+     -0.6,
+     -7.0,
+     0.2,
+     {
+      "s": 0.8,
+      "c": "#2a6ad6"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#eef3fa",
+   "floor": "#eef3fa",
+   "sky": [
+    "#0b1430",
+    "#3a4a7a"
+   ],
+   "horizon": "#2a3a6a",
+   "name": "naproof",
+   "desc": "a snowy rooftop at night over the town",
+   "props": [
+    [
+     "house",
+     -9,
+     -12,
+     0,
+     {
+      "c": "#d8a878",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "house",
+     9,
+     -12,
+     0,
+     {
+      "c": "#a8c0d8",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "pine",
+     -13,
+     -9,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "pine",
+     13,
+     -9,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "pine",
+     -4,
+     -8,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "reindeer",
+     2.9,
+     -4.4,
+     -0.5,
+     {
+      "angry": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a3a",
+   "side": "#4c3e30",
+   "floor": "#8a5a34",
+   "floorTex": [
+    "planks",
+    "#8a5a34",
+    "#7a4e2c"
+   ],
+   "light": [
+    "#ffe2b8",
+    "#ffd8a0",
+    "#4a4a6a",
+    1.8
+   ],
+   "name": "nappkid",
+   "desc": "a stranger's living room at night, a fireplace with soot",
+   "props": [
+    [
+     "fireplace",
+     0.3,
+     -2.9,
+     0,
+     {}
+    ],
+    [
+     "xmas_tree",
+     -3.6,
+     -2.2,
+     0,
+     {
+      "s": 0.9
+     }
+    ],
+    [
+     "night_window",
+     2.7,
+     -3.12
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2c8d8",
+   "side": "#e8b8cc",
+   "floor": "#8a5a34",
+   "floorTex": [
+    "planks",
+    "#8a5a34",
+    "#7a4e2c"
+   ],
+   "light": [
+    "#ffffff",
+    "#fff0e0",
+    "#c8b8c0",
+    2.0
+   ],
+   "name": "napbaby",
+   "desc": "a nursery in the morning, a crib and a jet ski with a bow",
+   "props": [
+    [
+     "crib",
+     -1.6,
+     -2.0
+    ],
+    [
+     "mega_gift",
+     1.5,
+     -1.9,
+     0.1,
+     {
+      "s": 0.45
+     }
+    ],
+    [
+     "plant",
+     4,
+     -2.6
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8daf0",
+   "side": "#b8cce8",
+   "floor": "#b88a5a",
+   "floorTex": [
+    "planks",
+    "#b88a5a",
+    "#a87a4a"
+   ],
+   "windows": true,
+   "name": "latebed",
+   "desc": "your bedroom in the morning, unmade bed",
+   "props": [
+    [
+     "bed",
+     1.2,
+     -1.9,
+     0,
+     {
+      "c": "#3a8ad6"
+     }
+    ],
+    [
+     "bookshelf",
+     -2.6,
+     -2.85,
+     0,
+     {
+      "w": 1.4,
+      "h": 1.2,
+      "seed": 6
+     }
+    ],
+    [
+     "plant",
+     -4.4,
+     -2.6
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8d0b0",
+   "side": "#dcc4a4",
+   "floor": "#8a5a34",
+   "floorTex": [
+    "planks",
+    "#8a5a34",
+    "#7a4e2c"
+   ],
+   "name": "latemom",
+   "desc": "Mom's living room at Christmas with a TV",
+   "windows": true,
+   "props": [
+    [
+     "tv",
+     1.9,
+     -2.5,
+     -0.2
+    ],
+    [
+     "xmas_tree",
+     -3.6,
+     -2.2,
+     0,
+     {
+      "s": 0.9
+     }
+    ],
+    [
+     "sofa",
+     -0.6,
+     -2.5,
+     0,
+     {
+      "c": "#9a3a3a"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#8ab85a",
+   "floor": "#5a5e6a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "lateroad",
+   "desc": "an empty highway",
+   "props": [
+    [
+     "tree",
+     -9,
+     -9
+    ],
+    [
+     "tree",
+     9,
+     -9
+    ],
+    [
+     "barrier",
+     -4.4,
+     -5
+    ],
+    [
+     "barrier",
+     4.4,
+     -5
+    ],
+    [
+     "sign_post",
+     2.7,
+     -3.8,
+     0,
+     {
+      "text": "HIGHWAY 9"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#8ab85a",
+   "floor": "#5a5e6a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "latecrash",
+   "desc": "the highway with a fake crash: a cow in the middle, cones, two cars parked nose to nose",
+   "props": [
+    [
+     "cow",
+     0.3,
+     -2.7,
+     0.1
+    ],
+    [
+     "cone",
+     -1.7,
+     -1.6
+    ],
+    [
+     "cone",
+     2.3,
+     -1.5
+    ],
+    [
+     "car",
+     -3.9,
+     -5.4,
+     0.5,
+     {
+      "c": "#d6262e"
+     }
+    ],
+    [
+     "car",
+     3.8,
+     -5.6,
+     2.6,
+     {
+      "c": "#2a6ad6"
+     }
+    ],
+    [
+     "tree",
+     -10,
+     -10
+    ],
+    [
+     "tree",
+     10,
+     -10
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#8ab85a",
+   "floor": "#5a5e6a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "latejam",
+   "desc": "the highway jammed with cars to the horizon, news helicopters above",
+   "props": [
+    [
+     "traffic_jam",
+     0,
+     -4.6,
+     0,
+     {
+      "n": 7,
+      "rows": 6
+     }
+    ],
+    [
+     "chopper",
+     -3.6,
+     -15,
+     0.3,
+     {
+      "y": 8.5
+     }
+    ],
+    [
+     "chopper",
+     4.4,
+     -18,
+     -0.3,
+     {
+      "y": 10.5
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#eef3fa",
+   "floor": "#eef3fa",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "latedoor",
+   "desc": "Mom's front door with a wreath, snow on the ground",
+   "props": [
+    [
+     "house",
+     0,
+     -6.5,
+     0,
+     {
+      "c": "#d8a878",
+      "roof": "#f4f6fa",
+      "s": 1.5
+     }
+    ],
+    [
+     "mailbox",
+     2.6,
+     -2.6
+    ],
+    [
+     "pine",
+     -6.5,
+     -6,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "pine",
+     6.5,
+     -6,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8b8d8",
+   "side": "#c8a8c8",
+   "floor": "#8a5a34",
+   "floorTex": [
+    "planks",
+    "#8a5a34",
+    "#7a4e2c"
+   ],
+   "name": "latemombed",
+   "desc": "Mom's bedroom, she is still in bed",
+   "windows": true,
+   "props": [
+    [
+     "bed",
+     0.2,
+     -1.7,
+     0,
+     {
+      "c": "#d86a8a"
+     }
+    ],
+    [
+     "plant",
+     -3.6,
+     -2.6
+    ],
+    [
+     "bookshelf",
+     3.4,
+     -2.85,
+     0,
+     {
+      "w": 1.4,
+      "h": 1.2,
+      "seed": 3
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "name": "chirpclinic",
+   "desc": "a doctor office with a bed and a plant",
+   "wall": "#d8ece8",
+   "side": "#c8e0da",
+   "floor": "#c0d0cc",
+   "floorTex": [
+    "check",
+    "#d8e4e0",
+    "#c0d0cc"
+   ],
+   "props": [
+    [
+     "hosp_bed",
+     2.4,
+     -2.0,
+     0,
+     {
+      "c": "#8ac8e8"
+     }
+    ],
+    [
+     "plant",
+     -4.4,
+     -2.6
+    ],
+    [
+     "chair",
+     -2.6,
+     -2.2,
+     0.4,
+     {
+      "c": "#5a8aa8"
+     }
+    ],
+    [
+     "bookshelf",
+     -0.6,
+     -2.85,
+     0,
+     {
+      "w": 1.4,
+      "h": 1.3,
+      "seed": 8
+     }
+    ]
+   ]
   }
  ]
 }

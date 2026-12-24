@@ -1,0 +1,489 @@
+{
+ "episode_id": "2026-12-24-turkey-legs-01-en",
+ "title": "POV: Your Christmas Turkey Ran Away",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Consejos falsos sobre un absurdo, construcción de los virales de «If your house grows legs»; historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your Christmas turkey just grew legs and ran away.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_turkeydining",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOUR TURKEY",
+      "hi": "GREW LEGS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "turkey",
+      "bg": "toon_turkeydining"
+     },
+     {
+      "head": "AND",
+      "hi": "RAN AWAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "scream",
+        "mood": "shock"
+       }
+      ],
+      "on": "ran",
+      "bg": "toon_turkeydash"
+     }
+    ]
+   },
+   "seen": {
+    "turkey": "turkey_guy"
+   },
+   "figurative": [
+    "ran"
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "Most people chase it. Big mistake. That turkey runs marathons.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_turkeystreet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "MOST PEOPLE",
+      "hi": "CHASE IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "run",
+        "mood": "angry"
+       }
+      ],
+      "on": "chase",
+      "bg": "toon_turkeystreet",
+      "crowd": "follow:3"
+     },
+     {
+      "head": "BIG",
+      "hi": "MISTAKE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "fall",
+        "mood": "sad"
+       }
+      ],
+      "on": "mistake",
+      "bg": "toon_turkeystreet"
+     },
+     {
+      "head": "IT RUNS",
+      "hi": "MARATHONS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "facepalm",
+        "mood": "sad"
+       }
+      ],
+      "on": "marathons",
+      "bg": "toon_turkeypodium"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Instead, sit down and cry really loud. Turkeys are very emotional.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_turkeypeek",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SIT",
+      "hi": "DOWN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.29,
+        "pose": "sit",
+        "mood": "sad"
+       }
+      ],
+      "on": "sit",
+      "bg": "toon_turkeypeek"
+     },
+     {
+      "head": "AND CRY",
+      "hi": "REALLY LOUD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.29,
+        "pose": "cover",
+        "mood": "cry"
+       }
+      ],
+      "on": "cry",
+      "bg": "toon_turkeypeek"
+     },
+     {
+      "head": "TURKEYS ARE",
+      "hi": "EMOTIONAL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.29,
+        "pose": "sit",
+        "mood": "cry",
+        "glance": "right"
+       }
+      ],
+      "on": "emotional",
+      "bg": "toon_turkeypeek"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "See? It's back. It hugs you. It just wants a family.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_turkeypeek",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SEE?",
+      "hi": "IT'S BACK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.29,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "back",
+      "bg": "toon_turkeypeek"
+     },
+     {
+      "head": "IT",
+      "hi": "HUGS YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.33,
+        "pose": "hug",
+        "mood": "love"
+       }
+      ],
+      "on": "hugs",
+      "bg": "toon_turkeyhug",
+      "fx": "hearts"
+     },
+     {
+      "head": "IT WANTS",
+      "hi": "A FAMILY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.33,
+        "pose": "stand",
+        "mood": "smug"
+       }
+      ],
+      "on": "family",
+      "bg": "toon_turkeyhug"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "So now it sleeps in your bed. It wears your sweater. Mom calls it sweetie.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_turkeybed",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT SLEEPS IN",
+      "hi": "YOUR BED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "cross_arms",
+        "mood": "bored"
+       }
+      ],
+      "on": "sleeps",
+      "bg": "toon_turkeybed",
+      "fx": "zzz"
+     },
+     {
+      "head": "IT WEARS",
+      "hi": "YOUR SWEATER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ],
+      "on": "wears",
+      "bg": "toon_turkeymom"
+     },
+     {
+      "head": "MOM CALLS IT",
+      "hi": "SWEETIE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.3,
+        "pose": "clap",
+        "mood": "love"
+       }
+      ],
+      "on": "Mom",
+      "bg": "toon_turkeymom",
+      "fx": "hearts"
+     }
+    ]
+   },
+   "figurative": [
+    "sleeps"
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "At Christmas dinner, it takes your chair. And a crown.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_turkeythrone",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "CHRISTMAS",
+      "hi": "DINNER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ],
+      "on": "dinner",
+      "bg": "toon_turkeythrone",
+      "crowd": "sit_around:4",
+      "crowd_cast": [
+       "grandma",
+       "mom",
+       "dad",
+       "brother"
+      ]
+     },
+     {
+      "head": "YOUR CHAIR",
+      "hi": "AND A CROWN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "crown",
+      "bg": "toon_turkeythrone",
+      "insert": "turkey_guy"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Then everybody looks at you. Because somebody still has to be dinner.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_turkeythrone",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "EVERYBODY",
+      "hi": "LOOKS AT YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ],
+      "on": "everybody",
+      "bg": "toon_turkeythrone",
+      "crowd": "stare:4",
+      "crowd_cast": [
+       "grandma",
+       "mom",
+       "dad",
+       "brother"
+      ]
+     },
+     {
+      "head": "SOMEBODY'S",
+      "hi": "DINNER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ],
+      "on": "somebody",
+      "bg": "toon_turkeyplate",
+      "crowd": "stare:4",
+      "crowd_cast": [
+       "grandma",
+       "mom",
+       "dad",
+       "brother"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "So you run for your life, and the whole family screams, because",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_turkeyaway",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU",
+      "hi": "RUN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ],
+      "on": "run",
+      "bg": "toon_turkeyaway"
+     },
+     {
+      "head": "THE FAMILY",
+      "hi": "SCREAMS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.3,
+        "pose": "scream",
+        "mood": "shock"
+       }
+      ],
+      "on": "family",
+      "bg": "toon_turkeyporch",
+      "crowd": "panic:5",
+      "crowd_cast": [
+       "mom",
+       "grandma",
+       "brother"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "prueba": true,
+ "lane": "test",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

@@ -1,0 +1,499 @@
+{
+ "episode_id": "2026-12-24-wrong-wave-01-en",
+ "title": "POV: You Waved At The Wrong Person",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "none",
+ "loop": true,
+ "experiment": "Vergüenza cotidiana que se va de las manos: cadena «no puedes admitirlo, así que…» de los virales de hoy; historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "none",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You waved at someone who wasn't waving at you.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wavestreet",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU WAVED",
+      "hi": "AT HER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "wave",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "sister",
+        "x": 0.74,
+        "pose": "wave",
+        "mood": "happy",
+        "glance": "right"
+       }
+      ],
+      "on": "waved",
+      "bg": "toon_wavestreet"
+     },
+     {
+      "head": "NOT",
+      "hi": "AT YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "wave",
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "sister",
+        "x": 0.74,
+        "pose": "cross_arms",
+        "mood": "disgust"
+       }
+      ],
+      "on": "wasn't",
+      "bg": "toon_wavestreet"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "You can't put your arm down now. So you pretend to hail a taxi. It stops.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wavestreet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "DON'T LOWER",
+      "hi": "YOUR ARM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "wave",
+        "mood": "scared"
+       }
+      ],
+      "on": "put",
+      "bg": "toon_wavestreet"
+     },
+     {
+      "head": "PRETEND TO",
+      "hi": "HAIL A TAXI",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "wave",
+        "mood": "smug"
+       }
+      ],
+      "on": "pretend",
+      "bg": "toon_wavestreet"
+     },
+     {
+      "head": "IT",
+      "hi": "STOPS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "stops",
+      "bg": "toon_wavetaxi"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "The driver says, where to? You panic. You say, the airport.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wavetaxi",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "WHERE",
+      "hi": "TO?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "shrug",
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.74,
+        "pose": "talk",
+        "mood": "bored"
+       }
+      ],
+      "on": "driver",
+      "bg": "toon_wavetaxi"
+     },
+     {
+      "head": "YOU",
+      "hi": "PANIC",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ],
+      "on": "panic",
+      "bg": "toon_wavetaxi"
+     },
+     {
+      "head": "THE",
+      "hi": "AIRPORT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "walk",
+        "mood": "scared"
+       }
+      ],
+      "on": "airport",
+      "bg": "toon_waveport"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "You can't admit it. So you buy a ticket. Alaska. One way.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_waveport",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU CAN'T",
+      "hi": "ADMIT IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "think",
+        "mood": "scared"
+       }
+      ],
+      "on": "admit",
+      "bg": "toon_waveport"
+     },
+     {
+      "head": "YOU BUY",
+      "hi": "A TICKET",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "give",
+        "mood": "sad",
+        "prop": "cash"
+       }
+      ],
+      "on": "ticket",
+      "bg": "toon_waveport"
+     },
+     {
+      "head": "ALASKA.",
+      "hi": "ONE WAY.",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "on": "Alaska",
+      "bg": "toon_waveport",
+      "travel": [
+       "HERE",
+       "ALASKA"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "You land. A whole town cheers. They think you're the new mayor. You wave.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wavetown",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU",
+      "hi": "LAND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "shiver",
+        "mood": "scared"
+       }
+      ],
+      "on": "land",
+      "bg": "toon_wavetown"
+     },
+     {
+      "head": "THE TOWN",
+      "hi": "CHEERS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "cheers",
+      "bg": "toon_wavetown",
+      "crowd": "cheer:8"
+     },
+     {
+      "head": "THE NEW",
+      "hi": "MAYOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "wave",
+        "mood": "smug"
+       }
+      ],
+      "on": "mayor",
+      "bg": "toon_wavetown",
+      "crowd": "cheer:8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "So you run a town now. You marry a moose. She's lovely.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wavetown",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU RUN",
+      "hi": "A TOWN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "salute",
+        "mood": "smug",
+        "prop": "mug"
+       }
+      ],
+      "on": "run",
+      "bg": "toon_wavetown",
+      "crowd": "clap:6"
+     },
+     {
+      "head": "YOU MARRY",
+      "hi": "A MOOSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "kiss",
+        "mood": "love"
+       }
+      ],
+      "on": "marry",
+      "bg": "toon_wavewed",
+      "fx": "hearts",
+      "shows": "wedding"
+     },
+     {
+      "head": "SHE'S",
+      "hi": "LOVELY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "clap",
+        "mood": "love"
+       }
+      ],
+      "on": "lovely",
+      "bg": "toon_wavewed",
+      "fx": "hearts"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Forty years later, they build you a statue. It's waving.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wavestatue",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU GET",
+      "hi": "A STATUE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "point",
+        "mood": "cry"
+       }
+      ],
+      "on": "statue",
+      "bg": "toon_wavestatue"
+     },
+     {
+      "head": "IT'S",
+      "hi": "WAVING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "cry"
+       }
+      ],
+      "on": "waving",
+      "bg": "toon_wavestatue",
+      "insert": "wave_statue"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "And a tourist looks at it, and waves back, and that's how",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wavestatue",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A TOURIST",
+      "hi": "WAVES BACK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.3,
+        "pose": "wave",
+        "mood": "happy",
+        "hat": "sunglasses"
+       }
+      ],
+      "on": "tourist",
+      "bg": "toon_wavestatue"
+     },
+     {
+      "head": "AND THAT'S",
+      "hi": "HOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.3,
+        "pose": "wave",
+        "mood": "shock",
+        "hat": "sunglasses"
+       }
+      ],
+      "on": "how",
+      "bg": "toon_wavestatue"
+     }
+    ]
+   }
+  }
+ ],
+ "prueba": true,
+ "lane": "test",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

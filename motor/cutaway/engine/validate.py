@@ -1157,10 +1157,10 @@ def _kit_props() -> set[str]:
 LOOK_GRADES = ("base", "party", "boss", "power", "sad", "night", "sunset", "warm", "cool", "none", "sepia", "dream", "oldfilm")   # = Toon3D.GRADES
 GLANCES = ("left", "right", "up", "down", "cam")
 TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow")
-FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones", "stink", "siren", "feetfire", "splash", "dust", "breach", "breached")   # stink: peste con moscas (21-12-2026)   # fireworks/boom/zap + Cartoon.STREAMS
+FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones", "stink", "siren", "feetfire", "splash", "dust", "breach", "breached", "chirp")   # stink: peste con moscas (21-12-2026)   # fireworks/boom/zap + Cartoon.STREAMS
 LINES = ("speed", "focus")
 HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown")   # = Cartoon.HATS   # = Cartoon.TAKES
-RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski")   # = Cartoon.RIDES
+RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan")   # = Cartoon.RIDES
 SMASHES = ("vase", "tv", "cake", "plate")   # = Cartoon.SMASHES
 
 
@@ -1257,7 +1257,7 @@ def _look_rules(ep: dict, errs: list[str]) -> None:
                 if g.get("pants") is not None and (g["pants"] not in PANTS or not in3d or g.get("who", "earl") not in ("earl", "rocco", "main")):
                     errs.append(f"{where}: pants «{g['pants']}»: solo {', '.join(PANTS)}, en 3D y en el protagonista")
                 if g.get("fly") is not None and (g["fly"] not in FLY or not in3d or g.get("who", "earl") not in ("earl", "rocco", "main")
-                                                 or not isinstance(g.get("outfit"), dict) or g["outfit"].get("kind") != "armor"):
+                                                 or not isinstance(g.get("outfit"), dict) or g["outfit"].get("kind") not in ("armor", "hero", "hero_plus")):
                     errs.append(f"{where}: fly «{g['fly']}»: {', '.join(FLY)}, en 3D, en el protagonista y con \"outfit\": {{\"kind\": \"armor\"}} (vuela con sus sopladores)")
                 if g.get("gait") is not None and (g["gait"] not in GAITS or g.get("pose") != "walk"):
                     errs.append(f"{where}: gait «{g['gait']}»: solo {', '.join(GAITS)} y con pose walk")

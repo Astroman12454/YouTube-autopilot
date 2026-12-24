@@ -34,7 +34,7 @@ import { frameCast, followIn, BIG, keepHeadsBelowTitle, setWideFrame, punchIn, T
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { hatPass, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
-import { installKitSets, kitPiece, CROWD, WEATHER, type CrowdUp } from "./KitSets";
+import { installKitSets, kitPiece, ALARM, BEAT, CROWD, WEATHER, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
 import { initPhysics, physicsDrop, usePhysics } from "./rapier3d";
 export { initPhysics };
@@ -702,10 +702,11 @@ function mergeStatic(k: Kit) {
   const snap = () => meshes.map((m) => [m.matrixWorld.elements.join(","), m.material, (m.geometry.attributes.position as THREE.BufferAttribute).version, m.visible]);
   const ref = snap(), moving = new Set<THREE.Mesh>();
   for (const tt of [0.37, 1.9, 4.3, 7.7, 13.1, 23.9]) {
+    BEAT.on = true; BEAT.x = tt / 10; BEAT.bt = tt; ALARM.bt = tt / 4;   // lo que se coloca junto al protagonista (`near`) o pita con el beat también se mueve: no se funde
     k.ups.forEach((u) => u(tt)); k.s.updateMatrixWorld(true);
     snap().forEach((v, i) => { if (v[0] !== ref[i][0] || v[1] !== ref[i][1] || v[2] !== ref[i][2] || v[3] !== ref[i][3]) moving.add(meshes[i]); });
   }
-  k.ups.forEach((u) => u(0)); k.s.updateMatrixWorld(true);
+  BEAT.on = false; BEAT.x = 0; BEAT.bt = 0; ALARM.bt = 99; k.ups.forEach((u) => u(0)); k.s.updateMatrixWorld(true);
   // PIEZAS QUE SE PUEDEN OCULTAR (22-12-2026, Luis: «mira que atraviesan las sillas los personajes»). `stackedBehind` quita el mueble o
   // el figurante que queda pegado a un personaje poniendo `visible = false` en su grupo… pero aquí sus mallas ya se habían fundido en
   // una malla común del escenario, así que NO desaparecía nada (solo funcionaba con lo que se mueve, que no se funde). Ahora cada
@@ -2863,7 +2864,7 @@ export function stackedBehind(set: THREE.Object3D, mains: { X: number; Z: number
   const out: THREE.Object3D[] = [], bx = new THREE.Box3(), c = new THREE.Vector3();
   set.updateMatrixWorld(true);
   for (const o of set.children) {
-    if (!o.visible || !o.userData.kind) continue;
+    if (!o.visible || !o.userData.kind || o.userData.near) continue;   // `near`: colocado a propósito junto a él (24-12-2026)
     bx.setFromObject(o); if (bx.isEmpty()) continue; bx.getCenter(c);
     if (o.userData.kind !== "person" && o.userData.kind !== "seated") {
       // mueble u objeto del sitio que ATRAVIESA a un personaje principal (el vecino dentro de la estantería del cubículo, 21-12-2026):
@@ -3515,7 +3516,7 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
 // En un corte ya vemos la intención del gesto. Frenada suave sin depender del fotograma anterior.
 /** Objetos de mano comunes (18-12-2026) para Earl, Rocco y Gary: `prop` del gráfico mascota. Comida y cosas de la sátira de EE. UU.,
  *  a escala real (la mano mide ~15 cm) y hechos de piezas, como el resto. Cada personaje conserva además los suyos. */
-export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies", "ham", "trash_bag", "card", "scanner", "string_lights", "mug", "sample_tray", "bomb", "book", "watering_can", "fishing_rod", "gift", "phone_light", "phone_dead", "drumstick", "cookie", "notepad"] as const;
+export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies", "ham", "trash_bag", "card", "scanner", "string_lights", "mug", "sample_tray", "bomb", "book", "watering_can", "fishing_rod", "gift", "phone_light", "phone_dead", "drumstick", "cookie", "notepad", "smoke_alarm", "tv_remote", "toothbrush", "fruitcake", "tiny_shirt", "lint", "catch_net", "meatball", "pizza_box", "candle", "three_sweater"] as const;
 /** Pala de pickleball (22-12-2026): mango y cara redonda con borde; cuelga de la mano y sigue al brazo. */
 function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) {
   const g = k.group(0, y, 0.08, parent); k.cyl(0.016, 0.016, 0.1, 0x1d1d22, 0, -0.02, 0, g, 8);
@@ -3616,7 +3617,19 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   // libreta con boli (30 mejoras, n.º 10): al escribir sin objeto, escribía en el aire
   const notepad = g(0.09); k.box(0.17, 0.22, 0.02, 0xfffdf2, 0, -0.02, 0, 0.004, notepad); k.box(0.17, 0.03, 0.024, 0x2a6ad6, 0, 0.085, 0, 0.004, notepad); [0.03, -0.01, -0.05].forEach((ly) => k.box(0.12, 0.006, 0.004, 0x8a8e96, 0, ly, 0.012, 0.001, notepad));
   { const pen = k.box(0.014, 0.13, 0.014, 0xd6262e, 0.06, -0.03, 0.03, 0.003, notepad); pen.rotation.z = -0.5; }
-  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey, cookies, ham, trash_bag, card, scanner, string_lights, mug, sample_tray, bomb, book, watering_can, fishing_rod, gift, drumstick, cookie, fry, kernel, notepad, phone_light, phone_dead };
+  // objetos del 24-12-2026: detector de humo con cara, mando, cepillo eléctrico, pastel de frutas, camiseta encogida y bola de pelusa
+  const smoke_alarm = g(0.1); { const d = k.cyl(0.13, 0.145, 0.055, 0xf4f4f0, 0, 0, 0, smoke_alarm, 24); d.rotation.x = Math.PI / 2; [-0.04, 0.04].forEach((x) => { k.ball(0.028, 0xffffff, x, 0.025, 0.032, smoke_alarm).scale.z = 0.5; k.ball(0.013, 0x1d1d22, x, 0.022, 0.046, smoke_alarm); }); k.box(0.06, 0.012, 0.01, 0x3a1a1a, 0, -0.04, 0.03, 0.004, smoke_alarm); k.ball(0.014, 0xff2d2d, 0.075, -0.07, 0.028, smoke_alarm); }
+  const tv_remote = g(0.09); k.box(0.07, 0.24, 0.03, 0x2a2a30, 0, 0, 0, 0.012, tv_remote); k.ball(0.014, 0xff3b30, 0, 0.09, 0.016, tv_remote); for (let i = 0; i < 9; i++) k.ball(0.01, 0xd8dade, -0.02 + (i % 3) * 0.02, 0.05 - Math.floor(i / 3) * 0.035, 0.016, tv_remote);
+  const toothbrush = g(0.09); k.cyl(0.024, 0.028, 0.2, 0xffffff, 0, -0.04, 0, toothbrush, 12); k.cyl(0.029, 0.029, 0.05, 0x2a9ad6, 0, -0.03, 0, toothbrush, 12); k.cyl(0.011, 0.011, 0.12, 0xffffff, 0, 0.12, 0, toothbrush, 8); k.box(0.04, 0.05, 0.03, 0x5ad0f0, 0, 0.18, 0.018, 0.006, toothbrush);
+  const fruitcake = g(0.13); { k.cyl(0.15, 0.165, 0.13, 0x7a3e1c, 0, 0, 0, fruitcake, 20); k.cyl(0.152, 0.152, 0.03, 0xfff3e0, 0, 0.07, 0, fruitcake, 20); [0xd6262e, 0x2ab04a, 0xffc02a, 0xd6262e, 0x2ab04a, 0xffc02a].forEach((c, i) => { const a = i / 6 * 6.283; k.ball(0.028, c, Math.cos(a) * 0.09, 0.095, Math.sin(a) * 0.09, fruitcake); k.ball(0.02, c, Math.cos(a + 0.5) * 0.158, 0.0 + 0.03 * (i % 2 ? 1 : -1), Math.sin(a + 0.5) * 0.158, fruitcake); }); }
+  const tiny_shirt = g(0.09); k.box(0.17, 0.18, 0.03, 0x2a9a5a, 0, 0, 0, 0.02, tiny_shirt); [-1, 1].forEach((sd) => { const m = k.box(0.09, 0.07, 0.03, 0x2a9a5a, sd * 0.11, 0.055, 0, 0.012, tiny_shirt); m.rotation.z = sd * -0.5; }); k.box(0.06, 0.015, 0.034, 0xffffff, 0, 0.085, 0, 0.004, tiny_shirt); k.box(0.1, 0.04, 0.034, 0xffd23a, 0, 0, 0.001, 0.004, tiny_shirt);
+  const lint = g(0.12); [[0, 0, 0.12], [0.09, 0.03, 0.08], [-0.09, 0.02, 0.085], [0.02, 0.09, 0.08], [-0.03, -0.08, 0.075]].forEach(([x, y, r]) => k.ball(r, 0xb8b4c4, x, y, 0, lint)); [-0.035, 0.035].forEach((x) => { k.ball(0.028, 0xffffff, x, 0.03, 0.11, lint); k.ball(0.013, 0x1d1d22, x, 0.028, 0.135, lint); });
+  const catch_net = g(0.1); { k.cyl(0.016, 0.016, 0.85, 0x8a5a34, 0, 0.12, 0, catch_net, 8); const hp = k.mesh(new THREE.TorusGeometry(0.17, 0.016, 8, 24), 0xc8ccd4, 0, 0.71, 0, 0.004, catch_net); void hp; for (let i = -2; i <= 2; i++) { const L = 2 * Math.sqrt(Math.max(0.001, 0.0289 - (i * 0.055) ** 2)); k.box(0.007, L, 0.007, 0xf4f4f2, i * 0.055, 0.71, 0, 0, catch_net); k.box(L, 0.007, 0.007, 0xf4f4f2, 0, 0.71 + i * 0.055, 0, 0, catch_net); } }   // red de la perrera
+  const meatball = g(0.12); { k.ball(0.09, 0x7a3e20, 0, 0, 0, meatball); const ic = k.box(0.23, 0.23, 0.23, 0x9ad8f4, 0, 0, 0, 0.02, meatball); (ic.material as THREE.Material) = (ic.material as THREE.Material).clone(); (ic.material as THREE.Material).transparent = true; (ic.material as THREE.Material).opacity = 0.45; (ic.material as THREE.Material).depthWrite = false; }   // albóndiga congelada en su cubito
+  const pizza_box = g(0.13); { k.box(0.42, 0.06, 0.42, 0xe8cfa0, 0, 0, 0.1, 0.012, pizza_box); k.box(0.43, 0.012, 0.43, 0xd8b684, 0, 0.033, 0.1, 0.006, pizza_box); k.cyl(0.13, 0.13, 0.006, 0xd6262e, 0, 0.042, 0.1, pizza_box, 24); k.box(0.3, 0.035, 0.006, 0xd6262e, 0, 0, 0.314, 0.003, pizza_box); }   // caja de pizza
+  const candle = g(0.09); { k.cyl(0.075, 0.075, 0.13, 0xd8a0c0, 0, 0, 0, candle, 18); k.box(0.1, 0.05, 0.02, 0xfff3e0, 0, 0, 0.07, 0.004, candle); k.cyl(0.006, 0.006, 0.04, 0x2a2a2e, 0, 0.085, 0, candle, 6); const fl = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffb030, toneMapped: false })); fl.scale.y = 1.7; fl.position.y = 0.125; candle.add(fl); }
+  const three_sweater = g(0.16); { const R3 = 0xc8202c, W3 = 0xffffff; k.box(0.3, 0.34, 0.05, R3, 0, 0, 0, 0.03, three_sweater); [[-0.2, 0.02, -0.55], [0.2, 0.02, 0.55]].forEach(([x, y, r]) => { const m = k.box(0.09, 0.3, 0.05, R3, x, y, 0, 0.02, three_sweater); m.rotation.z = r; const c = k.box(0.095, 0.045, 0.055, W3, x + Math.sin(r) * 0.14, y - Math.cos(r) * 0.14, 0, 0.01, three_sweater); c.rotation.z = r; }); const m3 = k.box(0.09, 0.26, 0.05, R3, 0.02, 0.27, 0, 0.02, three_sweater); m3.rotation.z = -0.15; k.box(0.095, 0.045, 0.055, W3, 0.04, 0.4, 0, 0.01, three_sweater); for (let i = 0; i < 7; i++) { k.box(0.025, 0.025, 0.012, i % 2 ? W3 : 0x2a8a4a, -0.12 + i * 0.04, 0.06, 0.028, 0.002, three_sweater); k.box(0.025, 0.025, 0.012, i % 2 ? 0x2a8a4a : W3, -0.12 + i * 0.04, -0.03, 0.028, 0.002, three_sweater); } k.box(0.3, 0.04, 0.055, W3, 0, -0.155, 0, 0.01, three_sweater); }   // jersey de la abuela con tres mangas
+  const out = { candle, three_sweater, pizza_box, catch_net, meatball, smoke_alarm, tv_remote, toothbrush, fruitcake, tiny_shirt, lint, burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey, cookies, ham, trash_bag, card, scanner, string_lights, mug, sample_tray, bomb, book, watering_can, fishing_rod, gift, drumstick, cookie, fry, kernel, notepad, phone_light, phone_dead };
   // VAPOR en lo caliente y MIGAS en lo que se muerde (24-12-2026): piezas pequeñas que anima uprightProps
   for (const n of HOT_PROPS) { const o = (out as Record<string, THREE.Group>)[n]; if (!o) continue;
     [0, 1, 2].forEach((i) => { const pf = k.ball(0.022, 0xffffff, 0, 0.12, 0, o); (pf.material as THREE.Material) = (pf.material as THREE.Material).clone(); (pf.material as THREE.Material).transparent = true; (pf.material as THREE.Material).opacity = 0.55; (pf.material as THREE.Material).depthWrite = false; pf.userData.steam = i; pf.castShadow = false; }); }
@@ -4509,6 +4522,10 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: st
   // crowd_cast (23-12-2026, cena de Nochebuena): los primeros del grupo son personajes del reparto (abuela, madre, padre, hermano…),
   // sentados a la mesa con los papeles del sitio, en vez de gente cualquiera
   const w = cast?.[j], fam = w ? FAMILY[w] ?? CROWD_CAST[w] : undefined;
+  if (w && NARRATOR === "rocco" && w in RACCOON_FAMILY) {   // en ORYNAX la familia sentada a la mesa también es de mapaches (24-12-2026): la madre salía mapache sola y persona en el grupo
+    const rc = buildRocco3D(k, RACCOON_FAMILY[w]);
+    return { root: rc.root, role: "stand", pose: (p: Person3D, t0: number, open: number, X: number, Z: number) => { rc.pose({ ...p, prop: undefined, fx: ((i * 0.377) % 1) * 0.9 + 0.05 }, t0 * (0.82 + 0.36 * ((i * 0.618) % 1)) + i * 1.93, open, X, Z); } };
+  }
   const m = buildFamily3D(k, fam ? w! : "crowd", fam ?? crowdSpec(i, kind)); if (!m) return null;
   const role = crowdRole(j, kind, act), { LA, RA, head, body } = m;
   const inHand = (A: { el: THREE.Object3D }) => A.el;
@@ -5181,7 +5198,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
     const props = commonProps(k, g, 0) as Record<string, THREE.Object3D>; g.scale.setScalar(1.3); return { g, props }; }, [b]);
   const poof = useMemo(() => buildPoof(b.s), [b]);
   const smashObj = useMemo(() => owned(b.s, () => smash ? buildSmash(b.s, smash) : null), [b, smash]);
-  const rideKind = person?.ride;
+  const rideKind = person?.ride ?? (person ? undefined : person2?.ride);   // también quien sale solo sin el protagonista (24-12-2026)
   const crowd = useMemo(() => owned(b.s, () => crowdSpec ? buildCrowd(b.s, crowdSpec, [], crowdMaker(b.s, crowdKind(name, crowdSpec), crowdSpec.split(":")[0], crowdCast)) : null), [b, crowdSpec, name, (crowdCast ?? []).join()]);   // gente que hace lo que dice la frase (22-12-2026)
   const ride = useMemo(() => owned(b.s, () => rideKind ? buildRide(b.s, rideKind) : null), [b, rideKind]);
   // al cambiar de beat dentro de la misma escena, lo del beat anterior se quita del todo (si no, se quedaba congelado a la vista)
@@ -5462,7 +5479,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       const fly = !insert ? hero.fly : undefined;   // vuela con los sopladores (22-12-2026)
       if (fly) e3.root.position.y += flyLift(fly, hero.bt, t);
       { const [tz, tx] = flyTilt(fly, hero.bt, t); e3.root.rotation.z = tz; e3.root.rotation.x = tx; }
-      jets?.update(!!fly, fly, hero.bt, t);
+      jets?.update(!!fly && hero.outfit?.kind === "armor", fly, hero.bt, t);   // el superhéroe vuela sin sopladores: con su capa (24-12-2026)
       ride?.update(!insert, w1.X, w1.Z, rideKind === "jetski" ? (posed.turn ?? 0) : moving ? (hero.heading ?? 0) : (posed.turn ?? 0), hero.dist ?? t * (moving ? 3 : 0));
       stepDust.update(!insert && !ride && moving, w1.X, w1.Z, hero.heading ?? Math.PI / 2, hero.pose === "run", t);
       speed?.update(!insert && !ride && hero.pose === "run", w1.X, w1.Z, hero.heading ?? Math.PI / 2, hero.bt, t);
@@ -5522,6 +5539,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       q.tag.position.set(X, hover - 0.12, Z + 0.45); q.tag.rotation.set(0, 0, 0);
     });
     { // la gente del sitio mira al protagonista cuando hace algo gordo (19-12-2026)
+      ALARM.bt = fxKind === "chirp" ? bt : 99; BEAT.bt = bt; { const bw = w1 ?? w2; BEAT.on = !!bw && !insert; if (bw) { BEAT.x = bw.X; BEAT.z = bw.Z; } b.ups.forEach((u) => { if ((u as { near?: boolean }).near) u(t); }); }
       const gagBig = !!hero && (!!hero.take || ["boom", "zap", "clones", "fireworks", "stink"].includes(String(fxKind)) || !!smash);   // los gags también hacen girarse a la gente (19-12-2026)
       const big = !!hero && !insert && (gagBig || ["fall", "dance", "jump", "cheer", "scared"].includes(String(hero.pose)) || ["shock", "angry", "scared", "evil", "love"].includes(String(hero.mood)) || !!drop);
       if (!person && w2 && person2 && crowd && !insert) crowd.update(true, w2.X, w2.Z, 0, t, crowdT ?? bt, [{ x: w2.X, z: w2.Z }], -1);   // grupo alrededor del secundario cuando el protagonista no sale

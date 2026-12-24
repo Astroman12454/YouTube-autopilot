@@ -1,0 +1,515 @@
+{
+ "episode_id": "2026-12-24-trash-can-01-en",
+ "title": "POV: You Hide From Animal Control In The Trash",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Esconderse en tu propia casa (construcción problema → arreglo → «pero…» de los virales de hoy); historia nuestra, final en círculo",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Animal control is here, so you hide in the trash.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cancurb",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ANIMAL CONTROL",
+      "hi": "IS HERE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "panic",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.74,
+        "pose": "point",
+        "mood": "angry",
+        "prop": "catch_net"
+       }
+      ],
+      "on": "Animal",
+      "bg": "toon_cancurb"
+     },
+     {
+      "head": "YOU HIDE IN",
+      "hi": "THE TRASH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "hide",
+        "ride": "trashcan",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.76,
+        "pose": "look",
+        "mood": "confused",
+        "prop": "catch_net"
+       }
+      ],
+      "on": "hide",
+      "bg": "toon_cancurb"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "But the officer decides to wait. All night.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cancurb",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE DECIDES",
+      "hi": "TO WAIT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "cross_arms",
+        "ride": "trashcan",
+        "mood": "bored"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.76,
+        "pose": "sit",
+        "mood": "smug"
+       }
+      ],
+      "on": "wait",
+      "bg": "toon_cancurb"
+     },
+     {
+      "head": "ALL",
+      "hi": "NIGHT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "shiver",
+        "ride": "trashcan",
+        "mood": "sad"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.76,
+        "pose": "drink",
+        "mood": "happy",
+        "prop": "coffee"
+       }
+      ],
+      "on": "night",
+      "bg": "toon_cannight",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "So you order a pizza. To the trash can. She says you have a lovely home.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cannight",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU ORDER",
+      "hi": "A PIZZA",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "phone",
+        "ride": "trashcan",
+        "mood": "happy"
+       }
+      ],
+      "on": "order",
+      "bg": "toon_cannight",
+      "time_of_day": "night"
+     },
+     {
+      "head": "TO THE",
+      "hi": "TRASH CAN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "cheer",
+        "ride": "trashcan",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.74,
+        "pose": "give",
+        "mood": "happy",
+        "prop": "pizza_box"
+       }
+      ],
+      "on": "trash",
+      "bg": "toon_cancurb"
+     },
+     {
+      "head": "LOVELY",
+      "hi": "HOME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "shrug",
+        "ride": "trashcan",
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.74,
+        "pose": "clap",
+        "mood": "love"
+       }
+      ],
+      "on": "lovely",
+      "bg": "toon_cancurb"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "You know what? It is. So you get a rug. A lamp. A welcome mat.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cancurb",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT",
+      "hi": "IS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "think",
+        "ride": "trashcan",
+        "mood": "smug"
+       }
+      ],
+      "on": "know",
+      "bg": "toon_cancurb"
+     },
+     {
+      "head": "A RUG.",
+      "hi": "A LAMP.",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "flex",
+        "ride": "trashcan",
+        "mood": "happy"
+       }
+      ],
+      "on": "rug",
+      "bg": "toon_cancozy"
+     },
+     {
+      "head": "A WELCOME",
+      "hi": "MAT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "wave",
+        "ride": "trashcan",
+        "mood": "smug"
+       }
+      ],
+      "on": "mat",
+      "bg": "toon_cancozy"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Now it's two thousand a month, and strangers are cheering for it.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_canrent",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "$2,000",
+      "hi": "A MONTH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "point",
+        "ride": "trashcan",
+        "mood": "smug"
+       }
+      ],
+      "on": "two",
+      "bg": "toon_canrent"
+     },
+     {
+      "head": "STRANGERS",
+      "hi": "WANT IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "ride": "trashcan",
+        "mood": "shock"
+       }
+      ],
+      "on": "strangers",
+      "bg": "toon_canrent",
+      "crowd": "cheer:7"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "The officer offers three thousand. In cash. He moves in.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_canrent",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE OFFERS",
+      "hi": "$3,000",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "recoil",
+        "ride": "trashcan",
+        "mood": "shock",
+        "take": "money_eyes"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.74,
+        "pose": "give",
+        "mood": "happy",
+        "prop": "cash"
+       }
+      ],
+      "on": "offers",
+      "bg": "toon_canrent"
+     },
+     {
+      "head": "HE",
+      "hi": "MOVES IN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "love",
+        "ride": "trashcan"
+       }
+      ],
+      "on": "moves",
+      "bg": "toon_cancozy",
+      "fx": "hearts"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "So now you live in his van. You do his job. And you love it.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_canvan",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU LIVE IN",
+      "hi": "HIS VAN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ],
+      "on": "van",
+      "bg": "toon_canvan"
+     },
+     {
+      "head": "YOU DO",
+      "hi": "HIS JOB",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "salute",
+        "mood": "smug",
+        "prop": "catch_net"
+       }
+      ],
+      "on": "job",
+      "bg": "toon_canvan"
+     },
+     {
+      "head": "AND YOU",
+      "hi": "LOVE IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "dance",
+        "mood": "happy",
+        "prop": "catch_net"
+       }
+      ],
+      "on": "love",
+      "bg": "toon_canvan"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "And your very first call? A raccoon. You knock on his door, and he panics, because",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_canvan",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOUR",
+      "hi": "FIRST CALL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "phone",
+        "mood": "happy"
+       }
+      ],
+      "on": "call",
+      "bg": "toon_canvan"
+     },
+     {
+      "head": "A",
+      "hi": "RACCOON",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "point",
+        "mood": "angry",
+        "prop": "catch_net"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.74,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ],
+      "on": "raccoon",
+      "bg": "toon_cancurb"
+     }
+    ]
+   }
+  }
+ ],
+ "prueba": true,
+ "lane": "test",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

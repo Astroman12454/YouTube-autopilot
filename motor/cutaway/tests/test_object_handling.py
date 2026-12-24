@@ -40,7 +40,7 @@ def test_lo_que_se_lleva_no_baja_al_empezar_cada_frase():
 
 def test_quien_come_prueba_lo_que_lleva_el_otro():
     assert 'turkey: "drumstick"' in INFO and "eat: tasteOf(grAll ?? gr, g)" in INFO
-    assert '"drumstick", "cookie", "notepad"]' in SRC and "const drumstick = g(" in SRC
+    assert '"drumstick", "cookie", "notepad"' in SRC and "const drumstick = g(" in SRC
 
 
 def test_primer_plano_con_rotulo_deja_la_cabeza_debajo():

@@ -252,7 +252,7 @@ export function buildSmash(scene: THREE.Scene, kind: string) {
 
 /** Vehículos con el protagonista dentro (campo `ride` de la mascota): carrito del súper (de pie dentro), patinete, coche de choque y
  *  carrito de golf. Se mueven con él (walk/run/path) y las ruedas giran con la distancia. `lift` = cuánto sube el personaje. */
-export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski"] as const;
+export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan"] as const;
 export const TRUCK_K = 0.68;   // tamaño de la camioneta respecto a una real
 export function buildRide(scene: THREE.Scene, kind: string) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
@@ -298,6 +298,13 @@ export function buildRide(scene: THREE.Scene, kind: string) {
     box(0.92, 1.0, 0.92, brick, 0, 0.5, 0); for (let r = 0; r < 5; r++) box(0.94, 0.025, 0.94, mortar, 0, 0.18 + r * 0.19, 0);
     for (let r = 0; r < 5; r++) for (const sx of [-0.23, 0.23]) box(0.025, 0.17, 0.95, mortar, sx + (r % 2 ? 0.23 : 0), 0.27 + r * 0.19, 0);
     box(1.08, 0.12, 1.08, cap, 0, 1.04, 0); const soot = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), toon(0x3a3a40)); soot.position.set(0.28, 1.15, 0.3); soot.scale.set(1, 0.6, 1); g.add(soot);
+  } else if (kind === "trashcan") {   // metido en su cubo de basura (24-12-2026): cubo de chapa con aros hasta la cintura, asas y la tapa apoyada detrás
+    lift = 0; const tin = toon(0x9aa4b2), rim = toon(0x6e7886), lid = toon(0xb4bcc8);
+    const cyl = (a: number, b: number, h: number, m: THREE.Material, x: number, y: number, z: number, open = false) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(a, b, h, 28, 1, open), m); o.position.set(x, y, z); o.castShadow = true; g.add(o); return o; };
+    const wall = toon(0x9aa4b2); wall.side = THREE.DoubleSide; cyl(0.56, 0.47, 0.92, wall, 0, 0.46, 0, true); cyl(0.5, 0.5, 0.02, toon(0x2a2a30), 0, 0.86, 0); [0.2, 0.44, 0.68].forEach((y) => cyl(0.485 + y * 0.09, 0.48 + y * 0.09, 0.035, rim, 0, y, 0)); void tin;
+    { const rr = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.035, 8, 32), rim); rr.rotation.x = Math.PI / 2; rr.position.y = 0.92; g.add(rr); }
+    const l = cyl(0.6, 0.62, 0.06, lid, -0.78, 0.6, -0.3); l.rotation.set(0.25, 0, 1.25); const kn = cyl(0.07, 0.07, 0.08, rim, -0.85, 0.62, -0.3); kn.rotation.z = 1.25;
+    [[0.3, 0.98, 0.34, 0xf2d23a], [-0.36, 0.97, 0.3, 0x3a9a4a], [0.05, 0.97, 0.46, 0xd6262e]].forEach(([x, y, z, c]) => { const q = box(0.17, 0.07, 0.1, toon(c), x, y, z); q.rotation.set(0.2, x * 3, 0.5); });
   } else if (kind === "jetski") {   // moto de agua de pie (23-12-2026, el regalo de la abuela): casco amarillo y blanco, manillar, y hielo que sale disparado detrás
     lift = 0.33; const yel = toon(0xffc21a), wht = toon(0xf4f4f2); g.scale.setScalar(0.68);
     const ball = (r: number, m: THREE.Material, x: number, y: number, z: number, sx: number, sy: number, sz: number) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 14), m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.castShadow = true; g.add(o); return o; };
