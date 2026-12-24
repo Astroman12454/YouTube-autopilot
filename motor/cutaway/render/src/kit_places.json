@@ -33059,6 +33059,97 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8d0b0",
+   "side": "#dcc4a4",
+   "floor": "#8a5a34",
+   "floorTex": [
+    "planks",
+    "#8a5a34",
+    "#7a4e2c"
+   ],
+   "name": "latenocrash",
+   "desc": "Mom's living room, the TV news says NO CRASH TODAY",
+   "windows": true,
+   "props": [
+    [
+     "news_tv",
+     0.95,
+     -0.9,
+     -0.2,
+     {
+      "near": 0.98,
+      "text": "NO CRASH TODAY"
+     }
+    ],
+    [
+     "xmas_tree",
+     -3.6,
+     -2.2,
+     0,
+     {
+      "s": 0.9
+     }
+    ],
+    [
+     "sofa",
+     -0.9,
+     -2.5,
+     0,
+     {
+      "c": "#9a3a3a"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8d0b0",
+   "side": "#dcc4a4",
+   "floor": "#8a5a34",
+   "floorTex": [
+    "planks",
+    "#8a5a34",
+    "#7a4e2c"
+   ],
+   "name": "latehero",
+   "desc": "Mom's living room, the TV news shows her son and a cow: LOCAL HERO",
+   "windows": true,
+   "props": [
+    [
+     "news_tv",
+     0.95,
+     -0.9,
+     -0.2,
+     {
+      "near": 0.98,
+      "text": "LOCAL HERO",
+      "hero": true
+     }
+    ],
+    [
+     "xmas_tree",
+     -3.6,
+     -2.2,
+     0,
+     {
+      "s": 0.9
+     }
+    ],
+    [
+     "sofa",
+     -0.9,
+     -2.5,
+     0,
+     {
+      "c": "#9a3a3a"
+     }
+    ]
+   ]
   }
  ]
 }
