@@ -1,0 +1,79 @@
+{
+  "episode_id": "2026-12-24-wrong-wave-01-en",
+  "title": "POV: You Waved At The Wrong Person",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 38.8,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.4
+    },
+    {
+      "id": "s2",
+      "start_s": 3.4,
+      "seconds": 5.73
+    },
+    {
+      "id": "s3",
+      "start_s": 9.13,
+      "seconds": 5.43
+    },
+    {
+      "id": "s4",
+      "start_s": 14.57,
+      "seconds": 5.47
+    },
+    {
+      "id": "s5",
+      "start_s": 20.03,
+      "seconds": 5.67
+    },
+    {
+      "id": "s6",
+      "start_s": 25.7,
+      "seconds": 4.37
+    },
+    {
+      "id": "s7",
+      "start_s": 30.07,
+      "seconds": 3.67
+    },
+    {
+      "id": "s8",
+      "start_s": 33.73,
+      "seconds": 5.07
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.97,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 97.0,
+      "local_moving_pct": 97.0,
+      "dead_pct": 3.0,
+      "longest_dead_s": 0.2,
+      "moving_area_pct": 20.2,
+      "composition_change_s": 1.76,
+      "hard_cuts": 1
+    },
+    "duration_s": 38.8,
+    "lufs": -14.2,
+    "size_mb": 37.9
+  },
+  "audio_sync": {
+    "cuts": 7,
+    "on_beat_pct": 71.4,
+    "median_offset_ms": 66
+  }
+}
