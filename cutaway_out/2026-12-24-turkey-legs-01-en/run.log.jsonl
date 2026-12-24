@@ -1,0 +1,10 @@
+{"ts": "2026-12-24T09:39:25", "event": "episode_valid", "episode": "2026-12-24-turkey-legs-01-en", "scenes": 8, "words": 90}
+{"ts": "2026-12-24T09:39:25", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-24T09:39:35", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-24T09:39:35", "event": "voice_pauses", "before_s": 31.67, "after_s": 29.15, "removed_s": 2.52, "longest_gap_s": 0.45}
+{"ts": "2026-12-24T09:39:36", "event": "voice_paced", "raw_s": 31.67, "tight_s": 29.15, "tempo": 1.0, "wps": 3.09}
+{"ts": "2026-12-24T09:39:40", "event": "subtitles_forced", "match": 1.0, "words": 90}
+{"ts": "2026-12-24T09:39:40", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-24T09:39:40", "event": "timeline", "method": "forced", "duration_s": 29.77, "cuts": [3.53, 7.07, 11.37, 14.33, 18.27, 21.1, 25.63]}
+{"ts": "2026-12-24T09:39:42", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-24T09:44:15", "event": "render_retry", "reason": "browser_crash", "concurrency": 1}
