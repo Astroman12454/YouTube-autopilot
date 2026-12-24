@@ -13,7 +13,7 @@ from . import sfx as S
 CUT_LEAD, OPEN_LEAD = 0.1, 0.4                      # = InfoScene.tsx
 JAB_HZ, SHOVE_AT, FIVE_AT = 2.3, 0.26, 0.42         # = Gestures.ts
 JAB_T0 = 0.12 + 0.16 / JAB_HZ
-CLAP_W, HOP_W, SNEAK_W = 8.5, 6.2, 3.2              # = Gestures.ts
+CLAP_W, HOP_W, SNEAK_W, SHAKE_W = 8.5, 6.2, 3.2, 15   # = Gestures.ts
 EAT_S, BITE_AT = 1.6, 0.42                          # = actArms «eat»: el bocado, en cuanto llega a la boca
 TOGETHER = ("high_five", "handshake")               # los hacen los dos a la vez: suenan una
 MAX_REPS = 6
@@ -134,6 +134,8 @@ def events(pose: str, dur: float, *, pair: bool = False, prop: str | None = None
         out.append((0.28, "thump", 0.13))
     elif pose == "pat" and pair:
         rep(math.pi / 7.5, math.pi / 7.5, "thump", 0.12, 4)
+    elif pose == "shake":   # le sacude: un golpe sordo por vaivén (Gestures.SHAKE_W)
+        rep(0.12, 2 * math.pi / SHAKE_W, "thump", 0.13, 6)
     elif pose == "facepalm":
         out.append((0.3, "slap", 0.2))
     elif pose == "clap" and not prop:

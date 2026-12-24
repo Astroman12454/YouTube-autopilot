@@ -1,6 +1,7 @@
 /** OBJETOS CON CARA VIVOS (24-12-2026, «el abeto hijo de Rocco» entero en movimiento): el arbolito era el coprotagonista, salía en el 40 %
  *  del vídeo y era una estatua: ni parpadeaba ni miraba. Cualquier pieza del kit con dos ojos (blanco + pupila) parpadea y mira alrededor
  *  sola, sin que la pieza tenga que hacer nada: se apuntan las bolas que crea y se buscan las parejas. Función pura del tiempo. */
+import { BEAT } from "./Beat";
 import { hash } from "./Natural";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = any;
@@ -20,6 +21,8 @@ export function gazeAt(t: number, seed: number, him?: number): [number, number] 
   const mix = (a: number) => g(i - 1, a) + (g(i, a) - g(i - 1, a)) * u;
   return [mix(21), 0.6 * mix(41)];
 }
+/** La pieza entera a la que pertenece un trozo. `userData.cara` = dónde tiene la cara (Named.howSeen: si se la nombra, se le tiene que ver). */
+const topOf = (k: O, h: O): O => { let r = h; while (r.parent && r.parent !== k.s) r = r.parent; return r; };
 export function withFaceLife(k: O, seed: number, build: () => void, beat?: { x: number; on: boolean }) {
   if (!k.ups || typeof k.ball !== "function") return build();
   const had = Object.prototype.hasOwnProperty.call(k, "ball"), ball = k.ball, all: Ball[] = [];
@@ -33,10 +36,20 @@ export function withFaceLife(k: O, seed: number, build: () => void, beat?: { x: 
   if (eyes.length < 2 || eyes.length > 6) return;   // una bola blanca y otra negra sueltas no son una cara
   const parts = eyes.flatMap(({ w, pu, hi }) => { const along = Math.abs(pu.x - w.x) > Math.abs(pu.z - w.z) ? "z" : "x";
     return [w, pu, ...hi].map((b, i) => ({ m: b.m, eye: w, along, move: i > 0, p0: b.m.position.clone(), s0: b.m.scale.clone() })); });
+  { const r = topOf(k, eyes[0].w.p); r.userData.cara ??= eyes[0].w.m; }
   let root: O = null;   // dónde está la pieza entera: para mirarle a él, que casi siempre es con quien habla (24-12-2026)
   k.ups.push((t: number) => { if (!root) { root = eyes[0].w.p; while (root?.parent && root.parent !== k.s) root = root.parent; }
     const him = beat?.on && root ? Math.max(-1, Math.min(1, (beat.x - root.position.x) / 0.8 * Math.cos(root.rotation.y))) : undefined;
     const shut = 1 - 0.92 * blinkAt(t, seed), [gx, gy] = gazeAt(t, seed, him);
     for (const q of parts) { q.m.scale.y = q.s0.y * shut; const y = q.p0.y + (q.move ? 0.22 * q.eye.r * gy : 0); q.m.position.y = q.eye.y + (y - q.eye.y) * shut;
       if (q.move) q.m.position[q.along] = q.p0[q.along] + 0.3 * q.eye.r * gx; } });
+}
+/** LA CABEZA, HACIA ÉL (24-12-2026, «THE REINDEER LOOK AT YOU» y el reno miraba al horizonte). Los animales del kit miran con el morro hacia +x; `h` es el
+ *  grupo de la cabeza (o del cuello). Se gira hacia el protagonista hasta donde le da el cuello y, si lo tiene a la espalda, mira al público. */
+export function turnsTo(k: O, h: O, max = 0.95) {
+  if (!k.ups) return; const root = topOf(k, h), base = h.rotation.y; root.userData.cara = h;
+  k.ups.push(Object.assign((t: number) => { if (!BEAT.on) return;
+    h.updateWorldMatrix(true, false); const e = h.matrixWorld.elements, dx = BEAT.x - e[12], dz = BEAT.z + 0.35 - e[14]; let a = Math.atan2(-dz, dx) - root.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a));
+    if (Math.abs(a) > 2.2) { a = -Math.PI / 2 - root.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); }
+    h.rotation.y = Math.max(-max, Math.min(max, a)) * 0.92 + base * 0.08 + 0.05 * Math.sin(t * 0.9 + root.position.x); }, { near: true }));
 }

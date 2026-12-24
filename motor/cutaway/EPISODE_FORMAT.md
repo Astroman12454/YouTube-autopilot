@@ -451,7 +451,9 @@ Guías de supervivencia en broma al estilo de los Shorts de humor de personaje p
   cheer, facepalm, cross_arms, wave, recoil, plead, look, walk, run, ready, sit, stand_up, drink, eat, open_door, kneel, flex, scream, salute, stretch,
   hang, hide, bow, sneak, spin, lie, shiver, phone, cover, clap, write, thumbs_up, throw, laugh, clench.
   **A dos** (el otro personaje en el beat, o una pieza del sitio con cara a su lado): hug, kiss, punch, give, grab, pull, shove, high_five,
-  handshake, whisper, pat. Van hacia el otro, lo tocan y suenan solos; el otro reacciona sin pedirlo (24-12-2026).
+  handshake, whisper, pat, shake (le sacude por los hombros). Van hacia el otro, lo tocan y suenan solos; el otro reacciona sin pedirlo (24-12-2026).
+  Si en el beat no hay nadie más pero el sitio lleva a alguien (un `actor`, `santa_couch`, un objeto con cara), se lo hace a él: el plano empieza con el
+  protagonista ya a su lado.
 - **Earl** (Luis, 10-12-2026: personaje fijo del humor «What if…»): `mascot` con `"who": "earl"` — paleto estadounidense PROPIO del canal
   (mullet, gorra de camionero «USA», camisa de cuadros sin mangas, barriga, botas, le falta un diente). Props: `beer`, `flag`, `hotdog`, `phone`.
   Más gráficos: `fire_river` (río en llamas) y `rocket` (cohete «BYE OHIO» con Earl en la ventanilla; `delay`).

@@ -70,11 +70,12 @@ export function scanner(k: O, g: O) {
   k.box(0.014, 0.034, 0.012, 0xe0382e, 0, 0.022, 0.036, 0.004, g); const w = k.box(0.066, 0.05, 0.006, 0xff2a2a, 0, 0.078, 0.107, 0.004, g) as THREE.Mesh; w.rotation.x = -0.13; w.material = new THREE.MeshBasicMaterial({ color: 0xff3030 });
 }
 /** Regalo de la abuela: caja con tapa, cinta por las cuatro caras y un lazo grande. */
-export function gift(k: O, g: O) {
+export function gift(k: O, g0: O) {
+  const g = k.group(0, -0.13, 0.02, g0);   // más bajo y más pequeño (24-12-2026, vídeo de Papá Noel: el lazo le tapaba la boca a quien lo llevaba)
   const c = 0xd6262e, d = 0xb51d26, y = 0xffcf3a; k.box(0.48, 0.32, 0.4, c, 0, -0.045, 0, 0.02, g); k.box(0.53, 0.1, 0.45, d, 0, 0.15, 0, 0.018, g);
   k.box(0.085, 0.322, 0.41, y, 0, -0.045, 0, 0.006, g); k.box(0.49, 0.322, 0.085, y, 0, -0.045, 0, 0.006, g); k.box(0.09, 0.104, 0.462, y, 0, 0.151, 0, 0.006, g); k.box(0.542, 0.104, 0.09, y, 0, 0.151, 0, 0.006, g);
   [[-0.15, -0.1], [0.15, -0.02], [-0.14, 0.04], [0.16, -0.13]].forEach(([x, yy]) => k.ball(0.02, 0xffffff, x, yy, 0.196, g).scale.set(1, 1, 0.4));   // papel con lunares
-  bow(k, g, 0, 0.2, 0.06, 0.62, y);
+  bow(k, g, 0, 0.2, 0.06, 0.5, y);
 }
 /** Café para llevar: vaso blanco, faja de cartón con su grano y tapa. */
 export function coffee(k: O, g: O) {

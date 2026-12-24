@@ -5,6 +5,7 @@
  *  Cada función recibe el grupo `g` ya colocado (de frente es +z) y es fija: lo que se mueve lo hace con `k.ups`, función pura del tiempo. */
 import * as THREE from "three";
 import { buildCar, roofOf, slab, softShape } from "./Cars";
+import { turnsTo } from "./FaceLife";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -190,6 +191,7 @@ export function cow(k: O, g: O, seed: number) {
   eyes(k, h, 0.13, 0.06, 0, 0.05, 0.1, true); const pt = k.mesh(new THREE.SphereGeometry(0.203, 14, 10, 1.9, 1.3, 0.5, 1.1), B, 0, 0, 0, 0, h) as THREE.Mesh; pt.scale.set(1.15, 1, 0.92);
   h.rotation.y = -0.42; const bell = k.group(0.8, 1.0, 0.09, g); turn(k, bell, [[0.001, -0.11], [0.066, -0.12], [0.08, -0.12], [0.062, -0.08], [0.05, -0.02], [0.03, 0], [0.001, 0]], 0xf2c23a, 0, 0, 0, 14); k.ball(0.022, 0x8a6420, 0, -0.125, 0, bell);
   k.ups.push((t: number) => { h.rotation.z = 0.1 * Math.sin(t * 1.1 + seed); mz.position.z = 0.02 * Math.sin(t * 5.5 + seed); bell.rotation.x = 0.16 * Math.sin(t * 2.2 + seed); tail.rotation.x = 0.45 * Math.sin(t * 2.6 + seed); });
+  turnsTo(k, h, 1.0);
 }
 /** Alce: joroba, patas largas, papada, morro caído y cuernas de pala con sus puntas. 2,1 m con la cornamenta. */
 export function moose(k: O, g: O) {
@@ -201,6 +203,7 @@ export function moose(k: O, g: O) {
   const pal: Rnd[] = [[0, 0, 0.02], [0.1, -0.03, 0.03], [0.34, 0.06, 0.05], [0.62, 0.12, 0.03], [0.68, 0.24, 0.02], [0.56, 0.23, 0.03], [0.57, 0.36, 0.02], [0.45, 0.28, 0.03], [0.42, 0.42, 0.02], [0.32, 0.29, 0.03], [0.26, 0.4, 0.02], [0.19, 0.22, 0.04], [0.06, 0.08, 0.03]];
   [-1, 1].forEach((s) => { const a = cut(k, h, pal, 0.06, 0xe2c88e, -0.04, 0.17, s * 0.08, 0.02); a.scale.setScalar(1.35); if (s > 0) a.rotation.y = -PI / 2 * 0.86; else a.rotation.y = PI / 2 * 0.86; });
   k.ups.push((t: number) => { h.rotation.z = 0.06 * Math.sin(t * 1.3); h.rotation.y = 0.1 * Math.sin(t * 0.7); });
+  turnsTo(k, h, 0.95);
 }
 /** Caimán: cuerpo bajo con cresta, cola que se ondula, morro largo con dientes y ojos arriba. */
 export function gator(k: O, g: O) {
@@ -211,6 +214,7 @@ export function gator(k: O, g: O) {
   const h = k.group(0.68, y + 0.02, 0, g); k.ball(0.25, c, 0, 0, 0, h).scale.set(1.1, 0.75, 1.05); const up = k.group(0.1, 0.02, 0, h); cut(k, up, [[0, -0.03, 0.02], [0.72, -0.03, 0.05], [0.76, 0.06, 0.05], [0.5, 0.07, 0.05], [0.05, 0.16, 0.06]], 0.3, c, 0, 0, 0, 0.05); const lo = cut(k, h, [[0.05, -0.15, 0.04], [0.76, -0.1, 0.05], [0.78, -0.03, 0.02], [0.05, -0.03, 0.02]], 0.27, 0xd9dd9a, 0.1, 0, 0, 0.04); void lo;
   for (let i = 0; i < 7; i++) [-1, 1].forEach((s) => { const q = k.mesh(new THREE.ConeGeometry(0.018, 0.05, 6), 0xffffff, 0.18 + i * 0.09, -0.045, s * 0.145, 0.006, up) as THREE.Mesh; q.rotation.x = PI; }); [-1, 1].forEach((s) => { k.ball(0.022, d, 0.72, 0.065, s * 0.05, up); k.ball(0.07, c, 0.06, 0.17, s * 0.11, h); k.ball(0.052, 0xfff3a8, 0.1, 0.19, s * 0.115, h); const p = k.ball(0.026, INK, 0.14, 0.195, s * 0.12, h); p.scale.y = 1.6; });
   k.ups.push((t: number) => { tail.rotation.y = 0.22 * Math.sin(t * 1.7); up.rotation.z = Math.max(0, Math.sin(t * 0.9)) * 0.22; });
+  turnsTo(k, h, 0.45);
 }
 
 // ------------------------------------------------------------------------------------------------ vehículos y máquinas
@@ -387,6 +391,27 @@ export function trashCan(k: O, g: O, c: number, open: boolean) {
   if (open) { k.cyl(0.262, 0.262, 0.012, 0x1a1b20, 0, 0.85, 0, g, 22); k.ball(0.07, 0xf6f6f2, 0.08, 0.88, 0.05, g).scale.y = 0.8; k.cyl(0.035, 0.03, 0.13, 0xd6262e, -0.08, 0.91, 0.02, g, 10).rotation.z = 0.4; k.ball(0.05, 0xffd23a, 0.0, 0.88, -0.1, g); }
   else { turn(k, g, [[0.3, 0], [0.305, 0.03], [0.27, 0.12], [0.16, 0.2], [0.001, 0.22]], tint(c, 0.86), 0, 0.845, 0, 24); const m = k.box(0.26, 0.1, 0.05, 0x1a1b20, 0, 0.93, 0.262, 0.03, g); m.rotation.x = -0.35; }
 }
+/** Paloma posada, que mira a un lado y a otro a saltitos de cabeza. */
+export function pigeon(k: O, g: O, x: number, y: number, z: number) {
+  const p = k.group(x, y, z, g); k.ball(0.075, 0x9aa4b4, 0, 0.07, 0, p).scale.set(1.35, 0.9, 0.85); k.ball(0.045, 0x7a8498, 0.09, 0.15, 0, p); const bk = k.mesh(new THREE.ConeGeometry(0.014, 0.04, 6), 0xf0a52a, 0.145, 0.148, 0, 0.006, p) as THREE.Mesh; bk.rotation.z = -PI / 2; k.ball(0.01, INK, 0.105, 0.16, 0.036, p); const tl = k.box(0.1, 0.02, 0.06, 0x7a8498, -0.12, 0.08, 0, 0.006, p); tl.rotation.z = -0.2; k.ups.push((t: number) => { p.rotation.y = 0.8 * Math.sin(Math.floor(t * 0.9) * 2.1); });
+}
+/** La misma textura en gris: si no, el rojo de los cuadros y de los mofletes se cuela en el bronce. */
+const grey = (t: THREE.Texture): THREE.Texture => { const im = t.image as HTMLCanvasElement | undefined; if (!im?.width || !im.height) return t; const cv = document.createElement("canvas"); cv.width = im.width; cv.height = im.height; const c = cv.getContext("2d")!; c.filter = "grayscale(1)"; c.drawImage(im, 0, 0);
+  const n = new THREE.CanvasTexture(cv); n.colorSpace = t.colorSpace; n.wrapS = t.wrapS; n.wrapT = t.wrapT; n.repeat.copy(t.repeat); n.offset.copy(t.offset); n.flipY = t.flipY; n.anisotropy = t.anisotropy; return n; };
+/** DE BRONCE (24-12-2026, «YOU GET A STATUE» y la estatua era un oso de bolas que no se parecía a él): el personaje de verdad, con su cara y su ropa, pasado a
+ *  un solo metal. Lo claro y lo oscuro se conservan (pelo, chaqueta, botas se distinguen) y las texturas (la cara, los cuadros) se tiñen. */
+export function bronze(root: THREE.Object3D, c: number) {
+  const m0 = new THREE.Color(c), lo = m0.clone().multiplyScalar(0.42), hi = m0.clone().lerp(new THREE.Color(0xfff0cc), 0.5), memoM = new Map<THREE.Material, THREE.Material>();
+  root.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return; const one = (x: THREE.Material) => { const q = x as THREE.MeshToonMaterial; if (!q.color || x.side === THREE.BackSide) return x; let n = memoM.get(x) as THREE.MeshToonMaterial | undefined;
+    if (!n) { n = q.clone(); const L = 0.3 * q.color.r + 0.59 * q.color.g + 0.11 * q.color.b, u = Math.pow(Math.min(1, L), 0.55); if (q.map) { n.color.copy(m0).lerp(hi, 0.45); n.map = grey(q.map); } else n.color.copy(lo).lerp(u < 0.5 ? m0 : hi, u < 0.5 ? u * 2 : u * 2 - 1).lerp(m0, 0.35); if (n.emissive) n.emissive.setScalar(0); memoM.set(x, n); } return n; };
+    m.material = Array.isArray(m.material) ? m.material.map(one) : one(m.material); });
+}
+/** Pedestal de piedra con placa; devuelve la altura de los pies. */
+export function pedestal(A: O, k: O, g: O, text?: string | string[], w = 1.4, h = 0.95) {
+  const S = 0xd8d4cc; k.box(w * 1.22, 0.18, w * 1.22, tint(S, 0.88), 0, 0.09, 0, 0.02, g); k.box(w, h, w, S, 0, 0.18 + h / 2 - 0.01, 0, 0.03, g); k.box(w * 1.14, 0.16, w * 1.14, tint(S, 0.94), 0, 0.24 + h, 0, 0.03, g);
+  const T = text ? (Array.isArray(text) ? text : [text]) : null; if (T) { k.box(w * 0.92, 0.2 + 0.26 * T.length, 0.03, 0x7a5a2a, 0, 0.18 + h / 2, w / 2 + 0.005, 0.02, g); tag(A, k, g, T, w * 0.86, 0.14 + 0.26 * T.length, "#c8963a", "#3a2a12", 0, 0.18 + h / 2, w / 2 + 0.026); }
+  return 0.32 + h;
+}
 /** Estatua de la plaza: prócer de bronce con casaca y tricornio, brazo en alto, y una paloma en la cabeza. Pedestal de piedra con placa. */
 export function statue(A: O, k: O, g: O, c: number, text?: string) {
   const S = 0xd8d4cc, d = tint(c, 0.8); k.box(1.7, 0.18, 1.7, tint(S, 0.88), 0, 0.09, 0, 0.02, g); k.box(1.4, 0.95, 1.4, S, 0, 0.65, 0, 0.03, g); k.box(1.6, 0.16, 1.6, tint(S, 0.94), 0, 1.2, 0, 0.03, g); k.box(0.9, 0.42, 0.03, 0x7a5a2a, 0, 0.66, 0.705, 0.02, g); if (text) tag(A, k, g, [text], 0.8, 0.3, "#c8963a", "#3a2a12", 0, 0.66, 0.724); else [0.74, 0.66, 0.58].forEach((y, i) => k.box(0.6 - 0.1 * i, 0.026, 0.01, 0xe8c878, 0, y, 0.722, 0.003, g));
@@ -395,8 +420,7 @@ export function statue(A: O, k: O, g: O, c: number, text?: string) {
   const arm = (s: number, pts: P3[]) => { pipe(k, g, pts, 0.075, c, 0.055, 14); k.ball(0.07, tint(c, 1.1), pts[pts.length - 1][0], pts[pts.length - 1][1], pts[pts.length - 1][2], g); void s; }; arm(1, [[0.22, y + 1.32, 0], [0.42, y + 1.5, 0.05], [0.58, y + 1.86, 0.1]]); arm(-1, [[-0.22, y + 1.32, 0], [-0.4, y + 1.1, 0.02], [-0.26, y + 0.92, 0.16]]); const sc = k.cyl(0.035, 0.035, 0.34, tint(c, 1.15), 0.6, y + 1.94, 0.1, g, 12); sc.rotation.z = 1.1;
   k.ball(0.2, c, 0, y + 1.64, 0.01, g).scale.set(0.95, 1.08, 1); k.ball(0.045, c, 0, y + 1.62, 0.21, g); [-1, 1].forEach((s) => { k.box(0.07, 0.022, 0.03, d, s * 0.075, y + 1.72, 0.18, 0.006, g); k.ball(0.03, d, s * 0.072, y + 1.67, 0.178, g).scale.z = 0.4; k.ball(0.06, d, s * 0.18, y + 1.56, -0.03, g); }); k.box(0.1, 0.02, 0.02, d, 0, y + 1.54, 0.185, 0.005, g);
   const hat = new THREE.Shape(); [0, 1, 2].forEach((i) => { const a = PI / 2 + (i * 2 * PI) / 3 + PI, x = Math.cos(a) * 0.36, z = Math.sin(a) * 0.36, b = a + PI / 3, mx = Math.cos(b) * 0.13, mz = Math.sin(b) * 0.13; if (!i) hat.moveTo(x, z); else hat.lineTo(x, z); const n = a + (2 * PI) / 3; hat.quadraticCurveTo(mx, mz, Math.cos(n) * 0.36, Math.sin(n) * 0.36); }); const hg = new THREE.ExtrudeGeometry(hat, { depth: 0.07, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.02, bevelSegments: 2 }); hg.rotateX(-PI / 2); k.mesh(hg, d, 0, y + 1.77, 0, 0.025, g); k.ball(0.15, d, 0, y + 1.86, 0, g).scale.y = 0.6;
-  // la paloma
-  const p = k.group(0.02, y + 1.94, 0, g); k.ball(0.075, 0x9aa4b4, 0, 0.07, 0, p).scale.set(1.35, 0.9, 0.85); k.ball(0.045, 0x7a8498, 0.09, 0.15, 0, p); const bk = k.mesh(new THREE.ConeGeometry(0.014, 0.04, 6), 0xf0a52a, 0.145, 0.148, 0, 0.006, p) as THREE.Mesh; bk.rotation.z = -PI / 2; k.ball(0.01, INK, 0.105, 0.16, 0.036, p); const tl = k.box(0.1, 0.02, 0.06, 0x7a8498, -0.12, 0.08, 0, 0.006, p); tl.rotation.z = -0.2; k.ups.push((t: number) => { p.rotation.y = 0.8 * Math.sin(Math.floor(t * 0.9) * 2.1); });
+  pigeon(k, g, 0.02, y + 1.94, 0);
 }
 /** Bizcocho de frutas volador: pan de molde tostado, glaseado que chorrea y fruta escarchada. */
 export function fruitCake(k: O, g: O) {

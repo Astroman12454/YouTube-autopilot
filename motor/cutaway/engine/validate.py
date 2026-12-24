@@ -1128,7 +1128,7 @@ POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance",
             "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write",
             "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
-            "shove", "high_five", "handshake", "whisper", "pat")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
+            "shove", "high_five", "handshake", "whisper", "pat", "shake")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
 PANTS = ("soiling", "soiled")
 FLY = ("up", "hover", "launch", "land", "sputter", "crash")   # = Flight.FLY (22-12-2026): vuela con los sopladores de la armadura casera   # pantalón manchado (21-12-2026): crece en el beat / ya está
 GAITS = ("waddle",)   # andar de pato con pose walk (21-12-2026)
@@ -1950,7 +1950,7 @@ def advice(ep: dict) -> list[str]:
                    f"quieta en la mitad. Quita `cam` en {spare} beat(s) (máx. {STILL_CAM_MAX:.0%})"
                    + (f", primero donde la acción ya mueve el plano: {', '.join(where)}" if where else ""))
     out += _unseen_actions(ep)
-    out += _unseen_objects(ep) + _cover_unseen(ep)
+    out += _unseen_objects(ep) + _cover_unseen(ep) + _heaps_unseen(ep)
     if (len(beats) >= 6 and str(ep.get("episode_id", ""))[:10] >= FACE_FROM
             and not any(b.get("cam") == "face" or b.get("insert") for _, _, b in beats)):
         out.append("variedad de plano: ningún primer plano en todo el vídeo. Pon `cam: face` en la reacción del remate (1–3 por vídeo) "
@@ -1984,6 +1984,7 @@ _SEEN = (
     ("abrazar / besar", r"\b(?:hug(?:s|ged)?|kiss(?:es|ed)?)\b", ("hug", "kiss"), (), (), ("wedding", "proposal", "date"), '"pose": "hug" o "kiss"'),
     ("chocar los cinco", r"\bhigh[- ]fiv(?:e|es|ed)\b", ("high_five",), (), (), (), '"pose": "high_five" (los dos chocan la mano a la vez)'),
     ("dar la mano", r"\b(?:shakes?|shaking|shook) (?:hands|(?:his|her|your|my|their) hand)\b|\bhandshake\b", ("handshake",), (), (), (), '"pose": "handshake"'),
+    ("sacudir", r"\bsh(?:ak(?:e|es|ing)|ook) (?:you|him|her|me|them|it|santa|your (?:mom|dad|brother|sister|boss|buddy|friend|wife|husband))\b", ("shake", "pull"), (), (), (), '"pose": "shake" (agarra al otro por los hombros; también a un personaje del decorado que esté dormido)'),
     ("cuchichear", r"\bwhisper(?:s|ed|ing)?\b", ("whisper", "plead", "sneak", "hug"), (), (), (), '"pose": "whisper" (al oído del otro personaje)'),
     ("empujar", r"\b(?:shov(?:e|es|ed|ing)|push(?:es|ed|ing)?) (?:you|him|her|me|them|past|aside|your|his|the (?:guy|cop|boss|lady|man))\b", ("shove", "pull"), (), (), (), '"pose": "shove" (el otro sale hacia atrás)'),
     ("palmadita", r"\bpat(?:s|ted|ting)? (?:you|him|her|me|them|your|his|my) ?(?:on|back|shoulder|head)?\b", ("pat",), (), (), (), '"pose": "pat"'),
@@ -1997,11 +1998,15 @@ _SEEN = (
     ("trepar / colgarse", r"\b(?:climb(?:s|ed)?|hang(?:s)? (?:from|off|on)|dangl(?:e|es|ed))\b", ("hang", "jump"), (), (), (), '"pose": "hang"'),
     ("arrodillarse / suplicar", r"\b(?:kneel(?:s|ed)?|knelt|beg(?:s|ged)?|plead(?:s|ed)?)\b", ("kneel", "plead"), (), (), ("proposal",), '"pose": "kneel" o "plead"'),
     ("aplaudir / celebrar", r"\b(?:clap(?:s|ped)?|applaud(?:s|ed)?|celebrat(?:e|es|ed)|cheer(?:s|ed)?)\b", ("clap", "cheer", "dance", "jump"), (), (), ("award", "graduation", "party"), '"pose": "cheer" o "clap"'),
+    ("atascarse en la chimenea", r"\b(?:stuck|wedged|jammed|trapped) (?:in|inside|halfway down) (?:the|a|an|his|her|your|their|some|santa's) (?:\w+ )?chimney\b|\b(?:down|into) (?:the|a|his|her|your|their) (?:\w+ )?chimney\b",
+     (), (), ("ride",), (), '"ride": "chimney" en la mascota (metido en la chimenea hasta la cintura)'),
+    ("meterse en el cubo", r"\b(?:hid(?:es?|ing)?|climb(?:s|ed)?|jump(?:s|ed)?|dives?|dove|falls?|fell|stuck|lives?|sleeps?|gets?|got) (?:in|into|inside) (?:the|a|an|his|her|your|their) (?:\w+ )?(?:trash ?cans?|garbage cans?|trash|dumpster|bin)\b",
+     (), (), ("ride",), (), '"ride": "trashcan" en la mascota (dentro del cubo, con la cabeza fuera)'),
     ("conducir / ir montado", r"\b(?:driv(?:e|es|ing)|drove|rides?|rode)\b", (), (), ("ride",), (), '"ride": "cart|scooter|bumper|golf" en la mascota'),
 )
 # Gestos nuevos: solo se exigen en los vídeos hechos desde que existen (el 24-12 pararon la actualización del motor en el canal de Rocco por un
 # «you whisper» de un vídeo ya publicado).
-_SEEN_SINCE = {"chocar los cinco": "2026-12-25", "dar la mano": "2026-12-25", "cuchichear": "2026-12-25", "empujar": "2026-12-25", "palmadita": "2026-12-25"}
+_SEEN_SINCE = {"sacudir": "2026-12-25", "atascarse en la chimenea": "2026-12-25", "meterse en el cubo": "2026-12-25", "chocar los cinco": "2026-12-25", "dar la mano": "2026-12-25", "cuchichear": "2026-12-25", "empujar": "2026-12-25", "palmadita": "2026-12-25"}
 UNSEEN_MAX = 4          # avisos de acción sin verse por guion, como mucho (los primeros: el gancho pesa más)
 
 
@@ -2325,9 +2330,64 @@ def _unseen_objects(ep: dict) -> list[str]:
                     continue
                 out.append(f'escena {sc.get("id")}: "seen" dice que «{obj}» lo enseña «{decl}», pero eso no está en ningún beat ni en el sitio')
                 continue
+            from . import catalogo
+            hay = [how for _, _, how in catalogo.find(obj, sites=False)][:4]   # lo que ya está hecho y nadie pide (24-12-2026)
             out.append(f"escena {sc.get('id')}: se narra «{verb} … {obj}» y el objeto no se ve (ni objeto de mano, ni `insert`, ni pieza del "
-                       f"sitio o de la acción con ese nombre). Ponlo en pantalla; si el motor no lo tiene, constrúyelo (pieza en KitSets.ts "
+                       f"sitio o de la acción con ese nombre). " + (f"El motor ya tiene: {'; '.join(hay)}. " if hay else "") +
+                       f"Ponlo en pantalla; si el motor no lo tiene, constrúyelo (pieza en KitSets.ts "
                        f'`PROPS` + sitio/`stage`); si lo enseña otra pieza: "seen": {{"{head}": "<pieza>"}}; si es figurado: "figurative": ["{head}"]')
+    return out
+
+
+# CANTIDADES ENORMES (24-12-2026, vídeo de Papá Noel visto entero: «there are two billion presents on your lawn» y en pantalla había tres). La
+# exageración es medio chiste: si la frase dice cuarenta gofres o dos mil millones de regalos, se ve la montaña (pieza `heap`, render/src/Heaps.ts).
+HEAP_FROM = "2026-12-25"
+_HEAP_OF = (("gifts", r"presents?|gifts?"), ("packages", r"packages?|parcels?|(?:cardboard )?boxes"), ("pizza", r"pizzas?"), ("cookies", r"cookies"),
+            ("waffles", r"waffles|pancakes"), ("donuts", r"do(?:ugh)?nuts"), ("hotdogs", r"hot ?dogs"), ("burgers", r"(?:cheese|ham)?burgers"),
+            ("cans", r"(?:beer |soda )?cans|beers|sodas"), ("books", r"books"), ("toys", r"toys|teddy bears|stuffed animals|plushies"),
+            ("candy", r"cand(?:y|ies)(?: canes?)?|lollipops"), ("laundry", r"socks|shirts|sweaters|clothes|laundry"),
+            ("toilet_paper", r"(?:rolls of )?toilet paper(?: rolls)?"))
+_HEAP_MANY = (r"(?:(?:hundreds|thousands|millions|billions|tons|piles|mountains|truckloads) of|a (?:mountain|pile|ton|wall|truckload) of|"
+              r"(?:(?:a|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|\d[\d,.]*)[ -])?"
+              r"(?:hundred|thousand|million|billion)|(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[ -](?:one|two|three|four|five|six|seven|eight|nine))?|"
+              r"[2-9]\d|\d{3,}|\d{1,3}(?:,\d{3})+)")
+_HEAP_SAID = re.compile(rf"\b{_HEAP_MANY}\s+(?:[a-z'-]+\s+){{0,2}}?({'|'.join(q for _, q in _HEAP_OF)})\b")
+_PLACE_HEAPS: dict | None = None
+
+
+def _place_heaps(bg: str) -> set[str]:
+    """De qué son los montones que lleva el sitio."""
+    global _PLACE_HEAPS
+    if _PLACE_HEAPS is None:
+        _PLACE_HEAPS = {}
+        try:
+            for pl in json.loads(_PLACES_FILE.read_text(encoding="utf-8")).get("places", []):
+                hs = {str((pr[4] if len(pr) > 4 and isinstance(pr[4], dict) else {}).get("of", "gifts")) for pr in pl.get("props") or []
+                      if isinstance(pr, list) and pr and pr[0] == "heap"}
+                if hs:
+                    _PLACE_HEAPS["toon_" + str(pl.get("name"))] = hs
+        except (OSError, ValueError):
+            pass
+    return _PLACE_HEAPS.get(bg, set())
+
+
+def _heaps_unseen(ep: dict) -> list[str]:
+    if str(ep.get("episode_id", ""))[:10] < HEAP_FROM:
+        return []
+    out: list[str] = []
+    for sc in ep.get("scenes") or []:
+        v = sc.get("visual") or {}
+        bgs = {str(b.get("bg") or v.get("bg") or "") for b in v.get("beats") or [] if isinstance(b, dict)}
+        if not any(b.startswith("toon_") for b in bgs):
+            continue
+        have = set().union(*(_place_heaps(b) for b in bgs))
+        skip = {str(w).lower() for w in sc.get("figurative") or []} | ({str(k).lower() for k in sc["seen"]} if isinstance(sc.get("seen"), dict) else set())
+        for m in _HEAP_SAID.finditer(re.sub(r"[’`]", "'", str(sc.get("narration", "")).lower())):
+            kind = next(k for k, q in _HEAP_OF if re.fullmatch(q, m.group(1)))
+            if kind in have or m.group(1) in skip or m.group(1).split()[-1] in skip:
+                continue
+            out.append(f"escena {sc.get('id')}: se dice «{m.group(0)}» y en pantalla no hay un montón. Pon en el sitio de ese beat la pieza "
+                       f'["heap", x, z, 0, {{"of": "{kind}", "w": 4, "h": 3}}] (montaña de verdad); si es figurado: "figurative": ["{m.group(1)}"]')
     return out
 
 
@@ -2367,6 +2427,8 @@ def _object_rules(ep: dict, errs: list[str]) -> None:
     for msg in _unseen_objects(ep):
         errs.append("lo que se narra se ve: " + msg)
     for msg in _cover_unseen(ep):
+        errs.append("lo que se narra se ve: " + msg)
+    for msg in _heaps_unseen(ep):
         errs.append("lo que se narra se ve: " + msg)
 
 

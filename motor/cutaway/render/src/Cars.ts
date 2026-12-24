@@ -41,15 +41,16 @@ function inset(P: THREE.Vector2[], d: number): THREE.Vector2[] {
   return Q;
 }
 /** Extruido a lo ancho (z), centrado, con los cantos redondeados hacia dentro: la silueta que se ve de lado es la del dibujo. */
+const SLABS = new Map<string, THREE.BufferGeometry>();   // la misma silla ocho veces, o el mismo sitio montado dos veces, se calcula una (24-12-2026); se entrega una copia, que hay quien la gira
 export function slab(shape: THREE.Shape, depth: number, bevel: number, seg = 3): THREE.BufferGeometry {
-  let P = shape.getPoints(14); P = P.filter((q, i) => q.distanceTo(P[(i + 1) % P.length]) > 1e-5); if (THREE.ShapeUtils.isClockWise(P)) P.reverse();
+  let P = shape.getPoints(14); const key = `${depth}|${bevel}|${seg}|` + P.map((q) => `${q.x.toFixed(5)},${q.y.toFixed(5)}`).join(";"), had = SLABS.get(key); if (had) return had.clone(); P = P.filter((q, i) => q.distanceTo(P[(i + 1) % P.length]) > 1e-5); if (THREE.ShapeUtils.isClockWise(P)) P.reverse();
   const n = P.length, h = depth / 2, b = Math.min(bevel, h * 0.98), rings = [...Array(seg + 1)].map((_, i) => { const a = (i / seg) * Math.PI / 2; return { q: inset(P, b * (1 - Math.sin(a))), z: h - b * (1 - Math.cos(a)) }; }), pos: number[] = [];
   const tri = (a: THREE.Vector2, za: number, c: THREE.Vector2, zc: number, e: THREE.Vector2, ze: number) => { if (Math.abs((c.x - a.x) * (e.y - a.y) - (c.y - a.y) * (e.x - a.x)) < 1e-10 && Math.abs(za - zc) + Math.abs(zc - ze) + Math.abs(za - ze) < 1e-9) return; pos.push(a.x, a.y, za, c.x, c.y, zc, e.x, e.y, ze); };
   const strip = (A: THREE.Vector2[], za: number, B: THREE.Vector2[], zb: number) => { for (let i = 0; i < n; i++) { const j = (i + 1) % n; if (A[i].distanceTo(A[j]) > 1e-6) tri(A[i], za, B[i], zb, A[j], za); if (B[i].distanceTo(B[j]) > 1e-6) tri(A[j], za, B[i], zb, B[j], zb); } };
   for (let r = 0; r < seg; r++) { strip(rings[r].q, rings[r].z, rings[r + 1].q, rings[r + 1].z); strip(rings[r + 1].q, -rings[r + 1].z, rings[r].q, -rings[r].z); }
   strip(rings[seg].q, rings[seg].z, rings[seg].q, -rings[seg].z);
   const cap = rings[0].q.filter((q, i, a) => q.distanceTo(a[(i + 1) % a.length]) > 1e-5); for (const [a, c, e] of THREE.ShapeUtils.triangulateShape(cap, [])) { tri(cap[a], h, cap[c], h, cap[e], h); tri(cap[e], -h, cap[c], -h, cap[a], -h); }
-  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); return smooth(g);
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); const out = smooth(g); if (SLABS.size > 400) SLABS.clear(); SLABS.set(key, out); return out.clone();
 }
 /** Cantos suaves y contorno entero: el extruido de Three trae cada triángulo suelto, y la tinta repasaba cada escalón del bisel y dejaba el
  *  contorno a rayitas. Aquí se alisan las normales (salvo en las aristas de verdad) y la cáscara del contorno sale de la malla soldada. */

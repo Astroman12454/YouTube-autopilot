@@ -1,0 +1,111 @@
+"""QUÉ SABE HACER YA EL MOTOR, para quien escribe un guion (24-12-2026). Hay más de mil cosas hechas —gestos, objetos, vehículos, reacciones, montones,
+piezas y sitios— repartidas por varios archivos, y quien escribe solo usa las que recuerda. Aquí se buscan por la palabra que dice la frase:
+
+    python3 -m cutaway.engine.catalogo                    → todo, por apartados
+    python3 -m cutaway.engine.catalogo chimney cookies    → solo lo que tiene que ver con esas palabras
+
+Se lee del propio motor cada vez: no hay lista que se quede vieja. `validate` lo usa para decir qué pieza hay cuando algo se narra y no se ve.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from functools import lru_cache
+from pathlib import Path
+
+SRC = Path(__file__).resolve().parents[1] / "render" / "src"
+
+RIDE_IS = {"cart": "carrito de la compra", "scooter": "patinete", "bumper": "coche de choque", "golf": "carrito de golf", "truck": "encima de una camioneta (pickup)",
+           "bar": "de pie en la barra", "table": "encima de una mesa", "chimney": "atascado en una chimenea hasta la cintura", "jetski": "moto de agua", "trashcan": "metido en un cubo de basura"}
+TAKE_IS = {"eyes_pop": "ojos que se salen", "jaw_drop": "mandíbula al suelo", "steam": "humo por las orejas", "heart_eyes": "ojos de corazón", "money_eyes": "ojos de dólar", "flat": "aplastado",
+           "soul": "se le sale el alma", "bighead": "cabeza gigante", "frozen": "congelado", "burnt": "chamuscado", "float": "se lo llevan los globos", "angel": "ángel", "devil": "demonio", "tiny": "diminuto", "grow": "gigante"}
+# palabras del guion que son esa cosa con otro nombre
+SAME = {"trash": "trashcan", "garbage": "trashcan", "dumpster": "trashcan", "bin": "trashcan", "pickup": "truck", "jet": "jetski", "sofa": "couch", "couch": "sofa", "present": "gift", "gift": "present", "beer": "can",
+        "fridge": "refrigerator", "refrigerator": "fridge", "tv": "television", "television": "tv", "money": "cash", "cash": "money", "cop": "police", "police": "cop", "dollar": "cash", "bucks": "cash", "phone": "smartphone",
+        "pancake": "waffle", "soda": "can", "clothes": "laundry", "sock": "laundry", "doughnut": "donut", "tree": "xmas", "gym": "treadmill", "oven": "stove", "stove": "kitchen", "suitcase": "suitcases", "explosion": "boom",
+        "explode": "boom", "fart": "stink", "smell": "stink", "stinks": "stink", "lightning": "zap", "electrocuted": "zap", "firework": "fireworks", "sleep": "zzz", "snore": "zzz", "stuck": "chimney", "crowned": "crown", "king": "crown"}
+
+
+def _one(w: str) -> str:
+    return w[:-3] + "y" if len(w) > 4 and w.endswith("ies") else w[:-2] if len(w) > 4 and re.search(r"(?:s|x|ch|sh)es$", w) else w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w
+
+
+def words(text: str) -> set[str]:
+    return {_one(w) for w in re.findall(r"[a-z]{2,}", str(text).lower().replace("_", " "))}
+
+
+@lru_cache(maxsize=1)
+def pieces() -> dict[str, list[str]]:
+    """Piezas de los sitios (KitSets.PROPS) y las opciones que entiende cada una."""
+    src = (SRC / "KitSets.ts").read_text(encoding="utf-8")
+    body = src[src.index("export const PROPS"):]
+    found = list(re.finditer(r"^  ([a-z][a-z0-9_]*)\(A, k, x, z, ry, o\)", body, re.M))
+    return {m.group(1): sorted(set(re.findall(r"\bo\.([a-zA-Z][a-zA-Z0-9]*)\b", body[m.end():(found[i + 1].start() if i + 1 < len(found) else m.end() + 4000)])) - {"near"})
+            for i, m in enumerate(found)}
+
+
+@lru_cache(maxsize=1)
+def hand_props() -> list[str]:
+    src = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    m = re.search(r"export const COMMON_PROPS = \[(.*?)\]", src, re.S)
+    return re.findall(r'"([a-z0-9_]+)"', m.group(1)) if m else []
+
+
+@lru_cache(maxsize=1)
+def entries() -> list[tuple[str, str, str]]:
+    """(apartado, nombre, cómo se pide)."""
+    from . import validate as V
+    out: list[tuple[str, str, str]] = []
+    duo = set(re.findall(r"^  ([a-z_]+): \{ yaw:", (SRC / "Gestures.ts").read_text(encoding="utf-8"), re.M))
+    out += [("Gestos (`pose` de la mascota)" if p not in duo else "Gestos a dos (con el otro personaje, o con alguien del sitio)", p, f'"pose": "{p}"') for p in V.POSES_3D]
+    out += [("En la mano (`prop`)", p, f'"prop": "{p}"') for p in hand_props()]
+    out += [("Metido o subido (`ride`)", r, f'"ride": "{r}" — {RIDE_IS.get(r, "")}') for r in V.RIDES]
+    out += [("Reacciones de dibujos (`take`)", t, f'"take": "{t}" — {TAKE_IS.get(t, "")}') for t in V.TAKES]
+    out += [("Sombreros (`hat`)", h, f'"hat": "{h}"') for h in V.HATS]
+    out += [("Efectos del plano (`fx`)", f, f'"fx": "{f}"') for f in V.FX]
+    out += [("Caen del cielo (`drop`)", d, f'"drop": "{d}"') for d in sorted(V.DROPS)] + [("Se rompe (`smash`)", d, f'"smash": "{d}"') for d in V.SMASHES]
+    out += [("La gente de alrededor (`crowd`, con `:n`)", c, f'"crowd": "{c}:6"') for c in V.CROWD_ACTS] + [("Tiempo (`weather`)", w, f'"weather": "{w}"') for w in sorted(V.WEATHERS)]
+    out += [("Escenas montadas (`stage`, con `:paso`)", k, f'"stage": "{k}"' + (f' — pasos: {", ".join(str(s.get("n")) for s in st["steps"])}' if st.get("steps") else "")) for k, st in V.STAGES.items()]
+    heaps = re.findall(r"^  ([a-z_]+): \{ size:", (SRC / "Heaps.ts").read_text(encoding="utf-8"), re.M)
+    out += [("Montañas de algo (pieza `heap`)", h, f'["heap", x, z, 0, {{"of": "{h}", "w": 4, "h": 3}}]') for h in heaps]
+    out += [("Piezas de los sitios (en `props` de kit_places.json)", k, f'["{k}", x, z, giro{", {" + ", ".join(o) + "}" if o else ""}]') for k, o in pieces().items()]
+    try:
+        out += [("Sitios (`bg`)", "toon_" + str(p["name"]), f'{p.get("desc", "")}') for p in json.loads((SRC / "kit_places.json").read_text(encoding="utf-8"))["places"]]
+    except (OSError, ValueError, KeyError):
+        pass
+    return out
+
+
+def find(text: str, sites: bool = True) -> list[tuple[str, str, str]]:
+    """Lo que el motor ya tiene que ver con esas palabras: por su nombre (y los sitios, también por su descripción)."""
+    ws = words(text)
+    ws |= {SAME[w] for w in ws if w in SAME}
+    ws -= {"in", "on", "of", "the", "and", "you", "your", "with", "for", "to", "it", "he", "she"}
+    out = []
+    for sec, name, how in entries():
+        site = sec.startswith("Sitios")
+        if site and not sites:
+            continue
+        tk = {_one(w) for w in name.replace("toon_", "").split("_")} | ({name.replace("toon_", "")} if site else set()) | (words(how) if site else set())
+        if ws & tk or (site and any(w in name for w in ws if len(w) > 4)):
+            out.append((sec, name, how))
+    return out
+
+
+def main(argv: list[str]) -> int:
+    rows = find(" ".join(argv)) if argv else entries()
+    if not rows:
+        print("El motor no tiene nada con ese nombre: hay que construirlo (pieza en KitSets.ts, objeto de mano en HandProps.ts, gesto en Gestures.ts).")
+        return 0
+    last = ""
+    for sec, name, how in rows:
+        if sec != last:
+            print(f"\n## {sec}")
+            last = sec
+        print(f"- {name}: {how}" if sec.startswith("Sitios") else f"- {how}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

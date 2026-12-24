@@ -5,6 +5,7 @@
  *  función pura del tiempo. */
 import * as THREE from "three";
 import { slab, softShape } from "./Cars";
+import { turnsTo } from "./FaceLife";
 import { sided } from "./Pieces";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -151,11 +152,12 @@ export function dog(k: O, g: O, act: string, c: number, c2: number, seed: number
   const r = k.group(0, 0, 0, g), sit = act === "sit", b = k.group(0, sit ? 0.3 : 0.36, 0, r), body = k.mesh(new THREE.CapsuleGeometry(0.135, 0.3, 6, 14), c, 0, 0, 0, 0.03, b) as THREE.Mesh; if (sit) body.rotation.z = -0.62; else body.rotation.z = PI / 2;
   const h = k.group(sit ? 0.16 : 0.33, sit ? 0.33 : 0.2, 0, b); k.ball(0.145, c, 0, 0, 0, h).scale.set(1, 0.98, 0.95); const sn = k.ball(0.082, c2, 0.135, -0.045, 0, h); sn.scale.set(1.25, 0.8, 0.95); k.ball(0.032, INK, 0.232, -0.02, 0, h); const tg = k.box(0.09, 0.02, 0.055, 0xff6a8a, 0.18, -0.115, 0, 0.01, h); tg.rotation.z = -0.5; [-1, 1].forEach((s) => { k.ball(0.036, 0xffffff, 0.105, 0.05, s * 0.06, h); k.ball(0.02, INK, 0.13, 0.05, s * 0.063, h); const e = k.ball(0.07, tint(c, 0.62), -0.03, 0.02, s * 0.135, h); e.scale.set(0.75, 1.55, 0.4); e.rotation.x = s * -0.25; }); k.mesh(new THREE.TorusGeometry(0.115, 0.022, 8, 20), 0xd6262e, sit ? 0.11 : 0.24, sit ? 0.2 : 0.1, 0, 0.01, b).rotation.set(PI / 2, sit ? -0.4 : -0.9, 0);
   const tail = k.group(sit ? -0.14 : -0.27, sit ? -0.2 : 0.06, 0, b); pipe(k, tail, [[0, 0, 0], [-0.08, 0.08, 0], [-0.1, 0.2, 0], [-0.05, 0.28, 0]], 0.034, c, 0.016, 12); k.ups.push((t: number) => { tail.rotation.x = 0.6 * Math.sin(t * 12 + seed); });
-  if (sit) { [-1, 1].forEach((s) => { rod(k, r, [0.17, 0.34, s * 0.07], [0.19, 0.04, s * 0.075], 0.04, c); k.ball(0.052, c2, 0.21, 0.035, s * 0.075, r).scale.set(1.3, 0.7, 1); const q = k.ball(0.1, c, -0.09, 0.11, s * 0.13, r); q.scale.set(1.25, 1, 0.7); k.ball(0.05, c2, 0.05, 0.035, s * 0.15, r).scale.set(1.5, 0.7, 1); }); k.ups.push((t: number) => { h.rotation.y = 0.5 * Math.sin(t * 0.9 + seed); h.rotation.x = 0.22 * Math.sin(t * 0.63 + seed * 2); }); return; }
+  if (sit) { [-1, 1].forEach((s) => { rod(k, r, [0.17, 0.34, s * 0.07], [0.19, 0.04, s * 0.075], 0.04, c); k.ball(0.052, c2, 0.21, 0.035, s * 0.075, r).scale.set(1.3, 0.7, 1); const q = k.ball(0.1, c, -0.09, 0.11, s * 0.13, r); q.scale.set(1.25, 1, 0.7); k.ball(0.05, c2, 0.05, 0.035, s * 0.15, r).scale.set(1.5, 0.7, 1); }); k.ups.push((t: number) => { h.rotation.y = 0.5 * Math.sin(t * 0.9 + seed); h.rotation.x = 0.22 * Math.sin(t * 0.63 + seed * 2); }); turnsTo(k, h, 1.25); return; }
   const legs = [[0.17, 0.07], [0.17, -0.07], [-0.17, 0.07], [-0.17, -0.07]].map(([x, z]) => { const l = k.group(x, 0.3, z, r); rod(k, l, [0, 0, 0], [0, -0.25, 0], 0.038, c); k.ball(0.048, c2, 0.02, -0.265, 0, l).scale.set(1.3, 0.7, 1); return l; });
   if (act === "play") { const R = 0.62, run = k.box(1.75, 0.5, 1.2, 0xffffff, 0, 0.25, 0, 0.01, g); run.visible = false; run.children.forEach((q: THREE.Object3D) => { q.visible = false; });   // hueco de su carrera: nada se pone ahí
     const ball = k.ball(0.075, 0xe8ff3a, 0, 0.08, 0, g); k.ups.push((t: number) => { const a = t * 2.5 + seed, hop = Math.abs(Math.sin(t * 7)); r.position.set(Math.cos(a) * R, 0.09 * hop, Math.sin(a) * R * 0.6); r.rotation.y = -Math.atan2(Math.cos(a) * 0.6, -Math.sin(a)); ball.position.set(Math.cos(a + 0.95) * R * 1.12, 0.08 + 0.2 * Math.abs(Math.sin(t * 5)), Math.sin(a + 0.95) * R * 0.66); legs.forEach((l, i) => { l.rotation.z = 0.85 * Math.sin(t * 14 + (i < 2 ? 0 : PI) + (i % 2) * 0.5); }); b.rotation.z = 0.14 * Math.sin(t * 14); }); }
   else k.ups.push((t: number) => { h.position.y = 0.02 + 0.03 * Math.sin(t * 6 + seed); h.rotation.z = -0.5; h.rotation.y = 0.3 * Math.sin(t * 1.3 + seed); });
+  if (act !== "play") turnsTo(k, h, 0.95);
 }
 /** Toro de rodeo: corpachón, joroba, cuernos, aro en la nariz; escarba y bufa. `buck`: da botes con la grupa. */
 export function bull(k: O, g: O, buck: boolean) {
@@ -165,6 +167,7 @@ export function bull(k: O, g: O, buck: boolean) {
   const tail = k.group(-0.78, 0.16, 0, b); pipe(k, tail, [[0, 0, 0], [-0.1, -0.05, 0], [-0.14, -0.4, 0]], 0.024, c, 0.014, 12); k.ball(0.055, d, -0.14, -0.46, 0, tail).scale.y = 1.5; const puff = [0, 1].map((i) => { const p = k.ball(0.09, 0xf4f4f4, 1.35, 0.9, i ? 0.12 : -0.12, r); p.castShadow = false; p.userData.air = true; return p; });
   k.ups.push((t: number) => { const u = (t % 1.9) / 1.9; tail.rotation.x = 0.7 * Math.sin(t * 5); puff.forEach((p, i) => { const q = Math.min(1, Math.max(0, (u - 0.15) / 0.3)); p.position.set(1.3 + 0.35 * q, 0.86 + 0.06 * q, (i ? 1 : -1) * (0.08 + 0.12 * q)); p.scale.setScalar(q > 0 && q < 1 ? 0.4 + 1.1 * Math.sin(q * PI) : 0.001); });
     if (buck) { const a = Math.sin(t * 5.2); r.position.y = 0.26 * Math.max(0, a); r.rotation.z = -0.3 * a; h.rotation.z = -0.25 + 0.3 * a; legs[2].rotation.z = legs[3].rotation.z = -0.9 * Math.max(0, a); legs[0].rotation.z = legs[1].rotation.z = 0.35 * Math.max(0, -a); } else { h.rotation.z = -0.25 + 0.1 * Math.sin(t * 2.1); legs[0].rotation.z = 0.7 * Math.max(0, Math.sin(t * 5.5)) * (u > 0.4 ? 1 : 0); b.rotation.z = 0.02 * Math.sin(t * 3.3); } });
+  if (!buck) turnsTo(k, h, 0.8);
 }
 /** Rampa de skate con pared de grafiti, baranda y patinete olvidado. */
 export function skateRamp(A: O, k: O, g: O, w: number, seed: number, text?: string) {

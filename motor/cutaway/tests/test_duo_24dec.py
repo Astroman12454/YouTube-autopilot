@@ -14,7 +14,7 @@ from cutaway.engine import foley as F, sfx as S, validate as V  # noqa: E402
 GEST = (SRC / "Gestures.ts").read_text(encoding="utf-8")
 BODY = (SRC / "Body.ts").read_text(encoding="utf-8")
 INFO = (SRC / "InfoScene.tsx").read_text(encoding="utf-8")
-DUO = ("hug", "kiss", "punch", "give", "grab", "pull", "shove", "high_five", "handshake", "whisper", "pat")
+DUO = ("hug", "kiss", "punch", "give", "grab", "pull", "shove", "high_five", "handshake", "whisper", "pat", "shake")
 
 PAIR = """
 const two = (pose, pose2, bt, side, gap, extra = {}) => {   // él a la izquierda (side 1) o a la derecha (−1) de su hermano
@@ -33,7 +33,7 @@ def duo_rig(code: str) -> dict:
 def test_pose_lists_match_and_solo_fallback():
     ts = re.search(r"export const POSES_3D = \[(.*?)\] as const", TOON, re.S).group(1)
     assert set(re.findall(r'"([a-z_]+)"', ts)) == set(V.POSES_3D)
-    for p in ("shove", "high_five", "handshake", "whisper", "pat"):
+    for p in ("shove", "high_five", "handshake", "whisper", "pat", "shake"):
         assert p in V.POSES_3D and re.search(rf"\b{p}: \[", INFO), p            # el otro personaje reacciona
         assert re.search(rf'\b{p}: "', GEST[GEST.index("export const SOLO"):]), p   # sin nadie al lado hace otra cosa
     assert set(re.findall(r"^  ([a-z_]+): \{ yaw:", GEST, re.M)) == set(DUO)
@@ -68,7 +68,7 @@ out.h = h; out.s = s; out.none = n === null;""")
 def test_hits_sound_and_star_share_the_same_clock():
     """El puño, la estrella, la sacudida del otro y el golpe de sonido van con los mismos números en Python y en el render."""
     num = lambda n: float(re.search(rf"\b{n} = ([0-9.]+)", GEST).group(1))
-    assert (num("JAB_HZ"), num("SHOVE_AT"), num("FIVE_AT"), num("CLAP_W"), num("HOP_W"), num("SNEAK_W")) == (F.JAB_HZ, F.SHOVE_AT, F.FIVE_AT, F.CLAP_W, F.HOP_W, F.SNEAK_W)
+    assert (num("JAB_HZ"), num("SHOVE_AT"), num("FIVE_AT"), num("CLAP_W"), num("HOP_W"), num("SNEAK_W"), num("SHAKE_W")) == (F.JAB_HZ, F.SHOVE_AT, F.FIVE_AT, F.CLAP_W, F.HOP_W, F.SNEAK_W, F.SHAKE_W)
     assert "export const JAB_T0 = 0.12 + 0.16 / JAB_HZ;" in GEST and abs(F.JAB_T0 - (0.12 + 0.16 / 2.3)) < 1e-9
     assert float(re.search(r"export const CUT_LEAD = ([0-9.]+)", INFO).group(1)) == F.CUT_LEAD and float(re.search(r"export const OPEN_LEAD = ([0-9.]+)", INFO).group(1)) == F.OPEN_LEAD
     assert "jabHit(hero.bt, 2)" in TOON and "knock: kn" in TOON and "p.knock" in BODY

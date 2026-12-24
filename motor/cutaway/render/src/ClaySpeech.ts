@@ -36,9 +36,14 @@ export function lipShape(profile: Mouth, amount: number) {
 let VISEME = "A";
 export const setViseme = (v: string) => { VISEME = v; };
 export const VISEME_SHAPE: Record<string, [number, number]> = { A: [1, 1], O: [0.62, 1.12], E: [1.22, 0.55], M: [1, 0] };
+/** La boca la abre el gesto (gritar, reír, bostezar, comer), no la voz (24-12-2026, vídeo de Papá Noel entero: «YOU SCREAM» y gritaba con la boca
+ *  cerrada). La forma de los labios la mandaba siempre la letra que dice el narrador, y en cada pausa o cada «m» la cerraba. Lo pone Toon3D.chew. */
+let BY_GESTURE = false;
+export const setGestureMouth = (v: boolean) => { BY_GESTURE = v; };
 export function drawLips(c: CanvasRenderingContext2D, profile: Mouth, amount: number, mood: string) {
-  const base = lipShape(profile, amount), [vw, vh] = base.height ? VISEME_SHAPE[VISEME] ?? [1, 1] : [1, 1];
-  const y = base.y, width = base.width * vw, height = !base.height || vh === 0 ? 0 : Math.max(4, base.height * vh);
+  const wide = BY_GESTURE ? THREE.MathUtils.smoothstep(amount, 0.66, 0.96) : 0;   // un grito, una carcajada o un bostezo abren más que hablar
+  const base = lipShape(profile, amount), [vw, vh] = !base.height ? [1, 1] : BY_GESTURE ? [1 + 0.22 * wide, 1 + 0.42 * wide] : VISEME_SHAPE[VISEME] ?? [1, 1];
+  const y = base.y - 7 * wide, width = base.width * vw, height = !base.height || vh === 0 ? 0 : Math.max(4, base.height * vh);
   c.save();
   c.translate(128, y);
   c.lineCap = "round"; c.strokeStyle = "#200f19"; c.lineWidth = 6;
