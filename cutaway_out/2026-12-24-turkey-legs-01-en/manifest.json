@@ -1,0 +1,79 @@
+{
+  "episode_id": "2026-12-24-turkey-legs-01-en",
+  "title": "POV: Your Christmas Turkey Ran Away",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 31.4,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.93
+    },
+    {
+      "id": "s2",
+      "start_s": 2.93,
+      "seconds": 4.03
+    },
+    {
+      "id": "s3",
+      "start_s": 6.97,
+      "seconds": 4.6
+    },
+    {
+      "id": "s4",
+      "start_s": 11.57,
+      "seconds": 3.7
+    },
+    {
+      "id": "s5",
+      "start_s": 15.27,
+      "seconds": 4.67
+    },
+    {
+      "id": "s6",
+      "start_s": 19.93,
+      "seconds": 3.53
+    },
+    {
+      "id": "s7",
+      "start_s": 23.47,
+      "seconds": 3.93
+    },
+    {
+      "id": "s8",
+      "start_s": 27.4,
+      "seconds": 4.0
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 13.27,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 90.3,
+      "local_moving_pct": 90.3,
+      "dead_pct": 9.7,
+      "longest_dead_s": 0.4,
+      "moving_area_pct": 17.8,
+      "composition_change_s": 1.49,
+      "hard_cuts": 1
+    },
+    "duration_s": 31.4,
+    "lufs": -13.9,
+    "size_mb": 37.2
+  },
+  "audio_sync": {
+    "cuts": 7,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 43
+  }
+}
