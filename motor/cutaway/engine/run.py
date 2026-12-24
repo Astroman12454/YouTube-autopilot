@@ -151,6 +151,25 @@ def delivery(ep: dict) -> str:
     return HUMOR_STYLE
 
 
+def voice_key(ep: dict) -> str:
+    import hashlib
+    return hashlib.sha256(json.dumps([[s.get("narration"), s.get("speaker"), s.get("says")] for s in ep.get("scenes") or []], ensure_ascii=False).encode()).hexdigest()
+
+
+def saved_voice(ep: dict, ep_path: Path, dest: Path) -> tuple[Path, str] | None:
+    """Voz de un render anterior (24-12-2026): `episodes/voz/<id>.wav` + `.json` {"key", "engine"}. Solo si la narración es la misma."""
+    import shutil
+    d = Path(ep_path).resolve().parent / "voz"
+    wav, meta = d / f"{ep['episode_id']}.wav", d / f"{ep['episode_id']}.json"
+    if not (wav.exists() and meta.exists()):
+        return None
+    m = json.loads(meta.read_text(encoding="utf-8"))
+    if m.get("key") != voice_key(ep):
+        return None
+    shutil.copyfile(wav, dest)
+    return dest, m.get("engine", "")
+
+
 def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, str]:
     from video_engine import voice
 
@@ -417,8 +436,9 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     ep = load_and_validate(ep_path)
     log.log("episode_valid", episode=ep["episode_id"], scenes=len(ep["scenes"]), words=len(words(narration_text(ep))))
 
-    voice_raw, engine = synthesize(ep, out / "voice_raw.wav", voice_mode, log)
-    log.log("voice_done", engine=engine)
+    kept = saved_voice(ep, ep_path, out / "voice_raw.wav")   # la misma narración ya se grabó bien: no se gasta otra petición (cupo de 10 al día)
+    voice_raw, engine = kept or synthesize(ep, out / "voice_raw.wav", voice_mode, log)
+    log.log("voice_done", engine=engine, reused=bool(kept))
     voice_wav = (tighten(voice_raw, len(words(narration_text(ep))), out / "voice.wav", log, *((HUMOR_WPS, HUMOR_KEEP_PAUSE, HUMOR_MAX_TEMPO, HUMOR_MIN_TEMPO, True) if ep.get("format") == "humor" else ()))
                  if engine != "silence" else voice_raw)
     if ep.get("format") == "humor" and engine != "silence":
