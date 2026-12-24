@@ -162,6 +162,7 @@ jobs:
       delay_minutes: ${{ needs.gate.outputs.minutes }}
       youtube_via: auto
       confirm: PUBLICAR
+      serie: ${{ inputs.key == 'pruebas' && format('-{0}', inputs.episode) || '' }}
       ref: ${{ inputs.sha }}   # 21-12-2026: la ficha (releases/) está en el commit revisado; con main daba «No such file» (vídeo de la discoteca)
     secrets: inherit
 

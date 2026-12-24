@@ -20,7 +20,7 @@ concurrency:
 jobs:
   lanzar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,7 +41,8 @@ jobs:
           bash motor/scripts/dev/git_save.sh "No se guardó el lote: no se lanza nada"
           N=$(jq '.items|length' $F)
           for i in $(seq 0 $((N-1))); do
-            [ $i = 0 ] || sleep 60
+            # las pruebas, una por minuto; los de YouTube, cada 8 min: publican en fila (el cupo de YouTube se mira uno a uno) y no pueden acabar los tres a la vez
+            [ $i = 0 ] || { [ -n "$(jq -r ".items[$i].key" $F)" ] && sleep 60 || sleep 480; }
             jq ".items[$i] | {ref:\"main\", inputs:{episode, slot, sha, key}}" $F > /tmp/d.json
             for k in 1 2 3; do gh api -X POST "repos/${{ github.repository }}/actions/workflows/motor-auto-produce.yml/dispatches" --input /tmp/d.json && break; sleep 20; done
             jq -r ".items[$i] | \"lanzado \(.episode) (\(.slot))\"" $F

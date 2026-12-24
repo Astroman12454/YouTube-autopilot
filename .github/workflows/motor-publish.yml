@@ -34,11 +34,12 @@ on:
       networks: {type: string, required: false, default: "instagram,tiktok,youtube"}
       youtube_via: {type: string, required: false, default: "auto"}
       confirm: {type: string, required: true}
+      serie: {type: string, required: false, default: ""}   # 24-12-2026: las pruebas (sin YouTube) publican cada una por su lado; con todas en fila, la tercera cancelaba a la segunda en espera
       ref: {type: string, required: false, default: ""}   # commit con la ficha (el carril de prueba la sube después de empezar)
 permissions:
   contents: write
 concurrency:
-  group: motor-publish
+  group: motor-publish${{ inputs.serie }}
   cancel-in-progress: false
 jobs:
   publish:
