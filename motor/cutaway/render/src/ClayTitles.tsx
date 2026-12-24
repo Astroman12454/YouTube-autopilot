@@ -68,8 +68,10 @@ export function ClayTitles({b,tag,uid,protect,compact,upperCaption,frame,fps,ope
       <g transform={compact ? undefined : "rotate(-1.6 540 450)"}>
         {(()=>{ const t0 = lines[0], t1 = lines[lines.length-1], wMax = Math.max(...lines.map(l=>l.w));
           const top = t0.cy - t0.size*.62, h = t1.cy + t1.size*.6 - top, fid = prefix + "-plate";
-          return <><defs><filter id={fid} x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation={30} /></filter></defs>
-            <rect x={540-wMax/2-90} y={top-10} width={wMax+180} height={h+20} rx={h*.3} fill="#090c1b" opacity={.7} filter={`url(#${fid})`} /></>; })()}
+          // 24-12-2026: difuminado en sRGB (en luz lineal el borde se redondeaba a un tono más claro y se veía el contorno de un rectángulo
+          // de humo alrededor del titular) y más ancho y suave: sombra, no placa
+          return <><defs><filter id={fid} x="-45%" y="-110%" width="190%" height="320%" colorInterpolationFilters="sRGB"><feGaussianBlur stdDeviation="54 38" /></filter></defs>
+            <rect x={540-wMax/2-60} y={top-4} width={wMax+120} height={h+8} rx={h*.5} fill="#090c1b" opacity={.66} filter={`url(#${fid})`} /></>; })()}
         {lines.map(({text,part,badge,tone,size,cy,w},i)=>{
           const cue = part === "hi" && b.head && !opener ? b.hiFrame : undefined;
           if (cue !== undefined && frame < cue) return null;

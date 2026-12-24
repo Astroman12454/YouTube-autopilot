@@ -104,8 +104,9 @@ def test_render_stays_fast():
     MSAA 4x en WebGL por software ≈ +60 % → FXAA en el sombreador final; normales del cavity a media resolución; piezas quietas
     fundidas por material; y la rama renders se guarda sin descargarla entera (era 1 min por render)."""
     s = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
-    assert "antialias: false" in s and "fxaa()" in s and "samples: 0" in s and "samples: 4" not in s
-    assert "w / 2, h / 2" in s and "mergeStatic(k);" in s
+    assert "antialias: false" in s and "fragmentShader: EDGE_GLSL" in s and "samples: 0" in s and "samples: 4" not in s
+    # 24-12-2026: normales a tamaño real pero en 8 bits y sin mezclar (más barato que a la mitad en coma flotante, y sin líneas dobles)
+    assert "type: THREE.UnsignedByteType, samples: 0, minFilter: THREE.NearestFilter" in s and "mergeStatic(k);" in s
     wf = render_workflow().read_text(encoding="utf-8")
     assert "push_renders.py" in wf and "git checkout -B renders" not in wf and 'CUTAWAY_PROCS: "1"' in wf
     assert "export const ON_TWOS = true" in s and "Q = 0.75" in s   # 3D «a dos» (15 imágenes/s) y a 810×1440: medido −58 % en local

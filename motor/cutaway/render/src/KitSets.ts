@@ -656,8 +656,9 @@ export const PROPS: Record<string, PropFn> = {
     const shirt = C(o, "c", SHIRTS[Math.floor(rr(1) * SHIRTS.length)]), pants = C(o, "pants", [0x2a3a5a, 0x3a3a40, 0x6a5a4a, 0x1d1d22, 0x5a6a8a][Math.floor(rr(2) * 5)]);
     const skin = o.skin ? hex(String(o.skin), 0xe8b48a) : SKINS[Math.floor(rr(3) * SKINS.length)];
     const hairC = o.hairC ? C(o, "hairC", 0x6a3a1a) : HAIRS[Math.floor(rr(4) * HAIRS.length)];
-    const look = { ...o, hair: o.hair ?? !o.cap, style: o.style ?? (o.dress ? ["long", "bun", "puff", "long"] : ["short", "short", "puff", "spiky", "bald", "bun"])[Math.floor(rr(5) * (o.dress ? 4 : 6))],
-      glasses: o.glasses ?? rr(6) < 0.25, beard: o.beard ?? (!o.dress && rr(7) < 0.3) };
+    const look = { ...o, hair: o.hair ?? !o.cap, style: o.style ?? (o.dress ? ["long", "bun", "puff", "ponytail"] : ["short", "short", "puff", "spiky", "bald", "crop"])[Math.floor(rr(5) * (o.dress ? 4 : 6))],
+      glasses: o.glasses ?? rr(6) < 0.25, beard: o.beard ?? (!o.dress && rr(7) < 0.3), mood: o.mood ?? Math.floor(rr(15) * 4),
+      wear: o.wear ?? (o.elf || o.medals || o.cap || o.c || o.still ? 0 : Math.floor(rr(16) * 6)), wearC: SHIRTS[Math.floor(rr(17) * SHIRTS.length)] };
     const sizeVar = !o.fixedSize; const hv = 0.93 + rr(8) * 0.1, wv = 0.95 + rr(9) * 0.04;
     const clay = has("clay_depth");
     let gesto: { rotation: { x: number; z: number } } | null = null;

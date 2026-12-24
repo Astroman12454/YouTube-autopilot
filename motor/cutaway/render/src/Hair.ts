@@ -1,0 +1,140 @@
+/** PELO (24-12-2026). Antes era un casco: media esfera cortada con el borde a cuchillo, tres salchichas de flequillo y púas finas como
+ *  espinas. Ahora es una sola masa cerrada que sigue el cráneo, con línea de pelo de verdad (frente, patilla, oreja libre, nuca), borde
+ *  redondeado con grosor y mechones que se marcan solos con la línea de tinta. Medidas en cráneos: la cabeza es una esfera de radio 1;
+ *  quien lo usa la escala como la calavera. Todo es geometría fija: nada depende del tiempo. */
+import * as THREE from "three";
+
+export type HairCut = {
+  front?: number;    // altura de la línea de la frente (0 = ojos, 1 = coronilla)
+  nape?: number;     // hasta dónde baja por detrás (−0,6 = nuca; −1,9 = melena por los hombros)
+  burn?: number;     // hasta dónde baja la patilla, delante de la oreja
+  thick?: number;    // grosor del pelo
+  puff?: number;     // volumen de más arriba
+  locks?: number;    // mechones en toda la vuelta
+  wave?: number;     // cuánto ondula el borde (picos del flequillo y de la nuca)
+  part?: number;     // raya: −1 izquierda, 1 derecha, 0 sin raya. El flequillo se echa hacia el otro lado
+  flare?: number;    // la melena se abre abajo
+  groove?: number;   // hondura del surco entre mechones (0,38 = marcado; casi 0 = masa lisa, como un afro)
+  lite?: boolean;    // malla ligera para la gente de fondo
+};
+const mix = (a: number, b: number, k: number) => a + (b - a) * k;
+const step = (a: number, b: number, x: number) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+const cache = new Map<string, THREE.BufferGeometry>();
+
+export function hairGeo(cut: HairCut = {}): THREE.BufferGeometry {
+  const o = { front: 0.5, nape: -0.62, burn: -0.02, thick: 0.13, puff: 0.06, locks: 9, wave: 0.1, part: 0, flare: 0, groove: 0.38, lite: false, ...cut }, key = JSON.stringify(o);
+  const hit = cache.get(key); if (hit) return hit;
+  const PER = o.lite ? 4 : 10, NU = o.locks * PER, NT = o.lite ? 9 : 22, NR = o.lite ? 4 : 7, rows = NT + NR + 1;   // NU múltiplo de los mechones: el surco cae justo en una columna de vértices
+  const pos: number[] = [], idx: number[] = [];
+  for (let j = 0; j < rows; j++) for (let i = 0; i < NU; i++) {
+    const f = (i / NU) * Math.PI * 2 - Math.PI, a = Math.abs(f), s = Math.sin(f), c = Math.cos(f);   // f = 0 delante
+    const lock = Math.abs(Math.sin((i / PER) * Math.PI));                       // 0 en el surco, 1 en medio del mechón
+    // línea del pelo: frente → patilla delante de la oreja → hueco de la oreja → nuca
+    let end = mix(o.front, o.burn, step(0.72, 1.12, a)); end = mix(end, 0.24, step(1.2, 1.38, a)); end = mix(end, o.nape, step(1.62, 2.15, a));
+    if (o.nape < -1) end = mix(mix(o.front, 0.1, step(0.72, 1.0, a)), o.nape, step(0.98, 1.28, a));   // melena: tapa la oreja y cae recta
+    if (o.part) { const side = f * o.part; end += (side > 0 ? 0.16 : -0.1) * (1 - step(0.5, 0.95, a)); }   // la raya despeja un lado de la frente y el flequillo cae hacia el otro
+    end -= o.wave * (lock - 0.4) * (o.nape < -1 && a > 1.1 ? 2.6 : a < 1.0 || a > 1.75 ? 1 : 0.35);   // la melena acaba en puntas, no cortada a tabla
+    const long = end < -0.35, th = o.thick * mix(1 - o.groove, 1, Math.pow(lock, 0.7));
+    // bajada por fuera hasta la línea y vuelta redonda hacia dentro
+    const u = Math.min(1, j / NT), y0 = Math.min(0.985, end);
+    let y: number, r: number;
+    if (!long) { const t = u * Math.acos(Math.max(-1, y0)); y = Math.cos(t); r = Math.sin(t); }
+    else { const h = Math.PI / 2 + Math.abs(y0), d = u * h; if (d < Math.PI / 2) { y = Math.cos(d); r = Math.sin(d); } else { y = -(d - Math.PI / 2); const fall = o.nape < -1 ? 1 + o.flare * -y : Math.sqrt(Math.max(0.05, 1 - y * y)); r = fall; } }
+    let out = th * mix(0.75, 1, step(0, 0.35, u)) + o.puff * step(0.15, 0.95, y); let down = 0;
+    if (j > NT) { const q = (j - NT) / NR * Math.PI; down = Math.sin(q) * th * 0.55; out = mix(out, -0.12, (1 - Math.cos(q)) / 2); if (q > 2.4) down -= (q - 2.4) * 0.12; }
+    const R = r + out * (r > 0.02 ? 1 : 0) * Math.min(1, r * 2.2);
+    pos.push(R * s, y + out * Math.max(0, y) - down, R * c);
+  }
+  for (let j = 0; j < rows - 1; j++) for (let i = 0; i < NU; i++) { const i2 = (i + 1) % NU, a = j * NU + i, b = j * NU + i2, c = a + NU, d = b + NU; idx.push(a, c, b, b, c, d); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); g.setIndex(idx); g.computeVertexNormals();
+  cache.set(key, g); return g;
+}
+
+/** Mechón suelto (púa, tupé, punta de coleta): gordo en la base, curvado hacia `bend` y acabado en punta redonda. Sale del origen hacia +y. */
+export function tuftGeo(len = 1, wide = 0.42, bend = 0.35): THREE.BufferGeometry {
+  const key = `t${len}|${wide}|${bend}`, hit = cache.get(key); if (hit) return hit;
+  const N = 16, M = 14, B = 5, pos: number[] = [], idx: number[] = [], ring = (cx: number, cy: number, w: number) => { for (let i = 0; i < N; i++) { const a = (i / N) * Math.PI * 2; pos.push(cx + Math.cos(a) * w, cy, Math.sin(a) * w * 0.8); } };
+  // base redonda (cerrada: por debajo se veía hueco) y punta con un solo vértice: con el anillo entero en el mismo punto, el contorno se
+  // abría ahí como una flor y dejaba motas claras en cada púa
+  for (let j = 1; j <= B; j++) { const q = (j / (B + 1)) * Math.PI / 2; ring(0, -Math.cos(q) * wide * 0.6, Math.sin(q) * wide); }
+  for (let j = 0; j < M; j++) { const v = (j / M) * 0.985; ring(bend * len * v * v, len * v, wide * Math.pow(1 - Math.pow(v, 1.55), 0.8)); }
+  const R = B + M, low = R * N, tip = low + 1; pos.push(0, -wide * 0.6, 0, bend * len, len, 0);
+  for (let j = 0; j < R - 1; j++) for (let i = 0; i < N; i++) { const i2 = (i + 1) % N, a = j * N + i, b = j * N + i2, c = a + N, d = b + N; idx.push(a, c, b, b, c, d); }
+  for (let i = 0; i < N; i++) { const i2 = (i + 1) % N; idx.push(low, i, i2, (R - 1) * N + i, tip, (R - 1) * N + i2); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); g.setIndex(idx); g.computeVertexNormals();
+  cache.set(key, g); return g;
+}
+
+/** Los cortes del reparto. */
+export const CUTS: Record<string, HairCut> = {
+  short: { front: 0.58, part: 1, thick: 0.13, puff: 0.1, locks: 9, wave: 0.1 },
+  spiky: { front: 0.56, thick: 0.1, puff: 0.02, locks: 11, wave: 0.12 },
+  ponytail: { front: 0.57, part: -1, thick: 0.12, puff: 0.06, locks: 11, wave: 0.08, burn: -0.12 },
+  bun: { front: 0.57, part: 1, thick: 0.12, puff: 0.08, locks: 11, wave: 0.08, burn: -0.1, nape: -0.5 },
+  long: { front: 0.57, part: 1, thick: 0.14, puff: 0.08, locks: 13, wave: 0.12, nape: -1.6, flare: 0.08 },
+  crop: { front: 0.56, thick: 0.08, puff: 0.02, locks: 13, wave: 0.05 },
+  puff: { front: 0.5, thick: 0.4, puff: 0.16, locks: 13, wave: 0.05, burn: 0.14, nape: -0.35, groove: 0.1 },   // afro: masa redonda, sin mechones
+};
+
+/** Barba de una pieza: de patilla a patilla por debajo de la boca, con mechones, y colgando `len` cráneos por delante. */
+export function beardGeo(len = 1.5, locks = 9, thick = 0.16, mouth = -0.34, lite = false): THREE.BufferGeometry {
+  const key = `b${len}|${locks}|${thick}|${mouth}|${lite}`, hit = cache.get(key); if (hit) return hit;
+  const PER = lite ? 4 : 8, NU = locks * PER, NT = lite ? 7 : 16, NR = lite ? 3 : 6, rows = NT + NR + 1, pos: number[] = [], idx: number[] = [], A = 1.42;
+  for (let j = 0; j < rows; j++) for (let i = 0; i <= NU; i++) {
+    const f = (i / NU) * 2 * A - A, k = Math.abs(f) / A, lock = Math.abs(Math.sin((i / PER) * Math.PI)), edge = Math.pow(1 - Math.pow(k, 4), 0.5);
+    const top = mix(mouth, 0.12, step(0.3, 0.85, k)), bot = Math.min(top - 0.1, -0.35 - (len - 0.35) * Math.pow(Math.cos(f * 0.98), 0.75) - 0.1 * (lock - 0.4)), th = thick * edge * mix(0.7, 1, lock);
+    const u = Math.min(1, j / NT), y = mix(top, bot, u), sph = Math.sqrt(Math.max(0.12, 1 - Math.min(0.9, y * y))), r = y > -0.45 ? sph : mix(0.893, 0.55, step(-0.45, -2.1, y));
+    let out = th * step(0, 0.2, u) + 0.01, down = 0;
+    if (j > NT) { const q = ((j - NT) / NR) * Math.PI; down = Math.sin(q) * th * 0.6; out = mix(out, -0.14, (1 - Math.cos(q)) / 2); }
+    pos.push((r + out) * Math.sin(f), y - down, (r + out) * Math.cos(f));
+  }
+  for (let j = 0; j < rows - 1; j++) for (let i = 0; i < NU; i++) { const a = j * (NU + 1) + i, b = a + 1, c = a + NU + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); g.setIndex(idx); g.computeVertexNormals();
+  cache.set(key, g); return g;
+}
+
+type Maker = { mesh(g: THREE.BufferGeometry, c: number, x: number, y: number, z: number, line?: number, p?: THREE.Object3D): THREE.Mesh };
+const sized = (g: THREE.BufferGeometry, x: number, y: number, z: number) => { const key = `s${g.uuid}|${x}|${y}|${z}`, hit = cache.get(key); if (hit) return hit; const h = g.clone().scale(x, y, z); cache.set(key, h); return h; };
+/** Peina una cabeza: `R` = radios de la calavera (x, y, z) y `cy` su centro. Lleva el pelo, y las púas, el moño o la coleta del corte. */
+export function combHair(k: Maker, head: THREE.Object3D, style: string, color: number, R: [number, number, number], cy: number, line = 0.028, cut?: HairCut) {
+  if (style === "bald") { k.mesh(sized(fringeGeo(), R[0], R[1], R[2]), color, 0, cy, 0, line, head); return; }
+  const [rx, ry, rz] = R, add = (g: THREE.BufferGeometry, x: number, y: number, z: number, c = color) => k.mesh(g, c, x * rx, cy + y * ry, z * rz, line, head);
+  add(sized(hairGeo({ ...(CUTS[style] ?? CUTS.short), ...cut }), rx, ry, rz), 0, 0, 0);
+  if (style === "spiky") {   // púas gordas en dos filas, de punta redonda y echadas hacia un lado, como un tupé de dibujos
+    const T1 = sized(tuftGeo(0.66, 0.34, 0.5), rx, ry, rz), T2 = sized(tuftGeo(0.52, 0.32, 0.45), rx, ry, rz);
+    // de atrás adelante y todas peinadas hacia el mismo lado: en fila y abiertas en abanico parecían una corona
+    [[-0.5, 0.66, 0.42, 0.55, 0.85], [-0.16, 0.8, 0.5, 0.5, 1.05], [0.2, 0.82, 0.46, 0.42, 1.12], [0.52, 0.66, 0.36, 0.3, 0.86]].forEach(([x, y, z, fw, q]) => { const m = add(T1, x, y, z); m.rotation.set(fw, 0, -0.55 * x - 0.12); m.scale.setScalar(q); });
+    [[-0.58, 0.68, -0.06, 0.9], [-0.22, 0.9, -0.02, 1.05], [0.16, 0.92, -0.08, 1.1], [0.52, 0.76, -0.1, 0.95]].forEach(([x, y, z, q]) => { const m = add(T2, x, y, z); m.rotation.set(-0.05, 0, -0.6 * x - 0.16); m.scale.setScalar(q); });
+    [[-0.36, 0.62, -0.58, 0.9], [0.04, 0.72, -0.62, 1], [0.42, 0.6, -0.56, 0.9]].forEach(([x, y, z, q]) => { const m = add(T2, x, y, z); m.rotation.set(-0.8, 0, -0.5 * x - 0.1); m.scale.setScalar(q); });
+  }
+  if (style === "bun") {   // moño con su vuelta y su coletero
+    const b = add(sized(new THREE.SphereGeometry(0.42, 22, 16), rx, ry * 0.92, rz), 0, 1.36, -0.36); b.rotation.x = -0.2;
+    const t = add(sized(new THREE.TorusGeometry(0.27, 0.075, 10, 24), rx, rx, rx), 0, 1.13, -0.27); t.rotation.x = Math.PI / 2 - 0.25;
+  }
+  if (style === "ponytail") {   // coleta alta que sale de detrás y cae curvada hasta la nuca
+    const p = add(sized(tuftGeo(1.55, 0.36, 0.42), rx, rx, rx), 0, 0.72, -0.84); p.rotation.set(0, Math.PI / 2, 0); p.rotation.order = "YXZ"; p.rotation.z = -Math.PI * 0.84;
+    const t = add(sized(new THREE.TorusGeometry(0.17, 0.08, 10, 20), rx, rx, rx), 0, 0.72, -0.9, 0xff6ab4); t.rotation.x = 0.5;
+  }
+}
+/** Bigote de dos guías: gordas en el centro y finas en la punta. `up` = las puntas miran arriba (1) o abajo (−1). */
+export function mustache(k: Maker, head: THREE.Object3D, color: number, w: number, x: number, y: number, z: number, up = -1, line = 0.016) {
+  const g = sized(tuftGeo(1, 0.3, 0.34), w, w, w);
+  return [-1, 1].map((s) => { const m = k.mesh(g, color, x - s * w * 0.1, y, z, line, head); m.rotation.set(0, s * 0.2, -s * (Math.PI / 2 + 0.04)); m.scale.set(-s * up, 1, 0.66); return m; });   // sigue la curva de la cara (0,2 rad): con más giro las puntas se hundían
+}
+/** Pelo de calvo: la herradura de oreja a oreja por la nuca, que pasa por encima de las orejas (antes, dos bolas como botones). */
+export function fringeGeo(): THREE.BufferGeometry {
+  const key = "fringe", hit = cache.get(key); if (hit) return hit;
+  const locks = 11, PER = 8, NU = locks * PER, NT = 10, NR = 6, rows = NT + 2 * NR + 1, A = 1.98, pos: number[] = [], idx: number[] = [];
+  for (let j = 0; j < rows; j++) for (let i = 0; i <= NU; i++) {
+    const f = (i / NU) * 2 * A - A, k = Math.abs(f) / A, lock = Math.abs(Math.sin((i / PER) * Math.PI)), edge = Math.pow(Math.max(0, 1 - Math.pow(k, 8)), 0.5);
+    const top = mix(0.3, 0.36, k), bot = mix(mix(-0.52, 0.13, step(0.55, 0.72, k)), 0.0, step(0.88, 0.97, k)) - 0.07 * (lock - 0.4), th = 0.15 * edge * mix(0.72, 1, lock);
+    let y: number, out: number;
+    if (j < NR) { const q = (j / NR) * Math.PI; y = top + Math.sin(q) * th * 0.45; out = mix(-0.12, th, (1 - Math.cos(q)) / 2); }
+    else if (j <= NR + NT) { y = mix(top, bot, (j - NR) / NT); out = th; }
+    else { const q = ((j - NR - NT) / NR) * Math.PI; y = bot - Math.sin(q) * th * 0.45; out = mix(th, -0.12, (1 - Math.cos(q)) / 2); }
+    const r = Math.sqrt(Math.max(0.05, 1 - y * y)) + out; pos.push(-r * Math.sin(f), y, -r * Math.cos(f));
+  }
+  for (let j = 0; j < rows - 1; j++) for (let i = 0; i < NU; i++) { const a = j * (NU + 1) + i, b = a + 1, c = a + NU + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); g.setIndex(idx); g.computeVertexNormals();
+  cache.set(key, g); return g;
+}

@@ -60,4 +60,4 @@ def test_new_cast_needs_approval():
     assert not any("cast_approved" in e for e in errs)
     ts = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     for w in validate.CAST_NEW:
-        assert f"  {w}: {{ h:" in ts and f"  {w}: {{ fur:" in ts or f"  {w}: {{ hood:" in ts
+        assert f"  {w}: {{ h:" in ts and any(f"  {w}: {{ {k}:" in ts for k in ("fur", "hood", "role"))

@@ -3,7 +3,7 @@ import * as THREE from "three";
 /** La textura de la cara se curva también delante de la barba. Su radio
  * exterior al hablar es 306 mm + el desplazamiento del mentón (hasta 37 mm).
  * Se deja margen en toda la boca y se vuelve gradualmente al pómulo. */
-export function shapeLips(g: THREE.BufferGeometry) {
+export function shapeLips(g: THREE.BufferGeometry, lift = 0.036) {
   const { position, uv } = g.attributes;
   const smooth = THREE.MathUtils.smoothstep;
   for (let i = 0; i < position.count; i++) {
@@ -11,7 +11,7 @@ export function shapeLips(g: THREE.BufferGeometry) {
     const mask = (1 - smooth(x, 42, 69)) * smooth(y, 135, 153) * (1 - smooth(y, 226, 249));
     if (mask === 0) continue;
     const v = new THREE.Vector3().fromBufferAttribute(position, i);
-    v.setLength(v.length() + 0.036 * mask);
+    v.setLength(v.length() + lift * mask);
     position.setXYZ(i, v.x, v.y, v.z);
   }
   g.computeVertexNormals();

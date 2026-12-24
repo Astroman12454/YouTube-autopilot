@@ -488,14 +488,15 @@ HUMOR_WORDS = (25, 500)   # duración libre (Luis, 19-12-2026): ≈ 8 s mínimo,
 # (~+23 %), y el resplandor a un cuarto de resolución quita ~14 % a todos. Con eso el tope sube de 55 a 80 palabras (≈ 34 s) sin pasar
 # de lo que ya cabía (~437 s el más largo medido). Subirlo más: medir antes con coste-visual.yml.
 # Medido en el runner de GitHub (coste-visual.yml, 20-12-2026, toma zaza-date): 30 imágenes/s cuesta ×1,10, no ×2 (282 s → 311 s).
-# Con ~10 s de render por segundo de vídeo, 110 palabras (≈ 47 s) quedan en ≈ 520 s: dentro de los 10 min con margen.
-SMOOTH_MAX_WORDS = 110
+# 24-12-2026: vuelto a medir a tamaño real en dos vídeos largos de verdad (60 fotogramas a 15 y a 30): 95 → 97 s y 119 → 113 s, o sea, gratis: a 15
+# ya se redibujaba casi todo en cada fotograma. Sin tope: los vídeos de más de 110 palabras (los de 45–50 s) salían a tirones sin ahorrar nada.
+SMOOTH_MAX_WORDS = HUMOR_WORDS[1]
 
 
 def smooth_on(ep: dict) -> bool:
     """Luis, 18-12-2026: «que los gráficos y los renders sean los mejores, que se vea una mejora hoy». En el humor 3D corto
     (≤ SMOOTH_MAX_WORDS palabras) todo el 3D va a 30 imágenes por segundo (personajes, cámara y boca en cada fotograma, como los virales
-    medidos, que animan «on ones»); los largos siguen a 15 para no pasar de 10 min de render."""
+    medidos, que animan «on ones»). Desde el 24-12-2026, también en los largos: cuesta lo mismo."""
     if not clay_on(ep):
         return False
     words = sum(len(str(s.get("narration") or "").split()) for s in ep.get("scenes") or [])

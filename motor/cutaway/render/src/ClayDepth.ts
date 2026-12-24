@@ -40,7 +40,7 @@ export function setStudio(u: ReturnType<typeof studioUniforms>, c: THREE.Perspec
   }
 }
 
-// Se integra en el sombreador final de FXAA. Una sola consulta de profundidad.
+// Se integra en el sombreador final de FXAA, que llama a here() al empezar.
 // Todo el cálculo se hace en luz lineal, antes de convertir la imagen a sRGB.
 export const studioShader = `
 uniform sampler2D depthMap;
@@ -52,6 +52,16 @@ uniform vec2 marks[3];
 uniform vec4 bulbs[2];
 uniform vec3 colors[2];
 
+// Este píxel, calculado una sola vez al empezar (24-12-2026) y usado por la tinta, el desenfoque y la luz de estudio:
+// su profundidad, su punto en el mundo, su distancia a la cámara y el rayo de la cámara que pasa por él.
+vec4 ray0; vec3 p0; float d0; float dep0;
+void here() {
+  dep0 = texture2D(depthMap, vUv).x;
+  ray0 = toWorld * vec4(vUv * 2. - 1., 0., 1.);
+  if (dep0 >= 1.) { p0 = eye + vec3(0., 0., 1000.); d0 = 1000.; return; }
+  vec4 q = ray0 + toWorld[2] * (dep0 * 2. - 1.);
+  p0 = q.xyz / q.w; d0 = length(p0 - eye);
+}
 float contact(vec2 p) {
   vec2 sole = vec2(abs(p.x) - 0.145, p.y);
   float nearFoot = max(0., 1. - dot(sole * vec2(23., 13.), sole));
@@ -65,10 +75,8 @@ vec3 spill(vec3 p, vec4 bulb, vec3 tint) {
   return tint * falloff * falloff;
 }
 vec3 studio(vec3 rgb) {
-  float depth = texture2D(depthMap, vUv).x;
-  if (depth >= 1.) return rgb;
-  vec4 point = toWorld * vec4(vec3(vUv, depth) * 2. - 1., 1.);
-  vec3 p = point.xyz / point.w;
+  if (dep0 >= 1.) return rgb;
+  vec3 p = p0;
   vec3 lit = rgb;
   if (roomLimits.w > 0.) {
     // Caída junto a rodapiés y techo. Fuera de una ventana no hay rincón.
@@ -87,7 +95,7 @@ vec3 studio(vec3 rgb) {
     lit += bounced * (0.18 + 0.55 * rgb) * (receive * room);
   } else {
     // Perspectiva aérea gradual. El color procede del horizonte del lugar.
-    float farSet = smoothstep(9., 46., length(p - eye));
+    float farSet = smoothstep(9., 46., d0);
     lit = mix(rgb * vec3(1.075, 1.035, 1.), haze, 0.19 * farSet);
   }
   if (abs(p.y) < 0.06) {

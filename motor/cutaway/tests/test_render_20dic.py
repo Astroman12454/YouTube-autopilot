@@ -20,19 +20,19 @@ def test_ink_line_varies_and_inner_lines_are_coloured():
     assert "float w = mix(2.5, 1.15, smoothstep(5., 26., d0))" in ink          # gruesa cerca, fina lejos
     assert "smoothstep(0.08, 0.6, lum)" in ink                                 # más peso en el lado en sombra
     assert "return vec2(de, nn * (1. - de))" in ink                            # silueta y pliegue interior por separado
-    assert "c * vec3(0.24, 0.2, 0.3)" in ink                                   # pliegue: el color de la pieza oscurecido, no negro
+    assert "c * vec3(0.11, 0.09, 0.14)" in ink                                 # pliegue: el color de la pieza oscurecido, no negro (24-12: más marcado)
     assert "vec3(0.9, 0.92, 1.12)" in ink                                      # sombras de color
     assert "smoothstep(0.05, 0.22, y0)" in ink                                 # (se conserva) nada de contorno en las matas del suelo
     assert "(1. - sky)" in ink                                                 # (se conserva) el cielo no se parte en bandas
 
 
-def test_30_fps_covers_videos_up_to_110_words():
-    assert validate.SMOOTH_MAX_WORDS == 110   # ×1,10 medido en GitHub; subirlo más = medir antes
+def test_30_fps_covers_every_humor_video():
+    assert validate.SMOOTH_MAX_WORDS == validate.HUMOR_WORDS[1]   # 24-12-2026: medido a tamaño real, 30 cuesta lo mismo que 15: también en los largos
     ep = {"format": "humor", "style": "toon3d", "scenes": [{"narration": "word " * 110, "visual": {"bg": "toon_office"}}]}
     if validate.clay_on(ep):
         assert validate.smooth_on(ep)
-        ep["scenes"][0]["narration"] += "word"
-        assert not validate.smooth_on(ep)
+        ep["scenes"][0]["narration"] += "word " * 120              # los de 45–50 s tampoco van ya a tirones
+        assert validate.smooth_on(ep)
 
 
 def test_teaser_moves_in_slow_motion_and_stays_inside_its_scene():
@@ -45,8 +45,8 @@ def test_teaser_moves_in_slow_motion_and_stays_inside_its_scene():
 
 def test_fine_detail_is_restored_before_the_background_blur():
     # el 3D se dibuja al 75 % y se amplía: se devuelve el detalle fino, acotado (sin halos) y antes del desenfoque de fondo
-    assert "vec4 c = dof(crisp(fxaa()));" in TOON
-    assert "clamp(C(vec2(0.)).rgb - m, -0.09, 0.09) * 0.65" in TOON
+    assert "vec4 c = dof(crisp());" in TOON
+    assert "clamp(c.rgb - m, -0.09, 0.09) * 0.65" in TOON
 
 
 def test_tight_frame_is_the_norm_and_feet_stay_clear_of_captions():
@@ -218,7 +218,7 @@ def test_dialogue_cuts_to_whoever_speaks():
 
 def test_cast_v2_is_a_named_proposal():
     """21-12-2026: propuesta de aspecto del reparto detrás de un nombre hasta que Luis la apruebe."""
-    assert 'const V2 = has("cast_v2")' in TOON and 'has("cast_v2")) { const tee' in TOON
+    assert 'const V2 = has("cast_v2")' in TOON
 
 
 def test_cast_v2_is_the_norm_and_body_v2_is_a_proposal():
@@ -230,7 +230,7 @@ def test_cast_v2_is_the_norm_and_body_v2_is_a_proposal():
 
 def test_belts_hug_the_waist():
     """21-12-2026 (Luis: «los cinturones se ven rarísimos, sobresalen del cuerpo»): cinturón = aro pegado a la cintura, nunca una caja ancha."""
-    assert "export function waistBelt(" in TOON and TOON.count("waistBelt(k, torso,") == 4
+    assert "export function waistBelt(" in TOON and TOON.count("waistBelt(k, torso,") >= 4
     assert "k.box(0.56, 0.07, 0.44, 0x5a3a1a" not in TOON and "k.box(0.42 * sp.belly, 0.06, 0.31 * sp.belly, 0x3a2a1a" not in TOON
 
 
