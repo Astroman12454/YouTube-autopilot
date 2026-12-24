@@ -88,6 +88,16 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
   if (ps === "point") { const u = (bt % 1.25) / 1.25, jab = bt > 0.4 ? bell(u, 0, 0.3) : 0; torso.rotation.y += (r[2] > r[0] ? -1 : 1) * 0.12 * jab; torso.rotation.x += 0.09 * jab; dy += 0.04 * jab; const right = r[2] > r[0], A = right ? q.RA : q.LA; if (A) A.el.rotation.z += (right ? 1 : -1) * 0.6 * jab; }   // insiste con el dedo: recoge el brazo y lo vuelve a estirar
   else if (ps === "look") { const s = weight(t * 1.5, who + 31).w; torso.rotation.y += 0.16 * s; head.rotation.y += 0.14 * weight(t * 1.5 + 0.12, who + 31).w; }   // busca a un lado y a otro
   else if (ps === "clap") dy += 0.03 * Math.abs(Math.sin(t * 8));
+  // gestos que, una vez hechos, se quedaban congelados (24-12-2026, «la casa equivocada» entera en movimiento)
+  else if (ps === "facepalm") {   // niega con la cabeza, y de vez en cuando suspira: se hincha y se desploma
+    const c = (bt % 2.4) / 2.4, sigh = bt > 0.5 ? bell(c, 0.1, 0.42) - 0.8 * bell(c, 0.42, 0.75) : 0;
+    head.rotation.y += 0.17 * Math.sin(bt * 5.4) * smooth(bt / 0.4) * (0.45 + 0.55 * Math.abs(Math.sin(bt * 0.9))); torso.position.y += 0.025 * sigh; torso.rotation.x -= 0.07 * sigh; dy += 0.045 * Math.max(0, -sigh); }
+  else if (ps === "think") {   // le da vueltas: ladea la cabeza a un lado y al otro, y a ratos mira al techo
+    const s = weight(t * 1.35, who + 47).w; head.rotation.z += 0.13 * s; head.rotation.y += 0.12 * weight(t * 1.35 - 0.14, who + 47).w; head.rotation.x -= 0.1 * smooth(noise(t * 0.55, who + 5) * 2); torso.rotation.y += 0.07 * s; }
+  else if (ps === "phone") {   // escucha y asiente, se gira un poco mientras habla
+    head.rotation.x += 0.07 * Math.max(0, Math.sin(t * 5.6)) * (noise(t * 0.7, who + 23) > 0 ? 1 : 0.2); torso.rotation.y += 0.14 * weight(t * 0.8, who + 12).w; }
+  else if (ps === "hug") { const s = Math.sin(t * 2.5); dx += 0.06 * s; torso.rotation.z += 0.05 * Math.sin(t * 2.5 - 0.3); }   // se mecen (con `t`, los dos a la vez)
+  else if (ps === "cross_arms") head.rotation.y += 0.13 * Math.sin(bt * 4.6) * (noise(t * 0.5, who + 77) > 0 ? 1 : 0) * Math.abs(noise(t * 0.5, who + 77));   // niega a ratos
   const tap = TAP.has(ps) && bt > 0.5 ? 0.3 * Math.max(0, Math.sin(t * 11)) * (noise(t * 0.5, who + 19) > -0.2 ? 1 : 0) : 0;
 
   if (!sit) plant(q, dx, dy, tap, flat);

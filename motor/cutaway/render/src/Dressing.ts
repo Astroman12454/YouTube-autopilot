@@ -123,6 +123,7 @@ function sideGround(A: O, k: O, stand: number, seed: number) {
  *  Sutil (no compite con el personaje) y plana (no tapa nada). Determinista por sitio. */
 export type SurfaceKind = "paved" | "grass" | "sand" | "snow" | "dirt" | "court" | "floor" | "none";
 export function surfaceOf(text: string, indoor: boolean, ground?: number, floor?: number): SurfaceKind {
+  if (/openocean|oceanrace|oceanlose/i.test(text)) return "none";   // en alta mar no hay alcantarillas ni grietas (24-12-2026)
   if (/pickleball/i.test(text)) return "none";   // la pista de pickleball pinta su propio suelo reglamentario: sin calcomanía de «pista» (arco de baloncesto) delante
   if (/court|tennis|gym|rink|arena|stadium field/i.test(text)) return "court";
   if (indoor) return "floor";

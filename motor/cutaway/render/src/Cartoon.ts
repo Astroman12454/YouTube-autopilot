@@ -209,10 +209,11 @@ export function buildSpeed(scene: THREE.Scene, root: THREE.Object3D, n = 2) {
   [0, 1, 2].forEach((i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.025, 6, 24, 2.2), swirlM); m.rotation.z = i * 2.1; swirl.add(m); });
   return { update(on: boolean, X: number, Z: number, heading: number, bt: number, t: number) {
     const dir = new THREE.Vector3(Math.sin(heading), 0, Math.cos(heading));
-    ghosts.forEach((gh, i) => { gh.cl.visible = on; if (!on) return;
+    const env = Math.max(0, Math.min(1, (0.85 - bt) / 0.4));   // la estela y el remolino son del ARRANQUE (24-12-2026): en carreras largas ensuciaban el plano entero
+    ghosts.forEach((gh, i) => { gh.cl.visible = on && env > 0; if (!gh.cl.visible) return; gh.mat.opacity = Math.max(0.02, 0.14 - i * 0.06) * env;
       gh.pairs.forEach(([o, c]) => { c.position.copy(o.position); c.quaternion.copy(o.quaternion); c.scale.copy(o.scale); if (c !== gh.cl && (c as THREE.Mesh).material === gh.mat) c.visible = o.visible; });
       gh.cl.position.set(X - dir.x * 0.5 * (i + 1), root.position.y, Z - dir.z * 0.5 * (i + 1)); });
-    swirl.visible = on; if (on) { swirl.position.set(X, 0.38, Z); swirl.rotation.set(0, heading + Math.PI / 2, 0); swirl.children.forEach((m, i) => { m.rotation.z = -t * 22 + i * 2.1; }); }
+    swirl.visible = on && env > 0; swirlM.opacity = 0.3 * env; if (swirl.visible) { swirl.position.set(X, 0.38, Z); swirl.rotation.set(0, heading + Math.PI / 2, 0); swirl.children.forEach((m, i) => { m.rotation.z = -t * 22 + i * 2.1; }); }
     dust.visible = on && bt < 0.7; if (!dust.visible) return;
     dust.position.set(X - dir.x * 0.3, 0, Z - dir.z * 0.3); const k = bt / 0.7;
     puffs.forEach((b, i) => { b.position.set((rnd(i, 4) - 0.5) * 0.9 * k - dir.x * k * 0.6, 0.1 + 0.35 * k * rnd(i, 5), (rnd(i, 6) - 0.5) * 0.6 * k - dir.z * k * 0.6); b.scale.setScalar((0.6 + 1.4 * k) * (1 - k)); });
@@ -518,6 +519,53 @@ function wispTex() {
   c.strokeStyle = "#9ad83a"; c.lineWidth = 12; path(); c.stroke();
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
+/** Pies en llamas (feetfire) o corriendo sobre el agua (splash) (24-12-2026, recreación del borracho que no para de correr): llamas que
+ *  parpadean en los dos pies con humo detrás, o salpicaduras y una estela de espuma. Sigue al protagonista (X, Z). */
+export function buildFeetFx(scene: THREE.Scene, hide: Set<THREE.Material>, kind: string) {
+  const fire = kind === "feetfire", g = new THREE.Group(); g.userData.air = true; g.visible = false; scene.add(g);
+  const mats = fire ? [0xff3b10, 0xff8a00, 0xffd23a].map((c) => { const m = new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.9, toneMapped: false }); hide.add(m); return m; })
+    : [0xffffff, 0xcfeeff].map((c) => { const m = new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.85, toneMapped: false }); hide.add(m); return m; });
+  const n = fire ? 14 : 16, bits = [...Array(n)].map((_, i) => { const m = new THREE.Mesh(fire ? new THREE.ConeGeometry(0.09, 0.32, 7) : new THREE.SphereGeometry(0.06, 8, 6), mats[i % mats.length]); g.add(m); return m; });
+  const sm = new THREE.MeshBasicMaterial({ color: fire ? 0x55555a : 0xffffff, transparent: true, opacity: fire ? 0.35 : 0.5, depthWrite: false, toneMapped: false }); hide.add(sm);
+  const puffs = [...Array(8)].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), sm); g.add(m); return m; });
+  return { update(on: boolean, X: number, Z: number, t: number, heading = 0) {
+    g.visible = on; if (!on) return; g.position.set(X, 0, Z); g.rotation.y = heading;
+    bits.forEach((m, i) => { const foot = i % 2 ? 0.14 : -0.14, ph = (t * (fire ? 3.4 : 2.6) + i / n) % 1;
+      if (fire) { m.position.set(foot + 0.05 * Math.sin(i * 3.1), 0.12 + ph * 0.45, 0.04 * Math.cos(i * 2.3) - ph * 0.15); m.scale.setScalar(1.25 * (1 - ph) + 0.2); m.rotation.z = 0.25 * Math.sin(t * 13 + i); }
+      else { const a = i * 2.39; m.position.set(foot + Math.cos(a) * 0.3 * ph, 0.05 + 0.5 * ph - 0.6 * ph * ph, -0.1 - 0.5 * ph + Math.sin(a) * 0.1); m.scale.setScalar(1.2 - ph); } });
+    puffs.forEach((m, i) => { const ph = (t * 1.2 + i / 8) % 1; m.position.set(0.15 * Math.sin(i * 1.9), 0.15 + ph * (fire ? 0.9 : 0.15), -0.3 - ph * 1.6); m.scale.setScalar(0.6 + ph * (fire ? 1.6 : 1.2)); (m.material as THREE.MeshBasicMaterial).opacity = (fire ? 0.35 : 0.5) * (1 - ph); });
+  } };
+}
+
+/** SWAT por el techo (24-12-2026): boquete roto, cascotes que caen y cada agente baja por su cuerda, uno detrás de otro. */
+export function buildBreach(scene: THREE.Scene) {
+  const g = new THREE.Group(); g.userData.air = true; g.visible = false; scene.add(g);
+  const M = (c: number) => new THREE.MeshToonMaterial({ color: c });
+  const holes = [...Array(5)].map((_, i) => { const h = new THREE.Mesh(new THREE.CircleGeometry(0.62, 9), new THREE.MeshBasicMaterial({ color: 0x07070c, side: THREE.DoubleSide })); h.rotation.x = Math.PI / 2; h.rotation.z = i; g.add(h); return h; });
+  const ropes = [...Array(5)].map(() => { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1, 6), M(0xe8d8a8)); g.add(r); return r; });
+  const bits = [...Array(20)].map((_, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.1 + (i % 3) * 0.06, 0.05, 0.1 + (i % 4) * 0.03), M(i % 3 ? 0xe8e4da : 0x8a6a4a)); g.add(m); return m; });
+  return { update(on: boolean, who: THREE.Object3D[], X: number, Z: number, bt: number, h: number) {
+    g.visible = on; if (!on) return;
+    holes.forEach((m, i) => { const w = who[i]; m.visible = ropes[i].visible = !!w; if (!w) return;
+      const u = Math.max(0, Math.min(1, (bt - 0.12 - i * 0.11) / 0.55)), y = (h - 0.4) * (1 - u * u * (3 - 2 * u)) + (u >= 1 ? 0.05 * Math.exp(-(bt - 0.67 - i * 0.11) * 8) : 0);
+      w.position.y += y; const x = w.position.x, z = w.position.z - 0.12; m.position.set(x, h - 0.02, z);
+      const lo = 0.35, len = h - lo; ropes[i].scale.y = len; ropes[i].position.set(x + 0.2, lo + len / 2, z); });
+    bits.forEach((m, i) => { const w = who[i % Math.max(1, who.length)], a = i * 2.39, tt = Math.max(0, bt - (i % 6) * 0.05), y = h - 4.9 * tt * tt;
+      m.position.set((w?.position.x ?? X) + Math.cos(a) * (0.3 + 0.35 * Math.min(tt, 0.8)), Math.max(0.03, y), (w?.position.z ?? Z) + Math.sin(a) * 0.4); m.rotation.set(y > 0.03 ? tt * 7 + i : 0, i, 0); });
+  } };
+}
+/** Nube de polvo de dibujos (24-12-2026): bolas que ruedan alrededor de quien se queda atrás; las de delante, bajas, para no taparle la cara. */
+export function buildDustCloud(scene: THREE.Scene, hide: Set<THREE.Material>) {
+  const g = new THREE.Group(); g.userData.air = true; g.visible = false; scene.add(g);
+  // cada nube = 7 bolas fundidas que se mueven juntas: se lee como una nube y no como pelotas sueltas
+  void hide; const L: [number, number, number, number][] = [[0, 0, 0, 0.34], [-0.34, -0.06, 0.02, 0.25], [0.34, -0.05, 0.03, 0.26], [-0.16, 0.2, 0, 0.25], [0.18, 0.22, -0.02, 0.23], [-0.55, -0.13, 0, 0.16], [0.56, -0.12, 0, 0.17]];
+  const mats = [[0xd8b078, 0x6a4a22], [0xcfa66c, 0x60421e], [0xe2c08c, 0x72522a]].map(([color, emissive]) => new THREE.MeshToonMaterial({ color, emissive }));
+  const puffs = [...Array(16)].map((_, i) => { const c = new THREE.Group(); L.forEach(([x, y, z, r]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), mats[i % 3]); m.position.set(x, y, z); c.add(m); }); g.add(c); return c; });
+  return { update(on: boolean, X: number, Z: number, t: number) { g.visible = on; if (!on) return; g.position.set(X, 0, Z);
+    puffs.forEach((m, i) => { const a = i * 2.39996 + t * 0.3, front = Math.sin(a) > 0, ph = (t * 0.42 + i * 0.137) % 1, r = 0.75 + 0.8 * ph;
+      m.position.set(Math.cos(a) * r * 1.4, (front ? 0.14 : 0.4) + ph * (front ? 0.22 : 1.4), Math.sin(a) * r * 0.8); m.rotation.z = 0.12 * Math.sin(t * 2 + i); m.scale.setScalar(Math.max(0.01, (front ? 0.85 : 1.25) * Math.sin(Math.PI * ph))); }); } };
+}
+
 export function buildStink(scene: THREE.Scene, hide: Set<THREE.Material>) {
   const tex = wispTex(), ws = [...Array(7)].map(() => sprite(tex, hide, scene));
   const pm = new THREE.MeshBasicMaterial({ color: 0x9ad83a, transparent: true, opacity: 0.22, depthWrite: false, toneMapped: false }); hide.add(pm);

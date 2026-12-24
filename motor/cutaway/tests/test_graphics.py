@@ -10,7 +10,7 @@ def test_native_motion_uses_the_same_clock_for_camera_and_world():
     assert 'ON_TWOS && !has("smooth_30")' in code
     assert "t = onTwos ?" in code and "btq = move ? (onTwos ?" in code
     assert experiments.bank()["upgrade"]["options"]["smooth_30"]["ready"] is False
-    assert "frameCast(c, cast, PERSON_M * (insert ? 1 : giantFrame(hero)))" in code
+    assert "frameCast(c, cast, PERSON_M * (insert ? 1 : hero?.pole ? 1.5 : giantFrame(hero) * (vista ?? 1)))" in code
     assert "r.shadowMap.enabled = shadows" in code
     assert "root.removeFromParent()" in code
 

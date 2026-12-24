@@ -44,3 +44,32 @@ def test_comiendo_la_camara_no_persigue_la_mano():
 
 def test_el_encuadre_se_mide_con_el_personaje_en_reposo():
     assert "atRest(" in (RENDER / "src/Framing.ts").read_text(encoding="utf-8") and "export function atRest" in BODY
+
+
+def test_el_giro_acaba_de_frente_y_no_salta():
+    """24-12-2026: giraba sin fin y el siguiente gesto lo pillaba de espaldas (saltos de 1,36 m en un fotograma)."""
+    assert "export function spinAt" in TOON and "Math.max(0, bt) * 9; body.position.y" not in TOON
+
+
+def test_andar_con_path_aprieta_el_paso_para_llegar():
+    assert "export const WALK_BRISK = 2.3" in TOON and "speed = Math.min(WALK_BRISK" in TOON
+
+
+def test_el_plano_de_detalle_se_mueve_sin_diente_de_sierra():
+    assert "Math.min(1, t % 3)" not in TOON and "0.07 * Math.max(0, bt)" in TOON
+
+
+def test_salto_de_tiempo_a_camara_rapida():
+    info = (RENDER / "src/InfoScene.tsx").read_text(encoding="utf-8")
+    assert "lapse={!!(cur.b as { timecard?: string }).timecard}" in info and "LAPSE_X * Math.min(LAPSE_S" in TOON
+
+
+def test_los_objetos_con_cara_parpadean():
+    """24-12-2026: el abeto hijo de Rocco salía en el 40 % del vídeo como una estatua. Vale para toda pieza con dos ojos."""
+    kit = (RENDER / "src/KitSets.ts").read_text(encoding="utf-8")
+    assert kit.count("withFaceLife(k, ") == 2 and "f(A, k, x, z, ry ?? 0, o ?? {}));" in kit
+    assert "arms.forEach(([a, sd])" in kit
+
+
+def test_abrazados_el_plano_es_de_los_dos():
+    assert "close = sep < TALK_CLOSE" in TOON

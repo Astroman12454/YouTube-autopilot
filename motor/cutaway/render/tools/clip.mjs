@@ -9,5 +9,5 @@ const [propsPath, out, a, b, sc] = process.argv.slice(2), inputProps = JSON.pars
 await previewFolder(async (temp) => {
   const serveUrl = await bundle({ outDir: temp, entryPoint: path.resolve("src/index.ts") }), browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || null, chromiumOptions = { gl: "swangle" };
   const composition = await selectComposition({ serveUrl, id: "Episode", inputProps, browserExecutable, chromiumOptions });
-  await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: out, inputProps, browserExecutable, chromiumOptions, frameRange: [Number(a), Number(b)], scale: Number(sc ?? 0.4), muted: true, concurrency: Number(b) - Number(a) > 180 ? 1 : 2, crf: 20, timeoutInMilliseconds: 120000 });
+  await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: out, inputProps, browserExecutable, chromiumOptions, frameRange: [Number(a), Math.min(Number(b), composition.durationInFrames) - 1], scale: Number(sc ?? 0.4), muted: true, concurrency: Number(b) - Number(a) > 180 ? 1 : 2, crf: 20, timeoutInMilliseconds: 120000 });
 });
