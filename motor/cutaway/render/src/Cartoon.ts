@@ -827,11 +827,7 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
       box(0.06 * R, 0.24 * R, 0.24 * R, -X - 0.03 * R, 0.55 * R, 0.4 * R, tp); out.armor = g; }
     return out;
   });
-<<<<<<< HEAD
-  if (cap) cap.visible = !hat || hat === "sunglasses" || (don && bt < DON_S - 0.04);   // la gorra de antes, hasta que le cae el otro encima
-=======
   if (cap) cap.visible = !hat || hat === "sunglasses" || hat === "beard" || hat === "headset" || (don && bt < DON_S - 0.04);   // la gorra de antes, hasta que le cae el otro encima
->>>>>>> e5e7471 (Vídeos del 25-12 de Rocco: guiones, motor nuevo, hojas de planos revisadas y lanzador del lote)
   Object.entries(hats).forEach(([k, g]) => { g.visible = k === hat; const y0 = (g.userData.y0 ??= g.position.y) as number; g.position.y = y0; g.userData.donUp = don && g.visible ? donLift(bt) : 0; if (!g.visible) return;
     if (!don) { g.scale.setScalar(Math.max(0.01, popScale(bt + 0.3))); return; }
     const a = bt - DON_S, sq = a > 0 ? Math.exp(-a * 7) * Math.cos(a * 24) : 0; g.position.y = y0 + g.userData.donUp; g.scale.set(1 + 0.1 * sq, 1 - 0.2 * sq, 1 + 0.1 * sq); });   // se lo baja él con las manos y al encajar se achafa y rebota
