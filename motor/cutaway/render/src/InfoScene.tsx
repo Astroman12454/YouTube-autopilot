@@ -236,8 +236,11 @@ export function propNamed(gr: Record<string, unknown>[], b: Record<string, unkno
  *  sin objeto propio prueba lo que lleva el otro personaje del beat: un muslo del pavo, una galleta del plato… Solo si no hay nada, hamburguesa. */
 export const TASTE: Record<string, string> = { turkey: "drumstick", cookies: "cookie", ham: "drumstick", fries: "fries", popcorn: "popcorn", hotdog: "hotdog", taco: "taco", sample_tray: "cookie" };
 const tasteOf = (gr: Record<string, unknown>[], g: Record<string, unknown>) => { const o = gr.find((x) => x.type === "mascot" && x !== g && typeof x.prop === "string" && TASTE[x.prop as string]); return o ? TASTE[o.prop as string] : "burger"; };
+/** Gestos que solo valen si los hacen los DOS a la vez (24-12-2026): si uno choca los cinco o da la mano, el otro también. */
+const TOGETHER = new Set(["high_five", "handshake"]);
 const person3d = (gr: Record<string, unknown>[], bt: number, grAll?: Record<string, unknown>[]) => {
-  const g = gr.find((x) => x.type === "mascot" && !isCast(x.who) && (x.look === "3d" || (x.who === "earl" && x.look !== "2d"))); if (!g) return null;   // Earl en 3D por defecto en escenarios 3D (Luis, 11-12-2026)
+  const g0 = gr.find((x) => x.type === "mascot" && !isCast(x.who) && (x.look === "3d" || (x.who === "earl" && x.look !== "2d"))); if (!g0) return null;
+  const both = !grAll && gr.find((x) => x !== g0 && x.type === "mascot" && TOGETHER.has(String(x.pose))), g = both ? { ...g0, pose: both.pose } : g0;   // Earl en 3D por defecto en escenarios 3D (Luis, 11-12-2026)
   const mv = g.move as [number, number] | undefined, md = (g.move_s as number) ?? 1.6, k = Math.min(1, Math.max(0, bt / md));
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) : ((g.x as number) ?? 0.5);
   return { fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? ({ drink: "water", eat: tasteOf(grAll ?? gr, g), throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash", write: "notepad" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
@@ -266,6 +269,7 @@ const REACT: Record<string, [string, string]> = {
   clap: ["cheer", "happy"], thumbs_up: ["thumbs_up", "happy"], throw: ["recoil", "shock"], grab: ["recoil", "angry"], give: ["grab", "happy"],
   cross_arms: ["plead", "sad"], sit: ["look", "neutral"], kneel: ["recoil", "shock"], shiver: ["look", "confused"], salute: ["salute", "smug"],
   stretch: ["look", "bored"], spin: ["clap", "happy"], bow: ["clap", "happy"], cover: ["point", "smug"], clench: ["recoil", "scared"], phone: ["cross_arms", "bored"],
+  high_five: ["high_five", "happy"], handshake: ["handshake", "happy"], whisper: ["look", "shock"], shove: ["recoil", "scared"], pat: ["stand", "happy"],
   write: ["look", "confused"], pull: ["pull", "angry"], walk: ["look", "neutral"], open_door: ["look", "confused"], stand_up: ["look", "neutral"], hang: ["point", "shock"],
 };
 const person3d2 = (gr: Record<string, unknown>[], bt: number) => {
@@ -274,7 +278,7 @@ const person3d2 = (gr: Record<string, unknown>[], bt: number) => {
   const tk = hero?.take ? String(hero.take) : "";
   const r = tk ? (REACT_TAKE[tk] ?? ["recoil", "shock"]) : REACT[String(hero?.pose ?? "")];
   return person3d(gr.filter((x) => isCast(x.who)).map((x) => ({ ...x, who: "earl", look: "3d", listen: hero?.cues,   // asiente en los golpes de la frase del protagonista
-    ...(x.pose === undefined && r ? { pose: r[0], mood: x.mood ?? r[1] } : {}) })), x0(gr, bt), gr);
+    ...(TOGETHER.has(String(hero?.pose)) ? { pose: hero!.pose, mood: x.mood ?? "happy" } : x.pose === undefined && r ? { pose: r[0], mood: x.mood ?? r[1] } : {}) })), TOGETHER.has(String(hero?.pose)) ? bt : x0(gr, bt), gr);
 };
 const REACT_TAKE: Record<string, [string, string]> = { heart_eyes: ["facepalm", "disgust"], money_eyes: ["shrug", "smug"], steam: ["recoil", "scared"],
   angel: ["cheer", "happy"], devil: ["recoil", "scared"], tiny: ["point", "smug"], float: ["wave", "shock"] };

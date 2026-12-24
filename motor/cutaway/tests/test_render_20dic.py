@@ -61,8 +61,8 @@ def test_outdoor_kit_sets_get_layered_far_backdrop_and_painted_sky():
     sky = (Path(__file__).parents[1] / "render/src/ClaySky.ts").read_text(encoding="utf-8")
     kit = (Path(__file__).parents[1] / "render/src/KitSets.ts").read_text(encoding="utf-8")
     assert "export function farBackdrop(" in sky and "export function paintedSky(" in sky and "export const farKind" in sky
-    assert "[[150, 0.42, 1.0], [185, 0.64, 1.25], [220, 0.82, 1.6]]" in sky        # tres capas que se aclaran con la distancia
-    assert 'root.userData.decor = true; root.userData.air = true; root.userData.clouds = true;' in sky   # de noche se oculta con las nubes
+    assert "[[150, 0.3, 1.0], [185, 0.56, 1.25], [220, 0.76, 1.6]]" in sky        # tres capas que se aclaran con la distancia
+    assert 'root.userData.decor = true; root.userData.air = true; root.userData.paisaje = true;' in sky   # de noche no se oculta: Atmos le da la luz de la hora
     assert "A.skyDome(k, p.sky?.[0] ?? \"#5aa8e8\", p.sky?.[1] ?? \"#dff1ff\", true, { text:" in kit
     assert "farBackdrop(farKind(far.text), far.ground, bot, far.seed)" in TOON and "paintedSky(top, bot, far.seed)" in TOON
 

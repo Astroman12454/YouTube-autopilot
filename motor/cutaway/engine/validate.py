@@ -1127,7 +1127,8 @@ STAGE_FROM = "2026-12-19"
 POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
             "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write",
-            "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready")   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
+            "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
+            "shove", "high_five", "handshake", "whisper", "pat")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
 PANTS = ("soiling", "soiled")
 FLY = ("up", "hover", "launch", "land", "sputter", "crash")   # = Flight.FLY (22-12-2026): vuela con los sopladores de la armadura casera   # pantalón manchado (21-12-2026): crece en el beat / ya está
 GAITS = ("waddle",)   # andar de pato con pose walk (21-12-2026)
@@ -1981,6 +1982,11 @@ _SEEN = (
     ("llorar", r"\b(?:cry|cries|cried|crying|sob(?:s|bed|bing)?|weep(?:s|ing)?|wept)\b", ("cover", "plead"), (), (), ("funeral",), '"mood": "cry"'),
     ("reírse", r"\b(?:laugh(?:s|ed|ing)?|cackl(?:e|es|ed))\b", ("laugh",), (), (), (), '"pose": "laugh"'),
     ("abrazar / besar", r"\b(?:hug(?:s|ged)?|kiss(?:es|ed)?)\b", ("hug", "kiss"), (), (), ("wedding", "proposal", "date"), '"pose": "hug" o "kiss"'),
+    ("chocar los cinco", r"\bhigh[- ]fiv(?:e|es|ed)\b", ("high_five",), (), (), (), '"pose": "high_five" (los dos chocan la mano a la vez)'),
+    ("dar la mano", r"\b(?:shakes?|shaking|shook) (?:hands|(?:his|her|your|my|their) hand)\b|\bhandshake\b", ("handshake",), (), (), (), '"pose": "handshake"'),
+    ("cuchichear", r"\bwhisper(?:s|ed|ing)?\b", ("whisper", "plead", "sneak", "hug"), (), (), (), '"pose": "whisper" (al oído del otro personaje)'),
+    ("empujar", r"\b(?:shov(?:e|es|ed|ing)|push(?:es|ed|ing)?) (?:you|him|her|me|them|past|aside|your|his|the (?:guy|cop|boss|lady|man))\b", ("shove", "pull"), (), (), (), '"pose": "shove" (el otro sale hacia atrás)'),
+    ("palmadita", r"\bpat(?:s|ted|ting)? (?:you|him|her|me|them|your|his|my) ?(?:on|back|shoulder|head)?\b", ("pat",), (), (), (), '"pose": "pat"'),
     ("pegar", r"\b(?:punch(?:es|ed)?|fights?|fought|slap(?:s|ped)?|kick(?:s|ed)?)\b", ("punch",), ("vs",), (), ("boss_fight",), '"pose": "punch" (o "stage": "boss_fight")'),
     ("lanzar", r"\b(?:throws?|threw|toss(?:es|ed)?|yeet(?:s|ed)?)\b", ("throw",), ("drop", "smash"), (), ("dunk", "touchdown"), '"pose": "throw" (el "prop" vuela hasta el otro personaje)'),
     ("llamar / escribir al móvil", r"\b(?:calls?|called|texts?|texted|dial(?:s|ed)?|facetime(?:s|d)?) (?:you|your|his|her|my|the|him|me|mom|dad|911|them|a|an)\b",
@@ -1993,6 +1999,9 @@ _SEEN = (
     ("aplaudir / celebrar", r"\b(?:clap(?:s|ped)?|applaud(?:s|ed)?|celebrat(?:e|es|ed)|cheer(?:s|ed)?)\b", ("clap", "cheer", "dance", "jump"), (), (), ("award", "graduation", "party"), '"pose": "cheer" o "clap"'),
     ("conducir / ir montado", r"\b(?:driv(?:e|es|ing)|drove|rides?|rode)\b", (), (), ("ride",), (), '"ride": "cart|scooter|bumper|golf" en la mascota'),
 )
+# Gestos nuevos: solo se exigen en los vídeos hechos desde que existen (el 24-12 pararon la actualización del motor en el canal de Rocco por un
+# «you whisper» de un vídeo ya publicado).
+_SEEN_SINCE = {"chocar los cinco": "2026-12-25", "dar la mano": "2026-12-25", "cuchichear": "2026-12-25", "empujar": "2026-12-25", "palmadita": "2026-12-25"}
 UNSEEN_MAX = 4          # avisos de acción sin verse por guion, como mucho (los primeros: el gancho pesa más)
 
 
@@ -2046,6 +2055,8 @@ def _unseen_actions(ep: dict) -> list[str]:
         text = str(sc.get("narration", "")).lower().replace("’", "'")
         fig = {str(w).lower() for w in sc.get("figurative") or []}   # verbos en sentido figurado («she fights back» = se venga)
         for row in _SEEN:
+            if str(ep.get("episode_id", ""))[:10] < _SEEN_SINCE.get(row[0], ""):
+                continue
             m = re.search(row[1], text)
             if m and m.group(0).strip() not in fig and not _action_seen(row, beats):
                 out.append(f"escena {sc.get('id')}: se narra «{m.group(0).strip()}» ({row[0]}) y ningún beat lo enseña: {row[6]}")

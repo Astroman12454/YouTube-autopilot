@@ -23,11 +23,11 @@ const require = createRequire(process.cwd() + "/package.json"), { build } = requ
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const file = path.join(mkdtempSync(path.join(os.tmpdir(), "rig-")), "r.mjs");
-await build({ stdin: { contents: 'export {__rigTest as R, initPhysics} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as Cars from "./Cars"; export {PROPS} from "./KitSets"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error", jsx: "automatic",
+await build({ stdin: { contents: 'export {__rigTest as R, initPhysics} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as Cars from "./Cars"; export * as Sky from "./ClaySky"; export {handWorld} from "./Gestures"; export {faceTurn, nearOne} from "./Toon3D"; export {PROPS, kitPiece} from "./KitSets"; export * as Atmos from "./Atmos"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error", jsx: "automatic",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
-const { R, initPhysics, setUpgrades, Cars, PROPS, THREE } = await import(pathToFileURL(file).href);
+const { R, initPhysics, setUpgrades, Cars, Sky, Atmos, PROPS, kitPiece, THREE, handWorld, faceTurn, nearOne } = await import(pathToFileURL(file).href);
 await initPhysics(); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d"]);
-const out = {}, V = (o) => new THREE.Box3().setFromObject(o); void V;
+const Duo = { handWorld, faceTurn, nearOne }, out = {}, V = (o) => new THREE.Box3().setFromObject(o); void V;
 """ + code + "\nconsole.log(JSON.stringify(out));"], cwd=RENDER, capture_output=True, text=True)
     assert p.returncode == 0, p.stderr[-2000:]
     return json.loads(p.stdout.strip().splitlines()[-1])
@@ -138,3 +138,92 @@ def test_rooms_keep_their_colour():
     ep = (SRC / "Episode.tsx").read_text(encoding="utf-8")
     assert "rgba(0,0,0,.18) 100%" in ep and "rgba(0,0,0,.42) 100%" not in ep
     assert "vec3(0.99, 0.985, 1.0), vec3(1.25, 1.17, 1.08)" in (SRC / "ClayDepth.ts").read_text(encoding="utf-8")
+
+
+def test_snow_lands_on_everything():
+    """En un sitio nevado los coches, los bancos, los letreros y los árboles también llevan nieve; en uno de verano, nada."""
+    assert "if (SNOWY && k.s) snowCaps(k);" in KIT
+    out = rig("""
+const white = (n) => { const b = R.SETS[n](); let k = 0; b.s.traverse((o) => { if (o.isMesh && o.material.color?.getHex?.() === 0xf8fbff) k += o.geometry.attributes.position.count; }); return k; };
+out.snow = white("toon_carolalarm"); out.sun = white("toon_suburbstreet");""")
+    assert out["snow"] > 2000 and out["sun"] == 0
+
+
+def test_far_landscape_matches_the_place_and_the_hour():
+    """El vídeo real de Alaska: «YOU LAND» eran tres manchas pálidas. Detrás de cada exterior hay un paisaje pintado (lomas con pinos y
+    casitas, ciudad, mesetas o mar con veleros) que sigue ahí de noche, con las ventanas encendidas."""
+    out = rig("""
+const K = Sky.farKind; out.kinds = [K("toon_wavetown a snowy town square in Alaska"), K("toon_beach sunny beach: ocean"), K("toon_desert route 66 desert"), K("toon_nyeroof rooftop of a Times Square tower, skyline"), K("toon_moon surface of the Moon"), K("toon_openocean the open ocean"), K("toon_lake fishing lake with a boat"), K("toon_turkeystreet a snowy street neighborhood")];
+const tri = (g) => { let n = 0; g.traverse((o) => { if (o.geometry) n += o.geometry.index.count / 3; }); return n; };
+for (const k of ["hills", "city", "desert", "sea"]) { const a = Sky.farBackdrop(k, 0x7cc95a, "#dff1ff", 7), b = Sky.farBackdrop(k, 0x7cc95a, "#dff1ff", 7); out[k] = { tri: tri(a), calls: a.children.length, igual: JSON.stringify([...a.children[0].geometry.attributes.position.array].slice(0, 300)) === JSON.stringify([...b.children[0].geometry.attributes.position.array].slice(0, 300)), paisaje: a.userData.paisaje === true }; }
+const g = Sky.farBackdrop("city", 0x8a8e96, "#dff1ff", 3), luces = g.children.filter((o) => o.userData.luces); out.luces = luces.length > 0;
+out.dia = luces.some((o) => o.visible); Sky.landTint(g, "night"); out.noche = luces.every((o) => o.visible);
+const n = Sky.farBackdrop("hills", 0x203040, "#0c1946", 3); out.siempre = n !== null && n.userData.noche === true && n.children.filter((o) => o.userData.luces).every((o) => o.visible);""")
+    assert out["kinds"] == ["hills", "sea", "desert", "city", "none", "none", "hills", "hills"]
+    for k in ("hills", "city", "desert", "sea"):
+        assert out[k]["igual"] and out[k]["paisaje"] and out[k]["calls"] <= 6 and 200 < out[k]["tri"] < 60000, (k, out[k])
+    assert out["luces"] and not out["dia"] and out["noche"] and out["siempre"]
+    assert "k.s.userData.paisaje) return;" in TOON                            # sin las cúpulas lisas por delante
+    assert "sv.land.forEach" in (SRC / "Atmos.ts").read_text(encoding="utf-8")
+
+
+# media anchura máxima en planta (m) y altura mínima y máxima (m) de cada pieza rehecha
+NEW_PIECES = {"xmas_tree": (1.75, 2.0, 4.2), "snowman": (1.0, 1.4, 2.6), "hydrant": (0.45, 0.6, 1.2), "dumpster": (1.3, 1.0, 2.2), "atm": (0.7, 1.3, 2.4), "ticket_booth": (1.6, 2.0, 3.6),
+              "luggage_cart": (0.95, 1.3, 2.4), "ice_tent": (1.6, 1.4, 2.6), "wedding_arch": (1.8, 2.0, 3.6), "pizza_oven": (1.2, 1.4, 3.6), "sample_stand": (1.3, 1.4, 3.0), "treadmill": (1.2, 1.0, 1.8),
+              "studio_light": (0.9, 1.5, 3.2), "speaker_stack": (0.8, 1.4, 2.8), "tire_stack": (0.7, 0.6, 1.8), "pedestal": (0.5, 0.9, 2.4), "fireplace": (1.4, 1.2, 4.2), "lamp": (2.2, 2.6, 5.2)}
+
+
+def test_most_used_pieces_are_redrawn_and_keep_their_size():
+    """Las piezas que más salen en los últimos vídeos (taquilla del aeropuerto, árbol, muñeco de nieve, regalo, farola…) se rehicieron en
+    Pieces3.ts sin crecer y apoyadas en el suelo."""
+    for n in [*NEW_PIECES, "mega_gift", "chopper", "billboard_tower"]:
+        assert "PZ." in KIT[KIT.index(f"\n  {n}(A, k"):][:1200], n
+    out = rig("""
+for (const n of %s) { const k = new R.Kit(); kitPiece(n, k, 0, 0, 0, {}); k.s.updateMatrixWorld(true); const b = V(k.s); out[n] = [Math.max(b.max.x, -b.min.x, b.max.z, -b.min.z), b.min.y, b.max.y]; }""" % json.dumps(list(NEW_PIECES)))
+    for n, (half, low, high) in NEW_PIECES.items():
+        r, y0, y1 = out[n]
+        assert r <= half and -0.12 <= y0 <= 0.05 and low <= y1 <= high, (n, [round(v, 2) for v in out[n]])
+
+
+def test_rooms_keep_their_light_and_the_floor_is_finished():
+    """Interiores (24-12-2026): iban un 20 % más oscuros de lo que se diseñó cada sala, con las paredes claras en gris; y el suelo de delante
+    llevaba manchas de más de un metro y una raya horizontal a los pies. Ahora: su luz, alfombra en las casas y el sol que entra por la ventana,
+    también en los sitios con «dress: false» (todos los de los vídeos del día)."""
+    room, dress = (SRC / "ClayInterior.ts").read_text(encoding="utf-8"), (SRC / "Dressing.ts").read_text(encoding="utf-8")
+    assert "key.intensity *=" not in room and "light.intensity *=" not in room
+    assert 'kind === "none" || kind === "floor"' in dress and "charco de luz (sin canvas" not in dress
+    out = rig("""
+const has = (n, w) => { const b = R.SETS[n](); let y = false; b.s.traverse((o) => { if (o.name === w) y = true; }); return y; };
+out.casa = [has("toon_latemom", "alfombra"), has("toon_latemom", "sol_ventana")]; out.noche = [has("toon_phoneden", "alfombra"), has("toon_phoneden", "sol_ventana")];
+out.aeropuerto = [has("toon_waveport", "alfombra"), has("toon_waveport", "sol_ventana")]; out.calle = [has("toon_suburbstreet", "alfombra"), has("toon_suburbstreet", "sol_ventana")];
+const b = R.SETS["toon_latemom"](), at = Atmos.buildAtmos(), cam = new THREE.PerspectiveCamera(), sol = () => b.s.getObjectByName("sol_ventana").visible;
+at.update(b.s, undefined, undefined, true, cam, 0); out.dia = sol(); at.update(b.s, undefined, "night", true, cam, 0); out.de_noche = sol(); at.update(b.s, "rain", undefined, true, cam, 0); out.lluvia = sol(); at.update(b.s, undefined, undefined, true, cam, 0); out.vuelve = sol();""")
+    assert out["casa"] == [True, True] and out["noche"] == [True, False] and out["aeropuerto"] == [False, True] and out["calle"] == [False, False]
+    assert out["dia"] and not out["de_noche"] and not out["lluvia"] and out["vuelve"]
+
+
+def test_wood_and_tile_floors_are_sharp():
+    """El lienzo del suelo tenía 128 puntos para 2,5 m: en primer término, las juntas eran manchas borrosas."""
+    i = TOON.index('function tiles(kind: "check" | "planks" | "rug"')
+    assert "S = 1024" in TOON[i:i + 700] and "anisotropy" in TOON[i:i + 6000]
+
+
+def test_windows_have_frames_and_the_wall_is_one_piece():
+    """La pared con ventanas eran cuatro losas con los cantos redondos; ahora, una pieza con el hueco recortado, marco, cruceta, repisa y, en
+    las casas, cortinas. Las ventanas y los cuadros, dentro de lo que se ve en vertical."""
+    out = rig("""
+const count = (n) => { const b = R.SETS[n](), v = []; b.s.traverse((o) => { if (o.name === "ventana") v.push([+o.position.x.toFixed(2), o.children.length]); }); return v; };
+out.casa = count("toon_latemom"); out.oficina = count("toon_heroffice");""")
+    assert out["casa"] and out["oficina"] and all(abs(x) <= 1.9 for x, _ in out["casa"] + out["oficina"])
+    assert min(n for _, n in out["casa"]) > max(n for _, n in out["oficina"])     # las cortinas, solo en casa
+    assert "new THREE.ExtrudeGeometry(sh, { depth: 0.3, bevelEnabled: false })" in TOON
+
+
+def test_signs_go_over_the_ink():
+    """El «!» salía con las rayas de tinta de los ladrillos de detrás por encima y un borde blanco cuadrado; los ojos de dólar, dentro de un
+    recuadro de tinta."""
+    cart = (SRC / "Cartoon.ts").read_text(encoding="utf-8")
+    assert cart.count("overInk(scene, s)") == 2 and "function drawSign(" in cart and "alphaTest: 0.5, toneMapped: false" in cart
+    render = TOON[TOON.index("function renderCavity("):][:3200]
+    assert "c.layers.set(OVER_INK)" in render and "c.layers.mask = mask" in render and "c.layers.enable(OVER_INK)" in TOON
+

@@ -9,12 +9,12 @@
 import * as THREE from "three";
 import { hash, hits, noise, seedOf, type Arms } from "./Natural";
 import { RUN_K, WALK_K } from "./Gait";
-import { HANDS, WHOLE, armShot, blendArm, chinUp, enter, holdOne, laughFold, stretchArm } from "./Gestures";
+import { CLAP_W, HANDS, WHOLE, armShot, blendArm, chinUp, duo, enter, holdOne, laughFold, stretchArm } from "./Gestures";
 
 type LegP = { hip: THREE.Object3D; knee: THREE.Object3D };
 type ArmP = { sh?: THREE.Object3D; el: THREE.Object3D };
 export type BodyParts = { body: THREE.Object3D; torso: THREE.Object3D; head: THREE.Object3D; L: LegP; R: LegP; LA?: ArmP; RA?: ArmP; open?: number; inLeft?: boolean; big?: boolean };
-type P = { pose: string; bt: number; fx?: number; from?: string; mood?: string; dist?: number; gait?: string; prop?: string };
+type P = { pose: string; pair?: number; knock?: number; bt: number; fx?: number; from?: string; mood?: string; dist?: number; gait?: string; prop?: string };
 
 /** Poses que ya mueven todo el cuerpo o no están de pie: aquí no se toca nada. */
 export const OWN_BODY = new Set(["walk", "run", "jump", "fall", "dance", "lie", "hang", "sneak", "hide", "clench", "spin", "panic", "kneel", "stand_up"]);
@@ -100,14 +100,14 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
   const ps = alias(p.pose);
   q.torso.position.y = (q.torso.userData.y0 ??= q.torso.position.y) as number;   // se suma cada fotograma: siempre desde su altura
   if (ps === "walk" || ps === "run") q.body.position.x = 0;
-  const root = q.body.parent; if (root) root.userData.steady = undefined;
+  const root = q.body.parent; if (root) { root.userData.steady = undefined; root.userData.bigDuo = false; }
   stretchArm(q.LA, 1); stretchArm(q.RA, 1); if (root) { root.userData.arms = [q.LA, q.RA]; root.userData.legs = [q.L, q.R]; }
   if (ps === "walk" || ps === "run") return stride(p, t, q, mood);
   const H = { p, q, t, bt: Math.max(0, p.bt), e: enter(p.bt), mood, who: Math.round((p.fx ?? 0.5) * 97), open: q.open ?? 0 };
   if (WHOLE[ps]?.(H, flat)) { chinUp(q, ps); return; }
   if (OWN_BODY.has(ps)) { if (ps === "hang") HANDS.hang(H); return; }
   if (root && !UPPER_ONLY.has(ps)) root.userData.steady = { q, lift: ps === "cheer" ? 0.1 : 0 };   // el encuadre mide la cabeza en reposo (atRest)
-  const bt = Math.max(0, p.bt), seed = seedOf(p.fx, t - p.bt) % 997, sit = UPPER_ONLY.has(ps);
+  const bt = Math.max(0, p.bt), seed = seedOf(p.fx, t - p.bt) % 997, sit = UPPER_ONLY.has(ps), D = duo(H, ps);
   const { torso, head } = q; let dx = 0, dy = 0;
 
   // 1) el peso: cadera a un lado, hombros al contrario, cabeza que compensa
@@ -140,7 +140,7 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
   // 6) detalles de cada gesto que se quedaban en una foto
   if (ps === "point") { const u = (bt % 1.25) / 1.25, jab = bt > 0.4 ? bell(u, 0, 0.3) : 0; torso.rotation.y += (r[2] > r[0] ? -1 : 1) * 0.12 * jab; torso.rotation.x += 0.09 * jab; dy += 0.04 * jab; const right = r[2] > r[0], A = right ? q.RA : q.LA; if (A) A.el.rotation.z += (right ? 1 : -1) * 0.6 * jab; }   // insiste con el dedo: recoge el brazo y lo vuelve a estirar
   else if (ps === "look") { const s = weight(t * 1.5, who + 31).w; torso.rotation.y += 0.16 * s; head.rotation.y += 0.14 * weight(t * 1.5 + 0.12, who + 31).w; }   // busca a un lado y a otro
-  else if (ps === "clap") dy += 0.03 * Math.abs(Math.sin(t * 8));
+  else if (ps === "clap") dy += 0.03 * Math.abs(Math.sin(bt * CLAP_W));
   // gestos que, una vez hechos, se quedaban congelados (24-12-2026, «la casa equivocada» entera en movimiento)
   else if (ps === "facepalm") {   // niega con la cabeza, y de vez en cuando suspira: se hincha y se desploma
     const c = (bt % 2.4) / 2.4, sigh = bt > 0.5 ? bell(c, 0.1, 0.42) - 0.8 * bell(c, 0.42, 0.75) : 0;
@@ -149,14 +149,16 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
     const s = weight(t * 1.35, who + 47).w; head.rotation.z += 0.13 * s; head.rotation.y += 0.12 * weight(t * 1.35 - 0.14, who + 47).w; head.rotation.x -= 0.1 * smooth(noise(t * 0.55, who + 5) * 2); torso.rotation.y += 0.07 * s; }
   else if (ps === "phone") {   // escucha y asiente, se gira un poco mientras habla
     head.rotation.x += 0.07 * Math.max(0, Math.sin(t * 5.6)) * (noise(t * 0.7, who + 23) > 0 ? 1 : 0.2); torso.rotation.y += 0.14 * weight(t * 0.8, who + 12).w; }
-  else if (ps === "hug") { const s = Math.sin(t * 2.5); dx += 0.06 * s; torso.rotation.z += 0.05 * Math.sin(t * 2.5 - 0.3); }   // se mecen (con `t`, los dos a la vez)
+  if (D) dx += D.body();   // con alguien al lado: girado hacia él
+  if (ps === "hug") { const s = Math.sin(t * 2.5); dx += 0.06 * s; torso.rotation.z += 0.05 * Math.sin(t * 2.5 - 0.3); }   // se mecen (con `t`, los dos a la vez)
   else if (ps === "cross_arms") head.rotation.y += 0.13 * Math.sin(bt * 4.6) * (noise(t * 0.5, who + 77) > 0 ? 1 : 0) * Math.abs(noise(t * 0.5, who + 77));   // niega a ratos
   const tap = TAP.has(ps) && bt > 0.5 ? 0.3 * Math.max(0, Math.sin(t * 11)) * (noise(t * 0.5, who + 19) > -0.2 ? 1 : 0) : 0;
 
   if (ps === "laugh") { const f = laughFold(bt), ha = Math.abs(Math.sin(bt * 10)); torso.rotation.x = -0.18 + 0.62 * f + 0.05 * ha; head.rotation.x = -0.04 * (1 - f) - 0.42 * f - 0.05 * ha; dy += 0.12 * f + 0.025 * ha; }   // se echa atrás a carcajadas y se dobla
   else if (ps === "scream" && mood === "angry") { torso.rotation.x = 0.2 + 0.08 * Math.max(0, Math.sin(bt * 9)); head.rotation.x -= 0.12; torso.rotation.z += 0.014 * Math.sin(t * 44); dy += 0.05 + 0.04 * Math.max(0, Math.sin(bt * 9)); }
+  if (p.knock !== undefined && p.knock >= 0) { const im = Math.exp(-p.knock * 8) * Math.sin(Math.min(Math.PI, p.knock * 22) + 0.35); torso.rotation.x -= 0.2 * im; head.rotation.x -= 0.3 * im; head.rotation.z += (p.pair ?? 1) * 0.12 * im; }   // le acaba de llegar un golpe
   if (!sit) plant(q, dx, dy, tap, flat);
-  chinUp(q, ps); HANDS[ps]?.(H); holdOne(H, ps);
+  chinUp(q, ps); if (D) D.hands(); else HANDS[ps]?.(H); holdOne(H, ps);
 }
 
 /** Articulaciones de un personaje: los grupos (no las mallas ni los objetos que lleva en la mano, que tienen su propia lógica). */

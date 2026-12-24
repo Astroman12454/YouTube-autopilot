@@ -488,6 +488,8 @@ cae, baila, stage, drop, take); usa "cam" solo en los beats que la necesitan y n
 Poses del personaje (pose del gráfico mascota): {", ".join(POSES_3D)}; elige la que haga literalmente lo que dice la frase (llama → phone,
 paga → give, firma → write, se desmaya/duerme → lie, se esconde → hide, abraza → hug, besa → kiss, grita → scream, tiene frío → shiver,
 roba → grab, tira de algo → pull, come → eat, saluda militar → salute, presume → flex, aplaude → clap, de puntillas → sneak, aprueba → thumbs_up,
+choca los cinco → high_five, da la mano → handshake, cuchichea → whisper, empuja → shove, palmadita → pat: estos cinco, y abrazar, besar, pegar,
+dar, quitar y tirar, necesitan al otro personaje en el mismo beat: se giran el uno hacia el otro y se tocan de verdad,
 se prepara para salir corriendo → ready y en el beat siguiente run). El `mood` cambia cómo anda, corre, se sienta y grita: ponlo siempre. Perro y gato
 (`who: dog|cat`): run, walk, sit, plead (pide), wave (da la pata), cheer (botes), eat, lie.
 Recursos de dibujos (úsalos cuando encajen, como mucho 1–2 de cada por vídeo): en un beat `"freeze": "YEP. THAT'S ME."` (imagen congelada con

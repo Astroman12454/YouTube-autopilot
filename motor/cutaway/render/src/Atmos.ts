@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { landTint } from "./ClaySky";
 
 /** Clima y hora del día en el humor 3D (18-12-2026, «sigamos mejorando el motor»). Campos del beat:
  *  - `weather`: rain | snow | storm | wind  → lluvia, nieve (el suelo se cubre), tormenta con relámpagos, hojas volando. Solo exteriores.
@@ -32,6 +33,7 @@ type Saved = {
   lights: { l: THREE.Light; i: number; c: THREE.Color; g?: THREE.Color; p?: THREE.Vector3 }[];
   domes: { m: THREE.Object3D }[];
   clouds: THREE.Object3D[];
+  land: THREE.Object3D[]; day: THREE.Object3D[];
   grounds: { m: THREE.MeshToonMaterial | THREE.MeshStandardMaterial; c: THREE.Color }[];
   fog: THREE.Color | null;
   glass: { m: THREE.MeshBasicMaterial; c: THREE.Color; o: number }[];
@@ -39,12 +41,14 @@ type Saved = {
 };
 function save(s: THREE.Scene): Saved {
   if (s.userData.atmos) return s.userData.atmos as Saved;
-  const sv: Saved = { lights: [], domes: [], clouds: [], grounds: [], glass: [], lit: [], fog: s.fog ? (s.fog as THREE.Fog).color.clone() : null };
+  const sv: Saved = { lights: [], domes: [], clouds: [], land: [], day: [], grounds: [], glass: [], lit: [], fog: s.fog ? (s.fog as THREE.Fog).color.clone() : null };
   s.children.forEach((o) => {
     if (o instanceof THREE.HemisphereLight) sv.lights.push({ l: o, i: o.intensity, c: o.color.clone(), g: o.groundColor.clone() });
     else if (o instanceof THREE.DirectionalLight || o instanceof THREE.AmbientLight) sv.lights.push({ l: o, i: o.intensity, c: o.color.clone(), p: o.position.clone() });
     if (o.userData.dome) sv.domes.push({ m: o });
     if (o.userData.clouds) sv.clouds.push(o);
+    if (o.userData.paisaje) sv.land.push(o);
+    if (o.userData.deDia) sv.day.push(o);   // sol de la ventana en el suelo (24-12-2026)
     if (o.userData.ground !== undefined) { const m = (o as THREE.Mesh).material as THREE.MeshToonMaterial; if (m?.color) sv.grounds.push({ m, c: m.color.clone() }); }
   });
   s.traverse((o) => { if (o.userData.glass) { const m = (o as THREE.Mesh).material as THREE.MeshBasicMaterial; if (m?.color && !sv.glass.some((g) => g.m === m)) sv.glass.push({ m, c: m.color.clone(), o: m.opacity }); } });
@@ -74,6 +78,8 @@ export function buildNightKey() {
   };
   return { update };
 }
+/** Noche dentro de casa: la misma de siempre; bajó de 0,5 y 0,7 el 24-12-2026 al quitarse la rebaja de luz de los interiores (ClayInterior). */
+export const NIGHT_IN = { sun: 0.42, hemi: 0.56 };
 export const NIGHT_KEY = { outdoor: 9, indoor: 3.4 };
 export function buildAtmos() {
   const root = new THREE.Group(); root.userData.air = true; root.userData.atmos = true; root.visible = false;
@@ -110,7 +116,7 @@ export function buildAtmos() {
     const sv = save(s);
     // 1) volver al estado original del escenario
     sv.lights.forEach(({ l, i, c, g, p }) => { l.intensity = i; l.color.copy(c); if (g) (l as THREE.HemisphereLight).groundColor.copy(g); if (p) l.position.copy(p); });
-    sv.clouds.forEach((o) => (o.visible = true));
+    sv.clouds.forEach((o) => (o.visible = true)); sv.land.forEach((o) => landTint(o, o.userData.noche ? "night" : "day")); sv.day.forEach((o) => (o.visible = !(tod === "night" || weather === "rain" || weather === "storm" || weather === "snow")));
     sv.grounds.forEach(({ m, c }) => m.color.copy(c));
     sv.glass.forEach(({ m, c, o }) => { m.color.copy(c); m.opacity = o; });
     sv.lit.forEach(({ m, e, k }) => { m.emissive.copy(e); m.emissiveIntensity = k; });
@@ -139,12 +145,12 @@ export function buildAtmos() {
     // Noche de dibujos (23-12-2026): en los vídeos reales de noche (timbre, apagón) todo salía azul marino casi negro, sin contraste;
     // «la casa más iluminada de América» no se veía iluminada y la miniatura quedaba apagada. La noche sigue siendo azul y con
     // estrellas, pero con luz de luna de verdad: exteriores con el sol al NIGHT_OUT.sun (antes 0,42) y el ambiente al NIGHT_OUT.hemi (antes 0,5).
-    if (tod === "night") { tint(indoor ? 0xffe2b8 : 0x8296dc, indoor ? 0x1c2030 : 0x2e3757, indoor ? 0xffd9a0 : 0xb4c6ff, indoor ? 0.5 : NIGHT_OUT.sun, indoor ? 0.7 : NIGHT_OUT.hemi);
+    if (tod === "night") { tint(indoor ? 0xffe2b8 : 0x8296dc, indoor ? 0x1c2030 : 0x2e3757, indoor ? 0xffd9a0 : 0xb4c6ff, indoor ? NIGHT_IN.sun : NIGHT_OUT.sun, indoor ? NIGHT_IN.hemi : NIGHT_OUT.hemi);
       sky = "night"; fog = 0x27376c;
       if (!indoor) { sv.glass.forEach(({ m }) => { m.color.setHex(0xffcf6e); m.opacity = 0.85; }); sv.lit.forEach(({ m }) => { m.emissive.setHex(0xffc25a); m.emissiveIntensity = 1.1; }); }   // ventanas encendidas
       stars.visible = !indoor && w !== "storm" && w !== "rain"; }
     if (w === "storm") { const f = flash(t); if (f > 0) scale(1 + 1.6 * f); }
-    if (sky) { domeM.map = skies()[sky]; domeM.needsUpdate = true; dome.visible = true; sv.clouds.forEach((o) => (o.visible = sky === "sunset")); }
+    if (sky) { domeM.map = skies()[sky]; domeM.needsUpdate = true; dome.visible = true; sv.clouds.forEach((o) => (o.visible = sky === "sunset")); sv.land.forEach((o) => landTint(o, tod === "night" || o.userData.noche ? "night" : sky as "rain")); }   // el paisaje sigue ahí con la luz de la hora
     if (fog !== undefined && s.fog) (s.fog as THREE.Fog).color.setHex(fog);
     // 3) lo que cae o vuela, en un volumen que sigue a la cámara (por delante de ella)
     rain.visible = snow.visible = leaves.visible = splash.visible = false;

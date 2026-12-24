@@ -447,6 +447,11 @@ Guías de supervivencia en broma al estilo de los Shorts de humor de personaje p
   x, y, scale, flip, prop: fish|phone|drink|hotdog}` · `shark` `{motion: swim|bite|circle|flee, x, y, scale, flip}` · `cross` (aspa roja
   «¡NO!») · `gull` `{hotdog?}` (gaviota que cruza).
 - Fondos: `pink_burst`, `yellow_burst` (rayos que giran), `red`, `green`, `purple`, `sea` (cielo + mar con olas), `beach`.
+- **Poses de los personajes 3D** (la lista que manda es `POSES_3D` en `engine/validate.py`): stand, talk, point, think, shrug, jump, fall, dance, panic,
+  cheer, facepalm, cross_arms, wave, recoil, plead, look, walk, run, ready, sit, stand_up, drink, eat, open_door, kneel, flex, scream, salute, stretch,
+  hang, hide, bow, sneak, spin, lie, shiver, phone, cover, clap, write, thumbs_up, throw, laugh, clench.
+  **A dos** (el otro personaje en el beat, o una pieza del sitio con cara a su lado): hug, kiss, punch, give, grab, pull, shove, high_five,
+  handshake, whisper, pat. Van hacia el otro, lo tocan y suenan solos; el otro reacciona sin pedirlo (24-12-2026).
 - **Earl** (Luis, 10-12-2026: personaje fijo del humor «What if…»): `mascot` con `"who": "earl"` — paleto estadounidense PROPIO del canal
   (mullet, gorra de camionero «USA», camisa de cuadros sin mangas, barriga, botas, le falta un diente). Props: `beer`, `flag`, `hotdog`, `phone`.
   Más gráficos: `fire_river` (río en llamas) y `rocket` (cohete «BYE OHIO» con Earl en la ventanilla; `delay`).

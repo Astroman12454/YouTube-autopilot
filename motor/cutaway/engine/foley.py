@@ -1,0 +1,205 @@
+"""SONIDO DE LOS GESTOS (24-12-2026, «mira entero el motor»): solo sonaban los pasos, las caídas y lo que se lanza; un puñetazo, una palmada,
+un beso, un bocado o un ronquido salían mudos. Cada gesto suena en el instante en que se VE: los tiempos son los mismos que en el render
+(Gestures.ts, Toon3D.actArms), contando con que el gesto arranca adelantado en los cortes (`lead`, = InfoScene CUT_LEAD y OPEN_LEAD).
+Sonidos cortos, de dibujos, y siempre por debajo de la voz."""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+from . import sfx as S
+
+CUT_LEAD, OPEN_LEAD = 0.1, 0.4                      # = InfoScene.tsx
+JAB_HZ, SHOVE_AT, FIVE_AT = 2.3, 0.26, 0.42         # = Gestures.ts
+JAB_T0 = 0.12 + 0.16 / JAB_HZ
+CLAP_W, HOP_W, SNEAK_W = 8.5, 6.2, 3.2              # = Gestures.ts
+EAT_S, BITE_AT = 1.6, 0.42                          # = actArms «eat»: el bocado, en cuanto llega a la boca
+TOGETHER = ("high_five", "handshake")               # los hacen los dos a la vez: suenan una
+MAX_REPS = 6
+
+
+def _t(sec: float) -> np.ndarray:
+    return np.arange(int(S.SR * sec)) / S.SR
+
+
+def _norm(x: np.ndarray, peak: float = 0.9) -> np.ndarray:
+    m = float(np.max(np.abs(x))) if len(x) else 0.0
+    return x * (peak / m) if m > 0 else x
+
+
+def slap(seed: int) -> np.ndarray:
+    """Palmada seca: tres chasquidos casi juntos y un poco de cuerpo."""
+    t = _t(0.2); n = len(t); x = np.zeros(n)
+    for j, (d, g) in enumerate(((0.0, 1.0), (0.007, 0.7), (0.015, 0.5))):
+        a = int(d * S.SR); x[a:] += g * S._band(n - a, 900, 4800, seed + j) * np.exp(-t[: n - a] * 62)
+    return _norm(x + 0.35 * np.sin(2 * np.pi * 210 * t) * np.exp(-t * 55))
+
+
+def thump(seed: int) -> np.ndarray:
+    """Golpe blando en el cuerpo: grave corto que cae."""
+    t = _t(0.3)
+    return _norm(np.sin(2 * np.pi * (125 * t - 95 * t ** 2)) * np.exp(-t * 17) + 0.45 * S._band(len(t), 160, 1100, seed) * np.exp(-t * 42))
+
+
+def pow_(seed: int) -> np.ndarray:
+    """Puñetazo de dibujos: chasquido y golpe a la vez."""
+    a, b = thump(seed), slap(seed + 7); x = a.copy(); x[: len(b)] += 0.75 * b
+    return _norm(x)
+
+
+def smooch(seed: int) -> np.ndarray:
+    """Beso: el aire que entra subiendo de tono y el «mua» que se corta."""
+    t = _t(0.16); n = len(t); up = np.clip(t / 0.085, 0, 1)
+    f = 1500 + 2300 * up; squeak = np.sin(2 * np.pi * np.cumsum(f) / S.SR) * up ** 2 * (t < 0.085) * 0.5
+    air = S._band(n, 1800, 6500, seed) * up ** 2 * (t < 0.088) * 0.8
+    a = int(0.086 * S.SR); tt = t[: n - a]; popx = np.zeros(n); popx[a:] = np.sin(2 * np.pi * (780 * tt - 2600 * tt ** 2)) * np.exp(-tt * 70)
+    return _norm(squeak + air + popx)
+
+
+def crunch(seed: int) -> np.ndarray:
+    """Bocado crujiente: varios granos cortos que se apagan."""
+    r = np.random.default_rng(seed); t = _t(0.3); n = len(t); x = np.zeros(n)
+    for j in range(9):
+        a = int((0.012 + 0.021 * j + r.uniform(0, 0.012)) * S.SR); m = min(n - a, int(0.05 * S.SR)); x[a:a + m] += (1 - 0.08 * j) * S._band(m, 700, 5200, seed + j) * np.exp(-_t(0.05)[:m] * r.uniform(70, 130))
+    return _norm(x)
+
+
+def glug(seed: int) -> np.ndarray:
+    """Tres tragos: burbuja que sube de tono."""
+    x = np.zeros(int(S.SR * 0.62)); t = _t(0.11); f = 170 + 260 * (t / t[-1]) ** 1.6
+    one = np.sin(2 * np.pi * np.cumsum(f) / S.SR) * np.sin(np.pi * np.clip(t / t[-1], 0, 1)) ** 0.7
+    for j in range(3):
+        a = int((0.02 + 0.19 * j) * S.SR); x[a:a + len(one)] += one * (1 - 0.18 * j)
+    return _norm(x)
+
+
+def snore(seed: int) -> np.ndarray:
+    """Ronquido: entra el aire rascando y sale silbando flojito."""
+    t = _t(1.9); n = len(t); inn = (t < 0.95); e = np.where(inn, np.sin(np.pi * np.clip(t / 0.95, 0, 1)) ** 0.8, 0.0)
+    rasp = (0.55 + 0.45 * np.sign(np.sin(2 * np.pi * (27 + 5 * np.sin(2 * np.pi * 0.9 * t)) * t))) * S._band(n, 90, 900, seed)
+    out = np.where((t > 1.12) & (t < 1.85), np.sin(np.pi * np.clip((t - 1.12) / 0.73, 0, 1)), 0.0); f = 760 + 130 * np.sin(2 * np.pi * 5.5 * t)
+    return _norm(_norm(rasp * e) + 0.16 * np.sin(2 * np.pi * np.cumsum(f) / S.SR) * out + 0.1 * S._band(n, 900, 3500, seed + 1) * out)
+
+
+def pluck(seed: int, f: float = 196.0) -> np.ndarray:
+    """Nota de cuerda pellizcada (de puntillas, como en los dibujos)."""
+    n = int(S.SR * 0.42); p = max(2, int(S.SR / f)); buf = np.random.default_rng(seed).uniform(-1, 1, p); buf = (buf + np.roll(buf, 1)) / 2; x = np.empty(n)
+    for a in range(0, n, p):   # cada vuelta de la cuerda, un poco más apagada
+        m = min(p, n - a); x[a:a + m] = buf[:m]; buf = 0.982 * 0.5 * (buf + np.roll(buf, 1))
+    return _norm(x * np.exp(-_t(0.42)[:n] * 5.5))
+
+
+def chatter(seed: int) -> np.ndarray:
+    """Castañeteo de dientes."""
+    x = np.zeros(int(S.SR * 0.75)); one = S.click(seed)[: int(0.03 * S.SR)]
+    for j in range(12):
+        a = int(0.058 * j * S.SR); m = min(len(one), len(x) - a); x[a:a + m] += one[:m] * (0.7 + 0.3 * (j % 2))
+    return _norm(x)
+
+
+def scribble(seed: int) -> np.ndarray:
+    """Bolígrafo sobre el papel, a trazos."""
+    t = _t(1.1)
+    return _norm(S._band(len(t), 2600, 8200, seed) * np.abs(np.sin(2 * np.pi * 4.7 * t)) ** 1.5 * np.minimum(1, (t[-1] - t) / 0.12))
+
+
+def swish(seed: int) -> np.ndarray:
+    return _norm(S.whoosh(seed, 0.24))
+
+
+MAKE = {"slap": slap, "thump": thump, "pow": pow_, "smooch": smooch, "crunch": crunch, "glug": glug, "snore": snore, "pluck": pluck,
+        "chatter": chatter, "scribble": scribble, "swish": swish}
+
+
+def events(pose: str, dur: float, *, pair: bool = False, prop: str | None = None, first: bool = False) -> list[tuple[float, str, float]]:
+    """[(segundo del GESTO, sonido, volumen)] de un gesto que dura `dur`. `first`: el gesto acaba de empezar (no venía del beat anterior)."""
+    out: list[tuple[float, str, float]] = []
+
+    def rep(t0: float, step: float, name: str, gain: float, top: int = MAX_REPS) -> None:
+        for j in range(top):
+            if t0 + j * step >= dur - 0.03:
+                break
+            out.append((t0 + j * step, name, gain * (1 - 0.06 * j)))
+
+    if pose == "punch":
+        rep(JAB_T0, 1 / JAB_HZ, "pow" if pair else "swish", 0.34 if pair else 0.16)
+    elif pose == "shove":
+        out += [(SHOVE_AT - 0.12, "swish", 0.2), (SHOVE_AT, "thump", 0.36)] if pair else [(JAB_T0, "swish", 0.16)]
+    elif pose == "high_five" and pair:
+        out.append((FIVE_AT, "slap", 0.4))
+    elif pose == "kiss":
+        out.append((0.5 if pair else 0.6, "smooch", 0.3))
+    elif pose == "hug":
+        out.append((0.28, "thump", 0.13))
+    elif pose == "pat" and pair:
+        rep(math.pi / 7.5, math.pi / 7.5, "thump", 0.12, 4)
+    elif pose == "facepalm":
+        out.append((0.3, "slap", 0.2))
+    elif pose == "clap" and not prop:
+        rep(math.pi / 2 / CLAP_W, math.pi / CLAP_W, "slap", 0.2, 8)
+    elif pose == "cheer":
+        rep(math.pi / HOP_W, math.pi / HOP_W, "thump", 0.07, 5)
+    elif pose == "jump":
+        rep(0.18, 1.0, "swish", 0.13, 3); rep(0.78, 1.0, "thump", 0.2, 3)
+    elif pose == "eat":
+        rep(BITE_AT, EAT_S, "crunch", 0.2, 3)
+    elif pose == "drink":
+        rep(0.55, 2.4, "glug", 0.2, 2)
+    elif pose == "spin":
+        out += [(0.3, "swish", 0.18), (0.95, "swish", 0.15)]
+    elif pose == "sneak":
+        rep(math.pi / SNEAK_W / 2, math.pi / SNEAK_W / 2, "pluck", 0.17, 6)   # pie arriba, pie abajo
+    elif pose in ("shiver", "cold"):
+        rep(0.15, 1.5, "chatter", 0.09, 2)
+    elif pose in ("write", "sign"):
+        rep(0.2, 1.4, "scribble", 0.1, 2)
+    elif pose in ("dead", "faint", "lie") and first:
+        out.append((0.34, "thump", 0.26))
+    elif pose == "grab":
+        out.append((0.1, "swish", 0.13))
+    return [(t, n, g) for t, n, g in out if t < dur - 0.02]
+
+
+PLUCK_HZ = (196.0, 146.8, 220.0, 164.8, 185.0)   # las notas de las puntillas, en orden
+
+
+def place(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[float, str]]:
+    """Pone los sonidos de los gestos de una escena 3D. Devuelve [(segundo, sonido)] para las pruebas."""
+    v = scene.get("visual") or {}
+    beats = v.get("beats") or []
+    start, total = scene["start"] / fps, scene["frames"] / fps
+    done: list[tuple[float, str]] = []
+    prev: dict[int, str] = {}
+    for k, b in enumerate(beats):
+        a = float(b.get("at", 0.0))
+        z = float(beats[k + 1].get("at", 0.0)) if k + 1 < len(beats) else total
+        if b.get("insert") or b.get("freeze") or z - a < 0.2 or not str(b.get("bg") or v.get("bg") or "").startswith("toon_"):
+            continue
+        g = b.get("graphic")
+        who = [x for x in (g if isinstance(g, list) else [g]) if isinstance(x, dict) and x.get("type") == "mascot"][:2]
+        slow = 4.0 if b.get("slowmo") else 1.0
+        lead = OPEN_LEAD if si == 0 and k == 0 else CUT_LEAD if k == 0 else 0.0
+        both = next((str(m.get("pose")) for m in who if m.get("pose") in TOGETHER), None)
+        for j, m in enumerate(who):
+            pose = both or str(m.get("pose") or "")
+            if both and j:
+                continue
+            pan = max(-0.35, min(0.35, (float(m.get("x") or 0.5) - 0.5) * 0.8))
+            for n, (t, name, gain) in enumerate(events(pose, (z - a) + lead, pair=len(who) > 1, prop=m.get("prop"), first=prev.get(j) != pose)):
+                at = a + (t - lead) * slow
+                if at < a - 0.02 or at >= z - 0.02:
+                    continue
+                seed = 7100 + si * 53 + k * 7 + n + 3 * j
+                x = pluck(seed, PLUCK_HZ[n % len(PLUCK_HZ)]) if name == "pluck" else MAKE[name](seed)
+                S._place(buf, x, start + at, gain * (0.8 if j else 1.0), pan)
+                done.append((round(start + at, 2), name))
+            prev[j] = pose
+        if b.get("fx") == "zzz":   # duerme: ronca mientras dura
+            for n in range(3):
+                at = a + 0.25 + 2.3 * n
+                if at + 1.0 > z:
+                    break
+                S._place(buf, snore(7900 + si * 11 + n), start + at, 0.17)
+                done.append((round(start + at, 2), "snore"))
+    return done

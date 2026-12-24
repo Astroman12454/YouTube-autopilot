@@ -16,7 +16,7 @@ type P = { pose: string; bt: number; from?: string; prop?: string; mood?: string
 type HandRig = { index: THREE.Object3D; thumb: THREE.Object3D; sx: number; sy: number; sz: number; side: number };
 type Cache = { hands: THREE.Mesh[]; arms: THREE.Object3D[]; jig: THREE.Object3D[] };
 
-const FIST = new Set(["punch", "flex", "scream", "shiver", "grab", "pull", "hang", "panic", "salute_fist", "run", "cheer"]);
+const FIST = new Set(["punch", "handshake", "flex", "scream", "shiver", "grab", "pull", "hang", "panic", "salute_fist", "run", "cheer"]);
 const STRIDE = new Set(["walk", "run", "sit", "lie", "fall", "dance", "spin"]);
 
 export const THUMB_UP: [number, number] = [0.04, 0.085];   // grosor y largo del pulgar en el gesto de pulgar arriba
@@ -128,7 +128,7 @@ let takeNear = false;
 export const setTakeNear = (v: boolean) => { takeNear = v; };
 export const TAKES = ["eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow"] as const;
 function iconTex(kind: "heart" | "money") {
-  const cv = document.createElement("canvas"); cv.width = cv.height = 128; const c = cv.getContext("2d")!;
+  const cv = document.createElement("canvas"); cv.width = cv.height = 256; const c = cv.getContext("2d")!; c.scale?.(2, 2);
   if (kind === "heart") { c.fillStyle = "#ff2a5a"; c.beginPath(); c.moveTo(64, 112); c.bezierCurveTo(-20, 50, 30, -10, 64, 34); c.bezierCurveTo(98, -10, 148, 50, 64, 112); c.fill(); c.lineWidth = 8; c.strokeStyle = "#1d1d22"; c.stroke(); }
   else { c.fillStyle = "#3ad06a"; c.beginPath(); c.arc(64, 64, 56, 0, Math.PI * 2); c.fill(); c.lineWidth = 8; c.strokeStyle = "#1d1d22"; c.stroke(); c.fillStyle = "#fff"; c.font = "900 92px Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("$", 64, 70); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
@@ -151,7 +151,7 @@ function takeRig(head: THREE.Object3D): TakeRig {
   const jaw = new THREE.Group(); jaw.position.set(c.x, c.y - 0.55 * R, c.z + 1.05 * R); g.add(jaw);
   const mouth = ball(0.42 * R, dark); mouth.scale.set(1, 1.7, 0.45); jaw.add(mouth); const tongue = ball(0.3 * R, pink); tongue.position.set(0, -0.45 * R, 0.1 * R); tongue.scale.set(1, 0.6, 0.5); jaw.add(tongue);
   const steam = [...Array(10)].map((_, i) => { const m = ball(0.26 * R, steamM); g.add(m); m.userData.side = i % 2 ? 1 : -1; return m; });
-  const icons = (["heart", "money"] as const).map((k) => [-1, 1].map((sd) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.42 * R, 0.42 * R), new THREE.MeshBasicMaterial({ map: iconTex(k), transparent: true, toneMapped: false }));
+  const icons = (["heart", "money"] as const).map((k) => [-1, 1].map((sd) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.42 * R, 0.42 * R), new THREE.MeshBasicMaterial({ map: iconTex(k), transparent: true, alphaTest: 0.5, toneMapped: false }));   // alphaTest: las esquinas transparentes dejaban un cuadrado de tinta alrededor de cada ojo (24-12-2026)
     m.position.set(c.x + sd * 0.33 * R, c.y + 0.12 * R, c.z + 1.02 * R); g.add(m); return m; }));
   return { g, pop, jaw, steam, icons, R, c };
 }
@@ -371,22 +371,39 @@ export function buildDizzy(scene: THREE.Scene) {
 export const dizzyOn = (pose: string, take: string | undefined, bt: number) =>
   (pose === "fall" && bt > 0.9) || pose === "lie" || (take === "flat" && bt > 0.75 && bt < 2.5);
 
-/** Símbolos de dibujos que saltan sobre la cabeza al empezar el beat: «!» (susto), «?» (confuso), «#!» (enfado), «♥» (amor). */
-const EMA: Record<string, [string, string]> = { shock: ["!", "#ff2a2a"], scared: ["!!", "#ff2a2a"], confused: ["?", "#2a8ad6"], angry: ["#!", "#1d1d22"], love: ["♥", "#ff3a7a"] };
+/** Lo que se dibuja DESPUÉS de la tinta (24-12-2026): los signos y la estrella de golpe no dejan huella de profundidad, así que las líneas de tinta de
+ *  lo que hay detrás (ladrillos, guirnaldas) les pasaban por encima. Van en su capa y se pintan al final, sobre la imagen terminada. */
+export const OVER_INK = 30;
+export function overInk(scene: THREE.Scene, o: THREE.Object3D) { o.layers.set(OVER_INK); (scene.userData.sobre ??= []).push(o); }
+
+/** Símbolos de dibujos que saltan sobre la cabeza al empezar el beat: «!» (susto), «?» (confuso), «#@!» (enfado), «♥» (amor). Dibujados a mano
+ *  (24-12-2026: eran letras de Arial con un borde blanco cuadrado): relleno vivo, brillo, tinta gruesa y halo blanco. */
+const EMA: Record<string, [string, string]> = { shock: ["!", "#ff3b30"], scared: ["!!", "#ff3b30"], confused: ["?", "#37a6ff"], angry: ["#@!", "#ff5a1f"], love: ["♥", "#ff3a7a"] };
+function drawSign(c: CanvasRenderingContext2D, txt: string, col: string) {
+  c.lineJoin = "round"; c.lineCap = "round"; const both = (path: () => void) => { for (const [w, k] of [[46, "#ffffff"], [26, "#14141a"]] as [number, string][]) { c.lineWidth = w; c.strokeStyle = k; path(); c.stroke(); } c.fillStyle = col; path(); c.fill(); };
+  if (txt[0] === "!") {   // cuña que se estrecha hacia abajo y su punto; dos, abiertas en «V»
+    const one = (x: number, a: number, k: number) => { c.save(); c.translate(x, 128); c.rotate(a); c.scale(k, k);
+      both(() => { c.beginPath(); c.moveTo(-27, -92); c.quadraticCurveTo(0, -106, 27, -92); c.lineTo(13, 34); c.quadraticCurveTo(0, 44, -13, 34); c.closePath(); }); both(() => { c.beginPath(); c.arc(0, 78, 19, 0, Math.PI * 2); });
+      c.fillStyle = "rgba(255,255,255,.62)"; c.beginPath(); c.moveTo(-16, -84); c.lineTo(-6, -88); c.lineTo(-5, 6); c.lineTo(-9, 6); c.closePath(); c.fill(); c.restore(); };
+    if (txt.length > 1) { one(88, -0.13, 0.86); one(170, 0.15, 0.86); } else one(128, 0.1, 1);
+  } else if (txt === "♥") { both(() => { c.beginPath(); c.moveTo(128, 206); c.bezierCurveTo(20, 132, 40, 44, 92, 48); c.bezierCurveTo(114, 50, 126, 68, 128, 84); c.bezierCurveTo(130, 68, 142, 50, 164, 48); c.bezierCurveTo(216, 44, 236, 132, 128, 206); c.closePath(); });
+    c.fillStyle = "rgba(255,255,255,.7)"; c.beginPath(); c.ellipse(82, 84, 13, 21, 0.6, 0, Math.PI * 2); c.fill();
+  } else { c.save(); c.translate(128, 132); c.rotate(-0.08); let fs = 190; c.font = `900 ${fs}px Montserrat, Arial`; const w = c.measureText(txt).width || 100; if (w > 184) { fs *= 184 / w; c.font = `900 ${fs}px Montserrat, Arial`; } c.textAlign = "center"; c.textBaseline = "middle";
+    for (const [lw, k] of [[46, "#ffffff"], [26, "#14141a"]] as [number, string][]) { c.lineWidth = lw * Math.min(1, fs / 130); c.strokeStyle = k; c.strokeText(txt, 0, 0); } c.fillStyle = col; c.fillText(txt, 0, 0); c.restore(); }
+}
 export function buildEmanata(scene: THREE.Scene, hide: Set<THREE.Material>) {
   const sprites: Record<string, THREE.Sprite> = {};
   Object.entries(EMA).forEach(([k, [txt, col]]) => {
-    const cv = document.createElement("canvas"); cv.width = cv.height = 128; const c = cv.getContext("2d")!;
-    c.font = "900 104px Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineWidth = 12; c.strokeStyle = "#ffffff"; c.strokeText(txt, 64, 68); c.fillStyle = col; c.fillText(txt, 64, 68);
+    const cv = document.createElement("canvas"); cv.width = cv.height = 256; const c = cv.getContext("2d")!; drawSign(c, txt, col);
     const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
     const mat = new THREE.SpriteMaterial({ map: tex, depthTest: false, toneMapped: false }); hide.add(mat);
-    const s = new THREE.Sprite(mat); s.visible = false; s.userData.air = true; s.renderOrder = 10; scene.add(s); sprites[k] = s;
+    const s = new THREE.Sprite(mat); s.visible = false; s.userData.air = true; s.renderOrder = 10; scene.add(s); overInk(scene, s); sprites[k] = s;
   });
   return { update(mood: string | undefined, p: THREE.Vector3 | null, bt: number, side: number) {
     Object.entries(sprites).forEach(([k, s]) => {
       s.visible = !!p && k === mood && bt < 1.1; if (!s.visible || !p) return;
       const sp = popScale(bt * 1.4), out = bt > 0.85 ? Math.max(0, 1 - (bt - 0.85) / 0.25) : 1;
-      s.position.set(p.x + side * 0.54, p.y - 0.32 + 0.1 * sp, p.z + 0.1); s.scale.setScalar(0.42 * sp * out);   // al lado de la cabeza (24-12-2026): encima caía detrás del titular y se leía «#I FLY IN»
+      s.position.set(p.x + side * 0.54, p.y - 0.32 + 0.1 * sp, p.z + 0.1); s.scale.setScalar((k === "angry" || k === "scared" ? 0.62 : 0.54) * sp * out);   // al lado de la cabeza (24-12-2026): encima caía detrás del titular y se leía «#I FLY IN»
     });
   } };
 }
@@ -399,7 +416,7 @@ export function buildPow(scene: THREE.Scene, hide: Set<THREE.Material>) {
   const star = (R: number, r: number, col: string, line: number) => { c.beginPath(); for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, q = i % 2 ? r : R * (0.82 + 0.18 * rnd(i, 3)); c[i ? "lineTo" : "moveTo"](128 + Math.cos(a) * q, 128 + Math.sin(a) * q); } c.closePath(); c.fillStyle = col; c.fill(); if (line) { c.lineWidth = line; c.lineJoin = "round"; c.strokeStyle = "#14141a"; c.stroke(); } };
   star(118, 74, "#ffd23a", 9); star(70, 42, "#ffffff", 0);
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; const mat = new THREE.SpriteMaterial({ map: tex, depthTest: false, toneMapped: false }); hide.add(mat);
-  const s = new THREE.Sprite(mat); s.visible = false; s.userData.air = true; s.renderOrder = 11; scene.add(s);
+  const s = new THREE.Sprite(mat); s.visible = false; s.userData.air = true; s.renderOrder = 11; scene.add(s); overInk(scene, s);
   return { update(p: THREE.Vector3 | null, u: number) { s.visible = !!p && u >= 0 && u < POW_S; if (!s.visible || !p) return; const v = u / POW_S; s.position.copy(p); mat.rotation = 0.35 * v; s.scale.setScalar(0.95 * (v < 0.3 ? 0.55 + 0.45 * (v / 0.3) : v < 0.65 ? 1 : 1 - (v - 0.65) / 0.35 * 0.85)); } };
 }
 

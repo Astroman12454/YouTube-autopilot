@@ -5,7 +5,7 @@ import * as THREE from "three";
  *  rodales y briznas, losas de hormigón con juntas, grietas y manchas, arena con ondas, nieve con ventisqueros, tierra con piedrecitas.
  *  El tipo sale del color (`groundKind`). Una textura por tipo, compartida por todos los sitios. */
 export type GroundKind = "grass" | "paved" | "sand" | "snow" | "dirt";
-export const GROUND_TILE_M = 12;
+export const GROUND_TILE_M = 12, GROUND_K = 4;
 export const groundKind = (c: number): GroundKind => {
   const r = ((c >> 16) & 255) / 255, g = ((c >> 8) & 255) / 255, b = (c & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), sat = mx - mn;
   if (mn > 0.8 && b >= r - 0.02) return "snow";   // blanco frío: una terraza color crema (la villa con piscina) salía con pisadas en la nieve
@@ -17,8 +17,10 @@ export const groundKind = (c: number): GroundKind => {
 const cache = new Map<GroundKind, THREE.Texture>();
 export function groundTexture(kind: GroundKind): THREE.Texture | null {
   if (cache.has(kind)) return cache.get(kind)!;
-  const S = 512, cv = document.createElement("canvas"); cv.width = cv.height = S; const c = cv.getContext("2d")!;
+  // NÍTIDO (24-12-2026): 512 puntos para 12 m eran 43 por metro y el vídeo enseña 400: juntas y grietas salían borrosas y dentadas en primer término
+  const S = 512, K = GROUND_K, cv = document.createElement("canvas"); cv.width = cv.height = S * K; const c = cv.getContext("2d")!;
   if (typeof c.ellipse !== "function") return null;   // lienzo mínimo de las pruebas en Node
+  c.scale?.(K, K);
   let seed = { grass: 11, paved: 23, sand: 37, snow: 41, dirt: 53 }[kind];
   const R = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
   // todo se pinta 9 veces desplazado para que la textura case en los bordes al repetirse
@@ -36,11 +38,11 @@ export function groundTexture(kind: GroundKind): THREE.Texture | null {
     c.fillStyle = "rgba(0,0,0,.20)"; for (let i = 0; i < N; i++) { c.fillRect(i * q - 1, 0, 2.5, S); c.fillRect(0, i * q - 1, S, 2.5); }   // juntas
     c.fillStyle = "rgba(255,255,255,.12)"; for (let i = 0; i < N; i++) { c.fillRect(i * q + 1.5, 0, 1.2, S); c.fillRect(0, i * q + 1.5, S, 1.2); }
     for (let i = 0; i < 7; i++) { let x = R() * S, y = R() * S; const pts: [number, number][] = [[x, y]]; for (let k = 0; k < 5; k++) { x += (R() - 0.5) * 46; y += 8 + R() * 26; pts.push([x, y]); } line(pts, 1.1, "rgba(0,0,0,.24)"); }   // grietas
-    for (let i = 0; i < 16; i++) blob(R() * S, R() * S, 8 + R() * 30, 5 + R() * 16, R() * 3, R() < 0.7 ? "rgba(0,0,0,.05)" : "rgba(255,255,255,.07)");   // manchas
-    for (let i = 0; i < 260; i++) { c.fillStyle = "rgba(0,0,0,.10)"; c.fillRect(R() * S, R() * S, 1.5, 1.5); }   // grano
+    for (let i = 0; i < 26; i++) { const x = R() * S, y = R() * S, r = 4 + R() * 9, dk = R() < 0.6; for (let k = 0; k < 4; k++) blob(x + (R() - 0.5) * r * 1.6, y + (R() - 0.5) * r * 1.2, r * (0.4 + R() * 0.6), r * (0.3 + R() * 0.45), R() * 3, dk ? "rgba(0,0,0,.028)" : "rgba(255,255,255,.04)"); }   // manchas pequeñas e irregulares (los óvalos grandes parecían agujeros)
+    for (let i = 0; i < 420; i++) blob(R() * S, R() * S, 0.35 + R() * 0.75, 0.3 + R() * 0.45, R() * 3, R() < 0.7 ? "rgba(0,0,0,.13)" : "rgba(255,255,255,.16)");   // gravilla
   } else if (kind === "sand") {
-    for (let i = 0; i < 26; i++) { const y = (i / 26) * S + R() * 8, a = 4 + R() * 6, p = R() * 6; const pts: [number, number][] = []; for (let x = -20; x <= S + 20; x += 16) pts.push([x, y + Math.sin(x * 0.035 + p) * a]); line(pts, 2 + R() * 2, R() < 0.5 ? "rgba(0,0,0,.06)" : "rgba(255,255,255,.12)"); }   // ondas del viento
-    for (let i = 0; i < 300; i++) { c.fillStyle = `rgba(60,30,0,${(0.06 + R() * 0.1).toFixed(2)})`; c.fillRect(R() * S, R() * S, 1.6, 1.6); }
+    for (let i = 0; i < 26; i++) { const y = (i / 26) * S + R() * 8, a = 4 + R() * 6, p = R() * 6; const pts: [number, number][] = []; for (let x = -20; x <= S + 20; x += 16) pts.push([x, y + Math.sin(x * 0.035 + p) * a]); const lo = R() < 0.5; line(pts, 0.8 + R() * 1.2, lo ? "rgba(90,60,10,.055)" : "rgba(255,255,255,.14)"); if (lo) line(pts.map(([x, q]) => [x, q + 1.3] as [number, number]), 1, "rgba(255,255,255,.12)"); }   // ondas del viento, finas y con su brillo
+    for (let i = 0; i < 380; i++) blob(R() * S, R() * S, 0.4 + R() * 0.7, 0.3 + R() * 0.5, R() * 3, `rgba(60,30,0,${(0.08 + R() * 0.12).toFixed(2)})`);
     for (let i = 0; i < 10; i++) blob(R() * S, R() * S, 3 + R() * 4, 2 + R() * 3, R() * 3, "rgba(0,0,0,.14)");   // piedrecitas
   } else if (kind === "snow") {
     for (let i = 0; i < 30; i++) blob(R() * S, R() * S, 40 + R() * 80, 12 + R() * 26, (R() - 0.5) * 0.5, R() < 0.6 ? "rgba(90,120,180,.07)" : "rgba(255,255,255,.14)");   // ventisqueros
@@ -100,7 +102,6 @@ export function floorTexture(kind: FloorKind) {
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { c.fillStyle = `rgba(${(i + j) % 2 ? "0,0,0" : "255,255,255"},0.04)`; c.fillRect(i * q, j * q, q, q); }
       for (let i = 0; i < 1400; i++) { c.fillStyle = R() < 0.5 ? "rgba(0,0,0,.10)" : "rgba(255,255,255,.18)"; c.fillRect(R() * S, R() * S, 2, 2); }
       c.fillStyle = "rgba(0,0,0,.12)"; for (let i = 0; i <= n; i++) { c.fillRect(i * q - 1, 0, 2, S); c.fillRect(0, i * q - 1, S, 2); }
-      for (let i = 0; i < 8; i++) { c.fillStyle = "rgba(0,0,0,.05)"; c.beginPath(); c.ellipse(R() * S, R() * S, 30 + R() * 60, 10 + R() * 20, R() * 3, 0, Math.PI * 2); c.fill(); }
     } else {   // moqueta: fibra fina y un dibujo suave de rombos
       for (let i = 0; i < 5000; i++) { c.fillStyle = R() < 0.5 ? "rgba(0,0,0,.07)" : "rgba(255,255,255,.09)"; c.fillRect(R() * S, R() * S, 1.5, 1.5); }
       c.strokeStyle = "rgba(0,0,0,.06)"; c.lineWidth = 3; for (let i = -S; i < 2 * S; i += 64) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i + S, S); c.stroke(); c.beginPath(); c.moveTo(i, S); c.lineTo(i + S, 0); c.stroke(); }
@@ -112,7 +113,7 @@ export function floorTexture(kind: FloorKind) {
 export function wallTexture(wallH: number) {
   return paint(`wall-${wallH}`, 512, 1024, (c, R) => {
     const W = 512, H = 1024, py = H / wallH;   // píxeles por metro
-    for (let i = 0; i < 60; i++) { c.fillStyle = R() < 0.5 ? "rgba(0,0,0,.035)" : "rgba(255,255,255,.06)"; c.beginPath(); c.ellipse(R() * W, R() * H, 40 + R() * 90, 30 + R() * 70, R() * 3, 0, Math.PI * 2); c.fill(); }
+    // pintura lisa (24-12-2026): los sesenta óvalos de «matices», de hasta dos metros, se leían como hojas o sombras gigantes en la pared
     const y0 = H - 1.0 * py;   // friso hasta 1 m
     c.fillStyle = "rgba(60,35,10,.30)"; c.fillRect(0, y0, W, H - y0);
     for (let x = 0; x < W; x += W / 8) { c.fillStyle = "rgba(0,0,0,.18)"; c.fillRect(x, y0, 2, H - y0); c.fillStyle = "rgba(255,255,255,.10)"; c.fillRect(x + 3, y0, 1.5, H - y0); }

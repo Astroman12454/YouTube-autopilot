@@ -33,7 +33,7 @@ ANCHORS = [
     ("r.setRenderTarget(rt); r.render(p.scene, p.cam); } p.quad.material = p.mat;\n", 'r.setRenderTarget(rt); r.render(p.scene, p.cam); } p.quad.material = p.mat; __m("resplandor");\n'),
     ("    r.setRenderTarget(p.rtN); r.render(s, c);\n", '    r.setRenderTarget(p.rtN); r.render(s, c); __m("normales");\n'),
     # tinta, luz y color + el suavizado de bordes sobre la imagen terminada (24-12-2026)
-    ("r.setRenderTarget(null); r.render(p.scene, p.cam); p.quad.material = p.mat;\n}\n", 'r.setRenderTarget(null); r.render(p.scene, p.cam); p.quad.material = p.mat; __m("pase_final");\n}\n'),
+    ("r.setRenderTarget(null); r.render(p.scene, p.cam); p.quad.material = p.mat;\n  // signos y estrella", 'r.setRenderTarget(null); r.render(p.scene, p.cam); p.quad.material = p.mat; __m("pase_final");\n  // signos y estrella'),
     ("    if (rRef.current && key === last.current) return;\n",
      '    if (rRef.current && key === last.current) { console.log("PERF " + JSON.stringify({ rep: 1, now: Date.now() })); return; }\n'),
     ("      renderCavity(rRef.current, p, b.s, c);\n",

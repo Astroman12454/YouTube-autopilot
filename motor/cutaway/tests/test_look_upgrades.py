@@ -168,7 +168,8 @@ def test_beat_objects_are_removed():
     toon = (SRC / "Toon3D.tsx").read_text()
     for n in ("fireworks", "boom", "zap", "stream", "clones", "smashObj", "ride"):
         assert f"const {n} = useMemo(() => owned(b.s," in toon, n
-    assert "[fireworks, boom, zap, stream, clones, smashObj, ride, stink, breach, dustFx, poleObj, feetFx].forEach((o) => drop_(o))" in toon
+    for n in ("fireworks", "boom", "zap", "stream", "clones", "smashObj", "ride", "stink", "breach", "dustFx", "poleObj", "feetFx"):
+        assert f"useLayoutEffect(() => () => drop_({n}), [{n}]);" in toon, n   # cada cosa, cuando cambia ella (24-12-2026): con la limpieza común, al salir el público desaparecía el cubo
 
 
 def test_gags_drive_cover():
@@ -297,4 +298,4 @@ def test_sides_are_dressed():
     dr = (SRC / "Dressing.ts").read_text()
     assert "function sideFill" in dr and "added += sideFill(" in dr          # franjas laterales (antes solo |x| < 3,2 m)
     assert "function sideWallDecor" in dr and "sideWallDecor(A, k, b, seed, posterTheme(text))" in dr   # cuadros en las paredes de los lados
-    assert "function sideGround" in dr and "sideGround(A, k, b.stand, seed)" in dr   # suelo de los lados con matices
+    assert "function sideGround" in dr and "sideGround(A, k, b.stand, seed, sk)" in dr   # suelo de los lados con matices

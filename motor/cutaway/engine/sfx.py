@@ -808,6 +808,8 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, c
         if v.get("kind") == "info" and v.get("beats"):
             _toon_weather(buf, s, si, fps)
             _toon_foley(buf, s, si, fps)
+            from . import foley
+            foley.place(buf, s, si, fps)   # sonido de los gestos (24-12-2026)
             _toon_stage(buf, s, si, fps)
             _toon_viral(buf, s, si, fps)
         if v.get("kind") == "info":   # cada cambio de titular: barrido suave; golpes en tonos de alarma y en impactos

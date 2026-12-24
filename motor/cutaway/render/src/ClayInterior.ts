@@ -18,11 +18,9 @@ export function roomKey(scene: THREE.Scene, ceiling: THREE.Mesh, room: Room) {
   cam.updateProjectionMatrix();
   key.shadow.normalBias = 0.012;
   key.shadow.bias = -0.00022;
-  key.intensity *= 0.83;
-  for (const light of scene.children) {
-    if (light instanceof THREE.HemisphereLight) light.intensity *= 0.79;
-    if (light instanceof THREE.AmbientLight) light.intensity *= 0.72;
-  }
+  // 24-12-2026: aquí se bajaba la luz de TODOS los interiores (principal ×0,83, ambiente ×0,79 y ×0,72) para que las paredes claras no se
+  // quemaran. Desde que cada superficie tiene su tope de luz (`softExposure`), eso solo dejaba las paredes blancas en gris cemento y los
+  // colores apagados: fuera. La sala va con la luz con la que está hecha.
 }
 
 /** La misma lista gobierna las luminarias físicas y la luz que rebota
