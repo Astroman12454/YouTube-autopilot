@@ -6,13 +6,13 @@ from cutaway.engine import validate
 TOON = (Path(__file__).parents[1] / "render/src/Toon3D.tsx").read_text(encoding="utf-8")
 
 
-def test_glow_is_computed_once_at_quarter_resolution():
-    # el pase final ya no toma 12 muestras por píxel: lee el resplandor calculado antes en 1/16 de los píxeles
-    assert "rtG = new THREE.WebGLRenderTarget(Math.round(w / 4), Math.round(h / 4)" in TOON
+def test_glow_is_computed_once_at_low_resolution():
+    # el pase final no toma muestras: lee el resplandor calculado antes en pequeño y ya desenfocado (24-12-2026: antes, 12 puntos sueltos)
+    assert "const rtB = small(4), rtH = small(8), rtV = small(8), rtW = small(8), rtG = small(8)" in TOON
     assert "vec3 glow(){ return texture2D(tG, vUv).rgb; }" in TOON
-    assert "p.quad.material = p.gmat; r.setRenderTarget(p.rtG); r.render(p.scene, p.cam); p.quad.material = p.mat;" in TOON
+    assert "for (const [m, rt] of p.steps) { p.quad.material = m; r.setRenderTarget(rt); r.render(p.scene, p.cam); } p.quad.material = p.mat;" in TOON
     final = TOON.split("const mat = new THREE.ShaderMaterial")[1].split("depthTest: false")[0]
-    assert "2.39996" not in final.split("LOOK_GLSL_DEPTH")[1]   # la espiral de 12 muestras solo queda en gmat (y en el desenfoque)
+    assert "2.39996" not in final.split("LOOK_GLSL_DEPTH")[1]   # la espiral de 12 muestras solo queda en el desenfoque de fondo
 
 
 def test_ink_line_varies_and_inner_lines_are_coloured():
@@ -127,7 +127,8 @@ def test_house_planks_and_drive_in_movie():
     """21-12-2026: las tablas de la casa sobresalían en las esquinas redondeadas (girando la cámara parecía una torre con aros) y la
     pantalla del autocine estaba en blanco."""
     kit = (Path(__file__).parents[1] / "render/src/KitSets.ts").read_text(encoding="utf-8")
-    assert "fw = 2.6 - 2 * rc, fd = 2.2 - 2 * rc" in TOON and "this.box(2.62, 0.025, 2.22" not in TOON
+    house = (Path(__file__).parents[1] / "render/src/Pieces2.ts").read_text(encoding="utf-8")
+    assert "suburbHouse(this, g, {" in TOON and "rows.push([2 * hw, 0.018, 0.002, 0, y, s * (F + 0.005)])" in house   # tablas planas, pegadas a cada cara (24-12-2026)
     assert "function moviePicture(" in kit and "if (o.movie) moviePicture(" in kit
     assert '"movie": true' in (Path(__file__).parents[1] / "render/src/kit_places.json").read_text(encoding="utf-8")
 
@@ -258,4 +259,4 @@ def test_capture_and_final_encode_quality():
 def test_hd_3d_norm_keeps_effects_in_reference_pixels():
     """21-12-2026: el 3D se dibuja a tamaño final; tinta, resplandor y nitidez se miden en píxeles de 810 de ancho."""
     assert 'const Qr = () => (has("hd_3d") ? 1 : Q);' in TOON and "W * Q," not in TOON.replace("Math.min(w, W * Q)", "")
-    assert "const rw = Math.min(w, W * Q), rh = Math.min(h, H * Q);" in TOON and TOON.count("1 / rw, 1 / rh") == 2
+    assert "const rw = Math.min(w, W * Q), rh = Math.min(h, H * Q);" in TOON and TOON.count("1 / rw, 1 / rh") == 1

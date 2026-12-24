@@ -67,7 +67,7 @@ def test_salto_de_tiempo_a_camara_rapida():
 def test_los_objetos_con_cara_parpadean():
     """24-12-2026: el abeto hijo de Rocco salía en el 40 % del vídeo como una estatua. Vale para toda pieza con dos ojos."""
     kit = (RENDER / "src/KitSets.ts").read_text(encoding="utf-8")
-    assert kit.count("withFaceLife(k, ") == 2 and "f(A, k, X, z, ry ?? 0, o ?? {}));" in kit
+    assert kit.count("withFaceLife(k, ") == 2 and "f(A, k, X, Z, ry ?? 0, o ?? {}));" in kit
     assert "arms.forEach(([a, sd])" in kit
 
 

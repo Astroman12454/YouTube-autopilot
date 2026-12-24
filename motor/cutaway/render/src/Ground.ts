@@ -8,7 +8,7 @@ export type GroundKind = "grass" | "paved" | "sand" | "snow" | "dirt";
 export const GROUND_TILE_M = 12;
 export const groundKind = (c: number): GroundKind => {
   const r = ((c >> 16) & 255) / 255, g = ((c >> 8) & 255) / 255, b = (c & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), sat = mx - mn;
-  if (mn > 0.8) return "snow";
+  if (mn > 0.8 && b >= r - 0.02) return "snow";   // blanco frío: una terraza color crema (la villa con piscina) salía con pisadas en la nieve
   if (g >= r && g > b && sat > 0.12) return "grass";
   if (sat < 0.12) return "paved";
   if (r > g && g > b) return mx > 0.72 ? "sand" : "dirt";

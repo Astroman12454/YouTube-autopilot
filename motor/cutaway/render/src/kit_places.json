@@ -960,6 +960,36 @@
    "ceilH": 6.0,
    "props": [
     [
+     "stained_glass",
+     -1.75,
+     -11.86,
+     0,
+     {
+      "i": 0
+     }
+    ],
+    [
+     "stained_glass",
+     1.75,
+     -11.86,
+     0,
+     {
+      "i": 3
+     }
+    ],
+    [
+     "stained_glass",
+     0,
+     -11.86,
+     0,
+     {
+      "w": 1.5,
+      "h": 3.2,
+      "y": 1.6,
+      "i": 5
+     }
+    ],
+    [
      "stage",
      0,
      -10.8,
@@ -2387,7 +2417,8 @@
      {
       "w": 10,
       "d": 4,
-      "h": 0.9
+      "h": 0.9,
+      "drape": true
      }
     ],
     [
@@ -3872,54 +3903,49 @@
    "props": [
     [
      "fountain",
-     0,
-     -7
+     -0.9,
+     -9.4
     ],
     [
      "park_bench",
+     1.95,
+     -4.6,
+     -0.35
+    ],
+    [
+     "dog",
+     -1.7,
      -3.6,
-     -2.6,
-     0.3
-    ],
-    [
-     "park_bench",
-     3.6,
-     -2.6,
-     -0.3
+     -0.9
     ],
     [
      "tree",
-     -8,
-     -8
+     -5.2,
+     -15.5
     ],
     [
      "tree",
-     8,
-     -9,
+     4.4,
+     -11,
      0,
      {
       "s": 1.9
      }
     ],
     [
-     "tree",
-     -10,
-     -2
-    ],
-    [
      "lamp",
-     5.2,
-     -4.5
+     -2.5,
+     -5.6
     ],
     [
      "trash_can",
-     -5.6,
-     -1.4
+     2.6,
+     -6.6
     ],
     [
      "bush",
-     9,
-     -2
+     3.0,
+     -8.6
     ]
    ]
   },
@@ -3990,8 +4016,8 @@
    "props": [
     [
      "tent",
-     -3.0,
-     -4.5,
+     -1.95,
+     -6.0,
      0.3,
      {
       "c": "#e8862a"
@@ -3999,25 +4025,19 @@
     ],
     [
      "campfire",
-     1.0,
-     -3.0
+     1.75,
+     -4.4
     ],
     [
      "logs",
-     2.8,
-     -2.2,
-     1.2
-    ],
-    [
-     "logs",
-     -0.6,
-     -1.2,
-     0.1
+     2.4,
+     -6.2,
+     0.2
     ],
     [
      "cooler",
-     3.4,
-     -4.8,
+     -1.6,
+     -3.4,
      0,
      {
       "c": "#3a8ad6"
@@ -4025,13 +4045,13 @@
     ],
     [
      "pine",
-     -8,
-     -7
+     -4.6,
+     -10
     ],
     [
      "pine",
-     7,
-     -8,
+     4.4,
+     -10,
      0,
      {
       "s": 1.7
@@ -4039,13 +4059,17 @@
     ],
     [
      "pine",
-     -10,
-     -2
+     -8,
+     -6
     ],
     [
      "pine",
-     10,
-     -3
+     0.4,
+     -14,
+     0,
+     {
+      "s": 1.6
+     }
     ]
    ]
   },
@@ -4061,51 +4085,45 @@
    "props": [
     [
      "barn",
-     -3,
-     -14
+     -1.4,
+     -15.5
     ],
     [
      "silo",
-     4.5,
-     -14
-    ],
-    [
-     "hay",
-     3.2,
-     -4.0,
-     0.3
-    ],
-    [
-     "hay",
-     4.6,
-     -3.6,
-     -0.2
+     4.4,
+     -16
     ],
     [
      "cow",
-     -3.2,
-     -4.8,
-     0.5
+     -1.85,
+     -5.4,
+     -0.5
     ],
     [
      "tractor",
-     7.5,
-     -7.5,
-     -0.6
+     2.4,
+     -7.4,
+     -0.7
+    ],
+    [
+     "hay",
+     1.85,
+     -3.9,
+     0.3
     ],
     [
      "fence",
-     -12,
-     -8,
+     -11,
+     -9.6,
      0,
      {
-      "w": 7
+      "w": 22
      }
     ],
     [
      "tree",
-     -11,
-     -12,
+     -9,
+     -13,
      0,
      {
       "s": 1.9
@@ -4190,6 +4208,11 @@
    "floor": "#c88a5a",
    "props": [
     [
+     "ball_field",
+     0,
+     0
+    ],
+    [
      "fence",
      -10,
      -14,
@@ -4199,23 +4222,23 @@
      }
     ],
     [
-     "bench",
-     -6.5,
-     -4,
-     0.8,
-     {
-      "w": 3
-     }
-    ],
-    [
      "scoreboard",
-     7,
-     -16,
-     -0.3,
+     2.6,
+     -17,
+     -0.12,
      {
       "text": [
        "INNING 9  0 - 0"
       ]
+     }
+    ],
+    [
+     "bench",
+     -2.4,
+     -7.4,
+     0.5,
+     {
+      "w": 1.8
      }
     ],
     [
@@ -4230,15 +4253,15 @@
      }
     ],
     [
-     "cone",
-     0,
-     -6
+     "cooler",
+     -2.4,
+     -4.4
     ]
    ]
   },
   {
    "name": "golf",
-   "desc": "golf course green: flag, sand bunker, pond, golf cart",
+   "desc": "golf course green: flag, golf cart with a golf bag, pond, trees",
    "indoor": false,
    "ground": "#5ac04a",
    "sky": [
@@ -4248,32 +4271,34 @@
    "props": [
     [
      "golf_flag",
-     0.6,
-     -7.5
+     -1.6,
+     -5.4
+    ],
+    [
+     "golf_cart",
+     2.0,
+     -6.6,
+     -0.6
     ],
     [
      "water",
-     6,
-     -14,
+     4,
+     -13,
      0,
      {
-      "w": 10,
-      "d": 6
+      "w": 8,
+      "d": 5
      }
     ],
     [
-     "car",
-     -6,
-     -5,
-     0.5,
-     {
-      "c": "#f4f4f2"
-     }
+     "bush",
+     -3.4,
+     -10
     ],
     [
      "tree",
-     -10,
-     -12,
+     -5.0,
+     -14,
      0,
      {
       "s": 1.9
@@ -4281,18 +4306,13 @@
     ],
     [
      "tree",
-     11,
-     -6
-    ],
-    [
-     "bush",
-     -4,
-     -12
+     5.6,
+     -17
     ],
     [
      "flag",
-     9,
-     -12,
+     3.2,
+     -10,
      0,
      {
       "h": 2
@@ -4308,39 +4328,39 @@
    "props": [
     [
      "pool",
-     1.5,
-     -6.5,
+     1.4,
+     -8.0,
      0,
      {
-      "w": 7,
-      "d": 3.6
+      "w": 4.6,
+      "d": 2.8
      }
     ],
     [
      "grill",
-     -4.2,
-     -3.0,
-     0.4
+     -1.7,
+     -4.4,
+     0.35
     ],
     [
      "lounger",
-     6.2,
-     -3.2,
-     -0.3,
+     2.2,
+     -4.6,
+     -0.35,
      {
       "c": "#3a8ad6"
      }
     ],
     [
      "picnic",
-     -5.5,
-     -7.5,
+     -2.7,
+     -8.2,
      0.2
     ],
     [
      "house",
-     0,
-     -18,
+     0.4,
+     -17,
      0,
      {
       "c": "#e8d8b8"
@@ -4349,25 +4369,16 @@
     [
      "fence",
      -12,
-     -11,
+     -12,
      0,
      {
-      "w": 6
-     }
-    ],
-    [
-     "fence",
-     6,
-     -11,
-     0,
-     {
-      "w": 6
+      "w": 24
      }
     ],
     [
      "tree",
-     -10,
-     -6
+     -6.5,
+     -15.5
     ]
    ]
   },
@@ -4583,18 +4594,18 @@
    "props": [
     [
      "car",
-     -4,
-     -9,
-     0.6,
+     -2.3,
+     -8.4,
+     0.7,
      {
       "c": "#8a6a4a"
      }
     ],
     [
      "car",
-     3.5,
-     -10,
-     -0.4,
+     3.4,
+     -13,
+     -0.5,
      {
       "c": "#6a7a8a",
       "truck": true
@@ -4602,8 +4613,8 @@
     ],
     [
      "tire_stack",
-     -1,
-     -5,
+     -1.8,
+     -4.6,
      0,
      {
       "n": 5
@@ -4611,13 +4622,13 @@
     ],
     [
      "tire_stack",
-     0.2,
-     -5.6
+     2.0,
+     -5.0
     ],
     [
      "tire_stack",
-     5.5,
-     -4.6,
+     2.6,
+     -6.6,
      0,
      {
       "n": 3
@@ -4625,9 +4636,9 @@
     ],
     [
      "dumpster",
-     -6.5,
-     -4,
-     0.8,
+     -4.6,
+     -12,
+     0.3,
      {
       "c": "#8a4a2a"
      }
@@ -4729,13 +4740,13 @@
    "props": [
     [
      "cactus",
-     -4,
-     -6
+     -2.1,
+     -6.0
     ],
     [
      "cactus",
-     5,
-     -9,
+     3.3,
+     -9.6,
      0,
      {
       "s": 1.3
@@ -4743,8 +4754,8 @@
     ],
     [
      "cactus",
-     -9,
-     -12,
+     -5.2,
+     -13,
      0,
      {
       "s": 1.5
@@ -4752,23 +4763,23 @@
     ],
     [
      "rock",
-     2.5,
-     -4.2
+     2.2,
+     -5.0
     ],
     [
      "rock",
-     -6.5,
-     -3.2,
+     -4.6,
+     -7.6,
      0,
      {
-      "s": 1.4
+      "s": 1.2
      }
     ],
     [
      "sign_post",
-     6.5,
-     -3.8,
-     -0.3,
+     1.75,
+     -7.0,
+     -0.15,
      {
       "text": "NEXT GAS 99 MI",
       "c": "#2a8a4a"
@@ -4776,8 +4787,8 @@
     ],
     [
      "car",
-     -1,
-     -11,
+     -0.6,
+     -12,
      1.2,
      {
       "c": "#d8a050",
@@ -4800,12 +4811,12 @@
    "props": [
     [
      "snowman",
-     -2.6,
-     -3.4
+     -1.8,
+     -4.4
     ],
     [
      "house",
-     2,
+     0.8,
      -15,
      0,
      {
@@ -4816,8 +4827,8 @@
     ],
     [
      "pine",
-     -8,
-     -6,
+     -4.2,
+     -9,
      0,
      {
       "c": "#2a6a4a"
@@ -4825,8 +4836,8 @@
     ],
     [
      "pine",
-     8,
-     -7,
+     4.6,
+     -10,
      0,
      {
       "c": "#2a6a4a",
@@ -4835,22 +4846,22 @@
     ],
     [
      "pine",
-     -11,
-     -12
+     -7,
+     -14
     ],
     [
      "car",
-     4.5,
-     -3.0,
-     -0.4,
+     2.5,
+     -6.4,
+     -0.55,
      {
       "c": "#d6262e"
      }
     ],
     [
      "mailbox",
-     -5.2,
-     -2.8
+     -2.5,
+     -6.2
     ]
    ]
   },
@@ -4927,17 +4938,17 @@
    "props": [
     [
      "stall",
-     -3.4,
-     -5.2,
-     0.2,
+     -2.0,
+     -5.8,
+     0.18,
      {
       "c": "#3a8ad6"
      }
     ],
     [
      "stall",
-     0,
-     -6.4,
+     0.1,
+     -9.2,
      0,
      {
       "c": "#d6262e"
@@ -4945,18 +4956,18 @@
     ],
     [
      "stall",
-     3.4,
-     -5.2,
-     -0.2,
+     2.1,
+     -6.2,
+     -0.18,
      {
       "c": "#3a9a4a"
      }
     ],
     [
      "food_truck",
-     -7,
-     -11,
-     0.4,
+     -4.2,
+     -14,
+     0.3,
      {
       "c": "#ff7ab4",
       "text": "LEMONADE"
@@ -4964,18 +4975,13 @@
     ],
     [
      "tree",
-     9,
-     -9
-    ],
-    [
-     "tree",
-     -10,
-     -4
+     5.4,
+     -13
     ],
     [
      "shopping_cart",
-     5.6,
-     -2.4,
+     1.75,
+     -3.5,
      -0.5
     ]
    ]
@@ -5041,15 +5047,15 @@
    "ground": "#7cc95a",
    "floor": "#d8cfbc",
    "sign": [
-    "TOWN HALL",
+    "MAIN SQUARE",
     "#3a3a40",
     "#ffffff"
    ],
    "props": [
     [
      "statue",
-     0,
-     -8,
+     -1.7,
+     -8.4,
      0,
      {
       "text": "OUR FOUNDER"
@@ -5086,7 +5092,7 @@
     ],
     [
      "park_bench",
-     4.4,
+     2.0,
      -3.4,
      -0.3
     ],
@@ -5308,39 +5314,33 @@
    "floor": "#a8a8aa",
    "props": [
     [
-     "stage",
-     -3.5,
-     -7,
-     0.3,
+     "skate_ramp",
+     -2.1,
+     -7.6,
+     0.12,
      {
-      "w": 4,
-      "d": 3,
-      "h": 1.0,
-      "curtain": false,
-      "c": "#9a9a9e"
+      "w": 3.2,
+      "text": "SK8!"
      }
     ],
     [
-     "stage",
-     4,
-     -9,
-     -0.3,
+     "skate_ramp",
+     2.4,
+     -10.2,
+     -0.12,
      {
-      "w": 4,
-      "d": 3,
-      "h": 1.6,
-      "curtain": false,
-      "c": "#8a8a8e"
+      "w": 3.6,
+      "text": "SEND IT"
      }
     ],
     [
      "storefront",
      0,
-     -14.8,
+     -15.8,
      0,
      {
       "w": 12,
-      "h": 2.6,
+      "h": 3.6,
       "c": "#ff7ab4",
       "text": "SK8 OR DIE",
       "awning": "#3ad0ff"
@@ -5348,17 +5348,17 @@
     ],
     [
      "bench",
-     5.6,
-     -2.6,
-     -0.5,
+     2.3,
+     -4.6,
+     -0.4,
      {
       "back": false
      }
     ],
     [
      "trash_can",
-     -5.4,
-     -2.4
+     -2.4,
+     -4.4
     ]
    ],
    "bare": true
@@ -5435,7 +5435,7 @@
   },
   {
    "name": "zoo",
-   "desc": "zoo enclosure: fence, rocks, pond, trees, ticket booth",
+   "desc": "zoo enclosure: camel, alligator by a pond, fence, rocks, palms, ticket booth",
    "indoor": false,
    "ground": "#8ac85a",
    "floor": "#d8c8a0",
@@ -5448,64 +5448,61 @@
     [
      "fence",
      -10,
-     -6.5,
+     -6.6,
      0,
      {
       "w": 20
      }
     ],
     [
+     "camel",
+     -1.9,
+     -9.4,
+     -0.5
+    ],
+    [
+     "gator",
+     2.0,
+     -8.2,
+     -2.5
+    ],
+    [
+     "water",
+     3.4,
+     -11.4,
+     0,
+     {
+      "w": 5,
+      "d": 4
+     }
+    ],
+    [
      "rock",
-     -3,
-     -11,
+     0.6,
+     -13,
      0,
      {
       "s": 2
      }
     ],
     [
-     "rock",
-     4,
-     -12,
-     0,
-     {
-      "s": 1.6
-     }
-    ],
-    [
-     "water",
-     0,
-     -14,
-     0,
-     {
-      "w": 8,
-      "d": 4
-     }
-    ],
-    [
      "palm",
-     -8,
-     -12
+     -4.6,
+     -13
     ],
     [
      "tree",
-     9,
-     -12
+     5.4,
+     -14
     ],
     [
      "ticket_booth",
-     6.2,
-     -3.4,
-     -0.4,
+     -2.4,
+     -4.4,
+     0.35,
      {
       "text": "ZOO $20"
      }
-    ],
-    [
-     "cow",
-     0.5,
-     -8.5,
-     -0.6
     ]
    ]
   },
@@ -7560,13 +7557,13 @@
    "props": [
     [
      "tent",
-     -5,
-     -4
+     -2.1,
+     -6.2
     ],
     [
      "tent",
-     7,
-     -4,
+     2.4,
+     -7.4,
      0,
      {
       "c": "#3a8ad6"
@@ -7574,20 +7571,11 @@
     ],
     [
      "tent",
-     -9,
-     -11,
+     -3.6,
+     -11.4,
      0,
      {
       "c": "#3ad06a"
-     }
-    ],
-    [
-     "canopy",
-     4.5,
-     -9.8,
-     0,
-     {
-      "c": "#ff7ab4"
      }
     ],
     [
@@ -7639,6 +7627,15 @@
      "ferris",
      14,
      -34
+    ],
+    [
+     "canopy",
+     9.5,
+     -8.5,
+     0,
+     {
+      "c": "#ff7ab4"
+     }
     ]
    ]
   },
@@ -7920,20 +7917,20 @@
       "text": "RESTROOMS →",
       "w": 2.2,
       "h": 0.55,
-      "y": 2.3,
+      "y": 2.78,
       "fg": "#ff3ad0"
      }
     ],
     [
      "neon",
-     -4.2,
+     -1.6,
      -3.0,
      0,
      {
       "text": "NO SLEEP",
       "w": 1.6,
       "h": 0.5,
-      "y": 2.6,
+      "y": 3.1,
       "fg": "#3ad0ff",
       "focus": false
      }
@@ -8819,8 +8816,8 @@
    "props": [
     [
      "lunar_lander",
-     2.6,
-     -5.2,
+     1.95,
+     -6.6,
      -0.3,
      {}
     ],
@@ -9662,25 +9659,25 @@
     ],
     [
      "gator",
-     -2.6,
-     -5,
-     0.4
+     -1.9,
+     -4.8,
+     -0.45
     ],
     [
      "gator",
-     4,
-     -8,
-     -0.6
+     2.2,
+     -7.6,
+     -2.5
     ],
     [
      "airboat",
-     2,
-     -14,
+     0.4,
+     -13,
      0.2
     ],
     [
      "tree",
-     -8,
+     -4.8,
      -9,
      0,
      {
@@ -9689,8 +9686,8 @@
     ],
     [
      "tree",
-     9,
-     -6,
+     5.6,
+     -9.4,
      0,
      {
       "c": "#3a6a2a"
@@ -9698,14 +9695,14 @@
     ],
     [
      "bush",
-     -5,
-     -3
+     -3.0,
+     -7.4
     ],
     [
      "sign_post",
-     -6,
-     -4,
-     0.2,
+     1.75,
+     -4.4,
+     -0.12,
      {
       "text": "DON'T FEED THE GATORS",
       "c": "#d6262e",
@@ -9941,8 +9938,8 @@
     ],
     [
      "palm",
-     11,
-     -8
+     12.8,
+     -10
     ],
     [
      "lifeguard",
@@ -10869,6 +10866,36 @@
    ],
    "ceilH": 6.0,
    "props": [
+    [
+     "stained_glass",
+     -1.75,
+     -11.86,
+     0,
+     {
+      "i": 0
+     }
+    ],
+    [
+     "stained_glass",
+     1.75,
+     -11.86,
+     0,
+     {
+      "i": 3
+     }
+    ],
+    [
+     "stained_glass",
+     0,
+     -11.86,
+     0,
+     {
+      "w": 1.5,
+      "h": 3.2,
+      "y": 1.6,
+      "i": 5
+     }
+    ],
     [
      "stage",
      0,
@@ -17665,7 +17692,8 @@
      -2.35,
      0,
      {
-      "w": 5
+      "w": 5,
+      "drape": true
      }
     ],
     [
@@ -18425,7 +18453,8 @@
      0,
      {
       "w": 4,
-      "d": 1.6
+      "d": 1.6,
+      "drape": true
      }
     ],
     [
@@ -18561,18 +18590,39 @@
      }
     ],
     [
-     "food_truck",
-     4.6,
-     -10,
-     0,
+     "car",
+     -2.3,
+     -7.2,
+     1.15,
      {
-      "c": "#ffd23a"
+      "c": "#ffd23a",
+      "style": "compact"
      }
     ],
     [
+     "car",
+     2.6,
+     -8.4,
+     1.95,
+     {
+      "c": "#d6262e",
+      "style": "suv"
+     }
+    ],
+    [
+     "cone",
+     -0.9,
+     -4.6
+    ],
+    [
+     "cone",
+     1.5,
+     -4.4
+    ],
+    [
      "trash_can",
-     4,
-     -5.5
+     2.4,
+     -4.6
     ]
    ],
    "sky": [
@@ -18622,24 +18672,57 @@
   },
   {
    "name": "pumpkinpatch",
-   "desc": "fall pumpkin patch: hay bales, pumpkins, barn, corn",
+   "desc": "fall pumpkin patch: piles of pumpkins and jack-o-lanterns, scarecrow, hay, barn, corn",
    "indoor": false,
    "ground": "#8a7a3a",
    "props": [
     [
      "barn",
-     0,
-     -15
+     0.3,
+     -17
+    ],
+    [
+     "pumpkins",
+     -1.75,
+     -4.5,
+     0.15,
+     {
+      "n": 6
+     }
+    ],
+    [
+     "pumpkins",
+     2.0,
+     -5.4,
+     -0.2,
+     {
+      "n": 5
+     }
     ],
     [
      "corn",
-     4.6,
-     -10
+     -3.0,
+     -9.6,
+     0,
+     {
+      "n": 8
+     }
+    ],
+    [
+     "scarecrow",
+     2.5,
+     -8.6
+    ],
+    [
+     "hay",
+     -2.6,
+     -7.0,
+     0.3
     ],
     [
      "silo",
-     -6.5,
-     -14
+     -7.5,
+     -16
     ]
    ],
    "sky": [
@@ -18654,38 +18737,68 @@
   },
   {
    "name": "xmaslot",
-   "desc": "Christmas tree lot: rows of pine trees, string lights, small hut",
+   "desc": "Christmas trees for sale: rows of pines, a small red and white hut, decorated tree, gift",
    "indoor": false,
    "ground": "#e8eef4",
    "props": [
     [
      "pine",
+     -2.3,
+     -6.8,
      0,
-     -15
+     {
+      "s": 1.3
+     }
     ],
     [
      "pine",
-     -4.6,
-     -10
+     -3.9,
+     -10,
+     0,
+     {
+      "s": 1.6
+     }
+    ],
+    [
+     "pine",
+     0.2,
+     -12,
+     0,
+     {
+      "s": 1.8
+     }
+    ],
+    [
+     "pine",
+     3.9,
+     -11.5,
+     0,
+     {
+      "s": 1.6
+     }
     ],
     [
      "stall",
-     4.6,
-     -10,
-     0,
+     2.0,
+     -6.0,
+     -0.2,
      {
       "c": "#d6262e"
      }
     ],
     [
-     "pine",
-     -6.5,
-     -14
+     "xmas_tree",
+     -1.7,
+     -3.9
     ],
     [
-     "pine",
-     4,
-     -5.5
+     "mega_gift",
+     1.9,
+     -3.4,
+     0.3,
+     {
+      "s": 0.5
+     }
     ]
    ],
    "sky": [
@@ -18796,39 +18909,53 @@
   },
   {
    "name": "rvpark",
-   "desc": "RV park: tents, picnic tables, campfire, trees",
+   "desc": "RV park: retro camper with awning and lights, tent, picnic table, campfire, trees",
    "indoor": false,
    "ground": "#6aa84a",
    "props": [
     [
-     "tour_bus",
-     0,
-     -15
-    ],
-    [
-     "pine",
-     -4.6,
-     -10
+     "camper",
+     1.1,
+     -9.6
     ],
     [
      "tent",
-     4.6,
-     -10
-    ],
-    [
-     "pine",
-     -6.5,
-     -14
-    ],
-    [
-     "picnic",
-     -4,
-     -5.5
+     -2.3,
+     -6.0,
+     0.25,
+     {
+      "c": "#ffd23a"
+     }
     ],
     [
      "campfire",
-     4,
-     -5.5
+     -1.6,
+     -3.2
+    ],
+    [
+     "picnic",
+     2.5,
+     -5.4,
+     -0.2
+    ],
+    [
+     "pine",
+     -4.4,
+     -13
+    ],
+    [
+     "pine",
+     4.9,
+     -14,
+     0,
+     {
+      "s": 1.7
+     }
+    ],
+    [
+     "tour_bus",
+     -3,
+     -18
     ]
    ],
    "sky": [
@@ -18838,42 +18965,72 @@
   },
   {
    "name": "dogpark",
-   "desc": "fenced dog park: benches, trees, fire hydrant, trash can",
+   "desc": "fenced dog park: dogs playing and sitting, fire hydrant, benches, trees",
    "indoor": false,
    "ground": "#6ab84a",
    "props": [
     [
-     "fence",
-     0,
-     -15,
+     "dog",
+     -1.8,
+     -4.2,
      0,
      {
-      "w": 6
+      "act": "play"
+     }
+    ],
+    [
+     "dog",
+     1.75,
+     -3.5,
+     -0.9
+    ],
+    [
+     "dog",
+     2.35,
+     -6.4,
+     2.6,
+     {
+      "act": "sniff"
+     }
+    ],
+    [
+     "dog",
+     -2.5,
+     -7.4,
+     -0.5
+    ],
+    [
+     "hydrant",
+     1.5,
+     -5.6
+    ],
+    [
+     "fence",
+     -6,
+     -12,
+     0,
+     {
+      "w": 12
      }
     ],
     [
      "tree",
      -4.6,
-     -10
-    ],
-    [
-     "fence",
-     4.6,
-     -10,
-     0,
-     {
-      "w": 6
-     }
+     -15
     ],
     [
      "tree",
-     -6.5,
-     -14
+     4.6,
+     -15.5,
+     0,
+     {
+      "s": 1.8
+     }
     ],
     [
-     "hydrant",
-     4,
-     -5.5
+     "park_bench",
+     0.4,
+     -9.2
     ]
    ],
    "sky": [
@@ -18888,34 +19045,56 @@
   },
   {
    "name": "cornmaze",
-   "desc": "corn maze entrance: tall corn walls, hay, scarecrow-ish sign",
+   "desc": "corn maze entrance: tall corn walls, scarecrow with a crow, hay, pumpkins",
    "indoor": false,
    "ground": "#8a7a3a",
    "props": [
     [
      "corn",
+     -2.7,
+     -6.6,
      0,
-     -15
+     {
+      "n": 9
+     }
     ],
     [
      "corn",
-     -4.6,
-     -10
+     2.7,
+     -6.6,
+     0,
+     {
+      "n": 9
+     }
     ],
     [
      "corn",
-     4.6,
-     -10
+     0,
+     -10.5,
+     0,
+     {
+      "n": 14
+     }
     ],
     [
-     "corn",
-     -6.5,
-     -14
+     "scarecrow",
+     -1.7,
+     -4.2
     ],
     [
      "hay",
-     4,
-     -5.5
+     2.1,
+     -4.9,
+     0.3
+    ],
+    [
+     "pumpkins",
+     2.1,
+     -2.5,
+     -0.2,
+     {
+      "n": 3
+     }
     ]
    ],
    "sky": [
@@ -18930,14 +19109,50 @@
   },
   {
    "name": "lemonstand",
-   "desc": "suburban sidewalk with kid lemonade stand and houses",
+   "desc": "suburban sidewalk with a kid lemonade stand (pitcher, cups, lemons), house, dog",
    "indoor": false,
    "ground": "#6ab84a",
    "props": [
     [
+     "lemonade_stand",
+     -1.6,
+     -4.2,
+     0.22
+    ],
+    [
      "house",
-     0,
-     -15
+     1.5,
+     -14
+    ],
+    [
+     "mailbox",
+     2.2,
+     -5.2
+    ],
+    [
+     "dog",
+     1.6,
+     -3.2,
+     -1.0
+    ],
+    [
+     "tree",
+     -4.6,
+     -12
+    ],
+    [
+     "bush",
+     3.0,
+     -9
+    ],
+    [
+     "cooler",
+     -2.2,
+     -2.6,
+     0.3,
+     {
+      "c": "#3ab0d8"
+     }
     ]
    ],
    "sky": [
@@ -18953,24 +19168,53 @@
   },
   {
    "name": "garagesale",
-   "desc": "driveway garage sale: tables of junk, house, signs",
+   "desc": "driveway garage sale: table of junk (lamp, teddy, toaster, clock, records, guitar), old armchair, house, signs",
    "indoor": false,
    "ground": "#6ab84a",
    "props": [
     [
+     "yard_sale",
+     -1.55,
+     -4.4,
+     0.18
+    ],
+    [
      "house",
-     0,
+     0.8,
      -15
     ],
     [
-     "tree",
-     -6.5,
-     -14
+     "armchair",
+     2.05,
+     -4.6,
+     -0.45,
+     {
+      "c": "#c86a4a"
+     }
     ],
     [
-     "table",
-     4,
-     -5.5
+     "car",
+     -4.2,
+     -10.5,
+     1.2,
+     {
+      "c": "#f2f2ee",
+      "style": "suv"
+     }
+    ],
+    [
+     "tag_sign",
+     1.35,
+     -3.2,
+     0,
+     {
+      "text": "$12"
+     }
+    ],
+    [
+     "tree",
+     6.0,
+     -18
     ]
    ],
    "sky": [
@@ -18992,28 +19236,37 @@
    "props": [
     [
      "house",
-     0,
-     -15
-    ],
-    [
-     "pine",
-     -4.6,
-     -10
-    ],
-    [
-     "pine",
-     -6.5,
+     0.4,
      -14
     ],
     [
      "snowman",
-     -4,
-     -5.5
+     -1.75,
+     -4.8
     ],
     [
      "xmas_tree",
-     4,
-     -5.5
+     1.95,
+     -5.2
+    ],
+    [
+     "pine",
+     -4.0,
+     -10.5
+    ],
+    [
+     "mailbox",
+     2.4,
+     -3.2
+    ],
+    [
+     "pine",
+     5.0,
+     -13,
+     0,
+     {
+      "s": 1.6
+     }
     ]
    ],
    "sky": [
@@ -19023,34 +19276,75 @@
   },
   {
    "name": "fishingdock",
-   "desc": "lake fishing dock: boats, water, cooler, trees",
+   "desc": "lake fishing dock: motor boats on the water, wooden pier, cooler, trees",
    "indoor": false,
    "ground": "#5aa84a",
    "props": [
     [
-     "pine",
+     "water",
      0,
-     -15
+     -68,
+     0,
+     {
+      "w": 400,
+      "d": 118,
+      "c": "#3a88b8"
+     }
     ],
     [
      "dock",
-     -4.6,
-     -10
+     0.9,
+     -9.2,
+     0,
+     {
+      "d": 7
+     }
     ],
     [
      "boat",
-     4.6,
-     -10
+     -2.6,
+     -12.4,
+     0.8
+    ],
+    [
+     "boat",
+     4.0,
+     -16,
+     -0.6,
+     {
+      "c": "#ffd23a",
+      "c2": "#2a6ad6"
+     }
     ],
     [
      "cooler",
-     -4,
-     -5.5
+     1.9,
+     -3.6,
+     -0.2
+    ],
+    [
+     "pine",
+     -3.6,
+     -6.8,
+     0,
+     {
+      "s": 1.35
+     }
     ],
     [
      "logs",
-     4,
-     -5.5
+     -1.9,
+     -4.2,
+     0.3
+    ],
+    [
+     "pine",
+     5.2,
+     -7.4,
+     0,
+     {
+      "s": 1.45
+     }
     ]
    ],
    "sky": [
@@ -19066,33 +19360,51 @@
    "props": [
     [
      "pine",
-     0,
-     -15
+     2.8,
+     -8
     ],
     [
      "rock",
-     -4.6,
-     -10
+     -2.2,
+     -7.2
     ],
     [
      "pine",
-     4.6,
-     -10
+     -4.0,
+     -11
+    ],
+    [
+     "pine",
+     0.4,
+     -14,
+     0,
+     {
+      "s": 1.8
+     }
     ],
     [
      "rock",
-     -6.5,
-     -14
+     3.8,
+     -12,
+     0,
+     {
+      "s": 1.5
+     }
     ],
     [
      "sign_post",
-     -4,
-     -5.5
+     -1.75,
+     -4.6,
+     0.15,
+     {
+      "text": "BEARS 2 MI"
+     }
     ],
     [
      "park_bench",
-     4,
-     -5.5
+     2.1,
+     -4.6,
+     -0.35
     ]
    ],
    "sky": [
@@ -19150,24 +19462,53 @@
   },
   {
    "name": "minigolf",
-   "desc": "mini golf course: windmill-ish castle, flags, fake grass, palms",
+   "desc": "mini golf course: windmill with spinning blades and a green lane, flags, ticket booth, palms",
    "indoor": false,
    "ground": "#4ac84a",
    "props": [
     [
+     "golf_windmill",
+     1.75,
+     -9.6,
+     -0.12
+    ],
+    [
      "golf_flag",
-     -4.6,
-     -10
+     -1.8,
+     -5.0
+    ],
+    [
+     "ticket_booth",
+     -2.5,
+     -8.4,
+     0.3,
+     {
+      "text": "GOLF $9",
+      "c": "#2a7ad6"
+     }
     ],
     [
      "palm",
-     4.6,
-     -10
+     -4.6,
+     -17
     ],
     [
      "golf_flag",
-     -6.5,
-     -14
+     3.0,
+     -5.2,
+     0,
+     {
+      "c": "#ffd23a"
+     }
+    ],
+    [
+     "fence",
+     -7,
+     -14,
+     0,
+     {
+      "w": 14
+     }
     ]
    ],
    "sky": [
@@ -19233,44 +19574,55 @@
   },
   {
    "name": "rodeoarena",
-   "desc": "rodeo arena: fences, bleachers, hay bales, flags",
+   "desc": "rodeo arena: bucking bull, fences, bleachers with crowd, hay bales, flags",
    "indoor": false,
    "ground": "#c8a070",
    "props": [
     [
+     "bull",
+     -1.75,
+     -6.2,
+     -0.45,
+     {
+      "buck": true
+     }
+    ],
+    [
      "bleachers",
      0,
-     -15,
+     -14.5,
      0,
      {
-      "w": 8,
-      "r": 3,
+      "w": 9,
+      "r": 4,
       "crowd": true
      }
     ],
     [
-     "flag",
-     4.6,
-     -10
-    ],
-    [
-     "hay",
-     -6.5,
-     -14
-    ],
-    [
      "fence",
-     -4,
-     -5.5,
+     -7,
+     -9.4,
      0,
      {
-      "w": 5
+      "w": 14
      }
     ],
     [
      "hay",
-     4,
-     -5.5
+     2.2,
+     -4.8,
+     0.3
+    ],
+    [
+     "hay",
+     2.7,
+     -7.2,
+     -0.2
+    ],
+    [
+     "flag",
+     3.6,
+     -11
     ]
    ],
    "sky": [
@@ -19353,14 +19705,14 @@
   },
   {
    "name": "protest",
-   "desc": "town hall steps with protest signs, flags and fountain",
+   "desc": "town hall protest: crowd with funny picket signs, flags, barriers",
    "indoor": false,
    "ground": "#8a8a90",
    "props": [
     [
      "storefront",
      0,
-     -15,
+     -16,
      0,
      {
       "text": "TOWN HALL",
@@ -19369,19 +19721,35 @@
      }
     ],
     [
+     "fans",
+     0,
+     -6.6,
+     0,
+     {
+      "w": 6.4,
+      "r": 2,
+      "anim": "cheer",
+      "signs": [
+       "NO MORE MONDAYS",
+       "HONK IF TIRED",
+       "WE WANT NAPS"
+      ]
+     }
+    ],
+    [
      "flag",
-     4.6,
-     -10
+     -3.6,
+     -10.5
     ],
     [
-     "fountain",
-     -4,
-     -5.5
+     "flag",
+     3.6,
+     -10.5
     ],
     [
-     "statue",
-     4,
-     -5.5
+     "barrier",
+     0,
+     -5.2
     ]
    ],
    "sky": [
@@ -19392,39 +19760,57 @@
   },
   {
    "name": "parade",
-   "desc": "main street parade: storefronts, barriers, balloons, crowd",
+   "desc": "main street parade: float with a giant inflatable hot dog and balloons, storefronts, crowd, barriers",
    "indoor": false,
    "ground": "#7a7a80",
    "props": [
     [
+     "parade_float",
+     0.7,
+     -8.6
+    ],
+    [
      "storefront",
-     0,
-     -15,
+     -4.2,
+     -17,
      0,
      {
       "text": "DINER",
-      "c": "#d6262e"
+      "c": "#d6262e",
+      "w": 7.6
      }
     ],
     [
      "storefront",
-     4.6,
-     -10,
+     4.2,
+     -17,
      0,
      {
       "text": "BARBER",
-      "c": "#3a6ad6"
+      "c": "#3a6ad6",
+      "w": 7.6
+     }
+    ],
+    [
+     "fans",
+     0,
+     -12,
+     0,
+     {
+      "w": 9,
+      "r": 2,
+      "anim": "wave"
      }
     ],
     [
      "barrier",
-     -4,
-     -5.5
+     -1.9,
+     -5.0
     ],
     [
      "barrier",
-     4,
-     -5.5
+     1.9,
+     -5.0
     ]
    ],
    "sky": [
@@ -19521,39 +19907,77 @@
   },
   {
    "name": "cruiseship",
-   "desc": "cruise ship pool deck: pool, loungers, umbrellas, water slide",
+   "desc": "cruise ship pool deck over the ocean: pool, loungers, umbrellas, water slide",
    "indoor": false,
    "ground": "#c89a62",
    "props": [
     [
-     "slide",
+     "water",
      0,
-     -15
+     -72,
+     0,
+     {
+      "w": 400,
+      "d": 110
+     }
     ],
     [
-     "umbrella",
-     -4.6,
-     -10
-    ],
-    [
-     "lounger",
-     4.6,
-     -10
-    ],
-    [
-     "umbrella",
-     -6.5,
-     -14
+     "fence",
+     -9,
+     -17.5,
+     0,
+     {
+      "w": 18
+     }
     ],
     [
      "pool",
-     -4,
-     -5.5
+     0,
+     -8.6,
+     0,
+     {
+      "w": 5.4,
+      "d": 3
+     }
+    ],
+    [
+     "slide",
+     2.6,
+     -14.6,
+     0
+    ],
+    [
+     "umbrella",
+     -3.4,
+     -12.8,
+     0,
+     {
+      "c": "#2a8ad6"
+     }
     ],
     [
      "lounger",
-     4,
-     -5.5
+     -1.8,
+     -3.8,
+     0.35
+    ],
+    [
+     "lounger",
+     2.1,
+     -4.6,
+     -0.35,
+     {
+      "c": "#ffd23a"
+     }
+    ],
+    [
+     "cooler",
+     1.3,
+     -3.0,
+     0,
+     {
+      "c": "#d6262e"
+     }
     ]
    ],
    "sky": [
@@ -19564,39 +19988,54 @@
   },
   {
    "name": "beachvolley",
-   "desc": "beach volleyball court: net, umbrellas, cooler, lifeguard tower",
+   "desc": "beach volleyball court: tall net with the ball flying over it, umbrellas, cooler, lifeguard tower, ocean",
    "indoor": false,
    "ground": "#e8d8a8",
    "props": [
     [
-     "lifeguard",
+     "water",
      0,
-     -15
+     -66,
+     0,
+     {
+      "w": 400,
+      "d": 100
+     }
     ],
     [
      "net",
-     -4.6,
-     -10
+     0,
+     -6.6,
+     0,
+     {
+      "w": 5,
+      "h": 2.3
+     }
+    ],
+    [
+     "lifeguard",
+     -3.0,
+     -13.5
     ],
     [
      "umbrella",
-     4.6,
-     -10
+     2.5,
+     -10.2
     ],
     [
      "palm",
-     -6.5,
-     -14
+     6.2,
+     -17
     ],
     [
      "cooler",
-     -4,
-     -5.5
+     -1.8,
+     -3.8
     ],
     [
      "towel",
-     4,
-     -5.5
+     1.8,
+     -3.9
     ]
    ],
    "sky": [
@@ -19611,35 +20050,36 @@
    "ground": "#4ab04a",
    "props": [
     [
+     "goalposts",
+     -1.2,
+     -12.4
+    ],
+    [
      "bleachers",
      0,
-     -15,
+     -17,
      0,
      {
-      "w": 8,
-      "r": 3,
+      "w": 10,
+      "r": 4,
       "crowd": true
      }
     ],
     [
-     "goalposts",
-     -4.6,
-     -10
-    ],
-    [
      "scoreboard",
-     4.6,
-     -10
+     3.4,
+     -11
     ],
     [
      "bench",
-     -4,
-     -5.5
+     -2.0,
+     -5.2,
+     0.3
     ],
     [
      "cooler",
-     4,
-     -5.5
+     2.0,
+     -4.4
     ]
    ],
    "sky": [
@@ -19655,13 +20095,59 @@
    "props": [
     [
      "house",
-     -4.6,
-     -10
+     0.2,
+     -15,
+     0,
+     {
+      "c": "#f2e2c4"
+     }
     ],
     [
      "house",
-     4.6,
-     -10
+     -6.9,
+     -15,
+     0,
+     {
+      "c": "#c8dcf0"
+     }
+    ],
+    [
+     "house",
+     7.3,
+     -15,
+     0,
+     {
+      "c": "#e8d0d8"
+     }
+    ],
+    [
+     "car",
+     -2.6,
+     -8.2,
+     1.2,
+     {
+      "c": "#3a9a6a",
+      "style": "suv"
+     }
+    ],
+    [
+     "mailbox",
+     2.2,
+     -5.6
+    ],
+    [
+     "lamp",
+     -2.6,
+     -4.8
+    ],
+    [
+     "fence",
+     1.2,
+     -9.8,
+     0,
+     {
+      "w": 4
+     }
     ]
    ],
    "sky": [
@@ -19672,42 +20158,61 @@
   },
   {
    "name": "farmersmkt",
-   "desc": "farmers market: stalls with canopies, crates, food truck",
+   "desc": "farmers market: striped fruit stalls with crates and prices, food truck, pumpkins",
    "indoor": false,
    "ground": "#8a8a80",
    "props": [
     [
      "stall",
-     0,
-     -15,
-     0,
+     -1.95,
+     -6.0,
+     0.18,
      {
       "c": "#3a8a3a"
      }
     ],
     [
-     "canopy",
-     -4.6,
-     -10
-    ],
-    [
      "stall",
-     4.6,
-     -10,
-     0,
+     1.95,
+     -6.4,
+     -0.18,
      {
       "c": "#e8862a"
      }
     ],
     [
-     "hay",
-     -4,
-     -5.5
+     "stall",
+     0.2,
+     -10.4,
+     0,
+     {
+      "c": "#d6262e"
+     }
     ],
     [
-     "trash_can",
-     4,
-     -5.5
+     "food_truck",
+     -0.6,
+     -15,
+     0,
+     {
+      "text": "FRESH JUICE",
+      "c": "#6ac8a0"
+     }
+    ],
+    [
+     "pumpkins",
+     2.2,
+     -3.6,
+     -0.2,
+     {
+      "n": 3
+     }
+    ],
+    [
+     "hay",
+     -2.3,
+     -3.4,
+     0.3
     ]
    ],
    "sky": [
@@ -19718,14 +20223,33 @@
   },
   {
    "name": "skatepark2",
-   "desc": "concrete skate park: ramps (slides), rails, graffiti wall",
+   "desc": "concrete skate park: quarter pipes with graffiti, bench, skate shop",
    "indoor": false,
    "ground": "#9a9aa0",
    "props": [
     [
+     "skate_ramp",
+     -2.0,
+     -7.4,
+     0.12,
+     {
+      "text": "SK8!"
+     }
+    ],
+    [
+     "skate_ramp",
+     2.2,
+     -9.2,
+     -0.12,
+     {
+      "w": 3.2,
+      "text": "SEND IT"
+     }
+    ],
+    [
      "storefront",
      0,
-     -15,
+     -16,
      0,
      {
       "text": "SKATE OR DIE",
@@ -19733,24 +20257,18 @@
      }
     ],
     [
-     "slide",
-     -4.6,
-     -10
-    ],
-    [
-     "slide",
-     -6.5,
-     -14
-    ],
-    [
      "bench",
-     -4,
-     -5.5
+     2.2,
+     -4.4,
+     -0.3,
+     {
+      "back": false
+     }
     ],
     [
      "trash_can",
-     4,
-     -5.5
+     -2.4,
+     -4.2
     ]
    ],
    "sky": [
@@ -20306,11 +20824,6 @@
    "indoor": true,
    "wall": "#f4dce8",
    "floor": "#d8c8c0",
-   "sign": [
-    "LINK IN BIO",
-    "#ff8ac8",
-    "#ffffff"
-   ],
    "props": [
     [
      "ring_light",
@@ -26383,7 +26896,7 @@
       "text": "BAR",
       "w": 1.6,
       "h": 0.55,
-      "y": 3.2,
+      "y": 3.95,
       "bg": "#1d1d3a",
       "fg": "#ff5ab4",
       "focus": false
@@ -26398,7 +26911,7 @@
       "text": "THE NEXT BAR  4 MI",
       "w": 2.6,
       "h": 0.45,
-      "y": 3.2,
+      "y": 3.95,
       "bg": "#1d3a22",
       "fg": "#ffd23a",
       "focus": false
@@ -26617,7 +27130,7 @@
       "text": "BAR",
       "w": 1.6,
       "h": 0.55,
-      "y": 3.2,
+      "y": 3.95,
       "bg": "#1d1d3a",
       "fg": "#ff5ab4",
       "focus": false

@@ -30,7 +30,7 @@ ANCHORS = [
     ("  r.setRenderTarget(p.rtC); r.render(s, c);\n",
      "  " + _SYNC + '  r.shadowMap.enabled = false; r.setRenderTarget(p.rtC); r.render(s, c); __m("color"); r.shadowMap.enabled = true;\n'
      '  r.setRenderTarget(p.rtC); r.render(s, c); __m("color_y_sombras"); __P.triangulos = r.info.render.triangles; __P.llamadas = r.info.render.calls;\n'),
-    ("r.setRenderTarget(p.rtG); r.render(p.scene, p.cam); p.quad.material = p.mat;\n", 'r.setRenderTarget(p.rtG); r.render(p.scene, p.cam); p.quad.material = p.mat; __m("resplandor");\n'),
+    ("r.setRenderTarget(rt); r.render(p.scene, p.cam); } p.quad.material = p.mat;\n", 'r.setRenderTarget(rt); r.render(p.scene, p.cam); } p.quad.material = p.mat; __m("resplandor");\n'),
     ("    r.setRenderTarget(p.rtN); r.render(s, c);\n", '    r.setRenderTarget(p.rtN); r.render(s, c); __m("normales");\n'),
     # tinta, luz y color + el suavizado de bordes sobre la imagen terminada (24-12-2026)
     ("r.setRenderTarget(null); r.render(p.scene, p.cam); p.quad.material = p.mat;\n}\n", 'r.setRenderTarget(null); r.render(p.scene, p.cam); p.quad.material = p.mat; __m("pase_final");\n}\n'),

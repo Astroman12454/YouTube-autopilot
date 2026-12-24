@@ -16,7 +16,7 @@ const {outputFiles} = require("esbuild").buildSync({
   stdin: {contents: 'export {PROPS, KIT_PLACES} from "./src/KitSets"; export {setUpgrades} from "./src/upgrades";', resolveDir: process.cwd()},
   bundle:true, format:"cjs", platform:"node", external:["three"], write:false});
 const {PROPS, KIT_PLACES, setUpgrades} = new Function("module","require",outputFiles[0].text+"; return module.exports;")({},require);
-const A = { THREE:T, T:color=>new T.MeshStandardMaterial({color}) };
+const A = { THREE:T, T:color=>new T.MeshStandardMaterial({color}), shade:(c,k)=>new T.Color(c).multiplyScalar(k).getHex() };
 function build(o,angle) {
   const root = new T.Group();
   function add(mesh,x,y,z,g) { mesh.position.set(x,y,z); g.add(mesh); return mesh; }

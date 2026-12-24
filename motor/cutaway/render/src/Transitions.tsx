@@ -24,9 +24,11 @@ export function trStyle(kind: string, side: "in" | "out", p: number, d: number, 
   const e = EASE.inOut(clamp(p)), eo = EASE.out(clamp(p));
   const px = (v: number) => `${v.toFixed(1)}px`;
   switch (kind) {
+    // barridos (24-12-2026): iban separadas 70–80 px y, con el borde desenfocado, entre las dos escenas se veía una franja negra. Ahora van
+    // pegadas y un 8 % más grandes en la dirección del barrido: se solapan. La que sale va debajo de la que entra
     case "whippan":
-      return side === "out" ? { transform: `translateX(${px(-d * e * 1150)})`, filter: `blur(${px(e * 30)})` }
-        : { transform: `translateX(${px(d * (1 - e) * 1150)})`, filter: `blur(${px((1 - e) * 30)})` };
+      return side === "out" ? { transform: `translateX(${px(-d * e * W)}) scaleX(${(1 + 0.08 * e).toFixed(3)})`, filter: `blur(${px(e * 26)})` }
+        : { transform: `translateX(${px(d * (1 - e) * W)}) scaleX(${(1.08 - 0.08 * e).toFixed(3)})`, filter: `blur(${px((1 - e) * 26)})` };
     case "punch":
       return side === "out" ? { transform: `scale(${(1 + e * e * 1.7).toFixed(3)})`, filter: `blur(${px(e * 22)})` }
         : { transform: `scale(${(1.5 - 0.5 * eo).toFixed(3)})`, filter: `blur(${px((1 - eo) * 16)})`, opacity: clamp(p * 4) };
@@ -40,18 +42,18 @@ export function trStyle(kind: string, side: "in" | "out", p: number, d: number, 
       return { clipPath: poly, transform: `translateX(${px(-d * (1 - e) * 140)})` };
     }
     case "glitch": {
-      const j = (((frame * 37) % 9) - 4) * 14 * (1 - p);
+      const j = (((frame * 37) % 9) - 4) * 11 * (1 - p), big = `scale(${(1 + 0.085 * (1 - p)).toFixed(3)})`;   // algo más grande mientras salta: no asoma el borde negro
       const hue = (frame * 53) % 360;
-      if (side === "out") return p < 0.5 ? { transform: `translateX(${px(j)})`, filter: `hue-rotate(${hue}deg) saturate(1.8)` } : { opacity: 0 };
-      const show = p > 0.3 && !(p > 0.5 && p < 0.6);
-      return { opacity: show ? 1 : 0, transform: `translateX(${px(-j)})`, filter: p < 0.85 ? `hue-rotate(${-hue}deg) saturate(1.6) contrast(1.15)` : undefined };
+      if (side === "out") return p < 0.5 ? { transform: `translateX(${px(j)}) ${big}`, filter: `hue-rotate(${hue}deg) saturate(1.8)` } : { opacity: 0 };
+      const neg = p > 0.5 && p < 0.6;   // el «tirón» de la mitad, en negativo: antes se apagaban las dos escenas y quedaba un fotograma negro (24-12-2026)
+      return { opacity: p > 0.3 ? 1 : 0, transform: `translateX(${px(-j)}) ${big}`, filter: neg ? "invert(1) hue-rotate(180deg) saturate(1.5)" : p < 0.85 ? `hue-rotate(${-hue}deg) saturate(1.6) contrast(1.15)` : undefined };
     }
     case "iris":
       if (side === "out") return p < 0.5 ? { clipPath: `circle(${(125 * (1 - 2 * p)).toFixed(1)}% at 50% ${Y0})` } : { opacity: 0 };
       return p < 0.5 ? {} : { clipPath: `circle(${(125 * (2 * p - 1) * (2 * p - 1)).toFixed(1)}% at 50% ${Y0})` };
     case "whipv":
-      return side === "out" ? { transform: `translateY(${px(-d * e * 2000)})`, filter: `blur(${px(e * 30)})` }
-        : { transform: `translateY(${px(d * (1 - e) * 2000)})`, filter: `blur(${px((1 - e) * 30)})` };
+      return side === "out" ? { transform: `translateY(${px(-d * e * H)}) scaleY(${(1 + 0.06 * e).toFixed(3)})`, filter: `blur(${px(e * 26)})` }
+        : { transform: `translateY(${px(d * (1 - e) * H)}) scaleY(${(1.06 - 0.06 * e).toFixed(3)})`, filter: `blur(${px((1 - e) * 26)})` };
     case "blink":   // se cierran los párpados (capa TrFx) y se abren en la nueva, que entra algo desenfocada
       if (side === "out") return p < 0.5 ? { filter: `blur(${px(p * 10)})` } : { opacity: 0 };
       return p < 0.5 ? { opacity: 0 } : { filter: `blur(${px((1 - p) * 16)})`, transform: `scale(${(1.06 - 0.06 * p).toFixed(3)})` };

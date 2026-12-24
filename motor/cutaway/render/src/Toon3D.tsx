@@ -11,7 +11,7 @@ import { drawEyes, faceSurface } from "./ClayEyes";
 import { buildParticles, type Burst } from "./Particles";
 import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { foreGround, surfaceOf } from "./Dressing";
-import { groundMaterial } from "./Ground";
+import { groundKind, groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
 import { cueArms, cueMood, hash, headNod, listenNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
 import { buildAtmos, buildNightKey } from "./Atmos";
@@ -20,7 +20,8 @@ import { avoid, buildDoor, buildSeat, fitSeat, type DoorKind } from "./Actions3D
 import { brickFinish, pastryParts, sunsetPrint } from "./ClayDecor";
 import { roomKey, lightGrid, panelCeiling } from "./ClayInterior";
 import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
-import { beardGeo, combHair, mustache, tuftGeo } from "./Hair";
+import { beardGeo, billGeo, combHair, mustache, tuftGeo } from "./Hair";
+import { clayFigure } from "./ClayFigures";
 import { openCoat, patch, profile, stick, trunkGeo, type Trunk } from "./Wear";
 import { apron, braces, collar, copShirt, hoodieBits, jacket, nameTag, necktie, pearls, policeCap, ribbon, santaBeard, santaHat, santaTrim, shirtPocket, stethoscope, stripes, swatGear } from "./Roles";
 import { coverage } from "./RayCoverage";
@@ -32,7 +33,7 @@ import { leafShape } from "./FxShapes";
 import { FALL_AT, FREE_HANDS, mouthFor, POLE_GRIP, SPEAK_POSES, SPEAK_PROPS } from "./Gestures";
 import { frameCast, followIn, BIG, keepHeadsBelowTitle, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
-import { hatPass, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, THROW_AT } from "./Cartoon";
+import { hatPass, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
 import { installKitSets, kitPiece, ALARM, BEAT, CROWD, WEATHER, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
@@ -42,6 +43,8 @@ import * as THREE from "three";
 import { SpeechCtx, SpeakerCtx, TurnCtx } from "./Speech";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { anyCar, buildCar, type CarStyle } from "./Cars";
+import { suburbHouse } from "./Pieces2";
 
 const W = 1080, H = 1920, Q = 0.75;   // 3D a 810×1440 y escalado: igual a la vista (comparado) y −30 % de tiempo
 /** `hd_3d` (21-12-2026, Luis: «que los vídeos se vean de más calidad»): el 3D se dibuja a la resolución final (1080×1920) en vez de al 75 %
@@ -106,7 +109,7 @@ class Kit {
   ups: ((t: number) => void)[] = [];
   mesh(g: THREE.BufferGeometry, c: number, x: number, y: number, z: number, line = 0.035, parent: THREE.Object3D = this.s, em = 0) {
     const m = new THREE.Mesh(g, T(c, em)); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
-    if (line > 0) m.add(new THREE.Mesh(g, OUT(LOOK === "clay" ? line * 0.45 : line)));
+    if (line > 0) m.add(new THREE.Mesh((g.userData.hull as THREE.BufferGeometry | undefined) ?? g, OUT(LOOK === "clay" ? line * 0.45 : line)));   // `hull`: la misma forma soldada, para que el contorno no se abra en las esquinas
     parent.add(m); return m;
   }
   box(w: number, h: number, d: number, c: number, x: number, y: number, z: number, r = 0.08, p?: THREE.Object3D) { const rr = Math.max(LOOK === "clay" ? Math.max(r, 0.06) * 1.6 : r, 0.16 * Math.min(w, h, d)); /* bisel proporcional (forma de juguete) */ return this.mesh(new RoundedBoxGeometry(w, h, d, 4, Math.min(rr, w / 2.1, h / 2.1, d / 2.1)), c, x, y, z, 0.035, p); }
@@ -185,62 +188,16 @@ class Kit {
     [0, 1, 2].forEach((k) => this.mesh(new THREE.ConeGeometry(0.9 - k * 0.22, 1.1, 10), c, 0, 0.5 + k * 0.62, 0, 0.035, top));
     this.ups.push((t) => { top.rotation.z = 0.03 * Math.sin(t * 1.3 + i); });
   }
+  /** Casa de barrio (Pieces2.ts, 24-12-2026). Tejado blanco = sitio nevado: nieve, luces de colores y corona en la puerta. */
   house(x: number, z: number, wall: number, roof: number, ry = 0, s = 1, chimney = false) {
     const g = this.group(x, 0, z); g.rotation.y = ry; g.scale.setScalar(s); g.userData.kind = "house";
-    this.box(2.6, 0.12, 2.3, 0xb8b0a4, 0, 0.06, 0, 0.03, g);                    // zócalo
-    this.box(2.6, 1.68, 2.2, wall, 0, 0.96, 0, 0.06, g);
-    // tablas de la fachada: solo en la parte plana de cada cara (21-12-2026: el anillo de 2,62 × 2,22 sobresalía en las esquinas
-    // redondeadas de la pared y, girando la cámara, la casa parecía una torre con aros)
-    const rc = Math.min(Math.max(LOOK === "clay" ? 0.096 : 0.06, 0.16 * 1.68), 2.2 / 2.1), fw = 2.6 - 2 * rc, fd = 2.2 - 2 * rc;
-    for (let y = 0.3; y < 1.75; y += 0.22) for (const sd of [-1, 1]) {
-      this.box(fw, 0.025, 0.02, shade(wall, 0.9), 0, y, sd * 1.105, 0.005, g); this.box(0.02, 0.025, fd, shade(wall, 0.9), sd * 1.305, y, 0, 0.005, g); }
-    const shape = new THREE.Shape(); shape.moveTo(-1.62, 0); shape.lineTo(0, 1.3); shape.lineTo(1.62, 0); shape.lineTo(-1.62, 0);
-    const rg = new THREE.ExtrudeGeometry(shape, { depth: 2.7, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.06, bevelSegments: 2 }); rg.translate(0, 0, -1.35);
-    this.mesh(rg, roof, 0, 1.78, 0, 0.03, g);
-    const gab = new THREE.Shape(); gab.moveTo(-1.3, 0); gab.lineTo(0, 1.02); gab.lineTo(1.3, 0); gab.lineTo(-1.3, 0);
-    this.mesh(new THREE.ShapeGeometry(gab), wall, 0, 1.8, 1.11, 0, g);                      // hastial
-    this.box(0.3, 0.3, 0.05, 0x9fd8ff, 0, 2.2, 1.12, 0.12, g).material = WIN();                               // ventanuco del desván
-    this.box(0.56, 0.98, 0.08, 0x8a4a2a, 0.0, 0.6, 1.12, 0.04, g); this.ball(0.035, 0xf2c84a, 0.17, 0.58, 1.17, g);
-    this.box(0.7, 0.06, 0.12, 0xffffff, 0, 1.12, 1.14, 0.02, g);                              // dintel
-    [-0.82, 0.82].forEach((wx) => {
-      this.box(0.62, 0.56, 0.06, 0xffffff, wx, 1.12, 1.12, 0.03, g); this.box(0.5, 0.44, 0.07, 0x9fd8ff, wx, 1.12, 1.13, 0.03, g).material = WIN();
-      this.box(0.03, 0.44, 0.08, 0xffffff, wx, 1.12, 1.14, 0.01, g); this.box(0.5, 0.03, 0.08, 0xffffff, wx, 1.12, 1.14, 0.01, g);
-      [-0.36, 0.36].forEach((sx) => this.box(0.12, 0.56, 0.05, shade(roof, 0.9), wx + sx, 1.12, 1.13, 0.02, g));   // contraventanas
-      this.box(0.66, 0.2, 0.18, 0x8a5a32, wx, 0.76, 1.2, 0.03, g); [-0.2, 0, 0.2].forEach((fx, j) => this.ball(0.07, [0xff6a8a, 0xffd23a, 0xff8ad6][j], wx + fx, 0.9, 1.22, g));
-    });
-    this.box(1.5, 0.14, 0.7, 0xd8d0c0, 0, 0.07, 1.48, 0.04, g);                               // escalón del porche
-    if (chimney) { this.box(0.36, 1.0, 0.36, 0xa04a3a, 0.8, 2.55, -0.3, 0.05, g); this.box(0.44, 0.1, 0.44, 0x7a3a2a, 0.8, 3.08, -0.3, 0.03, g); }
+    suburbHouse(this, g, { wall, roof, chimney, seed: Math.abs(Math.round(x * 3 + z * 7)), glass: WIN() });
     return g;
   }
-  car(c: number, x: number, z: number, ry = 0, truck = false) {
-    const g = this.group(x, 0, z); g.rotation.y = ry;
-    const body = this.group(0, 0, 0, g);
-    // escala real (norma común): turismo 4,3 × 1,8 × 1,45 m; pick-up 5,2 × 1,9 × 1,9 m
-    g.userData.kind = "car";
-    const GL = 0x9fd8ff, TR = 0x3a3e46, fL = truck ? 2.42 : 2.15, bL = truck ? 2.7 : 2.15, w2 = truck ? 0.95 : 0.9;
-    if (truck) {
-      this.box(1.9, 1.3, 1.9, c, 1.4, 1.05, 0, 0.2, body); this.box(3.2, 0.75, 1.9, c, -1.05, 0.78, 0, 0.12, body);
-      this.box(1.0, 0.5, 1.92, GL, 1.55, 1.38, 0, 0.08, body); this.box(0.06, 0.5, 1.93, TR, 1.06, 1.38, 0, 0.02, body);
-      this.box(3.0, 0.1, 1.7, shade(c, 0.6), -1.05, 1.12, 0, 0.03, body);                    // caja abierta
-      this.box(0.5, 0.35, 1.7, 0xb8bcc4, 2.38, 0.75, 0, 0.08, body);                          // parrilla cromada
-    } else {
-      this.box(4.3, 0.7, 1.8, c, 0, 0.62, 0, 0.25, body); this.box(2.3, 0.58, 1.6, c, -0.2, 1.16, 0, 0.25, body);
-      this.box(2.32, 0.4, 1.62, GL, -0.2, 1.18, 0, 0.1, body);
-      [-0.15, 0.55].forEach((px) => this.box(0.1, 0.42, 1.64, c, px - 0.2, 1.18, 0, 0.02, body));   // pilares
-      this.box(0.04, 0.5, 1.82, shade(c, 0.75), -0.15, 0.66, 0, 0.01, body);                         // línea de puertas
-      [0.82, -0.82].forEach((z) => this.box(0.18, 0.04, 0.03, 0xd8dce2, 0.25, 0.85, z * 1.11, 0.01, body));   // tiradores
-      [0.98, -0.98].forEach((z) => this.box(0.12, 0.1, 0.16, c, 0.75, 1.0, z, 0.03, body));                   // retrovisores
-    }
-    [fL, -bL].forEach((bx) => this.box(0.18, 0.22, (truck ? 1.92 : 1.82), TR, bx, 0.42, 0, 0.06, body));   // parachoques
-    [0.6, -0.6].forEach((z) => { this.box(0.06, 0.16, 0.36, 0xfff6c8, fL - 0.06, 0.72, z, 0.04, body); this.box(0.06, 0.14, 0.3, 0xd6262e, -bL + 0.06, 0.74, z, 0.04, body); });
-    this.box(0.04, 0.12, 0.42, 0xffffff, -bL - 0.08, 0.48, 0, 0.02, body);                    // matrícula
-    const wheels: THREE.Object3D[] = [];
-    const wx0 = truck ? 1.6 : 1.35;
-    [[-wx0, w2], [wx0, w2], [-wx0, -w2], [wx0, -w2]].forEach(([wx, wz]) => {
-      const w = this.cyl(0.36, 0.36, 0.26, 0x2a2a2e, wx, 0.36, wz * 0.95, g, 18); w.rotation.x = Math.PI / 2; wheels.push(w);
-      const hub = this.cyl(0.2, 0.2, 0.03, 0xc8ccd2, 0, wz > 0 ? 0.14 : -0.14, 0, w, 12); hub.rotation.x = 0;
-      this.box(0.3, 0.05, 0.04, 0x8a8e96, 0, wz > 0 ? 0.16 : -0.16, 0, 0.01, w);   // radio: se ve girar
-    });
+  /** Coche de dibujo a escala real (Cars.ts). `style`: carrocería; con `truck` es camioneta; `two`, techo y puertas de otro color. */
+  car(c: number, x: number, z: number, ry = 0, truck = false, style: CarStyle = truck ? "pickup" : "sedan", o: { two?: number } = {}) {
+    const g = this.group(x, 0, z); g.rotation.y = ry; g.userData.kind = "car";
+    const body = this.group(0, 0, 0, g), wheels = buildCar(this, g, body, c, style, o);
     return { g, body, wheels };
   }
   fence(x0: number, x1: number, z: number) { const g = this.solid(this.group(0, 0, 0), "fence"); for (let x = x0; x <= x1; x += 0.45) this.box(0.14, 0.7, 0.06, 0xffffff, x, 0.35, z, 0.03, g); this.box(x1 - x0 + 0.3, 0.08, 0.05, 0xffffff, (x0 + x1) / 2, 0.5, z + 0.04, 0.02, g); return g; }
@@ -675,7 +632,7 @@ function scatter(k: Kit, gc: number, stand: number, near: number, free: THREE.Bo
   put(patch, shade(gc, 0.92), 260, [0.5, 1.8], 5, 1, 0, 0); put(patch, shade(gc, 1.06), 200, [0.4, 1.4], 23, 1, 0, 0);
   const blade = (a: number) => { const g = new THREE.ConeGeometry(0.025, 0.26, 3); g.translate(0, 0.13, 0); g.rotateZ(a); return g; };
   const tuft = mergeGeos([blade(-0.35), blade(0), blade(0.4)].map((g, i) => g.translate((i - 1) * 0.04, 0, 0)));
-  if (gc === SNOW_C) { const rk = new THREE.DodecahedronGeometry(0.16, 0); rk.translate(0, 0.06, 0); put(rk, 0x8a8e96, 70, [0.5, 1.4], 91, 0.55); return; }   // nieve: solo alguna piedra asomando
+  if (groundKind(gc) === "snow") { const rk = new THREE.DodecahedronGeometry(0.16, 0); rk.translate(0, 0.06, 0); put(rk, 0x8a8e96, 70, [0.5, 1.4], 91, 0.55); return; }   // nieve o hielo (cualquier blanco frío, no solo el tono exacto): ni hierba ni flores, solo alguna piedra asomando
   put(tuft, shade(gc, 0.72), 900, [0.7, 1.3], 11); put(tuft, shade(gc, 1.15), 600, [0.6, 1.1], 37);
   const fl = new THREE.SphereGeometry(0.05, 6, 4); fl.translate(0, 0.06, 0);
   [0xffffff, 0xffd23a, 0xd88aff].forEach((c, i) => put(fl, c, 90, [0.8, 1.2], 70 + i * 13));
@@ -751,10 +708,76 @@ function mergeStatic(k: Kit) {
   }
 }
 
+/** Los carteles del sitio se leen ENTEROS en vertical (24-12-2026: «CITY HALL», «GAME DAY» o «HOLLYWOOD» salían cortados por el borde: eran
+ *  más anchos que lo que ve la cámara). Con la cámara del plano principal, el que no cabe se hace más pequeño y, sin salirse del hueco
+ *  que ya ocupaba en su fachada, se arrima al centro. Lo que ya cabe o ni asoma no se toca. */
+function fitLabels(k: Kit, name: string) {
+  const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 900), f = fitPerson(name, 0.33), at = personWorld(name, 0.5, 0.33, 0, 0);
+  poseCamera(cam, camDef(name), 0, f.dy, 0); frameCast(cam, [at], 1.98); cam.updateMatrixWorld(); k.s.updateMatrixWorld(true);
+  const M = 0.93, list: THREE.Mesh[] = [], solid: THREE.Mesh[] = []; k.s.traverse((o) => { if (o.userData.sign) list.push(o as THREE.Mesh); else if ((o as THREE.Mesh).isMesh) solid.push(o as THREE.Mesh); });
+  // el que va enmarcado (póster, pizarra, valla con su tablero a medida) no se encoge: quedaría una tarjetita en un marco enorme
+  const framed = (m: THREE.Mesh) => { const b = new THREE.Box3().setFromObject(m), c = b.getCenter(new THREE.Vector3()), q = b.getSize(new THREE.Vector3()), a = Math.max(q.x, q.z);
+    return solid.some((o) => { const f = new THREE.Box3().setFromObject(o); if (f.isEmpty() || !f.clone().expandByScalar(0.25).containsPoint(c)) return false; const s = f.getSize(new THREE.Vector3()); return s.y < q.y * 1.7 && s.y > q.y * 0.98 && Math.max(s.x, s.z) < a * 1.35 && Math.max(s.x, s.z) > a * 0.98; }); };
+  // rótulo de fachada (Pieces2.storefront): con su tablero y sus focos, al trozo de fachada que se ve; poste con cartel: entero hacia dentro
+  const ndc = (o: THREE.Object3D, x: number, y: number, z = 0) => o.localToWorld(new THREE.Vector3(x, y, z)).project(cam).x, posts: THREE.Object3D[] = [], signs: THREE.Object3D[] = []; k.s.traverse((o) => { if (o.userData.signRoom) signs.push(o); if (o.userData.signPost) posts.push(o); });
+  // rectángulo en pantalla de cada cartel, para que dos no se pisen
+  const rectOf = (o: THREE.Object3D, w: number, h: number) => { const q = [[-1, -1], [1, 1], [-1, 1], [1, -1]].map(([a, b]) => o.localToWorld(new THREE.Vector3(a * w / 2, b * h / 2, 0)).project(cam)); return { x0: Math.min(...q.map((v) => v.x)), x1: Math.max(...q.map((v) => v.x)), y0: Math.min(...q.map((v) => v.y)), y1: Math.max(...q.map((v) => v.y)) }; };
+  const hitR = (a: ReturnType<typeof rectOf>, b: ReturnType<typeof rectOf>) => Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > 0.02 && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > 0.006;
+  const boxRect = (o: THREE.Object3D) => { const b = new THREE.Box3().setFromObject(o), q = [b.min.x, b.max.x].flatMap((x) => [b.min.y, b.max.y].map((y) => new THREE.Vector3(x, y, b.max.z).project(cam))); return { x0: Math.min(...q.map((v) => v.x)), x1: Math.max(...q.map((v) => v.x)), y0: Math.min(...q.map((v) => v.y)), y1: Math.max(...q.map((v) => v.y)) }; };
+  const panels = k.s.children.filter((o) => o.userData.wallSign && !o.userData.signRoom && o.visible);   // el letrero del local
+  const ray = new THREE.Raycaster(), inside = (o: THREE.Object3D, g: THREE.Object3D) => { let q: THREE.Object3D | null = o; while (q) { if (q === g) return true; q = q.parent; } return false; };
+  for (const o of signs) { const [room, w, x0, h] = o.userData.signRoom as [number, number, number?, number?], own = x0 !== undefined, X = x0 ?? 0, P = o.parent!, z = o.position.z, y = o.position.y; if (Math.abs(o.rotation.y) > 0.6) continue;
+    const L = ndc(P, X - room / 2, y, z), R = ndc(P, X + room / 2, y, z); if (!(R > L) || R - L > 9) continue;
+    const lo = Math.max(L, -M), hi = Math.min(R, M); if (hi - lo < 0.32) continue; const per = (R - L) / room, hw = (w / 2) * per, mid = (L + R) / 2, put = (c: number, s: number, dy = 0) => { o.scale.setScalar(s); o.position.x = X + (c - mid) / per; o.position.y = y + dy; o.updateMatrixWorld(true); };
+    const s0 = Math.min(1, (hi - lo) / (2 * hw)), c0 = Math.min(hi - hw * s0, Math.max(lo + hw * s0, mid)); put(c0, s0); if (!own) continue;
+    // neón: el hueco más cercano a su sitio donde no pisa otro cartel ni le tapa nada (la chimenea, una lámpara)
+    const others = list.filter((m) => m.visible && !inside(m, o)).map((m) => { const g = (m.geometry as THREE.PlaneGeometry).parameters; return rectOf(m, g.width, g.height); }).concat(panels.map(boxRect)).filter((q) => q.x1 > -1 && q.x0 < 1), wall = solid.filter((m) => !inside(m, o));
+    const free = () => { if (others.some((q) => hitR(rectOf(o, w, h ?? 0.8), q))) return false; let bad = 0; for (const [a, b] of [[0, 0], [-0.42, 0.3], [0.42, 0.3], [-0.42, -0.3], [0.42, -0.3], [-0.2, 0], [0.2, 0]]) { const v = o.localToWorld(new THREE.Vector3(a * w, b * (h ?? 0.8), 0.03)), d = v.clone().sub(cam.position); ray.set(cam.position, d.clone().normalize()); ray.far = d.length() - 0.12; if (ray.intersectObjects(wall, false).some((q) => (q.object as THREE.Mesh).visible)) bad++; } return bad < 2; };
+    if (free()) continue;
+    const C: [number, number, number, number][] = []; for (const dy of [0, -0.62, 0.6]) for (const s of [1, 0.85, 0.7, 0.58]) if (hw * 2 * s <= 2 * M) for (let i = 0; i <= 16; i++) { const c = -M + hw * s + (i / 16) * (2 * M - 2 * hw * s); C.push([c, s, Math.abs(c - c0) + (1 - s) * 0.9 + (dy ? 0.45 : 0), dy]); } C.sort((a, b) => a[2] - b[2]);
+    let ok = false; for (const [c, s, , dy] of C) { put(c, s, dy); if (free()) { ok = true; break; } } if (!ok) put(c0, s0); }
+  for (const o of posts) { const w = o.userData.signPost as number, L = ndc(o, -w, 2.38), R = ndc(o, w, 2.38), per = (R - L) / (2 * w); if (!(per > 0) || (L >= -M && R <= M) || R < -1.5 || L > 1.5) continue;
+    const x0 = o.position.x, d = (L < -M ? -M - L : M - R) / per, rest = k.s.children.filter((q) => q !== o && q.userData.kind && !q.userData.air).map((q) => bodyBox(q)); o.position.x = x0 + d; o.updateMatrixWorld(true); const b = bodyBox(o); if (rest.some((q) => q.intersectsBox(b))) o.position.x = x0; o.updateMatrixWorld(true); }
+  k.s.updateMatrixWorld(true);
+  for (const m of list) {
+    if (m.parent?.userData.signRoom || m.parent?.userData.signPost) continue;
+    const w = m.userData.sign as number, c = m.getWorldPosition(new THREE.Vector3()), side = new THREE.Vector3(1, 0, 0).transformDirection(m.matrixWorld), nrm = new THREE.Vector3(0, 0, 1).transformDirection(m.matrixWorld);
+    if (nrm.dot(cam.position.clone().sub(c).normalize()) < 0.6 || Math.abs(side.y) > 0.05) continue;   // de canto, de espaldas o tumbado
+    const sx = m.getWorldScale(new THREE.Vector3()).x, xAt = (d: number) => c.clone().addScaledVector(side, d * sx).project(cam).x, L = xAt(-w / 2), R = xAt(w / 2), hw = (R - L) / 2, cx = (L + R) / 2;
+    // cortado por arriba: baja lo que le falta para verse entero (como mucho, su propio alto)
+    const hh = (m.geometry as THREE.PlaneGeometry).parameters.height * m.getWorldScale(new THREE.Vector3()).y / 2, yAt = (d: number) => c.clone().add(new THREE.Vector3(0, d, 0)).project(cam).y, top = yAt(hh);
+    if (hw > 0 && hw < 6 && top > 0.965 && yAt(-hh) < 0.99 && cx - hw < 0.9 && cx + hw > -0.9 && !framed(m)) { const per = (top - yAt(-hh)) / (2 * hh); m.position.y -= Math.min((top - 0.965) / per, 2.2 * hh) / (m.parent!.getWorldScale(new THREE.Vector3()).y || 1); m.userData.decor = true; }
+    if (hw <= 0 || hw > 6 || (L >= -M && R <= M) || cx - hw > 1 || cx + hw < -1) continue;
+    const seen = Math.min(R, 1) - Math.max(L, -1); if (seen < 0.3 * Math.min(2 * hw, 2) || framed(m)) continue;   // solo asoma una punta, o va en su marco: se deja
+    // hueco que se ve de su propio sitio, y lo que tiene que medir para caber en él
+    const lo = Math.max(L, -M), hi = Math.min(R, M), s = Math.max(0.3, Math.min(1, (hi - lo) / (2 * hw)));
+    m.scale.x *= s; m.scale.y *= s; m.userData.decor = true; m.position.addScaledVector(side.applyQuaternion(m.parent!.getWorldQuaternion(new THREE.Quaternion()).invert()), (((lo + hi) / 2 - cx) / hw) * (w / 2) * sx / (m.parent!.getWorldScale(new THREE.Vector3()).x || 1));
+  }
+}
+/** El cartel del sitio en la calle (dos postes y tablero) estaba siempre a 4,6 m a la izquierda: fuera de plano en el central (24-12-2026). Aquí
+ *  se busca, a su misma distancia, el hueco donde se lee entero: sin atravesar nada y sin un árbol, una farola o un tejado por delante. */
+function fitPole(k: Kit, name: string) {
+  const g = k.s.children.find((o) => o.userData.poleSign); if (!g) return;
+  const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 900), f = fitPerson(name, 0.33), at = personWorld(name, 0.5, 0.33, 0, 0);
+  poseCamera(cam, camDef(name), 0, f.dy, 0); frameCast(cam, [at], 1.98); cam.updateMatrixWorld();
+  const others = k.s.children.filter((o) => o !== g && o.userData.kind).map((o) => bodyBox(o).expandByScalar(0.05)), seen: THREE.Object3D[] = []; k.s.children.forEach((o) => { if (o !== g && !o.userData.plane && !o.userData.dome) seen.push(o); });
+  const ray = new THREE.Raycaster(); let ok = false;
+  for (const s of [1, 0.85, 0.7]) for (let i = 0; i <= 22 && !ok; i++) {
+    g.position.x = (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.2 - 0.6; g.scale.setScalar(s); g.updateMatrixWorld(true);
+    const P = [2.72, 3.1, 3.48].flatMap((py) => [...Array(15)].map((_, q) => g.localToWorld(new THREE.Vector3(-1.4 + q * 0.2, py, 0.1))));
+    if (P.some((v) => { const q = v.clone().project(cam); return Math.abs(q.x) > 0.94 || q.y > 0.9; })) continue;
+    const b = bodyBox(g); if (others.some((o) => o.intersectsBox(b))) continue;
+    ok = P.every((v) => { const d = v.clone().sub(cam.position); ray.set(cam.position, d.clone().normalize()); ray.far = d.length() - 0.2; return !ray.intersectObjects(seen, true).length; });
+  }
+  // sin hueco en el plano central: a un lado, donde no choque con nada (se ve en los planos laterales)
+  if (!ok) { g.scale.setScalar(1); for (let i = 0; i < 40; i++) { g.position.x = (i % 2 ? 1 : -1) * (4.6 + 0.3 * Math.floor(i / 2)); g.updateMatrixWorld(true); const b = bodyBox(g); if (!others.some((o) => o.intersectsBox(b))) break; } }
+  g.updateMatrixWorld(true);
+}
 function camera(k: Kit, name: string): Built {
   const cam = new THREE.PerspectiveCamera(42, W / H, 0.1, 400);
   const d = camDef(name);
   const indoor = INDOOR.has(toonBase(name));
+  if (has("clay_depth")) { fitPole(k, name); fitLabels(k, name); }
   if (TIP) tipStand(k, d, name);
   // suelo de delante también en los escenarios hechos a mano (21-12-2026; los del kit ya lo traen de dress): con el acabado del humor
   if (has("clay_depth") && !k.s.children.some((o) => o.name === "suelo_delante")) {
@@ -940,8 +963,10 @@ function label(k: Kit, text: string[], w: number, h: number, bg: string, fg: str
     const tw = c.measureText(t).width; if (tw > cv.width * 0.9) { fs *= (cv.width * 0.9) / tw; c.font = `900 ${fs}px Montserrat, Arial`; }   // el texto cabe siempre en el cartel
     c.fillText(t, cv.width / 2, cv.height * (i + 0.5 + 0.2 * (text.length > 1 ? (i ? -0.1 : 0.1) : 0)) / text.length); });
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glow ? new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }) : new THREE.MeshToonMaterial({ map: tex, gradientMap: grad() }));
-  m.position.set(x, y, z); m.rotation.y = ry; k.s.add(m); return m;
+  const bare = bg === "transparent";   // letras sueltas, sin placa detrás (las «Z» de quien duerme salían en un cuadrado negro, 24-12-2026)
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glow || bare ? new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: bare, depthWrite: !bare }) : new THREE.MeshToonMaterial({ map: tex, gradientMap: grad() }));
+  if (bare) m.userData.noInk = true;
+  m.position.set(x, y, z); m.rotation.y = ry; m.userData.sign = w; k.s.add(m); return m;
 }
 /** Suelo de baldosas / tablas: textura de lienzo repetida (sin coste de geometría). */
 function tiles(kind: "check" | "planks" | "rug", a: string, b: string, rep: number) {
@@ -1109,19 +1134,27 @@ function airport(): Built {
 function whitehouse(): Built {
   const k = new Kit(); k.light();
   k.ground(0x74c456);
-  k.zone(4, () => {   // Casa Blanca a tamaño real (~50 m de fachada)
-  const wh = k.group(0, 0, -9);
-  k.box(14, 4.2, 4, 0xfbfbf6, 0, 2.1, 0, 0.08, wh); k.box(14.4, 0.4, 4.3, 0xeeeee6, 0, 4.4, 0, 0.06, wh);
-  k.box(5, 0.5, 2.2, 0xfbfbf6, 0, 0.25, 2.6, 0.06, wh);
-  for (let i = 0; i < 6; i++) k.cyl(0.24, 0.26, 3.7, 0xffffff, -2 + i * 0.8, 2.35, 3.1, wh, 16);
-  k.box(5.2, 0.4, 2.4, 0xfbfbf6, 0, 4.4, 2.6, 0.06, wh);
-  const sh = new THREE.Shape(); sh.moveTo(-2.7, 0); sh.lineTo(0, 1.2); sh.lineTo(2.7, 0); sh.lineTo(-2.7, 0);
-  const pg = new THREE.ExtrudeGeometry(sh, { depth: 0.5, bevelEnabled: false }); k.mesh(pg, 0xfbfbf6, 0, 4.6, 3.3, 0.03, wh);
-  [-6, -4.8, 4.8, 6].forEach((x) => [1.2, 2.9].forEach((y) => k.box(0.6, 0.9, 0.06, 0x8fcff8, x, y, 2.02, 0.03, wh)));
-  k.box(0.8, 1.6, 0.06, 0x7a4a2a, 0, 1.3, 1.98, 0.03, wh);
-  k.flag(0.6, -9.6, 7.2);
-  [-9, -6.5, 6.5, 9].forEach((x, i) => k.tree(x, -7.5, 1.3, 0x3f8a3a, i));
+  // Casa Blanca a tamaño real (~50 m de fachada) y LEJOS, al final de la pradera (24-12-2026: a 36 m en vertical solo se veían las columnas):
+  // pórtico con frontón, dos plantas de ventanas, balaustrada en el tejado, bandera y arboleda a los lados
+  k.zone(3.3, () => {
+  const wh = k.group(0, 0, -29), WH = 0xfbfbf6, SH2 = 0xe6e6de;
+  k.box(12.4, 4.2, 3.4, WH, 0, 2.1, 0, 0.05, wh); k.box(12.8, 0.28, 3.8, SH2, 0, 4.25, 0, 0.04, wh); k.box(12.6, 0.16, 3.6, WH, 0, 2.2, 0.02, 0.03, wh);
+  for (let x = -6.1; x <= 6.11; x += 0.32) k.box(0.1, 0.34, 0.1, WH, x, 4.56, 1.75, 0.02, wh); k.box(12.5, 0.08, 0.16, SH2, 0, 4.76, 1.75, 0.02, wh);   // balaustrada
+  k.box(5.0, 0.36, 2.2, SH2, 0, 0.18, 2.4, 0.04, wh); k.box(4.4, 0.18, 0.6, WH, 0, 0.09, 3.7, 0.03, wh);   // zócalo y escalones
+  for (let i = 0; i < 6; i++) { const cx = -2 + i * 0.8; k.cyl(0.17, 0.2, 3.5, 0xffffff, cx, 2.1, 3.1, wh, 18); k.box(0.52, 0.14, 0.52, SH2, cx, 3.9, 3.1, 0.03, wh); k.box(0.5, 0.12, 0.5, SH2, cx, 0.42, 3.1, 0.03, wh); }
+  k.box(5.1, 0.42, 2.3, WH, 0, 4.18, 2.4, 0.04, wh); k.box(5.3, 0.12, 2.5, SH2, 0, 4.44, 2.4, 0.03, wh);
+  const sh = new THREE.Shape(); sh.moveTo(-2.7, 0); sh.lineTo(0, 1.15); sh.lineTo(2.7, 0); sh.lineTo(-2.7, 0);
+  k.mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.6, bevelEnabled: false }), WH, 0, 4.5, 2.95, 0.03, wh); k.cyl(0.26, 0.26, 0.06, 0xf2c84a, 0, 4.92, 3.58, wh, 20).rotation.x = Math.PI / 2;
+  [-5.4, -4.4, -3.4, 3.4, 4.4, 5.4].forEach((x) => [1.15, 3.1].forEach((y) => { k.box(0.6, 1.02, 0.08, WH, x, y, 1.72, 0.03, wh); k.box(0.46, 0.86, 0.06, 0x6fa8d0, x, y, 1.76, 0.02, wh); k.box(0.05, 0.86, 0.08, WH, x, y, 1.77, 0.01, wh); }));
+  [-1.6, -0.8, 0.8, 1.6].forEach((x) => [1.3, 3.1].forEach((y) => k.box(0.4, 0.9, 0.06, 0x6fa8d0, x, y, 1.74, 0.02, wh))); k.box(0.62, 1.5, 0.08, 0x7a4a2a, 0, 1.12, 1.74, 0.03, wh);
+  k.box(1.6, 0.9, 1.4, WH, 0, 4.8, 0, 0.04, wh); k.cyl(0.03, 0.03, 2.3, 0x9a9ea6, 0, 6.3, 0, wh, 8);
+  const fl = k.group(0, 7.0, 0, wh); fl.userData.air = true; const cloth = k.box(1.35, 0.8, 0.03, 0xd6262e, 0.7, 0, 0, 0.01, fl); void cloth; [-0.28, -0.14, 0, 0.14, 0.28].forEach((y, i) => { if (i % 2) k.box(1.36, 0.07, 0.04, 0xffffff, 0.7, y, 0, 0.004, fl); }); k.box(0.58, 0.42, 0.05, 0x2a3f8a, 0.32, 0.19, 0, 0.005, fl);
+  k.ups.push((t) => { fl.rotation.y = 0.22 * Math.sin(t * 1.7); });
+  [-9.6, -8.2, 8.3, 9.8].forEach((x, i) => k.tree(x, -28 + (i % 2) * 1.4, 1.15, 0x3f8a3a, i));
   });
+  // césped a franjas, seto y paseo que llevan la vista hasta la puerta
+  for (let i = 0; i < 9; i++) if (i % 2) flat(k, 0x68b84c, 70, 7, 0, 0.006, -12 - i * 8);
+  flat(k, 0xd8cdb4, 4.4, 66, 0, 0.012, -48); [-1, 1].forEach((s) => { for (let q = 0; q < 6; q++) k.bush(s * 4.6, -18 - q * 10, 1.4, 0x3f8a3a, q); });
   // fuente
   const f = k.group(-3.2, 0, -3); k.cyl(1.4, 1.5, 0.4, 0xe8e8e8, 0, 0.2, 0, f); k.cyl(1.2, 1.2, 0.05, 0x7ac8f0, 0, 0.41, 0, f); k.cyl(0.12, 0.16, 1.1, 0xe8e8e8, 0, 0.75, 0, f);
   const drops = [...Array(6)].map(() => { const d = k.ball(0.07, 0xbfe6ff, 0, 0, 0); d.userData.air = true; return d; });
@@ -2022,6 +2055,17 @@ function bananas(k: Kit, p: THREE.Object3D, x: number, y: number, z: number, n =
 /** Persona sencilla de 1,8 m (o 1,7): pantalones, camiseta o uniforme, cabeza y gorra o casco. Para la empleada adolescente y los SWAT. */
 function extra(k: Kit, x: number, z: number, body: number, legs: number, i = 0, helmet = false, ry = 0) {
   const g = k.solid(k.group(x, 0, z), "person"); g.rotation.y = ry; const b = k.group(0, 0, 0, g);
+  if (has("clay_depth")) {   // la misma gente que en los sitios del kit (24-12-2026: eran cajas con una bola por cabeza)
+    const R = (q: number) => rnd(i * 13 + Math.round(x * 7 + z * 3) + q), SK = [0xf2c8a8, 0xe0a878, 0xc8946a, 0x8a5a3a, 0xf6d2b8], HR = [0x3a2214, 0x6a4a22, 0xc8a060, 0x1d1414, 0x8a3a1a, 0xb8b8b8];
+    clayFigure(b, { hair: !helmet, style: ["short", "spiky", "crop", "bald", "puff"][Math.floor(R(1) * 5)], glasses: !helmet && R(2) < 0.25, beard: !helmet && R(3) < 0.3, mood: helmet ? 1 : Math.floor(R(4) * 4), wear: helmet ? 0 : [0, 1, 4, 5][Math.floor(R(5) * 4)], wearC: [0xd6262e, 0x2a6ad6, 0xf2a32a, 0x3a3a40][Math.floor(R(6) * 4)] },
+      (c) => T(c), body, legs, SK[Math.floor(R(7) * SK.length)], HR[Math.floor(R(8) * HR.length)]);
+    { b.updateMatrixWorld(true); const hh = new THREE.Box3().setFromObject(b).max.y; if (hh > 1.84) b.scale.y = 1.84 / hh; }   // con el tupé puesto, nadie pasa de 1,84 m (algunos llevan algo encima de la cabeza)
+    if (helmet) { const h = k.mesh(new THREE.SphereGeometry(0.232, 22, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), 0x1b1d24, 0, 1.635, -0.005, 0.02, b); h.scale.set(1, 0.92, 1);
+      k.mesh(new THREE.TorusGeometry(0.232, 0.014, 8, 28), 0x2c313c, 0, 1.632, -0.005, 0, b).rotation.x = Math.PI / 2; const lens = k.mesh(new THREE.SphereGeometry(1, 18, 10), 0x6fb7d8, 0, 1.75, 0.185, 0, b); lens.scale.set(0.12, 0.04, 0.05); lens.rotation.x = -0.4;
+      const sh = label(k, ["SWAT"], 0.3, 0.1, "#2a3040", "#ffffff", 0, 0, 0); sh.removeFromParent(); sh.position.set(0, 1.2, 0.165); b.add(sh); }
+    k.ups.push((t) => { b.rotation.z = 0.025 * Math.sin(t * 1.6 + i); b.rotation.y = 0.16 * Math.sin(t * 0.5 + i * 2.1); });
+    return g;
+  }
   [-0.1, 0.1].forEach((lx) => k.cyl(0.08, 0.08, 0.86, legs, lx, 0.43, 0, b, 10));
   k.box(0.46, 0.62, 0.28, body, 0, 1.17, 0, 0.1, b); k.ball(0.15, 0xe8b88a, 0, 1.63, 0, b);
   if (helmet) { k.mesh(new THREE.SphereGeometry(0.17, 14, 10, 0, Math.PI * 2, 0, 1.6), 0x1d2230, 0, 1.66, 0, 0.02, b); k.box(0.5, 0.36, 0.3, 0x2a3040, 0, 1.22, 0.02, 0.06, b);
@@ -2100,11 +2144,11 @@ function checkout(): Built {
 }
 /** Coche de policía (turismo a escala real) con barra de luces roja y azul que parpadea y «POLICE» en las puertas. */
 function policeCar(k: Kit, x: number, z: number, ry: number, i: number) {
-  const c = k.car(0xf4f4f2, x, z, ry); k.box(4.32, 0.3, 1.82, 0x1d1d22, 0, 0.62, 0, 0.1, c.body);
+  const c = k.car(0x2a2d38, x, z, ry, false, "sedan", { two: 0xf4f4f2 });   // negro con techo y puertas blancas
   const R = k.box(0.5, 0.14, 0.3, 0xff2a2a, -0.2, 1.52, 0.35, 0.04, c.body), B = k.box(0.5, 0.14, 0.3, 0x2a6aff, -0.2, 1.52, -0.35, 0.04, c.body);
   const rOn = T(0xff2a2a, 0.95), bOn = T(0x2a6aff, 0.95), off = T(0x3a3e46); k.box(0.3, 0.06, 1.1, 0x3a3e46, -0.2, 1.46, 0, 0.01, c.body);
   k.ups.push((t) => { const a = Math.floor(t * 6 + i) % 2 === 0; R.material = a ? rOn : off; B.material = a ? off : bOn; });
-  [0.92, -0.92].forEach((s) => { const l = label(k, ["POLICE"], 1.2, 0.22, "#f4f4f2", "#1d1d22", 0, 0, 0); l.removeFromParent(); l.position.set(0.1, 0.85, s); if (s < 0) l.rotation.y = Math.PI; c.body.add(l); });
+  [0.92, -0.92].forEach((s) => { const l = label(k, ["POLICE"], 1.2, 0.22, "#f4f4f2", "#1d1d22", 0, 0, 0); l.removeFromParent(); l.position.set(-0.1, 0.7, s); if (s < 0) l.rotation.y = Math.PI; c.body.add(l); });
   return c;
 }
 /** Aparcamiento del FRESH MART de día: fachada del súper con cristaleras, puertas y letrero LED, plazas pintadas, coches aparcados,
@@ -2129,11 +2173,11 @@ function lot(): Built {
   label(k, ["CART RETURN"], 1.6, 0.35, "#2a6ad6", "#ffffff", -11, 1.3, -7.68).userData.air = true;
   [[-12, -2], [12, -2], [-12, -13], [12, -13]].forEach(([x, z]) => streetLamp(k, x, z, false));
   // coches aparcados
-  [[-16.8, -9.5, 0xd6262e], [-14, -9.5, 0x2a6ad6], [14, -9.5, 0xffd23a], [16.8, -9.5, 0x3ad06a], [-16.8, 3.5, 0x8a8e96], [16.8, 3.5, 0x7a3ad6]].forEach(([x, z, c]) => k.car(c, x, z, Math.PI / 2));
+  [[-16.8, -9.5, 0xd6262e], [-14, -9.5, 0x2a6ad6], [14, -9.5, 0xffd23a], [16.8, -9.5, 0x3ad06a], [-16.8, 3.5, 0x8a8e96], [16.8, 3.5, 0x7a3ad6]].forEach(([x, z, c]) => k.car(c, x, z, Math.PI / 2, false, anyCar(x + z)));
   if (swat) {
     policeCar(k, -5.2, -5.5, 0.5, 0); policeCar(k, 5.4, -5.8, -0.5, 1); policeCar(k, 0, -9.2, Math.PI / 2 + 0.1, 2);
-    const van = k.car(0x2a3040, -8.0, -1.2, 0.2, true); const vl = label(k, ["SWAT"], 1.4, 0.4, "#2a3040", "#ffffff", 0, 0, 0); vl.removeFromParent(); vl.position.set(-1.0, 0.85, 0.96); van.body.add(vl);
-    [[-4.2, -3.4, 0.3], [4.4, -3.6, -0.3], [-1.9, -7.0, 0.1], [2.1, -7.2, -0.1], [7.6, -3.2, -0.5]].forEach(([x, z, r], i) => extra(k, x, z, 0x2a3040, 0x1d2230, i, true, r));
+    const van = k.car(0x2a3040, -8.0, -1.2, 0.2, true, "van"); const vl = label(k, ["SWAT"], 1.4, 0.4, "#2a3040", "#ffffff", 0, 0, 0); vl.removeFromParent(); vl.position.set(-1.0, 0.85, 0.96); van.body.add(vl);
+    [[-4.2, -3.05, 0.3], [4.4, -3.2, -0.3], [-1.9, -7.0, 0.1], [2.1, -7.2, -0.1], [7.6, -3.2, -0.5]].forEach(([x, z, r], i) => extra(k, x, z, 0x2a3040, 0x1d2230, i, true, r));
     // helicóptero: cabina, cola, patines y rotor girando; foco sobre Earl
     const hc = k.group(4.6, 4.6, -10.5); hc.userData.air = true; hc.rotation.y = 0.4;
     k.ball(1.2, 0x2a3040, 0, 0, 0, hc).scale.set(1.5, 1, 1); k.ball(0.7, 0x9fd8ff, 1.0, 0.1, 0, hc).scale.set(1, 0.9, 1.1); k.box(4, 0.35, 0.35, 0x2a3040, -3.0, 0.3, 0, 0.1, hc);
@@ -3108,6 +3152,19 @@ export function reachWith(o: THREE.Object3D, head: THREE.Object3D, to: THREE.Vec
   }
   sh.updateWorldMatrix(true, true);
 }
+/** LA CARA DESPEJADA (24-12-2026, vídeo real «Captain Leftovers»: al ladrón le tiran una albóndiga, levanta los brazos para protegerse y el
+ *  bolso que lleva le tapa media cara). Si lo que lleva es grande y su gesto se lo pone delante de la cara, ese brazo lo baja hasta debajo de
+ *  la barbilla y el resto del gesto sigue igual. Lo que se lee, lo que se come y lo que se lleva con las dos manos van por su cuenta. */
+const FACE_OK = new Set(["book", "newspaper", "letter", "map", "mask", "sign", "balloon", "clipboard", "selfie"]);
+const HALF = new THREE.Vector3(), CHIN = new THREE.Vector3();
+function clearFace(o: THREE.Object3D, head: THREE.Object3D) {
+  const name = String(o.userData.propName ?? ""); if (!name || FACE_OK.has(name) || TWO_HANDS.has(name) || FOLLOW_HAND.has(name)) return;
+  if (!o.userData.half) { o.updateWorldMatrix(true, true); const b = new THREE.Box3(); o.traverse((m) => { const q = m as THREE.Mesh; if (q.isMesh && q.visible && !q.userData.blob && q.userData.steam === undefined && q.userData.crumb === undefined && q.userData.splash === undefined && !OUTSET.has(q.material as THREE.Material)) b.union(new THREE.Box3().setFromObject(q)); }); o.userData.half = b.isEmpty() ? new THREE.Vector3() : b.getSize(new THREE.Vector3()).multiplyScalar(0.5); }
+  HALF.copy(o.userData.half as THREE.Vector3); const hw = Math.max(HALF.x, HALF.z); if (Math.max(hw, HALF.y) < 0.1) return;
+  head.updateWorldMatrix(true, false); CHIN.set(0, 0.03, 0.3); head.localToWorld(CHIN); const at = o.getWorldPosition(new THREE.Vector3()), sc = head.getWorldScale(new THREE.Vector3()).x || 1, hx = head.getWorldPosition(new THREE.Vector3());
+  const over = at.y + HALF.y - CHIN.y, side = 0.3 * sc + 0.6 * hw - Math.abs(at.x - hx.x); if (over <= 0 || side <= 0 || at.z < hx.z - 0.05 || at.y - HALF.y > CHIN.y + 0.62 * sc) return;
+  const w = sm01(side / 0.16) * sm01(over / 0.08); reachWith(o, head, at.clone().add(new THREE.Vector3(Math.sign(at.x - hx.x || 1) * 0.06 * w, -over * w, 0.02 * w)));
+}
 export function uprightProps(root: THREE.Object3D, t = 0) {
   upT = t;
   const list: THREE.Object3D[] = [];
@@ -3135,6 +3192,7 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
       if (k > 0) UP_T.set(MOUTH_AT[0], MOUTH_AT[1] - (o.userData.sip ? SIP_LOW : 0), MOUTH_AT[2]); else UP_T.set(EAR_AT[0] * (head.worldToLocal(UP_T.copy(UP_W)).x >= 0 ? 1 : -1), EAR_AT[1], EAR_AT[2]);
       head.localToWorld(UP_T); reachWith(o, head, UP_W.clone().lerp(UP_T, k > 0 ? k * k * (3 - 2 * k) : ear)); o.parent!.updateWorldMatrix(true, false);
     }
+    if (head && fk === 0 && k === 0 && ear === 0 && say === 0) { clearFace(o, head); o.parent!.updateWorldMatrix(true, false); }
     if (o.userData.upright) {
       o.parent!.getWorldQuaternion(UP_P);
       UP_Q.setFromEuler(UP_E.set(b[0] - (o.userData.sip ? SIP_TILT * k : 0), b[1], b[2] + JOLT_TILT * wob, "YXZ"));
@@ -3209,6 +3267,7 @@ export function nearestTop(tops: THREE.Box3[], X: number, Z: number): THREE.Vect
   return best;
 }
 export const DROP_POSES = new Set(["fall", "lie", "faint"]), DROP_AT = 0.12;   // con estos gestos lo que lleva acaba en el suelo, a su lado
+export const HIT_BACK = new Set(["recoil", "fall", "cover", "panic", "scream", "faint"]);   // lo que hace quien recibe el golpe de algo que le lanzan
 export const JOLT_POSES = new Set(["recoil", "scream", "panic", "jump", "fall", "faint", "cover"]), JOLT_S = 0.55, JOLT_UP = 0.16, JOLT_TILT = 0.5;   // con qué gestos salta el objeto, cuánto dura, cuánto sube (m) y cuánto se ladea (rad)
 export const PIECE: Record<string, string> = { fries: "fry", popcorn: "kernel", cookies: "cookie", sample_tray: "cookie", turkey: "drumstick", ham: "drumstick", bag: "fry" };
 function bite(p: { pose?: string; bt: number; prop?: string }, props: Record<string, THREE.Object3D>, other?: Record<string, THREE.Object3D>) {
@@ -3626,7 +3685,9 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const tiny_shirt = g(0.09); k.box(0.17, 0.18, 0.03, 0x2a9a5a, 0, 0, 0, 0.02, tiny_shirt); [-1, 1].forEach((sd) => { const m = k.box(0.09, 0.07, 0.03, 0x2a9a5a, sd * 0.11, 0.055, 0, 0.012, tiny_shirt); m.rotation.z = sd * -0.5; }); k.box(0.06, 0.015, 0.034, 0xffffff, 0, 0.085, 0, 0.004, tiny_shirt); k.box(0.1, 0.04, 0.034, 0xffd23a, 0, 0, 0.001, 0.004, tiny_shirt);
   const lint = g(0.12); [[0, 0, 0.12], [0.09, 0.03, 0.08], [-0.09, 0.02, 0.085], [0.02, 0.09, 0.08], [-0.03, -0.08, 0.075]].forEach(([x, y, r]) => k.ball(r, 0xb8b4c4, x, y, 0, lint)); [-0.035, 0.035].forEach((x) => { k.ball(0.028, 0xffffff, x, 0.03, 0.11, lint); k.ball(0.013, 0x1d1d22, x, 0.028, 0.135, lint); });
   const catch_net = g(0.1); { k.cyl(0.016, 0.016, 0.85, 0x8a5a34, 0, 0.12, 0, catch_net, 8); const hp = k.mesh(new THREE.TorusGeometry(0.17, 0.016, 8, 24), 0xc8ccd4, 0, 0.71, 0, 0.004, catch_net); void hp; for (let i = -2; i <= 2; i++) { const L = 2 * Math.sqrt(Math.max(0.001, 0.0289 - (i * 0.055) ** 2)); k.box(0.007, L, 0.007, 0xf4f4f2, i * 0.055, 0.71, 0, 0, catch_net); k.box(L, 0.007, 0.007, 0xf4f4f2, 0, 0.71 + i * 0.055, 0, 0, catch_net); } }   // red de la perrera
-  const meatball = g(0.12); { k.ball(0.09, 0x7a3e20, 0, 0, 0, meatball); const ic = k.box(0.23, 0.23, 0.23, 0x9ad8f4, 0, 0, 0, 0.02, meatball); (ic.material as THREE.Material) = (ic.material as THREE.Material).clone(); (ic.material as THREE.Material).transparent = true; (ic.material as THREE.Material).opacity = 0.45; (ic.material as THREE.Material).depthWrite = false; }   // albóndiga congelada en su cubito
+  const meatball = g(0.12); { k.ball(0.108, 0xa85a2a, 0, 0, 0, meatball); [[-0.05, 0.05, 0.08], [0.06, 0.02, 0.086], [-0.015, -0.06, 0.085], [0.03, 0.085, 0.05], [-0.075, -0.02, 0.07]].forEach(([x, y, z], q) => k.ball(0.015, q % 2 ? 0x4caf50 : 0x6e3517, x, y, z, meatball));   // albóndiga congelada en su bloque de hielo (24-12-2026: el hielo era tan opaco que se leía como una bola gris)
+    const ic = k.box(0.25, 0.25, 0.25, 0x7fd4ff, 0, 0, 0, 0.02, meatball), im = (ic.material as THREE.MeshStandardMaterial).clone(); im.transparent = true; im.opacity = 0.16; im.depthWrite = false; ic.material = im; ic.renderOrder = 2;
+    [-0.11, 0.11].forEach((q) => { k.box(0.012, 0.2, 0.012, 0xe6f7ff, q, 0, 0.11, 0.003, meatball); k.box(0.2, 0.012, 0.012, 0xe6f7ff, 0, q, 0.11, 0.003, meatball); }); [[-0.07, 0.05], [-0.04, 0.05]].forEach(([x, q]) => { const l = k.box(0.014, 0.1 + q * 0.4, 0.004, 0xffffff, x, 0.045, 0.127, 0.001, meatball); l.rotation.z = -0.5; }); }
   const pizza_box = g(0.13); { k.box(0.42, 0.06, 0.42, 0xe8cfa0, 0, 0, 0.1, 0.012, pizza_box); k.box(0.43, 0.012, 0.43, 0xd8b684, 0, 0.033, 0.1, 0.006, pizza_box); k.cyl(0.13, 0.13, 0.006, 0xd6262e, 0, 0.042, 0.1, pizza_box, 24); k.box(0.3, 0.035, 0.006, 0xd6262e, 0, 0, 0.314, 0.003, pizza_box); }   // caja de pizza
   const candle = g(0.09); { k.cyl(0.075, 0.075, 0.13, 0xd8a0c0, 0, 0, 0, candle, 18); k.box(0.1, 0.05, 0.02, 0xfff3e0, 0, 0, 0.07, 0.004, candle); k.cyl(0.006, 0.006, 0.04, 0x2a2a2e, 0, 0.085, 0, candle, 6); const fl = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffb030, toneMapped: false })); fl.scale.y = 1.7; fl.position.y = 0.125; candle.add(fl); }
   const three_sweater = g(0.16); { const R3 = 0xc8202c, W3 = 0xffffff; k.box(0.3, 0.34, 0.05, R3, 0, 0, 0, 0.03, three_sweater); [[-0.2, 0.02, -0.55], [0.2, 0.02, 0.55]].forEach(([x, y, r]) => { const m = k.box(0.09, 0.3, 0.05, R3, x, y, 0, 0.02, three_sweater); m.rotation.z = r; const c = k.box(0.095, 0.045, 0.055, W3, x + Math.sin(r) * 0.14, y - Math.cos(r) * 0.14, 0, 0.01, three_sweater); c.rotation.z = r; }); const m3 = k.box(0.09, 0.26, 0.05, R3, 0.02, 0.27, 0, 0.02, three_sweater); m3.rotation.z = -0.15; k.box(0.095, 0.045, 0.055, W3, 0.04, 0.4, 0, 0.01, three_sweater); for (let i = 0; i < 7; i++) { k.box(0.025, 0.025, 0.012, i % 2 ? W3 : 0x2a8a4a, -0.12 + i * 0.04, 0.06, 0.028, 0.002, three_sweater); k.box(0.025, 0.025, 0.012, i % 2 ? 0x2a8a4a : W3, -0.12 + i * 0.04, -0.03, 0.028, 0.002, three_sweater); } k.box(0.3, 0.04, 0.055, W3, 0, -0.155, 0, 0.01, three_sweater); }   // jersey de la abuela con tres mangas
@@ -3756,9 +3817,7 @@ const faceMat = (map: THREE.Texture) => new THREE.MeshBasicMaterial({ map, trans
 /** Visera de gorra: media luna que sale de debajo de la copa, redondeada por delante y algo caída por los lados (24-12-2026: era una
  *  tabla rectangular y en cada primer plano se le veían las esquinas). `out` = lo que asoma hacia delante; por detrás se mete en la copa. */
 const bill = (k: Kit, w: number, out: number, c: number, x: number, y: number, z: number, p: THREE.Object3D, th = 0.036, line = 0.03) => {
-  const g = new THREE.SphereGeometry(1, 30, 14), P = g.attributes.position;
-  for (let i = 0; i < P.count; i++) { const u = P.getX(i), v = P.getY(i), q = P.getZ(i), ax = Math.sign(u) * Math.pow(Math.abs(u), 0.86); P.setXYZ(i, ax * w / 2, v * th / 2 - 0.13 * w * u * u, q * out); }
-  g.computeVertexNormals(); return k.mesh(g, c, x, y, z, line, p);
+  return k.mesh(billGeo(w, out, th), c, x, y, z, line, p);
 };
 function buildEarl3D(k: Kit) {
   const root = k.group(0, 0, 0); root.userData.air = true;   // se coloca en el suelo en cada fotograma
@@ -4743,7 +4802,7 @@ const buildSecondary = (k: Kit) => { const f = SECONDARIES[SECONDARY as keyof ty
 // ------------------------------------------------------------------ «cavity» (como el Workbench de Blender del taller de ChatGPT, 11-12-2026)
 // Pasada de normales + sombreador de curvatura: aclara los cantos convexos y oscurece los huecos, así cada forma se lee con volumen.
 export const CAVITY = LOOK === "clay";   // el acabado nuevo lleva cavity; el actual sigue igual hasta que Luis elija
-type Post = { studio?: ReturnType<typeof studioUniforms>; rtC: THREE.WebGLRenderTarget; rtN: THREE.WebGLRenderTarget; rtG: THREE.WebGLRenderTarget; rtF: THREE.WebGLRenderTarget; gmat: THREE.ShaderMaterial; fmat: THREE.ShaderMaterial; mat: THREE.ShaderMaterial; quad: THREE.Mesh; scene: THREE.Scene; cam: THREE.OrthographicCamera; nmat: THREE.MeshNormalMaterial };
+type Post = { studio?: ReturnType<typeof studioUniforms>; rtC: THREE.WebGLRenderTarget; rtN: THREE.WebGLRenderTarget; rtF: THREE.WebGLRenderTarget; steps: [THREE.ShaderMaterial, THREE.WebGLRenderTarget][]; fmat: THREE.ShaderMaterial; mat: THREE.ShaderMaterial; quad: THREE.Mesh; scene: THREE.Scene; cam: THREE.OrthographicCamera; nmat: THREE.MeshNormalMaterial };
 /** Suavizado de bordes (FXAA 3.11, escrito aquí): donde hay un salto de luz sigue el borde a los dos lados hasta donde se quiebra y mueve la
  *  lectura una fracción de píxel, así una línea casi horizontal o casi vertical queda recta en vez de a escalones. Lo liso no se toca. */
 const EDGE_GLSL = `uniform sampler2D tF; uniform vec2 px; varying vec2 vUv;
@@ -4770,24 +4829,37 @@ const EDGE_GLSL = `uniform sampler2D tF; uniform vec2 px; varying vec2 vUv;
     float box = (2. * (u + d + l + r) + ul + ur + dl + dr) / 12., sub = clamp(abs(box - m) / rg, 0., 1.); sub = (3. - 2. * sub) * sub * sub; sub = sub * sub * 0.6;
     gl_FragColor = texture2D(tF, vUv + across * max(good ? off : 0., sub));
   }`;
+/** EXPOSICIÓN PIEZA A PIEZA (24-12-2026): junto a una lámpara, un letrero color crema con letras azules salía blanco con letras lila, y la
+ *  pared con un disco quemado. La luz que recibe una pieza por encima de lo normal se cuenta solo en parte (como el ojo, que se adapta):
+ *  se sigue viendo dónde está la lámpara, pero el dibujo y las letras se leen. Lo que da luz propia (neones, pantallas) no se toca. */
+let soft = false;
+function softExposure() {
+  if (soft) return; soft = true;
+  for (const k of ["physical", "standard", "toon"] as const) { const l = THREE.ShaderLib[k]; if (!l || l.fragmentShader.includes("luzTope")) continue;
+    l.fragmentShader = l.fragmentShader.replace("#include <opaque_fragment>", `{ vec3 own = totalEmissiveRadiance, lit = max(outgoingLight - own, vec3(0.)); float base = max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b));   // luzTope
+		float q = max(lit.r, max(lit.g, lit.b)) / max(base, 0.02); if (q > SOFT_AT) outgoingLight = own + lit * ((SOFT_AT + (q - SOFT_AT) * 0.3) / q); }
+	#include <opaque_fragment>`.split("SOFT_AT").join(SOFT_AT.toFixed(2))); }
+}
+export const SOFT_AT = 1.15;   // veces su propio color: de ahí para arriba la luz cuenta un 30 %
 function makePost(w: number, h: number): Post {
   const rw = Math.min(w, W * Q), rh = Math.min(h, H * Q);   // píxel de referencia de los efectos (hd_3d: igual que a 810 de ancho)
   const opts = { type: THREE.HalfFloatType, samples: 0 } as const;
   const rtC = new THREE.WebGLRenderTarget(w, h, opts), rtN = new THREE.WebGLRenderTarget(w, h, { type: THREE.UnsignedByteType, samples: 0, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });   // normales en 8 bits, a tamaño real y sin mezclar vecinos (24-12-2026): a media resolución el borde salía «mezclado» y la línea de un pliegue se partía en dos, con un hueco en medio (la nariz tenía anillos)
-  // Resplandor a un cuarto de resolución (20-12-2026): es una mancha ancha y suave, así que calcularla en 1/16 de los píxeles y
-  // ampliarla da la misma imagen (más limpia: sin el grano de las 12 muestras) y quita ~20 % del tiempo de cada fotograma 3D.
-  const rtG = new THREE.WebGLRenderTarget(Math.round(w / 4), Math.round(h / 4), opts);
-  const gmat = new THREE.ShaderMaterial({
-    uniforms: { tC: { value: rtC.texture }, px: { value: new THREE.Vector2(1 / rw, 1 / rh) } },
-    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
-    fragmentShader: `uniform sampler2D tC; uniform vec2 px; varying vec2 vUv;
-      // lo que brilla (setas, gemas, neones, focos): 12 muestras en espiral de lo que pasa del umbral (19-12-2026)
-      void main(){ vec3 acc = vec3(0.); for (int i = 0; i < 12; i++) { float a = float(i) * 2.39996, r = (float(i) + 0.5) / 12.;
-        vec3 s = texture2D(tC, vUv + vec2(cos(a), sin(a)) * (5. + 26. * r) * px).rgb; float l = dot(s, vec3(0.2126, 0.7152, 0.0722));
-        float mx = max(s.r, max(s.g, s.b)), sat = (mx - min(s.r, min(s.g, s.b))) / max(mx, 1e-3);
-        acc += s * smoothstep(0.95, 1.5, l) * mix(0.25, 1.0, smoothstep(0.3, 0.65, sat)) * (1. - 0.6 * r); } gl_FragColor = vec4(acc * (0.5 / 12.), 1.); }`,
-    depthTest: false, depthWrite: false,
-  });
+  // RESPLANDOR (rehecho el 24-12-2026). Se hacía leyendo la imagen en 12 puntos sueltos: una bombilla salía con doce bombillas fantasma
+  // alrededor y las letras iluminadas, con sus copias. Ahora se separa lo que brilla a un cuarto de tamaño (media de verdad, sin parpadeos),
+  // se desenfoca en horizontal y en vertical a un octavo, y se suma un segundo halo más ancho: una mancha de luz limpia. Cuesta lo mismo.
+  const small = (d: number) => new THREE.WebGLRenderTarget(Math.max(2, Math.round(w / d)), Math.max(2, Math.round(h / d)), { ...opts, depthBuffer: false });
+  const rtB = small(4), rtH = small(8), rtV = small(8), rtW = small(8), rtG = small(8), VS = "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }";
+  const pass = (fragmentShader: string, uniforms: Record<string, THREE.IUniform>) => new THREE.ShaderMaterial({ uniforms, vertexShader: VS, fragmentShader, depthTest: false, depthWrite: false });
+  const bright = pass(`uniform sampler2D tC; uniform vec2 px; varying vec2 vUv;
+      vec3 hot(vec2 o){ vec3 s = min(texture2D(tC, vUv + o * px).rgb, vec3(6.)); float l = dot(s, vec3(0.2126, 0.7152, 0.0722));   // lo que brilla (setas, gemas, neones, focos)
+        float mx = max(s.r, max(s.g, s.b)), sat = (mx - min(s.r, min(s.g, s.b))) / max(mx, 1e-3); return s * smoothstep(0.95, 1.5, l) * mix(0.25, 1.0, smoothstep(0.3, 0.65, sat)); }
+      void main(){ gl_FragColor = vec4((hot(vec2(1., 1.)) + hot(vec2(-1., 1.)) + hot(vec2(1., -1.)) + hot(vec2(-1., -1.))) * 0.25, 1.); }`, { tC: { value: rtC.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) } });
+  const blur = (t: THREE.Texture, dx: number, dy: number, add = "") => pass(`uniform sampler2D tC; uniform sampler2D tK; uniform vec2 px; varying vec2 vUv;
+      void main(){ vec3 a = texture2D(tC, vUv).rgb * 0.2; a += (texture2D(tC, vUv + px).rgb + texture2D(tC, vUv - px).rgb) * 0.175; a += (texture2D(tC, vUv + 2. * px).rgb + texture2D(tC, vUv - 2. * px).rgb) * 0.12;
+        a += (texture2D(tC, vUv + 3. * px).rgb + texture2D(tC, vUv - 3. * px).rgb) * 0.068; a += (texture2D(tC, vUv + 4. * px).rgb + texture2D(tC, vUv - 4. * px).rgb) * 0.037; gl_FragColor = vec4(${add || "a"}, 1.); }`,
+    { tC: { value: t }, tK: { value: rtV.texture }, px: { value: new THREE.Vector2(dx / rtH.width, dy / rtH.height) } });
+  const steps: [THREE.ShaderMaterial, THREE.WebGLRenderTarget][] = [[bright, rtB], [blur(rtB.texture, 1, 0), rtH], [blur(rtH.texture, 0, 1), rtV], [blur(rtV.texture, 2.6, 0), rtW], [blur(rtW.texture, 0, 2.6, "texture2D(tK, vUv).rgb * 0.34 + a * 0.3"), rtG]];
   const studio = has("clay_depth") ? studioUniforms(new THREE.DepthTexture(w, h, THREE.UnsignedIntType)) : undefined;
   const ink = !!studio && has("cartoon_ink");   // acabado de dibujos animados (20-12-2026, en prueba hasta que Luis lo apruebe)
   if (studio) rtC.depthTexture = studio.depthMap.value;
@@ -4805,12 +4877,12 @@ function makePost(w: number, h: number): Post {
       // no hacer halos ni grano) ANTES del desenfoque de fondo, que lo respeta.
       vec4 crisp(){ vec4 c = C(vec2(0.)); vec3 m = (C(vec2(1., 0.)).rgb + C(vec2(-1., 0.)).rgb + C(vec2(0., 1.)).rgb + C(vec2(0., -1.)).rgb) * 0.25;
         return vec4(max(c.rgb + clamp(c.rgb - m, -0.09, 0.09) * 0.65, 0.), c.a); }
-      vec3 glow(){ return texture2D(tG, vUv).rgb; }   // calculado antes a un cuarto de resolución (gmat)
+      vec3 glow(){ return texture2D(tG, vUv).rgb; }   // calculado antes, ya desenfocado (steps)
       ${ink ? INK_GLSL : ""}
       void main(){
         ${studio ? "here();" : ""}
-        vec4 c = dof(crisp()); float k = floor(2. * nk + 0.5); c.rgb += glow();
-        ${ink ? "c.rgb = cartoon(c.rgb);" : ""}
+        vec4 c = dof(crisp()); float k = floor(2. * nk + 0.5);
+        ${ink ? "c.rgb = cartoon(c.rgb);" : ""} c.rgb += glow();   // la luz va por encima del dibujo y de la tinta: antes pasaba por las bandas de sombra y salía a escalones
         vec4 r = N(vec2(k,0.)), l = N(vec2(-k,0.)), u = N(vec2(0.,k)), d = N(vec2(0.,-k));
         float ok = step(0.5, min(min(r.a, l.a), min(u.a, d.a)));
         float cv = ((r.x - l.x) + (u.y - d.y)) * ok;               // >0 canto convexo, <0 hueco
@@ -4826,7 +4898,8 @@ function makePost(w: number, h: number): Post {
   const fmat = new THREE.ShaderMaterial({ uniforms: { tF: { value: rtF.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) } },
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }", fragmentShader: EDGE_GLSL, depthTest: false, depthWrite: false, transparent: true });
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); const scene = new THREE.Scene(); scene.add(quad);
-  return { studio, rtC, rtN, rtG, rtF, gmat, fmat, mat, quad, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), nmat: new THREE.MeshNormalMaterial() };
+  if (ink) softExposure();
+  return { studio, rtC, rtN, rtF, steps, fmat, mat, quad, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), nmat: new THREE.MeshNormalMaterial() };
 }
 // Acabado de cine (19-12-2026, Luis: «haz las 10»): desenfoque de fondo en los primeros planos, color según el momento, rayos de luz
 // entre los huecos del cielo y fotograma de impacto (blanco y negro con rayos) en golpes, caídas y gritos. Todo en el mismo pase final.
@@ -4894,7 +4967,10 @@ const LOOK_GLSL_HEAD = `uniform float dofFocus; uniform float dofAmt; uniform ve
     rgb = max(vec3(0.), mix(vec3(l), rgb, grade.x));
     rgb += vec3(0.04, 0.01, -0.03) * grade.y;
     { float l2 = dot(rgb, vec3(0.2126, 0.7152, 0.0722)); rgb += vec3(-0.006, 0.0, 0.018) * (1. - smoothstep(0.0, 0.45, l2)); }   // sombras un pelo frías (tono de cine, 19-12-2026)
-    rgb *= mix(0.8, 1.0, smoothstep(0.98, 0.42, length((vUv - vec2(0.5, 0.52)) * vec2(1.0, 1.3))));   // viñeta suave: las esquinas bajan y la vista va al personaje
+    rgb *= mix(0.88, 1.0, smoothstep(0.98, 0.42, length((vUv - vec2(0.5, 0.52)) * vec2(1.0, 1.3))));   // viñeta suave: las esquinas bajan y la vista va al personaje
+    // luces altas (24-12-2026): lo que pasaba de blanco se cortaba canal a canal y una cara junto a la lámpara salía amarilla; ahora se guarda
+    // el color y solo se aclara un poco hacia el blanco cuanto más quemado está
+    { float m = max(rgb.r, max(rgb.g, rgb.b)); if (m > 0.9) { float f = 0.9 + 0.1 * (1. - exp(-(m - 0.9) * 10.)); rgb = mix(rgb * (f / m), vec3(f), 0.45 * smoothstep(1.1, 4., m)); } }
     if (impact > 0.5) {
       vec2 d = vUv - impC; float a = atan(d.y, d.x * 0.5625), r = length(d * vec2(1., 1.78));
       float v = step(impThr, dot(rgb, vec3(0.2126, 0.7152, 0.0722)));
@@ -4988,9 +5064,9 @@ function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.
   // El color ya calcula las sombras. Repetir el mapa 2048² para las normales
   // no cambia un solo píxel (MeshNormalMaterial ignora las luces).
   r.setRenderTarget(p.rtC); r.render(s, c);
-  p.quad.material = p.gmat; r.setRenderTarget(p.rtG); r.render(p.scene, p.cam); p.quad.material = p.mat;
+  for (const [m, rt] of p.steps) { p.quad.material = m; r.setRenderTarget(rt); r.render(p.scene, p.cam); } p.quad.material = p.mat;
   // normales sin contornos, sin niebla y sin textos planos
-  const hidden: THREE.Object3D[] = []; s.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (o.visible && m && (OUTSET.has(m) || (m.transparent && m.opacity < 0.9) || isFaceDecal(o))) { o.visible = false; hidden.push(o); } });   // 21-12-2026: humo, vapor y cristales sin contorno de tinta (el humo de la parrilla salía como globos con borde)
+  const hidden: THREE.Object3D[] = []; s.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (o.visible && m && (OUTSET.has(m) || (m.transparent && m.opacity < 0.9) || o.userData.noInk || isFaceDecal(o))) { o.visible = false; hidden.push(o); } });   // 21-12-2026: humo, vapor y cristales sin contorno de tinta (el humo de la parrilla salía como globos con borde)
   const fog = s.fog; s.fog = null; s.overrideMaterial = p.nmat;
   const shadows = r.shadowMap.enabled;
   try {
@@ -5172,7 +5248,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
   // Tercera tanda (19:35): estrellas de mareo, símbolos sobre la cabeza, grieta en el suelo, fuegos artificiales y objeto lanzado
   const dizzy = useMemo(() => buildDizzy(b.s), [b]);
   const ema = useMemo(() => buildEmanata(b.s, OUTSET), [b]);
-  const crack = useMemo(() => buildCrack(b.s, OUTSET), [b]);
+  const crack = useMemo(() => buildCrack(b.s, OUTSET), [b]), pow = useMemo(() => buildPow(b.s, OUTSET), [b]);   // pow: estrella de golpe (24-12-2026)
   const fireworks = useMemo(() => owned(b.s, () => fxKind === "fireworks" ? buildFireworks(b.s, OUTSET) : null), [b, fxKind]);
   // Cuarta tanda (19:46): pensamiento, sudor, explosión, rayos, cosas que suben, onda en el suelo, alma que se sale
   const thinkKey = person?.think ?? "";
@@ -5518,9 +5594,12 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       costumes?.update(insert ? undefined : hero.take, hero.bt, t);
       clones?.update(!insert, bt);
       fireworks?.update(!insert, w1.X, w1.Z, bt);
-      { const from = new THREE.Vector3(w1.X + 0.3, 1.75, w1.Z), to = w2 && person2 ? new THREE.Vector3(w2.X, 1.3, w2.Z) : new THREE.Vector3(w1.X + (hero.fx > 0.5 ? -3 : 3), 0.2, w1.Z - 2.5);
-        const ap = hero.pose === "throw" && !insert ? throwArc(from, to, hero.bt) : null; thrown.g.visible = !!ap;
-        if (ap) { thrown.g.position.copy(ap); thrown.g.rotation.set(hero.bt * 14, hero.bt * 9, 0); Object.entries(thrown.props).forEach(([kk, o]) => { o.visible = kk === (hero!.prop ?? "ball"); }); } }
+      { const far = hero.fx > 0.5 ? -1 : 1, at2 = !!(w2 && person2), dir = at2 ? Math.sign(w2!.X - w1.X || 1) : far, from = new THREE.Vector3(w1.X + 0.34 * dir, 1.62, w1.Z + 0.12), to = at2 ? new THREE.Vector3(w2!.X - 0.2 * dir, 1.42, w2!.Z + 0.16) : new THREE.Vector3(w1.X + 3 * far, 0.2, w1.Z - 2.5);
+        const ap = hero.pose === "throw" && !insert ? throwArc(from, to, hero.bt, undefined, at2) : null; thrown.g.visible = !!ap;
+        const jab = hero.pose === "punch" && at2 && !insert ? ((hero.bt * 1.6) % 1) / 1.6 - 0.078 : -1;   // uno de cada dos puñetazos (3,2 por segundo; el puño llega a los 0,078 s)
+        pow.update(ap && at2 ? to.clone().add(new THREE.Vector3(0, 0.05, 0.3)) : jab >= 0 ? new THREE.Vector3(w2!.X - 0.24 * dir, 1.5, w2!.Z + 0.34) : null, ap ? hero.bt - throwHit(Math.abs(to.x - from.x)) : jab);
+        if (ap) { const spin = Math.min(hero.bt, throwHit(Math.abs(to.x - from.x)) + 0.45); thrown.g.position.copy(ap); thrown.g.rotation.set(spin * 14, spin * 9, 0); Object.entries(thrown.props).forEach(([kk, o]) => { o.visible = kk === (hero!.prop ?? "ball"); }); 
+          let q = e3.root.userData.throwK as Record<string, number> | undefined; if (!q) q = e3.root.userData.throwK = {}; const nm = hero.prop ?? "ball"; if (!q[nm]) { let sc = 0; e3.root.traverse((o) => { if (!sc && o.userData.propName === nm) sc = o.getWorldScale(new THREE.Vector3()).x; }); q[nm] = sc ? sc / (thrown.props[nm]?.scale.x || 1.7) : 0.7; } thrown.g.scale.setScalar(q[nm]); } }   // en el aire mide lo mismo que en la mano (salía al doble)
       const ju = hero.pose === "jump" ? (hero.bt % 1) : -1, air = ju > 0.18 && ju < 0.78 ? (() => { const a = (ju - 0.18) / 0.6; return 4 * a * (1 - a) * 0.85; })() : 0;
       cartoonPass(e3.root, hero, t, rigFor, air);   // manos con forma, estirones e inercia (Cartoon.ts)
       if (signObj) {   // cartel en la mano más alta
@@ -5533,7 +5612,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
         { const side = hp.x >= w1.X ? 1 : -1, need = Math.min(0.45, Math.max(0, SIGN_CLEAR - Math.abs(hp.x - w1.X)));
           signObj.children.slice(0, 2).forEach((ch) => { ch.position.x = side * need; }); }
       }
-    } else { stepDust.update(false, 0, 0, 0, false, t); costumes?.update(undefined, 0, t); clones?.update(false, 0); think?.update(null, 0, 1); sweat.update(false, null, t); boom?.update(false, 0, 0, 1, 0); zap?.update(false, 0, 0, t); stream?.update(false, null, t); stink?.update(false, 0, 0, t); feetFx?.update(false, 0, 0, t); shock.update(0, 0, -1); soul?.update(false, 0, t); dizzy.update(false, null, t); ema.update(undefined, null, 0, 1); crack.update(false, 0, 0, -1); fireworks?.update(false, 0, 0, 0); thrown.g.visible = false; ride?.update(false, 0, 0, 0, 0); crowd?.update(false, 0, 0, 0, t, 0, []); speed?.update(false, 0, 0, 0, 0, t); poof.update(false, 0, 0, -1); smashObj?.update(false, 0, 0, 0); if (signObj) signObj.visible = false; if (tvObj) tvObj.visible = false; }
+    } else { stepDust.update(false, 0, 0, 0, false, t); costumes?.update(undefined, 0, t); clones?.update(false, 0); think?.update(null, 0, 1); sweat.update(false, null, t); boom?.update(false, 0, 0, 1, 0); zap?.update(false, 0, 0, t); stream?.update(false, null, t); stink?.update(false, 0, 0, t); feetFx?.update(false, 0, 0, t); shock.update(0, 0, -1); soul?.update(false, 0, t); dizzy.update(false, null, t); ema.update(undefined, null, 0, 1); pow.update(null, -1); crack.update(false, 0, 0, -1); fireworks?.update(false, 0, 0, 0); thrown.g.visible = false; ride?.update(false, 0, 0, 0, 0); crowd?.update(false, 0, 0, 0, t, 0, []); speed?.update(false, 0, 0, 0, 0, t); poof.update(false, 0, 0, -1); smashObj?.update(false, 0, 0, 0); if (signObj) signObj.visible = false; if (tvObj) tvObj.visible = false; }
     sides?.forEach((q, i) => {
       if (!q) return; const on = !!(hero?.sides && w1 && !insert && !hero.pov); q.a.root.visible = on; q.tag.visible = on; if (!on) return;
       const side = i ? 1 : -1, talk = hero!.sides!.talk === (i ? "right" : "left"), X = w1!.X + side * 0.62, Z = w1!.Z + 0.12;
@@ -5565,7 +5644,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
     });
     if (e2) e2.root.visible = !!person2;
     if (e2 && person2 && w2) {   // el secundario: mismo suelo, misma escala; la cámara mira al punto medio entre los dos
-      const m2 = mate ?? person2;
+      let m2 = mate ?? person2;
+      if (hero?.pose === "throw" && w1 && HIT_BACK.has(POSE_ALIAS[m2.pose] ?? m2.pose)) { const hit = throwHit(Math.max(0, Math.abs(w2.X - w1.X) - 0.54)), u = hero.bt - hit; m2 = u < 0 ? { ...m2, pose: "stand", from: undefined, bt: hero.bt } : { ...m2, bt: u, from: "stand" }; }   // se protege (o cae) cuando le da, no antes
       const p2a = w1 && !(m2.pose === "walk" || m2.pose === "run") ? { ...m2, turn: faceTurn(w1.X - w2.X, w1.Z - w2.Z), glance: m2.glance ?? (w1.X > w2.X ? "right" : "left") } : m2;
       const takes = !!hero && hero.pose === "give" && !!hero.prop && !m2.prop && !insert;   // le están dando algo: lo recibe
       const toast2 = !!hero && hero.pose === "cheer" && DRINKS.has(hero.prop ?? "") && DRINKS.has(m2.prop ?? "") && !insert && hero.bt < TOAST_S;

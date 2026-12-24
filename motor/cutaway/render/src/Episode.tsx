@@ -291,10 +291,9 @@ const Countdown: React.FC<{ total: number; fps: number }> = ({ total, fps }) => 
     WebkitTextStroke: "9px #000", paintOrder: "stroke fill" }}>{`0:${String(left).padStart(2, "0")}`}</div>;
 };
 
-const Grain: React.FC = () => {
-  const f = useCurrentFrame();
-  return <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.42) 100%)", opacity: 0.9 + 0.1 * noise2D("g", f / 3, 0) }} />;
-};
+/** Viñeta de todo el vídeo. 24-12-2026: a la mitad y sin parpadeo. Con la del acabado 3D sumaban casi un 60 % de negro en las esquinas y las
+ *  salas claras se veían grises y sucias en el móvil, al lado de cualquier otro vídeo del feed. */
+const Grain: React.FC = () => <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,.18) 100%)" }} />;
 
 /** Marco de grabadora (pieza frame «rec», 15-12-2026, referencia de 300.000 likes): punto rojo REC que parpadea, esquinas y contador. */
 const RecFrame: React.FC<{ fps: number }> = ({ fps }) => {

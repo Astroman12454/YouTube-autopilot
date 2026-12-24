@@ -43,7 +43,9 @@ export function streakGeo(): THREE.BufferGeometry {
 }
 const CLOUDS: THREE.BufferGeometry[] = [];
 /** Una de las cinco siluetas de nube (compartidas: no se construyen en cada plano). */
-export const cloudShape = (i: number) => (CLOUDS[i % 5] ??= cloudGeo(1 + (i % 5) * 3, 7 + (i % 3)));
+/** 24-12-2026: van aplastadas de fondo. Con su bulto entero, cada bola quedaba a otra distancia y la tinta le repasaba el borde a cada una: la
+ *  nube del cambio de traje parecía una coliflor. Así solo se dibuja la silueta, como en los dibujos. */
+export const cloudShape = (i: number) => { let q = CLOUDS[i % 5]; if (!q) { q = CLOUDS[i % 5] = cloudGeo(1 + (i % 5) * 3, 7 + (i % 3)); const p = q.attributes.position, N = q.attributes.normal, v = new THREE.Vector3(); for (let j = 0; j < p.count; j++) { v.set(p.getX(j) * 1.1, p.getY(j) * 1.5 + 0.12, p.getZ(j) >= 0 ? 0.62 : -0.62).normalize(); N.setXYZ(j, v.x, v.y, v.z); p.setZ(j, p.getZ(j) * 0.16); } q.boundingBox = q.boundingSphere = null; } return q; };
 /** Vida de una nubecilla: sale de golpe, se hincha un poco más despacio y se deshace encogiendo. u = 0..1. */
 export const puffScale = (u: number) => (u <= 0 || u >= 1 ? 0 : u < 0.18 ? 0.25 + 0.6 * Math.sin((u / 0.18) * Math.PI / 2) : u < 0.5 ? 0.85 + 0.15 * Math.sin(((u - 0.18) / 0.32) * Math.PI / 2) : Math.cos(((u - 0.5) / 0.5) * Math.PI / 2));
 

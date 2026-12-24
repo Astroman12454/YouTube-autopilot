@@ -162,6 +162,7 @@ export function clayFigure(groupIn: THREE.Group, o: Shape, material: (color: num
       if (st === "ponytail") { const p = part("coleta", tuftGeo(.32, .075, .42), hair, [0, 1.735, -.17], one); p.rotation.order = "YXZ"; p.rotation.y = Math.PI / 2; p.rotation.z = -Math.PI * .84; }
     }
   }
+  if (o.cap && !o.dress) part("nuca", headGeo("calvo", fringeGeo), hair, crown, one);   // bajo la gorra también hay pelo
   // Ropa distinta en cada uno (24-12-2026: todos iban con la misma camiseta lisa y el mismo cinturón)
   if (o.wear && !o.dress) {
     const c2 = o.wearC ?? darker(top, .7), tailor = { mesh: (geo: THREE.BufferGeometry, c: number, x: number, y: number, z: number, _l?: number, p?: THREE.Object3D) => { const m = new THREE.Mesh(geo, material(c)); m.name = "ropa"; m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; (p ?? groupIn).add(m); return m; } } as unknown as Tailor;

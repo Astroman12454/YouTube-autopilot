@@ -61,7 +61,7 @@ export function ClayTitles({b,tag,uid,protect,compact,upperCaption,frame,fps,ope
   const prefix = "title-" + uid.replace(/[^\w-]/g,"-");
   return <>
     <div style={{position:"absolute",left:0,right:0,top:140,height:560,
-      background:"linear-gradient(transparent,rgba(9,12,27,.25) 39%,rgba(9,12,27,.20) 69%,transparent)",...band}} />
+      background:"linear-gradient(transparent,rgba(9,12,27,.13) 39%,rgba(9,12,27,.10) 69%,transparent)",...band}} />
     {/* Placa oscura difuminada detrás del titular (19-12-2026): los carteles del escenario (vallas de Times Square, pantallas,
         letreros) quedan apagados y no se leen a través del titular; la revisión veía «dos titulares encimados». */}
     <svg width={1080} height={1920} style={{position:"absolute",inset:0}}>
@@ -69,9 +69,10 @@ export function ClayTitles({b,tag,uid,protect,compact,upperCaption,frame,fps,ope
         {(()=>{ const t0 = lines[0], t1 = lines[lines.length-1], wMax = Math.max(...lines.map(l=>l.w));
           const top = t0.cy - t0.size*.62, h = t1.cy + t1.size*.6 - top, fid = prefix + "-plate";
           // 24-12-2026: difuminado en sRGB (en luz lineal el borde se redondeaba a un tono más claro y se veía el contorno de un rectángulo
-          // de humo alrededor del titular) y más ancho y suave: sombra, no placa
+          // de humo alrededor del titular) y más ancho y suave: sombra, no placa. Y a la mitad de oscura (en una pared clara era un manchurrón):
+          // los letreros que caían detrás ya se apartan solos; solo se refuerza donde no se pueden mover (`protect`)
           return <><defs><filter id={fid} x="-45%" y="-110%" width="190%" height="320%" colorInterpolationFilters="sRGB"><feGaussianBlur stdDeviation="54 38" /></filter></defs>
-            <rect x={540-wMax/2-60} y={top-4} width={wMax+120} height={h+8} rx={h*.5} fill="#090c1b" opacity={.66} filter={`url(#${fid})`} /></>; })()}
+            <rect x={540-wMax/2-60} y={top-4} width={wMax+120} height={h+8} rx={h*.5} fill="#090c1b" opacity={protect ? .62 : .34} filter={`url(#${fid})`} /></>; })()}
         {lines.map(({text,part,badge,tone,size,cy,w},i)=>{
           const cue = part === "hi" && b.head && !opener ? b.hiFrame : undefined;
           if (cue !== undefined && frame < cue) return null;

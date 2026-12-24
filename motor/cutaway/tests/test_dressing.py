@@ -6,7 +6,7 @@ SRC = Path(__file__).resolve().parents[1] / "render" / "src"
 
 def test_kit_sets_are_dressed():
     kit = (SRC / "KitSets.ts").read_text(encoding="utf-8")
-    assert 'import { dress } from "./Dressing"' in kit and "dress(A, k, PROPS" in kit
+    assert 'import { dress, surfaceOf } from "./Dressing"' in kit and "dress(A, k, PROPS" in kit
     d = (SRC / "Dressing.ts").read_text(encoding="utf-8")
     # cada pieza añadida se prueba y se quita si choca, se sale o queda delante del personaje
     assert "intersectsBox(nb)" in d and "nb.max.z < b.stand - 0.6" in d

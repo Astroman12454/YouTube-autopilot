@@ -138,3 +138,10 @@ export function fringeGeo(): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); g.setIndex(idx); g.computeVertexNormals();
   cache.set(key, g); return g;
 }
+/** Visera de gorra: media luna de ancho `w` que asoma `out` por delante, algo caída por los lados. */
+export function billGeo(w: number, out: number, th = 0.036): THREE.BufferGeometry {
+  const key = `v${w}|${out}|${th}`, hit = cache.get(key); if (hit) return hit;
+  const g = new THREE.SphereGeometry(1, 30, 14), P = g.attributes.position;
+  for (let i = 0; i < P.count; i++) { const u = P.getX(i), v = P.getY(i), q = P.getZ(i), ax = Math.sign(u) * Math.pow(Math.abs(u), 0.86); P.setXYZ(i, (ax * w) / 2, (v * th) / 2 - 0.13 * w * u * u, q * out); }
+  g.computeVertexNormals(); cache.set(key, g); return g;
+}

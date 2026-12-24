@@ -24,6 +24,12 @@ const THEMES: Theme[] = [
   { keys: /\bdiner\b|\bpizza|\bbuffet\b|\bbistro\b/i, props: ["table", "plant", "chair", "table"], figs: [{ sit: true, act: "eat" }, { dress: true, act: "drink" }, { sit: true, act: "drink" }, { phone: true }], rug: null, in: true },
   { keys: /emergency room|\bpharmacy\b|blood donation|\bmedical\b|orthodontist|\bdental\b|\bdentist\b/i, props: ["plant", "water_cooler", "bench"], figs: [{ sit: true, act: "read" }, { dress: true }, { sit: true }], rug: ["#2a8a7a", "#bfe8e0"], in: true },
   { keys: /\bzoo\b/i, props: ["tree", "bush", "rock", "park_bench", "pine"], figs: [{ phone: true }, {}, { cap: true }], rug: null },
+  // sitios de la calle con lo suyo ya a la vista (24-12-2026): poco relleno y del tema
+  { keys: /skate ?park|\bskate\b/i, props: ["cone", "bench"], figs: [{ cap: true }, { phone: true }, { cap: true }], rug: null },
+  { keys: /\bgolf\b/i, props: ["bush", "bush", "park_bench"], figs: [{ cap: true }, {}, { cap: true }], rug: null },
+  { keys: /\b(farm|barn|ranch|rodeo|corn maze|pumpkins?)\b/i, props: ["hay", "pumpkins", "hay"], figs: [{ cap: true }, {}], rug: null },
+  { keys: /\b(protest|parade)\b/i, props: ["lamp", "hydrant"], figs: [{ phone: true }, { cap: true }, {}], rug: null },
+  { keys: /christmas trees?\b.*\b(sale|stand|farm)|trees? for sale/i, props: ["pine", "pine", "xmas_tree"], figs: [{ cap: true }, { phone: true }, {}], rug: null },
   // aparcamientos (21-12-2026: el del centro comercial caía en «tienda» y el del estadio en «pasillo del estadio»: casi vacíos)
   { keys: /parking|\blot\b|tailgate|drive-?in/i, props: ["car", "shopping_cart", "car", "lamp", "cone", "car", "trash_can"], figs: [{ phone: true }, { act: "drink" }, {}, { cap: true }], rug: null },
   { keys: /\b(bar|pub|beer|saloon|tavern|lounge|wine|cocktails?)s?\b/i, props: ["stool", "table", "plant", "stool", "bench"], figs: [{ act: "drink" }, { sit: true, act: "drink" }, { dress: true, act: "drink" }, { phone: true }], rug: null },
@@ -228,12 +234,21 @@ function wallDecor(A: O, k: O, b: DressBounds, seed: number, theme = ""): number
   return n;
 }
 
+/** Lo que el sitio trae puesto no se tapa con el relleno (24-12-2026: un árbol delante de la caravana, una papelera delante del toro, un
+ *  figurante delante del muñeco de nieve). Con la cámara del plano central, cada pieza propia ocupa un rectángulo de la pantalla; la pieza
+ *  de relleno que quede más cerca y le tape más de un tercio no se pone. */
+function sightKeeper(own: THREE.Box3[], b: DressBounds) {
+  const zc = b.stand + (b.indoor ? 7.8 : 10), hw = 0.166, rect = (q: THREE.Box3) => { let u0 = 9, u1 = -9, v0 = 9, v1 = -9; for (const x of [q.min.x, q.max.x]) for (const y of [q.min.y, q.max.y]) for (const z of [q.min.z, q.max.z]) { const d = Math.max(0.5, zc - z), u = x / d, v = (y - 2) / d; u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); } return { u0: Math.max(-hw, u0), u1: Math.min(hw, u1), v0: Math.max(-0.2, v0), v1: Math.min(0.16, v1) }; };
+  const R = own.map((q) => ({ z: (q.min.z + q.max.z) / 2, r: rect(q) })).filter((q) => q.r.u1 - q.r.u0 > 0.02 && q.r.v1 - q.r.v0 > 0.02);
+  return (n: THREE.Box3) => { const f = rect(n); return !R.some(({ z, r }) => n.max.z > z && Math.max(0, Math.min(f.u1, r.u1) - Math.max(f.u0, r.u0)) * Math.max(0, Math.min(f.v1, r.v1) - Math.max(f.v0, r.v0)) > 0.34 * (r.u1 - r.u0) * (r.v1 - r.v0)); };
+}
+
 /** Los LADOS del escenario (Luis, 20-12-2026: «cuando la cámara balancea a izquierda y derecha se ve que el escenario está más vacío que
  *  en el centro; no se pueden ver vacíos en ningún momento»). El relleno de arriba solo miraba la franja de detrás del protagonista
  *  (|x| < 3,2 m); aquí se rellenan las dos franjas laterales (de 3 m hasta la pared, o hasta 10 m en la calle), de la pared del fondo hasta
  *  la altura del protagonista, con piezas del tema y gente, también altas. Mismas pruebas: nada choca, nada se sale, nada delante. */
 function sideFill(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, z: number, ry: number, o: O) => void>, b: DressBounds,
-                  seed: number, boxes: THREE.Box3[], th: Theme): number {
+                  seed: number, boxes: THREE.Box3[], th: Theme, clear: (n: THREE.Box3) => boolean): number {
   const inner = 2.9, outer = b.indoor ? b.hx - 0.55 : 10, zLo = b.indoor ? b.z0 + 0.6 : -13, zHi = b.stand - 0.35;
   if (outer - inner < 0.8 || zHi - zLo < 1) return 0;
   const want = b.indoor ? Math.max(3, Math.round((outer - inner) * (zHi - zLo) / 5)) : 9;
@@ -261,8 +276,8 @@ function sideFill(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, z: n
         try { f(A, k, x, z, ry, o); } catch { /* no encaja */ }
         const fresh = k.s.children.slice(n0) as THREE.Object3D[];
         const nb = new THREE.Box3(); fresh.forEach((c) => { c.updateMatrixWorld(true); nb.union(new THREE.Box3().setFromObject(c)); });
-        const ok = !nb.isEmpty() && nb.max.z < b.stand - 0.25 && Math.abs(side < 0 ? nb.max.x : nb.min.x) > inner - 0.3
-          && nb.min.x > -outer - 0.35 && nb.max.x < outer + 0.35 && (!b.indoor || nb.min.z > b.z0 + 0.15)
+        const ok = !nb.isEmpty() && nb.max.z < b.stand - (kind === "figure" ? 0.4 : 0.25) && Math.abs(side < 0 ? nb.max.x : nb.min.x) > inner - 0.3
+          && nb.min.x > -outer - 0.35 && nb.max.x < outer + 0.35 && (!b.indoor || nb.min.z > b.z0 + 0.15) && clear(nb)
           && !boxes.some((bx) => bx.clone().expandByScalar(0.12).intersectsBox(nb));
         if (ok) { boxes.push(nb); have++; added++; si++; break; }
         fresh.forEach((c) => c.removeFromParent()); k.ups.length = u0;
@@ -347,7 +362,8 @@ export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, 
   const half = (z: number) => 1.6 * (8.45 + b.stand - z) / 8.45, inBand = (bx: THREE.Box3) => { const h = half((bx.min.z + bx.max.z) / 2) - 0.25; return bx.max.z > zMin && bx.min.z < zMax && bx.max.x > -h && bx.min.x < h; };
   let boxes = solidBoxes(k.s);
   const have = boxes.filter(inBand).length;
-  const want = b.indoor ? 10 : 11;
+  const want = b.indoor ? 10 : have >= 5 ? Math.min(11, have + 3) : 11;   // sitio ya montado: como mucho tres cosas más
+  const clear = sightKeeper(boxes.filter(inBand), b);
   let added = 0;
   if (have < want) {
     const slots: [number, number][] = [];
@@ -364,7 +380,7 @@ export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, 
     let si = 0;
     for (const [kind, o] of queue) {
       if (have + added >= want) break;
-      const f = PROPS[kind]; if (!f) continue;
+      const f = PROPS[kind]; if (!f || (kind === "trash_can" && seed % 3)) continue;   // la papelera salía en casi todas partes
       if (!b.indoor && /^(store_shelf|bookshelf|desk_pc|water_cooler|vending|arcade|slot_machine|school_desk|armchair|food_shelf|display_case|bed)$/.test(kind)) continue;   // muebles de interior, no en la calle
       const TALL = /^(tree|pine|palm|lamp|bookshelf|store_shelf|vending|arcade|slot_machine|porta_potty|dumpster|stall|display_case|ticket_booth|studio_light|rack)$/.test(kind);
       for (let tries = 0; tries < 6 && si < slots.length; tries++, si++) {
@@ -376,14 +392,14 @@ export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, 
         try { f(A, k, x, z, ry, o); } catch { /* pieza que no encaja aquí */ }
         const fresh = k.s.children.slice(n0) as THREE.Object3D[];
         const nb = new THREE.Box3(); fresh.forEach((c) => { c.updateMatrixWorld(true); nb.union(new THREE.Box3().setFromObject(c)); });
-        const ok = !nb.isEmpty() && nb.max.z < b.stand - 0.6 && nb.min.x > -xLim - 0.3 && nb.max.x < xLim + 0.3 && (!b.indoor || nb.min.z > b.z0 + 0.2)
+        const ok = !nb.isEmpty() && nb.max.z < b.stand - 0.6 && nb.min.x > -xLim - 0.3 && nb.max.x < xLim + 0.3 && (!b.indoor || nb.min.z > b.z0 + 0.2) && clear(nb)
           && !boxes.some((bx) => bx.clone().expandByScalar(0.12).intersectsBox(nb));
         if (ok) { boxes.push(nb); added++; si++; break; }
         fresh.forEach((c) => c.removeFromParent()); k.ups.length = u0;
       }
     }
   }
-  added += sideFill(A, k, PROPS, b, seed, boxes, th);
+  added += sideFill(A, k, PROPS, b, seed, boxes, th, clear);
   added += walkers(A, k, PROPS, b, seed, boxes, th);
   // suelo de delante (lo que más se ve vacío en vertical): alfombra, marcas pintadas o camino. Siempre plano (no tapa al personaje)
   const big = !law && /concourse|stadium|basketball|\bgym\b|promgym|garage|warehouse|parking|train station|terminal|hangar|\bserver|factory|bowling/i.test(text);

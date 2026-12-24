@@ -184,8 +184,8 @@ export function takePass(root: THREE.Object3D, take: string | undefined, bt: num
 /** Nube de humo «¡puf!» con estrellas (transformación, cambio de traje): 0,55 s. */
 export function buildPoof(scene: THREE.Scene) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
-  const m = puffMat(0xffffff), st = toon(0xffd23a, 0.6);
-  const puffs = [...Array(11)].map((_, i) => { const b = new THREE.Mesh(cloudShape(i), m); g.add(b); b.userData.d = new THREE.Vector3(Math.cos(i * 2.4) * (i ? 1 : 0), 0.3 + 1.1 * rnd(i, 1), Math.sin(i * 2.4) * 0.6); return b; });
+  const m = puffMat(0xffffff, 0.5), m2 = puffMat(0xd9e2f4, 0.42), st = toon(0xffd23a, 0.6);
+  const puffs = [...Array(11)].map((_, i) => { const b = new THREE.Mesh(cloudShape(i), i % 3 === 1 ? m2 : m); g.add(b); b.userData.d = new THREE.Vector3(Math.cos(i * 2.4) * (i ? 1 : 0), 0.3 + 1.1 * rnd(i, 1), (i % 3 === 1 ? -0.5 : 0.25) + 0.05 * i); return b; });   // las de detrás, en sombra
   const stars = [...Array(6)].map((_, i) => { const s = new THREE.Mesh(starGeo(), st); g.add(s); s.userData.d = new THREE.Vector3(Math.cos(i * 1.05), 1.2 + rnd(i, 3), Math.sin(i * 1.05) * 0.5); return s; });
   return { update(on: boolean, X: number, Z: number, u: number) {
     g.visible = on && u >= 0 && u < 0.7; if (!g.visible) return; g.position.set(X, 0, Z + 0.15);
@@ -386,9 +386,21 @@ export function buildEmanata(scene: THREE.Scene, hide: Set<THREE.Material>) {
     Object.entries(sprites).forEach(([k, s]) => {
       s.visible = !!p && k === mood && bt < 1.1; if (!s.visible || !p) return;
       const sp = popScale(bt * 1.4), out = bt > 0.85 ? Math.max(0, 1 - (bt - 0.85) / 0.25) : 1;
-      s.position.set(p.x + side * 0.28, p.y + 0.18 + 0.12 * sp, p.z + 0.1); s.scale.setScalar(0.42 * sp * out);
+      s.position.set(p.x + side * 0.54, p.y - 0.32 + 0.1 * sp, p.z + 0.1); s.scale.setScalar(0.42 * sp * out);   // al lado de la cabeza (24-12-2026): encima caía detrás del titular y se leía «#I FLY IN»
     });
   } };
+}
+
+/** ¡ZAS! Estrella de golpe de tebeo (24-12-2026): sale donde da algo que se lanza o un puñetazo, 0,26 s. Amarilla con el centro blanco y el
+ *  borde de tinta, como las de los dibujos; antes el objeto llegaba al otro y no pasaba nada en pantalla. */
+export const POW_S = 0.26;
+export function buildPow(scene: THREE.Scene, hide: Set<THREE.Material>) {
+  const cv = document.createElement("canvas"); cv.width = cv.height = 256; const c = cv.getContext("2d")!;
+  const star = (R: number, r: number, col: string, line: number) => { c.beginPath(); for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, q = i % 2 ? r : R * (0.82 + 0.18 * rnd(i, 3)); c[i ? "lineTo" : "moveTo"](128 + Math.cos(a) * q, 128 + Math.sin(a) * q); } c.closePath(); c.fillStyle = col; c.fill(); if (line) { c.lineWidth = line; c.lineJoin = "round"; c.strokeStyle = "#14141a"; c.stroke(); } };
+  star(118, 74, "#ffd23a", 9); star(70, 42, "#ffffff", 0);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; const mat = new THREE.SpriteMaterial({ map: tex, depthTest: false, toneMapped: false }); hide.add(mat);
+  const s = new THREE.Sprite(mat); s.visible = false; s.userData.air = true; s.renderOrder = 11; scene.add(s);
+  return { update(p: THREE.Vector3 | null, u: number) { s.visible = !!p && u >= 0 && u < POW_S; if (!s.visible || !p) return; const v = u / POW_S; s.position.copy(p); mat.rotation = 0.35 * v; s.scale.setScalar(0.95 * (v < 0.3 ? 0.55 + 0.45 * (v / 0.3) : v < 0.65 ? 1 : 1 - (v - 0.65) / 0.35 * 0.85)); } };
 }
 
 /** Grieta en el suelo al caer o aplastarse (marca plana bajo el personaje). */
@@ -437,9 +449,17 @@ export function buildFireworks(scene: THREE.Scene, hide: Set<THREE.Material>) {
 /** Lanzar algo (pose `throw`): coge impulso con el brazo atrás, a los 0,35 s lo suelta y el objeto vuela en arco hacia el otro personaje o
  *  hacia un lado, girando. Devuelve la posición del objeto en vuelo. */
 export const THROW_AT = 0.35;
-export function throwArc(from: THREE.Vector3, to: THREE.Vector3, bt: number, dur = 0.7): THREE.Vector3 | null {
-  const u = (bt - THROW_AT) / dur; if (u < 0 || u > 1) return null;
-  const p = from.clone().lerp(to, u); p.y += Math.sin(u * Math.PI) * 1.1; return p;
+/** LANZAR Y DAR (rehecho el 24-12-2026, vídeo real «Captain Leftovers»: la albóndiga subía por detrás del titular, tardaba 0,7 s en cruzar
+ *  metro y medio y desaparecía al llegar, y el ladrón se cubría antes de que se la tirara). Ahora va casi recta y rápida, pasa por debajo del
+ *  titular, da en el blanco, rebota y se queda en el suelo; quien la recibe reacciona al golpe (`throwHit`). */
+export const throwDur = (from: THREE.Vector3, to: THREE.Vector3) => Math.min(0.7, Math.max(0.24, from.distanceTo(to) / 5.2));
+export const throwHit = (sep: number) => THROW_AT + Math.min(0.7, Math.max(0.24, sep / 5.2));   // segundo del golpe con `sep` metros entre los dos
+export function throwArc(from: THREE.Vector3, to: THREE.Vector3, bt: number, dur = throwDur(from, to), hit = false): THREE.Vector3 | null {
+  const u = (bt - THROW_AT) / dur; if (u < 0) return null;
+  if (u <= 1) { const p = from.clone().lerp(to, u); p.y += Math.sin(u * Math.PI) * Math.min(0.75, 0.05 + 0.17 * from.distanceTo(to)); return p; }
+  if (!hit) return null;
+  const s = bt - THROW_AT - dur, d = from.x > to.x ? 1 : -1, land = (1.3 + Math.sqrt(1.69 + 19.6 * Math.max(0, to.y - 0.12))) / 9.8, w = Math.min(s, land), b = s - land;   // rebota hacia quien la lanzó y cae
+  return new THREE.Vector3(to.x + d * (0.42 * w + (b > 0 ? 0.14 * (1 - Math.exp(-b * 5)) : 0)), Math.max(0.12, b > 0 ? 0.12 + 0.12 * Math.abs(Math.sin(b * 11)) * Math.exp(-b * 6) : to.y + 1.3 * w - 4.9 * w * w), to.z + 0.32 * w);
 }
 
 // ======================= Cuarta tanda (Luis, 19-12-2026 19:46: «otras 10 mejoras y añadidos visuales») =======================

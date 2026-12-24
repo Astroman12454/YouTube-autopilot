@@ -87,8 +87,10 @@ vec3 studio(vec3 rgb) {
     vec3 bounced = spill(p, bulbs[0], colors[0]) + spill(p, bulbs[1], colors[1]);
     float key = 1. - smoothstep(0.1, 3.6, length(p.xz - vec2(0., 0.65)));
     float room = smoothstep(-0.2, 0., edge) * smoothstep(-0.2, 0., height);
-    vec3 light = mix(vec3(0.88, 0.9, 1.03), vec3(1.25, 1.16, 1.08), key);
-    lit *= mix(vec3(1.), light * (1. - 0.32 * corner - 0.16 * back), room);
+    // 24-12-2026: el resto de la sala iba a un 74 % y azulado, y las paredes claras salían de un gris sucio (la oficina color crema se veía
+    // cemento). El protagonista sigue llevando la luz buena; la sala conserva su color y solo baja un poco en los rincones.
+    vec3 light = mix(vec3(0.99, 0.985, 1.0), vec3(1.25, 1.17, 1.08), key);
+    lit *= mix(vec3(1.), light * (1. - 0.26 * corner - 0.05 * back), room);
     // Las letras luminosas y el fondo negro de un cartel conservan su contraste.
     float albedo = dot(rgb, vec3(0.22, 0.7, 0.08));
     float receive = smoothstep(0.004, 0.046, albedo) * (1. - smoothstep(0.42, 0.92, albedo));

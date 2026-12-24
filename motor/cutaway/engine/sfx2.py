@@ -511,6 +511,8 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                 _prev_kit[si] = kit
                 if g.get("pose") == "throw":   # = Cartoon.THROW_AT
                     place(_fade(S.whoosh(sd0 + 5, 0.5)), at + 0.33, 0.4)
+                    if len([q for q in gs if isinstance(q, dict) and q.get("type") == "mascot"]) > 1:   # da en el otro: golpe seco (= Cartoon.throwHit con los dos a su distancia normal)
+                        place(S.hit(sd0 + 6), at + 0.59, 0.5)
                 tk = g.get("take")
                 if tk == "frozen":
                     place(S.crack(sd0 + 40), at, 0.5); place(_fade(S.hiss(int(S.SR * 0.6), sd0 + 40)), at, 0.2)
