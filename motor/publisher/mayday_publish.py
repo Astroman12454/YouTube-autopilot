@@ -126,33 +126,55 @@ def buffer_youtube_window(yt_channel, key, due_at, posts=None):
     except Exception as err:   # noqa: BLE001
         print("cupo de YouTube en Buffer: no se pudo leer:", err)
         return None
+    return [w for w in youtube_times(yt_channel, posts) if me - timedelta(hours=24) < w <= me + timedelta(minutes=1)]
+
+
+def youtube_times(yt_channel, posts):
+    """Horas de todos los Shorts de YouTube del canal que Buffer ya sacó o tiene programados, en orden."""
+    from datetime import datetime
     out = []
     for n in posts.values():
         if n.get("channelId") != yt_channel or n.get("status") not in ("sent", "sending", "scheduled"):
             continue
         try:
-            when = datetime.fromisoformat(str(n.get("sentAt") or n.get("dueAt")).replace("Z", "+00:00"))
+            out.append(datetime.fromisoformat(str(n.get("sentAt") or n.get("dueAt")).replace("Z", "+00:00")))
         except ValueError:
             continue
-        if me - timedelta(hours=24) < when <= me + timedelta(minutes=1):
-            out.append(when)
     return sorted(out)
+
+
+def free_slot(times, due):
+    """Primera hora ≥ `due` que cabe en el cupo de 24 h móviles SIN dejar fuera a ninguno ya programado después (24-12-2026: con el cupo
+    lleno, los dos vídeos siguientes acababan a la misma hora y uno rebotaba)."""
+    from datetime import timedelta
+    day = timedelta(hours=24)
+    n = lambda x: sum(1 for w in times if x - day < w <= x + timedelta(minutes=1))
+    cands = [due] + sorted(w + day + timedelta(minutes=6) for w in times if w + day + timedelta(minutes=6) > due)
+    room = [c for c in cands if n(c) < BUFFER_YT_LIMIT]
+    return next((c for c in room if all(n(w) < BUFFER_YT_LIMIT for w in times if c < w < c + day)), room[0] if room else due)
 
 
 def youtube_slot(yt_channel, key, due_at, has_api, posts=None):
     """Decide cómo sale YouTube (norma de Luis 22-12-2026: ningún vídeo se queda sin subir). Devuelve (via, due_at):
     con API y algo ya en Buffer en las 24 h → «direct»; sin API y cupo lleno → Buffer unos minutos después de que caduque el más antiguo."""
-    from datetime import timedelta
+    from datetime import datetime
     if not due_at:
         return "buffer", due_at
+    if posts is None:
+        try:
+            from buffer_posts import recent_posts
+            posts = recent_posts(key)
+        except Exception as err:   # noqa: BLE001
+            print("cupo de YouTube en Buffer: no se pudo leer:", err)
+            return "buffer", due_at   # sin lectura: Buffer y, si rebota, la API (fallback de publish_one)
     win = buffer_youtube_window(yt_channel, key, due_at, posts)
     if win is None:
-        return "buffer", due_at   # sin lectura: Buffer y, si rebota, la API (fallback de publish_one)
-    if has_api and len(win) >= BUFFER_YT_PER_DAY:
-        return "direct", due_at
-    if len(win) >= BUFFER_YT_LIMIT:
-        free = win[len(win) - BUFFER_YT_LIMIT] + timedelta(hours=24, minutes=6)
-        print(f"YouTube: cupo de Buffer lleno ({len(win)} en 24 h); sale a las {free.isoformat()} (cuando caduca el más antiguo)")
+        return "buffer", due_at
+    if has_api:
+        return ("direct" if len(win) >= BUFFER_YT_PER_DAY else "buffer"), due_at
+    due = datetime.fromisoformat(str(due_at).replace("Z", "+00:00")); free = free_slot(youtube_times(yt_channel, posts), due)
+    if free != due:
+        print(f"YouTube: cupo de Buffer lleno ({len(win)} en 24 h); sale a las {free.isoformat()} (cuando hay hueco)")
         return "buffer", free.isoformat().replace("+00:00", "Z")
     return "buffer", due_at
 
