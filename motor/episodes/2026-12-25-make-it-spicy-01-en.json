@@ -1,0 +1,599 @@
+{
+ "episode_id": "2026-12-25-make-it-spicy-01-en",
+ "title": "What If You Said Make It Spicy?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Orgullo delante de la cita y arreglos cada vez más bestias (construcción de los virales de esta semana); historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You told the waiter, make it spicy.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_spyrest",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "MAKE IT",
+      "hi": "SPICY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "point",
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.76,
+        "pose": "write",
+        "mood": "scared",
+        "prop": "notepad"
+       }
+      ],
+      "on": "waiter",
+      "bg": "toon_spyrest"
+     }
+    ]
+   },
+   "seen": {
+    "waiter": "cashier"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "He asks, how spicy? Your date is watching. So you say, surprise me.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_spytable",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HOW",
+      "hi": "SPICY?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.74,
+        "pose": "talk",
+        "mood": "confused",
+        "prop": "notepad"
+       }
+      ],
+      "on": "how",
+      "bg": "toon_spytable"
+     },
+     {
+      "head": "YOUR DATE",
+      "hi": "IS WATCHING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "look",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.72,
+        "pose": "stand",
+        "mood": "love"
+       }
+      ],
+      "on": "watching",
+      "bg": "toon_spytable",
+      "shows": "date"
+     },
+     {
+      "head": "SURPRISE",
+      "hi": "ME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "on": "surprise",
+      "bg": "toon_spytable"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "The chef puts on a space helmet.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_spychef",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE CHEF",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.34,
+        "pose": "talk",
+        "mood": "scared",
+        "hat": "chef"
+       }
+      ],
+      "on": "chef",
+      "bg": "toon_spychef"
+     },
+     {
+      "head": "PUTS ON A",
+      "hi": "SPACE HELMET",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.34,
+        "pose": "thumbs_up",
+        "mood": "scared",
+        "hat": "helmet"
+       }
+      ],
+      "on": "helmet",
+      "bg": "toon_spychef"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "You take one bite. You smile. Your ears are on fire.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_spyplate",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU TAKE",
+      "hi": "ONE BITE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "mood": "shock",
+        "pose": "recoil"
+       }
+      ],
+      "on": "bite",
+      "bg": "toon_spyplate",
+      "insert": "lava_plate"
+     },
+     {
+      "head": "YOU",
+      "hi": "SMILE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "taco"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.72,
+        "pose": "stand",
+        "mood": "love"
+       }
+      ],
+      "on": "smile",
+      "bg": "toon_spytable"
+     },
+     {
+      "head": "YOUR EARS ARE",
+      "hi": "ON FIRE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stand",
+        "mood": "cry",
+        "take": "steam"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.72,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "ears",
+      "bg": "toon_spytable"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "You drink her water. You drink the fish tank. You drink the fire truck.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_spytable",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HER",
+      "hi": "WATER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "drink",
+        "mood": "scared",
+        "prop": "water"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.72,
+        "pose": "cross_arms",
+        "mood": "confused"
+       }
+      ],
+      "on": "water",
+      "bg": "toon_spytable"
+     },
+     {
+      "head": "THE",
+      "hi": "FISH TANK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "drink",
+        "mood": "scared",
+        "prop": "none"
+       }
+      ],
+      "on": "tank",
+      "bg": "toon_spytank"
+     },
+     {
+      "head": "THE",
+      "hi": "FIRE TRUCK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "scream",
+        "mood": "scared"
+       }
+      ],
+      "on": "truck",
+      "bg": "toon_spytruck",
+      "shows": "firefighters"
+     }
+    ]
+   },
+   "seen": {
+    "truck": "fire_truck",
+    "tank": "straw_tank"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "There used to be a lake. Now there's just mud. And angry fish.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_spylake",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THERE WAS",
+      "hi": "A LAKE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "on": "lake",
+      "bg": "toon_spylake"
+     },
+     {
+      "head": "JUST",
+      "hi": "MUD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ],
+      "on": "mud",
+      "bg": "toon_spylake"
+     },
+     {
+      "head": "ANGRY",
+      "hi": "FISH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "pose": "recoil",
+        "mood": "scared"
+       }
+      ],
+      "on": "angry",
+      "bg": "toon_spylake"
+     }
+    ]
+   },
+   "seen": {
+    "lake": "dry_lake",
+    "mud": "dry_lake"
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Then you burp. Once. And now it's summer.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_spysnow",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEN YOU",
+      "hi": "BURP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "pose": "scream",
+        "mood": "angry"
+       }
+      ],
+      "on": "burp",
+      "bg": "toon_spysnow"
+     },
+     {
+      "head": "NOW IT'S",
+      "hi": "SUMMER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "shrug",
+        "mood": "confused",
+        "hat": "sunglasses"
+       }
+      ],
+      "on": "summer",
+      "bg": "toon_spysummer"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Back inside, your date is eating yours. She says, hm. Needs salt.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_spytable",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SHE'S EATING",
+      "hi": "YOURS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "recoil",
+        "mood": "shock",
+        "take": "burnt"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.72,
+        "pose": "eat",
+        "mood": "bored",
+        "prop": "taco"
+       }
+      ],
+      "on": "eating",
+      "bg": "toon_spytable",
+      "shows": "date"
+     },
+     {
+      "head": "SHE SAYS,",
+      "hi": "HM.",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "plead",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.72,
+        "pose": "think",
+        "mood": "bored"
+       }
+      ],
+      "on": "says",
+      "bg": "toon_spytable"
+     },
+     {
+      "head": "NEEDS",
+      "hi": "SALT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "stand",
+        "mood": "shock",
+        "take": "jaw_drop"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.72,
+        "pose": "shrug",
+        "mood": "bored"
+       }
+      ],
+      "on": "salt",
+      "bg": "toon_spytable"
+     }
+    ]
+   },
+   "seen": {
+    "salt": "girlfriend"
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "The waiter goes, same again? She's looking at you. And so",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_spytable",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SAME",
+      "hi": "THING?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "shiver",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.74,
+        "pose": "write",
+        "mood": "smug",
+        "prop": "notepad"
+       }
+      ],
+      "on": "Same",
+      "bg": "toon_spytable"
+     },
+     {
+      "head": "SHE'S LOOKING",
+      "hi": "AT YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "flex",
+        "mood": "cry"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.72,
+        "pose": "stand",
+        "mood": "love"
+       }
+      ],
+      "on": "looking",
+      "bg": "toon_spytable"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "prueba": true,
+ "lane": "test"
+}

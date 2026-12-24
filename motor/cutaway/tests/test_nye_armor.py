@@ -24,7 +24,7 @@ def test_fly_lists_match_render():
     fl = (SRC / "Flight.ts").read_text()
     assert 'export const FLY = ["up", "hover", "launch", "land", "sputter", "crash"]' in fl
     assert v.FLY == ("up", "hover", "launch", "land", "sputter", "crash")
-    assert "armor" in v.HATS and '"santa", "armor", "crown"] as const' in (SRC / "Cartoon.ts").read_text()
+    assert "armor" in v.HATS and '"santa", "armor", "crown"' in (SRC / "Cartoon.ts").read_text()
 
 
 def test_armor_is_original_not_a_known_superhero():

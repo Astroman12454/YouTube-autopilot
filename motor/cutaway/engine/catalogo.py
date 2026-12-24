@@ -17,7 +17,7 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parents[1] / "render" / "src"
 
 RIDE_IS = {"cart": "carrito de la compra", "scooter": "patinete", "bumper": "coche de choque", "golf": "carrito de golf", "truck": "encima de una camioneta (pickup)",
-           "bar": "de pie en la barra", "table": "encima de una mesa", "chimney": "atascado en una chimenea hasta la cintura", "jetski": "moto de agua", "trashcan": "metido en un cubo de basura"}
+           "bar": "de pie en la barra", "table": "encima de una mesa", "chimney": "atascado en una chimenea hasta la cintura", "jetski": "moto de agua", "trashcan": "metido en un cubo de basura", "clothes": "con toda la ropa puesta, casi redondo", "clothes_big": "con toda la ropa puesta: una bola"}
 TAKE_IS = {"eyes_pop": "ojos que se salen", "jaw_drop": "mandíbula al suelo", "steam": "humo por las orejas", "heart_eyes": "ojos de corazón", "money_eyes": "ojos de dólar", "flat": "aplastado",
            "soul": "se le sale el alma", "bighead": "cabeza gigante", "frozen": "congelado", "burnt": "chamuscado", "float": "se lo llevan los globos", "angel": "ángel", "devil": "demonio", "tiny": "diminuto", "grow": "gigante"}
 # palabras del guion que son esa cosa con otro nombre

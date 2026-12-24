@@ -50,7 +50,7 @@ export function plant(q: BodyParts, dx: number, dy: number, tap = 0, flat?: (kne
 
 /** ANDAR Y CORRER CON CARÁCTER (24-12-2026): en «borracho a la carrera» corría 30 s con el mismo gesto en 14 planos. Las piernas son las de
  *  Gait.ts; aquí, brazos, tronco y cabeza según el ánimo. Con las manos ocupadas (bandeja, pavo…) los brazos no se tocan. */
-export const BOTH_HANDS = new Set(["turkey", "sample_tray", "ham", "cookies", "bomb", "trophy", "gift"]);   // = Toon3D.TWO_HANDS
+export const BOTH_HANDS = new Set(["steering_wheel", "pie", "toaster", "turkey", "sample_tray", "ham", "cookies", "bomb", "trophy", "gift"]);   // = Toon3D.TWO_HANDS
 export function stride(p: P, t: number, q: BodyParts, mood: string) {
   const run = p.pose === "run", c = p.dist !== undefined ? p.dist * (run ? RUN_K : WALK_K) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, s = Math.sin(c), up = Math.abs(Math.cos(c));   // up = 1 al pisar
   const { torso, head, LA, RA } = q, who = Math.round((p.fx ?? 0.5) * 97), n = noise(t * 0.9, who + 5);

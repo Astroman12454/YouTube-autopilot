@@ -1160,8 +1160,8 @@ GLANCES = ("left", "right", "up", "down", "cam")
 TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow")
 FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones", "stink", "siren", "feetfire", "splash", "dust", "breach", "breached", "chirp")   # stink: peste con moscas (21-12-2026)   # fireworks/boom/zap + Cartoon.STREAMS
 LINES = ("speed", "focus")
-HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown")   # = Cartoon.HATS   # = Cartoon.TAKES
-RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan")   # = Cartoon.RIDES
+HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain")   # = Cartoon.HATS   # = Cartoon.TAKES
+RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big")   # = Cartoon.RIDES
 SMASHES = ("vase", "tv", "cake", "plate")   # = Cartoon.SMASHES
 
 
@@ -1636,7 +1636,7 @@ def _opening_errors(ep: dict) -> list[str]:
                  and (x.get("look") == "3d" or (x.get("who") in NARRATORS and x.get("look") != "2d"))), None)
     if not hero:
         errs.append("arranque: falta el protagonista (mascot con look 3d)")
-    elif hero.get("pose") not in {"panic", "run", "point", "cheer", "shrug", "facepalm", "wave", "recoil", "plead", "jump", "fall"}:
+    elif hero.get("pose") not in {"panic", "run", "point", "cheer", "shrug", "facepalm", "wave", "recoil", "plead", "jump", "fall", "shove", "pull", "scream", "open_door"}:   # empujar, tirar, gritar y abrir también son acción (25-12-2026)
         errs.append("arranque: empieza en plena acción (panic, run, point, cheer, shrug, facepalm, wave, recoil, plead, jump o fall)")
     return errs
 
@@ -2402,6 +2402,11 @@ _COVER_ROLE = (r"\b(?:your|my|his|her|the|a|an)\s+(brother|sister|mom|mother|dad
                r"officer|doctor|dentist|barber|waiter|waitress|cashier|pastor|priest|dog|cat)\b")
 
 
+def _kit_place(bg: str) -> list:
+    """Piezas del sitio del kit (lista vacía si no es del kit)."""
+    return next((p.get("props") or [] for p in json.loads((STAGES_FILE.parent / "kit_places.json").read_text(encoding="utf-8"))["places"] if f"toon_{p['name']}" == bg), [])
+
+
 def _cover_unseen(ep: dict) -> list[str]:
     """El primer plano (portada y primer segundo) enseña a la persona con la que arranca el gancho."""
     scs = ep.get("scenes") or []
@@ -2414,6 +2419,10 @@ def _cover_unseen(ep: dict) -> list[str]:
     first = re.split(r"(?<=[.!?])\s+", str(scs[0].get("narration", "")).strip())[0].lower()
     m = re.search(_COVER_ROLE, first)
     if not m or m.group(1) in {str(w).lower() for w in scs[0].get("figurative") or []}:
+        return []
+    # ya está en el sitio (25-12-2026: el gato que empuja el vaso es una pieza): se declara con "seen": {"cat": "cat_push"} y tiene que estar de verdad
+    piece = (scs[0].get("seen") or {}).get(m.group(1)) if isinstance(scs[0].get("seen"), dict) else None
+    if piece and any(p[0] == piece for p in _kit_place(str(beats[0].get("bg") or v.get("bg") or ""))):
         return []
     b0 = beats[0]
     others = [g for g in _mascots(b0) if g.get("who") not in (None, "earl")]

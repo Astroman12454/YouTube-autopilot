@@ -21,6 +21,9 @@ on:
       sha:
         description: "commit aprobado (lo pone launch_render.sh): se renderiza EXACTAMENTE ese código"
         required: true
+      key:
+        description: "pruebas = voz con la clave de Gemini de las pruebas (otra cuota)"
+        default: ""
 
 env:
   GH_TOKEN_AVISO: ${{ github.token }}
@@ -56,6 +59,8 @@ jobs:
     with:
       episode: ${{ inputs.episode }}
       ref: ${{ inputs.sha }}
+      key: ${{ inputs.key }}
+      voice: gemini   # 24-12-2026: sin cuota de la voz buena el render se para y se repite; nunca sale con la voz de respaldo
       tests: false   # las pruebas van en el job «pruebas», a la vez y en otra máquina: el render no espera 2,5–5 min
     secrets: inherit
 

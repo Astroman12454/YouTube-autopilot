@@ -38,6 +38,7 @@ import { frameCast, followIn, BIG, keepHeadsBelowTitle, setWideFrame, punchIn, T
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
+import { bigScrew } from "./Pieces4";
 import { installKitSets, kitPiece, ALARM, BEAT, CROWD, freshBeat, WEATHER, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
 import { initPhysics, physicsDrop, usePhysics } from "./rapier3d";
@@ -451,9 +452,9 @@ export const PAIR_GAP = 1.0;
  *  Una pieza con cara colocada junto a él (`near`: el pavo, el calcetín, la alcaldesa pelusa) hace de segundo personaje: se gira hacia ella y
  *  en los gestos de contacto se arriman. A una cosa sin cara (la secadora, la impresora) solo se gira para pegarle, abrazarla o empujarla. */
 export function nearOne(s: THREE.Scene, pose: string, bt: number): { pair: number; gap: number; wrap: number; close: number } | null {
-  type NP = { o: THREE.Object3D; x: number; hw: number; hd: number; face: boolean };
-  const list = (s.userData.nearList ??= s.children.filter((o) => typeof o.userData.nearX === "number" && Math.abs(o.userData.nearX as number) > 0.35 && Math.abs(o.userData.nearX as number) < 1.7).map((o) => { const c = bodyBox(o), z = c.getSize(new THREE.Vector3()); return { o, x: o.userData.nearX as number, hw: Math.min(0.75, z.x / 2), hd: Math.min(0.6, z.z / 2), face: /mascot|statue/.test(String(o.userData.kind)) }; })) as NP[];
-  const want = CONTACT[pose], q = list.filter((n) => n.face || want).sort((a, c) => Number(c.face) - Number(a.face) || Math.abs(a.x) - Math.abs(c.x))[0]; if (!q) return null;
+  type NP = { o: THREE.Object3D; x: number; hw: number; hd: number; face: boolean; grip?: boolean };   // `grip` (25-12-2026): dónde se agarra algo grande (la puerta de la cafetería, el enchufe): se empuja o se tira de ahí sin moverlo
+  const list = (s.userData.nearList ??= s.children.filter((o) => typeof o.userData.grip === "number" || (typeof o.userData.nearX === "number" && Math.abs(o.userData.nearX as number) > 0.35 && Math.abs(o.userData.nearX as number) < 1.7)).map((o) => { if (typeof o.userData.grip === "number") return { o, x: o.userData.grip as number, hw: 0, hd: 0, face: false, grip: true }; const c = bodyBox(o), z = c.getSize(new THREE.Vector3()); return { o, x: o.userData.nearX as number, hw: Math.min(0.75, z.x / 2), hd: Math.min(0.6, z.z / 2), face: /mascot|statue/.test(String(o.userData.kind)) }; })) as NP[];
+  const want = CONTACT[pose], q = list.filter((n) => n.face || want).sort((a, c) => Number(c.face) - Number(a.face) || Math.abs(a.x) - Math.abs(c.x))[0]; if (!q) return null; if (q.grip) return want ? { pair: Math.sign(q.x), gap: Math.abs(q.x), wrap: 0, close: 1 } : null;
   const d = Math.abs(q.x), apart = q.face ? Math.min(1.05, 0.4 + 0.82 * q.hw) : 0;   // la cabeza de uno no tapa la cara del otro: el pavo del vídeo del abrazo estaba a 0,6 m y no se le veían los ojos
   const to = want ? Math.max(0.45, Math.min(Math.max(d, apart), want - 0.27 + q.hw * 0.85)) : Math.max(d, apart), k = Math.min(1, Math.max(0, bt) / 0.3), d0 = Math.max(d, apart), gap = d0 - (d0 - to) * k * k * (3 - 2 * k);
   return { pair: Math.sign(q.x), gap, wrap: q.hd, close: gap / d };
@@ -3116,7 +3117,7 @@ export function stackedBehind(set: THREE.Object3D, mains: { X: number; Z: number
   return out;
 }
 
-export const POSE_ALIAS: Record<string, string> = { dead: "lie", faint: "lie", sleep: "lie", struggle: "pull", shock: "recoil", call: "phone",
+export const POSE_ALIAS: Record<string, string> = { nod: "stand", dead: "lie", faint: "lie", sleep: "lie", struggle: "pull", shock: "recoil", call: "phone",
   sprint_start: "ready", on_your_marks: "ready", yell: "scream", pay: "give", sign: "write", yawn: "stretch", duck: "hide", tiptoe: "sneak", twirl: "spin", hold: "give", steal: "grab", cold: "shiver", hold_it: "clench", clutch: "clench" };
 export const POSES_3D = ["stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
   "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch", "hang", "hide",
@@ -3286,8 +3287,8 @@ const sm01 = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * 
 export function pickBend(bt: number) { const b = Math.max(0, bt); return pickLow * (b < GRAB_AT ? sm01(b / GRAB_AT) : b < GRAB_AT + 0.08 ? 1 : 1 - sm01((b - GRAB_AT - 0.08) / PICK_UP_S)); }
 export function pickFloor(bt: number) { const b = Math.max(0, bt); return b < GRAB_AT ? 1 : 1 - sm01((b - GRAB_AT) / 0.12); }
 let pickProp: string | undefined;   // objeto que lleva quien se está posando (lo necesita la postura de cuerpo entero)
-export const TWO_HANDS = new Set(["turkey", "sample_tray", "ham", "cookies", "bomb", "trophy", "gift"]);
-export const CARRY_IDLE = new Set(["stand", "talk", "think", "look", "shrug", "walk", "plead", "recoil", "sit", "sneak"]);
+export const TWO_HANDS = new Set(["steering_wheel", "pie", "toaster", "turkey", "sample_tray", "ham", "cookies", "bomb", "trophy", "gift"]);
+export const CARRY_IDLE = new Set(["stand", "talk", "think", "look", "shrug", "walk", "run", "plead", "recoil", "sit", "sneak"]);
 /** EN QUÉ MANO VA EL OBJETO (Luis, 23-12-2026: «pasa de mano a mano rapidísimo»). Se elegía en CADA fotograma el brazo que en ese
  *  instante estaba más alto; con los brazos moviéndose (hablar, bailar, celebrar) el objeto saltaba de una mano a otra varias veces por
  *  segundo. Ahora depende solo de la pose: la mano que esa pose levanta en reposo, y la derecha si las dos están igual. No cambia
@@ -3501,6 +3502,7 @@ export function settle(p: { pose: string; bt: number; fx?: number; from?: string
   body.rotation.z += 0.02 * noise(t * 0.6, seed + 40);   // el peso pasa de un pie a otro sin ritmo fijo
   head.rotation.x += headNod(p.bt, seed, Math.min(1, open * 1.6));   // asiente en los golpes de la frase, no en bucle
   if (open < 0.05) head.rotation.x += listenNod(p.bt, p.listen);       // y si escucha, asiente en los golpes de la frase del otro
+  if (p.pose === "nod") head.rotation.x += 0.1 + 0.3 * Math.max(0, Math.sin(p.bt * 9.5)) * Math.min(1, p.bt / 0.12);   // decir que sí sin haber oído nada (25-12-2026)
   head.rotation.z += headTilt(p.bt, seed);
   const pd = p as { dist?: number; heading?: number };
   if (L && R && (p.from === "walk" || p.from === "run") && p.bt < 0.4 && pd.dist !== undefined) {
@@ -3765,7 +3767,7 @@ function billMat() {
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return (BILL = new THREE.MeshToonMaterial({ map: t, gradientMap: grad() }));
 }
 setHatKit(() => new Kit());
-export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies", "ham", "trash_bag", "card", "scanner", "string_lights", "mug", "sample_tray", "bomb", "book", "watering_can", "fishing_rod", "gift", "phone_light", "phone_dead", "drumstick", "cookie", "notepad", "smoke_alarm", "tv_remote", "toothbrush", "fruitcake", "tiny_shirt", "lint", "catch_net", "meatball", "pizza_box", "candle", "three_sweater", "purse", "six_socks", "vacuum"] as const;
+export const COMMON_PROPS = ["screw", "steering_wheel", "pie", "toaster", "burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies", "ham", "trash_bag", "card", "scanner", "string_lights", "mug", "sample_tray", "bomb", "book", "watering_can", "fishing_rod", "gift", "phone_light", "phone_dead", "drumstick", "cookie", "notepad", "smoke_alarm", "tv_remote", "toothbrush", "fruitcake", "tiny_shirt", "lint", "catch_net", "meatball", "pizza_box", "candle", "three_sweater", "purse", "six_socks", "vacuum"] as const;
 /** Pala de pickleball (22-12-2026): mango y cara redonda con borde; cuelga de la mano y sigue al brazo. */
 function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) {
   const g = k.group(0, y, 0.08, parent); k.cyl(0.016, 0.016, 0.1, 0x1d1d22, 0, -0.02, 0, g, 8);
@@ -3874,7 +3876,12 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const purse = g(0.12); { k.box(0.3, 0.2, 0.1, 0xff4a94, 0, -0.1, 0, 0.035, purse); k.box(0.305, 0.09, 0.105, 0xd82a74, 0, -0.045, 0.002, 0.02, purse); k.ball(0.022, 0xffd23a, 0, -0.09, 0.056, purse); const h = k.mesh(new THREE.TorusGeometry(0.1, 0.013, 8, 20, Math.PI), 0xd82a74, 0, 0, 0, 0.004, purse); void h; }   // bolso rosa con asa
   const six_socks = g(0.15); [0xd6262e, 0x2a6ad6, 0xffd23a, 0x2a9a5a, 0xff8ab4, 0xf28a2a].forEach((c, i) => { const q = k.group((i - 2.5) * 0.085, (i % 2 ? 0.0 : 0.05), 0.02 * (i % 2), six_socks); q.rotation.z = (i - 2.5) * -0.12; k.box(0.07, 0.2, 0.045, c, 0, 0, 0, 0.018, q); k.box(0.12, 0.065, 0.05, c, 0.028, -0.11, 0, 0.022, q); k.box(0.075, 0.035, 0.05, 0xffffff, 0, 0.09, 0, 0.008, q); });   // seis calcetines, cada uno de su padre y de su madre
   const vacuum = g(0.14); { k.box(0.34, 0.1, 0.2, 0xc8202c, 0, -0.42, 0.05, 0.04, vacuum); k.box(0.3, 0.03, 0.03, 0xfff3b0, 0, -0.41, 0.155, 0.008, vacuum); const bd = k.box(0.17, 0.4, 0.13, 0xd84450, 0, -0.17, 0, 0.06, vacuum); bd.rotation.x = -0.1; k.cyl(0.018, 0.018, 0.4, 0x3a3f4a, 0, 0.18, -0.03, vacuum, 10); k.box(0.05, 0.12, 0.05, 0x1d1d22, 0, 0.38, -0.03, 0.02, vacuum); k.ball(0.05, 0xffd23a, 0, 0.02, 0.075, vacuum); [-0.1, 0.1].forEach((x) => { const b2 = k.ball(0.055, 0xffd23a, x * 0.6, 0.07, 0.07, vacuum); b2.scale.set(1.3, 0.7, 0.5); }); }   // aspiradora de pie con su lazo de regalo
-  const out = { six_socks, vacuum, purse, candle, three_sweater, pizza_box, catch_net, meatball, smoke_alarm, tv_remote, toothbrush, fruitcake, tiny_shirt, lint, burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey, cookies, ham, trash_bag, card, scanner, string_lights, mug, sample_tray, bomb, book, watering_can, fishing_rod, gift, drumstick, cookie, fry, kernel, notepad, phone_light, phone_dead };
+  // 25-12-2026: el tornillo que sobra, el volante que se trae de casa, la tarta de la vecina y la tostadora que no va
+  const screw = g(0.14); bigScrew(k, screw, 0, 0.1, 0.04, 0.72);
+  const steering_wheel = g(0); { const q = k.group(0, -0.1, 0.12, steering_wheel); q.rotation.x = -0.45; const t = k.mesh(new THREE.TorusGeometry(0.24, 0.032, 12, 34), 0x26262c, 0, 0, 0, 0.012, q); void t; [0, 2.1, 4.2].forEach((a) => { const s = k.box(0.05, 0.22, 0.03, 0x8f959f, Math.sin(a) * 0.12, Math.cos(a) * 0.12, 0, 0.01, q); s.rotation.z = -a; }); k.cyl(0.075, 0.075, 0.04, 0xd6262e, 0, 0, 0.01, q, 22).rotation.x = Math.PI / 2; }
+  const pie = g(0); { const q = k.group(0, -0.12, 0.05, pie); k.cyl(0.25, 0.19, 0.1, 0xc9ced6, 0, 0, 0, q, 28); k.cyl(0.24, 0.24, 0.05, 0xd89a4a, 0, 0.06, 0, q, 28); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; k.ball(0.036, 0xc88438, Math.cos(a) * 0.235, 0.085, Math.sin(a) * 0.235, q); } [-0.1, 0, 0.1].forEach((d) => { k.box(0.4, 0.022, 0.045, 0xe6b060, 0, 0.1, d, 0.006, q); k.box(0.045, 0.024, 0.4, 0xe6b060, d, 0.103, 0, 0.006, q); }); }
+  const toaster = g(0.02); { k.box(0.36, 0.25, 0.22, 0xd2d7de, 0, -0.04, 0.05, 0.05, toaster); [-0.05, 0.05].forEach((z) => k.box(0.27, 0.02, 0.035, 0x1d1d22, 0, 0.09, 0.05 + z, 0.004, toaster)); k.box(0.24, 0.12, 0.028, 0x4a2a16, 0, 0.12, 0.1, 0.02, toaster); k.box(0.03, 0.06, 0.03, 0x1d1d22, 0.19, -0.02, 0.05, 0.01, toaster); [-0.1, 0, 0.1].forEach((x) => k.ball(0.014, 0xff3b30, x, -0.1, 0.165, toaster)); }
+  const out = { screw, steering_wheel, pie, toaster, six_socks, vacuum, purse, candle, three_sweater, pizza_box, catch_net, meatball, smoke_alarm, tv_remote, toothbrush, fruitcake, tiny_shirt, lint, burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey, cookies, ham, trash_bag, card, scanner, string_lights, mug, sample_tray, bomb, book, watering_can, fishing_rod, gift, drumstick, cookie, fry, kernel, notepad, phone_light, phone_dead };
   // VAPOR en lo caliente y MIGAS en lo que se muerde (24-12-2026): piezas pequeñas que anima uprightProps
   for (const n of HOT_PROPS) { const o = (out as Record<string, THREE.Group>)[n]; if (!o) continue;
     [0, 1, 2].forEach((i) => HP.steamPuff(o, i)); }
@@ -5597,7 +5604,11 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       r.setSize(W * Qr(), H * Qr(), false); r.setPixelRatio(1); r.setClearColor(0x000000, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; rRef.current = r;
     }
     WEATHER.w = weather && !INDOOR.has(toonBase(b.name)) && !insert ? weather : "";   // la gente de fondo reacciona al tiempo (20-12-2026)
+<<<<<<< HEAD
     BEAT.insert = !!insert; b.ups.forEach((u) => u(t));
+=======
+    BEAT.insert = !!insert; BEAT.bt = bt; b.ups.forEach((u) => u(t));   // el reloj del beat, antes de mover el sitio: en un plano de detalle sin protagonista las luces de la Tierra no se apagaban nunca (24-12-2026)
+>>>>>>> e5e7471 (Vídeos del 25-12 de Rocco: guiones, motor nuevo, hojas de planos revisadas y lanzador del lote)
     e3.root.visible = !!person;
     let pivot: THREE.Vector3 | null = null;
     const pair = person && e2 && person2 ? pairWorld(b.name, person.fx, person2.fx, person.size ?? size, t, shot) : null;   // nunca uno encima del otro
@@ -5670,6 +5681,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       if (want && gap0 > want) { const kk = Math.min(1, Math.max(0, person.bt) / 0.3), d = (gap0 - want) * kk * kk * (3 - 2 * kk) / 2, sg = Math.sign(w2.X - w1.X) || 1;
         w1 = { X: w1.X + sg * d, Z: w1.Z }; w2 = { X: w2.X - sg * d, Z: w2.Z }; }
     }
+    // con toda la ropa puesta mide más de dos metros de ancho: quien va con él se aparta lo que ocupa la bola (25-12-2026: la abuela y la azafata quedaban metidas detrás)
+    if (w1 && w2 && person?.ride === "clothes_big" && !stOn && !insert) { const sg = Math.sign(w2.X - w1.X) || 1, lack = ((who2 ?? "") in PETS ? 1.35 : 1.5) - Math.abs(w2.X - w1.X); if (lack > 0) { w1 = { X: w1.X - sg * lack * 0.35, Z: w1.Z }; w2 = { X: w2.X + sg * lack * 0.65, Z: w2.Z }; } }
     if (w1 && w2 && hero && mate) { const g = Math.min(1.25, Math.abs(w2.X - w1.X)); hero = { ...hero, gap: g }; mate = { ...mate, gap: g };   // Gestures.DUO: las manos van a donde está el otro
       if (hero.pose === "shove" && hero.bt > SHOVE_AT) { const X = w2.X + (Math.sign(w2.X - w1.X) || 1) * 0.3 * (1 - Math.exp(-7 * (hero.bt - SHOVE_AT))); w2 = { X: roomT ? Math.min(roomT.hx - 0.6, Math.max(-roomT.hx + 0.6, X)) : X, Z: w2.Z }; } }   // el empujón lo echa hacia atrás
     BEAT.close = 1;
@@ -5722,7 +5735,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
     // la silla va DETRÁS de las caderas según hacia dónde mira (antes siempre 0,1 m hacia el fondo: de lado, el respaldo le cortaba el cuerpo)
     if (sitting && w1) { seat.position.set(w1.X - Math.sin(hero?.turn ?? 0) * SEAT_BACK, 0, w1.Z - Math.cos(hero?.turn ?? 0) * SEAT_BACK); seat.rotation.y = hero?.turn ?? 0; }
     // …y debajo del segundo personaje (Luis, 22-12-2026: «sale el hermano sentado sobre el aire»): la silla solo se ponía al protagonista
-    const sitting2 = !!mate && (mate.pose === "sit" || mate.pose === "stand_up") && !insert;
+    const sitting2 = !!mate && !((who2 ?? "") in PETS) && (mate.pose === "sit" || mate.pose === "stand_up") && !insert;
     seat2.visible = sitting2 && !!w2;
     if (sitting2 && w2) { const ty = mate?.turn ?? 0; seat2.position.set(w2.X - Math.sin(ty) * SEAT_BACK, 0, w2.Z - Math.cos(ty) * SEAT_BACK); seat2.rotation.y = ty; }
     if (stS && hero && w1) {   // el protagonista hace lo que pide el paso (pose, cara y objeto) y mira a su pareja
@@ -5874,7 +5887,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       const takes = !!hero && hero.pose === "give" && !!hero.prop && !m2.prop && !insert;   // le están dando algo: lo recibe
       const toast2 = !!hero && hero.pose === "cheer" && DRINKS.has(hero.prop ?? "") && DRINKS.has(m2.prop ?? "") && !insert && hero.bt < TOAST_S;
       const p2 = toast2 ? { ...p2a, pose: "give" } : takes ? { ...p2a, pose: hero!.bt < GIVE_AT + GIVE_HOLD ? "give" : "talk", prop: hero!.bt >= GIVE_AT ? hero!.prop : undefined } : p2a;
-      e2.pose(p2, t, mouth2, w2.X, w2.Z); cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t); uprightProps(e2.root, t);
+      e2.pose(p2, t, mouth2, w2.X, w2.Z); cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t); hatPass(e2.root, insert ? undefined : p2.hat, p2.bt); uprightProps(e2.root, t);
       e2.root.rotation.z = hero?.pose === "shake" && hero.gap !== undefined && w1 && !insert ? -(Math.sign(w2.X - w1.X) || 1) * rocked("shake", hero.bt) : 0;   // le sacuden (24-12-2026)
       if (!person?.ride && person2?.ride) { ride?.update(!insert, w2.X, w2.Z, p2.turn ?? 0, 0); if (ride && !insert) e2.root.position.y += ride.lift; }
       fitSeat(seat2, e2.root, undefined, undefined, p2.pose === "stand_up");

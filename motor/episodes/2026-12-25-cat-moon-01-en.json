@@ -1,0 +1,603 @@
+{
+ "episode_id": "2026-12-25-cat-moon-01-en",
+ "title": "What If Your Cat Pushed Everything Off?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "La misma broma cada vez más grande (gato + escalada, construcción de los virales de esta semana); historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your cat pushes a glass off the table.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_catglass",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOUR CAT",
+      "hi": "PUSHES A GLASS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "cat",
+      "bg": "toon_catglass"
+     }
+    ]
+   },
+   "seen": {
+    "cat": "cat_push",
+    "glass": "cat_push",
+    "table": "cat_push"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "You say no. She looks right at you. And she pushes the vase.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_catvase2",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU SAY",
+      "hi": "NO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ],
+      "on": "no",
+      "bg": "toon_catvase2"
+     },
+     {
+      "head": "SHE LOOKS",
+      "hi": "AT YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "on": "looks",
+      "bg": "toon_catvase2"
+     },
+     {
+      "head": "THE",
+      "hi": "VASE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "scream",
+        "mood": "angry"
+       }
+      ],
+      "on": "vase",
+      "bg": "toon_catvase"
+     }
+    ]
+   },
+   "seen": {
+    "vase": "cat_push"
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You say, don't you dare. She pushes the TV.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cattv2",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "DON'T YOU",
+      "hi": "DARE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "plead",
+        "mood": "scared"
+       }
+      ],
+      "on": "dare",
+      "bg": "toon_cattv2"
+     },
+     {
+      "head": "THE",
+      "hi": "TV",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "cover",
+        "mood": "cry"
+       }
+      ],
+      "on": "TV",
+      "bg": "toon_cattv"
+     }
+    ]
+   },
+   "seen": {
+    "tv": "cat_push"
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "So you tape everything to the table. She thinks about it. She pushes the table.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cattape",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU TAPE",
+      "hi": "EVERYTHING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "flex",
+        "mood": "smug",
+        "prop": "duct_tape"
+       }
+      ],
+      "on": "tape",
+      "bg": "toon_cattape"
+     },
+     {
+      "head": "SHE THINKS",
+      "hi": "ABOUT IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "on": "thinks",
+      "bg": "toon_cattape"
+     },
+     {
+      "head": "SHE PUSHES",
+      "hi": "THE TABLE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "recoil",
+        "mood": "shock",
+        "take": "jaw_drop"
+       }
+      ],
+      "on": "pushes",
+      "bg": "toon_cattable"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Then she goes outside. She pushes your car.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_catcar2",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SHE GOES",
+      "hi": "OUTSIDE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "pose": "look",
+        "mood": "scared"
+       }
+      ],
+      "on": "outside",
+      "bg": "toon_catcar2"
+     },
+     {
+      "head": "SHE PUSHES",
+      "hi": "YOUR CAR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "pose": "scream",
+        "mood": "cry"
+       }
+      ],
+      "on": "car",
+      "bg": "toon_catcar"
+     }
+    ]
+   },
+   "seen": {
+    "car": "cat_push"
+   },
+   "figurative": [
+    "pushes your"
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "She finds the tallest building downtown. The whole city says no. She pushes it anyway.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cattower2",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE TALLEST",
+      "hi": "BUILDING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "look",
+        "mood": "shock"
+       }
+      ],
+      "on": "tallest",
+      "bg": "toon_cattower2",
+      "vista": 1.3
+     },
+     {
+      "head": "THE CITY",
+      "hi": "SAYS NO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "plead",
+        "mood": "scared"
+       }
+      ],
+      "on": "city",
+      "bg": "toon_cattower2",
+      "crowd": "panic:5"
+     },
+     {
+      "head": "SHE DOES IT",
+      "hi": "ANYWAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ],
+      "on": "pushes",
+      "bg": "toon_cattower",
+      "vista": 1.3
+     }
+    ]
+   },
+   "seen": {
+    "building": "cat_push"
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Now there's only one thing left. The moon.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_catmoon",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ONE THING",
+      "hi": "LEFT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.22,
+        "pose": "recoil",
+        "mood": "scared"
+       }
+      ],
+      "on": "one",
+      "bg": "toon_catmoon"
+     },
+     {
+      "head": "THE",
+      "hi": "MOON",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.22,
+        "pose": "scream",
+        "mood": "scared"
+       }
+      ],
+      "on": "moon",
+      "bg": "toon_catmoon"
+     }
+    ]
+   },
+   "seen": {
+    "moon": "cat_push"
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "You get on your knees. You beg. Please. Not the moon. She yawns. She walks away.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_catmoon",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ON YOUR",
+      "hi": "KNEES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.22,
+        "pose": "kneel",
+        "mood": "cry"
+       }
+      ],
+      "on": "knees",
+      "bg": "toon_catmoon"
+     },
+     {
+      "head": "NOT THE",
+      "hi": "MOON",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.22,
+        "pose": "plead",
+        "mood": "cry"
+       }
+      ],
+      "on": "Please",
+      "bg": "toon_catmoon"
+     },
+     {
+      "head": "SHE WALKS",
+      "hi": "AWAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.62,
+        "pose": "cheer",
+        "mood": "cry"
+       },
+       {
+        "type": "mascot",
+        "who": "cat",
+        "x": 0.26,
+        "pose": "walk",
+        "mood": "bored",
+        "path": [
+         [
+          0.4,
+          0
+         ],
+         [
+          0.16,
+          0
+         ]
+        ]
+       }
+      ],
+      "on": "away",
+      "bg": "toon_catrest"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "You did it. You saved the moon. You lean on the wall. Oops.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_catrest",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU SAVED",
+      "hi": "THE MOON",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "pose": "flex",
+        "mood": "happy"
+       }
+      ],
+      "on": "saved",
+      "bg": "toon_catrest"
+     },
+     {
+      "head": "YOU LEAN",
+      "hi": "ON THE WALL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "shove",
+        "mood": "smug"
+       }
+      ],
+      "on": "lean",
+      "bg": "toon_catelbow"
+     },
+     {
+      "head": "OOPS",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "cover",
+        "mood": "shock"
+       }
+      ],
+      "on": "Oops",
+      "bg": "toon_catdark",
+      "fx": "boom"
+     }
+    ]
+   },
+   "seen": {
+    "wall": "cat_push"
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "She looks at you, like you're the animal. The next morning, she's calm, until",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_catdark",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "LIKE YOU'RE",
+      "hi": "THE ANIMAL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.7,
+        "pose": "shrug",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "cat",
+        "x": 0.32,
+        "pose": "stand",
+        "mood": "angry"
+       }
+      ],
+      "on": "animal",
+      "bg": "toon_catdark"
+     },
+     {
+      "head": "THE NEXT",
+      "hi": "MORNING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "stretch",
+        "mood": "happy"
+       }
+      ],
+      "on": "next",
+      "bg": "toon_catglass2"
+     },
+     {
+      "head": "SHE'S",
+      "hi": "CALM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "stretch",
+        "mood": "happy"
+       }
+      ],
+      "on": "calm",
+      "bg": "toon_catglass2"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

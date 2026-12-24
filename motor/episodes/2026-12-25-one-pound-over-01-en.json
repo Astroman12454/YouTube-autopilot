@@ -1,0 +1,570 @@
+{
+ "episode_id": "2026-12-25-one-pound-over-01-en",
+ "title": "What If Your Suitcase Was One Pound Over?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Arreglos que empeoran el problema en el aeropuerto (construcción de un viral de 4,4 M); historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your suitcase is one pound over. That's two hundred dollars.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lbscounter",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ONE POUND",
+      "hi": "OVER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.22,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "pound",
+      "bg": "toon_lbscounter"
+     },
+     {
+      "head": "$200",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "two",
+      "bg": "toon_lbsscale",
+      "insert": "checkin_scale"
+     }
+    ]
+   },
+   "seen": {
+    "suitcase": "checkin_scale"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "So you open it on the floor. You put on a sweater. And another sweater.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lbsfloor",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU OPEN IT",
+      "hi": "ON THE FLOOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "kneel",
+        "mood": "angry"
+       }
+      ],
+      "on": "open",
+      "bg": "toon_lbsfloor"
+     },
+     {
+      "head": "YOU PUT ON",
+      "hi": "A SWEATER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "flex",
+        "mood": "smug",
+        "prop": "three_sweater"
+       }
+      ],
+      "on": "sweater",
+      "bg": "toon_lbsfloor"
+     },
+     {
+      "head": "ANOTHER",
+      "hi": "SWEATER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stand",
+        "mood": "smug",
+        "ride": "clothes"
+       }
+      ],
+      "on": "another",
+      "bg": "toon_lbsfloor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Three coats. Nine pairs of pants. The suitcase is perfect. You're a ball.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lbsfloor",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THREE COATS.",
+      "hi": "NINE PANTS.",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "shiver",
+        "mood": "scared",
+        "ride": "clothes"
+       }
+      ],
+      "on": "Three",
+      "bg": "toon_lbsfloor"
+     },
+     {
+      "head": "THE SUITCASE",
+      "hi": "IS PERFECT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "cheer",
+        "mood": "smug",
+        "ride": "clothes_big"
+       }
+      ],
+      "on": "perfect",
+      "bg": "toon_lbsok"
+     },
+     {
+      "head": "YOU'RE",
+      "hi": "A BALL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stand",
+        "mood": "shock",
+        "ride": "clothes_big"
+       }
+      ],
+      "on": "ball",
+      "bg": "toon_lbsok"
+     }
+    ]
+   },
+   "seen": {
+    "coats": "clothes",
+    "pants": "clothes",
+    "suitcase": "checkin_scale"
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "You get stuck in the metal detector. So now you're wearing that, too.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lbsgate",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU GET",
+      "hi": "STUCK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "panic",
+        "mood": "scared",
+        "ride": "clothes_big"
+       }
+      ],
+      "on": "stuck",
+      "bg": "toon_lbsgate"
+     },
+     {
+      "head": "YOU'RE",
+      "hi": "WEARING IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cross_arms",
+        "mood": "bored",
+        "ride": "clothes_big"
+       }
+      ],
+      "on": "wearing",
+      "bg": "toon_lbsstuck"
+     }
+    ]
+   },
+   "seen": {
+    "detector": "metal_gate"
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "You don't fit in the plane. So they check you as a bag.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lbsplane",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU DON'T",
+      "hi": "FIT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "panic",
+        "mood": "angry",
+        "ride": "clothes_big"
+       }
+      ],
+      "on": "fit",
+      "bg": "toon_lbsplane"
+     },
+     {
+      "head": "THEY CHECK YOU",
+      "hi": "AS A BAG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "recoil",
+        "mood": "shock",
+        "ride": "clothes_big"
+       }
+      ],
+      "on": "check",
+      "bg": "toon_lbsbelt"
+     }
+    ]
+   },
+   "seen": {
+    "plane": "plane_door"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "You ride under the plane with a dog. Honestly? Best flight of your life.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lbshold",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "WITH",
+      "hi": "A DOG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stand",
+        "mood": "scared",
+        "ride": "clothes_big"
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.74,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "on": "dog",
+      "bg": "toon_lbshold",
+      "vista": 1.28
+     },
+     {
+      "head": "BEST FLIGHT",
+      "hi": "OF YOUR LIFE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "cheer",
+        "mood": "love",
+        "ride": "clothes_big"
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.72,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "Best",
+      "bg": "toon_lbshold",
+      "vista": 1.28,
+      "fx": "hearts"
+     }
+    ]
+   },
+   "figurative": [
+    "ride"
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "You land. You come out on the belt. And somebody's grandma picks you up by mistake.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lbsclaim",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU COME OUT",
+      "hi": "ON THE BELT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "wave",
+        "mood": "happy",
+        "ride": "clothes_big"
+       }
+      ],
+      "on": "belt",
+      "bg": "toon_lbsclaim"
+     },
+     {
+      "head": "A GRANDMA",
+      "hi": "PICKS YOU UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "recoil",
+        "mood": "shock",
+        "ride": "clothes_big"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.86,
+        "pose": "pull",
+        "mood": "angry"
+       }
+      ],
+      "on": "grandma",
+      "bg": "toon_lbsclaim",
+      "vista": 1.28
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "She puts you in her car. She puts you in her closet. Two weeks later, she flies home.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lbscar",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IN HER",
+      "hi": "CAR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "plead",
+        "mood": "scared",
+        "ride": "clothes_big"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.86,
+        "pose": "shove",
+        "mood": "happy"
+       }
+      ],
+      "on": "car",
+      "bg": "toon_lbscar",
+      "vista": 1.28
+     },
+     {
+      "head": "IN HER",
+      "hi": "CLOSET",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "cross_arms",
+        "mood": "bored",
+        "ride": "clothes_big"
+       }
+      ],
+      "on": "closet",
+      "bg": "toon_lbscloset"
+     },
+     {
+      "head": "SHE FLIES",
+      "hi": "HOME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "recoil",
+        "mood": "shock",
+        "ride": "clothes_big"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.86,
+        "pose": "cheer",
+        "mood": "happy",
+        "hat": "sunglasses"
+       }
+      ],
+      "on": "flies",
+      "bg": "toon_lbscloset",
+      "vista": 1.28
+     }
+    ]
+   },
+   "figurative": [
+    "flies"
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "She puts you on the scale. The lady looks at the number, and",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lbsagain",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ON THE",
+      "hi": "SCALE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "shiver",
+        "mood": "scared",
+        "ride": "clothes_big"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.86,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ],
+      "on": "scale",
+      "bg": "toon_lbsagain",
+      "vista": 1.28
+     },
+     {
+      "head": "THE LADY LOOKS",
+      "hi": "AT THE NUMBER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "plead",
+        "mood": "scared",
+        "ride": "clothes_big"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.86,
+        "pose": "point",
+        "mood": "bored"
+       }
+      ],
+      "on": "number",
+      "bg": "toon_lbsagain",
+      "vista": 1.28
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

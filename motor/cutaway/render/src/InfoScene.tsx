@@ -1205,7 +1205,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const slowmo = !!(cur.b as { slowmo?: boolean }).slowmo && cur.bg.startsWith("toon_");   // cámara lenta (19-12-2026): la acción a 1/4 y la cámara gira
   // PLANO CORTO DEL OBJETO, SOLO (mejora 11): en un corte de relleno, si la frase nombra lo que lleva en la mano («cookies», «hot dog»), ese
   // corte se acerca al objeto en vez de repetir el plano medio. El guion también puede pedirlo con `cam: "prop"`.
-  const bigProp = (Array.isArray(cur.b.graphic) ? cur.b.graphic : [cur.b.graphic]).some((g) => ["gift", "turkey", "ham", "vacuum", "six_socks", "three_sweater", "trash_bag", "pizza_box", "fruitcake"].includes(String((g as { prop?: string } | undefined)?.prop)));   // lo grande no se acerca (24-12-2026): el regalo llenaba la pantalla de rojo y tapaba la cara 2,5 s en el gancho
+  const bigProp = (Array.isArray(cur.b.graphic) ? cur.b.graphic : [cur.b.graphic]).some((g) => ["mic", "steering_wheel", "pie", "toaster", "gift", "turkey", "ham", "vacuum", "six_socks", "three_sweater", "trash_bag", "pizza_box", "fruitcake"].includes(String((g as { prop?: string } | undefined)?.prop)));   // lo grande no se acerca (24-12-2026): el regalo llenaba la pantalla de rojo y tapaba la cara 2,5 s en el gancho
   const propCut = !!shot?.extra && !bigProp && !overlay2d(cur.b) && propNamed(cur.gr, cur.b as Record<string, unknown>);
   // PLANO CORTO DE UN OBJETO DEL DECORADO, SOLO (n.º 28): igual que el de la mano, pero con el objeto de detalle del sitio (el jamón de la mesa…)
   // …salvo que la frase de al lado ya lo enseñe de cerca: «SANTA IS ASLEEP / ON YOUR COUCH» eran dos segundos de la misma imagen (24-12-2026)

@@ -1,0 +1,633 @@
+{
+ "episode_id": "2026-12-25-neighbor-name-01-en",
+ "title": "What If You Forgot Your Neighbor's Name?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Mentira pequeña que obliga a otra peor, con giro final (construcción de un viral de 4,4 M); historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You forgot your neighbor's name. Six years ago.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_namlawn",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU FORGOT",
+      "hi": "HIS NAME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "wave",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.72,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "on": "neighbor",
+      "bg": "toon_namlawn"
+     },
+     {
+      "head": "SIX YEARS",
+      "hi": "AGO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "shiver",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.72,
+        "pose": "cheer",
+        "mood": "love"
+       }
+      ],
+      "on": "Six",
+      "bg": "toon_namlawn"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "So he's buddy. He's big guy. He's boss man. It works.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_namlawn",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HEY,",
+      "hi": "BUDDY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "point",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.72,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "on": "buddy",
+      "bg": "toon_namlawn"
+     },
+     {
+      "head": "BIG",
+      "hi": "GUY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "high_five",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.66,
+        "pose": "high_five",
+        "mood": "happy"
+       }
+      ],
+      "on": "Big",
+      "bg": "toon_namgrill"
+     },
+     {
+      "head": "BOSS",
+      "hi": "MAN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "salute",
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.72,
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ],
+      "on": "Boss",
+      "bg": "toon_namgym"
+     },
+     {
+      "head": "IT",
+      "hi": "WORKS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ],
+      "on": "works",
+      "bg": "toon_namlawn"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Until he asks you to be his best man. There's a speech.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_namdoor",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "BE MY",
+      "hi": "BEST MAN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.72,
+        "pose": "hug",
+        "mood": "love"
+       }
+      ],
+      "on": "best",
+      "bg": "toon_namdoor"
+     },
+     {
+      "head": "THERE'S A",
+      "hi": "SPEECH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "scream",
+        "mood": "scared",
+        "take": "eyes_pop"
+       }
+      ],
+      "on": "speech",
+      "bg": "toon_namdoor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "You check his mail. It says, current resident.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nammailbox",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU CHECK",
+      "hi": "HIS MAIL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.36,
+        "pose": "grab",
+        "mood": "evil"
+       }
+      ],
+      "on": "mail",
+      "bg": "toon_nammailbox"
+     },
+     {
+      "head": "CURRENT",
+      "hi": "RESIDENT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "mood": "shock",
+        "pose": "recoil"
+       }
+      ],
+      "on": "resident",
+      "bg": "toon_nammail",
+      "insert": "letter_card"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "You take his wallet. It's just a photo of you two.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_namsneak",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU TAKE",
+      "hi": "HIS WALLET",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "pose": "grab",
+        "mood": "evil"
+       }
+      ],
+      "on": "take",
+      "bg": "toon_namsneak"
+     },
+     {
+      "head": "A PHOTO OF",
+      "hi": "YOU TWO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "mood": "shock",
+        "pose": "recoil"
+       }
+      ],
+      "on": "photo",
+      "bg": "toon_namwallet",
+      "insert": "wallet_photo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "You have a party where everybody wears a name tag. His says, you know me.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_namparty",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU HAVE",
+      "hi": "A PARTY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "evil"
+       }
+      ],
+      "on": "party",
+      "bg": "toon_namparty",
+      "crowd": "dance:6",
+      "lights": "party"
+     },
+     {
+      "head": "EVERYBODY WEARS",
+      "hi": "A NAME TAG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "point",
+        "mood": "evil"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.72,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "tag",
+      "bg": "toon_namparty"
+     },
+     {
+      "head": "YOU KNOW",
+      "hi": "ME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "mood": "shock",
+        "pose": "recoil"
+       }
+      ],
+      "on": "know",
+      "bg": "toon_namtag",
+      "insert": "name_sticker"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "So now it's the wedding. You take the microphone. You say, this is my best friend. His name is,",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_namwed",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT'S THE",
+      "hi": "WEDDING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "stand",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.72,
+        "pose": "cheer",
+        "mood": "love",
+        "hat": "sunglasses"
+       }
+      ],
+      "on": "wedding",
+      "bg": "toon_namwed",
+      "shows": "wedding",
+      "crowd": "sit_around:4"
+     },
+     {
+      "head": "YOU TAKE",
+      "hi": "THE MIC",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "shiver",
+        "mood": "scared",
+        "prop": "mic"
+       }
+      ],
+      "on": "take",
+      "bg": "toon_namwed"
+     },
+     {
+      "head": "MY BEST",
+      "hi": "FRIEND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "talk",
+        "mood": "scared",
+        "prop": "mic"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.7,
+        "pose": "clap",
+        "mood": "love"
+       }
+      ],
+      "on": "friend",
+      "bg": "toon_namwed"
+     },
+     {
+      "head": "HIS NAME",
+      "hi": "IS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "talk",
+        "mood": "cry",
+        "prop": "mic"
+       }
+      ],
+      "on": "name",
+      "bg": "toon_namwed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "He starts to cry. He whispers, I'm so sorry. I don't know your name either.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_namwed",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE STARTS",
+      "hi": "TO CRY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stand",
+        "mood": "shock",
+        "prop": "mic"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.68,
+        "pose": "cover",
+        "mood": "cry"
+       }
+      ],
+      "on": "cry",
+      "bg": "toon_namwed"
+     },
+     {
+      "head": "HE",
+      "hi": "WHISPERS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "stand",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.62,
+        "pose": "whisper",
+        "mood": "cry"
+       }
+      ],
+      "on": "whispers",
+      "bg": "toon_namwed"
+     },
+     {
+      "head": "I DON'T KNOW",
+      "hi": "YOURS EITHER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "recoil",
+        "mood": "shock",
+        "take": "jaw_drop"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.72,
+        "pose": "shrug",
+        "mood": "cry"
+       }
+      ],
+      "on": "either",
+      "bg": "toon_namwed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "You hug for eleven minutes. Then the bride stands up, and she goes, wait, so",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_namwed",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ELEVEN",
+      "hi": "MINUTES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.38,
+        "pose": "hug",
+        "mood": "cry"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.6,
+        "pose": "hug",
+        "mood": "cry"
+       }
+      ],
+      "on": "hug",
+      "bg": "toon_namwed"
+     },
+     {
+      "head": "THE BRIDE",
+      "hi": "STANDS UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "recoil",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.72,
+        "pose": "point",
+        "mood": "angry",
+        "hat": "veil"
+       }
+      ],
+      "on": "bride",
+      "bg": "toon_namwed",
+      "shows": "wedding"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

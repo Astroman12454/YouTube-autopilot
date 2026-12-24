@@ -1,3 +1,4 @@
+import { clothesBall } from "./Pieces4";
 import * as THREE from "three";
 import { FALL_AT, donLift, DON_S } from "./Gestures";
 import { cloudShape, dropGeo, flameGeo, puffScale, streakGeo } from "./FxShapes";
@@ -263,7 +264,7 @@ export function buildSmash(scene: THREE.Scene, kind: string) {
 
 /** Vehículos con el protagonista dentro (campo `ride` de la mascota): carrito del súper (de pie dentro), patinete, coche de choque y
  *  carrito de golf. Se mueven con él (walk/run/path) y las ruedas giran con la distancia. `lift` = cuánto sube el personaje. */
-export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan"] as const;
+export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big"] as const;
 export const TRUCK_K = 0.68;   // tamaño de la camioneta respecto a una real
 export function buildRide(scene: THREE.Scene, kind: string) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
@@ -316,6 +317,8 @@ export function buildRide(scene: THREE.Scene, kind: string) {
     { const rr = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.035, 8, 32), rim); rr.rotation.x = Math.PI / 2; rr.position.y = 0.92; g.add(rr); }
     const l = cyl(0.6, 0.62, 0.06, lid, -0.78, 0.6, -0.3); l.rotation.set(0.25, 0, 1.25); const kn = cyl(0.07, 0.07, 0.08, rim, -0.85, 0.62, -0.3); kn.rotation.z = 1.25;
     [[0.3, 0.98, 0.34, 0xf2d23a], [-0.36, 0.97, 0.3, 0x3a9a4a], [0.05, 0.97, 0.46, 0xd6262e]].forEach(([x, y, z, c]) => { const q = box(0.17, 0.07, 0.1, toon(c), x, y, z); q.rotation.set(0.2, x * 3, 0.5); });
+  } else if (kind === "clothes" || kind === "clothes_big") {   // toda la ropa puesta (25-12-2026): una bola de jerséis y abrigos con su cabeza encima
+    lift = kind === "clothes" ? 0.02 : 0.4; clothesBall(g, toon, kind === "clothes_big");
   } else if (kind === "jetski") {   // moto de agua de pie (23-12-2026, el regalo de la abuela): casco amarillo y blanco, manillar, y hielo que sale disparado detrás
     lift = 0.33; const yel = toon(0xffc21a), wht = toon(0xf4f4f2); g.scale.setScalar(0.68);
     const ball = (r: number, m: THREE.Material, x: number, y: number, z: number, sx: number, sy: number, sz: number) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 14), m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.castShadow = true; g.add(o); return o; };
@@ -794,7 +797,7 @@ export function buildStepDust(scene: THREE.Scene) {
 
 /** Sombreros y gafas (campo `hat` de la mascota, 19-12-2026): cowboy, chef, party, helmet (casco de astronauta), grad (birrete),
  *  sunglasses. Van pegados a la cabeza (siguen cada gesto); salvo las gafas, sustituyen a la gorra mientras duran. */
-export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown"] as const;
+export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain"] as const;
 /** Con qué se construyen los sombreros (el Kit de Toon3D: mismo material y mismo contorno que el resto del cuerpo). */
 let hatKit: (() => Tailor) | null = null;
 export const setHatKit = (f: () => Tailor) => { hatKit = f; };
@@ -824,7 +827,11 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
       box(0.06 * R, 0.24 * R, 0.24 * R, -X - 0.03 * R, 0.55 * R, 0.4 * R, tp); out.armor = g; }
     return out;
   });
+<<<<<<< HEAD
   if (cap) cap.visible = !hat || hat === "sunglasses" || (don && bt < DON_S - 0.04);   // la gorra de antes, hasta que le cae el otro encima
+=======
+  if (cap) cap.visible = !hat || hat === "sunglasses" || hat === "beard" || hat === "headset" || (don && bt < DON_S - 0.04);   // la gorra de antes, hasta que le cae el otro encima
+>>>>>>> e5e7471 (Vídeos del 25-12 de Rocco: guiones, motor nuevo, hojas de planos revisadas y lanzador del lote)
   Object.entries(hats).forEach(([k, g]) => { g.visible = k === hat; const y0 = (g.userData.y0 ??= g.position.y) as number; g.position.y = y0; g.userData.donUp = don && g.visible ? donLift(bt) : 0; if (!g.visible) return;
     if (!don) { g.scale.setScalar(Math.max(0.01, popScale(bt + 0.3))); return; }
     const a = bt - DON_S, sq = a > 0 ? Math.exp(-a * 7) * Math.cos(a * 24) : 0; g.position.y = y0 + g.userData.donUp; g.scale.set(1 + 0.1 * sq, 1 - 0.2 * sq, 1 + 0.1 * sq); });   // se lo baja él con las manos y al encajar se achafa y rebota

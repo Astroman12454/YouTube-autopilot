@@ -1,0 +1,447 @@
+{
+ "episode_id": "2026-12-25-own-gift-01-en",
+ "title": "What If You Unwrapped Your Own Gift?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Metedura de pata cotidiana en cadena que vuelve al principio (construcción de los virales de esta semana); historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You just unwrapped your own gift.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cdlroom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU UNWRAPPED",
+      "hi": "YOUR OWN GIFT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "recoil",
+        "mood": "shock",
+        "prop": "candle"
+       },
+       {
+        "type": "mascot",
+        "who": "sister",
+        "x": 0.74,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ],
+      "on": "unwrapped",
+      "bg": "toon_cdlroom"
+     }
+    ]
+   },
+   "seen": {
+    "gift": "candle"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "It's the candle you gave your sister. Three years ago.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cdlroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT'S THE",
+      "hi": "CANDLE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "look",
+        "mood": "confused",
+        "prop": "candle"
+       }
+      ],
+      "on": "candle",
+      "bg": "toon_cdlroom"
+     },
+     {
+      "head": "YOU GAVE IT TO",
+      "hi": "YOUR SISTER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "give",
+        "mood": "smug",
+        "prop": "candle"
+       },
+       {
+        "type": "mascot",
+        "who": "sister",
+        "x": 0.74,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "sister",
+      "bg": "toon_cdlpast",
+      "timecard": "THREE YEARS AGO"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "So you check the bottom. There's a list of names.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cdlroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU CHECK",
+      "hi": "THE BOTTOM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "think",
+        "mood": "confused",
+        "prop": "candle"
+       }
+      ],
+      "on": "check",
+      "bg": "toon_cdlroom"
+     },
+     {
+      "head": "A LIST",
+      "hi": "OF NAMES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "mood": "shock",
+        "pose": "recoil"
+       }
+      ],
+      "on": "list",
+      "bg": "toon_cdlnames",
+      "insert": "candle_names"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Your dentist had it. The mailman had it. It's been to the moon.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cdldentist",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOUR DENTIST",
+      "hi": "HAD IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "x": 0.42,
+        "pose": "cheer",
+        "mood": "happy",
+        "prop": "candle"
+       }
+      ],
+      "on": "dentist",
+      "bg": "toon_cdldentist"
+     },
+     {
+      "head": "THE MAILMAN",
+      "hi": "HAD IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.42,
+        "pose": "thumbs_up",
+        "mood": "happy",
+        "prop": "candle"
+       }
+      ],
+      "on": "mailman",
+      "bg": "toon_cdlmail"
+     },
+     {
+      "head": "IT'S BEEN TO",
+      "hi": "THE MOON",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.5,
+        "pose": "jump",
+        "mood": "happy",
+        "prop": "candle",
+        "hat": "helmet"
+       }
+      ],
+      "on": "moon",
+      "bg": "toon_cdlmoon"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "And in three years, nobody ever lit it. So you light it.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cdlroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "NOBODY",
+      "hi": "EVER LIT IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "confused",
+        "prop": "candle"
+       }
+      ],
+      "on": "nobody",
+      "bg": "toon_cdlroom"
+     },
+     {
+      "head": "SO YOU",
+      "hi": "LIGHT IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "on": "light",
+      "bg": "toon_cdlburn"
+     }
+    ]
+   },
+   "seen": {
+    "candle": "stink_candle"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "It smells like feet. Hot feet. They evacuate the whole street.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cdlburn",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT SMELLS",
+      "hi": "LIKE FEET",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "cover",
+        "mood": "disgust"
+       }
+      ],
+      "on": "feet",
+      "bg": "toon_cdlburn",
+      "fx": "stink"
+     },
+     {
+      "head": "HOT",
+      "hi": "FEET",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "recoil",
+        "mood": "disgust",
+        "take": "eyes_pop"
+       }
+      ],
+      "on": "Hot",
+      "bg": "toon_cdlburn"
+     },
+     {
+      "head": "THEY EVACUATE",
+      "hi": "THE STREET",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ],
+      "on": "evacuate",
+      "bg": "toon_cdlevac",
+      "crowd": "flee:9"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "So you wrap it up again. And you give it to Grandma.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cdlroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU WRAP IT",
+      "hi": "UP AGAIN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "sneak",
+        "mood": "smug",
+        "prop": "gift"
+       }
+      ],
+      "on": "wrap",
+      "bg": "toon_cdlroom"
+     },
+     {
+      "head": "YOU GIVE IT",
+      "hi": "TO GRANDMA",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "give",
+        "mood": "smug",
+        "prop": "gift"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.74,
+        "pose": "cheer",
+        "mood": "love"
+       }
+      ],
+      "on": "Grandma",
+      "bg": "toon_cdlroom"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "You're a genius. Until next Christmas, when",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cdlroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU'RE A",
+      "hi": "GENIUS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ],
+      "on": "genius",
+      "bg": "toon_cdlroom"
+     },
+     {
+      "head": "NEXT",
+      "hi": "CHRISTMAS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "happy",
+        "prop": "gift"
+       }
+      ],
+      "on": "next",
+      "bg": "toon_cdlroom"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "prueba": true,
+ "lane": "test"
+}

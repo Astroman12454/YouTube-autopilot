@@ -20,7 +20,7 @@ def test_lo_que_se_lleva_no_se_vuelca():
 
 
 def test_lo_grande_con_las_dos_manos():
-    assert 'export const TWO_HANDS = new Set(["turkey"' in SRC
+    assert '"turkey"' in SRC.split("export const TWO_HANDS")[1].split(";")[0]
     assert "TWO_HANDS.has(held) && CARRY_IDLE.has(p.pose)" in SRC
 
 

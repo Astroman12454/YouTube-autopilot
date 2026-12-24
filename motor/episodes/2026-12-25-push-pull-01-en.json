@@ -1,0 +1,480 @@
+{
+ "episode_id": "2026-12-25-push-pull-01-en",
+ "title": "What If You Never Stopped Pushing A Pull Door?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Metedura de pata cotidiana y arreglos cada vez más bestias (construcción de los virales de esta semana); historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You push a door. It says pull.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pulcafe",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU PUSH",
+      "hi": "A DOOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "shove",
+        "mood": "angry",
+        "turn": 1
+       }
+      ],
+      "on": "push",
+      "bg": "toon_pulcafe"
+     },
+     {
+      "head": "IT SAYS",
+      "hi": "PULL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "shove",
+        "mood": "shock",
+        "take": "eyes_pop"
+       }
+      ],
+      "on": "pull",
+      "bg": "toon_pulcafe"
+     }
+    ]
+   },
+   "seen": {
+    "door": "cafe"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Everybody saw it. So you can't stop now. You push harder.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pulcafe",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "EVERYBODY",
+      "hi": "SAW IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "shiver",
+        "mood": "scared"
+       }
+      ],
+      "on": "Everybody",
+      "bg": "toon_pulcafe",
+      "crowd": "stare:5"
+     },
+     {
+      "head": "YOU CAN'T",
+      "hi": "STOP NOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "shove",
+        "mood": "cry"
+       }
+      ],
+      "on": "stop",
+      "bg": "toon_pulcafe"
+     },
+     {
+      "head": "YOU PUSH",
+      "hi": "HARDER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "shove",
+        "mood": "angry"
+       }
+      ],
+      "on": "harder",
+      "bg": "toon_pulcafe"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Two big guys help you push. Then a bulldozer helps you push.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pulgym",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "TWO GUYS",
+      "hi": "HELP YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shove",
+        "mood": "angry"
+       }
+      ],
+      "on": "guys",
+      "bg": "toon_pulgym"
+     },
+     {
+      "head": "THEN A",
+      "hi": "BULLDOZER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shove",
+        "mood": "angry"
+       }
+      ],
+      "on": "bulldozer",
+      "bg": "toon_puldozer"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The door does not open. But the coffee shop starts moving.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pulcafe",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT DOES",
+      "hi": "NOT OPEN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "shove",
+        "mood": "cry"
+       }
+      ],
+      "on": "open",
+      "bg": "toon_pulcafe"
+     },
+     {
+      "head": "THE SHOP",
+      "hi": "IS MOVING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "shove",
+        "mood": "shock"
+       }
+      ],
+      "on": "moving",
+      "bg": "toon_pulslide"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "You push it across town. You push it across a desert. You push it all the way to the beach.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pulslide",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ACROSS",
+      "hi": "TOWN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "shove",
+        "mood": "angry"
+       }
+      ],
+      "on": "town",
+      "bg": "toon_pulslide"
+     },
+     {
+      "head": "ACROSS",
+      "hi": "A DESERT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "shove",
+        "mood": "angry"
+       }
+      ],
+      "on": "desert",
+      "bg": "toon_puldesert"
+     },
+     {
+      "head": "ALL THE WAY TO",
+      "hi": "THE BEACH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "beach",
+      "bg": "toon_pulbeach"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Now it has an ocean view. It's worth nine million dollars.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pulbeach",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "OCEAN",
+      "hi": "VIEW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "point",
+        "mood": "happy"
+       }
+      ],
+      "on": "ocean",
+      "bg": "toon_pulbeach"
+     },
+     {
+      "head": "WORTH",
+      "hi": "$9,000,000",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "stand",
+        "mood": "shock",
+        "take": "money_eyes"
+       }
+      ],
+      "on": "nine",
+      "bg": "toon_pulbeach"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "The owner hugs you. He's crying. And then, with one finger, he pulls the door.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pulbeach",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE OWNER",
+      "hi": "HUGS YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "stand",
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.62,
+        "pose": "hug",
+        "mood": "cry"
+       }
+      ],
+      "on": "hugs",
+      "bg": "toon_pulbeach"
+     },
+     {
+      "head": "HE'S",
+      "hi": "CRYING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.7,
+        "pose": "cover",
+        "mood": "cry"
+       }
+      ],
+      "on": "crying",
+      "bg": "toon_pulbeach"
+     },
+     {
+      "head": "HE PULLS",
+      "hi": "THE DOOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.42,
+        "pose": "pull",
+        "mood": "smug"
+       }
+      ],
+      "on": "pulls",
+      "bg": "toon_pulopen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "So you nod, and you walk away. Like a professional. Then at the next shop, of course, and",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pulbeach",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU",
+      "hi": "NOD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "nod",
+        "mood": "smug"
+       }
+      ],
+      "on": "nod",
+      "bg": "toon_pulbeach"
+     },
+     {
+      "head": "LIKE A",
+      "hi": "PROFESSIONAL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.2,
+        "pose": "walk",
+        "mood": "smug",
+        "path": [
+         [
+          0.2,
+          0
+         ],
+         [
+          0.5,
+          0
+         ]
+        ],
+        "hat": "sunglasses"
+       }
+      ],
+      "on": "professional",
+      "bg": "toon_pulopen"
+     },
+     {
+      "head": "THE NEXT",
+      "hi": "SHOP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "cheer",
+        "mood": "smug"
+       }
+      ],
+      "on": "next",
+      "bg": "toon_pulcafe"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "prueba": true,
+ "lane": "test"
+}

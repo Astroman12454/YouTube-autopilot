@@ -1,0 +1,48 @@
+name: Motor - Lanzar el lote del día (voz nueva a las 09:00)
+
+# 24-12-2026 (Luis: «prefiero que los hagas todos de una y los programes todos de una»): la voz buena tiene 10 peticiones al día por clave y
+# se renueva a las 09:00 de Madrid. Los guiones se dejan revisados la noche antes en episodes/_lote.json y este flujo los lanza en cuanto hay
+# voz nueva, uno por minuto. Solo lanza un lote una vez y solo el día que pone el archivo; sin lote para hoy no hace nada.
+on:
+  schedule:
+    - cron: "3 8 * * *"
+    - cron: "33 8 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: lanzar-lote
+  cancel-in-progress: false
+
+jobs:
+  lanzar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Lanzar los vídeos de hoy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          F=motor/episodes/_lote.json
+          [ -f $F ] || { echo "no hay lote"; exit 0; }
+          HOY=$(TZ=Europe/Madrid date +%F)
+          [ "$(jq -r .date $F)" = "$HOY" ] || { echo "el lote no es de hoy"; exit 0; }
+          [ "$(jq -r '.launched // ""' $F)" = "" ] || { echo "ya se lanzó"; exit 0; }
+          jq --arg t "$(date -u +%FT%TZ)" '.launched=$t' $F > /tmp/l.json && cp /tmp/l.json $F
+          git config user.name "bot"; git config user.email "actions@users.noreply.github.com"
+          git add $F; git commit -qm "Lote de $HOY lanzado"
+          bash motor/scripts/dev/git_save.sh "No se guardó el lote: no se lanza nada"
+          N=$(jq '.items|length' $F)
+          for i in $(seq 0 $((N-1))); do
+            [ $i = 0 ] || sleep 60
+            jq ".items[$i] | {ref:\"main\", inputs:{episode, slot, sha, key}}" $F > /tmp/d.json
+            for k in 1 2 3; do gh api -X POST "repos/${{ github.repository }}/actions/workflows/motor-auto-produce.yml/dispatches" --input /tmp/d.json && break; sleep 20; done
+            jq -r ".items[$i] | \"lanzado \(.episode) (\(.slot))\"" $F
+          done
