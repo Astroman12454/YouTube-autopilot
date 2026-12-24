@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-24-turkey-legs-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2cf171b187c1e57cb3b98f",
+      "cover_s": 13.27
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2cf172fbf01ead7306ac51",
+      "cover_s": 13.27
+    }
+  },
+  "due_at": "2026-12-24T11:59:22.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798107503/mayday/episodes/2026-12-24-turkey-legs-01-en/005d8cf51557b91cb241.mp4"
+}
