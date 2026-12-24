@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-24-trash-can-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2cf4eef4651c6202ef44d8",
+      "cover_s": 2.63
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2cf4eef3f624c49fd54de4",
+      "cover_s": 2.63
+    }
+  },
+  "due_at": "2026-12-24T14:00:14.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798108396/mayday/episodes/2026-12-24-trash-can-01-en/1b06dc466e3876bdad52.mp4"
+}
