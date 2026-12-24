@@ -2759,7 +2759,7 @@ export const TOON_SETS = Object.keys(SETS);
 // escenarios: así le da la misma luz, el mismo contorno y proyecta sombra de verdad. Mide 1,8 m. Cara en una textura que se redibuja
 // (ojos, cejas y boca que habla con la voz).
 export type Outfit = { kind?: "jersey" | "hero" | "hero_plus" | "armor"; c1?: string; c2?: string; num?: string; scarf?: boolean };
-export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; size?: number; scale?: number; lights?: boolean; face?: number; outfit?: Outfit;
+export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; fixed?: boolean; turn?: number;
   from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; pauses?: number[]; hat?: string; think?: string; take?: string; ride?: string; poof?: number; sign?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string }; pants?: string; gait?: string; fly?: string };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
@@ -2916,6 +2916,9 @@ export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPa
   const held = (p0 as { prop?: string }).prop;
   if (held && TWO_HANDS.has(held) && CARRY_IDLE.has(p.pose)) { both((A, s) => { A.sh.rotation.set(-0.5, 0, s * 0.06); A.el.rotation.set(-1.2, 0, -s * 0.42); hold(A, s, 0.3); }); return; }   // sin «subida» al empezar el beat: lo lleva ya cogido (si no, el pavo caía al suelo en cada cambio de frase)
   if (faceShot && FACE_HAND.has(p.pose)) { RA.sh.rotation.set(-1.2, 0, 0.3); RA.el.rotation.set(-2.1, 0, -0.1 + (p.pose === "wave" ? 0.25 * Math.sin(bt * 9) : 0)); return; }
+  if (p.pose === "sit" && (p0 as { nib?: boolean }).nib) {   // sentado a la mesa, picando (30 mejoras, n.º 13): el mismo vaivén de la mano que al comer
+    const u = (bt % 1.6) / 1.6, up = u < 0.25 ? u / 0.25 : u < 0.55 ? 1 : u < 0.75 ? 1 - (u - 0.55) / 0.2 : 0;
+    RA.sh.rotation.set(-1.0 * up - 0.5, 0, 0.2 - EAT_IN[0] * up); RA.el.rotation.set(-1.9 * up - 0.6, 0, -EAT_IN[1] * up); return; }
   switch (p.pose) {   // movimientos con los brazos hacia delante (19-12-2026)
     case "punch": { const c = (bt * 3.2) % 1, jab = c < 0.25 ? c / 0.25 : 1 - (c - 0.25) / 0.75;
       RA.sh.rotation.set(-1.5 * e, 0, 0.05); RA.el.rotation.set(-(1 - jab) * 1.7 * e, 0, 0); LA.sh.rotation.set(-0.95 * e, 0, -0.18); LA.el.rotation.set(-1.9 * e, 0, 0); return; }
@@ -3015,7 +3018,7 @@ export const EAT_IN: [number, number] = [0.5, 0.55];   // cuánto cruza el brazo
  *  pickFloor = cuánto sigue el objeto en el suelo (1) o ya en la mano (0). */
 export const GRAB_AT = 0.38, PICK_UP_S = 0.34, PICK_FLOOR_Y = 0.1;
 const sm01 = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); };
-export function pickBend(bt: number) { const b = Math.max(0, bt); return b < GRAB_AT ? sm01(b / GRAB_AT) : b < GRAB_AT + 0.08 ? 1 : 1 - sm01((b - GRAB_AT - 0.08) / PICK_UP_S); }
+export function pickBend(bt: number) { const b = Math.max(0, bt); return pickLow * (b < GRAB_AT ? sm01(b / GRAB_AT) : b < GRAB_AT + 0.08 ? 1 : 1 - sm01((b - GRAB_AT - 0.08) / PICK_UP_S)); }
 export function pickFloor(bt: number) { const b = Math.max(0, bt); return b < GRAB_AT ? 1 : 1 - sm01((b - GRAB_AT) / 0.12); }
 let pickProp: string | undefined;   // objeto que lleva quien se está posando (lo necesita la postura de cuerpo entero)
 export const TWO_HANDS = new Set(["turkey", "sample_tray", "ham", "cookies", "bomb", "trophy", "gift"]);
@@ -3043,6 +3046,7 @@ const UP_BASE: Record<string, [number, number, number]> = { hotdog: [0, 0, Math.
  *  y, si es bebida, se inclina hacia la cara (SIP_TILT). Entre bocado y bocado vuelve a la mano. */
 export const MOUTH_AT: [number, number, number] = [0.02, 0.12, 0.37], MOUTH_REACH = 0.88;   // no del todo: se queda pegado a la mano que lo sujeta
 export const SIP_TILT = 0.85, SIP_LOW = 0.07;   // el vaso se inclina hacia la cara y queda bajo la nariz, sin taparla
+const UP_H = new THREE.Quaternion();
 const UP_Q = new THREE.Quaternion(), UP_P = new THREE.Quaternion(), UP_E = new THREE.Euler(), UP_W = new THREE.Vector3(), UP_T = new THREE.Vector3();
 let upT = 0;   // tiempo del plano, para el vapor
 export function uprightProps(root: THREE.Object3D, t = 0) {
@@ -3066,6 +3070,12 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
       UP_Q.setFromEuler(UP_E.set(b[0] - (o.userData.sip ? SIP_TILT * k : 0), b[1], b[2] + JOLT_TILT * wob, "YXZ"));
       o.quaternion.copy(UP_P.invert()).multiply(UP_Q);   // derecho en el mundo, se mueva como se mueva el brazo
     } else if (fk > 0) { o.parent!.getWorldQuaternion(UP_P); UP_Q.identity(); o.quaternion.copy(UP_P.invert()).multiply(UP_Q).slerp(o.userData.q0 as THREE.Quaternion, 1 - fk); }   // en el suelo descansa derecho
+    else if (((o.userData.earK as number) || 0) > 0 && head) {   // MÓVIL A LA OREJA (n.º 6): antes quedaba escondido detrás de la mano y la cabeza
+      const ek = o.userData.earK as number; head.updateWorldMatrix(true, false);
+      o.getWorldPosition(UP_W); const side = head.worldToLocal(UP_T.copy(UP_W)).x >= 0 ? 1 : -1;
+      UP_T.set(EAR_AT[0] * side, EAR_AT[1], EAR_AT[2]); head.localToWorld(UP_T); UP_W.lerp(UP_T, ek); o.position.copy(o.parent!.worldToLocal(UP_W));
+      head.getWorldQuaternion(UP_Q).multiply(UP_H.setFromEuler(UP_E.set(0, side * 1.0, -side * 0.22, "YXZ"))); o.parent!.getWorldQuaternion(UP_P);
+      o.quaternion.copy(o.userData.q0 as THREE.Quaternion).slerp(UP_P.invert().multiply(UP_Q), ek); }
     else o.quaternion.copy(o.userData.q0 as THREE.Quaternion);
     if (k > 0 && head) {
       head.updateWorldMatrix(true, false);
@@ -3075,12 +3085,19 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
     for (const ch of o.children) {   // vapor que sube y migas que caen al morder
       const si = ch.userData.steam as number | undefined, ci = ch.userData.crumb as number | undefined;
       if (si !== undefined) { const u = (upT * 0.55 + si / 3) % 1; ch.visible = fk === 0; ch.position.set(0.03 * Math.sin(si * 2.1 + upT * 2.2) * u, 0.1 + 0.2 * u, 0); ch.scale.setScalar((0.7 + 1.1 * u) * (1 - u * 0.85)); }
+      const pi = ch.userData.splash as number | undefined;
+      if (pi !== undefined) { const on = Math.abs(wob) > 0.1 || jolt > 0.08, u = (upT * 1.9 + pi / 3) % 1;   // gotas en arco hacia los lados
+        ch.visible = on && fk === 0 && k === 0; if (ch.visible) { ch.position.set((pi - 1) * 0.11 * u, 0.1 + 0.2 * u - 0.34 * u * u, 0.02 * pi); ch.scale.setScalar(1.2 - 0.7 * u); } }
+      if (ch.userData.blob) ch.visible = fk > 0.6;
       if (ci !== undefined) { const u = k >= 0.92 ? (((o.userData.bt as number) ?? 0) % 1.6) / 1.6 : -1, v = (u - 0.25) / 0.3;   // mientras está en la boca
         const w = v - ci * 0.14;   // cada miga sale un poco después y cae por su lado, no en fila
         ch.visible = w > 0 && w < 0.7; if (ch.visible) { ch.position.set([-0.05, 0.03, 0.075, -0.015][ci] * (0.5 + 1.6 * w), -0.03 - (0.5 + 0.12 * ci) * w * w, 0.05); ch.scale.setScalar(1 - w); } }
     }
     if (fk > 0 || jolt > 0) {   // en el suelo hasta que lo agarra, o dando un bote con el susto
-      o.getWorldPosition(UP_W); UP_W.y += (PICK_FLOOR_Y - UP_W.y) * fk + JOLT_UP * jolt; o.position.copy(o.parent!.worldToLocal(UP_W));
+      o.getWorldPosition(UP_W);
+      if (fk > 0 && pickAt && root.userData.heldTrack && o.userData.onTable) UP_W.lerp(pickAt, fk);   // lo coge de la mesa o el mostrador que tiene al lado (n.º 7)
+      else UP_W.y += (PICK_FLOOR_Y - UP_W.y) * fk;
+      UP_W.y += JOLT_UP * jolt; o.position.copy(o.parent!.worldToLocal(UP_W));
     }
   }
   const held = list.find((o) => o.visible); if (held && root.userData.heldTrack) { held.getWorldPosition(HELD_AT); heldOn = true; }
@@ -3100,15 +3117,35 @@ function chew(p: { pose?: string; bt: number }, open: number) {
  *  y «he eats them anyway» no se leía). Al comer de un recipiente, en la mano que sube aparece el trozo: una patata, una palomita,
  *  una galleta, un muslo. Se ve al cogerlo y en la boca; al bajar la mano ya se lo ha comido. */
 export const HOT_PROPS = ["coffee", "mug"], CRUMB_PROPS = ["burger", "hotdog", "taco", "cookie", "drumstick", "fry", "kernel"];   // con vapor / con migas al morder
+/** 30 mejoras, segunda mitad (24-12-2026). DRINKS: lo que salpica al correr y con lo que se brinda. EAR_AT: dónde queda el móvil al
+ *  hablar (medidas de la cabeza; x se pone del lado de la mano). PICK_TABLE_BEND: cuánto se agacha si lo que coge está en una mesa. */
+export const DRINKS = new Set(["coffee", "mug", "cup", "water"]), TOAST_S = 0.9;
+export const EAR_AT: [number, number, number] = [0.3, 0.2, 0.14], PICK_TABLE_BEND = 0.3, PICK_REACH: [number, number] = [0, 0];   // recoger de una mesa: APAGADO (24-12-2026). En la prueba no reconoció la mesa del comedor y no llegó a verse funcionando; con [0.2, 1.0] se enciende
+export const SURF_KINDS = new Set(["table", "counter", "desk"]);
+let pickAt: THREE.Vector3 | null = null, pickLow = 1;   // dónde espera el objeto que va a coger (null = en el suelo, a sus pies) y cuánto se agacha
+/** Tableros de mesas, mostradores y escritorios del decorado (para recoger de ellos). */
+export function surfTops(scene: THREE.Object3D): THREE.Box3[] {
+  const out: THREE.Box3[] = [], sz = new THREE.Vector3();
+  for (const o of scene.children) if (SURF_KINDS.has(String(o.userData.kind)) && o.visible) { const bx = new THREE.Box3().setFromObject(o); if (bx.isEmpty()) continue; bx.getSize(sz);
+    if (bx.max.y > 0.55 && bx.max.y < 1.05 && Math.max(sz.x, sz.z) > 0.6) out.push(bx); }
+  return out;
+}
+export function nearestTop(tops: THREE.Box3[], X: number, Z: number): THREE.Vector3 | null {
+  let best: THREE.Vector3 | null = null, bd = Infinity;
+  for (const bx of tops) { const cx = Math.max(bx.min.x + 0.12, Math.min(bx.max.x - 0.12, X)), cz = Math.max(bx.min.z + 0.12, Math.min(bx.max.z - 0.12, Z)), d = Math.hypot(cx - X, cz - Z);
+    if (d > PICK_REACH[0] && d < PICK_REACH[1] && d < bd) { bd = d; best = new THREE.Vector3(cx, bx.max.y + 0.06, cz); } }
+  return best;
+}
 export const DROP_POSES = new Set(["fall", "lie", "faint"]), DROP_AT = 0.12;   // con estos gestos lo que lleva acaba en el suelo, a su lado
 export const JOLT_POSES = new Set(["recoil", "scream", "panic", "jump", "fall", "faint", "cover"]), JOLT_S = 0.55, JOLT_UP = 0.16, JOLT_TILT = 0.5;   // con qué gestos salta el objeto, cuánto dura, cuánto sube (m) y cuánto se ladea (rad)
 export const PIECE: Record<string, string> = { fries: "fry", popcorn: "kernel", cookies: "cookie", sample_tray: "cookie", turkey: "drumstick", ham: "drumstick", bag: "fry" };
 function bite(p: { pose?: string; bt: number; prop?: string }, props: Record<string, THREE.Object3D>, other?: Record<string, THREE.Object3D>) {
   for (const n of ["fry", "kernel"]) { if (props[n]) props[n].visible = false; if (other?.[n]) other[n].visible = false; }
   { const g0 = p.prop ? props[p.prop] : undefined, ps0 = POSE_ALIAS[p.pose ?? ""] ?? p.pose;   // al coger, el objeto espera en el suelo y sube con la mano
-    for (const q of Object.values(props)) if (q?.userData) { q.userData.floorK = 0; q.userData.jolt = 0; }
+    for (const q of Object.values(props)) if (q?.userData) { q.userData.floorK = 0; q.userData.jolt = 0; q.userData.earK = 0; q.userData.onTable = false; }
     if (g0) { g0.userData.pop = 1; g0.userData.floorK = ps0 === "grab" ? pickFloor(p.bt) : DROP_POSES.has(ps0 ?? "") ? sm01((Math.max(0, p.bt) - DROP_AT) / 0.22) : 0;   // al caerse o desmayarse, se le cae
       // LO QUE LLEVA REACCIONA (mejora 10 de las 20): con un susto, un grito, un salto o una caída, el objeto da un bote y se ladea; corriendo, se bambolea
+      g0.userData.onTable = ps0 === "grab"; g0.userData.earK = ps0 === "phone" ? sm01(Math.max(0, p.bt) / 0.3) : 0;
       const b = Math.max(0, p.bt); g0.userData.jolt = JOLT_POSES.has(ps0 ?? "") ? (b < JOLT_S ? Math.sin(b / JOLT_S * Math.PI) * (1 - b / JOLT_S) : 0) : 0;
       g0.userData.wob = JOLT_POSES.has(ps0 ?? "") && b < JOLT_S * 1.6 ? Math.sin(b * 26) * (1 - b / (JOLT_S * 1.6)) : ps0 === "run" ? 0.35 * Math.sin(b * 14) : ps0 === "shiver" ? 0.25 * Math.sin(b * 38) : 0; } }
   const pc = p.prop && isEat(p.pose) ? other?.[PIECE[p.prop]] : undefined;
@@ -3522,6 +3559,10 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   // VAPOR en lo caliente y MIGAS en lo que se muerde (24-12-2026): piezas pequeñas que anima uprightProps
   for (const n of HOT_PROPS) { const o = (out as Record<string, THREE.Group>)[n]; if (!o) continue;
     [0, 1, 2].forEach((i) => { const pf = k.ball(0.022, 0xffffff, 0, 0.12, 0, o); (pf.material as THREE.Material) = (pf.material as THREE.Material).clone(); (pf.material as THREE.Material).transparent = true; (pf.material as THREE.Material).opacity = 0.55; pf.userData.steam = i; pf.castShadow = false; }); }
+  for (const n of DRINKS) { const o = (out as Record<string, THREE.Group>)[n]; if (!o) continue;   // gotas que saltan al correr o con un susto
+    [0, 1, 2].forEach((i) => { const dr = k.ball(0.014, n === "coffee" || n === "mug" ? 0x6a3a1e : 0x8fd0f4, 0, 0.1, 0, o); dr.userData.splash = i; dr.visible = false; dr.castShadow = false; }); }
+  for (const o of Object.values(out as Record<string, THREE.Group>)) {   // sombra de contacto: solo cuando el objeto está en el suelo o en una mesa
+    const bl = new THREE.Mesh(new THREE.CircleGeometry(0.075, 16), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.28, depthWrite: false })); bl.rotation.x = -Math.PI / 2; bl.position.y = -0.052; bl.userData.blob = true; bl.visible = false; o.add(bl); }
   for (const n of CRUMB_PROPS) { const o = (out as Record<string, THREE.Group>)[n]; if (!o) continue;
     [0, 1, 2, 3].forEach((i) => { const cr = k.ball(0.009, 0xe2c08a, 0, 0, 0.03, o); cr.userData.crumb = i; cr.visible = false; cr.castShadow = false; }); }
   Object.entries(out).forEach(([n, o]) => { o.visible = false; o.scale.multiplyScalar(1.7); o.userData.upright = !FOLLOW_HAND.has(n); o.userData.propName = n; });   // tamaño de dibujo animado (a escala real no se leían en el móvil)
@@ -4232,7 +4273,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
   const deg = (a: number) => (a * Math.PI) / 180;
   const pose = (p: Person3D, t: number, open: number, X: number, Z: number) => {
     const run = p.pose === "run", walk = p.pose === "walk";
-    root.position.set(X, 0, Z); famPaddle.visible = p.prop === "paddle"; Object.entries(famProps).forEach(([kk, o]) => { o.visible = kk === p.prop; }); bite(p as { pose?: string; bt: number; prop?: string }, famProps);   // también se lo llevan a la boca
+    root.position.set(X, 0, Z); famPaddle.visible = p.prop === "paddle"; Object.entries(famProps).forEach(([kk, o]) => { o.visible = kk === p.prop; }); bite({ pose: (p as { nib?: boolean }).nib ? "eat" : p.pose, bt: p.bt, prop: p.prop }, famProps);   // también se lo llevan a la boca
     body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? cheat3q(p.heading ?? -Math.PI / 2.4) : (p.turn ?? -0.12) - 0.1 * Math.sin(t * 0.6 + who.length);   // mira un poco hacia Earl
     const r = alive(rigFor(p, t), p, t, open), kk = gesture(p.bt, t, p.from);
     if (run || walk) {
@@ -5300,7 +5341,9 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
       // DAR ES ENTREGAR (30 mejoras, n.º 4): si le da algo a quien tiene al lado y el otro no lleva nada, a los GIVE_AT s el objeto pasa a la
       // mano del otro (antes se quedaba en la suya todo el beat). El que recibe alarga el brazo y luego se lo queda.
       const handing = hero.pose === "give" && !!hero.prop && !!person2 && !person2.prop && !insert;
-      const thr = handing && hero.bt >= GIVE_AT ? { ...thr0, prop: undefined } : thr0;
+      // BRINDIS (n.º 9): si los dos llevan bebida y él celebra, alargan los vasos el uno hacia el otro antes de seguir celebrando
+      const toast = hero.pose === "cheer" && DRINKS.has(hero.prop ?? "") && !!person2 && DRINKS.has(person2.prop ?? "") && !insert && hero.bt < TOAST_S;
+      const thr = toast ? { ...thr0, pose: "give" } : handing && hero.bt >= GIVE_AT ? { ...thr0, prop: undefined } : thr0;
       const jet = rideKind === "jetski", jetTurn = (Math.sin(moving ? (hero.heading ?? 0) : (thr.turn ?? 1)) >= 0 ? 1 : -1) * 1.25;   // moto de agua: de perfil (como la moto) y con las manos en el manillar
       const posed0 = ride && !insert ? { ...thr, pose: jet ? "pull" : moving ? "stand" : thr.pose, prop: jet ? undefined : thr.prop, turn: jet ? jetTurn : moving ? thr.turn : (thr.turn ?? 0) + 0.35 } : thr;
       const posed = crowd?.act === "lift" && !insert ? { ...posed0, pose: "lie" } : posed0;   // en volandas: tumbado sobre las manos de la gente
@@ -5310,6 +5353,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
       if (bedAt) w1 = { X: bedAt.x, Z: bedAt.z };
       setLieAcross(!bedAt && crowd?.act !== "lift");   // en el suelo, tumbado de lado a la cámara
       heldOn = false; e3.root.userData.heldTrack = true;
+      pickAt = null; pickLow = 1;
+      if (hero.pose === "grab" && hero.prop && !insert) { const tops = (b.s.userData.tops ??= surfTops(b.s)) as THREE.Box3[]; pickAt = nearestTop(tops, w1.X, w1.Z); if (pickAt) pickLow = PICK_TABLE_BEND; }
       faceShot = move === "face" && !insert;
       e3.pose(posed, t, mouth, w1.X, w1.Z); setLieAcross(false); faceShot = false; pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
       if (bedAt) e3.root.position.y += bedAt.y;
@@ -5402,7 +5447,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
       const m2 = mate ?? person2;
       const p2a = w1 && !(m2.pose === "walk" || m2.pose === "run") ? { ...m2, turn: faceTurn(w1.X - w2.X, w1.Z - w2.Z), glance: m2.glance ?? (w1.X > w2.X ? "right" : "left") } : m2;
       const takes = !!hero && hero.pose === "give" && !!hero.prop && !m2.prop && !insert;   // le están dando algo: lo recibe
-      const p2 = takes ? { ...p2a, pose: hero!.bt < GIVE_AT + GIVE_HOLD ? "give" : "talk", prop: hero!.bt >= GIVE_AT ? hero!.prop : undefined } : p2a;
+      const toast2 = !!hero && hero.pose === "cheer" && DRINKS.has(hero.prop ?? "") && DRINKS.has(m2.prop ?? "") && !insert && hero.bt < TOAST_S;
+      const p2 = toast2 ? { ...p2a, pose: "give" } : takes ? { ...p2a, pose: hero!.bt < GIVE_AT + GIVE_HOLD ? "give" : "talk", prop: hero!.bt >= GIVE_AT ? hero!.prop : undefined } : p2a;
       e2.pose(p2, t, mouth2, w2.X, w2.Z); cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t); uprightProps(e2.root, t);
       fitSeat(seat2, e2.root, undefined, undefined, p2.pose === "stand_up");
       pivot = pivot ? pivot.add(new THREE.Vector3(w2.X, 1.0, w2.Z)).multiplyScalar(0.5) : new THREE.Vector3(w2.X, 1.0, w2.Z);

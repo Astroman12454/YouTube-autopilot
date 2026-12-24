@@ -157,6 +157,17 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
 // ------------------------------------------------------------------ biblioteca de objetos (metros, persona = 1,8 m)
 type PropFn = (A: O, k: O, x: number, z: number, ry: number, o: O) => void;
 const C = (o: O, key: string, d: number) => hex(o[key], d);
+/** PALABRAS DEL OBJETO DE DETALLE de un sitio (30 mejoras, n.º 28): los objetos marcados `focus: true` en kit_places.json, con cómo se les
+ *  suele llamar. InfoScene las compara con la frase para acercarse solo al objeto en un corte de relleno. */
+const FOCUS_ALIAS: Record<string, string[]> = { family_table: ["ham"], holiday_table: ["ham"], ice_hole: ["hole", "ice"], snow_missile: ["missile", "snowball"], tree_kid: ["tree"], tree_grad: ["tree"] };
+export function focusWords(bg: string): string[] {
+  const name = bg.replace(/^toon_/, ""), pl = (placesData as { places: { name: string; props?: unknown[][] }[] }).places.find((q) => q.name === name); if (!pl) return [];
+  const out: string[] = [];
+  for (const pr of pl.props ?? []) { const o = pr[pr.length - 1] as { focus?: unknown; item?: unknown } | undefined, kind = String(pr[0]);
+    if (!o || typeof o !== "object" || o.focus !== true || kind === "figure") continue;
+    out.push(...(FOCUS_ALIAS[kind] ?? kind.split("_").filter((w) => w.length >= 4))); if (typeof o.item === "string") out.push(o.item); }
+  return out;
+}
 const G = (k: O, x: number, z: number, ry: number, kind: string) => { const g = k.solid(k.group(x, 0, z), kind); g.rotation.y = ry; return g; };
 const legs4 = (k: O, g: O, w: number, d: number, h: number, c: number, t = 0.05) =>
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => k.box(t, h, t, c, a * (w / 2 - t), h / 2, b * (d / 2 - t), 0.01, g));

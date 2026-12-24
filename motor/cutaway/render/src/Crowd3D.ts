@@ -12,6 +12,8 @@ import * as THREE from "three";
  *  la boca y la nariz de quien quedaba detrás; los personajes son cabezones y, sentados, la cara les queda a la altura de lo que hay en
  *  la mesa). Quien se sienta en una silla con mesa a menos de TABLE_NEAR m sube TABLE_BOOST m, y debajo lleva un cojín de ese grosor. */
 export const TABLE_BOOST = 0.22, TABLE_NEAR = 1.5;
+export const NIB_RATE = 0.16, NIB_SHARE = 0.3, NIB_FOOD = ["cookie", "drumstick", "fry"];   // cada ~6 s, durante ~2 s, con qué
+export const FOOT_REST = 0.2;   // alto del reposapiés de quien se sienta sobre cojín (antes los pies colgaban)
 export const CROWD_ACTS = ["dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee", "sing", "sled"] as const;
 // 23-12-2026 (Luis: «que todo lo que se dice aparezca»): vote = de pie a su alrededor levantando la mano (votaciones, reuniones), offer = de pie
 // tendiéndole una taza (le traen chocolate, café…), flee = gritan y salen corriendo hacia los lados (de perfil, nunca de espaldas).
@@ -24,7 +26,7 @@ const LEGS = [0x2a3a5a, 0x3a3a40, 0x6a7a8a, 0x2a2a2e, 0x5a4a3a];
 const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const toon = (c: number) => new THREE.MeshToonMaterial({ color: c });
 
-type Body = { g: THREE.Group; torso: THREE.Group; head: THREE.Group; armL: THREE.Group; armR: THREE.Group; legL: THREE.Group; legR: THREE.Group; mouth: THREE.Mesh; chair?: THREE.Group; cushion?: THREE.Mesh; ph: number; h: number };
+type Body = { g: THREE.Group; torso: THREE.Group; head: THREE.Group; armL: THREE.Group; armR: THREE.Group; legL: THREE.Group; legR: THREE.Group; mouth: THREE.Mesh; chair?: THREE.Group; cushion?: THREE.Mesh; foot?: THREE.Mesh; ph: number; h: number };
 
 function person(i: number, cap = false): Body {
   const g = new THREE.Group(), h = 0.92 + 0.16 * rnd(i + 1), ph = rnd(i) * 6.28;
@@ -248,6 +250,9 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       if (sit) p.g.position.y = 0.46 + boost - 0.82 * p.g.scale.y;   // caderas a la altura del asiento
       if (boost) { if (!p.cushion) { p.cushion = new THREE.Mesh(new THREE.BoxGeometry(0.42, TABLE_BOOST, 0.42), new THREE.MeshToonMaterial({ color: [0xb0202a, 0x2e7a3e, 0xd9a441][i % 3] })); group.add(p.cushion); }
         p.cushion.position.set(x, 0.46 + TABLE_BOOST / 2, z); p.cushion.rotation.y = face; }
+      if (boost) { if (!p.foot) { p.foot = new THREE.Mesh(new THREE.BoxGeometry(0.4, FOOT_REST, 0.26), new THREE.MeshToonMaterial({ color: 0x6a4428 })); group.add(p.foot); }
+        p.foot.position.set(x + Math.sin(face) * 0.4, FOOT_REST / 2, z + Math.cos(face) * 0.4); p.foot.rotation.y = face; }
+      if (p.foot) p.foot.visible = !!boost && ok;
       if (p.cushion) p.cushion.visible = !!boost && ok;
       const m = members[i];
       if (m) {   // personaje completo: su pose y su cara, cada uno con su ritmo
@@ -270,7 +275,9 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
           else if (hsh < 0.62 && nb) { lookYaw = Math.atan2(nb.x - x, nb.z - z); lookW = wE; if (sg % 2 === i % 2) chatOpen = wE * (0.25 + 0.45 * Math.abs(Math.sin(t * 9.5 + i * 2.1))); }
         }
         if (ok) {
-          m.pose({ lookYaw, lookW, fx: 0.5, pose: seated ? "sit" : jumpy ? "recoil" : pz, mood, bt: bt + 0.13 * i, turn: face, fixed: sf !== undefined, from: "stand", heading: act === "follow" ? heading : undefined,
+          // sentados a la mesa, de vez en cuando alguno pica algo (30 mejoras, n.º 13): cada uno a su ritmo, nunca todos a la vez
+          const nib = seated && !!boost && !jumpy && ((t * NIB_RATE + i * 0.37) % 1) < NIB_SHARE;
+          m.pose({ lookYaw, lookW, fx: 0.5, pose: seated ? "sit" : jumpy ? "recoil" : pz, mood, bt: nib ? ((t * NIB_RATE + i * 0.37) % 1) / NIB_RATE : bt + 0.13 * i, nib, prop: nib ? NIB_FOOD[i % NIB_FOOD.length] : undefined, turn: face, fixed: sf !== undefined, from: "stand", heading: act === "follow" ? heading : undefined,
             dist: act === "follow" ? t * 1.3 + i * 0.4 : undefined }, t + i * 0.37, act === "chant" || act === "cheer" || act === "laugh" ? 0.5 + 0.5 * Math.abs(Math.sin(t * 7 + i)) : chatOpen, x, z);
           if (seated) m.root.position.z += -0.06 * Math.cos(face);
           if (boost) m.root.position.y += boost;

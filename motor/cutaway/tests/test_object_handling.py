@@ -150,3 +150,16 @@ def test_treinta_mejoras_dar_flecha_y_libreta():
     assert "castMark?: number;" in SRC and "b.s.userData.castArrow" in SRC                                                  # 11
     assert "export function castNamed(" in INFO and "castMark={castNamed(" in INFO
     assert 'write: "notepad" }' in INFO and "const notepad = g(" in SRC                                                     # 10
+
+
+def test_treinta_mejoras_las_doce_ultimas():
+    crowd = (Path(__file__).resolve().parents[1] / "render" / "src" / "Crowd3D.ts").read_text(encoding="utf-8")
+    kit = (Path(__file__).resolve().parents[1] / "render" / "src" / "KitSets.ts").read_text(encoding="utf-8")
+    assert "dr.userData.splash = i" in SRC and 'export const DRINKS = new Set(["coffee", "mug", "cup", "water"])' in SRC   # 5
+    assert "export const EAR_AT" in SRC and 'g0.userData.earK = ps0 === "phone"' in SRC                                      # 6
+    assert "PICK_REACH: [number, number] = [0, 0];" in SRC                                                                   # 7, apagada
+    assert "const toast = hero.pose === \"cheer\" && DRINKS.has(hero.prop ?? \"\")" in SRC                                   # 9
+    assert "const nib = seated && !!boost" in crowd and 'if (p.pose === "sit" && (p0 as { nib?: boolean }).nib)' in SRC      # 13
+    assert "p.foot" in crowd and "export const FOOT_REST = 0.2;" in crowd                                                    # 16
+    assert "export function focusWords(" in kit and "const setCut = !!shot?.extra" in INFO                                   # 28
+    assert "bl.userData.blob = true" in SRC and "if (ch.userData.blob) ch.visible = fk > 0.6;" in SRC                        # 30
