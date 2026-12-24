@@ -17,10 +17,36 @@
     "youtube": {
       "ok": true,
       "via": "buffer",
-      "post_id": "6b2d0a0bcf4001168b75c7cc",
+      "post_id": "6b2d8f4b855b5306310fe903",
       "cover_s": 0.5
     }
   },
-  "due_at": "2026-12-24T17:00:17.000Z",
-  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798113799/mayday/episodes/2026-12-24-fruitcake-town-01-en/f5396f8d1615704b7883.mp4"
+  "due_at": "2026-12-24T22:41:53.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798113799/mayday/episodes/2026-12-24-fruitcake-town-01-en/f5396f8d1615704b7883.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-12-24T17:00:17.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b2d0a09a67e7d5caa8e2a86",
+          "cover_s": 0.5
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b2d0a0afbf01ead730e6125",
+          "cover_s": 0.5
+        },
+        "youtube": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b2d8f4b855b5306310fe903",
+          "cover_s": 0.5
+        }
+      }
+    }
+  ]
 }
