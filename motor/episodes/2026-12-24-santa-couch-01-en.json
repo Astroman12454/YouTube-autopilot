@@ -1,0 +1,680 @@
+{
+ "episode_id": "2026-12-24-santa-couch-01-en",
+ "title": "POV: Santa Fell Asleep On Your Couch",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Nochebuena: problema absurdo que obliga a un arreglo peor cada vez (construcción de los virales de hoy); final en círculo",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Santa just fell asleep on your couch.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_napcouch",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SANTA IS",
+      "hi": "ASLEEP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "Santa",
+      "bg": "toon_napcouch"
+     },
+     {
+      "head": "ON YOUR",
+      "hi": "COUCH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "couch",
+      "bg": "toon_napcouch",
+      "insert": "santa_couch"
+     }
+    ]
+   },
+   "figurative": [
+    "fell asleep"
+   ],
+   "seen": {
+    "Santa": "santa_couch",
+    "couch": "santa_couch"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "You shake him. You scream. You eat his cookies right in his face. Nothing.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_napcouch",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU SHAKE",
+      "hi": "HIM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "pull",
+        "mood": "angry"
+       }
+      ],
+      "on": "shake",
+      "bg": "toon_napcouch"
+     },
+     {
+      "head": "YOU",
+      "hi": "SCREAM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "scream",
+        "mood": "angry"
+       }
+      ],
+      "on": "scream",
+      "bg": "toon_napcouch"
+     },
+     {
+      "head": "YOU EAT",
+      "hi": "HIS COOKIES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "eat",
+        "mood": "smug",
+        "prop": "cookies"
+       }
+      ],
+      "on": "cookies",
+      "bg": "toon_napcouch"
+     },
+     {
+      "head": "NOTHING.",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "shrug",
+        "mood": "sad"
+       }
+      ],
+      "on": "Nothing",
+      "bg": "toon_napcouch"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "And there are two billion presents on your lawn. So you put on the hat.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_napsleigh",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "2 BILLION",
+      "hi": "PRESENTS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "billion",
+      "bg": "toon_napsleigh",
+      "time_of_day": "night"
+     },
+     {
+      "head": "ON YOUR",
+      "hi": "LAWN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ],
+      "on": "lawn",
+      "bg": "toon_napsleigh",
+      "time_of_day": "night"
+     },
+     {
+      "head": "YOU PUT ON",
+      "hi": "THE HAT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "salute",
+        "hat": "santa",
+        "mood": "smug"
+       }
+      ],
+      "on": "hat",
+      "bg": "toon_napsleigh",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The reindeer look at you. They know you don't have a license.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_napsleigh",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE REINDEER",
+      "hi": "LOOK AT YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.55,
+        "pose": "wave",
+        "hat": "santa",
+        "mood": "scared"
+       }
+      ],
+      "on": "reindeer",
+      "bg": "toon_napsleigh",
+      "time_of_day": "night"
+     },
+     {
+      "head": "NO",
+      "hi": "LICENSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.55,
+        "pose": "shrug",
+        "hat": "santa",
+        "mood": "scared"
+       }
+      ],
+      "on": "license",
+      "bg": "toon_napsleigh",
+      "stamp": "NO LICENSE",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "First house. You get stuck in the chimney. For an hour.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_naproof",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "FIRST",
+      "hi": "HOUSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "jump",
+        "hat": "santa",
+        "mood": "happy",
+        "prop": "gift"
+       }
+      ],
+      "on": "First",
+      "bg": "toon_naproof",
+      "time_of_day": "night"
+     },
+     {
+      "head": "YOU GET",
+      "hi": "STUCK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "panic",
+        "hat": "santa",
+        "mood": "scared",
+        "ride": "chimney"
+       }
+      ],
+      "on": "stuck",
+      "bg": "toon_naproof",
+      "time_of_day": "night"
+     },
+     {
+      "head": "FOR AN",
+      "hi": "HOUR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "shiver",
+        "hat": "santa",
+        "mood": "bored",
+        "ride": "chimney"
+       }
+      ],
+      "on": "hour",
+      "bg": "toon_naproof",
+      "weather": "snow",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Second house. A little girl catches you. She says, Santa, why are you a raccoon?",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nappkid",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SECOND",
+      "hi": "HOUSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "sneak",
+        "hat": "santa",
+        "mood": "happy",
+        "prop": "gift"
+       }
+      ],
+      "on": "Second",
+      "bg": "toon_nappkid"
+     },
+     {
+      "head": "SHE CATCHES",
+      "hi": "YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "recoil",
+        "hat": "santa",
+        "mood": "shock",
+        "prop": "gift"
+       },
+       {
+        "type": "mascot",
+        "who": "sister",
+        "x": 0.74,
+        "pose": "point",
+        "mood": "shock"
+       }
+      ],
+      "on": "catches",
+      "bg": "toon_nappkid"
+     },
+     {
+      "head": "WHY ARE YOU",
+      "hi": "A RACCOON?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "shiver",
+        "hat": "santa",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "sister",
+        "x": 0.74,
+        "pose": "think",
+        "mood": "confused"
+       }
+      ],
+      "on": "raccoon",
+      "bg": "toon_nappkid"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "You say, budget cuts. She nods. She's seen the news.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nappkid",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "BUDGET",
+      "hi": "CUTS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "shrug",
+        "hat": "santa",
+        "mood": "sad"
+       },
+       {
+        "type": "mascot",
+        "who": "sister",
+        "x": 0.74,
+        "pose": "stand",
+        "mood": "sad"
+       }
+      ],
+      "on": "budget",
+      "bg": "toon_nappkid"
+     },
+     {
+      "head": "SHE",
+      "hi": "NODS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "give",
+        "hat": "santa",
+        "mood": "happy",
+        "prop": "gift"
+       },
+       {
+        "type": "mascot",
+        "who": "sister",
+        "x": 0.74,
+        "pose": "salute",
+        "mood": "sad"
+       }
+      ],
+      "on": "nods",
+      "bg": "toon_nappkid"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "By sunrise, you delivered everything. To the wrong houses. A baby got a jet ski.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_naproof",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU DID",
+      "hi": "IT ALL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "cheer",
+        "hat": "santa",
+        "mood": "happy"
+       }
+      ],
+      "on": "delivered",
+      "bg": "toon_naproof",
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "WRONG",
+      "hi": "HOUSES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "facepalm",
+        "hat": "santa",
+        "mood": "scared"
+       }
+      ],
+      "on": "wrong",
+      "bg": "toon_naproof",
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "A BABY GOT",
+      "hi": "A JET SKI",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.45,
+        "pose": "cheer",
+        "mood": "shock",
+        "ride": "jetski"
+       }
+      ],
+      "on": "jet",
+      "bg": "toon_napbaby"
+     }
+    ]
+   },
+   "seen": {
+    "jet ski": "jetski"
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "You crawl home, and he's gone. He left you a note. You're hired. Forever.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_napempty",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE'S",
+      "hi": "GONE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "panic",
+        "hat": "santa",
+        "mood": "shock"
+       }
+      ],
+      "on": "gone",
+      "bg": "toon_napempty"
+     },
+     {
+      "head": "HE LEFT",
+      "hi": "A NOTE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "stand",
+        "hat": "santa",
+        "mood": "shock"
+       }
+      ],
+      "on": "note",
+      "bg": "toon_napnote",
+      "insert": "gift_note"
+     },
+     {
+      "head": "FOREVER?!",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "scream",
+        "hat": "santa",
+        "mood": "cry"
+       }
+      ],
+      "on": "Forever",
+      "bg": "toon_napempty"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "So next year, you look for a raccoon with a comfy couch. And that's why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_naproof",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "NEXT",
+      "hi": "YEAR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "look",
+        "hat": "santa",
+        "mood": "evil"
+       }
+      ],
+      "on": "year",
+      "bg": "toon_naproof",
+      "timecard": "ONE YEAR LATER",
+      "time_of_day": "night"
+     },
+     {
+      "head": "A RACCOON WITH",
+      "hi": "A COMFY COUCH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "sneak",
+        "hat": "santa",
+        "mood": "evil"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.76,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "comfy",
+      "bg": "toon_napempty"
+     },
+     {
+      "head": "AND THAT'S",
+      "hi": "WHY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "lie",
+        "hat": "santa",
+        "mood": "smug"
+       }
+      ],
+      "on": "why",
+      "bg": "toon_napempty",
+      "fx": "zzz"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

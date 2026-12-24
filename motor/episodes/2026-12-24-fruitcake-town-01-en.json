@@ -169,7 +169,7 @@
         "x": 0.5,
         "pose": "give",
         "mood": "happy",
-        "prop": "gift"
+        "prop": "six_socks"
        }
       ],
       "on": "gives",
@@ -185,7 +185,7 @@
         "x": 0.5,
         "pose": "stand",
         "mood": "confused",
-        "prop": "gift"
+        "prop": "six_socks"
        }
       ],
       "on": "pairs",
@@ -201,7 +201,7 @@
         "x": 0.5,
         "pose": "shiver",
         "mood": "happy",
-        "prop": "gift"
+        "prop": "six_socks"
        }
       ],
       "on": "claims",
@@ -245,14 +245,11 @@
         "x": 0.5,
         "pose": "recoil",
         "mood": "shock",
-        "prop": "gift"
+        "prop": "vacuum"
        }
       ],
       "on": "opens",
-      "bg": "toon_cakeplain",
-      "seen": {
-       "vacuum": "gift"
-      }
+      "bg": "toon_cakeplain"
      },
      {
       "head": "SHE",
@@ -264,7 +261,7 @@
         "x": 0.5,
         "pose": "shiver",
         "mood": "happy",
-        "prop": "gift"
+        "prop": "vacuum"
        }
       ],
       "on": "smiles",
@@ -301,9 +298,6 @@
       "insert": "fruitcake_guy"
      }
     ]
-   },
-   "seen": {
-    "vacuum": "gift"
    }
   },
   {
@@ -398,7 +392,7 @@
       "graphic": [
        {
         "type": "mascot",
-        "who": "cop",
+        "who": "boss",
         "x": 0.35,
         "pose": "talk",
         "mood": "happy",
@@ -414,7 +408,7 @@
       "graphic": [
        {
         "type": "mascot",
-        "who": "cop",
+        "who": "boss",
         "x": 0.35,
         "pose": "clap",
         "mood": "happy"
@@ -511,8 +505,7 @@
        }
       ],
       "on": "three",
-      "bg": "toon_cakeplain",
-      "cam": "prop"
+      "bg": "toon_cakeplain"
      }
     ]
    }

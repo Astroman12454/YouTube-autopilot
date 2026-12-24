@@ -1,0 +1,707 @@
+{
+ "episode_id": "2026-12-24-3am-popcorn-01-en",
+ "title": "POV: You Want Popcorn At 3 AM On Zaza",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Palomitas de madrugada contadas como una película de guerra (tema de un viral de hoy); plan, giro del comedor y final nuestros",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "It's 3 AM, you're on zaza, and you want popcorn.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_popoven",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "3 AM",
+      "hi": "ON ZAZA",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "plead",
+        "mood": "stoned"
+       }
+      ],
+      "on": "AM",
+      "bg": "toon_popoven"
+     },
+     {
+      "head": "YOU WANT",
+      "hi": "POPCORN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "point",
+        "mood": "stoned"
+       }
+      ],
+      "on": "want",
+      "bg": "toon_popoven"
+     }
+    ]
+   },
+   "seen": {
+    "popcorn": "popcorn_oven"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "One problem. The whole house is asleep. One sound, and you're done.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_popkitchen",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ONE",
+      "hi": "PROBLEM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "think",
+        "mood": "stoned"
+       }
+      ],
+      "on": "problem",
+      "bg": "toon_popkitchen"
+     },
+     {
+      "head": "EVERYONE'S",
+      "hi": "ASLEEP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "sneak",
+        "mood": "stoned"
+       }
+      ],
+      "on": "asleep",
+      "bg": "toon_popkitchen",
+      "fx": "zzz"
+     },
+     {
+      "head": "ONE SOUND AND",
+      "hi": "YOU'RE DONE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "recoil",
+        "mood": "stoned"
+       }
+      ],
+      "on": "sound",
+      "bg": "toon_popkitchen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You tiptoe. The floor creaks. You apologize to the floor.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_popkitchen",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU",
+      "hi": "TIPTOE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "sneak",
+        "mood": "stoned"
+       }
+      ],
+      "on": "tiptoe",
+      "bg": "toon_popkitchen"
+     },
+     {
+      "head": "THE FLOOR",
+      "hi": "CREAKS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "shiver",
+        "mood": "scared"
+       }
+      ],
+      "on": "creaks",
+      "bg": "toon_popkitchen"
+     },
+     {
+      "head": "YOU APOLOGIZE",
+      "hi": "TO THE FLOOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "kneel",
+        "mood": "stoned"
+       }
+      ],
+      "on": "apologize",
+      "bg": "toon_popkitchen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "You open the fridge for butter. The light comes on. You put your hands up. It's the cops.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_popfridge",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU OPEN",
+      "hi": "THE FRIDGE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "open_door",
+        "mood": "stoned"
+       }
+      ],
+      "on": "open",
+      "bg": "toon_popfridge",
+      "insert": "open_fridge"
+     },
+     {
+      "head": "THE LIGHT",
+      "hi": "COMES ON",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "light",
+      "bg": "toon_popkitchen",
+      "spotlight": true
+     },
+     {
+      "head": "HANDS",
+      "hi": "UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "cheer",
+        "mood": "scared"
+       }
+      ],
+      "on": "hands",
+      "bg": "toon_popkitchen",
+      "spotlight": true
+     },
+     {
+      "head": "IT'S",
+      "hi": "THE COPS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "plead",
+        "mood": "scared"
+       }
+      ],
+      "on": "cops",
+      "bg": "toon_popkitchen",
+      "spotlight": true
+     }
+    ]
+   },
+   "figurative": [
+    "cops"
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "It's the fridge. Okay. Popcorn in. One minute. It starts to pop. It sounds like a war.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_popkitchen",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT'S JUST",
+      "hi": "THE FRIDGE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "facepalm",
+        "mood": "stoned"
+       }
+      ],
+      "on": "Okay",
+      "bg": "toon_popkitchen"
+     },
+     {
+      "head": "ONE",
+      "hi": "MINUTE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "stand",
+        "mood": "stoned"
+       }
+      ],
+      "on": "minute",
+      "bg": "toon_popoven",
+      "insert": "popcorn_oven"
+     },
+     {
+      "head": "IT STARTS",
+      "hi": "TO POP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "pop",
+      "bg": "toon_popoven"
+     },
+     {
+      "head": "IT SOUNDS",
+      "hi": "LIKE A WAR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "hide",
+        "mood": "scared"
+       }
+      ],
+      "on": "war",
+      "bg": "toon_popoven",
+      "fx": "boom"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "You hug the microwave. You whisper, be cool, man. Be cool. It is not cool.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_popoven",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU HUG THE",
+      "hi": "MICROWAVE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.33,
+        "pose": "hug",
+        "mood": "stoned"
+       }
+      ],
+      "on": "hug",
+      "bg": "toon_popoven"
+     },
+     {
+      "head": "BE COOL,",
+      "hi": "MAN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "plead",
+        "mood": "stoned"
+       }
+      ],
+      "on": "whisper",
+      "bg": "toon_popoven"
+     },
+     {
+      "head": "IT IS NOT",
+      "hi": "COOL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ],
+      "on": "not",
+      "bg": "toon_popoven"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "One second left. If it beeps, you're dead. So you dive, in slow motion.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_popone",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ONE SECOND",
+      "hi": "LEFT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "stand",
+        "mood": "stoned"
+       }
+      ],
+      "on": "second",
+      "bg": "toon_popone",
+      "insert": "popcorn_oven"
+     },
+     {
+      "head": "IF IT",
+      "hi": "BEEPS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "scream",
+        "mood": "shock"
+       }
+      ],
+      "on": "beeps",
+      "bg": "toon_popone"
+     },
+     {
+      "head": "YOU",
+      "hi": "DIVE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "jump",
+        "mood": "scared"
+       }
+      ],
+      "on": "dive",
+      "bg": "toon_popone",
+      "slowmo": true,
+      "lines": "speed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "You stop it. Silence. You did it. You're the greatest criminal of all time.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_popdone",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU",
+      "hi": "STOP IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "point",
+        "mood": "shock"
+       }
+      ],
+      "on": "stop",
+      "bg": "toon_popdone"
+     },
+     {
+      "head": "SILENCE.",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "stand",
+        "mood": "stoned"
+       }
+      ],
+      "on": "Silence",
+      "bg": "toon_popdone"
+     },
+     {
+      "head": "GREATEST",
+      "hi": "OF ALL TIME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "flex",
+        "mood": "stoned",
+        "prop": "popcorn"
+       }
+      ],
+      "on": "greatest",
+      "bg": "toon_popdone",
+      "fx": "fireworks"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "You turn around. Forty people are staring at you. It's three PM. It's Christmas dinner.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_popdone",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU TURN",
+      "hi": "AROUND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "spin",
+        "mood": "stoned",
+        "prop": "popcorn"
+       }
+      ],
+      "on": "turn",
+      "bg": "toon_popdone"
+     },
+     {
+      "head": "PEOPLE ARE",
+      "hi": "STARING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "pose": "recoil",
+        "mood": "shock",
+        "prop": "popcorn"
+       }
+      ],
+      "on": "staring",
+      "bg": "toon_popdinner",
+      "crowd": "sit_around:4",
+      "crowd_cast": [
+       "n_dad",
+       "n_mom",
+       "n_brother",
+       "n_sister"
+      ]
+     },
+     {
+      "head": "IT'S 3",
+      "hi": "PM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "pose": "stand",
+        "mood": "shock",
+        "prop": "popcorn",
+        "take": "eyes_pop"
+       }
+      ],
+      "on": "PM",
+      "bg": "toon_popdinner",
+      "timecard": "3:00 PM"
+     },
+     {
+      "head": "IT'S CHRISTMAS",
+      "hi": "DINNER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "pose": "wave",
+        "mood": "stoned",
+        "prop": "popcorn"
+       }
+      ],
+      "on": "Christmas",
+      "bg": "toon_popdinner",
+      "crowd": "stare:5",
+      "crowd_cast": [
+       "n_dad",
+       "n_mom",
+       "n_brother",
+       "n_sister"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "And it's not your house. So you eat your popcorn, and leave, and sleep until",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_popdinner",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "NOT YOUR",
+      "hi": "HOUSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "pose": "shrug",
+        "mood": "stoned",
+        "prop": "popcorn"
+       }
+      ],
+      "on": "house",
+      "bg": "toon_popdinner",
+      "crowd": "stare:5",
+      "crowd_cast": [
+       "n_dad",
+       "n_mom",
+       "n_brother",
+       "n_sister"
+      ]
+     },
+     {
+      "head": "YOU EAT YOUR",
+      "hi": "POPCORN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "pose": "eat",
+        "mood": "stoned",
+        "prop": "popcorn"
+       }
+      ],
+      "on": "eat",
+      "bg": "toon_popdinner",
+      "crowd": "stare:5",
+      "crowd_cast": [
+       "n_dad",
+       "n_mom",
+       "n_brother",
+       "n_sister"
+      ]
+     },
+     {
+      "head": "AND SLEEP",
+      "hi": "UNTIL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "lie",
+        "mood": "stoned"
+       }
+      ],
+      "on": "sleep",
+      "bg": "toon_popkitchen",
+      "fx": "zzz"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}
