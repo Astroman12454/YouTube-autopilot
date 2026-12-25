@@ -133,6 +133,7 @@ jobs:
       msg: ${{ steps.qa.outputs.msg }}
       minutes: ${{ steps.slot.outputs.minutes }}
       mode: ${{ steps.slot.outputs.mode }}
+      networks: ${{ steps.nets.outputs.networks }}
     steps:
       - uses: actions/checkout@v4
       - name: Leer el control de calidad del render
@@ -149,6 +150,30 @@ jobs:
       - name: Minutos hasta la salida
         id: slot
         run: python publisher/auto_produce.py slot "${{ inputs.slot }}"
+      - name: Redes que faltan (lo ya programado no se repite)
+        id: nets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOLO: ${{ inputs.solo_publicar }}
+        run: |   # 25-12-2026: con «solo_publicar» se programa únicamente lo que no esté puesto; lanzarlo dos veces no publica dos veces
+          ID="$(basename "${{ inputs.episode }}" .json)"
+          gh api "repos/${{ github.repository }}/contents/cutaway_out/$ID/published.json?ref=renders" -H "Accept: application/vnd.github.raw" > /tmp/published.json 2>/dev/null || echo '{}' > /tmp/published.json
+          python3 - "$ID" <<'PY' | tee -a "$GITHUB_OUTPUT"
+          import json, os, sys
+          todas = ["instagram", "tiktok", "youtube"]
+          if os.environ.get("SOLO") == "si":
+              posts = json.load(open("/tmp/published.json")).get("posts") or {}
+              e = next((x for x in json.load(open("episodes/_produced.json")).get("episodes", []) if x.get("id") == sys.argv[1]), {})
+              puestas = {n for n, p in posts.items() if p.get("ok")}
+              if not posts and e.get("status") in ("scheduled", "published"):
+                  puestas = set((e.get("published") or {}).get("networks") or todas)
+              try:
+                  prueba = bool(json.load(open(f"episodes/{sys.argv[1]}.json")).get("prueba"))
+              except (OSError, ValueError):
+                  prueba = False
+              todas = [n for n in todas if n not in puestas and not (prueba and n == "youtube")]
+          print("networks=" + ",".join(todas))
+          PY
       - name: Aviso si el QA no pasó (no se publica)
         if: steps.qa.outputs.ok != 'true'
         env:
@@ -163,12 +188,13 @@ jobs:
 
   publish:
     needs: gate
-    if: ${{ !cancelled() && needs.gate.result == 'success' && needs.gate.outputs.ok == 'true' }}
+    if: ${{ !cancelled() && needs.gate.result == 'success' && needs.gate.outputs.ok == 'true' && needs.gate.outputs.networks != '' }}
     uses: ./.github/workflows/motor-publish.yml
     with:
       episode: ${{ inputs.episode }}
       mode: ${{ needs.gate.outputs.mode }}
       delay_minutes: ${{ needs.gate.outputs.minutes }}
+      networks: ${{ needs.gate.outputs.networks }}
       youtube_via: auto
       confirm: PUBLICAR
       serie: ${{ inputs.key == 'pruebas' && format('-{0}', inputs.episode) || '' }}
@@ -177,7 +203,7 @@ jobs:
 
   record:
     needs: [gate, publish]
-    if: always() && needs.gate.outputs.ok == 'true'
+    if: always() && needs.gate.outputs.ok == 'true' && needs.publish.result != 'skipped'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
