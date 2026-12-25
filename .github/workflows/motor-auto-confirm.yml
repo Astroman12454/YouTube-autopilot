@@ -51,7 +51,7 @@ jobs:
               || { python publisher/recover_published.py "$ID" /tmp/pub.json && bash scripts/dev/save_published.sh "$ID" /tmp/pub.json "recuperado de Buffer: $ID"; } || continue
             # 21-12-2026: solo se pregunta por las redes que aún no se han confirmado (el cupo de la API de Buffer es limitado)
             export NETS="$(python publisher/auto_produce.py pending "$ID" | sed -n 's/^nets=//p')"
-            python3 - /tmp/pub.json /tmp/st.json <<'PY' || { echo "sin cupo de Buffer: $ID se mira en la próxima pasada"; continue; }
+            python3 - /tmp/pub.json /tmp/st.json <<'PY' || { echo "sin respuesta de Buffer: $ID se mira en la próxima pasada"; continue; }
           import json, os, sys
           sys.path.insert(0, "publisher")
           from buffer_post_status import status
@@ -62,6 +62,9 @@ jobs:
           except (OSError, ValueError):
               dump = {"ok": False}
           listed = dump.get("posts") if dump.get("ok") else None
+          # 25-12-2026: con la clave de Buffer caducada no se sabe si salió: ni se da por fallida (avisaba «FALLÓ la salida») ni cuenta como intento
+          if dump.get("no_key") and any(p.get("via") != "direct" for n, p in (pub.get("posts") or {}).items() if not nets or n in nets):
+              print("Buffer no acepta la clave:", dump.get("why")); sys.exit(3)
           for net, p in (pub.get("posts") or {}).items():
               if nets and net not in nets:
                   continue

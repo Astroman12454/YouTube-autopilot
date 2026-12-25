@@ -3,7 +3,7 @@
 
 21-12-2026 (Luis: «las llamadas al día, las mínimas posibles»): confirmar la salida y recoger las cifras se hacía con una llamada
 por post y red; ahora una llamada sirve para todo. Uso: python publisher/buffer_posts.py SALIDA.json
-Escribe {"ok": true, "posts": {id: {status, externalLink, error, metrics, ...}}} o {"ok": false, "why": ..., "rate_limited": bool}.
+Escribe {"ok": true, "posts": {id: {status, externalLink, error, metrics, ...}}} o {"ok": false, "why": ..., "rate_limited": bool, "no_key": bool}.
 Quien la lea, si ok es false, vuelve a la consulta de un post (buffer_post_status.status), salvo con límite de cupo (429).
 """
 import json
@@ -44,7 +44,8 @@ def main():
         try:
             out = {"ok": True, "posts": recent_posts(key)}
         except Exception as e:   # noqa: BLE001
-            out = {"ok": False, "why": str(e).replace(key, "[OCULTO]"), "rate_limited": "429" in str(e)}
+            out = {"ok": False, "why": str(e).replace(key, "[OCULTO]"), "rate_limited": "429" in str(e),
+                   "no_key": "HTTP 401" in str(e) or "HTTP 403" in str(e)}   # clave caducada: no se puede preguntar, que no es que haya fallado la salida
     json.dump(out, open(sys.argv[1], "w"), ensure_ascii=False)
     print("Buffer: %d posts" % len(out.get("posts", {})) if out["ok"] else "Buffer: sin lista (%s)" % out["why"])
     return 0

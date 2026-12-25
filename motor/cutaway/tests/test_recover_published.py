@@ -86,3 +86,26 @@ def test_new_files_travel_to_the_other_channel():
     sys.path.insert(0, str(ROOT / "scripts" / "dev"))
     import export_motor
     assert {"publisher/recover_published.py", "scripts/dev/save_published.sh"} <= set(export_motor.FILES)
+
+
+def _confirm_step(tmp_path, dump, pub):
+    """Ejecuta el trozo de Python del flujo de confirmar (el de verdad) con una respuesta de Buffer inventada."""
+    import json
+    import re
+    base = ROOT / ".github" / "workflows" / "auto-confirm.yml"
+    wf = (base if base.exists() else ROOT.parent / ".github" / "workflows" / "motor-auto-confirm.yml").read_text(encoding="utf-8")
+    code = re.search(r"<<'PY'[^\n]*\n(.*?)\n          PY\n", wf, re.S).group(1)
+    code = "\n".join(x[10:] for x in code.split("\n")).replace("/tmp/bufposts.json", str(tmp_path / "dump.json"))
+    (tmp_path / "dump.json").write_text(json.dumps(dump)); (tmp_path / "pub.json").write_text(json.dumps(pub)); (tmp_path / "c.py").write_text(code)
+    r = subprocess.run([sys.executable, str(tmp_path / "c.py"), str(tmp_path / "pub.json"), str(tmp_path / "st.json")], cwd=ROOT, capture_output=True, text=True,
+                       env={"BUFFER_API_KEY": "k", "NETS": "", "PATH": "/usr/bin:/bin", "PYTHONPATH": str(ROOT / "publisher")})
+    return r.returncode, (json.loads((tmp_path / "st.json").read_text()) if (tmp_path / "st.json").exists() else None), r.stderr[-500:]
+
+
+def test_expired_key_is_not_a_failed_departure(tmp_path):
+    """25-12-2026: con la clave caducada cada salida de Earl se habría apuntado como fallida y Luis habría recibido seis avisos falsos."""
+    pub = {"posts": {"instagram": {"via": "buffer", "post_id": "a"}, "youtube": {"via": "direct", "post_id": "YT", "url": "https://youtube.com/shorts/YT"}}}
+    code, st, err = _confirm_step(tmp_path, {"ok": False, "why": "HTTP 401", "no_key": True}, pub)
+    assert code == 3 and st is None, err
+    code, st, err = _confirm_step(tmp_path, {"ok": True, "posts": {"a": {"id": "a", "status": "sent", "externalLink": "https://ig/x"}}}, pub)
+    assert code == 0 and st["instagram"]["status"] == "sent" and st["youtube"]["externalLink"].endswith("/YT"), err
