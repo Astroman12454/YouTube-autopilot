@@ -1608,6 +1608,32 @@
         "publish_run": 51765501806
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (41.43 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2026-12-25-one-pound-over-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 51760147645,
+      "render": {
+        "qa": "passed",
+        "duration_s": 44.77,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 50.0
+      },
+      "scheduled_at": "2026-12-25T23:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-25T22:00:00.000Z",
+        "publish_run": 51760147645
+      },
+      "note": "Producción automática (GitHub) 23:00. QA superado (44.77 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
   ]
 }
