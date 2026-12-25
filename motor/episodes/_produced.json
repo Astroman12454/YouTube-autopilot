@@ -1660,7 +1660,7 @@
       "id": "2026-12-25-one-pound-over-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 51760147645,
       "render": {
         "qa": "passed",
@@ -1678,7 +1678,18 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-25T22:00:00.000Z",
-        "publish_run": 51760147645
+        "publish_run": 51760147645,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhYy8f0iqxN/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7723364231617236257",
+          "youtube": "https://www.youtube.com/shorts/l_9EW7lfQN0"
+        }
       },
       "note": "Producción automática (GitHub) 23:00. QA superado (44.77 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
