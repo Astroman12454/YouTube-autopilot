@@ -33,7 +33,7 @@ MOODS = (
     ("nana", r"\b(falls? asleep|fast asleep|lullaby|goes? (?:back )?to (?:bed|sleep)|tucks?|finally asleep|sweet dreams)\b", (), ("sleep",)),
 )
 QUIET = re.compile(r"^\W*(silence|nothing|total silence|dead silence|crickets|nobody (?:moves|laughs|claps|says a word)|awkward silence)\W*$", re.I)
-GOOD = re.compile(r"\b(approved|passed|hired|sold|winner|accepted|perfect|certified|paid|free)\b", re.I)
+GOOD = re.compile(r"\b(approved|passed|hired|promoted|sold|winner|accepted|perfect|certified|paid|free)\b", re.I)
 
 
 @functools.lru_cache(maxsize=24)

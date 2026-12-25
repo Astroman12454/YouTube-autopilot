@@ -50,6 +50,7 @@ R = {   # tipo: (capas seguidas, cosas sueltas [(sonidos, cada cuánto mín-máx
     "ship": ([("sea3", -42), ("wallafar", -48)], [(("shiphorn",), 8, 16, -28), (("gull",), 4, 9, -31)], "none"),
     "lake": ([("lake", -41), ("birds2", -48)], [], "none"),
     "swamp": ([("frogs", -38)], [], "none"),
+    "kennel": ([("room", -56)], [(("dog1", "dog5~", "dog2~", "dog6~", "dog4"), 1.3, 3.2, -31), (("latch", "shut2~"), 7, 13, -34)], "hard"),   # 26-12-2026: la perrera sonaba a salón de casa
     "snow": ([("alpine", -44)], [], "none"),
     "desert": ([("canyon", -44)], [], "none"),
     "farm": ([("pasture", -47)], [(("cow1", "hen2", "roost1", "cow2", "hen1", "sheep", "roost2"), 2.2, 5.4, -29)], "none"),
@@ -73,7 +74,7 @@ NIGHT = {   # lo mismo de noche: se va la gente y salen los grillos
     "lake": ([("lake", -41), ("frogs", -43)], []), "city": ([("eng1", -50)], [(("moto", "moto~"), 2.6, 6, -31), (("honk3~", "horn~"), 6, 13, -34), (("sir1~", "sir2~"), 9, 18, -35), (("dog4~",), 8, 15, -36)]), "roof": ([("roof", -44)], [(("dog2~", "sir2~", "honk3~"), 6, 12, -37)]),
     "desert": ([("crickets", -43)], []), "home": ([("crickets", -54), ("tick", -36)], [(("dog2~", "dog5~"), 8, 15, -39)]), "kitchen": ([("fridge", -50), ("crickets", -55), ("tick", -39)], [(("drops",), 6, 12, -33)]), "kids": ([("crickets", -40)], []),
 }
-IN = [("home", r"living ?room|bed ?room|dining room|\bthe den\b|nursery"), ("space", r"spaceship|spacecraft|space station|mission control"), ("plane", r"(air)?plane (cabin|aisle|interior)|cabin of (the|a) plane|airplane|inside the plane|jet cabin"), ("car", r"inside (the|his|her|your|a) ((city|school|party|tour) )?(car|cab|taxi|truck|van|bus|limo)|back ?seat|(car|bus|van|truck) interior|limousine"),
+IN = [("kennel", r"\bkennels?\b|(animal|dog|pet) shelter|the shelter\b|dog pound"), ("home", r"living ?room|bed ?room|dining room|\bthe den\b|nursery"), ("space", r"spaceship|spacecraft|space station|mission control"), ("plane", r"(air)?plane (cabin|aisle|interior)|cabin of (the|a) plane|airplane|inside the plane|jet cabin"), ("car", r"inside (the|his|her|your|a) ((city|school|party|tour) )?(car|cab|taxi|truck|van|bus|limo)|back ?seat|(car|bus|van|truck) interior|limousine"),
       ("subway", r"subway|metro\b"), ("station", r"train station|bus station|bus terminal"), ("club", r"night ?club|disco\b|dance floor|\bdj\b|\brave\b|club bathroom|bouncer"), ("concert", r"concert|festival|backstage"), ("stadium", r"\barena\b|stadium|basketball|hockey|ice rink|bowling|wrestling"),
       ("casino", r"casino|slot machine"), ("arcade", r"arcade|gamer|streamer|video ?game"), ("court", r"court ?room|\bjudge\b|\bjury\b|\btrial\b"), ("church", r"church|chapel|\baltar\b|funeral|cathedral|\bpews\b"),
       ("hospital", r"hospital|clinic|\ber\b|doctor|dentist|dental|nurse|x-ray|surgery|\bvet\b|orthodont|blood"), ("school", r"class ?room|school|lecture|library|daycare|spelling|art room"), ("gym", r"\bgym\b|crossfit|fitness|locker ?room|boxing|yoga"), ("laundry", r"laundr|dryer|washing machine"),

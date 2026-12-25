@@ -53,3 +53,29 @@ def test_las_piezas_de_los_sitios_existen():
 def test_las_hojas_no_se_quedan_sin_memoria():
     tool = (ROOT / "cutaway" / "render" / "tools" / "stills.mjs").read_text(encoding="utf-8")
     assert "bundleOnce.mjs" in tool and "STILLS_CACHE" in tool
+
+
+def test_una_sola_luna_en_toda_la_noche():
+    """La fase de la luna sale del vídeo (primer sitio), no de cada sitio: la misma noche no salta de llena a menguante."""
+    sky = (SRC / "Sky.ts").read_text(encoding="utf-8")
+    assert "night ? moonPhase() : 0" in sky and "r(5) < 0.3 ? 1 : 0" not in sky
+    assert ".bg);" in next(l for l in (SRC / "Episode.tsx").read_text(encoding="utf-8").splitlines() if "setStoryMoon(p.scenes" in l)
+
+
+def test_no_hay_puf_si_no_se_ha_cambiado():
+    """Tras un plano sin él (la madre y el jefe), vuelve con la misma ropa: no es un cambio de traje."""
+    code = (SRC / "InfoScene.tsx").read_text(encoding="utf-8")
+    assert "poof: prevKit !== undefined &&" in code and "for (let i = k - 1; i >= 0; i--)" in code
+
+
+def test_objetos_y_piezas_nuevos_del_26():
+    things = (SRC / "HandThings.ts").read_text(encoding="utf-8")
+    for name in ("suitcase", "tennis_ball", "calendar_bite"):
+        assert f"{name}: t(" in things and f'"{name}"' in TOON
+    assert "wash_candy(A, k" in KIT and "export function washCandy" in (SRC / "Pieces11.ts").read_text(encoding="utf-8")
+
+
+def test_la_perrera_suena_a_perrera_y_un_ascenso_es_bueno():
+    from cutaway.engine import ambience, score
+    assert ambience.kind_of("toon_dgshel")[0] == "kennel" and ambience.kind_of("toon_dgwin")[0] == "fair"
+    assert score.GOOD.search("PROMOTED") and "hired|promot" in (SRC / "InfoScene.tsx").read_text(encoding="utf-8")

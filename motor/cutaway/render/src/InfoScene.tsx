@@ -59,7 +59,7 @@ export const STAMP_PAPER = 0.9, STAMP_CH = 90;   // opacidad del papel y ancho p
 const Stamp: React.FC<{ text: string; bt: number; at?: { x: number; y: number; h: number } | null }> = ({ text, bt, at }) => {
   const spot = stampSpot(at);
   const u = clamp((bt - 0.15) / 0.16), sc = u < 1 ? 2.6 - 1.6 * EASE.inOut(u) : 1 + 0.08 * Math.exp(-(bt - 0.31) * 9) * Math.cos((bt - 0.31) * 40);
-  const ok = /approv|pass|ok|accept|hired|winner|legal/i.test(text), col = ok ? "#1f9a46" : "#d6262e", tx = text.toUpperCase().slice(0, 14);
+  const ok = /approv|pass|ok|accept|hired|promot|winner|legal/i.test(text), col = ok ? "#1f9a46" : "#d6262e", tx = text.toUpperCase().slice(0, 14);
   const w = Math.max(360, tx.length * STAMP_CH + 110), fit = Math.min(1, (SW - 110) / (w * 0.8));   // el marco abarca todas las letras y el sello entero cabe en pantalla
   return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={spot ? `translate(${spot.x},${spot.y}) rotate(-12) scale(${sc * 0.8 * spot.k * fit})` : `translate(${SW / 2},${OVER_BAND_Y - 12}) rotate(-12) scale(${sc * 0.8 * fit})`} opacity={bt < 0.15 ? 0 : Math.min(1, u * 3)}>
     {/* papel bajo la tinta (23-12-2026, «WRONG HOUSE» sobre la casa nevada no se leía): el sello se lee sobre cualquier fondo */}
@@ -1277,10 +1277,11 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const cutLead = !prv && in3d ? CUT_LEAD : 0;
   const hero0 = person3d(cur.gr, worldT - cur.gAt + (lead0 || cutLead));   // action_open: el gesto ya está completo en el fotograma 0
   // movimiento de dibujos (19-12-2026): la pose nueva sale desde la del beat anterior (o desde estar de pie), con muelle
-  const prevKit = prv ? person3d(prv.gr, 0)?.outfit?.kind : undefined;
+  // con qué ropa se le vio por última vez en la escena (26-12-2026: tras un plano de la madre y el jefe, él volvía con la misma camiseta y salía el «¡puf!» encima del titular)
+  const prevKit = (() => { for (let i = k - 1; i >= 0; i--) { const h = person3d(st[i].gr, 0); if (h) return h.outfit?.kind ?? ""; } return undefined; })();
   const heldBefore = prv ? person3d(prv.gr, 0)?.prop : undefined;
   const hero = hero0 ? { ...hero0, newProp: !!hero0.prop && (hero0.prop !== heldBefore || propNamed(cur.gr, cur.b as Record<string, unknown>)) || undefined, don: !!hero0.hat && !shot?.extra && DON.test(saysOf(cur.b as Record<string, unknown>)) || undefined, from: (prv ? person3d(prv.gr, 0)?.pose : undefined) ?? "stand", fromNth: prv ? person3d(prv.gr, 0)?.nth : undefined, fromBt: prv && prv.bg === cur.bg ? worldT - prv.gAt : undefined,   // el gesto anterior, tal como iba (Body.blended)
-    poof: prv && (hero0.outfit?.kind ?? "") !== (prevKit ?? "") ? bt : undefined } : hero0;   // ¡puf! al cambiar de traje
+    poof: prevKit !== undefined && (hero0.outfit?.kind ?? "") !== prevKit ? bt : undefined } : hero0;   // ¡puf! al cambiar de traje
   const anchor = cover && hero && camMove !== "face"
     ? personOnSet(cur.bg, worldT, cur.b.extras?.length ? 0.5 : hero.fx, personSize(cur.gr)) : null;
   const side = anchor && anchor.x > SW / 2 ? -1 : 1;

@@ -8,7 +8,7 @@
  *    · NUBES de tres tonos con seis siluetas, a tamaño de verse enteras, que se mueven despacio; con lluvia y tormenta, un techo de nubes colgando por capas y rayos en zigzag.
  *  Todo se dibuja en el infinito (profundidad 1): queda detrás de cualquier casa o loma y la bruma de la distancia no lo apaga. Es función pura del tiempo. */
 import * as THREE from "three";
-import { storyMoon } from "./Kin";
+import { moonPhase, storyMoon } from "./Kin";
 
 export type SkyMode = "day" | "sunset" | "night" | "rain" | "storm" | "snow";
 export type SkySpec = { top: string; bottom: string; seed: number; text?: string; astro?: boolean };
@@ -164,7 +164,7 @@ export function buildSky(spec: SkySpec) {
     if (U.oK.value) {
       if (low) { const az = U.uAz.value, side = r(4) < 0.5 ? -1 : 1, put = (s: number) => dir.set(Math.sin((az + s * 5.4) * RAD), Math.tan(2.1 * RAD), -Math.cos((az + s * 5.4) * RAD)).normalize(); put(side); if (clear && !clear(dir)) { put(-side); if (!clear(dir)) put(side); } }
       else { const spots: [number, number][] = night ? [[-0.68, 0.83], [0.34, 0.9], [-0.16, 0.92]] : [[-0.76, 0.87], [0.36, 0.93], [-0.2, 0.94]]; let spot = spots[0]; if (clear) spot = spots.find((q) => clear(at(...q))) ?? spot; const sd = spot[0] < 0 ? 1 : -1; at(spot[0] + sd * 1.5 * lapse, spot[1] - 0.62 * lapse * lapse); }   // en un salto de tiempo cruza el cielo en arco hasta su sitio
-      U.oD.value.copy(dir); U.oX.value.crossVectors(dir, up).normalize(); U.oY.value.crossVectors(U.oX.value, dir).normalize(); U.oR.value = (night ? 1.32 : low ? 2.3 : 1.15) * RAD; U.oPh.value = night && r(5) < 0.3 ? 1 : 0;
+      U.oD.value.copy(dir); U.oX.value.crossVectors(dir, up).normalize(); U.oY.value.crossVectors(U.oX.value, dir).normalize(); U.oR.value = (night ? 1.32 : low ? 2.3 : 1.15) * RAD; U.oPh.value = night ? moonPhase() : 0;
       if (night) { U.oC.value.set("#fbf6dd"); U.oE.value.set("#dcd3ae"); U.oG.value.set("#a9c0ff"); } else if (low) { U.oC.value.set("#fff6cf"); U.oE.value.set("#ffd777"); U.oG.value.set("#ffd486"); } else { U.oC.value.set("#fffbdc"); U.oE.value.set("#ffe27a"); U.oG.value.set("#fff3c4"); }
     }
     // nubes: con el color de la hora y, en los cielos propios de un sitio, tirando al suyo

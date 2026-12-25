@@ -327,7 +327,7 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
   const titleFrames = Math.round((p.title?.seconds ?? 2.4) * p.fps);
   const frame = useCurrentFrame();
   setUpgrades(p.upgrades, frame, p.fps);
-  setStoryMoon(p.scenes.some((s) => { const v = s.visual as { bg?: string; beats?: { bg?: string }[] }; return ownsMoon(v.bg) || (v.beats ?? []).some((b) => ownsMoon(b.bg)); }));
+  setStoryMoon(p.scenes.some((s) => { const v = s.visual as { bg?: string; beats?: { bg?: string }[] }; return ownsMoon(v.bg) || (v.beats ?? []).some((b) => ownsMoon(b.bg)); }), (p.scenes[0]?.visual as { bg?: string } | undefined)?.bg);
   setNoCaptions(!p.captions);   // sin subtítulos el encuadre usa el hueco de abajo (Framing.NOCAP_K)
   const words = React.useMemo(() => p.scenes.flatMap((s) => s.words ?? []), [p.scenes]);
   setViseme(visemeAt(words, frame));   // forma de la boca del sonido que suena (19-12-2026)

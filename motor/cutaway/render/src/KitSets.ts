@@ -1695,6 +1695,7 @@ export const PROPS: Record<string, PropFn> = {
   giant_robot(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); g.userData.big = true; const q = PX.giantRobot(A, k, g, o); put(A, k, q, "hero", { pose: "laugh", mood: "evil", fx: 0.4, outfit: o.outfit }, o.ps ?? 0.62, 0, 3.72, 0.06); },
   cockpit(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); g.userData.air = true; PX.cockpit(A, k, g, o); const m = put(A, k, g, "hero", { pose: "sit", mood: "scared", fx: 0.5, outfit: o.outfit }, 0.56, 0, 0.78, 0.0); if (m) k.ups.push((t: number) => { m.e.root.traverse((c: O) => { if (c.userData.knee) c.rotation.x += 0; }); m.q.position.y = 0.78 + 0.012 * Math.sin(t * 14); }); },
   candy_cart(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "counter"); nearHim(k, g, o, x, z); P11.candyCart(A, k, g, o); },
+  wash_candy(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); g.userData.air = true; P11.washCandy(k, g, o); void A; },
   melt_candy(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); g.userData.air = true; P11.meltCandy(k, g, o); void A; },
   exit_sign(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sign"); g.userData.air = true; g.userData.decor = true; P11.exitSign(A, k, g, o); },
   milk_trophy(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "stand"); nearHim(k, g, o, x, z); P11.milkTrophy(A, k, g, o); },

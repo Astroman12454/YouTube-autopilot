@@ -43548,7 +43548,7 @@
       "mood": "happy",
       "heading": -1.57,
       "gox": -0.7,
-      "prop": "bag"
+      "prop": "purse"
      }
     ]
    ]
@@ -43586,7 +43586,7 @@
       "heading": -1.57,
       "near": -0.72,
       "gox": -0.16,
-      "prop": "bag"
+      "prop": "purse"
      }
     ],
     [
@@ -45217,14 +45217,14 @@
     ],
     [
      "actor",
-     0.95,
-     -0.5,
-     0,
+     1.25,
+     -0.05,
+     1.35,
      {
       "who": "pj_mom",
       "pose": "faint",
       "mood": "shock",
-      "near": 1.0
+      "near": 1.24
      }
     ],
     [
@@ -45304,14 +45304,17 @@
     [
      "actor",
      0.95,
-     -0.35,
-     -0.2,
+     -0.1,
+     -0.1,
      {
       "who": "pj_guy",
       "pose": "eat",
       "mood": "happy",
       "near": 0.95,
-      "prop": "calendar",
+      "prop": "calendar_bite",
+      "focus": true,
+      "fy": 1.3,
+      "fd": 2.7,
       "hat": "nightcap"
      }
     ]
@@ -46864,7 +46867,7 @@
    ],
    "horizon": "#f2a07a",
    "name": "rpfbday",
-   "desc": "the driveway decorated for a birthday",
+   "desc": "the driveway decorated for a birthday at sunset",
    "props": [
     [
      "house",
@@ -48067,13 +48070,14 @@
     ],
     [
      "actor",
-     0.15,
-     -2.35,
-     2.5,
+     0.98,
+     -3.0,
+     2.75,
      {
       "who": "possum",
       "pose": "phone",
-      "mood": "bored"
+      "mood": "bored",
+      "keep": true
      }
     ]
    ]
@@ -48401,7 +48405,7 @@
    "side": "#80a0b8",
    "floor": "#7a8290",
    "name": "ofcboard",
-   "desc": "meeting room, a big screen says MARKET RESEARCH",
+   "desc": "office meeting room, a big screen with the title of his report",
    "props": [
     [
      "big_screen",
@@ -48906,7 +48910,7 @@
    "floor": "#7a8290",
    "windows": true,
    "name": "ofcdave",
-   "desc": "Dave, the only human, smiles with his coffee",
+   "desc": "the office: Dave, the only human, smiles with his mug",
    "props": [
     [
      "desk_pc",
@@ -50193,7 +50197,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrput",
-   "desc": "a man in a red sweater leaves a big black bag at the snowy curb",
+   "desc": "a man in a red sweater leaves a big black bag at the snowy curb, at night",
    "props": [
     [
      "house",
@@ -50279,7 +50283,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrbags",
-   "desc": "close-up of three big black bags with red ribbons in the snow",
+   "desc": "close-up of three big black bags with red ribbons in the snow, at night",
    "props": [
     [
      "house",
@@ -50437,7 +50441,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrtruck",
-   "desc": "a green garbage truck with its headlights on comes down the snowy street",
+   "desc": "a green garbage truck with its headlights on comes down the snowy street, at night",
    "props": [
     [
      "house",
@@ -50580,7 +50584,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrtie",
-   "desc": "close-up of dad raccoon holding a blue tie with a big gravy stain",
+   "desc": "close-up of dad raccoon holding a blue tie with a big gravy stain, at night",
    "props": [
     [
      "house",
@@ -50659,7 +50663,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrbox",
-   "desc": "the curb, a TV box turned into a mansion with curtains and a chimney, the brother waves from the window",
+   "desc": "the curb, a TV box turned into a mansion with curtains and a chimney, the brother waves from the window, at night",
    "props": [
     [
      "house",
@@ -50734,7 +50738,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrboxc",
-   "desc": "close-up of the cardboard mansion, brother raccoon waves from the window",
+   "desc": "close-up of the cardboard mansion, brother raccoon waves from the window, at night",
    "props": [
     [
      "house",
@@ -50810,7 +50814,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrswt",
-   "desc": "the snowy curb, the whole family inside one giant red Christmas sweater",
+   "desc": "the snowy curb, the whole family inside one giant red Christmas sweater, at night",
    "props": [
     [
      "house",
@@ -50904,7 +50908,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrsing",
-   "desc": "the family sings inside one giant Christmas sweater",
+   "desc": "the family sings inside one giant Christmas sweater, at night",
    "props": [
     [
      "house",
@@ -50998,7 +51002,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrlit",
-   "desc": "a porch light goes on, the family in the giant sweater is frozen",
+   "desc": "a porch light goes on, the family in the giant sweater is frozen, at night",
    "props": [
     [
      "home_window",
@@ -51074,7 +51078,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrman",
-   "desc": "the man at his window looks at them and likes the decorations",
+   "desc": "the man at his window looks at them and likes the decorations, at night",
    "props": [
     [
      "home_window",
@@ -51102,7 +51106,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrplug",
-   "desc": "the raccoon family wrapped in Christmas lights, glowing in the yard like decorations",
+   "desc": "the raccoon family wrapped in Christmas lights, glowing in the yard like decorations, at night",
    "props": [
     [
      "house",
@@ -51218,7 +51222,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrham",
-   "desc": "the garbage truck eats the ham",
+   "desc": "the garbage truck eats the ham, at night",
    "props": [
     [
      "house",
@@ -51281,7 +51285,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrmans",
-   "desc": "the garbage truck eats the cardboard mansion",
+   "desc": "the garbage truck eats the cardboard mansion, at night",
    "props": [
     [
      "house",
@@ -51344,7 +51348,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrgran",
-   "desc": "the garbage truck eats Grandma, who waves",
+   "desc": "the garbage truck eats Grandma, who waves, at night",
    "props": [
     [
      "house",
@@ -51407,7 +51411,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrrun",
-   "desc": "the snowy street, the garbage truck drives away",
+   "desc": "the snowy street, the garbage truck drives away, at night",
    "props": [
     [
      "scroller",
@@ -51458,7 +51462,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrclimb",
-   "desc": "he flies into the open mouth of the garbage truck",
+   "desc": "he flies into the open mouth of the garbage truck, at night",
    "props": [
     [
      "house",
@@ -51728,7 +51732,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrpole",
-   "desc": "the dump is the North Pole: raccoons in Santa hats dance between the glowing trash mountains",
+   "desc": "the dump is the North Pole: raccoons in Santa hats dance between the glowing trash mountains, at night",
    "props": [
     [
      "trash_mountain",
@@ -51849,7 +51853,8 @@
      -2.1,
      0.2,
      {
-      "s": 0.75
+      "s": 0.75,
+      "smoke": false
      }
     ],
     [
@@ -52173,7 +52178,7 @@
     ]
    ],
    "name": "slkitch",
-   "desc": "somebody's kitchen, a hole in the wall with his silhouette, a mom with a taco stares",
+   "desc": "somebody's kitchen, a hole in the wall with his silhouette, a mom with her dinner in her hand stares",
    "props": [
     [
      "hole_wall",
@@ -52256,7 +52261,7 @@
     ]
    ],
    "name": "sltaco",
-   "desc": "the kitchen, the mom yells because her taco is gone",
+   "desc": "the kitchen, the mom yells because her dinner is gone",
    "props": [
     [
      "hole_wall",
@@ -54486,7 +54491,7 @@
    ],
    "horizon": "#dff1ff",
    "name": "dgshow",
-   "desc": "a dog show ring with a white fence, a sign and rosettes",
+   "desc": "a dog show at the county fair, a ring with a white fence, a sign and rosettes",
    "props": [
     [
      "dog_ring",
@@ -54536,7 +54541,7 @@
    ],
    "horizon": "#dff1ff",
    "name": "dgrun",
-   "desc": "the dog show, the other dogs run in circles",
+   "desc": "the dog show at the county fair, the other dogs run in circles",
    "props": [
     [
      "dog_ring",
@@ -54611,7 +54616,7 @@
    ],
    "horizon": "#dff1ff",
    "name": "dgwin",
-   "desc": "the dog show, the judge gives him the trophy",
+   "desc": "the dog show at the county fair, the judge gives him the trophy",
    "props": [
     [
      "dog_ring",
@@ -55465,14 +55470,16 @@
     1.95
    ],
    "name": "lidtalk",
-   "desc": "a daytime talk show set, a sign says THE MOM SHOW, his mom sits on one side and the host holds a microphone",
+   "desc": "a daytime talk show set with a big marquee of light bulbs, his mom sits on one side and the host holds a microphone",
    "props": [
     [
      "talk_set",
      0,
      -2.6,
      0,
-     {}
+     {
+      "text": ""
+     }
     ],
     [
      "actor",
@@ -55563,7 +55570,9 @@
      0,
      -2.6,
      0,
-     {}
+     {
+      "text": ""
+     }
     ],
     [
      "flying_chairs",
@@ -55834,7 +55843,7 @@
    ],
    "horizon": "#dff1ff",
    "name": "lidnine",
-   "desc": "two identical front doors side by side, a tape measure on the grass says NINE FEET",
+   "desc": "two identical houses side by side, one mom cries on her lawn and the other one cheers on hers",
    "props": [
     [
      "house",
@@ -55854,16 +55863,6 @@
      {
       "c": "#a8c0d8",
       "roof": "#8a3a2a"
-     }
-    ],
-    [
-     "nine_feet",
-     0.7,
-     0.5,
-     0,
-     {
-      "w": 2.74,
-      "tx": 0.45
      }
     ],
     [
@@ -56869,7 +56868,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "cnarrest",
-   "desc": "the police arrest a sad bucket of water with handcuffs behind police tape, two cops point at it",
+   "desc": "the police arrest a sad bucket of water with handcuffs behind police tape, two cops point at it, at night",
    "props": [
     [
      "police_car",
@@ -57528,7 +57527,7 @@
    "side": "#cfdae2",
    "floor": "#d8dce2",
    "name": "lcmilk",
-   "desc": "close-up of the milk fridge, it glows like an altar",
+   "desc": "supermarket aisle, the milk case glows like a treasure",
    "props": [
     [
      "milk_fridge",
@@ -57568,7 +57567,7 @@
    "side": "#cfdae2",
    "floor": "#d8dce2",
    "name": "lcright",
-   "desc": "the milk fridge glows on his right with a green arrow on top",
+   "desc": "supermarket aisle, the milk case glows on his right with a green arrow on top",
    "props": [
     [
      "milk_fridge",
@@ -58743,6 +58742,113 @@
      0.2,
      {
       "s": 0.3
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8fb0c8",
+   "side": "#80a0b8",
+   "floor": "#7a8290",
+   "windows": true,
+   "name": "ofcdesktwo",
+   "desc": "open office, a raccoon in a tie among human coworkers who do not notice a thing",
+   "props": [
+    [
+     "desk_pc",
+     -1.9,
+     -2.35,
+     0,
+     {
+      "mug": true
+     }
+    ],
+    [
+     "desk_pc",
+     1.95,
+     -2.35,
+     0,
+     {}
+    ],
+    [
+     "plant",
+     3.3,
+     -2.5
+    ],
+    [
+     "actor",
+     -1.05,
+     -0.15,
+     0.3,
+     {
+      "who": "h_sister",
+      "pose": "wave",
+      "mood": "happy",
+      "near": -1.05,
+      "prop": "coffee"
+     }
+    ],
+    [
+     "actor",
+     1.12,
+     -0.3,
+     -0.3,
+     {
+      "who": "dave",
+      "pose": "stand",
+      "mood": "happy",
+      "near": 1.12
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#8ad06a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "cnwash",
+   "desc": "close-up of the park pond cut open: a raccoon paw dips the cotton candy in the water, rubs it and it dissolves into a pink cloud while the fish watches",
+   "props": [
+    [
+     "tree",
+     -5.2,
+     -8.4
+    ],
+    [
+     "tree",
+     5.4,
+     -9.0
+    ],
+    [
+     "tree",
+     0.4,
+     -11.5
+    ],
+    [
+     "bush",
+     -3.6,
+     -3.6
+    ],
+    [
+     "bush",
+     3.9,
+     -3.9
+    ],
+    [
+     "wash_candy",
+     0,
+     -1.0,
+     0,
+     {
+      "focus": true
      }
     ]
    ]
