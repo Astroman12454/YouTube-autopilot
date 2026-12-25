@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-25-push-pull-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2e3a11b153ef714d1af94c",
+      "cover_s": 2.23
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2e3a113b7750b7ea7e8aa2",
+      "cover_s": 2.23
+    }
+  },
+  "due_at": "2026-12-25T13:57:29.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798191631/mayday/episodes/2026-12-25-push-pull-01-en/1843baa4627f09762af2.mp4"
+}
