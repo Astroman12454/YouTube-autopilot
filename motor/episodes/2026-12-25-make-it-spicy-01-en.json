@@ -254,7 +254,7 @@
         "x": 0.3,
         "pose": "stand",
         "mood": "cry",
-        "take": "steam"
+        "take": "fire_ears"
        },
        {
         "type": "mascot",
@@ -301,7 +301,7 @@
        }
       ],
       "on": "water",
-      "bg": "toon_spytable"
+      "bg": "toon_spywater"
      },
      {
       "head": "THE",
@@ -521,8 +521,9 @@
         "type": "mascot",
         "who": "girlfriend",
         "x": 0.72,
-        "pose": "shrug",
-        "mood": "bored"
+        "pose": "sprinkle",
+        "mood": "bored",
+        "prop": "salt"
        }
       ],
       "on": "salt",

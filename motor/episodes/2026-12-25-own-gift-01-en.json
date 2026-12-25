@@ -68,7 +68,7 @@
        }
       ],
       "on": "unwrapped",
-      "bg": "toon_cdlroom"
+      "bg": "toon_cdlopen"
      }
     ]
    },
@@ -93,14 +93,14 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.5,
+        "x": 0.32,
         "pose": "look",
         "mood": "confused",
         "prop": "candle"
        }
       ],
       "on": "candle",
-      "bg": "toon_cdlroom"
+      "bg": "toon_cdlopen"
      },
      {
       "head": "YOU GAVE IT TO",
@@ -147,7 +147,7 @@
         "type": "mascot",
         "who": "earl",
         "x": 0.5,
-        "pose": "think",
+        "pose": "inspect",
         "mood": "confused",
         "prop": "candle"
        }
@@ -271,11 +271,12 @@
         "who": "earl",
         "x": 0.3,
         "pose": "point",
-        "mood": "smug"
+        "mood": "smug",
+        "prop": "match"
        }
       ],
       "on": "light",
-      "bg": "toon_cdlburn"
+      "bg": "toon_cdlmatch"
      }
     ]
    },
@@ -361,14 +362,13 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.5,
-        "pose": "sneak",
-        "mood": "smug",
-        "prop": "gift"
+        "x": 0.32,
+        "pose": "work",
+        "mood": "smug"
        }
       ],
       "on": "wrap",
-      "bg": "toon_cdlroom"
+      "bg": "toon_cdlwrap"
      },
      {
       "head": "YOU GIVE IT",

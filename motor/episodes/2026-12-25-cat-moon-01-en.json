@@ -108,7 +108,8 @@
        }
       ],
       "on": "looks",
-      "bg": "toon_catvase2"
+      "bg": "toon_catstare1",
+      "insert": "cat_push"
      },
      {
       "head": "THE",
@@ -437,6 +438,21 @@
       "bg": "toon_catmoon"
      },
      {
+      "head": "SHE",
+      "hi": "YAWNS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "cry"
+       }
+      ],
+      "on": "yawns",
+      "bg": "toon_catyawn",
+      "insert": "actor"
+     },
+     {
       "head": "SHE WALKS",
       "hi": "AWAY",
       "graphic": [
@@ -446,27 +462,10 @@
         "x": 0.62,
         "pose": "cheer",
         "mood": "cry"
-       },
-       {
-        "type": "mascot",
-        "who": "cat",
-        "x": 0.26,
-        "pose": "walk",
-        "mood": "bored",
-        "path": [
-         [
-          0.4,
-          0
-         ],
-         [
-          0.16,
-          0
-         ]
-        ]
        }
       ],
       "on": "away",
-      "bg": "toon_catrest"
+      "bg": "toon_catleave"
      }
     ]
    }
@@ -544,6 +543,21 @@
     "transition": "auto",
     "beats": [
      {
+      "head": "SHE LOOKS",
+      "hi": "AT YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "scared"
+       }
+      ],
+      "on": "looks",
+      "bg": "toon_catstare",
+      "insert": "actor"
+     },
+     {
       "head": "LIKE YOU'RE",
       "hi": "THE ANIMAL",
       "graphic": [
@@ -553,17 +567,10 @@
         "x": 0.7,
         "pose": "shrug",
         "mood": "scared"
-       },
-       {
-        "type": "mascot",
-        "who": "cat",
-        "x": 0.32,
-        "pose": "stand",
-        "mood": "angry"
        }
       ],
       "on": "animal",
-      "bg": "toon_catdark"
+      "bg": "toon_catledge"
      },
      {
       "head": "THE NEXT",

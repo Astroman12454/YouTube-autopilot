@@ -364,17 +364,10 @@
         "x": 0.28,
         "pose": "point",
         "mood": "evil"
-       },
-       {
-        "type": "mascot",
-        "who": "mocker",
-        "x": 0.72,
-        "pose": "cheer",
-        "mood": "happy"
        }
       ],
       "on": "tag",
-      "bg": "toon_namparty"
+      "bg": "toon_namtags"
      },
      {
       "head": "YOU KNOW",

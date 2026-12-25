@@ -293,7 +293,7 @@
         "x": 0.45,
         "pose": "recoil",
         "mood": "shock",
-        "ride": "clothes_big"
+        "ride": "clothes_belt"
        }
       ],
       "on": "check",
@@ -390,7 +390,7 @@
         "x": 0.5,
         "pose": "wave",
         "mood": "happy",
-        "ride": "clothes_big"
+        "ride": "clothes_belt"
        }
       ],
       "on": "belt",
@@ -406,7 +406,7 @@
         "x": 0.28,
         "pose": "recoil",
         "mood": "shock",
-        "ride": "clothes_big"
+        "ride": "clothes_belt"
        },
        {
         "type": "mascot",
@@ -443,14 +443,7 @@
         "x": 0.28,
         "pose": "plead",
         "mood": "scared",
-        "ride": "clothes_big"
-       },
-       {
-        "type": "mascot",
-        "who": "grandma",
-        "x": 0.86,
-        "pose": "shove",
-        "mood": "happy"
+        "ride": "clothes_car"
        }
       ],
       "on": "car",
