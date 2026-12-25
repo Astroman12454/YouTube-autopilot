@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-25-cat-moon-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2e3a181444d0e1aa3bf3aa",
+      "cover_s": 15.07
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2e3a1920526577bb488089",
+      "cover_s": 15.07
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2e3a1a6a8dfd2bf7b6c292",
+      "cover_s": 15.07
+    }
+  },
+  "due_at": "2026-12-25T19:27:37.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798191638/mayday/episodes/2026-12-25-cat-moon-01-en/daaa33d688f40032b24d.mp4"
+}
