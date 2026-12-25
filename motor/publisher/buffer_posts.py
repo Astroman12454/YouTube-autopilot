@@ -28,8 +28,9 @@ def org_id(key):
     return str(orgs[0]["id"])
 
 
-def recent_posts(key):
-    data = graphql(Q % json.dumps(org_id(key)), key)
+def recent_posts(key, extra=""):
+    q = Q % json.dumps(org_id(key))
+    data = graphql(q.replace("node { id status", f"node {{ id status {extra}") if extra else q, key)   # extra: más campos (recover_published pide «text»)
     edges = (data.get("posts") or {}).get("edges")
     if not isinstance(edges, list):
         raise RuntimeError("Buffer no devolvió la lista de posts")

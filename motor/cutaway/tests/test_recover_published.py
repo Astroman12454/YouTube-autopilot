@@ -1,0 +1,63 @@
+"""25-12-2026: published.json se perdía si otro render movía la rama mientras se guardaba; se rehace leyendo Buffer."""
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "publisher"))
+import recover_published as rp   # noqa: E402
+
+CH = {"instagram": "ig", "tiktok": "tt", "youtube": "yt"}
+REL = {"instagram": {"text": "send this 📺\n\n#Animation"}, "tiktok": {"text": "off and on 🌍 #Animation"}, "youtube": {"text": "Long text", "title": "T"}}
+
+
+def _post(i, ch, text, status="scheduled", due="2026-12-25T21:59:00.000Z"):
+    return {"id": i, "channelId": ch, "text": text, "status": status, "dueAt": due}
+
+
+def test_finds_each_network_by_channel_and_text():
+    posts = {p["id"]: p for p in (
+        _post("a", "ig", "otra cosa"), _post("b", "ig", "send this 📺 #Animation"), _post("c", "tt", "send this 📺 #Animation"),
+        _post("d", "tt", "off and on 🌍 #Animation"), _post("e", "yt", "Long text", due="2026-12-25T22:05:32.000Z"))}
+    found = rp.match(REL, CH, posts)
+    assert {n: p["id"] for n, p in found.items()} == {"instagram": "b", "tiktok": "d", "youtube": "e"}
+    pub = rp.rebuild("x", found, {"published": {"mode": "later", "due_at": "2026-12-25T22:00:00.000Z"}})
+    assert pub["due_at"] == "2026-12-25T22:00:00.000Z" and pub["posts"]["youtube"] == {"ok": True, "via": "buffer", "post_id": "e"}
+    assert rp.rebuild("x", found)["due_at"] == "2026-12-25T21:59:00.000Z"   # sin apuntar: la hora de Instagram/TikTok, no la de YouTube (se mueve por el cupo)
+
+
+def test_newest_live_post_wins_and_failed_ones_do_not_count():
+    posts = {p["id"]: p for p in (_post("mal", "tt", REL["tiktok"]["text"], "error"), _post("nuevo", "tt", REL["tiktok"]["text"], "sent"),
+                                  _post("viejo", "tt", REL["tiktok"]["text"], "sent"))}
+    assert {n: p["id"] for n, p in rp.match(REL, CH, posts).items()} == {"tiktok": "nuevo"}
+
+
+def _git(cwd, *a):
+    return subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def test_save_published_keeps_what_others_pushed(tmp_path):
+    """Dos guardados seguidos desde copias distintas: ninguno pisa al otro ni al contenido que ya había."""
+    origin = tmp_path / "o.git"; _git(tmp_path, "init", "-q", "--bare", str(origin)); _git(origin, "config", "uploadpack.allowFilter", "true")
+    seed = tmp_path / "s"; _git(tmp_path, "init", "-q", "-b", "renders", str(seed))
+    for k, v in (("user.name", "t"), ("user.email", "t@t")):
+        _git(seed, "config", k, v)
+    (seed / "cutaway_out" / "ep1").mkdir(parents=True); (seed / "cutaway_out" / "ep1" / "final.mp4").write_text("video")
+    _git(seed, "add", "-A"); _git(seed, "commit", "-qm", "render"); _git(seed, "remote", "add", "origin", str(origin)); _git(seed, "push", "-q", "origin", "renders")
+    pub = tmp_path / "p.json"; pub.write_text("{}")
+    for ep in ("ep1", "ep2"):
+        c = tmp_path / ep; _git(tmp_path, "init", "-q", str(c)); _git(c, "remote", "add", "origin", f"file://{origin}")
+        for k, v in (("user.name", "t"), ("user.email", "t@t")):
+            _git(c, "config", k, v)
+        subprocess.run(["bash", str(ROOT / "scripts" / "dev" / "save_published.sh"), ep, str(pub), "prueba"], cwd=c, check=True, capture_output=True)
+    assert _git(origin, "ls-tree", "-r", "--name-only", "renders").split() == ["cutaway_out/ep1/final.mp4", "cutaway_out/ep1/published.json", "cutaway_out/ep2/published.json"]
+
+
+def test_both_flows_recover_before_giving_up():
+    base = ROOT / ".github" / "workflows"
+    base = base if (base / "auto-confirm.yml").exists() else ROOT.parent / ".github" / "workflows"
+    names = ("auto-confirm.yml", "buffer-post-status.yml") if (base / "auto-confirm.yml").exists() else ("motor-auto-confirm.yml", "motor-buffer-status.yml")
+    for n in names:
+        wf = (base / n).read_text(encoding="utf-8")
+        assert "recover_published.py" in wf and "save_published.sh" in wf, n
+        assert "git fetch origin renders --depth=1" not in wf, f"{n}: baja la rama entera (más de 1 GB)"
