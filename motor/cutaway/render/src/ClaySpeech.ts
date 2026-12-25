@@ -31,48 +31,69 @@ export function lipShape(profile: Mouth, amount: number) {
 /** Apertura de la voz limpia. Las consonantes cerradas y el personaje que
  * escucha no enseñan lengua ni dientes. Los dientes conservan el hueco
  * central o las dos paletas y quedan recortados dentro de los labios. */
-/** Forma de la boca según el sonido (19-12-2026): O redonda (o, u, w), E estirada (e, i, y), M cerrada (m, b, p), A abierta. La pone el
- *  render en cada fotograma con la palabra que suena (Speech.visemeAt); solo cambia la boca de quien está hablando. */
-let VISEME = "A";
-export const setViseme = (v: string) => { VISEME = v; };
-export const VISEME_SHAPE: Record<string, [number, number]> = { A: [1, 1], O: [0.62, 1.12], E: [1.22, 0.55], M: [1, 0] };
+/** ONCE FORMAS DE BOCA (26-12-2026, C-79): las de una serie de dibujos, una por sonido, medidas en la voz (lips.track). `w` y `h`: ancho y alto; `up` y `lo`: cuánto bajan y suben los dientes;
+ *  `tongue`: lengua en el suelo de la boca; `tip`: la punta entre los dientes (th); `lift`: la lengua sube al paladar (l); `bite`: los dientes en el labio (f, v); `round`: 1 = morro. */
+type Lip = { w: number; h: number; up: number; lo: number; tongue: number; round: number; tip?: number; lift?: number; bite?: number };
+export const LIPS: Record<string, Lip> = {
+  A: { w: 1.02, h: 1.12, up: 0.3, lo: 0, tongue: 0.62, round: 0.3 }, a: { w: 1.14, h: 0.8, up: 0.36, lo: 0, tongue: 0.55, round: 0.12 }, e: { w: 1.32, h: 0.54, up: 0.58, lo: 0.26, tongue: 0.2, round: 0 },
+  o: { w: 0.66, h: 1.0, up: 0, lo: 0, tongue: 0.36, round: 1 }, u: { w: 0.44, h: 0.6, up: 0, lo: 0, tongue: 0, round: 1 }, r: { w: 0.64, h: 0.54, up: 0.34, lo: 0, tongue: 0.24, round: 0.75 },
+  s: { w: 1.18, h: 0.42, up: 1, lo: 1, tongue: 0, round: 0 }, h: { w: 0.72, h: 0.6, up: 1, lo: 1, tongue: 0, round: 0.55 }, f: { w: 0.98, h: 0.36, up: 1, lo: 0, tongue: 0, round: 0.1, bite: 1 },
+  t: { w: 1.04, h: 0.46, up: 0.5, lo: 0, tongue: 0, round: 0.05, tip: 1 }, l: { w: 1.0, h: 0.66, up: 0.34, lo: 0, tongue: 0, round: 0.15, lift: 1 }, k: { w: 0.98, h: 0.46, up: 0.42, lo: 0, tongue: 0.4, round: 0.1 },
+};
+/** Cuánto abre cada una (= lips.OPEN): con eso se sabe si el sonido va flojo o a voces. */
+const OPEN: Record<string, number> = { f: 0.3, t: 0.42, l: 0.55, s: 0.34, h: 0.5, r: 0.5, u: 0.45, o: 0.85, e: 0.55, a: 0.8, A: 1, k: 0.4 };
+const OLD: Record<string, string> = { O: "o", E: "e", M: "m" };   // las cuatro de antes, en las vistas previas sin voz medida
+let VISEME = "A", BEFORE = "A", MEASURED = false;
+export const setViseme = (v: string, before?: string) => { VISEME = OLD[v] ?? v; MEASURED = before !== undefined; BEFORE = before === undefined ? VISEME : OLD[before] ?? before; };
+/** ¿La forma de la boca viene medida de la voz? */
+export const voiceMeasured = () => MEASURED;
 /** La boca la abre el gesto (gritar, reír, bostezar, comer), no la voz (24-12-2026, vídeo de Papá Noel entero: «YOU SCREAM» y gritaba con la boca
  *  cerrada). La forma de los labios la mandaba siempre la letra que dice el narrador, y en cada pausa o cada «m» la cerraba. Lo pone Toon3D.chew. */
 let BY_GESTURE = false;
 export const setGestureMouth = (v: boolean) => { BY_GESTURE = v; };
+const TALL = { beard: 30, muzzle: 25 }, INKY = "#200f19", UPS = new Set(["happy", "evil", "love", "smug"]), DOWNS = new Set(["sad", "cry", "disgust"]);
+/** La forma que toca, a medio camino de la anterior en el primer fotograma: ni salta de golpe ni se emborrona. */
+export function lipNow(amount: number): (Lip & { force: number }) | null {
+  const at = LIPS[VISEME]; if (!at) return null; const was = LIPS[BEFORE], force = Math.min(1, Math.max(0, (amount / OPEN[VISEME] - 0.42) / 0.58)); if (BEFORE === VISEME) return { ...at, force };
+  if (!was) return { ...at, w: 1 + (at.w - 1) * 0.7, h: at.h * 0.62, force };   // de cerrada a abierta: un fotograma a medio abrir
+  const k = 0.62, m = (a: number, b: number) => a + (b - a) * k; return { ...at, w: m(was.w, at.w), h: m(was.h, at.h), up: m(was.up, at.up), lo: at.lo < was.lo ? at.lo : m(was.lo, at.lo), tongue: m(was.tongue, at.tongue), round: m(was.round, at.round), force };
+}
+function lipPath(c: CanvasRenderingContext2D, w: number, top: number, bot: number, corner: number, round: number) {
+  c.beginPath(); if (round > 0.7) { c.ellipse(0, (bot - top) / 2, w, (top + bot) / 2, 0, 0, 2 * Math.PI); return; }
+  const x = w * (0.94 - 0.3 * round); c.moveTo(-w, corner); c.bezierCurveTo(-x, -top * 1.34, x, -top * 1.34, w, corner); c.bezierCurveTo(x * 0.96, bot * 1.36, -x * 0.96, bot * 1.36, -w, corner); c.closePath();
+}
 export function drawLips(c: CanvasRenderingContext2D, profile: Mouth, amount: number, mood: string) {
   const wide = BY_GESTURE ? THREE.MathUtils.smoothstep(amount, 0.66, 0.96) : 0;   // un grito, una carcajada o un bostezo abren más que hablar
-  const base = lipShape(profile, amount), [vw, vh] = !base.height ? [1, 1] : BY_GESTURE ? [1 + 0.22 * wide, 1 + 0.42 * wide] : VISEME_SHAPE[VISEME] ?? [1, 1];
-  const y = base.y - 7 * wide, width = base.width * vw, height = !base.height || vh === 0 ? 0 : Math.max(4, base.height * vh);
-  c.save();
-  c.translate(128, y);
-  c.lineCap = "round"; c.strokeStyle = "#200f19"; c.lineWidth = 6;
-  if (profile === "muzzle") {
-    c.beginPath(); c.moveTo(0, 168 - y); c.lineTo(0, -height); c.stroke();
-  }
-  if (!height) { closedMouth(c, mood, width, profile);
+  const base = lipShape(profile, amount), beard = profile === "beard", lip = BY_GESTURE || !base.height ? null : lipNow(amount), shut = !base.height || (!BY_GESTURE && !lip);
+  const W0 = beard ? 35 : 28, y = shut ? base.y : lip ? (beard ? 189 : 204) : base.y - 7 * wide, width = shut ? base.width : lip ? W0 * lip.w : base.width * (1 + 0.22 * wide), height = shut ? 0 : lip ? Math.max(4, TALL[profile] * lip.h * (0.64 + 0.36 * lip.force)) : Math.max(4, base.height * (1 + 0.42 * wide));
+  const up = UPS.has(mood), down = DOWNS.has(mood), round = lip ? lip.round : 0.35, corner = (up ? -5 : down ? 6 : 0) * (1 - round), top = height * (0.7 + 0.3 * round), bot = height * (1.2 - 0.2 * round);
+  c.save(); c.translate(128, y); c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = INKY; c.lineWidth = 6;
+  if (profile === "muzzle") { c.beginPath(); c.moveTo(0, 168 - y); c.lineTo(0, shut ? 0 : -top); c.stroke(); }
+  if (shut) {
+    if (VISEME === "m" && MEASURED && amount > 0 && amount < 0.004 && !BY_GESTURE) pressed(c, W0, mood); else closedMouth(c, mood, base.width, profile);
   } else {
-    c.fillStyle = "#431020";
-    c.beginPath(); c.ellipse(0, 0, width, height, 0, 0, 2 * Math.PI);
-    c.fill(); c.stroke(); c.clip();
-    c.fillStyle = "#f36c77";
-    c.beginPath();
-    c.ellipse(0, height, width * .83, height * .63, -.1, 0, 2 * Math.PI);
-    c.fill();
-    c.fillStyle = "#fff9e6";
-    const tooth = profile === "beard" ? 22 : 10, gap = profile === "beard" ? 4 : 1;
-    const length = Math.min(profile === "beard" ? 13 : 16, height * .83);
-    for (const x of [-tooth-gap, gap]) c.fillRect(x, -height, tooth, length);
-    c.restore(); c.save(); c.translate(128, y);
-    // la actitud también se ve al hablar: comisuras arriba (contento, malvado, chulo), abajo (triste) o dientes apretados (enfadado)
-    c.lineCap = "round"; c.strokeStyle = "#200f19"; c.lineWidth = 5;
-    const up = mood === "happy" || mood === "evil" || mood === "love" || mood === "smug", down = mood === "sad" || mood === "cry" || mood === "disgust";
-    if (up || down) for (const s of mood === "smug" ? [1] : [-1, 1]) {
-      c.beginPath(); c.moveTo(s * (width - 2), 0); c.quadraticCurveTo(s * (width + 7), up ? -4 : 4, s * (width + 9), up ? -14 : 14); c.stroke();
-    }
-    if (mood === "angry") { c.lineWidth = 3; c.beginPath(); c.moveTo(-width * 0.8, -height * 0.15); c.lineTo(width * 0.8, -height * 0.15); c.stroke(); }
+    const all = top + bot, tooth = beard ? 22 : 10, gap = beard ? 4 : 1, upper = lip ? lip.up : 0.42, lower = lip ? lip.lo : 0;
+    c.save(); lipPath(c, width, top, bot, corner, round); c.fillStyle = "#431020"; c.fill(); c.clip();
+    if (lip?.lift) { c.fillStyle = "#f36c77"; c.beginPath(); c.moveTo(-width * 0.62, bot); c.quadraticCurveTo(-width * 0.34, -top * 0.4, 0, -top + all * 0.22); c.quadraticCurveTo(width * 0.34, -top * 0.4, width * 0.62, bot); c.closePath(); c.fill(); }
+    else if (!lip || lip.tongue > 0.05) { const T = lip ? lip.tongue : 0.6; c.fillStyle = "#f36c77"; c.beginPath(); c.ellipse(0, bot + all * 0.08, width * 0.8, all * 0.56 * T + 2, -0.06, 0, 2 * Math.PI); c.fill(); c.strokeStyle = "rgba(160,40,60,0.55)"; c.lineWidth = 2.5; c.beginPath(); c.moveTo(0, bot); c.lineTo(0, bot - all * 0.22 * T); c.stroke(); }
+    // dientes: con barba, los dos grandes con su hueco y los de al lado; en el hocico, las dos paletas; juntos (s, sh, enfadado) llenan la boca con su raya
+    const len = Math.min(beard ? 15 : 13, all * 0.5) * Math.min(1, upper * 1.6), together = upper > 0.85 && lower > 0.85, gritty = mood === "angry" && lip && !lip.bite && lip.round < 0.6 && !lip.tip && !lip.lift; c.fillStyle = "#fff9e6";
+    if (together || (gritty && lip!.h < 0.6)) { c.fillRect(-width, -top - 2, 2 * width, all + 4); c.strokeStyle = "rgba(32,15,25,0.8)"; c.lineWidth = 3; const m = (bot - top) / 2; c.beginPath(); c.moveTo(-width, m + corner * 0.4); c.quadraticCurveTo(0, m + (up ? 3 : 0), width, m + corner * 0.4); c.stroke(); c.lineWidth = 2; for (const x of [-tooth - 1, 0, tooth + 1]) { c.beginPath(); c.moveTo(x, -top); c.lineTo(x, bot); c.stroke(); } }
+    else if (lip?.bite) { c.fillRect(-width * 0.8, -top - 2, width * 1.6, top + bot * 0.62); c.strokeStyle = "rgba(32,15,25,0.45)"; c.lineWidth = 2; c.beginPath(); c.moveTo(0, -top); c.lineTo(0, bot * 0.55); c.stroke(); }
+    else if (len > 1.5) { for (const x of [-tooth - gap, gap]) c.fillRect(x, -top - 2, tooth, len + 2 + (beard ? 0 : 1)); if (width > tooth + gap + 8) for (const s of [-1, 1]) c.fillRect(s > 0 ? tooth + gap + 1.5 : -tooth - gap - 1.5 - tooth, -top - 2, tooth, len * 0.74 + 2 + Math.abs(corner)); if (lower > 0.12) c.fillRect(-width * 0.72, bot - all * 0.34 * lower, width * 1.44, all); }
+    if (lip?.tip) { c.fillStyle = "#f36c77"; c.beginPath(); c.ellipse(0, bot * 0.42, width * 0.46, all * 0.3, 0, 0, 2 * Math.PI); c.fill(); c.strokeStyle = INKY; c.lineWidth = 2.5; c.stroke(); }
+    c.restore(); lipPath(c, width, top, bot, corner, round); c.stroke();
+    if (lip?.bite) { c.lineWidth = 4; c.beginPath(); c.moveTo(-width * 0.55, bot + 5); c.quadraticCurveTo(0, bot + 9, width * 0.55, bot + 5); c.stroke(); }
+    // la actitud también se ve al hablar: comisuras arriba (contento, malvado, chulo) o abajo (triste)
+    c.lineWidth = 5; if ((up || down) && round < 0.7) for (const s of mood === "smug" ? [1] : [-1, 1]) { c.beginPath(); c.moveTo(s * (width - 1), corner); c.quadraticCurveTo(s * (width + 7), corner + (up ? -3 : 3), s * (width + 9), corner + (up ? -12 : 12)); c.stroke(); }
+    if (mood === "angry" && !(gritty && lip!.h < 0.6) && !together) { c.lineWidth = 3; c.beginPath(); c.moveTo(-width * 0.8, -top * 0.15); c.lineTo(width * 0.8, -top * 0.15); c.stroke(); }
   }
   c.restore();
+}
+/** Labios apretados de una eme, una be o una pe: se aprietan y se nota, sin perder la cara que lleva. Solo en la boca del que habla (lips.py le pone una apertura de 0,001; al que calla, 0). */
+function pressed(c: CanvasRenderingContext2D, w: number, mood: string) {
+  const bow = UPS.has(mood) ? 15 : DOWNS.has(mood) ? -11 : 1, W = w * 0.86; c.lineWidth = 7.5; c.beginPath(); c.moveTo(-W, -bow * 0.5); c.quadraticCurveTo(0, bow, W, -bow * 0.5); c.stroke();
+  c.lineWidth = 4.5; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * (W + 1), -bow * 0.5 - 5); c.lineTo(s * (W + 3), -bow * 0.5 + 4); c.stroke(); } c.beginPath(); c.moveTo(-W * 0.4, bow * 0.5 + 9); c.quadraticCurveTo(0, bow * 0.5 + 12, W * 0.4, bow * 0.5 + 9); c.stroke();
 }
 
 /** Boca cerrada según la actitud (18-12-2026): sonrisa enorme con hoyuelos, labios apretados de rabia, puchero, «O» de susto,

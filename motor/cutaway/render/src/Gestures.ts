@@ -6,6 +6,7 @@
  *   - `WHOLE`: gestos de cuerpo entero con piernas propias. `HANDS`: manos que se colocan al final, cuando el cuerpo ya se ha movido.
  *   - `mouthFor`: la boca del gesto (reír, gritar, bostezar…) aunque no hable.
  *  Todo es función pura del tiempo. */
+import { voiceMeasured } from "./ClaySpeech";
 import * as THREE from "three";
 import { HAND_RIG } from "./ClayArms";
 import { hash, noise } from "./Natural";
@@ -457,9 +458,12 @@ export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: num
 };
 
 // ------------------------------------------------------------------ boca del gesto
+/** Gestos que SON la boca: gritar, reírse, bostezar, roncar. */
+const BIG_MOUTH = new Set(["scream", "laugh", "stretch", "lie", "sleep"]);
 /** Cuánto abre la boca el gesto aunque no hable (0–1). Con voz manda lo que esté más abierto. */
 export function mouthFor(p: { pose?: string; bt: number; mood?: string }, open: number, pose = p.pose): number {
   const b = Math.max(0, p.bt), s = Math.abs(Math.sin(b * 8.5));
+  if (open > 0 && voiceMeasured() && !BIG_MOUTH.has(pose ?? "") && !(pose === "fall" && b < 0.75)) return open;   // con la voz medida manda la voz: celebrando también cierra los labios en la «b» de «bike» (26-12-2026)
   switch (pose) {
     case "scream": return Math.max(open, 0.86 + 0.12 * Math.sin(b * 29));
     case "laugh": return Math.max(open, 0.36 + 0.55 * Math.abs(Math.sin(b * 10)));

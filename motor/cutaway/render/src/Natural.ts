@@ -29,8 +29,21 @@ const GESTURES: Arms[] = [
   [10, 4, 52, 18, 6, 0],      // 6 palma hacia arriba, señalando a un lado
 ];
 export type Hit = { at: number; dur: number; amp: number; kind: number };
+/** LOS GOLPES SON LOS DE LA VOZ (26-12-2026, C-80): qué palabras van con fuerza y en qué instante lo mide lips.py en la voz grabada. Manos, cabeza, tronco y cejas salen todos de `hits`, y hasta
+ *  hoy caían en momentos al azar. `now` = segundo del vídeo (Episode), `start` = segundo en que empieza el beat (Toon3D); sin medida (vista previa vieja), los de antes. */
+export const VOICE = { now: 0, start: 0, list: null as [number, number][] | null };
+export const PEAK = 0.3;   // en qué parte del golpe está arriba del todo (`envelope`): ahí cae la vocal fuerte
+export const SOFT = 0.66;   // por debajo de esta fuerza solo lo marca la cabeza
+function voiced(bt: number, seed: number): Hit[] {
+  const L = VOICE.list!, T = VOICE.start + bt, out: Hit[] = []; let i = 0; while (i < L.length && L[i][0] < T - 2.4) i++;
+  const raw = (j: number) => Math.floor(hash(seed % 7 + 3, j * 3 + 2) * GESTURES.length);
+  for (; i < L.length; i++) { const [a, k] = L[i], gap = i + 1 < L.length ? L[i + 1][0] - a : 1.2, dur = Math.max(0.5, Math.min(1.0, gap + 0.12)), at = a - VOICE.start - PEAK * dur; if (at > bt) break;
+    let kind = raw(i); if (kind === raw(i - 1)) kind = (kind + 1 + (i % 3)) % GESTURES.length; out.push({ at, dur, amp: 0.45 + 0.6 * k, kind: k < SOFT ? 5 : kind }); }
+  return out.slice(-2);
+}
 /** Golpes del beat hasta `bt`: el último que ha empezado y el anterior (para no repetir gesto). */
 export function hits(bt: number, seed: number): Hit[] {
+  if (VOICE.list) return voiced(bt, seed);
   const out: Hit[] = []; let at = 0.15 + hash(seed, 1) * 0.5, prev = -1;
   for (let i = 0; i < 64 && at <= bt; i++) {
     let kind = Math.floor(hash(seed, i * 3 + 2) * GESTURES.length);
@@ -59,10 +72,23 @@ export function talkGesture(bt: number, seed: number, talk: number, cues?: [numb
   }
   return r;
 }
+/** Golpe, pasada y asentado: `x` = segundos desde la vocal fuerte. Antes coge impulso al revés, llega en 3 fotogramas pasándose un cuarto y se asienta con un rebote. */
+export function accentCurve(x: number): number {
+  if (x < -0.16) return 0; if (x < -0.05) return -0.3 * Math.sin(((x + 0.16) / 0.11) * Math.PI);
+  if (x < 0.05) { const u = (x + 0.05) / 0.1; return 1.25 * u * u * (3 - 2 * u); }
+  const y = x - 0.05; return 1.25 * Math.exp(-4.6 * y) * Math.cos(7.5 * y);
+}
+/** Lo que oye el que escucha: los golpes fuertes del otro le llegan un pelo más tarde y asiente (o ladea la cabeza). Radianes [asiente, ladea]. */
+export function hearNod(bt: number, seed: number): [number, number] {
+  if (!VOICE.list) return [0, 0]; const T = VOICE.start + bt; let n = 0, z = 0;
+  VOICE.list.forEach(([a, k], i) => { const x = T - a - 0.13; if (k < 0.7 || x < -0.2 || x > 1.2 || hash(i, seed % 11 + 5) < 0.34) return; const c = accentCurve(x) * k; if (hash(i, seed % 13 + 2) < 0.7) n += 0.1 * c; else z += (i % 2 ? 0.09 : -0.09) * c; });
+  return [n, z];
+}
 /** Asentir: en cada golpe la cabeza baja y sube (con algo de ruido al hablar), en vez de un vaivén fijo. Devuelve radianes. */
 export function headNod(bt: number, seed: number, talk: number) {
   if (talk <= 0.02) return 0.01 * noise(bt * 0.8, seed);
   let n = 0;
+  if (VOICE.list) { for (const h of hits(bt + 0.12, seed)) n += 0.17 * h.amp * (hash(Math.round((h.at + VOICE.start) * 20), 3) < 0.24 ? -0.75 : 1) * accentCurve(bt - h.at - PEAK * h.dur); return n + 0.03 * talk * noise(bt * 3.1, seed + 9); }
   for (const h of hits(bt, seed + 5)) { const u = (bt - h.at) / (h.dur * 0.7); if (u > 0 && u < 1) n += Math.sin(u * Math.PI) * 0.09 * h.amp; }
   return n + 0.025 * talk * noise(bt * 3.1, seed + 9);
 }

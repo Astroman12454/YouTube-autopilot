@@ -53,6 +53,13 @@ def hand_props() -> list[str]:
 
 
 @lru_cache(maxsize=1)
+def any_hand_prop() -> frozenset[str]:
+    """Todo lo que alguien puede llevar en la mano: lo común y lo propio de cada uno (la cerveza de Earl, el plato de Rocco, el silbato de Gary, la corona)."""
+    src = (SRC / "Toon3D.tsx").read_text(encoding="utf-8"); own = {w for m in re.findall(r"asThings\(\{([^}]*)\}\)", src) for w in re.findall(r"\w+", m)}
+    return frozenset({*hand_props(), *own, *re.findall(r'prop === "([a-z0-9_]+)"', src), "powerbank", "none"})
+
+
+@lru_cache(maxsize=1)
 def entries() -> list[tuple[str, str, str]]:
     """(apartado, nombre, cómo se pide)."""
     from . import validate as V

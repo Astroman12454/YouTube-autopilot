@@ -51,4 +51,4 @@ def test_hero_blinks_at_the_end_of_each_sentence_in_any_pose():
     assert g["pauses"] == [round(22 / 30, 2), round(46 / 30, 2), round(58 / 30, 2)]   # fin de «run.», «fall!» y «Why?»
     assert "cues" not in g                                                             # corriendo: sin gestos, pero sí parpadeo
     eyes = (Path(__file__).parents[1] / "render/src/ClayEyes.ts").read_text(encoding="utf-8")
-    assert "Math.max(blinkAt(t, fx), atPause)" in eyes and "ease((bt - 1.0) / 0.06)" in eyes   # nunca en el primer segundo del plano
+    assert "Math.max(blinkAt(t, fx, ps" in eyes and "atPause)" in eyes and "ease((bt - 1.0) / 0.06)" in eyes   # nunca en el primer segundo del plano

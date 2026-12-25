@@ -7,7 +7,7 @@
  *   2. `blended`: al cambiar de gesto, cada articulación sale de donde estaba de verdad (el gesto anterior en ese instante).
  *  Todo es función pura del tiempo: Remotion pinta los fotogramas sueltos y desordenados. */
 import * as THREE from "three";
-import { hash, hits, noise, seedOf, type Arms } from "./Natural";
+import { accentCurve, hash, hearNod, hits, noise, PEAK, seedOf, VOICE, type Arms } from "./Natural";
 import { RUN_K, WALK_K } from "./Gait";
 import { attitudeBody, attitudeHands, freeHand, variantOf } from "./Attitudes";
 import { CLAP_W, HANDS, WHOLE, armShot, blendArm, chinUp, donHat, duo, enter, holdDoor, holdOne, laughFold, stretchArm, LIE, LYING, inBed } from "./Gestures";
@@ -130,7 +130,10 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
   head.rotation.y += 0.13 * dh;   // la cara sigue hacia el público, y llega después
 
   // 3) golpes de la frase: el cuerpo se hunde y rebota con cada gesto al hablar (los mismos golpes que mueven las manos)
-  for (const h of hits(bt, seedOf(p.fx, t - p.bt))) { const u = (bt - h.at) / 0.6; if (u <= 0 || u >= 1) continue;
+  if (VOICE.list) {   // los de la voz de verdad: el que habla se hunde y rebota en la vocal fuerte; el que escucha, un pelo después y menos
+    if (p.mute) { const [n, z] = hearNod(bt, who * 7 + 3); head.rotation.x += n; head.rotation.z += z; torso.rotation.x += 0.3 * n; }
+    else for (const h of hits(bt + 0.12, seedOf(p.fx, t - p.bt))) { const c = accentCurve(bt - h.at - PEAK * h.dur) * h.amp; dy += 0.05 * Math.max(0, c); torso.rotation.x += 0.055 * c; torso.position.y += 0.022 * Math.max(0, -c); }
+  } else for (const h of hits(bt, seedOf(p.fx, t - p.bt))) { const u = (bt - h.at) / 0.6; if (u <= 0 || u >= 1) continue;
     const s = Math.sin(u * Math.PI * 2) * (1 - u); dy += 0.075 * h.amp * Math.max(0, s); torso.rotation.x += 0.1 * h.amp * s; torso.position.y += 0.02 * h.amp * Math.max(0, -s); }
 
   // 4) impulso al empezar el gesto: se agacha un instante, sale y se asienta

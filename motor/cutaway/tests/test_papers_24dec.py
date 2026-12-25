@@ -15,7 +15,7 @@ def test_a_note_is_a_paper_in_his_hands():
     kinds = set(re.findall(r"(\w+): \{ w: [\d.]+, h: [\d.]+, bg:", p))
     assert kinds == set(V.PAPER_IS) == {"note", "receipt", "letter", "fine", "list"}
     assert all(float(w) <= 0.5 and float(h) <= 0.72 for w, h in re.findall(r"\{ w: ([\d.]+), h: ([\d.]+), bg:", p))   # tamaño de papel, no de cartel
-    assert "heldPaper(" in k and "g.visible = BEAT.insert" in k and "BEAT.insert = !!insert; BEAT.bt = bt; b.ups.forEach" in t      # en la mano solo en el plano de detalle
+    assert "heldPaper(" in k and "g.visible = BEAT.insert" in k and "BEAT.insert = !!insert; BEAT.bt = bt; VOICE.start = VOICE.now - bt; b.ups.forEach" in t      # en la mano solo en el plano de detalle
     assert k.count("gift_note(A, k, x, z, ry, o) { PROPS.paper(") == 1                                                # el tablero viejo ya es un papel
     assert "insert: false, mouth: null" in src("Beat.ts") and "insert: false, mouth: null });" in k                                           # cada sitio se monta sin el plano anterior
 

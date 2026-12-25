@@ -117,8 +117,28 @@ export const SEE_MIN = 0.62;
 export function closeOnBox(c: THREE.PerspectiveCamera, b: THREE.Box3, most = 2.1, topPx = 655, lowPx = 1345, screenH = 1920): boolean {
   let u0 = 9, u1 = -9, v0 = 9, v1 = -9; const p = new THREE.Vector3();
   for (let i = 0; i < 8; i++) { p.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(c); if (p.z > 1) return false; u0 = Math.min(u0, p.x); u1 = Math.max(u1, p.x); v0 = Math.min(v0, p.y); v1 = Math.max(v1, p.y); }
+  return closeOnRect(c, u0, u1, v0, v1, most, topPx, lowPx, screenH);
+}
+/** Lleva ese trozo de pantalla (−1…1) entre `topPx` y `lowPx`, ampliado como mucho `most` veces. */
+function closeOnRect(c: THREE.PerspectiveCamera, u0: number, u1: number, v0: number, v1: number, most: number, topPx: number, lowPx: number, screenH = 1920): boolean {
   const z = Math.min(most, 1.8 / (u1 - u0), (2 * (lowPx - topPx)) / screenH / (v1 - v0)); if (!(z >= 1)) return false;
   const e = c.projectionMatrix.elements, dx = (-z * (u0 + u1)) / 2, dy = 1 - (topPx + lowPx) / screenH - (z * (v0 + v1)) / 2; e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
+}
+/** LA CARA Y LA COSA (26-12-2026, vídeo del tornillo: «ONE SCREW LEFT» enseñaba media cara cortada por el borde, con el tornillo detrás del titular). El plano corto de lo que lleva en la
+ *  mano es de los dos: su cara y el objeto, enteros, entre el titular y los subtítulos. `pts` son la cabeza y el objeto en varios momentos del plano, así que la cámara no persigue la mano; `u` = por dónde va el plano (0–1): entra un pelo más abierto y se acerca despacio. */
+export const THING_MOST = 2.75;
+export function thingAndFace(c: THREE.PerspectiveCamera, pts: THREE.Vector3[], u: number): boolean {
+  if (!pts.length) return false; let u0 = 9, u1 = -9, v0 = 9, v1 = -9; for (const q of pts) { TF_P.copy(q).project(c); if (TF_P.z > 1) return false; u0 = Math.min(u0, TF_P.x); u1 = Math.max(u1, TF_P.x); v0 = Math.min(v0, TF_P.y); v1 = Math.max(v1, TF_P.y); }
+  const m = 0.03 + 0.045 * (1 - Math.min(1, Math.max(0, u))), w = m * (u1 - u0), h = m * (v1 - v0); return closeOnRect(c, u0 - w, u1 + w, v0 - h, v1 + h, THING_MOST, 662, 1392);
+}
+const TF_P = new THREE.Vector3(), TF_C = new THREE.Vector3(), TF_H = new THREE.Vector3();
+/** Por dónde se ve una pieza, en puntos: el centro de cada cara de la caja de cada malla y sus esquinas metidas hacia dentro (una cabeza es redonda: en las esquinas de su caja no hay nada, y
+ *  contarlas alejaba la cámara una quinta parte). Lo oculto no cuenta: la cabeza lleva dentro todos los gorros. */
+export function seenPoints(o: THREE.Object3D, out: THREE.Vector3[]): THREE.Vector3[] {
+  if (!o.visible) return out; const m = o as THREE.Mesh;
+  if (m.isMesh && m.geometry && !o.userData.noInk) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); const B = m.geometry.boundingBox!; B.getCenter(TF_C); B.getSize(TF_H).multiplyScalar(0.5);
+    for (let i = 0; i < 14; i++) { const q = new THREE.Vector3(); if (i < 6) q.setComponent(i >> 1, i & 1 ? 1 : -1); else q.set(i & 1 ? 0.7 : -0.7, i & 2 ? 0.7 : -0.7, i & 4 ? 0.7 : -0.7); out.push(q.multiply(TF_H).add(TF_C).applyMatrix4(m.matrixWorld)); } }
+  for (const ch of o.children) seenPoints(ch, out); return out;
 }
 /** TUMBADO EN EL SUELO (25-12-2026): con la cámara de siempre era una figura cortada por el borde (sin gorra ni frente) en el tercio de abajo y media pantalla de pared. La cámara baja, se
  *  acerca por donde estaba mirando y lo saca entero, de lado a lado, entre el titular y los subtítulos; en el corte de cerca, la cara y los hombros. `sd` = de qué lado tiene los pies. */

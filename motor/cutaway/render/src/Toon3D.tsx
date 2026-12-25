@@ -28,7 +28,7 @@ import { foreGround, surfaceOf } from "./Dressing";
 import { floorKind, groundKind, groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
 import * as HP from "./HandProps"; import * as FP from "./FoodProps"; import * as HG from "./HandGear"; import { fallingThing } from "./Falling"; import { buildSmashDrawn } from "./Smash"; import { phoneBeat, type PhoneSay } from "./PhoneHand"; import { tvSet } from "./TvSet";
-import { cueArms, cueMood, hash, headNod, listenNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
+import { VOICE, cueArms, cueMood, hash, headNod, listenNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
 import { buildAtmos, buildNightKey } from "./Atmos";
 import { buildParty } from "./Party";
 import { avoid, buildDoor, buildSeat, fitSeat, seatKind, type DoorKind } from "./Actions3D";
@@ -57,7 +57,7 @@ import { carryOffset, FALL_AT, FREE_HANDS, handTo, handWorld, HOP_W, JAB_T0, jab
 import { cornField } from "./Pieces";
 import { heady } from "./Kin";
 import type { SkySpec } from "./Sky";
-import { headOf, headSpot, frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, liftTexts, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, zoomSeeing, closeOnBox, centerHead, closeOnTwo, headAt, reactor, singleZoom, lieShot, bedShot } from "./Framing";
+import { headOf, headSpot, frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, liftTexts, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, zoomSeeing, closeOnBox, thingAndFace, seenPoints, centerHead, closeOnTwo, headAt, reactor, singleZoom, lieShot, bedShot } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { CAR_YAW, jiggle, hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
@@ -73,6 +73,7 @@ import { ballSegments, boxSegments, roundedBox } from "./RBox";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { anyCar, buildCar, type CarStyle, slab, softShape } from "./Cars";
 import { suburbHouse } from "./Pieces2";
+import { bookshelf } from "./Pieces8";
 
 const W = 1080, H = 1920, Q = 0.75;   // 3D a 810×1440 y escalado: igual a la vista (comparado) y −30 % de tiempo
 /** `hd_3d` (21-12-2026, Luis: «que los vídeos se vean de más calidad»): el 3D se dibuja a la resolución final (1080×1920) en vez de al 75 %
@@ -1390,8 +1391,8 @@ function living(): Built {
   const rail = k.box(14, 0.1, 0.36, 0x8a6a3a, 0, 1.2, -3.02, 0.02); void wp;
   // estantería con trofeos de pesca, reloj de cuco, mesita con lámpara y planta
   // La trasera deja 2 cm hasta el rodapié y el lateral 7,5 cm hasta el brazo del sofá.
-  const sh = has("clay_depth") ? k.group(0, 0, -2.63) : k.group(-0.3, 0, -2.85);
-  if (has("clay_depth")) {
+  const sh = has("clay_depth") ? k.group(0, 0, -2.63) : k.group(-0.3, 0, -2.85), drawn = has("cel_look"); if (drawn) bookshelf(k, sh, 1.2, 2.0, 0x875731, 5);   // la de libros de verdad (26-12-2026: eran cinco cápsulas de colores)
+  if (drawn) void 0; else if (has("clay_depth")) {
     // Fondo y costados separados para que los libros se vean desde el sofá.
     k.box(1.2, 2, 0.05, 0x553826, 0, 1, -0.155, 0.02, sh);
     for (const side of [-1, 1]) k.box(0.06, 2, 0.31, 0x875731, side * 0.57, 1, 0.025, 0.02, sh);
@@ -1401,8 +1402,8 @@ function living(): Built {
       k.box(0.114, h, 0.21, [0x367787, 0xd2523a, 0xedb449][i%3], -0.45 + i * 0.126, 0.06 + h/2, 0.04, 0.009, sh);
     }
   } else k.box(1.2, 2.0, 0.36, 0x7a5634, 0, 1.0, 0, 0.04, sh);
-  [0.5, 1.1, 1.7].forEach((y) => k.box(has("clay_depth") ? 1.08 : 1.1, 0.05, has("clay_depth") ? 0.30 : 0.34, 0x5a3a1a, 0, y, 0.02, 0.01, sh));
-  [[-0.35, 0.53, 0xf2c84a], [0.05, 0.53, 0xd6262e], [0.3, 1.13, 0x2a6ad6], [-0.3, 1.13, 0x3f9a44], [0.2, 1.73, 0xf2c84a]].forEach(([x, y, c]) => k.box(0.18, 0.3, 0.2, c, x, y + (has("clay_depth") ? 0.145 : 0.15), 0.04, 0.04, sh));
+  if (!drawn) [0.5, 1.1, 1.7].forEach((y) => k.box(has("clay_depth") ? 1.08 : 1.1, 0.05, has("clay_depth") ? 0.30 : 0.34, 0x5a3a1a, 0, y, 0.02, 0.01, sh));
+  if (!drawn) [[-0.35, 0.53, 0xf2c84a], [0.05, 0.53, 0xd6262e], [0.3, 1.13, 0x2a6ad6], [-0.3, 1.13, 0x3f9a44], [0.2, 1.73, 0xf2c84a]].forEach(([x, y, c]) => k.box(0.18, 0.3, 0.2, c, x, y + (has("clay_depth") ? 0.145 : 0.15), 0.04, 0.04, sh));
   const st = k.group(3.9, 0, -2.6); k.box(0.7, 0.6, 0.5, 0x7a5634, 0, 0.3, 0, 0.04, st); k.cyl(0.12, 0.16, 0.08, 0x1d1d22, 0, 0.64, 0, st); k.cyl(0.02, 0.02, 0.4, 0x1d1d22, 0, 0.86, 0, st); k.cyl(0.14, 0.24, 0.26, 0xf2e2a8, 0, 1.12, 0, st);
   const pl = k.group(-4.7, 0, -2.5); k.cyl(0.26, 0.2, 0.46, 0x8a5a32, 0, 0.23, 0, pl); [[0, 0.95], [0.2, 1.25], [-0.2, 1.2]].forEach(([x, y]) => k.ball(0.3, 0x3f9a44, x, y, 0, pl));
   const skirting = k.box(14, 0.4, 0.34, 0xa8884a, 0, 0.2, -3.0, 0.05);
@@ -3575,6 +3576,9 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
   const held = list.find((o) => o.visible); if (held && root.userData.heldTrack) { held.getWorldPosition(HELD_AT); heldOn = true; heldObj = held; }
 }
 /** Dónde está, en el mundo, el objeto que lleva el protagonista (para el plano corto del objeto). */
+const asThings = (m: Record<string, THREE.Object3D>) => Object.values(m).forEach((o) => { o.userData.thing = true; });   // los objetos propios de cada protagonista, que no pasan por `uprightProps`
+const ownThing = (root: THREE.Object3D): THREE.Object3D | null => { let r: THREE.Object3D | null = null; root.traverseVisible((o) => { if (!r && o.userData.thing) r = o; }); return r; };
+const THING_PTS: THREE.Vector3[] = [];   // la cabeza y lo que lleva en la mano, a lo largo del plano corto
 export const HELD_AT = new THREE.Vector3(); let heldOn = false, heldEats = false, heldPair = false, heldObj: THREE.Object3D | null = null;
 /** Poses cuyo gesto hace SIEMPRE el brazo derecho (actArms): el objeto va en esa mano. Antes se elegía la mano por la pose de reposo y,
  *  comiendo, la hamburguesa se quedaba en la cadera en la otra mano mientras el puño vacío subía a la boca (23-12-2026). */
@@ -4151,7 +4155,7 @@ function buildEarl3D(k: Kit) {
     const banana = k.group(0, -0.36, 0.07, A.el); const bb = k.mesh(new THREE.TorusGeometry(0.1, 0.026, 8, 12, 2.0), 0xffd23a, 0, 0.05, 0, 0.01, banana); bb.rotation.set(0, Math.PI / 2, 2.2); banana.scale.setScalar(1.7);
     const ruler = k.group(0, -0.36, 0.07, A.el); k.box(0.035, 0.32, 0.008, 0xf2d24a, 0, -0.1, 0, 0.003, ruler);   // regla de 30 cm (vídeo de la HOA)
     for (let q = 0; q < 6; q++) k.box(0.014, 0.003, 0.01, 0x1d1d22, 0.008, -0.24 + q * 0.05, 0.002, 0.001, ruler);
-    beer.userData.upright = true; return { beer, flag, phone, pbank, banana, ruler, ...commonProps(k, A.el, -0.36, A === LA ? -1 : 1) };
+    beer.userData.upright = true; asThings({ beer, flag, phone, pbank, banana, ruler }); return { beer, flag, phone, pbank, banana, ruler, ...commonProps(k, A.el, -0.36, A === LA ? -1 : 1) };
   };
   const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza
@@ -4338,7 +4342,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     [[0.02, 0.03], [-0.03, -0.02], [0.03, -0.05]].forEach(([x, y]) => k.cyl(0.022, 0.022, 0.012, 0xc8282e, x, 0.012, y, pizza, 10));
     const plate = k.group(0, -0.36, 0.1, A.el); k.cyl(0.15, 0.13, 0.012, 0xffffff, 0, 0, 0, plate, 22).rotation.x = Math.PI / 2;   // plato con cara humana (vídeo del cubo)
     const pf = label(k, ["◉  ◉", "▲", "‿‿‿"], 0.2, 0.2, "#ffffff", "#1d1d22", 0, 0, 0); pf.removeFromParent(); pf.position.z = 0.008; plate.add(pf);
-    return { phone, banana, pizza, plate, ...commonProps(k, A.el, -0.34, A === LA ? -1 : 1) };
+    asThings({ phone, banana, pizza, plate }); return { phone, banana, pizza, plate, ...commonProps(k, A.el, -0.34, A === LA ? -1 : 1) };
   };
   const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza
@@ -4493,7 +4497,7 @@ function buildGary3D(k: Kit) {
     const phone = k.group(0, -0.36, 0.09, A.el); HP.phone(k, phone, "on");
     const tape = k.group(0, -0.36, 0.07, A.el); k.cyl(0.07, 0.07, 0.05, 0xf2c84a, 0, 0, 0, tape, 16).rotation.x = Math.PI / 2; k.box(0.025, 0.3, 0.004, 0xf2e04a, 0.06, -0.16, 0, 0.002, tape);
     const whistle = k.group(0, -0.36, 0.07, A.el); k.box(0.09, 0.04, 0.04, 0xc8c8cc, 0, 0, 0, 0.015, whistle);
-    return { clipboard, phone, tape, whistle, ...commonProps(k, A.el, -0.36, A === LA ? -1 : 1) };
+    asThings({ clipboard, phone, tape, whistle }); return { clipboard, phone, tape, whistle, ...commonProps(k, A.el, -0.36, A === LA ? -1 : 1) };
   };
   const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza: alargada, raya al lado bien peinada
@@ -5621,8 +5625,9 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
     const dist = Math.max(two, (has("body_v2") ? FACE_DIST : 1.15) + (faceBand ? FACE_BAND_BACK : 0)) - 0.12 * easeIO(u / q);   // se acerca un poco durante el beat
     c.position.copy(head).addScaledVector(back, dist); c.position.y = head.y - 0.08; look.copy(head); look.y += 0.11; c.fov = 66;   // dejar la frente por debajo del titular
   }
-  else if (move === "prop" && !insert && heldOn) {
+  else if (move === "prop" && !insert && heldEats && heldOn) {
     // PLANO CORTO DEL OBJETO (mejora 11 de las 20; el intento de la tarde, un zoom sobre el plano general, metía la cabeza en el titular).
+    // DESDE EL 26-12-2026, SOLO COMIENDO: lo demás es la cara y la cosa, las dos enteras (Framing.thingAndFace, tras frameCast); este plano dejaba media cara cortada por el borde.
     // Aquí la cámara SE ACERCA de verdad al objeto que lleva en la mano: a PROP_DIST m, de frente, con el objeto en el centro de la
     // parte libre de la pantalla (entre el titular y los subtítulos). Se ven el objeto, la mano y el pecho; la cara queda fuera.
     // 24-12-2026: comiendo, la mano baja a la cintura entre mordisco y mordisco y la cámara la perseguía 60 cm abajo (se veían las piernas).
@@ -5903,7 +5908,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       r.setSize(W * Qr(), H * Qr(), false); r.setPixelRatio(1); r.setClearColor(0x000000, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; rRef.current = r;
     }
     WEATHER.w = weather && !INDOOR.has(toonBase(b.name)) && !insert ? weather : "";   // la gente de fondo reacciona al tiempo (20-12-2026)
-    BEAT.insert = !!insert; BEAT.bt = bt; b.ups.forEach((u) => u(t));   // el reloj del beat, antes de mover el sitio: en un plano de detalle sin protagonista las luces de la Tierra no se apagaban nunca (24-12-2026)
+    BEAT.insert = !!insert; BEAT.bt = bt; VOICE.start = VOICE.now - bt; b.ups.forEach((u) => u(t));   // el reloj del beat, antes de mover el sitio: en un plano de detalle sin protagonista las luces de la Tierra no se apagaban nunca (24-12-2026)
     e3.root.visible = !!person;
     let pivot: THREE.Vector3 | null = null;
     const pair = person && e2 && person2 ? pairWorld(b.name, person.fx, person2.fx, person.size ?? size, t, shot) : null;   // nunca uno encima del otro
@@ -6078,6 +6083,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       if (hero.pose === "grab" && hero.prop && !insert) { const tops = (b.s.userData.tops ??= surfTops(b.s)) as THREE.Box3[]; pickAt = nearestTop(tops, w1.X, w1.Z); if (pickAt) pickLow = PICK_TABLE_BEND; }
       faceShot = move === "face" && !insert;
       setAsleep(person?.pose === "sleep" || (fxKind === "zzz" && (POSE_ALIAS[String(posed.pose)] ?? posed.pose) === "lie")); const at3 = w1, body3 = (dt: number) => { headsBack(e3.root); e3.pose({ ...posed, ...(second ? { mute: true } : {}), ...(dt ? { bt: posed.bt - dt } : {}) }, t - dt, mouth, at3.X, at3.Z); }, trail3 = !!smears && !insert && !ride && !hero.pole && !TRAIL_OFF.has(aliasOf(String(posed.pose)));
+      THING_PTS.length = 0; if (move === "prop" && !insert && !heldEats && person?.prop) for (const q of [0.5, 0.65, 0.8, 0.95]) {   // por dónde pasa la mano en todo el plano: el encuadre se calcula una vez
+        body3(btq - q * bd); e3.root.updateMatrixWorld(true); uprightProps(e3.root, t - btq + q * bd); const it = heldObj ?? ownThing(e3.root); if (!it) break; e3.root.updateMatrixWorld(true); seenPoints(it, THING_PTS); const h = headOf(e3.root); if (h) seenPoints(h, THING_PTS); }
       if (trail3) smears!.past(1, e3.root, body3); body3(0); if (trail3) smears!.here(1); setAsleep(false); setLieAcross(false); LIE.across = false; LIE.bed = 0; faceShot = false; pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
       if (bedAt) e3.root.position.y += bedAt.y;
       fitSeat(seat, e3.root, undefined, undefined, posed.pose === "stand_up");
@@ -6282,6 +6289,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
     }
     setWideFrame(!!wide);
     if (!insert && !stF && !talkFocus && move !== "face" && move !== "prop" && (cutFix() || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M * (insert ? 1 : hero?.pole ? 1.5 : giantFrame(hero) * (vista ?? 1)));
+    if (move === "prop" && !insert && !stF && !stS && !talkFocus && !heldEats && person && w1) { frameCast(c, w1 ? [w1] : cast, PERSON_M * giantFrame(hero) * (vista ?? 1)); if (!thingAndFace(c, THING_PTS, btq / Math.max(0.5, bd))) closeOn(c, e3.root, CLOSE_ONE); }
     if (bedOn && !insert && !stF && !stS && !talkFocus && move !== "prop" && !hero?.pov && !(w1 && w2 && person2) && !crowd && !exOn) bedShot(c, bedOn, camDef(b.name).fov, punch || move === "face", (q) => confine(q, room));   // en la cama: desde los pies y algo más arriba, con la cara y toda la colcha
     if ((lieAt ?? lieAt2) && !insert && !stF && !stS && !talkFocus && move !== "prop" && !hero?.pov && !(lieAt && lieAt2) && (lieAt ? !(w2 && person2) : !w1) && !crowd && !exOn) lieShot(c, (lieAt ?? lieAt2)!, camDef(b.name).fov, punch || move === "face", (q) => confine(q, room));   // solo y en el suelo: la cámara baja hasta él y lo saca entero (o la cara, en el corte de cerca)
     if (hero?.pole && w1 && !insert && !stF) {   // farola: el giro llena el ancho del plano y queda por debajo del titular (24-12-2026: se veía pequeño, detrás de las letras y con medio plano de asfalto)

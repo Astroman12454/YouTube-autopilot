@@ -75,11 +75,10 @@ def test_second_batch_wiring():
 
 
 def test_viseme_shapes():
-    import subprocess, json as _j
-    # la lógica de la boca es simple y vive en TS; aquí se comprueba que las 4 formas existen
+    # desde el 26-12-2026 son doce, medidas en la voz (test_boca_26dic); las cuatro de antes siguen valiendo en las vistas previas sin voz
     sp = (SRC / "ClaySpeech.ts").read_text()
-    for k in ('A: [1, 1]', 'O: [', 'E: [', 'M: [1, 0]'):
-        assert k in sp
+    for k in ("A: { w:", "o: { w:", "e: { w:", "f: { w:", "OLD: Record<string, string> = { O: \"o\", E: \"e\", M: \"m\" }"):
+        assert k in sp, k
 
 
 def test_third_batch():

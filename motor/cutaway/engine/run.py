@@ -477,8 +477,13 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
              "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True),
              "scenes": tl["scenes"], "watermark": ep.get("watermark"), "header": ep.get("header"), "hookHeader": hook_header(ep), "countdown": ep.get("format") == "humor", "narrator": narrator(), "secondary": secondary().get("character"), "upgrades": hook_upgrades(ep), "hookAction": action_open(ep), "hookReady": opening_ready(ep), "autoFace": auto_face(ep), "teaser": tl.get("teaser")}
     if ep.get("format") == "humor" and engine != "silence":
-        from .lips import envelope
+        from .lips import envelope, headline_words, track
         props["voiceLevel"] = envelope(voice_wav, FPS, tl["total_frames"], tl["lead_s"])
+        try:   # la boca por sonidos y los golpes de la voz (26-12-2026); si algo falla, la boca de siempre por letras
+            m = track([w for s in tl["scenes"] for w in s.get("words") or []], tl["total_frames"], FPS, tl["lead_s"], voice_wav, props["voiceLevel"], headline_words(tl["scenes"]))
+            props.update(mouth=m["mouth"], voiceLevel=m["level"], accents=m["accents"]); log.log("mouth", shapes=len(set(m["mouth"])), accents=len(m["accents"]))
+        except Exception as exc:   # noqa: BLE001
+            log.log("mouth_failed", error=f"{type(exc).__name__}: {exc}"[:300])
     from .shots import check_props   # norma de ritmo (Luis, 2-12-2026): nunca renderizar un 3D con planos de más de 2,2 s
     from .locations import check_props as check_locs   # norma de Luis (2-12-2026): el fondo también cambia, ≥8 escenarios por vídeo
     rhythm = check_props(props, FPS) + check_locs(props)

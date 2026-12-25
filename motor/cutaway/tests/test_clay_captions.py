@@ -42,7 +42,7 @@ const cut=scene(0,["go","right","now"]);
 cut.visual.shots=[{at:0,beat:0},{at:8/30,beat:0,extra:true}];
 assert.deepEqual(at(cut,1).labels,["GO","RIGHT"]);
 assert.deepEqual(at(cut,8).labels,["RIGHT"]);
-assert.equal(at(cut,11),null);
+assert.deepEqual(at(cut,11).labels,["NOW"]);   // un fotograma antes de su palabra: apagarse uno y volver era un parpadeo (26-12-2026)
 assert.deepEqual(at(cut,12).labels,["NOW"]);
 delete cut.visual.shots;
 cut.visual.beats.push({at:0.2});
@@ -53,11 +53,21 @@ assert.equal(at(cut,7),undefined);
 const pause=scene(0,["no","way"]);
 pause.words[1]={w:"way",s:15,e:16};
 assert.deepEqual(at(pause,4).labels,["NO"]);
-assert.equal(at(pause,11),null);
+assert.deepEqual(at(pause,11).labels,["NO"]);   // cinco fotogramas sin nadie hablando: aguanta
+pause.words[1]={w:"way",s:24,e:26}; pause.frames=30;
+assert.deepEqual(at(pause,9).labels,["NO"]);
+assert.equal(at(pause,11),null);   // una pausa de verdad sí lo apaga
 const prev=scene(0,["old"]), next=scene(11,["new"]);
 next.words[0].s=14;
 assert.deepEqual(captionAt([prev,next],4,30,"karaoke").labels,["OLD"]);
-assert.equal(captionAt([prev,next],12,30,"karaoke"),null);
+assert.deepEqual(captionAt([prev,next],11,30,"karaoke").labels,["NEW"]);   // entra con el plano, que va tres fotogramas por delante de la voz
+assert.equal(captionAt([prev,next],11,30,"karaoke").progress,0);
+{ // ningún hueco de menos de tres décimas en una frase con planos y silencios de todos los tamaños
+  const g=scene(0,[]); let t=3; g.words=[]; for(const [w,d,q] of [["So",4,4],["you",3,6],["take",5,1],["it",2,0],["apart.",8,7],["And",3,3],["start",6,1],["over",5,9],["again.",9,12],["No.",4,20],["Way",4,2]]){ g.words.push({w,s:t,e:t+d}); t+=d+q; }
+  g.frames=t+6; g.visual.beats=[{at:0},{at:10/30},{at:(g.words[5].s-3)/30},{at:(g.words[9].s-3)/30}];
+  let off=0; const gaps=[]; for(let f=3; f<t; f++){ if(!at(g,f)) off++; else if(off){ gaps.push(off); off=0; } }
+  assert(gaps.length>=1 && gaps.every(k=>k>9),JSON.stringify(gaps));
+}
 for(const mode of ["karaoke","word"]){
   const example=scene(0,["His","subscription","expired.","WWWWWWWWWWWW","^secret","$39.99","per","year."]);
   for(const w of example.words){

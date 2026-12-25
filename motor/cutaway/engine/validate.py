@@ -1797,6 +1797,7 @@ def validate(ep: dict) -> list[str]:
     _crowd_rules(ep, errs)
     _snd_rules(ep, errs)
     _mood_rules(ep, errs)
+    _hand_rules(ep, errs)
     _no_facts(ep, errs)
     _outfit_rules(ep, errs)
     _drop_rules(ep, errs)
@@ -2242,6 +2243,22 @@ def _mood_rules(ep: dict, errs: list[str]) -> None:
                 bl = m.get("belly") if isinstance(m, dict) else None   # tripa que se hincha (25-12-2026): 0–2, o [de, a(, segundos)]
                 if bl is not None and not ((isinstance(bl, (int, float)) and 0 <= bl <= 2) or (isinstance(bl, list) and len(bl) in (2, 3) and all(isinstance(q, (int, float)) and 0 <= q <= 4 for q in bl) and max(bl[:2]) <= 2)):
                     errs.append(f"escena {sc.get('id')}: belly es un número de 0 a 2 o [de, a] (o [de, a, segundos]), no {bl!r}")
+
+
+def _hand_rules(ep: dict, errs: list[str]) -> None:
+    """Un objeto de mano que no existe («letter», «colander») salía como una mano vacía sin avisar (26-12-2026)."""
+    if ep.get("format") != "humor" or str(ep.get("episode_id", ""))[:10] < "2026-12-26":
+        return
+    from .catalogo import any_hand_prop, words
+    for sc in ep.get("scenes") or []:
+        for b in ((sc.get("visual") or {}).get("beats") or []):
+            g = b.get("graphic") if isinstance(b, dict) else None
+            for m in g if isinstance(g, list) else [g] if g else []:
+                p = str(m.get("prop") or "") if isinstance(m, dict) and m.get("type") == "mascot" else ""
+                if p and p not in any_hand_prop():
+                    near = sorted(q for q in any_hand_prop() if words(q) & words(p) or p[:4] == q[:4])
+                    errs.append(f"escena {sc.get('id')}: el objeto de mano «{p}» no existe y la mano sale vacía" + (f" (parecidos: {', '.join(near)})" if near else "")
+                                + "; una carta, un recibo o una nota: `prop: \"paper\"`. Todos: python3 -m cutaway.engine.catalogo")
 
 
 def _snd_rules(ep: dict, errs: list[str]) -> None:

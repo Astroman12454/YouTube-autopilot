@@ -54,12 +54,13 @@ function heart(c: CanvasRenderingContext2D, x: number, y: number, r: number, col
 }
 
 const hash = (n: number) => { const x = Math.sin(n * 78.233 + 12.9898) * 43758.5453; return x - Math.floor(x); };
-/** Cierre del párpado (0 abierto … 1 cerrado) en el segundo t. Intervalos deterministas de 0,5–2,3 s, distintos por personaje (seed). */
-export function blinkAt(t: number, seed = 0) {
+/** Cierre del párpado (0 abierto … 1 cerrado) en el segundo t. Intervalos deterministas de 0,5–2,3 s, distintos por personaje (seed). `taken`: segundos en los que ya parpadea por otra cosa
+ *  (el final de una frase); uno al azar a menos de medio segundo de esos se salta: dos seguidos eran un tic (26-12-2026). */
+export function blinkAt(t: number, seed = 0, taken?: number[]) {
   let s = 0.3 + 0.9 * hash(seed * 7.1);
   for (let k = 0; s <= t && k < 2000; k++) {
     const f = Math.floor((t - s) * 30);   // fotograma dentro del parpadeo (a 30 por segundo)
-    if (f >= 0 && f < 4) return f === 0 || f === 3 ? 0.5 : 1;
+    if (f >= 0 && f < 4 && !taken?.some((q) => Math.abs(q - s) < 0.55)) return f === 0 || f === 3 ? 0.5 : 1;
     s += 0.5 + 1.8 * hash(k + seed * 13.7);
   }
   return 0;
@@ -106,7 +107,7 @@ export function gaze({ pose, mood, bt, fx }: Cue, t: number) {
   // 20-12-2026 (Luis: «naturalidad»): además, un parpadeo justo al acabar cada frase, como hace la gente en las pausas (gestures.py)
   const ps = (arguments[0] as Cue).pauses;
   const atPause = ps?.some((s) => { const f = Math.floor((bt - s - 0.05) * 30); return f >= 0 && f < 4; }) ? 1 : 0;
-  const blink = Math.max(blinkAt(t, fx), atPause) * ease((bt - 1.0) / 0.06);
+  const blink = Math.max(blinkAt(t, fx, ps?.map((s) => s + 0.05 + t - bt)), atPause) * ease((bt - 1.0) / 0.06);
   const reaction = 1 - ease(bt / 0.34);
   const sc = fear || point || think ? { x: 0, y: 0 } : saccade(bt, fx * 97), sk = ease((bt - 0.6) / 0.1);   // nunca en el primer medio segundo
   // Mirada viva (19-12-2026): el motor le dice a dónde mirar (al otro personaje, a lo que cae, a cámara en el remate)

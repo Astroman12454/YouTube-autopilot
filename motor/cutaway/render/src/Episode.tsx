@@ -8,6 +8,7 @@ import React from "react";
 import { CameraMotionBlur } from "@remotion/motion-blur";
 import { SpeechCtx, SpeakerCtx, TurnCtx, mouthAt, visemeAt, NoTitlesCtx } from "./Speech";
 import { setViseme } from "./ClaySpeech";
+import { VOICE } from "./Natural";
 import { AbsoluteFill, Freeze, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { noise2D } from "@remotion/noise";
 import { Card } from "./Card";
@@ -330,9 +331,11 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
   setStoryMoon(p.scenes.some((s) => { const v = s.visual as { bg?: string; beats?: { bg?: string }[] }; return ownsMoon(v.bg) || (v.beats ?? []).some((b) => ownsMoon(b.bg)); }), (p.scenes[0]?.visual as { bg?: string } | undefined)?.bg);
   setNoCaptions(!p.captions);   // sin subtítulos el encuadre usa el hueco de abajo (Framing.NOCAP_K)
   const words = React.useMemo(() => p.scenes.flatMap((s) => s.words ?? []), [p.scenes]);
-  setViseme(visemeAt(words, frame));   // forma de la boca del sonido que suena (19-12-2026)
+  // forma de la boca del sonido que suena: medida en la voz (26-12-2026, lips.track) o, en las vistas previas viejas, por la letra (19-12-2026)
+  if (p.mouth) setViseme(p.mouth[frame] ?? ".", p.mouth[frame - 1] ?? "."); else setViseme(visemeAt(words, frame));
+  VOICE.now = frame / p.fps; VOICE.list = p.accents ?? null;
   return (
-    <SpeechCtx.Provider value={mouthAt(words, frame, p.voiceLevel?.[frame])}>
+    <SpeechCtx.Provider value={p.mouth ? p.voiceLevel?.[frame] ?? 0 : mouthAt(words, frame, p.voiceLevel?.[frame])}>
     <SpeakerCtx.Provider value={speakerAt(p.scenes, frame)}>
     <TurnCtx.Provider value={turnAt(p.scenes, frame)}>
     <AbsoluteFill style={{ backgroundColor: "#000" }}>

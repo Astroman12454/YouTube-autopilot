@@ -125,7 +125,7 @@ def test_las_tres_pendientes_de_la_noche_del_23():
     # el objeto reacciona
     assert "export const JOLT_POSES = new Set([" in SRC and "JOLT_UP * jolt" in SRC
     # plano corto del objeto
-    assert '"face", "prop"] as const;' in SRC and 'move === "prop" && !insert && heldOn' in SRC
+    assert '"face", "prop"] as const;' in SRC and 'move === "prop" && !insert && heldEats && heldOn' in SRC and "thingAndFace(c, THING_PTS" in SRC   # comiendo, el de siempre; lo demás, la cara y la cosa (26-12-2026)
     assert "export function propNamed(" in INFO and 'const camMove = propCut ? "prop"' in INFO
     val = (Path(__file__).resolve().parents[1] / "engine" / "validate.py").read_text(encoding="utf-8")
     assert '"track", "face", "prop")' in val

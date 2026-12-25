@@ -47,7 +47,7 @@ for(const kind of ["muzzle","beard"]){
     const c=new Proxy({clip(){clipped=true},fillRect(){assert(clipped);teeth++}},
       {get:(t,k)=>t[k]??(()=>{})});
     drawLips(c,kind,a,"happy");
-    assert.equal(teeth,a?2:0);
+    if (a>.06) assert(teeth>=2); else assert.equal(teeth,0);   // las dos paletas y, si cabe, las de al lado (26-12-2026)
   }
 }
 """], cwd=RENDER,check=True)

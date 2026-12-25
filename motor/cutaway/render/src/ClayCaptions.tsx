@@ -5,6 +5,8 @@ import type { CaptionWord, SceneProps } from "./types";
 type Mode = "karaoke" | "word";
 type Cue = { labels: string[]; active: number; size: number; progress: number; single: boolean };
 const gap = 30, safeWidth = 824;
+/** Hueco más corto que esto (segundos): el subtítulo no se apaga. */
+export const HOLD_GAP = .3;
 const label = (w: string) => w.startsWith("^") ? "#$%!" : w.replace(/[.,;:…”"]+$/gu, "").toUpperCase();
 const unit = /^(?:DOLLARS?|BUCKS?|CENTS?|PERCENT|%|AM|PM|MINUTES?|HOURS?|DAYS?|YEARS?)[!?]*$/;
 const number = /^(?:ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE|TEN|ELEVEN|TWELVE|[A-Z]+TEEN|TWENTY|THIRTY|FORTY|FIFTY|SIXTY|SEVENTY|EIGHTY|NINETY|HUNDRED|THOUSAND|MILLION)$/;
@@ -65,13 +67,19 @@ export function captionAt(scenes: SceneProps[], frame: number, fps: number, mode
   const words = scene.words.filter(w => w.s >= from && w.s < to);
   let i = words.length - 1;
   while (i >= 0 && words[i].s > frame) i--;
+  // El plano entra tres fotogramas antes que su palabra: el subtítulo entra con el plano, no tres fotogramas después (se apagaba y se encendía en cada corte).
+  if (i < 0 && words[0] && words[0].s - frame <= Math.round(.14 * fps) && !scene.words.some(w => w.s < from && w.e > frame)) i = 0;
   // Si el corte atraviesa una vocal, acabarla sin repetir el grupo anterior.
   const word = i >= 0 ? words[i] : scene.words.find(w => w.s < from && w.e > frame);
-  if (!word || frame >= word.e + Math.round(.17 * fps)) return null;
+  if (!word) return null;
+  // Se va un momento después de la última sílaba, pero si la palabra siguiente (o el corte) está a menos de tres décimas, se queda: apagarse de uno a nueve fotogramas y volver
+  // era un parpadeo, de quince a cuarenta y seis veces por vídeo (26-12-2026, C-72).
+  const off = word.e + Math.round(.17 * fps), until = (i >= 0 ? words[i + 1]?.s : words[0]?.s) ?? to;
+  if (frame >= off && until - off > Math.round(HOLD_GAP * fps)) return null;
   const single = mode === "word";
   const {labels,active} = single || i < 0 ? { labels:[label(word.w)], active:0 } : phrase(words,i,fps);
   return {labels, active, single, size: Math.min(single ? 116 : 88,fit(labels)),
-    progress: Math.min(1,(frame-word.s+1)/Math.max(1,word.e-word.s))};
+    progress: Math.max(0, Math.min(1,(frame-word.s+1)/Math.max(1,word.e-word.s)))};
 }
 
 const ink = "#10162d", gold = "#ffda45";

@@ -200,7 +200,7 @@ export interface Character { id: string; label?: string; color: string; style?: 
 
 export interface EpisodeProps extends Record<string, unknown> {
   upgrades?: string[];
-  voiceLevel?: number[];
+  voiceLevel?: number[]; /** forma de la boca en cada fotograma (lips.track) */ mouth?: string; /** palabras con fuerza: [segundo, 0–1] */ accents?: [number, number][];
   fps: number; width: number; height: number; total_frames: number;
   title?: { text: string; part?: number; seconds?: number };
   captions: boolean;
