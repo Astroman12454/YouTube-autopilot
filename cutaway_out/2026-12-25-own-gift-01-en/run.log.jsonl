@@ -1,0 +1,11 @@
+{"ts": "2026-12-25T08:41:32", "event": "episode_valid", "episode": "2026-12-25-own-gift-01-en", "scenes": 8, "words": 81}
+{"ts": "2026-12-25T08:41:32", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-25T08:41:41", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-25T08:41:41", "event": "voice_pauses", "before_s": 28.85, "after_s": 24.56, "removed_s": 4.29, "longest_gap_s": 0.46}
+{"ts": "2026-12-25T08:41:42", "event": "voice_paced", "raw_s": 28.85, "tight_s": 24.56, "tempo": 1.0, "wps": 3.3}
+{"ts": "2026-12-25T08:41:46", "event": "subtitles_forced", "match": 1.0, "words": 81}
+{"ts": "2026-12-25T08:41:46", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-25T08:41:46", "event": "timeline", "method": "forced", "duration_s": 25.4, "cuts": [2.2, 5.2, 7.77, 11.57, 14.9, 19.23, 22.23]}
+{"ts": "2026-12-25T08:41:48", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-25T09:04:12", "event": "render_done", "seconds": 1344.0}
+{"ts": "2026-12-25T09:05:34", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 94.0, "local_moving_pct": 93.8, "dead_pct": 6.0, "longest_dead_s": 0.17, "moving_area_pct": 18.0, "composition_change_s": 1.41, "hard_cuts": 4}, "duration_s": 25.4, "lufs": -14.4, "size_mb": 27.3}

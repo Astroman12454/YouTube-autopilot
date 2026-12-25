@@ -1,0 +1,80 @@
+{
+  "episode_id": "2026-12-25-own-gift-01-en",
+  "title": "What If You Unwrapped Your Own Gift?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 25.4,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.2
+    },
+    {
+      "id": "s2",
+      "start_s": 2.2,
+      "seconds": 3.0
+    },
+    {
+      "id": "s3",
+      "start_s": 5.2,
+      "seconds": 2.57
+    },
+    {
+      "id": "s4",
+      "start_s": 7.77,
+      "seconds": 3.8
+    },
+    {
+      "id": "s5",
+      "start_s": 11.57,
+      "seconds": 3.33
+    },
+    {
+      "id": "s6",
+      "start_s": 14.9,
+      "seconds": 4.33
+    },
+    {
+      "id": "s7",
+      "start_s": 19.23,
+      "seconds": 3.0
+    },
+    {
+      "id": "s8",
+      "start_s": 22.23,
+      "seconds": 3.17
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 16.77,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 94.0,
+      "local_moving_pct": 93.8,
+      "dead_pct": 6.0,
+      "longest_dead_s": 0.17,
+      "moving_area_pct": 18.0,
+      "composition_change_s": 1.41,
+      "hard_cuts": 4
+    },
+    "duration_s": 25.4,
+    "lufs": -14.4,
+    "size_mb": 27.3
+  },
+  "commit": "aac0e3516366b1335344e776dc7e751759cf667e",
+  "audio_sync": {
+    "cuts": 7,
+    "on_beat_pct": 85.7,
+    "median_offset_ms": 58
+  }
+}
