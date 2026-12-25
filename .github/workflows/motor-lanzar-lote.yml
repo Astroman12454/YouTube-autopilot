@@ -18,6 +18,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write
 
 concurrency:
   group: lanzar-lote
@@ -43,7 +44,13 @@ jobs:
           from zoneinfo import ZoneInfo
           F, AP, R = "motor/episodes/_lote.json", "motor-auto-produce.yml", os.environ["REPO"]
           out = lambda n: open(os.environ["GITHUB_OUTPUT"], "a").write(f"n={n}\n")
-          api = lambda path: subprocess.run(["gh", "api", path], capture_output=True, text=True)
+          api = lambda path, *h: subprocess.run(["gh", "api", path, *h], capture_output=True, text=True)
+          def listo(ID, sha):   # 25-12-2026: el render de este mismo commit ya está hecho y con el QA superado (falló al programarlo)
+              try:
+                  M = json.loads(api(f"repos/{R}/contents/cutaway_out/{ID}/manifest.json?ref=renders", "-H", "Accept: application/vnd.github.raw").stdout)
+                  return M.get("commit") == sha and bool((M.get("qa") or {}).get("passed"))
+              except ValueError:
+                  return False
           now = datetime.now(ZoneInfo("Europe/Madrid"))
           if not os.path.exists(F) or (L := json.load(open(F))).get("date") != now.date().isoformat():
               print("no hay lote para hoy"); out(0); raise SystemExit
@@ -58,11 +65,24 @@ jobs:
               for it in L["items"]:
                   h, m = map(int, it["slot"].split(":")); due = now.replace(hour=h, minute=m, second=0, microsecond=0) + timedelta(days=1 if h < 6 else 0)
                   ID = os.path.basename(it["episode"])[:-5]; done = api(f"repos/{R}/contents/cutaway_out/{ID}/published.json?ref=renders").returncode == 0
+                  if not done and due - now > timedelta(minutes=8) and listo(ID, it["sha"]):
+                      todo.append({**it, "solo": "si"}); print(ID, "ya está hecho: solo se programa"); continue
                   if done or it.get("retries", 0) >= 2 or due - now < timedelta(minutes=50):
                       print(ID, "programado" if done else "no se relanza"); continue
                   it["retries"] = it.get("retries", 0) + 1; todo.append(it)
           json.dump(L, open(F, "w"), indent=1); json.dump(todo, open("/tmp/todo.json", "w")); out(len(todo)); print("a lanzar:", [t["episode"] for t in todo])
           PY
+      - name: La clave de Buffer vale
+        if: steps.plan.outputs.n != '0'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          GH_TOKEN_AVISO: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |   # 25-12-2026: la clave de Earl caducó de madrugada; los vídeos se hacen igual y se programan en la pasada siguiente a renovarla
+          python3 motor/publisher/buffer_check.py || python3 motor/publisher/auto_produce.py notify "Buffer no acepta la clave" \
+            "Los vídeos de hoy se hacen, pero no se pueden programar hasta poner una clave nueva de Buffer en el secreto BUFFER_API_KEY." || true
       - name: Lanzar
         if: steps.plan.outputs.n != '0'
         env:
@@ -70,11 +90,11 @@ jobs:
         run: |
           set -e
           git config user.name "bot"; git config user.email "actions@users.noreply.github.com"
-          git add motor/episodes/_lote.json; git commit -qm "Lote del día: lanzados ${{ steps.plan.outputs.n }}"
-          bash motor/scripts/dev/git_save.sh "No se guardó el lote: no se lanza nada"
+          git add motor/episodes/_lote.json
+          git diff --cached --quiet || { git commit -qm "Lote del día: lanzados ${{ steps.plan.outputs.n }}"; bash motor/scripts/dev/git_save.sh "No se guardó el lote: no se lanza nada"; }
           for i in $(seq 0 $((${{ steps.plan.outputs.n }}-1))); do
             [ $i = 0 ] || { [ -n "$(jq -r ".[$i].key" /tmp/todo.json)" ] && sleep 60 || sleep 480; }
-            jq ".[$i] | {ref:\"main\", inputs:{episode, slot, sha, key}}" /tmp/todo.json > /tmp/d.json
+            jq ".[$i] | {ref:\"main\", inputs:{episode, slot, sha, key, solo_publicar:(.solo // \"\")}}" /tmp/todo.json > /tmp/d.json
             for k in 1 2 3; do gh api -X POST "repos/${{ github.repository }}/actions/workflows/motor-auto-produce.yml/dispatches" --input /tmp/d.json && break; sleep 20; done
             jq -r ".[$i] | \"lanzado \(.episode) (\(.slot))\"" /tmp/todo.json
           done
