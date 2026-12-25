@@ -1,0 +1,90 @@
+{
+  "episode_id": "2026-12-25-cat-moon-01-en",
+  "title": "What If Your Cat Pushed Everything Off?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 42.67,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.7
+    },
+    {
+      "id": "s2",
+      "start_s": 2.7,
+      "seconds": 5.17
+    },
+    {
+      "id": "s3",
+      "start_s": 7.87,
+      "seconds": 3.37
+    },
+    {
+      "id": "s4",
+      "start_s": 11.23,
+      "seconds": 5.07
+    },
+    {
+      "id": "s5",
+      "start_s": 16.3,
+      "seconds": 2.8
+    },
+    {
+      "id": "s6",
+      "start_s": 19.1,
+      "seconds": 5.5
+    },
+    {
+      "id": "s7",
+      "start_s": 24.6,
+      "seconds": 2.43
+    },
+    {
+      "id": "s8",
+      "start_s": 27.03,
+      "seconds": 5.13
+    },
+    {
+      "id": "s9",
+      "start_s": 32.17,
+      "seconds": 4.27
+    },
+    {
+      "id": "s10",
+      "start_s": 36.43,
+      "seconds": 6.23
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 15.07,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 96.6,
+      "local_moving_pct": 95.9,
+      "dead_pct": 3.4,
+      "longest_dead_s": 0.37,
+      "moving_area_pct": 17.4,
+      "composition_change_s": 1.47,
+      "hard_cuts": 7
+    },
+    "duration_s": 42.67,
+    "lufs": -14.1,
+    "size_mb": 39.9
+  },
+  "commit": "aac0e3516366b1335344e776dc7e751759cf667e",
+  "audio_sync": {
+    "cuts": 9,
+    "on_beat_pct": 44.4,
+    "median_offset_ms": 80
+  }
+}

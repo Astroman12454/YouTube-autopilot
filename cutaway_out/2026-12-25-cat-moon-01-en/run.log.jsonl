@@ -1,0 +1,11 @@
+{"ts": "2026-12-25T08:59:20", "event": "episode_valid", "episode": "2026-12-25-cat-moon-01-en", "scenes": 10, "words": 119}
+{"ts": "2026-12-25T08:59:20", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-25T08:59:36", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-25T08:59:36", "event": "voice_pauses", "before_s": 68.18, "after_s": 45.56, "removed_s": 22.62, "longest_gap_s": 0.46}
+{"ts": "2026-12-25T08:59:36", "event": "voice_paced", "raw_s": 68.18, "tight_s": 45.56, "tempo": 1.091, "wps": 2.85}
+{"ts": "2026-12-25T08:59:42", "event": "subtitles_forced", "match": 1.0, "words": 119}
+{"ts": "2026-12-25T08:59:42", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-25T08:59:42", "event": "timeline", "method": "forced", "duration_s": 42.67, "cuts": [2.7, 7.87, 11.23, 16.3, 19.1, 24.6, 27.03, 32.17, 36.43]}
+{"ts": "2026-12-25T08:59:45", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-25T09:33:16", "event": "render_done", "seconds": 2011.3}
+{"ts": "2026-12-25T09:35:17", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 96.6, "local_moving_pct": 95.9, "dead_pct": 3.4, "longest_dead_s": 0.37, "moving_area_pct": 17.4, "composition_change_s": 1.47, "hard_cuts": 7}, "duration_s": 42.67, "lufs": -14.1, "size_mb": 39.9}
