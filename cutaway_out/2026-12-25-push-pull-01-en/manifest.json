@@ -1,0 +1,80 @@
+{
+  "episode_id": "2026-12-25-push-pull-01-en",
+  "title": "What If You Never Stopped Pushing A Pull Door?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 38.6,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.2
+    },
+    {
+      "id": "s2",
+      "start_s": 3.2,
+      "seconds": 4.43
+    },
+    {
+      "id": "s3",
+      "start_s": 7.63,
+      "seconds": 4.57
+    },
+    {
+      "id": "s4",
+      "start_s": 12.2,
+      "seconds": 4.27
+    },
+    {
+      "id": "s5",
+      "start_s": 16.47,
+      "seconds": 5.93
+    },
+    {
+      "id": "s6",
+      "start_s": 22.4,
+      "seconds": 3.53
+    },
+    {
+      "id": "s7",
+      "start_s": 25.93,
+      "seconds": 6.37
+    },
+    {
+      "id": "s8",
+      "start_s": 32.3,
+      "seconds": 6.3
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.23,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 91.8,
+      "local_moving_pct": 90.9,
+      "dead_pct": 8.2,
+      "longest_dead_s": 0.5,
+      "moving_area_pct": 17.6,
+      "composition_change_s": 2.03,
+      "hard_cuts": 6
+    },
+    "duration_s": 38.6,
+    "lufs": -14.3,
+    "size_mb": 32.7
+  },
+  "commit": "aac0e3516366b1335344e776dc7e751759cf667e",
+  "audio_sync": {
+    "cuts": 7,
+    "on_beat_pct": 57.1,
+    "median_offset_ms": 78
+  }
+}
