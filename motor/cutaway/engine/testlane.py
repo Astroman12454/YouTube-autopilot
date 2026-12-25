@@ -500,7 +500,9 @@ rótulo y flecha, para el giro); en la mascota `"pov": true` (plano en primera p
 "right": "WALLET", "talk": "left"}}` (dos bandos discutiendo sobre sus hombros), `"glance": "left|right|up|down|cam"`; y `"grade": "party|boss|power|sad|night|sunset|warm|cool"`
 en el beat para cambiar el color del momento. Más: mascota `"take": "eyes_pop|jaw_drop|steam|heart_eyes|money_eyes|flat"` (reacción
 extrema), `"ride": "cart|scooter|bumper|golf"`, `"sign": "TEXT"`; beat `"slowmo": true`, `"smash": "vase|tv|cake|plate|piggy|lamp"`, `"tv": "TEXT"`,
-`"panels": 2` o 3 (viñetas de cómic), `"texts": [{{"from": "MOM", "msg": "WHERE ARE YOU"}}]` (notificaciones del móvil) y `"fx": "fireworks"`;
+`"panels": 2` o 3 (viñetas de cómic), `"texts": [{{"from": "MOM", "msg": "WHERE ARE YOU"}}]` (notificaciones del móvil),
+`"phone": {{"screen": "chat", "text": "MOM", "msgs": ["WHERE ARE YOU", ">5 MIN AWAY"]}}` (su mano con el móvil, de cerca y vivo: los mensajes llegan uno a uno, los suyos con «>»; también
+`screen: call` —suena, `text` quién llama—, `text` —una o dos palabras grandes, `bg`—, `dead` —se queda sin batería— y `flash` —linterna—) y `"fx": "fireworks"`;
 pose `throw` para lanzar el `prop` (lanza → throw). Además `"fx": "boom|zap|hearts|notes|zzz|cash"`, `"spotlight": true`,
 `"lines": "speed|focus"` en el beat; en la mascota `"think": "TEXT"` y `take` `soul`/`bighead`/`frozen`/`burnt`/`float`/`angel`/`devil`. Y en el beat `"fx": "clones"`,
 `"crack_screen": true`, `"tbc": true` (final congelado TO BE CONTINUED), `"dream": true` y `"grade": "oldfilm"` (flashback).

@@ -81,8 +81,13 @@ def toon_plan(visual: dict, words: list[dict], start: int, frames: int, fps: int
         if right <= left or right > frames:
             raise ValueError(f"beat {k} fuera de escena: mueve su palabra de entrada")
         count = max(math.ceil((right - left) / limit), round((right - left) / target))
-        for n in range(count):
-            if n:
+        head = 0
+        if isinstance(beat.get("phone"), dict) and count > 1:   # el móvil de cerca se queda lo que da la norma, para que se lea; luego, su reacción (25-12-2026)
+            result.append({"at": left / fps, "k": len(result), "beat": k, "extra": False, "loc": {"base": bg}, "view": beat.get("cam", "general")})
+            left, head = min(left + limit, right - minimum), 1
+            count = 1 + max(1, math.ceil((right - left) / limit), round((right - left) / target))
+        for n in range(head, count):
+            if n > head:
                 remaining = count - n
                 ideal = left + (right - left) / (remaining + 1)
                 lo = max(left + minimum, right - remaining * limit)

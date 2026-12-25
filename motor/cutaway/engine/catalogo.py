@@ -60,6 +60,9 @@ def entries() -> list[tuple[str, str, str]]:
     duo = set(re.findall(r"^  ([a-z_]+): \{ yaw:", (SRC / "Gestures.ts").read_text(encoding="utf-8"), re.M))
     out += [("Gestos (`pose` de la mascota)" if p not in duo else "Gestos a dos (con el otro personaje, o con alguien del sitio)", p, f'"pose": "{p}"') for p in V.POSES_3D]
     out += [("En la mano (`prop`)", p, f'"prop": "{p}"') for p in hand_props()]
+    out += [("El móvil de cerca, vivo (`phone` en el beat)", n, f'"phone": {h}') for n, h in (
+        ("phone_text_messages_chat", '{"screen": "chat", "text": "MOM", "msgs": ["WHERE ARE YOU", ">5 MIN AWAY"]} — uno a uno; los suyos con «>»'), ("phone_call", '{"screen": "call", "text": "BOSS"} — suena'),
+        ("phone_screen_notification", '{"screen": "text", "text": "LOW BALANCE", "bg": "#e23b30"}'), ("phone_dead_battery", '{"screen": "dead"}'), ("phone_flashlight", '{"screen": "flash"}'))]
     out += [("Metido o subido (`ride`)", r, f'"ride": "{r}" — {RIDE_IS.get(r, "")}') for r in V.RIDES]
     out += [("Reacciones de dibujos (`take`)", t, f'"take": "{t}" — {TAKE_IS.get(t, "")}') for t in V.TAKES]
     out += [("Sombreros (`hat`)", h, f'"hat": "{h}"') for h in V.HATS]

@@ -8,6 +8,7 @@ from __future__ import annotations
 import functools
 import json
 from . import experiments as _exp
+from . import phone as _phone
 import re
 from pathlib import Path
 
@@ -1192,6 +1193,7 @@ def _look_rules(ep: dict, errs: list[str]) -> None:
         for i, b in enumerate(v.get("beats") or []):
             where = f"escena {s.get('id')} beat {i}"
             in3d = str(b.get("bg") or v.get("bg") or "").startswith("toon_")
+            errs += _phone.errors(b, where, in3d)
             fz = b.get("freeze")
             if fz is not None and (not isinstance(fz, str) or not 2 <= len(fz) <= 40 or not in3d):
                 errs.append(f"{where}: freeze es el rótulo del «ese soy yo» (2–40 letras) y solo en escenarios 3D")
@@ -1758,6 +1760,10 @@ def _humor_rules(ep: dict, errs: list[str]) -> None:
 
 def validate(ep: dict) -> list[str]:
     errs: list[str] = []
+    for s in ep.get("scenes") or []:   # `phone` es un plano de detalle: que todas las reglas lo traten como tal (25-12-2026)
+        for b in ((s.get("visual") or {}).get("beats") or []) if isinstance(s, dict) else []:
+            if isinstance(b, dict) and isinstance(b.get("phone"), dict) and not b.get("insert"):
+                b["insert"] = "phone"
     for k in ("episode_id", "title", "scenes", "sources", "claims", "characters"):
         if k not in ep:
             errs.append(f"falta el campo obligatorio '{k}'")
@@ -2048,7 +2054,7 @@ _SEEN = (
     ("pegar", r"\b(?:punch(?:es|ed)?|fights?|fought|slap(?:s|ped)?|kick(?:s|ed)?)\b", ("punch",), ("vs",), (), ("boss_fight",), '"pose": "punch" (o "stage": "boss_fight")'),
     ("lanzar", r"\b(?:throws?|threw|toss(?:es|ed)?|yeet(?:s|ed)?)\b", ("throw",), ("drop", "smash"), (), ("dunk", "touchdown"), '"pose": "throw" (el "prop" vuela hasta el otro personaje)'),
     ("llamar / escribir al móvil", r"\b(?:calls?|called|texts?|texted|dial(?:s|ed)?|facetime(?:s|d)?) (?:you|your|his|her|my|the|him|me|mom|dad|911|them|a|an)\b",
-     ("phone", "call"), ("call", "texts", "typing"), (), (), '"pose": "phone" o el rótulo "call"/"texts"'),
+     ("phone", "call"), ("call", "texts", "typing", "phone"), (), (), '"pose": "phone", su móvil de cerca (`"phone": {"screen": "chat", "text": "MOM", "msgs": [...]}`) o el rótulo "call"/"texts"'),
     ("pagar / dar", r"\b(?:pays?|paid|tip(?:s|ped)?|venmo(?:s|ed)?|hand(?:s|ed)? (?:over|you|him|her|them))\b", ("give", "pay"), ("receipt",), (), ("checkout",), '"pose": "give" (billetes en la mano) o "receipt"'),
     ("coger / robar", r"\b(?:grab(?:s|bed)?|steals?|stole|snatch(?:es|ed)?)\b", ("grab", "pull", "run"), (), (), (), '"pose": "grab"'),
     ("firmar / escribir", r"\b(?:signs?|signed|writes?|wrote)\b", ("write", "sign"), ("stamp",), (), ("hired", "wedding"), '"pose": "write"'),

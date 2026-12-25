@@ -3,6 +3,7 @@
  *  encogidos a la mitad con letras de 20–25 px: en un móvil no se leían. Aquí cada uno está pensado para esa franja, a lo ancho y con letras de
  *  44 px o más; el chat del directo y el «escribiendo…» dejan los lados y vienen también a la franja. */
 import { CardInk } from "./Overlays2D";
+import { Portrait } from "./Portrait";
 import React from "react";
 import { EASE, clamp } from "./util";
 
@@ -101,10 +102,10 @@ export const LiveChat: React.FC<{ msgs: string[]; bt: number }> = ({ msgs, bt })
   </Band>;
 };
 /** «MOM is typing…» que no acaba nunca (`"typing": "MOM"`): burbuja con los tres puntos y los minutos que lleva. */
-export const Typing: React.FC<{ who: string; bt: number }> = ({ who, bt }) => {
+export const Typing: React.FC<{ who: string; bt: number; coon?: boolean }> = ({ who, bt, coon }) => {
   const k = EASE.out(clamp(bt / 0.2)), mins = Math.floor(bt * 9), nm = who.toUpperCase().slice(0, 12), tx = `${nm} IS TYPING… ${mins} MIN`, px = fitPx(tx, 820, 50, 0.66);
   return <Band k={k}>
-    <circle cx={-352} cy={-44} r={62} fill="#ff7ab4" stroke="#fff" strokeWidth={8} /><Txt s={nm[0] ?? "?"} x={-352} y={-20} px={70} fill="#fff" />
+    <Portrait who={nm} x={-356} y={-46} r={78} coon={coon} />
     <path d="M -262 -44 L -296 -14 L -236 -4 Z" fill="#f2f2f6" /><rect x={-262} y={-124} width={380} height={150} rx={75} fill="#f2f2f6" stroke="#1d1d22" strokeWidth={6} />
     {[0, 1, 2].map((i) => <circle key={i} cx={-162 + i * 90} cy={-49 - 22 * Math.max(0, Math.sin(bt * 9 - i * 0.9))} r={25} fill="#7a7a86" />)}
     <CardInk x={-440} y={46} w={880} h={80} r={40} /><rect x={-440} y={46} width={880} height={80} rx={40} fill="#23252f" /><Txt s={tx} y={46 + 40 + px * 0.36} px={px} fill="#fff" />

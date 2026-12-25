@@ -1800,7 +1800,7 @@ export const PROPS: Record<string, PropFn> = {
     if (o.focus) { const f = k.group(0, y + 0.27, 0, g); f.userData.dist = 1.7; k.focus = f; } },
   /** Primer plano: su mano con el móvil (PhoneHand.ts). `screen`: flash, dead, chat (`msgs`), call o text (`text`, `bg`). */
   phone_hand(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); g.userData.air = true; const y = o.y ?? 1.3, look = A.heroLook(), h = k.group(0, y, 0, g); h.rotation.set(-0.08, 0, 0.05);
-    phoneInHand(k, h, { screen: o.screen ?? (o.dead ? "dead" : "flash"), text: o.text, msgs: o.msgs, bg: o.bg, hand: C(o, "skin", look.hand), sleeve: C(o, "sleeve", look.sleeve) }); const f = k.group(0, y + 0.06, 0, g); f.userData.dist = 2.4; k.focus = f; },
+    phoneInHand(k, h, { screen: o.screen ?? (o.dead ? "dead" : "flash"), text: o.text, msgs: o.msgs, bg: o.bg, hand: C(o, "skin", look.hand), sleeve: C(o, "sleeve", look.sleeve), coon: look.coon }); const f = k.group(0, y + 0.06, 0, g); f.userData.dist = 2.4; k.focus = f; },
   trace_screen(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "screen"); g.userData.air = true; const w = o.w ?? 4.2, h = o.h ?? 2.2, y = o.y ?? 2.0, red = !!o.house;   // pantalla de rastreo del 911: dianas, rejilla y TRACING CALL / INSIDE THE HOUSE
     k.box(w + 0.2, h + 0.2, 0.12, 0x15151a, 0, y, 0, 0.03, g); k.box(w, h, 0.02, red ? 0x3a0a10 : 0x0a2a3a, 0, y, 0.07, 0.005, g);
     for (let i = 1; i < 6; i++) { k.box(w, 0.01, 0.005, red ? 0x8a1a2a : 0x1a6a8a, 0, y - h / 2 + i * h / 6, 0.085, 0.001, g); k.box(0.01, h, 0.005, red ? 0x8a1a2a : 0x1a6a8a, -w / 2 + i * w / 6, y, 0.085, 0.001, g); }

@@ -25,7 +25,7 @@ def test_clay_is_the_norm_for_humor():
     code = (RENDER / "src/Toon3D.tsx").read_text()
     assert "return { studio, rtC, rtN" in code
     assert "if (p.studio)" in code and "setStudio(p.studio" in code
-    assert "insert && b.focus ? [] : cast" in code
+    assert "insert && focusO ? [] : cast" in code
 
 
 def test_reconstructs_floor_positions_and_clears_previous_lights():

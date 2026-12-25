@@ -70,6 +70,8 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
             turns = [{"from": ws[min(a0, len(ws) - 1)]["s"], "who": w} for w, a0, b0 in says_spans(s) if b0 > a0]
         scenes.append({"id": s["id"], "start": frames[i], "frames": nf, "visual": vis, "words": ws, **({"speaker": s["speaker"]} if s.get("speaker") not in (None, "main") else {}), **({"turns": turns} if turns else {})})
     dress(ep, scenes)
+    from . import phone
+    phone.apply(scenes)   # `"phone"`: su mano con el móvil, viva (25-12-2026)
     from . import gags
     gags.apply(ep, scenes, fps)   # gags de dibujos que pide la propia frase (19-12-2026)
     from . import daylight

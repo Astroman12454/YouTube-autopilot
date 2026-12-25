@@ -451,6 +451,30 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                     for q in range(3):
                         place(S.ping(sd0 + 90 + q) * 0.55, at + 0.15 + j * 0.7 + q * 0.09, 0.3)
                 place(S.click(sd0 + 93), at + 1.6, 0.3)
+            ph = b.get("phone") if isinstance(b.get("phone"), dict) else None
+            if ph:   # el móvil de cerca (PhoneHand.ts): lo que se ve, suena
+                kind = ph.get("screen", "chat")
+                place(_fade(S.whoosh(sd0 + 110, 0.22)), at, 0.22)
+                for j, w in enumerate(ph.get("at") or []):
+                    if str((ph.get("msgs") or [""] * 9)[j]).startswith(">"):   # teclea y lo manda
+                        for q in range(4):
+                            place(S.click(sd0 + 111 + j * 5 + q) * 0.3, at + max(0.02, w - 0.42 + 0.1 * q), 0.25)
+                        place(_fade(S.whoosh(sd0 + 112 + j, 0.18)), at + w, 0.28)
+                    else:
+                        place(S.ping(sd0 + 113 + j), at + w, 0.35)
+                if kind == "call":
+                    beats = v.get("beats") or []
+                    end = float(beats[k + 1].get("at", dur)) if k + 1 < len(beats) else dur
+                    for j in range(3):
+                        if 1.15 * j < end - at - 0.3:
+                            for q in range(3):
+                                place(S.ping(sd0 + 90 + q) * 0.55, at + 1.15 * j + 0.05 + q * 0.09, 0.3)
+                elif kind == "dead":
+                    place(chiptune("game_over", sd0 + 114), at + 0.42, 0.22)
+                elif kind == "flash":
+                    place(S.click(sd0 + 115), at + 0.24, 0.5)
+                elif kind == "text":
+                    place(S.ping(sd0 + 116) * 0.8, at + 0.16, 0.35)
             if b.get("typing"):
                 for j in range(int(min(2.4, 6) / 0.4)):
                     place(S.click(sd0 + 94 + j) * 0.25, at + 0.2 + 0.4 * j, 0.25)
