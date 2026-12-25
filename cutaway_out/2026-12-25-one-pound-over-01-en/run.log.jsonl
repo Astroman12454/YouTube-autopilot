@@ -1,0 +1,11 @@
+{"ts": "2026-12-25T09:07:27", "event": "episode_valid", "episode": "2026-12-25-one-pound-over-01-en", "scenes": 9, "words": 125}
+{"ts": "2026-12-25T09:07:27", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-25T09:07:43", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-25T09:07:43", "event": "voice_pauses", "before_s": 61.35, "after_s": 47.93, "removed_s": 13.42, "longest_gap_s": 0.46}
+{"ts": "2026-12-25T09:07:44", "event": "voice_paced", "raw_s": 61.35, "tight_s": 47.93, "tempo": 1.093, "wps": 2.85}
+{"ts": "2026-12-25T09:07:50", "event": "subtitles_forced", "match": 0.984, "words": 125}
+{"ts": "2026-12-25T09:07:50", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-25T09:07:50", "event": "timeline", "method": "forced", "duration_s": 44.77, "cuts": [4.77, 10.27, 16.8, 21.17, 24.7, 29.67, 35.23, 40.73]}
+{"ts": "2026-12-25T09:07:52", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-25T09:42:44", "event": "render_done", "seconds": 2091.9}
+{"ts": "2026-12-25T09:44:44", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 96.9, "local_moving_pct": 96.9, "dead_pct": 3.1, "longest_dead_s": 0.13, "moving_area_pct": 15.2, "composition_change_s": 2.24, "hard_cuts": 2}, "duration_s": 44.77, "lufs": -14.3, "size_mb": 36.2}

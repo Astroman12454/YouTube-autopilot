@@ -1,0 +1,85 @@
+{
+  "episode_id": "2026-12-25-one-pound-over-01-en",
+  "title": "What If Your Suitcase Was One Pound Over?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.984,
+  "duration_s": 44.77,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.77
+    },
+    {
+      "id": "s2",
+      "start_s": 4.77,
+      "seconds": 5.5
+    },
+    {
+      "id": "s3",
+      "start_s": 10.27,
+      "seconds": 6.53
+    },
+    {
+      "id": "s4",
+      "start_s": 16.8,
+      "seconds": 4.37
+    },
+    {
+      "id": "s5",
+      "start_s": 21.17,
+      "seconds": 3.53
+    },
+    {
+      "id": "s6",
+      "start_s": 24.7,
+      "seconds": 4.97
+    },
+    {
+      "id": "s7",
+      "start_s": 29.67,
+      "seconds": 5.57
+    },
+    {
+      "id": "s8",
+      "start_s": 35.23,
+      "seconds": 5.5
+    },
+    {
+      "id": "s9",
+      "start_s": 40.73,
+      "seconds": 4.03
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 28.8,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 96.9,
+      "local_moving_pct": 96.9,
+      "dead_pct": 3.1,
+      "longest_dead_s": 0.13,
+      "moving_area_pct": 15.2,
+      "composition_change_s": 2.24,
+      "hard_cuts": 2
+    },
+    "duration_s": 44.77,
+    "lufs": -14.3,
+    "size_mb": 36.2
+  },
+  "commit": "aac0e3516366b1335344e776dc7e751759cf667e",
+  "audio_sync": {
+    "cuts": 8,
+    "on_beat_pct": 50.0,
+    "median_offset_ms": 83
+  }
+}
