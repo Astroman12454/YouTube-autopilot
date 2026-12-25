@@ -41135,8 +41135,8 @@
       "pose": "sit",
       "mood": "angry",
       "focus": true,
-      "fd": 1.08,
-      "fy": 0.24,
+      "fd": 1.24,
+      "fy": 0.285,
       "fx": 0
      }
     ]
@@ -41269,8 +41269,8 @@
       "stare": true,
       "focus": true,
       "fx": 0.12,
-      "fy": 1.3,
-      "fd": 2.35,
+      "fy": 1.4,
+      "fd": 2.5,
       "mood": "angry"
      }
     ]
@@ -41339,8 +41339,8 @@
       "sync": true,
       "mood": "bored",
       "focus": true,
-      "fd": 1.08,
-      "fy": 0.24,
+      "fd": 1.24,
+      "fy": 0.285,
       "fx": 0
      }
     ]

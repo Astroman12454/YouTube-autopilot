@@ -86,6 +86,11 @@ export function headAt(c: THREE.PerspectiveCamera, root: THREE.Object3D, screenH
   const h = headOf(root); if (!h) return null; return atRest(root, () => { h.updateWorldMatrix(true, true); const s = h.getWorldScale(new THREE.Vector3()).x, p = h.localToWorld(new THREE.Vector3(0, 0.26, 0)), u = p.clone().project(c).x, right = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion);
     return { u, r: Math.abs(p.addScaledVector(right, 0.47 * s).project(c).x - u), top: headTopPx(c, h, screenH) }; });
 }
+/** PRIMER PLANO CON LA CARA EN SU SITIO (25-12-2026, «the next shop»: al empujar, el cuerpo se inclina medio metro, la cámara miraba a los pies y salía media cara
+ *  cortada por el borde): si la cabeza no cae cerca del centro, el cuadro se corre hasta ella. */
+export function centerHead(c: THREE.PerspectiveCamera, root: THREE.Object3D, slack = 0.16): void {
+  const o = headOf(root); if (!o) return; o.updateWorldMatrix(true, true); const u = o.localToWorld(new THREE.Vector3(0, 0.26, 0)).project(c).x;   // donde está de verdad, con la inclinación del gesto (en reposo no la tiene)
+  if (Math.abs(u) <= slack) return; const e = c.projectionMatrix.elements; e[8] += 0.9 * (u - Math.sign(u) * slack); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }
 export function closeOn(c: THREE.PerspectiveCamera, root: THREE.Object3D, z: number, topPx = CLOSE_TOP, screenH = 1920): boolean {
   const h = headAt(c, root, screenH); if (!h || !(h.top < Infinity)) return false; const e = c.projectionMatrix.elements, dx = -z * h.u, dy = 1 - (2 * topPx) / screenH - z * (1 - (2 * h.top) / screenH);   // NDC' = z·NDC + d
   e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;

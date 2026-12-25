@@ -35,7 +35,9 @@ export function flameGeo(bend = 0.16): THREE.BufferGeometry {
 }
 /** Gota (sudor, lágrimas, agua): redonda por abajo y con punta arriba, 1 de alto. */
 export function dropGeo(): THREE.BufferGeometry {
-  return new THREE.LatheGeometry([[0.001, 0], [0.17, 0.03], [0.29, 0.14], [0.33, 0.29], [0.28, 0.46], [0.17, 0.65], [0.07, 0.84], [0.001, 1]].map(([x, y]) => new THREE.Vector2(x, y)), 12);
+  // perfil suave y 28 lados: con 12, de cerca la gota de sudor salía tallada como un diamante (25-12-2026)
+  const c = new THREE.SplineCurve([[0.001, 0], [0.17, 0.03], [0.29, 0.14], [0.33, 0.29], [0.28, 0.46], [0.17, 0.65], [0.07, 0.84], [0.001, 1]].map(([x, y]) => new THREE.Vector2(x, y)));
+  return new THREE.LatheGeometry(c.getPoints(24).map((p) => new THREE.Vector2(Math.max(0.001, p.x), p.y)), 28);
 }
 /** Raya de velocidad: huso fino de 1 m a lo largo de −z (la cabeza en el origen, la cola detrás). */
 export function streakGeo(): THREE.BufferGeometry {

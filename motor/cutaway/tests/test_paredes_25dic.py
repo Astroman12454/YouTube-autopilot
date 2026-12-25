@@ -120,3 +120,21 @@ def test_cada_tienda_vende_lo_suyo():
     for n, w in want.items():
         t = f"{n} {places[n].get('desc', '')}"
         assert next((k for k, r in pick if r.search(t)), "gems") == w, (n, t)
+
+
+@needs_node
+def test_si_nombra_a_los_de_los_lados_no_se_cierra_sobre_el():
+    """«Three grandmas on your porch», con una a cada lado: el corte de relleno se iba a la cara de él y no quedaba ni una abuela (25-12-2026)."""
+    d = _node("""const s = (n) => NM.starsOf(R.SETS["toon_" + n]().s); const p = s("gtvporch");
+console.log(JSON.stringify({ three: NM.starsTold(p, "THREE GRANDMAS three"), n: p.length, other: NM.starsTold(p, "HUGE MISTAKE huge") }));""")
+    assert d["three"] and d["n"] >= 2 and not d["other"]
+    assert "!told && punch && calm && handy" in TOON and "punch && !told) punchIn(" in TOON
+
+
+def test_el_bigote_es_de_una_pieza_y_la_gota_es_redonda():
+    """Eran dos mechones montados: de cerca, en el cruce salía una elipse a puntos. Y las gotas, de 12 lados, parecían talladas."""
+    hair, fx = ((SRC / n).read_text(encoding="utf-8") for n in ("Hair.ts", "FxShapes.ts"))
+    body = hair[hair.index("export function mustache("):hair.index("export function stacheGeo(")]
+    assert body.count("k.mesh(") == 1 and "stacheGeo(up)" in body
+    drop = fx[fx.index("export function dropGeo("):]
+    assert int(re.search(r"p\.y\)\), (\d+)\)", drop).group(1)) >= 24

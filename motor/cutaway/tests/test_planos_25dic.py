@@ -25,7 +25,7 @@ def test_cada_corte_cambia_de_tamano():
 
 def test_solo_se_acerca_cuando_el_plano_es_de_ellos():
     """Con un grupo, algo del sitio nombrado, una pieza con la que hace algo o un efecto, el corte es el de siempre: no se saca del cuadro lo que se cuenta."""
-    block = TOON[TOON.index("const plainShot = "):TOON.index("if (!done && punch) punchIn(")]
+    block = TOON[TOON.index("const plainShot = "):TOON.index("if (!done && punch && !told) punchIn(")]
     for w in ("!wide", "!crowd", "!naming", "!handy", "!fxKind", "!smash", "!drop", "!ride", "!touched", "q.take", "FULL_FIGURE.has("):
         assert w in block, w
     assert "touching" in block and "gap !== undefined" in block   # los que se tocan salen los dos
@@ -46,3 +46,13 @@ console.log(JSON.stringify({ ok, u: after.u, top: after.top, big: after.r / befo
     assert d["z"] >= _num("SINGLE_MIN") and abs(d["meU"]) < 0.02 and d["out"] > 0.98   # del otro no asoma ni media cara
     assert d["tight"] == 0   # abrazados: el plano sigue siendo de los dos
     assert d["who"] == [1, 0, 0]   # al que reacciona; si están igual, al que no habla
+
+
+@needs_node
+def test_en_el_primer_plano_la_cara_va_centrada_aunque_se_incline():
+    """«The next shop»: empujando, el cuerpo se inclina medio metro y salía media cara cortada por el borde (25-12-2026)."""
+    d = _node("""const k = new R.Kit(); k.s = new THREE.Scene(); const e = R.buildRocco3D(k); k.s.add(e.root); e.root.visible = true; e.pose({ pose: "stand", mood: "smug", bt: 1, fx: 0.34 }, 1, 0, 0, 0); e.root.rotation.z = -0.3; k.s.updateMatrixWorld(true);
+const c = new THREE.PerspectiveCamera(66, 9 / 16, 0.1, 80); c.position.set(0, 1.45, 1.6); c.lookAt(0, 1.5, 0); c.updateProjectionMatrix(); c.updateMatrixWorld(); let h = null; e.root.traverse((o) => { if (!h && o.userData.head) h = o; });
+const at = () => h.localToWorld(new THREE.Vector3(0, 0.26, 0)).project(c).x, a = at(); F.centerHead(c, e.root); console.log(JSON.stringify({ a, b: at() }));""")
+    assert abs(d["a"]) > 0.3 and abs(d["b"]) < 0.3, d
+    assert 'if (move === "face" && !insert && !stF && !stS && cast.length === 1)' in TOON

@@ -135,9 +135,19 @@ export function combHair(k: Maker, head: THREE.Object3D, style: string, color: n
 }
 /** Bigote de dos guías: gordas en el centro y finas en la punta. `up` = las puntas miran arriba (1) o abajo (−1). */
 export function mustache(k: Maker, head: THREE.Object3D, color: number, w: number, x: number, y: number, z: number, up = -1, line = 0.016) {
-  const g = sized(tuftGeo(1, 0.3, 0.34), w, w, w);
-  return [-1, 1].map((s) => { const m = k.mesh(g, color, x - s * w * 0.1, y, z, line, head); m.rotation.set(0, s * 0.2, -s * (Math.PI / 2 + 0.04)); m.scale.set(-s * up, 1, 0.66); return m; });   // sigue la curva de la cara (0,2 rad): con más giro las puntas se hundían
-}
+  const m = k.mesh(sized(stacheGeo(up), w, w, w), color, x, y, z, line, head); return [m]; }
+/** Bigote de una pieza, de punta a punta, con su muesca bajo la nariz (25-12-2026: eran dos mechones montados uno en otro y, de cerca, en el cruce salía una elipse a puntos). */
+export function stacheGeo(up = -1): THREE.BufferGeometry {
+  const key = `stache${up}`, hit = cache.get(key); if (hit) return hit;
+  const N = 18, M = 46, pos: number[] = [], idx: number[] = [], at = (u: number) => { const v = Math.abs(u), X = 0.9 * u; return { x: X, y: up * 0.34 * v * v - 0.04 * v, z: -0.2 * (Math.sqrt(X * X + 0.02) - 0.1414) }; };
+  const rad = (u: number) => { const v = Math.abs(u); return 0.3 * Math.pow(Math.max(0, 1 - Math.pow(v, 1.55)), 0.8) * (0.72 + 0.28 * step(0, 0.24, v)); };
+  for (let j = 1; j < M; j++) { const u = -Math.cos((j / M) * Math.PI) * 0.5 + (j / M - 0.5), c = at(u), d = at(u + 0.004 * (u < 0 ? 1 : -1)), tx = (d.x - c.x) * (u < 0 ? 1 : -1), ty = (d.y - c.y) * (u < 0 ? 1 : -1), L = Math.hypot(tx, ty) || 1, nx = -ty / L, ny = tx / L, r = rad(u);
+    for (let i = 0; i < N; i++) { const a = (i / N) * Math.PI * 2, q = Math.cos(a) * r; pos.push(c.x + nx * q, c.y + ny * q, c.z + Math.sin(a) * r * 0.53); } }
+  const R = M - 1, lo = R * N, hi = lo + 1, A = at(-1), B = at(1); pos.push(A.x, A.y, A.z, B.x, B.y, B.z);
+  for (let j = 0; j < R - 1; j++) for (let i = 0; i < N; i++) { const i2 = (i + 1) % N, a = j * N + i, b = j * N + i2, c = a + N, d = b + N; idx.push(a, b, c, b, d, c); }
+  for (let i = 0; i < N; i++) { const i2 = (i + 1) % N; idx.push(lo, i2, i, (R - 1) * N + i, (R - 1) * N + i2, hi); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); g.setIndex(idx); g.computeVertexNormals();
+  cache.set(key, g); return g; }
 /** Pelo de calvo: la herradura de oreja a oreja por la nuca, que pasa por encima de las orejas (antes, dos bolas como botones). */
 export function fringeGeo(): THREE.BufferGeometry {
   const key = "fringe", hit = cache.get(key); if (hit) return hit;
