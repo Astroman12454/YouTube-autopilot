@@ -61,3 +61,28 @@ def test_both_flows_recover_before_giving_up():
         wf = (base / n).read_text(encoding="utf-8")
         assert "recover_published.py" in wf and "save_published.sh" in wf, n
         assert "git fetch origin renders --depth=1" not in wf, f"{n}: baja la rama entera (más de 1 GB)"
+
+
+def test_status_asks_buffer_once_for_every_video(tmp_path, monkeypatch, capsys):
+    """El cupo de la API es limitado: una llamada para todos los vídeos; la subida directa a YouTube no se pregunta a Buffer."""
+    import buffer_post_status as bps
+    import buffer_posts
+    calls = []
+    monkeypatch.setattr(buffer_posts, "recent_posts", lambda key, extra="": calls.append(1) or {"a": _post("a", "ig", "x"), "b": _post("b", "tt", "x", "sent")})
+    monkeypatch.setattr(bps, "status", lambda i, key: calls.append(i) or {"id": i, "status": "scheduled"})
+    files = []
+    for n, posts in (("v1", {"instagram": {"via": "buffer", "post_id": "a"}, "youtube": {"via": "direct", "post_id": "YT", "url": "https://youtube.com/shorts/YT"}}),
+                     ("v2", {"tiktok": {"via": "buffer", "post_id": "b"}, "instagram": {"via": "buffer", "post_id": "viejo"}})):
+        f = tmp_path / f"{n}.json"; f.write_text(__import__("json").dumps({"episode_id": n, "posts": posts})); files.append(str(f))
+    monkeypatch.setenv("BUFFER_API_KEY", "k"); monkeypatch.setattr(sys, "argv", ["x", *files])
+    bps.main()
+    out = capsys.readouterr().out
+    assert calls == [1, "viejo"] and "== v1" in out and "== v2" in out and "shorts/YT" in out
+
+
+def test_new_files_travel_to_the_other_channel():
+    if not (ROOT / "scripts" / "dev" / "install_motor.py").exists():
+        return   # en ORYNAX no se exporta
+    sys.path.insert(0, str(ROOT / "scripts" / "dev"))
+    import export_motor
+    assert {"publisher/recover_published.py", "scripts/dev/save_published.sh"} <= set(export_motor.FILES)

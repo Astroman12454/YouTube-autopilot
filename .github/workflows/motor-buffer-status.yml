@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       episode:
-        description: "id del episodio o episodes/<id>.json"
+        description: "id del episodio o episodes/<id>.json (varios, separados por espacios)"
         required: true
 
 permissions:
@@ -24,11 +24,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: |
-          ID="$(basename "${{ inputs.episode }}" .json)"
-          # 25-12-2026: sin bajar la rama entera; si published.json se perdió al guardarlo, se rehace con lo que hay en Buffer
-          if ! gh api "repos/${{ github.repository }}/contents/cutaway_out/$ID/published.json?ref=renders" -H "Accept: application/vnd.github.raw" > /tmp/published.json 2>/dev/null; then
-            python3 publisher/recover_published.py "$ID" /tmp/published.json
-            git config user.name "motor-bot"; git config user.email "actions@users.noreply.github.com"
-            bash scripts/dev/save_published.sh "$ID" /tmp/published.json "recuperado de Buffer: $ID"
-          fi
-          python3 publisher/buffer_post_status.py /tmp/published.json
+          git config user.name "motor-bot"; git config user.email "actions@users.noreply.github.com"; FILES=""
+          for E in ${{ inputs.episode }}; do
+            ID="$(basename "$E" .json)"; F="/tmp/$ID.json"
+            # 25-12-2026: sin bajar la rama entera; si published.json se perdió al guardarlo, se rehace con lo que hay en Buffer
+            if ! gh api "repos/${{ github.repository }}/contents/cutaway_out/$ID/published.json?ref=renders" -H "Accept: application/vnd.github.raw" > "$F" 2>/dev/null; then
+              python3 publisher/recover_published.py "$ID" "$F"
+              bash scripts/dev/save_published.sh "$ID" "$F" "recuperado de Buffer: $ID"
+            fi
+            FILES="$FILES $F"
+          done
+          python3 publisher/buffer_post_status.py $FILES

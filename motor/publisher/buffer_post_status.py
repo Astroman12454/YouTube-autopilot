@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Estado de publicaciones en Buffer: SOLO LECTURA (no crea ni cambia nada).
 
-Uso: BUFFER_API_KEY=... python3 publisher/buffer_post_status.py published.json
-Lee los post_id de published.json y muestra el estado y el error de cada red.
+Uso: BUFFER_API_KEY=... python3 publisher/buffer_post_status.py published.json [otro.json …]
+Lee los post_id de cada published.json y muestra el estado y el error de cada red. Una sola llamada para todos (25-12-2026: el cupo de la
+API es limitado y antes era una por red); solo se pregunta uno a uno por los que no estén en los últimos 100.
 """
 import json
 import os
@@ -32,9 +33,19 @@ def main():
     key = (os.environ.get("BUFFER_API_KEY") or "").strip()
     if not key:
         sys.exit("Falta BUFFER_API_KEY")
-    pub = json.load(open(sys.argv[1]))
-    for net, p in pub.get("posts", {}).items():
-        print(net, json.dumps(status(p["post_id"], key) if p.get("post_id") else p, ensure_ascii=False))
+    from buffer_posts import recent_posts
+    try:
+        listed = recent_posts(key)
+    except Exception as err:   # noqa: BLE001 — sin lista, uno a uno
+        print("sin lista de Buffer:", str(err).replace(key, "[OCULTO]"))
+        listed = {}
+    for f in sys.argv[1:]:
+        pub = json.load(open(f))
+        print("==", pub.get("episode_id") or f)
+        for net, p in pub.get("posts", {}).items():
+            own = p.get("post_id") if p.get("via") != "direct" else None   # subida directa: post_id es el vídeo de YouTube, no un post de Buffer
+            n = (listed.get(own) or status(own, key)) if own else p
+            print(net, json.dumps({k: v for k, v in (n or {}).items() if k not in ("metrics", "metricsUpdatedAt", "channelId")}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
