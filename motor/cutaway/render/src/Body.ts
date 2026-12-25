@@ -162,7 +162,7 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
   if (ps === "laugh" && !vr) { const f = laughFold(bt), ha = Math.abs(Math.sin(bt * 10)); torso.rotation.x = -0.18 + 0.62 * f + 0.05 * ha; head.rotation.x = -0.04 * (1 - f) - 0.42 * f - 0.05 * ha; dy += 0.12 * f + 0.025 * ha; }   // se echa atrás a carcajadas y se dobla
   else if (ps === "scream" && mood === "angry") { torso.rotation.x = 0.2 + 0.08 * Math.max(0, Math.sin(bt * 9)); head.rotation.x -= 0.12; torso.rotation.z += 0.014 * Math.sin(t * 44); dy += 0.05 + 0.04 * Math.max(0, Math.sin(bt * 9)); }
   if (p.knock !== undefined && p.knock >= 0) { const im = Math.exp(-p.knock * 8) * Math.sin(Math.min(Math.PI, p.knock * 22) + 0.35); torso.rotation.x -= 0.2 * im; head.rotation.x -= 0.3 * im; head.rotation.z += (p.pair ?? 1) * 0.12 * im; }   // le acaba de llegar un golpe
-  const quiet = !D && !sit && (ps === "stand" || ps === "talk"), mv = vr ? vr.body?.(H) : quiet ? attitudeBody(H) : null;
+  const quiet = !D && !sit && (ps === "stand" || ps === "talk" || (ps === "open_door" && !!p.holds)),   /* ya la tiene abierta: espera, y se le nota */ mv = vr ? vr.body?.(H) : quiet ? attitudeBody(H) : null;
   if (mv) { dx += mv.dx ?? 0; dy += mv.dy ?? 0; }
   if (!sit) plant(q, dx, dy, tap, flat);
   if (mv?.bend) { const lg = (mv.side ?? 1) > 0 ? q.L : q.R, sg = (mv.side ?? 1) > 0 ? -1 : 1, b = mv.bend; lg.hip.rotation.x -= 0.55 * b; lg.knee.rotation.x += 1.1 * b; lg.hip.rotation.z += sg * 0.24 * b; lg.hip.rotation.y += sg * 1.1 * b; flat?.(lg.knee, -(lg.hip.rotation.x + lg.knee.rotation.x), lg.hip.position.y + lg.knee.position.y); }   // la pierna que no carga: rodilla floja y la punta hacia fuera
@@ -184,9 +184,12 @@ function joints(root: THREE.Object3D): THREE.Object3D[] {
 export const BLEND_S = 0.26, BLEND_FAR = 0.15;   // los giros grandes de una articulación tardan hasta BLEND_FAR más: del abrazo a los brazos en alto daba un latigazo (0,95 m en un fotograma)
 const NO_BLEND = new Set(["walk", "run"]);
 /** De un gesto al siguiente sin tirones: durante BLEND_S se calcula también el gesto anterior tal como iba y se pasa de uno a otro. */
-export function blended<Q extends { pose: string; bt: number; from?: string; fromBt?: number; nth?: number; fromNth?: number }, A extends unknown[]>(root: THREE.Object3D, pose: (p: Q, ...a: A) => void) {
+/** Dos nombres para lo mismo: con `phone` salía una tablilla negra escondida en el puño. */
+const SAME_PROP: Record<string, string> = { phone: "smartphone", mobile: "smartphone", cellphone: "smartphone", beer: "beer_mug", pizza: "pizza_slice", icecream: "ice_cream", cake: "cupcake" };
+export function blended<Q extends { pose: string; bt: number; prop?: string; from?: string; fromBt?: number; nth?: number; fromNth?: number }, A extends unknown[]>(root: THREE.Object3D, pose: (p: Q, ...a: A) => void) {
   let js: THREE.Object3D[] | null = null;
   return (p: Q, ...a: A) => {
+    if (p.prop && SAME_PROP[p.prop]) p = { ...p, prop: SAME_PROP[p.prop] };
     if (p.fromBt === undefined || p.from === undefined || p.bt >= BLEND_S + BLEND_FAR || p.bt < 0 || NO_BLEND.has(p.pose) || NO_BLEND.has(p.from)) return pose(p, ...a);
     pose({ ...p, pose: p.from, bt: p.fromBt, nth: p.fromNth ?? p.nth, from: undefined, fromBt: undefined }, ...a);
     const arms = ((root.userData.arms as (ArmP | undefined)[] | undefined) ?? []).filter((A): A is ArmP => !!A?.sh), mine = new Set<THREE.Object3D>(arms.flatMap((A) => [A.sh!, A.el]));

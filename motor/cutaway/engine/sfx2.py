@@ -615,32 +615,80 @@ def camera_moves(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
             S._place(buf, S.whoosh(si * 17 + k, 0.5), start + k * seg - 0.18, 0.11, 0.35 if k % 4 == 0 else -0.35)
 
 
-def _glitch_noise(seed: int) -> np.ndarray:
-    n = int(S.SR * 0.32); r = np.random.default_rng(seed); x = np.zeros(n)
-    for k in range(6):   # ráfagas digitales cortas a distintas alturas
-        a = int(r.uniform(0, n - 1500)); m = int(r.uniform(500, 1500)); t = np.arange(m) / S.SR
-        x[a:a + m] += np.sign(np.sin(2 * np.pi * r.uniform(300, 2400) * t)) * 0.5 * np.exp(-t * 20)
-    return x + S._band(n, 2000, 9000, seed) * 0.25 * np.exp(-np.arange(n) / S.SR * 9)
+def _top(x: np.ndarray) -> np.ndarray:
+    return x / (np.abs(x).max() + 1e-9) * 0.9
 
 
-def _boing(seed: int) -> np.ndarray:
-    n = int(S.SR * 0.5); t = np.arange(n) / S.SR
-    f = 180 + 260 * np.exp(-t * 6) * (1 + 0.3 * np.sin(2 * np.pi * 14 * t))
-    return np.sin(2 * np.pi * np.cumsum(f) / S.SR) * np.exp(-t * 4) * 0.7
+def _wobble(seed: int) -> np.ndarray:
+    """Mareo de dibujos: una nota que sube y baja temblando (los anillos de colores)."""
+    n = _n(0.42); t = np.arange(n) / S.SR; u = t / t[-1]
+    f = (330 + 420 * np.sin(np.pi * u)) * (1 + 0.16 * np.sin(2 * np.pi * 11 * t + seed)); ph = 2 * np.pi * np.cumsum(f) / S.SR
+    return _top((np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.15 * np.sin(3 * ph)) * np.sin(np.pi * np.clip(u * 1.02, 0, 1)) ** 0.7)
 
 
-HUMOR_SOUNDS = {
-    "whippan": lambda b, si, st, d: S._place(b, S.whoosh(si + 501, 0.38), st - 0.08, 0.38, 0.55 * d),
-    "punch": lambda b, si, st, d: (S._place(b, S.whoosh(si + 503, 0.32), st - 0.12, 0.3), S._place(b, S.hit(si + 505), st + 0.12, 0.3)),
-    "spin": lambda b, si, st, d: S._place(b, S.whoosh(si + 507, 0.6), st - 0.12, 0.32, -0.4 * d),
-    "swipe": lambda b, si, st, d: S._place(b, S.whoosh(si + 509, 0.45), st - 0.05, 0.34, 0.6 * d),
-    "glitch": lambda b, si, st, d: S._place(b, _glitch_noise(si + 511), st, 0.22),
-    "iris": lambda b, si, st, d: S._place(b, _boing(si + 513), st + 0.05, 0.3),
+def _iris(seed: int) -> np.ndarray:
+    """El círculo: silbido que baja al cerrarse y «plop» al abrirse sobre la escena nueva (Transitions.tsx: se cierra en el fotograma 8 y se abre en el 9)."""
+    n = _n(0.62); t = np.arange(n) / S.SR; x = np.zeros(n); m = _n(0.24); u = np.arange(m) / m
+    x[:m] += np.sin(2 * np.pi * np.cumsum(1250 * (330 / 1250) ** u * (1 + 0.012 * np.sin(2 * np.pi * 26 * u))) / S.SR) * np.sin(np.pi * u) ** 0.6 * 0.6
+    a = _n(0.3); q = t[: n - a]; x[a:] += np.sin(2 * np.pi * np.cumsum(260 + 620 * (1 - np.exp(-q * 38))) / S.SR) * np.exp(-q * 21) * (1 - np.exp(-q * 900))
+    return _top(x)
+
+
+def _clock_run(seed: int) -> np.ndarray:
+    """El despertador con prisa: tictac que se acelera y se frena con la manecilla."""
+    n = _n(0.55); x = np.zeros(n); m = _n(0.05); q = np.arange(m) / S.SR
+    for k, at in enumerate((0.0, 0.085, 0.15, 0.2, 0.245, 0.29, 0.345, 0.42)):
+        i = _n(at); g = min(m, n - i); c = S._band(m, 2200, 9000, seed + k) * np.exp(-q * 190) + 0.55 * np.sin(2 * np.pi * (2350 if k % 2 else 1850) * q) * np.exp(-q * 130)
+        x[i:i + g] += c[:g] * (1 if k % 2 else 0.8)
+    return _top(x)
+
+
+def _puff(seed: int) -> np.ndarray:
+    """Nube de humo: soplido redondo con su golpe de aire."""
+    n = _n(0.5); t = np.arange(n) / S.SR
+    return _top(S._lp(S._band(n, 120, 2600, seed), 1700) * (1 - np.exp(-t * 130)) * np.exp(-t * 8.5) + 0.5 * np.sin(2 * np.pi * (110 * t - 70 * t ** 2)) * np.exp(-t * 17))
+
+
+def _gloop(seed: int) -> np.ndarray:
+    """Chorreo: el «glup» de lo que cae espeso y un par de goterones después."""
+    n = _n(0.62); x = np.zeros(n)
+    for at, f0, f1, g in ((0.0, 190, 460, 1.0), (0.11, 150, 330, 0.8), (0.34, 300, 720, 0.45), (0.44, 260, 610, 0.35)):
+        i = _n(at); m = min(_n(0.17), n - i); u = np.arange(m) / m
+        x[i:i + m] += g * np.sin(2 * np.pi * np.cumsum(f0 * (f1 / f0) ** (u ** 1.6)) / S.SR) * np.sin(np.pi * u) ** 1.3
+    return _top(x + 0.4 * _pad(squelch(seed), n))
+
+
+def _pad(x: np.ndarray, n: int) -> np.ndarray:
+    return np.pad(x, (0, max(0, n - len(x))))[:n]
+
+
+def _paper(seed: int) -> np.ndarray:
+    """El papel de la serie pasando por delante."""
+    from . import sfx_lib
+    n = _n(0.42); x = sfx_lib.hit("paper_bag", seed, 0.9); u = np.arange(n) / n
+    return _top((S._band(n, 1800, 8000, seed) if x is None else _pad(x, n)) * np.sin(np.pi * u) ** 0.8)
+
+
+HUMOR_SOUNDS = {   # el sonido empieza con la imagen; los golpes, en el fotograma en que el dibujo tapa la pantalla (Transitions.tsx)
+    "whippan": lambda b, si, st, d: S._place(b, S.whoosh(si + 501, 0.38), st - 0.03, 0.38, 0.55 * d),
+    "punch": lambda b, si, st, d: (S._place(b, S.whoosh(si + 503, 0.32), st - 0.12, 0.3), S._place(b, S.hit(si + 505), st + 0.09, 0.3)),
+    "spin": lambda b, si, st, d: (S._place(b, S.whoosh(si + 507, 0.6), st - 0.06, 0.16, -0.4 * d), S._place(b, _clock_run(si + 508), st, 0.3)),
+    "swipe": lambda b, si, st, d: (S._place(b, S.whoosh(si + 509, 0.45), st - 0.05, 0.28, 0.6 * d), S._place(b, _paper(si + 510), st, 0.13, 0.4 * d)),
+    "glitch": lambda b, si, st, d: S._place(b, _wobble(si + 511), st, 0.17),
+    "iris": lambda b, si, st, d: S._place(b, _iris(si + 513), st, 0.24),
     "smash": lambda b, si, st, d: S._place(b, S.hit(si + 515), st, 0.5),
     "blink": lambda b, si, st, d: S._place(b, S.whoosh(si + 517, 0.5) * 0.6, st + 0.05, 0.2),
-    "whipv": lambda b, si, st, d: S._place(b, S.whoosh(si + 519, 0.38), st - 0.04, 0.38),
-    "star": lambda b, si, st, d: (S._place(b, S.whoosh(si + 521, 0.4), st, 0.25), S._place(b, S.sparkle(si + 523), st + 0.2, 0.25)),
+    "whipv": lambda b, si, st, d: S._place(b, S.whoosh(si + 519, 0.38), st - 0.03, 0.38),
+    "star": lambda b, si, st, d: (S._place(b, S.whoosh(si + 521, 0.4), st + 0.12, 0.25), S._place(b, S.sparkle(si + 523), st + 0.05, 0.25)),
+    "poof": lambda b, si, st, d: (S._place(b, _puff(si + 525), st, 0.36), S._place(b, S.sparkle(si + 527), st + 0.2, 0.12)),
+    "splat": lambda b, si, st, d: S._place(b, _gloop(si + 529), st, 0.32),
 }
+
+
+def loop_sound(buf: np.ndarray, si: int, end: float) -> None:
+    """Final en bucle: el barrido con el que la última escena vuelve a la primera (Episode.tsx, LoopIn)."""
+    from cutaway.engine.transitions import LOOP
+    S._place(buf, S.whoosh(si + 531, 0.36), end - LOOP / 30 - 0.02, 0.3, 0.5)
 
 
 def transition_sound(buf: np.ndarray, v: dict, si: int, start: float) -> None:

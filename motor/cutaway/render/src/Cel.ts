@@ -15,7 +15,7 @@ const ID_GLSL = `
 	#ifdef CEL_PAINT
 	gl_FragColor.a = 3.;
 	#endif
-	#ifdef OPAQUE
+	#if defined( OPAQUE ) && ! defined( CEL_PAINT )
 	{ vec3 idc = diffuse;
 	#if defined( USE_COLOR ) || defined( USE_INSTANCING_COLOR ) || defined( USE_BATCHING_COLOR )
 		idc *= vColor.rgb;

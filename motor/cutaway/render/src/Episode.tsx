@@ -1,5 +1,6 @@
 import { karaoke } from "./Karaoke";
 import { setNoCaptions } from "./Framing";
+import { ownsMoon, setStoryMoon } from "./Kin";
 import { ClayCaptions, captionAt } from "./ClayCaptions";
 import { setNarrator, setSecondary } from "./Toon3D";
 import { has, setUpgrades } from "./upgrades";
@@ -17,7 +18,8 @@ import { World } from "./World";
 import { TexDefs } from "./Textures";
 import { CaptionWord, EpisodeProps, Hud, SceneProps } from "./types";
 import { EASE, clamp } from "./util";
-import { HTR, TrFx, TrWrap, trPost, trPre } from "./Transitions";
+import { HTR, TrFx, TrWrap, trAhead, trBehind, trPre } from "./Transitions";
+import { SceneIdCtx } from "./HeroSpot";
 
 // ------------------------------------------------------------------ fuentes locales (OFL), sin red
 const FONTS: [string, string, string][] = [["700", "normal", "montserrat-latin-700-normal"], ["800", "italic", "montserrat-latin-800-italic"],
@@ -175,7 +177,8 @@ const SceneBody: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = 
 /** Barridos, deslizamientos y zooms de entrada con desenfoque de cámara real (@remotion/motion-blur): solo sus primeros
  *  fotogramas, porque cada muestra vuelve a dibujar la escena. `motion_blur: false` en el episodio lo desactiva. */
 const MB_FRAMES = 9;
-const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean; next?: SceneProps; preroll?: boolean }> = ({ s, p, first, next, preroll }) => {
+const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean; next?: SceneProps; preroll?: boolean }> = ({ s, p, first, next, preroll }) => { const id = preroll ? `${s.id}~` : s.id; return <SceneIdCtx.Provider value={id}><SceneIn s={s} p={p} first={first} next={next} preroll={preroll} id={id} /></SceneIdCtx.Provider>; };
+const SceneIn: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean; next?: SceneProps; preroll?: boolean; id: string }> = ({ s, p, first, next, preroll, id }) => {
   const frame = useCurrentFrame();
   const tr = first ? "cut" : ((s.visual as { transition?: string }).transition ?? "fade");
   const body = <SceneBody s={s} p={p} first={first} />;
@@ -184,10 +187,12 @@ const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean; next?: S
   }
   // transiciones del humor (19-12-2026): entra con la suya y sale con la de la siguiente escena
   const nv = next?.visual as { transition?: string; tr_dir?: number } | undefined, sv = s.visual as { tr_dir?: number };
-  if (HTR[tr] || (nv?.transition && HTR[nv.transition])) {
+  const loops = !next && !!p.loop && p.scenes.length > 1 && s.id === p.scenes[p.scenes.length - 1].id;   // la última sale con el barrido del bucle
+  if (HTR[tr] || loops || (nv?.transition && HTR[nv.transition])) {
     // con preroll: la mitad de la transición antes del corte, con la escena nueva quieta en su primer fotograma
-    if (preroll) return <TrWrap inKind={tr} inDir={sv.tr_dir ?? 1} frames={1e9}><Freeze frame={0}>{body}</Freeze></TrWrap>;
-    return <TrWrap inKind={HTR[tr] ? tr : undefined} inDir={sv.tr_dir ?? 1} inOffset={HTR[tr] ? trPre(tr) : 0} outKind={nv?.transition && HTR[nv.transition] ? nv.transition : undefined} outDir={nv?.tr_dir ?? 1} frames={s.frames}>{body}</TrWrap>;
+    if (preroll) return <TrWrap id={id} inKind={tr} inDir={sv.tr_dir ?? 1} frames={1e9}><Freeze frame={0}>{body}</Freeze></TrWrap>;
+    return <TrWrap id={id} inKind={HTR[tr] ? tr : undefined} inDir={sv.tr_dir ?? 1} inOffset={HTR[tr] ? trPre(tr) : 0} outKind={loops ? LOOP_TR : nv?.transition && HTR[nv.transition] ? nv.transition : undefined} outDir={loops ? 1 : nv?.tr_dir ?? 1}
+      frames={s.frames} outAt={loops ? p.total_frames - s.start - LOOP : undefined}>{body}</TrWrap>;
   }
   return body;
 };
@@ -227,11 +232,10 @@ const TeaserOpen: React.FC<{ tz: Teaser; s: SceneProps; p: EpisodeProps }> = ({ 
   </AbsoluteFill>;
 };
 
-const LOOP = 14;
-const LoopIn: React.FC<{ s: SceneProps; p: EpisodeProps }> = ({ s, p }) => {
-  const f = useCurrentFrame();
-  return <AbsoluteFill style={{ opacity: EASE.inOut(clamp(f / (LOOP - 2))) }}><NoTitlesCtx.Provider value={true}><SceneBody s={s} p={p} first /></NoTitlesCtx.Provider></AbsoluteFill>;
-};
+/** FINAL EN BUCLE (25-12-2026): eran 14 fotogramas de fundido, con dos imágenes fantasma una encima de otra en el último medio segundo. Ahora la primera escena entra
+ *  barriendo, como cualquier otra, y se queda en su primer fotograma con su titular: al repetirse el vídeo no se nota el salto. */
+const LOOP_TR = "whippan", LOOP = HTR[LOOP_TR];
+const LoopIn: React.FC<{ s: SceneProps; p: EpisodeProps }> = ({ s, p }) => <><TrWrap id="loop" inKind={LOOP_TR} inDir={1} frames={1e9}><Freeze frame={0}><SceneBody s={s} p={p} first /></Freeze></TrWrap><TrFx kind={LOOP_TR} dir={1} n={p.scenes.length} who={(p as { narrator?: string }).narrator} /></>;
 
 const Title: React.FC<{ text: string; part?: number; frames: number }> = ({ text, part, frames }) => {
   const f = useCurrentFrame();
@@ -314,7 +318,7 @@ const RecFrame: React.FC<{ fps: number; scenes: SceneProps[] }> = ({ fps, scenes
 function overlap(next?: SceneProps) {
   if (!next) return 0;
   const tr = (next.visual as { transition?: string }).transition;
-  return tr === "cut" ? 0 : tr === "morph" ? MORPH : HTR[tr ?? ""] ? trPost(tr!) : FADE;
+  return tr === "cut" ? 0 : tr === "morph" ? MORPH : HTR[tr ?? ""] ? trBehind(tr!) : FADE;
 }
 
 export const Episode: React.FC<EpisodeProps> = (p) => {
@@ -323,6 +327,7 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
   const titleFrames = Math.round((p.title?.seconds ?? 2.4) * p.fps);
   const frame = useCurrentFrame();
   setUpgrades(p.upgrades, frame, p.fps);
+  setStoryMoon(p.scenes.some((s) => { const v = s.visual as { bg?: string; beats?: { bg?: string }[] }; return ownsMoon(v.bg) || (v.beats ?? []).some((b) => ownsMoon(b.bg)); }));
   setNoCaptions(!p.captions);   // sin subtítulos el encuadre usa el hueco de abajo (Framing.NOCAP_K)
   const words = React.useMemo(() => p.scenes.flatMap((s) => s.words ?? []), [p.scenes]);
   setViseme(visemeAt(words, frame));   // forma de la boca del sonido que suena (19-12-2026)
@@ -337,10 +342,10 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
           <Scene s={s} p={p} first={i === 0} next={p.scenes[i + 1]} />
         </Sequence>
       ))}
-      {p.scenes.map((s, i) => { const tv = s.visual as { transition?: string; tr_dir?: number }; return i > 0 && tv.transition && HTR[tv.transition] ? (
+      {p.scenes.map((s, i) => { const tv = s.visual as { transition?: string; tr_dir?: number; tr_tint?: string }; return i > 0 && tv.transition && HTR[tv.transition] ? (
         <React.Fragment key={`tr-${s.id}`}>
-          {trPre(tv.transition) > 0 ? <Sequence from={s.start - trPre(tv.transition)} durationInFrames={trPre(tv.transition)} layout="none"><Scene s={s} p={p} first={false} preroll /></Sequence> : null}
-          <Sequence from={s.start - trPre(tv.transition)} durationInFrames={HTR[tv.transition]} layout="none"><TrFx kind={tv.transition} dir={tv.tr_dir ?? 1} /></Sequence>
+          {trAhead(tv.transition) > 0 ? <Sequence from={s.start - trAhead(tv.transition)} durationInFrames={trAhead(tv.transition)} layout="none"><Scene s={s} p={p} first={false} preroll /></Sequence> : null}
+          <Sequence from={s.start - trPre(tv.transition)} durationInFrames={HTR[tv.transition]} layout="none"><TrFx kind={tv.transition} dir={tv.tr_dir ?? 1} tint={tv.tr_tint} n={i} from={p.scenes[i - 1].id} to={s.id} who={(p as { narrator?: string }).narrator} /></Sequence>
         </React.Fragment>) : null; })}
       {(p as { teaser?: Teaser }).teaser ? <Sequence from={0} durationInFrames={(p as { teaser?: Teaser }).teaser!.frames} layout="none">
         <TeaserOpen tz={(p as { teaser?: Teaser }).teaser!} s={p.scenes[(p as { teaser?: Teaser }).teaser!.scene]} p={p} /></Sequence> : null}

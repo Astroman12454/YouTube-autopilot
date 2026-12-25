@@ -34,14 +34,7 @@ export function fitSeat(seat: THREE.Object3D, root: THREE.Object3D, thigh = 0.08
   seat.scale.set(1, sy, 1);
   if (back) { back.scale.y = 1 / sy; back.position.y = (SEAT_TOP * sy + 0.26) / sy; }   // el respaldo conserva su alto
 }
-export function buildSeat(M: Mat) {
-  const g = new THREE.Group(); g.userData.air = true; g.visible = false; g.name = "silla";
-  // asiento algo más hondo y respaldo más atrás (23-12-2026): el que se sienta apoya los muslos enteros y el respaldo no le corta
-  box(M, 0.5, 0.06, 0.52, 0x8a5a34, 0, 0.45, 0, g);
-  for (const [x, z] of [[-0.21, -0.22], [0.21, -0.22], [-0.21, 0.22], [0.21, 0.22]]) box(M, 0.05, 0.43, 0.05, 0x5a3a22, x, 0.215, z, g);
-  g.userData.back = box(M, 0.5, 0.52, 0.05, 0x8a5a34, 0, 0.74, -0.25, g);
-  return g;
-}
+export { buildSeat, seatKind, seatNamed, type SeatKind } from "./Seats";   // en qué se sienta: Seats.ts
 
 export type DoorKind = "slide" | "swing";
 export function buildDoor(M: Mat, kind: DoorKind, indoor: boolean) {

@@ -131,7 +131,7 @@ def test_a_set_is_the_same_whoever_painted_before(eng):
     """Visto en el vídeo entero: el reno salía o no según qué fotograma hubiera pintado antes la misma pestaña."""
     assert eng["same"][0] == eng["same"][1] and eng["faces"][0] == eng["faces"][1] and len(eng["faces"][0]) == 2
     toon = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
-    assert "setCamAngle(0); setWideFrame(false); freshBeat(); return (SETS[name]" in toon
+    assert "setCamAngle(0); setWideFrame(false); freshBeat(); setSnowfall(snowing); try { return (SETS[name]" in toon and "finally { setSnowfall(false); }" in toon
     assert "const shot = useMemo(() => (mine()," in toon and "const saidSide = useMemo(() => (mine()," in toon
 
 

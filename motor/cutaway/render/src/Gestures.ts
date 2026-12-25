@@ -163,7 +163,7 @@ export const hammerUp = (bt: number) => { const c = (Math.max(0, bt) * HAMMER_HZ
  *  en los planos medios no se veían; hablando, el brazo del objeto se estiraba hacia un lado, y el micro y el megáfono no se acercaban a la
  *  boca. Ahora lo lleva con el codo doblado delante de la barriga, la otra mano gesticula, y al micro se le habla. Lo que cuelga (bolsas,
  *  regadera, caña, luces) sigue colgando. */
-const HANG_LOW = new Set(["bag", "trash_bag", "string_lights", "watering_can", "fishing_rod", "pbank", "flag", "sign", "bat", "ruler", "clipboard", "selfie", "banana"]);
+const HANG_LOW = new Set(["bag", "trash_bag", "watering_can", "fishing_rod", "catch_net", "pbank", "flag", "sign", "bat", "ruler", "clipboard", "selfie", "banana"]);
 export const SPEAK_PROPS = new Set(["mic", "megaphone"]), SPEAK_POSES = new Set(["talk", "stand", "shrug", "point", "scream", "laugh", "look"]);
 const HELD_FLAT = new Set(["smartphone", "phone", "phone_light", "phone_dead", "card", "scanner", "paddle", "diploma"]);   // siguen a la mano: algo más bajos, para que se les vea la cara
 export function holdOne({ p, q, t, e, open }: H, ps: string) {
@@ -239,9 +239,9 @@ export const DUO: Record<string, Duo> = {
     hands: ({ p, q, sd, gap, wrap, k, cam, back, cs, bs, bt }) => { const d = Math.abs(Math.sin(bt * 7.5)); void wrap; handTo(back, near(q, sd * (gap - 0.2), 1.13 + 0.1 * d, 0.1), bs, k, V(0.8, -0.6, 0)); if (!p.prop) handTo(cam, near(q, -sd * 0.1, 0.84, 0.34), cs, 0.85 * k, V(1, -0.3, -0.2)); } },
 };
 /** SUJETAR LA PUERTA (25-12-2026, «you're holding the door for a guy»: la puerta estaba abierta sola y él, a su lado, señalando). Con `holds` la
- *  mano derecha está siempre agarrada al canto, haga lo que haga el resto: lo que se hacía con esa mano pasa a la otra. HOLD = dónde queda el
- *  canto de la puerta (m, desde sus pies; el sitio lo coloca con `near` y `nz`). */
-export const HOLD: [number, number, number] = [0.66, 0.98, 0.06], TO_LEFT = new Set(["wave", "point", "give", "grab", "phone", "thumbs_up", "punch", "salute", "drink", "eat", "scream", "finger_pull"]);
+ *  mano derecha está siempre agarrada al tirador, haga lo que haga el resto: lo que se hacía con esa mano pasa a la otra. HOLD = dónde queda el
+ *  tirador de la puerta (m, desde sus pies; el sitio lo coloca con `near` y `nz`). */
+export const HOLD: [number, number, number] = [0.555, 0.98, 0.075], TO_LEFT = new Set(["wave", "point", "give", "grab", "phone", "thumbs_up", "punch", "salute", "drink", "eat", "scream", "finger_pull"]);
 export function holdDoor(H: { q: BodyParts; bt: number }, ps: string) {
   const { q } = H; if (!q.RA?.sh || !q.LA?.sh) return;
   if (TO_LEFT.has(ps)) ([[q.RA.sh, q.LA.sh], [q.RA.el, q.LA.el]] as const).forEach(([r, l]) => l.quaternion.set(r.quaternion.x, -r.quaternion.y, -r.quaternion.z, r.quaternion.w));
@@ -254,7 +254,7 @@ export const rocked = (pose: string, bt: number) => { const on = sm(bt / 0.15); 
   if (pose === "shove") { const u = bt - SHOVE_AT; return u < 0 ? 0 : -0.22 * Math.exp(-u * 3) * Math.cos(u * 8); } if (pose === "hug") return 0.045 * on * (1 + 0.6 * Math.max(0, Math.sin(bt * 3.1))); if (pose === "pat") return -0.02 * Math.abs(Math.sin(bt * 7.5)); return 0; };
 export const JAB_HZ = 2.3;
 export const jab = (bt: number) => { const c = Math.max(0, bt - 0.12) * JAB_HZ, i = Math.floor(c), u = c - i; return { x: bt < 0.12 ? 0 : u < 0.16 ? sm(u / 0.16) : u < 0.34 ? 1 : 1 - sm((u - 0.34) / 0.5), i }; };
-const tug = (bt: number) => { const u = (Math.max(0, bt) % 0.95) / 0.95; return sm((u - 0.3) / 0.18) * (1 - sm((u - 0.72) / 0.26)); };
+export const tug = (bt: number) => { const u = (Math.max(0, bt) % 0.95) / 0.95; return sm((u - 0.3) / 0.18) * (1 - sm((u - 0.72) / 0.26)); };
 export const JAB_T0 = 0.12 + 0.16 / JAB_HZ;   // s: cuándo llega el primer puñetazo
 /** Segundos desde el último puñetazo que ha llegado (o desde el último de cada `every`); −1 si aún no ha llegado ninguno. */
 export const jabHit = (bt: number, every = 1) => { const n = Math.floor((bt - JAB_T0) * JAB_HZ); return n < 0 ? -1 : bt - JAB_T0 - (n - (n % every)) / JAB_HZ; };
@@ -275,6 +275,8 @@ function handToFloor(q: BodyParts, A: Arm | undefined, sd: number, fwd: number, 
   w.addScaledVector(f, fwd); w.y = lift; q.torso.worldToLocal(w); handTo(A, w, sd, k, V(0.5, 0, -1));
 }
 export const KNEEL_DROP = 0.345, SIT_DROP_G = 0.3;
+/** De qué manera se sienta esta vez (25-12-2026: contento se sentaba siempre igual, con las manos en las rodillas): va cambiando cada vez que se sienta en el vídeo. */
+const sitWay = (p: GP) => { const q = p as GP & { nth?: number; vs?: number }; return ((q.nth ?? 0) + (q.vs ?? 0)) % 4; };
 export const FALL_AT = 0.38;   // s: cuándo da con la espalda en el suelo (el golpe de sonido va ahí)
 export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: number, S: number) => void) => boolean> = {
   /** RESBALÓN: los pies se van, vuela tumbándose de lado (atravesado en pantalla, con la cara al público), rebota dos veces y patalea. */
@@ -311,6 +313,12 @@ export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: num
     } else if (mood === "stoned") {   // derretido en la silla
       q.torso.rotation.set(-0.3 + breathe, 0, 0.1 * Math.sin(t * 0.9)); q.head.rotation.x += 0.12; q.head.rotation.z += 0.14 * Math.sin(t * 0.9 - 0.8); legs(q, [-1.38, -0.3, 1.18], [-1.38, 0.3, 1.18]);
       handTo(q.LA, V(-0.28, -0.06, 0.24), -1); if (hold) cup(); else handTo(q.RA, V(0.28, -0.06, 0.24), 1);
+    } else if (sitWay(p) === 1 && !hold) {   // a gusto: echado hacia atrás, las manos detrás de la cabeza y el tobillo sobre la rodilla, moviendo el pie
+      q.torso.rotation.set(-0.24 + breathe, 0.06 * n, 0); q.head.rotation.x += 0.17; legs(q, [-1.5, 0.12, 1.5], [-1.77, 0.32, 0.95 + 0.09 * Math.sin(t * 4.4)]); q.R.hip.rotation.y = -0.72;
+      handTo(q.LA, V(-0.29, 1.0, -0.12), -1, 1, V(1, 0.3, 0.15)); handTo(q.RA, V(0.29, 1.0, -0.12), 1, 1, V(1, 0.3, 0.15));
+    } else if (sitWay(p) === 3 && !hold) {   // embobado: los codos en las rodillas y la barbilla en los puños, balanceando los pies
+      const sw = 0.2 * Math.sin(t * 2.6); q.torso.rotation.set(0.36 + breathe, 0, 0.03 * n); q.head.rotation.x = -0.3 + 0.03 * Math.sin(t * 1.6); q.head.rotation.z += 0.07 * Math.sin(t * 1.1); legs(q, [-1.5, -0.12, 1.5 - Math.max(0, sw)], [-1.5, 0.12, 1.5 - Math.max(0, -sw)]);
+      handTo(q.LA, V(-0.13, 0.62, 0.4), -1, 1, V(0.7, -1, 0.3)); handTo(q.RA, V(0.13, 0.62, 0.4), 1, 1, V(0.7, -1, 0.3));
     } else {   // atento: se inclina hacia quien habla, balancea los pies y gesticula
       const sw = 0.16 * Math.sin(t * 3.1); q.torso.rotation.set(0.1 + 0.06 * talk + breathe, 0.12 * n, 0.04 * Math.sin(t * 1.3)); legs(q, [-1.5, -0.1, 1.5 - Math.max(0, sw)], [-1.5, 0.1, 1.5 - Math.max(0, -sw)]);
       say(q.LA, -1, 2.4); if (hold) cup(); else say(q.RA, 1, 0);
@@ -383,3 +391,16 @@ export function duo(h: H, ps: string): { body: () => number; hands: () => void }
   return { body: () => { h.q.body.rotation.y = mix(h.p.turn ?? 0, d.sd * yaw, d.k); return D.body?.(d) || 0; }, hands: () => { duoOf(h); D.hands(d); } };
 }
 export { fold as laughFold };
+
+/** EL QUE ESTÁ SENTADO TAMBIÉN REACCIONA (25-12-2026: en la mesa, la clase o la sala de juntas, «everyone cheers» y los sentados seguían con las manos en las rodillas; el que «bailaba»,
+ *  tumbado encima de la mesa). Con el culo en la silla: brazos arriba, palmas, risa con palmada en la rodilla, dedo que señala o manos a la cabeza. Devuelve la cabezada y sus manos. */
+const SEAT_DO: Record<string, string> = { cheer: "cheer", dance: "cheer", flex: "cheer", dance_cup: "cup", toast: "cup", laugh: "laugh", laugh_cup: "laugh", laugh_coffee: "laugh", clap: "clap", point: "point", panic: "panic", papers_drop: "panic", popcorn_drop: "panic", cup_drop: "panic" };
+export function seatedAct(role: string, [LA, RA]: [Arm, Arm], t: number, bt: number, i: number): { nod: number; hands: [Arm, number, Grip, number, number, number][] } | null {
+  const a = SEAT_DO[role]; if (!a) return null; const u = Math.min(1, Math.max(0, (bt - 0.06 * (i % 4)) / 0.28)), k = u * u * (3 - 2 * u), out = V(1, -0.35, -0.2), w = (sd: number) => 0.5 + 0.5 * Math.sin(t * 6.2 + 0.8 * sd + i * 1.7), cup = /cup|coffee|toast/.test(role) && a !== "panic";
+  if (a === "cheer") { handTo(LA, V(-0.45, 1.0 + 0.17 * w(-1), 0.2), -1, k, out); handTo(RA, V(0.45, 1.0 + 0.17 * w(1), 0.2), 1, k, out); return { nod: -0.1, hands: [[LA, -1, "fist", 0, 0, 1], [RA, 1, "fist", 0, 0, 1]] }; }
+  if (a === "cup") { handTo(RA, V(0.42, 0.92 + 0.08 * w(1), 0.34), 1, k, out); return { nod: -0.08, hands: [] }; }
+  if (a === "clap") { const o = 0.03 + 0.15 * Math.abs(Math.sin(t * 8 + i)); handTo(LA, V(-o, 0.56, 0.44), -1, k, out); handTo(RA, V(o, 0.58, 0.44), 1, k, out); return { nod: 0, hands: [[LA, -1, "flat", -1, 0.2, 0], [RA, 1, "flat", -1, 0.2, 0]] }; }
+  if (a === "laugh") { const slap = Math.abs(Math.sin(t * 4.6 + i)); if (!cup) handTo(RA, V(0.08, 0.3, 0.38), 1, k, out); handTo(LA, V(-0.3, 0.06 + 0.2 * slap, 0.46), -1, k, out); return { nod: 0.12 + 0.05 * Math.sin(t * 15 + i), hands: [[LA, -1, "flat", 0, -1, 0], [RA, 1, "open", 0, 0, -1]] }; }
+  if (a === "point") { handTo(RA, V(0.24, 0.72 + 0.03 * w(1), 0.6), 1, k, out); return { nod: 0, hands: [] }; }
+  const f = 0.02 * Math.sin(t * 17 + i); handTo(LA, V(-0.37 + f, 1.12, 0.18), -1, k, out); handTo(RA, V(0.37 + f, 1.12, 0.18), 1, k, out); return { nod: 0.06 * Math.sin(t * 13), hands: [[LA, -1, "open", -1, 0, 0], [RA, 1, "open", -1, 0, 0]] };
+}

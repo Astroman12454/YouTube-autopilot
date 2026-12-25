@@ -206,6 +206,6 @@ def test_sets_are_complete_3d_rooms_and_surroundings():
     indoor = re.findall(r'"(toon_\w+)"', re.search(r"const INDOOR = new Set\(\[(.*?)\]\)", src).group(1))
     rooms = re.search(r"const ROOMS: Record<string, RoomDef> = \{(.*?)\n\};", src, re.S).group(1)
     assert all(f"{n}:" in rooms for n in indoor), "cada interior necesita su sala completa en ROOMS"
-    assert "if (indoor) { ROOM_NAME = toonBase(name); completeRoom(" in src and "voidCheck(name, b)" in src
+    assert "if (indoor) { indoorFloors(k, name); ROOM_NAME = toonBase(name); completeRoom(" in src and "voidCheck(name, b)" in src
     assert "confine(c.position, room)" in src                                   # la cámara no sale de la sala
     assert "a = -Math.PI + (2 * Math.PI * i) / 30" in src                       # colinas en los 360°

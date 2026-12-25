@@ -1138,7 +1138,7 @@ POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance",
 PANTS = ("soiling", "soiled")
 FLY = ("up", "hover", "launch", "land", "sputter", "crash")   # = Flight.FLY (22-12-2026): vuela con los sopladores de la armadura casera   # pantalón manchado (21-12-2026): crece en el beat / ya está
 GAITS = ("waddle",)   # andar de pato con pose walk (21-12-2026)
-HUMOR_TR = ("cut", "auto", "whippan", "punch", "spin", "swipe", "glitch", "iris", "smash", "blink", "whipv", "star")   # transiciones del humor (19-12-2026)
+HUMOR_TR = ("cut", "auto", "whippan", "punch", "spin", "swipe", "glitch", "iris", "smash", "blink", "whipv", "star", "poof", "splat")   # transiciones del humor (19-12-2026)
 _KIT_INDOOR: dict[str, bool] | None = None
 
 
@@ -2015,7 +2015,7 @@ _SEEN = (
     ("gritar", r"\b(?:scream(?:s|ed|ing)?|yell(?:s|ed|ing)?|shriek(?:s|ed)?)\b", ("scream", "panic"), (), (), (), '"pose": "scream"'),
     ("esconderse", r"\b(?:hides?|hid|hiding|sneak(?:s|ed)?|snuck|tiptoe(?:s|d)?|creeps?|crept)\b", ("hide", "sneak"), (), (), (), '"pose": "hide" o "sneak"'),
     ("comer", r"\b(?:eats?|ate|eating|bites?|bit|swallow(?:s|ed)?|devour(?:s|ed)?|chew(?:s|ed)?)\b",
-     ("eat",), (), (), ("powerup", "eating_contest", "bbq", "date"), '"pose": "eat" (lleva hamburguesa; otro objeto con "prop")'),
+     ("eat",), (), (), ("powerup", "eating_contest", "bbq", "date"), '"pose": "eat" (come lo que nombra la frase; si no nombra nada, hamburguesa; otra cosa con "prop")'),
     ("beber", r"\b(?:drinks?|drank|drinking|sip(?:s|ped)?|chug(?:s|ged)?)\b", ("drink",), (), (), ("party", "bbq", "date"), '"pose": "drink" (botella; vaso con "prop": "cup")'),
     ("sentarse", r"\b(?:sits?|sat) (?:down|on|in|at|next|there|here)\b", ("sit", "stand_up"), (), ("ride",), ("date", "flight", "trial", "doctor"), '"pose": "sit" (aparece su silla)'),
     ("dormir / desmayarse", r"\b(?:sleeps?|slept|naps?|napped|pass(?:es|ed)? out|faint(?:s|ed)?|fall(?:s)? asleep|fell asleep|wakes? up|woke up|knocked out)\b",

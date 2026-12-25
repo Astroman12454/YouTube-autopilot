@@ -86,6 +86,11 @@ export function headAt(c: THREE.PerspectiveCamera, root: THREE.Object3D, screenH
   const h = headOf(root); if (!h) return null; return atRest(root, () => { h.updateWorldMatrix(true, true); const s = h.getWorldScale(new THREE.Vector3()).x, p = h.localToWorld(new THREE.Vector3(0, 0.26, 0)), u = p.clone().project(c).x, right = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion);
     return { u, r: Math.abs(p.addScaledVector(right, 0.47 * s).project(c).x - u), top: headTopPx(c, h, screenH) }; });
 }
+/** Dónde está la cara AHORA, con su gesto (−1…1, y la media anchura): el centro de las transiciones (HeroSpot.tsx). */
+export function headSpot(c: THREE.PerspectiveCamera, root: THREE.Object3D | null | undefined): { u: number; v: number; r: number } | null {
+  const h = root?.visible ? headOf(root) : null; if (!h) return null; h.updateWorldMatrix(true, false); const s = h.getWorldScale(new THREE.Vector3()).x, p = h.localToWorld(new THREE.Vector3(0, 0.26, 0)), q = p.clone().project(c); if (!(q.z > -1 && q.z < 1)) return null;
+  return { u: q.x, v: q.y, r: Math.abs(p.addScaledVector(new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion), 0.47 * s).project(c).x - q.x) };
+}
 /** PRIMER PLANO CON LA CARA EN SU SITIO (25-12-2026, «the next shop»: al empujar, el cuerpo se inclina medio metro, la cámara miraba a los pies y salía media cara
  *  cortada por el borde): si la cabeza no cae cerca del centro, el cuadro se corre hasta ella. */
 export function centerHead(c: THREE.PerspectiveCamera, root: THREE.Object3D, slack = 0.16): void {
@@ -95,6 +100,17 @@ export function closeOn(c: THREE.PerspectiveCamera, root: THREE.Object3D, z: num
   const h = headAt(c, root, screenH); if (!h || !(h.top < Infinity)) return false; const e = c.projectionMatrix.elements, dx = -z * h.u, dy = 1 - (2 * topPx) / screenH - z * (1 - (2 * h.top) / screenH);   // NDC' = z·NDC + d
   e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
 }
+/** LO QUE ACABA DE COGER, DENTRO (25-12-2026: la caña, la ristra de luces y la bolsa salían por primera vez en un plano de medio cuerpo y se quedaban fuera del cuadro). El plano se
+ *  cierra solo hasta donde cabe el objeto (casi dos tercios de él, entre el titular y los subtítulos); si no cabe ni así, 0: se queda en el plano abierto. */
+const SEE_B = new THREE.Box3(), SEE_V = new THREE.Vector3();
+export function zoomSeeing(c: THREE.PerspectiveCamera, root: THREE.Object3D, obj: THREE.Object3D, z: number, topPx = CLOSE_TOP, screenH = 1920): number {
+  const h = headAt(c, root, screenH); if (!h || !z) return z; obj.updateWorldMatrix(true, true); SEE_B.setFromObject(obj); if (SEE_B.isEmpty()) return z;
+  let u0 = 9, u1 = -9, y0 = 9e4, y1 = -9e4; for (let i = 0; i < 8; i++) { SEE_V.set(i & 1 ? SEE_B.max.x : SEE_B.min.x, i & 2 ? SEE_B.max.y : SEE_B.min.y, i & 4 ? SEE_B.max.z : SEE_B.min.z).project(c); const y = ((1 - SEE_V.y) / 2) * screenH; u0 = Math.min(u0, SEE_V.x); u1 = Math.max(u1, SEE_V.x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const part = (a: number, b: number, lo: number, hi: number) => Math.max(0, Math.min(b, hi) - Math.max(a, lo)) / Math.max(1e-6, b - a);
+  for (let q = z; q > 1.1; q -= 0.06) if (part(q * (u0 - h.u), q * (u1 - h.u), -0.98, 0.98) * part(topPx + q * (y0 - h.top), topPx + q * (y1 - h.top), 560, 1480) >= SEE_MIN) return q;
+  return 0;
+}
+export const SEE_MIN = 0.62;
 /** CORTE A LO QUE PASA AL LADO (25-12-2026, vídeo de la gata: en «…off the table» el corte de relleno se acercaba a él y el vaso que se cae se salía del plano; en
  *  «now it's a chair», media silla fuera). Cuando el sitio le pone algo al lado (`near`) y la frase habla de ESO, el corte va a eso, entero y centrado entre el titular
  *  y los subtítulos, como en una serie. */
@@ -143,13 +159,13 @@ export const OVERLAY_SAFE_Y = 905;   // el rótulo acaba en y ≈ 885; + 20 px d
  *  más alto en pantalla de todas las piezas visibles de la cabeza (gorra, sombrero, orejas y pelo incluidos). */
 const HB = new THREE.Box3(), HV = new THREE.Vector3();
 /** El sombrero sí puede asomar por detrás del titular (24-12-2026): contándolo entero, un gorro de Papá Noel bajaba toda la imagen y los pies se salían. */
-export const HAT_BEHIND = 0.45;   // parte del alto del sombrero que puede quedar detrás del titular
+export const HAT_BEHIND = 0.45;   // parte del alto del sombrero que puede quedar detrás del titular (lo que importa que se vea entero, como el pájaro en su nido, lleva `whole`)
 export function headTopPx(c: THREE.PerspectiveCamera, head: THREE.Object3D, screenH = 1920): number {
   let top = Infinity;
   const walk = (o: THREE.Object3D) => {
     if (!o.visible) return;
     const up = o !== head ? (o.userData.donUp as number) || 0 : 0; if (up) { o.position.y -= up; o.updateMatrixWorld(true); }   // el gorro que aún baja cuenta donde se va a quedar: si no, la imagen entera subía con él
-    if (o.userData.addon && o !== head) { const keep = top; top = Infinity; o.children.forEach(walk); const y = top; top = keep; if (y < Infinity) { const base = (1 - o.getWorldPosition(HV).project(c).y) / 2 * screenH; top = Math.min(top, y + HAT_BEHIND * Math.max(0, base - y)); } if (up) { o.position.y += up; o.updateMatrixWorld(true); } return; }
+    if (o.userData.addon && o !== head) { const keep = top; top = Infinity; o.children.forEach(walk); const y = top; top = keep; if (y < Infinity) { const base = (1 - o.getWorldPosition(HV).project(c).y) / 2 * screenH; top = Math.min(top, y + (o.userData.whole ? 0 : HAT_BEHIND) * Math.max(0, base - y)); } if (up) { o.position.y += up; o.updateMatrixWorld(true); } return; }
     const m = o as THREE.Mesh;
     if (m.isMesh && m.geometry) {
       if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();

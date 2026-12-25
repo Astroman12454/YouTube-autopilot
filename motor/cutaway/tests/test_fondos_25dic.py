@@ -1,94 +1,181 @@
-"""Segunda tanda del acabado de serie (24/25-12-2026, Luis: «las acciones, los escenarios, los personajes, toda esa parte mírala hasta el más mínimo detalle»):
-fondos pintados con luz de ventana, suelos de interior, zapatos, orejas, coletas, humo de dibujo y una línea sin dientes ni recuadros."""
+"""CIELO, TIEMPO, SUELOS Y FONDOS DE SERIE (25-12-2026; Luis: «cómo se ven los objetos, los fondos, los suelos, el cielo, las nubes, el sol, la luna»).
+
+Cada prueba guarda algo que se vio en pantalla: garabatos dentro de los árboles lejanos, hierba que eran pinchos con falda, flores que parecían huevos fritos, pinos verdes en
+la nieve, dos lunas, charcos en la arena, céspedes de neón, la oreja hecha un borrón y dos planos seguidos iguales en el mismo sitio."""
 import json
 import re
-import subprocess
 from pathlib import Path
 
-import pytest
+from .test_grupos_25dic import _node, needs_node
 
-RENDER = Path(__file__).resolve().parents[1] / "render"
-needs_node = pytest.mark.skipif(not (RENDER / "node_modules/esbuild").exists(), reason="sin node_modules (la sincronización con Rocco no los instala)")
-SRC = RENDER / "src"
-src = lambda n: (SRC / n).read_text(encoding="utf-8")
-JS = r"""
-import { build } from "esbuild"; import path from "node:path"; import { mkdtempSync } from "node:fs"; import os from "node:os"; import { pathToFileURL } from "node:url";
-const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true });
-globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
-const out = path.join(mkdtempSync(path.join(os.tmpdir(), "fon-")), "s.mjs");
-await build({ stdin: { contents: 'export {cartoonShoe, footprint} from "./Shoes"; export {curvedPatch, chinBeard, cartoonEar} from "./HeadBits"; export {ponyGeo, hairGeo, CUTS} from "./Hair"; export {puff} from "./FxShapes"; export * as THREE from "three";', resolveDir: path.resolve("src"), loader: "ts" }, bundle: true, format: "esm", platform: "node", outfile: out, logLevel: "error" });
-const M = await import(pathToFileURL(out).href), { THREE } = M, res = {};
-const k = { mesh: (g, c, x, y, z, l, p) => { const m = new THREE.Mesh(g, new THREE.MeshToonMaterial({ color: c })); m.position.set(x, y, z); p.add(m); return m; } };
-// cuántos triángulos miran hacia donde dice su normal, y cuántas aristas quedan sueltas (cerrado = ninguna)
-const check = (g) => { const P = g.attributes.position, N = g.attributes.normal, I = g.index, n = I ? I.count : P.count, at = (i) => (I ? I.getX(i) : i), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), m = new THREE.Vector3(), E = new Map(); let good = 0, all = 0;
-  const key = (i) => [P.getX(i), P.getY(i), P.getZ(i)].map((v) => Math.round(v * 2e4)).join(",");
-  for (let i = 0; i < n; i += 3) { const [x, y, z] = [at(i), at(i + 1), at(i + 2)]; a.fromBufferAttribute(P, x); b.fromBufferAttribute(P, y); c.fromBufferAttribute(P, z); m.fromBufferAttribute(N, x).add(new THREE.Vector3().fromBufferAttribute(N, y)).add(new THREE.Vector3().fromBufferAttribute(N, z));
-    const f = b.clone().sub(a).cross(c.clone().sub(a)); if (f.length() < 1e-10) continue; all++; if (f.dot(m) > 0) good++; const q = [key(x), key(y), key(z)]; for (let j = 0; j < 3; j++) { const u = q[j], v = q[(j + 1) % 3]; if (u === v) continue; const e = u < v ? u + "|" + v : v + "|" + u; E.set(e, (E.get(e) ?? 0) + 1); } }
-  g.computeBoundingBox(); const B = g.boundingBox; return { good: good / all, open: [...E.values()].filter((v) => v % 2).length, box: [B.min.x, B.max.x, B.min.y, B.max.y, B.min.z, B.max.z] }; };
-for (const [n, o] of [["bota", { w: 0.098, z0: -0.1, z1: 0.245, bottom: -0.36, color: 0x7a4a22 }], ["pata", { w: 0.09, z0: -0.085, z1: 0.215, bottom: -0.31, color: 0x222226, paw: true }]]) { const g = new THREE.Group(); M.cartoonShoe(k, g, o); g.updateMatrixWorld(true); const B = new THREE.Box3().setFromObject(g); const parts = []; g.traverse((m) => { if (m.isMesh) parts.push(check(m.geometry)); }); res[n] = { low: B.min.y, z: [B.min.z, B.max.z], w: B.max.x - B.min.x, parts, n: parts.length }; }
-res.pony = check(M.ponyGeo()); res.beard = check(M.chinBeard(0.306)); { const g = M.curvedPatch(0.3225, 0.21, 0.108, 0.87), P = g.attributes.position; let far = 0; for (let i = 0; i < P.count; i++) far = Math.max(far, Math.abs(Math.hypot(P.getX(i), P.getY(i), P.getZ(i)) - 0.3225)); res.patch = { far, ...check(g) }; }
-{ const h = new THREE.Group(), e = M.cartoonEar(k, h, -0.29, 0.29, 0.06, 0xf2b88f); res.ear = { inner: e.children.length, paint: "CEL_PAINT" in (e.children[0].material.defines ?? {}) }; }
-{ const g = new THREE.Group(), m = M.puff(g, 1, 0.2, 0xffffff); res.puff = { extra: "CEL_EXTRA" in m.material.defines, toon: "TOON" in m.material.defines, shadow: m.castShadow }; }
-console.log(JSON.stringify(res));
-"""
-
-
-def run():
-    out = subprocess.run(["node", "--input-type=module", "-e", JS], cwd=RENDER, capture_output=True, text=True, timeout=300)
-    assert out.returncode == 0, out.stderr[-1500:]
-    return json.loads(out.stdout.strip().splitlines()[-1])
+SRC = Path(__file__).resolve().parents[1] / "render/src"
+read = lambda n: (SRC / n).read_text(encoding="utf-8")   # noqa: E731
 
 
 @needs_node
-def test_shoes_ears_and_hair_are_well_made():
-    r = run()
-    for n, bottom in (("bota", -0.36), ("pata", -0.31)):
-        assert abs(r[n]["low"] - bottom) < 0.002, (n, r[n])                     # la suela, a la misma altura que antes: los pies no flotan ni se hunden
-        for p in r[n]["parts"]:
-            assert p["good"] > 0.985 and p["open"] == 0, (n, p)                  # cerrado y mirando hacia fuera: un agujero sale como un punto de tinta
-    assert r["pata"]["n"] == 5                                                    # empeine, tres dedos y planta
-    assert r["pony"]["good"] > 0.97 and r["pony"]["open"] == 0
-    assert r["pony"]["box"][1] > 1.1                                              # la coleta sale por un lado de la cabeza: por detrás no se veía de frente
-    assert r["beard"]["good"] > 0.99 and r["patch"]["far"] < 1e-4                 # parche cosido a la curva de la gorra
-    assert r["ear"] == {"inner": 1, "paint": True}
-    assert r["puff"] == {"extra": True, "toon": True, "shadow": False}
+def test_los_fondos_lejanos_se_pintan_por_orden():
+    """A 150 m la profundidad no distingue milímetros: las piezas de una capa no se comparan entre sí, y las capas van de la más lejana a la más cercana."""
+    d = _node("""const res = {}; for (const k of ["hills", "city", "desert", "sea"]) { const g = MOD.CS.farBackdrop(k, 0x7cc95a, 0xdff1ff, 5); const paint = [], depth = []; g.children.forEach((m) => { if (m.userData.fondo) depth.push(m); else paint.push(m); });
+  const far = (m) => { const p = m.geometry.attributes.position; let r = 0; for (let i = 0; i < p.count; i += 7) r = Math.max(r, Math.hypot(p.getX(i), p.getZ(i))); return r; }, layers = paint.filter((m) => !m.userData.luces);
+  res[k] = { n: layers.length, writes: paint.some((m) => m.material.depthWrite), order: layers.map((m) => [Math.round(far(m)), m.renderOrder]), depth: depth.map((m) => [m.material.colorWrite, m.material.depthWrite, m.renderOrder]), tri: layers.reduce((q, m) => q + m.geometry.index.count / 3, 0) }; }
+console.log(JSON.stringify(res));""", 'export * as CS from "./ClaySky";')
+    for k, q in d.items():
+        assert not q["writes"], k
+        assert len(q["depth"]) == q["n"] and all(not c and w and o > -1 for c, w, o in q["depth"]), k   # y luego apuntan lo lejos que están, después de pintar
+        o = [b for _, b in sorted(q["order"], reverse=True)]
+        assert o == sorted(o) and max(o) < -1, (k, q["order"])   # la más lejana, primero
+        assert 200 < q["tri"] < 40000, (k, q["tri"])
 
 
-def test_rooms_with_windows_get_an_indoor_floor():
-    """Las salas con ventanas llevaban el suelo de la calle: tierra con manchas de dos metros o losas de hormigón con grietas."""
-    k, g, t = src("KitSets.ts"), src("Ground.ts"), src("Toon3D.tsx")
-    i = k.index("if (p.windows && winX.length) { const back = A.wallWithHoles(")
-    assert "finishPlainRoom(back, fl," in k[i:i + 1400]
-    assert "cloth?: number): THREE.Mesh {" in t and "  return wall;\n}" in t
-    assert "for (const o of [0, -S])" in g                                        # las tablas dan la vuelta: sin una raya de lado a lado cada 4 m
+@needs_node
+def test_en_el_desierto_se_ve_cielo_entre_los_cerros():
+    d = _node("""const g = MOD.CS.farBackdrop("desert", 0xe0b878, 0xfff0d8, 9), near = g.children.filter((m) => !m.userData.fondo && !m.userData.luces).sort((a, b) => b.renderOrder - a.renderOrder)[0], p = near.geometry.attributes.position, H = new Array(360).fill(0);
+for (let i = 0; i < p.count; i++) { const a = (Math.floor((Math.atan2(p.getX(i), -p.getZ(i)) * 180) / Math.PI) + 360) % 360; H[a] = Math.max(H[a], p.getY(i)); } console.log(JSON.stringify({ tall: Math.max(...H), high: H.filter((h) => h > 7).length, low: H.filter((h) => h < 4).length }));""", 'export * as CS from "./ClaySky";')
+    assert d["tall"] > 11 and d["high"] >= 25 and d["low"] >= 120, d   # torres altas, y buena parte del horizonte libre
 
 
-def test_smoke_is_drawn_not_a_pile_of_balls():
-    for f in ("Pieces.ts", "Pieces2.ts", "Pieces3.ts", "Pieces4.ts", "KitSets.ts"):
-        assert "see(k.ball(" not in src(f), f                                     # humo translúcido hecho de pelotas: usa puff() de FxShapes
-    p = src("Pieces4.ts")
-    fire = p[p.index("export function fireBreath("):][:1800]
-    assert "puff(" in fire and "BEAT.mouth" in fire and "near: true" in fire       # la llamarada sale de la boca, no de al lado de la cara
-    assert "BEAT.mouth = w1 && !insert ? mouthOf(e3.root) : null" in src("Toon3D.tsx")
+@needs_node
+def test_la_hierba_se_abre_en_abanico_y_los_pinos_llevan_su_manto():
+    d = _node("""const w = (g, f) => { const p = g.attributes.position; let a = 9, b = -9; g.computeBoundingBox(); const y0 = g.boundingBox.min.y, y1 = g.boundingBox.max.y; for (let i = 0; i < p.count; i++) { const u = (p.getY(i) - y0) / (y1 - y0); if (f(u)) { a = Math.min(a, p.getX(i)); b = Math.max(b, p.getX(i)); } } return b - a; };
+const t = MOD.FX.grassTuft(), G = { foot: w(t, (u) => u < 0.08), half: w(t, (u) => u > 0.4 && u < 0.7), fir: [] };
+for (const j of [0, 1, 2]) for (const v of [0, 1, 2]) { const a = MOD.FX.firTier(j, v), b = MOD.FX.firSnow(j, v); a.computeBoundingBox(); b.computeBoundingBox(); G.fir.push([JSON.stringify(a.userData.fir) === JSON.stringify([j, v]), a.boundingBox.max.y, b.boundingBox.min.y, b.boundingBox.max.y, a.boundingBox.max.x, b.boundingBox.max.x]); }
+console.log(JSON.stringify(G));""", 'export * as FX from "./FxShapes";')
+    assert d["half"] > 1.8 * d["foot"], d   # estrecha abajo, ancha arriba
+    for same, top, lo, hi, w, ws in d["fir"]:
+        assert same and hi > top and 0.05 * top < lo < 0.55 * top and ws < 1.12 * w
+    assert "userData?.fir" in read("Snow.ts") and "firSnow(" in read("Snow.ts")
 
 
-def test_the_background_is_painted_only_where_nothing_moves():
-    p, t = src("Paint.ts"), src("Toon3D.tsx")
-    glsl = p[p.index("export const PAINT_GLSL"):]
-    assert "if (id > 1.5" in glsl                                                 # el reparto y la gente, planos
-    assert "abs(p0.y) < 0.04" in glsl and "d0 > 14." in glsl and "roomLimits" in glsl   # suelo, paredes y lo lejano: en un coche, la pintura se quedaría quieta
-    assert "//" not in re.sub(r"\n\s*//[^\n]*", "", glsl).replace("https://", "")
-    assert "PAINT_GLSL" in t and 'room && !tod && lights !== "party" ? 0.24 : 0' in t   # de noche o en una fiesta no entra sol por la ventana
+@needs_node
+def test_lo_que_crece_delante_no_llega_a_sus_zapatos():
+    """Matas y flores de primer término: de pie, y en pantalla siempre por debajo de los pies del protagonista."""
+    d = _node("""const res = {}; for (const n of ["farm", "backyard", "park", "hikingtrail", "golf", "drvshop", "gtvgov", "lateroad", "cancurb", "drivethru", "cannight"]) { const name = "toon_" + n, b = R.SETS[name](), c = b.cam ?? null, P = new THREE.PerspectiveCamera(), V = new THREE.Vector3(), M = new THREE.Matrix4(), f = R.fitPerson(name, 0.33), S = R.camDef(name); R.poseCamera(P, S, 0, f.dy, 0); P.updateMatrixWorld();
+  const feet = V.set(0, 0, f.Z).project(P).y; let n2 = 0, worst = -9; b.s.traverse((o) => { if (!o.isInstancedMesh || !o.userData.decor) return; o.geometry.computeBoundingBox(); const top = o.geometry.boundingBox.max.y; if (top < 0.1) return; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); const p = new THREE.Vector3().setFromMatrixPosition(M), k = new THREE.Vector3().setFromMatrixScale(M).y; if (p.z < f.Z + 0.6 || p.z > f.Z + 4 || Math.abs(p.x) > 2.7) continue; n2++; worst = Math.max(worst, new THREE.Vector3(p.x, top * k, p.z).project(P).y - feet); } }); res[n] = [n2, worst]; } console.log(JSON.stringify(res));""")
+    assert d["farm"][0] >= 6 and d["golf"][0] <= 8, d   # en un campo de juego, casi nada
+    assert all(d[n][0] == 0 for n in ("drvshop", "gtvgov", "lateroad", "cancurb", "drivethru", "cannight")), d   # ni una flor en el asfalto, aunque alrededor haya campo
+    for n, (k, worst) in d.items():
+        assert not k or worst < 0.045, (n, worst)   # como mucho, a la altura de la suela
 
 
-def test_line_has_no_teeth_and_no_boxes():
-    c = src("Cel.ts")
-    assert "inkAt(vec2(1., 0.))" in c and "smoothstep(0.1, 0.84" in c              # la media con los vecinos quita los dientes de sierra
-    assert "if (other && !some && !gap)" in c                                      # un rótulo del color de su caja no lleva un recuadro alrededor
-    assert "smoothstep(0.7, 0.5, c)" in c                                          # el pliegue nace fino: de golpe salía a puntadas
+@needs_node
+def test_ningun_cesped_de_neon():
+    d = _node("""const h = (c) => { const q = { h: 0, s: 0, l: 0 }; new THREE.Color(c).getHSL(q, THREE.SRGBColorSpace); return [q.h * 360, q.s, q.l]; }; console.log(JSON.stringify([0x5ac04a, 0x4aa84a, 0x3aa04a, 0x4ac84a, 0x7cc95a, 0x8cba5a, 0x3a5a4a, 0xe8d8a8, 0x9a9a9e].map((c) => [c, MOD.GR.softGreen(c), ...h(MOD.GR.softGreen(c)), MOD.GR.groundKind(MOD.GR.softGreen(c))])));""", 'export * as GR from "./Ground";')
+    for c, q, hue, sat, _, kind in d[:4]:
+        assert q != c and 96 <= hue <= 112 and sat <= 0.44 and kind == "grass", (hex(c), hue, sat)
+    assert all(q == c for c, q, *_ in d[5:]), d[5:]   # los que ya estaban bien, y lo que no es hierba, no se tocan
 
 
-def test_ponytail_swings_and_paths_have_no_manholes():
-    c, d = src("Cartoon.ts"), src("Dressing.ts")
-    assert 'o.userData.jig === "pony"' in c and 'g.userData.jig = "pony"' in src("Hair.ts")
-    assert 'return "path"' in d and 'const road = kind === "paved"' in d
+@needs_node
+def test_el_cielo_de_cada_sitio():
+    """Todo exterior lleva su cielo dibujado; donde ya hay luna o Tierra hechas a mano, no sale otra; y `ownMode` lee la hora del propio sitio."""
+    d = _node("""const names = Object.keys(R.SETS).filter((n) => !n.startsWith("toon_ringwall")), res = { sin: [], modos: {} }; for (const n of ["toon_beach", "toon_park", "toon_desert", "toon_campsite", "toon_cemetery", "toon_moon", "toon_catmoon", "toon_forest", "toon_suburb", "toon_whitehouse"]) { const b = R.SETS[n](); if (!b.s.userData.skyC) res.sin.push(n); else res.modos[n] = MOD.SK.ownMode(b.s.userData.skyC.top, b.s.userData.skyC.bottom); } console.log(JSON.stringify(res));""", 'export * as SK from "./Sky";')
+    assert not d["sin"], d["sin"]
+    assert d["modos"]["toon_park"] == "day" and d["modos"]["toon_campsite"] in ("sunset", "night") and d["modos"]["toon_cemetery"] in ("sunset", "night")
+    sky = read("Sky.ts")
+    assert "NO_ASTRO" in sky and "xyww" in sky   # al fondo del todo: no estorba ni cuesta donde no se ve
+    assert "skyC" in read("Toon3D.tsx") and "SKY_CAM" in read("Toon3D.tsx")   # el sol y la luna, según el plano al empezar: no bailan con la cámara
+
+
+@needs_node
+def test_si_nieva_el_sitio_entero_esta_nevado():
+    d = _node("""const res = {}; for (const n of ["toon_park", "toon_suburbstreet"]) { const w = []; for (const on of [false, true]) { MOD.KS.setSnowfall(on); let b; try { b = R.SETS[n](); } finally { MOD.KS.setSnowfall(false); } let k = 0; b.s.traverse((o) => { if (o.isMesh && o.material.color?.getHex?.() === 0xf8fbff) k += o.geometry.attributes.position.count; }); w.push(k); } res[n] = w; } console.log(JSON.stringify(res));""", 'export {setSnowfall} from "./KitSets"; export * as KS from "./KitSets";')
+    for n, (dry, snow) in d.items():
+        assert dry == 0 and snow > 2000, (n, dry, snow)
+
+
+def test_los_charcos_solo_donde_se_hacen():
+    wet = read("Wet.ts")
+    assert 'const DRY = new Set(["sand", "snow"' in wet and "crown" in wet   # ni en la arena ni en la nieve; con salpicones
+    assert "userData.suelo" in read("Dressing.ts") or "userData.suelo" in read("KitSets.ts")
+
+
+@needs_node
+def test_la_oreja_no_asoma_por_fuera_de_su_contorno():
+    """La «C» de dentro iba pintada pero sobresalía: partía la línea del borde y la oreja salía como un garabato."""
+    d = _node("""const k = new R.Kit(), h = new THREE.Group(); k.s.add(h); const res = []; for (const x of [-0.29, 0.29]) { const e = MOD.HB.cartoonEar(k, h, x, 0.29, 0.06, 0xf2b88f), c = e.children[0], p = c.geometry.attributes.position; let far = 0, side = 0, front = 9; for (let i = 0; i < p.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(p, i); far = Math.max(far, v.length() / 0.06); side = Math.max(side, Math.abs(v.x) / 0.06); front = Math.min(front, v.z / 0.06); } res.push({ far, side, front, d: Object.keys(c.material.defines) }); } console.log(JSON.stringify(res));""", 'export * as HB from "./HeadBits";')
+    for q in d:
+        assert q["far"] < 1.03 and q["side"] < 0.97 and q["front"] > 0.2, q   # pegada a la piel, por dentro de la silueta de frente
+        assert {"CEL_PAINT", "CEL_CAST"} <= set(q["d"]), q
+    assert "#if defined( OPAQUE ) && ! defined( CEL_PAINT )" in read("Cel.ts")   # lo pintado, sin línea también en un material opaco
+
+
+@needs_node
+def test_dos_planos_en_el_mismo_sitio_no_se_encuadran_igual():
+    d = _node("""const K = MOD.KN; console.log(JSON.stringify({ a: K.kin("toon_icelake", "toon_icelakebite"), b: K.kin("toon_kitchen", "toon_office"), c: K.kin("toon_park", "toon_park"), face: [K.heady("you have a beard now", false), K.heady("the car is gone", true), K.heady("a bird lives on you", true), K.heady("a bird lives there", false)] }));""", 'export * as KN from "./Kin";')
+    assert d["a"] and d["c"] and not d["b"], d
+    assert d["face"] == [True, False, True, False], d   # la barba, siempre; el pájaro, solo si lo lleva encima
+    assert "kin(" in read("InfoScene.tsx") and "near1" in read("Toon3D.tsx")
+
+
+def test_la_puerta_se_agarra_por_el_tirador():
+    """HOLD (la mano) y el tirador de `Pieces4.heldDoor` están en el mismo sitio."""
+    g, p = read("Gestures.ts"), read("Pieces4.ts")
+    hold = [float(v) for v in re.search(r"export const HOLD: \[number, number, number\] = \[([^\]]+)\]", g).group(1).split(",")]
+    assert 0.5 < hold[0] < 0.62 and 0.9 < hold[1] < 1.05
+    assert "export function heldDoor" in p and "if (HOLD.has(p.pose)" in read("Cartoon.ts")   # y la mano se cierra
+    assert re.search(r"handTo\(q\.RA, near\(q, HOLD\[0\]", g)
+
+
+@needs_node
+def test_los_del_fondo_tambien_usan_las_manos():
+    toon = read("Toon3D.tsx")
+    assert toon.count("cartoonPass(m.root") >= 4 and 'MOOD[role] ?? p.mood, fx: seed, prop: undefined } as Person3D, t, rigFor)' in toon   # la gente del fondo pasa por las mismas manos que el reparto
+    places = json.loads(read("kit_places.json"))["places"]
+    assert len(places) > 600
+
+
+@needs_node
+def test_el_lado_lejano_de_la_cara_es_una_sola_linea():
+    """Al girar la cara, la oreja y la patilla de aquel lado asomaban como una esquirla con su propia línea. De frente no cambia nada, y al acabar de dibujar la oreja vuelve a su sitio."""
+    d = _node("""const H = MOD.HB, res = {}; for (const deg of [0, 6, 24, -24]) { const h = new THREE.Group(), k = new R.Kit(); k.s.add(h); [-0.29, 0.29].forEach((x) => H.cartoonEar(k, h, x, 0.29, 0.06, 0xf2b88f)); const chin = new THREE.Mesh(H.chinBeard(0.306), new THREE.MeshBasicMaterial()); chin.position.set(0, 0.29, 0.02); h.add(chin); h.rotation.y = deg * Math.PI / 180; k.s.updateMatrixWorld(true);
+  const cam = new THREE.PerspectiveCamera(); cam.position.set(0, 0.3, 5); cam.updateMatrixWorld(true); H.farSide(h, cam); const e = h.children.filter((o) => o.userData.ear === true).map((o) => o.position.x), p = chin.geometry.attributes.position; let l = -9, r = -9; for (let i = 0; i < p.count; i++) { if (p.getX(i) < -0.2) l = Math.max(l, p.getY(i)); if (p.getX(i) > 0.2) r = Math.max(r, p.getY(i)); }
+  H.sidesBack(h); res[deg] = { e, l, r, back: h.children.filter((o) => o.userData.ear === true).map((o) => o.position.x) }; } console.log(JSON.stringify(res));""", 'export * as HB from "./HeadBits";')
+    assert d["0"]["e"] == [-0.29, 0.29] and abs(d["0"]["l"] - d["0"]["r"]) < 1e-3 and d["0"]["l"] > 0.05   # de frente, las dos orejas y las dos patillas
+    assert d["24"]["e"][1] < 0.24 and d["24"]["e"][0] == -0.29 and d["24"]["r"] < d["24"]["l"] - 0.08, d["24"]   # mira hacia +x: ese lado es el que se esconde
+    assert d["-24"]["e"][0] > -0.24 and d["-24"]["l"] < d["-24"]["r"] - 0.08, d["-24"]
+    assert all(q["back"] == [-0.29, 0.29] for q in d.values())
+    toon = read("Toon3D.tsx")
+    assert "heads.forEach((h) => farSide(h, c))" in toon and toon.index("heads.forEach((h) => farSide(h, c))") < toon.index("heads.forEach(sidesBack)")
+
+
+@needs_node
+def test_cada_interior_lleva_la_pared_de_lo_que_es():
+    """RoomPaint.ts: papel en las casas, ladrillos en un bar o un garaje, franja pintada en una clínica o un colegio; y el mismo sitio, siempre la misma."""
+    d = _node("""const W = (a, s = 5) => MOD.RP.wallStyle(a, s); console.log(JSON.stringify({ casa: [0, 1, 2].map((s) => W("den cozy living room", s)), bar: W("bar dive bar"), clinica: W("dentist office"), cole: W("classroom school"), oficina: W("office open plan"), otra: W("den cozy living room", 1) }));""", 'export * as RP from "./RoomPaint";')
+    assert set(d["casa"]) == {"stripes", "diamonds", "plain"} and d["bar"] == "bricks" and d["clinica"] == d["cole"] == "band" and d["oficina"] == "plain" and d["otra"] == d["casa"][1]
+    rp, gr, kit, toon = read("RoomPaint.ts"), read("Ground.ts"), read("KitSets.ts"), read("Toon3D.tsx")
+    assert "S = 2048" in rp and "ROOM_M = 4, WALL_M = 5" in rp and "ClampToEdgeWrapping" in rp   # nítido a la distancia del personaje; por encima de 5 m, lisa
+    assert 'has("cel_look") ? drawnFloor(kind) : floorTexture(kind)' in gr
+    assert kit.count("finishWall(back") == 2   # también las salas con su propio suelo de tablas o de cuadros
+    assert "indoorFloors(k, name)" in toon and "/garage|carwash|stash/" in toon   # y los interiores hechos a mano: ninguna cafetería con losas de la calle
+
+
+@needs_node
+def test_la_luna_de_la_historia_no_se_repite_en_el_cielo():
+    """Rocco salva la luna que empujaba el gato y en el plano siguiente había otra en el cielo; y «con una pata en la luna» llenaba de cráteres la azotea."""
+    d = _node("""const K = MOD.KN, S = MOD.DR.surfaceOf; const st = MOD.SK, sky = (on) => { K.setStoryMoon(on); return K.storyMoon(); };
+console.log(JSON.stringify({ own: ["toon_catmoon", "toon_catdark", "toon_catyawn", "toon_moon", "toon_campsite", undefined].map((n) => K.ownsMoon(n)), flag: [sky(true), sky(false)], suelo: [S("catmoon a rooftop at night, the cat sits on the ledge with one paw on the moon", false, 0x2a2e48, 0x4a4e62), S("moon surface of the Moon: grey dust with craters", false, 0xa8a8ae), S("toon_moon", false, 0xa8a8ae), S("cdlmoon surface of the Moon with a lunar lander", false, 0xb8bcc4)] }));""", 'export * as KN from "./Kin"; export * as DR from "./Dressing"; export * as SK from "./Sky";')
+    assert d["own"] == [True, True, False, False, False, False] and d["flag"] == [True, False]
+    assert d["suelo"] == ["roof", "moon", "moon", "moon"]
+    assert "setStoryMoon(p.scenes.some(" in read("Episode.tsx") and '!(mode === "night" && storyMoon())' in read("Sky.ts")
+
+
+@needs_node
+def test_ninguna_torre_lisa_detras_del_titular():
+    d = _node("""const b = R.SETS.toon_catyawn(); let lit = 0; b.s.traverse((o) => { if (o.isMesh && o.material?.color?.getHex && [0xffe2a0, 0xffc870].includes(o.material.color.getHex())) lit += o.geometry.attributes.position.count; }); console.log(JSON.stringify({ lit }));""")
+    assert d["lit"] > 1500, d
+    assert "front = false" in read("Pieces3.ts") and "?.length === 0)" in read("KitSets.ts")
+
+
+@needs_node
+def test_al_que_se_nombra_se_le_ve_y_saluda():
+    """«AND YOUR BROTHER», y el hermano fuera del plano o detrás de la madre. Se cambia de sitio con el que está mejor puesto y saluda, lleve lo que lleve en la mano."""
+    d = _node("""const s = new THREE.Scene(), k = R.crowdMaker(s, "home", "stare", ["mom", "dad", "brother", "grandma"]), c = R.buildCrowd(s, "stare:4", [], k), view = { id: "x", u: (x, y, z) => x / (1.55 + 0.33 * Math.max(0, 1 - z)) };
+const at = (mark, t = 0.5) => { c.setMark(mark, t); c.update(true, -0.2, 0.6, 0, 2, 99, [], -1, view); s.updateMatrixWorld(true); return c.members.map((m) => { const h = []; m.root.traverse((o) => { if (o.userData.handRig) h.push(o.getWorldPosition(new THREE.Vector3()).y); }); return { u: view.u(m.root.position.x, 1.3, m.root.position.z), z: m.root.position.z, hand: Math.max(...h), low: Math.min(...h) }; }); };
+console.log(JSON.stringify({ none: at(-1), named: [0, 1, 2, 3].map((i) => at(i)[i]), later: at(2, 2.5)[2] }));""")
+    for i, q in enumerate(d["named"]):
+        assert abs(q["u"]) < 0.8, (i, q)
+        assert q["hand"] > d["none"][i]["hand"] and q["low"] > d["none"][i]["low"] + 0.2, (i, q, d["none"][i])   # con los dos brazos arriba
+    assert d["later"]["low"] < d["named"][2]["low"] - 0.2, d["later"]   # y luego vuelve a lo suyo
+    toon = read("Toon3D.tsx")
+    assert "crowd?.setMark(castMark ?? -1, bt);" in toon and "if (down > 0.34) ar.visible = false;" in toon   # y la flecha, solo si cabe debajo del titular

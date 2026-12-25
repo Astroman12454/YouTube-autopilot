@@ -1,3 +1,6 @@
+import { seatNamed } from "./Seats";
+import { carried } from "./FoodProps";
+import { kin, seen } from "./Kin";
 import { focusWords } from "./KitSets";
 import { CardInk, ScreenCrack, SpeedLines } from "./Overlays2D";
 import React, { useContext, useEffect, useMemo, useState } from "react";
@@ -233,7 +236,7 @@ export function castNamed(b: Record<string, unknown>): number {
 /** ¿La frase nombra el objeto que lleva el protagonista? Compara el nombre del objeto (y su plural o singular) con el titular, la palabra
  *  resaltada y el texto del beat. */
 export function propNamed(gr: Record<string, unknown>[], b: Record<string, unknown>): boolean {
-  const m = gr.find((g) => g.type === "mascot" && typeof g.prop === "string"); if (!m) return false;
+  const m = gr.find((g) => g.type === "mascot" && typeof (g.prop ?? g._prop) === "string"); if (!m) return false; if (typeof m.prop !== "string") return true;   // lo puso la propia frase
   const name = String(m.prop).replace(/_/g, " ").toLowerCase(), words = [name, name.replace(/s$/, ""), name + "s", name.replace(/ /g, "")];
   const txt = [b.head, b.hi, b.on, b.say].filter((x) => typeof x === "string").join(" ").toLowerCase().replace(/[^a-z0-9 ]/g, " ");
   return words.some((w) => w.length >= 3 && (" " + txt + " ").includes(" " + w + " "));
@@ -251,7 +254,7 @@ const person3d = (gr: Record<string, unknown>[], bt: number, grAll?: Record<stri
   const both = !grAll && gr.find((x) => x !== g0 && x.type === "mascot" && TOGETHER.has(String(x.pose))), g = both ? { ...g0, pose: both.pose } : g0;   // Earl en 3D por defecto en escenarios 3D (Luis, 11-12-2026)
   const mv = g.move as [number, number] | undefined, md = (g.move_s as number) ?? 1.6, k = Math.min(1, Math.max(0, bt / md));
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) : ((g.x as number) ?? 0.5);
-  return { nth: g._nth as number | undefined, vs: g._vs as number | undefined, fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? ({ drink: "water", eat: tasteOf(grAll ?? gr, g), throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash", write: "notepad", hammer: "hammer" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
+  return { nth: g._nth as number | undefined, vs: g._vs as number | undefined, fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? (g._prop as string | undefined) ?? ({ drink: "water", eat: tasteOf(grAll ?? gr, g), throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash", write: "notepad", hammer: "hammer" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
     path: g.path as [number, number][] | undefined, dur: g.move_s as number | undefined, fixed: !!mv,
     take: g.take as string | undefined, belly: g.belly as number | [number, number] | undefined, hat: g.hat as string | undefined, think: g.think as string | undefined, ride: g.ride as string | undefined, scale: typeof g.scale === "number" ? g.scale : undefined, lights: !!g.lights, pole: !!g.pole, holds: !!g.holds, dir: typeof g.dir === "number" ? g.dir : undefined, sign: g.sign as string | undefined,
     pov: !!g.pov, sides: g.sides as { left: string; right: string; talk?: string } | undefined, glance: g.glance as string | undefined,
@@ -1180,14 +1183,15 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const timed = cutFix() && v.bg?.startsWith("toon_");
   // estado heredado por beat: etiqueta, fondo, suelo y gráfico persisten hasta que otro beat los cambia
   const st = useMemo(() => {
-    let tag = v.tag, bg = v.bg ?? "navy", ground = !!v.ground, gr: G[] = [], runStart = 0, gAt = 0, gPrev: G[] = []; const used: Record<string, number> = {}, vs = varietySeed(beats[0]);
+    let tag = v.tag, bg = v.bg ?? "navy", ground = !!v.ground, gr: G[] = [], runStart = 0, gAt = 0, gPrev: G[] = []; const used: Record<string, number> = {}, vs = varietySeed(beats[0]), held: Record<string, string> = {};
+    const carry = (g: G, b: Record<string, unknown>) => { const who = isCast(g.who) ? castWho(g.who) : "él", own = typeof g.prop === "string" ? g.prop : undefined, p = own ? undefined : carried(String(g.pose), saysOf(b), held[who]); if (own ?? p) held[who] = (own ?? p)!; return p; };   // lo que lleva sin que el guion lo diga: lo que nombra la frase o, si dice «it», lo que ya llevaba
     return beats.map((b, k) => {
       const raw = k === 0 ? 0 : (b.at ?? (dur * k) / beats.length);
       const at = timed ? onFrame(raw, fps) : raw;
       if (b.tag !== undefined) tag = b.tag || undefined;
       if (b.bg) bg = b.bg; if (b.ground !== undefined) ground = b.ground;
       const prev = gr;
-      if (b.graphic !== undefined) { gPrev = gr; gr = asList(b.graphic).map((g) => (g.type as string) !== "mascot" ? g : { ...g, _vs: vs, _nth: (used[`${isCast(g.who)}|${g.pose}`] = (used[`${isCast(g.who)}|${g.pose}`] ?? -1) + 1) }); gAt = at; }   // un gráfico heredado sigue su animación, no la reinicia
+      if (b.graphic !== undefined) { gPrev = gr; gr = asList(b.graphic).map((g) => (g.type as string) !== "mascot" ? g : { ...g, _prop: carry(g, b as Record<string, unknown>), _vs: vs, _nth: (used[`${isCast(g.who)}|${g.pose}`] = (used[`${isCast(g.who)}|${g.pose}`] ?? -1) + 1) }); gAt = at; }   // un gráfico heredado sigue su animación, no la reinicia
       const sameType = gr.length && prev.length && gr[0].type === prev[0].type && !(gr[0] as G).fresh;
       if (!sameType && b.graphic !== undefined) runStart = at;
       return { b, at, tag, bg, ground, gr, prev: b.graphic !== undefined ? prev : gPrev, gAt, runStart, changed: b.graphic !== undefined && !sameType };
@@ -1205,7 +1209,8 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const crowdOf = (j: number) => String((st[j].b as { crowd?: string }).crowd ?? "").split(":")[0];
   let crowdT = bt;
   if (crowdOf(k)) { let j = k; while (j > 0 && crowdOf(j - 1) === crowdOf(k) && st[j - 1].bg === cur.bg) j--; crowdT = st[j].at <= 0.001 ? 99 : Math.max(0, t - st[j].at) + (/^lift/.test(String(crowdOf(k))) ? 0 : 9); }   // cada beat es un corte: la gente ya estaba allí (24-12-2026: crecían desde enanos en pantalla)
-  let sameRun = 0; for (let j = k; j > 0 && st[j - 1].bg === cur.bg; j--) sameRun++;   // frases seguidas en este mismo sitio
+  let seatSaid: string | undefined; for (let j = k; j >= 0 && !seatSaid && kin(st[j].bg, cur.bg); j--) seatSaid = seatNamed(saysOf(st[j].b as Record<string, unknown>));   // el sillón que trajo hace dos frases sigue siendo ese sillón
+  let sameRun = 0; for (let j = k; j > 0 && kin(st[j - 1].bg, st[j].bg); j--) sameRun++;   // frases seguidas en este mismo sitio (o en el mismo, en otro momento: Kin.ts)
   const nextAt = k + 1 < st.length ? st[k + 1].at : dur;
   const xfade = worldMix(cur.bg, v.transition, cutFix(), bt);
   const open0 = !!opener && k === 0;
@@ -1217,7 +1222,8 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   // PLANO CORTO DEL OBJETO, SOLO (mejora 11): en un corte de relleno, si la frase nombra lo que lleva en la mano («cookies», «hot dog»), ese
   // corte se acerca al objeto en vez de repetir el plano medio. El guion también puede pedirlo con `cam: "prop"`.
   const bigProp = (Array.isArray(cur.b.graphic) ? cur.b.graphic : [cur.b.graphic]).some((g) => ["mic", "steering_wheel", "pie", "toaster", "gift", "turkey", "ham", "vacuum", "six_socks", "three_sweater", "trash_bag", "pizza_box", "fruitcake"].includes(String((g as { prop?: string } | undefined)?.prop)));   // lo grande no se acerca (24-12-2026): el regalo llenaba la pantalla de rojo y tapaba la cara 2,5 s en el gancho
-  const propCut = !!shot?.extra && !bigProp && !overlay2d(cur.b) && propNamed(cur.gr, cur.b as Record<string, unknown>);
+  const duoNow = cur.gr.filter((g) => g.type === "mascot").length > 1;   // con dos, el corte al objeto metía media cara de cada uno por los lados («the manager scans my card», 25-12-2026): van los dos de cerca
+  const propCut = !!shot?.extra && !bigProp && !duoNow && !overlay2d(cur.b) && propNamed(cur.gr, cur.b as Record<string, unknown>);
   // PLANO CORTO DE UN OBJETO DEL DECORADO, SOLO (n.º 28): igual que el de la mano, pero con el objeto de detalle del sitio (el jamón de la mesa…)
   // …salvo que la frase de al lado ya lo enseñe de cerca: «SANTA IS ASLEEP / ON YOUR COUCH» eran dos segundos de la misma imagen (24-12-2026)
   const shownNear = [k - 1, k + 1].some((j) => !!st[j] && st[j].bg === cur.bg && !!(st[j].b as { insert?: string }).insert);
@@ -1258,7 +1264,8 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const hero0 = person3d(cur.gr, worldT - cur.gAt + (lead0 || cutLead));   // action_open: el gesto ya está completo en el fotograma 0
   // movimiento de dibujos (19-12-2026): la pose nueva sale desde la del beat anterior (o desde estar de pie), con muelle
   const prevKit = prv ? person3d(prv.gr, 0)?.outfit?.kind : undefined;
-  const hero = hero0 ? { ...hero0, don: !!hero0.hat && !shot?.extra && DON.test(saysOf(cur.b as Record<string, unknown>)) || undefined, from: (prv ? person3d(prv.gr, 0)?.pose : undefined) ?? "stand", fromNth: prv ? person3d(prv.gr, 0)?.nth : undefined, fromBt: prv && prv.bg === cur.bg ? worldT - prv.gAt : undefined,   // el gesto anterior, tal como iba (Body.blended)
+  const heldBefore = prv ? person3d(prv.gr, 0)?.prop : undefined;
+  const hero = hero0 ? { ...hero0, newProp: !!hero0.prop && (hero0.prop !== heldBefore || propNamed(cur.gr, cur.b as Record<string, unknown>)) || undefined, don: !!hero0.hat && !shot?.extra && DON.test(saysOf(cur.b as Record<string, unknown>)) || undefined, from: (prv ? person3d(prv.gr, 0)?.pose : undefined) ?? "stand", fromNth: prv ? person3d(prv.gr, 0)?.nth : undefined, fromBt: prv && prv.bg === cur.bg ? worldT - prv.gAt : undefined,   // el gesto anterior, tal como iba (Body.blended)
     poof: prv && (hero0.outfit?.kind ?? "") !== (prevKit ?? "") ? bt : undefined } : hero0;   // ¡puf! al cambiar de traje
   const anchor = cover && hero && camMove !== "face"
     ? personOnSet(cur.bg, worldT, cur.b.extras?.length ? 0.5 : hero.fx, personSize(cur.gr)) : null;
@@ -1275,7 +1282,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     </svg>
     {/* escenarios 3D de dibujos: lienzo transparente entre el cielo (SVG de detrás) y los personajes (SVG de delante) */}
     {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") && !camMove ? <Toon3D name={prv.bg} t={t} shot={k - 1} named={saysOf(prv.b as Record<string, unknown>)} size={personSize(prv.gr)} person={person3d(prv.gr, t - prv.gAt)} person2={person3d2(prv.gr, t - prv.gAt)} who2={who2Of(prv.gr)} /> : null}
-    {cur.bg.startsWith("toon_") ? <Toon3D titleRows={noTitles ? 0 : titleRows(cur.b)} again={sameRun % 2 === 1 && (cur.b as { nudge?: boolean }).nudge !== false} wide={overlay2d(cur.b)} lapse={!!(cur.b as { timecard?: string }).timecard} vista={(cur.b as { vista?: number }).vista} punch={!!shot?.extra && (!overlay2d(cur.b) || bandOnly(cur.b))} lowTitle={cur.gr.some((g) => String(g.type) === "mission")} name={cur.bg} t={worldT} shot={shot?.k ?? k} named={saysOf(cur.b as Record<string, unknown>)} insert={shot?.extra ? (setCut ? "auto" : undefined) : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={slowmo ? bt : Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={((q) => { if (!q) return q; const q0 = prv ? person3d2(prv.gr, worldT - prv.gAt) : undefined; return { ...q, from: q0?.pose ?? "stand", fromBt: q0 && prv!.bg === cur.bg ? q0.bt : undefined }; })(person3d2(cur.gr, worldT - cur.gAt + (lead0 || cutLead)))} who2={who2Of(cur.gr)} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} door={(cur.b as { door?: string }).door} egg={(v as { egg?: { kind: string; seed: number } }).egg} grade={tbc && bt >= 0.35 ? "sepia" : (cur.b as { grade?: string }).grade} smash={(cur.b as { smash?: string }).smash} fx={(cur.b as { fx?: string }).fx} crowd={(cur.b as { crowd?: string }).crowd} crowdCast={(cur.b as { crowd_cast?: string[] }).crowd_cast} castMark={castNamed(cur.b as Record<string, unknown>)} crowdT={crowdT} ball={(cur.b as { ball?: string }).ball} launch={(cur.b as { launch?: string }).launch} spotlight={!!(cur.b as { spotlight?: boolean }).spotlight} tv={(cur.b as { tv?: string }).tv} stage={(cur.b as { stage?: string }).stage ? { spec: (cur.b as { stage?: string }).stage!, bt: Math.max(0, worldT - cur.at), bd: nextAt - cur.at, partner: (cur.b as { stage_partner?: string }).stage_partner } : undefined} drop={(cur.b as { drop?: string }).drop ? { kind: (cur.b as { drop?: string }).drop!, bt, seed: k * 7 + uid.length } : undefined} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
+    {cur.bg.startsWith("toon_") ? <Toon3D seatSaid={seatSaid} titleRows={noTitles ? 0 : titleRows(cur.b)} again={sameRun % 2 === 1 && (cur.b as { nudge?: boolean }).nudge !== false} known={k > 0 && seen(st[k - 1].bg, cur.bg)} wide={overlay2d(cur.b)} lapse={!!(cur.b as { timecard?: string }).timecard} vista={(cur.b as { vista?: number }).vista} punch={!!shot?.extra && (!overlay2d(cur.b) || bandOnly(cur.b))} lowTitle={cur.gr.some((g) => String(g.type) === "mission")} name={cur.bg} t={worldT} shot={shot?.k ?? k} named={saysOf(cur.b as Record<string, unknown>)} insert={shot?.extra ? (setCut ? "auto" : undefined) : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={slowmo ? bt : Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={((q) => { if (!q) return q; const q0 = prv ? person3d2(prv.gr, worldT - prv.gAt) : undefined; return { ...q, from: q0?.pose ?? "stand", fromBt: q0 && prv!.bg === cur.bg ? q0.bt : undefined }; })(person3d2(cur.gr, worldT - cur.gAt + (lead0 || cutLead)))} who2={who2Of(cur.gr)} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} door={(cur.b as { door?: string }).door} egg={(v as { egg?: { kind: string; seed: number } }).egg} grade={tbc && bt >= 0.35 ? "sepia" : (cur.b as { grade?: string }).grade} smash={(cur.b as { smash?: string }).smash} fx={(cur.b as { fx?: string }).fx} crowd={(cur.b as { crowd?: string }).crowd} crowdCast={(cur.b as { crowd_cast?: string[] }).crowd_cast} castMark={castNamed(cur.b as Record<string, unknown>)} crowdT={crowdT} ball={(cur.b as { ball?: string }).ball} launch={(cur.b as { launch?: string }).launch} spotlight={!!(cur.b as { spotlight?: boolean }).spotlight} tv={(cur.b as { tv?: string }).tv} stage={(cur.b as { stage?: string }).stage ? { spec: (cur.b as { stage?: string }).stage!, bt: Math.max(0, worldT - cur.at), bd: nextAt - cur.at, partner: (cur.b as { stage_partner?: string }).stage_partner } : undefined} drop={(cur.b as { drop?: string }).drop ? { kind: (cur.b as { drop?: string }).drop!, bt, seed: k * 7 + uid.length } : undefined} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={in3d ? undefined : `${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
         {prv && cur.changed && xfade < 1 ? <g transform={in3d ? undefined : `translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}

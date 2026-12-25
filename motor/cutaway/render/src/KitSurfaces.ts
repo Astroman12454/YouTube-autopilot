@@ -1,6 +1,7 @@
 /** Acabados del kit. Las coordenadas de los motivos están en metros, con origen en el
  * centro de la pared a ras de suelo. Se pintan una vez al construir la habitación. */
 import * as THREE from "three";
+import { has } from "./upgrades";
 
 export type RoomFinish = "acoustic" | "deco" | "oak" | "panel";
 type Room = {
@@ -157,8 +158,9 @@ function flooring(c: Brush, kind: RoomFinish) {
 
 function paint(mesh: Surface, wall: boolean, metersX: number, metersY: number, repeatX: number, repeatY: number) {
   const cv = document.createElement("canvas");
-  cv.width = wall ? 1536 : 512;
-  cv.height = 512;
+  const fine = has("cel_look") ? 2 : 1;   // con línea limpia al lado, las juntas a 215 puntos por metro salían borrosas (25-12-2026)
+  cv.width = (wall ? 1536 : 512) * fine;
+  cv.height = 512 * fine;
   const c = cv.getContext("2d")!;
   // T() reutiliza materiales entre escenarios. El acabado pertenece solo a esta superficie.
   const material = mesh.material.clone();

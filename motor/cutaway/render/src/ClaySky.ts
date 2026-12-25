@@ -77,20 +77,20 @@ export function farBackdrop(kind: FarKind, ground: THREE.ColorRepresentation, ho
   if (dark) { hz.set(0xc4d8f0); if (land.r + land.g + land.b < 0.3) land.lerp(new THREE.Color(0x7cc95a), 0.5); }   // sitio siempre de noche: se pinta de día y se tiñe
   const snow = land.r > 0.72 && land.b >= land.r - 0.03;
   const layer = () => new Land(hz, R);
-  const add = (L: Land) => { root.add(L.mesh()); if (L.lit.I.length) root.add(L.lit.mesh(true)); };
-  if (kind === "sea") { const L = layer(); seaDetail(L); add(L); landTint(root, dark ? "night" : "day"); return root; }
+  const add = (L: Land, r: number) => { const g = L.geo(); root.add(L.mesh(g, r), L.depth(g)); if (L.lit.I.length) root.add(L.lit.mesh(L.lit.geo(), r - 1, true)); };
+  if (kind === "sea") { const L = layer(); seaDetail(L); add(L, 196); landTint(root, dark ? "night" : "day"); return root; }
   [[150, 0.3, 1.0], [185, 0.56, 1.25], [220, 0.76, 1.6]].forEach(([r, air, tall], li) => {
     const L = layer();
-    if (kind === "city") cityLayer(L, r, air, tall, li); else hillLayer(L, kind, r, air, tall, li, snow, land);
-    add(L);
+    if (kind === "city") cityLayer(L, r, air, tall, li); else if (kind === "desert") mesaLayer(L, r, air, li); else hillLayer(L, kind, r, air, tall, li, snow, land);
+    add(L, r);
   });
   landTint(root, dark ? "night" : "day");
   return root;
 }
 /** Luz del paisaje según la hora y el tiempo: multiplica lo pintado; de noche se encienden las ventanas (malla aparte, solo visible entonces). */
-export const LAND_TINT = { day: 0xffffff, night: 0x3a4c86, sunset: 0xffb890, rain: 0x9ea9b6, storm: 0x5e6878, snow: 0xdce6f2 };
+export const LAND_TINT = { day: 0xffffff, night: 0x3a4c86, sunset: 0xdba6b6, rain: 0x9ea9b6, storm: 0x5e6878, snow: 0xdce6f2 };
 export function landTint(root: THREE.Object3D, mode: keyof typeof LAND_TINT) {
-  root.children.forEach((o) => { const m = (o as THREE.Mesh).material as THREE.MeshBasicMaterial; if (o.userData.luces) o.visible = mode === "night" || mode === "storm"; else m.color.setHex(LAND_TINT[mode]); });
+  root.children.forEach((o) => { const m = (o as THREE.Mesh).material as THREE.MeshBasicMaterial; if (o.userData.fondo) return; if (o.userData.luces) o.visible = mode === "night" || mode === "storm"; else m.color.setHex(LAND_TINT[mode]); });
 }
 /** PAISAJE PINTADO (24-12-2026, vídeo real de Alaska: «YOU LAND» eran tres manchas pálidas y nieve). Las capas de lejanía llevan lo que
  *  habría de verdad: lomas con su línea de tinta, arboledas y casitas, abetos nevados con las ventanas encendidas, mesetas con sus vetas y
@@ -116,11 +116,15 @@ class Land {
     for (let i = 0; i + 1 < xs.length; i++) { const k = n + 2 * i; this.I.push(k, k + 2, k + 3, k, k + 3, k + 1); }
   }
   quad(a: number, r: number, x0: number, y0: number, x1: number, y1: number, c: THREE.Color) { this.poly(a, r, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], c); }
-  disc(a: number, r: number, x: number, y: number, rad: number, c: THREE.Color, sy = 1) { this.poly(a, r, Array.from({ length: 11 }, (_, i) => [x + Math.cos((i / 11) * 6.283) * rad, y + Math.sin((i / 11) * 6.283) * rad * sy] as V2), c); }
-  mesh(luces = false) {
-    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(this.P, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(this.C, 3)); g.setIndex(this.I);
-    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, side: THREE.DoubleSide })); m.userData.decor = true; m.userData.air = true; m.userData.luces = luces; m.renderOrder = -1; return m;
+  disc(a: number, r: number, x: number, y: number, rad: number, c: THREE.Color, sy = 1) { this.poly(a, r, Array.from({ length: 18 }, (_, i) => [x + Math.cos((i / 18) * 6.283) * rad, y + Math.sin((i / 18) * 6.283) * rad * sy] as V2), c); }
+  geo() { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(this.P, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(this.C, 3)); g.setIndex(this.I); return g; }
+  /** PINTADO POR ORDEN (25-12-2026): a 150 m la profundidad no distingue 4 mm, y dentro de la copa de cada árbol lejano (y en casas y ventanas) la imagen peleaba y salían garabatos que
+   *  bailaban con la cámara. Ahora cada capa se pinta encima de la anterior, de la más lejana a la más cercana, sin mirar la profundidad entre sus piezas… */
+  mesh(g: THREE.BufferGeometry, r: number, luces = false) {
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, side: THREE.DoubleSide, depthWrite: false })); m.userData.decor = true; m.userData.air = true; m.userData.luces = luces; m.renderOrder = -1 - r / 1000; return m;
   }
+  /** …y luego deja apuntado lo lejos que está, para que el cielo y la calima de la distancia sepan que ahí hay tierra. */
+  depth(g: THREE.BufferGeometry) { const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ colorWrite: false, fog: false, side: THREE.DoubleSide })); m.userData.decor = true; m.userData.air = true; m.userData.fondo = true; m.renderOrder = -0.9; return m; }
 }
 const WHITE = new THREE.Color(0xffffff), GLOW = [0xffcf6a, 0xffe09a, 0xffb84e].map((c) => new THREE.Color(c));
 function roundTree(L: Land, a: number, r: number, y: number, h: number, c: THREE.Color, tr: THREE.Color) {
@@ -146,32 +150,46 @@ function cactusFar(L: Land, a: number, r: number, y: number, h: number, c: THREE
   const b = (x0: number, y0: number, x1: number, y1: number) => L.poly(a, r, [[x0 * h, y + y0 * h], [x1 * h, y + y0 * h], [x1 * h, y + y1 * h], [((x0 + x1) / 2) * h, y + (y1 + 0.07) * h], [x0 * h, y + y1 * h]], c);
   b(-0.1, 0, 0.1, 1); b(-0.36, 0.34, -0.1, 0.46); b(-0.36, 0.34, -0.22, 0.74); b(0.1, 0.5, 0.36, 0.62); b(0.22, 0.5, 0.36, 0.86);
 }
-/** Lomas (o mesetas) que se solapan alrededor, cada una con su luz, su línea de tinta y lo que le crece encima; las capas de detrás, más claras y sin detalle. */
+/** EL DESIERTO DE LAS PELÍCULAS (25-12-2026): las mesetas se solapaban unas con otras y detrás del cactus se veía una pared pálida a rayas. Ahora son cerros sueltos de roca roja, con
+ *  cielo entre ellos: mesetas anchas, torres y agujas, con su cara en sombra, sus vetas, sus grietas y la falda de piedras al pie; delante, dunas con cactus. */
+function mesaLayer(L: Land, r: number, air: number, li: number) {
+  const { R } = L, base = new THREE.Color([0xc4512b, 0xcc6a3e, 0xb98a92][li]), full = 6.2832 * r, N = 120;
+  const dune = (h: number, c: number, k: number, ph: number) => { const xs = Array.from({ length: N + 1 }, (_, i) => (i / N) * full), ys = xs.map((_, i) => h * (0.62 + 0.38 * Math.sin((i / N) * 6.2832 * k + ph) * Math.cos((i / N) * 6.2832 * (k - 4) + ph * 2))); const lo = L.col(new THREE.Color(c).multiplyScalar(0.9), air * 0.8), hi = L.col(c, air * 0.8), ln = L.col(new THREE.Color(c).multiplyScalar(0.68), air); L.strip(0, r, xs, xs.map(() => -2), ys, () => lo, () => hi); L.strip(0, r, xs, ys.map((y) => y - 0.05), ys.map((y) => y + 0.05), () => ln, () => ln); return (x: number) => ys[((Math.round((x / full) * N) % N) + N) % N]; };
+  dune([3.2, 5.4, 7.6][li], [0xe8a860, 0xdf9a5c, 0xc79a8e][li], 13, 1 + li);
+  if (li === 2) { for (let a = 0; a < 6.2; a += (34 + 40 * R()) / r) { const w = 26 + 26 * R(), h = 11 + 6 * R(), c = L.col(base, air), d = L.col(base.clone().multiplyScalar(0.86), air); L.poly(a, r, [[-w, 0], [-0.8 * w, 0.7 * h], [-0.3 * w, h], [0.42 * w, 0.94 * h], [0.86 * w, 0.52 * h], [w, 0]], c); L.poly(a, r, [[0.1 * w, 0], [0.24 * w, 0.95 * h], [0.42 * w, 0.94 * h], [0.86 * w, 0.52 * h], [w, 0]], d); } return; }   // sierra al fondo
+  for (let a = R() * 0.3; a < 6.283 - 0.1;) {
+    const u = R(), kind = u < 0.45 ? 0 : u < 0.8 ? 1 : 2, big = li ? 1.25 : 1, w = [15 + 9 * R(), 7 + 3 * R(), 3.4 + 1.2 * R()][kind] * big, h = [10 + 5 * R(), 15 + 6 * R(), 13 + 6 * R()][kind] * big, foot = 0.3 + 0.08 * R();   // meseta, torre, aguja
+    const c = base.clone().multiplyScalar(0.94 + 0.14 * R()), sun = L.col(c, air), dim = L.col(c.clone().multiplyScalar(0.72), air), lt = L.col(c.clone().lerp(new THREE.Color(0xffc890), 0.42), air), dk = L.col(c.clone().multiplyScalar(0.8), air), ink = L.col(c.clone().multiplyScalar(0.42), air), tal = L.col(c.clone().lerp(new THREE.Color(0xe8a860), 0.45), air), tald = L.col(c.clone().lerp(new THREE.Color(0xc07a44), 0.5).multiplyScalar(0.86), air);
+    const top: V2[] = kind === 0 ? [[-0.7 * w, h * 0.9], [-0.44 * w, h * 0.92], [-0.42 * w, h], [0.3 * w, h * 1.01], [0.33 * w, h * 0.93], [0.7 * w, h * 0.9]] : kind === 1 ? [[-0.6 * w, h * 0.95], [-0.2 * w, h], [0.24 * w, h * 0.98], [0.28 * w, h * 0.9], [0.6 * w, h * 0.88]] : [[-0.42 * w, h * 0.93], [-0.1 * w, h], [0.16 * w, h * 0.97], [0.42 * w, h * 0.84]];
+    const L0 = top[0][0] - 0.04 * w, R0 = top[top.length - 1][0] + 0.05 * w, y0 = foot * h, edge = (x: number) => { let i = 0; while (i < top.length - 2 && x > top[i + 1][0]) i++; const [p, q] = [top[i], top[i + 1]]; return p[1] + (q[1] - p[1]) * clamp01((x - p[0]) / (q[0] - p[0])); };
+L.poly(a, r, [[-w * 1.06 - 0.14, -1], [w * 1.08 + 0.14, -1], [R0 + 0.12, y0 + 0.12], [L0 - 0.12, y0 + 0.12]], ink); for (let i = 0; i + 1 < top.length; i++) { const l = i ? 0 : 0.12, q = i + 2 < top.length ? 0 : 0.12; L.poly(a, r, [[(i ? top[i][0] : L0) - l, y0], [(q ? R0 : top[i + 1][0]) + q, y0], [top[i + 1][0] + q, top[i + 1][1] + 0.13], [top[i][0] - l, top[i][1] + 0.13]], ink); }   // la línea: la misma figura, un pelo mayor
+    for (let i = 0; i + 1 < top.length; i++) L.poly(a, r, [[i ? top[i][0] : L0, y0], [i + 2 < top.length ? top[i + 1][0] : R0, y0], top[i + 1], top[i]], sun);
+    [0.86, 0.72, 0.57, 0.44].forEach((q, j) => { const y = y0 + (h * 0.9 - y0) * q, t = h * (j % 2 ? 0.05 : 0.034), x0 = lerp(L0, top[0][0], q), x1 = lerp(R0, top[top.length - 1][0], q), m = lerp(x0, x1, 0.3 + 0.4 * R()); L.poly(a, r, [[x0, y], [m, y + t * 0.35], [m, y + t * 1.2], [x0, y + t]], j % 2 ? dk : lt); L.poly(a, r, [[m, y + t * 0.35], [x1, y - t * 0.2], [x1, y + t * 0.75], [m, y + t * 1.2]], j % 2 ? dk : lt); });   // vetas
+    const sx = lerp(L0, R0, 0.62), sh: V2[] = [[sx - 0.05 * w, y0], [R0, y0], ...top.filter(([x]) => x > sx + 0.02 * w).reverse(), [sx + 0.02 * w, edge(sx + 0.02 * w)]]; for (let i = 1; i + 1 < sh.length; i++) L.poly(a, r, [sh[0], sh[i], sh[i + 1]], dim);   // la cara que no mira al sol
+    [0.2, 0.42, 0.8].forEach((q, j) => { const x = lerp(L0, R0, q + 0.06 * (R() - 0.5)), y1 = edge(x) - h * (0.05 + 0.2 * R()), n = 0.028 * w + 0.06; if (kind < 2 || j === 1) L.poly(a, r, [[x - n, y0], [x + n, y0], [x + n * 0.3, y1], [x - n * 0.2, y1]], j === 2 ? ink : dim); });   // grietas
+    L.poly(a, r, [[-w * 1.06, -1], [w * 1.08, -1], [R0, y0], [lerp(L0, R0, 0.5), y0 + 0.05 * h], [L0, y0]], tal); L.poly(a, r, [[0.2 * w, -1], [w * 1.08, -1], [R0, y0], [lerp(L0, R0, 0.6), y0 + 0.02 * h]], tald);   // la falda de piedras
+    for (let i = 0; i < 5; i++) L.disc(a, r, (R() * 1.7 - 0.8) * w, 0.2 + R() * y0 * 0.5, 0.3 + 0.45 * R(), dk, 0.6);
+    a += (w * (li ? 2.3 : 2.9) + (li ? 10 : 16) + 26 * R()) / r;
+  }
+  const at = dune([1.9, 3.0][li], [0xf0b86c, 0xe6a764][li], 17, 4 + li);
+  if (li === 0) for (let i = 0; i < 46; i++) { const x = R() * full, k = R(), y = at(x) * (0.25 + 0.6 * R()) - 0.4; if (k < 0.55) cactusFar(L, x / r, r, y, 2 + 2.8 * k, L.col(0x4f8a4a, 0.2)); else L.disc(x / r, r, 0, y + 0.4, 0.5 + 1.1 * (k - 0.55), L.col(k < 0.8 ? 0xb0683c : 0x7f9450, 0.2), 0.62); }
+}
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v)), lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+/** Lomas que se solapan alrededor, cada una con su luz, su línea de tinta y lo que le crece encima; las capas de detrás, más claras y sin detalle. */
 function hillLayer(L: Land, kind: FarKind, r: number, air: number, tall: number, li: number, snow: boolean, land: THREE.Color) {
-  const { R, hz } = L, mesa = kind === "desert", dry = !snow && !mesa && land.r > land.g;
-  const base = snow ? new THREE.Color(0xb4cae6) : mesa ? new THREE.Color(0xc0723c) : dry ? new THREE.Color(0x8aa04a) : land.clone().lerp(new THREE.Color(0x3f8a4a), 0.62);
+  const { R } = L, dry = !snow && land.r > land.g;
+  const base = snow ? new THREE.Color(0xb4cae6) : dry ? new THREE.Color(0x8aa04a) : land.clone().lerp(new THREE.Color(0x3f8a4a), 0.62);
   const mounds: { a: number; w: number; h: number; k: number }[] = [];
-  for (let a = R() * 0.2; a < 6.283 - 0.04;) { const w = (mesa ? 12 + R() * 20 : 20 + R() * 26) * Math.sqrt(tall); mounds.push({ a, w, h: (mesa ? 5 + R() * 7 : 4.5 + R() * 6.5) * tall, k: R() }); a += (w * (mesa ? 1.5 + R() * 1.6 : 0.95 + R() * 0.55)) / r; }
+  for (let a = R() * 0.2; a < 6.283 - 0.04;) { const w = (20 + R() * 26) * Math.sqrt(tall); mounds.push({ a, w, h: (4.5 + R() * 6.5) * tall, k: R() }); a += (w * (0.95 + R() * 0.55)) / r; }
   const order = mounds.map((m, i) => ({ ...m, i })).sort((p, q) => q.h - p.h);   // las altas, detrás
-  if (mesa) { const c = L.col(0xd89a58, air); L.strip(0, r + 1.5, Array.from({ length: 121 }, (_, i) => (i / 120) * 6.2832 * r), Array(121).fill(-2), Array.from({ length: 121 }, (_, i) => (1.6 + 0.7 * Math.sin(i * 0.9) * Math.sin(i * 0.23)) * tall), () => c, () => c); }
   for (const m of order) {
-    const c = base.clone().multiplyScalar(0.93 + 0.14 * m.k); if (!mesa && !snow) c.offsetHSL((m.k - 0.5) * 0.035, 0, 0);
+    const c = base.clone().multiplyScalar(0.93 + 0.14 * m.k); if (!snow) c.offsetHSL((m.k - 0.5) * 0.035, 0, 0);
     const lo = L.col(c.clone().multiplyScalar(0.84), air), hi = L.col(c.clone().lerp(WHITE, snow ? 0.5 : 0.14), air), ink = L.col(c.clone().multiplyScalar(snow ? 0.62 : 0.55), air * 1.1);
-    if (mesa) {
-      const h = m.h, w = m.w, sh: V2[] = [[-w, 0], [-0.86 * w, 0.3 * h], [-0.66 * w, 0.4 * h], [-0.6 * w, h], [0.56 * w, h * 0.96], [0.63 * w, 0.42 * h], [0.86 * w, 0.28 * h], [w, 0]];
-      const at = (x: number) => { let i = 0; while (i < sh.length - 2 && x > sh[i + 1][0]) i++; const [x0, y0] = sh[i], [x1, y1] = sh[i + 1]; return y0 + (y1 - y0) * Math.min(1, Math.max(0, (x - x0) / (x1 - x0))); };
-      const xs = sh.map((p) => p[0]), ys = sh.map((p) => p[1]);
-      L.strip(m.a, r, xs, xs.map(() => -2), ys, () => lo, () => hi);
-      [0.9, 0.72, 0.56].forEach((q, j) => { const e = 0.62 * w; L.quad(m.a, r, -e * (1 + 0.02 * j) + 0.4, h * (q - 0.05), e * 0.95 - 0.3, h * q, j % 2 ? L.col(0xe09a5c, air) : L.col(c.clone().multiplyScalar(0.78), air)); });
-      L.strip(m.a, r, xs, ys.map((y) => y - 0.13), ys.map((y) => y + 0.13), () => ink, () => ink);
-      if (li === 0) for (let i = 0; i < 4; i++) { const x = (R() * 1.8 - 0.9) * w, y = Math.max(-0.4, at(x) * R() * 0.32 - 0.3), k = R(); if (k < 0.6) cactusFar(L, m.a + x / r, r, y, 2 + 2.6 * k, L.col(0x4f8a4a, 0.26)); else L.disc(m.a, r, x, y + 0.3, 0.7 + 1.5 * (k - 0.6) * 2, L.col(k < 0.8 ? 0x9a6444 : 0x7a8a4a, 0.28), 0.62); }
-      continue;
-    }
     const bushy = kind === "hills" && !snow && li < 2 && m.k > 0.45, N = bushy ? 90 : 22;
     const xs = Array.from({ length: N + 1 }, (_, i) => (i / N * 2 - 1) * m.w), crest = (x: number) => m.h * Math.pow(Math.max(0, Math.cos((x / m.w) * Math.PI / 2)), 0.85) - 1, ys = xs.map((x) => crest(x) + (bushy ? 1.05 * tall * Math.abs(Math.sin(x * 0.72 / tall + m.k * 9)) * Math.min(1, crest(x) / 2 + 0.5) : 0));
     const fade = (i: number, q: THREE.Color) => q.clone().multiplyScalar(1.03 - 0.1 * (xs[i] / m.w + 1) / 2);   // la luz viene de la izquierda
     L.strip(m.a, r, xs, xs.map(() => -2), ys, (i) => fade(i, lo), (i) => fade(i, hi));
-    L.strip(m.a, r, xs, ys.map((y) => y - 0.12), ys.map((y) => y + 0.12), () => ink, () => ink);
+    L.strip(m.a, r, xs, ys.map((y) => y - 0.05), ys.map((y) => y + 0.05), () => ink, () => ink);
     if (li > 0) { if (li === 1 || snow) for (let i = 0; i < 3 + 4 * m.k; i++) { const x = (R() * 1.7 - 0.85) * m.w, y = crest(x) - 0.4 - R() * 1.6; if (y > 0) { if (snow || R() < 0.4) pineTree(L, m.a + x / r, r, y, 3 + 3 * R(), L.col(snow ? 0x3f7a68 : 0x3f8a54, air), snow ? L.col(0xffffff, 0.1) : null); else roundTree(L, m.a + x / r, r, y, 3 + 2.4 * R(), L.col(0x57994e, air), L.col(0x6a4a34, air)); } } continue; }
     const n = Math.round(m.w / 3.1), spots = Array.from({ length: n }, () => ({ x: (R() * 1.76 - 0.88) * m.w, u: Math.pow(R(), 0.8) * 0.94, k: R(), q: R() })).sort((p, q) => q.u - p.u);
     const trunk = L.col(0x6a4a34, 0.26), white = L.col(0xffffff, 0.06), win = L.col(snow ? 0xffd060 : 0xc8e8f8, 0.06);

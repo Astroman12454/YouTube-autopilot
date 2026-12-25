@@ -108,13 +108,37 @@ def swish(seed: int) -> np.ndarray:
     return _norm(S.whoosh(seed, 0.24))
 
 
-MAKE = {"slap": slap, "thump": thump, "pow": pow_, "smooch": smooch, "crunch": crunch, "glug": glug, "snore": snore, "pluck": pluck,
+def riff(seed: int) -> np.ndarray:
+    """Acorde de guitarra eléctrica de aire: quinta con distorsión que se va apagando, con un toque de palanca."""
+    t = _t(0.95); r = np.random.default_rng(seed); f0 = 82.4 * (2 ** ([0, 3, 5][seed % 3] / 12)); bend = 1 + 0.006 * np.sin(2 * np.pi * 5.5 * t) * np.clip((t - 0.3) / 0.2, 0, 1); x = np.zeros(len(t))
+    for k, (m, g) in enumerate(((1, 1.0), (1.4983, 0.9), (2, 0.8), (2.9966, 0.35))):
+        ph = np.cumsum(f0 * m * bend * (1 + r.uniform(-0.002, 0.002))) / S.SR + 0.013 * k; x += g * (2 * (ph % 1) - 1)
+    x = np.tanh(3.2 * x * (0.25 + 0.75 * np.exp(-t * 2.2))) * (1 - np.exp(-t * 260))
+    return _norm(S._lp(x, 3400) * np.minimum(1, (t[-1] - t) / 0.25))
+
+
+def rub(seed: int) -> np.ndarray:
+    """Se frota los ojos: chirridos de goma cortos, uno por puño (Attitudes.RUB_W)."""
+    x = np.zeros(int(0.92 * S.SR)); r = np.random.default_rng(seed); t = _t(0.105); u = t / t[-1]
+    for j in range(5):
+        up = j % 2 == 0; f = r.uniform(0.96, 1.04) * (780 + 520 * (u if up else 1 - u) ** 1.3) * (1 + 0.03 * np.sin(2 * np.pi * 70 * t)); ph = 2 * np.pi * np.cumsum(f) / S.SR
+        one = (np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.18 * np.sin(3 * ph)) * np.sin(np.pi * u) ** 0.8; a = int(math.pi / RUB_W * j * S.SR); m = min(len(one), len(x) - a); x[a:a + m] += one[:m] * (1 - 0.1 * j)
+    return _norm(x)
+
+
+MAKE = {"rub": rub, "riff": riff, "slap": slap, "thump": thump, "pow": pow_, "smooch": smooch, "crunch": crunch, "glug": glug, "snore": snore, "pluck": pluck,
         "chatter": chatter, "scribble": scribble, "swish": swish}
 
 
 # Cuántas maneras hay de hacer cada gesto, contando la de siempre (= Attitudes.ts VARIANTS), y cuáles solo valen si está solo.
-VARIANTS = {"cheer": 4, "recoil": 3, "facepalm": 3, "laugh": 3}
-SOLO_VARIANTS = {("facepalm", 1)}
+VARIANTS = {"cheer": 6, "recoil": 6, "facepalm": 3, "laugh": 3, "scream": 4, "shiver": 3, "clap": 3, "look": 4}
+SOLO_VARIANTS = {("facepalm", 1), ("cheer", 5), ("recoil", 5)}
+# …y las que solo valen con un ánimo (= `only` y `not` de Attitudes.ts)
+ONLY_MOODS = {("clap", 1): {"smug", "bored", "angry", "neutral", "disgust", "evil", "confused", "stoned"}, ("clap", 2): {"happy", "love", "shock"}}
+NOT_MOODS = {("scream", 1): {"angry"}}
+POSE_MOOD = {"cheer": "happy", "clap": "happy", "laugh": "happy", "scream": "scared", "recoil": "shock", "shiver": "scared", "facepalm": "sad", "look": "confused"}   # = Toon3D.POSE_MOOD
+# compases de esas versiones (= Attitudes.ts)
+STRUM_W, HEEL_S, STOMP_W, SLOW_CLAP_S, RUB_S, RUB_W = 13.2, 1.45, 11, 0.78, 3.6, 17
 
 
 def variety_seed(beats: list[dict]) -> int:
@@ -123,15 +147,18 @@ def variety_seed(beats: list[dict]) -> int:
     return sum(ord(c) for c in f"{b.get('head') or ''}{b.get('hi') or ''}") % 97
 
 
-def variant(pose: str, start: int, *, pair: bool = False, prop: str | None = None) -> int:
+def variant(pose: str, start: int, *, pair: bool = False, prop: str | None = None, mood: str | None = None) -> int:
     """Qué versión del gesto se ve (0 = la de siempre; = Attitudes.variantOf)."""
     n = VARIANTS.get(pose, 1)
     if n == 1 or prop:
         return 0
+    m = POSE_MOOD.get(pose, "neutral") if mood == "neutral" else mood or "smug"   # sin ánimo en el guion, InfoScene pone «smug»
     for i in range(n):
         v = (start + i) % n
-        if not (pair and (pose, v) in SOLO_VARIANTS):
-            return v
+        k = (pose, v)
+        if (pair and k in SOLO_VARIANTS) or (k in ONLY_MOODS and m not in ONLY_MOODS[k]) or m in NOT_MOODS.get(k, ()):
+            continue
+        return v
     return 0
 
 
@@ -165,8 +192,22 @@ def events(pose: str, dur: float, *, pair: bool = False, prop: str | None = None
             out.append((0.3, "slap", 0.2))
     elif pose == "recoil" and var == 1:   # salto del susto: despega y cae
         out += [(0.04, "swish", 0.15), (0.45, "thump", 0.2)]
+    elif pose == "recoil" and var == 4:   # la mano al pecho: el corazón
+        rep(0.3, 0.73, "thump", 0.13, 2); rep(0.5, 0.73, "thump", 0.09, 2)
+    elif pose == "recoil" and var == 5:   # se da la vuelta y se tapa
+        out.append((0.04, "swish", 0.15))
+    elif pose == "look" and var == 1:   # se frota los ojos: no se lo cree
+        rep(0.1, RUB_S, "rub", 0.13, 2)
+    elif pose == "clap" and not prop and var == 1:   # despacio, con retintín
+        rep(0.3, SLOW_CLAP_S, "slap", 0.24, 5)
     elif pose == "clap" and not prop:
         rep(math.pi / 2 / CLAP_W, math.pi / CLAP_W, "slap", 0.2, 8)
+    elif pose == "cheer" and var == 4:   # guitarra de aire: dos acordes
+        rep(0.1, 1.15, "riff", 0.15, 2)
+    elif pose == "cheer" and var == 5:   # taconazo: despega, choca los talones y cae
+        rep(0.24, HEEL_S, "swish", 0.13, 2); rep(0.6, HEEL_S, "slap", 0.13, 2); rep(0.86, HEEL_S, "thump", 0.17, 2)
+    elif pose == "scream" and var == 3:   # pataleta
+        rep(math.pi / STOMP_W, math.pi / STOMP_W, "thump", 0.14, 8)
     elif pose == "cheer" and var == 1:   # «¡sí!»: el puño que baja
         rep(0.25, 0.95, "swish", 0.13, 3)
     elif pose == "cheer" and var == 3:   # encogido y… salta
@@ -185,6 +226,8 @@ def events(pose: str, dur: float, *, pair: bool = False, prop: str | None = None
         rep(math.pi / SNEAK_W / 2, math.pi / SNEAK_W / 2, "pluck", 0.17, 6)   # pie arriba, pie abajo
     elif pose in ("shiver", "cold"):
         rep(0.15, 1.5, "chatter", 0.09, 2)
+        if var == 1 and pose == "shiver":   # a saltitos de un pie a otro
+            rep(math.pi / 9.4, math.pi / 9.4, "thump", 0.06, 6)
     elif pose in ("write", "sign"):
         rep(0.2, 1.4, "scribble", 0.1, 2)
     elif pose in ("dead", "faint", "lie") and first:
@@ -225,7 +268,7 @@ def place(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[float, 
                 continue
             pan = max(-0.35, min(0.35, (float(m.get("x") or 0.5) - 0.5) * 0.8))
             for n, (t, name, gain) in enumerate(events(pose, (z - a) + lead, pair=len(who) > 1, prop=m.get("prop"), first=prev.get(j) != pose,
-                                                          var=variant(pose, base + nth.get(id(m), 0), pair=len(who) > 1, prop=m.get("prop")))):
+                                                          var=variant(pose, base + nth.get(id(m), 0), pair=len(who) > 1, prop=m.get("prop"), mood=m.get("mood")))):
                 at = a + (t - lead) * slow
                 if at < a - 0.02 or at >= z - 0.02:
                     continue

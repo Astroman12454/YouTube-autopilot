@@ -116,7 +116,7 @@ def test_headline_never_blurs_closeups_details_or_actors():
 const assert=require("node:assert/strict");
 const {outputFiles}=require("esbuild").buildSync({entryPoints:["src/HeadlineBand.ts"],bundle:true,format:"cjs",platform:"node",write:false});
 const {headlineBand,protectTitle}=new Function("module","require",outputFiles[0].text+"; return module.exports;")({},require);
-for (const name of ["toon_airport","toon_trainstation"]) {
+for (const name of ["toon_trainstation"]) {
   assert(protectTitle(name,true,"orbit"));
   assert(!protectTitle(name,false));
   assert(!protectTitle(name,true,"face"));

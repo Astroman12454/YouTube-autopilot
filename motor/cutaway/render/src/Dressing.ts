@@ -38,6 +38,7 @@ const THEMES: Theme[] = [
   { keys: /\b(protest|parade)\b/i, props: ["lamp", "hydrant"], figs: [{ phone: true }, { cap: true }, {}], rug: null },
   { keys: /christmas trees?\b.*\b(sale|stand|farm)|trees? for sale/i, props: ["pine", "pine", "xmas_tree"], figs: [{ cap: true }, { phone: true }, {}], rug: null },
   // aparcamientos (21-12-2026: el del centro comercial caía en «tienda» y el del estadio en «pasillo del estadio»: casi vacíos)
+  { keys: /roof ?top|\broof\b/i, props: ["ac_unit", "plant", "roof_vent", "plant"], figs: [{ phone: true }, { act: "drink" }, {}], rug: null },   // en una azotea no hay bocas de incendio ni buzones (25-12-2026)
   { keys: /parking|\blot\b|tailgate|drive-?in/i, props: ["car", "shopping_cart", "car", "lamp", "cone", "car", "trash_can"], figs: [{ phone: true }, { act: "drink" }, {}, { cap: true }], rug: null },
   { keys: /\b(bar|pub|beer|saloon|tavern|lounge|wine|cocktails?)s?\b/i, props: ["stool", "table", "plant", "stool", "bench"], figs: [{ act: "drink" }, { sit: true, act: "drink" }, { dress: true, act: "drink" }, { phone: true }], rug: null },
   { keys: /club|disco|\brave\b|\bdance|party|\bprom\b|promgym/i, props: ["speaker", "plant", "velvet_rope", "speaker"], figs: [{ act: "drink" }, { dress: true, act: "drink" }, {}, { phone: true }], rug: null },
@@ -45,7 +46,7 @@ const THEMES: Theme[] = [
   { keys: /construction|building site|work site|roadwork/i, props: ["cone", "barrier", "girders", "porta_potty", "cone"], figs: [{ cap: true, capC: "#f2c21a" }, { cap: true, capC: "#f2c21a" }], rug: null },
   { keys: /concourse|stadium|arena|ballpark|food hall|\bsection \d/i, props: ["trash_can", "vending", "plant", "trash_can"], figs: [{ phone: true }, { act: "eat" }, { ketchup: true }, { dress: true, act: "drink" }], rug: null },
   { keys: /basement|garage|attic|storage/i, props: ["case_stack", "plant", "armchair", "tire_stack"], figs: [{}], rug: ["#7a4a3a", "#c89a6a"] },
-  { keys: /\balley\b|back street|dumpster/i, props: ["dumpster", "trash_can", "cone", "hydrant"], figs: [{ phone: true }], rug: null },
+  { keys: /\balley\b|back street|dumpster/i, props: ["trash_bags", "trash_can", "cone"], figs: [{ phone: true }], rug: null },
   { keys: /convention|comic|\bexpo\b|\bcon\b|\bbooths?\b|\bfair\b|countyfair|themepark/i, props: ["stall", "display_case", "plant", "stall"], figs: [{ phone: true }, { dress: true }, {}, { cap: true }], rug: ["#2a3a8a", "#ffd23a"] },
   { keys: /baseball|field|football|soccer|pitch/i, props: ["bench", "cooler", "cone", "bench"], figs: [{ cap: true }, { cap: true }], rug: null },
   { keys: /\b(arcade|gamer|gaming)\b/i, props: ["arcade", "arcade", "vending", "plant"], figs: [{}, { cap: true }, {}], rug: ["#3a1a6a", "#35e0ff"] },
@@ -160,10 +161,19 @@ function floorMarks(A: O, k: O, stand: number, seed: number, text: string) {
 /** Huella de zapato en el suelo: suela y tacón (rx, ry en puntos de la calcomanía; `a` = hacia dónde anda). */
 const footprint = (c: CanvasRenderingContext2D, x: number, y: number, u: number, a: number, col: string) => { c.save?.(); c.translate?.(x, y); c.rotate?.(a); c.fillStyle = col;
   c.beginPath(); c.ellipse(0, -0.055 * u, 0.052 * u, 0.092 * u, 0, 0, Math.PI * 2); c.fill(); c.beginPath(); c.ellipse(0, 0.105 * u, 0.04 * u, 0.045 * u, 0, 0, Math.PI * 2); c.fill(); c.restore?.(); };
+/** Campo de fútbol americano: líneas de yardas de lado a lado, marcas cortas en el centro y los números, pintados en la hierba. */
+function yardLines(A: O, k: O, stand: number) {
+  const W = 9, L = 18, K = 3, u = 256 / W, H = Math.round(L * u), X = (x: number) => (x + W / 2) * u, Z = (z: number) => (z + 13) * u;
+  const m = canvasMesh(A, W, L, (c) => { c.scale?.(K, K); c.clearRect(0, 0, 256, H); c.strokeStyle = "rgba(255,255,255,.9)"; c.fillStyle = "rgba(255,255,255,.9)"; const line = (x0: number, z0: number, x1: number, z1: number, w: number) => { c.lineWidth = w * u; c.beginPath(); c.moveTo(X(x0), Z(z0)); c.lineTo(X(x1), Z(z1)); c.stroke(); };
+    for (let i = 0; i < 8; i++) { const z = 3.4 - i * 2.2; line(-4.5, z, 4.5, z, 0.11); for (let j = 1; j < 5; j++) for (const x of [-0.75, 0.75]) line(x - 0.12, z - j * 0.44, x + 0.12, z - j * 0.44, 0.06);
+      if (i % 2) for (const sd of [-1, 1]) { c.save?.(); c.translate?.(X(sd * 1.75), Z(z - 0.05)); c.font = `800 ${0.95 * u}px Montserrat, Arial, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(String([50, 40, 30, 20][(i - 1) / 2]).split("").join(" "), 0, -0.62 * u); c.restore?.(); } } }, 256 * K, H * K);
+  m.rotation.x = -Math.PI / 2; m.position.set(0, 0.014, stand - 4); m.receiveShadow = true; m.userData.plane = true; m.name = "yardas"; k.s.add(m);
+}
 /** Exterior: por dónde se pasa. En la hierba, un caminito de losas; en la arena, un rastro de huellas; en la tierra, rodadas de coche (24-12-2026:
  *  era una tira marrón que se cortaba en seco a los pies del protagonista, y salía también en azoteas, asfalto y playas). Va desde la cámara hasta el fondo. */
-function groundDetail(A: O, k: O, stand: number, seed: number, kind: SurfaceKind) {
+function groundDetail(A: O, k: O, stand: number, seed: number, kind: SurfaceKind, text = "") {
   if (kind !== "grass" && kind !== "sand" && kind !== "dirt") return;
+  const yards = kind === "grass" && /\bfootball\b|gridiron|end ?zone|touchdown/i.test(text); if (yards) { yardLines(A, k, stand); return; } if (kind === "grass" && /\b(golf|soccer|baseball|ball ?field|battlefield|race ?track|stadium|crop circle|swamp|jungle|prehistoric|dinosaur|corn ?field|maze|savanna|safari|river ?bank|lake ?shore|cliff|volcano|mountain|forest|woods|camp ?site)\b/i.test(text)) return;   // en un campo de juego no hay caminito de losas
   const W = 7, L = 16, K = 3, u = 256 / W, H = Math.round(L * u), R = (i: number) => rnd(seed * 3 + i * 7.77);
   const X = (z: number) => { const v = (z + 12) / 16; return 0.35 - 0.5 * v - 2.1 * v * v; };   // m: al fondo, detrás de él; delante, a su izquierda
   const m = canvasMesh(A, W, L, (c) => {
@@ -205,7 +215,7 @@ function sideGround(A: O, k: O, stand: number, seed: number, kind: SurfaceKind) 
 export type SurfaceKind = "moon" | "roof" | "paved" | "path" | "grass" | "sand" | "snow" | "dirt" | "court" | "floor" | "none";
 export function surfaceOf(text: string, indoor: boolean, ground?: number, floor?: number): SurfaceKind {
   if (/openocean|oceanrace|oceanlose/i.test(text)) return "none";   // en alta mar no hay alcantarillas ni grietas (24-12-2026)
-  if (/(?:^|[^a-z])moon(?:[^a-z]|$)|lunar/i.test(text)) return "moon";   // en la Luna no hay alcantarillas ni rayas pintadas
+  if (/surface of the moon|lunar (surface|base|lander)|^(toon_)?moon(?![a-z])|walk(ing|s)? on the moon|\bmoon base\b/i.test(text)) return "moon";   // en la Luna no hay alcantarillas ni rayas pintadas. Solo en la de verdad: «con una pata en la luna» llenó de cráteres una azotea (25-12-2026)
   if (!indoor && /rooftop|\broof\b|cruise ?ship|\bdeck\b/i.test(text)) return "roof";   // en una azotea o la cubierta de un barco, tampoco
   if (/pickleball/i.test(text)) return "none";   // la pista de pickleball pinta su propio suelo reglamentario: sin calcomanía de «pista» (arco de baloncesto) delante
   // pista pintada solo donde se juega: ni juzgados («COURTroom»), ni bares («dRINK»), ni la guarida del jefe final o el rodeo («ARENA»)
@@ -216,7 +226,8 @@ export function surfaceOf(text: string, indoor: boolean, ground?: number, floor?
   if (g === "paved" && /yard|porch|lawn|garden|patio|villa|pool|zoo|market|square|plaza|\bpark\b|fair|boardwalk|harbor|wedding|castle|temple|cemetery|great ?wall/i.test(text) && !/junk|ship|rail|lumber|parking/i.test(text)) return "path";   // paseos y caminos de casa: ni alcantarilla ni rayas de aparcamiento
   return g;
 }
-export function foreGround(A: O, k: O, stand: number, seed: number, kind: SurfaceKind, y = 0.016) {
+export function foreGround(A: O, k: O, stand: number, seed: number, kind: SurfaceKind, y = 0.016, text = "") {
+  const field = /\b(football|golf|soccer|baseball|ball ?field|stadium|race ?track|touchdown|end ?zone)\b/i.test(text);   // césped de campo: segado, sin florecillas ni hojas
   if (kind === "none" || kind === "floor") return;
   const R = (i: number) => rnd(seed * 7 + i * 13.37);
   const K = 3, m = canvasMesh(A, 8, 4.6, (c) => {   // K: tres veces más nítida; a 64 puntos por metro los bordes salían a escalones en primer término
@@ -246,10 +257,8 @@ export function foreGround(A: O, k: O, stand: number, seed: number, kind: Surfac
       for (let i = 0; i < 14; i++) dot(R(i) * 512, R(i + 9) * 296, 7 + R(i + 3) * 8, 1.1, "rgba(0,0,0,.12)", R(i + 5) * 3);   // rozaduras de zapatillas (de un palmo, no de medio metro)
     } else if (kind === "grass") {
       for (let i = 0; i < 30; i++) dot(R(i) * 512, R(i + 9) * 296, 22 + R(i + 3) * 30, 12 + R(i + 4) * 14, i % 2 ? "rgba(30,90,30,.24)" : "rgba(190,240,120,.2)", R(i + 5) * 3);   // rodales
-      for (let i = 0; i < 9; i++) { const cx = R(i + 30) * 512, cy = R(i + 40) * 296, col = ["#ffffff", "#ffe25a", "#ff9ad0"][i % 3];   // matas de florecillas
-        for (let f = 0; f < 5; f++) { const x = cx + (R(i * 7 + f) - 0.5) * 40, y = cy + (R(i * 7 + f + 3) - 0.5) * 24;
-          for (let p = 0; p < 5; p++) dot(x + 6 * Math.cos(p * 1.26), y + 4.5 * Math.sin(p * 1.26), 5, 3.6, col); dot(x, y, 3.5, 2.6, "#f2a21a"); } }
-      for (let i = 0; i < 10; i++) dot(R(i + 60) * 512, R(i + 70) * 296, 12, 5.5, ["rgba(196,120,40,.8)", "rgba(220,170,50,.8)"][i % 2], R(i + 80) * 3);   // hojas caídas
+      if (!field) for (let i = 0; i < 6; i++) { const x = 20 + R(i + 60) * 470, y = 16 + R(i + 70) * 262, a = R(i + 80) * 6.3, L = 5.2 + 2.6 * R(i + 90), col = ["#c8702c", "#e0a83a", "#b4552c"][i % 3];   // hojas caídas, con su forma y su nervio (eran óvalos)
+        const p = (u: number, v: number): [number, number] => [x + Math.cos(a) * u - Math.sin(a) * v, y + (Math.sin(a) * u + Math.cos(a) * v) * 0.8]; c.beginPath(); c.moveTo(...p(-L, 0)); c.quadraticCurveTo(...p(-L * 0.2, -L * 0.85), ...p(L, 0)); c.quadraticCurveTo(...p(-L * 0.2, L * 0.85), ...p(-L, 0)); c.fillStyle = col; c.fill(); c.strokeStyle = "rgba(70,34,12,.7)"; c.lineWidth = 0.7; c.beginPath(); c.moveTo(...p(-L * 1.35, 0)); c.lineTo(...p(L * 0.75, 0)); c.stroke(); }
     } else if (kind === "sand" || kind === "dirt") {
       for (let i = 0; i < 9; i++) { const y = 282 - i * 28, x = 300 + (i % 2 ? 9 : -9) + i * 9; footprint(c, x + 0.7, y + 1, 64, 0.3, "rgba(255,250,225,.4)"); footprint(c, x, y, 64, 0.3, "rgba(104,72,34,.34)"); }   // pisadas (eran óvalos de medio metro)
       for (let i = 0; i < 40; i++) dot(R(i) * 512, R(i + 9) * 296, 2 + R(i + 3) * 4, 1.5 + R(i + 4) * 3, kind === "sand" ? "rgba(255,245,220,.5)" : "rgba(90,70,50,.4)", R(i));
@@ -427,7 +436,7 @@ function floorFinish(A: O, k: O, p: { name: string; desc: string; fore?: boolean
   const seed = b.indoor ? seedOf(`${(p as O).wall}|${p.floor}|${String(p.floorTex)}`) : seedOf(p.name);
   if (p.fore === false) return;   // "fore": false = el sitio pinta su propio suelo (pista de pickleball reglamentaria)
   if (b.indoor && (p.props as unknown[][]).some((q) => Array.isArray(q) && q[0] === "water")) return;   // una habitación inundada: la alfombra se veía a través del agua
-  if (!b.indoor) { const sk = surfaceOf(text, false, hx2(p.ground), hx2(p.floor)); groundDetail(A, k, b.stand, seed, sk); sideGround(A, k, b.stand, seed, sk); foreGround(A, k, b.stand, seed, sk); return; }
+  if (!b.indoor) { const sk = surfaceOf(text, false, hx2(p.ground), hx2(p.floor)); k.s.userData.suelo = sk; groundDetail(A, k, b.stand, seed, sk, text); sideGround(A, k, b.stand, seed, sk); foreGround(A, k, b.stand, seed, sk, 0.016, text); return; }
   const big = !law && /concourse|stadium|basketball|\bgym\b|promgym|garage|warehouse|parking|train station|terminal|hangar|\bserver|factory|bowling/i.test(text);
   const home = ROOM.test(text) || HOME.test(text) && !/kitchen|laundry|bathroom|garage|office|station|firehouse|white house|dispatch/i.test(text);
   // sin alfombra ni marcas, nada: los óvalos oscuros de «uso» que se pintaban en cualquier interior parecían sombras sin dueño

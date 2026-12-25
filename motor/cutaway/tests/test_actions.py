@@ -13,7 +13,7 @@ def test_actions_wired():
     assert "seat.visible = sitting" in ts and "doorObj.update(" in ts
     assert "pts = avoid(pts, obst)" in ts                              # los recorridos rodean muebles y gente
     a = (SRC / "Actions3D.ts").read_text(encoding="utf-8")
-    assert "export function avoid" in a and "export function buildSeat" in a and "export function buildDoor" in a
+    assert "export function avoid" in a and "export { buildSeat" in a and "export function buildDoor" in a
     info = (SRC / "InfoScene.tsx").read_text(encoding="utf-8")
     assert 'door={(cur.b as { door?: string }).door}' in info and '{ drink: "water", eat: tasteOf(grAll ?? gr, g)' in info
 

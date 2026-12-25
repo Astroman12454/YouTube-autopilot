@@ -6,7 +6,7 @@ export const hasPlaque = (bg:string) => plaques.has(bg);
 
 /** Lugares donde las letras del propio decorado pasan detrás de un titular.
  * El paño sigue el texto en pantalla, sin alterar los carteles del escenario. */
-const signs = new Set(["toon_airport", "toon_trainstation"]);
+const signs = new Set(["toon_trainstation"]);   // el aeropuerto ya no lleva rótulos detrás (25-12-2026)
 
 export function protectTitle(bg: string, studio: boolean, move?: string, insert?: string) {
   return studio && signs.has(bg) && move !== "face" && !insert;

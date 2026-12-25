@@ -1,4 +1,6 @@
 import * as THREE from "three";
+import { has } from "./upgrades";
+import { ROOM_M, WALL_M, drawnFloor, drawnWall, wallStyle } from "./RoomPaint";
 
 /** Suelos con detalle (Luis, 20-12-2026: «escenarios mucho más detallados y realistas»): el suelo de los exteriores era un plano de un
  *  solo color. Ahora lleva una textura que se repite cada 12 m y solo aclara u oscurece el color del sitio (no lo cambia): hierba con
@@ -14,6 +16,8 @@ export const groundKind = (c: number): GroundKind => {
   if (r > g && g > b) return mx > 0.72 ? "sand" : "dirt";
   return "paved";
 };
+/** Verde de dibujo (25-12-2026): con la luz y el tono finales, los céspedes de verde puro (golf, fútbol, muelle) salían de neón. Se llevan hacia el verde amarillento de la granja, sin pasarse de vivos. */
+export const softGreen = (c: number): number => { if (!has("cel_look")) return c; const k = new THREE.Color(c), q = { h: 0, s: 0, l: 0 }; k.getHSL(q, THREE.SRGBColorSpace); const d = q.h * 360; return d < 97 || d > 150 || q.s < 0.3 ? c : k.setHSL((97 + (d - 97) * 0.35) / 360, Math.min(q.s, 0.43), q.l, THREE.SRGBColorSpace).getHex(THREE.SRGBColorSpace); };
 const cache = new Map<GroundKind, THREE.Texture>();
 export function groundTexture(kind: GroundKind): THREE.Texture | null {
   if (cache.has(kind)) return cache.get(kind)!;
@@ -122,15 +126,21 @@ export function wallTexture(wallH: number) {
     c.fillStyle = "rgba(0,0,0,.35)"; c.fillRect(0, H - 0.12 * py, W, 0.12 * py);   // rodapié
   });
 }
+/** Con el acabado de serie, los dibujados (RoomPaint.ts). */
+const roomFloor = (kind: FloorKind) => (has("cel_look") ? drawnFloor(kind) : floorTexture(kind));
 /** Tarima en un suelo al aire libre (cubierta de un barco, muelle, paseo de madera): llevaba la textura de tierra. */
 export function deckFloor(floor: THREE.Mesh, w: number, d: number) {
-  const ft = floorTexture("wood"), base = floor.material as THREE.MeshStandardMaterial; if (!ft || !base.isMeshStandardMaterial) return;
+  const ft = roomFloor("wood"), base = floor.material as THREE.MeshStandardMaterial; if (!ft || !base.isMeshStandardMaterial) return;
   const m = base.clone(), t = ft.clone(); t.needsUpdate = true; t.repeat.set(w / 4, d / 4); m.map = t; floor.material = m;
 }
 /** Aplica el acabado de interior a la pared del fondo y al suelo (copias del material, para no tocar el color compartido). */
-export function finishPlainRoom(back: THREE.Mesh, floor: THREE.Mesh, rawFloor: number, wallW: number, wallH: number, floorW: number, floorD: number) {
-  const ft = floorTexture(floorKind(rawFloor)), wt = wallTexture(wallH); if (!ft || !wt) return false;
+/** Solo la pared: las salas con su propio suelo de tablas o de cuadros se quedaban con la del fondo lisa del todo (25-12-2026). */
+export function finishWall(back: THREE.Mesh, wallW: number, wallH: number, about: string) {
+  const t = drawnWall(wallStyle(about, [...about].reduce((a, c) => a + c.charCodeAt(0), 0))); if (!t) return false; const m = (back.material as THREE.MeshStandardMaterial).clone(); m.color.multiplyScalar(1.1); const w = t.clone(); w.needsUpdate = true; w.repeat.set(wallW / ROOM_M, wallH / WALL_M); m.map = w; back.material = m; return true;
+}
+export function finishPlainRoom(back: THREE.Mesh, floor: THREE.Mesh, rawFloor: number, wallW: number, wallH: number, floorW: number, floorD: number, about = "") {
+  const CL = has("cel_look"), ft = roomFloor(floorKind(rawFloor)), wt = CL ? drawnWall(wallStyle(about, [...about].reduce((a, c) => a + c.charCodeAt(0), 0))) : wallTexture(wallH); if (!ft || !wt) return false;
   const base = floor.material as THREE.MeshStandardMaterial, fm = base.clone(); if (!base.map) fm.color.multiplyScalar(1.12); const f2 = ft.clone(); f2.needsUpdate = true; f2.repeat.set(floorW / 4, floorD / 4); fm.map = f2; floor.material = fm;   // el color ya viene apagado (mute) del material del sitio
-  const wm = (back.material as THREE.MeshStandardMaterial).clone(); wm.color.multiplyScalar(1.1); const w2 = wt.clone(); w2.needsUpdate = true; w2.repeat.set(wallW / 4, 1); wm.map = w2; back.material = wm;
+  const wm = (back.material as THREE.MeshStandardMaterial).clone(); wm.color.multiplyScalar(1.1); const w2 = wt.clone(); w2.needsUpdate = true; w2.repeat.set(wallW / 4, CL ? wallH / WALL_M : 1); wm.map = w2; back.material = wm;
   return true;
 }

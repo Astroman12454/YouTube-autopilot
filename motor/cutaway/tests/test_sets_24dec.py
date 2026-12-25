@@ -130,7 +130,7 @@ def test_held_things_never_cover_the_face():
 
 def test_transitions_leave_no_black():
     tr = (SRC / "Transitions.tsx").read_text(encoding="utf-8")
-    assert "e * 1150" not in tr and "e * 2000" not in tr and "invert(1)" in tr      # escenas pegadas, y el tirón en negativo en vez de en negro
+    assert "e * 1150" not in tr and "e * 2000" not in tr and "scaleX(" in tr and "scaleY(" in tr      # escenas pegadas y estiradas; el solape, en test_transitions.py
 
 
 def test_rooms_keep_their_colour():
@@ -154,14 +154,14 @@ def test_far_landscape_matches_the_place_and_the_hour():
     casitas, ciudad, mesetas o mar con veleros) que sigue ahí de noche, con las ventanas encendidas."""
     out = rig("""
 const K = Sky.farKind; out.kinds = [K("toon_wavetown a snowy town square in Alaska"), K("toon_beach sunny beach: ocean"), K("toon_desert route 66 desert"), K("toon_nyeroof rooftop of a Times Square tower, skyline"), K("toon_moon surface of the Moon"), K("toon_openocean the open ocean"), K("toon_lake fishing lake with a boat"), K("toon_turkeystreet a snowy street neighborhood")];
-const tri = (g) => { let n = 0; g.traverse((o) => { if (o.geometry) n += o.geometry.index.count / 3; }); return n; };
+const tri = (g) => { let n = 0; g.traverse((o) => { if (o.geometry && !o.userData.fondo) n += o.geometry.index.count / 3; }); return n; };   // `fondo`: la segunda pasada, que solo apunta la distancia
 for (const k of ["hills", "city", "desert", "sea"]) { const a = Sky.farBackdrop(k, 0x7cc95a, "#dff1ff", 7), b = Sky.farBackdrop(k, 0x7cc95a, "#dff1ff", 7); out[k] = { tri: tri(a), calls: a.children.length, igual: JSON.stringify([...a.children[0].geometry.attributes.position.array].slice(0, 300)) === JSON.stringify([...b.children[0].geometry.attributes.position.array].slice(0, 300)), paisaje: a.userData.paisaje === true }; }
 const g = Sky.farBackdrop("city", 0x8a8e96, "#dff1ff", 3), luces = g.children.filter((o) => o.userData.luces); out.luces = luces.length > 0;
 out.dia = luces.some((o) => o.visible); Sky.landTint(g, "night"); out.noche = luces.every((o) => o.visible);
 const n = Sky.farBackdrop("hills", 0x203040, "#0c1946", 3); out.siempre = n !== null && n.userData.noche === true && n.children.filter((o) => o.userData.luces).every((o) => o.visible);""")
     assert out["kinds"] == ["hills", "sea", "desert", "city", "none", "none", "hills", "hills"]
     for k in ("hills", "city", "desert", "sea"):
-        assert out[k]["igual"] and out[k]["paisaje"] and out[k]["calls"] <= 6 and 200 < out[k]["tri"] < 60000, (k, out[k])
+        assert out[k]["igual"] and out[k]["paisaje"] and out[k]["calls"] <= 8 and 200 < out[k]["tri"] < 60000, (k, out[k])
     assert out["luces"] and not out["dia"] and out["noche"] and out["siempre"]
     assert "k.s.userData.paisaje) return;" in TOON                            # sin las cúpulas lisas por delante
     assert "sv.land.forEach" in (SRC / "Atmos.ts").read_text(encoding="utf-8")

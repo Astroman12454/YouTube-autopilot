@@ -96,7 +96,7 @@ function obstacles(scene: THREE.Scene, skip: THREE.Object3D[]): { all: THREE.Box
   return { all: out, own };
 }
 
-export type CrowdObj = { group: THREE.Group; act: string; lift: number; members?: ({ root: THREE.Object3D } | null)[]; update(on: boolean, X: number, Z: number, heading: number, t: number, bt: number, avoid: { x: number; z: number }[], jolt?: number, view?: CrowdView): void };
+export type CrowdObj = { /** quién se nombra en esta frase (−1, nadie): saluda */ setMark: (i: number, at: number) => void; group: THREE.Group; act: string; lift: number; members?: ({ root: THREE.Object3D } | null)[]; update(on: boolean, X: number, Z: number, heading: number, t: number, bt: number, avoid: { x: number; z: number }[], jolt?: number, view?: CrowdView): void };
 /** Cómo se ve el plano: `u(x, y, z)` = dónde cae un punto del mundo, de lado a lado (−1…1); `id` cambia cuando cambia el plano. */
 export type CrowdView = { id: string; u: (x: number, y: number, z: number) => number };
 
@@ -116,7 +116,7 @@ const ACT_POSE: Record<string, [string, string[]]> = {   // acto → pose y cara
   cry: ["stand", ["cry", "cry", "sad", "cry"]],   // «everybody is crying»: antes salían celebrándolo (25-12-2026)
 };
 
-export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3D[], maker?: (i: number, j: number) => Member | null): CrowdObj | null {
+export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3D[], maker?: (i: number, j: number) => Member | null, /** la silla del sitio (Seats.ts) */ chair?: () => THREE.Group): CrowdObj | null {
   const [act0, nTxt, moodTxt] = spec.split(":");   // «acto:cuántos:cara»: la cara del grupo, cuando la historia la pide (25-12-2026: los invitados de una boda salían aburridos)
   if (!(CROWD_ACTS as readonly string[]).includes(act0)) return null;
   const act = ACT_BASE[act0] ?? act0, flee = act0 === "flee";
@@ -127,7 +127,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
   const n = maker ? Math.min(n0, DETAIL_MAX) : n0;
   const group = new THREE.Group(); group.userData.air = true; group.userData.celExtra = true; scene.add(group);
   const detailed = !!maker && n <= DETAIL_MAX;
-  const people = Array.from({ length: n }, (_, i) => { const p = person(i * 7 + act.length, act === "lineup"); if (!detailed) group.add(p.g); if (act === "sit_around") { p.chair = detailed ? buildSeat(toon) : chairFor(); group.add(p.chair); } if (act0 === "sled") { p.chair = sledFor(i); group.add(p.chair); } return p; });
+  const people = Array.from({ length: n }, (_, i) => { const p = person(i * 7 + act.length, act === "lineup"); if (!detailed) group.add(p.g); if (act === "sit_around") { p.chair = detailed ? chair?.() ?? buildSeat(toon) : chairFor(); group.add(p.chair); } if (act0 === "sled") { p.chair = sledFor(i); group.add(p.chair); } return p; });
   const members = detailed ? Array.from({ length: n }, (_, i) => { const m = maker!(i * 3 + act.length, i); if (m) { m.root.userData.s0 = m.root.scale.x; skip.push(m.root); } return m; }) : [];
   let rooms: THREE.Box3[] = [], solids: THREE.Box3[] = [];
   let boxes: ReturnType<typeof obstacles> | null = null, anchorKey = "", spots: { x: number; z: number; ok: boolean; seat?: boolean; face?: number; table?: boolean; top?: number; chair?: THREE.Object3D; desk?: number }[] = [];
@@ -206,6 +206,10 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       const z = Z - 1.3 - row * 0.62, cand = [...Array(53)].map((_, i) => ({ x: X + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.13, z }));   // de cerca de él hacia fuera
       for (const p of cand) { if (spots.length >= n) break; const q = seen(pass, p.x, p.z); if (!q || !pass && taken.some((o) => Math.abs(o.z - p.z) < 0.45 && Math.abs(o.x - p.x) < SHOULDER) || !free(p.x, p.z, 0.26, taken)) continue; taken.push(p); spots.push({ ...p, ok: true }); blk.push(q); }
     }
+    // SALA LLENA DE MUEBLES (25-12-2026, comedor, clase y sala de juntas: «the family cheers» y de seis se veía a uno; los demás, fuera del cuadro a los lados): los que no caben de
+    // pie, sentados a la mesa o en su pupitre, si ahí se les ve.
+    if (view && act !== "sit_around" && spots.length < Math.min(n, 5)) { const had = spots.length; seats(X, Z, taken); const more = spots.slice(had); spots = spots.slice(0, had);
+      more.sort((a, b) => Math.abs(view.u(a.x, 1.1, a.z)) - Math.abs(view.u(b.x, 1.1, b.z))).forEach((s) => { const q = seen(1, s.x, s.z); if (q) { blk.push(q); spots.push(s); } }); }
     if (view && spots.length >= Math.min(n, 3)) return;   // los que ya no caben en el cuadro no se ponen: ni se ven ni se pagan (25-12-2026)
     if (act !== "sit_around") for (let row = 0; row < ROWS.n && spots.length < n; row++) {
       const z = Z - ROWS.z0 - row * ROWS.dz, half = ROWS.half + ROWS.grow * row, off = row % 2 ? ROWS.dx / 2 : 0;
@@ -243,7 +247,9 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
     const key = `${Math.round(X * 2)}|${Math.round(Z * 2)}|${view?.id ?? ""}`;
     if (key !== anchorKey) { anchorKey = key; layout(X, Z, avoid, view); }
     const appear = flee ? 1 : Math.min(1, bt / 0.35), ease = appear * appear * (3 - 2 * appear);
-    people.forEach((p, i) => {
+    // al que se nombra se le ve: si su sitio cae fuera del plano (o en el borde), se lo cambia al que está mejor puesto (25-12-2026: «and your brother», y el hermano, a la derecha de la pantalla, fuera)
+    let turn = spots; if (mark >= 0 && view && act !== "follow" && spots[mark]) { const u = (s: { x: number; z: number }) => Math.abs(view.u(s.x, 1.3, s.z)); const me = spots[mark], hid = spots.some((s, j) => j !== mark && s.ok && s.z > me.z + 0.2 && Math.abs(view.u(s.x, 1.3, s.z) - view.u(me.x, 1.3, me.z)) < 0.36);   /* …o si lo tapa otro que está delante */ if (hid || u(me) > 0.78) { let to = -1, far = 9; spots.forEach((s, j) => { if (j === mark || !s.ok || !!s.seat !== !!me.seat) return; const q = u(s); if (q > 0.32 && q < 0.78 && Math.abs(q - 0.58) < far) { far = Math.abs(q - 0.58); to = j; } }); if (to >= 0) { turn = spots.slice(); [turn[mark], turn[to]] = [turn[to], turn[mark]]; } } }
+    people.forEach((p, i) => { const spots = turn;
       let x: number, z: number, ok = true;
       if (act === "follow") {   // conga: en fila detrás, siguiendo hacia donde va él, cada uno con su paso
         // la fila va hacia atrás de por donde viene, pero SIEMPRE hacia el fondo (nunca entre él y la cámara)
@@ -297,6 +303,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
         // el grupo se sobresalta con lo gordo que le pasa a él (caída, grito, golpe, lo que cae, un «take»): respingo y cara de susto,
         // cada uno con su retraso, y vuelve a lo suyo (22-12-2026: el mundo le acompaña)
         const jd = 0.08 + 0.05 * (i % 5), ju = jolt >= 0 ? (jolt - jd) / 1.3 : -1, jumpy = ju > 0 && ju < 1 && act !== "lift" && act !== "panic";
+        const named = i === mark && !seated && !jumpy && ["stare", "point", "clap", "cheer", "laugh", "lineup"].includes(act) && markT < 1.9;   // al que se nombra («your mom») saluda: así se sabe quién es aunque la flecha no quepa debajo del titular (25-12-2026)
         const mood = jumpy ? (i % 3 === 0 ? "scared" : "shock") : moodTxt || moods[(i * 7 + 3) % moods.length];
         m.root.visible = ok;
         // vida entre ellos (22-12-2026): a ratos cada uno mira lo suyo, a ratos le mira a él y a ratos charla con el de al lado (gira la cabeza,
@@ -314,7 +321,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
         if (ok) {
           // sentados a la mesa, de vez en cuando alguno pica algo (30 mejoras, n.º 13): cada uno a su ritmo, nunca todos a la vez
           const nib = seated && !!boost && !jumpy && ((t * NIB_RATE + i * 0.37) % 1) < NIB_SHARE;
-          m.pose({ lookYaw, lookW, nth: i, vs: 1, mute: true, fx: 0.5, pose: seated ? "sit" : jumpy ? "recoil" : pz, mood, bt: nib ? ((t * NIB_RATE + i * 0.37) % 1) / NIB_RATE : bt + 0.13 * i, nib, prop: nib ? NIB_FOOD[i % NIB_FOOD.length] : undefined, turn: face, fixed: sf !== undefined, from: "stand", heading: act === "follow" ? heading : undefined,
+          m.pose({ lookYaw, lookW, nth: named ? 0 : i, vs: 1, mute: true, /* con los dos brazos: a media distancia, una mano a la altura de la cara no se ve */ fx: 0.5, pose: seated ? "sit" : jumpy ? "recoil" : named ? "wave" : pz, mood: named ? "happy" : mood, bt: named ? markT : nib ? ((t * NIB_RATE + i * 0.37) % 1) / NIB_RATE : bt + 0.13 * i, nib, prop: nib ? NIB_FOOD[i % NIB_FOOD.length] : undefined, turn: face, fixed: sf !== undefined, from: "stand", heading: act === "follow" ? heading : undefined,
             dist: act === "follow" ? t * 1.3 + i * 0.4 : undefined }, t + i * 0.37, act === "chant" || act === "cheer" || act === "laugh" ? 0.5 + 0.5 * Math.abs(Math.sin(t * 7 + i)) : chatOpen, x, z);
           const s0 = m.root.userData.s0 as number;
           if (seated) { m.root.scale.setScalar(s0); const u = underHips(m.root), s = spots[i];
@@ -325,5 +332,6 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       }
     });
   };
-  return { group, act: act0, lift: act === "lift" ? 1.85 : 0, update, members };
+  let mark = -1, markT = 9;
+  return { group, act: act0, lift: act === "lift" ? 1.85 : 0, update, members, /** quién se nombra en esta frase (−1, nadie) */ setMark: (i: number, at: number) => { mark = i; markT = at; } };
 }

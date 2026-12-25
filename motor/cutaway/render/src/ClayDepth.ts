@@ -97,7 +97,7 @@ vec3 studio(vec3 rgb) {
     lit += bounced * (0.18 + 0.55 * rgb) * (receive * room);
   } else {
     // Perspectiva aérea gradual. El color procede del horizonte del lugar.
-    float farSet = smoothstep(9., 46., d0);
+    float farSet = smoothstep(9., 46., d0) * step(d0, 228.);
     lit = mix(rgb * vec3(1.075, 1.035, 1.), haze, 0.19 * farSet);
   }
   if (abs(p.y) < 0.06) {

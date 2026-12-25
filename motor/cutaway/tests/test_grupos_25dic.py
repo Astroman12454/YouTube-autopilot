@@ -13,19 +13,19 @@ CROWD = (SRC / "Crowd3D.ts").read_text(encoding="utf-8")
 TOON = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
 
 
-def _node(code: str) -> dict:
-    """Ejecuta un trozo de JS con el motor empaquetado (sin navegador)."""
+def _node(code: str, extra: str = "") -> dict:
+    """Ejecuta un trozo de JS con el motor empaquetado (sin navegador). `extra`: más `export` de módulos del motor, que quedan en `MOD`."""
     head = """
 import { build } from "esbuild"; import path from "node:path"; import { mkdtempSync } from "node:fs"; import os from "node:os"; import { pathToFileURL } from "node:url";
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "getImageData" ? (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "grupos-")), "s.mjs");
-await build({ stdin: { contents: 'export {__rigTest as R} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export {cloneRig} from "./CelFx"; export * as F from "./Framing"; export * as WL from "./WallLife"; export * as NM from "./Named"; export * as CT from "./Cartoon"; export * as THREE from "three";', resolveDir: "src" }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
+await build({ stdin: { contents: 'export {__rigTest as R} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export {cloneRig} from "./CelFx"; export * as F from "./Framing"; export * as WL from "./WallLife"; export * as NM from "./Named"; export * as CT from "./Cartoon"; export * as SH from "./Shops"; export {PROPS as PIECES} from "./KitSets"; export * as THREE from "three";', resolveDir: "src" }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
-const { R, F, WL, NM, CT, setUpgrades, cloneRig, THREE } = await import(pathToFileURL(out).href); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look"]);
+const MOD = await import(pathToFileURL(out).href), { R, F, WL, NM, CT, SH, PIECES, setUpgrades, cloneRig, THREE } = MOD; setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look"]);
 """
     f = RENDER / "tools" / "_grupos_test.mjs"
-    f.write_text(head + code, encoding="utf-8")
+    f.write_text(head.replace('export * as THREE from "three";', extra + ' export * as THREE from "three";') + code, encoding="utf-8")
     try:
         r = subprocess.run(["node", str(f)], cwd=RENDER, capture_output=True, text=True, timeout=240)
     finally:

@@ -7,6 +7,7 @@ import { slab, softShape } from "./Cars";
 import { bow } from "./Pieces3";
 import { cloudShape } from "./FxShapes";
 import { has } from "./upgrades";
+import { painted } from "./FoodProps";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -31,7 +32,7 @@ export function burger(k: O, g: O) {
   const ch = k.box(0.142, 0.007, 0.142, 0xffc83a, 0, 0.004, 0, 0.002, g); ch.rotation.y = PI / 4; [0, 1, 2, 3].forEach((i) => { const a = (i * PI) / 2, t = k.mesh(new THREE.ConeGeometry(0.02, 0.022, 3), 0xffc83a, Math.sin(a) * 0.09, -0.006, Math.cos(a) * 0.09, 0, g); t.rotation.x = PI; });
   k.cyl(0.082, 0.082, 0.012, 0xd8362e, 0, 0.013, 0, g, 20); for (let i = 0; i < 15; i++) { const a = (i / 15) * PI * 2; k.ball(0.017, i % 2 ? 0x6fcb4a : 0x57b23a, Math.sin(a) * 0.085, 0.024 + 0.004 * Math.sin(i * 2.4), Math.cos(a) * 0.085, g).scale.set(1.25, 0.5, 1.25); }
   turn(k, g, [[0, 0.029], [0.084, 0.029], [0.09, 0.04], [0.082, 0.062], [0.06, 0.086], [0.03, 0.1], [0, 0.104]], 0xd89a4a);   // de abajo arriba: al revés, la pieza sale del revés (negra)
-  for (let i = 0; i < 13; i++) { const r = i ? 0.028 + 0.036 * ((i * 0.37) % 1) : 0, a = i * 2.4, y = 0.104 - 3.6 * r * r - 0.0; const s = k.ball(0.0062, 0xfff1cf, Math.sin(a) * r, y - 0.001, Math.cos(a) * r, g); s.scale.set(0.8, 0.7, 1.35); s.rotation.y = a; }
+  for (let i = 0; i < 13; i++) { const r = i ? 0.028 + 0.036 * ((i * 0.37) % 1) : 0, a = i * 2.4, y = 0.104 - 3.6 * r * r - 0.0; const s = painted(k.ball(0.0068, 0xfff1cf, Math.sin(a) * r, y - 0.0005, Math.cos(a) * r, g)); s.scale.set(0.8, 0.7, 1.35); s.rotation.y = a; }
 }
 /** Perrito (de canto: a lo largo de y; +x será arriba): dos mitades de pan, salchicha más larga y mostaza en zigzag. */
 export function hotdog(k: O, g: O) {
@@ -119,4 +120,63 @@ let STEAM: THREE.Material | null = null, PUFF: THREE.BufferGeometry | null = nul
 export function steamPuff(g: O, i: number): THREE.Mesh {
   STEAM ??= new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, depthWrite: false, toneMapped: false });
   const m = has("cel_look") ? new THREE.Mesh((PUFF ??= cloudShape(1).clone().scale(0.085, 0.085, 0.085)), (PUFF_M ??= new THREE.MeshToonMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.4 }))) : new THREE.Mesh(new THREE.SphereGeometry(0.03, 14, 10), STEAM); m.userData.steam = i; m.castShadow = m.receiveShadow = false; m.scale.set(1, 1.3, 1); g.add(m); return m;
+}
+
+// ------------------------------------------------------------------------------------------------ 25-12-2026: los que a la distancia del plano no se leían
+/** MÓVIL, un tercio más grande y con la pantalla dibujada: `on` = con sus mensajes; `light` = linterna encendida (destello con rayos); `dead` = pila roja vacía. */
+export function phone(k: O, g: O, mode: "on" | "light" | "dead") {
+  const body = mode === "on" ? 0x2b3344 : 0x20232c; k.box(0.112, 0.216, 0.02, body, 0, 0, 0, 0.018, g); k.box(0.004, 0.034, 0.012, 0x8a92a4, 0.058, 0.035, 0, 0.002, g);
+  k.box(0.118, 0.222, 0.012, mode === "dead" ? 0x596275 : 0x3b86e8, 0, 0, -0.0085, 0.02, g); k.box(0.05, 0.05, 0.008, 0x1d2433, -0.024, 0.072, -0.0165, 0.012, g); [[-0.035, 0.083], [-0.013, 0.061]].forEach(([x, y]) => { k.ball(0.0115, 0xe6eefa, x, y, -0.021, g).scale.z = 0.35; });   // la funda y las cámaras: al hablar se le ve la espalda
+  const m = art(`movil-${mode}`, (c) => { const W = 256; c.fillStyle = mode === "dead" ? "#07080c" : mode === "light" ? "#26344f" : "#7fd2ff"; c.fillRect(0, 0, W, W);
+    if (mode === "on") { c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, 34); [[26, 58, 130, "#ffffff"], [100, 106, 130, "#48c866"], [26, 154, 150, "#ffffff"], [120, 202, 110, "#48c866"]].forEach(([x, y, w, col]) => { c.fillStyle = String(col); c.beginPath(); c.roundRect?.(Number(x), Number(y), Number(w), 36, 15); c.fill(); }); c.fillStyle = "#1d2433"; c.fillRect(100, 13, 56, 9); }
+    else if (mode === "dead") { c.strokeStyle = "#ff3b3b"; c.lineWidth = 13; c.strokeRect(62, 92, 118, 72); c.fillStyle = "#ff3b3b"; c.fillRect(184, 112, 15, 32); c.fillRect(74, 104, 20, 48); }
+    else { c.fillStyle = "#ffe27a"; c.beginPath(); c.arc(128, 118, 34, 0, 7); c.fill(); c.strokeStyle = "#ffe27a"; c.lineWidth = 11; for (let i = 0; i < 8; i++) { const a = (i * PI) / 4; c.beginPath(); c.moveTo(128 + Math.cos(a) * 48, 118 + Math.sin(a) * 48); c.lineTo(128 + Math.cos(a) * 70, 118 + Math.sin(a) * 70); c.stroke(); } } });
+  sticker(g, m, 0.096, 0.188, 0, 0, 0.0112);
+}
+/** TARJETA: casi el doble, con su banda, su chip, los números en relieve y el brillo en diagonal. */
+export function card(k: O, g: O) {
+  const q = k.group(0, 0.03, 0, g); k.box(0.2, 0.128, 0.009, 0x2a6ad6, 0, 0, 0, 0.004, q); k.box(0.2, 0.024, 0.0105, 0x173a86, 0, 0.04, 0, 0.002, q); k.box(0.042, 0.032, 0.012, 0xffc83a, -0.062, 0.002, 0, 0.004, q);
+  for (let i = 0; i < 4; i++) k.box(0.032, 0.0095, 0.0115, 0xe9f0ff, -0.066 + i * 0.044, -0.032, 0, 0.002, q); k.ball(0.019, 0xff5a4a, 0.052, 0.004, 0.0035, q).scale.z = 0.25; k.ball(0.019, 0xffb03a, 0.074, 0.004, 0.0045, q).scale.z = 0.25;
+}
+/** DIPLOMA: rollo de papel con las puntas enroscadas, cinta roja con su lazo y sello de lacre. */
+export function diploma(k: O, g: O) {
+  const q = k.group(0, 0, 0, g); q.rotation.z = 0.2; k.cyl(0.04, 0.04, 0.34, 0xfbf5df, 0, 0, 0, q, 20).rotation.z = PI / 2;
+  [-1, 1].forEach((s) => { k.cyl(0.0445, 0.0445, 0.022, 0xe9dcb4, s * 0.168, 0, 0, q, 20).rotation.z = PI / 2; const e = k.mesh(new THREE.TorusGeometry(0.02, 0.0055, 6, 18), 0xb99a5a, s * 0.1805, 0, 0, 0, q); e.rotation.y = PI / 2; });
+  k.cyl(0.0445, 0.0445, 0.042, 0xd6262e, 0, 0, 0, q, 20).rotation.z = PI / 2; [-1, 1].forEach((s) => { const l = k.mesh(new THREE.TorusGeometry(0.024, 0.0105, 8, 16), 0xd6262e, s * 0.027, 0.008, 0.045, 0, q); l.rotation.z = s * 0.4; l.scale.set(1.25, 0.8, 0.7); const t = k.box(0.018, 0.085, 0.007, 0xb51c26, s * 0.02, -0.05, 0.043, 0.003, q); t.rotation.z = s * 0.32; }); k.ball(0.0165, 0xff5a4a, 0, 0.008, 0.052, q);
+}
+/** CAÑA DE PESCAR: fina, doblada por la punta, con el mango de corcho, el carrete, el sedal y el flotador. Se inclina hacia fuera; antes venía hacia la cámara y era un tronco. */
+export function fishingRod(k: O, g0: O, sd = 1) {
+  const g = k.group(0, 0, 0, g0); g.scale.x = sd;   // siempre hacia fuera: en la mano izquierda se le echaba encima de la cara
+  const q = k.group(0, 0, 0, g); q.rotation.z = -0.4; const P = (u: number) => [0.13 * u * u, -0.16 + 1.2 * u, 0] as [number, number, number], n = 7;
+  for (let i = 0; i < n; i++) { const a = P(i / n), b = P((i + 1) / n), r = (u: number) => 0.0155 - 0.0105 * u, L = Math.hypot(b[0] - a[0], b[1] - a[1]), s = k.cyl(r((i + 1) / n), r(i / n), L * 1.03, i < 1 ? 0x8a4a22 : 0xc8743a, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0, q, 10); s.rotation.z = -Math.atan2(b[0] - a[0], b[1] - a[1]); }
+  k.cyl(0.027, 0.03, 0.26, 0xe0b27a, 0, -0.04, 0, q, 14); k.cyl(0.031, 0.031, 0.022, 0x2a2f3a, 0, 0.095, 0, q, 14); k.cyl(0.032, 0.026, 0.03, 0x2a2f3a, 0, -0.18, 0, q, 14);
+  const rl = k.cyl(0.046, 0.046, 0.036, 0xc3cad6, 0.052, 0.13, 0.02, q, 18); rl.rotation.x = PI / 2; const hub = k.cyl(0.02, 0.02, 0.05, 0xd6262e, 0.052, 0.13, 0.02, q, 12); hub.rotation.x = PI / 2; k.box(0.012, 0.055, 0.01, 0x2a2f3a, 0.075, 0.13, 0.05, 0.003, q); k.ball(0.013, 0x2a2f3a, 0.082, 0.155, 0.055, q);
+  [0.34, 0.6, 0.82, 1].forEach((u) => { const p = P(u); k.mesh(new THREE.TorusGeometry(0.011, 0.0035, 6, 12), 0x8f97a6, p[0] + 0.014, p[1], 0, 0, q); });
+  // el sedal cae a plomo: fuera del grupo inclinado
+  const tip = new THREE.Vector3(...P(1)).applyAxisAngle(new THREE.Vector3(0, 0, 1), -0.4), L = 0.52; const ln = k.cyl(0.0022, 0.0022, L, 0xf4f7ff, tip.x + 0.012, tip.y - L / 2, 0, g, 5); ln.userData.noInk = true;
+  k.ball(0.036, 0xf6f7fb, tip.x + 0.012, tip.y - L, 0, g); const cap = k.mesh(new THREE.SphereGeometry(0.0372, 18, 10, 0, PI * 2, 0, PI / 2), 0xe0262e, tip.x + 0.012, tip.y - L, 0, 0, g); void cap; const hk = k.mesh(new THREE.TorusGeometry(0.018, 0.004, 6, 14, PI * 1.25), 0x8f97a6, tip.x + 0.012, tip.y - L - 0.07, 0, 0, g); hk.rotation.z = PI * 0.95;
+}
+/** RED DE CAZAR (la de la perrera): mango corto, aro de tres cuartos y la bolsa de malla clara que cuelga por detrás. Se lleva a un lado, sin tapar la cara. */
+export function catchNet(k: O, g0: O, sd = 1) {
+  const g = k.group(0, 0, 0, g0); g.scale.x = sd;
+  const q = k.group(0, 0, 0, g); q.rotation.z = -0.5; k.cyl(0.017, 0.02, 0.74, 0xb8743a, 0, 0.1, 0, q, 12); k.cyl(0.025, 0.027, 0.2, 0x2a4a8a, 0, -0.18, 0, q, 12); k.cyl(0.026, 0.02, 0.05, 0x8f97a6, 0, 0.47, 0, q, 12);
+  const h = k.group(0, 0.64, 0, q); h.rotation.set(-0.35, 0.55, 0); const R = 0.165; k.mesh(new THREE.TorusGeometry(R, 0.0145, 10, 34), 0xc3cad6, 0, 0, 0, 0, h);
+  const bag = (a: number, u: number): [number, number, number] => { const r = R * Math.cos((u * PI) / 2) ** 0.75, y = Math.sin(a) * r - 0.13 * u * u; return [Math.cos(a) * r, y, -0.24 * u]; }, C = 0xf6efdc;   // malla: gajos y aros
+  const net = k.mesh(new THREE.SphereGeometry(1, 20, 10, 0, PI * 2, 0, PI / 2), 0xe9dcb8, 0, 0, 0, 0, h) as THREE.Mesh; { const p = net.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) { const u = Math.asin(Math.min(1, Math.max(0, p.getY(i)))) / (PI / 2), a = Math.atan2(p.getZ(i), p.getX(i)), v = bag(a, u * 0.985); p.setXYZ(i, v[0] * 0.97, v[1] * 0.97, v[2]); } net.geometry.computeVertexNormals(); const m = (net.material as THREE.Material).clone() as THREE.MeshStandardMaterial; m.side = THREE.DoubleSide; net.material = m; }
+  for (let i = 0; i < 10; i++) { const a = (i / 10) * PI * 2; const t = tube(k, h, [0, 0.25, 0.5, 0.75, 1].map((u) => bag(a, u)), 0.0042, C, 14); t.castShadow = false; } [0.3, 0.58, 0.82].forEach((u) => { tube(k, h, Array.from({ length: 17 }, (_, i) => bag((i / 16) * PI * 2, u)), 0.0042, C, 32).castShadow = false; });
+}
+/** RISTRA DE LUCES: una madeja de tres vueltas colgando de la mano y el cabo suelto, con las bombillas gordas y encendidas. */
+export function stringLights(k: O, g: O) {
+  const cs = [0xff4a4a, 0x3ad06a, 0xffd23a, 0x4a9aff, 0xff7ad0], glow = (c: number, x: number, y: number, z: number) => { const b = k.ball(0.021, c, x, y, z, g) as THREE.Mesh; b.scale.set(0.85, 1.35, 0.85); b.material = new THREE.MeshBasicMaterial({ color: c, toneMapped: false }); b.castShadow = false; k.cyl(0.0085, 0.0085, 0.014, 0x2a6a3a, x, y + 0.029, z, g, 8); };
+  [[0.1, 0.2, 0], [0.125, 0.245, 0.02], [0.085, 0.17, 0.035]].forEach(([rx, ry, z], j) => { const at = (a: number): [number, number, number] => [Math.sin(a) * rx + 0.012 * (j - 1), -ry - 0.01 + Math.cos(a) * ry, z + 0.012 * Math.sin(a * 2)]; tube(k, g, Array.from({ length: 25 }, (_, i) => at((i / 24) * PI * 2)), 0.0065, 0x2f7a45, 60); for (let i = 1; i < 8; i++) { const p = at(((i + 0.3 * j) / 8) * PI * 2); glow(cs[(i + j * 2) % 5], p[0], p[1] - 0.022, p[2] + 0.014); } });
+  const end: [number, number, number][] = [[0.02, -0.02, 0.03], [0.09, -0.2, 0.05], [0.05, -0.42, 0.06], [0.12, -0.6, 0.06]]; tube(k, g, end, 0.0065, 0x2f7a45, 30); const c = new THREE.CatmullRomCurve3(end.map((p) => new THREE.Vector3(...p))); [0.42, 0.62, 0.82, 1].forEach((u, i) => { const p = c.getPoint(u); glow(cs[(i + 1) % 5], p.x, p.y - 0.022, p.z + 0.008); });
+}
+/** ALBÓNDIGA CONGELADA: un cubito de hielo azul claro con la albóndiga dentro, dibujada en su cara con los brillos. Transparente de verdad, la tinta le pintaba una jaula negra alrededor. */
+export function frozenMeatball(k: O, g: O) {
+  k.box(0.26, 0.26, 0.24, 0xa9e0fb, 0, 0, 0, 0.03, g);
+  const m = art("hielo-albondiga", (c) => { const g0 = c.createLinearGradient?.(0, 0, 256, 256); if (g0) { g0.addColorStop(0, "#d9f4ff"); g0.addColorStop(1, "#93d3f4"); } c.fillStyle = g0 ?? "#b9e8ff"; c.fillRect(0, 0, 256, 256);
+    c.fillStyle = "#b0602c"; c.strokeStyle = "#1b1430"; c.lineWidth = 9; c.beginPath(); c.arc(130, 134, 82, 0, 7); c.fill(); c.stroke(); c.fillStyle = "#8a4620"; c.beginPath(); c.arc(130, 134, 77, 0.35, 2.5); c.quadraticCurveTo(140, 180, 202, 160); c.fill();
+    [[92, 100, 0], [150, 92, 1], [112, 150, 1], [168, 138, 0], [142, 184, 1], [82, 146, 0]].forEach(([x, y, q]) => { c.fillStyle = q ? "#6fcf62" : "#6e3517"; c.beginPath(); c.ellipse(x, y, 11, 8, x, 0, 7); c.fill(); });
+    c.lineCap = "round"; c.strokeStyle = "#ffffff"; c.lineWidth = 17; c.beginPath(); c.moveTo(30, 104); c.lineTo(98, 32); c.stroke(); c.lineWidth = 9; c.beginPath(); c.moveTo(56, 128); c.lineTo(120, 60); c.stroke(); c.beginPath(); c.moveTo(196, 226); c.lineTo(226, 196); c.stroke(); });
+  m.transparent = false; sticker(g, m, 0.236, 0.236, 0, 0, 0.1212);
 }

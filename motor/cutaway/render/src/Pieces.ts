@@ -4,6 +4,7 @@
  *  chapas por cuernos… Mismo sitio, mismas medidas reales y mismas opciones; cambia el dibujo. KitSets.ts las llama por su nombre.
  *  Cada función recibe el grupo `g` ya colocado (de frente es +z) y es fija: lo que se mueve lo hace con `k.ups`, función pura del tiempo. */
 import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { buildCar, roofOf, slab, softShape } from "./Cars";
 import { turnsTo } from "./FaceLife";
 
@@ -182,6 +183,13 @@ export function cornRow(k: O, g: O, o: O) {
     for (let j = 0; j < 5; j++) { const l = k.mesh(blade([0.62, 0.54, 0.68][j % 3]), [0x74b83c, 0x93cc4c][j % 2], 0, H * (0.22 + 0.145 * j), 0, 0.01, p) as THREE.Mesh; l.rotation.y = j * 2.4 + i; }
     const ear = k.group(0.06, H * 0.55, 0.05, p); ear.rotation.set(0.25, 0, -0.35); turn(k, ear, [[0.02, 0], [0.05, 0.06], [0.048, 0.18], [0.025, 0.27], [0.002, 0.3]], 0xf6cc3a, 0, 0, 0, 12); [-1, 1].forEach((s) => { const h = turn(k, ear, [[0.02, -0.02], [0.058, 0.05], [0.05, 0.13], [0.002, 0.2]], 0x8cc452, s * 0.018, 0, -0.012, 10); h.rotation.z = -s * 0.22; });
     [-0.35, 0, 0.35].forEach((a) => { const q = rod(k, p, [0, H - 0.02, 0], [Math.sin(a) * 0.2, H + 0.2, 0.03 * a], 0.01, 0xd8b860); void q; }); k.ups.push((t: number) => { p.rotation.z = 0.025 * Math.sin(t * 1.3 + i * 0.8); }); }
+}
+/** Maizal: la misma caña en muchos sitios (una malla por color, repetida), cada una de su alto, girada a su manera y meciéndose con el viento. */
+export function cornField(k: O, spots: [number, number][], tall = 1.32) {
+  const box = new THREE.Group(), n0 = k.ups.length, by = new Map<number, THREE.BufferGeometry[]>(); cornRow(k, box, { n: 1 }); k.ups.length = n0; box.updateMatrixWorld(true);
+  box.traverse((o) => { const m = o as THREE.Mesh, mat = m.material as THREE.MeshToonMaterial; if (!m.isMesh || !mat?.color || (mat as THREE.Material).side === THREE.BackSide) return; const g = (m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone()).applyMatrix4(m.matrixWorld); for (const q of Object.keys(g.attributes)) if (q !== "position" && q !== "normal") g.deleteAttribute(q); const c = mat.color.getHex(); by.set(c, [...(by.get(c) ?? []), g]); });
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P = new THREE.Vector3(), S = new THREE.Vector3(), ims = [...by].map(([c, gs]) => { const im = new THREE.InstancedMesh(mergeGeometries(gs, false)!, new THREE.MeshToonMaterial({ color: c, side: THREE.DoubleSide }), spots.length); im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; im.name = "maizal"; k.s.add(im); return im; });
+  const set = (t: number) => { spots.forEach(([x, z], i) => { const r = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1; E.set(0.02 * Math.sin(t * 1.1 + z), r * 6.28, 0); Q.setFromEuler(E); const lean = 0.045 * Math.sin(t * 1.7 - x * 0.45 + z * 0.2 + r); Q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), lean)); S.setScalar(tall * (0.88 + 0.24 * r)); M.compose(P.set(x, 0, z), Q, S); ims.forEach((im) => im.setMatrixAt(i, M)); }); ims.forEach((im) => { im.instanceMatrix.needsUpdate = true; }); }; set(0); k.ups.push(set);
 }
 /** Vaca: cuerpo de barril con manchas pegadas a la piel, ubre, rabo que espanta moscas y cara con morro rosa. */
 export function cow(k: O, g: O, seed: number) {

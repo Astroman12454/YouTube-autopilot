@@ -3,7 +3,7 @@
  *  buzones, cornisas, letreros), una capota en los coches, copas blancas en los árboles y un montoncito al pie de lo que está clavado. No toca
  *  a la gente, los animales, lo que se mueve ni lo que da luz. Se llama una vez por sitio, al final, y es siempre igual. */
 import * as THREE from "three";
-import { leafShape } from "./FxShapes";
+import { firSnow, leafShape } from "./FxShapes";
 import { SPECS, type CarStyle } from "./Cars";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -38,6 +38,7 @@ export function snowCaps(k: O) {
     for (const { m } of mine) {
       const mat = m.material as THREE.MeshStandardMaterial, g = m.geometry as THREE.BufferGeometry; if (!m.visible || Array.isArray(mat) || mat.transparent || (mat.emissiveIntensity > 0 && mat.emissive?.getHex())) continue;
       m.matrixWorld.decompose(P, Q, S);
+      const fir = g.userData?.fir as [number, number] | undefined; if (fir) { const q = k.mesh(firSnow(fir[0], fir[1]), SNOW, 0, 0, 0, 0.012, m.parent) as THREE.Mesh; q.position.copy(m.position); q.rotation.copy(m.rotation); q.scale.copy(m.scale); cones++; n++; continue; }   // pinos de ramas: su manto
       if (g.type === "ConeGeometry") {   // abetos: la mitad de arriba de cada piso, blanca
         const c = (g as THREE.ConeGeometry).parameters, r = c.radius * S.x, h = c.height * S.y; if (r < 0.18 || Y.set(0, 1, 0).applyQuaternion(Q).y < 0.95) continue;
         const f = 0.56 + 0.1 * rnd(seed + cones), q = k.mesh(new THREE.ConeGeometry(c.radius * f * 1.05, c.height * f, c.radialSegments), SNOW, 0, 0, 0, 0.012, m.parent) as THREE.Mesh; q.position.copy(m.position); q.rotation.copy(m.rotation); q.scale.copy(m.scale); q.position.y += (c.height * (1 - f)) / 2 * m.scale.y + 0.035 * h; cones++; n++; continue; }

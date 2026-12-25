@@ -44,10 +44,10 @@ for (const w of [...Object.keys(who), ...cast]) { const k = new R.Kit(); k.s = n
   res.ears = { sad: M.earsFor("stand", "sad"), shock: M.earsFor("stand", "shock"), calm: M.earsFor("stand", "neutral") };
   res.sign = [R.signSide("point", 0.5), R.signSide("stand", 0.5), R.signSide("point", 0.2)]; }
 // 6. brazos cruzados: cada mano pasa al otro lado y un antebrazo va por encima del otro; al cambiar de gesto el antebrazo vuelve a su largo
-{ res.cross = {}; for (const w of ["earl", "rocco", "boss", "grandma"]) { const k = new R.Kit(); k.s = new THREE.Scene(); const e = who[w] ? who[w]()(k) : R.buildFamily3D(k, w); e.root.visible = true; k.s.add(e.root); const look = (pose) => { e.pose({ fx: 0.5, mood: "angry", pose, bt: 2 }, 2, 0, 0, 0); k.s.updateMatrixWorld(true); const l = []; e.root.traverse((o) => { if (M.HANDS.has(o)) l.push({ x: o.getWorldPosition(V3()).x, y: o.getWorldPosition(V3()).y, side: Math.sign(o.parent.parent.position.x), far: -o.position.y }); }); return l.sort((a, b) => a.side - b.side); };
+{ res.cross = {}; for (const w of ["earl", "rocco", "boss", "grandma"]) { const k = new R.Kit(); k.s = new THREE.Scene(); const e = who[w] ? who[w]()(k) : R.buildFamily3D(k, w); e.root.visible = true; k.s.add(e.root); const look = (pose) => { e.pose({ fx: 0.5, mood: "angry", pose, bt: 2, nth: 0, vs: 0 }, 2, 0, 0, 0); k.s.updateMatrixWorld(true); const l = []; e.root.traverse((o) => { if (M.HANDS.has(o)) l.push({ x: o.getWorldPosition(V3()).x, y: o.getWorldPosition(V3()).y, side: Math.sign(o.parent.parent.position.x), far: -o.position.y }); }); return l.sort((a, b) => a.side - b.side); };
     const rest = look("stand"), on = look("cross_arms"), off = look("stand"); res.cross[w] = { left: on[0].x, right: on[1].x, dy: Math.abs(on[0].y - on[1].y), back: Math.max(Math.abs(off[0].far - rest[0].far), Math.abs(off[1].far - rest[1].far)) }; } }
 // 7. la barba larga es una pieza con pliegues, y la suya de debajo encanece y vuelve
-{ const k = new R.Kit(); k.s = new THREE.Scene(); const e = R.buildEarl3D(k); k.s.add(e.root); M.setHatKit(() => { const q = new R.Kit(); q.s = new THREE.Scene(); return q; }); let m = null; e.root.traverse((o) => { if (o.userData.beard) m = o; }); const c = () => m.material.color.getHexString(), a = c(); M.hatPass(e.root, "beard", 2); const b = c(); M.hatPass(e.root, undefined, 2); res.beard = [a, b, c()]; }
+{ const k = new R.Kit(); k.s = new THREE.Scene(); const e = R.buildEarl3D(k); k.s.add(e.root); M.setHatKit(() => { const q = new R.Kit(); q.s = new THREE.Scene(); return q; }); let m = null; e.root.traverse((o) => { if (o.userData.beard) m = o; }); const c = () => (m.visible ? m.material.color.getHexString() : "quitada"), a = c(); M.hatPass(e.root, "beard", 2); const b = c(); M.hatPass(e.root, undefined, 2); res.beard = [a, b, c()]; }
 // 8. dos abrazados (y un beso, y un cuchicheo): las calaveras se tocan, no se meten una en otra; y se deshace
 { res.heads = {}; const pairs = [["rocco", "mocker"], ["earl", "mom"], ["earl", "brother"], ["earl", "santa"]]; for (const [a, b] of pairs) for (const [pa, pb] of [["hug", "hug"], ["stand", "whisper"], ["stand", "kiss"], ["stand", "stand"]]) {
     const k = new R.Kit(); k.s = new THREE.Scene(); const A = who[a]()(k), B = a === "rocco" ? R.buildRocco3D(k, R.RACCOON_FAMILY[b]) : R.buildFamily3D(k, b); k.s.add(A.root); k.s.add(B.root); A.root.visible = B.root.visible = true; const gap = pa === "stand" && pb === "stand" ? 1.2 : 0.55;
@@ -166,7 +166,7 @@ def test_arms_really_cross(cel):
 
 def test_the_long_beard_is_one_piece(cel):
     a, b, c = cel["beard"]
-    assert a != b and a == c, cel["beard"]
+    assert b == "quitada" and a == c != b, cel["beard"]   # la suya se quita (asomaba en esquirlas por debajo) y vuelve al quitarse la larga
     assert "beardGeo(2.75" in src("Hats.ts") and "castMaterials(g, new Set())" in src("Cartoon.ts")
 
 

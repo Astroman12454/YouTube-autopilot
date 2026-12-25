@@ -78,15 +78,15 @@ export const CUTS: Record<string, HairCut> = {
 };
 
 /** Barba de una pieza: de patilla a patilla por debajo de la boca, con mechones, y colgando `len` cráneos por delante. Entre mechón y mechón hay un pliegue de
- *  verdad (24-12-2026): con el color plano, sin él, una barba larga era un babero liso. Nace por debajo de la boca y se marca al caer. */
-export function beardGeo(len = 1.5, locks = 9, thick = 0.16, mouth = -0.34, lite = false, groove = 0.7): THREE.BufferGeometry {
-  const key = `b${len}|${locks}|${thick}|${mouth}|${lite}|${groove}`, hit = cache.get(key); if (hit) return hit;
+ *  verdad (24-12-2026): con el color plano, sin él, una barba larga era un babero liso. `side`: hasta dónde sube la patilla (por debajo de 0,1 acaba redonda bajo la oreja: era un pico). Nace por debajo de la boca y se marca al caer. */
+export function beardGeo(len = 1.5, locks = 9, thick = 0.16, mouth = -0.34, lite = false, groove = 0.7, side = 0.12): THREE.BufferGeometry {
+  const key = `b${len}|${locks}|${thick}|${mouth}|${lite}|${groove}|${side}`, hit = cache.get(key); if (hit) return hit;
   const PER = lite ? 4 : 8, NU = locks * PER, NT = lite ? 7 : 16, NR = lite ? 3 : 6, rows = NT + NR + 1, cols = locks * (PER + 1), pos: number[] = [], idx: number[] = [], A = 1.42;
   for (let j = 0; j < rows; j++) for (let L = 0; L < locks; L++) for (let q = 0; q <= PER; q++) { const i = L * PER + q;
     const f = (i / NU) * 2 * A - A, k = Math.abs(f) / A, lock = Math.abs(Math.sin((i / PER) * Math.PI)), edge = Math.pow(1 - Math.pow(k, 4), 0.5);
-    const top = mix(mouth, 0.12, step(0.3, 0.85, k)), bot = Math.min(top - 0.1, -0.35 - (len - 0.35) * Math.pow(Math.cos(f * 0.98), 0.75) - 0.1 * (lock - 0.4)), th = thick * edge * mix(groove, 1, lock);
+    const top = mix(mouth, side, step(0.3, 0.85, k)) - (side < 0.1 ? 0.42 * step(0.7, 1, k) ** 1.6 : 0), bot = Math.min(top - 0.1, -0.35 - (len - 0.35) * Math.pow(Math.cos(f * 0.98), 0.75) - 0.1 * (lock - 0.4)), th = thick * edge * mix(groove, 1, lock);
     const u = Math.min(1, j / NT), y = mix(top, bot, u), sph = Math.sqrt(Math.max(0.12, 1 - Math.min(0.9, y * y))), r = y > -0.45 ? sph : mix(0.893, 0.55, step(-0.45, -2.1, y));
-    let out = th * step(0, 0.2, u) + 0.01, down = 0;
+    let out = th * step(0, side < 0.1 ? 0.07 : 0.2, u) + 0.01, down = 0;
     if (j > NT) { const w = ((j - NT) / NR) * Math.PI; down = Math.sin(w) * th * 0.6; out = mix(out, -0.14, (1 - Math.cos(w)) / 2); }
     pos.push((r + out) * Math.sin(f), y - down, (r + out) * Math.cos(f));
   }

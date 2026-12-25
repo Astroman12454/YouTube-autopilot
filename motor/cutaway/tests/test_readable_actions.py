@@ -45,7 +45,7 @@ def test_filler_cuts_punch_in_to_a_medium_shot():
     assert "export const PUNCH = 1.3, PUNCH_TWO = 1.15;" in fr and "export function punchIn(" in fr
     assert "e[9] = z * e[9] - (1 - z) * cy" in fr                       # la coronilla es el punto fijo: la cabeza no sube al titular
     assert "punch={!!shot?.extra && (!overlay2d(cur.b) || bandOnly(cur.b))}" in (src / "InfoScene.tsx").read_text(encoding="utf-8")   # con rótulos de franja sí; con los que van junto al personaje, no
-    assert "const plainShot = !insert && !stF && !stS && !talkFocus && !move && !hero?.pov" in SRC and "if (plainShot && (punch || again)) {" in SRC   # nunca con acciones de grupo ni cámara en movimiento
+    assert "const plainShot = !insert && !stF && !stS && !talkFocus && !move && !hero?.pov" in SRC and "if (plainShot && (punch || again || near1)) {" in SRC   # nunca con acciones de grupo ni cámara en movimiento
 
 
 def test_night_is_readable_and_head_clears_the_card_under_the_title():

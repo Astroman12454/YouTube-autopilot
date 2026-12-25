@@ -1,7 +1,7 @@
 // Renderiza varios fotogramas sueltos con un solo empaquetado (vista previa rápida de un episodio).
 // Uso: node tools/stills.mjs <props.json> <dir_salida> <frame1,frame2,...>
 import { bundle } from "@remotion/bundler";
-import { renderStill, selectComposition } from "@remotion/renderer";
+import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
 import { readFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { previewFolder } from "./previewFolder.mjs";
@@ -15,9 +15,13 @@ await previewFolder(async (temp) => {
   const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || null;
   // estilo investigación: decorados 3D (Three.js) → WebGL por software
   const chromiumOptions = (inputProps.scenes || []).some((s) => s.visual && (s.visual.kind === "inv" || String(s.visual.bg || "").startsWith("toon_") || (s.visual.beats || []).some((b) => String(b.bg || "").startsWith("toon_")))) ? { gl: "swangle" } : {};
-  const composition = await selectComposition({ serveUrl, id: "Episode", inputProps, browserExecutable, chromiumOptions });
+  // un solo navegador para todos (25-12-2026: abría uno por fotograma y cada vista previa tardaba casi el doble); uno nuevo cada 40, por la memoria
+  let web = await openBrowser("chrome", { browserExecutable, chromiumOptions }), n = 0;
+  const composition = await selectComposition({ serveUrl, id: "Episode", inputProps, browserExecutable, chromiumOptions, puppeteerInstance: web });
   for (const f of frames) {
-    await renderStill({ composition, serveUrl, output: path.join(outDir, `f${String(f).padStart(5, "0")}.jpg`), frame: f, inputProps, imageFormat: "jpeg", jpegQuality: 85, browserExecutable, chromiumOptions, onBrowserLog: process.env.STILLS_LOG ? (l) => console.log("[web]", l.text) : undefined });
+    if (n++ && n % 40 === 1) { await web.close({ silent: true }).catch(() => {}); web = await openBrowser("chrome", { browserExecutable, chromiumOptions }); }
+    await renderStill({ composition, puppeteerInstance: web, serveUrl, output: path.join(outDir, `f${String(f).padStart(5, "0")}.jpg`), frame: f, inputProps, imageFormat: "jpeg", jpegQuality: 85, browserExecutable, chromiumOptions, onBrowserLog: process.env.STILLS_LOG ? (l) => console.log("[web]", l.text) : undefined });
     process.stdout.write(`frame ${f}\n`);
   }
+  await web.close({ silent: true }).catch(() => {});
 });

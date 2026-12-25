@@ -846,6 +846,8 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, c
             sfx2.camera_moves(buf, v, si, start, dur)
         if si > 0:
             sfx2.transition_sound(buf, v, si, start)
+    if loop and len(scenes) > 1 and any(s["visual"].get("transition") in sfx2.HUMOR_SOUNDS for s in scenes):   # 25-12-2026: el bucle entra barriendo, y suena
+        sfx2.loop_sound(buf, len(scenes), (scenes[-1]["start"] + scenes[-1]["frames"]) / fps)
     if punch:   # punch_sfx (18-12-2026): efecto de dibujos en la palabra del remate
         from cutaway.engine import stings
         stings.place(buf, scenes, fps, loop)

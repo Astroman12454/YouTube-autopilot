@@ -8,6 +8,7 @@ import { puff as cloudPuff } from "./FxShapes";
 import { slab, softShape } from "./Cars";
 import { turnsTo } from "./FaceLife";
 import { sided } from "./Pieces";
+import { pane, type Goods } from "./Shops";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -55,12 +56,13 @@ export function storefront(A: O, k: O, g: O, o: O, c: number, aw: number, seed: 
   else { [[-0.4, 0.62], [0.41, 0.3], [-0.28, 0.5], [0.44, 1.2]].forEach(([u, v], i) => [0, 1].forEach((j) => k.box(0.26, 0.1, 0.02, i % 2 ? light : dark, w * u * 0.98 + j * 0.16 - 0.08, 0.5 + v + j * 0.13, f + 0.004, 0.008, g))); }   // ladrillos sueltos
   // escaparate: hueco claro con baldas de género, marco, montantes y reflejos
   const y0 = 0.5, H = y1 - y0; k.box(ww + 0.18, H + 0.18, 0.08, CREAM, wx, (y0 + y1) / 2, f + 0.02, 0.02, g); const inn = k.box(ww, H, 0.05, GLASS, wx, (y0 + y1) / 2, f + 0.05, 0.01, g); inn.material = A.T(GLASS, 0.18);
-  const pal = [0xd6262e, 0xffc22a, 0x3a9a4a, 0x2a6ad6, 0xff7ab4, 0xf07a2a, 0x8a4ac0], m = Math.floor(ww / 0.34); [0.34, 0.34 + H * 0.42].forEach((dy, r) => { k.box(ww - 0.1, 0.05, 0.04, tint(GLASS, 0.72), wx, y0 + dy - 0.16, f + 0.08, 0.004, g); for (let i = 0; i < m; i++) { const q = (i * 5 + r * 3 + seed) % 7, x = wx - ww / 2 + (i + 0.5) * (ww / m), s = 0.16 + 0.05 * ((i * 3 + r + seed) % 3); if (q % 3 === 0) k.cyl(0.075, 0.085, s * 1.3, pal[q], x, y0 + dy - 0.13 + s * 0.65, f + 0.085, g, 10).scale.z = 0.4; else if (q % 3 === 1) k.box(0.18, s * 1.2, 0.04, pal[q], x, y0 + dy - 0.13 + s * 0.6, f + 0.085, 0.01, g); else k.ball(0.1, pal[q], x, y0 + dy - 0.03, f + 0.085, g).scale.z = 0.35; } });
-  const panes = Math.max(2, Math.round(ww / 1.5)); for (let i = 1; i < panes; i++) k.box(0.06, H, 0.05, CREAM, wx - ww / 2 + (i * ww) / panes, (y0 + y1) / 2, f + 0.11, 0.006, g);
+  const panes = Math.max(2, Math.round(ww / 1.5)), kind = (o.goods ?? "goods") as Goods; if (kind !== "goods") for (let i = 0; i < panes; i++) pane(k, k.group(wx - ww / 2 + ((i + 0.5) * ww) / panes, y0, f + 0.075, g), kind, i, ww / panes, H, seed);
+  else { const pal = [0xd6262e, 0xffc22a, 0x3a9a4a, 0x2a6ad6, 0xff7ab4, 0xf07a2a, 0x8a4ac0], m = Math.floor(ww / 0.34); [0.34, 0.34 + H * 0.42].forEach((dy, r) => { k.box(ww - 0.1, 0.05, 0.04, tint(GLASS, 0.72), wx, y0 + dy - 0.16, f + 0.08, 0.004, g); for (let i = 0; i < m; i++) { const q = (i * 5 + r * 3 + seed) % 7, x = wx - ww / 2 + (i + 0.5) * (ww / m), s = 0.16 + 0.05 * ((i * 3 + r + seed) % 3); if (q % 3 === 0) k.cyl(0.075, 0.085, s * 1.3, pal[q], x, y0 + dy - 0.13 + s * 0.65, f + 0.085, g, 10).scale.z = 0.4; else if (q % 3 === 1) k.box(0.18, s * 1.2, 0.04, pal[q], x, y0 + dy - 0.13 + s * 0.6, f + 0.085, 0.01, g); else k.ball(0.1, pal[q], x, y0 + dy - 0.03, f + 0.085, g).scale.z = 0.35; } }); }
+  for (let i = 1; i < panes; i++) k.box(0.06, H, 0.05, CREAM, wx - ww / 2 + (i * ww) / panes, (y0 + y1) / 2, f + 0.11, 0.006, g);
   for (let i = 0; i < panes; i++) { const x = wx - ww / 2 + ((i + 0.5) * ww) / panes, a = H * 0.4; [[-0.24, 0.13], [0.0, 0.05]].forEach(([d, t]) => { const s = flat(k, g, [[d - a * 0.5, -a, 0.005], [d - a * 0.5 + t, -a, 0.005], [d + a * 0.5 + t, a, 0.005], [d + a * 0.5, a, 0.005]], 0xffffff, f + 0.125, x, (y0 + y1) / 2); s.material = GLINT(); s.castShadow = false; s.renderOrder = 3; }); }
   // puerta de cristal con marco de madera, tirador y «OPEN»
   const dh = Math.min(2.2, y1); k.box(dw + 0.18, dh + 0.1, 0.08, CREAM, dx, (dh + 0.1) / 2, f + 0.03, 0.02, g); const dc = [0x8a4a2a, 0x2f6a5a, 0x9a2f2f, 0x35507a][seed % 4]; k.box(dw, dh, 0.06, dc, dx, dh / 2, f + 0.06, 0.015, g); flat(k, g, [[-dw * 0.34, -dh * 0.2, 0.03], [dw * 0.34, -dh * 0.2, 0.03], [dw * 0.34, dh * 0.42, 0.03], [-dw * 0.34, dh * 0.42, 0.03]], GLASS, f + 0.096, dx, dh / 2); flat(k, g, [[-dw * 0.2, -dh * 0.17, 0.005], [-dw * 0.08, -dh * 0.17, 0.005], [dw * 0.16, dh * 0.39, 0.005], [dw * 0.04, dh * 0.39, 0.005]], SHINE, f + 0.1, dx, dh / 2);
-  k.box(0.05, 0.34, 0.06, 0xe8b23a, dx - dw * 0.42, dh * 0.47, f + 0.11, 0.015, g); tag(A, k, g, ["OPEN"], dw * 0.52, 0.17, "#ffffff", "#d6262e", dx, dh * 0.62, f + 0.108); k.box(dw + 0.3, 0.08, 0.4, 0xb8b0a4, dx, 0.04, f + 0.2, 0.01, g);
+  k.box(0.05, 0.34, 0.06, 0xe8b23a, dx - dw * 0.42, dh * 0.47, f + 0.11, 0.015, g); if (kind !== "inside") tag(A, k, g, ["OPEN"], dw * 0.52, 0.17, "#ffffff", "#d6262e", dx, dh * 0.62, f + 0.108); k.box(dw + 0.3, 0.08, 0.4, 0xb8b0a4, dx, 0.04, f + 0.2, 0.01, g);
   // toldo y rótulo
   awning(k, g, wx, y1 + 0.17, f + 0.05, ww + 0.3, 0.86, 0.3, aw);
   if (o.text) {   // el rótulo va en su grupo: `Toon3D.fitLabels` lo arrima (con su tablero y sus focos) al trozo de fachada que se ve

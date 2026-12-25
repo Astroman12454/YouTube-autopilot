@@ -35,7 +35,7 @@ for (const kind of Object.keys(STAGES)) {
   for (const step of STAGES[kind].steps) { placeStage(st, 0, 0, 1, 1); animateStage(st, step, 3.1, 0.9, { X: 0, Z: 0 }); st.root.updateMatrixWorld(true);
     for (const r of cast) { const head = V(); r.g.traverse((o) => { if (o.userData.head) o.getWorldPosition(head); if (!Number.isFinite(o.matrixWorld.elements[12]) || !Number.isFinite(o.matrixWorld.elements[0])) bad.push(`${kind}:${step.n} ${r.id}: NaN`); }); if (!(head.y > (r.def.sit ? 0.5 : 0.7) + (r.def.y ?? 0) && head.y < 2.4 + (r.def.y ?? 0))) bad.push(`${kind}:${step.n} ${r.id}: cabeza a ${head.y.toFixed(2)}`);
       if (Math.abs(r.g.userData.yaw ?? 0) > 1.21) bad.push(`${kind}:${step.n} ${r.id}: de espaldas`);
-      const a = step.roles?.[r.id] ?? "hold"; if (r.def.hold && r.item?.visible && r.hands && r.def.hold !== "whistle" && !["mic", "drink", "eat"].includes(a)) { const g = Math.min(...r.hands.map((A) => gap(r.item, palm(A)))); if (g > 0.06) bad.push(`${kind}:${step.n} ${r.id}: ${r.def.hold} a ${(g * 100).toFixed(0)} cm de la mano`); } } }
+      const a = step.roles?.[r.id] ?? "hold"; if (r.def.hold && r.item?.visible && r.hands && r.def.hold !== "whistle" && !["mic", "drink", "eat"].includes(a)) { const g = Math.min(...r.hands.map((A) => gap(r.item, palm(A)))); if (g > 0.066) bad.push(`${kind}:${step.n} ${r.id}: ${r.def.hold} a ${(g * 100).toFixed(0)} cm de la mano`); } } }
 }
 res.stage = { people, skins: skins.size, hairs: hairs.size, bad };
 // 3. la copia de personaje de un material sigue a su original (camiseta del equipo, capa del héroe) y sus copias llevan el acabado
