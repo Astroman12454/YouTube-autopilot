@@ -127,7 +127,12 @@
         "voice": "Despina",
         "style": "Unbothered cashier raccoon at the end of a double shift, deadpan and quick."
       },
-      "santa": {"name": "Santa", "voice": "Orus", "style": "Jolly old Santa Claus, deep warm belly-laugh voice, calm and grandfatherly even when tied up, slightly guilty."}, "grandma": {
+      "santa": {
+        "name": "Santa",
+        "voice": "Orus",
+        "style": "Jolly old Santa Claus, deep warm belly-laugh voice, calm and grandfatherly even when tied up, slightly guilty."
+      },
+      "grandma": {
         "name": "Granny Paws",
         "voice": "Gacrux",
         "style": "Sweet Southern grandma raccoon with savage one-liners, slow warm drawl."
@@ -139,11 +144,13 @@
       }
     },
     "cast_note": "Reparto nuevo (19-12-2026): policía, jefe, doctora, cajera y abuela (mapaches). NO se usan hasta que Luis apruebe aspecto y voces (humor.cast_approved). Aprobados por Luis el 19-12-2026 (15:50).",
-    "focus_exp": {"fact": "none", 
+    "focus_exp": {
+      "fact": "none",
       "length": "free",
       "ending": "loop"
     },
-    "test_focus_exp": {"fact": "none", 
+    "test_focus_exp": {
+      "fact": "none",
       "topic": "us_satire",
       "length": "free"
     },
@@ -160,6 +167,9 @@
     "catchphrases_note": "Coletillas de los personajes fijos (19-12-2026, propuesta de Claude; Luis puede cambiarlas). Pieza cast: recurring.",
     "mocker_approved": true,
     "hero_plus_approved": true,
-    "mocker_note": "Personaje burlón y traje de héroe grande (hero_plus) aprobados por Luis el 20-12-2026 (20:04)."
+    "mocker_note": "Personaje burlón y traje de héroe grande (hero_plus) aprobados por Luis el 20-12-2026 (20:04).",
+    "network_offsets": {
+      "tiktok": -180
+    }
   }
 }
