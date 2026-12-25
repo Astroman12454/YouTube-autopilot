@@ -1,0 +1,11 @@
+{"ts": "2026-12-25T08:43:25", "event": "episode_valid", "episode": "2026-12-25-make-it-spicy-01-en", "scenes": 9, "words": 96}
+{"ts": "2026-12-25T08:43:25", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-25T08:43:37", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-25T08:43:37", "event": "voice_pauses", "before_s": 47.25, "after_s": 38.22, "removed_s": 9.03, "longest_gap_s": 0.46}
+{"ts": "2026-12-25T08:43:38", "event": "voice_paced", "raw_s": 47.25, "tight_s": 38.22, "tempo": 1.1, "wps": 2.76}
+{"ts": "2026-12-25T08:43:44", "event": "subtitles_forced", "match": 0.99, "words": 96}
+{"ts": "2026-12-25T08:43:44", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-25T08:43:44", "event": "timeline", "method": "forced", "duration_s": 35.67, "cuts": [2.83, 8.87, 11.73, 15.6, 19.43, 22.87, 26.63, 31.13]}
+{"ts": "2026-12-25T08:43:46", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-25T09:13:02", "event": "render_done", "seconds": 1756.0}
+{"ts": "2026-12-25T09:14:23", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 96.2, "local_moving_pct": 95.0, "dead_pct": 3.8, "longest_dead_s": 0.17, "moving_area_pct": 18.2, "composition_change_s": 1.48, "hard_cuts": 5}, "duration_s": 35.67, "lufs": -14.2, "size_mb": 38.2}

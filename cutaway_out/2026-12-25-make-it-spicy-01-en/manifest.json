@@ -1,0 +1,85 @@
+{
+  "episode_id": "2026-12-25-make-it-spicy-01-en",
+  "title": "What If You Said Make It Spicy?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.99,
+  "duration_s": 35.67,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.83
+    },
+    {
+      "id": "s2",
+      "start_s": 2.83,
+      "seconds": 6.03
+    },
+    {
+      "id": "s3",
+      "start_s": 8.87,
+      "seconds": 2.87
+    },
+    {
+      "id": "s4",
+      "start_s": 11.73,
+      "seconds": 3.87
+    },
+    {
+      "id": "s5",
+      "start_s": 15.6,
+      "seconds": 3.83
+    },
+    {
+      "id": "s6",
+      "start_s": 19.43,
+      "seconds": 3.43
+    },
+    {
+      "id": "s7",
+      "start_s": 22.87,
+      "seconds": 3.77
+    },
+    {
+      "id": "s8",
+      "start_s": 26.63,
+      "seconds": 4.5
+    },
+    {
+      "id": "s9",
+      "start_s": 31.13,
+      "seconds": 4.53
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 14.27,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 96.2,
+      "local_moving_pct": 95.0,
+      "dead_pct": 3.8,
+      "longest_dead_s": 0.17,
+      "moving_area_pct": 18.2,
+      "composition_change_s": 1.48,
+      "hard_cuts": 5
+    },
+    "duration_s": 35.67,
+    "lufs": -14.2,
+    "size_mb": 38.2
+  },
+  "commit": "aac0e3516366b1335344e776dc7e751759cf667e",
+  "audio_sync": {
+    "cuts": 8,
+    "on_beat_pct": 62.5,
+    "median_offset_ms": 63
+  }
+}
