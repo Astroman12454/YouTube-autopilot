@@ -492,7 +492,10 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     music_wav = None
     if ep.get("music") == "comedy":   # música de dibujos que sigue la historia (score.py, 25-12-2026); si faltara la pieza, la de suspense de siempre
         from cutaway.engine import score
-        scored = score.write(ep, tl["scenes"], FPS, tl["duration_s"] + 0.5, out / "music.wav")
+        try:
+            scored = score.write(ep, tl["scenes"], FPS, tl["duration_s"] + 0.5, out / "music.wav")
+        except Exception as exc:   # noqa: BLE001 — un fallo de la música no para el vídeo: la pieza entera, como antes
+            log.log("score_failed", error=f"{type(exc).__name__}: {exc}"[:300]); scored = score.write({**ep, "score": False}, tl["scenes"], FPS, tl["duration_s"] + 0.5, out / "music.wav")
         music_wav = scored[0] if scored else None
         log.log("comedy_music", ok=music_wav is not None, **(scored[1] if scored else {}))
     if music_wav is None:
@@ -529,9 +532,13 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
         dur_s, audio = tl["duration_s"] if not frames else qa.duration(silent), None
         if ep.get("format") == "humor" and ep.get("mix_v2") is not False:   # la mezcla del humor (25-12-2026): pensada para el altavoz del móvil, con el ambiente de cada sitio
             from cutaway.engine import mixdown
-            info = mixdown.build(voice_wav, music_wav, sfx_wav, dur_s, tl["lead_s"], tl["scenes"], FPS, music_level(ep), out / "mix.wav", ambient=ep.get("ambience") is not False)
-            audio = out / "mix.wav"; log.log("mixdown", **info)
+            try:
+                info = mixdown.build(voice_wav, music_wav, sfx_wav, dur_s, tl["lead_s"], tl["scenes"], FPS, music_level(ep), out / "mix.wav", ambient=ep.get("ambience") is not False)
+                audio = out / "mix.wav"; log.log("mixdown", **info)
+            except Exception as exc:   # noqa: BLE001 — si la mezcla nueva falla, sale con la de siempre: el vídeo no se queda sin hacer
+                log.log("mixdown_failed", error=f"{type(exc).__name__}: {exc}"[:300])
         mix(silent, voice_wav, music_wav, final, dur_s, sfx_wav, lead_s=tl["lead_s"], music_lufs=music_level(ep), audio=audio)
+        (out / "mix.wav").unlink(missing_ok=True)   # 10 MB que ya van dentro del vídeo: que no acaben en la rama `renders`
         silent.unlink(missing_ok=True)
         report = qa.check(final, tl["duration_s"] if not frames else None, engine, method, "humor" if ep.get("format") == "humor" else ep.get("style", "cutaway"))
         if ep.get("format") == "humor" and not frames:   # 18-12-2026: media pantalla de pared lisa (avión de los reposabrazos) bloquea

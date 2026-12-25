@@ -120,7 +120,7 @@ def voice(path: Path, lead: float, n: int, scenes: list[dict], fps: int) -> np.n
     for a, z, kind in far_voices(scenes, fps):
         m = _mask(n, [(a, z)]); q = x * m; lo, hi = (420, 3000) if kind == "phone" else (240, 4200); y = band(q, lo, hi); r = max(1e-6, float(np.sqrt(np.mean(y[m[:, 0] > 0.5] ** 2)))) if (m > 0.5).any() else 1.0
         y = np.tanh(y / r * 0.9) * r / 0.9; y = band(y, lo, hi) * (float(np.sqrt(np.mean(q ** 2))) / max(1e-9, float(np.sqrt(np.mean(y ** 2))))) * 0.86; x = x * (1 - m) + y * m
-    x *= 10 ** ((VOICE - lufs(x)) / 20); wet = np.zeros_like(x)
+    x *= 10 ** (min(24.0, VOICE - lufs(x)) / 20); wet = np.zeros_like(x)
     said = _mask(n, spoken(scenes, fps), 0.03)
     for e, spans in places(scenes, fps).items(): wet += tail(e, x * said * _mask(n, spans))
     return x + wet
@@ -147,14 +147,15 @@ def protect(V: np.ndarray, rest: np.ndarray, scenes: list[dict], fps: int) -> tu
 
 
 def build(voice_wav: Path, music_wav: Path, sfx_wav: Path | None, dur: float, lead: float, scenes: list[dict], fps: int, music_lufs: float, dest: Path, *, ambient: bool = True, stems: dict | None = None) -> dict:
-    n = int(dur * SR); fit = lambda x: np.vstack([x[:n], np.zeros((max(0, n - len(x)), 2))]); V = voice(voice_wav, lead, n, scenes, fps); env = level(V); talk = env > 0.18 * np.percentile(env, 90)
-    M = fit(read(music_wav)); M *= 10 ** ((music_lufs - lufs(M)) / 20); q = level(M, 0.05, 1.2); on = q > 0.15 * np.percentile(q, 90)
-    M = M * stretch(np.clip((np.median(q[on]) / np.maximum(q, 1e-6)) ** 0.45, 0.62, 1.25), n)   # las partes llenas de la pieza no se comen la voz ni las flojas se pierden
-    q = level(band(M, 420, 9000), 0.05, 0.2)[on]; M *= 10 ** (np.clip(-MUSIC_UNDER - 20 * np.log10(np.median(q) / np.median(level(band(V, 420, 9000), 0.05, 0.2)[talk[::5]])), -4, 3) / 20); duck = follow(np.where(talk, 10 ** (-DUCK_DB / 20), 1.0), 0.05, 0.32); M = M * stretch(duck, n)
+    n = int(dur * SR); fit = lambda x: np.vstack([x[:n], np.zeros((max(0, n - len(x)), 2))]); V = voice(voice_wav, lead, n, scenes, fps); env = level(V); talk = env > max(2e-4, 0.18 * np.percentile(env, 90)); said = talk.any()   # sin voz (vista previa con `--voice silence`), cada cosa a su volumen y ya
+    M = fit(read(music_wav)); M *= 10 ** ((music_lufs - lufs(M)) / 20); q = level(M, 0.05, 1.2); on = q > max(1e-6, 0.15 * np.percentile(q, 90))
+    if on.any(): M = M * stretch(np.clip((np.median(q[on]) / np.maximum(q, 1e-6)) ** 0.45, 0.62, 1.25), n)   # las partes llenas de la pieza no se comen la voz ni las flojas se pierden
+    if on.any() and said: q = level(band(M, 420, 9000), 0.05, 0.2)[on]; M *= 10 ** (np.clip(-MUSIC_UNDER - 20 * np.log10(np.median(q) / np.median(level(band(V, 420, 9000), 0.05, 0.2)[talk[::5]])), -4, 3) / 20)
+    duck = follow(np.where(talk, 10 ** (-DUCK_DB / 20), 1.0), 0.05, 0.32); M = M * stretch(duck, n)
     S = np.zeros((n, 2))
     if sfx_wav is not None:
         S = small_speaker(fit(read(sfx_wav))); q = level(S, 0.05, 0.2); on = q > 0.05 * max(1e-9, q.max())
-        if on.any(): S *= np.percentile(env[talk], 50) * 10 ** (-SFX_UNDER / 20) / max(1e-9, float(np.percentile(q[on], 88)))
+        if on.any(): S *= (float(np.percentile(env[talk], 50)) if said else 0.12) * 10 ** (-SFX_UNDER / 20) / max(1e-9, float(np.percentile(q[on], 88)))
         S = S * stretch(follow(np.where(talk, 10 ** (-1.5 / 20), 1.0), 0.03, 0.2), n); top = 0.55; a = np.abs(S); o = a > top; S[o] = np.sign(S[o]) * (top + 0.25 * np.tanh((a[o] - top) / 0.25))
     A = np.zeros((n, 2))
     if ambient:

@@ -120,6 +120,14 @@ def test_ninguna_palabra_queda_tapada():
 
 def test_la_mezcla_nueva_es_solo_del_humor_y_va_despues_del_pitido():
     s = inspect.getsource(run); assert s.index("bleep.apply(") < s.index("mixdown.build(") and 'ep.get("format") == "humor" and ep.get("mix_v2") is not False' in s
+    assert "mixdown_failed" in s and "score_failed" in s and '(out / "mix.wav").unlink' in s   # si falla, el vídeo sale con la mezcla de siempre; y la mezcla suelta no se guarda
+
+
+@ff
+def test_sin_voz_tambien_mezcla(tmp_path):
+    import wave
+    with wave.open(str(tmp_path / "v.wav"), "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(b"\0" * SR * 6)
+    m = C.write(4.0, tmp_path / "m.wav", "patitas"); info = MX.build(tmp_path / "v.wav", m, None, 3.1, 0.25, [_scene(0, 3.1, [{"bg": _bg("store")}])], 30, -27, tmp_path / "mix.wav"); x = MX.read(tmp_path / "mix.wav"); assert np.isfinite(x).all() and np.abs(x).max() > 0.05 and info["clear"]["words"] == 0
 
 
 def test_el_guion_no_puede_pedir_lo_que_no_existe():
