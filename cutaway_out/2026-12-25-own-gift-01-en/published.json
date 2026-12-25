@@ -1,0 +1,18 @@
+{
+  "episode_id": "2026-12-25-own-gift-01-en",
+  "mode": "later",
+  "due_at": "2026-12-25T12:00:00.000Z",
+  "recovered": true,
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2e33d320526577bb46a9ba"
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2e33d39150bd720a2e0503"
+    }
+  }
+}
