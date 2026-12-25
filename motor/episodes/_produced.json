@@ -1475,6 +1475,33 @@
       "prueba": true,
       "status": "cancelled",
       "note": "Prueba no publicada: el render falló"
+    },
+    {
+      "id": "2026-12-25-own-gift-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 51756828481,
+      "render": {
+        "qa": "passed",
+        "duration_s": 25.4,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 85.7
+      },
+      "scheduled_at": "2026-12-25T13:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-25T12:00:00.000Z",
+        "publish_run": 51761031984
+      },
+      "note": "Producción automática (GitHub) 13:00. QA superado (25.4 s, -14.4 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ]
 }

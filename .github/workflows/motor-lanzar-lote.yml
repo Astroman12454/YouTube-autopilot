@@ -61,10 +61,11 @@ jobs:
               runs = json.loads(api(f"repos/{R}/actions/workflows/{AP}/runs?per_page=50&created=%3E%3D{since}").stdout)["workflow_runs"]
               if any(r["status"] != "completed" for r in runs):
                   print("aún hay producciones en marcha"); out(0); raise SystemExit
-              todo = []
+              todo = []; PF = os.path.join(os.path.dirname(F), "_produced.json")   # 25-12-2026: lo apuntado como programado tampoco se repite, aunque se perdiera su published.json
+              puesto = {e.get("id") for e in json.load(open(PF)).get("episodes", []) if e.get("status") in ("scheduled", "published")} if os.path.exists(PF) else set()
               for it in L["items"]:
                   h, m = map(int, it["slot"].split(":")); due = now.replace(hour=h, minute=m, second=0, microsecond=0) + timedelta(days=1 if h < 6 else 0)
-                  ID = os.path.basename(it["episode"])[:-5]; done = api(f"repos/{R}/contents/cutaway_out/{ID}/published.json?ref=renders").returncode == 0
+                  ID = os.path.basename(it["episode"])[:-5]; done = ID in puesto or api(f"repos/{R}/contents/cutaway_out/{ID}/published.json?ref=renders").returncode == 0
                   if not done and due - now > timedelta(minutes=8) and listo(ID, it["sha"]):
                       todo.append({**it, "solo": "si"}); print(ID, "ya está hecho: solo se programa"); continue
                   if done or it.get("retries", 0) >= 2 or due - now < timedelta(minutes=50):
