@@ -108,7 +108,7 @@
      "how": "Vuelve el primer chiste o el primer objeto como remate final."
     },
     "cliffhanger": {
-     "how": "Termina con «Part 2?» o con algo a punto de pasar."
+     "how": "Termina con «Part 2?» o con algo a punto de pasar. Desde el 26-12-2026 (NORMAS §18.6): es la forma de dar segunda parte a lo que salte."
     },
     "spot_it": {
      "how": "Detalle escondido para comentar (19-12-2026): \"easter_egg\": \"<pieza del kit pequeña y absurda: duck, nacho_cop, beer_soldier, snowman…>\" en el episodio; el motor la esconde en un rincón distinto de cada escena 3D. La última frase pregunta si la han visto («Did you spot the duck?», «Count the ducks.»). Los comentarios con la respuesta suben el vídeo.",
@@ -170,7 +170,7 @@
      "measure_only": true
     },
     "free": {
-     "how": "Sin límite fijo (Luis, 19-12-2026): la historia dura lo que necesite para entenderse y rematar bien, sin relleno ni frases de más. Tope técnico ~170 s (YouTube Shorts ≤ 3 min) ≈ 500 palabras. Al medir, el motor apunta la banda real (short/medium/long/xlong).",
+     "how": "Sin límite fijo (Luis, 19-12-2026): la historia dura lo que necesite para entenderse y rematar bien, sin relleno ni frases de más. Tope técnico ~170 s (YouTube Shorts ≤ 3 min) ≈ 500 palabras. Al medir, el motor apunta la banda real (short/medium/long/xlong). Desde el 26-12-2026 (NORMAS §18.1): objetivo 40–60 s (100–160 palabras); por debajo de 85 palabras el validador avisa: los de 16–20 s no saltaron nunca.",
      "words": [
       25,
       500

@@ -208,3 +208,49 @@ def test_un_sitio_se_monta_sin_recordar_el_plano_anterior():
     keys = set(re.findall(r"(\w+):", re.search(r"export const BEAT = \{(.*?)\};", src("Beat.ts")).group(1).split(" as {")[0]))
     fresh = re.search(r"freshBeat = \(\) => \{ Object\.assign\(BEAT, \{(.*?)\}\)", src("KitSets.ts")).group(1)
     assert keys == set(re.findall(r"(\w+):", fresh)), keys
+
+
+def test_lo_que_se_apaga_en_grupo_desaparece_de_verdad():
+    """Al taco le daban el mordisco y la lechuga seguía ahí: se había fundido con el resto del sitio porque solo se miraba la malla, no su grupo."""
+    t = src("Toon3D.tsx"); i = t.index("function mergeStatic"); assert "const seen = " in t[i:i + 1200] and ", seen(m)]" in t[i:i + 1200]
+    assert "bite = false" in src("HandProps.ts") and "o.bite" in src("Pieces4.ts")
+    assert ("crunch", 0.68, 0.5) in P.cues("lava_plate", {"bite": 0.68}, 1.2) and not [c for c in P.cues("lava_plate", {}, 1.2) if c[0] == "crunch"] and len(P.HIT["crunch"](1)) > 1000
+
+
+def test_it_s_loud_se_tapa_los_oidos():
+    """«There's a cop. It's loud.»: se tapaba la cara en una calle vacía. Palmas en las orejas, ojos apretados y un camión con la sirena."""
+    assert "ears" in V.POSES_3D and re.search(r"\n  ears: ", src("Gestures.ts")) and '"ears", ' in re.search(r"FLAT = new Set\((.*?)\)", src("Cartoon.ts")).group(1) and 'p.pose === "ears"' in src("ClayEyes.ts")
+    assert [c[0] for c in P.cues("fire_truck", {"hose": False}, 2)] == ["siren", "diesel"] and P.cues("fire_truck", {}, 2)[0][0] == "water"
+
+
+def test_la_novia_mapache_tambien_lleva_vestido_y_los_grandullones_son_grandes():
+    t = src("Toon3D.tsx"); assert "v.gown" in t and 'buildCast2(k, who, o.hat === "veil")' in t
+    k = src("KitSets.ts"); assert "(o.s ?? 1) > 1.24" in k and "userData.big = true" in k and "!o.userData.big" in t   # «two big guys»: ni tope de estatura ni que él se gire a empujarlos a ellos
+
+
+def test_la_bola_de_ropa_va_dentro_del_coche():
+    assert "clothes_car" in V.RIDES and 'kind === "clothes_car"' in src("Cartoon.ts") and "export function openCar" in src("Pieces4.ts") and "CAR_YAW" in src("Toon3D.tsx") and '"clothes_car"' in src("Critter.ts")
+
+
+def test_los_flujos_de_rocco_buscan_sus_archivos_en_su_carpeta():
+    """Los seis vídeos de Rocco del 25-12 se renderizaron y ninguno se podía programar: sus pruebas buscaban `cutaway/requirements.txt` en la raíz del repo."""
+    root = Path(V.__file__).resolve().parents[2]; inst = root / "scripts" / "dev" / "install_motor.py"
+    if not inst.exists():
+        pytest.skip("el instalador no viaja a ORYNAX")
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("install_motor", inst); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+    for name in ("auto-produce.yml", "pruebas-auto.yml", "auto-confirm.yml"):
+        out = m.motorize_all((root / ".github" / "workflows" / name).read_text(encoding="utf-8"), "x")
+        bad = [ln for ln in out.splitlines() if re.search(r"(^\s{12}|path: |'|working-directory: )cutaway/(requirements|render)", ln) and "pip install" not in ln]
+        assert not bad, (name, bad)
+
+
+def test_programar_dos_veces_no_publica_dos_veces():
+    """25-12: dos chats vigilaban los mismos vídeos y la rama renders perdió el apunte de uno ya programado; relanzarlo lo habría publicado otra vez."""
+    root = Path(V.__file__).resolve().parents[2] / ".github" / "workflows"; f = root / "auto-produce.yml"
+    if not f.exists():
+        pytest.skip("los flujos de ORYNAX se instalan desde aquí")
+    a, p, lote = f.read_text(encoding="utf-8"), (root / "mayday-publish.yml").read_text(encoding="utf-8"), (root / "lanzar-lote.yml").read_text(encoding="utf-8")
+    assert "Redes que faltan" in a and "needs.gate.outputs.networks != ''" in a and "networks: ${{ needs.gate.outputs.networks }}" in a
+    assert "git checkout -q -B renders" not in p and "commit-tree" in p and "--filter=blob:none" in p and "exit 1" in p.split("Guardar el resultado")[1]
+    assert "ID in puesto or api(" in lote

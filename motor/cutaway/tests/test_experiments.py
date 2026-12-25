@@ -159,8 +159,12 @@ def test_test_only_options_stay_out_of_main_videos():
 
 def test_test_lane_uses_its_own_focus(monkeypatch):
     monkeypatch.setattr(X, "focus", lambda lane="main": {"topic": "us_satire"} if lane == "test" else {"topic": "us_satire", "format": "spiral"})
-    fmts = {X.plan("explore", seed=s, lane="test")["exp"]["format"] for s in "abcdefghijklmnop"}
-    assert fmts != {"spiral"}
+    # 25-12-2026: antes miraba que el formato variase entre semillas, pero con «un solo cambio por vídeo» el formato de las pruebas es
+    # el del vídeo de prueba anterior mientras el cambio vaya al gancho, los subtítulos o la cámara: si ese era `spiral`, el test fallaba
+    # según los datos del día y tumbaba `motor-sync`. Lo que hay que comprobar no depende de los datos: las pruebas no heredan el foco.
+    for s in "abcdefgh":
+        assert X.plan("explore", seed=s, lane="test")["why"]["format"] != "fijada por el canal"
+        assert X.plan("explore", seed=s, lane="main")["why"]["format"] == "fijada por el canal"
 
 
 def test_look_checks():

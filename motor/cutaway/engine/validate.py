@@ -375,6 +375,8 @@ CAM_MOVES = ("orbit", "vertigo", "crane", "dutch", "whip", "crash", "push", "spi
 # primeros planos de reacción en el remate y planos del objeto»). Antes `cam: face` era solo de pruebas (15-12). Como mucho FACE_MAX por
 # vídeo y nunca dos seguidos: es el acento del remate, no el plano normal (el encuadre normal sigue siendo personaje ≈ 1/3 del alto).
 FACE_FROM = "2026-12-23"
+SPREAD_FROM = "2026-12-26"   # NORMAS §18 (Luis, 25-12-2026): duración, comentarios y títulos; solo avisa
+SPREAD_WORDS = 85
 FACE_MAX = 3
 
 
@@ -1972,6 +1974,28 @@ def advice(ep: dict) -> list[str]:
             and not any(b.get("cam") == "face" or b.get("insert") for _, _, b in beats)):
         out.append("variedad de plano: ningún primer plano en todo el vídeo. Pon `cam: face` en la reacción del remate (1–3 por vídeo) "
                    "y un `insert` del objeto del que se habla cuando la frase va de un objeto")
+    out += _spread_advice(ep)
+    return out
+
+
+def _spread_advice(ep: dict) -> list[str]:
+    """Avisos de NORMAS §18 (análisis del 25-12-2026; no bloquean): los vídeos de 16–20 s no saltaron nunca en Instagram (los que saltan
+    duran 34–61 s), en ~80 vídeos por red hubo 5 comentarios, y todos los títulos empezaban por «POV:»."""
+    if str(ep.get("episode_id", ""))[:10] < SPREAD_FROM:
+        return []
+    out: list[str] = []
+    scenes = ep.get("scenes") or []
+    n = sum(len(str(sc.get("narration") or "").split()) for sc in scenes)
+    if 0 < n < SPREAD_WORDS:
+        out.append(f"duración: {n} palabras (≈ {n / 2.85:.0f} s). Los vídeos de 16–20 s se quedaron todos en la tanda de prueba; los que "
+                   f"saltan duran 40–60 s. Añade giros (no relleno) hasta ≥ {SPREAD_WORDS} palabras, mejor 100–160 (NORMAS §18.1)")
+    exp = ep.get("exp") or {}
+    tbc = any(b.get("tbc") for sc in scenes for b in ((sc.get("visual") or {}).get("beats") or []))
+    if not (ep.get("easter_egg") or ep.get("comment_hook") or tbc or exp.get("ending") in ("spot_it", "cliffhanger")):
+        out.append("comentarios: el vídeo no lleva nada que comentar. Pon un detalle escondido (`easter_egg`), un final discutible o un "
+                   "fallo a propósito y dilo en `\"comment_hook\": \"<qué es>\"` (NORMAS §18.4); la pregunta de la descripción no da comentarios")
+    if str(ep.get("title") or "").strip().lower().startswith("pov"):
+        out.append("título: empieza por «POV:». Como mucho 1 de cada 3 seguidos; mira los dos anteriores del canal (NORMAS §18.7)")
     return out
 
 
