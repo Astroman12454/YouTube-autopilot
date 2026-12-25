@@ -1,0 +1,85 @@
+{
+  "episode_id": "2026-12-25-neighbor-name-01-en",
+  "title": "What If You Forgot Your Neighbor's Name?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 41.43,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.83
+    },
+    {
+      "id": "s2",
+      "start_s": 3.83,
+      "seconds": 6.0
+    },
+    {
+      "id": "s3",
+      "start_s": 9.83,
+      "seconds": 4.33
+    },
+    {
+      "id": "s4",
+      "start_s": 14.17,
+      "seconds": 3.07
+    },
+    {
+      "id": "s5",
+      "start_s": 17.23,
+      "seconds": 2.97
+    },
+    {
+      "id": "s6",
+      "start_s": 20.2,
+      "seconds": 4.2
+    },
+    {
+      "id": "s7",
+      "start_s": 24.4,
+      "seconds": 6.93
+    },
+    {
+      "id": "s8",
+      "start_s": 31.33,
+      "seconds": 4.53
+    },
+    {
+      "id": "s9",
+      "start_s": 35.87,
+      "seconds": 5.57
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 13.33,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 97.4,
+      "local_moving_pct": 95.2,
+      "dead_pct": 2.6,
+      "longest_dead_s": 0.23,
+      "moving_area_pct": 17.6,
+      "composition_change_s": 1.66,
+      "hard_cuts": 6
+    },
+    "duration_s": 41.43,
+    "lufs": -14.2,
+    "size_mb": 42.8
+  },
+  "commit": "aac0e3516366b1335344e776dc7e751759cf667e",
+  "audio_sync": {
+    "cuts": 8,
+    "on_beat_pct": 50.0,
+    "median_offset_ms": 84
+  }
+}
