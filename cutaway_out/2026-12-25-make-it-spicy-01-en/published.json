@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-25-make-it-spicy-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2e346e3b7750b7ea7cf8c4",
+      "cover_s": 14.27
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2e346f6a8dfd2bf7b51824",
+      "cover_s": 14.27
+    }
+  },
+  "due_at": "2026-12-25T15:57:27.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798190188/mayday/episodes/2026-12-25-make-it-spicy-01-en/625bdd467f75f8c52c1d.mp4"
+}
