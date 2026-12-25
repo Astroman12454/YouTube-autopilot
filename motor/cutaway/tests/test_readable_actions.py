@@ -68,7 +68,7 @@ def test_wall_sign_hides_behind_the_headline_and_overlays_clear_the_head():
     src = Path(__file__).resolve().parents[1] / "render" / "src"
     assert "panel.userData.wallSign = true" in (src / "KitSets.ts").read_text(encoding="utf-8")
     assert "(inZone(top) || top.userData.wallSign || top.userData.kind === \"sign\" ||" in SRC                 # pieza propia: si se funde con el escenario no se puede ocultar
-    assert "if (o.userData.wallSign || o.userData.kind === \"sign\") {" in SRC and "export const SIGN_BAND" in SRC
+    assert "if (o !== shownPiece && (o.userData.wallSign || o.userData.kind === \"sign\")) {" in SRC and "export const SIGN_BAND" in SRC
     fr = (src / "Framing.ts").read_text(encoding="utf-8")
     assert "export const OVERLAY_SAFE_Y = 905;" in fr and "wide ? OVERLAY_SAFE_Y + (move === \"face\" ? FACE_BAND_LOW : 0) : lowTitle ? TITLE_CARD_SAFE_Y : undefined" in SRC
 

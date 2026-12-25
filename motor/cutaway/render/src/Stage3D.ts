@@ -148,7 +148,7 @@ export type StageObj = { kind: string; root: THREE.Group; roles: StageRoleObj[];
  *  kit hace de pareja (casarse con un nacho). outdoor: piezas marcadas `out` solo en la calle. */
 export function buildStage(kind: string, ctx: Ctx, opt: { outdoor: boolean; partnerExt: boolean; partnerProp?: string }): StageObj | null {
   const def = STAGES[kind]; if (!def) return null;
-  const root = new THREE.Group(); root.name = `stage_${kind}`;
+  const root = new THREE.Group(); root.name = `stage_${kind}`; root.userData.split = true;   /* sus piezas y su gente, una a una: si no, al acercarse la cámara al detalle «entraba» en la caja de la escena entera y desaparecía el juez (26-12-2026) */
   const k = ctx.newKit(); k.s = root;
   const pieces: StageObj["pieces"] = [];
   for (const p of def.pieces) {

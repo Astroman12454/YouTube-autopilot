@@ -5,7 +5,7 @@
 import * as THREE from "three";
 import { castMaterials } from "./Cel";
 import { onTrunk, patch, trunkGeo, type Trunk } from "./Wear";
-import type { Tailor } from "./Roles";
+import { necktie, ribbon, type Tailor } from "./Roles";
 
 type P = THREE.Object3D;
 type Wearing = { kind?: string; c1?: string; c2?: string; num?: string; scarf?: boolean };
@@ -49,14 +49,23 @@ function cape(k: Tailor, torso: P, T: Trunk, o: Wearing, big: boolean): { g: P; 
   return { g, wave };
 }
 
+/** Corbata de oficina sobre lo que lleve puesto (26-12-2026). */
+function officeTie(k: Tailor, torso: P, T: Trunk, o: Wearing): P { const g = k.group(0, 0, 0, torso); necktie(k, g, T, hex(o.c1, "#d6262e"), 0.03, 0.12); return g; }
+/** Collar de perro: correa con hebilla y chapa de hueso (26-12-2026). */
+function petCollar(k: Tailor, torso: P, T: Trunk, o: Wearing): P {
+  const g = k.group(0, 0, 0, torso), c = hex(o.c1, "#d6262e"), R = T.sx * T.r(0.6) * 1.02, y = Math.min(T.y1, 0.66) - 0.015; const b = k.mesh(new THREE.TorusGeometry(R, 0.042, 12, 44), c, 0, y, 0.012, 0.014, g); b.rotation.x = Math.PI / 2; b.scale.set(1, 0.96, 1.25); for (let i = 0; i < 9; i++) { const a = (i / 8 - 0.5) * 2.6; if (Math.abs(a) < 0.2) continue; k.mesh(new THREE.SphereGeometry(0.0165, 10, 8), 0xf2f4f8, Math.sin(a) * (R + 0.04), y, 0.012 + Math.cos(a) * (R + 0.04) * 0.96, 0, g); }
+  const t = k.group(0, y - 0.105, 0.012 + R * 0.96 + 0.052, g), gold = 0xffc83a; k.box(0.12, 0.05, 0.022, gold, 0, 0, 0, 0.012, t); [-1, 1].forEach((sx) => [-1, 1].forEach((sy) => { const q = k.mesh(new THREE.SphereGeometry(0.033, 14, 10), gold, sx * 0.062, sy * 0.022, 0, 0.012, t); q.scale.z = 0.5; })); const r = k.mesh(new THREE.TorusGeometry(0.02, 0.006, 7, 16), 0xc9ced6, 0, 0.045, 0, 0, t); void r; return g;
+}
+/** Pajarita. */
+function bowTie(k: Tailor, torso: P, T: Trunk, o: Wearing): P { const g = k.group(0, 0, 0, torso), z = onTrunk(T, 0, 0.56, 0.045).p; ribbon(k, g, hex(o.c1, "#15151c"), 0, z.y + 0.02, z.z, 0.95); return g; }
 /** `arms`: los hombros, para teñir las mangas. `under`: la ropa de siempre que tapa la camiseta. */
-export function celOutfits(k: Tailor, torso: P, T: Trunk, arms: () => { sh: THREE.Object3D }[], under: P[]) {
+export function celOutfits(k: Tailor, torso: P, T: Trunk, arms: () => { sh: THREE.Object3D }[], under: P[], neck: P[] = []) {   // `neck`: el pañuelo, que se quita con corbata, pajarita o collar
   let key = "", now: { g: P; wave?: (t: number) => void } | null = null; const made = new Map<string, { g: P; wave?: (t: number) => void }>(); const mine = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>();
   return (o?: Wearing, t = 0) => {
-    const kind = o?.kind === "jersey" || o?.kind === "hero" || o?.kind === "hero_plus" ? o.kind : "", k2 = kind ? `${kind}|${o!.c1}|${o!.c2}|${o!.num}|${o!.scarf}` : "";
+    const kind = o?.kind && ["jersey", "hero", "hero_plus", "necktie", "pet_collar", "bowtie"].includes(o.kind) ? o.kind : "", k2 = kind ? `${kind}|${o!.c1}|${o!.c2}|${o!.num}|${o!.scarf}` : "";
     if (k2 !== key) { key = k2; if (now) now.g.visible = false; now = null; mine.forEach((m, q) => { q.material = m; });
-      if (kind) { let h = made.get(k2); if (!h) { h = kind === "jersey" ? { g: jersey(k, torso, T, o!) } : cape(k, torso, T, o!, kind === "hero_plus"); castMaterials(h.g, new Set()); made.set(k2, h); } h.g.visible = true; now = h; }
-      const J = kind === "jersey"; under.forEach((u) => { u.visible = !J; });
+      if (kind) { let h = made.get(k2); if (!h) { h = kind === "jersey" ? { g: jersey(k, torso, T, o!) } : kind === "necktie" ? { g: officeTie(k, torso, T, o!) } : kind === "pet_collar" ? { g: petCollar(k, torso, T, o!) } : kind === "bowtie" ? { g: bowTie(k, torso, T, o!) } : cape(k, torso, T, o!, kind === "hero_plus"); castMaterials(h.g, new Set()); made.set(k2, h); } h.g.visible = true; now = h; }
+      const J = kind === "jersey"; under.forEach((u) => { u.visible = !J; }); neck.forEach((u) => { u.visible = !["necktie", "pet_collar", "bowtie"].includes(kind); });
       if (J) { const c1 = hex(o!.c1, "#2e8b3a"); for (const A of arms()) for (const c of A.sh.children) { const q = c as THREE.Mesh; if (!q.isMesh || !q.userData.limb) continue; if (!mine.has(q)) mine.set(q, q.material); const m = (mine.get(q) as THREE.MeshToonMaterial).clone(); m.onBeforeCompile = (mine.get(q) as THREE.Material).onBeforeCompile; m.defines = { ...((mine.get(q) as THREE.Material).defines ?? {}) }; m.color = new THREE.Color(c1); m.map = null; q.material = m; break; } } }
     now?.wave?.(t);
   };

@@ -24,7 +24,7 @@ def test_head_never_under_the_title():
 
 def test_2d_overlays_use_the_wide_frame_and_the_stamp_dodges_the_head():
     """«FINED», «GUILTY», «CLOSED» y «ON SALE» caían sobre la gorra y la cara con el plano lleno."""
-    assert "wide={overlay2d(cur.b)}" in info and "<Toon3D seatSaid={seatSaid} titleRows={" in info
+    assert "wide={overlay2d(cur.b)}" in info and "<Toon3D opening={open0 && bt < 0.7} seatSaid={seatSaid} titleRows={" in info
     for k in ("stamp", "vs", "chat", "rating", "receipt", "call", "typing", "timecard", "freeze"):
         assert f'"{k}"' in info.split("OVERLAY_KEYS = [")[1].split("]")[0]
     assert "setWideFrame(!!wide);" in toon and "!WIDE" in framing

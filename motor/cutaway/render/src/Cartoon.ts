@@ -38,7 +38,7 @@ export function handShapeFor(pose: string, prop: string | undefined, raised: boo
   return "open";
 }
 
-const OPEN = new Set(["wave", "panic", "recoil", "shrug", "jump", "fall", "dance", "stretch", "hug", "shove", "high_five", "scream", "hide", "whisper", "pat", "stare"]), FLAT = new Set(["ears", "facepalm", "cover", "clap", "salute", "plead", "bow", "kiss", "sneak", "push"]), HOLD = new Set(["eat", "drink", "phone", "write", "give", "open_door", "throw", "pull", "hang", "grab", "handshake", "shake", "cross_arms", "clench"]);
+const OPEN = new Set(["hands_up", "wave", "panic", "recoil", "shrug", "jump", "fall", "dance", "stretch", "hug", "shove", "high_five", "scream", "hide", "whisper", "pat", "stare"]), FLAT = new Set(["ears", "facepalm", "cover", "clap", "salute", "plead", "bow", "kiss", "sneak", "push"]), HOLD = new Set(["eat", "drink", "phone", "write", "give", "open_door", "throw", "pull", "hang", "grab", "handshake", "shake", "cross_arms", "clench"]);
 /** Lo que se lleva encima de la palma: platos y bandejas. */
 export const PLATTERS = new Set(["cookies", "sample_tray", "turkey", "ham", "pizza_box", "fruitcake", "cereal", "soup", "mash", "spaghetti", "salad", "kibble", "pancakes", "eggs", "hash_browns", "cake_slice", "pie_slice", "sushi"]);
 /** Los dedos de cada gesto (24-12-2026). `raised`: es la mano del gesto; `lift`: cuánto queda la mano por encima del codo (hablando, la que sube se abre). */
@@ -309,8 +309,9 @@ export function buildSmash(scene: THREE.Scene, kind: string) {
 
 /** Vehículos con el protagonista dentro (campo `ride` de la mascota): carrito del súper (de pie dentro), patinete, coche de choque y
  *  carrito de golf. Se mueven con él (walk/run/path) y las ruedas giran con la distancia. `lift` = cuánto sube el personaje. */
-export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big", "clothes_belt", "clothes_car"] as const;
+export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big", "clothes_belt", "clothes_car", "car"] as const;
 export const CAR_YAW = -0.28;   // el descapotable, con el morro hacia la cámara; quien conduce va en near 1.07, nz 0.25
+export const CAR_K = 0.8;   // el descapotable que conduce él: cabe entero en el plano
 export const TRUCK_K = 0.68;   // tamaño de la camioneta respecto a una real
 export function buildRide(scene: THREE.Scene, kind: string) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
@@ -369,6 +370,8 @@ export function buildRide(scene: THREE.Scene, kind: string) {
       add(w, h, 0.32, c, 0, h / 2, 0); [-0.22, 0.22].forEach((d) => add(0.05, h + 0.01, 0.335, 0x23262e, d * w, h / 2, 0)); add(0.26, 0.04, 0.06, 0x23262e, 0, h + 0.05, 0); [-0.1, 0.1].forEach((d) => add(0.03, 0.06, 0.04, 0x23262e, d, h + 0.02, 0)); });
   } else if (kind === "clothes_car") {   // la bola de ropa embutida en un descapotable (25-12-2026)
     lift = 0.4 + 0.22; const q = new THREE.Group(); q.position.y = 0.22; g.add(q); clothesBall(q, toon, true, false); openCar(g, toon);
+  } else if (kind === "car") {   // conduce él su descapotable (26-12-2026: «you drive home» era él de pie con un volante en la mano): sentado, de medio cuerpo para arriba
+    lift = -0.14; const q = new THREE.Group(); q.position.x = -0.62; q.scale.setScalar(CAR_K); g.add(q); openCar(q, toon); g.userData.spray = q.userData.spray; { const u = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.3, 1.25), dark); u.position.set(-0.1, 0.17, 0); g.add(u); }   // los bajos: tapan sus zapatos
   } else if (kind === "clothes" || kind === "clothes_big") {   // toda la ropa puesta (25-12-2026): una bola de jerséis y abrigos con su cabeza encima
     lift = kind === "clothes" ? 0.02 : 0.4; clothesBall(g, toon, kind === "clothes_big");
   } else if (kind === "jetski") {   // moto de agua de pie (23-12-2026, el regalo de la abuela): casco amarillo y blanco, manillar, y hielo que sale disparado detrás
@@ -862,7 +865,7 @@ export function buildStepDust(scene: THREE.Scene) {
 
 /** Sombreros y gafas (campo `hat` de la mascota, 19-12-2026): cowboy, chef, party, helmet (casco de astronauta), grad (birrete),
  *  sunglasses. Van pegados a la cabeza (siguen cada gesto); salvo las gafas, sustituyen a la gorra mientras duran. */
-export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2"] as const;
+export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel"] as const;
 /** Con qué se construyen los sombreros (el Kit de Toon3D: mismo material y mismo contorno que el resto del cuerpo). */
 let hatKit: (() => Tailor) | null = null;
 export const setHatKit = (f: () => Tailor) => { hatKit = f; };
@@ -897,7 +900,7 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
   // con la barba blanca puesta, la suya de debajo también encanece: alrededor de la boca quedaba un parche castaño
   const grey = memo(root, "greyBeard", () => { const l: { m: THREE.Mesh; own: THREE.Material; white: THREE.Material }[] = []; head.traverse((o) => { const m = o as THREE.Mesh; if (!o.userData.beard || !m.isMesh) return; const own = m.material as THREE.MeshToonMaterial, white = own.clone(); white.color.set(0xe9ebf0); l.push({ m, own, white }); }); return l; });
   const old = hat === "beard" || hat === "nest"; grey.forEach((q) => { if (has("cel_look")) { q.m.visible = !old; return; }   /* con el acabado de serie se quita: su patilla asomaba como una esquirla junto a la oreja */ if (old && q.m.material === q.own) q.m.material = q.white; else if (!old && q.m.material === q.white) q.m.material = q.own; });
-  if (cap) cap.visible = !hat || hat === "sunglasses" || hat === "beard" || hat === "headset" || (don && bt < DON_S - 0.04);   // la gorra de antes, hasta que le cae el otro encima
+  if (cap) cap.visible = !hat || hat === "sunglasses" || hat === "beard" || hat === "headset" || hat === "snorkel" || (don && bt < DON_S - 0.04);   // la gorra de antes, hasta que le cae el otro encima
   Object.entries(hats).forEach(([k, g]) => { g.visible = k === hat; const y0 = (g.userData.y0 ??= g.position.y) as number; g.position.y = y0; g.userData.donUp = don && g.visible ? donLift(bt) : 0; if (!g.visible) return;
     if (!don) { g.scale.setScalar(Math.max(0.01, popScale(bt + 0.3))); return; }
     const a = bt - DON_S, sq = a > 0 ? Math.exp(-a * 7) * Math.cos(a * 24) : 0; g.position.y = y0 + g.userData.donUp; g.scale.set(1 + 0.1 * sq, 1 - 0.2 * sq, 1 + 0.1 * sq); });   // se lo baja él con las manos y al encajar se achafa y rebota

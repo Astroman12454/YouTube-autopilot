@@ -17,22 +17,22 @@ const INK = 0x1d1d22, CHROME = 0xc9ced6, STEEL = 0x8f959f, WOOD = 0x9a6a3c, GLAS
 const PI = Math.PI;
 const tint = (c: number, k: number) => { const f = (s: number) => Math.max(0, Math.min(255, Math.round(((c >> s) & 255) * k))); return (f(16) << 16) | (f(8) << 8) | f(0); };
 const V = (p: number[]) => new THREE.Vector3(p[0], p[1], p[2]);
-const rnd = (n: number) => { const x = Math.sin(n * 91.3458 + 47.17) * 47453.5453; return x - Math.floor(x); };
-const cl = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const sm = (x: number) => { const u = cl(x); return u * u * (3 - 2 * u); };
+export const rnd = (n: number) => { const x = Math.sin(n * 91.3458 + 47.17) * 47453.5453; return x - Math.floor(x); };
+export const cl = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+export const sm = (x: number) => { const u = cl(x); return u * u * (3 - 2 * u); };
 const cut = (k: O, g: O, pts: Rnd[], depth: number, c: number, x = 0, y = 0, z = 0, bevel = 0.02, line = 0.03) => k.mesh(slab(softShape(pts), depth, Math.min(bevel, depth * 0.45)), c, x, y, z, line, g) as THREE.Mesh;
 const turn = (k: O, g: O, pts: [number, number][], c: number, x = 0, y = 0, z = 0, seg = 24, line = 0.03) => k.mesh(new THREE.LatheGeometry(pts.map(([r, h]) => new THREE.Vector2(Math.max(0.0005, r), h)), seg), c, x, y, z, line, g) as THREE.Mesh;
 const rod = (k: O, g: O, a: P3, b: P3, r: number, c: number, line = 0.015) => { const A = V(a), B = V(b), d = B.clone().sub(A), m = k.mesh(new THREE.CylinderGeometry(r, r, d.length(), 10), c, (A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2, line, g) as THREE.Mesh; m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return m; };
 const pipe = (k: O, g: O, pts: P3[], r: number, c: number, seg = 20, line = 0.02) => k.mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(V), false, "catmullrom", 0.5), seg, r, 9, false), c, 0, 0, 0, line, g) as THREE.Mesh;
-const disc = (k: O, g: O, r: number, h: number, c: number, x: number, y: number, z: number, seg = 28, line = 0.02) => { const m = k.mesh(new THREE.CylinderGeometry(r, r, h, seg), c, x, y, z, line, g) as THREE.Mesh; m.rotation.x = PI / 2; return m; };
-const ring = (k: O, g: O, r: number, t: number, c: number, x: number, y: number, z: number, line = 0.012) => k.mesh(new THREE.TorusGeometry(r, t, 9, 30), c, x, y, z, line, g) as THREE.Mesh;
-const tag = (A: O, k: O, g: O, text: string[], w: number, h: number, bg: string, fg: string, x: number, y: number, z: number, glow = false) => { const l = A.label(k, text, w, h, bg, fg, 0, 0, 0, 0, glow) as THREE.Mesh; if (!l) return l; l.removeFromParent(); l.position.set(x, y, z); g.add(l); return l; };
-const lit = (A: O, m: O, c: number, e: number) => { m.material = A.T(c, e); return m; };
-const see = (m: O, op: number) => { m.material = m.material.clone(); m.material.transparent = true; m.material.opacity = op; m.material.depthWrite = false; m.castShadow = false; return m; };
-const focus = (k: O, g: O, o: O, y: number, dist: number, z = 0.2) => { if (!o.focus) return; const f = k.group(o.fx ?? 0, o.fy ?? y, z, g); f.userData.dist = o.fd ?? dist; k.focus = f; };
-const eyes = (k: O, g: O, x: number, y: number, z: number, d: number, r: number, look = 0) => [-1, 1].map((s) => { const w = k.ball(r, 0xffffff, x + s * d, y, z, g); w.scale.set(1, 1.15, 0.5); return k.ball(r * 0.45, INK, x + s * d + look * r * 0.4, y - r * 0.05, z + r * 0.5, g); });
+export const disc = (k: O, g: O, r: number, h: number, c: number, x: number, y: number, z: number, seg = 28, line = 0.02) => { const m = k.mesh(new THREE.CylinderGeometry(r, r, h, seg), c, x, y, z, line, g) as THREE.Mesh; m.rotation.x = PI / 2; return m; };
+export const ring = (k: O, g: O, r: number, t: number, c: number, x: number, y: number, z: number, line = 0.012) => k.mesh(new THREE.TorusGeometry(r, t, 9, 30), c, x, y, z, line, g) as THREE.Mesh;
+export const tag = (A: O, k: O, g: O, text: string[], w: number, h: number, bg: string, fg: string, x: number, y: number, z: number, glow = false) => { const l = A.label(k, text, w, h, bg, fg, 0, 0, 0, 0, glow) as THREE.Mesh; if (!l) return l; l.removeFromParent(); l.position.set(x, y, z); g.add(l); return l; };
+export const lit = (A: O, m: O, c: number, e: number) => { m.material = A.T(c, e); return m; };
+export const see = (m: O, op: number) => { m.material = m.material.clone(); m.material.transparent = true; m.material.opacity = op; m.material.depthWrite = false; m.castShadow = false; return m; };
+export const focus = (k: O, g: O, o: O, y: number, dist: number, z = 0.2) => { if (!o.focus) return; const f = k.group(o.fx ?? 0, o.fy ?? y, z, g); f.userData.dist = o.fd ?? dist; k.focus = f; };
+export const eyes = (k: O, g: O, x: number, y: number, z: number, d: number, r: number, look = 0) => [-1, 1].map((s) => { const w = k.ball(r, 0xffffff, x + s * d, y, z, g); w.scale.set(1, 1.15, 0.5); return k.ball(r * 0.45, INK, x + s * d + look * r * 0.4, y - r * 0.05, z + r * 0.5, g); });
 /** Rueda de bici mirando a +z: goma, llanta, radios y buje. */
-const wheel = (k: O, g: O, r: number, x: number, y: number, z: number) => { const w = k.group(x, y, z, g); ring(k, w, r, r * 0.13, INK, 0, 0, 0); ring(k, w, r * 0.86, r * 0.035, CHROME, 0, 0, 0, 0); for (let i = 0; i < 6; i++) { const a = (i / 6) * PI; rod(k, w, [Math.cos(a) * r * 0.86, Math.sin(a) * r * 0.86, 0], [-Math.cos(a) * r * 0.86, -Math.sin(a) * r * 0.86, 0], r * 0.018, CHROME, 0); } disc(k, w, r * 0.12, r * 0.24, STEEL, 0, 0, 0, 14, 0); return w; };
+export const wheel = (k: O, g: O, r: number, x: number, y: number, z: number) => { const w = k.group(x, y, z, g); ring(k, w, r, r * 0.13, INK, 0, 0, 0); ring(k, w, r * 0.86, r * 0.035, CHROME, 0, 0, 0, 0); for (let i = 0; i < 6; i++) { const a = (i / 6) * PI; rod(k, w, [Math.cos(a) * r * 0.86, Math.sin(a) * r * 0.86, 0], [-Math.cos(a) * r * 0.86, -Math.sin(a) * r * 0.86, 0], r * 0.018, CHROME, 0); } disc(k, w, r * 0.12, r * 0.24, STEEL, 0, 0, 0, 14, 0); return w; };
 
 // ------------------------------------------------------------------------------------------------ la vela que ha dado la vuelta al mundo
 /** Culo de la vela de cerca: diecinueve nombres, casi todos tachados. */

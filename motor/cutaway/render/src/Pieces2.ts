@@ -165,8 +165,9 @@ export function dog(k: O, g: O, act: string, c: number, c2: number, seed: number
   const legs = [[0.17, 0.07], [0.17, -0.07], [-0.17, 0.07], [-0.17, -0.07]].map(([x, z]) => { const l = k.group(x, 0.3, z, r); rod(k, l, [0, 0, 0], [0, -0.25, 0], 0.038, c); k.ball(0.048, c2, 0.02, -0.265, 0, l).scale.set(1.3, 0.7, 1); return l; });
   if (act === "play") { const R = 0.62, run = k.box(1.75, 0.5, 1.2, 0xffffff, 0, 0.25, 0, 0.01, g); run.visible = false; run.children.forEach((q: THREE.Object3D) => { q.visible = false; });   // hueco de su carrera: nada se pone ahí
     const ball = k.ball(0.075, 0xe8ff3a, 0, 0.08, 0, g); k.ups.push((t: number) => { const a = t * 2.5 + seed, hop = Math.abs(Math.sin(t * 7)); r.position.set(Math.cos(a) * R, 0.09 * hop, Math.sin(a) * R * 0.6); r.rotation.y = -Math.atan2(Math.cos(a) * 0.6, -Math.sin(a)); ball.position.set(Math.cos(a + 0.95) * R * 1.12, 0.08 + 0.2 * Math.abs(Math.sin(t * 5)), Math.sin(a + 0.95) * R * 0.66); legs.forEach((l, i) => { l.rotation.z = 0.85 * Math.sin(t * 14 + (i < 2 ? 0 : PI) + (i % 2) * 0.5); }); b.rotation.z = 0.14 * Math.sin(t * 14); }); }
+  else if (act === "run") k.ups.push((t: number) => { const f = t * 15 + seed * 1.7, u = Math.sin(f); r.position.y = 0.07 * Math.abs(Math.sin(f / 2)); b.rotation.z = 0.13 * u; h.rotation.z = -0.12 - 0.1 * u; legs.forEach((l, i) => { l.rotation.z = 0.95 * Math.sin(f + (i < 2 ? 0 : PI * 0.85) + (i % 2) * 0.45); }); });   // a galope, en su sitio: lo mueve quien lo pone (dogs_run)
   else k.ups.push((t: number) => { h.position.y = 0.02 + 0.03 * Math.sin(t * 6 + seed); h.rotation.z = -0.5; h.rotation.y = 0.3 * Math.sin(t * 1.3 + seed); });
-  if (act !== "play") turnsTo(k, h, 0.95);
+  if (act !== "play" && act !== "run") turnsTo(k, h, 0.95);
 }
 /** Toro de rodeo: corpachón, joroba, cuernos, aro en la nariz; escarba y bufa. `buck`: da botes con la grupa. */
 export function bull(k: O, g: O, buck: boolean) {

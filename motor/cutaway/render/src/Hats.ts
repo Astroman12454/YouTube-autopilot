@@ -42,8 +42,7 @@ const glassy = (color: number, opacity: number) => new THREE.MeshBasicMaterial({
 const bubble = () => { const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: "varying float f; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.); f = 1. - abs(dot(normalize(normalMatrix * normal), normalize(-p.xyz))); gl_Position = projectionMatrix * p; }", fragmentShader: "varying float f; void main(){ gl_FragColor = vec4(mix(vec3(.72, .9, 1.), vec3(1.), f), .08 + .72 * pow(f, 3.2)); }" }); m.opacity = 0.5; return m; };
 
 /** Gorro de Papá Noel de radio `w`, con la punta caída a un lado. Lo llevan él (Roles) y quien se lo ponga. */
-export function floppyHat(k: Tailor, g: P, w: number) {
-  const red = 0xd6262e, W = 0xf6f6f2;
+export function floppyHat(k: Tailor, g: P, w: number, red = 0xd6262e, W = 0xf6f6f2) {
   const dome = k.mesh(new THREE.SphereGeometry(0.9 * w, 32, 12, 0, PI * 2, 0, PI / 2), red, 0, 0, 0, 0.012, g); dome.scale.y = 0.6;   // lo que hay debajo del doblez: sin él se veían el pelo y las orejas
   k.mesh(taper([[0, -0.04, 0], [-0.03, 0.22, 0], [0.04, 0.46, 0.01], [0.3, 0.68, 0.05], [0.68, 0.68, 0.12], [1.0, 0.42, 0.2], [1.16, 0.04, 0.25]], [0.93, 0.87, 0.68, 0.42, 0.29, 0.2, 0.12], w), red, 0, 0, 0, 0.026, g);
   const br = k.mesh(new THREE.TorusGeometry(0.93 * w, 0.17 * w, 14, 44), W, 0, 0, 0, 0.012, g); br.rotation.x = PI / 2; br.scale.z = 1.12;
@@ -84,6 +83,15 @@ export function buildHats(k: Tailor, head: P, S: Skull): Record<string, P> {
   { // Papá Noel: gorro de tela que se dobla y cae a un lado, con la borla colgando. De pie medía lo que otra cabeza: empujaba toda la imagen
     // hacia abajo y los pies se salían del cuadro (vídeo del sofá, 24-12-2026)
     const g = up(0.52); g.rotation.set(-0.1, 0, 0.05); floppyHat(k, g, w); out.santa = g; }
+  { // 26-12-2026: gorro de dormir azul (el pueblo en pijama)
+    const g = up(0.52); g.rotation.set(-0.1, 0, -0.06); floppyHat(k, g, w, 0x5a8ad6, 0xfff2c0); out.nightcap = g; }
+  { // sombrero de detective: ala corta caída por delante, copa hundida y cinta oscura
+    const g = up(0.42), fe = 0x8a7048; g.rotation.set(-0.02, 0, -0.07); k.mesh(bend(lathe([[0.84, -0.03], [1.3, -0.05], [1.36, -0.02], [1.3, 0.015], [0.84, 0.04]], w, 60), (v) => { v.y += (v.z > 0 ? -0.16 : 0.12) * w * Math.pow(Math.max(0, (Math.abs(v.z) / w - 0.8) / 0.56), 1.5); }), fe, 0, 0, 0, 0.02, g);
+    k.mesh(bend(lathe([[0.9, 0], [0.88, 0.25], [0.83, 0.5], [0.74, 0.7], [0.5, 0.8], [0.25, 0.82], [0, 0.82]], w, 48), (v) => { const t = sm(0.3 * w, 0.8 * w, v.y); v.x *= 1 - t * (v.z > 0 ? 0.3 : 0.08); v.y -= 0.2 * w * t * Math.exp(-((v.x / (0.18 * w)) ** 2)); }), fe, 0, 0, 0, 0.02, g); k.mesh(lathe([[0.905, 0.02], [0.92, 0.03], [0.905, 0.22], [0.89, 0.23]], w, 48), 0x3a2a1c, 0, 0, 0, 0, g); out.fedora = g; }
+  { // gafas y tubo de buceo
+    const g = k.group(0, 0, 0, head); g.userData.addon = true; g.visible = false; const e = S.eyes, d = Math.abs(e[1].x - e[0].x), mx = (e[0].x + e[1].x) / 2, ey = (e[0].y + e[1].y) / 2, ez = (e[0].z + e[1].z) / 2, a = d / 2 + S.er * 1.75, b = S.er * 1.6, root = k.group(mx, ey, ez + 0.05, g);
+    const fr = k.mesh(new THREE.TorusGeometry(1, 0.13, 12, 44), 0xffc22a, 0, 0, 0, 0.012, root); fr.scale.set(a, b, 0.5); const gl = new THREE.Mesh(new THREE.CircleGeometry(1, 40), glassy(0x9adcf6, 0.34)); gl.scale.set(a, b, 1); gl.position.z = 0.004; root.add(gl);
+    const st = k.mesh(new THREE.TorusGeometry(R * 1.03, 0.028, 8, 44), 0x1d1d22, c.x - mx, 0, c.z - ez - 0.05, 0, root); st.rotation.x = PI / 2; k.mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[a * 0.35, -b * 2.1, -0.02], [a * 0.95, -b * 2.15, -0.06], [a * 1.42, -b * 0.8, -0.12], [a * 1.46, b * 1.2, -0.16], [a * 1.4, b * 3.0, -0.2]].map(([x, y, z]) => new THREE.Vector3(x, y, z))), 34, 0.036, 12), 0xe0452e, 0, 0, 0, 0.012, root); out.snorkel = g; }
   { // corona: aro con siete puntas, bolas, piedras y forro rojo
     const g = up(0.56), r = 0.86 * w, n = 7, N = n * 12, pos: number[] = [], idx: number[] = [], gold = 0xffc62a; g.rotation.z = -0.1; for (let i = 0; i <= N; i++) { const a = (i / N) * PI * 2, q = 1 - Math.abs((((i / N) * n) % 1) * 2 - 1), top = (0.24 + 0.4 * q) * w; pos.push(Math.sin(a) * r, 0, Math.cos(a) * r, Math.sin(a) * r * 1.09, top, Math.cos(a) * r * 1.09); if (i < N) { const b = i * 2; idx.push(b, b + 2, b + 1, b + 1, b + 2, b + 3); } }
     const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals(); const band = k.mesh(geo, gold, 0, 0, 0, 0, g); band.material = (band.material as THREE.Material).clone(); (band.material as THREE.Material).side = THREE.DoubleSide; band.castShadow = band.receiveShadow = false;

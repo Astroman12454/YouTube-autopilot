@@ -27,12 +27,12 @@ function bird(k: O, g: O, x: number, y: number, z: number) { const q = k.group(x
 
 /** NEVERA ABIERTA: luz dentro, tres baldas de cristal, cajón de la verdura y la puerta con sus botes. Llena de cosas que se reconocen; `empty`: un limón, media cebolla y el bote de ketchup.
  *  `fall`: la puerta se desencaja y se cae de plano a los `fall` s. Devuelve la puerta. */
-export function openFridge(A: O, k: O, g: O, c: number, empty: boolean): THREE.Group {
+export function openFridge(A: O, k: O, g: O, c: number, empty: boolean, bare = false): THREE.Group {   // `bare`: sin nada en las baldas (lo pone quien la pide)
   const glass = 0xbfe9f6; k.box(0.92, 1.92, 0.06, c, 0, 0.96, -0.36, 0.03, g); [-0.44, 0.44].forEach((x) => k.box(0.06, 1.92, 0.74, c, x, 0.96, 0, 0.03, g)); [0.04, 1.9].forEach((y) => k.box(0.94, 0.08, 0.74, c, 0, y, 0, 0.03, g));
   const back = k.box(0.82, 1.78, 0.02, 0xfffbe6, 0, 0.97, -0.32, 0.01, g); back.material = A.T(0xfffbe6, 0.55); [-0.405, 0.405].forEach((x) => { k.box(0.012, 1.76, 0.64, 0xeaf6fb, x, 0.97, 0.0, 0.004, g).material = A.T(0xeaf6fb, 0.25); }); const lamp = k.box(0.22, 0.04, 0.12, 0xffffff, 0, 1.845, 0.1, 0.018, g); lamp.material = A.T(0xffffff, 1);
   [0.5, 0.95, 1.4].forEach((y) => { k.box(0.8, 0.02, 0.6, glass, 0, y, 0.0, 0.006, g); k.box(0.8, 0.028, 0.02, 0xffffff, 0, y, 0.305, 0.006, g); }); k.box(0.76, 0.32, 0.03, 0xd9f1fa, 0, 0.29, 0.27, 0.02, g); k.box(0.24, 0.035, 0.04, 0xffffff, 0, 0.38, 0.29, 0.012, g);   // baldas y cajón
   const put = (f: (k: O, g: O) => void, x: number, y: number, z: number, s: number, ry = 0) => { const q = k.group(x, y, z, g); q.scale.setScalar(s); q.rotation.y = ry; f(k, q); };
-  if (empty) { squeeze(k, g, -0.2, 0.96, 0.08, 0xe0302e, 1.15); const l = k.ball(0.05, 0xffe04a, 0.18, 0.552, 0.12, g); l.scale.set(1.25, 0.95, 0.95); k.ball(0.055, 0xd8a0c8, 0.12, 1.45, 0.08, g).scale.y = 0.8; for (let i = 0; i < 4; i++) { const w = k.box(0.003, 0.2 - 0.03 * i, 0.003, 0xc9ced6, 0.38 - 0.045 * i, 1.79 - 0.02 * i, 0.22, 0, g); w.rotation.z = 0.5 + 0.18 * i; w.castShadow = false; } }   // y una telaraña en la esquina
+  if (bare) void 0; else if (empty) { squeeze(k, g, -0.2, 0.96, 0.08, 0xe0302e, 1.15); const l = k.ball(0.05, 0xffe04a, 0.18, 0.552, 0.12, g); l.scale.set(1.25, 0.95, 0.95); k.ball(0.055, 0xd8a0c8, 0.12, 1.45, 0.08, g).scale.y = 0.8; for (let i = 0; i < 4; i++) { const w = k.box(0.003, 0.2 - 0.03 * i, 0.003, 0xc9ced6, 0.38 - 0.045 * i, 1.79 - 0.02 * i, 0.22, 0, g); w.rotation.z = 0.5 + 0.18 * i; w.castShadow = false; } }   // y una telaraña en la esquina
   else {
     carton(k, g, -0.27, 1.41, 0.08); put(soda, -0.1, 1.5, 0.12, 1.12); put(soda, 0.02, 1.5, 0.05, 1.12, 0.5); eggs(k, g, 0.24, 1.41, 0.1);
     bird(k, g, -0.17, 0.96, 0.06); put(cupcake, 0.13, 1.06, 0.12, 1.22); put(cupcake, 0.29, 1.06, 0.02, 1.22, 0.7);

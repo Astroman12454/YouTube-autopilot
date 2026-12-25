@@ -103,7 +103,7 @@ export function celRide(k: O, kind: string): Ride | null {
   return { lift: m.lift, climb: !!m.climb, g, grab: m.grab, update(on, X, Z, heading, dist) { g.visible = on; if (!on) return; g.position.set(X, 0, Z); g.rotation.y = heading; m.wheels?.forEach((w) => { if (m.roll) w.rotation.y = (m.roll * dist) / R; else w.rotation.x = dist / R; }); m.tick?.(dist); } };
 }
 /** El cubo de basura y la chimenea, por el borde: los dedos por encima. */
-export const RIM: Record<string, Grab> = { trashcan: { l: [-0.34, 0.965, 0.46], r: [0.34, 0.965, 0.46], how: "over" }, chimney: { l: [-0.34, 1.105, 0.44], r: [0.34, 1.105, 0.44], how: "over" } };
+export const RIM: Record<string, Grab> = { car: { l: [0.5, 0.86, -0.06], r: [0.5, 0.86, 0.2], how: "fist" }, trashcan: { l: [-0.34, 0.965, 0.46], r: [0.34, 0.965, 0.46], how: "over" }, chimney: { l: [-0.34, 1.105, 0.44], r: [0.34, 1.105, 0.44], how: "over" } };
 /** Con qué gestos suelta las dos manos y con cuáles una (la del gesto, la derecha). */
 const FREE = new Set(["panic", "clap", "hug", "facepalm", "cover", "cross_arms", "plead", "shiver", "flex", "dance", "lie", "fall", "jump", "phone", "kiss", "stretch"]), ONE = new Set(["cheer", "point", "wave", "salute", "shrug", "thumbs_up", "punch", "throw", "eat", "drink", "give", "grab", "write", "talk", "look"]);
 /** Se agarra: las manos van al manillar, al volante o al borde, y se quedan ahí aunque el cuerpo se mueva. */

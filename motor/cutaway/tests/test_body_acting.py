@@ -18,7 +18,7 @@ def tool(*a):
 
 def test_los_cuatro_personajes_actuan_con_todo_el_cuerpo():
     assert len(re.findall(r"^\s+perform\(", TOON, re.M)) == 4
-    assert TOON.count("pose: blended(root, pose)") == 4
+    assert TOON.count("blended(root, pose)") == 4   # el reparto, además, deja caer la falda después (Skirt.ts)
 
 
 @needs_node
