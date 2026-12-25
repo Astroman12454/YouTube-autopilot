@@ -1,0 +1,971 @@
+{
+ "episode_id": "2026-12-26-shelter-dog-01-en",
+ "title": "The Shelter Thinks I'm A Dog",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Mentira pequeña que sostiene toda la vida (Rocco pasa por perro): premisa de ficción cotidiana con final tierno; historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "first",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "i_statement",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "The shelter thinks I'm a dog. I don't correct them. They have snacks.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dgshel",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE SHELTER THINKS",
+      "hi": "I'M A DOG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "shrug",
+        "mood": "smug"
+       }
+      ],
+      "on": "thinks",
+      "bg": "toon_dgshel"
+     },
+     {
+      "head": "I DON'T",
+      "hi": "CORRECT THEM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "on": "correct",
+      "bg": "toon_dgshel"
+     },
+     {
+      "head": "THEY HAVE",
+      "hi": "SNACKS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "eat",
+        "mood": "love",
+        "prop": "dog_treat"
+       }
+      ],
+      "on": "snacks",
+      "bg": "toon_dgsnack"
+     }
+    ]
+   },
+   "seen": {
+    "dog": "kennels",
+    "shelter": "kennels"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "A family walks in. The kid says, that one!",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dgfam",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A FAMILY",
+      "hi": "WALKS IN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "on": "family",
+      "bg": "toon_dgfam"
+     },
+     {
+      "head": "THAT",
+      "hi": "ONE!",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "that",
+      "bg": "toon_dgthat",
+      "vista": 1.0
+     }
+    ]
+   },
+   "seen": {
+    "family": "actor"
+   },
+   "figurative": [
+    "walks in",
+    "walks"
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "They have a couch. So now I'm a dog.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dgcouch",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY HAVE",
+      "hi": "A COUCH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "mood": "love"
+       }
+      ],
+      "on": "couch",
+      "bg": "toon_dgcouch",
+      "insert": "actor"
+     },
+     {
+      "head": "SO NOW",
+      "hi": "I'M A DOG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ],
+      "on": "now",
+      "bg": "toon_dgdog"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "They throw a ball. I throw it back. Harder.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dgthrow",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY THROW",
+      "hi": "A BALL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "on": "throw",
+      "bg": "toon_dgthrow"
+     },
+     {
+      "head": "I THROW IT",
+      "hi": "BACK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "throw",
+        "mood": "angry",
+        "prop": "tennis_ball"
+       }
+      ],
+      "on": "back",
+      "bg": "toon_dgback",
+      "vista": 1.0
+     },
+     {
+      "head": "",
+      "hi": "HARDER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "thumbs_up",
+        "mood": "smug"
+       }
+      ],
+      "on": "Harder",
+      "bg": "toon_dgharder",
+      "shake": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "They say, sit. I sit. In dad's chair.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dgsit",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY SAY",
+      "hi": "SIT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "on": "say",
+      "bg": "toon_dgsit"
+     },
+     {
+      "head": "I SIT IN",
+      "hi": "DAD'S CHAIR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "mood": "smug"
+       }
+      ],
+      "on": "dad's",
+      "bg": "toon_dgchair",
+      "insert": "actor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "They say, shake. I shake. Firm. Good eye contact.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dgshake",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY SAY",
+      "hi": "SHAKE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "handshake",
+        "mood": "smug"
+       }
+      ],
+      "on": "shake",
+      "bg": "toon_dgshake"
+     },
+     {
+      "head": "FIRM. GOOD",
+      "hi": "EYE CONTACT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "handshake",
+        "mood": "smug"
+       }
+      ],
+      "on": "Firm",
+      "bg": "toon_dgshake",
+      "lines": "focus",
+      "sting": "tada"
+     }
+    ]
+   },
+   "figurative": [
+    "shake"
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "The mailman comes. I'm supposed to bark. I sign for the package.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dgmail",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE MAILMAN",
+      "hi": "COMES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "on": "mailman",
+      "bg": "toon_dgmail"
+     },
+     {
+      "head": "I'M SUPPOSED",
+      "hi": "TO BARK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "think",
+        "mood": "confused"
+       }
+      ],
+      "on": "bark",
+      "bg": "toon_dgbark"
+     },
+     {
+      "head": "I SIGN FOR",
+      "hi": "THE PACKAGE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "write",
+        "mood": "happy"
+       }
+      ],
+      "on": "sign",
+      "bg": "toon_dgsign"
+     }
+    ]
+   },
+   "seen": {
+    "mailman": "actor"
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "The vet looks at my chart. He looks at me. He knows.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dgchart",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE VET LOOKS",
+      "hi": "AT MY CHART",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "mood": "scared"
+       }
+      ],
+      "on": "chart",
+      "bg": "toon_dgchart",
+      "insert": "vet_chart"
+     },
+     {
+      "head": "HE LOOKS",
+      "hi": "AT ME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "wave",
+        "mood": "scared"
+       }
+      ],
+      "on": "me",
+      "bg": "toon_dgvet"
+     },
+     {
+      "head": "HE",
+      "hi": "KNOWS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "mood": "scared"
+       }
+      ],
+      "on": "knows",
+      "bg": "toon_dgknows",
+      "insert": "actor",
+      "sting": "dun"
+     }
+    ]
+   },
+   "seen": {
+    "vet": "actor"
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "I slide him twenty bucks. He says, beautiful dog.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dgvet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I SLIDE HIM",
+      "hi": "20 BUCKS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "give",
+        "mood": "smug",
+        "prop": "cash"
+       }
+      ],
+      "on": "slide",
+      "bg": "toon_dgvet"
+     },
+     {
+      "head": "BEAUTIFUL",
+      "hi": "DOG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "thumbs_up",
+        "mood": "smug"
+       }
+      ],
+      "on": "beautiful",
+      "bg": "toon_dgbeau",
+      "vista": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "They put me in a dog show. The other dogs run. I open the judge's lunch. I win.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dgshow",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY PUT ME IN",
+      "hi": "A DOG SHOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "on": "show",
+      "bg": "toon_dgshow"
+     },
+     {
+      "head": "THE OTHER DOGS",
+      "hi": "RUN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "cross_arms",
+        "mood": "bored"
+       }
+      ],
+      "on": "run",
+      "bg": "toon_dgrun"
+     },
+     {
+      "head": "I OPEN THE",
+      "hi": "JUDGE'S LUNCH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "mood": "smug"
+       }
+      ],
+      "on": "lunch",
+      "bg": "toon_dglunch",
+      "insert": "lunch_box",
+      "shows": "trial"
+     },
+     {
+      "head": "I",
+      "hi": "WIN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "cheer",
+        "mood": "happy",
+        "prop": "trophy"
+       }
+      ],
+      "on": "win",
+      "bg": "toon_dgwin",
+      "fx": "fireworks",
+      "sting": "tada"
+     }
+    ]
+   },
+   "seen": {
+    "dogs": "dog"
+   },
+   "figurative": [
+    "open",
+    "run"
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "Then one night, there's a noise in the trash. It's a raccoon! They send the dog. That's me.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dgnoise",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A NOISE IN",
+      "hi": "THE TRASH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "pizza_slice",
+        "ride": "trashcan"
+       }
+      ],
+      "on": "noise",
+      "bg": "toon_dgnoise",
+      "timecard": "3:00 AM"
+     },
+     {
+      "head": "IT'S A",
+      "hi": "RACCOON!",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "mood": "scared"
+       }
+      ],
+      "on": "raccoon",
+      "bg": "toon_dgscream",
+      "insert": "actor",
+      "shake": true
+     },
+     {
+      "head": "THEY SEND",
+      "hi": "THE DOG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "look",
+        "mood": "scared"
+       }
+      ],
+      "on": "send",
+      "bg": "toon_dgsend"
+     },
+     {
+      "head": "THAT'S",
+      "hi": "ME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ],
+      "on": "me",
+      "bg": "toon_dgsend",
+      "cam": "face",
+      "sting": "ups"
+     }
+    ]
+   },
+   "seen": {
+    "trash": "trash_bags"
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "So I go outside. I fight myself for ten minutes. I win again.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dgout",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SO I GO",
+      "hi": "OUTSIDE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "walk",
+        "mood": "smug",
+        "dir": 1
+       }
+      ],
+      "on": "outside",
+      "bg": "toon_dgout"
+     },
+     {
+      "head": "I FIGHT MYSELF",
+      "hi": "FOR 10 MINUTES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "mood": "angry"
+       }
+      ],
+      "on": "fight",
+      "bg": "toon_dgfight",
+      "insert": "fight_cloud",
+      "shake": true
+     },
+     {
+      "head": "I WIN",
+      "hi": "AGAIN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "win",
+      "bg": "toon_dgagain"
+     }
+    ]
+   },
+   "figurative": [
+    "fight"
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "The kid hugs me. He whispers, I know you're a raccoon.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dghug",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE KID",
+      "hi": "HUGS ME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "hug",
+        "mood": "love"
+       }
+      ],
+      "on": "hugs",
+      "bg": "toon_dghug"
+     },
+     {
+      "head": "I KNOW YOU'RE",
+      "hi": "A RACCOON",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "stand",
+        "mood": "shock",
+        "take": "eyes_pop"
+       }
+      ],
+      "on": "know",
+      "bg": "toon_dgwhis",
+      "sting": "dun"
+     }
+    ]
+   },
+   "seen": {
+    "kid": "actor"
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "And I don't say anything, because",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dgwhis",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I DON'T SAY",
+      "hi": "ANYTHING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "outfit": {
+         "kind": "pet_collar",
+         "c1": "#2a6ad6"
+        },
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ],
+      "on": "say",
+      "bg": "toon_dgwhis",
+      "nudge": false
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿Desde cuándo lo sabe el niño?; el veterinario acepta el billete",
+ "tune": "porche"
+}

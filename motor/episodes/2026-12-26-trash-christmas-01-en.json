@@ -1,0 +1,904 @@
+{
+ "episode_id": "2026-12-26-trash-christmas-01-en",
+ "title": "My Family Has Christmas On December 26",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Mundo secreto con sus propias normas el 26 de diciembre (sale hoy de verdad: la basura de Navidad); historia nuestra con giro tierno",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "first",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "i_statement",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "My family has Christmas on December twenty-sixth.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xtrcurb",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "MY FAMILY HAS",
+      "hi": "CHRISTMAS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "love"
+       }
+      ],
+      "on": "family",
+      "bg": "toon_xtrcurb"
+     },
+     {
+      "head": "ON",
+      "hi": "DECEMBER 26",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "jump",
+        "mood": "happy"
+       }
+      ],
+      "on": "December",
+      "bg": "toon_xtrcurb",
+      "fx": "hearts"
+     }
+    ]
+   },
+   "seen": {
+    "family": "actor"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "People leave the presents at the curb. In big black bags.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xtrput",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "PEOPLE LEAVE",
+      "hi": "THE PRESENTS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "pose": "hide",
+        "mood": "love"
+       }
+      ],
+      "on": "leave",
+      "bg": "toon_xtrput"
+     },
+     {
+      "head": "IN BIG",
+      "hi": "BLACK BAGS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "love"
+       }
+      ],
+      "on": "black",
+      "bg": "toon_xtrbags",
+      "insert": "trash_mountain"
+     }
+    ]
+   },
+   "seen": {
+    "presents": "trash_bags",
+    "bags": "trash_bags"
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "We have three hours. Then the truck comes.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xtrlate",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "WE HAVE",
+      "hi": "THREE HOURS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "look",
+        "mood": "scared"
+       }
+      ],
+      "on": "three",
+      "bg": "toon_xtrlate",
+      "timecard": "3:00 AM"
+     },
+     {
+      "head": "THEN THE",
+      "hi": "TRUCK COMES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "scared"
+       }
+      ],
+      "on": "truck",
+      "bg": "toon_xtrtruck",
+      "insert": "garbage_truck"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Grandma gets half a ham. She cries.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xtrgift",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "GRANDMA GETS",
+      "hi": "HALF A HAM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "clap",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.74,
+        "pose": "cheer",
+        "mood": "shock",
+        "prop": "ham"
+       }
+      ],
+      "on": "ham",
+      "bg": "toon_xtrgift"
+     },
+     {
+      "head": "SHE",
+      "hi": "CRIES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "hug",
+        "mood": "love"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.74,
+        "pose": "hug",
+        "mood": "cry"
+       }
+      ],
+      "on": "cries",
+      "bg": "toon_xtrgift"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Dad gets a tie. It has gravy on it. He's so happy.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xtrgift",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "DAD GETS",
+      "hi": "A TIE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "give",
+        "mood": "happy",
+        "prop": "gift"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.74,
+        "pose": "recoil",
+        "mood": "shock",
+        "prop": "gravy_tie"
+       }
+      ],
+      "on": "tie",
+      "bg": "toon_xtrgift"
+     },
+     {
+      "head": "IT HAS",
+      "hi": "GRAVY ON IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "love"
+       }
+      ],
+      "on": "gravy",
+      "bg": "toon_xtrtie",
+      "insert": "actor"
+     },
+     {
+      "head": "HE'S",
+      "hi": "SO HAPPY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "clap",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.74,
+        "pose": "dance",
+        "mood": "love",
+        "prop": "gravy_tie",
+        "take": "heart_eyes"
+       }
+      ],
+      "on": "happy",
+      "bg": "toon_xtrgift"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "My brother gets the box from a TV. It's a mansion.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xtrbox",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE BOX",
+      "hi": "FROM A TV",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "box",
+      "bg": "toon_xtrbox"
+     },
+     {
+      "head": "IT'S A",
+      "hi": "MANSION",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "love"
+       }
+      ],
+      "on": "mansion",
+      "bg": "toon_xtrboxc",
+      "insert": "box_mansion",
+      "sting": "tada"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Mom finds a sweater. It fits all of us.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xtrgift",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "MOM FINDS",
+      "hi": "A SWEATER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "look",
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.74,
+        "pose": "cheer",
+        "mood": "happy",
+        "prop": "three_sweater"
+       }
+      ],
+      "on": "sweater",
+      "bg": "toon_xtrgift",
+      "sting": false
+     },
+     {
+      "head": "IT FITS",
+      "hi": "ALL OF US",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "love"
+       }
+      ],
+      "on": "fits",
+      "bg": "toon_xtrswt",
+      "vista": 1.12
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "We sing a carol. A light goes on. Everybody freezes.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xtrsing",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "WE SING",
+      "hi": "A CAROL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "on": "sing",
+      "bg": "toon_xtrsing",
+      "fx": "notes",
+      "vista": 1.12
+     },
+     {
+      "head": "A LIGHT",
+      "hi": "GOES ON",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "on": "light",
+      "bg": "toon_xtrlit",
+      "vista": 1.12
+     },
+     {
+      "head": "EVERYBODY",
+      "hi": "FREEZES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ],
+      "on": "freezes",
+      "bg": "toon_xtrlit",
+      "vista": 1.12,
+      "freeze": "DON'T. MOVE.",
+      "sting": "dun"
+     }
+    ]
+   },
+   "figurative": [
+    "sing",
+    "freezes"
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "A man looks at us. He says, nice decorations. He plugs us in.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xtrlit",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A MAN",
+      "hi": "LOOKS AT US",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ],
+      "on": "man",
+      "bg": "toon_xtrlit",
+      "vista": 1.12
+     },
+     {
+      "head": "NICE",
+      "hi": "DECORATIONS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "scared"
+       }
+      ],
+      "on": "nice",
+      "bg": "toon_xtrman",
+      "insert": "home_window"
+     },
+     {
+      "head": "HE PLUGS",
+      "hi": "US IN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "shock",
+        "lights": true
+       }
+      ],
+      "on": "plugs",
+      "bg": "toon_xtrplug"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "Then we hear it. The truck.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xtrlate",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEN WE",
+      "hi": "HEAR IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "ears",
+        "mood": "scared"
+       }
+      ],
+      "on": "hear",
+      "bg": "toon_xtrlate"
+     },
+     {
+      "head": "THE",
+      "hi": "TRUCK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "scared"
+       }
+      ],
+      "on": "truck",
+      "bg": "toon_xtrtruck",
+      "insert": "garbage_truck",
+      "shake": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "It takes the ham. It takes the mansion. It takes Grandma.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xtrham",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT TAKES",
+      "hi": "THE HAM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "ham",
+      "bg": "toon_xtrham",
+      "insert": "garbage_truck"
+     },
+     {
+      "head": "IT TAKES",
+      "hi": "THE MANSION",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "mansion",
+      "bg": "toon_xtrmans",
+      "insert": "garbage_truck"
+     },
+     {
+      "head": "IT TAKES",
+      "hi": "GRANDMA",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "Grandma",
+      "bg": "toon_xtrgran",
+      "insert": "garbage_truck",
+      "sting": "fail"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "So I run. I jump. I climb in.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xtrrun",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SO",
+      "hi": "I RUN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "run",
+        "mood": "angry",
+        "dir": 1
+       }
+      ],
+      "on": "run",
+      "bg": "toon_xtrrun"
+     },
+     {
+      "head": "I",
+      "hi": "JUMP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.36,
+        "pose": "jump",
+        "mood": "scared"
+       }
+      ],
+      "on": "jump",
+      "bg": "toon_xtrrun"
+     },
+     {
+      "head": "I CLIMB",
+      "hi": "IN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "scared"
+       }
+      ],
+      "on": "climb",
+      "bg": "toon_xtrclimb",
+      "insert": "garbage_truck"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "It's full of presents. From every street.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xtrin",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT'S FULL OF",
+      "hi": "PRESENTS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.36,
+        "pose": "recoil",
+        "mood": "shock",
+        "take": "jaw_drop"
+       }
+      ],
+      "on": "full",
+      "bg": "toon_xtrin",
+      "sting": false
+     },
+     {
+      "head": "FROM EVERY",
+      "hi": "STREET",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.36,
+        "pose": "cheer",
+        "mood": "love",
+        "prop": "gift"
+       }
+      ],
+      "on": "every",
+      "bg": "toon_xtrin",
+      "drop": "presents"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "The driver turns around. White beard. Red hat.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xtrcab",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE DRIVER",
+      "hi": "TURNS AROUND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "driver",
+      "bg": "toon_xtrcab",
+      "insert": "truck_cab"
+     },
+     {
+      "head": "WHITE",
+      "hi": "BEARD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "beard",
+      "bg": "toon_xtrbeard",
+      "insert": "truck_cab"
+     },
+     {
+      "head": "RED",
+      "hi": "HAT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "cheer",
+        "mood": "love"
+       }
+      ],
+      "on": "hat",
+      "bg": "toon_xtrsanta",
+      "vista": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "narration": "He takes us to the dump. It's the North Pole.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xtrdump",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE TAKES US",
+      "hi": "TO THE DUMP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.46,
+        "pose": "recoil",
+        "mood": "love"
+       }
+      ],
+      "on": "dump",
+      "bg": "toon_xtrdump"
+     },
+     {
+      "head": "IT'S THE",
+      "hi": "NORTH POLE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "dance",
+        "mood": "happy",
+        "hat": "santa"
+       }
+      ],
+      "on": "North",
+      "bg": "toon_xtrpole",
+      "fx": "fireworks",
+      "sting": "tada"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s16",
+   "narration": "Three hundred sixty-four days to go. I can't sleep, because",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xtrden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "364 DAYS",
+      "hi": "TO GO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "point",
+        "mood": "happy"
+       }
+      ],
+      "on": "days",
+      "bg": "toon_xtrden"
+     },
+     {
+      "head": "I CAN'T",
+      "hi": "SLEEP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "sleep",
+      "bg": "toon_xtrbed",
+      "insert": "bed_front",
+      "nudge": false
+     }
+    ]
+   },
+   "figurative": [
+    "sleep"
+   ]
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "auto_gags": false,
+ "auto_hour": false,
+ "comment_hook": "¿Qué has tirado tú hoy que para ellos es un regalo?; el conductor del camión es Papá Noel",
+ "tune": "navidad"
+}

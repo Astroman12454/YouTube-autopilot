@@ -1,0 +1,1056 @@
+{
+ "episode_id": "2026-12-26-two-foot-villain-01-en",
+ "title": "I'm The Villain, But I'm Two Feet Tall",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "«Eres el villano, pero mides medio metro» (tipo que salta esta semana); historia nuestra y cruce con el héroe de Earl",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "first",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "i_statement",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "I'm the villain. I'm also two feet tall.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vilstreet",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "I'M THE",
+      "hi": "VILLAIN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "cheer",
+        "mood": "evil"
+       }
+      ],
+      "on": "villain",
+      "bg": "toon_vilstreet",
+      "grade": "boss"
+     },
+     {
+      "head": "I'M ALSO",
+      "hi": "TWO FEET TALL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.46,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "on": "two",
+      "bg": "toon_vilruler",
+      "vista": 1.1
+     }
+    ]
+   },
+   "seen": {
+    "villain": "actor",
+    "feet": "height_ruler"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "I make my big entrance. The door doesn't see me.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vildoor",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "MY BIG",
+      "hi": "ENTRANCE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "flex",
+        "mood": "evil"
+       }
+      ],
+      "on": "entrance",
+      "bg": "toon_vildoor"
+     },
+     {
+      "head": "THE",
+      "hi": "DOOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "mood": "angry"
+       }
+      ],
+      "on": "door",
+      "bg": "toon_vilsensor",
+      "insert": "auto_door"
+     },
+     {
+      "head": "DOESN'T",
+      "hi": "SEE ME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "jump",
+        "mood": "angry"
+       }
+      ],
+      "on": "see",
+      "bg": "toon_vildoor",
+      "sting": "fail"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "I wait for a customer. I go in behind her.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vilwait",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I WAIT FOR",
+      "hi": "A CUSTOMER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "cross_arms",
+        "mood": "bored"
+       }
+      ],
+      "on": "wait",
+      "bg": "toon_vilwait",
+      "vista": 1.0
+     },
+     {
+      "head": "I GO IN",
+      "hi": "BEHIND HER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.6,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "sneak",
+        "mood": "smug"
+       }
+      ],
+      "on": "behind",
+      "bg": "toon_vilin",
+      "vista": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "I yell, this is a robbery! Nobody looks down.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vilbank",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THIS IS A",
+      "hi": "ROBBERY!",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "scream",
+        "mood": "evil"
+       }
+      ],
+      "on": "robbery",
+      "bg": "toon_vilbank"
+     },
+     {
+      "head": "NOBODY",
+      "hi": "LOOKS DOWN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "scream",
+        "mood": "angry"
+       }
+      ],
+      "on": "Nobody",
+      "bg": "toon_villobby",
+      "vista": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "I get a chair. I get a phone book. I get my henchman.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vilst1",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I GET",
+      "hi": "A CHAIR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "stretch",
+        "mood": "angry",
+        "up": 0.5
+       }
+      ],
+      "on": "chair",
+      "bg": "toon_vilst1",
+      "vista": 1.2
+     },
+     {
+      "head": "I GET A",
+      "hi": "PHONE BOOK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "stretch",
+        "mood": "angry",
+        "up": 0.63
+       }
+      ],
+      "on": "phone",
+      "bg": "toon_vilst2",
+      "vista": 1.2
+     },
+     {
+      "head": "I GET MY",
+      "hi": "HENCHMAN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "cross_arms",
+        "mood": "evil",
+        "up": 1.34
+       }
+      ],
+      "on": "henchman",
+      "bg": "toon_vilst3",
+      "vista": 1.2
+     }
+    ]
+   },
+   "figurative": [
+    "phone"
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "The lady says, aww! She gives me a lollipop.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vilaww",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE LADY SAYS",
+      "hi": "AWW!",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "recoil",
+        "mood": "angry",
+        "up": 1.34
+       }
+      ],
+      "on": "aww",
+      "bg": "toon_vilaww",
+      "vista": 1.2,
+      "fx": "hearts"
+     },
+     {
+      "head": "SHE GIVES ME",
+      "hi": "A LOLLIPOP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "give",
+        "mood": "angry",
+        "prop": "lollipop"
+       }
+      ],
+      "on": "lollipop",
+      "bg": "toon_vilbank",
+      "nudge": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "I ask for a million dollars. She gives me a sticker.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vilnote",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I ASK FOR",
+      "hi": "A MILLION DOLLARS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "mood": "evil"
+       }
+      ],
+      "on": "million",
+      "bg": "toon_vilnote",
+      "insert": "paper",
+      "sting": false
+     },
+     {
+      "head": "SHE GIVES ME",
+      "hi": "A STICKER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "mood": "angry"
+       }
+      ],
+      "on": "sticker",
+      "bg": "toon_vilstick",
+      "insert": "gold_sticker",
+      "sting": "tada"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "The cops come. They say, hands up! They are up.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vilcops",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE COPS",
+      "hi": "COME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "cops",
+      "bg": "toon_vilcops",
+      "vista": 1.0
+     },
+     {
+      "head": "THEY SAY",
+      "hi": "HANDS UP!",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "hands_up",
+        "mood": "angry"
+       }
+      ],
+      "on": "hands",
+      "bg": "toon_vilcops",
+      "vista": 1.0,
+      "nudge": false
+     },
+     {
+      "head": "THEY",
+      "hi": "ARE UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "hands_up",
+        "mood": "angry"
+       }
+      ],
+      "on": "are",
+      "bg": "toon_vilhands"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "The news calls me adorable. I'm furious. That makes it worse.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vilhands",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE NEWS CALLS ME",
+      "hi": "ADORABLE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "look",
+        "mood": "shock"
+       }
+      ],
+      "on": "adorable",
+      "bg": "toon_vilhands",
+      "news": "SO ADORABLE!"
+     },
+     {
+      "head": "I'M",
+      "hi": "FURIOUS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "clench",
+        "mood": "angry",
+        "take": "steam"
+       }
+      ],
+      "on": "furious",
+      "bg": "toon_vilhands",
+      "sting": "dun"
+     },
+     {
+      "head": "THAT MAKES",
+      "hi": "IT WORSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "scream",
+        "mood": "angry"
+       }
+      ],
+      "on": "worse",
+      "bg": "toon_vilfans",
+      "vista": 1.0,
+      "fx": "hearts"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "So I build a giant robot. Now everybody looks up.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vilrobot",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I BUILD A",
+      "hi": "GIANT ROBOT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "mood": "evil"
+       }
+      ],
+      "on": "robot",
+      "bg": "toon_vilrobot",
+      "insert": "giant_robot"
+     },
+     {
+      "head": "NOW EVERYBODY",
+      "hi": "LOOKS UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "mood": "evil"
+       }
+      ],
+      "on": "everybody",
+      "bg": "toon_vilup",
+      "insert": "giant_robot"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "I can't reach the pedals.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vilpedals",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I CAN'T REACH",
+      "hi": "THE PEDALS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "mood": "scared"
+       }
+      ],
+      "on": "reach",
+      "bg": "toon_vilpedals",
+      "insert": "cockpit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "The hero shows up. He picks me up. With one hand.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vilhero",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE HERO",
+      "hi": "SHOWS UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.36,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "recoil",
+        "mood": "scared"
+       }
+      ],
+      "on": "hero",
+      "bg": "toon_vilhero",
+      "vista": 1.0,
+      "sting": "tada"
+     },
+     {
+      "head": "HE PICKS",
+      "hi": "ME UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "panic",
+        "mood": "scared",
+        "up": 0.72
+       }
+      ],
+      "on": "picks",
+      "bg": "toon_vilpick",
+      "vista": 1.0
+     },
+     {
+      "head": "WITH ONE",
+      "hi": "HAND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "cross_arms",
+        "mood": "angry",
+        "up": 0.72
+       }
+      ],
+      "on": "one",
+      "bg": "toon_vilpick",
+      "vista": 0.72
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "They put me in evil jail. I walk out between the bars.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_viljail",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY PUT ME IN",
+      "hi": "EVIL JAIL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "on": "jail",
+      "bg": "toon_viljail"
+     },
+     {
+      "head": "I WALK OUT",
+      "hi": "BETWEEN THE BARS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "walk",
+        "mood": "smug",
+        "path": [
+         [
+          0.5,
+          0
+         ],
+         [
+          0.52,
+          1.1
+         ]
+        ],
+        "move_s": 1.4
+       }
+      ],
+      "on": "walk",
+      "bg": "toon_viljail"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "I'm free. I laugh my evil laugh. I run to the exit.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vilhall",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I LAUGH MY",
+      "hi": "EVIL LAUGH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "laugh",
+        "mood": "evil"
+       }
+      ],
+      "on": "laugh",
+      "bg": "toon_vilhall"
+     },
+     {
+      "head": "I RUN TO",
+      "hi": "THE EXIT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "run",
+        "mood": "happy",
+        "dir": 1
+       }
+      ],
+      "on": "run",
+      "bg": "toon_vilhall"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "narration": "It's an automatic door. So I wave. And I jump. And I wait, because",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vilexit",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT'S AN",
+      "hi": "AUTOMATIC DOOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "automatic",
+      "bg": "toon_vilexit",
+      "sting": "fail"
+     },
+     {
+      "head": "SO I",
+      "hi": "WAVE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "wave",
+        "mood": "scared"
+       }
+      ],
+      "on": "wave",
+      "bg": "toon_vilexit"
+     },
+     {
+      "head": "AND I",
+      "hi": "JUMP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "jump",
+        "mood": "angry"
+       }
+      ],
+      "on": "jump",
+      "bg": "toon_vilexit"
+     },
+     {
+      "head": "AND I",
+      "hi": "WAIT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "scale": 0.4,
+        "outfit": {
+         "kind": "hero",
+         "c1": "#2a1038",
+         "c2": "#d6262e"
+        },
+        "pose": "cross_arms",
+        "mood": "bored"
+       }
+      ],
+      "on": "wait",
+      "bg": "toon_vilexit",
+      "calendar": [
+       "MON",
+       "TUE",
+       "WED"
+      ],
+      "sting": false
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "El superhéroe que le coge con una mano es Captain Leftovers, el del vídeo de Earl; y es el vídeo que se manda al amigo más bajito",
+ "tune": "golpe",
+ "prueba": true,
+ "lane": "test"
+}

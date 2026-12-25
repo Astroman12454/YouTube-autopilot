@@ -1,0 +1,896 @@
+{
+ "episode_id": "2026-12-26-office-raccoon-01-en",
+ "title": "Nobody At Work Knows I'm A Raccoon",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "«Nadie en el trabajo sabe que…» (los vídeos de oficina que saltan esta semana); detalles escondidos y giro final; historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "first",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "i_statement",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "I got an office job. Nobody noticed I'm a raccoon.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ofcdesk",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "I GOT AN",
+      "hi": "OFFICE JOB",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "cheer",
+        "mood": "happy",
+        "prop": "coffee"
+       }
+      ],
+      "on": "job",
+      "bg": "toon_ofcdesk"
+     },
+     {
+      "head": "NOBODY NOTICED",
+      "hi": "I'M A RACCOON",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "shrug",
+        "mood": "smug"
+       }
+      ],
+      "on": "Nobody",
+      "bg": "toon_ofcdesktwo"
+     }
+    ]
+   },
+   "seen": {
+    "job": "actor"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "I wore a tie.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ofctie",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I WORE",
+      "hi": "A TIE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ],
+      "on": "tie",
+      "bg": "toon_ofctie",
+      "spotlight": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "They asked, what's your biggest weakness? I said, trash. They said, so honest.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ofcint",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOUR BIGGEST",
+      "hi": "WEAKNESS?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "sit",
+        "mood": "scared"
+       }
+      ],
+      "on": "weakness",
+      "bg": "toon_ofcint"
+     },
+     {
+      "head": "I SAID",
+      "hi": "TRASH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "point",
+        "mood": "love",
+        "take": "heart_eyes"
+       }
+      ],
+      "on": "trash",
+      "bg": "toon_ofctrash"
+     },
+     {
+      "head": "THEY SAID",
+      "hi": "SO HONEST",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "bow",
+        "mood": "smug"
+       }
+      ],
+      "on": "honest",
+      "bg": "toon_ofchonest"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "I wash every report before I hand it in.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ofcwash",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I WASH",
+      "hi": "EVERY REPORT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "work",
+        "mood": "happy"
+       }
+      ],
+      "on": "wash",
+      "bg": "toon_ofcwash"
+     },
+     {
+      "head": "BEFORE I",
+      "hi": "HAND IT IN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "give",
+        "mood": "happy",
+        "prop": "wet_paper"
+       }
+      ],
+      "on": "hand",
+      "bg": "toon_ofcline"
+     }
+    ]
+   },
+   "seen": {
+    "report": "wash_basin"
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "I sleep in the ceiling. They think I'm working late.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ofcceil",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I SLEEP IN",
+      "hi": "THE CEILING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "mood": "bored"
+       }
+      ],
+      "on": "sleep",
+      "bg": "toon_ofcceil",
+      "insert": "ceiling_tail"
+     },
+     {
+      "head": "THEY THINK I'M",
+      "hi": "WORKING LATE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "mood": "bored"
+       }
+      ],
+      "on": "working",
+      "bg": "toon_ofcnight",
+      "insert": "actor"
+     }
+    ]
+   },
+   "seen": {
+    "sleep": "ceiling_tail"
+   },
+   "figurative": [
+    "sleep"
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "I go through the other company's trash. They call it market research.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ofcally",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE OTHER",
+      "hi": "COMPANY'S TRASH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "grab",
+        "mood": "love",
+        "prop": "trash_bag"
+       }
+      ],
+      "on": "trash",
+      "bg": "toon_ofcally"
+     },
+     {
+      "head": "THEY CALL IT",
+      "hi": "MARKET RESEARCH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "on": "research",
+      "bg": "toon_ofcboard",
+      "crowd": "clap:7"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "I get promoted. Corner office. My own trash can.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ofcdesk",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I GET",
+      "hi": "PROMOTED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "jump",
+        "mood": "happy"
+       }
+      ],
+      "on": "promoted",
+      "bg": "toon_ofcdesk",
+      "stamp": "PROMOTED",
+      "sting": "tada"
+     },
+     {
+      "head": "CORNER",
+      "hi": "OFFICE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "stretch",
+        "mood": "smug"
+       }
+      ],
+      "on": "Corner",
+      "bg": "toon_ofccorner"
+     },
+     {
+      "head": "MY OWN",
+      "hi": "TRASH CAN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "cheer",
+        "mood": "love",
+        "take": "heart_eyes"
+       }
+      ],
+      "on": "own",
+      "bg": "toon_ofcgold"
+     }
+    ]
+   },
+   "seen": {
+    "can": "gold_can"
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "So I hire my cousins. All three. One suit.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ofchire",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I HIRE",
+      "hi": "MY COUSINS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "point",
+        "mood": "happy"
+       }
+      ],
+      "on": "cousins",
+      "bg": "toon_ofchire"
+     },
+     {
+      "head": "ALL",
+      "hi": "THREE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "mood": "happy"
+       }
+      ],
+      "on": "three",
+      "bg": "toon_ofcsuit",
+      "insert": "triple_suit"
+     },
+     {
+      "head": "ONE",
+      "hi": "SUIT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "thumbs_up",
+        "mood": "smug"
+       }
+      ],
+      "on": "One",
+      "bg": "toon_ofchire"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Then the boss closes the door. He says, I know what you are.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ofcdark",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE BOSS",
+      "hi": "CLOSES THE DOOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "recoil",
+        "mood": "scared"
+       }
+      ],
+      "on": "closes",
+      "bg": "toon_ofcdark"
+     },
+     {
+      "head": "I KNOW",
+      "hi": "WHAT YOU ARE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "shiver",
+        "mood": "scared"
+       }
+      ],
+      "on": "know",
+      "bg": "toon_ofcdark",
+      "grade": "boss",
+      "sting": "dun"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "I start to sweat. It's over.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ofcdark",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I START",
+      "hi": "TO SWEAT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "plead",
+        "mood": "scared"
+       }
+      ],
+      "on": "sweat",
+      "bg": "toon_ofcdark"
+     },
+     {
+      "head": "IT'S",
+      "hi": "OVER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "kneel",
+        "mood": "cry"
+       }
+      ],
+      "on": "over",
+      "bg": "toon_ofcdark",
+      "grade": "sad",
+      "sting": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "He turns around. He has a tail. He's a possum.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ofcturn",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE TURNS",
+      "hi": "AROUND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "on": "turns",
+      "bg": "toon_ofcturn"
+     },
+     {
+      "head": "HE HAS",
+      "hi": "A TAIL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "mood": "shock"
+       }
+      ],
+      "on": "tail",
+      "bg": "toon_ofctail",
+      "insert": "actor"
+     },
+     {
+      "head": "HE'S A",
+      "hi": "POSSUM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "recoil",
+        "mood": "shock",
+        "take": "jaw_drop"
+       }
+      ],
+      "on": "possum",
+      "bg": "toon_ofcposs",
+      "sting": "tada"
+     }
+    ]
+   },
+   "seen": {
+    "tail": "actor"
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "Accounting is a possum. HR is four geese. The CEO is a bear, and he's asleep until March.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ofcacc",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ACCOUNTING IS",
+      "hi": "A POSSUM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "mood": "shock"
+       }
+      ],
+      "on": "Accounting",
+      "bg": "toon_ofcacc",
+      "insert": "actor"
+     },
+     {
+      "head": "HR IS",
+      "hi": "FOUR GEESE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "mood": "shock"
+       }
+      ],
+      "on": "HR",
+      "bg": "toon_ofchr",
+      "insert": "geese_hr"
+     },
+     {
+      "head": "THE CEO",
+      "hi": "IS A BEAR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "mood": "shock"
+       }
+      ],
+      "on": "CEO",
+      "bg": "toon_ofcceo",
+      "insert": "bear_ceo"
+     }
+    ]
+   },
+   "figurative": [
+    "asleep"
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "Nobody here is human. Except Dave.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ofcall",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "NOBODY HERE",
+      "hi": "IS HUMAN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "Nobody",
+      "bg": "toon_ofcall"
+     },
+     {
+      "head": "EXCEPT",
+      "hi": "DAVE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "mood": "shock"
+       }
+      ],
+      "on": "Dave",
+      "bg": "toon_ofcdave",
+      "insert": "actor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "Dave starts to sweat. Dave puts on a fake tail. And Dave thinks, be cool, because",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ofcsweat",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "DAVE STARTS",
+      "hi": "TO SWEAT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "mood": "shock"
+       }
+      ],
+      "on": "sweat",
+      "bg": "toon_ofcsweat",
+      "insert": "actor",
+      "sting": "dun"
+     },
+     {
+      "head": "DAVE PUTS ON",
+      "hi": "A FAKE TAIL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "mood": "shock"
+       }
+      ],
+      "on": "fake",
+      "bg": "toon_ofcfake",
+      "insert": "actor"
+     },
+     {
+      "head": "AND DAVE",
+      "hi": "THINKS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        },
+        "mood": "confused"
+       }
+      ],
+      "on": "cool",
+      "bg": "toon_ofccool",
+      "insert": "actor",
+      "nudge": false
+     }
+    ]
+   },
+   "seen": {
+    "tail": "actor"
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "La cola rosa del jefe ya se ve al fondo en el primer plano y Dave está al lado, el único humano",
+ "tune": "ascensor",
+ "prueba": true,
+ "lane": "test"
+}

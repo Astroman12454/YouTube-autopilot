@@ -1,0 +1,725 @@
+{
+ "episode_id": "2026-12-26-raccoon-proof-01-en",
+ "title": "My Neighbor Bought A Raccoon-Proof Trash Can",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Escalada vecino contra mapache, cada defensa más bestia (construcción de los virales del 24-12); historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "first",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "i_statement",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "My neighbor bought a raccoon-proof trash can.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rpfcan",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "MY NEIGHBOR",
+      "hi": "BOUGHT THIS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "on": "neighbor",
+      "bg": "toon_rpfcan"
+     },
+     {
+      "head": "A RACCOON-PROOF",
+      "hi": "TRASH CAN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ],
+      "on": "trash",
+      "bg": "toon_rpfcan",
+      "vista": 1.0
+     }
+    ]
+   },
+   "seen": {
+    "can": "proof_can",
+    "neighbor": "actor"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "I open it in four seconds. The instructions were very clear.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rpfopen",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I OPEN IT IN",
+      "hi": "FOUR SECONDS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "cheer",
+        "mood": "smug"
+       }
+      ],
+      "on": "open",
+      "bg": "toon_rpfopen",
+      "timecard": "4 SECONDS"
+     },
+     {
+      "head": "THE INSTRUCTIONS",
+      "hi": "WERE VERY CLEAR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "smug"
+       }
+      ],
+      "on": "instructions",
+      "bg": "toon_rpfhow",
+      "insert": "paper"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "So he adds a lock. The key is under the mat.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rpflock",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE ADDS",
+      "hi": "A LOCK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "inspect",
+        "mood": "bored"
+       }
+      ],
+      "on": "lock",
+      "bg": "toon_rpflock"
+     },
+     {
+      "head": "THE KEY IS",
+      "hi": "UNDER THE MAT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "smug"
+       }
+      ],
+      "on": "key",
+      "bg": "toon_rpfmat",
+      "insert": "door_mat"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "He gets a safe. The code is his birthday. I was at the party.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rpfsafe",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE GETS",
+      "hi": "A SAFE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "work",
+        "mood": "smug"
+       }
+      ],
+      "on": "safe",
+      "bg": "toon_rpfsafe"
+     },
+     {
+      "head": "THE CODE IS",
+      "hi": "HIS BIRTHDAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "thumbs_up",
+        "mood": "smug"
+       }
+      ],
+      "on": "birthday",
+      "bg": "toon_rpfsafe",
+      "vista": 1.0
+     },
+     {
+      "head": "I WAS AT",
+      "hi": "THE PARTY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "cheer",
+        "mood": "happy",
+        "hat": "party"
+       }
+      ],
+      "on": "party",
+      "bg": "toon_rpfparty",
+      "shows": "party"
+     }
+    ],
+    "tune": "puntillas"
+   },
+   "seen": {
+    "safe": "safe_box"
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "He gets a guard dog. The dog holds my flashlight now.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rpfdog",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE GETS",
+      "hi": "A GUARD DOG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "pat",
+        "mood": "happy"
+       }
+      ],
+      "on": "guard",
+      "bg": "toon_rpfdog"
+     },
+     {
+      "head": "HE HOLDS MY",
+      "hi": "FLASHLIGHT NOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "pose": "work",
+        "mood": "smug"
+       }
+      ],
+      "on": "flashlight",
+      "bg": "toon_rpfdog2",
+      "time_of_day": "night",
+      "vista": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "So he builds a bank vault. With lasers. For half a pizza.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rpfvault",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE BUILDS A",
+      "hi": "BANK VAULT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "look",
+        "mood": "shock"
+       }
+      ],
+      "on": "vault",
+      "bg": "toon_rpfvault"
+     },
+     {
+      "head": "WITH",
+      "hi": "LASERS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "sneak",
+        "mood": "smug"
+       }
+      ],
+      "on": "lasers",
+      "bg": "toon_rpfvault"
+     },
+     {
+      "head": "FOR HALF",
+      "hi": "A PIZZA",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "love"
+       }
+      ],
+      "on": "half",
+      "bg": "toon_rpfhalf",
+      "insert": "pizza_case"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Then a real bank asks, can we put our gold in there?",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rpfbank",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEN A",
+      "hi": "REAL BANK ASKS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "confused"
+       }
+      ],
+      "on": "bank",
+      "bg": "toon_rpfbank"
+     },
+     {
+      "head": "CAN WE PUT OUR",
+      "hi": "GOLD IN THERE?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "smug"
+       }
+      ],
+      "on": "gold",
+      "bg": "toon_rpfbank"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "That night, every alarm goes off. A hundred cops open the vault.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rpfalarm",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "EVERY ALARM",
+      "hi": "GOES OFF",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "sneak",
+        "mood": "smug"
+       }
+      ],
+      "on": "alarm",
+      "bg": "toon_rpfalarm",
+      "fx": "siren",
+      "vista": 1.0
+     },
+     {
+      "head": "A HUNDRED COPS",
+      "hi": "OPEN THE VAULT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "hands_up",
+        "mood": "scared"
+       }
+      ],
+      "on": "cops",
+      "bg": "toon_rpfcops",
+      "vista": 1.12
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "The gold is still there. The pizza is gone.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rpfgold",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE GOLD IS",
+      "hi": "STILL THERE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "smug"
+       }
+      ],
+      "on": "gold",
+      "bg": "toon_rpfgold",
+      "insert": "pizza_case"
+     },
+     {
+      "head": "THE PIZZA",
+      "hi": "IS GONE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "smug"
+       }
+      ],
+      "on": "pizza",
+      "bg": "toon_rpfgone",
+      "insert": "pizza_case",
+      "sting": "dun"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "So he gives up. He leaves me a pizza. On a plate. With a napkin.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rpfnice2",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SO HE",
+      "hi": "GIVES UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "gives",
+      "bg": "toon_rpfnice2"
+     },
+     {
+      "head": "HE LEAVES ME",
+      "hi": "A PIZZA",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "look",
+        "mood": "shock"
+       }
+      ],
+      "on": "leaves",
+      "bg": "toon_rpfnice",
+      "vista": 1.0
+     },
+     {
+      "head": "ON A",
+      "hi": "PLATE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "confused"
+       }
+      ],
+      "on": "plate",
+      "bg": "toon_rpfplate",
+      "insert": "nice_pizza"
+     },
+     {
+      "head": "WITH A",
+      "hi": "NAPKIN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "inspect",
+        "mood": "disgust"
+       }
+      ],
+      "on": "napkin",
+      "bg": "toon_rpfnice"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "I look at it. I feel nothing.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rpfnice",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I LOOK",
+      "hi": "AT IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "cross_arms",
+        "mood": "bored"
+       }
+      ],
+      "on": "look",
+      "bg": "toon_rpfnice"
+     },
+     {
+      "head": "I FEEL",
+      "hi": "NOTHING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stand",
+        "mood": "sad"
+       }
+      ],
+      "on": "nothing",
+      "bg": "toon_rpfnice",
+      "grade": "sad",
+      "sting": "fail"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "So I put it in the trash. I close the lid. I break in.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rpfput",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I PUT IT IN",
+      "hi": "THE TRASH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "shove",
+        "mood": "smug"
+       }
+      ],
+      "on": "put",
+      "bg": "toon_rpfput"
+     },
+     {
+      "head": "I CLOSE",
+      "hi": "THE LID",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "thumbs_up",
+        "mood": "smug"
+       }
+      ],
+      "on": "close",
+      "bg": "toon_rpfshut",
+      "vista": 1.0
+     },
+     {
+      "head": "I BREAK",
+      "hi": "IN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "sneak",
+        "mood": "evil"
+       }
+      ],
+      "on": "break",
+      "bg": "toon_rpfsneak"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "Delicious. He watches from the window. He finally gets it. And it's my birthday soon, so",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rpfin",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "",
+      "hi": "DELICIOUS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "eat",
+        "mood": "love",
+        "ride": "trashcan",
+        "prop": "pizza_slice"
+       }
+      ],
+      "on": "Delicious",
+      "bg": "toon_rpfin",
+      "fx": "hearts"
+     },
+     {
+      "head": "HE FINALLY",
+      "hi": "GETS IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "pizza_slice"
+       }
+      ],
+      "on": "watches",
+      "bg": "toon_rpfwin",
+      "sting": "tada"
+     },
+     {
+      "head": "IT'S MY",
+      "hi": "BIRTHDAY SOON",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.36,
+        "pose": "cheer",
+        "mood": "happy",
+        "hat": "party"
+       }
+      ],
+      "on": "birthday",
+      "bg": "toon_rpfbday",
+      "nudge": false
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "Cien policías abren la cámara y el oro sigue ahí: ¿cómo salió?",
+ "tune": "puntillas",
+ "prueba": true,
+ "lane": "test"
+}

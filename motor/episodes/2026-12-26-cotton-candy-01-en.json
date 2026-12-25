@@ -1,0 +1,789 @@
+{
+ "episode_id": "2026-12-26-cotton-candy-01-en",
+ "title": "I Washed My Cotton Candy",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "El mapache que lava el algodón de azúcar (momento que todo el mundo conoce) llevado a investigación policial; historia y personajes nuestros",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "first",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "i_statement",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "I wash my food. Today I got cotton candy. So I wash it, nice and clean.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cnpond",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "I WASH",
+      "hi": "MY FOOD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "cheer",
+        "mood": "happy",
+        "prop": "cotton_candy"
+       }
+      ],
+      "on": "wash",
+      "bg": "toon_cnpond"
+     },
+     {
+      "head": "TODAY I GOT",
+      "hi": "COTTON CANDY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "give",
+        "mood": "love",
+        "prop": "cotton_candy"
+       }
+      ],
+      "on": "cotton",
+      "bg": "toon_cnpond"
+     },
+     {
+      "head": "SO I",
+      "hi": "WASH IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "So",
+      "bg": "toon_cnwash",
+      "insert": "wash_candy"
+     }
+    ]
+   },
+   "seen": {
+    "food": "fish_pond"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "It's gone. I look in the water. I look under the water.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cnpink",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT'S",
+      "hi": "GONE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "recoil",
+        "mood": "shock",
+        "prop": "candy_stick",
+        "take": "jaw_drop"
+       }
+      ],
+      "on": "gone",
+      "bg": "toon_cnpink"
+     },
+     {
+      "head": "I LOOK IN",
+      "hi": "THE WATER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "on": "in",
+      "bg": "toon_cnpink"
+     },
+     {
+      "head": "I LOOK UNDER",
+      "hi": "THE WATER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "look",
+        "mood": "confused",
+        "hat": "snorkel"
+       }
+      ],
+      "on": "under",
+      "bg": "toon_cnunder"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "I buy another one. I wash it. Gone.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cnbuy",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I BUY",
+      "hi": "ANOTHER ONE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "pose": "give",
+        "mood": "happy",
+        "prop": "cash"
+       }
+      ],
+      "on": "buy",
+      "bg": "toon_cnbuy",
+      "vista": 1.08
+     },
+     {
+      "head": "I",
+      "hi": "WASH IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "work",
+        "mood": "happy",
+        "prop": "cotton_candy"
+       }
+      ],
+      "on": "wash",
+      "bg": "toon_cnpond"
+     },
+     {
+      "head": "",
+      "hi": "GONE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "scream",
+        "mood": "shock",
+        "prop": "candy_stick"
+       }
+      ],
+      "on": "Gone",
+      "bg": "toon_cnpink",
+      "sting": "ups"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Somebody is stealing my candy.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cnpink",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SOMEBODY IS STEALING",
+      "hi": "MY CANDY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "on": "stealing",
+      "bg": "toon_cnpink",
+      "cam": "face"
+     }
+    ]
+   },
+   "figurative": [
+    "stealing"
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "I question the fish. The fish says nothing.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cnask",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I QUESTION",
+      "hi": "THE FISH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "point",
+        "mood": "angry",
+        "hat": "fedora"
+       }
+      ],
+      "on": "question",
+      "bg": "toon_cnask"
+     },
+     {
+      "head": "THE FISH",
+      "hi": "SAYS NOTHING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "angry"
+       }
+      ],
+      "on": "nothing",
+      "bg": "toon_cnfish",
+      "insert": "fish_pond"
+     }
+    ]
+   },
+   "seen": {
+    "fish": "fish_pond"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "I call the police. They make a drawing. It's pink. It's fluffy.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cncall",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I CALL",
+      "hi": "THE POLICE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "phone",
+        "mood": "scared",
+        "prop": "smartphone"
+       }
+      ],
+      "on": "call",
+      "bg": "toon_cncall"
+     },
+     {
+      "head": "THEY MAKE",
+      "hi": "A DRAWING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "pose": "shrug",
+        "mood": "sad"
+       }
+      ],
+      "on": "drawing",
+      "bg": "toon_cndraw"
+     },
+     {
+      "head": "IT'S PINK.",
+      "hi": "IT'S FLUFFY.",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "angry"
+       }
+      ],
+      "on": "pink",
+      "bg": "toon_cnsketch",
+      "insert": "sketch_board"
+     }
+    ]
+   },
+   "seen": {
+    "drawing": "sketch_board"
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "The whole town looks for it. Divers. Helicopters.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cntown",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE WHOLE TOWN",
+      "hi": "LOOKS FOR IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "look",
+        "mood": "confused",
+        "prop": "phone_light"
+       }
+      ],
+      "on": "town",
+      "bg": "toon_cntown",
+      "crowd": "stare:6",
+      "sting": false
+     },
+     {
+      "head": "",
+      "hi": "DIVERS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "confused"
+       }
+      ],
+      "on": "Divers",
+      "bg": "toon_cndive",
+      "insert": "actor"
+     },
+     {
+      "head": "",
+      "hi": "HELICOPTERS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "confused"
+       }
+      ],
+      "on": "Helicopters",
+      "bg": "toon_cnheli",
+      "insert": "chopper_fleet"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Finally, they arrest the water.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cnarrest",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY ARREST",
+      "hi": "THE WATER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "smug"
+       }
+      ],
+      "on": "arrest",
+      "bg": "toon_cnarrest",
+      "insert": "sad_bucket",
+      "shows": "arrest",
+      "sting": "tada"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "At the trial, the judge says, show me what happened.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cntrial",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "AT",
+      "hi": "THE TRIAL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ],
+      "on": "trial",
+      "bg": "toon_cntrial",
+      "shows": "trial"
+     },
+     {
+      "head": "SHOW ME WHAT",
+      "hi": "HAPPENED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "scared"
+       }
+      ],
+      "on": "show",
+      "bg": "toon_cnjudge",
+      "insert": "actor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "So I wash candy number forty-seven. The whole room gasps.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cnshow",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I WASH",
+      "hi": "CANDY #47",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "work",
+        "mood": "happy",
+        "prop": "cotton_candy"
+       }
+      ],
+      "on": "wash",
+      "bg": "toon_cnshow"
+     },
+     {
+      "head": "THE WHOLE ROOM",
+      "hi": "GASPS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "gasps",
+      "bg": "toon_cngasp",
+      "insert": "actor",
+      "crowd": "stare:4",
+      "sting": "dun"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Then a little kid raises his hand. He says, did you try not washing it?",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cnkid",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A LITTLE KID",
+      "hi": "RAISES HIS HAND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "confused"
+       }
+      ],
+      "on": "raises",
+      "bg": "toon_cnkid",
+      "insert": "actor"
+     },
+     {
+      "head": "DID YOU TRY",
+      "hi": "NOT WASHING IT?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "confused"
+       }
+      ],
+      "on": "try",
+      "bg": "toon_cnkidc",
+      "insert": "actor"
+     }
+    ]
+   },
+   "seen": {
+    "kid": "actor"
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "Nobody says anything for a long time.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cnlong",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "NOBODY SAYS",
+      "hi": "ANYTHING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "on": "Nobody",
+      "bg": "toon_cnlong",
+      "timecard": "9 MINUTES LATER"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "I take a bite. Dry. It's the best thing in the world.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cnbite",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I TAKE",
+      "hi": "A BITE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "eat",
+        "mood": "confused",
+        "prop": "cotton_candy"
+       }
+      ],
+      "on": "bite",
+      "bg": "toon_cnbite"
+     },
+     {
+      "head": "",
+      "hi": "DRY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "shock",
+        "prop": "cotton_candy",
+        "take": "heart_eyes"
+       }
+      ],
+      "on": "Dry",
+      "bg": "toon_cnbite"
+     },
+     {
+      "head": "THE BEST THING",
+      "hi": "IN THE WORLD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "love",
+        "prop": "cotton_candy"
+       }
+      ],
+      "on": "best",
+      "bg": "toon_cnbest",
+      "fx": "hearts"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "I start to cry. My tears fall on the candy. It's gone.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cnbite",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I START",
+      "hi": "TO CRY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "plead",
+        "mood": "cry",
+        "prop": "cotton_candy"
+       }
+      ],
+      "on": "cry",
+      "bg": "toon_cnbite"
+     },
+     {
+      "head": "MY TEARS FALL",
+      "hi": "ON THE CANDY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "cry"
+       }
+      ],
+      "on": "tears",
+      "bg": "toon_cnmelt",
+      "insert": "melt_candy"
+     },
+     {
+      "head": "IT'S",
+      "hi": "GONE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "scream",
+        "mood": "cry",
+        "prop": "candy_stick"
+       }
+      ],
+      "on": "gone",
+      "bg": "toon_cnbite",
+      "sting": "fail"
+     }
+    ]
+   },
+   "seen": {
+    "tears": "melt_candy"
+   },
+   "figurative": [
+    "fall"
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "So I buy another one, and",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cnbuy",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SO I BUY",
+      "hi": "ANOTHER ONE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "pose": "give",
+        "mood": "cry",
+        "prop": "cash"
+       }
+      ],
+      "on": "buy",
+      "bg": "toon_cnbuy",
+      "vista": 1.08,
+      "nudge": false
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿Nadie se lo iba a decir?; el pez sabe más de lo que dice",
+ "tune": "patitas"
+}
