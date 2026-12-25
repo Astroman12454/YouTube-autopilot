@@ -1502,6 +1502,33 @@
       "note": "Producción automática (GitHub) 13:00. QA superado (25.4 s, -14.4 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-25-make-it-spicy-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 51761417874,
+      "render": {
+        "qa": "passed",
+        "duration_s": 35.67,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 62.5
+      },
+      "scheduled_at": "2026-12-25T17:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-25T15:57:27.000Z",
+        "publish_run": 51761417874
+      },
+      "note": "Producción automática (GitHub) 17:00. QA superado (35.67 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ]
 }
