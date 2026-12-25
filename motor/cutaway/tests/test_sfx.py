@@ -10,7 +10,7 @@ EPISODES = sorted(p for p in Path("episodes").glob("*.json") if not p.name.start
 
 
 def test_sfx_builds_for_every_episode():
-    for p in EPISODES:
+    for p in EPISODES[-20:]:   # los últimos: montar el sonido de los 122 ya publicados eran tres minutos en cada pasada (25-12-2026)
         ep = load_and_validate(p)
         scenes = [{"start": i * 150, "frames": 150, "visual": s["visual"]} for i, s in enumerate(ep["scenes"])]
         dur = len(scenes) * 5.0

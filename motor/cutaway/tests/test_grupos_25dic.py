@@ -1,5 +1,6 @@
 """Grupos, caricaturas, alma y planos de detalle (25-12-2026, sesión del aspecto de serie). Cada prueba guarda un fallo que se vio en pantalla."""
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -26,7 +27,7 @@ await build({ stdin: { contents: 'export {__rigTest as R} from "./Toon3D"; expor
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const MOD = await import(pathToFileURL(out).href), { R, F, WL, NM, CT, SH, PIECES, setUpgrades, cloneRig, THREE } = MOD; setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look"]);
 """
-    f = RENDER / "tools" / "_grupos_test.mjs"
+    f = RENDER / "tools" / f"_grupos_{os.getpid()}_test.mjs"   # uno por proceso: las pruebas van en paralelo
     f.write_text(head.replace('export * as THREE from "three";', extra + ' export * as THREE from "three";') + code, encoding="utf-8")
     try:
         r = subprocess.run(["node", str(f)], cwd=RENDER, capture_output=True, text=True, timeout=240)

@@ -221,7 +221,10 @@ sobre el terreno, el fondo marino o el suelo de los túneles. Es determinista (s
 - Suena solo: golpes de rocas cayendo sincronizados con `start`.
 
 ## Sonido (automático)
-El motor genera solo la pista de efectos (`cutaway/engine/sfx.py`, sin muestras externas) a partir de lo que se ve:
+En el humor (`"music": "comedy"`, `"tune": "patitas"`…) la música cambia con la escena, los gags llevan golpes de orquesta y cada sitio su ambiente, solos (NORMAS §21). A mano: `"tune": "duelo"` en el `visual` de una
+escena, `"sting": "tada|fail|dun|arpa|amor|redoble|idea|intriga|sube|baja|ups|boton"` (o `false`) en un beat, `"ambience": false` en un beat o en el episodio, `"score": false` = una sola pieza.
+
+El motor genera solo la pista de efectos (`cutaway/engine/sfx.py`) a partir de lo que se ve:
 - `fx: rain` → lluvia · cielo `storm`, `snow` o `mountain` → viento · `fx: lightning` → truenos en el mismo instante de cada destello.
 - buceadores (`dive`/`swim`) en agua → ambiente subacuático + burbujas · túneles sin buceo → cueva con goteo y eco · agua del sifón → chapoteo suave · mar abierto → oleaje (`waves` lo sube).
 - `fx: fire` o vehículo con `fire` → fuego · vehículos → su motor (avión, helicóptero, barco, tren, coche, cohete).

@@ -4,6 +4,9 @@
     python -m cutaway.engine.oido --episode episodes/<id>.json   # la pista de efectos de un episodio, sin voz ni música
     python -m cutaway.engine.oido --music                        # las músicas del humor, a ciegas
     python -m cutaway.engine.oido --file final.mp4               # la mezcla final
+    python -m cutaway.engine.oido --places                       # el ambiente de cada tipo de sitio, a ciegas
+    python -m cutaway.engine.oido --stings                       # los golpes de orquesta
+    python -m cutaway.engine.oido --ab a.mp3 b.mp3 …             # parejas antes/ahora, sin decirle cuál es cuál y en los dos órdenes
 
 A ciegas = se le mandan numerados y sin decirle qué son: si no reconoce una casa cayéndose, el público tampoco."""
 from __future__ import annotations
@@ -54,15 +57,15 @@ def _json(txt: str):
     return json.loads(m.group(0)) if m else []
 
 
-def bank(names: list[str], ask=None, size: int = 8) -> list[dict]:
-    """Cada sonido va en su propio audio con su número (en una sola tira, la IA se equivocaba de turno y juzgaba el de al lado)."""
+def bank(names: list[str], ask=None, size: int = 2, blind_only: bool = False) -> list[dict]:
+    """Cada sonido va en su propio audio con su número. De ocho en ocho, la IA aún se equivocaba de turno y juzgaba el de al lado: de dos en dos (25-12-2026)."""
     from .free_ai import preguntar
     ask = ask or (lambda q, a: preguntar(q, audios=a, solo=["gemini"])[0]); rows = []
     for i in range(0, len(names), size):
         part = names[i:i + size]; A = [(f"AUDIO #{k + 1}:", clip(n, 8300 + i + k)) for k, n in enumerate(part)]; n = len(part)
         blind = {int(r["n"]): r for r in _json(ask(f"You heard {n} separate short sound effects from a cartoon, AUDIO #1 to #{n}. For EACH one say honestly what a viewer would think it is, without guessing kindly. "
                  'Answer ONLY a JSON array: [{"n": 1, "hears": "max 10 words"}]', A))}
-        named = {int(r["n"]): r for r in _json(ask(f"You heard {n} separate sound effects, AUDIO #1 to #{n}. What each one is SUPPOSED to be:\n" + "\n".join(f"#{k + 1} = {WHAT.get(w, w)}" for k, w in enumerate(part))
+        named = {} if blind_only else {int(r["n"]): r for r in _json(ask(f"You heard {n} separate sound effects, AUDIO #1 to #{n}. What each one is SUPPOSED to be:\n" + "\n".join(f"#{k + 1} = {WHAT.get(w, w)}" for k, w in enumerate(part))
                  + "\nYou are a strict sound designer of a funny animated series. For EACH number: score 1-10 how convincing and pleasant it is under a narrator's voice (10 = broadcast quality, 5 = clearly synthetic but readable, "
                  '3 = wrong or annoying) and, in max 14 words, what to fix. Answer ONLY a JSON array: [{"n": 1, "score": 7, "fix": "..."}]', A))}
         for k, w in enumerate(part, 1):
@@ -101,6 +104,67 @@ def music(seconds: float = 32.0, ask=None) -> str:
     return "\n".join(out)
 
 
+PLACES = {"home": "quiet living room", "kitchen": "kitchen with a fridge", "office": "office", "eatery": "restaurant or diner", "store": "supermarket", "waiting": "bank or DMV waiting room", "city": "city street", "suburb": "suburban yard by day", "suburb*": "suburban yard at night",
+          "beach": "beach", "farm": "farm", "fair": "crowded fair", "stadium": "stadium crowd", "club": "party crowd", "school": "classroom", "hospital": "hospital room", "gym": "gym", "church": "church", "airport": "airport hall", "airfield": "airport runway", "subway": "subway train", "highway": "highway",
+          "car": "inside a moving car", "plane": "airplane cabin", "casino": "casino", "arcade": "arcade", "laundry": "laundromat", "swamp": "swamp", "snow": "snowy windy place", "kids": "kids playground", "court": "courtroom", "jail": "jail", "site": "construction site", "ship": "cruise ship deck"}
+
+
+def places(only: list[str] | None = None, ask=None, size: int = 1) -> list[dict]:
+    """El ambiente de cada sitio, 8 segundos: ¿dónde cree que está?"""
+    from . import ambience as A
+    from .free_ai import preguntar
+    ask = ask or (lambda q, a: preguntar(q, audios=a, solo=["gemini"])[0]); rows = []; names = only or list(PLACES)
+    def take(k):
+        kind = k.rstrip("*"); real = A.kind_of
+        try:
+            A.kind_of = lambda bg: (kind, False); x = A.build([{"start": 0, "frames": 240, "visual": {"bg": "toon_x_day", "beats": [{"bg": "toon_x_day", "time_of_day": "night" if k.endswith("*") else "day"}]}}], 30, 8.0)
+        finally: A.kind_of = real
+        return mp3(0.6 * x / max(1e-9, float(np.max(np.abs(x)))))
+    for i in range(0, len(names), size):
+        part = names[i:i + size]; aud = [(f"AUDIO #{k + 1}:", take(n)) for k, n in enumerate(part)]; n = len(part)
+        blind = {int(r["n"]): r for r in _json(ask(f"You hear {n} separate background ambiences of a cartoon series, AUDIO #1 to #{n}. For EACH: what place are we in? Be honest, do not guess kindly. "
+                 'Answer ONLY a JSON array: [{"n": 1, "place": "max 8 words", "annoying": "what is annoying or fake, max 10 words, or no"}]', aud))}
+        named = {int(r["n"]): r for r in _json(ask(f"{n} background ambiences, AUDIO #1 to #{n}. Supposed places:\n" + "\n".join(f"#{k + 1} = {PLACES.get(w, w)}" for k, w in enumerate(part)) + "\nThey play 22 dB under a narrator in a funny animated short. "
+                 'For EACH: score 1-10 how convincing it is as that place, and what to fix in max 14 words. Answer ONLY a JSON array: [{"n": 1, "score": 7, "fix": "..."}]', aud))}
+        for k, w in enumerate(part, 1):
+            b, q = blind.get(k) or {}, named.get(k) or {}; rows.append({"place": w, **b, **q}); print(f"{q.get('score')!s:>4}  {w:9s} debe: {PLACES.get(w, w):26s} oye: {b.get('place')} · molesta: {b.get('annoying')} → {q.get('fix')}", flush=True)
+    return rows
+
+
+def loose(names: list[str], ask=None, size: int = 2) -> None:
+    """Archivos sueltos de `sfx_lib/amb`, a ciegas: qué cree que es y si suena bien."""
+    from . import ambience as A
+    from .free_ai import preguntar
+    ask = ask or (lambda q, a: preguntar(q, audios=a, solo=["gemini"])[0])
+    for i in range(0, len(names), size):
+        part = names[i:i + size]; aud = [(f"AUDIO #{k + 1}:", mp3(0.7 * A._file(n)[: 5 * A.SR] / max(1e-9, float(np.abs(A._file(n)).max())))) for k, n in enumerate(part)]
+        r = {int(q["n"]): q for q in _json(ask(f"You hear {len(part)} separate short recordings, AUDIO #1 to #{len(part)}. For EACH: what is it exactly (max 8 words, be honest), and recording quality 1-10 (10 = clean professional sound effect). "
+                                           'Answer ONLY a JSON array: [{"n": 1, "is": "...", "quality": 7}]', aud))}
+        for k, w in enumerate(part, 1): q = r.get(k) or {}; print(f"{q.get('quality')!s:>4}  {w:10s} oye: {q.get('is')}", flush=True)
+
+
+def stings(ask=None) -> None:
+    from . import score
+    from .free_ai import preguntar
+    ask = ask or (lambda q, a: preguntar(q, audios=a, solo=["gemini"])[0]); mean = {"tada": "triumph, approval", "fail": "sad trombone failure", "dun": "dramatic bad reveal", "sube": "climbing up", "baja": "falling down", "arpa": "time passes / dream harp", "amor": "falling in love", "redoble": "drum roll before a result",
+            "ups": "small oops", "idea": "bright idea", "boton": "final comedy button", "intriga": "sneaky doubt"}; names = [n for n in score.NAMES if score.sting(n) is not None]
+    for i in range(0, len(names), 6):
+        part = names[i:i + 6]; aud = [(f"AUDIO #{k + 1}:", mp3(0.7 * score.sting(n) / max(1e-9, float(np.abs(score.sting(n)).max())))) for k, n in enumerate(part)]
+        blind = {int(r["n"]): r for r in _json(ask(f"{len(part)} orchestral cartoon stings, AUDIO #1 to #{len(part)}. For EACH: what emotion or moment does it express (max 6 words), and musical/sound quality 1-10 with the worst problem in max 12 words. "
+                 'Answer ONLY a JSON array: [{"n": 1, "means": "...", "quality": 7, "problem": "..."}]', aud))}
+        for k, w in enumerate(part, 1): q = blind.get(k) or {}; print(f"{q.get('quality')!s:>4}  {w:9s} debe: {mean[w]:26s} oye: {q.get('means')} → {q.get('problem')}", flush=True)
+
+
+def ab(files: list[str], ask=None) -> None:
+    from .free_ai import preguntar
+    ask = ask or (lambda q, a: preguntar(q, audios=a, solo=["gemini"])[0])
+    for a, b in zip(files[::2], files[1::2]):
+        for x, y, tag in ((a, b, "X=antes Y=ahora"), (b, a, "X=ahora Y=antes")):
+            r = ask("Two soundtracks, X and Y, of the SAME funny animated short, heard on a phone speaker. As a strict sound designer of animated series compare them: 1) which has the clearer voice, 2) which music fits a comedy better, 3) which gives a better sense of place, 4) which effects are better, "
+                    "5) overall winner and by how much (score each 1-10). Then list the worst problems of EACH one with their time in seconds (max 5 lines each): anything annoying, too loud, covering the voice, unnatural voice processing, clicks, music changes that sound like a mistake.", [("SOUNDTRACK X:", Path(x).read_bytes()), ("SOUNDTRACK Y:", Path(y).read_bytes())])
+            print(f"== {Path(a).stem} / {Path(b).stem} · {tag}\n{r}\n", flush=True)
+
+
 def hash_(s: str) -> int:
     import zlib
     return zlib.crc32(s.encode())
@@ -114,11 +178,19 @@ def _old(M, name: str, seconds: float) -> np.ndarray:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(); ap.add_argument("--bank", action="store_true"); ap.add_argument("--only", default=""); ap.add_argument("--episode", nargs="*", default=[]); ap.add_argument("--file"); ap.add_argument("--music", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--bank", action="store_true"); ap.add_argument("--only", default=""); ap.add_argument("--episode", nargs="*", default=[]); ap.add_argument("--file"); ap.add_argument("--places", nargs="*", default=None); ap.add_argument("--stings", action="store_true"); ap.add_argument("--loose", default=""); ap.add_argument("--blind", action="store_true", help="--bank solo a ciegas, sin nota: la mitad de preguntas"); ap.add_argument("--ab", nargs="*", default=[]); ap.add_argument("--music", action="store_true"); a = ap.parse_args()
     if a.music:
         music()
+    if a.places is not None:
+        places(a.places or None)
+    if a.stings:
+        stings()
+    if a.loose:
+        loose(a.loose.split(","))
+    if a.ab:
+        ab(a.ab)
     if a.bank or a.only:
-        bank([n for n in a.only.split(",") if n] or [*P.HIT, *P.LOOP])
+        bank([n for n in a.only.split(",") if n] or [*P.HIT, *P.LOOP], blind_only=a.blind)
     for e in a.episode:
         print("==", e); print(episode(e))
     if a.file:

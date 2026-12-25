@@ -412,14 +412,16 @@ def _commit() -> str:
         return ""
 
 
-def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: float, sfx_wav: Path | None = None, *, lead_s: float = timeline.LEAD_S, music_lufs: float = MUSIC_LUFS) -> None:
+def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: float, sfx_wav: Path | None = None, *, lead_s: float = timeline.LEAD_S, music_lufs: float = MUSIC_LUFS, audio: Path | None = None) -> None:
     lead = round(lead_s * 1000)
     voice = (f"[1:a]adelay={lead}|{lead},aformat=channel_layouts=stereo,"
              f"acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=2,loudnorm=I={VOICE_LUFS}:TP=-2:LRA=6,aresample=48000,apad=whole_dur={duration + 0.5:.3f}[v]")
     # 10-12-2026 (Indianapolis): en ffmpeg 6.1 (Ubuntu 24.04) loudnorm saca 192 kHz y sidechaincompress con dos ritmos de muestreo
     # distintos se queda colgado (30 min hasta el timeout); ffmpeg 8 no. aresample=48000 tras cada loudnorm + apad con duración fija.
     music = f"[2:a]aformat=channel_layouts=stereo,loudnorm=I={music_lufs}:TP=-9:LRA=11,aresample=48000[m0]"
-    if sfx_wav is not None:
+    if audio is not None:   # ya mezclado (mixdown.py): solo se junta con la imagen
+        graph, inputs = f"[1:a]apad=whole_dur={duration + 0.5:.3f}[a]", ["-i", str(video), "-i", str(audio)]
+    elif sfx_wav is not None:
         graph = (f"{voice};{music};[3:a]aformat=channel_layouts=stereo,loudnorm=I={SFX_LUFS}:TP=-6:LRA=18,aresample=48000[s];[v]asplit[v1][v2];"
                  f"[m0][v2]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=400[md];"
                  f"[v1][md][s]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-2:LRA=9[a]")
@@ -488,10 +490,11 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     from video_engine import music
 
     music_wav = None
-    if ep.get("music") == "comedy":   # música de dibujos (25-12-2026); si faltara la pieza, la de suspense de siempre
-        from cutaway.engine import comedy_music
-        music_wav = comedy_music.write(tl["duration_s"] + 0.5, out / "music.wav", str(ep.get("tune") or ""), str(ep["episode_id"]))
-        log.log("comedy_music", tune=ep.get("tune") or comedy_music.pick(str(ep["episode_id"])), ok=music_wav is not None)
+    if ep.get("music") == "comedy":   # música de dibujos que sigue la historia (score.py, 25-12-2026); si faltara la pieza, la de suspense de siempre
+        from cutaway.engine import score
+        scored = score.write(ep, tl["scenes"], FPS, tl["duration_s"] + 0.5, out / "music.wav")
+        music_wav = scored[0] if scored else None
+        log.log("comedy_music", ok=music_wav is not None, **(scored[1] if scored else {}))
     if music_wav is None:
         style_m = ep.get("music", "pursuit" if ep.get("style") == "infographic" else "dread")
         music_wav = music.write_track(tl["duration_s"] + 0.5, out / "music.wav", "mystery" if style_m == "comedy" else style_m, sorted(set(tl["cuts_s"] + info_beat_times(tl))))   # infografía: música con pulso y acentos en cada titular
@@ -523,8 +526,12 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
             inked.replace(silent)
             log.log("ink_done", seconds=round(time.time() - t_ink, 1))
         final = out / "final.mp4"
-        mix(silent, voice_wav, music_wav, final, tl["duration_s"] if not frames else qa.duration(silent), sfx_wav, lead_s=tl["lead_s"],
-            music_lufs=music_level(ep))
+        dur_s, audio = tl["duration_s"] if not frames else qa.duration(silent), None
+        if ep.get("format") == "humor" and ep.get("mix_v2") is not False:   # la mezcla del humor (25-12-2026): pensada para el altavoz del móvil, con el ambiente de cada sitio
+            from cutaway.engine import mixdown
+            info = mixdown.build(voice_wav, music_wav, sfx_wav, dur_s, tl["lead_s"], tl["scenes"], FPS, music_level(ep), out / "mix.wav", ambient=ep.get("ambience") is not False)
+            audio = out / "mix.wav"; log.log("mixdown", **info)
+        mix(silent, voice_wav, music_wav, final, dur_s, sfx_wav, lead_s=tl["lead_s"], music_lufs=music_level(ep), audio=audio)
         silent.unlink(missing_ok=True)
         report = qa.check(final, tl["duration_s"] if not frames else None, engine, method, "humor" if ep.get("format") == "humor" else ep.get("style", "cutaway"))
         if ep.get("format") == "humor" and not frames:   # 18-12-2026: media pantalla de pared lisa (avión de los reposabrazos) bloquea

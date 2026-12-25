@@ -1876,6 +1876,14 @@ def validate(ep: dict) -> list[str]:
         from .comedy_music import tunes
         if ep.get("music") != "comedy" or ep["tune"] not in tunes():
             errs.append(f"tune «{ep['tune']}»: solo con music comedy y una de: {', '.join(sorted(tunes()))}")
+    if ep.get("music") == "comedy":   # la música de una escena y los golpes de orquesta pedidos a mano (score.py)
+        from . import score
+        from .comedy_music import tunes
+        for i, s in enumerate(ep["scenes"]):
+            v = s.get("visual") or {}
+            if v.get("tune") is not None and v["tune"] not in tunes(): errs.append(f"scenes[{i}] ({s.get('id')}): tune «{v['tune']}» no existe: {', '.join(sorted(tunes()))}")
+            for b in v.get("beats") or []:
+                if b.get("sting") not in (None, False, *score.NAMES): errs.append(f"scenes[{i}] ({s.get('id')}): sting «{b['sting']}» no existe: {', '.join(score.NAMES)} (o false)")
     src = {s.get("id") for s in ep["sources"]}
     for s in ep["sources"]:
         if not str(s.get("url", "")).startswith("https://"):

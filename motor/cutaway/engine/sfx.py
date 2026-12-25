@@ -325,7 +325,8 @@ def scene_layers(v: dict) -> dict:
         L["events"].append(("hit", 0.15, 0.55))
         return L
     if kind == "info":
-        L["beds"].append(("wind", 0.06))
+        if not any(str(b.get("bg") or v.get("bg") or "").startswith("toon_") for b in v.get("beats") or [{}]):   # en los sitios 3D, cada uno lleva su ambiente (ambience.py); aquí el salón y la oficina sonaban a viento (25-12-2026)
+            L["beds"].append(("wind", 0.06))
         return L
     if kind == "inv":   # el ambiente de cada decorado lo pone sfx2 (radio, mar, cabina); aquí solo un fondo muy bajo
         L["beds"].append(("wind", 0.04))

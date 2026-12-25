@@ -27,8 +27,12 @@ def tunes() -> dict:
         return {}
 
 
+# Piezas con un tema claro: solo si el guion las pide o las pide una escena (score.py). «humo» es la de ir fumado.
+THEMED = {"humo", "nana", "disco", "bolero", "duelo", "susto", "navidad", "heroe", "playa", "espacio"}
+
+
 def pick(ep_id: str) -> str:
-    names = sorted(n for n in tunes() if n != "humo")   # «humo» solo si se pide: es la de ir fumado
+    names = sorted(n for n in tunes() if n not in THEMED)
     return names[zlib.crc32(ep_id.encode()) % len(names)] if names else ""
 
 
