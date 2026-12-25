@@ -1543,7 +1543,7 @@
       "id": "2026-12-25-push-pull-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 51764477864,
       "render": {
         "qa": "passed",
@@ -1560,7 +1560,16 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-25T13:57:29.000Z",
-        "publish_run": 51764477864
+        "publish_run": 51764477864,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhX8ASUhcaO/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7723240533132463393"
+        }
       },
       "note": "Producción automática (GitHub) 15:00. QA superado (38.6 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
