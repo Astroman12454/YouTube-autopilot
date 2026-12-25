@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-25",
+ "trends": [
+  "nfl games",
+  "fantasy football rankings",
+  "los angeles dodgers",
+  "nba schedule today",
+  "christmas music christmas songs",
+  "nba starting lineups",
+  "gatto",
+  "nieve",
+  "harlan coben netflix thriller comparison"
+ ],
+ "ideas": [
+  {
+   "title": "POV: You treat your family dinner like a Fantasy Football lineup",
+   "premise": "Rocco decides to optimize his Christmas dinner by ranking his relatives and 'benching' anyone who doesn't provide high value.",
+   "cold_open": "Grandma, your mashed potato stats are down!",
+   "beats": [
+    "Rocco forces his Uncle to sit on the porch because his 'Joke-to-Laughter' ratio is under 20%.",
+    "He tries to trade his younger brother to the neighbors for a cousin who can actually carve a turkey.",
+    "Rocco hires a professional referee to throw yellow flags whenever someone mentions 'politics' or 'the weather.'",
+    "He gets a 'season-ending injury' when he slips on a stray pea while trying to do a victory touchdown dance.",
+    "Rocco is found three hours later obsessively scouting a group of squirrels for his 'Spring Park League.'"
+   ],
+   "trend": "fantasy football rankings",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "POV: You think you're the main character in a Netflix Thriller",
+   "premise": "After binge-watching mystery series, Rocco becomes convinced his suburban neighborhood is hiding a dark, international secret.",
+   "cold_open": "The mailman looked twice. He knows.",
+   "beats": [
+    "Rocco builds a 'conspiracy wall' in his garage using red yarn and half-eaten pizza crusts.",
+    "He goes undercover as a bush to spy on the neighbor's Tupperware party, convinced it’s a heist meeting.",
+    "He 'interrogates' his smart fridge to find out who stole the leftover lasagna, thinking it's a deep-state plot.",
+    "Rocco accidentally breaks into his own house through the chimney to 'retrieve the evidence' (his car keys).",
+    "The video ends with Rocco entering a competitive hot-dog eating contest because he 'needs a new identity.'"
+   ],
+   "trend": "harlan coben netflix thriller comparison",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "What if you tried to 'outsmart' a winter storm?",
+   "premise": "Refusing to pay for a shovel or salt, Rocco uses DIY 'hacks' to clear his driveway during a blizzard.",
+   "cold_open": "I’m not paying forty bucks for salt!",
+   "beats": [
+    "Rocco tries to melt the snow using twelve hair dryers plugged into a single extension cord.",
+    "He accidentally creates a localized 'Heat Dome' that causes his neighbor’s plastic lawn flamingos to evaporate.",
+    "He decides to use a flamethrower made from a hairspray can, accidentally turning his driveway into a professional-grade ice rink.",
+    "He tries to sell 'VIP Access' to his ice rink to the local kids, but slips and slides three blocks away.",
+    "Rocco is seen at the end of the video in a tropical shirt, trying to sell 'authentic snow-water' to a cactus in the desert."
+   ],
+   "trend": "nieve",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "POV: You’re 'too cool' for traditional Christmas music",
+   "premise": "Rocco decides that 'Jingle Bells' is mainstream garbage and attempts to force a 'Metal Christmas' on his local mall.",
+   "cold_open": "Santa needs more double-bass pedals, man!",
+   "beats": [
+    "Rocco replaces the mall’s speakers with a heavy metal cover of 'Silent Night' that vibrates the windows out of their frames.",
+    "He tries to start a 'Mosh Pit' in the line to see Santa, but only manages to bump into a giant teddy bear display.",
+    "He redecorates the tree with spiked leather collars and black tinsel made from old cassette tapes.",
+    "The local church choir actually loves his 'Screamo' version of 'Joy to the World' and hires him as their conductor.",
+    "Rocco ends up spending his Christmas morning teaching a group of pigeons how to beatbox for crusts of bread."
+   ],
+   "trend": "christmas music christmas songs",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  }
+ ]
+}
