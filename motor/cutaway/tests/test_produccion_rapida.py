@@ -18,7 +18,7 @@ def test_tests_run_in_parallel_and_still_gate_the_publication():
     assert jobs["render"]["with"]["tests"] is False                  # el render no espera a las pruebas…
     steps = [s.get("run", "") for s in jobs["pruebas"]["steps"]]
     assert any("pytest cutaway/tests" in r for r in steps)             # …que siguen corriendo enteras, en otra máquina
-    assert set(jobs["gate"]["needs"]) == {"render", "pruebas"}         # y sin pruebas verdes no se publica
+    assert set(jobs["gate"]["needs"]) == {"check", "render", "pruebas"} and "needs.pruebas.result == 'success'" in jobs["gate"]["if"]   # y sin pruebas verdes no se publica
     rn = _load("cutaway-render.yml")
     step = next(s for s in rn["jobs"]["render"]["steps"] if s.get("name") == "Pruebas del motor")
     assert step["if"] == "inputs.tests != false"                       # a mano o desde las pruebas automáticas, como siempre
@@ -58,3 +58,14 @@ def test_parallel_renders_do_not_lose_each_others_commit(tmp_path, monkeypatch):
     assert sum(1 for c in calls if c[0] == "PATCH") == 2                  # y el commit se repite sobre la nueva punta
     rn = (WF / "cutaway-render.yml").read_text(encoding="utf-8")
     assert "group: cutaway-render-${{ inputs.episode" in rn             # un render por episodio, no todos en fila
+
+
+def test_un_render_ya_hecho_se_programa_sin_repetirlo():
+    """25-12-2026: la clave de Buffer caducó de madrugada. Al renovarla, la pasada siguiente del lote solo programa: ni voz ni render otra vez."""
+    w = yaml.safe_load((WF / "auto-produce.yml").read_text(encoding="utf-8")); jobs = w["jobs"]
+    assert all("solo_publicar != 'si'" in jobs[j]["if"] for j in ("render", "pruebas"))
+    txt = (WF / "auto-produce.yml").read_text(encoding="utf-8")
+    assert '.commit // ""' in txt and 'manifest["commit"] = _commit()' in (WF.parents[1] / "cutaway/engine/run.py").read_text(encoding="utf-8")   # solo si es de ese mismo commit
+    lote = WF / "lanzar-lote.yml"
+    if lote.exists():
+        q = lote.read_text(encoding="utf-8"); assert "solo_publicar" in q and "buffer_check.py" in q

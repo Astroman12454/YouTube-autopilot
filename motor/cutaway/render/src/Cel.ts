@@ -192,7 +192,17 @@ export function castMaterials(root: THREE.Object3D, skip: Set<THREE.Material>, a
   root.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh || Array.isArray(m.material) || !m.material || skip.has(m.material)) return; const src = m.material as THREE.Material & { isMeshBasicMaterial?: boolean };
     if (src.defines && ("CEL_CAST" in src.defines || "CEL_EXTRA" in src.defines || "CEL_PAINT" in src.defines)) return;
     if (src.isMeshBasicMaterial) { src.defines = { ...(src.defines ?? {}), [as]: "" }; return; }
-    let c = copies.get(src); if (!c) { c = src.clone(); c.onBeforeCompile = src.onBeforeCompile; c.defines = { ...(src.defines ?? {}), [as]: "" }; copies.set(src, c); } m.material = c; });
+    let c = copies.get(src); if (!c) { c = src.clone(); c.onBeforeCompile = src.onBeforeCompile; c.defines = { ...(src.defines ?? {}), [as]: "" }; keepCel(c); copies.set(src, c); follow(src, c); } m.material = c; });
+}
+/** Quien copie luego este material (la barba que encanece, un disfraz) se lleva también su acabado: `clone` de Three se lo deja por el camino y salía con el sombreado de antes. */
+function keepCel(c: THREE.Material) { c.clone = function (this: THREE.Material) { const d = THREE.Material.prototype.clone.call(this) as THREE.Material; d.onBeforeCompile = this.onBeforeCompile; d.defines = { ...(this.defines ?? {}) }; keepCel(d); return d; } as THREE.Material["clone"]; }
+/** La copia sigue a su original (25-12-2026): quien cambia el color o el brillo de una pieza guarda el material con el que la hizo, y con la copia puesta no pasaba
+ *  nada: la camiseta del equipo salía siempre verde, y la capa del héroe, morada. El color es el mismo objeto; lo demás se pasa al cambiarlo. */
+function follow(src: THREE.Material, c: THREE.Material) {
+  type A = Record<string, unknown> & { celCopies?: THREE.Material[] }; const s = src as unknown as A, d = c as unknown as A;
+  for (const q of ["color", "emissive"]) if (s[q]) d[q] = s[q];
+  if (s.celCopies) { s.celCopies.push(c); return; } const L = [c]; Object.defineProperty(s, "celCopies", { value: L, enumerable: false });
+  for (const q of ["opacity", "emissiveIntensity", "map"]) { if (!(q in s)) continue; let v = s[q]; Object.defineProperty(s, q, { configurable: true, enumerable: true, get: () => v, set: (x) => { v = x; L.forEach((m) => { (m as unknown as A)[q] = x; }); } }); }
 }
 
 /** Lo menudo del fondo (hierba, florecillas): color plano sin línea. Con ella, una brizna de tres píxeles es toda tinta y el prado se llenaba de garabatos. */
@@ -247,7 +257,7 @@ export function celLines(w: number, h: number, color: THREE.Texture, normals: TH
       if (t == 0. && n0.a > 0.5) { vec3 a = n0.xyz * 2. - 1.;
         float c = min(min(nr.a > 0.5 ? dot(a, nr.xyz * 2. - 1.) : 1., nl.a > 0.5 ? dot(a, nl.xyz * 2. - 1.) : 1.), min(nu.a > 0.5 ? dot(a, nu.xyz * 2. - 1.) : 1., nd.a > 0.5 ? dot(a, nd.xyz * 2. - 1.) : 1.));
         /* el trazo de un pliegue nace fino y engorda donde el pliegue es más hondo, como con pincel; de golpe, donde el ángulo rozaba el límite salía a puntadas */
-        if (some) { float f = smoothstep(0.7, 0.5, c); if (f > 0.02) { t = ${LINE.fold.toFixed(2)} * (who ? 1. : 0.7) * mix(0.5, 1.08, f); ink = 0.9; } } else { float f = smoothstep(0.84, 0.7, c); if (f > 0.02) { t = mix(1.05, 0.55, far) * mix(0.5, 1., f); ink = mix(0.45, 0.2, far); } } }
+        if (some) { float f = smoothstep(0.7, 0.5, c); if (f > 0.02) { t = ${LINE.fold.toFixed(2)} * (who ? 1. : 0.7) * mix(0.5, 1.08, f); ink = 0.9; } } else { float f = smoothstep(0.84, 0.7, c) * (1. - smoothstep(12., 24., zn)); if (f > 0.02) { t = mix(1.05, 0.55, far) * mix(0.5, 1., f); ink = mix(0.45, 0.2, far); } } }   // a lo lejos, solo siluetas: los pliegues de un árbol a treinta metros eran un garabato
       gl_FragColor = vec4(t * ${k.toFixed(4)} / 8., ink, 0., 1.);
     }`, { tC: { value: color }, tN: { value: normals }, tD: { value: depth }, px, zk, up });
   const R = Math.max(2, Math.ceil(LINE.out * k)), taps = [...Array(2 * R + 1)].map((_, i) => i - R);

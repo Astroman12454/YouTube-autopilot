@@ -4,7 +4,7 @@ import { envelope, hits, seedOf } from "./Natural";
 
 type Eyes = {
   x: number; y: number; rx: number; ry: number;
-  iris: string; brow: string; thickness: number;
+  iris: string; brow: string; thickness: number; dark?: boolean;   // `dark`: antifaz oscuro (Rocco): las líneas van en claro
 };
 type Cue = { pose: string; mood: string; bt: number; fx: number; glance?: string; pauses?: number[]; take?: string };
 
@@ -142,6 +142,8 @@ export function drawEyes(c: CanvasRenderingContext2D, eyes: Eyes, p: Cue, t: num
     c.lineCap = "round"; c.strokeStyle = "#191722"; c.lineWidth = 6;
     // Ojos saltones (Luis, 22-12-2026: «se separan los ojos del cuerpo, pero debajo sigue teniendo ojos y queda raro»): mientras los
     // ojos de `take: eyes_pop` están fuera, en la cara quedan las cuencas vacías, no un segundo par de ojos mirando.
+    if (p.pose === "ears" && p.bt > 0.1) {   // «IT'S LOUD»: ojos apretados, > <
+      c.lineWidth = 10; c.strokeStyle = eyes.dark ? "#f7f3ea" : "#191722"; c.lineJoin = "round"; c.beginPath(); c.moveTo(side * rx * 0.72, -eyes.ry * 0.46); c.lineTo(-side * rx * 0.62, eyes.ry * 0.08); c.lineTo(side * rx * 0.72, eyes.ry * 0.56); c.stroke(); c.restore(); continue; }
     if (p.take === "eyes_pop") { oval(0, 0, rx * 0.92, (eyes.ry + 4) * 0.92, "#3a2230"); c.stroke(); c.restore(); continue; }
     if (p.take === "money_eyes" || p.take === "heart_eyes") { oval(0, 0, rx, ry, "#f7f3ea"); c.stroke(); c.restore(); continue; }   // debajo del dólar o del corazón, solo el blanco del ojo
     const ryS = mood === "disgust" && side === 1 ? ry * 0.45 : ry;   // asco: un ojo entornado

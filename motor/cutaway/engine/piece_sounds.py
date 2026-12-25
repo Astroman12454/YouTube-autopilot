@@ -1,0 +1,848 @@
+"""SONIDO DE LO QUE PASA EN EL SITIO (25-12-2026, repaso de los 12 vídeos de Navidad: «sigue mejorando los vídeos hasta que queden lo más
+perfectos posibles»). Sonaban los gestos (foley.py), los rótulos y el clima, pero las PIEZAS del escenario eran mudas: la casa se caía, el
+gato tiraba la tele, la cafetería cruzaba el desierto y la gente gritaba sin que se oyera nada. Aquí cada pieza que se mueve suena en el
+instante en que se ve (los tiempos son los de Pieces4/5.ts, en segundos desde que entra el plano), el grupo de gente (`crowd`) se oye, y el
+guion puede pedir uno suelto con `"snd": [["crash", 0.4], ["horn", 1.0, 0.3]]` en el beat (nombre, segundo, volumen).
+
+Todo es síntesis propia (numpy) más las grabaciones de `sfx_lib`. Siempre por debajo de la voz."""
+from __future__ import annotations
+
+import functools
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+
+from . import sfx as S
+
+SR = S.SR
+PLACES_FILE = Path(__file__).resolve().parent.parent / "render" / "src" / "kit_places.json"
+HAMMER_HZ, HAMMER_HIT = 2.1, 0.72        # = Gestures.ts
+SALT_W = 19.0                            # = Gestures.ts
+BUILD_HITS = [(n + HAMMER_HIT) / HAMMER_HZ for n in range(3)]   # = Pieces5.BUILD_HITS
+
+
+# ------------------------------------------------------------------ herramientas
+def _t(sec: float) -> np.ndarray:
+    return np.arange(max(1, int(SR * sec))) / SR
+
+
+def _norm(x: np.ndarray, peak: float = 0.9) -> np.ndarray:
+    m = float(np.max(np.abs(x))) if len(x) else 0.0
+    return x * (peak / m) if m > 1e-9 else x
+
+
+def _add(x: np.ndarray, y: np.ndarray, at: float, g: float = 1.0) -> None:
+    i = int(at * SR)
+    if 0 <= i < len(x):
+        m = min(len(y), len(x) - i); x[i:i + m] += g * y[:m]
+
+
+def _ring(partials, dur: float, seed: int, tick: float = 0.3) -> np.ndarray:
+    """Golpe metálico: parciales [(Hz, caída, volumen)] y un chasquido al principio."""
+    t = _t(dur); r = np.random.default_rng(seed); x = np.zeros(len(t))
+    for f, d, g in partials:
+        x += g * np.sin(2 * np.pi * f * (1 + r.uniform(-0.012, 0.012)) * t + r.uniform(0, 6.28)) * np.exp(-t * d)
+    n = min(len(t), int(0.02 * SR)); x[:n] += tick * S._band(n, 1500, 9000, seed + 1) * np.exp(-t[:n] * 220)
+    return _norm(x)
+
+
+def _sweep(f0: float, f1: float, dur: float, harm=((1, 1.0),), curve: float = 1.0) -> np.ndarray:
+    t = _t(dur); u = (t / t[-1]) ** curve if len(t) > 1 else t; f = f0 * (f1 / f0) ** u; ph = 2 * np.pi * np.cumsum(f) / SR
+    return sum(g * np.sin(h * ph) for h, g in harm)
+
+
+def _edges(x: np.ndarray, a: float = 0.06, b: float = 0.12) -> np.ndarray:
+    n = len(x); i, j = max(1, min(n // 2, int(a * SR))), max(1, min(n // 2, int(b * SR))); x = x.copy()
+    x[:i] *= np.linspace(0, 1, i); x[-j:] *= np.linspace(1, 0, j)
+    return x
+
+
+def _lib(name: str, seed: int, synth: np.ndarray) -> np.ndarray:
+    from . import sfx_lib
+    x = sfx_lib.hit(name, seed, 0.9)
+    return synth if x is None else x
+
+
+def _voice(f0: np.ndarray, formants, top: int = 16, breath: float = 0.0, seed: int = 0) -> np.ndarray:
+    """Garganta de dibujos: armónicos de `f0` pesados por los formantes [(Hz, ancho, volumen)], con algo de aire."""
+    ph = 2 * np.pi * np.cumsum(f0) / SR; x = np.zeros(len(f0)); m = float(np.mean(f0))
+    for h in range(1, top + 1):
+        f = h * m
+        if f > 7000:
+            break
+        a = sum(g * math.exp(-0.5 * ((f - c) / w) ** 2) for c, w, g in formants) + 0.02
+        x += a / h ** 0.35 * np.sin(h * ph)
+    if breath:
+        x = _norm(x) + breath * S._band(len(f0), 700, 5200, seed)
+    return x
+
+
+# ------------------------------------------------------------------ golpes
+def clink(seed):
+    r = np.random.default_rng(seed); k = r.uniform(0.86, 1.2)
+    return _ring([(2150 * k, 26, 1.0), (3480 * k, 34, 0.7), (5320 * k, 46, 0.45), (7900 * k, 60, 0.25)], 0.32, seed)
+
+
+def clatter(seed):
+    r = np.random.default_rng(seed); x = np.zeros(int(0.85 * SR))
+    for j in range(9):
+        _add(x, clink(seed + j), 0.03 + 0.085 * j * r.uniform(0.6, 1.1), 0.75 * 0.87 ** j)
+        if j % 3 == 0:
+            _add(x, S.knock(seed + j), 0.03 + 0.09 * j, 0.6)
+    return _norm(x)
+
+
+def hammer(seed):
+    x = np.zeros(int(0.42 * SR)); _add(x, S.knock(seed), 0, 1.0); _add(x, _ring([(1180, 30, 0.6), (2460, 38, 0.5), (3900, 55, 0.3)], 0.3, seed), 0, 0.55)
+    t = _t(0.25); _add(x, np.sin(2 * np.pi * (95 * t - 60 * t ** 2)) * np.exp(-t * 22), 0, 0.8)
+    return _norm(x)
+
+
+def creak(seed, dur=0.7):
+    """Madera o bisagra que cruje: tirones que se aceleran en una caja que resuena."""
+    r = np.random.default_rng(seed); t = _t(dur); imp = np.zeros(len(t)); a, hz = 0.01, r.uniform(13, 18)
+    while a < dur - 0.03:
+        imp[int(a * SR)] += r.uniform(0.5, 1.0); hz *= 1.035; a += 1 / hz * r.uniform(0.75, 1.3)
+    tt = _t(0.09); body = sum(g * np.sin(2 * np.pi * f * tt) * np.exp(-tt * d) for f, d, g in ((430, 45, 1.0), (790, 60, 0.8), (1370, 80, 0.6), (2300, 110, 0.35)))
+    return _edges(_norm(np.convolve(imp, body)[:len(t)]), 0.02, 0.06)
+
+
+def thud(seed):
+    t = _t(0.45); return _norm(np.sin(2 * np.pi * (78 * t - 38 * t ** 2)) * np.exp(-t * 11) + 0.35 * S._band(len(t), 90, 700, seed) * np.exp(-t * 26))
+
+
+def collapse(seed):
+    """Se cae entero: crujido, golpe grave, tablas y escombro."""
+    x = np.zeros(int(2.3 * SR)); _add(x, _norm(S.crack(seed)), 0, 0.7); _add(x, _norm(S.boom(seed)), 0.05, 0.9); _add(x, _norm(S.rubble(seed, 2.0)), 0.1, 0.8)
+    r = np.random.default_rng(seed)
+    for j in range(8):
+        _add(x, _lib("box", seed + j, S.knock(seed + j)), 0.12 + 0.13 * j * r.uniform(0.7, 1.2), 0.55 * 0.9 ** j)
+    return _norm(x)
+
+
+def quake(seed):
+    x = np.zeros(int(2.8 * SR)); _add(x, _norm(S.boom(seed)), 0, 1.0); _add(x, _norm(S.boom(seed + 3)), 0.16, 0.6); _add(x, _norm(S.rubble(seed, 2.4)), 0.12, 0.6)
+    return _norm(x)
+
+
+def glass(seed):
+    from .sfx2 import glass_break
+    return _lib("glass", seed, _norm(glass_break(seed)))
+
+
+def crash(seed):
+    """Aparato que revienta contra el suelo: plástico, cristal y un chispazo."""
+    x = np.zeros(int(1.2 * SR)); _add(x, thud(seed), 0, 0.8); _add(x, _lib("box", seed, S.knock(seed)), 0.0, 0.8); _add(x, glass(seed), 0.03, 0.8); _add(x, zap(seed), 0.12, 0.35); _add(x, clatter(seed), 0.2, 0.35)
+    return _norm(x)
+
+
+def wood_crash(seed):
+    x = np.zeros(int(1.3 * SR)); _add(x, thud(seed), 0, 1.0); _add(x, _norm(S.crack(seed)), 0.0, 0.6)
+    for j in range(5):
+        _add(x, _lib("box", seed + j, S.knock(seed + j)), 0.02 + 0.11 * j, 0.7 * 0.8 ** j)
+    _add(x, glass(seed + 1), 0.08, 0.5)
+    return _norm(x)
+
+
+def car_crash(seed):
+    from .sfx2 import metal_tear
+    x = np.zeros(int(1.6 * SR)); _add(x, thud(seed), 0, 1.0); _add(x, _norm(metal_tear(seed, 0.8)), 0.0, 0.55); _add(x, glass(seed), 0.05, 0.6); _add(x, lid(seed), 0.45, 0.3)
+    return _norm(x)
+
+
+def pop(seed):
+    t = _t(0.14); return _norm(np.sin(2 * np.pi * (420 * t + 2600 * t ** 2)) * np.exp(-t * 42) + 0.3 * S._band(len(t), 900, 5000, seed) * np.exp(-t * 90))
+
+
+def clunk(seed):
+    """Enchufe o palanca enorme."""
+    x = np.zeros(int(0.6 * SR)); _add(x, thud(seed), 0, 1.0); _add(x, _ring([(310, 14, 1.0), (520, 18, 0.7), (910, 26, 0.4)], 0.5, seed), 0.0, 0.7)
+    return _norm(x)
+
+
+def lid(seed):
+    return _ring([(520, 9, 1.0), (870, 11, 0.8), (1390, 15, 0.6), (2210, 22, 0.4), (3300, 30, 0.25)], 0.6, seed)
+
+
+def clang(seed):
+    """Reja de la celda."""
+    x = np.zeros(int(1.4 * SR)); _add(x, _ring([(240, 3.2, 1.0), (410, 4, 0.8), (676, 5, 0.6), (1130, 7, 0.45), (1760, 10, 0.3)], 1.3, seed, 0.6), 0, 1.0); _add(x, thud(seed), 0, 0.8)
+    return _norm(x)
+
+
+def slam(seed):
+    x = np.zeros(int(0.7 * SR)); _add(x, thud(seed), 0, 1.0); _add(x, S.knock(seed), 0, 0.8); _add(x, rattle(seed, 0.35), 0.03, 0.4)
+    return _norm(x)
+
+
+def strike(seed):
+    """Cerilla: rasca y prende."""
+    t = _t(0.62); n = len(t); a = np.clip(t / 0.11, 0, 1) ** 2 * (t < 0.13); b = np.where(t >= 0.13, np.exp(-(t - 0.13) * 8), 0)
+    return _norm(a * S._band(n, 2200, 9000, seed) + b * S._band(n, 900, 7000, seed + 1))
+
+
+def flame(seed):
+    t = _t(0.95); n = len(t); e = np.clip(t / 0.06, 0, 1) * np.exp(-t * 4.2)
+    x = e * S._band(n, 70, 900, seed) + 0.35 * e * S._band(n, 1200, 5200, seed + 1); return _norm(x)
+
+
+def rip(seed, dur=0.5):
+    """Papel que se rasga."""
+    t = _t(dur); n = len(t); f = 65 + 95 * t / dur; saw = (np.cumsum(f) / SR) % 1.0
+    return _edges(_norm(S._band(n, 1500, 8500, seed) * (0.25 + 0.75 * saw) * (0.5 + 0.5 * t / dur)), 0.01, 0.03)
+
+
+def tape(seed):
+    """Cinta americana: el tirón y el corte."""
+    x = np.zeros(int(0.8 * SR)); t = _t(0.55); saw = (np.cumsum(38 + 40 * t / 0.55) / SR) % 1.0; _add(x, _norm(S._band(len(t), 900, 6500, seed) * (0.15 + 0.85 * saw ** 2)), 0, 0.9); _add(x, rip(seed + 1, 0.12), 0.58, 0.8)
+    return _norm(x)
+
+
+def crumple(seed):
+    r = np.random.default_rng(seed); x = np.zeros(int(0.7 * SR))
+    for j in range(24):
+        m = int(r.uniform(0.008, 0.03) * SR); a = int(r.uniform(0, 0.62) * SR); x[a:a + m] += r.uniform(0.3, 1.0) * S._band(m, 1800, 9000, seed + j)[: len(x[a:a + m])] * np.hanning(m)[: len(x[a:a + m])]
+    return _norm(x)
+
+
+def zipper(seed):
+    t = _t(0.55); saw = (np.cumsum(90 + 160 * t / 0.55) / SR) % 1.0
+    return _edges(_norm(S._band(len(t), 2200, 8000, seed) * (0.2 + 0.8 * saw)), 0.02, 0.03)
+
+
+def burp(seed):
+    """Eructo largo de dibujos animados."""
+    dur = 1.15; t = _t(dur); r = np.random.default_rng(seed); wob = np.interp(t, np.linspace(0, dur, 26), r.uniform(0.78, 1.25, 26))
+    f0 = (96 - 26 * t / dur) * wob; x = _voice(f0, [(330, 130, 1.0), (640, 160, 0.8), (1150, 240, 0.35), (2300, 400, 0.15)], 26, 0.12, seed)
+    flap = 0.55 + 0.45 * np.sign(np.sin(2 * np.pi * np.cumsum(24 * wob) / SR)); env = np.clip(t / 0.05, 0, 1) * (1 - 0.35 * np.exp(-((t - 0.5) / 0.09) ** 2)) * np.clip((dur - t) / 0.2, 0, 1)
+    return _norm(S._lp(x * flap, 3200) * env)
+
+
+def tv_on(seed):
+    x = np.zeros(int(0.7 * SR)); _add(x, S.click(seed), 0, 0.8); t = _t(0.5); _add(x, S._band(len(t), 700, 9000, seed) * np.exp(-t * 7), 0.03, 0.5); _add(x, _sweep(180, 7400, 0.35) * np.exp(-_t(0.35) * 9), 0.03, 0.3)
+    return _norm(x)
+
+
+def tv_off(seed):
+    x = np.zeros(int(0.5 * SR)); _add(x, S.click(seed), 0, 0.8); _add(x, _sweep(5200, 90, 0.3, ((1, 1.0), (2, 0.3))) * np.exp(-_t(0.3) * 6), 0.01, 0.6)
+    return _norm(x)
+
+
+def power_down(seed):
+    """Se va la luz: todo baja de tono y se para."""
+    d = 1.35; x = _sweep(230, 26, d, ((1, 1.0), (2, 0.55), (3, 0.4), (5, 0.22), (7, 0.12)), 0.8); t = _t(d); x = x * np.clip((d - t) / 0.5, 0, 1); _add(x, clunk(seed), 0, 0.7)
+    return _norm(x)
+
+
+def power_up(seed):
+    d = 1.15; x = _sweep(42, 260, d, ((1, 1.0), (2, 0.55), (3, 0.4), (5, 0.22), (7, 0.12)), 0.7); t = _t(d); x = np.concatenate([x * np.clip(t / 0.15, 0, 1) * np.clip((d - t) / 0.12, 0, 1), np.zeros(int(0.7 * SR))]); _add(x, clunk(seed), 0, 0.6); _add(x, S.sparkle(seed), 0.95, 0.45)
+    return _norm(x)
+
+
+def zap(seed):
+    t = _t(0.42); gate = (np.sin(2 * np.pi * 118 * t) > 0.1) * (np.sin(2 * np.pi * 13 * t + seed) > -0.5)
+    return _norm(S._band(len(t), 1200, 9000, seed) * gate * np.exp(-t * 6))
+
+
+def ding(seed):
+    return _ring([(2093, 5.5, 1.0), (4186, 8, 0.35), (6300, 13, 0.18)], 0.9, seed, 0.1)
+
+
+def shop_bell(seed):
+    x = np.zeros(int(1.3 * SR)); _add(x, ding(seed), 0, 1.0); _add(x, _ring([(2637, 6, 1.0), (5274, 9, 0.35)], 0.8, seed + 1, 0.1), 0.13, 0.8); _add(x, ding(seed + 2), 0.3, 0.4)
+    return _norm(x)
+
+
+def beep2(seed):
+    x = np.zeros(int(0.42 * SR)); t = _t(0.1); one = (np.sin(2 * np.pi * 1850 * t) + 0.25 * np.sin(2 * np.pi * 3700 * t)) * np.clip((0.1 - t) / 0.015, 0, 1)
+    for j in range(2):
+        _add(x, one, 0.17 * j)
+    return _norm(x)
+
+
+def wrong(seed):
+    t = _t(0.5); x = np.sign(np.sin(2 * np.pi * 148 * t)) + 0.6 * np.sign(np.sin(2 * np.pi * 157 * t)); return _edges(_norm(S._lp(x, 1500)), 0.01, 0.05)
+
+
+def cash(seed):
+    """Caja registradora."""
+    x = np.zeros(int(1.2 * SR)); _add(x, S.click(seed), 0, 0.7); _add(x, _lib("box", seed, S.knock(seed)), 0.05, 0.4)
+    for j, f in enumerate((2637, 3322)):
+        _add(x, _ring([(f, 5, 1.0), (f * 2.01, 8, 0.4)], 0.9, seed + j, 0.2), 0.14 + 0.06 * j, 0.9)
+    return _norm(x)
+
+
+def horn(seed):
+    """Claxon: dos toques cortos."""
+    x = np.zeros(int(0.75 * SR)); r = np.random.default_rng(seed); k = r.uniform(0.92, 1.1)
+    for a, d in ((0.0, 0.16), (0.27, 0.34)):
+        t = _t(d); s = sum(np.sin(2 * np.pi * f * k * h * t) / h for f in (392, 494) for h in (1, 2, 3, 4, 5)); _add(x, _edges(S._lp(s, 3000), 0.012, 0.04), a)
+    return _norm(x)
+
+
+def speaker(seed):
+    """Altavoz del autoservicio que se abre."""
+    from .sfx2 import radio_static
+    x = np.zeros(int(0.6 * SR)); _add(x, S.click(seed), 0, 0.8); _add(x, _edges(_norm(radio_static(0.42, seed)), 0.02, 0.08), 0.04, 0.6); _add(x, ding(seed), 0.02, 0.25)
+    return _norm(x)
+
+
+def slide_open(seed):
+    t = _t(0.38); x = np.concatenate([_edges(S._band(len(t), 350, 3200, seed) * np.sin(np.pi * t / 0.38) ** 0.6, 0.02, 0.05) * 0.7, np.zeros(int(0.2 * SR))]); _add(x, S.knock(seed), 0.36, 0.7)
+    return _norm(x)
+
+
+def shutter(seed):
+    x = np.zeros(int(0.35 * SR)); _add(x, S.click(seed), 0, 0.9); _add(x, S.click(seed + 1), 0.055, 0.6); _add(x, _sweep(3200, 7600, 0.24) * np.linspace(0.0, 1, int(0.24 * SR)), 0.08, 0.06)
+    return _norm(x)
+
+
+def bells(seed):
+    x = np.zeros(int(2.4 * SR))
+    for j, f in enumerate((523, 659, 784, 1046)):
+        _add(x, _ring([(f, 2.0, 1.0), (f * 2.0, 3, 0.5), (f * 2.76, 4.5, 0.35), (f * 5.4, 9, 0.15)], 1.5, seed + j, 0.15), 0.24 * j, 0.9 - 0.12 * j)
+    return _norm(x)
+
+
+def fall_whistle(seed, dur=0.9):
+    t = _t(dur); f = 1750 * (380 / 1750) ** (t / dur) * (1 + 0.012 * np.sin(2 * np.pi * 7 * t)); return _edges(_norm(np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.08 * S._band(len(t), 1500, 5000, seed)), 0.03, 0.03)
+
+
+def flop(seed):
+    t = _t(0.16); return _norm(S._band(len(t), 250, 2600, seed) * np.exp(-t * 34) + 0.6 * np.sin(2 * np.pi * (190 * t - 300 * t ** 2)) * np.exp(-t * 30))
+
+
+def salt(seed):
+    t = _t(0.11); return _norm(S._band(len(t), 3800, 11000, seed) * np.exp(-((t - 0.04) / 0.026) ** 2))
+
+
+def bark(seed):
+    x = np.zeros(int(0.62 * SR)); r = np.random.default_rng(seed); k = r.uniform(0.9, 1.15)
+    for a in (0.0, 0.3):
+        t = _t(0.16); f = k * (420 + 160 * np.sin(np.pi * t / 0.16) - 900 * t); _add(x, _voice(f, [(820, 260, 1.0), (1500, 350, 0.7), (2700, 500, 0.3)], 14, 0.45, seed) * np.sin(np.pi * np.clip(t / 0.16, 0, 1)) ** 0.5, a)
+    return _norm(x)
+
+
+def boing(seed):
+    from .sfx2 import boing as b
+    return _norm(b(seed))
+
+
+def jingle(seed):
+    """Sintonía de informativo: cuatro notas de metal y un golpe."""
+    x = np.zeros(int(1.5 * SR))
+    for j, (f, a, d) in enumerate(((392, 0.0, 0.16), (392, 0.17, 0.16), (523, 0.34, 0.18), (784, 0.53, 0.8))):
+        t = _t(d); v = sum(np.sin(2 * np.pi * f * h * q * t) / h ** 1.1 for h in range(1, 8) for q in (1.0, 1.004, 0.5)); _add(x, S._lp(v, 4200) * np.clip(t / 0.02, 0, 1) * np.exp(-t * (2.2 if d > 0.5 else 5)), a, 0.9)
+    _add(x, thud(seed), 0.53, 3.0)
+    return _norm(x)
+
+
+def feedback(seed):
+    """Acople del micrófono."""
+    t = _t(0.95); f = 2850 * (1 + 0.006 * np.sin(2 * np.pi * 5 * t)); e = np.clip(t / 0.3, 0, 1) ** 2 * np.clip((0.95 - t) / 0.12, 0, 1)
+    x = np.zeros(int(1.1 * SR)); _add(x, thump_mic(seed), 0, 0.8); _add(x, (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.3 * np.sin(4 * np.pi * np.cumsum(f) / SR)) * e, 0.08, 0.6)
+    return _norm(x)
+
+
+def thump_mic(seed):
+    t = _t(0.12); return _norm(np.sin(2 * np.pi * 110 * t) * np.exp(-t * 40) + 0.3 * S._band(len(t), 200, 2500, seed) * np.exp(-t * 60))
+
+
+def stretch(seed):
+    """Goma o tela que se estira."""
+    t = _t(0.55); f = 260 + 520 * (t / 0.55) ** 1.5; am = 0.4 + 0.6 * np.clip(np.sin(2 * np.pi * np.cumsum(28 + 40 * t / 0.55) / SR), 0, 1)
+    return _edges(_norm((np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.6 * S._band(len(t), 500, 3000, seed)) * am), 0.03, 0.04)
+
+
+# ------------------------------------------------------------------ fondos que duran lo que el plano
+def rattle(seed, dur):
+    """Puerta que tiembla en el marco."""
+    r = np.random.default_rng(seed); x = np.zeros(int(dur * SR)); a = 0.0
+    while a < dur:
+        m = min(int(0.045 * SR), len(x) - int(a * SR)); tt = np.arange(max(0, m)) / SR
+        if m > 8:
+            x[int(a * SR):int(a * SR) + m] += r.uniform(0.4, 1.0) * (S._band(m, 700, 4200, seed + int(a * 99)) * np.exp(-tt * 110) + 0.7 * np.sin(2 * np.pi * 205 * tt) * np.exp(-tt * 80))
+        a += r.uniform(0.045, 0.085)
+    return _norm(x)
+
+
+def scrape(seed, dur):
+    """Un edificio que se arrastra: roce grave, chinas y suelo que tiembla."""
+    n = int(dur * SR); r = np.random.default_rng(seed); x = S._band(n, 60, 520, seed) * S._lfo(n, 2.7, seed, 0.6) + 0.45 * S._band(n, 1100, 4200, seed + 1) * S._lfo(n, 6.5, seed + 1, 0.9) + 0.4 * np.sin(2 * np.pi * 43 * np.arange(n) / SR) * S._lfo(n, 4, seed + 2, 0.7)
+    for _ in range(int(dur * 14)):
+        a = int(r.uniform(0, max(1, n - 1500))); m = min(1300, n - a); x[a:a + m] += r.uniform(0.2, 0.6) * S._band(m, 1500, 6500, int(r.integers(1e6))) * np.exp(-np.arange(m) / SR * 90)
+    return _norm(x)
+
+
+def diesel(seed, dur):
+    n = int(dur * SR); t = np.arange(n) / SR; f = 37 * (1 + 0.04 * np.sin(2 * np.pi * 0.9 * t)); ph = np.cumsum(f) / SR; x = sum(np.sin(2 * np.pi * h * ph) / h ** 0.7 for h in range(1, 13)) * (0.7 + 0.3 * np.sin(2 * np.pi * ph / 2)) + 1.1 * S._band(n, 120, 1500, seed) * (0.5 + 0.5 * np.sin(2 * np.pi * 2 * ph))
+    return _norm(S._lp(x, 2400))
+
+
+def rotor(seed, dur):
+    n = int(dur * SR); t = np.arange(n) / SR; ph = (t * 11.5) % 1.0; x = S._band(n, 60, 950, seed) * np.exp(-ph * 5.5) + 0.5 * np.sin(2 * np.pi * 46 * t) * np.exp(-ph * 4) + 0.1 * np.sin(2 * np.pi * 910 * t)
+    return _norm(x)
+
+
+def fire(seed, dur):
+    n = int(dur * SR); return _norm(S.fire(n, seed)) if n > 2000 else np.zeros(max(1, n))
+
+
+def sizzle(seed, dur):
+    n = int(dur * SR); return _norm(S._band(n, 3200, 10500, seed) * S._lfo(n, 8, seed, 0.6) + 0.3 * S._band(n, 200, 900, seed + 1))
+
+
+def slurp(seed, dur):
+    n = int(dur * SR); t = np.arange(n) / SR; am = 0.35 + 0.65 * np.abs(np.sin(2 * np.pi * 10.5 * t + np.sin(2 * np.pi * 1.3 * t))); f = 900 + 500 * np.sin(2 * np.pi * 0.8 * t)
+    return _norm((S._band(n, 350, 2300, seed) + 0.5 * np.sin(2 * np.pi * np.cumsum(f) / SR) * S._band(n, 5, 60, seed + 1)) * am)
+
+
+def water(seed, dur):
+    from .sfx2 import rushing_water
+    return _norm(rushing_water(dur, seed))
+
+
+def birds(seed, dur):
+    r = np.random.default_rng(seed); x = np.zeros(int(dur * SR)); a = 0.08
+    while a < dur - 0.1:
+        f = r.uniform(2700, 4300)
+        for j in range(int(r.integers(2, 6))):
+            t = _t(r.uniform(0.045, 0.09)); d = len(t) / SR; k = r.choice([-1, 1]) * r.uniform(500, 1400); _add(x, np.sin(2 * np.pi * (f * t + k * t ** 2 / (2 * d))) * np.sin(np.pi * t / d) ** 1.2, a + j * r.uniform(0.09, 0.13), r.uniform(0.4, 1.0))
+        a += r.uniform(0.45, 0.95)
+    return _norm(x)
+
+
+def waves(seed, dur):
+    n = int(dur * SR); t = np.arange(n) / SR; return _norm(S._band(n, 150, 3800, seed, -0.5) * (0.3 + 0.7 * np.clip(np.sin(2 * np.pi * t / 3.4 + 0.6), 0, 1) ** 1.3))
+
+
+def belt(seed, dur):
+    n = int(dur * SR); t = np.arange(n) / SR; x = 0.6 * sum(np.sin(2 * np.pi * 96 * h * t) / h for h in (1, 2, 3, 5)) + 0.5 * S._band(n, 200, 1600, seed); 
+    for j in range(int(dur * 4.5)):
+        _add(x, S.knock(seed + j), j / 4.5, 0.55)
+    return _norm(x)
+
+
+def jet(seed, dur):
+    n = int(dur * SR); t = np.arange(n) / SR; return _norm(S._band(n, 40, 700, seed, -0.4) + 0.08 * np.sin(2 * np.pi * 1240 * t) + 0.3 * np.sin(2 * np.pi * 58 * t))
+
+
+def alarm(seed, dur):
+    n = int(dur * SR); t = np.arange(n) / SR; on = ((t * 3.2) % 1) < 0.5; return _norm(np.sin(2 * np.pi * 1480 * t) * on + 0.2 * np.sin(2 * np.pi * 2960 * t) * on)
+
+
+def static(seed, dur):
+    n = int(dur * SR); return _norm(S._band(n, 900, 9500, seed) * S._lfo(n, 12, seed, 0.5))
+
+
+def vacuum(seed, dur):
+    from .sfx2 import leaf_blower
+    return _norm(leaf_blower(dur, seed))
+
+
+def purr(seed, dur):
+    n = int(dur * SR); t = np.arange(n) / SR; return _norm(S._band(n, 70, 420, seed) * (0.5 + 0.5 * np.sin(2 * np.pi * 25 * t)) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 0.8 * t)))
+
+
+def siren(seed, dur):
+    from .sfx2 import siren as si
+    return _norm(si(dur, seed))
+
+
+def crackle_paper(seed, dur):
+    x = np.zeros(int(dur * SR)); a = 0.0; j = 0
+    while a < dur:
+        _add(x, crumple(seed + j), a, 0.9); a += 0.42; j += 1
+    return _norm(x)
+
+
+def printer(seed, dur):
+    """Impresora atascada: el carro va y viene y el papel no sale."""
+    n = int(dur * SR); t = np.arange(n) / SR; ph = (t * 3.1) % 1.0; f = np.where(ph < 0.5, 610, 780); x = 0.5 * np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * (ph % 0.5 < 0.42) + S._band(n, 1300, 6200, seed) * (0.35 + 0.65 * (ph % 0.5 < 0.1))
+    return _norm(S._lp(x, 5200))
+
+
+def gulls(seed, dur):
+    r = np.random.default_rng(seed); x = np.zeros(int(dur * SR)); a = 0.1
+    while a < dur - 0.15:
+        for j in range(int(r.integers(2, 4))):
+            d = r.uniform(0.2, 0.32); t = _t(d); f = r.uniform(1500, 1900) * (1 - 0.33 * (t / d) ** 1.4); _add(x, (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.5 * np.sin(4 * np.pi * np.cumsum(f) / SR) + 0.25 * np.sin(6 * np.pi * np.cumsum(f) / SR)) * np.sin(np.pi * t / d) ** 0.7, a + j * 0.3, 0.9 - 0.2 * j)
+        a += r.uniform(1.0, 1.6)
+    return _norm(x)
+
+
+def club_bass(seed, dur):
+    """El bar de al lado: bombo y bajo, como a través de la pared."""
+    x = np.zeros(int(dur * SR)); beat = 60 / 124
+    for j in range(int(dur / beat) + 1):
+        t = _t(0.3); _add(x, np.sin(2 * np.pi * (58 * t + 6 * np.exp(-t * 30) / 6)) * np.exp(-t * 9), j * beat, 1.0); tt = _t(0.2); _add(x, np.sin(2 * np.pi * (55 if j % 4 < 2 else 65.4) * tt) * np.exp(-tt * 6), (j + 0.5) * beat, 0.6)
+        n = int(0.05 * SR); _add(x, S._band(n, 5000, 11000, seed + j) * np.exp(-np.arange(n) / SR * 70), (j + 0.5) * beat, 0.22)
+    return _norm(x)
+
+
+def night(seed, dur):
+    return _norm(S.crickets(max(4000, int(dur * SR)), seed))
+
+
+def tick(seed, dur):
+    x = np.zeros(int(dur * SR))
+    for j in range(int(dur / 0.25) + 1):
+        _add(x, _ring([(2300 if j % 2 else 1750, 90, 1.0), (4100, 130, 0.4)], 0.08, seed + j, 0.5), 0.02 + 0.25 * j)
+    return _norm(x)
+
+
+def snore(seed, dur):
+    from .foley import snore as one
+    x = np.zeros(int(dur * SR)); a = 0.0
+    while a < dur - 0.3:
+        _add(x, one(seed), a); a += 1.9
+    return _norm(x)
+
+
+# ------------------------------------------------------------------ la gente
+VOWEL_A = [(780, 220, 1.0), (1250, 260, 0.7), (2600, 450, 0.25)]
+VOWEL_O = [(470, 160, 1.0), (880, 220, 0.6), (2400, 450, 0.18)]
+
+
+def _people(dur: float, seed: int, n: int, make) -> np.ndarray:
+    r = np.random.default_rng(seed); x = np.zeros(int(dur * SR))
+    for j in range(n):
+        v, at = make(r, j)
+        _add(x, _norm(v), at, r.uniform(0.35, 1.0))
+    return _norm(x)
+
+
+def cheer(seed, dur):
+    """Gritos de ánimo: muchas voces que suben («wooo») y palmas."""
+    def one(r, j):
+        d = min(dur, r.uniform(0.5, 1.1)); t = _t(d); f = r.uniform(230, 520) * (1 + 0.28 * np.sin(np.pi * t / d)) * (1 + 0.015 * np.sin(2 * np.pi * 6 * t)); return _voice(f, VOWEL_O if j % 3 else VOWEL_A, 14, 0.25, seed + j) * np.sin(np.pi * t / d) ** 0.6, r.uniform(0, max(0.01, dur - d * 0.6))
+    x = _people(dur, seed, int(7 + 6 * dur), one); a = S.applause(max(0.6, dur), seed); m = min(len(x), len(a)); x[:m] += 0.7 * a[:m]
+    return _edges(_norm(x), 0.05, 0.15)
+
+
+def crowd_laugh(seed, dur):
+    def one(r, j):
+        hz = r.uniform(4.4, 6.2); d = min(dur, r.uniform(0.7, 1.5)); t = _t(d); f = r.uniform(170, 390) * (1 - 0.22 * t / d); return _voice(f, VOWEL_A, 14, 0.3, seed + j) * np.clip(np.sin(2 * np.pi * hz * t), 0, 1) ** 0.7 * np.exp(-t * 0.9), r.uniform(0, max(0.01, dur - 0.5))
+    return _edges(_people(dur, seed, 9, one), 0.05, 0.15)
+
+
+def gasp(seed, dur=0.55):
+    def one(r, j):
+        t = _t(0.38); return S._band(len(t), 700, 5200, seed + j) * (t / 0.38) ** 1.6 * np.clip((0.38 - t) / 0.03, 0, 1), r.uniform(0, 0.09)
+    return _people(0.55, seed, 7, one)
+
+
+def screams(seed, dur):
+    def one(r, j):
+        d = min(dur, r.uniform(0.5, 1.2)); t = _t(d); f = r.uniform(430, 860) * (1 + 0.22 * np.sin(np.pi * t / d) + 0.03 * np.sin(2 * np.pi * 7 * t)); return _voice(f, VOWEL_A, 10, 0.3, seed + j) * np.sin(np.pi * t / d) ** 0.4, r.uniform(0, max(0.01, dur - d * 0.5))
+    return _edges(_people(dur, seed, int(5 + 4 * dur), one), 0.04, 0.15)
+
+
+def sobs(seed, dur):
+    def one(r, j):
+        d = min(dur, r.uniform(0.45, 0.8)); t = _t(d); f = r.uniform(290, 520) * (1.12 - 0.35 * t / d) * (1 + 0.03 * np.sin(2 * np.pi * 8 * t)); return _voice(f, VOWEL_O, 12, 0.35, seed + j) * np.abs(np.sin(np.pi * t / d * 3)) ** 0.7 * np.clip((d - t) / 0.1, 0, 1), r.uniform(0, max(0.01, dur - 0.4))
+    return _edges(_people(dur, seed, 7, one), 0.05, 0.15)
+
+
+# ------------------------------------------------------------------ grabaciones de verdad encima de la síntesis (25-12-2026)
+def _loud(x: np.ndarray, ref: float = 0.24) -> np.ndarray:
+    """Mismo volumen percibido para todos: los 80 ms más fuertes, a `ref` (sin pasar de 0,9 de pico). Así el volumen de cada `Cue` significa lo mismo."""
+    n = int(0.08 * SR); p = float(np.max(np.abs(x))) if len(x) else 0.0
+    if p < 1e-9:
+        return x
+    c = np.concatenate([[0.0], np.cumsum(x ** 2)]); r = math.sqrt(float(np.max(c[n:] - c[:-n])) / n) if len(x) > n else math.sqrt(float(np.mean(x ** 2)))
+    return x * min(0.9 / p, ref / max(r, 1e-9))
+
+
+def _tape_of(names, synth, extra=()):
+    """Golpe hecho con tomas grabadas [(nombre, segundo, volumen)] (Lumina SFX, `sfx_lib/NOTICE.md`) más lo que haga falta de síntesis; sin archivos o sin
+    ffmpeg, la síntesis entera de siempre."""
+    from . import sfx_lib
+
+    def f(seed):
+        got = [(sfx_lib.hit(n, seed + k, 0.9), t, g) for k, (n, t, g) in enumerate(names)]
+        if any(x is None for x, _, _ in got):
+            return synth(seed)
+        got += [(e(seed), t, g) for e, t, g in extra]; x = np.zeros(max(int(t * SR) + len(y) for y, t, _ in got))
+        for y, t, g in got:
+            _add(x, y, t, g)
+        return _norm(x)
+    f.synth = synth
+    return f
+
+
+def _bed_of(name, synth, mix: float = 0.0):
+    """Ambiente grabado en bucle, con la síntesis mezclada por debajo (`mix`)."""
+    from . import sfx_lib
+
+    def f(seed, dur):
+        like = synth(seed, dur); x = sfx_lib.bed(name, len(like), seed, like)
+        return like if x is like else _norm(x + mix * like)
+    f.synth = synth
+    return f
+
+
+def _foley(name: str, seed: int) -> np.ndarray:
+    from . import foley   # aquí dentro: foley.py también mira este módulo
+    return foley.MAKE[name](seed)
+
+
+HIT_SYNTH = {"clink": clink, "clatter": clatter, "hammer": hammer, "creak": creak, "thud": thud, "collapse": collapse, "quake": quake, "glass": glass, "crash": crash, "wood_crash": wood_crash,
+       "car_crash": car_crash, "pop": pop, "clunk": clunk, "lid": lid, "clang": clang, "slam": slam, "strike": strike, "flame": flame, "rip": rip, "tape": tape, "crumple": crumple,
+       "zipper": zipper, "burp": burp, "tv_on": tv_on, "tv_off": tv_off, "power_down": power_down, "power_up": power_up, "zap": zap, "ding": ding, "shop_bell": shop_bell, "beep2": beep2,
+       "wrong": wrong, "cash": cash, "horn": horn, "speaker": speaker, "slide_open": slide_open, "shutter": shutter, "bells": bells, "fall_whistle": fall_whistle, "flop": flop,
+       "salt": salt, "bark": bark, "boing": boing, "gasp": gasp, "sparkle": S.sparkle, "splash": lambda s: _norm(S.splash(s)), "whoosh": lambda s: _norm(S.whoosh(s, 0.45)), "gavel": lambda s: _norm(S.knock(s)), "jingle": jingle, "feedback": feedback, "stretch": stretch,
+       "crunch": lambda seed: _foley("crunch", seed)}
+LOOP_SYNTH = {"rattle": rattle, "scrape": scrape, "diesel": diesel, "rotor": rotor, "fire": fire, "sizzle": sizzle, "slurp": slurp, "water": water, "birds": birds, "waves": waves, "belt": belt,
+        "jet": jet, "alarm": alarm, "static": static, "vacuum": vacuum, "purr": purr, "siren": siren, "paper": crackle_paper, "printer": printer, "gulls": gulls, "club_bass": club_bass, "crickets": night, "tick": tick, "snore": snore, "cheer": cheer, "crowd_laugh": crowd_laugh, "screams": screams, "sobs": sobs}
+TAKES = {   # nombre: tomas grabadas [(toma, segundo, volumen)] y síntesis que se le suma
+    "slam": ([("door_slam", 0, 1.0)], [(thud, 0, 0.35)]), "clang": ([("cell_slam", 0, 1.0)], [(lambda s: _ring([(240, 3.2, 1.0), (410, 4, 0.8), (676, 5, 0.6), (1130, 7, 0.45)], 1.1, s, 0.0), 0.02, 0.3)]),
+    "creak": ([("creak", 0, 1.0)], []), "horn": ([("horn", 0, 1.0)], []), "zipper": ([("zipper", 0, 1.0)], []), "rip": ([("rip", 0, 1.0)], []), "crumple": ([("paper_bag", 0, 1.0)], [(crumple, 0.02, 0.35)]),
+    "bark": ([("bark", 0, 1.0)], []), "shutter": ([("shutter", 0, 1.0)], []), "flop": ([("flop", 0, 1.0)], []), "lid": ([("lid", 0, 1.0)], []), "clunk": ([("clunk", 0, 1.0)], [(thud, 0.0, 0.7)]),
+    "hammer": ([("hammer", 0, 1.0)], [(lambda s: _ring([(1180, 30, 0.6), (2460, 38, 0.5), (3900, 55, 0.3)], 0.3, s), 0.0, 0.3)]), "collapse": ([("collapse", 0, 1.0), ("rubble", 0.35, 0.7)], [(thud, 0.05, 0.6)]),
+    "car_crash": ([("car_crash", 0, 1.0)], []), "wood_crash": ([("planks", 0, 1.0), ("collapse", 0.05, 0.5)], [(thud, 0.0, 0.6)]), "quake": ([("quake", 0, 1.0)], [(lambda s: _norm(S.boom(s)), 0.0, 0.8)]),
+    "splash": ([("splash", 0, 1.0)], []), "cash": ([("till", 0, 1.0)], [(ding, 0.0, 0.7)]), "zap": ([("arc", 0, 1.0)], []), "slide_open": ([("slide", 0, 1.0)], []),
+    "crash": ([("smash", 0, 1.0), ("arc", 0.16, 0.3)], [(thud, 0, 0.6)]), "clink": ([("screw", 0, 1.0)], []), "clatter": ([("parts", 0, 1.0)], []), "glass": ([("shards", 0, 1.0)], []),
+    "bells": ([("bells", 0, 1.0)], []), "gasp": ([("gasp", 0, 1.0)], []), "flame": ([("flare", 0, 1.0)], []), "salt": ([("shaker", 0, 1.0)], []), "speaker": ([("intercom", 0, 1.0)], []),
+    "feedback": ([("feedback", 0, 1.0)], []), "stretch": ([("rubber", 0, 1.0)], [(stretch, 0.0, 0.3)]),
+}
+BEDS = {"diesel": ("earthmover", 0.0), "rotor": ("rotor", 0.0), "fire": ("blaze", 0.0), "siren": ("siren", 0.0), "waves": ("shore", 0.0), "water": ("hose", 0.0), "jet": ("jet", 0.0), "purr": ("purr", 0.0), "scrape": ("drag", 0.2),
+        "cheer": ("cheer", 0.0), "crowd_laugh": ("laughs", 0.0), "sobs": ("sobs", 0.0), "screams": ("screams", 0.0), "snore": ("snore", 0.0), "slurp": ("slurp", 0.0), "vacuum": ("vacuum", 0.0), "tick": ("tick", 0.0),
+        "birds": ("birds", 0.0), "gulls": ("gulls", 0.0), "belt": ("belt", 0.0), "rattle": ("rattle", 0.0), "printer": ("printer", 0.0), "crickets": ("crickets", 0.0), "alarm": ("buzzer", 0.0)}
+
+
+def meow(seed):
+    """Gata: «miau» que sube y cae (hay toma grabada)."""
+    t = _t(0.75); u = t / 0.75; f = 520 + 420 * np.sin(np.pi * np.clip(u * 1.15, 0, 1)) ** 0.8 - 160 * u
+    return _norm(_voice(f, [(900 + 500, 400, 1.0), (2600, 600, 0.5)], 12, 0.1, seed) * np.sin(np.pi * u) ** 0.6)
+
+
+HIT_SYNTH["meow"] = meow; TAKES["meow"] = ([("meow", 0, 1.0)], [])
+HIT = {n: (lambda f: lambda seed: _loud(f(seed)))(_tape_of(*[TAKES[n][0], fn, TAKES[n][1]]) if n in TAKES else fn) for n, fn in HIT_SYNTH.items()}
+LOOP = {n: _bed_of(BEDS[n][0], fn, BEDS[n][1]) if n in BEDS else fn for n, fn in LOOP_SYNTH.items()}
+# Lo que suena seguido bajo la voz tiene un techo de volumen MEDIO (25-12-2026): normalizar por el pico dejaba el arrastre de la cafetería, el
+# motor del camión o la cinta de maletas 8 dB por encima de los ambientes de siempre y se comían la narración.
+BED = {"water", "waves", "gulls", "birds", "crickets", "belt", "jet", "rotor", "printer", "fire", "purr", "snore", "rattle", "tick", "paper", "static"}
+BED_DB, LOUD_DB = -29.0, -26.0
+
+
+def bed_gain(name: str, x: np.ndarray, gain: float, together: int = 1) -> float:
+    """`together` = cuántos suenan a la vez en el plano: entre todos no pasan del techo."""
+    rms = float(np.sqrt(np.mean(x ** 2))) * gain if len(x) else 0.0; top = 10 ** ((BED_DB if name in BED else LOUD_DB) / 20) / max(1, together) ** 0.5
+    return gain * min(1.0, top / rms) if rms > 0 else gain
+
+
+Cue = tuple   # (nombre, segundo desde que entra el plano, volumen[, hasta]) — con LOOP, «hasta» = None dura lo que el plano
+
+
+# ------------------------------------------------------------------ qué suena en cada pieza (tiempos = los del render)
+def _cat(o: dict) -> list[Cue]:
+    of, t0 = o.get("of", "glass"), float(o.get("t0", 0.5))
+    if o.get("tip"):
+        return [("creak", t0, 0.3), ("wood_crash", t0 + 0.5, 0.6)]
+    if o.get("tape") and o.get("hold"):
+        return [("tape", 0.05, 0.34)]
+    if o.get("hold"):
+        return []
+    if o.get("topple"):
+        return [("creak", t0, 0.45), ("creak", t0 + 0.45, 0.45), ("quake", t0 + 1.2, 0.75), ("glass", t0 + 1.25, 0.3)]
+    if o.get("roll"):
+        return [("creak", t0, 0.25), ("whoosh", t0 + 0.35, 0.3), ("car_crash", t0 + 1.15, 0.5)]
+    if of == "moon":
+        return [("scrape", t0, 0.25, t0 + 0.4), ("fall_whistle", t0 + 0.35, 0.3), ("quake", t0 + 1.2, 0.75)]
+    top = 0.0 if o.get("table") is False else 0.82
+    tf = t0 + 0.3 + math.sqrt(2 * float(o.get("drop", top)) / 9.8) * float(o.get("slow", 1))   # = catPush: empuja 0,3 s y cae
+    return [("scrape", t0, 0.16, t0 + 0.32), ({"tv": "crash", "vase": "glass", "glass": "glass"}.get(of, "wood_crash"), tf, 0.6)]
+
+
+def cues(kind: str, o: dict, dur: float) -> list[Cue]:
+    """[(sonido, segundo, volumen[, hasta])] de una pieza del kit en un plano de `dur` segundos."""
+    g = o.get
+    if kind == "screw_row":
+        return [] if g("still") else [("clink", float(g("t0", 0.1)) + 0.2 + 0.075 * i, 0.3 if int(g("n", 9)) > 1 else 0.5) for i in range(int(g("n", 9)))]
+    if kind == "house_fall":
+        at = float(g("at", 0.75)); return [("creak", 0.12, 0.4), ("rattle", 0.15, 0.22, at), ("collapse", at, 0.8)]
+    if kind == "house_build":
+        return [c for t in BUILD_HITS for c in (("hammer", t, 0.5), ("pop", t + 0.04, 0.22))] + [("sparkle", BUILD_HITS[-1] + 0.25, 0.25)]
+    if kind == "wrap_table":
+        at = float(g("at", 0.6)); return [("paper", 0.0, 0.3, at), ("pop", at, 0.35), ("sparkle", at + 0.2, 0.2)]
+    if kind == "open_gift":
+        return [("rip", 0.02, 0.42), ("crumple", 0.3, 0.2)]
+    if kind == "stink_candle":
+        return [("strike", max(0.0, float(o["lit"]) - 0.22), 0.4), ("flame", float(o["lit"]), 0.25)] if "lit" in o else []
+    if kind == "kid_bike":
+        return ([("pop", float(o["at"]), 0.35), ("clatter", float(o["at"]) + 0.32, 0.42)] if "at" in o else [("clatter", 0.02, 0.36)]) if g("apart") else []
+    if kind == "bike_thing":
+        return [("rotor", 0.0, 0.3, None)] if g("of") == "heli" else [("creak", 0.05, 0.28), ("clink", 0.3, 0.2)]
+    if kind == "open_fridge":
+        return [("pop", 0.02, 0.22), ("clink", 0.1, 0.12)] + ([("creak", max(0.0, float(o["fall"]) - 0.25), 0.3), ("slam", float(o["fall"]) + 0.38, 0.6)] if "fall" in o else [])
+    if kind == "rubble_house":
+        return [("creak", max(0.0, float(o["door"]) - 0.2), 0.3), ("slam", float(o["door"]) + 0.5, 0.6)] if float(o.get("door", -1)) >= 0 else []   # `door` negativo: ya estaba en el suelo
+    if kind == "sunrise":
+        return [("birds", 0.25, 0.2, None)]
+    if kind == "cafe":
+        if g("slide"):
+            return [("scrape", 0.0, 0.42, None)]
+        if g("open"):
+            return [("creak", float(g("at", 0.25)), 0.22), ("shop_bell", float(g("at", 0.25)) + 0.12, 0.34)]
+        return [("rattle", 0.0, 0.3, None)] if g("push") else []
+    if kind == "bulldozer":
+        return [("diesel", 0.0, 0.34, None)]
+    if kind == "fire_stove":
+        return [("fire", 0.0, 0.32, None)]
+    if kind == "lava_plate":
+        return [("flame", 0.0, 0.35), ("sizzle", 0.0, 0.2, None)] + ([("crunch", float(g("bite")), 0.5)] if g("bite") else [])
+    if kind == "straw_tank":
+        return [("slurp", 0.0, 0.36, 1.25)]
+    if kind == "fire_truck" and o.get("hose") is False:   # pasa con la sirena, sin manguera
+        return [("siren", 0.0, 0.26, None), ("diesel", 0.0, 0.14, None)]
+    if kind == "fire_truck":
+        return [("water", 0.0, 0.3, None), ("siren", 0.0, 0.1, None)]
+    if kind == "dry_lake":
+        return [("flop", t, 0.2) for i in range(4) for n in range(1, 9) for t in [(n - i * 0.37) / 1.5] if 0.02 <= t < dur - 0.03]
+    if kind == "fire_breath":
+        return [("burp", 0.0, 0.62), ("flame", 0.12, 0.5), ("fire", 0.2, 0.25, None)]
+    if kind == "held_door":
+        return [("creak", float(o["shut"]), 0.22), ("slam", float(o["shut"]) + 0.26, 0.55)] if "shut" in o else []
+    if kind == "letter_card":
+        return [("crumple", 0.02, 0.2)]
+    if kind == "tv" and g("bad"):   # sin señal hasta que le da al botón
+        return [("static", 0.0, 0.2, float(o["fix"]))] + [("tv_off", float(o["fix"]), 0.42), ("tv_on", float(o["fix"]) + 0.3, 0.42)] if "fix" in o else [("static", 0.0, 0.2, None)]
+    if kind == "tv" and g("blink"):
+        return [("tv_off", 0.25, 0.42), ("tv_on", 0.8, 0.42)]
+    if kind == "mega_plug":
+        if g("pull"):
+            return [("creak", 0.02, 0.35), ("clunk", 0.4, 0.6), ("zap", 0.45, 0.35)]
+        return [("scrape", 0.05, 0.25, 0.4), ("clunk", 0.6, 0.65), ("zap", 0.62, 0.35)] if g("push") else []
+    if kind == "earth_lights":
+        return [("power_up", 0.15, 0.5)] if g("on") else [("power_down", 0.15, 0.55)]
+    if kind == "cat_push":
+        return _cat(o)
+    if kind == "ship_deck":
+        return [("waves", 0.0, 0.2, None)]
+    if kind == "cell_bars":
+        return [("clang", 0.02, 0.34)]
+    if kind == "checkin_scale":
+        return [("ding", 0.35, 0.3)] if g("ok") else [("beep2", 0.3, 0.3), ("wrong", 0.62, 0.2)]
+    if kind == "suitcase":
+        return [("zipper", 0.0, 0.34)] if g("open") else []
+    if kind == "metal_gate":
+        return [("alarm", 0.0, 0.16, None)] if g("stuck") else [("alarm", 0.25, 0.14, 1.2), ("boing", 0.2, 0.3)]
+    if kind == "bag_belt":
+        return [("belt", 0.0, 0.14, None)]
+    if kind == "cargo_hold":
+        return [("jet", 0.0, 0.24, None)]
+    if kind == "order_can":
+        return ([] if g("up") else [("lid", 0.05, 0.34)]) + [("speaker", 0.12, 0.3)] if g("who") else []
+    if kind == "home_window":
+        return [("slide_open", 0.0, 0.26)]
+    if kind == "crab":
+        return [("clink", 0.2 + 0.31 * j, 0.1) for j in range(int(max(1, dur / 0.31)))][:6]
+    if kind == "water":
+        return [("waves", 0.0, 0.16, None)]
+    if kind == "printer_stand":
+        return [("printer", 0.0, 0.16, None)]
+    if kind == "speaker_stack":
+        return [("club_bass", 0.0, 0.26, None)]
+    if kind == "news_desk":
+        return [("jingle", 0.0, 0.34)]
+    return []
+
+
+CROWD_SOUND = {"cheer": ("cheer", 0.2), "chant": ("cheer", 0.2), "lift": ("cheer", 0.2), "dance": ("cheer", 0.1), "laugh": ("crowd_laugh", 0.2), "panic": ("screams", 0.16),
+               "flee": ("screams", 0.18), "cry": ("sobs", 0.2)}
+
+
+@functools.lru_cache(maxsize=1)
+def _places() -> dict:
+    return {p["name"]: p.get("props") or [] for p in json.loads(PLACES_FILE.read_text(encoding="utf-8"))["places"]}
+
+
+# Lo que solo suena al LLEGAR (se cierra la reja, se abre la ventana, salta la tapa): si el plano anterior ya lo enseñaba, está puesto y calla.
+ENTER = {"cell_bars", "home_window", "order_can", "letter_card", "open_fridge", "news_desk"}
+
+
+def kinds_in(bg: str) -> set[str]:
+    return {str(pr[0]) for pr in _places().get(bg[5:] if bg.startswith("toon_") else bg, [])}
+
+
+def beat_cues(b: dict, bg: str, dur: float, before: str = "") -> list[Cue]:
+    """Todo lo que suena en un beat: sus piezas, su gente, los gestos nuevos y lo que pida el guion (`snd`). `before` = sitio del plano anterior."""
+    out: list[Cue] = []; was = kinds_in(before) if before else set()
+    if not b.get("mute_set"):
+        seen: set[str] = set()
+        for pr in _places().get(bg[5:] if bg.startswith("toon_") else bg, []):
+            kind, o = str(pr[0]), (pr[4] if len(pr) > 4 and isinstance(pr[4], dict) else {})
+            if kind in seen and kind in ("crab", "bag_belt", "suitcase", "home_window", "speaker_stack", "water", "scroller", "cat_push"):
+                continue
+            seen.add(kind)
+            if kind not in ENTER or kind not in was:
+                out += cues(kind, o, dur)
+    act = str(b.get("crowd") or "").partition(":")[0]
+    if act == "stare":
+        out.append(("gasp", 0.04, 0.26))
+    elif act == "clap":
+        out.append(("cheer", 0.0, 0.14, None))
+    elif act in CROWD_SOUND:
+        out.append((CROWD_SOUND[act][0], 0.0, CROWD_SOUND[act][1], None))
+    g = b.get("graphic")
+    for m in [x for x in (g if isinstance(g, list) else [g]) if isinstance(x, dict) and x.get("type") == "mascot"][:2]:
+        pose = m.get("pose")
+        if pose == "hammer" and not any(c[0] == "hammer" for c in out):
+            out += [("hammer", (n + HAMMER_HIT) / HAMMER_HZ, 0.42) for n in range(8)]
+        elif pose == "work" and not any(c[0] == "paper" for c in out):
+            out += [("clatter", 0.1, 0.14)]
+        elif pose == "sprinkle":
+            out += [("salt", 0.24 + 2 * math.pi / SALT_W * n, 0.26) for n in range(9)]
+        elif pose == "finger_pull":
+            pass   # la puerta ya suena
+        bl = m.get("belly")
+        if isinstance(bl, list) and bl[1] > bl[0]:   # la tripa que se llena: goma que se estira y un «boing» al acabar
+            out += [("stretch", 0.12, 0.2), ("boing", 0.12 + (float(bl[2]) if len(bl) > 2 else 1.2), 0.16)]
+        if m.get("take") == "fire_ears":
+            out += [("flame", 0.0, 0.5), ("fire", 0.1, 0.24, None)]
+    cn = b.get("count")
+    if cn:   # la cuenta: un golpecito por número (mismos tiempos que `countAt` en InfoScene.tsx)
+        n = abs(cn[1] - cn[0]) + 1; step = max(0.07, (dur - 0.3) / n); out += [("pop", round(0.08 + i * step, 3), 0.2 if i < n - 1 else 0.36) for i in range(n)]
+    for q in b.get("snd") or []:
+        name, at = str(q[0]), float(q[1]) if len(q) > 1 else 0.0; gain = float(q[2]) if len(q) > 2 else (0.25 if name in LOOP else 0.4)
+        out.append((name, at, gain, float(q[3]) if len(q) > 3 and q[3] is not None else None) if name in LOOP else (name, at, gain))
+    return out
+
+
+def last_bg(scene: dict) -> str:
+    v = scene.get("visual") or {}; beats = v.get("beats") or []
+    return str((beats[-1].get("bg") if beats else None) or v.get("bg") or "")
+
+
+def place(buf: np.ndarray, scene: dict, si: int, fps: int, before: str = "") -> list[tuple[float, str]]:
+    """Pone los sonidos del sitio en una escena 3D (`before` = sitio con el que acabó la anterior). Devuelve [(segundo, sonido)] para las pruebas."""
+    v = scene.get("visual") or {}; beats = v.get("beats") or []; start, total = scene["start"] / fps, scene["frames"] / fps; done: list[tuple[float, str]] = []
+    spans = []
+    for k, b in enumerate(beats):
+        a = float(b.get("at", 0.0)); z = float(beats[k + 1].get("at", 0.0)) if k + 1 < len(beats) else total; bg = str(b.get("bg") or v.get("bg") or "")
+        spans.append((a, z, beat_cues(b, bg, z - a, before) if bg.startswith("toon_") and z - a >= 0.2 else [])); before = bg
+    for k, (a, z, cs) in enumerate(spans):
+        prev = {c[0] for c in spans[k - 1][2] if len(c) > 3 and c[3] is None} if k else set(); nxt = {c[0] for c in spans[k + 1][2] if len(c) > 3 and c[3] is None} if k + 1 < len(spans) else set()
+        for n, c in enumerate(cs):
+            name, t0, gain = c[0], float(c[1]), float(c[2]); at = a + t0; seed = 8300 + si * 61 + k * 11 + n
+            if at >= z - 0.04:
+                continue
+            if name in LOOP:
+                end = z if len(c) < 4 or c[3] is None else min(z, a + float(c[3])); dur = end - at
+                if dur < 0.12:
+                    continue
+                full = len(c) > 3 and c[3] is None; tail = 0.0 if full and name in nxt else 0.1
+                x = LOOP[name](seed, dur + tail)
+                if dur >= 0.8:                       # los golpes de voz cortos (un grito, un «oh») sí pueden asomar
+                    gain = bed_gain(name, x, gain, sum(q[0] in LOOP for q in cs))
+                x = _edges(x, 0.004 if full and name in prev else 0.07, 0.004 if full and name in nxt else 0.16)
+            else:
+                x = HIT[name](seed)
+                room = z - at + 0.3   # un golpe no se mete en el plano siguiente más que la cola
+                if len(x) > room * SR:
+                    x = _edges(x[: int(room * SR)], 0.001, 0.25)
+            S._place(buf, x, start + at, gain, 0.0 if name in LOOP else 0.12 * math.sin(seed)); done.append((round(start + at, 2), name))
+    return done

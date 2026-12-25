@@ -112,8 +112,32 @@ MAKE = {"slap": slap, "thump": thump, "pow": pow_, "smooch": smooch, "crunch": c
         "chatter": chatter, "scribble": scribble, "swish": swish}
 
 
-def events(pose: str, dur: float, *, pair: bool = False, prop: str | None = None, first: bool = False) -> list[tuple[float, str, float]]:
-    """[(segundo del GESTO, sonido, volumen)] de un gesto que dura `dur`. `first`: el gesto acaba de empezar (no venía del beat anterior)."""
+# Cuántas maneras hay de hacer cada gesto, contando la de siempre (= Attitudes.ts VARIANTS), y cuáles solo valen si está solo.
+VARIANTS = {"cheer": 4, "recoil": 3, "facepalm": 3, "laugh": 3}
+SOLO_VARIANTS = {("facepalm", 1)}
+
+
+def variety_seed(beats: list[dict]) -> int:
+    """Por dónde empieza la variedad de gestos del vídeo (= InfoScene.varietySeed)."""
+    b = beats[0] if beats else {}
+    return sum(ord(c) for c in f"{b.get('head') or ''}{b.get('hi') or ''}") % 97
+
+
+def variant(pose: str, start: int, *, pair: bool = False, prop: str | None = None) -> int:
+    """Qué versión del gesto se ve (0 = la de siempre; = Attitudes.variantOf)."""
+    n = VARIANTS.get(pose, 1)
+    if n == 1 or prop:
+        return 0
+    for i in range(n):
+        v = (start + i) % n
+        if not (pair and (pose, v) in SOLO_VARIANTS):
+            return v
+    return 0
+
+
+def events(pose: str, dur: float, *, pair: bool = False, prop: str | None = None, first: bool = False, var: int = 0) -> list[tuple[float, str, float]]:
+    """[(segundo del GESTO, sonido, volumen)] de un gesto que dura `dur`. `first`: el gesto acaba de empezar (no venía del beat anterior).
+    `var`: qué versión del gesto se ve (`variant`)."""
     out: list[tuple[float, str, float]] = []
 
     def rep(t0: float, step: float, name: str, gain: float, top: int = MAX_REPS) -> None:
@@ -137,10 +161,17 @@ def events(pose: str, dur: float, *, pair: bool = False, prop: str | None = None
     elif pose == "shake":   # le sacude: un golpe sordo por vaivén (Gestures.SHAKE_W)
         rep(0.12, 2 * math.pi / SHAKE_W, "thump", 0.13, 6)
     elif pose == "facepalm":
-        out.append((0.3, "slap", 0.2))
+        if var != 2:   # pellizcarse la nariz no suena
+            out.append((0.3, "slap", 0.2))
+    elif pose == "recoil" and var == 1:   # salto del susto: despega y cae
+        out += [(0.04, "swish", 0.15), (0.45, "thump", 0.2)]
     elif pose == "clap" and not prop:
         rep(math.pi / 2 / CLAP_W, math.pi / CLAP_W, "slap", 0.2, 8)
-    elif pose == "cheer":
+    elif pose == "cheer" and var == 1:   # «¡sí!»: el puño que baja
+        rep(0.25, 0.95, "swish", 0.13, 3)
+    elif pose == "cheer" and var == 3:   # encogido y… salta
+        rep(0.62, 1.75, "swish", 0.13, 2); rep(1.02, 1.75, "thump", 0.12, 2)
+    elif pose == "cheer" and var == 0:
         rep(math.pi / HOP_W, math.pi / HOP_W, "thump", 0.07, 5)
     elif pose == "jump":
         rep(0.18, 1.0, "swish", 0.13, 3); rep(0.78, 1.0, "thump", 0.2, 3)
@@ -173,7 +204,12 @@ def place(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[float, 
     start, total = scene["start"] / fps, scene["frames"] / fps
     done: list[tuple[float, str]] = []
     prev: dict[int, str] = {}
+    base, used = variety_seed(beats), {}   # veces que ha salido ya cada gesto (= InfoScene, `_nth`)
     for k, b in enumerate(beats):
+        nth: dict[int, int] = {}
+        for x in (b.get("graphic") if isinstance(b.get("graphic"), list) else [b.get("graphic")]):
+            if isinstance(x, dict) and x.get("type") == "mascot":
+                key = (str(x.get("who") or "earl") != "earl", x.get("pose")); used[key] = used.get(key, -1) + 1; nth[id(x)] = used[key]
         a = float(b.get("at", 0.0))
         z = float(beats[k + 1].get("at", 0.0)) if k + 1 < len(beats) else total
         if b.get("insert") or b.get("freeze") or z - a < 0.2 or not str(b.get("bg") or v.get("bg") or "").startswith("toon_"):
@@ -188,7 +224,8 @@ def place(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[float, 
             if both and j:
                 continue
             pan = max(-0.35, min(0.35, (float(m.get("x") or 0.5) - 0.5) * 0.8))
-            for n, (t, name, gain) in enumerate(events(pose, (z - a) + lead, pair=len(who) > 1, prop=m.get("prop"), first=prev.get(j) != pose)):
+            for n, (t, name, gain) in enumerate(events(pose, (z - a) + lead, pair=len(who) > 1, prop=m.get("prop"), first=prev.get(j) != pose,
+                                                          var=variant(pose, base + nth.get(id(m), 0), pair=len(who) > 1, prop=m.get("prop")))):
                 at = a + (t - lead) * slow
                 if at < a - 0.02 or at >= z - 0.02:
                     continue

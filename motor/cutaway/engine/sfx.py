@@ -810,6 +810,8 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, c
             _toon_foley(buf, s, si, fps)
             from . import foley
             foley.place(buf, s, si, fps)   # sonido de los gestos (24-12-2026)
+            from . import piece_sounds
+            piece_sounds.place(buf, s, si, fps, piece_sounds.last_bg(scenes[si - 1]) if si else "")   # lo que pasa en el sitio y la gente (25-12-2026)
             _toon_stage(buf, s, si, fps)
             _toon_viral(buf, s, si, fps)
         if v.get("kind") == "info":   # cada cambio de titular: barrido suave; golpes en tonos de alarma y en impactos
@@ -847,10 +849,20 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, c
     if punch:   # punch_sfx (18-12-2026): efecto de dibujos en la palabra del remate
         from cutaway.engine import stings
         stings.place(buf, scenes, fps, loop)
-    peak = np.abs(buf).max()
-    if peak > 0:
-        buf *= 0.5 / peak if peak > 0.5 else 1.0
-    return buf[: int(duration * SR)]
+    return limit(buf[: int(duration * SR)])
+
+
+LIMIT_TOP, LIMIT_KNEE = 0.5, 0.34
+
+
+def limit(buf: np.ndarray) -> np.ndarray:
+    """Tope suave de la pista de efectos (25-12-2026). Antes, si un solo golpe pasaba de 0,5 se bajaba la pista ENTERA en proporción: el
+    derrumbe de una casa dejaba casi mudos los pasos, las palmadas y las puertas de todo el vídeo. Ahora solo se aplasta el pico."""
+    a = np.abs(buf); over = a > LIMIT_KNEE
+    if over.any():
+        w = LIMIT_TOP - LIMIT_KNEE
+        buf[over] = np.sign(buf[over]) * (LIMIT_KNEE + w * np.tanh((a[over] - LIMIT_KNEE) / w))
+    return buf
 
 
 def write(scenes: list[dict], fps: int, duration: float, dest: Path, *, cam_sfx: bool = False, punch: bool = False, loop: bool = False) -> Path:

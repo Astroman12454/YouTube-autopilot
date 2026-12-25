@@ -182,8 +182,9 @@ def _look_errors(ep: dict, x: dict) -> list[str]:
         nf = len(faces)
         if x["camera"] == "closeup" and (nf < 2 or nf * 3 > len(beats) or any(b - a < 3 for a, b in zip(faces, faces[1:]))):
             errs.append(f"exp.camera closeup: cam «face» en 2 o más beats y como mucho 1 de cada 3 (hay {nf} de {len(beats)})")
-        if x["camera"] == "normal" and nf:
-            errs.append("exp.camera normal: sin cam «face» (eso es camera closeup)")
+        # desde el 23-12-2026 todo vídeo puede llevar un primer plano en la reacción del remate; con dos o más ya es `closeup`
+        if x["camera"] == "normal" and nf > (1 if str(ep.get("episode_id", ""))[:10] >= "2026-12-23" else 0):
+            errs.append("exp.camera normal: como mucho un cam «face» (dos o más es camera closeup)")
     if "frame" in x and (ep.get("frame") == "rec") != (x["frame"] == "rec"):
         errs.append("exp.frame rec: \"frame\": \"rec\"" if x["frame"] == "rec" else "exp.frame none: sin \"frame\"")
     if "hud" in x:

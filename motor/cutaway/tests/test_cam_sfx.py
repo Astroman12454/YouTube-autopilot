@@ -12,6 +12,8 @@ def _scene(start, *beats, frames=90):
 def _without_beds(monkeypatch):
     # Comprobar la forma de onda aislada, sin el viento ambiental.
     monkeypatch.setattr(sfx, "scene_layers", lambda _: {"beds": [], "events": []})
+    from cutaway.engine import piece_sounds
+    monkeypatch.setattr(piece_sounds, "place", lambda *a, **k: None)   # ni lo que suena en el sitio desde el segundo 0 (25-12-2026: la discoteca lleva su gente)
 
 
 def test_whip_uses_timed_beats_including_scene_cuts_but_skips_opener(monkeypatch):
@@ -53,7 +55,8 @@ def test_punchline_follows_spoken_word_not_cut_or_previous_occurrence(monkeypatc
     assert not sfx.build(tl["scenes"], 30, 3, cam_sfx=True).any()
 
 
-def test_cam_sfx_is_opt_in_and_only_for_toon_scenes():
+def test_cam_sfx_is_opt_in_and_only_for_toon_scenes(monkeypatch):
+    _without_beds(monkeypatch)
     scenes = [_scene(0, {"cam": "track"}, {"cam": "crash", "at": 1.2, "insert": "tip"})]
     base = sfx.build(scenes, 30, 3)
     np.testing.assert_array_equal(base, sfx.build(scenes, 30, 3, cam_sfx=False))

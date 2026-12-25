@@ -2,6 +2,7 @@
  *  titular y la cabeza mide 1080 × 270 (y 622–892), pero el GPS, la reseña, la encuesta, la gráfica, el periódico y el mapa se dibujaban
  *  encogidos a la mitad con letras de 20–25 px: en un móvil no se leían. Aquí cada uno está pensado para esa franja, a lo ancho y con letras de
  *  44 px o más; el chat del directo y el «escribiendo…» dejan los lados y vienen también a la franja. */
+import { CardInk } from "./Overlays2D";
 import React from "react";
 import { EASE, clamp } from "./util";
 
@@ -18,7 +19,7 @@ const Band: React.FC<{ k: number; tilt?: number; dx?: number; children: React.Re
 export const GpsCard: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
   const k = EASE.out(clamp(bt / 0.2)), turn = bt * 420 + Math.sin(bt * 7) * 40, blink = Math.floor(bt * 3) % 2 === 0, tx = text.toUpperCase().slice(0, 18), px = fitPx(tx, 510, 86), roll = (bt * 60) % 90;
   return <Band k={k}>
-    <rect x={-450} y={-124} width={900} height={248} rx={34} fill="#1d1d22" stroke="#5a5a64" strokeWidth={8} />
+    <CardInk x={-450} y={-124} w={900} h={248} r={34} /><rect x={-450} y={-124} width={900} height={248} rx={34} fill="#1d1d22" stroke="#5a5a64" strokeWidth={8} />
     <clipPath id="gpsclip"><rect x={-428} y={-102} width={270} height={204} rx={20} /></clipPath>
     <g clipPath="url(#gpsclip)"><rect x={-428} y={-102} width={270} height={204} fill="#9bd4a0" />
       {[0, 1, 2, 3].map((i) => <path key={i} d={`M -440 ${-150 + i * 90 + roll} Q -300 ${-190 + i * 90 + roll} -140 ${-130 + i * 90 + roll}`} stroke="#fff" strokeWidth={20} fill="none" />)}
@@ -45,7 +46,7 @@ export const Poll: React.FC<{ q: string; a: string[]; win: number; bt: number }>
   return <Band k={k} tilt={-1.5}>
     <rect x={-430} y={-133} width={860} height={266} rx={36} fill="#fff" stroke="#1d1d22" strokeWidth={8} /><Txt s={Q} y={-74} px={fitPx(Q, 780, 54)} />
     {ans.map((t, i) => <g key={i} transform={`translate(0,${-46 + i * 84})`}>
-      <rect x={-396} y={0} width={792} height={72} rx={36} fill="#e9e6ee" /><rect x={-396} y={0} width={Math.max(72, (792 * pct(i)) / 100)} height={72} rx={36} fill={i === win ? "#7b3cff" : "#c0b8d2"} />
+      <rect x={-396} y={0} width={792} height={72} rx={36} fill="#e9e6ee" /><rect x={-396} y={0} width={Math.max(72, (720 * pct(i)) / 100)} height={72} rx={36} fill={i === win ? "#7b3cff" : "#c0b8d2"} />
       <Txt s={String(t).toUpperCase().slice(0, 13)} x={-366} y={52} px={46} a="start" fill={i === win && pct(i) > 25 ? "#fff" : "#1d1d22"} /><Txt s={`${pct(i)}%`} x={370} y={52} px={46} a="end" stroke="#fff" /></g>)}
   </Band>;
 };
@@ -56,7 +57,7 @@ export const StockChart: React.FC<{ kind: string; bt: number }> = ({ kind, bt })
   const m = Math.max(1, Math.round(k * n)), vis = pts.slice(0, m + 1), last = vis[vis.length - 1], prev = vis[vis.length - 2] ?? last, col = up ? "#2bd46a" : "#ff3b3b", ang = (Math.atan2(last[1] - prev[1], last[0] - prev[0]) * 180) / Math.PI;
   const lab = up ? "▲ +4,200%" : kind === "crash" ? "▼ -99.9%" : "▼ -62%", lx = up ? -418 : 418, shake = kind === "crash" && bt > 1 ? 5 * Math.exp(-(bt - 1) * 4) * Math.sin(bt * 70) : 0;
   return <Band k={EASE.out(clamp(bt / 0.15))} dx={shake}>
-    <rect x={-450} y={-132} width={900} height={264} rx={30} fill="#0d1420" opacity={0.95} stroke={col} strokeWidth={6} />
+    <CardInk x={-450} y={-132} w={900} h={264} r={30} /><rect x={-450} y={-132} width={900} height={264} rx={30} fill="#0d1420" stroke={col} strokeWidth={8} />
     {[0, 1, 2, 3].map((i) => <line key={i} x1={-425} x2={425} y1={-84 + i * 56} y2={-84 + i * 56} stroke="#24324a" strokeWidth={3} />)}
     <polygon points={[...vis, [last[0], 112], [vis[0][0], 112]].map((p) => p.join(",")).join(" ")} fill={col} opacity={0.18} />
     <polyline points={vis.map((p) => p.join(",")).join(" ")} fill="none" stroke={col} strokeWidth={14} strokeLinejoin="round" strokeLinecap="round" /><polygon points="-8,-30 50,0 -8,30" fill={col} transform={`translate(${last[0]},${last[1]}) rotate(${ang})`} />
@@ -93,7 +94,7 @@ export const LiveChat: React.FC<{ msgs: string[]; bt: number }> = ({ msgs, bt })
   const NAMES = ["xXgamerXx", "taco_luvr", "mom_of_3", "chad99", "bigdawg", "kevin", "user8812", "nana_rose"], COLS = ["#ff6b6b", "#5bb9ff", "#ffc21a", "#5be07a", "#d08dff", "#ff9a4d"];
   const ms = msgs.slice(0, 6), n = Math.min(ms.length, Math.floor(Math.max(0, bt - 0.15) / 0.35) + (bt >= 0.15 ? 1 : 0)), k = EASE.out(clamp(bt / 0.2));
   return <Band k={k}>
-    <rect x={-450} y={-134} width={900} height={268} rx={28} fill="#101014" opacity={0.86} /><rect x={-430} y={-118} width={112} height={50} rx={10} fill="#e8202c" /><Txt s="LIVE" x={-374} y={-80} px={36} fill="#fff" />
+    <CardInk x={-450} y={-134} w={900} h={268} r={28} /><rect x={-450} y={-134} width={900} height={268} rx={28} fill="#23252f" /><rect x={-430} y={-118} width={112} height={50} rx={10} fill="#e8202c" /><Txt s="LIVE" x={-374} y={-80} px={36} fill="#fff" />
     <circle cx={-288} cy={-93} r={10} fill="#e8202c" opacity={0.4 + 0.6 * Math.abs(Math.sin(bt * 5))} /><Txt s={`${(12400 + Math.floor(bt * 3100)).toLocaleString("en-US")} WATCHING`} x={-266} y={-80} px={34} fill="#cfcfd6" a="start" />
     {ms.slice(Math.max(0, n - 3), n).map((m, i, arr) => { const j = ms.indexOf(m), y = 112 - (arr.length - 1 - i) * 62, fresh = clamp((bt - 0.15 - j * 0.35) / 0.15), nm = NAMES[(j * 3 + msgs.length) % NAMES.length], t = String(m).slice(0, 24), px = Math.min(46, Math.floor(840 / ((nm.length * 0.62 + t.length * 0.66) || 1)));
       return <text key={j} x={-426} y={y + (1 - fresh) * 30} opacity={fresh} fontFamily="Montserrat" fontWeight={900} fontSize={px}><tspan fill={COLS[j % COLS.length]}>{nm} </tspan><tspan fill="#fff">{t}</tspan></text>; })}
@@ -106,7 +107,7 @@ export const Typing: React.FC<{ who: string; bt: number }> = ({ who, bt }) => {
     <circle cx={-352} cy={-44} r={62} fill="#ff7ab4" stroke="#fff" strokeWidth={8} /><Txt s={nm[0] ?? "?"} x={-352} y={-20} px={70} fill="#fff" />
     <path d="M -262 -44 L -296 -14 L -236 -4 Z" fill="#f2f2f6" /><rect x={-262} y={-124} width={380} height={150} rx={75} fill="#f2f2f6" stroke="#1d1d22" strokeWidth={6} />
     {[0, 1, 2].map((i) => <circle key={i} cx={-162 + i * 90} cy={-49 - 22 * Math.max(0, Math.sin(bt * 9 - i * 0.9))} r={25} fill="#7a7a86" />)}
-    <rect x={-440} y={46} width={880} height={80} rx={40} fill="#101014" opacity={0.86} /><Txt s={tx} y={46 + 40 + px * 0.36} px={px} fill="#fff" />
+    <CardInk x={-440} y={46} w={880} h={80} r={40} /><rect x={-440} y={46} width={880} height={80} rx={40} fill="#23252f" /><Txt s={tx} y={46 + 40 + px * 0.36} px={px} fill="#fff" />
   </Band>;
 };
 /** Logro desbloqueado (`"achievement": "ATE THE MYSTERY SAMPLE"`): aviso de consola que baja por arriba, sin pisar la cuenta atrás. */
@@ -114,7 +115,7 @@ export const Achievement: React.FC<{ text: string; bt: number }> = ({ text, bt }
   const k = EASE.out(clamp((bt - 0.1) / 0.25)) * (1 - EASE.inOut(clamp((bt - 2.4) / 0.3))), tx = text.toUpperCase().slice(0, 30), sh = clamp((bt - 0.45) / 0.6);
   return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2 - 56},${OVER_TOP_Y - 240 * (1 - k)})`} opacity={k}>
     <clipPath id="achclip"><rect x={-430} y={-70} width={860} height={140} rx={70} /></clipPath>
-    <rect x={-430} y={-70} width={860} height={140} rx={70} fill="#1d1d22" opacity={0.95} stroke="#3ad06a" strokeWidth={6} /><g clipPath="url(#achclip)"><rect x={-600 + 1200 * sh} y={-90} width={60} height={190} fill="#fff" opacity={0.18} transform="skewX(-20)" /></g>
+    <CardInk x={-430} y={-70} w={860} h={140} r={70} /><rect x={-430} y={-70} width={860} height={140} rx={70} fill="#1d1d22" stroke="#3ad06a" strokeWidth={8} /><g clipPath="url(#achclip)"><rect x={-600 + 1200 * sh} y={-90} width={60} height={190} fill="#fff" opacity={0.18} transform="skewX(-20)" /></g>
     <circle cx={-362} cy={0} r={54} fill="#3ad06a" /><path d="M -388 -30 L -336 -30 L -340 2 Q -344 18 -362 20 Q -380 18 -384 2 Z M -368 20 L -356 20 L -356 32 L -342 38 L -382 38 L -368 32 Z" fill="#ffd23a" stroke="#1d1d22" strokeWidth={4} strokeLinejoin="round" />
     <Txt s="ACHIEVEMENT UNLOCKED" x={-290} y={-14} px={34} fill="#9ae8b0" a="start" /><Txt s={tx} x={-290} y={40} px={fitPx(tx, 680, 50)} fill="#fff" a="start" />
   </g></svg>;
@@ -124,7 +125,8 @@ export const OVER_TOP_Y = 235;
 /** Recibo que se imprime línea a línea (`"receipt": [["PRETZEL", "$9"], …]`), pegado al borde derecho: con el protagonista en el centro deja la cara libre. */
 export const Receipt: React.FC<{ items: [string, string][]; bt: number }> = ({ items, bt }) => {
   const its = items.slice(0, 5), shown = Math.min(its.length, Math.floor(bt / 0.3) + 1), u = clamp((bt - (shown - 1) * 0.3) / 0.16), row = its.length > 3 ? 56 : 64, h = 104 + (shown - 1 + u) * row, W2 = 188;   // estrecho y pegado al borde: ni con cinco líneas pisa la gorra
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW - W2 - 6},606) rotate(2)`}>
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW - W2 - 26},606) rotate(2)`}>
+    <path d={`M ${-W2} 0 H ${W2} V ${h} ${[...Array(10)].map((_, i) => `L ${W2 - (i + 0.5) * 37.6} ${h + 16} L ${W2 - (i + 1) * 37.6} ${h}`).join(" ")} Z`} fill="#141a33" stroke="#141a33" strokeWidth={20} strokeLinejoin="round" />
     <rect x={-W2 + 6} y={8} width={W2 * 2} height={h} fill="#000" opacity={0.22} /><rect x={-W2} y={0} width={W2 * 2} height={h} fill="#fbfbf6" stroke="#bdbdb0" strokeWidth={4} />
     <path d={`M ${-W2} ${h} ${[...Array(10)].map((_, i) => `L ${-W2 + (i + 0.5) * 37.6} ${h + 16} L ${-W2 + (i + 1) * 37.6} ${h}`).join(" ")}`} fill="#fbfbf6" stroke="#bdbdb0" strokeWidth={4} />
     <Txt s="RECEIPT" y={50} px={44} mono /><line x1={-W2 + 22} x2={W2 - 22} y1={66} y2={66} stroke="#1d1d22" strokeWidth={4} strokeDasharray="14 9" />

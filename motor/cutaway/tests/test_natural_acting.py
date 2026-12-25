@@ -64,7 +64,7 @@ console.log(JSON.stringify({ a: cueMood(1.05, c, "smug"), b: cueMood(2.6, c, "sm
 """)
     assert r == {"a": "shock", "b": "confused", "before": "smug", "far": "smug", "keep": "cry", "none": "happy"}
     assert "drawEyes(c, eyes, faceOf(p), t, open)" in TOON and "moodBody(faceOf(p).mood, t, head, torso);" in TOON
-    assert "ema.update(insert ? undefined : String(hero.mood)" in TOON   # el símbolo y el público siguen con el mood del beat
+    assert 'ema.update(!solo || hero.take === "soul" ? undefined : String(hero.mood)' in TOON   # el símbolo y el público siguen con el mood del beat
 
 
 def test_listener_nods_on_the_speakers_beats():

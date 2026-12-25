@@ -17,11 +17,17 @@ import numpy as np
 SR = 48000
 DIR = Path(__file__).resolve().parent.parent / "sfx_lib"
 NAMES = ("rain", "thunder", "thunder_far", "wind", "wind_strong", "crickets", "step_tile", "step_wood", "step_grass",
-         "step_gravel", "skid", "fall", "fall_soft", "box", "glass", "ball")
-LOOPS = {"rain", "wind", "wind_strong", "crickets"}
+         "step_gravel", "skid", "fall", "fall_soft", "box", "glass", "ball",
+         # 25-12-2026: lo que pasa en el sitio (piece_sounds.py)
+         "door_slam", "cell_slam", "creak", "horn", "zipper", "rip", "paper_bag", "bark", "shutter", "flop", "lid", "clunk", "hammer", "collapse", "rubble", "car_crash", "planks", "quake", "splash", "coins",
+         "arc", "meow", "slide", "smash", "earthmover", "rotor", "blaze", "siren", "shore", "jet", "purr", "drag", "robin", "screw", "screws",
+         "cheer", "laughs", "sobs", "screams", "gasp", "snore", "slurp", "vacuum", "bells", "tick", "birds", "gulls", "belt", "rattle", "parts", "shards", "printer", "hose", "flare", "shaker",
+         "intercom", "feedback", "rubber", "buzzer", "till")
+LOOPS = {"rain", "wind", "wind_strong", "crickets", "earthmover", "rotor", "blaze", "siren", "shore", "jet", "purr", "drag", "cheer", "laughs", "sobs", "screams", "gasp", "snore",
+         "vacuum", "tick", "birds", "gulls", "belt", "rattle", "printer", "hose", "buzzer"}
 
 
-@functools.lru_cache(maxsize=64)
+@functools.lru_cache(maxsize=140)
 def _load(path: str) -> np.ndarray | None:
     if not shutil.which("ffmpeg"):
         return None

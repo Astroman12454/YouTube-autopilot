@@ -94,7 +94,7 @@ def test_one_line_and_no_transparent_canvas():
 def test_hands_look_outwards_and_have_their_size(cel):
     for shape, (good, w, h, d) in cel["wind"].items():
         assert good > 0.95, (shape, good)   # en el puño, por dentro del doblez, alguno se pliega
-        assert 0.13 < w < 0.27 and 0.12 < h < 0.26 and 0.07 < d < 0.2, (shape, w, h, d)
+        assert 0.13 < w < (0.31 if shape == "thumb" else 0.27) and 0.12 < h < 0.26 and 0.07 < d < 0.2, (shape, w, h, d)   # el pulgar arriba sale de lado: se lee
     assert cel["wind"]["fist"][2] < cel["wind"]["flat"][2] - 0.03     # el puño, más corto que la mano abierta
 
 

@@ -1,0 +1,63 @@
+/** DISFRACES A LA MEDIDA DEL CUERPO (25-12-2026, hoja de gorros y disfraces). La camiseta del equipo era una píldora que asomaba por delante de la camisa de
+ *  cuadros, con las mangas de siempre, y la capa del héroe, un rectángulo escondido detrás. Aquí se cosen sobre el tronco de cada cual (`Wear.ts`): camiseta
+ *  entera con sus mangas, cuello, bajo y número; bufanda a franjas con flecos; y capa que nace en los hombros, se abre hacia abajo y ondea. Se hacen la
+ *  primera vez que alguien se los pone. Nunca escudo ni nombre oficial: solo dos colores y un número. */
+import * as THREE from "three";
+import { castMaterials } from "./Cel";
+import { onTrunk, patch, trunkGeo, type Trunk } from "./Wear";
+import type { Tailor } from "./Roles";
+
+type P = THREE.Object3D;
+type Wearing = { kind?: string; c1?: string; c2?: string; num?: string; scarf?: boolean };
+const hex = (c: string | undefined, d: string) => new THREE.Color(c ?? d).getHex(), V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+const dark = (c: number, k: number) => { const q = new THREE.Color(c); return q.multiplyScalar(k).getHex(); };
+
+/** Camiseta de equipo: cuerpo entero, bajo y cuello con ribete, franja en los costados, número delante y detrás. */
+function jersey(k: Tailor, torso: P, T: Trunk, o: Wearing): P {
+  const g = k.group(0, 0, 0, torso), c1 = hex(o.c1, "#2e8b3a"), c2 = hex(o.c2, "#ffffff"), low = Math.max(-0.075, T.y0 - 0.02), hip = T.r(0.12);
+  const J: Trunk = { ...T, y0: low, y1: Math.min(T.y1, 0.67), r: (y) => Math.max(T.r(y), y < 0.14 ? hip * (1 + 0.1 * Math.min(1, (0.14 - y) / 0.2)) : 0) + 0.036, belly: (y) => (T.belly ? 0.8 * T.belly(y) : 0) };
+  k.mesh(trunkGeo(J, 0, 44, 26), c1, 0, 0, 0, 0.02, g); const ring = (y: number, w: number, c: number) => { const pts: THREE.Vector3[] = []; for (let i = 0; i < 40; i++) pts.push(onTrunk(J, (i / 40) * Math.PI * 2, y, 0.002).p); k.mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 64, w, 8, true), c, 0, 0, 0, 0.006, g); };
+  ring(low + 0.012, 0.017, c2); ring(J.y1 - 0.075, 0.02, c2);
+  [-1, 1].forEach((s) => k.mesh(patch(J, (v) => { const x = s * T.sx * J.r(low + 0.06 + 0.42 * v) * 0.86; return [low + 0.045 + 0.46 * v, Math.min(x, x + s * 0.034), Math.max(x, x + s * 0.034)]; }, 0.006, 4, 16), c2, 0, 0, 0, 0, g));   // franjas de los costados
+  const cv = document.createElement("canvas"); cv.width = cv.height = 256; const cx = cv.getContext("2d")!, n = (o.num ?? "1").slice(0, 2); cx.font = "900 210px Montserrat, Arial"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.lineJoin = "round"; cx.lineWidth = 26; cx.strokeStyle = `#${dark(c1, 0.35).toString(16).padStart(6, "0")}`; cx.fillStyle = o.c2 ?? "#ffffff";
+  const w = cx.measureText(n).width || 200, sq = Math.min(1, 218 / w); cx.setTransform(sq, 0, 0, 1, 128, 140); cx.strokeText(n, 0, 0); cx.fillText(n, 0, 0); const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace;
+  [false, true].forEach((back) => { const m = new THREE.Mesh(patch(J, (v) => [0.2 + 0.27 * v, back ? 0.145 : -0.145, back ? -0.145 : 0.145], 0.005, 10, 10, back), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })); m.userData.noInk = true; m.renderOrder = 2; g.add(m); });
+  if (o.scarf !== false) {   // bufanda a franjas: vuelta al cuello y dos caídas con flecos
+    const R = T.sx * T.r(0.6) * 0.86, N = 14; for (let i = 0; i < N; i++) { const a = (i / N) * Math.PI * 2, t = k.mesh(new THREE.TorusGeometry(R, 0.058, 12, 6, (Math.PI * 2) / N + 0.01), i % 2 ? c2 : c1, 0, J.y1 - 0.035, 0.012, 0.008, g); t.rotation.set(Math.PI / 2, 0, a, "XYZ"); t.scale.set(1, 0.92, 1.05); }
+    ([[0.195, 0.3, 0.06], [0.245, 0.2, 0.2]] as const).forEach(([x, L, tilt], q) => { const f = onTrunk(J, Math.asin(Math.min(0.9, x / (T.sx * J.r(0.5)))), 0.5, 0.03).p, h = k.group(x, J.y1 - 0.06, f.z + 0.012 * (1 - q), g); h.rotation.z = tilt; const S = 4;
+      for (let i = 0; i < S; i++) k.box(0.092, L / S + 0.002, 0.026, (i + q) % 2 ? c2 : c1, 0, -(L * (i + 0.5)) / S, 0, 0.008, h); for (let i = 0; i < 4; i++) k.box(0.013, 0.045, 0.014, c2, -0.033 + 0.022 * i, -L - 0.02, 0, 0.004, h); }); }
+  return g;
+}
+/** Capa de héroe: nace en los hombros, cae abriéndose por los dos lados y ondea; broches, emblema de estrella y cinturón con hebilla. */
+function cape(k: Tailor, torso: P, T: Trunk, o: Wearing, big: boolean): { g: P; wave: (t: number) => void } {
+  const g = k.group(0, 0, 0, torso), c1 = hex(o.c1, "#8a2ad6"), c2 = hex(o.c2, "#ffd23a"), C = 20, R = 18, top = 0.62, len = big ? 1.12 : 1.0, half = big ? 0.6 : 0.52, shR = T.sx * T.r(0.52) + 0.05;
+  const geo = new THREE.BufferGeometry(), pos = new Float32Array((C + 1) * (R + 1) * 3), idx: number[] = []; for (let j = 0; j < R; j++) for (let i = 0; i < C; i++) { const a = j * (C + 1) + i, b = a + 1, c = a + C + 1, d = c + 1; idx.push(a, b, c, b, d, c); }
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("uv", new THREE.BufferAttribute(new Float32Array((C + 1) * (R + 1) * 2), 2)); geo.setIndex(idx);
+  const wave = (t: number) => { for (let j = 0, q = 0; j <= R; j++) for (let i = 0; i <= C; i++, q += 3) { const u = (i / C) * 2 - 1, v = j / R, a = u * 1.5, e = v * v * (3 - 2 * v), sway = 0.1 * v * v * Math.sin(t * 3.1 + 0.8) + 0.05 * v * Math.sin(t * 5.3 + u * 2.4), fold = 0.045 * v * Math.cos(u * 9.4 + 0.5 * Math.sin(t * 2.3));
+      pos[q] = Math.sin(a) * (shR - 0.03) * (1 - e) + u * (half + 0.03 * Math.sin(t * 2.7 + u)) * e + 0.05 * v * Math.sin(t * 2.2); pos[q + 1] = top - 0.12 * Math.abs(u) ** 2.2 * (1 - v) - len * v * (1 - 0.05 * u * u) + 0.02 * v * Math.sin(t * 3.7 + u * 3); pos[q + 2] = -Math.cos(a) * (T.sz * T.r(0.5) + 0.045) * (1 - e) - (0.3 + sway + fold - 0.1 * u * u) * e - 0.085 * Math.sin(Math.PI * Math.min(1, v * 1.05)) * (1 - 0.5 * u * u); }
+    geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); };
+  wave(0); const m = k.mesh(geo, c1, 0, 0, 0, 0, g); m.material = (m.material as THREE.Material).clone(); (m.material as THREE.Material).side = THREE.DoubleSide; m.frustumCulled = false;
+  const neck: THREE.Vector3[] = []; for (let i = 0; i <= 24; i++) { const f = (i / 24) * 2 * Math.PI; neck.push(V(Math.sin(f) * T.sx * T.r(0.6) * 0.98, top + 0.012 - 0.028 * Math.max(0, Math.cos(f)), Math.cos(f) * T.sz * T.r(0.6) * 1.02 + 0.01)); }
+  k.mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(neck.slice(0, 24), true), 56, 0.034, 10, true), c1, 0, 0, 0, 0.012, g);   // cuello de la capa
+  [-1, 1].forEach((s) => { const b = onTrunk(T, s * 0.62, 0.575, 0.045).p; k.mesh(new THREE.SphereGeometry(0.034, 16, 12), c2, b.x, b.y, b.z, 0.01, g); });
+  const L: Trunk = { ...T, r: (y) => T.r(y) + 0.034 }; const at = (x: number, y: number) => onTrunk(L, Math.asin(x / (T.sx * L.r(y))), y, 0.004);
+  const disc = (r: number, c: number, lift: number, star = false) => { const p: number[] = [], id: number[] = [], n = star ? 10 : 30, y0 = 0.36; const q0 = at(0, y0); p.push(q0.p.x, q0.p.y, q0.p.z + lift); for (let i = 0; i < n; i++) { const a = Math.PI / 2 + (i / n) * Math.PI * 2, rr = star && i % 2 ? r * 0.44 : r, q = at(Math.cos(a) * rr, y0 + Math.sin(a) * rr); p.push(q.p.x, q.p.y, q.p.z + lift); id.push(0, 1 + i, 1 + ((i + 1) % n)); }
+    const h = new THREE.BufferGeometry(); h.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); h.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((p.length / 3) * 2), 2)); h.setIndex(id); h.computeVertexNormals(); k.mesh(h, c, 0, 0, 0, 0, g); };
+  const er = big ? 0.13 : 0.1; disc(er, dark(c2, 0.45), 0); disc(er * 0.9, c2, 0.004); disc(er * 0.66, c1, 0.008, true);
+  const belt: THREE.Vector3[] = []; for (let i = 0; i < 36; i++) belt.push(onTrunk({ ...L, r: (y) => Math.max(L.r(y), L.r(0.1)) }, (i / 36) * Math.PI * 2, 0.035, 0.004).p); const bt = k.mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(belt, true), 72, 0.034, 8, true), c2, 0, 0, 0, 0.012, g); bt.scale.y = 1; const bz = belt[0].z;
+  k.mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.03, 24).rotateX(Math.PI / 2), dark(c2, 0.62), 0, 0.035, bz + 0.022, 0.01, g); k.mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.03, 20).rotateX(Math.PI / 2), c1, 0, 0.035, bz + 0.032, 0.006, g);
+  return { g, wave };
+}
+
+/** `arms`: los hombros, para teñir las mangas. `under`: la ropa de siempre que tapa la camiseta. */
+export function celOutfits(k: Tailor, torso: P, T: Trunk, arms: () => { sh: THREE.Object3D }[], under: P[]) {
+  let key = "", now: { g: P; wave?: (t: number) => void } | null = null; const made = new Map<string, { g: P; wave?: (t: number) => void }>(); const mine = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>();
+  return (o?: Wearing, t = 0) => {
+    const kind = o?.kind === "jersey" || o?.kind === "hero" || o?.kind === "hero_plus" ? o.kind : "", k2 = kind ? `${kind}|${o!.c1}|${o!.c2}|${o!.num}|${o!.scarf}` : "";
+    if (k2 !== key) { key = k2; if (now) now.g.visible = false; now = null; mine.forEach((m, q) => { q.material = m; });
+      if (kind) { let h = made.get(k2); if (!h) { h = kind === "jersey" ? { g: jersey(k, torso, T, o!) } : cape(k, torso, T, o!, kind === "hero_plus"); castMaterials(h.g, new Set()); made.set(k2, h); } h.g.visible = true; now = h; }
+      const J = kind === "jersey"; under.forEach((u) => { u.visible = !J; });
+      if (J) { const c1 = hex(o!.c1, "#2e8b3a"); for (const A of arms()) for (const c of A.sh.children) { const q = c as THREE.Mesh; if (!q.isMesh || !q.userData.limb) continue; if (!mine.has(q)) mine.set(q, q.material); const m = (mine.get(q) as THREE.MeshToonMaterial).clone(); m.onBeforeCompile = (mine.get(q) as THREE.Material).onBeforeCompile; m.defines = { ...((mine.get(q) as THREE.Material).defines ?? {}) }; m.color = new THREE.Color(c1); m.map = null; q.material = m; break; } } }
+    now?.wave?.(t);
+  };
+}

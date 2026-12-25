@@ -5,7 +5,7 @@
 type O = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 type Ctx = CanvasRenderingContext2D;
 const rnd = (i: number) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
-export type Show = "sport" | "space" | "chart" | "concert" | "slide" | "bingo" | "startup" | "dating" | "news" | "quiz" | "cartoon" | "game" | "desk" | "slots";
+export type Show = "sport" | "space" | "chart" | "concert" | "slide" | "bingo" | "startup" | "dating" | "news" | "quiz" | "cartoon" | "game" | "desk" | "slots" | "snow";
 /** Qué echa la pantalla de este sitio, por su nombre y descripción. */
 export function showFor(place: string): Show {
   const t = place.toLowerCase();
@@ -25,6 +25,10 @@ const txt = (c: Ctx, s: string, x: number, y: number, px: number, fill: string, 
 const W = 512;
 const DRAW = {} as Record<Show, (c: Ctx, H: number, t: number, sd: number) => void>;
 Object.assign(DRAW, {
+  snow(c: Ctx, H: number, t: number) {   // tele sin señal (25-12-2026, «you fixed Grandma's TV»): grano gordo, dos franjas que bajan y la imagen partida
+    const f = Math.round(t * 12); c.fillStyle = "#6a7280"; c.fillRect(0, 0, W, H); const q = 16; for (let y = 0, j = 0; y < H; y += q, j++) for (let x = 0, i = 0; x < W; x += q, i++) { const v = rnd(i * 7.3 + j * 131.7 + f * 17.9); if (v > 0.34) { const g = Math.round(40 + 215 * rnd(i * 3.1 + j * 57.3 + f * 5.7)); c.fillStyle = `rgb(${g},${g},${Math.min(255, g + 8)})`; c.fillRect(x, y, q, q); } }
+    [0, 0.55].forEach((o, i) => { const y = ((t * 0.7 + o) % 1.2 - 0.1) * H; c.fillStyle = i ? "rgba(16,20,30,.45)" : "rgba(255,255,255,.5)"; c.fillRect(0, y, W, H * 0.13); });
+    const dx = 26 * Math.sin(f * 2.1); c.save(); c.translate(256 + dx, H * 0.5); c.rotate(-0.04); c.fillStyle = "#14141a"; c.fillRect(-168, -44, 336, 88); txt(c, "NO SIGNAL", 0, 3, 56, f % 6 < 4 ? "#ff4a3a" : "#ffffff"); c.restore(); },
   sport(c: Ctx, H: number, t: number, sd: number) {
     const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#1d6a35"); g.addColorStop(1, "#2f9a4a"); c.fillStyle = g; c.fillRect(0, 0, W, H);
     const y0 = H * 0.24, run = (t * 90 + sd * 50) % 84; c.fillStyle = "#26314f"; c.fillRect(0, 0, W, y0); for (let i = 0; i < 150; i++) { c.fillStyle = ["#d6262e", "#f4f4f4", "#ffd23a", "#3a8ad6"][i % 4]; const j = Math.abs(Math.sin(t * 6 + i)) * 4; c.fillRect((i * 37) % W, 8 + ((i * 53) % (y0 - 18)) - j, 5, 7); }

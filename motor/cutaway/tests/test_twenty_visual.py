@@ -45,7 +45,7 @@ def test_overlays_never_sit_on_the_body_or_the_captions():
 
 def test_filler_cut_also_punches_in_with_band_overlays_and_last_beat_gets_a_face_closeup():
     assert "punch={!!shot?.extra && (!overlay2d(cur.b) || bandOnly(cur.b))}" in INFO and "export const BAND_KEYS" in INFO
-    assert 'const autoFace = !!closer && k === st.length - 1 && autoFaceOk(cur.b, cur.gr, cur.bg);' in INFO
+    assert 'const autoFace = !!closer && k === st.length - 1 && (cur.b as { nudge?: boolean }).nudge !== false && autoFaceOk(cur.b, cur.gr, cur.bg);' in INFO
     assert "autoFace?: boolean }).autoFace && p.scenes[p.scenes.length - 1]?.id === s.id" in (SRC / "Episode.tsx").read_text(encoding="utf-8")
     ep = {"episode_id": "2026-12-23-x-01-en", "format": "humor", "scenes": [{"visual": {"beats": [{"head": "A"}]}}]}
     assert validate.auto_face(ep)

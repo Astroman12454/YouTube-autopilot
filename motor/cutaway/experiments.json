@@ -235,6 +235,10 @@
   "music": {
    "label": "Música",
    "options": {
+    "comedy": {
+     "how": "music comedy: música de dibujos (pizzicato, marimba, clarinete, tuba…), nueve piezas originales que crecen con la historia. Elige la que pega con \"tune\": puntillas (secretos, gatos), patitas (día a día), golpe (planes), desfile (cabezonería, multitudes), tango (citas, orgullo), ascensor (oficina, esperas, aeropuerto), carrera (caos), porche (bricolaje, campo), humo (ir fumado).",
+     "boost": true
+    },
     "pursuit": {
      "how": "music pursuit (la de siempre)."
     },

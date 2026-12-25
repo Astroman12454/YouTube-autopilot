@@ -76,6 +76,45 @@ export function punchIn(c: THREE.PerspectiveCamera, actors: Mark[], heightM: num
   e[0] *= z; e[5] *= z; e[8] = z * e[8] - (1 - z) * cx; e[9] = z * e[9] - (1 - z) * cy;
   c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
 }
+/** CORTE DE CERCA QUE SE NOTA (25-12-2026, hojas de los 12 vídeos del día): el corte de relleno acercaba un 30 % (un 15 % con dos en plano) y parecía el mismo plano dando un
+ *  tirón; en el tercio de abajo seguía habiendo solo suelo. En una serie se corta a otro tamaño: del plano general, al del personaje de medio cuerpo; y si hay dos, a la cara
+ *  del que reacciona. `closeOn` centra a uno, con la coronilla justo debajo del titular. */
+export const CLOSE_ONE = 1.68, SINGLE_MIN = 1.75, SINGLE_MAX = 2.6, CLOSE_TOP = 662;
+const headOf = (root: THREE.Object3D): THREE.Object3D | null => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h; };
+/** Cabeza en pantalla, en reposo: centro (NDC), media anchura y coronilla (px). */
+export function headAt(c: THREE.PerspectiveCamera, root: THREE.Object3D, screenH = 1920): { u: number; r: number; top: number } | null {
+  const h = headOf(root); if (!h) return null; return atRest(root, () => { h.updateWorldMatrix(true, true); const s = h.getWorldScale(new THREE.Vector3()).x, p = h.localToWorld(new THREE.Vector3(0, 0.26, 0)), u = p.clone().project(c).x, right = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion);
+    return { u, r: Math.abs(p.addScaledVector(right, 0.47 * s).project(c).x - u), top: headTopPx(c, h, screenH) }; });
+}
+export function closeOn(c: THREE.PerspectiveCamera, root: THREE.Object3D, z: number, topPx = CLOSE_TOP, screenH = 1920): boolean {
+  const h = headAt(c, root, screenH); if (!h || !(h.top < Infinity)) return false; const e = c.projectionMatrix.elements, dx = -z * h.u, dy = 1 - (2 * topPx) / screenH - z * (1 - (2 * h.top) / screenH);   // NDC' = z·NDC + d
+  e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
+}
+/** CORTE A LO QUE PASA AL LADO (25-12-2026, vídeo de la gata: en «…off the table» el corte de relleno se acercaba a él y el vaso que se cae se salía del plano; en
+ *  «now it's a chair», media silla fuera). Cuando el sitio le pone algo al lado (`near`) y la frase habla de ESO, el corte va a eso, entero y centrado entre el titular
+ *  y los subtítulos, como en una serie. */
+export function closeOnBox(c: THREE.PerspectiveCamera, b: THREE.Box3, most = 2.1, topPx = 655, lowPx = 1345, screenH = 1920): boolean {
+  let u0 = 9, u1 = -9, v0 = 9, v1 = -9; const p = new THREE.Vector3();
+  for (let i = 0; i < 8; i++) { p.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(c); if (p.z > 1) return false; u0 = Math.min(u0, p.x); u1 = Math.max(u1, p.x); v0 = Math.min(v0, p.y); v1 = Math.max(v1, p.y); }
+  const z = Math.min(most, 1.8 / (u1 - u0), (2 * (lowPx - topPx)) / screenH / (v1 - v0)); if (!(z >= 1)) return false;
+  const e = c.projectionMatrix.elements, dx = (-z * (u0 + u1)) / 2, dy = 1 - (topPx + lowPx) / screenH - (z * (v0 + v1)) / 2; e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
+}
+/** Los dos de cerca: lo que quepan las dos cabezas enteras (como mucho ×`most`). */
+export function closeOnTwo(c: THREE.PerspectiveCamera, a: THREE.Object3D, b: THREE.Object3D, most: number, topPx = CLOSE_TOP, screenH = 1920): boolean {
+  const p = headAt(c, a, screenH), q = headAt(c, b, screenH); if (!p || !q) return false; const mid = (p.u + q.u) / 2, z = Math.min(most, 0.95 / Math.max(Math.abs(p.u - mid) + p.r, Math.abs(q.u - mid) + q.r)), top = Math.min(p.top, q.top); if (!(z > 1.1) || !(top < Infinity)) return false;
+  const e = c.projectionMatrix.elements, dx = -z * mid, dy = 1 - (2 * topPx) / screenH - z * (1 - (2 * top) / screenH); e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
+}
+/** Segundo plano seguido en el mismo sitio: ya se ha visto dónde están, así que se acerca (la escalera de tamaños de siempre: general, medio, general…). */
+export const AGAIN_ONE = 1.34, AGAIN_TWO = 1.3;
+/** Con dos en plano: cuánto hay que acercarse a `a` para que `b` quede entero fuera (0 = están demasiado juntos: el plano sigue siendo de los dos). */
+export function singleZoom(c: THREE.PerspectiveCamera, a: THREE.Object3D, b: THREE.Object3D): number {
+  const p = headAt(c, a), q = headAt(c, b); if (!p || !q) return 0; const gap = Math.abs(p.u - q.u) - q.r; if (gap <= 0.05) return 0; const z = 1.02 / gap; return z > SINGLE_MAX ? 0 : Math.max(SINGLE_MIN, z);
+}
+/** A quién se le corta: al que tiene la reacción más fuerte; si están igual, al que no habla, y si no, por turnos. */
+const REACTS: Record<string, number> = { shock: 6, scared: 6, cry: 6, disgust: 5, angry: 5, love: 5, evil: 4, stoned: 4, sad: 4, confused: 3, smug: 2, happy: 2, bored: 2 };
+export function reactor(a: string | undefined, b: string | undefined, bTalks: boolean, k: number): 0 | 1 { const x = REACTS[a ?? ""] ?? 0, y = REACTS[b ?? ""] ?? 0; return x !== y ? (x > y ? 0 : 1) : bTalks ? 0 : k % 2 ? 0 : 1; }
+/** Gestos que se cuentan con todo el cuerpo (o en el suelo): ahí el corte de cerca es el de siempre. */
+export const FULL_FIGURE = new Set(["walk", "run", "jump", "fall", "dance", "lie", "kneel", "sneak", "hide", "hang", "spin", "ready", "grab", "sit", "stand_up", "bow", "clench"]);
 // Plano sin el zoom del plano lleno para el beat actual (rótulos 2D: sello, VS, chat…). Lo fija Toon3D antes de encuadrar.
 let WIDE = false;
 export const setWideFrame = (w: boolean) => { WIDE = w; };
@@ -117,6 +156,15 @@ export function headTopPx(c: THREE.PerspectiveCamera, head: THREE.Object3D, scre
   };
   walk(head);
   return top;
+}
+export const LIFT_TOP = 575;   // px: borde de abajo del titular de dos líneas
+/** LO QUE SE LEE EN UN PLANO DE DETALLE, POR ENCIMA DEL SUBTÍTULO (25-12-2026: en el culo de la vela, el «+ 15 MORE», que es el chiste, quedaba debajo de «OF NAMES»).
+ *  `box`: hueco [arriba, abajo] en px; `span`: lo que ocupan los textos; `head`: hasta dónde llega la pieza por arriba. Se sube la imagen lo que deje el titular (el
+ *  mapache del cubo no mete la cara debajo) y, si los textos no caben, antes se aleja la cámara. */
+export function liftTexts(c: THREE.PerspectiveCamera, look: THREE.Vector3, span: () => [number, number] | null, head: () => number, box: [number, number], screenH = 1920): void {
+  let y = span(); if (!y || y[1] <= box[1]) return; const room = box[1] - box[0], tall = y[1] - y[0];
+  if (tall > room) { c.position.lerpVectors(look, c.position, Math.min(1.5, tall / room)); c.updateMatrixWorld(); y = span() ?? y; if (y[1] <= box[1]) return; }
+  const up = Math.min(0.25 * screenH, y[1] - box[1], head() - LIFT_TOP); if (up < 4) return; c.projectionMatrix.elements[9] -= up / screenH * 2; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
 }
 /** LAS CEJAS, A LA VISTA (24-12-2026, Rocco comiéndose las galletas): en el plano corto de comer, el titular le tapaba la frente y las cejas, que son media
  *  cara. La imagen baja lo justo para que las cejas queden por debajo de las letras. Devuelve cuánto (en parte del alto de la pantalla × 2). */

@@ -250,6 +250,20 @@ export function pedestal(A: O, k: O, g: O, item: string) {
   else { const c = 0xffc93a; k.box(0.18, 0.05, 0.18, 0x5a3a24, 0, 1.025, 0, 0.01, g); turn(k, g, [[0, 0], [0.07, 0], [0.03, 0.05], [0.026, 0.11], [0.07, 0.15], [0.15, 0.24], [0.17, 0.38], [0.155, 0.38], [0.13, 0.26], [0, 0.18]], c, 0, 1.05, 0, 26); [-1, 1].forEach((s) => pipe(k, g, [[s * 0.15, 1.4, 0], [s * 0.25, 1.38, 0], [s * 0.24, 1.27, 0], [s * 0.12, 1.24, 0]], 0.016, c, 16, 0.012)); const st = cut(k, g, Array.from({ length: 10 }, (_, i) => { const a = PI / 2 + (i * PI) / 5, r = i % 2 ? 0.026 : 0.06; return [Math.cos(a) * r, Math.sin(a) * r, 0.002] as Rnd; }), 0.012, 0xfff2b0, 0, 1.33, 0.158, 0.003, 0.006); void st; }
   void A;
 }
+let SOFT: THREE.Texture | null = null;
+/** Resplandor suave en la pared: degradado redondo. Su caja se declara pequeña: el brillo no cuenta como bulto (ni esconde la pieza ni la aparta). */
+export function halo(c: number, r: number, a: number) {
+  if (!SOFT) { const cv = document.createElement("canvas"); cv.width = cv.height = 128; const q = cv.getContext("2d")!, gr = q.createRadialGradient(64, 64, 4, 64, 64, 64); if (gr) { gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.45, "rgba(255,255,255,0.42)"); gr.addColorStop(1, "rgba(255,255,255,0)"); q.fillStyle = gr; q.fillRect(0, 0, 128, 128); } SOFT = new THREE.CanvasTexture(cv); }
+  const geo = new THREE.PlaneGeometry(r * 2, r * 2); geo.boundingBox = new THREE.Box3(V([-0.05, -0.05, 0]), V([0.05, 0.05, 0]));
+  const h = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: SOFT, color: c, transparent: true, opacity: a, depthWrite: false })); h.userData.plane = true; h.userData.decor = true; h.userData.noInk = true; return h; }
+/** Lámpara de pie de casa: base, pie fino con sus anillas, pantalla de tela con ribete, cadenita y su luz cálida (25-12-2026: en el cuarto de la niña había una farola de la calle). */
+export function floorLamp(A: O, k: O, g: O, on: boolean, seed: number) {
+  const rim = [0xd6262e, 0x2f8f86, 0x7a4ac0, 0xe08a2a][seed % 4], y = 1.34;
+  turn(k, g, [[0, 0], [0.2, 0], [0.2, 0.035], [0.07, 0.07], [0.04, 0.12], [0, 0.12]], BRASS, 0, 0, 0, 24); k.cyl(0.018, 0.022, y - 0.05, BRASS, 0, 0.1 + (y - 0.05) / 2, 0, g, 12); [0.55, 1.05].forEach((h) => k.ball(0.036, BRASS, 0, h, 0, g));
+  const sh = turn(k, g, [[0.25, 0], [0.265, 0], [0.165, 0.34], [0.15, 0.34], [0.001, 0.338]], 0xfff0cc, 0, y, 0, 28); lit(A, sh, on ? 0xffe6a6 : 0xf6ead2, on ? 0.75 : 0.1);
+  k.cyl(0.262, 0.272, 0.04, rim, 0, y + 0.02, 0, g, 28); k.cyl(0.168, 0.176, 0.034, rim, 0, y + 0.325, 0, g, 28); for (let i = 0; i < 4; i++) k.ball(0.011, BRASS, 0.12, y - 0.03 - i * 0.035, 0.1, g); k.ball(0.02, rim, 0.12, y - 0.18, 0.1, g);
+  if (on) { const h = halo(0xffdf9a, 1.0, 0.5); h.position.set(0, y + 0.16, -0.34); g.add(h); }
+}
 let POOL: THREE.Material | null = null;
 /** Farola de calle: base torneada, fuste a dos tonos, brazo curvo y luminaria con su cristal cálido (encendida con `on`). */
 export function streetLamp(A: O, k: O, g: O, on: boolean) {

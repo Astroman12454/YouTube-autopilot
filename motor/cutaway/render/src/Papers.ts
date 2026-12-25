@@ -1,5 +1,7 @@
 import * as THREE from "three";
 import { BEAT } from "./Beat";
+import { cartoonHand, HANDS } from "./Limbs";
+import { has } from "./upgrades";
 
 /** PAPELES QUE SE LEEN (24-12-2026). «HE LEFT A NOTE» salía como un tablero de 1,75 × 2 m plantado en mitad del salón, porque el motor no tenía ningún
  *  papel: cada guion se inventaba el suyo con un cartel. Ahora es un papel de su tamaño: en el plano de detalle (`insert`) lo sostiene él con las dos
@@ -61,21 +63,26 @@ export function paperMesh(of: Paper, text: string[], o: { title?: string; stamp?
     if (!o.flat) p.setZ(i, 0.03 * u * u - 0.05 * Math.max(0, v - 0.35) ** 2 + 0.006 * Math.sin(u * 5 + v * 3)); else p.setZ(i, 0.012 * Math.max(0, -v) ** 2);
     if (row === NY && zig) p.setY(i, p.getY(i) + (of === "receipt" ? (col % 2 ? zig : 0) : zig * 2 * rnd(col, o.seed ?? 1))); }
   g.computeVertexNormals(); const map = new THREE.CanvasTexture(paintPaper(of, text, o)); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
-  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide, color: 0xe9e9e9 })); m.userData.texto = text.map((s) => s.replace(/^[*x] ?/i, "")).join(" "); m.userData.sign = P.w; return m;
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide, color: 0xe9e9e9 })); m.userData.texto = text.map((s) => s.replace(/^[*x] ?/i, "")).join(" "); m.userData.sign = P.w; m.userData.page = 0.45 * P.h; return m;
 }
 
 export type HandLook = { hand: number; arm: number; sleeve: number };
-type Kit = { group(x: number, y: number, z: number, parent?: THREE.Object3D): THREE.Group; ball(r: number, c: number, x: number, y: number, z: number, parent?: THREE.Object3D): THREE.Mesh; cyl(a: number, b: number, h: number, c: number, x: number, y: number, z: number, parent?: THREE.Object3D, n?: number): THREE.Mesh; ups: ((t: number) => void)[] };
+type Kit = { group(x: number, y: number, z: number, parent?: THREE.Object3D): THREE.Group; ball(r: number, c: number, x: number, y: number, z: number, parent?: THREE.Object3D): THREE.Mesh; cyl(a: number, b: number, h: number, c: number, x: number, y: number, z: number, parent?: THREE.Object3D, n?: number): THREE.Mesh; mesh?(g: THREE.BufferGeometry, c: number, x: number, y: number, z: number, e?: number, parent?: THREE.Object3D): THREE.Mesh; ups: ((t: number) => void)[] };
 /** El papel en sus dos manos: los dedos por detrás, el pulgar por delante, y el antebrazo que baja hacia fuera de cuadro. */
 export function heldPaper(k: Kit, g: THREE.Object3D, of: Paper, text: string[], look: HandLook, o: { title?: string; stamp?: string; seed?: number } = {}): THREE.Group {
-  const P = PAPERS[of], h = k.group(0, 0, 0, g); h.add(paperMesh(of, text, { ...o, held: true }));
-  for (const s of [-1, 1]) { const q = k.group(s * (P.w / 2 - 0.005), -P.h * 0.27, 0.02, h);
+  const P = PAPERS[of], h = k.group(0, 0, 0, g); h.add(paperMesh(of, text, { ...o, held: true })); const real = has("cel_look") && !!k.mesh, palms: [THREE.Object3D, number][] = [];
+  // sus manos de verdad (25-12-2026: eran una bola con tres bolitas): los dedos por detrás del papel, el pulgar delante y el antebrazo con su manga
+  if (real) for (const s of [-1, 1]) { const a = k.group(s * (P.w / 2 + 0.25), -P.h * 0.27 - 0.47, -0.028, h), el = k.group(0, 0, 0, a), long = look.sleeve === 0x22a39a; a.rotation.z = s * 0.49; el.rotation.x = Math.PI;
+    const tube = (pts: [number, number][], c: number) => k.mesh!(new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), 22), c, 0, 0, 0, 0, a);
+    tube([[0.074, -0.2], [0.084, 0.05], [0.074, 0.25], [0.057, 0.4], [0.054, 0.46]], look.arm); tube(long ? [[0.104, -0.3], [0.106, 0.05], [0.092, 0.3], [0.096, 0.32], [0.096, 0.375], [0.07, 0.38]] : [[0.104, -0.3], [0.11, 0.02], [0.108, 0.12], [0.114, 0.125], [0.114, 0.17], [0.08, 0.175]], look.sleeve);
+    palms.push([cartoonHand(k as never, el, 0.47, look.hand, s), s]); }
+  else for (const s of [-1, 1]) { const q = k.group(s * (P.w / 2 - 0.005), -P.h * 0.27, 0.02, h);
     const palm = k.ball(0.082, look.hand, s * 0.035, -0.03, -0.045, q); palm.scale.set(1, 1.12, 0.72);
     [0, 1, 2].forEach((i) => { const f = k.ball(0.03, look.hand, -s * 0.05, 0.028 - i * 0.05, -0.045, q); f.scale.set(1.7, 0.9, 0.9); });
     const th = k.ball(0.034, look.hand, -s * 0.03, 0.012, 0.03, q); th.scale.set(1.9, 0.92, 0.8); th.rotation.z = s * 0.42;
     const fore = k.cyl(0.056, 0.07, 0.42, look.arm, s * 0.15, -0.26, -0.06, q, 14); fore.rotation.z = s * 0.5; const sl = k.cyl(0.092, 0.11, 0.34, look.sleeve, s * 0.29, -0.51, -0.07, q, 16); sl.rotation.z = s * 0.5; }
   // sube a cuadro con las manos y se queda vivo: el pulso y, a los dos segundos, un tironcito de quien lo vuelve a leer
   k.ups.push(Object.assign((t: number) => { const u = Math.min(1, BEAT.bt / 0.3), c = 1.9, e = BEAT.bt > 0 && u < 1 ? 1 + (c + 1) * (u - 1) ** 3 + c * (u - 1) ** 2 : 1, again = Math.exp(-(((BEAT.bt - 1.9) / 0.09) ** 2));
-    h.position.y = -0.6 * (1 - e) + 0.006 * Math.sin(t * 2.3) + 0.012 * again; h.rotation.set(-0.05 + 0.014 * Math.sin(t * 1.7), 0.02 * Math.sin(t * 1.1), 0.03 * Math.sin(t * 0.9) - 0.03); }, { near: true }));
+    h.position.y = -0.6 * (1 - e) + 0.006 * Math.sin(t * 2.3) + 0.012 * again; h.rotation.set(-0.05 + 0.014 * Math.sin(t * 1.7), 0.02 * Math.sin(t * 1.1), 0.03 * Math.sin(t * 0.9) - 0.03); if (palms.length) { h.updateWorldMatrix(true, true); palms.forEach(([q, s]) => HANDS.get(q)?.pose({ to: "claw", palm: [-s, 0.1, 0.25] })); } }, { near: true }));
   return h;
 }

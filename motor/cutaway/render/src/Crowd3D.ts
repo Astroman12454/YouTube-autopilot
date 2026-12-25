@@ -1,4 +1,6 @@
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { buildSeat, fitSeat } from "./Actions3D";
 
 /**
  * Multitud que hace lo que dice la frase (Luis, 22-12-2026: «se dice que toda la discoteca empezó a bailar y nadie empieza a bailar;
@@ -13,11 +15,22 @@ import * as THREE from "three";
  *  la mesa). Quien se sienta en una silla con mesa a menos de TABLE_NEAR m sube TABLE_BOOST m, y debajo lleva un cojín de ese grosor. */
 export const TABLE_BOOST = 0.22, TABLE_NEAR = 1.5;
 export const NIB_RATE = 0.16, NIB_SHARE = 0.3, NIB_FOOD = ["cookie", "drumstick", "fry"];   // cada ~6 s, durante ~2 s, con qué
-export const FOOT_REST = 0.2;   // alto del reposapiés de quien se sienta sobre cojín (antes los pies colgaban)
-export const CROWD_ACTS = ["dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee", "sing", "sled"] as const;
+/** SENTADO DE VERDAD (25-12-2026, clase con alumnos): el que se sienta en una silla del sitio tenía la cadera por debajo del asiento (el cuerpo atravesaba la
+ *  silla) y, si había mesa, iba sobre un bloque rojo de 22 cm que flotaba cuando la silla se había quitado por estar pegada al protagonista. Ahora los
+ *  muslos se apoyan en el asiento, con un cojín fino si hay mesa (la cara queda igual de alta que antes), los pies cuelgan como en los dibujos y, si el
+ *  sitio no tiene silla o está quitada, lleva la suya, a su medida. */
+export const PAD = 0.1, THIGH = 0.085;
+const HIPS = new WeakMap<THREE.Object3D, THREE.Object3D>(), HV = new THREE.Vector3();
+/** Centro de la cadera ya sentada; `y` = por debajo de los muslos. */
+function underHips(root: THREE.Object3D): THREE.Vector3 | null {
+  if (!HIPS.has(root)) root.traverse((o) => { if (!HIPS.has(root) && o.userData.sitHip) HIPS.set(root, o); });
+  const h = HIPS.get(root); if (!h?.parent) return null; root.updateWorldMatrix(true, true); h.parent.localToWorld(HV.set(0, h.position.y, h.position.z)); HV.y -= THIGH; return HV;
+}
+const shown = (o: THREE.Object3D | undefined) => { for (let q: THREE.Object3D | null | undefined = o; q; q = q.parent) if (!q.visible) return false; return !!o; };
+export const CROWD_ACTS = ["dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee", "sing", "sled", "cry"] as const;
 // 23-12-2026 (Luis: «que todo lo que se dice aparezca»): vote = de pie a su alrededor levantando la mano (votaciones, reuniones), offer = de pie
 // tendiéndole una taza (le traen chocolate, café…), flee = gritan y salen corriendo hacia los lados (de perfil, nunca de espaldas).
-const ACT_BASE: Record<string, string> = { vote: "sit_around", offer: "stare", flee: "panic", sing: "stare", sled: "stare" };   // sled: le persiguen en trineos a sus lados y detrás (en fila quedaban tapados por él), mirando hacia donde va (23-12-2026)   // sing: coro de pie a su alrededor con el cancionero (23-12-2026)   // votan de pie a su alrededor: sentados a la mesa no se veían las manos
+const ACT_BASE: Record<string, string> = { vote: "sit_around", offer: "stare", flee: "panic", sing: "stare", sled: "stare", cry: "stare" };   // sled: le persiguen en trineos a sus lados y detrás (en fila quedaban tapados por él), mirando hacia donde va (23-12-2026)   // sing: coro de pie a su alrededor con el cancionero (23-12-2026)   // votan de pie a su alrededor: sentados a la mesa no se veían las manos
 
 const SKINS = [0xf2c8a0, 0xe0a878, 0xc68a5a, 0x8a5a3a, 0x5a3a24, 0xf6d6b8];
 const HAIRS = [0x2a1a10, 0x5a3a1a, 0xc8a060, 0x1d1d22, 0x8a4a2a, 0xd8d8d8];
@@ -26,7 +39,7 @@ const LEGS = [0x2a3a5a, 0x3a3a40, 0x6a7a8a, 0x2a2a2e, 0x5a4a3a];
 const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const toon = (c: number) => new THREE.MeshToonMaterial({ color: c });
 
-type Body = { g: THREE.Group; torso: THREE.Group; head: THREE.Group; armL: THREE.Group; armR: THREE.Group; legL: THREE.Group; legR: THREE.Group; mouth: THREE.Mesh; chair?: THREE.Group; cushion?: THREE.Mesh; foot?: THREE.Mesh; ph: number; h: number };
+type Body = { g: THREE.Group; torso: THREE.Group; head: THREE.Group; armL: THREE.Group; armR: THREE.Group; legL: THREE.Group; legR: THREE.Group; mouth: THREE.Mesh; chair?: THREE.Group; cushion?: THREE.Mesh; ph: number; h: number };
 
 function person(i: number, cap = false): Body {
   const g = new THREE.Group(), h = 0.92 + 0.16 * rnd(i + 1), ph = rnd(i) * 6.28;
@@ -67,24 +80,27 @@ function sledFor(i: number): THREE.Group {   // trineo de madera con patines cur
 }
 
 /** Cajas del escenario con las que la gente no puede chocar (sin suelo, alfombras, paredes lejanas ni lo que vuela). */
-function obstacles(scene: THREE.Scene, skip: THREE.Object3D[]): THREE.Box3[] {
-  const out: THREE.Box3[] = [], b = new THREE.Box3(), sz = new THREE.Vector3();
+function obstacles(scene: THREE.Scene, skip: THREE.Object3D[]): { all: THREE.Box3[]; own: THREE.Box3[] } {
+  const out: THREE.Box3[] = [], own: THREE.Box3[] = [], b = new THREE.Box3(), sz = new THREE.Vector3();
   const skipped = (o: THREE.Object3D) => { for (let p: THREE.Object3D | null = o; p; p = p.parent) { if (skip.includes(p) || p.userData.air || !p.visible) return true; } return false; };
   scene.updateMatrixWorld(true);
   scene.traverse((o) => {
     const m = o as THREE.Mesh; if (!m.isMesh || skipped(m)) return;
     b.setFromObject(m); if (b.isEmpty()) return; b.getSize(sz);
     if (sz.y < 0.15 || sz.x > 30 || sz.z > 30 || b.min.y > 2.0 || b.max.y < 0.1) return;
-    out.push(b.clone());
+    const q = b.clone(); out.push(q);
+    // las mallas FUNDIDAS (el zócalo de toda la sala, los marcos de las ventanas en una sola pieza) tienen una caja que ocupa media sala: no son un obstáculo, lo son sus piezas. Con
+    // ellas, en los interiores no cabía nadie detrás de él y el grupo acababa a los lados, fuera de cuadro (25-12-2026: «the whole office» y se veían dos)
+    if (!m.userData.merged) own.push(q);
   });
-  return out;
+  return { all: out, own };
 }
 
 export type CrowdObj = { group: THREE.Group; act: string; lift: number; members?: ({ root: THREE.Object3D } | null)[]; update(on: boolean, X: number, Z: number, heading: number, t: number, bt: number, avoid: { x: number; z: number }[], jolt?: number, view?: CrowdView): void };
 /** Cómo se ve el plano: `u(x, y, z)` = dónde cae un punto del mundo, de lado a lado (−1…1); `id` cambia cuando cambia el plano. */
 export type CrowdView = { id: string; u: (x: number, y: number, z: number) => number };
 
-type Member = { root: THREE.Object3D; pose: (p: any, t: number, open: number, X: number, Z: number) => void };   // eslint-disable-line @typescript-eslint/no-explicit-any
+type Member = { root: THREE.Object3D; after?: (deskY: number | undefined, t: number) => void; pose: (p: any, t: number, open: number, X: number, Z: number) => void };   // eslint-disable-line @typescript-eslint/no-explicit-any
 /** Grupos de hasta DETAIL_MAX personas: cada uno es un personaje completo del reparto (cara, peinado, ropa), no un monigote. */
 export const DETAIL_MAX = 24;
 export const ROWS = { n: 6, z0: 1.5, dz: 0.8, dx: 0.62, half: 1.2, grow: 0.22 };   // filas de gente detrás del protagonista, dentro del encuadre (z0 1,5: a 1,25 quedaban pegados a su espalda)
@@ -97,10 +113,11 @@ const ACT_POSE: Record<string, [string, string[]]> = {   // acto → pose y cara
   clap: ["clap", ["happy", "smug"]], panic: ["panic", ["scared", "shock"]], follow: ["walk", ["happy", "love"]], lift: ["cheer", ["happy", "shock"]],
   sit_around: ["sit", ["bored", "confused", "smug", "bored"]], lineup: ["stand", ["bored", "angry", "confused"]],
   vote: ["sit", ["smug", "angry", "happy"]], offer: ["stand", ["sad", "happy"]], flee: ["run", ["scared", "shock"]], sing: ["stand", ["happy", "love", "happy"]], sled: ["sit", ["angry", "shock", "angry"]],
+  cry: ["stand", ["cry", "cry", "sad", "cry"]],   // «everybody is crying»: antes salían celebrándolo (25-12-2026)
 };
 
 export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3D[], maker?: (i: number, j: number) => Member | null): CrowdObj | null {
-  const [act0, nTxt] = spec.split(":");
+  const [act0, nTxt, moodTxt] = spec.split(":");   // «acto:cuántos:cara»: la cara del grupo, cuando la historia la pide (25-12-2026: los invitados de una boda salían aburridos)
   if (!(CROWD_ACTS as readonly string[]).includes(act0)) return null;
   const act = ACT_BASE[act0] ?? act0, flee = act0 === "flee";
   // Nunca monigotes (revisión del 23-12-2026: «cheer:30» y «stare:30» en los vídeos de Rocco sacaban maniquíes sin cara al lado del
@@ -110,10 +127,10 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
   const n = maker ? Math.min(n0, DETAIL_MAX) : n0;
   const group = new THREE.Group(); group.userData.air = true; group.userData.celExtra = true; scene.add(group);
   const detailed = !!maker && n <= DETAIL_MAX;
-  const people = Array.from({ length: n }, (_, i) => { const p = person(i * 7 + act.length, act === "lineup"); if (!detailed) group.add(p.g); if (act === "sit_around") { p.chair = chairFor(); group.add(p.chair); } if (act0 === "sled") { p.chair = sledFor(i); group.add(p.chair); } return p; });
+  const people = Array.from({ length: n }, (_, i) => { const p = person(i * 7 + act.length, act === "lineup"); if (!detailed) group.add(p.g); if (act === "sit_around") { p.chair = detailed ? buildSeat(toon) : chairFor(); group.add(p.chair); } if (act0 === "sled") { p.chair = sledFor(i); group.add(p.chair); } return p; });
   const members = detailed ? Array.from({ length: n }, (_, i) => { const m = maker!(i * 3 + act.length, i); if (m) { m.root.userData.s0 = m.root.scale.x; skip.push(m.root); } return m; }) : [];
   let rooms: THREE.Box3[] = [], solids: THREE.Box3[] = [];
-  let boxes: THREE.Box3[] | null = null, anchorKey = "", spots: { x: number; z: number; ok: boolean; seat?: boolean; face?: number; table?: boolean }[] = [];
+  let boxes: ReturnType<typeof obstacles> | null = null, anchorKey = "", spots: { x: number; z: number; ok: boolean; seat?: boolean; face?: number; table?: boolean; top?: number; chair?: THREE.Object3D; desk?: number }[] = [];
   const PB = new THREE.Box3(), V0 = new THREE.Vector3(), V1 = new THREE.Vector3();
   const RAY = new THREE.Ray(), HIT = new THREE.Vector3();
   let hx = 0, hz = 0;
@@ -128,19 +145,20 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
     return !others.some((o) => Math.hypot(o.x - x, o.z - z) < 0.72);
   };
   const seats = (X: number, Z: number, taken: { x: number; z: number }[]) => {   // reunión, clase: en las sillas que ya tiene el sitio (las más cercanas)
-      const C = new THREE.Vector3(), SZ = new THREE.Vector3(), BB = new THREE.Box3(), found: { x: number; z: number; f?: number; tab?: boolean }[] = [], tables: { x: number; z: number }[] = [];
+      const C = new THREE.Vector3(), SZ = new THREE.Vector3(), BB = new THREE.Box3(), found: { x: number; z: number; f?: number; tab?: boolean; top: number; o: THREE.Object3D }[] = [], tables: { x: number; z: number; y: number }[] = [], S2 = new THREE.Vector3();
       scene.traverse((o) => {   // una silla = grupo pequeño (asiento + respaldo + patas) de ~0,45 × 0,95 m
         if ((o as THREE.Mesh).isMesh || o === group || o.children.length < 4) return;
-        for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q.userData.air || skip.includes(q)) return;   // ni personas ni objetos en el aire (las piernas de la gente parecían sillas)
+        for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q.userData.air || skip.includes(q) || !q.visible) return;   // ni personas ni objetos en el aire (las piernas de la gente parecían sillas), ni la silla quitada por estar pegada al protagonista (25-12-2026)
         BB.setFromObject(o); if (BB.isEmpty()) return; BB.getSize(SZ);
         if (SZ.y > 0.7 && SZ.y < 1.2 && BB.min.y < 0.12 && SZ.x > 0.3 && SZ.x < 0.85 && SZ.z > 0.3 && SZ.z < 0.85) { BB.getCenter(C);
           // hacia dónde mira la silla: del respaldo (la pieza más alta) al centro del asiento
           let top: THREE.Object3D | null = null, ty = -1; const PB2 = new THREE.Box3(), BC = new THREE.Vector3();
           o.children.forEach((ch) => { PB2.setFromObject(ch); if (!PB2.isEmpty() && PB2.max.y > ty) { ty = PB2.max.y; top = ch; } });
           let f: number | undefined; if (top) { PB2.setFromObject(top).getCenter(BC); const dx = C.x - BC.x, dz = C.z - BC.z; if (Math.hypot(dx, dz) > 0.08) f = Math.atan2(dx, dz); }
+          let sy = 0.49; o.children.forEach((ch) => { PB2.setFromObject(ch); if (PB2.isEmpty()) return; PB2.getSize(S2); if (S2.x > 0.26 && S2.z > 0.26 && S2.y < 0.2 && PB2.max.y > 0.3 && PB2.max.y < 0.72) sy = PB2.max.y; });   // a qué altura tiene el asiento
           let tab = false; for (let q: THREE.Object3D | null = o.parent; q; q = q.parent) if (q.userData.kind === "table") tab = true;   // silla que forma parte de una mesa del decorado
-          found.push({ x: C.x, z: C.z, f, tab }); }
-        else if (SZ.y > 0.55 && SZ.y < 0.95 && BB.min.y < 0.12 && Math.max(SZ.x, SZ.z) > 1.0) { BB.getCenter(C); tables.push({ x: C.x, z: C.z }); }   // mesa
+          found.push({ x: C.x, z: C.z, f, tab, top: sy, o }); }
+        else if (SZ.y > 0.55 && SZ.y < 0.95 && BB.min.y < 0.12 && Math.max(SZ.x, SZ.z) > 1.0) { BB.getCenter(C); let y = 0, ar = 0; const PB3 = new THREE.Box3(); o.children.forEach((ch) => { PB3.setFromObject(ch); if (PB3.isEmpty()) return; PB3.getSize(S2); if (S2.y < 0.2 && S2.x * S2.z > ar) { ar = S2.x * S2.z; y = PB3.max.y; } }); tables.push({ x: C.x, z: C.z, y: y || 0.75 }); }   // mesa
       });
       found.filter((c) => c.z < Z - 0.3 && Math.hypot(c.x - X, c.z - Z) < 7)
         // primero las sillas del otro lado de la mesa (miran hacia la cámara: se les ve la cara y lo que hacen), luego las de espaldas
@@ -149,7 +167,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
           // sentado mirando a la mesa que tiene al lado, como en una reunión de verdad (Luis, 22-12-2026 09:55: «todos orientados a la mesa,
           // no mirando a cámara: el mundo le acompaña con normalidad»); sin mesa, hacia el centro del grupo
           const tb = tables.filter((tt) => Math.hypot(tt.x - c.x, tt.z - c.z) < 2.6).sort((a, b) => Math.hypot(a.x - c.x, a.z - c.z) - Math.hypot(b.x - c.x, b.z - c.z))[0];
-          spots.push({ x: c.x, z: c.z, ok: true, seat: true, face: tb ? Math.atan2(tb.x - c.x, tb.z - c.z) : c.f, table: !!c.tab || (!!tb && Math.hypot(tb.x - c.x, tb.z - c.z) < TABLE_NEAR) }); });
+          spots.push({ x: c.x, z: c.z, ok: true, seat: true, top: c.top, chair: c.o, desk: tb?.y ?? (c.tab ? 0.75 : undefined), face: tb ? Math.atan2(tb.x - c.x, tb.z - c.z) : c.f, table: !!c.tab || (!!tb && Math.hypot(tb.x - c.x, tb.z - c.z) < TABLE_NEAR) }); });
   };
   const layout = (X: number, Z: number, avoid: { x: number; z: number }[], view?: CrowdView) => {
     hx = X; hz = Z;
@@ -160,7 +178,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
     const blk: { u: number; h: number }[] = [], span = (x: number, z: number, m: number) => { const u = view!.u(x, 1.3, z); return { u, h: Math.max(0.02, Math.abs(view!.u(x + m, 1.3, z) - u)) }; };
     const seen = (pass: number, x: number, z: number) => { const q = span(x, z, PERSON_HALF); if (Math.abs(q.u) + 0.85 * q.h > 0.97) return null;
       const over = (b: { u: number; h: number }) => Math.max(0, Math.min(q.u + q.h, b.u + b.h) - Math.max(q.u - q.h, b.u - b.h)) / (2 * q.h);
-      return blk.some((b, i) => over(b) > (i <= avoid.length ? [0.22, 0.4][pass] : [0.4, 0.78][pass])) ? null : q; };
+      return blk.some((b, i) => over(b) > (i <= avoid.length ? [0.22, 0.4, 0.55][pass] : [0.4, 0.78, 0.9][pass])) ? null : q; };   // tercera vuelta: medio tapados por los de delante, como en cualquier grupo
     if (view) [{ x: X, z: Z }, ...avoid].forEach((a) => blk.push(span(a.x, a.z, 0.5)));
     if (act === "lift") {   // en volandas: debajo de él, en dos filas, pegados
       for (let i = 0; i < n; i++) { const x = X + (i % 4 - 1.5) * 0.48, z = Z + (i < 4 ? -0.32 : 0.32) - 0.1; spots.push({ x, z, ok: true }); }
@@ -175,14 +193,20 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       } }
       return;
     }
-    if (act === "sit_around") { seats(X, Z, taken); if (spots.length >= Math.min(n, 3)) return; }
+    if (act === "sit_around") { seats(X, Z, taken); const good = new Set(spots.filter((s) => { if (!view) return true; const q = seen(1, s.x, s.z); if (q) blk.push(q); return !!q; })), inView = () => good.size;
+      if (inView() >= Math.min(n, 3) || (view && [...good].filter((s) => Math.abs(view.u(s.x, 1.1, s.z)) < 0.85).length >= Math.min(n, 2))) return;   // sentados a su mesa (cena, reunión): cada uno en su sitio, el mismo en todos los planos
+      // sillas del sitio fuera de cuadro (clase, 25-12-2026: de seis alumnos se veía a uno, de espaldas): los que falten se sientan en su propia silla detrás de él, donde se les ve
+      if (view) { spots = spots.filter((s) => good.has(s) || Math.abs(view.u(s.x, 1.1, s.z)) < 0.97); for (const pass of [0, 1]) for (let row = 0; row < 4 && spots.length < n && inView() < Math.min(n, 5); row++) { const z = Z - 1.35 - row * 0.85;
+        for (let i = 0; i < 41 && spots.length < n; i++) { const p = { x: X + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.16, z }, q = seen(pass, p.x, p.z); if (!q || taken.some((o) => Math.hypot(o.x - p.x, o.z - p.z) < 0.8) || !free(p.x, p.z, 0.32, taken)) continue; taken.push(p); const sp = { ...p, ok: true }; spots.push(sp); good.add(sp); blk.push(q); } }
+        if (inView() >= Math.min(n, 3)) return; } }
     // LA GENTE, DONDE SE VE (23-12-2026, vídeo real del apagón: «fifty angry neighbors» y en plano salían 3). El abanico de ±79° ponía a
     // casi todos a los lados, fuera del encuadre vertical (a su altura el plano mide ~2,5 m de ancho). Primero se llenan filas detrás
     // de él, del centro hacia fuera, dentro del pasillo que ve la cámara (se ensancha hacia el fondo); los que sobren van al abanico.
-    if (view && act !== "sit_around") for (const pass of [0, 1]) for (let row = 0; row < ROWS.n + 2 && spots.length < n; row++) {
+    if (view && act !== "sit_around") for (const pass of [0, 1, 2]) for (let row = 0; row < ROWS.n + 2 && spots.length < n; row++) {
       const z = Z - 1.3 - row * 0.62, cand = [...Array(53)].map((_, i) => ({ x: X + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.13, z }));   // de cerca de él hacia fuera
       for (const p of cand) { if (spots.length >= n) break; const q = seen(pass, p.x, p.z); if (!q || !pass && taken.some((o) => Math.abs(o.z - p.z) < 0.45 && Math.abs(o.x - p.x) < SHOULDER) || !free(p.x, p.z, 0.26, taken)) continue; taken.push(p); spots.push({ ...p, ok: true }); blk.push(q); }
     }
+    if (view && spots.length >= Math.min(n, 3)) return;   // los que ya no caben en el cuadro no se ponen: ni se ven ni se pagan (25-12-2026)
     if (act !== "sit_around") for (let row = 0; row < ROWS.n && spots.length < n; row++) {
       const z = Z - ROWS.z0 - row * ROWS.dz, half = ROWS.half + ROWS.grow * row, off = row % 2 ? ROWS.dx / 2 : 0;
       for (let i = 0; off + i * ROWS.dx <= half && spots.length < n; i++) for (const sd of (off + i * ROWS.dx === 0 ? [1] : [-1, 1])) {
@@ -214,11 +238,11 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
     group.visible = on; if (!on) { members.forEach((m) => { if (m) m.root.visible = false; }); return; }
     if (!boxes) { boxes = obstacles(scene, [group, ...skip]); const S = new THREE.Vector3();
       // la caja de la sala entera (paredes y techo en una pieza) no es un obstáculo: marca por dónde se puede estar
-      rooms = boxes.filter((bx) => { bx.getSize(S); return S.x > 6 && S.z > 6 && X > bx.min.x && X < bx.max.x && Z > bx.min.z && Z < bx.max.z; });
-      solids = boxes.filter((bx) => !rooms.includes(bx)); }
+      rooms = boxes.all.filter((bx) => { bx.getSize(S); return S.x > 6 && S.z > 6 && X > bx.min.x && X < bx.max.x && Z > bx.min.z && Z < bx.max.z; });
+      solids = boxes.own.filter((bx) => !rooms.includes(bx)); }
     const key = `${Math.round(X * 2)}|${Math.round(Z * 2)}|${view?.id ?? ""}`;
     if (key !== anchorKey) { anchorKey = key; layout(X, Z, avoid, view); }
-    const appear = Math.min(1, bt / 0.35), ease = appear * appear * (3 - 2 * appear);
+    const appear = flee ? 1 : Math.min(1, bt / 0.35), ease = appear * appear * (3 - 2 * appear);
     people.forEach((p, i) => {
       let x: number, z: number, ok = true;
       if (act === "follow") {   // conga: en fila detrás, siguiendo hacia donde va él, cada uno con su paso
@@ -228,9 +252,9 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
         x = X + dx * back - dz * side; z = Z + dz * back + dx * side;
         if (Math.abs(x - X) < 0.75 && z > Z - 0.9) z = Z - 0.9;   // el primero, bien detrás de él
         PB.set(V0.set(x - 0.22, 0.05, z - 0.22), V1.set(x + 0.22, 1.8, z + 0.22)); ok = !solids.some((bx) => bx.intersectsBox(PB));
-      } else { const s = spots[i]; if (!s) { p.g.visible = false; if (p.chair) p.chair.visible = false; return; } x = s.x; z = s.z; if (s.seat && p.chair) { p.chair.removeFromParent(); p.chair = undefined; }
+      } else { const s = spots[i]; if (!s) { p.g.visible = false; if (p.chair) p.chair.visible = false; return; } x = s.x; z = s.z; 
         if (flee) { x += X - hx; z += Z - hz; const go = Math.max(0, bt - 0.25 - 0.06 * (i % 4)), sd = x >= X ? 1 : -1; x += sd * Math.min(1.0, go * 1.0); z -= Math.min(3.2, go * 2.6); } }   // en diagonal hacia el fondo: se alejan sin salirse del plano   // pegados a donde está él ahora y salen corriendo hacia su lado (sin salirse del plano)
-      p.g.visible = ok && !detailed; if (p.chair) p.chair.visible = ok && (act === "sit_around" || act0 === "sled");
+      p.g.visible = ok && !detailed; const inSeat = !!spots[i]?.seat && shown(spots[i].chair); if (p.chair) p.chair.visible = ok && (act === "sit_around" || act0 === "sled") && !inSeat;   // la suya, solo si el sitio no tiene (o está quitada)
       const sf = act === "follow" ? undefined : spots[i]?.face;
       // bailando se emparejan (22-12-2026: «que cada uno baile distinto»): el que tiene al lado baila con él, medio girados el uno hacia el
       // otro (nunca de espaldas a cámara); los que se quedan solos bailan hacia Earl
@@ -255,7 +279,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       else if (act === "sit_around") { fL = fR = -0.6; aL = aR = 0.1; mouthO = 0.2; }
       else if (act === "lineup") { aL = aR = 0.08; lean = 0.02 * Math.sin(t * 1.3 + ph); mouthO = 0.1; }
       const sit = act === "sit_around" || !!spots[i]?.seat || act0 === "sled";
-      p.g.position.set(x, y, z); p.g.rotation.set(0, face, 0); p.g.scale.setScalar(p.h * Math.max(0.001, ease * (1 + 0.12 * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));   // aparecen con un rebote
+      p.g.position.set(x, y, z); p.g.rotation.set(0, face, 0); p.g.scale.setScalar(p.h * Math.max(0.001, ease * (1 + (flee ? 0 : 0.12) * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));   // aparecen con un rebote
       if (sit && p.chair) { p.chair.position.set(x, 0, z); p.chair.rotation.y = face; p.chair.scale.setScalar(1); }
       p.torso.rotation.set(lean, 0, sway);
       p.armL.rotation.set(fL, 0, -aL); p.armR.rotation.set(fR, 0, aR);
@@ -264,19 +288,16 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       p.mouth.scale.set(1, 0.25 + 0.45 * Math.min(1.4, mouthO) * (0.7 + 0.3 * Math.abs(Math.sin(t * 8 + ph))), 0.4);
       const boost = sit && spots[i]?.table ? TABLE_BOOST : 0;   // sentado a una mesa: sobre un cojín, para que la comida no le tape la cara
       if (sit) p.g.position.y = 0.46 + boost - 0.82 * p.g.scale.y;   // caderas a la altura del asiento
-      if (boost) { if (!p.cushion) { p.cushion = new THREE.Mesh(new THREE.BoxGeometry(0.42, TABLE_BOOST, 0.42), new THREE.MeshToonMaterial({ color: [0xb0202a, 0x2e7a3e, 0xd9a441][i % 3] })); group.add(p.cushion); }
-        p.cushion.position.set(x, 0.46 + TABLE_BOOST / 2, z); p.cushion.rotation.y = face; }
-      if (boost) { if (!p.foot) { p.foot = new THREE.Mesh(new THREE.BoxGeometry(0.4, FOOT_REST, 0.26), new THREE.MeshToonMaterial({ color: 0x6a4428 })); group.add(p.foot); }
-        p.foot.position.set(x + Math.sin(face) * 0.4, FOOT_REST / 2, z + Math.cos(face) * 0.4); p.foot.rotation.y = face; }
-      if (p.foot) p.foot.visible = !!boost && ok;
-      if (p.cushion) p.cushion.visible = !!boost && ok;
+      if (boost && inSeat) { if (!p.cushion) { p.cushion = new THREE.Mesh(new RoundedBoxGeometry(0.4, PAD, 0.4, 3, 0.045), toon([0xb0202a, 0x2e7a3e, 0xd9a441][i % 3])); p.cushion.castShadow = true; group.add(p.cushion); }
+        p.cushion.position.set(x, (spots[i].top ?? 0.49) + PAD / 2, z); p.cushion.rotation.y = face; }
+      if (p.cushion) p.cushion.visible = !!boost && ok && inSeat;
       const m = members[i];
       if (m) {   // personaje completo: su pose y su cara, cada uno con su ritmo
         const [pz, moods] = ACT_POSE[act0] ?? ACT_POSE[act] ?? ["stand", ["neutral"]], seated = sit;
         // el grupo se sobresalta con lo gordo que le pasa a él (caída, grito, golpe, lo que cae, un «take»): respingo y cara de susto,
         // cada uno con su retraso, y vuelve a lo suyo (22-12-2026: el mundo le acompaña)
         const jd = 0.08 + 0.05 * (i % 5), ju = jolt >= 0 ? (jolt - jd) / 1.3 : -1, jumpy = ju > 0 && ju < 1 && act !== "lift" && act !== "panic";
-        const mood = jumpy ? (i % 3 === 0 ? "scared" : "shock") : moods[(i * 7 + 3) % moods.length];
+        const mood = jumpy ? (i % 3 === 0 ? "scared" : "shock") : moodTxt || moods[(i * 7 + 3) % moods.length];
         m.root.visible = ok;
         // vida entre ellos (22-12-2026): a ratos cada uno mira lo suyo, a ratos le mira a él y a ratos charla con el de al lado (gira la cabeza,
         // uno habla y el otro asiente), cada uno con su propio reloj: nunca todos a la vez
@@ -293,11 +314,13 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
         if (ok) {
           // sentados a la mesa, de vez en cuando alguno pica algo (30 mejoras, n.º 13): cada uno a su ritmo, nunca todos a la vez
           const nib = seated && !!boost && !jumpy && ((t * NIB_RATE + i * 0.37) % 1) < NIB_SHARE;
-          m.pose({ lookYaw, lookW, fx: 0.5, pose: seated ? "sit" : jumpy ? "recoil" : pz, mood, bt: nib ? ((t * NIB_RATE + i * 0.37) % 1) / NIB_RATE : bt + 0.13 * i, nib, prop: nib ? NIB_FOOD[i % NIB_FOOD.length] : undefined, turn: face, fixed: sf !== undefined, from: "stand", heading: act === "follow" ? heading : undefined,
+          m.pose({ lookYaw, lookW, nth: i, vs: 1, mute: true, fx: 0.5, pose: seated ? "sit" : jumpy ? "recoil" : pz, mood, bt: nib ? ((t * NIB_RATE + i * 0.37) % 1) / NIB_RATE : bt + 0.13 * i, nib, prop: nib ? NIB_FOOD[i % NIB_FOOD.length] : undefined, turn: face, fixed: sf !== undefined, from: "stand", heading: act === "follow" ? heading : undefined,
             dist: act === "follow" ? t * 1.3 + i * 0.4 : undefined }, t + i * 0.37, act === "chant" || act === "cheer" || act === "laugh" ? 0.5 + 0.5 * Math.abs(Math.sin(t * 7 + i)) : chatOpen, x, z);
-          if (seated) m.root.position.z += -0.06 * Math.cos(face);
-          if (boost) m.root.position.y += boost;
-          const s0 = m.root.userData.s0 as number; m.root.scale.setScalar(s0 * Math.max(0.001, ease * (1 + 0.1 * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));
+          const s0 = m.root.userData.s0 as number;
+          if (seated) { m.root.scale.setScalar(s0); const u = underHips(m.root), s = spots[i];
+            if (u && inSeat && s) { m.root.position.x += s.x + 0.05 * Math.sin(face) - u.x; m.root.position.z += s.z + 0.05 * Math.cos(face) - u.z; m.root.position.y += (s.top ?? 0.49) + (boost ? PAD : 0) - u.y; m.after?.(boost && s.desk ? s.desk : (s.top ?? 0.49) + (boost ? PAD : 0) + 2 * THIGH, t + i * 0.37); }
+            else { m.root.position.z += -0.06 * Math.cos(face); if (p.chair && act0 !== "sled") fitSeat(p.chair, m.root); if (u) m.after?.(u.y + 2 * THIGH, t + i * 0.37); } }
+          m.root.scale.setScalar(s0 * Math.max(0.001, ease * (1 + (flee ? 0 : 0.1) * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));
         }
       }
     });

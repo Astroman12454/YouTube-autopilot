@@ -98,11 +98,13 @@ def _modelos(p: str) -> list[str]:
     return _cache_modelos[p]
 
 
-def _gemini(texto: str, modelos: list[str], video_url: str | None, buscar: bool, timeout: int, imagenes: list[bytes] | None = None) -> tuple[str, str, dict]:
+def _gemini(texto: str, modelos: list[str], video_url: str | None, buscar: bool, timeout: int, imagenes: list[bytes] | None = None, audios: list[bytes] | None = None) -> tuple[str, str, dict]:
     import base64
     key = os.environ["GEMINI_API_KEY"].strip()
     partes = ([{"file_data": {"file_uri": video_url, "mime_type": "video/*"}}] if video_url else []) + \
-        [{"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b).decode()}} for b in (imagenes or [])] + [{"text": texto}]
+        [{"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b).decode()}} for b in (imagenes or [])] + \
+        [q for a in (audios or []) for q in (([{"text": a[0]}] if isinstance(a, tuple) else []) + [{"inline_data": {"mime_type": "audio/mp3", "data": base64.b64encode(a[1] if isinstance(a, tuple) else a).decode()}}])] + \
+        [{"text": texto}]   # audio con su rótulo delante: (rótulo, bytes)
     cuerpo: dict = {"contents": [{"parts": partes}]}
     if buscar:
         cuerpo["tools"] = [{"google_search": {}}]
@@ -131,7 +133,7 @@ def _openai(p: str, texto: str, timeout: int) -> tuple[str, str, dict]:
 
 
 def preguntar(texto: str, *, gemini_modelos: list[str] | None = None, video_url: str | None = None,
-              buscar: bool = False, solo: list[str] | None = None, timeout: int = 300, imagenes: list[bytes] | None = None) -> tuple[str, str, dict]:
+              buscar: bool = False, solo: list[str] | None = None, timeout: int = 300, imagenes: list[bytes] | None = None, audios: list[bytes] | None = None) -> tuple[str, str, dict]:
     """Devuelve (respuesta, «proveedor/modelo», respuesta cruda). Prueba la cadena entera antes de rendirse.
 
     video_url: solo Gemini lo ve; los demás reciben el texto (que debe incluir título y datos del vídeo).
@@ -140,12 +142,12 @@ def preguntar(texto: str, *, gemini_modelos: list[str] | None = None, video_url:
     gm = gemini_modelos or ["gemini-3.5-flash", "gemini-3-flash-preview", "gemini-3.5-flash-lite"]
     errores = []
     hay = disponibles()
-    if imagenes:   # solo Gemini ve imágenes
+    if imagenes or audios:   # solo Gemini ve imágenes y oye
         solo = ["gemini"]
     for p in ([x for x in solo if x in hay] if solo else hay):   # con «solo», en ese orden (p. ej. revisor distinto del guionista)
         try:
             if p == "gemini":
-                return _gemini(texto, gm, video_url, buscar, timeout, imagenes)
+                return _gemini(texto, gm, video_url, buscar, timeout, imagenes, **({"audios": audios} if audios else {}))
             return _openai(p, texto, timeout)
         except (SinCuota, RuntimeError) as e:
             errores.append(f"{p}: {str(e)[:160]}")

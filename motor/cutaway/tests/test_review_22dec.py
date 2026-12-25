@@ -24,7 +24,7 @@ def test_head_never_under_the_title():
 
 def test_2d_overlays_use_the_wide_frame_and_the_stamp_dodges_the_head():
     """«FINED», «GUILTY», «CLOSED» y «ON SALE» caían sobre la gorra y la cara con el plano lleno."""
-    assert "<Toon3D wide={overlay2d(cur.b)}" in info
+    assert "wide={overlay2d(cur.b)}" in info and "<Toon3D titleRows={" in info
     for k in ("stamp", "vs", "chat", "rating", "receipt", "call", "typing", "timecard", "freeze"):
         assert f'"{k}"' in info.split("OVERLAY_KEYS = [")[1].split("]")[0]
     assert "setWideFrame(!!wide);" in toon and "!WIDE" in framing
@@ -54,4 +54,4 @@ def test_crowds_are_never_mannequins_and_cards_go_beside_the_hero():
     """«cheer:30»/«stare:30» sacaban maniquíes sin cara junto a Rocco; el recibo le tapaba la cara y la gráfica las piernas."""
     crowd = (SRC / "Crowd3D.ts").read_text(encoding="utf-8")
     assert "const n = maker ? Math.min(n0, DETAIL_MAX) : n0;" in crowd
-    assert "translate(${SW - W2 - 6},606) rotate(2)" in (SRC / "BandCards.tsx").read_text(encoding="utf-8")   # recibo al borde, no sobre la cara
+    assert "translate(${SW - W2 - 26},606) rotate(2)" in (SRC / "BandCards.tsx").read_text(encoding="utf-8")   # recibo al borde, no sobre la cara

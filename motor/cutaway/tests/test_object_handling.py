@@ -117,7 +117,7 @@ def test_primer_plano_de_dos_caben_las_dos_caras():
 
 def test_las_tres_pendientes_de_la_noche_del_23():
     crowd = (Path(__file__).resolve().parents[1] / "render" / "src" / "Crowd3D.ts").read_text(encoding="utf-8")
-    assert "export const TABLE_BOOST = 0.22, TABLE_NEAR = 1.5;" in crowd and "p.cushion" in crowd and "m.root.position.y += boost" in crowd
+    assert "export const TABLE_BOOST = 0.22, TABLE_NEAR = 1.5;" in crowd and "p.cushion" in crowd and "(boost ? PAD : 0) - u.y" in crowd   # 25-12-2026: los muslos en el asiento y un cojín fino, la cara igual de alta
     # recoger del suelo: el objeto está visible desde el principio y sube con la mano
     assert "export function pickBend(" in SRC and "export function pickFloor(" in SRC and "g0.visible = b >= GRAB_AT" not in SRC
     assert 'case "grab": { if (!pickProp) return;' in SRC and SRC.count("pickProp = (p as { prop?: string }).prop;") == 4
@@ -149,7 +149,7 @@ def test_treinta_mejoras_dar_flecha_y_libreta():
     assert "export const GIVE_AT = 0.5, GIVE_HOLD = 0.45;" in SRC and "const takes = !!hero && hero.pose === \"give\"" in SRC   # 4
     assert "castMark?: number;" in SRC and "b.s.userData.castArrow" in SRC                                                  # 11
     assert "export function castNamed(" in INFO and "castMark={castNamed(" in INFO
-    assert 'write: "notepad" }' in INFO and "const notepad = g(" in SRC                                                     # 10
+    assert 'write: "notepad"' in INFO and "const notepad = g(" in SRC                                                     # 10
 
 
 def test_treinta_mejoras_las_doce_ultimas():
@@ -160,6 +160,6 @@ def test_treinta_mejoras_las_doce_ultimas():
     assert "PICK_REACH: [number, number] = [0, 0];" in SRC                                                                   # 7, apagada
     assert "const toast = hero.pose === \"cheer\" && DRINKS.has(hero.prop ?? \"\")" in SRC                                   # 9
     assert "const nib = seated && !!boost" in crowd and 'if (p.pose === "sit" && (p0 as { nib?: boolean }).nib)' in SRC      # 13
-    assert "p.foot" in crowd and "export const FOOT_REST = 0.2;" in crowd                                                    # 16
+    assert "fitSeat(p.chair, m.root)" in crowd                                                                               # 16 (25-12-2026: su silla, a su medida; sin reposapiés)
     assert "export function focusWords(" in kit and "const setCut = !!shot?.extra" in INFO                                   # 28
     assert "bl.userData.blob = true" in SRC and "if (ch.userData.blob) ch.visible = fk > 0.6;" in SRC                        # 30

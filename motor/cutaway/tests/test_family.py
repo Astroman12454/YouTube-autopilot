@@ -57,7 +57,7 @@ def test_voice_runs_use_family_voice(monkeypatch):
 
 def test_rocco_family_is_raccoons():
     toon = (SRC / "Toon3D.tsx").read_text()
-    assert 'NARRATOR === "rocco" && who in RACCOON_FAMILY ? buildRocco3D(k, RACCOON_FAMILY[who])' in toon
+    assert 'NARRATOR === "rocco" && who in RACCOON_FAMILY ? buildRocco3D(k, ' in toon and 'RACCOON_FAMILY[who]' in toon
     for w in ("dad", "mom", "brother", "sister", "girlfriend"):
         assert f"  {w}: {{" in toon.split("export const RACCOON_FAMILY")[1].split("};")[0]
 

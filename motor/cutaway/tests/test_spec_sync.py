@@ -48,7 +48,8 @@ def test_textures_and_fonts_exist():
 
 def test_music_styles_exist():
     from video_engine import music
-    assert set(SPEC["music"]) <= set(music.STYLES)
+    assert set(SPEC["music"]) - {"comedy"} <= set(music.STYLES)
+    assert (ROOT / "cutaway" / "music_lib" / "tunes.json").exists()   # «comedy» son piezas grabadas (cutaway/engine/comedy_music.py)
 
 
 def test_skies_known_to_renderer():

@@ -43,7 +43,7 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
         for (a, b, _w), raw in zip(timed[idx:idx + c], words(s["narration"])):
             ws.append({"w": raw, "s": round((a + lead) * fps), "e": max(round((b + lead) * fps), round((a + lead) * fps) + 2)})
         idx += c
-        vis = resolve_beats(s, ws, frames[i], fps)
+        vis = resolve_beats(s, ws, frames[i], fps, lead_on(ep))
         if ep.get("format") == "humor":
             for k, b in enumerate(vis.get("beats") or []):
                 if (i, k) in extra_whips:
@@ -107,7 +107,7 @@ def _punch(b: dict) -> int:
 
 # Los gags de dibujos (19-12-2026) también cuentan para la portada y el avance: son lo más llamativo del vídeo
 GAG_TAKE = {"eyes_pop": 5, "jaw_drop": 5, "heart_eyes": 4, "money_eyes": 4, "bighead": 5, "frozen": 5, "soul": 5, "float": 4, "flat": 4,
-            "steam": 3, "angel": 3, "devil": 3, "burnt": 3, "tiny": 3}
+            "steam": 3, "fire_ears": 5, "angel": 3, "devil": 3, "burnt": 3, "tiny": 3}
 GAG_FX = {"boom": 6, "clones": 6, "zap": 5, "fireworks": 3, "cash": 2, "hearts": 2}
 
 
@@ -140,8 +140,8 @@ def nudges(scenes: list[dict], fps: int) -> None:
             continue
         ats = [float(b.get("at", 0)) for b in beats] + [s["frames"] / fps]
         out = []
-        for a, z in zip(ats, ats[1:]):
-            n = int((z - a) // NUDGE_GAP_S)
+        for b, a, z in zip(beats, ats, ats[1:]):
+            n = 0 if b.get("nudge") is False else int((z - a) // NUDGE_GAP_S)   # `"nudge": false`: el plano no se cierra (lo que hay que ver está a los lados)
             out += [round(a + (z - a) * (k + 1) / (n + 1), 2) for k in range(n)]
         if out:
             v["nudges"] = out
@@ -187,14 +187,28 @@ def proportional(text_words: list[str], duration: float) -> list[tuple[float, fl
     return out
 
 
-def resolve_beats(scene: dict, ws: list[dict], start: int, fps: int) -> dict:
-    """Escenas info: cada beat recibe `at` (s desde el inicio de la escena) = cuando la voz dice su palabra `on`."""
+def lead_on(ep: dict) -> bool:
+    """El plano entra al EMPEZAR su frase (25-12-2026). En los 12 vídeos del día, 40 planos salían entre 0,5 y 1,7 s tarde: la voz decía «you drink
+    the fire truck» con la pecera todavía en pantalla, y el camión, que es el gag, duraba 0,8 s. `"beat_lead": false` lo apaga."""
+    return ep.get("format") == "humor" and bool(ep.get("beat_lead", str(ep.get("episode_id") or "")[:10] >= "2026-12-25"))
+
+
+def _sentence_start(ws: list[dict], j: int) -> int:
+    k = j
+    while k > 0 and not str(ws[k - 1]["w"]).rstrip("\"'”’)").endswith((".", "!", "?", ":", "…")):
+        k -= 1
+    return k
+
+
+def resolve_beats(scene: dict, ws: list[dict], start: int, fps: int, lead: bool = False) -> dict:
+    """Escenas info: cada beat recibe `at` (s desde el inicio de la escena) = cuando la voz dice su palabra `on`. Con `lead`, el primer plano
+    de cada frase entra con la primera palabra de la frase; `"hit": true` en el beat lo deja en su palabra exacta (el remate que tiene que caer ahí)."""
     v = scene["visual"]
     if v.get("kind") not in ("info", "inv"):
         return v
     v = copy.deepcopy(v)
     idx = beat_word_indices(scene["narration"], v["beats"])
-    last = 0.0
+    last, prev = 0.0, 0
     for k, (b, j) in enumerate(zip(v["beats"], idx)):
         b.pop("hiFrame", None)  # Dato calculado a partir de esta voz, nunca heredado del guion.
         graphics = b.get("graphic")
@@ -207,8 +221,12 @@ def resolve_beats(scene: dict, ws: list[dict], start: int, fps: int) -> dict:
             continue
         if j is None or j >= len(ws):
             raise ValueError(f"escena {scene['id']}: beat {k} sin palabra '{b.get('on')}'")
+        if lead and not b.get("hit"):
+            q = _sentence_start(ws, j)
+            if q > prev:   # la frase no tiene otro plano antes
+                j = q
         b["at"] = round(max(last + 0.6, (ws[j]["s"] - start) / fps - 0.1), 3)
-        last = b["at"]
+        last, prev = b["at"], j
     return v
 
 

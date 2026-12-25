@@ -1,14 +1,15 @@
-import { clothesBall } from "./Pieces4";
+import { clothesBall, openCar } from "./Pieces4";
 import * as THREE from "three";
 import { castMaterials } from "./Cel";
 import { FALL_AT, donLift, DON_S } from "./Gestures";
 import { cloudShape, dropGeo, flameGeo, puffScale, streakGeo } from "./FxShapes";
 import { HAND_RIG } from "./ClayArms";
 import { HANDS, type Grip } from "./Limbs";
-import { bolts, earSteam, iceBlock, skeleton, spirit, tintActor, wingGeo } from "./CelFx";
+import { cloneRig, crownGeo, fireworks, bolts, earSteam, iceBlock, skeleton, spirit, tintActor, wingGeo } from "./CelFx";
 import { has } from "./upgrades";
 import { noise } from "./Natural";
 import { buildHats, skullOf } from "./Hats";
+import { suitPass } from "./Suits";
 import type { Tailor } from "./Roles";
 const MEMO = new WeakMap<THREE.Object3D, Record<string, unknown>>();   // cachés por personaje (fuera de userData: clonable)
 const memo = <T,>(o: THREE.Object3D, k: string, f: () => T): T => { const m = MEMO.get(o) ?? {}; MEMO.set(o, m); if (!(k in m)) m[k] = f(); return m[k] as T; };
@@ -37,7 +38,7 @@ export function handShapeFor(pose: string, prop: string | undefined, raised: boo
   return "open";
 }
 
-const OPEN = new Set(["wave", "panic", "recoil", "shrug", "jump", "fall", "dance", "stretch", "hug", "shove", "high_five", "scream", "hide", "whisper", "pat", "stare"]), FLAT = new Set(["facepalm", "cover", "clap", "salute", "plead", "bow", "kiss", "sneak", "push"]), HOLD = new Set(["eat", "drink", "phone", "write", "give", "open_door", "throw", "pull", "hang", "grab", "handshake", "shake", "cross_arms", "clench"]);
+const OPEN = new Set(["wave", "panic", "recoil", "shrug", "jump", "fall", "dance", "stretch", "hug", "shove", "high_five", "scream", "hide", "whisper", "pat", "stare"]), FLAT = new Set(["ears", "facepalm", "cover", "clap", "salute", "plead", "bow", "kiss", "sneak", "push"]), HOLD = new Set(["eat", "drink", "phone", "write", "give", "open_door", "throw", "pull", "hang", "grab", "handshake", "shake", "cross_arms", "clench"]);
 /** Lo que se lleva encima de la palma: platos y bandejas. */
 export const PLATTERS = new Set(["cookies", "sample_tray", "turkey", "ham", "pizza_box", "fruitcake"]);
 /** Los dedos de cada gesto (24-12-2026). `raised`: es la mano del gesto; `lift`: cuánto queda la mano por encima del codo (hablando, la que sube se abre). */
@@ -85,6 +86,7 @@ export function cartoonPass(root: THREE.Object3D, p: P, t: number, rig: (q: P, t
     c.hands.forEach((h, i) => {
       const r = HAND_RIG.get(h) as HandRig, raised = ys[i] >= top - 1e-3 && c.hands.length > 1 ? true : c.hands.length === 1;
       const five = HANDS.get(h);
+      if (five && h.userData.pin) { const b = h.userData.pin.big ?? 1; h.scale.set(r.sx * b, r.sy * b, r.sz * b); five.pose(h.userData.pin); return; }
       if (five) { h.scale.set(r.sx, r.sy, r.sz); const lift = ys[i] - h.parent!.getWorldPosition(new THREE.Vector3()).y, holds = !!p.prop && h.parent!.children.some((o) => o !== h && o.visible && !o.userData.limb && !(o as THREE.Mesh).isMesh && o.children.some((q) => q.visible)), q = { ...p, prop: holds ? p.prop : undefined }, now = fingersFor(q, raised || holds, lift), was = p.from && p.from !== p.pose ? fingersFor({ ...q, pose: p.from, bt: 9 }, raised || holds, lift) : now, u = Math.min(1, Math.max(0, p.bt / 0.16));
         five.pose({ up: now === "flat" && !!p.prop && PLATTERS.has(p.prop), to: now, from: was, u: u * u * (3 - 2 * u), life: now === "soft" ? 0.16 * noise(t * 0.8 + i * 7.3, 5) : now === "open" ? 0.09 * noise(t * 1.7 + i * 3.1, 9) : 0 }); return; }
       const s = handShapeFor(p.pose, p.prop, raised);
@@ -102,7 +104,7 @@ export function cartoonPass(root: THREE.Object3D, p: P, t: number, rig: (q: P, t
     const fast = !STRIDE.has(p.pose) && p.bt > 0 && p.bt < 0.6;
     const now = fast ? rig(p, t) : null, prev = fast ? rig({ ...p, bt: p.bt - dt }, t - dt) : null;
     c.arms.forEach((a) => {
-      const k = now && prev ? smearAmount(prev, now, a.userData.armSide as number, dt) : 0, th = 1 / Math.sqrt(1 + k);
+      const k = now && prev && !a.children.some((e) => e.children.some((h) => h.userData.pin)) ? smearAmount(prev, now, a.userData.armSide as number, dt) : 0, th = 1 / Math.sqrt(1 + k);
       a.scale.set(th, 1 + k, th);
     });
   }
@@ -162,14 +164,14 @@ export const JAW_DROP = 0.5;   // cuánto cae la mandíbula de `take: jaw_drop`,
 export const EYES_NEAR: [number, number] = [0.7, 0.45];
 let takeNear = false;
 export const setTakeNear = (v: boolean) => { takeNear = v; };
-export const TAKES = ["eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow"] as const;
+export const TAKES = ["eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow", "fire_ears"] as const;
 function iconTex(kind: "heart" | "money") {
   const cv = document.createElement("canvas"); cv.width = cv.height = 256; const c = cv.getContext("2d")!; c.scale?.(2, 2);
   if (kind === "heart") { c.fillStyle = "#ff2a5a"; c.beginPath(); c.moveTo(64, 112); c.bezierCurveTo(-20, 50, 30, -10, 64, 34); c.bezierCurveTo(98, -10, 148, 50, 64, 112); c.fill(); c.lineWidth = 8; c.strokeStyle = "#1d1d22"; c.stroke(); }
   else { c.fillStyle = "#3ad06a"; c.beginPath(); c.arc(64, 64, 56, 0, Math.PI * 2); c.fill(); c.lineWidth = 8; c.strokeStyle = "#1d1d22"; c.stroke(); c.fillStyle = "#fff"; c.font = "900 92px Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("$", 64, 70); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-type TakeRig = { puffs?: ReturnType<typeof earSteam>; g: THREE.Group; pop: THREE.Group[]; jaw: THREE.Group; steam: THREE.Mesh[]; icons: THREE.Mesh[][]; R: number; c: THREE.Vector3; er: number; my: number; mz: number };
+type TakeRig = { fire: THREE.Group[]; puffs?: ReturnType<typeof earSteam>; g: THREE.Group; pop: THREE.Group[]; jaw: THREE.Group; steam: THREE.Mesh[]; icons: THREE.Mesh[][]; R: number; c: THREE.Vector3; er: number; my: number; mz: number };
 /** Caja de la cabeza con lo que SE VE (sin los añadidos ocultos: ojos que saltan, mandíbula, sombreros…), o el centro sale desplazado. */
 function headBox(head: THREE.Object3D): THREE.Box3 {
   head.updateWorldMatrix(true, true);   // con los padres al día
@@ -198,7 +200,12 @@ function takeRig(head: THREE.Object3D): TakeRig {
   const puffs = has("cel_look") ? earSteam(g) : undefined, steam = puffs ? [] : [...Array(10)].map((_, i) => { const m = ball(0.26 * R, steamM); g.add(m); m.userData.side = i % 2 ? 1 : -1; return m; });
   const icons = (["heart", "money"] as const).map((k) => eye.map((q) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.8 * er, 2.8 * er), new THREE.MeshBasicMaterial({ map: iconTex(k), transparent: true, alphaTest: 0.5, toneMapped: false }));   // alphaTest: las esquinas transparentes dejaban un cuadrado de tinta alrededor de cada ojo (24-12-2026)
     m.position.set(q.x, q.y, Math.max(q.z + 0.75 * er, c.z + 0.95 * R)); g.add(m); return m; }));
-  return { puffs, g, pop, jaw, steam, icons, R, c, er, my, mz };
+  // OREJAS EN LLAMAS (`fire_ears`, 25-12-2026: «your ears are on fire» echaba humo blanco): tres lenguas de fuego en cada oreja
+  const ears: THREE.Vector3[] = []; head.traverse((o) => { if (o.userData.ear) ears.push(head.worldToLocal(o.getWorldPosition(new THREE.Vector3())).add(new THREE.Vector3(0.06 * R * (o.userData.ear as number), 0.16 * R, 0.05 * R))); });
+  const tongueOf = (h: number, w: number) => new THREE.LatheGeometry([[0, 0], [0.3, 0.1], [0.37, 0.32], [0.27, 0.68], [0.1, 1.05], [0, 1.4]].map(([r, y]) => new THREE.Vector2(Math.max(0.0005, r * w), y * h)), 14), fireM = [toon(0xff4a14, 0.75), toon(0xffa526, 0.85), toon(0xfff0a0, 0.95)];
+  const fire = (ears.length === 2 ? ears : [-1, 1].map((sd) => new THREE.Vector3(c.x + sd * 1.0 * R, c.y - 0.06 * R, c.z))).map((q, i) => { const f = new THREE.Group(); f.position.copy(q); f.userData.sd = ears.length === 2 ? Math.sign(q.x - c.x) || 1 : i ? 1 : -1; g.add(f);
+    [[0, 0.78, 0.95], [-0.24, 0.5, 0.66], [0.25, 0.55, 0.68]].forEach(([x, h, w], j) => { const t0 = new THREE.Group(); t0.position.x = x * R; t0.userData.j = j; f.add(t0); [1, 0.68, 0.38].forEach((k2, l) => { const m = new THREE.Mesh(tongueOf(h * R * k2, w * R * k2), fireM[l]); m.position.set(0, 0.02 * R * l, 0.13 * R * l); m.castShadow = false; t0.add(m); }); }); return f; });
+  return { fire, puffs, g, pop, jaw, steam, icons, R, c, er, my, mz };
 }
 const ZAPPED = new WeakSet<THREE.Object3D>();   // en el calambrazo manda la silueta negra
 /** Escala vertical del aplastado: baja de golpe, se queda plano y vuelve con rebote a los 0,8 s. */
@@ -208,7 +215,7 @@ export function flatScale(bt: number): number {
   const u = bt - 0.8; return u > 0.7 ? 1 : 1 - 0.85 * Math.exp(-u * 7) * Math.cos(u * 18);
 }
 export function takePass(root: THREE.Object3D, take: string | undefined, bt: number, t: number) {
-  if (has("cel_look") && !ZAPPED.has(root)) tintActor(root, take === "burnt" ? "soot" : take === "frozen" ? "ice" : take === "steam" ? "rage" : null, take === "steam" ? Math.min(1, bt / 0.5) * (0.86 + 0.14 * Math.sin(t * 9)) : 1);   // tizne, hielo o cara roja: cambia de color él, sin capas transparentes
+  if (has("cel_look") && !ZAPPED.has(root)) tintActor(root, take === "burnt" ? "soot" : take === "frozen" ? "ice" : take === "steam" || take === "fire_ears" ? "rage" : null, take === "steam" || take === "fire_ears" ? Math.min(1, bt / 0.5) * (0.86 + 0.14 * Math.sin(t * 9)) : 1);   // tizne, hielo o cara roja: cambia de color él, sin capas transparentes
   const head = memo(root, "head", () => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h as THREE.Object3D | null; });
   const base = memo(root, "flat", () => root.scale.y);
   root.scale.y = take === "flat" ? base * flatScale(bt) : base;
@@ -221,9 +228,11 @@ export function takePass(root: THREE.Object3D, take: string | undefined, bt: num
   rig.g.visible = !!take && take !== "flat";
   if (!rig.g.visible) return;
   const sp = popScale(bt), R = rig.R, c = rig.c;
-  rig.pop.forEach((e, i) => { e.visible = take === "eyes_pop"; const far = (takeNear ? EYES_NEAR[0] : 1.6) * rig.er * 6.4 * sp; e.position.z = (e.userData.z as number) + far; const st = e.userData.st as THREE.Mesh, k = 0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp; st.scale.y = Math.max(0.001, far / k); st.position.z = -far / k / 2; e.scale.setScalar(0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp + 0.05 * Math.sin(t * 30 + i)); });
+  let tilt = 0; if (take === "eyes_pop") { head.updateWorldMatrix(true, false); tilt = Math.max(-0.5, Math.min(1.2, Math.asin(Math.max(-1, Math.min(1, new THREE.Vector3(0, 0, 1).transformDirection(head.matrixWorld).y))))); }
+  rig.pop.forEach((e, i) => { e.visible = take === "eyes_pop"; const far = (takeNear ? EYES_NEAR[0] : 1.6) * rig.er * 6.4 * sp; /* hacia la cámara, no hacia donde mira la frente: con la cabeza echada atrás salían por encima, tapando el titular (25-12-2026) */ e.userData.y0 ??= e.position.y; e.position.y = (e.userData.y0 as number) - far * Math.sin(tilt); e.position.z = (e.userData.z as number) + far * Math.cos(tilt); e.rotation.x = tilt; const st = e.userData.st as THREE.Mesh, k = 0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp; st.scale.y = Math.max(0.001, far / k); st.position.z = -far / k / 2; e.scale.setScalar(0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp + 0.05 * Math.sin(t * 30 + i)); });
   rig.jaw.visible = take === "jaw_drop";
   if (take === "jaw_drop") { const ws = head.getWorldScale(new THREE.Vector3()).x, hy = head.getWorldPosition(new THREE.Vector3()).y; const drop = Math.min(JAW_DROP * R, Math.max(0, (hy - 0.15) / ws - 0.55 * R)) * sp; /* hasta el pecho (23-12-2026: con 2,2 llegaba por debajo de las rodillas y se leía como una mancha negra tapando el cuerpo) */ const H = drop + 0.4 * R; rig.jaw.position.y = rig.my + 0.14 * R - H / 2; rig.jaw.position.z = rig.mz; const [mo, tg, te] = rig.jaw.children; mo.scale.set(1, H / (0.84 * R), 0.45); tg.position.y = -H / 2 + 0.25 * R; te.position.set(0, H / 2 - 0.15 * R, 0.1 * R); }
+  rig.fire.forEach((f, i) => { f.visible = take === "fire_ears"; if (!f.visible) return; const u = Math.max(0.01, sp); f.scale.set(u, u, u); f.rotation.z = -0.22 * (f.userData.sd as number) + 0.05 * Math.sin(t * 7 + i); f.children.forEach((q) => { const j = q.userData.j as number; q.scale.set(1 + 0.1 * Math.sin(t * 19 + j * 2 + i), 1 + 0.2 * Math.sin(t * 15 + j * 2.4 + i * 1.3), 1); q.rotation.z = 0.12 * Math.sin(t * 9 + j * 1.9 + i); }); });
   rig.puffs?.update(take === "steam", t, c, R, bt);
   rig.steam.forEach((m, i) => { m.visible = take === "steam"; if (!m.visible) return; const u = ((t * 1.6 + i * 0.25) % 1); m.position.set(c.x + m.userData.side * (1.25 * R + 0.5 * R * u), c.y + 1.8 * R * u, c.z + 0.2 * R); m.scale.setScalar((0.7 + 1.6 * u) * (u > 0.8 ? (1 - u) * 5 : 1)); });
   rig.icons.forEach((pair, k) => pair.forEach((m, i) => { m.visible = take === (k ? "money_eyes" : "heart_eyes"); m.scale.setScalar(sp * (1 + 0.18 * Math.abs(Math.sin(t * 9 + i)))); }));
@@ -300,7 +309,8 @@ export function buildSmash(scene: THREE.Scene, kind: string) {
 
 /** Vehículos con el protagonista dentro (campo `ride` de la mascota): carrito del súper (de pie dentro), patinete, coche de choque y
  *  carrito de golf. Se mueven con él (walk/run/path) y las ruedas giran con la distancia. `lift` = cuánto sube el personaje. */
-export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big"] as const;
+export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big", "clothes_belt", "clothes_car"] as const;
+export const CAR_YAW = -0.28;   // el descapotable, con el morro hacia la cámara; quien conduce va en near 1.07, nz 0.25
 export const TRUCK_K = 0.68;   // tamaño de la camioneta respecto a una real
 export function buildRide(scene: THREE.Scene, kind: string) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
@@ -353,6 +363,12 @@ export function buildRide(scene: THREE.Scene, kind: string) {
     { const rr = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.035, 8, 32), rim); rr.rotation.x = Math.PI / 2; rr.position.y = 0.92; g.add(rr); }
     const l = cyl(0.6, 0.62, 0.06, lid, -0.78, 0.6, -0.3); l.rotation.set(0.25, 0, 1.25); const kn = cyl(0.07, 0.07, 0.08, rim, -0.85, 0.62, -0.3); kn.rotation.z = 1.25;
     [[0.3, 0.98, 0.34, 0xf2d23a], [-0.36, 0.97, 0.3, 0x3a9a4a], [0.05, 0.97, 0.46, 0xd6262e]].forEach(([x, y, z, c]) => { const q = box(0.17, 0.07, 0.1, toon(c), x, y, z); q.rotation.set(0.2, x * 3, 0.5); });
+  } else if (kind === "clothes_belt") {   // la bola de ropa, de pie en la cinta de maletas con las demás a los lados (25-12-2026, «You come out on the belt»): se mueve con él (`move`)
+    const H = 0.34, st = 0xaeb4be, q = new THREE.Group(); q.position.y = H; g.add(q); lift = 0.4 + H; clothesBall(q, toon, true); box(9.6, H - 0.06, 1.2, toon(st), 0, (H - 0.06) / 2, 0.05); box(9.6, 0.06, 1.24, toon(0x23262e), 0, H - 0.03, 0.05); for (let i = 0; i < 30; i++) box(0.035, 0.012, 1.16, toon(0x4a4f5c), -4.6 + i * 0.32, H + 0.003, 0.05); for (let i = 0; i < 24; i++) box(0.2, 0.07, 0.012, toon(i % 2 ? 0x23262e : 0xffc83a), -4.6 + i * 0.4, H - 0.16, 0.656);
+    [[-1.42, 0x2a6ad6, 0.62, 0.8], [1.45, 0xd6262e, 0.66, 0.74], [2.35, 0x3a9a4a, 0.6, 0.9], [-2.3, 0xffb02a, 0.64, 0.7], [3.3, 0x8a4ac8, 0.6, 0.8], [-3.2, 0x2ab8b8, 0.6, 0.82]].forEach(([x, c, w, h], i) => { const b = new THREE.Group(); b.position.set(x, H, 0.02); b.rotation.y = i % 2 ? 0.14 : -0.12; g.add(b); const add = (bw: number, bh: number, bd: number, col: number, bx: number, by: number, bz: number) => b.add(box(bw, bh, bd, toon(col), bx, by, bz));
+      add(w, h, 0.32, c, 0, h / 2, 0); [-0.22, 0.22].forEach((d) => add(0.05, h + 0.01, 0.335, 0x23262e, d * w, h / 2, 0)); add(0.26, 0.04, 0.06, 0x23262e, 0, h + 0.05, 0); [-0.1, 0.1].forEach((d) => add(0.03, 0.06, 0.04, 0x23262e, d, h + 0.02, 0)); });
+  } else if (kind === "clothes_car") {   // la bola de ropa embutida en un descapotable (25-12-2026)
+    lift = 0.4 + 0.22; const q = new THREE.Group(); q.position.y = 0.22; g.add(q); clothesBall(q, toon, true, false); openCar(g, toon);
   } else if (kind === "clothes" || kind === "clothes_big") {   // toda la ropa puesta (25-12-2026): una bola de jerséis y abrigos con su cabeza encima
     lift = kind === "clothes" ? 0.02 : 0.4; clothesBall(g, toon, kind === "clothes_big");
   } else if (kind === "jetski") {   // moto de agua de pie (23-12-2026, el regalo de la abuela): casco amarillo y blanco, manillar, y hielo que sale disparado detrás
@@ -395,7 +411,7 @@ export function buildRide(scene: THREE.Scene, kind: string) {
   }
   if (has("cel_look")) castMaterials(g, new Set());   // va con él en primer plano: su misma luz y su misma línea
   const climb = kind === "truck" || kind === "bar" || kind === "table";   // subirse: sube en 0,5 s al empezar el beat
-  return { lift, climb, update(on: boolean, X: number, Z: number, heading: number, dist: number) {
+  return { lift, climb, g, update(on: boolean, X: number, Z: number, heading: number, dist: number) {
     g.visible = on; if (!on) return; g.position.set(X, 0, Z); g.rotation.y = kind === "jetski" ? heading : heading;   // la moto de agua siempre de perfil: así se lee
     wheels.forEach((w) => { w.rotation.x = dist / 0.12; }); (g.userData as { spray?: (d: number) => void }).spray?.(dist);
   } };
@@ -463,10 +479,12 @@ export function buildEmanata(scene: THREE.Scene, hide: Set<THREE.Material>) {
   },
   /** Con la cámara ya puesta: el signo que asomaba cortado por el borde se arrima a la cabeza lo justo para caber (24-12-2026, el «?» de la cena con la suegra). */
   fit(cam: THREE.Camera, head?: THREE.Vector3 | null) { const gone = !!head && Math.abs(EM_V.copy(head).project(cam).x) > 0.95;   // en el primer plano del otro, el signo de quien no sale tampoco (salía un «?» gigante cortado)
-    Object.values(sprites).forEach((s) => { if (!s.visible) return; if (gone) { s.visible = false; return; } const h = s.scale.x * 0.37, y = s.position.y, z = s.position.z, a = EM_V.set(s.position.x - h, y, z).project(cam).x, b = EM_V.set(s.position.x + h, y, z).project(cam).x, w = b - a;
-    if (w > 0.01) s.position.x += (a < -0.97 ? (-0.97 - a) / w : b > 0.97 ? (0.97 - b) / w : 0) * 2 * h; }); } };
+    Object.values(sprites).forEach((s) => { if (!s.visible) return; if (gone) { s.visible = false; return; } let h = s.scale.x * 0.37; const y = s.position.y, z = s.position.z, at = (d: number) => EM_V.set(s.position.x + d, y, z).project(cam).x; let a = at(-h), b = at(h), w = b - a; const near = w > EMA_MAX;
+    if (near) { const f = EMA_MAX / w; s.scale.multiplyScalar(f); h *= f; a = at(-h); b = at(h); w = b - a; }   // en el primer plano ocupaba media pantalla (25-12-2026)
+    if (w > 0.01) s.position.x += (a < -0.97 ? (-0.97 - a) / w : b > 0.97 ? (0.97 - b) / w : 0) * 2 * h;
+    if (near && head && Math.abs(s.position.x - head.x) - h < 0.24) s.visible = false; }); } };   // …y si no cabe al lado de la cara no sale: «!!» tapaba el ojo justo cuando la cara lo decía todo
 }
-const EM_V = new THREE.Vector3();
+const EM_V = new THREE.Vector3(), EMA_MAX = 0.5;   // ancho del signo en pantalla (de −1 a 1)
 
 /** ¡ZAS! Estrella de golpe de tebeo (24-12-2026): sale donde da algo que se lanza o un puñetazo, 0,26 s. Amarilla con el centro blanco y el
  *  borde de tinta, como las de los dibujos; antes el objeto llegaba al otro y no pasaba nada en pantalla. */
@@ -504,6 +522,7 @@ export const FIREWORK_TIMES = [0.1, 0.55, 0.9, 1.35, 1.8];
 function dotTex() { const cv = document.createElement("canvas"); cv.width = cv.height = 64; const c = cv.getContext("2d")!; const gr = c.createRadialGradient(32, 32, 0, 32, 32, 32);
   gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.35, "rgba(255,255,255,0.9)"); gr.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = gr; c.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(cv); }
 export function buildFireworks(scene: THREE.Scene, hide: Set<THREE.Material>) {
+  if (has("cel_look")) return fireworks(scene, FIREWORK_TIMES);   // dibujados (CelFx.ts)
   const dot = dotTex();
   const cols = [0xff3a5a, 0xffd23a, 0x3ad6ff, 0x7aff5a, 0xd27aff];
   const bursts = FIREWORK_TIMES.map((_, b) => {
@@ -647,11 +666,14 @@ export function buildFeetFx(scene: THREE.Scene, hide: Set<THREE.Material>, kind:
   // salpicaduras: cada pisada levanta una corona de gotas y deja una mancha de espuma detrás
   const wm = [0xe9f8ff, 0x9fdcff].map((c) => new THREE.MeshToonMaterial({ color: c, emissive: c, emissiveIntensity: 0.35 })), foamM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, depthWrite: false, toneMapped: false }); hide.add(foamM);
   const dg = dropGeo(), N = 9, crowns = [0, 1, 2].map(() => [...Array(N)].map((_, i) => { const m = new THREE.Mesh(dg, wm[i % 2]); g.add(m); return m; })), rg = new THREE.RingGeometry(0.62, 1, 28), foam = crowns.map(() => { const m = new THREE.Mesh(rg, foamM); m.rotation.x = -Math.PI / 2; g.add(m); return m; });
+  const cel = has("cel_look"), waterM = new THREE.MeshToonMaterial({ color: 0x7fd2f7, emissive: 0x7fd2f7, emissiveIntensity: 0.25, side: THREE.DoubleSide }); if (cel) { waterM.defines = { ...(waterM.defines ?? {}), CEL_EXTRA: "" }; wm.forEach((m) => { m.defines = { ...(m.defines ?? {}), CEL_EXTRA: "" }; }); }
+  const rise = cel ? crowns.map((_, j) => { const m = new THREE.Mesh(crownGeo(8 + (j % 2), 3 + j * 5), waterM); m.castShadow = false; g.add(m); return m; }) : [];
   return { update(on: boolean, X: number, Z: number, t: number, heading = 0, soles?: THREE.Vector3[], v = 0) {
-    void soles; g.visible = on; if (!on) return; const p = 0.2, sx = Math.sin(heading), sz = Math.cos(heading);
+    void soles; g.visible = on; if (!on) return; const p = cel ? 0.27 : 0.2, sx = Math.sin(heading), sz = Math.cos(heading);
     crowns.forEach((c, j) => { const n = Math.floor(t / p) - j, age = t - n * p, side = n % 2 ? 0.13 : -0.13, bx = X - sx * v * age + side * sz, bz = Z - sz * v * age - side * sx;
       c.forEach((m, i) => { const a = (i / N) * Math.PI * 2 + n, vy = 2.3 + 1.2 * rnd(i, n), vr = 0.7 + 0.6 * rnd(i, n + 3), y = 0.03 + vy * age - 6.5 * age * age; m.visible = y > 0; if (!m.visible) return;
         m.position.set(bx + Math.cos(a) * (0.1 + vr * age), y, bz + Math.sin(a) * (0.1 + vr * age)); m.rotation.set(0, -a, 0, "YXZ"); m.rotation.z = Math.PI - Math.atan2(vr, vy - 13 * age); m.scale.setScalar(0.14 * (0.7 + 0.6 * rnd(i, n + 5))); });
+      if (rise[j]) { const u = age / 0.5, h = u < 1 ? Math.sin(Math.PI * Math.min(1, 0.12 + 0.92 * u)) : 0, r = 0.17 + 0.3 * Math.min(1, u * 1.15); rise[j].visible = h > 0.04; rise[j].position.set(bx, 0.01, bz); rise[j].scale.set(r, 0.46 * h, r); rise[j].rotation.y = n * 1.7; }   // la corona se levanta, se abre y cae
       foam[j].position.set(bx, 0.025 + 0.004 * j, bz); foam[j].scale.setScalar(0.12 + 0.75 * age); foam[j].visible = age < 0.6; });
   } };
 }
@@ -709,13 +731,13 @@ export const STREAMS: Record<string, [string, string]> = { hearts: ["♥", "#ff3
 export function buildStream(scene: THREE.Scene, hide: Set<THREE.Material>, kind: string) {
   const [txt, col] = STREAMS[kind] ?? STREAMS.hearts, tex = glyphTex(txt, col);
   if (kind === "siren") {   // «WEE-OO» que salen disparados de la boca a los dos lados, rojo y naranja alternos, con ondas
-    const wide = (c2: string) => { const cv = document.createElement("canvas"); cv.width = 384; cv.height = 128; const c = cv.getContext("2d")!; c.font = "900 92px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
-      c.lineWidth = 14; c.strokeStyle = "#ffffff"; c.strokeText(txt, 192, 68); c.fillStyle = c2; c.fillText(txt, 192, 68); const t2 = new THREE.CanvasTexture(cv); t2.colorSpace = THREE.SRGBColorSpace; return t2; };
+    const wide = (c2: string) => { const cv = document.createElement("canvas"); cv.width = 384; cv.height = 128; const c = cv.getContext("2d")!; c.font = "900 82px Montserrat, Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
+      c.lineWidth = 30; c.strokeStyle = "#ffffff"; c.strokeText(txt, 192, 68, 340); c.lineWidth = 16; c.strokeStyle = "#14141a"; c.strokeText(txt, 192, 68, 340); c.fillStyle = c2; c.fillText(txt, 192, 68, 340); const t2 = new THREE.CanvasTexture(cv); t2.colorSpace = THREE.SRGBColorSpace; return t2; };
     const T = [wide("#ff3b30"), wide("#ff8a00")], ws = [...Array(4)].map((_, i) => sprite(T[i % 2], hide, scene));
     return { update(on: boolean, p: THREE.Vector3 | null, t: number, side = 1) { void side;
       ws.forEach((s, i) => { s.visible = on && !!p; if (!s.visible || !p) return; const u = (t * 1.1 + i / 4) % 1, sd = i % 2 ? 1 : -1, row = Math.floor(i / 2) - 0.5;
-        s.position.set(p.x + sd * (0.75 + 1.0 * u), p.y - 0.55 + row * 0.3 + 0.06 * Math.sin(t * 9 + i), p.z + 0.2); const k = u < 0.12 ? u / 0.12 : u > 0.82 ? (1 - u) / 0.18 : 1;
-        s.scale.set(0.72 * k, 0.24 * k, 1); }); } };
+        s.position.set(p.x + sd * (0.52 + 0.36 * u), p.y - 0.62 + row * 0.42 + 0.3 * u + 0.04 * Math.sin(t * 9 + i), p.z + 0.2); const k = u < 0.12 ? u / 0.12 : u > 0.82 ? (1 - u) / 0.18 : 1;
+        const z = k * (0.55 + 0.6 * u); s.scale.set(0.72 * z, 0.24 * z, 1); (s.material as THREE.SpriteMaterial).rotation = sd * (0.12 + 0.1 * Math.sin(t * 13 + i)); }); } };   // nace en la boca, crece y sube sin salirse del cuadro
   }
   // 24-12-2026 (vídeo real de las palomitas: nueve zetas enormes detrás del titular y encima de su cara). Las zetas salen de una en una de la cabeza,
   // crecen y se van en diagonal hacia el lado libre del cuadro; corazones, notas y billetes suben a los lados. Nada llega al titular ni pisa la cara.
@@ -723,7 +745,7 @@ export function buildStream(scene: THREE.Scene, hide: Set<THREE.Material>, kind:
   return { update(on: boolean, p: THREE.Vector3 | null, t: number, side = 1) {
     ss.forEach((s, i) => { s.visible = on && !!p; if (!s.visible || !p) return; const u = (t * (zz ? 0.42 : 0.5) + i / N) % 1, k = u < 0.12 ? u / 0.12 : u > 0.82 ? (1 - u) / 0.18 : 1;
       if (zz) { s.position.set(p.x + side * (0.42 + 0.75 * u + 0.05 * Math.sin(u * 9 + i)), p.y + 0.02 + 0.4 * Math.sin(u * Math.PI / 2), p.z + 0.2); s.scale.setScalar(k * (0.17 + 0.3 * u)); (s.material as THREE.SpriteMaterial).rotation = side * -0.16 * Math.sin(u * 6 + i); return; }
-      const sd = i % 2 ? 1 : -1, col = Math.floor(i / 2) % 2; s.position.set(p.x + sd * (0.6 + 0.3 * col + 0.07 * Math.sin(t * 2.6 + i * 1.7)), p.y - 0.85 + 1.2 * u, p.z + 0.2); s.scale.setScalar(k * (0.24 + 0.06 * ((i * 5) % 3)) * (1 + 0.1 * Math.sin(t * 7 + i))); (s.material as THREE.SpriteMaterial).rotation = 0.22 * Math.sin(t * 2.2 + i * 2.1); });
+      const sd = i % 2 ? 1 : -1, col = Math.floor(i / 2) % 2; s.position.set(p.x + sd * (0.6 + 0.3 * col + 0.07 * Math.sin(t * 2.6 + i * 1.7)), p.y - 0.85 + 1.2 * u, p.z + 0.2); s.scale.setScalar(k * (kind === "notes" ? 1.45 : kind === "hearts" ? 1.2 : 1) * (0.24 + 0.06 * ((i * 5) % 3)) * (1 + 0.1 * Math.sin(t * 7 + i))); (s.material as THREE.SpriteMaterial).rotation = 0.22 * Math.sin(t * 2.2 + i * 2.1); });
   } };
 }
 
@@ -739,7 +761,7 @@ export function buildShock(scene: THREE.Scene, hide: Set<THREE.Material>) {
 /** Copia transparente del personaje (estela, alma) que copia su pose en cada fotograma. */
 function ghostOf(scene: THREE.Scene, root: THREE.Object3D, color: number, opacity: number) {
   const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false });
-  let cl: THREE.Object3D; try { cl = root.clone(true); } catch { return null; }
+  const cl = cloneRig(root); if (!cl) return null;
   const a: THREE.Object3D[] = [], b: THREE.Object3D[] = []; root.traverse((o) => a.push(o)); cl.traverse((o) => b.push(o));
   a.forEach((o, j) => { const mm = (b[j] as THREE.Mesh).material as THREE.Material | undefined; if (mm) { if (mm.side === THREE.BackSide || (b[j] as unknown as THREE.Points).isPoints) b[j].visible = false; else (b[j] as THREE.Mesh).material = mat; } });
   cl.visible = false; cl.userData.air = true; scene.add(cl);
@@ -748,10 +770,10 @@ function ghostOf(scene: THREE.Scene, root: THREE.Object3D, color: number, opacit
 
 /** 9. Se le sale el alma (`take: "soul"`): una copia blanca transparente sube despacio desde su cuerpo, balanceándose. */
 export function buildSoul(scene: THREE.Scene, root: THREE.Object3D) {
-  if (has("cel_look")) { let sp: ReturnType<typeof spirit> | undefined; return { update(on: boolean, bt: number, t: number) { if (on && sp === undefined) sp = spirit(scene, root); sp?.update(on, bt, t); } }; }   // se construye solo si hace falta
+  if (has("cel_look")) { let sp: ReturnType<typeof spirit> | undefined; return { update(on: boolean, bt: number, t: number, side = 0) { if (on && sp === undefined) sp = spirit(scene, root); sp?.update(on, bt, t, side); } }; }   // se construye solo si hace falta
   const gh = ghostOf(scene, root, 0xe8f4ff, 0.42);
-  return { update(on: boolean, bt: number, t: number) {
-    if (!gh) return; gh.cl.visible = on; if (!on) return; gh.sync();
+  return { update(on: boolean, bt: number, t: number, side = 0) {
+    void side; if (!gh) return; gh.cl.visible = on; if (!on) return; gh.sync();
     const u = Math.max(0, bt - 0.2); gh.cl.position.set(root.position.x + 0.12 * Math.sin(t * 2.2), root.position.y + Math.min(1.6, u * 0.7), root.position.z - 0.05);
     gh.mat.opacity = 0.42 * Math.min(1, u / 0.3);
   } };
@@ -766,7 +788,7 @@ export function bigHeadScale(bt: number): number { return 1 + BIGHEAD * popScale
 /** Ejército de clones (`fx: "clones"`): seis copias suyas a todo color detrás de él, haciendo lo mismo; aparecen una a una con rebote. */
 export function buildClones(scene: THREE.Scene, root: THREE.Object3D) {
   const OFF: [number, number][] = [[-1.15, -0.9], [1.15, -0.9], [-2.2, -1.9], [2.2, -1.9], [-0.6, -2.4], [0.6, -2.4]];
-  const cl = OFF.map(() => { let c: THREE.Object3D; try { c = root.clone(true); } catch { return null; }
+  const cl = OFF.map(() => { const c = cloneRig(root); if (!c) return null;
     const a: THREE.Object3D[] = [], b: THREE.Object3D[] = []; root.traverse((o) => a.push(o)); c.traverse((o) => b.push(o));
     c.visible = false; c.userData.air = true; scene.add(c); return { c, a, b }; });
   return { update(on: boolean, bt: number) {
@@ -840,7 +862,7 @@ export function buildStepDust(scene: THREE.Scene) {
 
 /** Sombreros y gafas (campo `hat` de la mascota, 19-12-2026): cowboy, chef, party, helmet (casco de astronauta), grad (birrete),
  *  sunglasses. Van pegados a la cabeza (siguen cada gesto); salvo las gafas, sustituyen a la gorra mientras duran. */
-export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain"] as const;
+export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2"] as const;
 /** Con qué se construyen los sombreros (el Kit de Toon3D: mismo material y mismo contorno que el resto del cuerpo). */
 let hatKit: (() => Tailor) | null = null;
 export const setHatKit = (f: () => Tailor) => { hatKit = f; };
@@ -871,6 +893,7 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
     if (has("cel_look")) Object.values(out).forEach((g) => castMaterials(g, new Set()));   // se hacen al ponérselos: sin esto llevaban la luz y la línea fina del fondo
     return out;
   });
+  suitPass(root, hat && hats[hat] ? hat : undefined, hatKit);   // con el casco, el traje entero; con el gorro del oficio, su chaqueta (a quien no le cabe el gorro, nada)
   // con la barba blanca puesta, la suya de debajo también encanece: alrededor de la boca quedaba un parche castaño
   const grey = memo(root, "greyBeard", () => { const l: { m: THREE.Mesh; own: THREE.Material; white: THREE.Material }[] = []; head.traverse((o) => { const m = o as THREE.Mesh; if (!o.userData.beard || !m.isMesh) return; const own = m.material as THREE.MeshToonMaterial, white = own.clone(); white.color.set(0xe9ebf0); l.push({ m, own, white }); }); return l; });
   const old = hat === "beard" || hat === "nest"; grey.forEach((q) => { if (old && q.m.material === q.own) q.m.material = q.white; else if (!old && q.m.material === q.white) q.m.material = q.own; });

@@ -9,6 +9,8 @@
  * Nada por delante del protagonista; lo del escenario que estorbe al montaje se oculta mientras dura (nunca se atraviesa).
  * ========================================================================================== */
 import * as THREE from "three";
+import { stageYaw } from "./StageCast";
+import { coffin, flowerStand, monitor, register, xray } from "./Pieces6";
 import data from "./stages.json";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -68,7 +70,10 @@ const COSTUMES: Record<string, { o: O; acc?: string[] }> = {
 export const STAGE_COSTUMES = Object.keys(COSTUMES);
 
 type KitLike = O & { ups: ((t: number) => void)[] };
-type Ctx = { newKit: () => KitLike; piece: (kind: string, k: KitLike, x: number, z: number, ry: number, o: O) => void; T: (c: number, e?: number) => THREE.Material };
+type Ctx = { newKit: () => KitLike; piece: (kind: string, k: KitLike, x: number, z: number, ry: number, o: O) => void; T: (c: number, e?: number) => THREE.Material;
+  actor?: (k: KitLike, costume: string, hold: string | undefined, n: number, sit: boolean, acts: string[]) => StageActor | null };
+/** Actor del reparto vestido para el papel (Toon3D.stageActor); sin él, la figura sencilla de KitSets. */
+type StageActor = { root: THREE.Object3D; item: THREE.Object3D | null; look?: O; hands?: O[]; act: (a: string, t: number, sbt: number, ph: number, yaw: number, X: number, Y: number, Z: number) => void };
 
 function accessory(k: KitLike, g: THREE.Object3D, a: string) {
   const f = 0.165;
@@ -124,22 +129,18 @@ function holdItem(k: KitLike, hand: THREE.Object3D, kind: string, T: Ctx["T"]) {
 }
 
 /** Piezas propias de las acciones (las demás vienen del kit). Apoyadas en el suelo, a escala real. */
-function ownPiece(k: KitLike, kind: string, x: number, z: number, ry: number): boolean {
+function ownPiece(k: KitLike, kind: string, x: number, z: number, ry: number, A: O): boolean {
   const G = (c: string) => { const g = k.solid(k.group(x, 0, z), c); g.rotation.y = ry; return g; };
-  if (kind === "flowers") { const g = G("plant"); k.cyl(0.18, 0.14, 0.55, 0xf2f0ea, 0, 0.275, 0, g, 16); [0xff7aa8, 0xffffff, 0xffd23a, 0xff3a6a, 0xc88aff, 0xffffff, 0xff7aa8].forEach((c, i) => k.ball(0.09, c, 0.12 * Math.sin(i * 0.9), 0.62 + 0.07 * (i % 3), 0.12 * Math.cos(i * 0.9), g)); return true; }
-  if (kind === "coffin") { const g = G("prop"); k.box(0.85, 0.6, 0.5, 0x2a2a35, -0.6, 0.3, 0, 0.03, g); k.box(0.85, 0.6, 0.5, 0x2a2a35, 0.6, 0.3, 0, 0.03, g);
-    k.box(2.1, 0.5, 0.72, 0x6a3a1e, 0, 0.85, 0, 0.08, g); k.box(2.0, 0.08, 0.66, 0x8a5030, 0, 1.12, 0, 0.03, g); [-0.7, 0.7].forEach((a) => k.box(0.12, 0.05, 0.05, 0xc8a24a, a, 0.85, 0.37, 0.01, g));
-    [0xff7aa8, 0xffffff, 0xff3a6a, 0xffffff, 0xffd23a].forEach((c, i) => k.ball(0.08, c, -0.25 + i * 0.12, 1.2, 0.02 * (i % 2), g)); k.focus = g; return true; }
-  if (kind === "register") { const g = G("prop"); g.position.y = 1.06; g.userData.air = true; k.box(0.42, 0.18, 0.36, 0x3a3a40, 0, 0.09, 0, 0.03, g); k.box(0.3, 0.2, 0.04, 0x1d1d22, 0, 0.3, -0.08, 0.01, g); k.box(0.26, 0.14, 0.01, 0x6af2a8, 0, 0.3, -0.055, 0.003, g); return true; }
+  if (kind === "flowers") { flowerStand(k, G("plant")); return true; }
+  if (kind === "coffin") { const g = G("prop"); coffin(k, g); k.focus = g; return true; }
+  if (kind === "register") { const g = G("prop"); g.position.y = 1.06; g.userData.air = true; register(A, k, g); k.focus = undefined; return true; }
   if (kind === "riser") { const g = G("stage"); k.box(1.1, 0.5, 0.9, 0x5a3418, 0, 0.25, 0, 0.03, g); k.box(1.15, 0.04, 0.95, 0x7a4a2a, 0, 0.5, 0, 0.01, g); return true; }
-  if (kind === "monitor") { const g = G("pole"); k.cyl(0.25, 0.25, 0.04, 0x8a8e96, 0, 0.02, 0, g, 14); k.cyl(0.025, 0.025, 1.3, 0x8a8e96, 0, 0.67, 0, g, 8); k.box(0.42, 0.32, 0.1, 0x2a2a30, 0, 1.4, 0, 0.02, g); k.box(0.36, 0.26, 0.01, 0x2af28a, 0, 1.4, 0.055, 0.003, g); return true; }
-  if (kind === "xray") { const g = G("board"); k.box(1.3, 0.9, 0.06, 0xd8dade, 0, 1.75, 0, 0.02, g); k.box(1.16, 0.76, 0.01, 0x1d2a3a, 0, 1.75, 0.035, 0.003, g);
-    k.box(0.06, 0.5, 0.01, 0xe8f0ff, 0, 1.75, 0.045, 0.01, g); for (let i = 0; i < 4; i++) k.box(0.5, 0.025, 0.01, 0xe8f0ff, 0, 1.6 + i * 0.09, 0.045, 0.01, g);
-    [-0.4, 0.4].forEach((a) => k.box(0.06, 1.2, 0.06, 0x8a8e96, a, 0.6, -0.03, 0.01, g)); return true; }
+  if (kind === "monitor") { monitor(A, k, G("pole"), 1.4); return true; }
+  if (kind === "xray") { xray(A, k, G("board")); return true; }
   return false;
 }
 
-export type StageRoleObj = { id: string; g: THREE.Object3D; gesto: THREE.Object3D | null; item: THREE.Object3D | null; def: StageRole; legs: THREE.Object3D[]; sy: number };
+export type StageRoleObj = { id: string; g: THREE.Object3D; gesto: THREE.Object3D | null; item: THREE.Object3D | null; def: StageRole; legs: THREE.Object3D[]; sy: number; act?: StageActor["act"]; ry?: number; look?: O; hands?: O[] };
 export type StageObj = { kind: string; root: THREE.Group; roles: StageRoleObj[]; pieces: { g: THREE.Object3D; def: [string, number, number, number, O]; focus?: THREE.Object3D }[];
   heart: THREE.Object3D | null; ups: ((t: number) => void)[]; partnerProp: THREE.Object3D | null };
 
@@ -153,7 +154,7 @@ export function buildStage(kind: string, ctx: Ctx, opt: { outdoor: boolean; part
   for (const p of def.pieces) {
     if (p[4]?.out && !opt.outdoor) continue;
     const n0 = root.children.length; k.focus = undefined;
-    if (!ownPiece(k, p[0], 0, 0, 0)) ctx.piece(p[0], k, 0, 0, 0, p[4] ?? {});
+    if (!ownPiece(k, p[0], 0, 0, 0, { T: ctx.T })) ctx.piece(p[0], k, 0, 0, 0, p[4] ?? {});
     const g = new THREE.Group(); root.children.slice(n0).forEach((c) => g.add(c)); root.add(g); pieces.push({ g, def: p, focus: k.focus as THREE.Object3D | undefined });   // 22-12-2026: el plano de detalle mira a lo que la pieza enseña (pantalla, timbre, plato), no al centro del mueble
   }
   const roles: StageRoleObj[] = [];
@@ -166,6 +167,8 @@ export function buildStage(kind: string, ctx: Ctx, opt: { outdoor: boolean; part
       const g = new THREE.Group(); root.children.slice(n0).forEach((c) => g.add(c)); root.add(g); partnerProp = g;
       roles.push({ id, g, gesto: null, item: null, def: r, legs: [], sy: 1 }); continue;
     }
+    const n = roles.filter((q) => q.act && q.def.costume === r.costume).length, ac = ctx.actor?.(k, r.costume in COSTUMES ? r.costume : "guest", r.hold, n, !!r.sit, def.steps.map((s) => s.roles?.[id] ?? "hold"));
+    if (ac) { roles.push({ id, g: ac.root, gesto: null, item: ac.item, def: r, legs: [], sy: ac.root.scale.y, act: ac.act, look: ac.look, hands: ac.hands }); continue; }
     const c = COSTUMES[r.costume] ?? COSTUMES.guest;
     ctx.piece("figure", k, 0, 0, 0, { ...c.o, still: true, sit: r.sit });
     const g = root.children[root.children.length - 1];
@@ -188,7 +191,7 @@ export function placeStage(st: StageObj, X: number, Z: number, sx: number, fz: n
   for (const p of st.pieces) { const w = at(p.def[1], p.def[2]); p.g.position.set(w.X, 0, w.Z); p.g.rotation.y = sx * p.def[3]; }
   const slots: Record<string, { X: number; Z: number }> = {};
   for (const [id, r] of Object.entries(STAGES[st.kind].roles)) slots[id] = at(r.at[0], r.at[1]);
-  for (const r of st.roles) { const w = slots[r.id]; r.g.position.set(w.X, 0, w.Z); r.g.rotation.set(0, sx * r.def.at[2], 0); }
+  for (const r of st.roles) { const w = slots[r.id]; r.g.position.set(w.X, 0, w.Z); r.ry = sx * r.def.at[2]; r.g.rotation.set(0, r.ry, 0); r.g.userData.yaw = undefined; }
   return slots;
 }
 
@@ -212,6 +215,7 @@ export function animateStage(st: StageObj, step: StageStep, t: number, sbt: numb
   const e = ease(sbt / 0.35);
   st.roles.forEach((r, i) => {
     const a = step.roles?.[r.id] ?? "hold", ph = i * 1.3, g = r.g, G = r.gesto;
+    if (r.act) { const { x, z } = g.position; r.act(a, t, sbt, ph, stageYaw(a, r.ry ?? 0, hero.X - x, hero.Z - z), x, r.def.y ?? 0, z); return; }
     g.position.y = r.def.y ?? 0; g.rotation.x = 0; g.scale.y = r.sy * (1 + 0.012 * Math.sin(t * 2.1 + ph));
     r.legs.forEach((l) => { l.rotation.x = 0; });
     const face = (k = 1) => { const yaw = Math.atan2(hero.X - g.position.x, hero.Z - g.position.z); g.rotation.y += (yaw - g.rotation.y) * k; };
@@ -244,6 +248,22 @@ export function animateStage(st: StageObj, step: StageStep, t: number, sbt: numb
       default: arm(-0.55, 0.05);
     }
   });
+}
+
+const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+/** Caja de lo que se ve de una pieza (sin lo apagado ni las sombras pintadas). */
+function seenBox(o: THREE.Object3D): THREE.Box3 { const b = new THREE.Box3(), one = new THREE.Box3(); const walk = (m: THREE.Object3D) => { if (!m.visible || m.userData.blob) return; const q = m as THREE.Mesh; if (q.isMesh) { if (!q.geometry.boundingBox) q.geometry.computeBoundingBox(); b.union(one.copy(q.geometry.boundingBox!).applyMatrix4(q.matrixWorld)); } m.children.forEach(walk); }; walk(o); return b.isEmpty() ? b.setFromObject(o) : b; }
+/** PLANO DE DETALLE de una acción (25-12-2026). Con quien enseña algo: de la cintura para arriba, de frente a él, con la cabeza entera por debajo del titular y lo que lleva en
+ *  el cuadro. Con una pieza (la pantalla, el ataúd, la parrilla): entera. Antes apuntaba a medio camino entre la cara y el objeto a dos metros: la gorra debajo del titular, una
+ *  pared marrón en vez del ataúd. La medida sale del sitio y la altura del actor, no de por dónde vaya la mano: el mazo sube y baja y la cámara no lo sigue a saltos. */
+export function detailCam(c: THREE.PerspectiveCamera, target: THREE.Object3D, role: StageRoleObj | undefined, sbt: number, confine: (p: THREE.Vector3) => void): THREE.Vector3 {
+  const b = seenBox(target), at = role ? V3(role.g.position.x, 0, role.g.position.z) : b.getCenter(V3()), d = c.position.clone().sub(at).setY(0); if (d.lengthSq() < 1e-4) d.set(0, 0, 1); d.normalize();
+  if (role) { const ry = (role.g.userData.yaw as number | undefined) ?? role.g.rotation.y; d.add(V3(Math.sin(ry), 0, Math.cos(ry)).multiplyScalar(2)).normalize(); }
+  const right = V3(d.z, 0, -d.x), tv = Math.tan((40 * Math.PI) / 360), h = ((role?.look?.h as number | undefined) ?? 1.72) * (role?.def.sit ? 0.76 : 1), y0 = role?.g.position.y ?? 0; let lo: number, hi: number, hw = 0.56, hd = 0.2;
+  if (role) { lo = y0 + (role.def.sit ? 0.5 : (role.def.hold === "guitar" ? 0.33 : 0.44) * h); hi = y0 + h + 0.17; } else { const s = b.getSize(V3()); lo = b.min.y; hi = Math.max(b.max.y, b.min.y + 0.3); hw = (Math.abs(right.x) * s.x + Math.abs(right.z) * s.z) / 2 + 0.06; hd = (Math.abs(d.x) * s.x + Math.abs(d.z) * s.z) / 2; }
+  const far = Math.min(6.5, Math.max(1.1, Math.max((hi - lo) / (0.6 * 2 * tv), hw / (0.92 * tv * c.aspect)) + hd)), dist = far * (1.05 - 0.05 * ease(sbt / 1.6)), C = V3(at.x, (hi + lo) / 2, at.z), mid = 0.23 * tv * dist;   // el centro de lo que se enseña, a un 61 % de la altura: por debajo del titular
+  c.position.copy(C).addScaledVector(d, dist).add(V3(0.02 * Math.sin(sbt * 0.8), 0.1, 0)); confine(c.position); const real = Math.max(0.5, Math.hypot(c.position.x - C.x, c.position.z - C.z));
+  c.fov = Math.min(64, (Math.atan((tv * dist) / real) * 360) / Math.PI); c.updateProjectionMatrix(); const look = V3(C.x, C.y + mid, C.z); c.lookAt(look); c.updateMatrixWorld(); return C;
 }
 
 /** Dónde mira el plano de detalle: el objeto en la mano del papel, o la pieza `piece:N`. */

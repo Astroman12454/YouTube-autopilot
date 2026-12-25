@@ -52,7 +52,7 @@ export type Grip = "soft" | "open" | "flat" | "fist" | "point" | "thumb" | "grip
 /** Por dedo (índice, medio, anular): giro en el nudillo y curva hasta la punta, en dos articulaciones. Pulgar: por dónde pasa y dónde acaba, en metros
  *  desde el centro de la palma (x hacia el lado del pulgar, y hacia la muñeca, z hacia el dorso). */
 type V3 = [number, number, number];
-type Shape = { k: V3; c: V3; fan: number; mid: V3; tip: V3; fat: number };
+type Shape = { k: V3; c: V3; fan: number; mid: V3; tip: V3; fat: number; flex?: number };
 const OVER = { mid: [0.074, -0.022, -0.066] as V3, tip: [0.004, -0.03, -0.088] as V3 };   // pulgar cruzado por delante de los dedos cerrados
 const SHAPES: Record<Grip, Shape> = {
   soft: { k: [0.3, 0.36, 0.42], c: [0.85, 0.95, 1.05], fan: 0.05, mid: [0.083, -0.012, -0.022], tip: [0.077, -0.058, -0.036], fat: 1 },
@@ -60,7 +60,7 @@ const SHAPES: Record<Grip, Shape> = {
   flat: { k: [0.05, 0.02, 0.05], c: [0.1, 0.1, 0.1], fan: 0.05, mid: [0.082, -0.008, -0.01], tip: [0.088, -0.058, -0.012], fat: 1 },
   fist: { k: [1.42, 1.42, 1.42], c: [3.0, 3.0, 3.0], fan: 0, ...OVER, fat: 1 },
   point: { k: [0, 1.42, 1.42], c: [0.04, 3.0, 3.0], fan: 0, ...OVER, fat: 1 },
-  thumb: { k: [1.42, 1.42, 1.42], c: [3.0, 3.0, 3.0], fan: 0, mid: [0.082, 0.046, -0.014], tip: [0.104, 0.104, -0.012], fat: 1.2 },
+  thumb: { k: [1.42, 1.42, 1.42], c: [3.0, 3.0, 3.0], fan: 0, mid: [0.108, 0.016, -0.014], tip: [0.178, 0.022, -0.014], fat: 1.25 },   // sale de lado, no hacia la muñeca (25-12-2026): con el antebrazo hacia el público, el pulgar mira arriba
   grip: { k: [0.95, 0.95, 0.95], c: [1.9, 1.9, 1.9], fan: 0.03, mid: [0.08, -0.006, -0.056], tip: [0.05, -0.036, -0.094], fat: 1 },
   claw: { k: [0.22, 0.12, 0.22], c: [1.25, 1.3, 1.3], fan: 0.26, mid: [0.09, 0.002, -0.026], tip: [0.112, -0.036, -0.05], fat: 1 },
   one: { k: [0, 1.42, 1.42], c: [0.04, 3.0, 3.0], fan: 0, ...OVER, fat: 1 },
@@ -76,8 +76,10 @@ const mixS = (a: Shape, b: Shape, u: number): Shape => ({ k: mix3(a.k, b.k, u), 
 const step3 = (x: number, a: number, b: number) => { const v = Math.min(1, Math.max(0, (x - a) / (b - a))); return v * v * (3 - 2 * v); };
 
 /** Lo que mueve la mano desde fuera (Cartoon.cartoonPass). `life`: los dedos nunca del todo quietos. */
-export type HandPose = { to: Grip; from?: Grip; u?: number; life?: number; /** la palma, hacia el cielo: lo que lleva va encima (un plato, una bandeja) */ up?: boolean };
+export type HandPose = { to: Grip; from?: Grip; u?: number; life?: number; /** la palma, hacia el cielo: lo que lleva va encima (un plato, una bandeja) */ up?: boolean; /** hacia dónde mira la palma, en el mundo (el costado de una caja) */ palm?: [number, number, number]; /** cuántas veces su tamaño (el pulgar arriba, hacia el público) */ big?: number; /** muñeca doblada hacia la palma (rad): la mano de visera, con el antebrazo de pie y los dedos tumbados */ flex?: number };
 export const HANDS = new WeakMap<THREE.Object3D, { pose(p: HandPose): void }>();
+/** Mano FIJADA a algo (el costado de una caja, el manillar): manda sobre la forma del gesto (`Cartoon.cartoonPass`) hasta que el cuerpo vuelva a posar (`Body.perform`). */
+export function pinHand(h: THREE.Object3D, p: HandPose) { h.userData.pin = p; HANDS.get(h)!.pose(p); }
 
 /** Mano de dibujo colgada del codo a `grip` metros. `side`: −1 el brazo de la izquierda de la pantalla, 1 el de la derecha. */
 export function cartoonHand(k: Builder, el: THREE.Object3D, grip: number, color: number, side: number): THREE.Mesh {
@@ -98,16 +100,19 @@ export function cartoonHand(k: Builder, el: THREE.Object3D, grip: number, color:
     for (let i = 0; i <= FR; i++) { const u = Math.min(1, i / N), a = a0 + bend * (0.56 * step3(u, 0.2, 0.5) + 0.44 * step3(u, 0.56, 0.84)), cy = Math.cos(a), sy = Math.sin(a); D.set(Math.sin(fan) * cy, -Math.cos(fan) * cy, -sy); S.set(Math.cos(fan), Math.sin(fan), 0); ring(start, i, FINGER.r, FINGER.tip); if (i < N) P.addScaledVector(D, go); } };
   const thumb = (start: number, m: V3, e: V3, fat: number) => { const b = THUMB.base, pt = (u: number, out: THREE.Vector3) => { const v = 1 - u; return out.set(thumbX * (b[0] * v * v + 2 * m[0] * u * v + e[0] * u * u), b[1] * v * v + 2 * m[1] * u * v + e[1] * u * u, b[2] * v * v + 2 * m[2] * u * v + e[2] * u * u); };
     S.set(0, 0, 1); for (let i = 0; i <= FR; i++) { const u = Math.min(1, i / N); pt(Math.min(1, u + 0.04), D).sub(pt(Math.max(0, u - 0.04), P)).normalize(); pt(u, P); S.addScaledVector(D, -S.dot(D)).normalize(); ring(start, i, THUMB.r * fat, THUMB.tip * fat); } };
+  const palm0 = pos.slice(0, (PR + 1) * (PM + 1) * 3), palm1 = nor.slice(0, (PR + 1) * (PM + 1) * 3); let bent = false;   // la palma sin doblar
   let last = ""; const shape = (h: Shape) => { const key = JSON.stringify(h, (_, v) => (typeof v === "number" ? Math.round(v * 300) / 300 : v)); if (key === last) return; last = key;
     [0, 1, 2].forEach((i) => finger(at[i], thumbX * FINGER.x * (1 - i), -0.034 + 0.004 * Math.abs(1 - i), h.k[i], h.c[i], thumbX * h.fan * (1 - i), FINGER.len[i] + 0.012)); thumb(at[3], h.mid, h.tip, h.fat);
+    if (h.flex || bent) { bent = !!h.flex; pos.set(palm0); nor.set(palm1); if (h.flex) for (let i = 0; i < pos.length; i += 3) { const y = pos[i + 1], z = pos[i + 2], a = h.flex * step3(-y, -0.07, -0.005), c = Math.cos(a), d = Math.sin(a), v = y - 0.036, n = nor[i + 1], o = nor[i + 2]; pos[i + 1] = 0.036 + v * c - z * d; pos[i + 2] = v * d + z * c; nor[i + 1] = n * c - o * d; nor[i + 2] = n * d + o * c; } }
     g.attributes.position.needsUpdate = true; g.attributes.normal.needsUpdate = true; g.boundingBox = null; g.boundingSphere = null; };
   shape(SHAPES.soft);
   const m = k.mesh(g, color, 0, -grip, 0, 0, el); m.frustumCulled = false; m.castShadow = false;   /* los dedos echaban sombritas a picos sobre la ropa */ m.userData.handRig = true; m.userData.fingers = true;
   // giro de la muñeca: colgando se ve el dorso con el pulgar hacia dentro; de lado y en alto, la palma; hacia delante, el pulgar arriba
-  let palmUp = false; const twist = () => { const e = el.matrixWorld.elements, l = Math.hypot(e[4], e[5], e[6]) || 1, up = -e[5] / l, fwd = -e[6] / l; if (palmUp && Math.hypot(e[1], e[9]) > 0.25) { m.rotation.y = Math.atan2(-e[1], -e[9]); return; }
+  let face: [number, number, number] | undefined; const twist = () => { const e = el.matrixWorld.elements, l = Math.hypot(e[4], e[5], e[6]) || 1, up = -e[5] / l, fwd = -e[6] / l;
+    if (face) { const a = (e[0] * face[0] + e[1] * face[1] + e[2] * face[2]) / l, b = (e[8] * face[0] + e[9] * face[1] + e[10] * face[2]) / l; if (Math.hypot(a, b) > 0.25) { m.rotation.y = Math.atan2(-a, -b); return; } }
     m.rotation.y = side * (Math.PI * step3(up, -0.6, 0.1) * (1 - 0.5 * step3(fwd, 0.45, 0.85)) + 0.5 * Math.PI * step3(fwd, 0.45, 0.85) * (1 - step3(up, -0.6, 0.1))); };
   onWorld(m, twist);
-  HANDS.set(m, { pose(p) { palmUp = !!p.up; const a = SHAPES[p.to], b = p.from && (p.u ?? 1) < 1 ? mixS(SHAPES[p.from], a, p.u ?? 1) : a, q = p.life ?? 0; shape(q ? { ...b, k: b.k.map((v, i) => v + q * (1 - 0.25 * i)) as V3, c: b.c.map((v) => v + q * 0.8) as V3 } : b); } });
+  HANDS.set(m, { pose(p) { face = p.palm ?? (p.up ? [0, 1, 0] : undefined); const a = SHAPES[p.to], b = p.from && (p.u ?? 1) < 1 ? mixS(SHAPES[p.from], a, p.u ?? 1) : a, q = p.life ?? 0; shape(q || p.flex ? { ...b, flex: p.flex, k: b.k.map((v, i) => v + q * (1 - 0.25 * i)) as V3, c: b.c.map((v) => v + q * 0.8) as V3 } : b); } });
   return m;
 }
 

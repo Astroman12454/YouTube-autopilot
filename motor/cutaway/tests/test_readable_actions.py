@@ -45,7 +45,7 @@ def test_filler_cuts_punch_in_to_a_medium_shot():
     assert "export const PUNCH = 1.3, PUNCH_TWO = 1.15;" in fr and "export function punchIn(" in fr
     assert "e[9] = z * e[9] - (1 - z) * cy" in fr                       # la coronilla es el punto fijo: la cabeza no sube al titular
     assert "punch={!!shot?.extra && (!overlay2d(cur.b) || bandOnly(cur.b))}" in (src / "InfoScene.tsx").read_text(encoding="utf-8")   # con rótulos de franja sí; con los que van junto al personaje, no
-    assert "if (punch && !insert && !stF && !stS && !talkFocus && !move && !hero?.pov" in SRC   # nunca con acciones de grupo ni cámara en movimiento
+    assert "const plainShot = !insert && !stF && !stS && !talkFocus && !move && !hero?.pov" in SRC and "if (plainShot && (punch || again)) {" in SRC   # nunca con acciones de grupo ni cámara en movimiento
 
 
 def test_night_is_readable_and_head_clears_the_card_under_the_title():
@@ -116,7 +116,7 @@ def test_videos_without_captions_use_the_empty_bottom_third():
     fr = (src / "Framing.ts").read_text(encoding="utf-8")
     assert "export const NOCAP_K = 1.16;" in fr and "export const setNoCaptions" in fr
     assert "setNoCaptions(!p.captions);" in (src / "Episode.tsx").read_text(encoding="utf-8")
-    assert "if (noCaptions() && !insert && !vista && !hero?.pole && !hero?.pov && move !== \"prop\" && cast.length && giantK(hero) <= 1) punchIn(c, cast, PERSON_M, NOCAP_K);" in SRC   # el gigante no se acerca: se le vería cortado
+    assert "if (noCaptions() && !insert && !stF && !vista && !hero?.pole && !hero?.pov && move !== \"prop\" && cast.length && giantK(hero) <= 1) punchIn(c, cast, PERSON_M, NOCAP_K);" in SRC   # el gigante no se acerca: se le vería cortado
 
 
 def test_face_closeup_fits_the_whole_head_and_long_timecards_fit():
