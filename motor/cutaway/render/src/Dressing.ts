@@ -442,7 +442,7 @@ function floorFinish(A: O, k: O, p: { name: string; desc: string; fore?: boolean
   // sin alfombra ni marcas, nada: los óvalos oscuros de «uso» que se pintaban en cualquier interior parecían sombras sin dueño
   if (big) { if (!(Array.isArray(p.floorTex) && /court|field|pitch|lane|road/i.test(String(p.floorTex[0])))) floorMarks(A, k, b.stand, seed, text); }
   else if (home || ((p as O).dress !== false && th.rug && !(Array.isArray(p.floorTex) && p.floorTex[0] === "check"))) rug(A, k, th.rug ?? null, 0, b.stand - 0.2, 4.6, 3.2, seed, hx2(p.floor));
-  if (p.windows && !big && !/\bnight|\b[1-5] ?a\.?m\b|midnight|\bdark\b|evening/i.test(text)) sunPatch(A, k, b.stand, seed);
+  if ((p.windows || k.s.userData.glazed) && !big && !/\bnight|\b[1-5] ?a\.?m\b|midnight|\bdark\b|evening/i.test(text)) sunPatch(A, k, b.stand, seed);
   if (!big) foreGround(A, k, b.stand, seed, surfaceOf(text, true, hx2(p.ground), hx2(p.floor)));   // en interiores solo pinta las pistas pequeñas; las grandes, floorMarks
 }
 

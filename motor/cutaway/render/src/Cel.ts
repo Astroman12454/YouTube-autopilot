@@ -122,7 +122,7 @@ const LIGHT_GLSL = `
 			full = mix( full, vec3( dot( full, vec3( 0.3, 0.5, 0.2 ) ) ), 0.45 * clamp( ( full.b - full.r ) / max( full.b, 0.01 ), 0., 1. ) );   // de noche la piel se quedaba gris violeta: el azul de la luna, a medias
 			full *= clamp( 0.74 / max( dot( full, vec3( 0.3, 0.5, 0.2 ) ), 0.01 ), 1., 1.9 );   // de noche se tiñe de azul, pero al personaje se le ve la cara: en los dibujos nadie se queda a oscuras
 			float top = max( full.r, max( full.g, full.b ) ); if ( top > 1.12 ) full *= ( 1.12 + ( top - 1.12 ) * 0.25 ) / top;
-			reflectedLight.directDiffuse = diffuseColor.rgb * full * mix( CEL_SHADE, vec3( 1. ), lit );
+			reflectedLight.directDiffuse = diffuseColor.rgb * full * mix( CEL_SHADE, CEL_LIT, lit );
 		#else
 			vec3 all3 = ( amb + key + lamps ) * RECIPROCAL_PI; float top = max( all3.r, max( all3.g, all3.b ) ); if ( top > 1.15 ) all3 *= ( 1.15 + ( top - 1.15 ) * 0.3 ) / top;
 			reflectedLight.directDiffuse = diffuseColor.rgb * all3;
@@ -130,10 +130,12 @@ const LIGHT_GLSL = `
 	}`;
 
 const HELP_GLSL = `
-	#define CEL_SHADE vec3( 0.56, 0.5, 0.64 )
 	float celCut( float x, float at ) { float w = max( fwidth( x ) * 0.8, 0.004 ); return smoothstep( at - w, at + w, x ); }
 	#if defined( CEL_CAST ) || defined( CEL_EXTRA )
-	uniform sampler2D celMap; uniform mat4 celM; uniform vec3 celKey; uniform float celSize;
+	uniform sampler2D celMap; uniform mat4 celM; uniform vec3 celKey; uniform float celSize; uniform vec3 celShade; uniform vec3 celTint;
+	/* la sombra del personaje y el color de su luz; sin enganchar (0), los de siempre */
+	#define CEL_SHADE ( celShade + vec3( 0.56, 0.5, 0.64 ) * step( celShade.x, 0.0001 ) )
+	#define CEL_LIT ( celTint + vec3( 1. ) * step( celTint.x, 0.0001 ) )
 	/* lo que el reparto se tapa a sí mismo, visto desde la luz de estudio: 36 lecturas en forma de tienda; al cortarla por la mitad el borde sale curvo, sin dientes de sierra */
 	float celOwn( vec3 p, vec3 n ) {
 		vec3 c = ( celM * vec4( p + n * 0.006, 1. ) ).xyz * 0.5 + 0.5; if ( celSize < 1. || c.x < 0. || c.x > 1. || c.y < 0. || c.y > 1. || c.z > 1. || c.z < 0. ) return 1.;
@@ -162,11 +164,14 @@ export function installCel() {
 /** LA LUZ DE ESTUDIO DEL REPARTO (24-12-2026). La luz del sitio puede venir de lado o de detrás, y entonces la cara se partía en dos por la mitad, o se quedaba
  *  entera en sombra. En una serie la cara está siempre iluminada: la luz de los personajes va con la cámara, del lado del que viene el sol. Este mapa guarda
  *  qué tapa a qué DENTRO del reparto visto desde esa luz (visera, barbilla, brazos, lo que llevan en la mano); los muebles y los techos no les hacen sombra. */
-const OWN = { map: { value: null as THREE.Texture | null }, m: { value: new THREE.Matrix4() }, key: { value: new THREE.Vector3(0.5, 0.56, 0.66).normalize() }, size: { value: 0 } };
+const OWN = { map: { value: null as THREE.Texture | null }, m: { value: new THREE.Matrix4() }, key: { value: new THREE.Vector3(0.5, 0.56, 0.66).normalize() }, size: { value: 0 }, shade: { value: new THREE.Vector3(0.56, 0.5, 0.64) }, tint: { value: new THREE.Vector3(1, 1, 1) } };
+/** LA PANTALLA EN LA CARA (25-12-2026): a oscuras y mirando el móvil, la luz le viene de abajo, azulada, y el resto se queda en penumbra. `k`: de 0 (la luz de siempre) a 1. */
+let GLOW = 0;
+export function screenGlow(k: number) { GLOW = k; OWN.shade.value.set(0.56, 0.5, 0.64).lerp(new THREE.Vector3(0.32, 0.34, 0.6), k); OWN.tint.value.set(1, 1, 1).lerp(new THREE.Vector3(0.82, 1.06, 1.36), k); }
 const wired = new WeakSet<THREE.Material>(), LIT = 9, OWN_SIZE = 1536;
 /** Engancha el mapa a un material del reparto (una vez): los valores son compartidos, cambian para todos a la vez. */
 function wireLight(m: THREE.Material) { if (wired.has(m)) return; wired.add(m); const before = m.onBeforeCompile, own = Object.prototype.hasOwnProperty.call(m, "customProgramCacheKey") ? m.customProgramCacheKey.bind(m) : null, text = before.toString();
-  m.onBeforeCompile = (sh, r) => { before.call(m, sh, r); sh.uniforms.celMap = OWN.map; sh.uniforms.celM = OWN.m; sh.uniforms.celKey = OWN.key; sh.uniforms.celSize = OWN.size; };
+  m.onBeforeCompile = (sh, r) => { before.call(m, sh, r); sh.uniforms.celMap = OWN.map; sh.uniforms.celM = OWN.m; sh.uniforms.celKey = OWN.key; sh.uniforms.celSize = OWN.size; sh.uniforms.celShade = OWN.shade; sh.uniforms.celTint = OWN.tint; };
   m.customProgramCacheKey = () => `cel|${own ? own() : text}`; m.needsUpdate = true; }
 
 let studioRt: THREE.WebGLRenderTarget | undefined; const studioCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10), studioMat = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.BackSide, fog: false });
@@ -178,7 +183,7 @@ export function castLight(r: THREE.WebGLRenderer, s: THREE.Scene, c: THREE.Camer
   // de qué lado viene el sol en este plano; si está justo delante o detrás, la luz va centrada (así no salta de lado cuando la cámara gira)
   let sun: THREE.DirectionalLight | undefined; s.traverseVisible((o) => { const l = o as THREE.DirectionalLight; if (!sun && l.isDirectionalLight && l.castShadow) sun = l; });
   const inv = c.matrixWorldInverse.copy(c.matrixWorld).invert(), key = OWN.key.value; let side = 1; if (sun) { const a = new THREE.Vector3().setFromMatrixPosition(sun.matrixWorld).sub(new THREE.Vector3().setFromMatrixPosition(sun.target.matrixWorld)).normalize().transformDirection(inv); side = THREE.MathUtils.clamp(a.x * 5, -1, 1); }
-  key.set(0.4 * side, 0.52, 0.76).normalize(); if (!meshes.length) { OWN.size.value = 0; return; }
+  key.set(0.4 * side, 0.52, 0.76).lerp(new THREE.Vector3(0.1 * side, -0.86, 0.48), GLOW).normalize(); if (!meshes.length) { OWN.size.value = 0; return; }
   const dir = key.clone().transformDirection(c.matrixWorld); studioCam.position.set(0, 0, 0); studioCam.up.set(0, 1, 0).transformDirection(c.matrixWorld); studioCam.lookAt(dir.clone().negate()); studioCam.updateMatrixWorld(true);
   const box = new THREE.Box3(), q = new THREE.Vector3(), toLight = studioCam.matrixWorld.clone().invert();
   for (const m of meshes) { const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const b = g.boundingSphere!; if (!(b.radius > 0)) continue; q.copy(b.center).applyMatrix4(m.matrixWorld).applyMatrix4(toLight); const R = b.radius * m.matrixWorld.getMaxScaleOnAxis(); box.min.min(new THREE.Vector3(q.x - R, q.y - R, q.z - R)); box.max.max(new THREE.Vector3(q.x + R, q.y + R, q.z + R)); }

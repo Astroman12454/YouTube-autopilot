@@ -141,3 +141,32 @@ def test_he_dances_on_the_lights():
     P = {p["name"]: p for p in J.loads((SRC / "kit_places.json").read_text(encoding="utf-8"))["places"]}
     f = next(q for q in P["club"]["props"] if q[0] == "dance_floor")
     assert f[2] - f[4]["d"] / 2 < -6 and f[2] + f[4]["d"] / 2 > 3      # del DJ hasta por delante de sus pies
+
+
+def test_a_home_has_a_home_ceiling_and_windows():
+    """El salón y el cuarto del bebé tenían techo de oficina (placas y fluorescentes); y una de cada dos casas, ninguna ventana por la que ver la hora."""
+    r = _node("""
+const RES = {}; for (const n of ["tvroom", "living", "nursery", "airbnb", "office", "classroom", "basement"]) { const b = R.SETS["toon_" + n](); let lamps = 0; b.s.traverse((o) => { if (o.name === "plafón") lamps++; }); RES[n] = [lamps, b.s.children.some((o) => o.userData.deHora === "night")]; }
+console.log(JSON.stringify(RES));""")
+    assert all(r[n][0] >= 2 for n in ("tvroom", "living", "nursery", "airbnb")), r
+    assert all(r[n][0] == 0 for n in ("office", "classroom", "basement")), r
+    assert r["airbnb"][1] and not r["basement"][1], r
+    assert "toon_airbnb" in validate.windowed_sets() and "toon_basement" not in validate.windowed_sets()
+
+
+def test_the_phone_lights_his_face_in_the_dark():
+    cel, toon = ((SRC / f).read_text(encoding="utf-8") for f in ("Cel.ts", "Toon3D.tsx"))
+    assert "sh.uniforms.celShade = OWN.shade" in cel and "mix( CEL_SHADE, CEL_LIT, lit )" in cel
+    assert 'person.prop === "smartphone"' in toon and "screenGlow(" in toon
+
+
+def test_the_phone_up_close_can_be_read():
+    """El plano del móvil era una placa negra; ahora la pantalla dice lo que cuenta la frase y ningún dedo tapa lo escrito."""
+    r = _node("""
+const RES = { halves: [MOD.PHX.halves("WHERE ARE YOU"), MOD.PHX.halves("SOLD"), MOD.PHX.halves("YOU SAID THAT AN HOUR AGO")] }, b = R.SETS.toon_navyhand();
+let scr = null; b.s.traverse((o) => { if (o.isMesh && o.userData.plane && o.material.toneMapped === false && o.geometry.parameters.height === 0.78) scr = o; });
+b.s.updateMatrixWorld(true); const own = scr.parent, inv = own.matrixWorld.clone().invert(), box = new THREE.Box3(), v = new THREE.Vector3(); let over = 0, n = 0;
+own.traverse((o) => { if (!o.isMesh || !/Capsule/.test(o.geometry.type)) return; const q = o.geometry.attributes.position, m = inv.clone().multiply(o.matrixWorld); box.makeEmpty(); for (let i = 0; i < q.count; i++) box.expandByPoint(v.fromBufferAttribute(q, i).applyMatrix4(m)); if (box.max.z < 0.04) return; n++; over = Math.max(over, Math.min(box.max.x, 0.195) - Math.max(box.min.x, -0.195)); });
+RES.lit = scr.material.isMeshBasicMaterial === true; RES.over = over; RES.n = n; console.log(JSON.stringify(RES));""", 'export * as PHX from "./PhoneHand";')
+    assert [len(h) for h in r["halves"]] == [2, 1, 2], r
+    assert r["lit"] and r["n"] >= 5 and r["over"] < 0.06, r

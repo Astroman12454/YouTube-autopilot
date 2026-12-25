@@ -1,6 +1,6 @@
 import * as THREE from "three";
 
-type Room = { z0: number; z1: number; hx: number; ceil: number; plane?: boolean };
+type Room = { z0: number; z1: number; hx: number; ceil: number; plane?: boolean; home?: boolean };
 
 /** La iluminación principal representa una caja de luz del estudio dentro de la
  * habitación. El techo sigue siendo visible desde cualquier ángulo, pero no
@@ -23,6 +23,17 @@ export function roomKey(scene: THREE.Scene, ceiling: THREE.Mesh, room: Room) {
   // colores apagados: fuera. La sala va con la luz con la que está hecha.
 }
 
+/** TECHO DE CASA (25-12-2026). El salón, el cuarto del bebé y la cocina tenían techo de oficina: placas con juntas y fluorescentes. En una casa es liso, con una moldura
+ *  alrededor, y cuelga una lámpara de plafón con su aro de latón y su roseta. Devuelve dónde van las lámparas. */
+export function homeCeiling(surface: THREE.Mesh, r: Room, color: number): { x: number; z: number }[] {
+  const base = new THREE.Color(color).lerp(new THREE.Color(0xfbf4e6), 0.35), lamps: { x: number; z: number }[] = []; for (let z = r.z0 + 2.6; z < r.z1 - 1.5; z += 4.2) lamps.push({ x: 0, z });
+  const cv = document.createElement("canvas"), w = r.hx * 2 + 0.3, h = r.z1 - r.z0 + 0.3, mid = (r.z0 + r.z1) / 2; cv.width = 512; cv.height = Math.min(1024, Math.round((512 * h) / w)); const c = cv.getContext("2d")!, K = cv.width / w;
+  c.fillStyle = `#${base.getHexString()}`; c.fillRect(0, 0, cv.width, cv.height); const at = (x: number, z: number): [number, number] => [(x + w / 2) * K, (mid + h / 2 - z) * K], edge = `#${base.clone().multiplyScalar(0.8).getHexString()}`, soft = `#${base.clone().multiplyScalar(0.92).getHexString()}`;
+  c.strokeStyle = edge; c.lineWidth = 0.05 * K; c.strokeRect(0.62 * K, 0.62 * K, cv.width - 1.24 * K, cv.height - 1.24 * K); c.strokeStyle = soft; c.lineWidth = 0.09 * K; c.strokeRect(0.78 * K, 0.78 * K, cv.width - 1.56 * K, cv.height - 1.56 * K);
+  for (const l of lamps) { const [X, Y] = at(l.x, l.z); [[0.66, soft], [0.58, `#${base.getHexString()}`], [0.44, edge], [0.39, `#${base.clone().lerp(new THREE.Color(0xfff0c8), 0.6).getHexString()}`]].forEach(([q, col]) => { c.fillStyle = col as string; c.beginPath(); c.arc(X, Y, (q as number) * K, 0, 6.2832); c.fill(); }); }   // roseta
+  const pos = surface.geometry.getAttribute("position"), uv = surface.geometry.getAttribute("uv"); for (let i = 0; i < pos.count; i++) uv.setXY(i, 0.5 + pos.getX(i) / w, 0.5 + pos.getZ(i) / h);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; surface.material = new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.16, roughness: 0.95 }); return lamps;
+}
 /** La misma lista gobierna las luminarias físicas y la luz que rebota
  * alrededor de cada una. La cara superior queda en contacto con el techo. */
 export function lightGrid(r: Room) {

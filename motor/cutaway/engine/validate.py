@@ -1085,7 +1085,12 @@ def windowed_sets() -> set[str]:
     src = Path(__file__).resolve().parents[1] / "render" / "src"
     kit = json.loads((src / "kit_places.json").read_text(encoding="utf-8"))
     places = kit.get("places", kit) if isinstance(kit, dict) else kit
-    return {f"toon_{p['name']}" for p in places if isinstance(p, dict) and p.get("indoor") and p.get("windows")}
+    # las casas sin `windows` escrito también las llevan (KitSets.homeWindows, la misma regla)
+    home = re.compile(r"living ?room|bedroom|nursery|home kitchen|dining room|hotel room|apartment|foyer", re.I)
+    not_home = re.compile(r"basement|garage|attic|warehouse|restaurant|bakery|office|school|nightclub|aisle|church|911|server|submarine|\bboat\b|\bbus\b|\bvan\b|haze|rgb|neon|split", re.I)
+    auto = lambda p: (not p.get("deep") and p.get("dress") is not False and home.search(p.get("desc") or "") and not not_home.search(p.get("desc") or "")
+                      and not any(q[0] in ("night_window", "window") for q in p.get("props") or []))
+    return {f"toon_{p['name']}" for p in places if isinstance(p, dict) and p.get("indoor") and p.get("windows", auto(p))}
 
 
 def _toon_base(bg: str) -> str:

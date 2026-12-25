@@ -43,6 +43,7 @@ import { paintPlate, freshPosters } from "./Art";
 import { noise } from "./Natural";
 import { heap } from "./Heaps";
 import { heldPaper, paperMesh, PAPERS, type Paper } from "./Papers";
+import { phoneInHand } from "./PhoneHand";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -93,7 +94,7 @@ export function installKitSets(A: O) {
     const huge = p.size === "arena";   // pabellón/estadio cubierto: sala enorme (30 × 35 m, techo alto) para gradas profesionales
     const deep = !!p.deep || huge, z0 = huge ? -26 : deep ? -12.2 : -3.2, hx = p.hx ?? (huge ? 15 : deep ? 6.5 : 5.5);
     if (p.indoor) {
-      A.ROOMS[name] = { hx, z0, z1: 9.4, ceil: p.ceilH ?? (huge ? 17 : deep ? 4.6 : 4.0), side: hex(p.side ?? p.wall, 0xe8e0cc), ceilC: hex(p.ceil, 0xf4f2ec) };
+      A.ROOMS[name] = { hx, z0, z1: 9.4, ceil: p.ceilH ?? (huge ? 17 : deep ? 4.6 : 4.0), side: hex(p.side ?? p.wall, 0xe8e0cc), ceilC: hex(p.ceil, 0xf4f2ec), home: HOME_CEIL.test(p.desc ?? "") && !NOT_HOME.test(p.desc ?? "") };
       A.INDOOR.add(name);
       A.CAMS[name] = huge ? { pos: [0, 2.6, 8.5], look: [0, 3.2, -8], fov: 48, stand: 0.8, orbit: 0.9 } : deep ? { pos: [0, 2.6, 8.5], look: [0, 1.5, -5], fov: 46, stand: 0.8, orbit: 0.9 } : { pos: [0, 2.6, 8.5], look: [0, 1.6, -1.5], fov: 44, stand: 0.6, orbit: 0.9 };
       A.SUN[name] = [4, 9, 6];
@@ -141,6 +142,7 @@ function lightDarkRoom(A: O, k: O, p: KitPlace, z0: number, hx: number) {
     q.position.set(0, y - 0.1 - 1.7, z0 + 0.155); q.userData.air = true; q.userData.decor = true; k.s.add(q); }
   for (const x of xs) {
     const pl = new THREE.PointLight(0xffd9a0, 5 * dark, 10, 1.4); pl.position.set(x, y - 0.3, z0 + 1.6); k.s.add(pl);
+    if (has("cel_look") && HOME_CEIL.test(p.desc ?? "") && !NOT_HOME.test(p.desc ?? "")) continue;   // en una casa cuelga su plafón (homeCeiling), no tres lámparas de taller; la luz, igual
     const g = k.group(x, y, z0 + 1.6); g.userData.air = true; g.name = "lámpara";
     k.cyl(0.012, 0.012, Math.max(0.05, ceil - y), 0x2a2a30, 0, (ceil - y) / 2, 0, g, 6);
     k.cyl(0.05, 0.26, 0.2, 0x2a2a30, 0, -0.05, 0, g, 16);
@@ -158,11 +160,14 @@ function wallTint(A: O, wall: number, sign: number | null): number {
 }
 /** Cortinas de las casas: una por habitación (pared y suelo), para que sea la misma en todos los sitios de la historia. */
 const UNDER_SILL = /^(plant|heart|mega_gift|figure|actor|balloon|trash_can|bench|chair|stool|armchair|sofa|table|desk_pc|rug|coat_rack|suitcase|candle_table|water_cooler|crib|bed|presents|family_table|holiday_table|date_table|school_desk)$/;   // más bajo que el alféizar (o tan fino que no tapa)
+const HOME_CEIL = /living ?room|bedroom|kitchen|\bden\b|hotel room|nursery|dining room|front door|apartment|foyer|\bhome\b/i, NOT_HOME = /basement|garage|attic|warehouse|restaurant|bakery|office|school|nightclub|aisle|church|911|server|submarine|\bboat\b|\bbus\b|\bvan\b/i;
+/** Casas que no pedían ventanas: ahora llevan las suyas (25-12-2026), que es por donde se ve si es de día, de noche o nieva. Los sitios hechos a medida (`dress: false`) se quedan como los pensó el guion. */
+const homeWindows = (p: KitPlace) => p.windows ?? (has("cel_look") && !!p.indoor && !p.deep && (p as O).dress !== false && /living ?room|bedroom|nursery|home kitchen|dining room|hotel room|apartment|foyer/i.test(p.desc ?? "") && !NOT_HOME.test(p.desc ?? "") && !/haze|rgb|neon|split/i.test(p.desc ?? "") && !p.props.some((q) => q[0] === "night_window" || q[0] === "window"));
 const HOME_ROOM = /living ?room|bedroom|kitchen|\bden\b|hotel room|nursery|attic|basement|hallway|front door|apartment|\bhome\b|\bhouse\b/i, NIGHT_ROOM = /\bnight\b|midnight|moonlit|\b(?:1[12]|[1-5]) ?a\.?m\b|\bdark\b/i;
 const CURTAINS = [0xd8584a, 0x3f7fb8, 0xe0a83a, 0x4f9a68, 0x8a5fb0];
 function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   const { Kit, THREE } = A;
-  freshPosters(); const k = new Kit(), deep = !!p.deep, winAt: number[] = [];
+  freshPosters(); const k = new Kit(), deep = !!p.deep, winAt: number[] = []; const glazed = homeWindows(p); if (glazed) k.s.userData.glazed = true;
   const L = p.light;
   if (p.indoor) {
     k.light(hex(L?.[0], 0xfff4e0), hex(L?.[1], 0xe8eef6), hex(L?.[2], 0x8a8478), 4, 9, 6, L?.[3] ?? 1.8);
@@ -179,9 +184,9 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     // de cada uno, cortada por el borde. Más adentro si hay sitio; en las salas hondas, a ±2,5 m (estaban a ±3,6: ni se veían).
     const near = (v: number) => [-1, 1].flatMap((sd) => { const x = [v, ...(has("cel_look") && v < 1.6 ? [1.6] : []), 1.9].map((q) => q * sd).find(free); return x === undefined ? [] : [x]; });
     const winX = deep ? [-2.5, 2.5] : near(has("cel_look") ? 1.28 : 1.6);   // de la pared del fondo se ven ±1,55 m con el plano lleno: a ±1,6 salía menos de media ventana
-    if (p.windows) winAt.push(...winX);
+    if (glazed) winAt.push(...winX);
     const wh = p.size === "arena" ? 18 : 10;   // sala enorme: la pared del fondo llega al techo alto
-    if (p.windows && winX.length) { const back = A.wallWithHoles(k, 2 * hx + 3, wh, z0, wall, winX.map((x) => [x, has("cel_look") && !deep ? 1.62 : 1.75, deep ? 1.5 : 1.3, 1.3]), undefined,
+    if (glazed && winX.length) { const back = A.wallWithHoles(k, 2 * hx + 3, wh, z0, wall, winX.map((x) => [x, has("cel_look") && !deep ? 1.62 : 1.75, deep ? 1.5 : 1.3, 1.3]), undefined,
       /\b(living ?room|bedroom|den|nursery|dining ?room|hotel|home|house|grandma|apartment|lounge)\b/i.test(p.desc ?? "") && !/office|kitchen|firehouse|white house/i.test(p.desc ?? "") ? CURTAINS[Math.abs(Math.round(hex(p.wall, 0) * 7 + hex(p.floor, 0))) % CURTAINS.length] : undefined, /christmas|snow|santa|winter/i.test(p.desc ?? ""));
       // de noche, por la ventana se ve la noche (25-12-2026: «dark kitchen at midnight, moonlit window» con sol y césped)
       if (has("cel_look") && /\bnight\b|midnight|moonlit|\b(1[12]|[1-5]) ?a\.?m\b/i.test(p.desc ?? "") && !p.props.some((q) => q[0] === "night_window")) winX.forEach((x) => { const g = k.group(x, 0, z0 + 0.08); g.userData.air = true; nightWindow(k, g, { hole: true, snow: /christmas|snow|santa|winter/i.test(p.desc ?? "") }); });
@@ -201,7 +206,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     k.box(2 * hx, 0.14, 0.04, A.shade(wall, 0.7), 0, 0.07, z0 + 0.17, 0.005);   // rodapié
     if (!deep) {   // la pared nunca lisa: cuadros y un reloj donde no hay ventana ni mueble alto
       const lived = has("cel_look") && !!roomKind(`${p.name} ${p.desc ?? ""}`);   // la cuelga WallLife después de los muebles (25-12-2026)
-      const seen = wallView({ z0, stand: (A.CAMS[name] as { stand?: number } | undefined)?.stand ?? 0.8 }), pics = lived ? [] : near(has("cel_look") ? 0.67 * seen.half : 1.45).filter((x) => !(p.windows && winX.some((q) => Math.sign(q) === Math.sign(x))));
+      const seen = wallView({ z0, stand: (A.CAMS[name] as { stand?: number } | undefined)?.stand ?? 0.8 }), pics = lived ? [] : near(has("cel_look") ? 0.67 * seen.half : 1.45).filter((x) => !(glazed && winX.some((q) => Math.sign(q) === Math.sign(x))));
       const art = ["#8ac0e0", "#f2c84a", "#e88a6a", "#9ad08a"];
       pics.forEach((x, i) => { const f = k.group(x, has("cel_look") ? seen.top - 0.385 : 1.8, z0 + 0.17); f.name = "cuadro"; f.userData.air = true; f.userData.wallSign = true; k.box(1.0, 0.75, 0.05, 0x5a3a24, 0, 0, 0, 0.01, f); const pc = A.label(k, [""], 0.86, 0.6, art[(i + p.name.length) % 4], "#000", 0, 0, 0); pc.removeFromParent(); pc.position.set(0, 0, 0.03); f.add(pc); if (has("clay_depth")) paintPlate(pc, art[(i + p.name.length) % 4], p.name.length * 3 + i, `${p.name} ${p.desc ?? ""}`); });
       if (!lived && free(0) && !p.sign) { const ck = k.group(0, 2.35, z0 + 0.17); ck.name = "reloj"; ck.userData.air = true; ck.userData.wallSign = true; if (has("cel_look")) hangClock(k, ck, p.name.length); else { k.cyl(0.22, 0.22, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; k.box(0.02, 0.14, 0.01, 0x1d1d22, 0, 0.05, 0.03, 0.002, ck); k.box(0.1, 0.02, 0.01, 0x1d1d22, 0.04, 0, 0.03, 0.002, ck); } }
@@ -210,7 +215,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
       const x = p.signX ?? 0, y = p.signY ?? (deep ? 3.1 : 2.55);
       const w = Math.min(4, 0.6 + p.sign[0].length * 0.3);
       if (has("clay_depth")) {
-        const panel = shopSign(p.sign, signWidth(w, x, y, p.windows ? winX : []), signLayout(p.props));
+        const panel = shopSign(p.sign, signWidth(w, x, y, glazed ? winX : []), signLayout(p.props));
         panel.position.set(x, y, z0 + 0.16);
         k.s.add(panel);
         k.focus = k.solid(panel, "sign"); panel.userData.wallSign = true;   // Toon3D lo quita cuando cae detrás del titular
@@ -1793,18 +1798,9 @@ export const PROPS: Record<string, PropFn> = {
     k.ups.push((t: number) => { mz.position.y = -0.06 + 0.02 * Math.sin(t * 7); n.rotation.z = 0.05 * Math.sin(t * 1.7); h.rotation.y = 0.35 * Math.sin(t * 0.9); }); turnsTo(k, h, 1.1); },
   toaster(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); g.userData.decor = true; const y = o.y ?? 0.92; PC.toaster(k, g, y, !!o.toast); void A;   // tostadora en la encimera (24-12-2026)
     if (o.focus) { const f = k.group(0, y + 0.27, 0, g); f.userData.dist = 1.7; k.focus = f; } },
-  phone_hand(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); g.userData.air = true; const y = o.y ?? 1.3, dead = !!o.dead, skin = o.skin ?? 0xf2b88f;   // primer plano: su mano con el móvil, pantalla hacia la cámara (linterna encendida o batería muerta) (24-12-2026)
-    const h = k.group(0, y, 0, g); h.rotation.set(-0.12, 0, 0.06);
-    k.box(0.36, 0.7, 0.05, 0x1d1d22, 0, 0, 0, 0.04, h); k.box(0.31, 0.6, 0.01, dead ? 0x050507 : 0x1f2a44, 0, 0, 0.03, 0.01, h);
-    if (dead) { k.box(0.16, 0.08, 0.012, 0xffffff, 0, 0.05, 0.04, 0.006, h); k.box(0.13, 0.055, 0.014, 0x050507, 0, 0.05, 0.043, 0.004, h); k.box(0.025, 0.035, 0.012, 0xffffff, 0.095, 0.05, 0.04, 0.003, h); k.box(0.022, 0.045, 0.016, 0xff2d2d, -0.05, 0.05, 0.046, 0.002, h); }
-    else { const tag = (tx: string, yy: number, hh: number, fg: string) => { const l = A.label(k, [tx], 0.27, hh, "#1f2a44", fg, 0, 0, 0); if (l) { l.removeFromParent(); l.position.set(0, yy, 0.041); l.userData.air = true; h.add(l); } }; tag("FLASHLIGHT", 0.1, 0.07, "#ffffff"); tag("ON", -0.03, 0.15, "#ffe27a");
-      const gl = new A.THREE.Mesh(new A.THREE.SphereGeometry(0.05, 14, 10), new A.THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })); gl.position.set(0.1, 0.3, 0.03); h.add(gl);
-      const halo = new A.THREE.Mesh(new A.THREE.SphereGeometry(0.085, 14, 10), new A.THREE.MeshBasicMaterial({ color: 0xfff6d8, transparent: true, opacity: 0.35, depthWrite: false, toneMapped: false })); halo.position.copy(gl.position); h.add(halo); }
-    const palm = k.ball(0.17, skin, 0, -0.2, -0.09, h); palm.scale.set(1.2, 0.95, 0.5);
-    [-0.1, -0.03, 0.04, 0.11].forEach((xx, i) => { const f = k.cyl(0.035, 0.032, 0.12, skin, 0.2, -0.16 + xx * 0.9, -0.01, h); f.rotation.z = Math.PI / 2; void i; });
-    const th = k.cyl(0.04, 0.036, 0.14, skin, -0.2, -0.17, 0.0, h); th.rotation.z = -0.5;
-    k.cyl(0.15, 0.17, 0.45, o.sleeve ?? 0xc8282e, 0, -0.55, -0.12, h);
-    const f = k.group(0, y + 0.05, 0, g); f.userData.dist = 2.4; k.focus = f; },
+  /** Primer plano: su mano con el móvil (PhoneHand.ts). `screen`: flash, dead, chat (`msgs`), call o text (`text`, `bg`). */
+  phone_hand(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); g.userData.air = true; const y = o.y ?? 1.3, look = A.heroLook(), h = k.group(0, y, 0, g); h.rotation.set(-0.08, 0, 0.05);
+    phoneInHand(k, h, { screen: o.screen ?? (o.dead ? "dead" : "flash"), text: o.text, msgs: o.msgs, bg: o.bg, hand: C(o, "skin", look.hand), sleeve: C(o, "sleeve", look.sleeve) }); const f = k.group(0, y + 0.06, 0, g); f.userData.dist = 2.4; k.focus = f; },
   trace_screen(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "screen"); g.userData.air = true; const w = o.w ?? 4.2, h = o.h ?? 2.2, y = o.y ?? 2.0, red = !!o.house;   // pantalla de rastreo del 911: dianas, rejilla y TRACING CALL / INSIDE THE HOUSE
     k.box(w + 0.2, h + 0.2, 0.12, 0x15151a, 0, y, 0, 0.03, g); k.box(w, h, 0.02, red ? 0x3a0a10 : 0x0a2a3a, 0, y, 0.07, 0.005, g);
     for (let i = 1; i < 6; i++) { k.box(w, 0.01, 0.005, red ? 0x8a1a2a : 0x1a6a8a, 0, y - h / 2 + i * h / 6, 0.085, 0.001, g); k.box(0.01, h, 0.005, red ? 0x8a1a2a : 0x1a6a8a, -w / 2 + i * w / 6, y, 0.085, 0.001, g); }

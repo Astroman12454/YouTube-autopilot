@@ -155,7 +155,7 @@ export function buildAtmos(onMat?: (m: THREE.Material) => void) {
     stars.visible = false; root.visible = false;
     const w = indoor ? undefined : weather;
     // cielo de serie (Sky.ts, 25-12-2026): sustituye a la cúpula, las nubes y las estrellas de antes
-    const drawn = sky2 && aim ? sky2.update(w, tod, aim, t + LAPSE_SKY * (1 - lapse), w === "storm" ? flash(t) : 0, clearOf(s, aim)) : null; if (drawn && !wet) { wet = buildWet(s); wet.mats.forEach((m) => { mats.push(m); onMat?.(m); }); } if (drawn) wet!.update(w, drawn, t, sky2!.astro(), aim!.getWorldPosition(new THREE.Vector3()));
+    const drawn = sky2 && aim ? sky2.update(w, tod, aim, t + LAPSE_SKY * (1 - lapse), w === "storm" ? flash(t) : 0, clearOf(s, aim), lapse) : null; if (drawn && !wet) { wet = buildWet(s); wet.mats.forEach((m) => { mats.push(m); onMat?.(m); }); } if (drawn) wet!.update(w, drawn, t, sky2!.astro(), aim!.getWorldPosition(new THREE.Vector3()));
     if (drawn) { sv.domes.forEach(({ m }) => (m.visible = false)); sv.clouds.forEach((o) => (o.visible = false)); }
     if (lapse > 0) sv.lights.forEach(({ l }) => { if (l instanceof THREE.DirectionalLight && l.castShadow) l.position.applyAxisAngle(UP, -1.5 * lapse); });
     if (!w && !tod && !wi) return null;

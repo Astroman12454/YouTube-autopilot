@@ -150,7 +150,7 @@ export function buildSky(spec: SkySpec) {
   const mats: THREE.Material[] = [domeM, cloudM, smallM, ...roofM, boltM, birdM], dir = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
 
   /** `aim`: la cámara al empezar el plano (de ahí sale dónde van el sol y la luna, para que se vean y no bailen con la cámara). `clear`: ¿hay algo del sitio delante en esa dirección? */
-  const update = (weather: string | undefined, tod: string | undefined, aim: THREE.Camera, t: number, flash: number, clear?: (d: THREE.Vector3) => boolean): SkyMode => {
+  const update = (weather: string | undefined, tod: string | undefined, aim: THREE.Camera, t: number, flash: number, clear?: (d: THREE.Vector3) => boolean, lapse = 0): SkyMode => {
     const w = weather === "rain" || weather === "storm" || weather === "snow" ? weather : undefined, night = tod === "night" || !tod && own === "night", mode: SkyMode = night ? "night" : w ?? (tod === "sunset" ? "sunset" : own), mine = !tod && !w && mode === own;
     // degradado
     const A = col(spec.top), B = col(spec.bottom), st: Stops = mode === "day" ? [[-1, mix(B, "#fff8ea", 0.35)], [1.4, B], [4.2, mix(B, A, 0.34)], [7.4, mix(B, A, 0.68)], [11, A], [15, mix(A, "#2f7fd8", 0.22)], [30, mix(A, "#2a6cc4", 0.42)]]
@@ -163,7 +163,7 @@ export function buildSky(spec: SkySpec) {
     U.oK.value = !astro ? 0 : night ? 3 : low ? 2 : mode === "day" && r(3) < 0.72 ? 1 : 0;
     if (U.oK.value) {
       if (low) { const az = U.uAz.value, side = r(4) < 0.5 ? -1 : 1, put = (s: number) => dir.set(Math.sin((az + s * 5.4) * RAD), Math.tan(2.1 * RAD), -Math.cos((az + s * 5.4) * RAD)).normalize(); put(side); if (clear && !clear(dir)) { put(-side); if (!clear(dir)) put(side); } }
-      else { const spots: [number, number][] = night ? [[-0.68, 0.83], [0.34, 0.9], [-0.16, 0.92]] : [[-0.76, 0.87], [0.36, 0.93], [-0.2, 0.94]]; at(...spots[0]); if (clear) { const ok = spots.find((q) => clear(at(...q))); at(...(ok ?? spots[0])); } }
+      else { const spots: [number, number][] = night ? [[-0.68, 0.83], [0.34, 0.9], [-0.16, 0.92]] : [[-0.76, 0.87], [0.36, 0.93], [-0.2, 0.94]]; let spot = spots[0]; if (clear) spot = spots.find((q) => clear(at(...q))) ?? spot; const sd = spot[0] < 0 ? 1 : -1; at(spot[0] + sd * 1.5 * lapse, spot[1] - 0.62 * lapse * lapse); }   // en un salto de tiempo cruza el cielo en arco hasta su sitio
       U.oD.value.copy(dir); U.oX.value.crossVectors(dir, up).normalize(); U.oY.value.crossVectors(U.oX.value, dir).normalize(); U.oR.value = (night ? 1.32 : low ? 2.3 : 1.15) * RAD; U.oPh.value = night && r(5) < 0.3 ? 1 : 0;
       if (night) { U.oC.value.set("#fbf6dd"); U.oE.value.set("#dcd3ae"); U.oG.value.set("#a9c0ff"); } else if (low) { U.oC.value.set("#fff6cf"); U.oE.value.set("#ffd777"); U.oG.value.set("#ffd486"); } else { U.oC.value.set("#fffbdc"); U.oE.value.set("#ffe27a"); U.oG.value.set("#fff3c4"); }
     }

@@ -21,7 +21,7 @@ import { cartoonEar, chinBeard, curvedPatch, farSide, sidesBack } from "./HeadBi
 import { setPoseAlias } from "./Attitudes";
 import { buildSmears } from "./Smear";
 import { ROOM_M, drawnFloor } from "./RoomPaint";
-import { CEL_INK_GLSL, castLight, castMaterials, celLines, installCel, keepIds, paintMask, softMaterial } from "./Cel";
+import { CEL_INK_GLSL, castLight, castMaterials, celLines, installCel, keepIds, paintMask, screenGlow, softMaterial } from "./Cel";
 import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { foreGround, surfaceOf } from "./Dressing";
 import { floorKind, groundKind, groundMaterial } from "./Ground";
@@ -32,7 +32,7 @@ import { buildAtmos, buildNightKey } from "./Atmos";
 import { buildParty } from "./Party";
 import { avoid, buildDoor, buildSeat, fitSeat, seatKind, type DoorKind } from "./Actions3D";
 import { brickFinish, pastryParts, sunsetPrint } from "./ClayDecor";
-import { roomKey, lightGrid, panelCeiling } from "./ClayInterior";
+import { homeCeiling, roomKey, lightGrid, panelCeiling } from "./ClayInterior";
 import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
 import { beardGeo, billGeo, combHair, mustache, tuftGeo } from "./Hair";
 import { clayFigure } from "./ClayFigures";
@@ -604,7 +604,7 @@ const HORIZON: Record<string, number> = { toon_saucerlot: 0x26365e, toon_curb: 0
 /** Habitaciones completas (Luis, 12-12-2026: «si generas una habitación tienes que generar las 4 partes… desde el techo hasta los exteriores
  *  que se ven por la ventana»): paredes laterales hasta la pared de delante, pared de delante detrás de la cámara, techo con luces y, fuera,
  *  un patio con suelo, árboles, casas y cielo (cúpula) que se ve por las ventanas. La cámara nunca sale de la sala (camBounds). */
-type RoomDef = { hx: number; z0: number; z1: number; ceil: number; side: number; ceilC?: number; plane?: boolean; camTop?: number };   // camTop: altura máxima de la cámara (vigas por debajo del techo)   // plane: cabina de avión (ventanillas ovaladas y portaequipajes en vez de cuadros)
+type RoomDef = { hx: number; z0: number; z1: number; ceil: number; side: number; ceilC?: number; plane?: boolean; camTop?: number; home?: boolean };   // home: casa (techo liso con moldura y plafón, ClayInterior.homeCeiling)   // camTop: altura máxima de la cámara (vigas por debajo del techo)   // plane: cabina de avión (ventanillas ovaladas y portaequipajes en vez de cuadros)
 const ROOMS: Record<string, RoomDef> = {
   toon_nursery: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xcfe6e0 }, toon_living: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xd8c49a, ceilC: 0xf2e6cc },
   toon_coffee: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0x5a3a2a, ceilC: 0x3a2a20 }, toon_garage: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xc8c2b4, ceilC: 0xb8b4aa },
@@ -672,6 +672,7 @@ function yard(k: Kit, z0: number) {
   [[-7, -26], [6, -28]].forEach(([x, z], i) => { const h = k.house(x, z0 + z, [0xf2e2c4, 0xc8dcf0][i], [0x8a3a2a, 0x3a4a6a][i]); if (h) (h as THREE.Object3D).userData.decor = true; });
 }
 let ROOM_NAME = "";
+const HOMES = new Set(["toon_nursery", "toon_living", "toon_kitchen", "toon_oval"]);
 const toonBaseOf = (_k: Kit) => ROOM_NAME;
 function completeRoom(k: Kit, r: RoomDef) {
   const dep = r.z1 - r.z0;
@@ -680,8 +681,11 @@ function completeRoom(k: Kit, r: RoomDef) {
   const cl = k.box(2 * r.hx + 0.3, 0.2, dep + 0.3, r.ceilC ?? 0xf4f2ec, 0, r.ceil + 0.1, (r.z0 + r.z1) / 2, 0.01); cl.userData.air = true;   // techo
   const studio = has("clay_depth") && !r.plane;
   if (studio) roomKey(k.s, cl, r);
-  const diffuser = studio ? panelCeiling(cl, r, r.ceilC ?? 0xf4f2ec) : T(0xfff8e0, 0.9);
-  for (const {x,y,z} of lightGrid(r)) {
+  const home = studio && has("cel_look") && (r.home || HOMES.has(toonBaseOf(k)));
+  if (home) { homeCeiling(cl, r, r.ceilC ?? 0xf4f2ec).forEach(({ x, z }) => { const l = k.group(x, r.ceil, z); l.userData.air = true; l.name = "plafón"; k.cyl(0.3, 0.33, 0.06, 0xd9a441, 0, -0.03, 0, l, 32); const b = k.ball(0.27, 0xfff1cc, 0, -0.06, 0, l); b.scale.y = 0.5; b.material = T(0xfff1cc, 0.85); k.ball(0.03, 0xd9a441, 0, -0.205, 0, l); l.traverse((o) => { o.castShadow = o.receiveShadow = false; }); });
+    const m = shade(r.side, 1.12); [[0, r.z0 + 0.21, 2 * r.hx, 0.12], [0, r.z1 - 0.21, 2 * r.hx, 0.12], [-r.hx + 0.21, (r.z0 + r.z1) / 2, 0.12, dep - 0.3], [r.hx - 0.21, (r.z0 + r.z1) / 2, 0.12, dep - 0.3]].forEach(([x, z, w, d]) => { const q = k.box(w, 0.13, d, m, x, r.ceil - 0.065, z, 0.03); q.userData.air = q.userData.decor = true; q.castShadow = false; }); }   // moldura
+  const diffuser = home ? T(0xfff8e0, 0.9) : studio ? panelCeiling(cl, r, r.ceilC ?? 0xf4f2ec) : T(0xfff8e0, 0.9);
+  if (!home) for (const {x,y,z} of lightGrid(r)) {
     const l = k.box(1.2, 0.05, 0.5, 0xfff8e0, x, studio ? y : r.ceil - 0.03, z, 0.01);
     l.material = diffuser; l.userData.air = true;
     if (studio) l.castShadow = l.receiveShadow = false;
@@ -5355,7 +5359,7 @@ function setLook(u: Record<string, THREE.IUniform>, c: THREE.PerspectiveCamera, 
   u.impThr.value = i.tod === "night" ? 0.055 : i.spot || i.party ? 0.1 : i.tod === "sunset" ? 0.16 : 0.22;
   if (imp && head) { const q = head.clone().project(c); (u.impC.value as THREE.Vector2).set(q.x * 0.5 + 0.5, q.y * 0.5 + 0.5); }
   (u.spot.value as THREE.Vector3).set(0.5, 0.5, 0);
-  if (i.spot && head) { const q = head.clone().project(c); (u.spot.value as THREE.Vector3).set(q.x * 0.5 + 0.5, q.y * 0.5 + 0.5 - 0.06, 1); }
+  if (i.spot && head) { const q = head.clone().project(c); (u.spot.value as THREE.Vector3).set(q.x * 0.5 + 0.5, q.y * 0.5 + 0.5 - 0.06, i.tod === "night" ? 2 : 1); }
   if (i.zap) { const fl = Math.floor((i.t ?? 0) * 15) % 3 === 0; (u.grade.value as THREE.Vector4).set(0.9, -0.6, 1.15, fl ? 1.35 : 0.95); (u.tint.value as THREE.Vector3).set(0.9, 1.0, 1.2); }
   u.flare.value = !has("cel_look") && !i.indoor && !i.tod && !i.party && !i.spot && !i.wx ? 0.6 : 0;
   u.rays.value = !i.indoor && i.tod !== "night" ? RAY_SETS[i.base] ?? 0 : 0;
@@ -5367,7 +5371,7 @@ function lookUniforms() {
 const LOOK_GLSL_HEAD = `uniform float dofFocus; uniform float dofAmt; uniform vec4 grade; uniform vec3 tint; uniform float impact; uniform float impThr; uniform vec2 impC; uniform vec2 sunUv; uniform float rays; uniform vec3 spot; uniform float flare;
   vec3 look(vec3 rgb){
     rgb *= grade.w * tint;
-    if (spot.z > 0.5) { float sd = length((vUv - spot.xy) * vec2(1., 1.78)); rgb *= mix(0.13, 1.08, smoothstep(0.42, 0.24, sd)); }   // foco de teatro
+    if (spot.z > 0.5) { float sd = length((vUv - spot.xy) * vec2(1., 1.78)); rgb *= mix(spot.z > 1.5 ? 0.3 : 0.13, 1.08, smoothstep(0.42, 0.24, sd)); }   // foco de teatro (z = 2: el sitio ya estaba a oscuras y no se apaga del todo)
     rgb = mix(vec3(0.18), rgb, grade.z);
     float l = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
     rgb = max(vec3(0.), mix(vec3(l), rgb, grade.x));
@@ -6336,6 +6340,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, seatSaid, again, kn
     }
     if (!room && b.s.userData.skyC) { poseCamera(SKY_CAM, camDef(b.name), 0, size ? fitPerson(b.name, size).dy : 0, shot, undefined); if (cast.length) frameCast(SKY_CAM, cast, PERSON_M); SKY_CAM.updateMatrixWorld(); }   // el sol y la luna, según el plano al empezar: no bailan con la cámara
     const own = !tod && lights !== "party" ? (b.s.userData.noche as "lamp" | "dark" | "sky" | undefined) : undefined, dark = !!room && (lights === "off" || own === "dark" || tod === "night" && b.s.userData.noche === "dark"), hour = dark || own ? "night" : tod === "day" ? undefined : tod, aim2 = insert && b.focus ? b.focus.getWorldPosition(new THREE.Vector3()) : null, castX = aim2 ? aim2.x : cast.length ? cast.reduce((q, w) => q + w.X, 0) / cast.length : 0, castZ = aim2 ? aim2.z + 0.6 : cast.length ? cast.reduce((q, w) => q + w.Z, 0) / cast.length : 0.8;   // `"lights": "off"`: a oscuras, solo la luna (25-12-2026)
+    screenGlow(has("cel_look") && hour === "night" && (dark || !room) && !insert && person && !person2 && person.prop === "smartphone" && !["phone", "phone_loud", "phone_whisper", "throw"].includes(String(person.pose)) ? 0.96 + 0.04 * Math.sin(t * 9) : 0);   // «scrolling at 3 AM»
     const haze = atm.update(b.s, weather, hour, !!room, c, t, SKY_CAM, dark, lapse ? Math.pow(1 - Math.min(1, Math.max(0, bt) / 1.9), 2.2) : 0);
     nightKey.update(b.s, hour === "night" && !insert && cast.length > 0, castX, castZ, c, !!room, dark);
     birds.update(!room && !insert && !weather && tod !== "night" && !NO_BIRDS.has(toonBase(b.name)), c, t);
