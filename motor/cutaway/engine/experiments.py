@@ -559,7 +559,7 @@ def plan(mode: str | None = None, seed: str | None = None, lane: str = "main") -
             pick[d], why[d] = fixed[d], "fijada por el canal"
         elif mode == "exploit" and d in winners:
             pick[d], why[d] = winners[d], f"mejor mediana de {target_name(lane)}"
-        elif lane == "main" and d in TEST_PRIORITY and (tw := test_winner(d)) and tw in B[d]["options"]:
+        elif lane == "main" and d in TEST_PRIORITY and (tw := test_winner(d)) and not B[d]["options"].get(tw, {"retired": True}).get("retired"):   # nunca una opción retirada, aunque ganase en pruebas (25-12-2026)
             # lo que gana claro en pruebas pasa a YouTube aunque fuese «solo pruebas» (gancho, subtítulos, cámara)
             pick[d], why[d] = tw, f"ganadora de las pruebas ({d}, TikTok)"
         elif last.get(d) in ready[d]:

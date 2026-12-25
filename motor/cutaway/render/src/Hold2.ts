@@ -9,26 +9,26 @@ import { noise } from "./Natural";
 type Arm = { sh?: THREE.Object3D; el: THREE.Object3D };
 type Way = "side" | "under" | "rim";
 /** Por dónde se coge y a qué altura van las manos (en mitades de su alto: 0 el centro, −1 la base). */
-const WAY: Record<string, [Way, number]> = { gift: ["side", -0.5], toaster: ["side", -0.35], bomb: ["side", -0.45], trophy: ["side", -0.1], pie: ["under", -1], turkey: ["under", -1], ham: ["side", -0.35], cookies: ["under", -1],
+const WAY: Record<string, [Way, number]> = { gift: ["side", -0.5], toaster: ["side", -0.35], bomb: ["side", -0.45], trophy: ["side", -0.1], pie: ["under", -1], pizza_box: ["under", -1], turkey: ["under", -1], ham: ["side", -0.35], cookies: ["under", -1],
   sample_tray: ["under", -1], steering_wheel: ["rim", 0.1] };
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0);
 type Box = { c: THREE.Vector3; h: THREE.Vector3 };
 const BOXES = new WeakMap<THREE.Object3D, Box>(), BELLY = new WeakMap<THREE.Object3D, number>(), RIGS = new WeakMap<THREE.Object3D, THREE.Object3D | null>();
 /** Centro y mitades del objeto en sus propias medidas (sin vapor, migas, sombra ni gotas). */
-function boxOf(o: THREE.Object3D): Box {
+export function boxOf(o: THREE.Object3D): Box {
   const hit = BOXES.get(o); if (hit) return hit; o.updateWorldMatrix(true, true); const inv = o.matrixWorld.clone().invert(), M = new THREE.Matrix4(), all = new THREE.Box3(), one = new THREE.Box3();
-  o.traverse((m) => { const q = m as THREE.Mesh; if (!q.isMesh || q.userData.blob || ["steam", "crumb", "splash"].some((n) => { for (let a: THREE.Object3D | null = q; a && a !== o; a = a.parent) if (a.userData[n] !== undefined) return true; return false; })) return;
+  o.traverse((m) => { const q = m as THREE.Mesh; if (!q.isMesh || q.userData.blob || ["steam", "crumb", "splash", "rest"].some((n) => { for (let a: THREE.Object3D | null = q; a && a !== o; a = a.parent) if (a.userData[n] !== undefined || a.name === "palo") return true; return false; })) return;
     if (!q.geometry.boundingBox) q.geometry.computeBoundingBox(); all.union(one.copy(q.geometry.boundingBox!).applyMatrix4(M.multiplyMatrices(inv, q.matrixWorld))); });
   const b = all.isEmpty() ? { c: V(), h: V(0.1, 0.1, 0.1) } : { c: all.getCenter(V()), h: all.getSize(V()).multiplyScalar(0.5) }; BOXES.set(o, b); return b;
 }
 /** Hasta dónde sale la barriga por delante (medidas del tronco), a la altura de las manos. */
-function bellyOf(torso: THREE.Object3D, arms: Arm[], y: number): number {
+export function bellyOf(torso: THREE.Object3D, arms: Arm[], y: number): number {
   const hit = BELLY.get(torso); if (hit !== undefined) return hit; torso.updateWorldMatrix(true, true); const inv = torso.matrixWorld.clone().invert(), M = new THREE.Matrix4(), v = V(), skip = new Set<THREE.Object3D>(arms.map((A) => A.sh!)); let z = 0.12;
   const walk = (o: THREE.Object3D) => { if (!o.visible || skip.has(o) || o.userData.head || o.userData.addon) return; const m = o as THREE.Mesh; if (m.isMesh && m.geometry.attributes.position) { M.multiplyMatrices(inv, m.matrixWorld); const p = m.geometry.attributes.position, n = Math.max(1, Math.floor(p.count / 900));
     for (let i = 0; i < p.count; i += n) { v.fromBufferAttribute(p, i).applyMatrix4(M); if (Math.abs(v.x) < 0.16 && v.y > y - 0.22 && v.y < y + 0.22) z = Math.max(z, v.z); } } o.children.forEach(walk); };
   torso.children.forEach(walk); BELLY.set(torso, z); return z;
 }
-const rigOf = (A: Arm) => { let h = RIGS.get(A.el); if (h === undefined) { h = A.el.children.find((c) => c.userData.handRig && HANDS.has(c)) ?? null; RIGS.set(A.el, h); } return h; };
+export const rigOf = (A: Arm) => { let h = RIGS.get(A.el); if (h === undefined) { h = A.el.children.find((c) => c.userData.handRig && HANDS.has(c)) ?? null; RIGS.set(A.el, h); } return h; };
 
 export const canHoldBoth = (name: string) => name in WAY;
 /** Coloca `o` delante del cuerpo y lleva las dos manos a él. `jolt`: bote del susto (m); `wob`: ladeo; `give`: cuánto lo ofrece hacia delante (0–1). Devuelve el sitio y el giro que le tocan (mundo). */

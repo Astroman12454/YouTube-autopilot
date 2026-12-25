@@ -99,14 +99,14 @@ def rank(items: list[dict], now: dt.datetime, min_views: int, known: set[str]) -
     return best
 
 
-def find(n: int, days: int, min_views: int) -> list[dict]:
+def find(n: int, days: int, min_views: int, queries: list[str] | None = None) -> list[dict]:
     sys.path.insert(0, str(ROOT / "publisher"))
     import youtube_upload as yu
     tok = yu.access_token()
     now = dt.datetime.now(dt.timezone.utc)
     after = (now - dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     ids: list[str] = []
-    for q in QUERIES:   # search.list cuesta 100 unidades de las 10.000 diarias: 6 búsquedas a la semana
+    for q in queries or QUERIES:   # search.list cuesta 100 unidades de las 10.000 diarias: 6 búsquedas a la semana
         r = _api("search", {"part": "id", "type": "video", "videoDuration": "short", "order": "viewCount", "q": q,
                             "publishedAfter": after, "maxResults": 25, "regionCode": "US", "relevanceLanguage": "en"}, tok)
         ids += [x["id"]["videoId"] for x in r.get("items", []) if x.get("id", {}).get("videoId")]
@@ -122,9 +122,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--n", type=int, default=6)
     ap.add_argument("--days", type=int, default=21)
     ap.add_argument("--min-views", type=int, default=1_000_000)
+    ap.add_argument("--queries", default="", help="búsquedas propias separadas por | (25-12-2026: buscar referencias de un tema del día)")
     ap.add_argument("--dry", action="store_true", help="solo listar, sin analizar")
     a = ap.parse_args(argv)
-    picks = find(a.n, a.days, a.min_views)
+    picks = find(a.n, a.days, a.min_views, [q.strip() for q in a.queries.split("|") if q.strip()])
     today = dt.date.today().isoformat()
     lines = [f"# Virales de la semana · {today}", "",
              "_Buscados por GitHub (API de YouTube) y analizados plano a plano por Gemini. Para recrear uno: `\"viral_ref\"` con su ficha._", "",

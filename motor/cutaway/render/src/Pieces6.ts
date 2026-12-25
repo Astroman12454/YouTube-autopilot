@@ -3,6 +3,7 @@
  *  el dibujo. Reglas de Pieces.ts: de frente es +z, medidas reales, y lo que se mueve es función pura del tiempo (`k.ups`). */
 import * as THREE from "three";
 import { slab, softShape } from "./Cars";
+import { bedTuck } from "./Pieces8";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -99,6 +100,7 @@ export function hospBed(A: O, k: O, g: O, c: number) {
   [-1, 1].forEach((s) => { const y = 0.98; pipe(k, g, [[s * 0.5, 0.72, -0.3], [s * 0.5, y, -0.26], [s * 0.5, y + 0.01, 0.1], [s * 0.5, y, 0.46], [s * 0.5, 0.72, 0.5]], 0.018, CHROME, 22, 0.012); [-0.08, 0.1, 0.28].forEach((z) => rod(k, g, [s * 0.5, 0.74, z], [s * 0.5, y, z], 0.01, CHROME, 0.008)); });
   const iv = k.group(-0.74, 0, -0.7, g); [0, 1, 2, 3].forEach((i) => rod(k, iv, [0, 0.07, 0], [0.2 * Math.cos(i * PI / 2 + 0.6), 0.03, 0.2 * Math.sin(i * PI / 2 + 0.6)], 0.014, STEEL)); rod(k, iv, [0, 0.05, 0], [0, 1.92, 0], 0.014, CHROME); rod(k, iv, [-0.12, 1.9, 0], [0.12, 1.9, 0], 0.01, CHROME); cut(k, iv, [[-0.07, -0.13, 0.03], [0.07, -0.13, 0.03], [0.07, 0.11, 0.03], [-0.07, 0.11, 0.03]], 0.05, 0xdaf1ff, 0.1, 1.74, 0.02, 0.018, 0.016); k.box(0.12, 0.11, 0.055, 0x8fd0f4, 0.1, 1.68, 0.02, 0.02, iv); k.box(0.07, 0.05, 0.004, 0xffffff, 0.1, 1.77, 0.05, 0.002, iv); pipe(k, iv, [[0.1, 1.6, 0.02], [0.16, 1.3, 0.1], [0.34, 1.0, 0.16], [0.44, 0.86, 0.3]], 0.006, 0xbfe6ff, 18, 0.006);
   const mo = k.group(0.76, 0, -0.78, g); monitor(A, k, mo, 1.5);
+  bedTuck(k, g, 0.98, c, 0.785, -0.82);
 }
 /** Monitor de constantes en su pie, con el latido que corre por la pantalla. */
 export function monitor(A: O, k: O, g: O, y: number) {

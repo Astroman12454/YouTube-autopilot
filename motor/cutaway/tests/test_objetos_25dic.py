@@ -37,7 +37,7 @@ def test_el_movil_se_ve_en_la_mano_y_en_la_oreja():
 
 def test_la_cana_y_la_red_van_hacia_fuera_y_lo_que_cuelga_cuelga():
     s, h, g = read("Toon3D.tsx"), read("HandProps.ts"), read("Gestures.ts")
-    assert s.count("A === LA ? -1 : 1)") == 3 and "HP.fishingRod(k, fishing_rod, sd)" in s and "HP.catchNet(k, catch_net, sd)" in s
+    assert s.count("A === LA ? -1 : 1)") == 3 and "HP.fishingRod(k, o, sd)" in read("HandThings.ts") and "HP.catchNet(k, o, sd)" in read("HandThings.ts")
     assert h.count("g.scale.x = sd") == 2
     follow = re.search(r"FOLLOW_HAND = new Set\(\[(.*?)\]\)", s, re.S).group(1)
     low = re.search(r"HANG_LOW = new Set\(\[(.*?)\]\)", g, re.S).group(1)
@@ -79,7 +79,7 @@ def test_se_come_lo_que_dice_la_frase():
     """«SIX THOUSAND COOKIES» y mordía una hamburguesa: quien come, bebe, da o lanza sin que el guion diga qué, lleva lo que nombra la frase."""
     d = _node("""const T = [["eat", "SIX THOUSAND COOKIES"], ["eat", "Your boss eats a pizza in your car"], ["eat", "ONE MORE HOT DOG"], ["eat", "IT IS DELICIOUS"], ["drink", "YOUR THIRD COFFEE"], ["drink", "SANTA DRINKS THE MILK"], ["drink", "ONE BEER"], ["drink", "SO THIRSTY"], ["give", "YOU GIVE HER A CANDLE"], ["give", "THE LAST PRESENT"], ["give", "YOU TIP 40 PERCENT"], ["throw", "A SNOWBALL FIGHT"], ["stand", "COOKIES EVERYWHERE"], ["eat", "THE FRUITCAKE FIGHTS BACK"], ["eat", "PIZZA? NO. A SALAD"], ["give", "a paycheck"], ["give", "ROCCO OFFERED A NACHO"]];
 console.log(JSON.stringify([...T.map(([p, s]) => MOD.FP.propFromText(p, s) ?? null), MOD.FP.carried("give", "HE SHARES IT", "mug") ?? null, MOD.FP.carried("give", "HE PAYS", "mug") ?? null, MOD.FP.carried("give", "HE SMILES", "mug") ?? null, MOD.FP.carried("stand", "HE SHARES IT", "mug") ?? null]));""", 'export * as FP from "./FoodProps";')
-    assert d == ["cookie", "pizza_slice", "hotdog", None, "coffee", "milk", "beer_mug", None, "candle", "gift", "cash", "snowball", None, "fruitcake", "apple", "cash", "nacho", "mug", "cash", None, None], d
+    assert d == ["cookie", "pizza_slice", "hotdog", None, "coffee", "milk", "beer_mug", None, "candle", "gift", "cash", "snowball", None, "fruitcake", "salad", "cash", "nacho", "mug", "cash", None, None], d
     s = read("InfoScene.tsx")
     assert "_prop: carry(g, b as Record<string, unknown>)" in s and "carried(String(g.pose), saysOf(b), held[who])" in s and "?? (g._prop as string | undefined) ??" in s
 
@@ -88,7 +88,7 @@ def test_lo_que_nombra_la_frase_existe():
     """Todo lo que puede salir de `propFromText` y los alias son objetos de verdad, y con dos en plano no se corta a la mano."""
     s, f, b = read("Toon3D.tsx"), read("FoodProps.ts"), read("Body.ts")
     have = set(re.findall(r'"([a-z0-9_]+)"', re.search(r"COMMON_PROPS = \[(.*?)\]", s, re.S).group(1)))
-    out = set(re.findall(r"const out = \{(.*?)\};", s, re.S)[-1].replace("cup: solo", "cup").replace(" ", "").split(","))
+    out = set(re.findall(r"\b([a-z_]+): t\(", read("HandThings.ts")))
     named = set(re.findall(r'/, "([a-z_]+)"\]', f))
     assert len(named) > 25 and named <= have, named - have
     assert set(re.findall(r': "([a-z_]+)"', re.search(r"SAME_PROP[^=]*= \{(.*?)\}", b).group(1))) <= have

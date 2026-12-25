@@ -179,3 +179,26 @@ console.log(JSON.stringify({ none: at(-1), named: [0, 1, 2, 3].map((i) => at(i)[
     assert d["later"]["low"] < d["named"][2]["low"] - 0.2, d["later"]   # y luego vuelve a lo suyo
     toon = read("Toon3D.tsx")
     assert "crowd?.setMark(castMark ?? -1, bt);" in toon and "if (down > 0.34) ar.visible = false;" in toon   # y la flecha, solo si cabe debajo del titular
+
+
+@needs_node
+def test_en_las_salas_hondas_lo_suyo_se_ve():
+    """En el gimnasio, el museo o la sala de servidores lo propio del sitio estaba a ±4–6 m y el plano vertical enseña ±2,3 en medio: se veía la pared y un banco de relleno."""
+    d = _node("""const res = {}; for (const n of ["petstore", "autoshop", "museum", "serverroom", "hallway", "backstage", "hrtrench", "tvstudio"]) { const b = R.SETS["toon_" + n](), stand = R.camDef("toon_" + n).stand, B = new THREE.Box3(); let seen = 0, own = 0;
+b.s.updateMatrixWorld(true); for (const q of b.s.userData.piezas) { if (!q.own) continue; own++; const z = (q.box.min.z + q.box.max.z) / 2, lim = (1.6 * (8.45 + stand - z)) / 8.45, w = q.box.max.x - q.box.min.x, vis = Math.min(q.box.max.x, lim) - Math.max(q.box.min.x, -lim); if (vis > 0.45 * Math.min(w, 2 * lim)) seen++; } res[n] = [seen, own]; } console.log(JSON.stringify(res));""")
+    for n, (seen, own) in d.items():
+        assert seen >= 3 or seen >= 0.6 * own, (n, d)
+
+
+@needs_node
+def test_los_sitios_basicos_tienen_lo_suyo():
+    """Aparcamiento, gasolinera, garaje, ferretería, aeropuerto, caravanas, cuarto del bebé y metro: eran paredes lisas con dos rectángulos azules."""
+    want = {"lot": ["storefront", "car", "lamp"], "gas": ["gas_canopy", "storefront", "car"], "garage": ["tool_wall", "workbench", "kid_bike"], "hardware": ["lumber", "paint_cans", "ladder"], "airport": ["airliner", "control_tower"],
+            "trailer": ["camper", "flamingo"], "nursery": ["crib", "teddy"], "museum": ["dino"]}
+    places = {p["name"]: p for p in json.loads(read("kit_places.json"))["places"]}
+    for n, kinds in want.items():
+        have = [q[0] for q in places[n]["props"]]
+        assert all(k in have for k in kinds), (n, have)
+        assert n == "museum" or places[n]["remake"] is True
+    assert places["subway"]["hx"] < 2.3 and places["subway"]["props"][0][0] == "subway_car"   # un vagón es estrecho: la cámara no se sale de él
+    assert "own && !p.remake" in read("KitSets.ts") and "if (cam0) A.CAMS[name] = cam0" in read("KitSets.ts")

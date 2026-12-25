@@ -10,6 +10,7 @@ RENDER = Path(__file__).parents[1] / "render"
 SRC = RENDER / "src"
 TOON = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
 KIT = (SRC / "KitSets.ts").read_text(encoding="utf-8")
+THINGS = (SRC / "HandThings.ts").read_text(encoding="utf-8")
 PLACES = json.loads((SRC / "kit_places.json").read_text(encoding="utf-8"))["places"]
 
 
@@ -253,7 +254,7 @@ for (const [n, mk] of [["earl", (k) => R.buildEarl3D(k)], ["rocco", (k) => R.bui
 def test_hand_props_are_redrawn():
     """Los objetos de mano que no se leían (regalo con dos asas, perrito de capas, cinta como una bola gris…) se dibujan en HandProps.ts."""
     for f in ("burger", "hotdog", "taco", "coffee", "foamFinger", "football", "ductTape", "scanner", "gift"):
-        assert f"HP.{f}(k, " in TOON, f
+        assert re.search(rf"HP\.{f}\b", THINGS), f                            # la tabla de lo que se lleva en la mano (HandThings.ts, 25-12-2026)
     assert "HP.steamPuff(o, i)" in TOON and "function billMat()" in TOON
 
 

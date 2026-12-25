@@ -10,7 +10,7 @@ import * as THREE from "three";
 import { hash, hits, noise, seedOf, type Arms } from "./Natural";
 import { RUN_K, WALK_K } from "./Gait";
 import { attitudeBody, attitudeHands, freeHand, variantOf } from "./Attitudes";
-import { CLAP_W, HANDS, WHOLE, armShot, blendArm, chinUp, donHat, duo, enter, holdDoor, holdOne, laughFold, stretchArm } from "./Gestures";
+import { CLAP_W, HANDS, WHOLE, armShot, blendArm, chinUp, donHat, duo, enter, holdDoor, holdOne, laughFold, stretchArm, LIE, LYING, inBed } from "./Gestures";
 
 type LegP = { hip: THREE.Object3D; knee: THREE.Object3D };
 type ArmP = { sh?: THREE.Object3D; el: THREE.Object3D };
@@ -100,6 +100,7 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
                         flat?: (knee: THREE.Object3D, ang: number, S: number) => void) {
   const ps = alias(p.pose);
   q.torso.position.y = (q.torso.userData.y0 ??= q.torso.position.y) as number;   // se suma cada fotograma: siempre desde su altura
+  q.body.position.z = 0;
   if (ps === "walk" || ps === "run") q.body.position.x = 0;
   const root = q.body.parent; if (root) { root.userData.steady = undefined; root.userData.bigDuo = false; }
   for (const A of [q.LA, q.RA]) A?.el.children.forEach((c) => { if (c.userData.pin) c.userData.pin = undefined; });   // manos sueltas otra vez: quien las fije a algo (Hold2, Rides) lo hace después
@@ -107,6 +108,7 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
   if (root) root.userData.regrip = undefined;
   if (ps === "walk" || ps === "run") return stride(p, t, q, mood);
   const H = { p: p.holds && !p.prop ? { ...p, prop: "door" } : p, q, t, bt: Math.max(0, p.bt), e: enter(p.bt), mood, who: Math.round((p.fx ?? 0.5) * 97), open: q.open ?? 0 };
+  if (LIE.bed && !LYING.has(ps)) { inBed(H, ps); HANDS[ps]?.(H); return; }   // metido en la cama: el cuerpo tapado y el gesto, de cintura para arriba
   const vr = variantOf(H, ps);   // otra manera de hacer el mismo gesto (Attitudes.ts)
   if (vr?.whole) { vr.whole(H); chinUp(q, ps); return; }
   if (WHOLE[ps]?.(H, flat)) { chinUp(q, ps); return; }

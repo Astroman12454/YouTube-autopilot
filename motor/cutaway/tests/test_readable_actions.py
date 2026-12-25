@@ -45,7 +45,7 @@ def test_filler_cuts_punch_in_to_a_medium_shot():
     assert "export const PUNCH = 1.3, PUNCH_TWO = 1.15;" in fr and "export function punchIn(" in fr
     assert "e[9] = z * e[9] - (1 - z) * cy" in fr                       # la coronilla es el punto fijo: la cabeza no sube al titular
     assert "punch={!!shot?.extra && (!overlay2d(cur.b) || bandOnly(cur.b))}" in (src / "InfoScene.tsx").read_text(encoding="utf-8")   # con rótulos de franja sí; con los que van junto al personaje, no
-    assert "const plainShot = !insert && !stF && !stS && !talkFocus && !move && !hero?.pov" in SRC and "if (plainShot && (punch || again || near1)) {" in SRC   # nunca con acciones de grupo ni cámara en movimiento
+    assert "const plainShot = !insert && !stF && !stS && !talkFocus && !lieAt && !lieAt2 && !bedOn && !move && !hero?.pov" in SRC and "if (plainShot && (punch || again || near1)) {" in SRC   # nunca con acciones de grupo ni cámara en movimiento
 
 
 def test_night_is_readable_and_head_clears_the_card_under_the_title():
@@ -106,7 +106,7 @@ def test_low_overlays_moved_under_the_title_and_lying_reads_from_the_side():
     info = (Path(__file__).resolve().parents[1] / "render" / "src" / "InfoScene.tsx").read_text(encoding="utf-8")
     cards = (Path(__file__).resolve().parents[1] / "render" / "src" / "BandCards.tsx").read_text(encoding="utf-8")
     assert "translate(${SW / 2 + dx},${BAND_MID})" in cards and "translate(${SW / 2},1370)" not in info + cards and "translate(${SW / 2},1440)" not in info + cards
-    assert "if (LIE_ACROSS) { body.rotation.z = 1.48 * k;" in SRC and 'setLieAcross((!bedAt || !!bedAt.across) && crowd?.act !== "lift");' in SRC
+    assert "if (LIE_ACROSS) { body.rotation.z = 1.48 * k;" in SRC and 'across = (!bedAt || !!bedAt.across) && crowd?.act !== "lift"' in SRC and "setLieAcross(across);" in SRC
     assert "torso.rotation.z = 0; body.position.x = 0;" in SRC          # el paso lateral del baile no se queda puesto
 
 

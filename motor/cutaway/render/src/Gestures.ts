@@ -137,6 +137,21 @@ export const HANDS: Record<string, (h: H) => void> = {
   hang: ({ p, q, e }) => { if (!p.pole) return;   // agarrado a la farola con las dos manos, una encima de otra, por delante de la cara
     q.body.updateMatrix(); q.torso.updateMatrix(); const M = q.body.matrix.clone().multiply(q.torso.matrix).invert();
     ([[q.LA, -1, -0.1], [q.RA, 1, 0.1]] as const).forEach(([A, sd, x]) => handTo(A, V(x, POLE_GRIP[0], POLE_GRIP[1] - 0.05).applyMatrix4(M), sd, Math.min(1, e), V(0.9, -0.5, 0.1))); },
+  grab: ({ p, q, t, bt, e }) => {   // COGER SIN QUE SE VEA QUÉ (25-12-2026, «YOU STEAL», «YOU TAKE»: levantaba un poco la mano y se quedaba quieto): dedos que se acercan, zarpazo, y al pecho mirando a los lados
+    if (p.prop || p.pair !== undefined || !has("cel_look")) return; const k = Math.min(1, e), c = bt % 2.9, out = sm(c / 0.3) * (1 - sm((c - 0.62) / 0.12)), hug = sm((c - 0.62) / 0.14) * (1 - sm((c - 2.6) / 0.26)), w = 0.035 * Math.sin(t * 24) * out, look = Math.sign(Math.sin((c - 0.8) * 4.1)) * sm((c - 0.85) / 0.12) * (1 - sm((c - 2.4) / 0.2));
+    q.torso.rotation.x += (0.27 * out - 0.02 * hug) * k; q.head.rotation.x -= 0.14 * out * k; q.head.rotation.y += 0.42 * look; q.torso.position.y -= 0.02 * hug;
+    const go = (sd: number, reach: THREE.Vector3, keep: THREE.Vector3) => { const A = sd < 0 ? q.LA : q.RA; handTo(A, V(0.27 * sd, 0.3, 0.32).lerp(reach, out).lerp(keep, hug), sd, k, V(0.9, -0.7, -0.1)); grip(A, hug > 0.5 ? "grip" : "claw"); };
+    go(1, V(0.17, 0.62 + w, 0.8), V(-0.1, 0.4, 0.29)); go(-1, V(-0.2, 0.52 - w, 0.68), V(0.1, 0.3, 0.31)); },
+  punch: ({ p, q, bt, e }) => {   // BOXEA CON EL AIRE (25-12-2026): a solas los puños no salían del pecho. Izquierda, derecha, izquierda y gancho, con todo el cuerpo detrás
+    if (p.prop || p.pair !== undefined || !has("cel_look")) return; const k = Math.min(1, e), { x, i } = jab(bt), n = ((i % 4) + 4) % 4, hook = n === 3, R = n === 1 || hook, s = R ? 1 : -1, bob = Math.abs(Math.sin(bt * 7.2));
+    q.torso.rotation.y += (R ? -0.42 : 0.3) * x; q.torso.rotation.x += (hook ? -0.12 : 0.17) * x; q.torso.position.y += 0.02 * bob; q.head.rotation.y += (R ? 0.52 : -0.12) * x + 0.12 * k;   // el hombro del puño va por delante y la cara, siempre a la vista
+    const g = (sd: number) => V(0.17 * sd, 0.6 + 0.02 * bob, 0.36), hit = hook ? V(0.12, mix(0.24, 1.14, x), 0.56) : V(0.02 * s, 0.74, 0.92); handTo(q.LA, R ? g(-1) : g(-1).lerp(hit, x), -1, k, V(0.8, -0.8, -0.2), 1, 1.4); handTo(q.RA, R ? g(1).lerp(hit, x) : g(1), 1, k, V(0.8, -0.8, -0.2), 1, 1.4); grip(q.LA, "fist"); grip(q.RA, "fist"); },
+  phone: ({ p, q, t, bt, e, mood, who }) => {   // AL TELÉFONO (25-12-2026): el brazo libre colgaba quieto todo el plano. Habla con la mano, se la pone en la cadera o se tapa el otro oído, y va cambiando
+    if (!has("cel_look") || p.pair !== undefined || q.inLeft) return; const k = Math.min(1, e), S = 1.9, i = Math.floor(bt / S), u = bt - i * S, m = sm(u / 0.3), g = Math.sin(t * 5.4), n = noise(t * 1.3, who + 3);
+    const WAYS = mood === "angry" || mood === "evil" ? ["jab", "hip", "jab"] : mood === "scared" || mood === "shock" || mood === "sad" || mood === "cry" ? ["cheek", "talk", "ear"] : mood === "confused" || mood === "disgust" ? ["ear", "talk", "ear"] : ["talk", "hip", "talk", "ear"], way = (j: number) => WAYS[(((j + who) % WAYS.length) + WAYS.length) % WAYS.length];
+    const where = (w: string): [THREE.Vector3, THREE.Vector3, Grip] => w === "hip" ? [V(-0.4, 0.08, 0.08), V(1, 0.12, -0.28), "fist"] : w === "ear" ? [at(q, -0.37, 0.16, 0.12), V(1, -0.15, -0.1), "one"] : w === "cheek" ? [at(q, -0.27, 0.08 + 0.01 * g, 0.32), V(0.7, -1, 0.1), "open"]
+      : w === "jab" ? [V(-0.52, 0.52 + 0.1 * Math.max(0, g), 0.46 + 0.08 * Math.max(0, g)), V(0.9, -0.8, -0.2), "point"] : [V(-(0.46 + 0.1 * n), 0.4 + 0.1 * g, 0.38 + 0.05 * n), V(0.9, -0.8, -0.2), "open"];
+    const [a0, a1, a2] = where(way(i)), z = where(way(i - 1)); handTo(q.LA, i > 0 ? z[0].lerp(a0, m) : a0, -1, k, i > 0 ? z[1].lerp(a1, m) : a1, 1.14); grip(q.LA, m > 0.5 || i === 0 ? a2 : z[2]); },
   write: ({ q, e }) => { handTo(q.LA, V(-0.1, 0.26, 0.4), -1, Math.min(1, e) * 0.6, V(1, -0.6, 0)); },
   // --- 25-12-2026 (vídeos del día de Navidad): lo que hacían de pie con los brazos caídos
   inspect: ({ q, bt, e }) => {   // MIRAR POR DEBAJO: levanta lo que lleva por encima de los ojos, le da la vuelta (uprightProps, flipK) y lo mira desde abajo
@@ -170,6 +185,7 @@ export function holdOne({ p, q, t, e, open }: H, ps: string) {
   if (!p.prop || q.inLeft === undefined || q.big || HANG_LOW.has(p.prop)) return; const say = SPEAK_PROPS.has(p.prop) && SPEAK_POSES.has(ps); if (!say && ps !== "talk" && ps !== "stand") return;
   const sd = q.inLeft ? -1 : 1, A = q.inLeft ? q.LA : q.RA, free = q.inLeft ? q.RA : q.LA, k = Math.min(1, e), s = (p.fx ?? 0.5) * 9;
   if (say) handTo(A, at(q, 0.12 * sd, -0.2, 0.46), sd, k, V(0.7, -1, 0.1));
+  else if (p.prop === "paddle") handTo(A, V(sd * (0.58 + 0.012 * Math.sin(t * 2.6)), 0.5 + 0.03 * Math.sin(t * 2.6 + 0.6) + 0.02 * open, 0.3), sd, k, V(0.75, -1, 0.1));   // la pala, en alto y a la vista: colgando del brazo se quedaba por debajo del plano (25-12-2026)
   else if (p.prop === "foam_finger") handTo(A, V(sd * (0.4 + 0.1 * Math.sin(t * 5.4)), 1.22, 0.1), sd, k, V(1, 0, -0.2));
   else handTo(A, V(sd * 0.34, (HELD_FLAT.has(p.prop) ? 0.17 : 0.27) + 0.018 * noise(t * 0.9, 3 + s) + 0.03 * open, HELD_FLAT.has(p.prop) ? 0.36 : 0.4), sd, k, V(0.7, -1, -0.4));
   if (ps === "talk" && !p.cues?.length) { const a = t * 1.5 + s; handTo(free, V(-sd * (0.36 + 0.12 * noise(a, 41)), 0.26 + 0.2 * noise(a * 1.2, 7) + 0.1 * open, 0.36 + 0.07 * noise(a, 19)), -sd, 0.9 * k, V(0.9, -0.6, -0.1)); }
@@ -269,11 +285,36 @@ const fold = (bt: number) => { const u = (Math.max(0, bt) % 2.3) / 2.3; return s
 
 // ------------------------------------------------------------------ cuerpo entero
 export const legs = (q: BodyParts, l: [number, number, number], r: [number, number, number]) => { q.L.hip.rotation.set(l[0], 0, l[1]); q.L.knee.rotation.set(l[2], 0, 0); q.R.hip.rotation.set(r[0], 0, r[1]); q.R.knee.rotation.set(r[2], 0, 0); };
+const grip = (A: Arm | undefined, g: Grip) => { const h = A?.el.children.find((c) => LIMB_HANDS.has(c)); if (h) pinHand(h, { to: g }); };
+/** Tumbado en el suelo: `across` = atravesado en pantalla; `side` = de qué lado quedan los pies (0 = lo decide el gesto); `yaw` = cuánto se acerca la cabeza a la cámara; `dx` = para que quede centrado. Lo pone Toon3D. */
+export const LIE = { across: false, side: 0, yaw: 0.26, dx: 0.9, asleep: false, /** metido en la cama: a qué altura le queda la cadera */ bed: 0 };
+/** METIDO EN LA CAMA (25-12-2026): tapado, con la cabeza en el almohadón y la cara al público (Pieces8.bedTuck pone la colcha por encima). Dormido, la cabeza cae a un lado y ronca; con miedo se sube la
+ *  sábana hasta la barbilla; enfadado, brazos cruzados; aburrido, tamborilea en la colcha con los ojos en el techo; contento, las manos detrás de la cabeza. */
+export function inBed({ p, q, t, bt, mood, who }: H, act = ""): boolean {
+  const was = p.from !== undefined && LYING.has(p.from), settle = was ? 0 : 0.05 * bell(bt, 0, 0.2) - 0.035 * bell(bt, 0.2, 0.42), way = lieWay(p.pose, mood, LIE.asleep), br = Math.sin(t * (way === "sleep" ? 1.7 : 2.4)), n = noise(t * 0.6, who + 3);
+  q.body.rotation.set(0, 0, 0); q.body.position.set(0, LIE.bed - (q.L.hip.position.y || 0.7) + settle, 0); legs(q, [-1.36, -0.05, 0.05], [-1.36, 0.05, 0.05]); q.torso.rotation.set(-1.0 + 0.012 * br, 0, 0); q.torso.scale.z = 1 + 0.025 * br;
+  const face = (x: number, y = 0, z = 0) => q.head.rotation.set(0.78 + x, y, z), both = (f: (A: Arm | undefined, sd: number) => void) => { f(q.LA, -1); f(q.RA, 1); };
+  if (act === "phone") { face(-0.05 + 0.03 * Math.max(0, Math.sin(t * 5.6)), 0.12 * n, 0.05); handTo(q.RA, at(q, 0.37, 0.06, 0.16), 1, 1, V(1, -0.6, 0.2)); grip(q.RA, "grip"); }
+  else if (way === "sleep" || way === "ko") { face(0.02 + 0.03 * br, 0.1, -0.27 + 0.02 * br); handTo(q.RA, V(0.1, 0.42, 0.36), 1, 1, V(1, -0.3, 0.2)); handTo(q.LA, V(-0.42, 0.24, 0.34), -1, 1, V(1, -0.2, 0.2)); grip(q.RA, "soft"); grip(q.LA, "soft"); }
+  else if (way === "ball") { const r = 0.012 * Math.sin(t * 46); face(-0.02, 0.3 * Math.sign(noise(t * 0.9, who + 8)), r * 2); both((A, sd) => { handTo(A, V(sd * 0.21 + r, 0.62, 0.36), sd, 1, V(1, -0.6, 0.1)); grip(A, "grip"); }); }
+  else if (way === "fit" && mood === "angry") { face(-0.02, 0.12 * Math.sin(bt * 4.6) * (noise(t * 0.5, who) > 0 ? 1 : 0), 0); handTo(q.LA, V(0.19, 0.53, 0.43), -1, 1, V(0.9, -0.6, 0.4)); handTo(q.RA, V(-0.19, 0.59, 0.46), 1, 1, V(0.9, -0.6, 0.4)); grip(q.LA, "grip"); grip(q.RA, "grip"); }
+  else if (way === "fit" || way === "curl") { const w = 0.02 * Math.sin(t * 9); face(0.03, 0, 0.08 * n); both((A, sd) => { handTo(A, at(q, sd * 0.15, 0.27 + w, 0.42), sd, 1, V(0.7, -1, 0.2)); grip(A, "fist"); }); }
+  else if (way === "wake") { const c = t * 7; face(-0.06, 0.4 * Math.sin(t * 1.6), 0.06); handTo(q.RA, at(q, 0.31 + 0.02 * Math.cos(c), 0.43 + 0.02 * Math.sin(c), 0.2), 1, 1, V(1, 0.2, 0)); grip(q.RA, "claw"); handTo(q.LA, V(-0.4, 0.3, 0.36), -1, 1, V(1, -0.2, 0.2)); }
+  else if (mood === "happy" || mood === "love" || mood === "smug") { face(-0.04, 0.08 * n, 0.05 * Math.sin(t * 1.8)); both((A, sd) => handTo(A, V(sd * 0.35, 0.95, 0.12), sd, 1, V(1, 0.05, 0.5), 1.1)); }
+  else { const d = (f: number) => 0.045 * Math.max(0, Math.sin(t * 10 + f)); face(-0.12, 0.16 * n, 0); handTo(q.LA, V(-0.25, 0.3, 0.42 + d(0)), -1, 1, V(1, -0.2, 0.1)); handTo(q.RA, V(0.25, 0.3, 0.42 + d(2.6)), 1, 1, V(1, -0.2, 0.1)); grip(q.LA, "flat"); grip(q.RA, "flat"); }   // no pega ojo
+  return true;
+}
+export const LYING = new Set(["lie", "sleep", "dead", "faint"]);
+/** De qué manera se tumba, por su ánimo. */
+export const lieWay = (pose: string, mood: string, asleep = false) => (asleep || pose === "sleep" ? "sleep" : pose === "faint" || pose === "dead" || mood === "dead" || mood === "shock" || mood === "stoned" || mood === "disgust" ? "ko"
+  : mood === "cry" || mood === "angry" ? "fit" : mood === "sad" ? "curl" : mood === "scared" ? "ball" : mood === "confused" ? "wake" : "lounge");
 /** Mano al suelo debajo del hombro (salida de velocista, a gatas): `fwd` = cuánto por delante, en metros del mundo. */
 function handToFloor(q: BodyParts, A: Arm | undefined, sd: number, fwd: number, k = 1, lift = 0.05) {
   if (!A?.sh) return; const root = q.body.parent ?? q.body; root.updateWorldMatrix(true, true); const w = A.sh.getWorldPosition(V(0, 0, 0)), f = V(0, 0, 1).transformDirection(q.body.matrixWorld); f.y = 0; f.normalize();
   w.addScaledVector(f, fwd); w.y = lift; q.torso.worldToLocal(w); handTo(A, w, sd, k, V(0.5, 0, -1));
 }
+/** El que se duerme sentado: cada cuánto y cuándo se le resbala la cabeza. */
+export const NOD_S = 3.5, NOD_AT = 2.15;
 export const KNEEL_DROP = 0.345, SIT_DROP_G = 0.3;
 /** De qué manera se sienta esta vez (25-12-2026: contento se sentaba siempre igual, con las manos en las rodillas): va cambiando cada vez que se sienta en el vídeo. */
 const sitWay = (p: GP) => { const q = p as GP & { nth?: number; vs?: number }; return ((q.nth ?? 0) + (q.vs ?? 0)) % 4; };
@@ -281,15 +322,67 @@ export const FALL_AT = 0.38;   // s: cuándo da con la espalda en el suelo (el g
 export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: number, S: number) => void) => boolean> = {
   /** RESBALÓN: los pies se van, vuela tumbándose de lado (atravesado en pantalla, con la cara al público), rebota dos veces y patalea. */
   fall: ({ p, q, t, bt }) => {
-    const sd = p.heading !== undefined && Math.abs(Math.sin(p.heading)) > 0.3 ? Math.sign(Math.sin(p.heading)) : p.pair !== undefined ? -p.pair : (p.fx ?? 0.5) > 0.5 ? 1 : -1;   // la cabeza cae hacia −sd (atrás si corría; lejos del compañero)
+    const sd = p.heading !== undefined && Math.abs(Math.sin(p.heading)) > 0.3 ? Math.sign(Math.sin(p.heading)) : p.pair !== undefined ? (has("cel_look") ? Math.sign(p.pair) || 1 : -p.pair) : (p.fx ?? 0.5) > 0.5 ? 1 : -1;   // la cabeza cae hacia −sd: atrás si corría; con otro al lado, hacia fuera (hacia él, la cabeza le tapaba la cara en el aire: 25-12-2026)
     const u = Math.min(1, bt / FALL_AT), a = bt - FALL_AT, k = u * u * (1.6 - 0.6 * u), rot = 1.5 * k;
     const b1 = a > 0 && a < 0.26 ? Math.sin((a / 0.26) * Math.PI) : 0, b2 = a >= 0.26 && a < 0.42 ? Math.sin(((a - 0.26) / 0.16) * Math.PI) : 0;
-    q.body.rotation.x = 0; q.body.rotation.y *= 1 - k; q.body.rotation.z = sd * (rot + 0.1 * b1); q.body.position.x = (sd * 1.02 - (p.pair ?? 0) * 0.35) * k; q.body.position.y = 0.34 * Math.sin(u * Math.PI) * (1 - 0.35 * u) + 0.265 * k + 0.13 * b1 + 0.04 * b2;
+    q.body.rotation.x = 0; q.body.rotation.y *= 1 - k; q.body.rotation.z = sd * (rot + 0.1 * b1); q.body.position.x = (p.pair !== undefined && has("cel_look") ? sd * 1.42 : sd * 1.02 - (p.pair ?? 0) * 0.35) * k; if (p.pair !== undefined && has("cel_look")) q.body.position.z = 0.66 * k;   /* con otro al lado los pies se le van por delante de él y el cuerpo entero queda en el cuadro (25-12-2026) */ q.body.position.y = 0.34 * Math.sin(u * Math.PI) * (1 - 0.35 * u) + 0.265 * k + 0.13 * b1 + 0.04 * b2;
     const kick = a > 0.1 ? Math.exp(-Math.max(0, a - 0.5) * 0.9) : 0, w = Math.sin(t * 15), air = bell(u, 0, 1);
     legs(q, [-0.75 * air - 0.5 * k - 0.55 * kick * w, 0.12 * k, 0.5 * air + 0.55 * k + 0.4 * kick * Math.max(0, w)], [-1.15 * air - 0.25 * k + 0.55 * kick * w, -0.05 * k, 0.35 * air + 0.35 * k + 0.4 * kick * Math.max(0, -w)]);
     const fl = 0.35 * kick * Math.sin(t * 13), up = bell(bt, 0, 0.5), rest = sm((bt - 0.95) / 0.3), top = mix(1.5, 0.32, rest);   // el brazo de arriba se agita y acaba cayendo a plomo
     const hi = sd > 0 ? q.RA : q.LA, lo = sd > 0 ? q.LA : q.RA; set(hi, -0.35 * air - 0.35 * rest, sd * (top + 0.8 * up - fl), -0.3 * rest, sd * (0.35 + 0.3 * fl) * (1 - rest)); set(lo, -0.35 * air, -sd * (1.5 + 0.8 * up + fl * 0.4), 0, -sd * 0.35);
     q.torso.rotation.set(0.1 * b1, 0, sd * -0.1 * k); q.head.rotation.set(-0.12 * air, 0, sd * (-0.22 * k + 0.25 * b1 + 0.07 * rest * Math.sin(t * 2.4))); return true; },
+  /** TUMBADO EN EL SUELO (25-12-2026, tira de tres segundos): caía con la cabeza fuera del cuadro y se quedaba como un tablón, con un brazo tieso en el aire. Atravesado en pantalla y con la cara al
+   *  público, cada ánimo a su manera: recostado con la cabeza en la mano, roque con una pierna que le da un tic, rabieta a puñetazos en el suelo, hecho un ovillo temblando, o despertándose. */
+  lie: (h) => {
+    if (LIE.bed) return inBed(h);
+    if (!LIE.across) return false;   // en volandas, boca arriba (Toon3D.bigPose)
+    const { p, q, t, bt, mood, who } = h;
+    const sd = LIE.side || (p.pair !== undefined ? Math.sign(p.pair) || 1 : (p.fx ?? 0.5) > 0.62 ? -1 : 1), was = p.from !== undefined && LYING.has(p.from), way = lieWay(p.pose, mood, LIE.asleep);   // la cabeza queda hacia −sd
+    const u = was ? 1 : Math.min(1, bt / 0.36), k = u * u * (3 - 2 * u), a = bt - 0.36, hop = was || a <= 0 ? 0 : 0.09 * bell(a, 0, 0.2) + 0.03 * bell(a, 0.2, 0.34), rest = was ? 1 : sm((bt - 0.42) / 0.4), slow = 0.5 + 0.5 * Math.sin(t * 2.1 + who);
+    const hi = sd > 0 ? q.RA : q.LA, lo = sd > 0 ? q.LA : q.RA, hs = sd > 0 ? 1 : -1, ls = -hs, HL = sd > 0 ? q.R : q.L, LL = sd > 0 ? q.L : q.R, air = 1 - k;
+    /** pierna: `up` = cuánto sube el muslo (rad, en el plano de la pantalla), `bend` = cuánto se dobla la rodilla hacia el suelo, `x` = hacia la cámara */
+    const leg = (l: typeof HL, up: number, bend: number, x = -0.08) => { l.hip.rotation.set(x * k, 0, sd * (up - 0.26) * k); l.knee.rotation.set(0.12 * k + 0.5 * air * u, 0, -sd * bend * k); };
+    q.body.rotation.set(0, sd * LIE.yaw * k, sd * 1.48 * k); q.body.position.set(sd * LIE.dx * k, 0.31 * k + hop + 0.12 * Math.sin(u * Math.PI) * (was ? 0 : 1), 0); Object.assign(OFF, { sd: 1, gap: 9, dz: 0, dy: 0 });
+    const spine = (tz: number, hz: number, hx = 0, hy = 0) => { q.torso.rotation.set(0.02 * slow, 0, -sd * tz * rest); q.head.rotation.set(hx * rest, hy * rest, -sd * hz * rest); };
+    /** hacia el suelo, en medidas del tronco y con el signo que espera handTo */
+    const down = (s: number, z = 0.25) => { q.torso.updateWorldMatrix(true, false); const d = V(0, -1, z).transformDirection(q.torso.matrixWorld.clone().invert()); return V(d.x * s, d.y, d.z); };
+    const spot = (x: number, y: number, z: number) => near(q, sd * x, y, z), H1 = (to: THREE.Vector3, pole: THREE.Vector3, f = 1) => handTo(hi, to, hs, rest * f, pole), H2 = (to: THREE.Vector3, pole: THREE.Vector3, f = 1) => handTo(lo, to, ls, rest * f, pole);
+    if (way === "lounge") {   // recostado: el codo en el suelo, la cabeza en la mano y una rodilla en alto con el pie que lleva el compás
+      const glad = mood === "happy" || mood === "love" || mood === "smug", tap = Math.max(0, Math.sin(t * (glad ? 6.2 : 3.6))), nod = 0.05 * Math.sin(t * (glad ? 3.1 : 1.4));
+      spine(0.56 + 0.02 * slow, 0.5 + nod, 0, 0.1 * noise(t * 0.5, who)); leg(LL, 0, 0.05); leg(HL, 1.02 + 0.03 * tap, 1.95 + 0.14 * tap);
+      q.body.position.y -= 0.05 * rest; handTo(lo, at(q, ls * 0.36, 0.05, 0.12), ls, rest, down(ls, 0.1), 1.3, 1.45); if (rest > 0.4) grip(lo, "flat");   // el codo llega al suelo
+      if (mood === "bored" || mood === "neutral") { const d = 0.05 * Math.max(0, Math.sin(t * 9)); H1(spot(-0.12, 0.06 + d, 0.5), V(0.9, 0.1, 0.4)); grip(hi, "flat"); }   // los dedos repiquetean en el suelo
+      else H1(V(hs * 0.36, 0.03 + 0.03 * tap, 0.16), V(1, 0.3, -0.3));
+    } else if (way === "ko") {   // roque: brazo caído delante, el otro estirado bajo la cabeza, y una pierna que de vez en cuando da un tic
+      const tic = bell(bt % 1.9, 1.2, 1.36) + 0.6 * bell(bt % 1.9, 1.38, 1.5); spine(0.05, 0.14 + 0.02 * slow, -0.22, 0.06); leg(LL, 0.02, 0.12); leg(HL, 0.14 + 0.5 * tic, 0.4 - 0.3 * tic, -0.3);
+      H1(spot(-0.5, 0.05 + 0.03 * tic, 0.52), V(0.8, 0.4, 0.5)); H2(spot(-1.32, 0.06, 0.3), V(0.5, 0.2, 1)); grip(hi, "soft"); grip(lo, "soft");
+    } else if (way === "fit") {   // rabieta: patalea, da puñetazos en el suelo y niega con la cabeza
+      const w = t * 10.5, l = Math.max(0, Math.sin(w)), r = Math.max(0, -Math.sin(w)), c = (Math.max(0, bt) * 2.5) % 1, hit = c < 0.45 ? 1 - sm(c / 0.45) : c < 0.6 ? Math.pow((c - 0.45) / 0.15, 2) : 1; q.body.position.y += (0.02 * Math.abs(Math.sin(w)) + 0.02 * bell(c, 0.58, 0.8)) * rest;
+      spine(0.16 + 0.05 * hit, 0.26 + 0.05 * Math.sin(w), -0.06, 0.3 * Math.sin(t * 8.2)); leg(LL, 0.05 + 0.34 * l, 0.2 + 0.55 * l, -0.15 - 0.35 * l); leg(HL, 0.3 + 0.85 * r, 0.35 + 0.95 * r, -0.2);
+      H1(spot(-0.45, mix(0.62, 0.07, hit), mix(0.34, 0.56, hit)), V(0.9, 0.6, -0.2)); H2(spot(-0.92, 0.06, 0.5), V(0.4, 0, 1)); grip(hi, "fist"); grip(lo, "fist");
+    } else if (way === "ball" || way === "curl") {   // hecho un ovillo: rodillas al pecho; con miedo tiembla y se muerde las uñas, triste se abraza y suspira
+      const sc = way === "ball", tr = sc ? 0.014 * Math.sin(t * 47) : 0, sigh = sc ? 0 : bell(bt % 3.2, 1.2, 2.4); spine(0.1 + tr, 0.2 + 0.05 * sigh, 0.12, sc ? 0.28 * Math.sign(noise(t * 0.9, who + 8)) : 0); q.torso.scale.x = 1 + 0.03 * sigh; leg(LL, 0.62 + tr, 1.25, -0.5); leg(HL, 1.25 - tr - 0.05 * sigh, 2.1, -0.55);
+      if (sc) { H1(at(q, hs * 0.1, 0.04 + 0.014 * Math.sin(t * 25), 0.45), V(0.8, -1, 0.1)); H2(at(q, ls * 0.1, 0.04 - 0.014 * Math.sin(t * 25), 0.45), V(0.8, -1, 0.1)); grip(hi, "claw"); grip(lo, "claw"); }
+      else { H1(spot(0.02, 0.42 + 0.02 * sigh, 0.62), V(0.9, 0.2, 0.4)); H2(at(q, ls * 0.36, 0.02, 0.2), down(ls, 0.6)); grip(hi, "soft"); grip(lo, "flat"); }
+    } else if (way === "wake") {   // se despierta en el suelo: se incorpora sobre un brazo, se frota la cabeza y mira a un lado y a otro
+      const up = was ? 1 : sm((bt - 0.75) / 0.5), sway = Math.sin(t * 1.9); spine(mix(0.06, 0.8, up) + 0.04 * sway, mix(0.12, 0.42, up) - 0.08 * sway, 0, 0.42 * sway * up); leg(LL, 0.02, 0.1); leg(HL, mix(0.1, 0.85, up), mix(0.3, 1.7, up));
+      const c = t * 7; H2(spot(mix(-1.2, -0.86, up), 0.05, 0.12), V(0.7, 0, -1)); grip(lo, "open"); H1(spot(-0.4, 0.06, 0.5), V(0.9, 0.2, 0.4), 1 - up); if (up > 0) { handTo(hi, at(q, hs * (0.3 + 0.03 * Math.cos(c)), 0.42 + 0.03 * Math.sin(c), 0.2), hs, rest * up, V(1, 0.2, 0)); grip(hi, "claw"); }
+    } else {   // dormido: las dos manos de almohada, las rodillas algo dobladas y el pecho que sube y baja
+      const br = Math.sin(t * 1.7); spine(0.1 + 0.015 * br, 0.2, 0.04, 0); q.torso.scale.set(1 + 0.022 * br, 1, 1 + 0.03 * br); leg(LL, 0.18, 0.5, -0.2); leg(HL, 0.42, 0.95, -0.25);
+      H2(at(q, ls * 0.38, 0.0, 0.2), down(ls, 0.6)); H1(at(q, ls * 0.34, -0.02, 0.33), V(0.9, -0.2, 0.6)); grip(hi, "flat"); grip(lo, "flat"); }
+    return true; },
+  /** LANZAR DE VERDAD (25-12-2026, tira de tres segundos): levantaba el brazo, el objeto salía y él se quedaba el resto del plano con el puño junto a la oreja. Se arma hacia atrás con la pierna en alto,
+   *  da el paso y suelta con todo el cuerpo, el brazo acaba cruzado y luego mira a dónde ha ido: orgulloso, echando humo o con la mano de visera. */
+  throw: ({ p, q, t, bt, mood, who }) => {
+    const dir = p.pair !== undefined ? Math.sign(p.pair) || 1 : (p.fx ?? 0.5) > 0.5 ? -1 : 1, w = sm(bt / 0.24), r = sm((bt - 0.27) / 0.13), back = sm((bt - 0.85) / 0.35), W = w * (1 - r), R = r * (1 - back), F = dir > 0 ? q.R : q.L, B = dir > 0 ? q.L : q.R, fs = dir > 0 ? 1 : -1;
+    const sway = noise(t * 0.7, who); q.body.rotation.set(0, dir * (0.55 * w - 0.5 * W + 0.3 * R - 0.2 * back), 0); q.body.position.set(dir * (-0.07 * W + 0.12 * R + 0.05 * back), -0.03 * W - 0.07 * R, 0);
+    F.hip.rotation.set(-1.0 * W - 0.5 * R - 0.05 * back, 0, fs * 0.08); F.knee.rotation.set(1.25 * W + 0.35 * R + 0.1 * back, 0, 0); B.hip.rotation.set(0.12 * W + 0.42 * R, 0, -fs * 0.06); B.knee.rotation.set(0.12 * W + 0.5 * R, 0, 0);
+    q.torso.rotation.set(-0.2 * W + 0.44 * R + 0.03 * back, 0, dir * (0.1 * W - 0.06 * R) + 0.02 * sway * back); q.head.rotation.x += 0.12 * W - 0.3 * R; q.head.rotation.y += dir * 0.12 * back;
+    const A = q.RA, O = q.LA, pump = mood === "happy" || mood === "smug" || mood === "love", mad = mood === "angry" || mood === "evil" || mood === "disgust", h = pump ? Math.abs(Math.sin(bt * 5.2)) : 0;
+    const to = V(0.4, 1.02, -0.3).multiplyScalar(1).lerp(V(0.38, 1.16, 0.4), sm((bt - 0.25) / 0.09)).lerp(V(-0.24, 0.1, 0.46), sm((bt - 0.36) / 0.16)), end = pump ? V(0.42, 0.66 + 0.22 * h, 0.32) : mad ? V(0.345, 0.075, 0.06) : at(q, 0.29, 0.435, 0.29);
+    handTo(A, to.lerp(end, back), 1, w, back > 0.5 ? (pump ? V(0.9, -0.8, -0.3) : mad ? V(1, 0.12, -0.28) : V(1, -0.1, 0.02)) : V(1, -0.1, -0.3), 1, 1.35); if (bt > 0.36) grip(A, back > 0.5 ? (pump || mad ? "fist" : "flat") : "open");
+    const o1 = V(-0.58, 0.8, 0.42).lerp(V(-0.42, 0.16, -0.12), r), o2 = mad || !pump ? V(-0.345, 0.075, 0.06) : V(-0.42, 0.66 + 0.22 * h, 0.32); handTo(O, o1.lerp(o2, back), -1, w, back > 0.5 && !pump ? V(1, 0.12, -0.28) : V(0.9, -0.7, -0.2)); if (back > 0.5) grip(O, "fist");
+    if (pump) q.body.position.y += 0.05 * h * back; return true; },
   /** SENTADO CON ACTITUD: cada ánimo se sienta de una manera; gesticula al hablar y no para quieto. */
   sit: ({ p, q, t, bt, mood, who, open }) => {
     const n = noise(t * 0.6, who + 3), talk = Math.min(1, open * 2.4), hold = !!p.prop, breathe = 0.02 * Math.sin(t * 2.3);
@@ -301,6 +394,11 @@ export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: num
     if (mood === "smug") {   // el jefe: repantigado, tobillo sobre la rodilla y brazo por detrás del respaldo
       q.torso.rotation.set(-0.2 + breathe, 0.1 * n, 0.05); q.head.rotation.x = 0.1; q.head.rotation.z += 0.06; legs(q, [-1.5, 0.1, 1.5], [-1.78, 0.34, 0.95 + 0.1 * Math.sin(t * 5)]); q.R.hip.rotation.y = -0.75;
       handTo(q.LA, V(-0.56, 0.42, -0.16), -1, 1, V(1, 0.2, -0.4)); if (hold) cup(); else say(q.RA, 1, 0);
+    } else if (mood === "bored" && !hold && has("cel_look")) {   // SE DUERME (25-12-2026): la mejilla en el puño, la cabeza que se va cayendo… se le resbala, da un respingo y vuelta a empezar
+      const c = bt % NOD_S, sink = sm((c - 0.4) / 1.6) * (1 - sm((c - NOD_AT) / 0.09)), slip = bell(c, NOD_AT, NOD_AT + 0.36), up = bell(c, NOD_AT + 0.3, NOD_AT + 0.62);
+      q.torso.rotation.set(0.34 + 0.09 * sink - 0.12 * up + breathe, 0, -0.07); legs(q, [-1.5, -0.14, 1.5], [-1.5, 0.12, 1.5]); q.head.rotation.x = -0.08 + 0.13 * sink - 0.1 * up; q.head.rotation.z = -0.15 - 0.1 * sink;
+      const fist = () => { handTo(q.RA, at(q, 0.31, 0.02, 0.24), 1, 1, V(0.35, -1, 0.35), 1, 1.4); grip(q.RA, "fist"); }; fist(); const root = q.body.parent; if (root && slip < 0.05) root.userData.regrip = fist;   // cuando la cabeza se vuelve hacia el público, el puño va con ella
+      q.head.rotation.x += 0.36 * slip; q.head.rotation.z -= 0.14 * slip; lap(q.LA, -1, 0.36, 0.015 + 0.03 * Math.max(0, Math.sin(t * 9)) * (1 - sink));
     } else if (mood === "sad" || mood === "cry" || mood === "bored") {   // hundido, codos en las rodillas
       q.torso.rotation.set(0.42 + breathe, 0, 0.03 * n); q.head.rotation.x = -0.12 + 0.06 * Math.sin(t * 0.9); legs(q, [-1.5, -0.12, 1.5], [-1.5, 0.12, 1.5]);
       handTo(q.LA, V(-0.09, 0.02, 0.44), -1, 1, V(1, -0.2, 0)); if (hold) handTo(q.RA, V(0.12, 0.06, 0.46), 1, 1, V(1, -0.2, 0)); else handTo(q.RA, V(0.09, 0.02, 0.44), 1, 1, V(1, -0.2, 0));
@@ -320,8 +418,9 @@ export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: num
       const sw = 0.2 * Math.sin(t * 2.6); q.torso.rotation.set(0.36 + breathe, 0, 0.03 * n); q.head.rotation.x = -0.3 + 0.03 * Math.sin(t * 1.6); q.head.rotation.z += 0.07 * Math.sin(t * 1.1); legs(q, [-1.5, -0.12, 1.5 - Math.max(0, sw)], [-1.5, 0.12, 1.5 - Math.max(0, -sw)]);
       handTo(q.LA, V(-0.13, 0.62, 0.4), -1, 1, V(0.7, -1, 0.3)); handTo(q.RA, V(0.13, 0.62, 0.4), 1, 1, V(0.7, -1, 0.3));
     } else {   // atento: se inclina hacia quien habla, balancea los pies y gesticula
-      const sw = 0.16 * Math.sin(t * 3.1); q.torso.rotation.set(0.1 + 0.06 * talk + breathe, 0.12 * n, 0.04 * Math.sin(t * 1.3)); legs(q, [-1.5, -0.1, 1.5 - Math.max(0, sw)], [-1.5, 0.1, 1.5 - Math.max(0, -sw)]);
-      say(q.LA, -1, 2.4); if (hold) cup(); else say(q.RA, 1, 0);
+      const sw = 0.16 * Math.sin(t * 3.1), c = (bt + who * 0.13) % 2.8, drum = has("cel_look") && !talk ? sm((c - 0.5) / 0.15) * (1 - sm((c - 1.7) / 0.15)) : 0, tk = (d: number) => 0.075 * drum * Math.max(0, Math.sin(t * 15 + d));   // sin nada que decir, tamborilea en las rodillas y mira alrededor (25-12-2026: tres segundos con las manos quietas)
+      q.torso.rotation.set(0.1 + 0.06 * talk + breathe, 0.12 * n, 0.04 * Math.sin(t * 1.3)); legs(q, [-1.5, -0.1, 1.5 - Math.max(0, sw)], [-1.5, 0.1, 1.5 - Math.max(0, -sw)]); q.head.rotation.z += 0.05 * drum * Math.sin(t * 7.5); if (!talk && has("cel_look")) q.head.rotation.y += 0.24 * noise(t * 0.8, who + 4) * (1 - drum);
+      if (drum > 0) { lap(q.LA, -1, 0.36, tk(0)); if (hold) cup(); else lap(q.RA, 1, 0.36, tk(Math.PI)); } else { say(q.LA, -1, 2.4); if (hold) cup(); else say(q.RA, 1, 0); }
     }
     q.head.rotation.x -= 0.05 * talk; return true; },
   /** DE RODILLAS, de medio lado: con algo en la mano lo ofrece (el anillo); sin nada, suplica con las manos juntas. */
@@ -371,6 +470,7 @@ export function mouthFor(p: { pose?: string; bt: number; mood?: string }, open: 
     case "cheer": case "jump": return p.mood === "sad" || p.mood === "angry" ? open : Math.max(open, 0.22 + 0.2 * s);
     case "run": return p.mood === "scared" || p.mood === "shock" ? Math.max(open, 0.5 + 0.3 * s) : open;
     case "hang": return p.mood === "scared" || p.mood === "shock" ? Math.max(open, 0.45 + 0.25 * s) : open;
+    case "lie": case "sleep": return LIE.asleep && b > 0.5 ? Math.max(open, 0.12 + 0.34 * Math.max(0, Math.sin(b * 1.7))) : open;   // ronca
     default: return open;
   }
 }

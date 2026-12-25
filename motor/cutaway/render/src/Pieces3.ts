@@ -3,6 +3,7 @@
  *  bufanda, el regalo gigante dos pelotas por lazo, la boca de incendios un tubo… Mismo sitio, mismas medidas y mismas opciones; cambia el
  *  dibujo. Reglas de Pieces.ts: de frente es +z, medidas reales, y lo que se mueve es función pura del tiempo (`k.ups`). */
 import * as THREE from "three";
+import { has } from "./upgrades";
 import { slab, softShape } from "./Cars";
 import { sided } from "./Pieces";
 
@@ -269,7 +270,8 @@ export function floorLamp(A: O, k: O, g: O, on: boolean, seed: number) {
 let POOL: THREE.Material | null = null;
 /** Farola de calle: base torneada, fuste a dos tonos, brazo curvo y luminaria con su cristal cálido (encendida con `on`). */
 export function streetLamp(A: O, k: O, g: O, on: boolean) {
-  if (on) { POOL ??= new THREE.MeshBasicMaterial({ color: 0xfff2b0, transparent: true, opacity: 0.2, depthWrite: false }); const q = new THREE.Mesh(new THREE.CircleGeometry(2.0, 28), POOL); q.rotation.x = -PI / 2; q.position.set(g.position.x + 0.76 * Math.cos(g.rotation.y), 0.02, g.position.z - 0.76 * Math.sin(g.rotation.y)); q.userData.plane = true; q.userData.decor = true; k.s.add(q); }   // charco de luz (suelto: dentro del poste contaría como bulto)
+  g.userData.farola = { x: 0.76, y: 3.86, r: 2.3 }; g.userData.luz = { r: 2.45, x: 0.76, y: 0, z: 0, cool: false, lamp: true };   // de noche, su cono de luz y su charco (Atmos.lampCone, Paint.nightRoom)
+  if (on && !has("cel_look")) { POOL ??= new THREE.MeshBasicMaterial({ color: 0xfff2b0, transparent: true, opacity: 0.2, depthWrite: false }); const q = new THREE.Mesh(new THREE.CircleGeometry(2.0, 28), POOL); q.rotation.x = -PI / 2; q.position.set(g.position.x + 0.76 * Math.cos(g.rotation.y), 0.02, g.position.z - 0.76 * Math.sin(g.rotation.y)); q.userData.plane = true; q.userData.decor = true; k.s.add(q); }   // charco de luz (suelto: dentro del poste contaría como bulto)
   const c = 0x3c4252, d = 0x2a2e3a, H = 3.6; turn(k, g, [[0, 0], [0.15, 0], [0.15, 0.07], [0.12, 0.1], [0.11, 0.3], [0.135, 0.33], [0.135, 0.38], [0.09, 0.44], [0.075, 0.6], [0, 0.6]], d, 0, 0, 0, 18); k.cyl(0.052, 0.075, H - 0.5, c, 0, 0.55 + (H - 0.5) / 2, 0, g, 14); [1.4, 2.7].forEach((y) => k.cyl(0.086, 0.086, 0.07, d, 0, y, 0, g, 14));
   pipe(k, g, [[0, H - 0.05, 0], [0.02, H + 0.2, 0], [0.18, H + 0.38, 0], [0.48, H + 0.42, 0], [0.68, H + 0.37, 0]], 0.042, c, 26); const h = k.group(0.76, H + 0.32, 0, g); h.rotation.z = -0.12; turn(k, h, [[0, 0.14], [0.06, 0.13], [0.2, 0.05], [0.25, 0], [0.24, -0.02], [0, -0.02]], d, 0, 0, 0, 20); const b = k.ball(0.17, 0xfff0c0, 0, -0.03, 0, h); b.scale.y = 0.5; b.material = A.T(on ? 0xfff0c0 : 0xf4ecd8, on ? 1.1 : 0.12); if (!on) (b.material as THREE.Material).userData.nightLit = true;
 }

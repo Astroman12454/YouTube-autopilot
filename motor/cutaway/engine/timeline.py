@@ -72,6 +72,8 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
     dress(ep, scenes)
     from . import gags
     gags.apply(ep, scenes, fps)   # gags de dibujos que pide la propia frase (19-12-2026)
+    from . import daylight
+    daylight.apply(ep, scenes, fps)   # la hora que dice la historia: de noche, de noche (25-12-2026)
     from . import gestures
     gestures.apply(ep, scenes, fps)   # gestos que entienden la frase (20-12-2026)
     from .transitions import choose

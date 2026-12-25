@@ -134,3 +134,48 @@ export const Receipt: React.FC<{ items: [string, string][]; bt: number }> = ({ i
       <Txt s={A} x={-W2 + 18} y={112 + i * row} px={px} a="start" mono fill={tot ? "#d6262e" : "#1d1d22"} /><Txt s={B} x={W2 - 18} y={112 + i * row} px={px} a="end" mono fill={tot ? "#d6262e" : "#1d1d22"} /></g>; })}
   </g></svg>;
 };
+
+// ------------------------------------------------------------------ 25-12-2026: el salto de tiempo y el VS, con la línea de la serie
+const INK = "#141a33";
+const pts = (n: number, R: number, r: number, off = 0) => [...Array(n * 2)].map((_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / n + off, q = i % 2 ? r : R; return `${(Math.cos(a) * q).toFixed(1)},${(Math.sin(a) * q).toFixed(1)}`; }).join(" ");
+export type Hour = "night" | "morning" | "day" | "evening" | "later";
+/** Qué momento dice la tarjeta: de ahí salen el color y lo que hay detrás (luna y estrellas, sol, puesta de sol o rayos). */
+export function hourOf(text: string): Hour {
+  const T = text.toUpperCase(), m = T.match(/\b(\d{1,2})(?::\d{2})? ?(A|P)\.?M/); if (/MIDNIGHT|NIGHT/.test(T)) return "night"; if (/MORNING|SUNRISE|DAWN/.test(T)) return "morning"; if (/EVENING|SUNSET|DUSK/.test(T)) return "evening"; if (/NOON|AFTERNOON/.test(T)) return "day";
+  if (m) { const h = (Number(m[1]) % 12) + (m[2] === "P" ? 12 : 0); return h < 5 || h >= 21 ? "night" : h < 11 ? "morning" : h < 18 ? "day" : "evening"; } return "later";
+}
+const SKY: Record<Hour, [string, string]> = { night: ["#2f3f8a", "#46589f"], morning: ["#ffb36a", "#ffc98a"], day: ["#4aaef0", "#74c3f6"], evening: ["#e2623a", "#f07d4c"], later: ["#ffb02a", "#ffc65c"] };
+/** Salto de tiempo: cinta con el cielo de esa hora y un despertador que tiembla mientras le vuelan las agujas. */
+export const TimeRibbon: React.FC<{ text: string; bt: number; px: number }> = ({ text, bt, px }) => {
+  const k = EASE.out(clamp(bt / 0.2)) * (1 - EASE.inOut(clamp((bt - 2.3) / 0.3))), spin = (Math.min(bt, 0.9) + 0.25 * Math.max(0, bt - 0.9)) * 2400, hour = hourOf(text), [c, l] = SKY[hour], fast = Math.max(0, 1 - Math.max(0, bt - 0.9) / 1.6), sh = 5 * fast * Math.sin(bt * 70), tx = text.toUpperCase().slice(0, 18), pop = 1 + 0.16 * Math.exp(-bt * 9) * Math.cos(bt * 26);
+  const body = "M -300 -84 H 448 L 414 0 L 448 84 H -300 Z";
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},790) scale(${(0.7 + 0.3 * k) * pop}) rotate(-1.5)`} opacity={k}>
+    <path d={body} transform="translate(7 14)" fill={INK} stroke={INK} strokeWidth={22} strokeLinejoin="round" opacity={0.9} /><path d={body} fill={c} stroke={INK} strokeWidth={20} strokeLinejoin="round" />
+    <clipPath id="ribclip"><path d={body} /></clipPath><g clipPath="url(#ribclip)">
+      {hour === "later" ? [...Array(12)].map((_, i) => <path key={i} d={`M -310 0 L ${-310 + 1100 * Math.cos((i / 12) * Math.PI * 2 + bt * 0.5)} ${1100 * Math.sin((i / 12) * Math.PI * 2 + bt * 0.5)} L ${-310 + 1100 * Math.cos((i / 12) * Math.PI * 2 + bt * 0.5 + 0.26)} ${1100 * Math.sin((i / 12) * Math.PI * 2 + bt * 0.5 + 0.26)} Z`} fill={l} />) : <path d="M -320 34 Q -120 -22 90 26 T 470 10 V 110 H -320 Z" fill={l} />}
+      {hour === "night" ? <>{[[-150, -56, 9], [-40, -64, 6], [96, -58, 8], [214, -66, 6], [330, -54, 9], [398, -20, 5]].map(([x, y, r], i) => <polygon key={i} points={pts(4, r * 1.5, r * 0.5)} transform={`translate(${x},${y})`} fill="#fff3c0" opacity={0.55 + 0.45 * Math.sin(bt * 6 + i * 2)} />)}</> : null}
+      {hour === "day" || hour === "morning" ? [[330, -50], [60, 62]].map(([x, y], i) => <g key={i} transform={`translate(${x + 10 * Math.sin(bt + i)},${y})`} fill="#fff" opacity={0.75}><circle r={24} /><circle cx={26} cy={6} r={18} /><circle cx={-26} cy={6} r={17} /></g>) : null}
+    </g>
+    <text x={84} y={px * 0.355} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={px} fill="#fff" stroke={INK} strokeWidth={px * 0.24} strokeLinejoin="round" paintOrder="stroke">{tx}</text>
+    <g transform={`translate(${-338 + sh},${-4 + Math.abs(sh) * 0.6}) rotate(${sh * 1.4 - 6})`} stroke={INK} strokeLinejoin="round" strokeLinecap="round">
+      <path d="M -54 84 L -74 112 M 54 84 L 74 112" strokeWidth={26} /><path d="M -54 84 L -74 112 M 54 84 L 74 112" stroke="#ffc62e" strokeWidth={10} />
+      {[-1, 1].map((q) => <g key={q} transform={`rotate(${q * 36})`}><path d="M -34 -92 A 36 36 0 0 1 34 -92 Z" fill="#ffc62e" strokeWidth={10} /><path d="M -14 -108 A 20 20 0 0 1 4 -113" fill="none" stroke="#fff3c0" strokeWidth={6} /></g>)}
+      <path d={`M 0 -96 V -122`} strokeWidth={14} /><circle cy={-126} r={11} fill="#ffc62e" strokeWidth={8} cx={fast > 0 ? 12 * Math.sin(bt * 90) : 0} />
+      <circle r={94} fill="#e23b30" strokeWidth={12} /><circle r={70} fill="#fffaf0" strokeWidth={8} /><path d="M -78 -34 A 86 86 0 0 1 -36 -78" fill="none" stroke="#ff9a8a" strokeWidth={9} />
+      {[...Array(12)].map((_, i) => <line key={i} y1={-58} y2={i % 3 ? -52 : -46} strokeWidth={i % 3 ? 5 : 8} transform={`rotate(${i * 30})`} />)}
+      <line y2={-34} strokeWidth={12} transform={`rotate(${spin / 12})`} /><line y2={-50} stroke="#e23b30" strokeWidth={8} transform={`rotate(${spin})`} /><circle r={9} fill="#ffc62e" strokeWidth={6} />
+    </g>
+  </g></svg>;
+};
+/** VS de combate: dos bandas con tinta que chocan, y el «VS» encima de una estrella de golpe. */
+export const VersusBands: React.FC<{ a: string; b: string; bt: number; y: number }> = ({ a, b, bt, y }) => {
+  const k = EASE.out(clamp(bt / 0.2)), v = clamp((bt - 0.22) / 0.12), sc = v < 1 ? 3 - 2 * v : 1 + 0.1 * Math.exp(-(bt - 0.34) * 8) * Math.cos((bt - 0.34) * 30), jolt = bt > 0.2 ? 14 * Math.exp(-(bt - 0.2) * 9) * Math.sin((bt - 0.2) * 60) : 0;
+  const A = a.toUpperCase().slice(0, 10), B = b.toUpperCase().slice(0, 10), W = 590, half = (x: number, yy: number, c: string, l: string, name: string, end: boolean) => { const px = fitPx(name, 400, 84, 0.74); return <g transform={`translate(${x},${yy})`}>
+    <path d={end ? `M 40 -66 H ${W + 60} V 66 H 0 Z` : `M -60 -66 H ${W} L ${W - 40} 66 H -60 Z`} fill={INK} stroke={INK} strokeWidth={24} strokeLinejoin="round" transform="translate(0 9)" /><path d={end ? `M 40 -66 H ${W + 60} V 66 H 0 Z` : `M -60 -66 H ${W} L ${W - 40} 66 H -60 Z`} fill={c} stroke={INK} strokeWidth={18} strokeLinejoin="round" />
+    <path d={end ? `M 44 -50 H ${W + 60} V -30 H 37 Z` : `M -60 -50 H ${W - 10} L ${W - 16} -30 H -60 Z`} fill={l} /><text x={end ? W - 44 : 44} y={px * 0.36 + 8} textAnchor={end ? "end" : "start"} fontFamily="Montserrat" fontWeight={900} fontSize={px} fill="#fff" stroke={INK} strokeWidth={px * 0.2} strokeLinejoin="round" paintOrder="stroke">{name}</text></g>; };
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${jolt},${y})`}>
+    {half(-SW * (1 - k), -10, "#2f7fe0", "#6aa8f2", A, false)}{half(SW - W + SW * (1 - k), 118, "#e23b30", "#ff7a6c", B, true)}
+    {bt >= 0.22 ? <g transform={`translate(${SW / 2},54) scale(${sc}) rotate(${-8 + 3 * Math.sin(bt * 5)})`}><polygon points={pts(11, 148, 104)} fill={INK} stroke={INK} strokeWidth={18} strokeLinejoin="round" transform="translate(4 9)" /><polygon points={pts(11, 148, 104)} fill="#ffc62e" stroke={INK} strokeWidth={13} strokeLinejoin="round" /><polygon points={pts(11, 108, 80, 0.14)} fill="#ffe27a" />
+      <text y={44} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontStyle="italic" fontSize={124} fill="#e23b30" stroke={INK} strokeWidth={22} strokeLinejoin="round" paintOrder="stroke">VS</text></g> : null}
+  </g></svg>;
+};

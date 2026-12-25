@@ -1,5 +1,5 @@
 import { seatNamed } from "./Seats";
-import { carried } from "./FoodProps";
+import { carried, foodInMind } from "./FoodProps";
 import { kin, seen } from "./Kin";
 import { focusWords } from "./KitSets";
 import { CardInk, ScreenCrack, SpeedLines } from "./Overlays2D";
@@ -15,7 +15,7 @@ import { InfoBeat, InfoGraphic, InfoTone, InfoVisual } from "./types";
 import { ClayTitles } from "./ClayTitles";
 import { onFrame, worldMix } from "./CutMotion";
 import { EASE, clamp, rand } from "./util";
-import { Achievement, GpsCard, LiveChat, Newspaper, Poll, Rating, Receipt, StockChart, TravelMap, Typing } from "./BandCards";
+import { Achievement, GpsCard, LiveChat, Newspaper, Poll, Rating, Receipt, StockChart, TravelMap, TimeRibbon, Typing, VersusBands } from "./BandCards";
 import { Vehicle, VEHICLE_LEN } from "./Vehicles";
 import { LEN2 } from "./Vehicles2";
 import { COMEDY_GRAPHICS, ComedyLayer, GroundCtx, EARL_SIZE } from "./Comedy";
@@ -91,6 +91,7 @@ const CountUp: React.FC<{ c: [number, number]; bt: number; dur: number; right: b
 };
 /** Cartel VS de juego de lucha inventado (`"vs": ["EGO", "WALLET"]`): dos franjas que entran por los lados y el «VS» de golpe. */
 const VersusCard: React.FC<{ a: string; b: string; bt: number }> = ({ a, b, bt }) => {
+  if (has("cel_look")) return <VersusBands a={a} b={b} bt={bt} y={OVER_BAND_Y - 110} />;
   const k = EASE.out(clamp(bt / 0.2)), v = clamp((bt - 0.22) / 0.12), sc = v < 1 ? 3 - 2 * v : 1 + 0.1 * Math.exp(-(bt - 0.34) * 8) * Math.cos((bt - 0.34) * 30);
   return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(0,${OVER_BAND_Y - 110})`}>
     <g transform={`translate(${-SW * (1 - k)},0) skewY(-6)`}><rect x={0} y={-80} width={SW * 0.56} height={140} fill="#1f6bff" /><text x={60} y={22} fontFamily="Montserrat" fontWeight={900} fontSize={76} fill="#fff">{a.toUpperCase().slice(0, 9)}</text></g>
@@ -101,6 +102,7 @@ const VersusCard: React.FC<{ a: string; b: string; bt: number }> = ({ a, b, bt }
 /** Rótulo de salto de tiempo (`"timecard": "THURSDAY 3:12 AM"`): tarjeta con reloj cuyas agujas giran a toda velocidad. */
 export const timeFont = (text: string) => Math.round(Math.min(72, 640 / (Math.max(1, Math.min(18, text.length)) * 0.66)));   // ancho útil 640 px
 const TimeCard: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
+  if (has("cel_look")) return <TimeRibbon text={text} bt={bt} px={Math.min(70, Math.round(610 / (Math.max(1, Math.min(18, text.length)) * 0.68)))} />;
   const k = EASE.out(clamp(bt / 0.2)) * (1 - EASE.inOut(clamp((bt - 2.3) / 0.3))), spin = (Math.min(bt, 0.9) + 0.25 * Math.max(0, bt - 0.9)) * 2400;   // las agujas siguen girando mientras dura la tarjeta (24-12-2026)
   return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},790) scale(${0.7 + 0.3 * k})`} opacity={k}>
     <CardInk x={-430} y={-95} w={860} h={190} r={24} />
@@ -126,16 +128,27 @@ const IncomingCall: React.FC<{ who: string; bt: number; out?: boolean; take?: bo
     {out ? null : <><circle cx={90} cy={200} r={ans ? 52 * (1 - 0.15 * Math.exp(-(bt - 1.6) * 10)) : 52} fill="#2bd46a" opacity={dec ? 0.3 : 1} /><rect x={62} y={192} width={56} height={16} rx={8} fill="#fff" transform="rotate(-35 90 200)" /></>}
   </g></svg>;
 };
-/** Calendario que pierde hojas (`"calendar": ["MON", "TUE", "WED"]`): cada 0,35 s se arranca una hoja que sale volando. */
-const Calendar: React.FC<{ days: string[]; bt: number }> = ({ days, bt }) => {
-  const ds = days.slice(0, 5), k = EASE.out(clamp(bt / 0.2)), cur = Math.min(ds.length - 1, Math.floor(Math.max(0, bt - 0.3) / 0.35)), page = (d: string) => <>
-    <rect x={-170} y={-150} width={340} height={300} rx={14} fill="#fff" stroke="#1d1d22" strokeWidth={6} />
-    <rect x={-170} y={-150} width={340} height={80} rx={14} fill="#d6262e" /><rect x={-170} y={-90} width={340} height={20} fill="#d6262e" />
-    <text y={60} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={d.length > 5 ? 64 : 96} fill="#1d1d22">{d.toUpperCase().slice(0, 9)}</text></>;
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW - 240},${900 - 400 * (1 - k)}) rotate(5)`}>
-    {page(ds[cur])}
-    {ds.slice(0, cur).map((d, i) => { const u = clamp((bt - 0.3 - i * 0.35) / 0.5); return u < 1 ? <g key={i} opacity={1 - u} transform={`translate(${-260 * u},${-160 * u + 420 * u * u}) rotate(${-70 * u})`}>{page(d)}</g> : null; })}
-    {[-100, -35, 35, 100].map((x) => <circle key={x} cx={x} cy={-150} r={10} fill="#555" />)}
+/** Calendario que pierde hojas (`"calendar": ["MON", "TUE", "WED"]`): cada 0,35 s se arranca una hoja que sale volando. Si la frase dice qué día es («DAY SIX») o cuántos pasan («TWO WEEKS LATER»), las
+ *  hojas llevan ese número (25-12-2026: ponía MON con «DAY SIX» en el titular). */
+const NUMS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+const numOf = (w: string) => { const i = NUMS.indexOf(w.toLowerCase()); return i >= 0 ? i : /^\d{1,4}$/.test(w) ? Number(w) : w.toLowerCase() === "a" || w.toLowerCase() === "an" ? 1 : NaN; };
+export function calendarPages(days: string[], says: string): { top: string; big: string }[] {
+  const on = says.match(/\b(day|week|month|year) (?:number )?([a-z]+|\d{1,4})\b/i), many = says.match(/\b([a-z]+|\d{1,4}) (day|week|month|year)s?\b/i), n = on ? numOf(on[2]) : many ? numOf(many[1]) : NaN, unit = (on ? on[1] : many ? many[2] : "").toUpperCase();
+  if (n >= 1) { const len = Math.min(5, Math.max(1, on ? Math.min(3, n) : n)); return Array.from({ length: len }, (_, i) => ({ top: unit, big: String(on || n <= 5 ? n - len + 1 + i : Math.round(1 + ((n - 1) * i) / (len - 1))) })); }
+  return days.slice(0, 5).map((d) => { const m = d.trim().match(/^(day|week|month|year|[a-z]{3,9})\.? (\d{1,4})$/i); return m ? { top: m[1].toUpperCase().slice(0, 9), big: m[2] } : { top: "", big: d.toUpperCase().slice(0, 9) }; });
+}
+const Calendar: React.FC<{ days: string[]; bt: number; says?: string }> = ({ days, bt, says = "" }) => {
+  const ds = calendarPages(days, says), k = EASE.out(clamp(bt / 0.2)), cur = Math.min(ds.length - 1, Math.floor(Math.max(0, bt - 0.3) / 0.35)), INK = "#1b1d2e", last = cur === ds.length - 1 ? clamp((bt - 0.3 - cur * 0.35) / 0.22) : 0, pop = last > 0 && last < 1 ? 1 + 0.1 * Math.sin(Math.PI * last) : 1;
+  const page = (d: { top: string; big: string }, under = false) => <>
+    <path d="M -168 -150 H 168 V 122 L 132 158 H -168 Z" fill="#fffdf6" stroke={INK} strokeWidth={9} strokeLinejoin="round" /><path d="M 168 122 L 132 158 L 136 126 Z" fill="#d9d2c0" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+    <path d="M -168 -150 H 168 V -62 H -168 Z" fill="#e23b30" stroke={INK} strokeWidth={9} strokeLinejoin="round" /><path d="M -158 -140 H 158 V -122 H -158 Z" fill="#ff6a5a" />
+    {d.top && !under ? <text y={-78} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={52} letterSpacing={4} fill="#fff">{d.top}</text> : null}
+    {under ? null : <text y={d.big.length > 3 ? 74 : 104} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={d.big.length > 5 ? 62 : d.big.length > 3 ? 92 : d.big.length > 2 ? 112 : 178} fill={INK}>{d.big}</text>}</>;
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW - 240},${900 - 400 * (1 - k)}) rotate(${5 + 2.2 * Math.sin(bt * 2.1)}) scale(${pop})`}>
+    <path d="M -160 -140 H 176 V 172 H -160 Z" fill={INK} opacity={0.22} transform="translate(10 14)" />
+    <g transform="translate(9 9)">{page(ds[cur], true)}</g>{page(ds[cur])}
+    {ds.slice(0, cur).map((d, i) => { const u = clamp((bt - 0.3 - i * 0.35) / 0.5); return u < 1 ? <g key={i} opacity={1 - u * u} transform={`translate(${-260 * u},${-160 * u + 420 * u * u}) rotate(${-70 * u}) scale(${1 - 0.12 * u} ${1 - 0.3 * Math.sin(Math.PI * u)})`}>{page(d)}</g> : null; })}
+    {[-105, -35, 35, 105].map((x) => <g key={x}><circle cx={x} cy={-134} r={9} fill={INK} /><path d={`M ${x} -134 V -168 a 9 9 0 0 1 18 0 V -150`} fill="none" stroke={INK} strokeWidth={13} strokeLinecap="round" /><path d={`M ${x} -134 V -168 a 9 9 0 0 1 18 0 V -150`} fill="none" stroke="#c9d0da" strokeWidth={6} strokeLinecap="round" /></g>)}
   </g></svg>;
 };
 /** Ticket de compra que sale de la impresora línea a línea (`"receipt": [["PRETZEL", "$9"], ["TOTAL", "$84"]]`). */
@@ -244,7 +257,7 @@ export function propNamed(gr: Record<string, unknown>[], b: Record<string, unkno
 /** COME DE LO QUE HAY (23-12-2026, vídeo del pavo: «Grandma takes one bite» y la abuela mordía una hamburguesa junto al pavo). Quien come
  *  sin objeto propio prueba lo que lleva el otro personaje del beat: un muslo del pavo, una galleta del plato… Solo si no hay nada, hamburguesa. */
 export const TASTE: Record<string, string> = { turkey: "drumstick", cookies: "cookie", ham: "drumstick", fries: "fries", popcorn: "popcorn", hotdog: "hotdog", taco: "taco", sample_tray: "cookie" };
-const tasteOf = (gr: Record<string, unknown>[], g: Record<string, unknown>) => { const o = gr.find((x) => x.type === "mascot" && x !== g && typeof x.prop === "string" && TASTE[x.prop as string]); return o ? TASTE[o.prop as string] : "burger"; };
+const tasteOf = (gr: Record<string, unknown>[], g: Record<string, unknown>) => { const o = gr.find((x) => x.type === "mascot" && x !== g && typeof x.prop === "string" && TASTE[x.prop as string]); return o ? TASTE[o.prop as string] : (g._mind as string | undefined) ?? "burger"; };
 /** Por dónde empieza la variedad de gestos de este vídeo (Attitudes.VARIANTS). Igual en Python: foley.variety_seed. */
 export const varietySeed = (b: { head?: string; hi?: string } | undefined): number => [...`${b?.head ?? ""}${b?.hi ?? ""}`].reduce((a, c) => a + c.charCodeAt(0), 0) % 97;
 /** Gestos que solo valen si los hacen los DOS a la vez (24-12-2026): si uno choca los cinco o da la mano, el otro también. */
@@ -254,7 +267,7 @@ const person3d = (gr: Record<string, unknown>[], bt: number, grAll?: Record<stri
   const both = !grAll && gr.find((x) => x !== g0 && x.type === "mascot" && TOGETHER.has(String(x.pose))), g = both ? { ...g0, pose: both.pose } : g0;   // Earl en 3D por defecto en escenarios 3D (Luis, 11-12-2026)
   const mv = g.move as [number, number] | undefined, md = (g.move_s as number) ?? 1.6, k = Math.min(1, Math.max(0, bt / md));
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) : ((g.x as number) ?? 0.5);
-  return { nth: g._nth as number | undefined, vs: g._vs as number | undefined, fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? (g._prop as string | undefined) ?? ({ drink: "water", eat: tasteOf(grAll ?? gr, g), throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash", write: "notepad", hammer: "hammer" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
+  return { nth: g._nth as number | undefined, vs: g._vs as number | undefined, fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? (g._prop as string | undefined) ?? ({ drink: (g._mind as string | undefined) ?? "water", eat: tasteOf(grAll ?? gr, g), throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash", write: "notepad", hammer: "hammer" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
     path: g.path as [number, number][] | undefined, dur: g.move_s as number | undefined, fixed: !!mv,
     take: g.take as string | undefined, belly: g.belly as number | [number, number] | undefined, hat: g.hat as string | undefined, think: g.think as string | undefined, ride: g.ride as string | undefined, scale: typeof g.scale === "number" ? g.scale : undefined, lights: !!g.lights, pole: !!g.pole, holds: !!g.holds, dir: typeof g.dir === "number" ? g.dir : undefined, sign: g.sign as string | undefined,
     pov: !!g.pov, sides: g.sides as { left: string; right: string; talk?: string } | undefined, glance: g.glance as string | undefined,
@@ -302,7 +315,7 @@ import { Impact } from "./Impact";
 import { burstFor, BURST_S } from "./Particles";
 import { headlineBand, hasPlaque, protectTitle } from "./HeadlineBand";
 import { has, cutFix } from "./upgrades";
-import { type Outfit, personOnSet, Toon3D } from "./Toon3D";
+import { type Outfit, personOnSet, POSE_ALIAS, Toon3D } from "./Toon3D";
 
 /* ============================================================================================
  * Estilo «infografía» (Mayday Atlas, 25-11-2026): gráficos planos + titular cinético que
@@ -1183,7 +1196,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const timed = cutFix() && v.bg?.startsWith("toon_");
   // estado heredado por beat: etiqueta, fondo, suelo y gráfico persisten hasta que otro beat los cambia
   const st = useMemo(() => {
-    let tag = v.tag, bg = v.bg ?? "navy", ground = !!v.ground, gr: G[] = [], runStart = 0, gAt = 0, gPrev: G[] = []; const used: Record<string, number> = {}, vs = varietySeed(beats[0]), held: Record<string, string> = {};
+    let tag = v.tag, bg = v.bg ?? "navy", ground = !!v.ground, gr: G[] = [], runStart = 0, gAt = 0, gPrev: G[] = []; const used: Record<string, number> = {}, vs = varietySeed(beats[0]), held: Record<string, string> = {}, said = beats.map((b) => saysOf(b as Record<string, unknown>));
     const carry = (g: G, b: Record<string, unknown>) => { const who = isCast(g.who) ? castWho(g.who) : "él", own = typeof g.prop === "string" ? g.prop : undefined, p = own ? undefined : carried(String(g.pose), saysOf(b), held[who]); if (own ?? p) held[who] = (own ?? p)!; return p; };   // lo que lleva sin que el guion lo diga: lo que nombra la frase o, si dice «it», lo que ya llevaba
     return beats.map((b, k) => {
       const raw = k === 0 ? 0 : (b.at ?? (dur * k) / beats.length);
@@ -1191,7 +1204,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
       if (b.tag !== undefined) tag = b.tag || undefined;
       if (b.bg) bg = b.bg; if (b.ground !== undefined) ground = b.ground;
       const prev = gr;
-      if (b.graphic !== undefined) { gPrev = gr; gr = asList(b.graphic).map((g) => (g.type as string) !== "mascot" ? g : { ...g, _prop: carry(g, b as Record<string, unknown>), _vs: vs, _nth: (used[`${isCast(g.who)}|${g.pose}`] = (used[`${isCast(g.who)}|${g.pose}`] ?? -1) + 1) }); gAt = at; }   // un gráfico heredado sigue su animación, no la reinicia
+      if (b.graphic !== undefined) { gPrev = gr; gr = asList(b.graphic).map((g) => (g.type as string) !== "mascot" ? g : { ...g, _prop: carry(g, b as Record<string, unknown>), _mind: foodInMind(POSE_ALIAS[String(g.pose)] ?? String(g.pose), said, k), _vs: vs, _nth: (used[`${isCast(g.who)}|${g.pose}`] = (used[`${isCast(g.who)}|${g.pose}`] ?? -1) + 1) }); gAt = at; }   // un gráfico heredado sigue su animación, no la reinicia
       const sameType = gr.length && prev.length && gr[0].type === prev[0].type && !(gr[0] as G).fresh;
       if (!sameType && b.graphic !== undefined) runStart = at;
       return { b, at, tag, bg, ground, gr, prev: b.graphic !== undefined ? prev : gPrev, gAt, runStart, changed: b.graphic !== undefined && !sameType };
@@ -1314,7 +1327,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     {in3d && (cur.b as { call?: string }).call ? <IncomingCall out={!!(cur.b as { call_out?: boolean }).call_out} take={!!(cur.b as { call_take?: boolean }).call_take} who={(cur.b as { call?: string }).call!} bt={bt} /> : null}
     {in3d && (cur.b as { typing?: string }).typing ? <Typing who={(cur.b as { typing?: string }).typing!} bt={bt} /> : null}
     {in3d && (cur.b as { gps?: string }).gps ? <GpsCard text={(cur.b as { gps?: string }).gps!} bt={bt} /> : null}
-    {in3d && (cur.b as { calendar?: string[] }).calendar ? <Calendar days={(cur.b as { calendar?: string[] }).calendar!} bt={bt} /> : null}
+    {in3d && (cur.b as { calendar?: string[] }).calendar ? <Calendar days={(cur.b as { calendar?: string[] }).calendar!} bt={bt} says={saysOf(cur.b as Record<string, unknown>)} /> : null}
     {in3d && (cur.b as { poll?: { q: string; a: string[]; win?: number } }).poll ? (() => { const pl = (cur.b as { poll: { q: string; a: string[]; win?: number } }).poll; return <Poll q={pl.q} a={pl.a} win={pl.win ?? 0} bt={bt} />; })() : null}
     {in3d && (cur.b as { chart?: string }).chart ? <StockChart kind={(cur.b as { chart?: string }).chart!} bt={bt} /> : null}
     {in3d && (cur.b as { vs?: string[] }).vs ? <VersusCard a={(cur.b as { vs: string[] }).vs[0]} b={(cur.b as { vs: string[] }).vs[1]} bt={bt} /> : null}

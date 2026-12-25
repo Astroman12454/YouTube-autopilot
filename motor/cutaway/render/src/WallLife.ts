@@ -157,20 +157,45 @@ export function wallLife(k: O, b: Bounds, text: string, same: number, most = 3):
   }
   return n;
 }
+type View = "night" | "sunset" | "gray" | "murky";
+const VIEW: Record<View, { sky: [string, string, string]; at: [number, number]; ink: string; land: string; snow: string; walls: [string, string]; roof: string; firs: [string, string, string]; pane: string }> = {
+  night: { sky: ["#16224f", "#1f3068", "#2c4280"], at: [120, 186], ink: INK, land: "#1b4a3c", snow: "#dbe8fb", walls: ["#6a4a7a", "#7a4a4a"], roof: "#3a2a4a", firs: ["#17503f", "#1d6049", "#237055"], pane: "#ffd86a" },
+  sunset: { sky: ["#8d62b4", "#e2748c", "#ffa564"], at: [74, 146], ink: "#4a2f5e", land: "#7a5a72", snow: "#f3cfd6", walls: ["#a8607c", "#b56a66"], roof: "#5a3a66", firs: ["#5e4470", "#6b4c78", "#785680"], pane: "#ffd86a" },
+  murky: { sky: ["#1a2546", "#24325c", "#30416f"], at: [70, 150], ink: INK, land: "#1c4440", snow: "#c3d2ea", walls: ["#5c4a72", "#6a4a56"], roof: "#332c4a", firs: ["#1a4a44", "#20584e", "#286658"], pane: "#ffd86a" },
+  gray: { sky: ["#8697a8", "#a3b2c0", "#bcc8d2"], at: [70, 150], ink: "#38424f", land: "#6f9470", snow: "#eef4fa", walls: ["#a89cae", "#b5a59c"], roof: "#6a6474", firs: ["#4f7a66", "#5a8870", "#66967c"], pane: "#ffe08a" },
+};
+/** La calle pintada que se ve por el cristal: `night`, luna, estrellas y casitas con luz; `sunset`, el sol gordo que se mete detrás de los tejados; `gray`, el día de lluvia o de nieve. */
+export function streetView(kind: View, snow = false): THREE.Texture {
+  const v = VIEW[kind], out = v.ink;
+  return paper(`calle-${kind}${snow ? 1 : 0}`, 320, 320, (c) => {
+    c.fillStyle = v.sky[0]; c.fillRect(0, 0, 320, 320); c.fillStyle = v.sky[1]; c.fillRect(0, v.at[0], 320, 320); c.fillStyle = v.sky[2]; c.fillRect(0, v.at[1], 320, 320);
+    if (kind === "sunset") { oval(c, 150, 206, 82, 82, "#ffc27a", 0); oval(c, 150, 206, 62, 62, out, 0); oval(c, 150, 206, 58, 58, "#ffe58a", 0); [[40, 60, 1], [236, 96, 1.2], [96, 128, 0.7]].forEach(([x, y, q]) => { for (const [dx, dy, r] of [[-26, 4, 15], [0, -4, 21], [26, 4, 15]]) oval(c, x + dx * q, y + dy * q, r * q, r * q * 0.8, "#f7b3b4", 0); }); }
+    else if (kind !== "night") (kind === "gray" ? [["#6c7d90", 0, 40], ["#7a8b9d", 30, 24]] : [["#131c38", 0, 40], ["#1a2648", 30, 24]]).forEach(([col, dx, y]) => { for (let i = -1; i < 7; i++) oval(c, i * 58 + (dx as number), y as number, 40, 30, col as string, 0); c.fillStyle = col as string; c.fillRect(0, 0, 320, y as number); });   // techo de nubes
+    else { oval(c, 86, 74, 46, 46, "#34498c", 0); oval(c, 86, 74, 33, 33, "#fff3c4", 4); oval(c, 76, 66, 7, 6, "#e6d49a", 0); oval(c, 96, 84, 9, 7, "#e6d49a", 0);
+      [[168, 40], [212, 82], [262, 34], [292, 104], [150, 108], [30, 140], [238, 132]].forEach(([x, y], i) => { const r = i % 2 ? 5 : 8; stroke(c, [[x - r, y], [x + r, y]], "#fff3c4", 3); stroke(c, [[x, y - r], [x, y + r]], "#fff3c4", 3); }); }
+    c.beginPath(); c.moveTo(-10, 244); c.quadraticCurveTo(90, 200, 190, 236); c.quadraticCurveTo(260, 212, 330, 232); c.lineTo(330, 330); c.lineTo(-10, 330); c.closePath(); fill(c, snow ? v.snow : v.land, 5, out);
+    [[214, 208, 58], [36, 222, 50]].forEach(([X, Y, Q], i) => { slab(c, X, Y, Q, Q * 0.72, 3, v.walls[i], 5, out); poly(c, [[X - 9, Y + 2], [X + Q / 2, Y - Q * 0.5], [X + Q + 9, Y + 2]], snow ? "#ffffff" : v.roof, 5, out); slab(c, X + 9, Y + 12, 14, 15, 2, v.pane, 3, out); slab(c, X + Q - 23, Y + 12, 14, 15, 2, v.pane, 3, out); });
+    [[126, 252, 1], [302, 262, 1.2]].forEach(([x, y, q]) => { for (let i = 0; i < 3; i++) poly(c, [[x - (26 - i * 6) * q, y - i * 19 * q], [x, y - 34 * q - i * 19 * q], [x + (26 - i * 6) * q, y - i * 19 * q]], snow && i === 2 ? "#ffffff" : v.firs[i], 4, out); });
+    if (snow && kind !== "gray" && kind !== "murky") for (let i = 0; i < 26; i++) oval(c, rnd(i + 5) * 320, rnd(i + 77) * 300, 3 + 2 * rnd(i), 3 + 2 * rnd(i), "#ffffff", 0);
+  });
+}
+/** Lo que cae por fuera del cristal, en una tira que se repite: rayitas de lluvia o copos. La mueve Atmos. */
+const fallTex = (kind: "rain" | "snow") => { const t = paper(`cae-${kind}`, 256, 256, (c) => { c.clearRect(0, 0, 256, 256);
+  if (kind === "rain") for (let i = 0; i < 30; i++) { const x = rnd(i + 3) * 256, y = rnd(i + 91) * 256, L = 26 + 26 * rnd(i + 40); for (const [dx, dy] of [[0, 0], [0, -256], [-256, 0]]) stroke(c, [[x + dx, y + dy], [x + dx - L * 0.2, y + dy + L]], i % 3 ? "rgba(226,238,250,.62)" : "rgba(255,255,255,.85)", i % 3 ? 3 : 4); }
+  else for (let i = 0; i < 26; i++) { const x = rnd(i + 3) * 256, y = rnd(i + 91) * 256, r = 4 + 5 * rnd(i + 40); for (const dy of [0, -256, 256]) oval(c, x, y + dy, r, r, "#ffffff", 0); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+/** Lo que se ve por un hueco de ventana cuando no hace sol (25-12-2026: «IT'S 3 AM» y por la ventana se veía el césped de día): noche, atardecer, día gris, y la lluvia o la nieve cayendo
+ *  delante. Va todo apagado; lo enciende la hora o el tiempo de la frase (Atmos: `deHora`, `deTiempo`). */
+export function hourPanes(w: number, h: number, snow = false): THREE.Mesh[] {
+  const set = (m: THREE.Mesh, name: string, z: number) => { m.name = `cristal_${name}`; m.visible = false; m.position.z = z; m.userData.plane = true; m.userData.decor = true; return m; };
+  const views = ([["night", snow], ["sunset", snow], ["gray", false], ["gray", true], ["murky", false], ["murky", true]] as [View, boolean][]).map(([hour, sn]) => { const m = set(new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: streetView(hour, sn), toneMapped: false })), hour, 0); m.userData.deHora = hour === "gray" || hour === "murky" ? `${hour}${sn ? "_snow" : ""}` : hour; return m; });
+  return [...views, ...(["rain", "snow"] as const).map((kind) => { const geo = new THREE.PlaneGeometry(w, h), uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w, uv.getY(i) * h); const m = set(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: fallTex(kind), transparent: true, depthWrite: false, toneMapped: false })), kind, 0.012); m.userData.deTiempo = kind; return m; })];
+}
 /** VENTANA DE NOCHE (25-12-2026). Era un rectángulo azul liso que tapaba el cristal de la ventana de día; en las 24 habitaciones sin ventanas de día (el salón de la bici, la cocina
  *  de madrugada…) quedaba DENTRO de la pared y no se veía ninguna. Ahora es una ventana de verdad, con su marco, sus cortinas y la calle de noche pintada: luna, estrellas, casitas
  *  con luz y, si fuera hay nieve, los tejados blancos. `hole`: la pared ya tiene su hueco y su marco; solo se cambia lo que se ve. */
 export function nightWindow(k: O, g: THREE.Group, o: { hole?: boolean; snow?: boolean; cloth?: number; dz?: number }) {
-  const tex = paper(`noche${o.snow ? 1 : 0}`, 320, 320, (c) => {
-    c.fillStyle = "#16224f"; c.fillRect(0, 0, 320, 320); c.fillStyle = "#1f3068"; c.fillRect(0, 120, 320, 90); c.fillStyle = "#2c4280"; c.fillRect(0, 186, 320, 134);
-    oval(c, 86, 74, 46, 46, "#34498c", 0); oval(c, 86, 74, 33, 33, "#fff3c4", 4); oval(c, 76, 66, 7, 6, "#e6d49a", 0); oval(c, 96, 84, 9, 7, "#e6d49a", 0);
-    [[168, 40], [212, 82], [262, 34], [292, 104], [150, 108], [30, 140], [238, 132]].forEach(([x, y], i) => { const r = i % 2 ? 5 : 8; stroke(c, [[x - r, y], [x + r, y]], "#fff3c4", 3); stroke(c, [[x, y - r], [x, y + r]], "#fff3c4", 3); });
-    const land = o.snow ? "#dbe8fb" : "#1b4a3c"; c.beginPath(); c.moveTo(-10, 244); c.quadraticCurveTo(90, 200, 190, 236); c.quadraticCurveTo(260, 212, 330, 232); c.lineTo(330, 330); c.lineTo(-10, 330); c.closePath(); fill(c, land, 5);
-    [[214, 208, 58, "#6a4a7a"], [36, 222, 50, "#7a4a4a"]].forEach(([x, y, w, col]) => { const X = x as number, Y = y as number, Q = w as number; slab(c, X, Y, Q, Q * 0.72, 3, col as string, 5); poly(c, [[X - 9, Y + 2], [X + Q / 2, Y - Q * 0.5], [X + Q + 9, Y + 2]], o.snow ? "#ffffff" : "#3a2a4a", 5); slab(c, X + 9, Y + 12, 14, 15, 2, "#ffd86a", 3); slab(c, X + Q - 23, Y + 12, 14, 15, 2, "#ffd86a", 3); });
-    [[126, 252, 1], [302, 262, 1.2]].forEach(([x, y, q]) => { for (let i = 0; i < 3; i++) poly(c, [[x - (26 - i * 6) * q, y - i * 19 * q], [x, y - 34 * q - i * 19 * q], [x + (26 - i * 6) * q, y - i * 19 * q]], o.snow && i === 2 ? "#ffffff" : ["#17503f", "#1d6049", "#237055"][i], 4); });
-    if (o.snow) for (let i = 0; i < 26; i++) oval(c, rnd(i + 5) * 320, rnd(i + 77) * 300, 3 + 2 * rnd(i), 3 + 2 * rnd(i), "#ffffff", 0);
-  });
-  const glass = (w: number, h: number, y: number, z: number) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex })); m.position.set(0, y, z); g.add(m); };
+  const tex = streetView("night", o.snow);
+  const glass = (w: number, h: number, y: number, z: number) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); m.position.set(0, y, z); g.add(m); };
   if (o.hole) { glass(1.56, 1.36, 1.62, 0); return; }
   const W = 1.1, H = 1.14, y = 1.47, z = o.dz ?? 0, c = 0xf6f1e6, f = k.group(0, y, z, g); f.name = "ventana"; glass(W, H, y, z + 0.012);
   for (const sd of [-1, 1]) { k.box(0.08, H + 0.16, 0.07, c, sd * (W / 2 + 0.03), 0, 0.02, 0.01, f); k.box(W + 0.14, 0.08, 0.07, c, 0, sd * (H / 2 + 0.03), 0.02, 0.01, f); }

@@ -11,7 +11,7 @@
 import * as THREE from "three";
 import { cueArms, hash, hits, nearCue, noise, seedOf } from "./Natural";
 import { HANDS as LIMB_HANDS, pinHand, type Grip } from "./Limbs";
-import { WHOLE, at, crossArms, handTo, legs, palmTo, tug, type H } from "./Gestures";
+import { LIE, NOD_AT, NOD_S, WHOLE, at, crossArms, handTo, legs, lieWay, palmTo, tug, type H } from "./Gestures";
 import { has } from "./upgrades";
 import type { BodyParts } from "./Body";
 import { setEyeAct, type EyeAct } from "./ClayEyes";
@@ -123,7 +123,7 @@ export function attitudeHands(h: H, ps: string): boolean {
   return true;
 }
 /** En los gestos de una mano, la otra: en la cadera, doblada o colgando (según el plano). */
-const ONE_HAND = new Set(["point", "wave", "salute", "thumbs_up", "facepalm", "look", "phone", "drink", "open_door"]);
+const ONE_HAND = new Set(["point", "wave", "salute", "thumbs_up", "facepalm", "look", "drink", "open_door"]);   // el teléfono tiene su propia mano libre (Gestures.HANDS.phone)
 export function freeHand(h: H, ps: string) {
   if (!ONE_HAND.has(ps) || !has("cel_look") || busy(h) || ["sad", "cry", "bored", "stoned"].includes(h.mood)) return; if (h.p.prop && h.q.inLeft === undefined) return;
   const s = h.p.prop ? (h.q.inLeft ? 1 : -1) : -1, seed = (extra(h).vs ?? 0) * 5 + (extra(h).nth ?? 0) * 3 + (seedOf(h.p.fx, h.t - h.p.bt) % 991), x = hash(seed, 31), A = s < 0 ? h.q.LA : h.q.RA, k = Math.min(1, h.e);
@@ -351,6 +351,8 @@ export const POSE_EYES: Record<string, (bt: number, p: H["p"], md: string) => Ey
   pull: (bt) => (tug(bt) > 0.45 ? { shut: 1 } : null),
   drink: (bt) => (during(bt, 2.4, 0.5, 1.15) ? { shut: 3 } : null),
   cover: (bt) => (bt > 0.14 && bt % 3.3 < 2.5 ? { shut: 1 } : null),
+  sit: (bt, p, md) => { const c = bt % NOD_S; return md === "bored" && !p.prop ? (c > 0.95 && c < NOD_AT + 0.08 ? { shut: 3 } : c > NOD_AT + 0.12 && c < NOD_AT + 0.7 ? { wide: 0.8 } : null) : null; },   // se va durmiendo y se despierta de golpe
+  lie: (bt, p, md) => { const w = LIE.across ? lieWay(p.pose, md, LIE.asleep) : ""; return w === "fit" ? (bt > 0.3 && bt % 2.6 < 2.0 ? { shut: 1 } : null) : w === "curl" ? (bt > 0.5 && bt % 3.4 < 2.6 ? { shut: 3 } : null) : w === "ko" ? (bt > 0.3 ? { shut: 1 } : null) : null; },
   thumbs_up: (bt, _p, md) => (md !== "angry" && md !== "sad" && during(bt, 3.0, 0.55, 0.88) ? { shut: 2, only: 1 } : null),
 };
 /** Los otros nombres de cada pose (`shock` = recoil…) están en Toon3D, que los pone aquí al cargar. */

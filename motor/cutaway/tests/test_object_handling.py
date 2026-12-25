@@ -3,6 +3,7 @@ mano rapidísimo»). Pruebas sobre el texto del motor, como el resto de esta car
 from pathlib import Path
 
 SRC = (Path(__file__).resolve().parents[1] / "render" / "src" / "Toon3D.tsx").read_text(encoding="utf-8")
+THINGS = (Path(__file__).resolve().parents[1] / "render" / "src" / "HandThings.ts").read_text(encoding="utf-8")
 
 
 def test_la_mano_del_objeto_no_se_elige_en_cada_fotograma():
@@ -40,7 +41,7 @@ def test_lo_que_se_lleva_no_baja_al_empezar_cada_frase():
 
 def test_quien_come_prueba_lo_que_lleva_el_otro():
     assert 'turkey: "drumstick"' in INFO and "eat: tasteOf(grAll ?? gr, g)" in INFO
-    assert '"drumstick", "cookie", "notepad"' in SRC and "const drumstick = g(" in SRC
+    assert '"drumstick", "cookie", "notepad"' in SRC and "drumstick: t(" in THINGS
 
 
 def test_primer_plano_con_rotulo_deja_la_cabeza_debajo():
@@ -50,7 +51,7 @@ def test_primer_plano_con_rotulo_deja_la_cabeza_debajo():
 
 def test_el_trozo_sube_a_la_boca_al_comer_de_un_recipiente():
     assert 'export const PIECE: Record<string, string> = { fries: "fry", popcorn: "kernel"' in SRC
-    assert "const fry = g(" in SRC and "const kernel = g(" in SRC
+    assert "fry: t(" in THINGS and "kernel: t(" in THINGS
     assert SRC.count("bite(") >= 5          # Earl, Rocco, Gary y reparto, familia (y su definición)
     assert "o.userData.headRef" in SRC      # la boca es la de su propio cuerpo, no la primera cabeza de la raíz
 
@@ -136,7 +137,7 @@ def test_treinta_mejoras_tanda_a():
     assert "g.userData.wallSign = true; g.userData.signY = ys;" in kit and "SIGN_V.y += (o.userData.signY as number) ?? 0;" in SRC   # 17
     assert "0x1a1a22, 0, H / 2, -0.06, g);" not in act and "un pasillo en penumbra" in act                                       # 18
     assert 'export const DROP_POSES = new Set(["fall", "lie", "faint"])' in SRC                                                  # 3
-    assert 'export const HOT_PROPS = ["coffee", "mug"]' in SRC and "ch.userData.steam" in SRC and "ch.userData.crumb" in SRC     # 1 y 2
+    assert 'export const HOT_PROPS = ["coffee", "mug", "soup"' in SRC and "ch.userData.steam" in SRC and "ch.userData.crumb" in SRC     # 1 y 2
 
 
 def test_treinta_mejoras_muebles():
@@ -149,7 +150,7 @@ def test_treinta_mejoras_dar_flecha_y_libreta():
     assert "export const GIVE_AT = 0.5, GIVE_HOLD = 0.45;" in SRC and "const takes = !!hero && hero.pose === \"give\"" in SRC   # 4
     assert "castMark?: number;" in SRC and "b.s.userData.castArrow" in SRC                                                  # 11
     assert "export function castNamed(" in INFO and "castMark={castNamed(" in INFO
-    assert 'write: "notepad"' in INFO and "const notepad = g(" in SRC                                                     # 10
+    assert 'write: "notepad"' in INFO and "notepad: t(" in THINGS                                                     # 10
 
 
 def test_treinta_mejoras_las_doce_ultimas():

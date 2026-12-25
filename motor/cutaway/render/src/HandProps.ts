@@ -49,9 +49,9 @@ export function taco(k: O, g: O, bite = false) {   // `bite`: con un mordisco ar
   for (let i = 0; i < 6; i++) { const a = PI * (0.12 + 0.15 * i); if (gone(PI - a)) continue; const c = k.box(0.008, 0.034, 0.008, 0xffc83a, 0.012 - 0.022 * (i % 2), -0.045 + Math.sin(a) * 0.106, Math.cos(a) * 0.106, 0.002, g); c.rotation.x = -a + 0.9 * (i % 2 ? 1 : -1); }
 }
 /** Dedo de espuma: una mano de verdad con el índice arriba, el pulgar y los otros tres doblados, y su «#1». */
-export function foamFinger(k: O, g0: O) {
+export function foamFinger(k: O, g0: O, c0 = 0x2f6fe0) {
   const g = k.group(0, 0.02, 0.12, g0);   // por delante del puño: es un guante, la mano va dentro
-  const c = 0x2f6fe0, d = 0x2358bb; cut(k, g, [[-0.095, -0.17, 0.03], [0.1, -0.17, 0.03], [0.13, -0.03, 0.03], [0.128, 0.075, 0.035], [0.035, 0.085, 0.012], [0.032, 0.33, 0.034], [-0.052, 0.33, 0.034], [-0.054, 0.045, 0.02], [-0.135, 0.12, 0.028], [-0.178, 0.07, 0.03], [-0.12, -0.035, 0.03]], 0.085, c, 0, 0, 0, 0.022, 0.014);
+  const c = c0, d = new THREE.Color(c0).multiplyScalar(0.78).getHex(); cut(k, g, [[-0.095, -0.17, 0.03], [0.1, -0.17, 0.03], [0.13, -0.03, 0.03], [0.128, 0.075, 0.035], [0.035, 0.085, 0.012], [0.032, 0.33, 0.034], [-0.052, 0.33, 0.034], [-0.054, 0.045, 0.02], [-0.135, 0.12, 0.028], [-0.178, 0.07, 0.03], [-0.12, -0.035, 0.03]], 0.085, c, 0, 0, 0, 0.022, 0.014);
   [0.062, 0.094].forEach((x) => k.box(0.005, 0.07, 0.006, d, x, 0.036, 0.043, 0.001, g)); k.box(0.085, 0.005, 0.006, d, 0.078, -0.002, 0.043, 0.001, g);   // los dedos doblados
   sticker(g, art("uno", (x) => { x.clearRect(0, 0, 256, 256); x.fillStyle = "#ffffff"; x.font = "900 170px Montserrat, Arial"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("#1", 128, 136); }), 0.17, 0.17, 0, -0.088, 0.045);
 }

@@ -495,10 +495,13 @@ def _toon_weather(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple
     end = start + scene["frames"] / fps
     beats = (scene.get("visual") or {}).get("beats") or []
     done = []
+    from .validate import _toon_base, indoor_sets
+    inside = indoor_sets() if any(b.get("weather") for b in beats) else set()   # dentro de casa, la lluvia se oye al otro lado del cristal
     for k, b in enumerate(beats):
         w, tod = b.get("weather"), b.get("time_of_day")
         if not w and tod != "night":
             continue
+        far = 0.45 if _toon_base(str(b.get("bg") or (scene.get("visual") or {}).get("bg") or "")) in inside else 1.0
         a = float(b.get("at", 0.0))
         z = float(beats[k + 1].get("at", 0.0)) if k + 1 < len(beats) else scene["frames"] / fps
         n = int((z - a) * SR)
@@ -515,7 +518,7 @@ def _toon_weather(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple
         elif w == "storm":
             layers = [("rain", _rec("rain", rain(n, seed), seed), 0.22), ("wind", _rec("wind_strong", wind(n, seed + 1, strong=True), seed + 1), 0.12)]
             for j, t in enumerate(storm_flashes(a, z)):
-                _place(buf, _rec_hit("thunder", thunder(seed + j, close=True), seed + j), start + t + 0.05, 0.42, pan=0.3 * math.sin(j + si))
+                _place(buf, _rec_hit("thunder", thunder(seed + j, close=True), seed + j), start + t + 0.05, 0.42 * (0.6 if far < 1 else 1), pan=0.3 * math.sin(j + si))
                 done.append((round(start + t, 2), "thunder"))
         elif w == "wind":
             layers = [("wind", _rec("wind_strong", wind(n, seed, strong=True), seed), 0.18)]
@@ -524,7 +527,7 @@ def _toon_weather(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple
         if tod == "night" and w not in ("rain", "storm"):
             layers.append(("crickets", _rec("crickets", crickets(n, seed + 5), seed + 5), 0.06))
         for name, x, g in layers:
-            _place(buf, x * env, start + a, g)
+            _place(buf, x * env, start + a, g * far)
             done.append((round(start + a, 2), name))
     return done
 
@@ -572,7 +575,7 @@ def step_times(pose: str, stop: float, h: dict | None = None, dur: float = 0.0) 
 
 
 STEP_HZ = {"walk": 2.5, "run": 3.8}   # pasos por segundo = cadencia de Toon3D (WALK_K 6,0 y 3,5 rad/m a 1,3 y 3,4 m/s; 21-12-2026)
-DROP_SFX = {"boxes": "box", "presents": "box", "pizza": "box", "balls": "ball", "cans": "ball"}
+DROP_SFX = {"boxes": "box", "presents": "box", "pizza": "box", "balls": "ball", "cans": "ball", "suitcases": "box"}
 
 
 def _hero(b: dict) -> dict:

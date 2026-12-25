@@ -1048,7 +1048,7 @@ def _channel_humor_rules(ep: dict, errs: list[str], ch: dict | None = None) -> N
         errs.append(f"channel.json: humor.secondary necesita character construido ({sorted(SECONDARIES)}) y voice")
 
 
-DROPS = {"boxes", "cans", "balls", "presents", "money", "pizza", "tp", "samples", "suitcases", "fries", "drumsticks"}   # = Toon3D.tsx DROPS (caídas con física, 18-12-2026)
+DROPS = {"boxes", "cans", "balls", "presents", "money", "pizza", "tp", "samples", "suitcases", "fries", "drumsticks", "donuts", "burgers", "tacos", "hotdogs", "cookies", "sandwiches"}   # = Toon3D.tsx DROPS (caídas con física, 18-12-2026)
 
 
 def _drop_rules(ep: dict, errs: list[str]) -> None:
@@ -1066,7 +1066,7 @@ def _drop_rules(ep: dict, errs: list[str]) -> None:
 
 
 WEATHERS = {"rain", "snow", "storm", "wind"}   # = Atmos.ts WEATHERS (clima del humor 3D, 18-12-2026)
-TIMES_OF_DAY = {"sunset", "night"}             # = Atmos.ts TIMES
+TIMES_OF_DAY = {"sunset", "night", "day"}      # = Atmos.ts TIMES (`day` fuerza el día en un sitio nocturno o si la frase despista: daylight.py)
 
 
 def indoor_sets() -> set[str]:
@@ -1078,6 +1078,14 @@ def indoor_sets() -> set[str]:
     places = kit.get("places", kit) if isinstance(kit, dict) else kit
     names |= {f"toon_{p['name']}" for p in places if isinstance(p, dict) and p.get("indoor")}
     return names
+
+
+def windowed_sets() -> set[str]:
+    """Interiores con ventanas a la calle (25-12-2026): ahí la lluvia y la nieve se ven caer al otro lado del cristal (WallLife.hourPanes)."""
+    src = Path(__file__).resolve().parents[1] / "render" / "src"
+    kit = json.loads((src / "kit_places.json").read_text(encoding="utf-8"))
+    places = kit.get("places", kit) if isinstance(kit, dict) else kit
+    return {f"toon_{p['name']}" for p in places if isinstance(p, dict) and p.get("indoor") and p.get("windows")}
 
 
 def _toon_base(bg: str) -> str:
@@ -1105,7 +1113,7 @@ def _path_rules(ep: dict, errs: list[str]) -> None:
                     errs.append(f"escena {s.get('id')}: path o move, no los dos")
 
 
-LIGHTS = ("party",)
+LIGHTS = ("party", "off")   # off: sala a oscuras, solo la luna y lo que dé luz (25-12-2026)
 
 
 DOORS = ("slide", "swing", "enter")   # enter (23-12-2026): entra por la puerta del fondo y anda hacia la cámara
@@ -1168,7 +1176,7 @@ FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones", "s
 LINES = ("speed", "focus")
 HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2")   # = Cartoon.HATS   # = Cartoon.TAKES
 RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big", "clothes_belt", "clothes_car")   # = Cartoon.RIDES
-SMASHES = ("vase", "tv", "cake", "plate")   # = Cartoon.SMASHES
+SMASHES = ("vase", "tv", "cake", "plate", "piggy", "lamp")   # = Cartoon.SMASHES
 
 
 def _look_rules(ep: dict, errs: list[str]) -> None:
@@ -1386,7 +1394,8 @@ def narrated_actions(ep: dict) -> list[str]:
 
 
 def _lights_rules(ep: dict, errs: list[str]) -> None:
-    """Campo `lights` del beat (19-12-2026): `party` = focos de colores, bola de espejos y sala en penumbra; solo 3D y sin insert."""
+    """Campo `lights` del beat (19-12-2026): `party` = focos de colores, bola de espejos y sala en penumbra; `off` = sala a oscuras con la luna por la ventana
+    (25-12-2026, solo interiores); solo 3D y sin insert."""
     for s in ep.get("scenes") or []:
         for b in ((s.get("visual") or {}).get("beats") or []):
             v = b.get("lights")
@@ -1400,8 +1409,8 @@ def _lights_rules(ep: dict, errs: list[str]) -> None:
 
 
 def _atmos_rules(ep: dict, errs: list[str]) -> None:
-    """Campos `weather` (rain|snow|storm|wind, solo exteriores 3D) y `time_of_day` (sunset|night, 3D) del beat."""
-    indoor = None
+    """Campos `weather` (rain|snow|storm|wind; en un interior, solo si tiene ventanas y nunca `wind`) y `time_of_day` (sunset|night|day, 3D) del beat."""
+    indoor = glass = None
     for s in ep.get("scenes") or []:
         for b in ((s.get("visual") or {}).get("beats") or []):
             w, t = b.get("weather"), b.get("time_of_day")
@@ -1418,7 +1427,9 @@ def _atmos_rules(ep: dict, errs: list[str]) -> None:
                 if w not in WEATHERS:
                     errs.append(f"escena {s.get('id')}: weather «{w}» no existe (hay: {sorted(WEATHERS)})")
                 elif _toon_base(bg) in indoor:
-                    errs.append(f"escena {s.get('id')}: weather «{w}» en un interior ({bg}): la lluvia o la nieve solo van en exteriores")
+                    glass = glass if glass is not None else windowed_sets()
+                    if w == "wind" or _toon_base(bg) not in glass:
+                        errs.append(f"escena {s.get('id')}: weather «{w}» en un interior ({bg}): la lluvia o la nieve solo van en exteriores o en una sala con ventanas (se ven caer fuera)")
 
 
 def _outfit_rules(ep: dict, errs: list[str]) -> None:

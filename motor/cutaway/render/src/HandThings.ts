@@ -1,0 +1,29 @@
+/** TODO LO QUE SE PUEDE LLEVAR EN LA MANO, por su nombre (25-12-2026). `z`: cuánto sale por delante del puño; `s`: tamaño; `flip`: se dibuja boca abajo porque sigue al brazo; `dy`: cuánto baja.
+ *  Cada cosa se dibuja LA PRIMERA VEZ QUE SE ENSEÑA (`Toon3D.commonProps`): antes cada personaje cargaba en cada mano con las ciento y pico, y cada fotograma recorría ocho mil piezas escondidas. */
+import * as THREE from "three";
+import * as FP from "./FoodProps";
+import { DISHES, PLATE_FOOD, TOOLS } from "./FoodPlates";
+import * as HG from "./HandGear";
+import * as HP from "./HandProps";
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type O = Record<string, any>;
+export type Extras = { bill: () => THREE.Material; screw: (k: O, g: O) => void };
+export type Thing = { z: number; make: (k: O, o: O, sd: number, x: Extras) => void; s?: number; flip?: boolean; dy?: number };
+const t = (z: number, make: Thing["make"], more: Partial<Thing> = {}): Thing => ({ z, make, ...more });
+const tool = (n: "spoon" | "fork" | "sticks") => t(0.09, (k, o) => { TOOLS[n](k, o); for (const [m, w] of Object.entries(DISHES)) if (w.tool === n && w.load) { const l = k.group(0, 0, 0, o); l.userData.load = m; w.load(k, l); } });   // con lo que lleva de cada plato
+type Plate = keyof typeof PLATE_FOOD;
+const plates = Object.fromEntries(Object.entries(PLATE_FOOD).map(([n, f]) => [n, t(0.09, f)])) as Record<Plate, Thing>;
+export const THINGS = {
+  ...plates, spoon: tool("spoon"), fork: tool("fork"), sticks: tool("sticks"), chip: t(0.09, (k, o) => DISHES.chips.load!(k, o)), kib: t(0.09, (k, o) => DISHES.kibble.load!(k, o)), fry: t(0.09, HG.fryPair), kernel: t(0.09, HG.kernels),
+  pizza_slice: t(0.09, FP.pizzaSlice), donut: t(0.09, FP.donut), ice_cream: t(0.09, FP.iceCream), sandwich: t(0.09, FP.sandwich), cupcake: t(0.09, FP.cupcake), apple: t(0.09, FP.apple), steak: t(0.09, FP.steak), candy_cane: t(0.09, FP.candyCane), nacho: t(0.09, FP.nacho),
+  soda: t(0.09, FP.soda), milk: t(0.09, FP.milk), wine: t(0.09, FP.wine), beer_mug: t(0.09, FP.beerMug), snowball: t(0.1, HG.snowball), cookie: t(0.09, FP.cookieBig), drumstick: t(0.09, HG.drumstick),
+  burger: t(0.08, HP.burger, { dy: -0.06 }), hotdog: t(0.08, HP.hotdog), coffee: t(0.09, HP.coffee), taco: t(0.08, (k, o) => HP.taco(k, o)), bag: t(0.1, HG.bag), popcorn: t(0.1, HG.popcorn), fries: t(0.1, HG.fries), turkey: t(0.14, HG.turkey), cookies: t(0.12, HG.cookiePlate), ham: t(0.12, HG.ham), sample_tray: t(0.1, HG.sampleTray), mug: t(0.1, HG.mug),
+  pie: t(0, HG.pie), fruitcake: t(0.13, HG.fruitcake), pizza_box: t(0.13, HG.pizzaBox), meatball: t(0.12, HP.frozenMeatball), water: t(0.09, HG.water, { flip: true }), cup: t(0.09, HG.cup, { flip: true }),
+  megaphone: t(0.06, HG.megaphone), mic: t(0.08, HG.mic, { flip: true }), trophy: t(0.09, HG.trophy, { flip: true }), cash: t(0.08, (k, o, _s, x) => HG.cash(k, o, x.bill)), wallet: t(0.08, HG.wallet), card: t(0.09, HP.card), ring: t(0.09, HG.ring), diploma: t(0.08, HP.diploma), book: t(0.08, HG.book), notepad: t(0.09, HG.notepad),
+  smartphone: t(0.09, (k, o) => HP.phone(k, o, "on")), phone_light: t(0.09, (k, o) => { HP.phone(k, o, "light"); HG.phoneBeam(o); }), phone_dead: t(0.09, (k, o) => HP.phone(k, o, "dead")), tv_remote: t(0.09, HG.remote), scanner: t(0.08, HP.scanner), smoke_alarm: t(0.1, HG.smokeAlarm), toothbrush: t(0.09, HG.toothbrush), toaster: t(0.02, HG.toaster), vacuum: t(0.14, (k, o, sd) => HG.vacuum(k, o, sd)),
+  ball: t(0.11, HG.basketball), football: t(0.1, HP.football), paddle: t(0.08, HG.paddle, { s: 1.25 }), foam_finger: t(0.08, HP.foamFinger), fishing_rod: t(0.04, (k, o, sd) => HP.fishingRod(k, o, sd)), catch_net: t(0.1, (k, o, sd) => HP.catchNet(k, o, sd)), steering_wheel: t(0, HG.wheel),
+  match: t(0.08, HP.match), candle: t(0.09, HP.candle), hammer: t(0.06, HP.hammer), salt: t(0.09, HP.salt), screw: t(0.14, (k, o, _s, x) => x.screw(k, o)), duct_tape: t(0.1, HP.ductTape), bomb: t(0.12, HG.bomb), mushroom: t(0.1, HG.mushroom), watering_can: t(0.1, HG.wateringCan), trash_bag: t(0.1, HG.trashBag), string_lights: t(0.06, HP.stringLights), gift: t(0.2, HP.gift, { s: 0.6 }),
+  purse: t(0.12, HG.purse), six_socks: t(0.15, HG.sixSocks), three_sweater: t(0.16, HG.threeSweater), tiny_shirt: t(0.09, HG.tinyShirt), lint: t(0.12, HG.lint),
+} satisfies Record<string, Thing>;
+export type ThingName = keyof typeof THINGS;

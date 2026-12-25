@@ -40,7 +40,7 @@ export function handShapeFor(pose: string, prop: string | undefined, raised: boo
 
 const OPEN = new Set(["wave", "panic", "recoil", "shrug", "jump", "fall", "dance", "stretch", "hug", "shove", "high_five", "scream", "hide", "whisper", "pat", "stare"]), FLAT = new Set(["ears", "facepalm", "cover", "clap", "salute", "plead", "bow", "kiss", "sneak", "push"]), HOLD = new Set(["eat", "drink", "phone", "write", "give", "open_door", "throw", "pull", "hang", "grab", "handshake", "shake", "cross_arms", "clench"]);
 /** Lo que se lleva encima de la palma: platos y bandejas. */
-export const PLATTERS = new Set(["cookies", "sample_tray", "turkey", "ham", "pizza_box", "fruitcake"]);
+export const PLATTERS = new Set(["cookies", "sample_tray", "turkey", "ham", "pizza_box", "fruitcake", "cereal", "soup", "mash", "spaghetti", "salad", "kibble", "pancakes", "eggs", "hash_browns", "cake_slice", "pie_slice", "sushi"]);
 /** Los dedos de cada gesto (24-12-2026). `raised`: es la mano del gesto; `lift`: cuánto queda la mano por encima del codo (hablando, la que sube se abre). */
 export function fingersFor(p: P & { cues?: [number, string][] }, raised: boolean, lift: number): Grip {
   const cue = p.cues?.filter(([at]) => p.bt >= at && p.bt < at + 1.05).pop(), q = cue ? p.bt - cue[0] : 0;
@@ -275,7 +275,7 @@ export function buildSpeed(scene: THREE.Scene, root: THREE.Object3D, n = 9) {
 
 /** Cosas que se rompen (campo del beat `smash`): sobre una mesita al lado del protagonista; a los 0,25 s salta en pedazos que caen y rebotan
  *  (cálculo cerrado por tiempo: el mismo fotograma sale siempre igual). */
-export const SMASHES = ["vase", "tv", "cake", "plate"] as const;
+export const SMASHES = ["vase", "tv", "cake", "plate", "piggy", "lamp"] as const;
 export const SMASH_AT = 0.25;
 export function buildSmash(scene: THREE.Scene, kind: string) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
@@ -438,7 +438,7 @@ export function buildDizzy(scene: THREE.Scene) {
   } };
 }
 /** Tumbado a gusto (contento, chulo, aburrido, colocado) o durmiendo no se ven estrellas: son del que se ha dado un golpe (24-12-2026). */
-const COMFY = new Set(["happy", "smug", "bored", "love", "stoned", "neutral"]);
+const COMFY = new Set(["happy", "smug", "bored", "love", "stoned", "neutral", "cry", "sad", "scared", "angry"]);   // ni en la rabieta ni en el ovillo (25-12-2026)
 export const dizzyOn = (pose: string, take: string | undefined, bt: number, mood = "", asleep = false) =>
   (pose === "fall" && bt > 0.9) || (pose === "lie" && !asleep && !COMFY.has(mood)) || (take === "flat" && bt > 0.75 && bt < 2.5);
 

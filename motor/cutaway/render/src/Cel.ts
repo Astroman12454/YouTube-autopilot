@@ -10,7 +10,7 @@ import * as THREE from "three";
  *    3. EL FONDO ES UN FONDO. Tonos suaves, línea ligera: el personaje se despega sin necesidad de halos.
  *  Todo va en los materiales y en el pase final: vale para lo ya hecho y para lo que se haga, sin tocar ningún modelo. */
 
-/** Número de cada color, guardado en el alfa de la imagen: 0,4 lo menudo del fondo que va sin línea (hierba, florecillas: `softMaterial`); 1–1,5 el sitio; 1,5–2 la gente y los animales del sitio; 2–2,5 el reparto; 3, lo pintado en la cara (ahí no hay línea que buscar). */
+/** Número de cada color, guardado en el alfa de la imagen: 0,4 lo menudo del fondo que va sin línea (hierba, florecillas: `softMaterial`); 0,52–0,98 lo que da luz propia (pantallas, tulipas, neones); 1–1,5 el sitio; 1,5–2 la gente y los animales del sitio; 2–2,5 el reparto; 3, lo pintado en la cara (ahí no hay línea que buscar). */
 const ID_GLSL = `
 	#ifdef CEL_PAINT
 	gl_FragColor.a = 3.;
@@ -31,8 +31,10 @@ const ID_GLSL = `
 		gl_FragColor.a = 1.52 + celN;
 	#elif defined( CEL_SOFT )
 		gl_FragColor.a = 0.4;
+	#elif defined( CEL_LAMP )
+		gl_FragColor.a = 0.52 + celN;
 	#else
-		gl_FragColor.a = 1.02 + celN;
+		gl_FragColor.a = CEL_BASE + celN;
 	#endif
 	}
 	#endif`;
@@ -117,6 +119,7 @@ const LIGHT_GLSL = `
 			// modelo; y con la misma luz, la que hacen la visera, la barbilla y los brazos
 			lit = celCut( dot( normal, celKey ), 0.06 ) * celOwn( celP, normal );
 			vec3 full = ( amb + key + lamps ) * RECIPROCAL_PI;
+			full = mix( full, vec3( dot( full, vec3( 0.3, 0.5, 0.2 ) ) ), 0.45 * clamp( ( full.b - full.r ) / max( full.b, 0.01 ), 0., 1. ) );   // de noche la piel se quedaba gris violeta: el azul de la luna, a medias
 			full *= clamp( 0.74 / max( dot( full, vec3( 0.3, 0.5, 0.2 ) ), 0.01 ), 1., 1.9 );   // de noche se tiñe de azul, pero al personaje se le ve la cara: en los dibujos nadie se queda a oscuras
 			float top = max( full.r, max( full.g, full.b ) ); if ( top > 1.12 ) full *= ( 1.12 + ( top - 1.12 ) * 0.25 ) / top;
 			reflectedLight.directDiffuse = diffuseColor.rgb * full * mix( CEL_SHADE, vec3( 1. ), lit );
@@ -151,6 +154,7 @@ export function installCel() {
     const a = f.search(/#include <lights_(?:physical|toon|lambert|phong)_fragment>/), end = "#include <lights_fragment_end>", b = f.indexOf(end);
     if (a > 0 && b > a) f = f.slice(0, a) + LIGHT_GLSL + f.slice(b + end.length);
     if (a > 0) f = f.replace("void main() {", `${HELP_GLSL}\nvoid main() {`);
+    f = `#define CEL_BASE ${/uniform vec3 emissive/.test(f) ? "( max( emissive.r, max( emissive.g, emissive.b ) ) > 0.34 ? 0.52 : 1.02 )" : "1.02"}\n${f}`;
     f = f.replace("#include <dithering_fragment>", `#include <dithering_fragment>${ID_GLSL}`);
     l.fragmentShader = f; }
 }

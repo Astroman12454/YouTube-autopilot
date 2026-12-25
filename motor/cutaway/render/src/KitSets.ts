@@ -23,19 +23,22 @@ import { finishPlainRoom, finishWall, deckFloor, floorKind, softGreen } from "./
 import { frondGeo, leafShape, puff, puffGeo, rockGeo } from "./FxShapes";
 import { anyCar, buildCar } from "./Cars";
 import { snowCaps } from "./Snow";
+import { ownMode } from "./Sky";
 import * as PC from "./Pieces";
 import * as PS from "./Pieces2";
 import * as PZ from "./Pieces3";
 import * as PO from "./Pieces7";
 import * as PM from "./Pieces8";
 import * as P9 from "./Pieces9";
+import { menuBoard, menuFor, menuSize } from "./Boards";
+import { streetLife } from "./StreetLife";
 import * as WT from "./Water";
 import { goodsOf, lightCone, screenArt, signDoodle } from "./Shops";
 import * as PV from "./Pieces4";
 import * as P5 from "./Pieces5";
 import * as PW from "./Pieces6";
 import { cartoonCrowd } from "./Audience";
-import { screenShow, showFor, type Show } from "./ScreenShows";
+import { screenShow, showBehind, showFor, type Show } from "./ScreenShows";
 import { paintPlate, freshPosters } from "./Art";
 import { noise } from "./Natural";
 import { heap } from "./Heaps";
@@ -59,7 +62,7 @@ export const freshBeat = () => { Object.assign(BEAT, { on: false, x: 0, z: 0, bt
 export type CrowdUp = ((t: number) => void) & { crowd?: boolean };
 
 export type KitPlace = {
-  name: string; desc: string; indoor: boolean; /** sustituye a uno hecho a mano con el mismo nombre */ remake?: boolean; deep?: boolean; size?: "arena";
+  name: string; desc: string; indoor: boolean; /** sustituye a uno hecho a mano con el mismo nombre */ remake?: boolean; deep?: boolean; /** medio ancho de la sala (m), si es estrecha (un vagón) */ hx?: number; size?: "arena";
   finish?: RoomFinish | "plain";
   wall?: string; side?: string; ceil?: string; floor?: string; floorTex?: [string, string, string]; ground?: string;
   sky?: [string, string]; horizon?: string; light?: [string, string, string, number]; windows?: boolean; ceilH?: number;
@@ -88,7 +91,7 @@ export function installKitSets(A: O) {
     const own = !!A.SETS[name]; if (own && !p.remake) throw new Error(`kit_places: ${name} ya existe como escenario hecho a mano`);   // `remake`: sustituye al de diciembre, que se quedó soso; conserva su cámara (la usan sus variantes)
     const cam0 = own ? A.CAMS[name] : undefined, sun0 = own ? A.SUN[name] : undefined;
     const huge = p.size === "arena";   // pabellón/estadio cubierto: sala enorme (30 × 35 m, techo alto) para gradas profesionales
-    const deep = !!p.deep || huge, z0 = huge ? -26 : deep ? -12.2 : -3.2, hx = huge ? 15 : deep ? 6.5 : 5.5;
+    const deep = !!p.deep || huge, z0 = huge ? -26 : deep ? -12.2 : -3.2, hx = p.hx ?? (huge ? 15 : deep ? 6.5 : 5.5);
     if (p.indoor) {
       A.ROOMS[name] = { hx, z0, z1: 9.4, ceil: p.ceilH ?? (huge ? 17 : deep ? 4.6 : 4.0), side: hex(p.side ?? p.wall, 0xe8e0cc), ceilC: hex(p.ceil, 0xf4f2ec) };
       A.INDOOR.add(name);
@@ -155,6 +158,7 @@ function wallTint(A: O, wall: number, sign: number | null): number {
 }
 /** Cortinas de las casas: una por habitación (pared y suelo), para que sea la misma en todos los sitios de la historia. */
 const UNDER_SILL = /^(plant|heart|mega_gift|figure|actor|balloon|trash_can|bench|chair|stool|armchair|sofa|table|desk_pc|rug|coat_rack|suitcase|candle_table|water_cooler|crib|bed|presents|family_table|holiday_table|date_table|school_desk)$/;   // más bajo que el alféizar (o tan fino que no tapa)
+const HOME_ROOM = /living ?room|bedroom|kitchen|\bden\b|hotel room|nursery|attic|basement|hallway|front door|apartment|\bhome\b|\bhouse\b/i, NIGHT_ROOM = /\bnight\b|midnight|moonlit|\b(?:1[12]|[1-5]) ?a\.?m\b|\bdark\b/i;
 const CURTAINS = [0xd8584a, 0x3f7fb8, 0xe0a83a, 0x4f9a68, 0x8a5fb0];
 function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   const { Kit, THREE } = A;
@@ -178,7 +182,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     if (p.windows) winAt.push(...winX);
     const wh = p.size === "arena" ? 18 : 10;   // sala enorme: la pared del fondo llega al techo alto
     if (p.windows && winX.length) { const back = A.wallWithHoles(k, 2 * hx + 3, wh, z0, wall, winX.map((x) => [x, has("cel_look") && !deep ? 1.62 : 1.75, deep ? 1.5 : 1.3, 1.3]), undefined,
-      /\b(living ?room|bedroom|den|nursery|dining ?room|hotel|home|house|grandma|apartment|lounge)\b/i.test(p.desc ?? "") && !/office|kitchen|firehouse|white house/i.test(p.desc ?? "") ? CURTAINS[Math.abs(Math.round(hex(p.wall, 0) * 7 + hex(p.floor, 0))) % CURTAINS.length] : undefined);
+      /\b(living ?room|bedroom|den|nursery|dining ?room|hotel|home|house|grandma|apartment|lounge)\b/i.test(p.desc ?? "") && !/office|kitchen|firehouse|white house/i.test(p.desc ?? "") ? CURTAINS[Math.abs(Math.round(hex(p.wall, 0) * 7 + hex(p.floor, 0))) % CURTAINS.length] : undefined, /christmas|snow|santa|winter/i.test(p.desc ?? ""));
       // de noche, por la ventana se ve la noche (25-12-2026: «dark kitchen at midnight, moonlit window» con sol y césped)
       if (has("cel_look") && /\bnight\b|midnight|moonlit|\b(1[12]|[1-5]) ?a\.?m\b/i.test(p.desc ?? "") && !p.props.some((q) => q[0] === "night_window")) winX.forEach((x) => { const g = k.group(x, 0, z0 + 0.08); g.userData.air = true; nightWindow(k, g, { hole: true, snow: /christmas|snow|santa|winter/i.test(p.desc ?? "") }); });
       // 24-12-2026: las salas CON ventanas se quedaban sin acabado y su suelo llevaba la textura de la calle (tierra con manchas de dos metros, losas de hormigón con grietas)
@@ -214,24 +218,31 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
       } else k.focus = A.label(k, [p.sign[0]], w, 0.6, p.sign[1], p.sign[2], x, y, z0 + 0.16);
     }
   } else {
-    const gnd = softGreen(hex(p.ground, 0x7cc95a)); k.light(); k.ground(gnd);
+    // la calle descrita de noche tenía el cielo oscuro y la luz del mediodía (25-12-2026): ahora lleva la luz de la noche, y su suelo, que ya venía pintado de oscuro, sube para no quedarse en negro
+    const dusky = has("cel_look") && !!p.sky && /\bnight\b/i.test(p.desc ?? "") && ownMode(p.sky[0], p.sky[1]) === "night", up = (c: number) => { if (!dusky) return c; const q = new THREE.Color(c), h = { h: 0, s: 0, l: 0 }; q.getHSL(h); return h.l < 0.46 ? q.setHSL(h.h, h.s * 0.7, 0.46 - (0.46 - h.l) * 0.22).getHex() : c; };
+    if (dusky) k.s.userData.noche = "sky"; const gnd = up(softGreen(hex(p.ground, 0x7cc95a))); k.light(); k.ground(gnd);
     A.skyDome(k, p.sky?.[0] ?? "#5aa8e8", p.sky?.[1] ?? "#dff1ff", true, { text: `${name} ${p.desc ?? ""}${BARRIO(p) ? " neighborhood" : ""}`, ground: gnd, seed: [...name].reduce((a: number, ch: string) => a * 31 + ch.charCodeAt(0) | 0, 7) >>> 0 });
-    if (p.floor) { const fl = A.flat(k, hex(p.floor, 0x9a9a9e), 90, 60, 0, 0.008, -12);   // explanada (plaza, pista…) hasta detrás de la cámara
+    if (p.floor) { const fl = A.flat(k, up(hex(p.floor, 0x9a9a9e)), 90, 60, 0, 0.008, -12);   // explanada (plaza, pista…) hasta detrás de la cámara
       if (/cruise ?ship|\b(deck|dock|pier|boardwalk)\b/i.test(`${name} ${p.desc ?? ""}`) && floorKind(hex(p.floor, 0x9a9a9e)) === "wood") deckFloor(fl, 90, 60); }
     // cartel del sitio: Toon3D.fitPole lo mete en plano (a x −4,6 no salía casi nunca en el central)
     if (p.sign) { const sx = p.signX ?? -4.6; const g = k.solid(k.group(sx, 0, -5.4), "pole"); if (p.signX === undefined || p.name === "motel") g.userData.poleSign = true; [-0.9, 0.9].forEach((xx) => k.box(0.16, 2.8, 0.1, 0x6a6e76, xx, 1.4, 0, 0.02, g));
       k.box(2.8, 0.85, 0.12, 0x3a3a40, 0, 3.1, 0, 0.02, g); k.focus = A.label(k, [p.sign[0]], 2.6, 0.7, p.sign[1], p.sign[2], sx, 3.1, -5.33); g.userData.placeSign = true; k.focus!.removeFromParent(); k.focus!.position.set(0, 3.1, 0.07); g.add(k.focus!); }
   }
+  // la casa que el guion describe de noche («dark kitchen at 3 AM», «living room at night») se ve de noche sin pedirlo (25-12-2026): salía con la luz de las cuatro de la tarde
+  if (p.indoor && has("cel_look") && HOME_ROOM.test(p.desc ?? "") && NIGHT_ROOM.test(p.desc ?? "") && !/party|neon|rgb|purple|haze|studio|infomercial|swat|cops/i.test(p.desc ?? "")) k.s.userData.noche = /\bdark\b|moonlit|asleep|lights? (?:off|out)/i.test(p.desc ?? "") ? "dark" : "lamp";
   ROOM = p.indoor ? { z0, hx, win: winAt, cloth: CURTAINS[Math.abs(Math.round(hex(p.wall, 0) * 3 + hex(p.floor, 0))) % CURTAINS.length], snow: /christmas|snow|santa|winter|blizzard/i.test(p.desc ?? "") } : null; SNOWY = !p.indoor && surfaceOf(`${p.name} ${p.desc ?? ""}`, false, hex(p.ground, 0x7cc95a), p.floor ? hex(p.floor, 0x9a9a9e) : undefined) === "snow";
   PLACE = `${p.name} ${p.desc ?? ""}`;   // las pantallas echan lo que toca en este sitio
   const tuck = !!p.indoor && !deep && !p.size && hx > 2.8;
   const fixed = ASIDE.get(name), made: Placed[] = [], sight = !fixed && k.s?.children && A.baseCam ? sightOf(A, name) : undefined;
-  for (const pr of tuck ? [...p.props].sort((a, b) => Math.abs(a[1]) - Math.abs(b[1])) : p.props) {   // primero lo del centro, luego los lados
+  // en una sala honda (gimnasio, museo, vestíbulo…) la mitad de lo suyo estaba a ±4–6 m y el plano vertical enseña ±2,3 en medio y ±3,5 al fondo: se veía la pared y un banco del
+  // relleno. Lo que cae fuera entra hasta que se ve entero (25-12-2026); lo pegado a las paredes de los lados se queda en su pared.
+  const stand0 = (A.CAMS[name]?.stand as number | undefined) ?? 0.8, pull = !!p.indoor && deep && !p.size && hx > 2.8 && has("cel_look") && (p as O).dress !== false, seenAt = (z: number) => (1.6 * (8.45 + stand0 - z)) / 8.45;
+  for (const pr of tuck || pull ? [...p.props].sort((a, b) => Math.abs(a[1]) - Math.abs(b[1])) : p.props) {   // primero lo del centro, luego los lados
     const [kind, x, z, ry, o1] = pr;
     const f = PROPS[kind];
     if (!f) throw new Error(`${name}: objeto «${kind}» no existe en el kit (KitSets.ts → PROPS)`);
     const o = kind === "plant" ? { v: Math.abs(Math.round(x * 7 + z * 3)) % 3, ...(o1 ?? {}) } : o1;   // la misma planta aunque se arrime (su tamaño ya está medido)
-    const X = fixed ? fixed.get(pr) ?? x : tuck && Math.abs(x) >= 2.2 && z > z0 && z < -0.9 && !o?.stay ? tuckIn(A, k, f, x, z, ry ?? 0, o ?? {}, z0, sight) : x;   // en vertical solo se ven ±2 m: lo propio del sitio, arrimado al centro
+    const X = fixed ? fixed.get(pr) ?? x : tuck && Math.abs(x) >= 2.2 && z > z0 && z < -0.9 && !o?.stay ? tuckIn(A, k, f, x, z, ry ?? 0, o ?? {}, z0, sight) : pull && Math.abs(x) >= 1.8 && z > z0 && z < -0.9 && Math.abs(ry ?? 0) < 1.2 && !o?.stay ? tuckIn(A, k, f, x, z, ry ?? 0, o ?? {}, z0, sight, seenAt(z)) : x;   // en vertical solo se ven ±2 m: lo propio del sitio, arrimado al centro
     const Z = kind === "neon" && p.indoor && !ry && z - z0 < 0.32 ? z0 + 0.3 : z;   // colgado de la pared, no dentro de ella (salía a rayas)
     const n0 = k.s?.children?.length ?? 0;
     withFaceLife(k, Math.round(x * 7 + z * 13), () => f(A, k, X, Z, ry ?? 0, o ?? {}), BEAT);
@@ -249,6 +260,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   dress(A, k, PROPS, p as unknown as { name: string; desc: string; dress?: boolean; props: unknown[]; windows?: boolean }, { indoor: !!p.indoor, hx, z0, stand: cam?.stand ?? 0.8 });
   if (p.indoor && k.s) for (const o of [...k.s.children] as O[]) if (o.name === "cuadro") clearSign(A, k, o, cam?.pos ?? [0, 1.5, 8.5]);   // ni un cuadro asomando por debajo del menú
   if (p.indoor) hideBehind(A, k, z0, cam?.pos ?? [0, 1.5, 8.5]);
+  if (!p.indoor && k.s && has("cel_look")) { const text = `${p.name} ${p.desc ?? ""}`; k.s.userData.vida = streetLife(A, k, p as unknown as { name: string; desc?: string; life?: boolean }, text, surfaceOf(text, false, hex(p.ground, 0x7cc95a), p.floor ? hex(p.floor, 0x9a9a9e) : undefined), [...p.name].reduce((q, ch) => (q * 31 + ch.charCodeAt(0)) >>> 0, 11) % 9973, { pos: cam?.pos, stand: cam?.stand ?? 0.8 }, A.baseCam ? A.baseCam(name) : undefined); }   // coches al fondo, mariposas, ardilla, luciérnagas y globo (25-12-2026)
   if (SNOWY && k.s) snowCaps(k);   // coches, bancos, vallas, letreros y árboles también con nieve
   if (k.s?.children) listPieces(A, k);
   return A.camera(k, name);
@@ -314,7 +326,7 @@ function seatSigns(A: O, k: O, name: string, made: Placed[], room: { z0: number;
   const put = (objs: O[], [dx, dy, sc, w2]: Seat, isMain: boolean) => objs.forEach((o) => {
     if (isMain && w2 && two) { const n = two.make(w2); n.position.copy(o.position); n.userData = { ...o.userData, tw: w2, th: signHeight(2) }; k.s.remove(o); k.s.add(n); if (k.focus === o) k.focus = n; main = n; o = n; }
     if (isMain) { o.position.x += dx; o.position.y += dy; o.scale.multiplyScalar(sc); return; }
-    const w = new THREE.Group(); w.position.set(dx, dy, 0); w.userData = { ...o.userData }; ["texto", "tw", "th", "sign"].forEach((q) => delete w.userData[q]); ["kind", "wallSign"].forEach((q) => delete o.userData[q]); w.name = o.name; k.s.remove(o); w.add(o); k.s.add(w); });   // envuelta: si la pieza se mueve sola, sigue moviéndose desde aquí
+    const w = new THREE.Group(); if (sc !== 1) { const m = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); w.scale.set(sc, sc, 1); dx += m.x * (1 - sc); dy += m.y * (1 - sc); } w.position.set(dx, dy, 0); w.userData = { ...o.userData }; ["texto", "tw", "th", "sign"].forEach((q) => delete w.userData[q]); ["kind", "wallSign"].forEach((q) => delete o.userData[q]); w.name = o.name; k.s.remove(o); w.add(o); k.s.add(w); });   // envuelta: si la pieza se mueve sola, sigue moviéndose desde aquí
   const known = SEATS.get(name), seat = known ?? new Map<number, Seat>(); if (!known) SEATS.set(name, seat);
   if (!known) {
     k.s.updateMatrixWorld(true);
@@ -340,7 +352,7 @@ function seatSigns(A: O, k: O, name: string, made: Placed[], room: { z0: number;
       const score = (f: O, dx: number, dy: number, sc: number) => { let ok = 0, cut = 0; const lim = 0.1 * f.pts.length; for (const q of f.pts) { const n = mv(q, dx, dy, sc).project(cam); if (Math.abs(n.x) > 0.95) { if (++cut > lim) return -1; continue; } if (n.y > TOP) continue; if (front.some((r) => n.x > r.u0 && n.x < r.u1 && n.y > r.v0 && n.y < r.v1)) { if (++cut > lim) return -1; continue; } ok += 1 - hid(n.x, n.y); } return ok / f.pts.length; };   // a medias detrás de un mueble queda peor que detrás del titular
       const fits = (f: O, dx: number, dy: number, sc: number) => { if (mv(new THREE.Vector3(c.x, f.box.max.y, zc), dx, dy, sc).project(cam).y > 0.316) return false; const b = new THREE.Box3(mv(f.box.min, dx, dy, sc), mv(f.box.max, dx, dy, sc)); if (room.indoor && (b.min.y < 1.0 || b.max.x > room.hx - 0.1 || b.min.x < 0.1 - room.hx)) return false; if (pole) { b.expandByScalar(0.06); if (alive.some((q) => q.intersectsBox(b)) || (whole ??= pieces.map((q) => hull(q.parts))).some((q) => !q.isEmpty() && q.intersectsBox(b))) return false; } else b.expandByScalar(-0.012); return !rest.some((q) => q.b.intersectsBox(b)); };
       const now = Math.max(0, score(forms[0], 0, 0, 1)); let best: Seat | null = null, form = forms[0], top = now + 0.14; if (now > 0.86) continue;
-      for (const f of forms) for (const sc of j.i < 0 ? [1, 0.85, 0.72, 0.6, 0.5] : [1]) for (let a = -15; a <= 15; a++) for (let b = 0; b <= 16; b++) { const dx = pole ? 0.25 * a - c.x : 0.2 * a, dy = -0.1 * b, r = score(f, dx, dy, sc) - 0.035 * Math.abs(pole ? 0 : dx) - 0.03 * Math.abs(dy) - 0.35 * (1 - sc) - (f.w2 ? 0.03 : 0); if (r > top && fits(f, dx, dy, sc)) { top = r; form = f; best = f.w2 ? [+dx.toFixed(2), +dy.toFixed(2), sc, f.w2] : [+dx.toFixed(2), +dy.toFixed(2), sc]; } }
+      for (const f of forms) for (const sc of j.i < 0 ? [1, 0.85, 0.72, 0.6, 0.5] : j.objs[0].userData.carta ? [1, 0.88, 0.76] : [1]) for (let a = -15; a <= 15; a++) for (let b = 0; b <= 16; b++) { const dx = pole ? 0.25 * a - c.x : 0.2 * a, dy = -0.1 * b, r = score(f, dx, dy, sc) - 0.035 * Math.abs(pole ? 0 : dx) - 0.03 * Math.abs(dy) - 0.35 * (1 - sc) - (f.w2 ? 0.03 : 0); if (r > top && fits(f, dx, dy, sc)) { top = r; form = f; best = f.w2 ? [+dx.toFixed(2), +dy.toFixed(2), sc, f.w2] : [+dx.toFixed(2), +dy.toFixed(2), sc]; } }
       if (best) { seat.set(j.i, best); const [bx, by, bs] = best; j.parts = (form.w2 ? [{ b: form.box, r: j.parts[0].r }] : j.parts).map((q) => { const b = new THREE.Box3(mv(q.b.min, bx, by, bs), mv(q.b.max, bx, by, bs)); return { b, r: S.rect(S.corners(b)) }; }); if (j.i >= 0) pieces[j.i].parts = j.parts; }
     }
   }
@@ -353,14 +365,14 @@ function seatSigns(A: O, k: O, name: string, made: Placed[], room: { z0: number;
 /** LO PROPIO DEL SITIO, A LA VISTA (24-12-2026, repaso de los 468 escenarios): en unas 60 salas las piezas que dicen dónde estamos (el horno de la
  *  pizzería, los espejos de la peluquería, el piano de la casa encantada) estaban a ±3,5 m y el plano vertical solo enseña ±2 m en la pared
  *  del fondo: se veía una planta y una pared. Cada pieza de los lados se arrima al centro todo lo que puede sin tocar a las demás. */
-function tuckIn(A: O, k: O, f: PropFn, x: number, z: number, ry: number, o: O, z0: number, sight?: ReturnType<typeof sightOf>): number {
+function tuckIn(A: O, k: O, f: PropFn, x: number, z: number, ry: number, o: O, z0: number, sight?: ReturnType<typeof sightOf>, /** sala honda: hasta dónde se ve a esa distancia; solo entra lo que haga falta para verse entero */ lim?: number): number {
   const { THREE } = A, sg = Math.sign(x), n0 = k.s.children.length, u0 = k.ups.length, foc = k.focus;
   try { f(A, k, x, z, ry, o); } catch { return x; }
   const fresh = k.s.children.slice(n0) as O[], me = new THREE.Box3(); fresh.forEach((c) => { c.updateMatrixWorld(true); me.union(new THREE.Box3().setFromObject(c)); });
-  const mine = sight ? sight.parts(fresh) : []; fresh.forEach((c) => c.removeFromParent()); k.ups.length = u0; k.focus = foc; if (me.isEmpty()) return x;
+  const mine = sight ? sight.parts(fresh) : []; fresh.forEach((c) => c.removeFromParent()); k.ups.length = u0; k.focus = foc; if (me.isEmpty() || lim !== undefined && fresh.some((c) => ["mascot", "crowd", "person", "animal"].includes(c.userData.kind))) return x;   // lo que baila o salta se queda donde se probó
   const signs = sight ? sight.signs(k.s.children as O[]) : [], clearOf = (d: number) => !signs.length || (() => { const rs = mine.map((q) => sight!.rect(sight!.corners(q.b, d))); return !signs.some((r) => sight!.covers(r, rs) >= 4); })();   // ni por delante de un cartel (el carrito de maletas del aeropuerto, 24-12-2026)
   const others: O[] = []; for (const c of k.s.children as O[]) { if (!c.userData.kind) continue; c.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(c); if (!b.isEmpty()) others.push(b); }
-  const inner = sg > 0 ? me.min.x : -me.max.x, least = z < -1.7 ? 0.35 : 1.1;   // la fila de delante no se mete detrás del protagonista
+  const inner = sg > 0 ? me.min.x : -me.max.x, wide = me.max.x - me.min.x, least = lim !== undefined ? Math.max(z < -4 ? 0.7 : 1.25, lim - Math.min(wide, 2.6)) : z < -1.7 ? 0.35 : 1.1; if (lim !== undefined && inner < lim - 0.75 * Math.min(wide, 1.3)) return x;   // la fila de delante no se mete detrás del protagonista
   for (let to = least; to < inner - 0.05; to += 0.1) { const d = -sg * (inner - to), b = me.clone().translate(new THREE.Vector3(d, 0, 0)).expandByScalar(0.07); if (b.min.z < z0 + 0.1) b.min.z = z0 + 0.1; if (!others.some((q) => q.intersectsBox(b)) && clearOf(d)) return x + d; }
   return x;
 }
@@ -413,6 +425,8 @@ export function focusWords(bg: string): string[] {
   return out;
 }
 const G = (k: O, x: number, z: number, ry: number, kind: string) => { const g = k.solid(k.group(x, 0, z), kind); g.rotation.y = ry; return g; };
+/** Pieza que alumbra de noche en casa (Paint.nightLamps): hasta dónde (m), a qué altura, cuánto por delante; `cool`, luz fría (nevera, tele); `lamp`, se apaga con las luces. */
+const glows = <T extends O>(g: T, r: number, y: number, z = 0.3, kind: "" | "cool" | "lamp" = ""): T => { g.userData.luz = { r, y, z, cool: kind === "cool", lamp: kind === "lamp" }; return g; };
 /** Número fijo por el sitio que ocupa: dos piezas iguales de un mismo escenario salen distintas, y siempre igual en cada fotograma. */
 const seedAt = (x: number, z: number) => Math.abs(Math.round(x * 3 + z * 7));
 const legs4 = (k: O, g: O, w: number, d: number, h: number, c: number, t = 0.05) =>
@@ -577,8 +591,8 @@ export const PROPS: Record<string, PropFn> = {
   pixel_hill(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "rock"); const s = o.s ?? 1, c = C(o, "c", 0x4ab84a);
     [[3.2, 0.8, 0], [2.2, 1.6, 0], [1.2, 2.4, 0]].forEach(([w, h]) => k.box(w * s, h * s, 2 * s, c, 0, h * s / 2, 0, 0.04, g)); },
   // ---- guerra del amigo invisible (Earl, 16-12-2026): árbol, vela, sacos terreros y catapulta de pastel de frutas
-  xmas_tree(A, k, x, z, ry, o) { PZ.xmasTree(A, k, G(k, x, z, ry, "prop"), o.s ?? 1, seedAt(x, z)); },
-  candle_table(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "table"); k.cyl(0.42, 0.42, 0.06, 0xf4f4f2, 0, 0.8, 0, g, 24); k.cyl(0.05, 0.05, 0.8, 0x6a6e76, 0, 0.4, 0, g, 8); k.cyl(0.28, 0.3, 0.04, 0x6a6e76, 0, 0.02, 0, g, 16);
+  xmas_tree(A, k, x, z, ry, o) { PZ.xmasTree(A, k, glows(G(k, x, z, ry, "prop"), 1.7 * (o.s ?? 1), 1.1 * (o.s ?? 1)), o.s ?? 1, seedAt(x, z)); },
+  candle_table(A, k, x, z, ry, o) { const g = glows(G(k, x, z, ry, "table"), 1.4, 1.1, 0); k.cyl(0.42, 0.42, 0.06, 0xf4f4f2, 0, 0.8, 0, g, 24); k.cyl(0.05, 0.05, 0.8, 0x6a6e76, 0, 0.4, 0, g, 8); k.cyl(0.28, 0.3, 0.04, 0x6a6e76, 0, 0.02, 0, g, 16);
     k.cyl(0.2, 0.2, 0.42, C(o, "c", 0xf2b0c0), 0, 1.04, 0, g, 24); k.cyl(0.215, 0.215, 0.05, 0xd8a838, 0, 1.27, 0, g, 24); k.box(0.24, 0.17, 0.02, 0xffffff, 0, 1.03, 0.2, 0.004, g);
     const f = glow(A, k.ball(0.07, 0xffc41a, 0, 1.39, 0, g), 0xffc41a, 1.0); f.scale.set(0.8, 1.6, 0.8); k.ups.push((t: number) => { f.scale.set(0.8 + 0.08 * Math.sin(t * 11), 1.6 + 0.25 * Math.sin(t * 8), 0.8); }); },
   sandbags(A, k, x, z, ry, o) { const w = o.w ?? 3.2, rows = o.rows ?? 3, g = G(k, x, z, ry, "barrier"); const n = Math.max(2, Math.round(w / 0.55));
@@ -595,13 +609,7 @@ export const PROPS: Record<string, PropFn> = {
     [-0.1, 0.1].forEach((s) => k.box(0.05, 0.7, 0.06, 0x6a6e76, s, 1.0, 0.41, 0.015, g)); glow(A, k.box(0.46, 0.6, 0.02, 0x3ad0ff, 0.32, 1.48, 0.39, 0.01, g), 0x3ad0ff, 0.7);
     const eye = k.group(0.32, 1.5, 0.41, g); [-0.09, 0.09].forEach((s) => k.ball(0.05, 0x14101c, s, 0.06, 0, eye)); k.box(0.22, 0.035, 0.02, 0x14101c, 0, -0.12, 0, 0.008, eye);
     if (o.chain) { [0.95, 1.2].forEach((y, i) => { const b = k.box(1.28, 0.07, 0.04, 0x8a8e96, 0, y, 0.45, 0.02, g); b.rotation.z = i ? 0.12 : -0.12; }); k.box(0.22, 0.24, 0.1, 0xf2c84a, 0, 1.07, 0.5, 0.03, g); } },
-  food_shelf(A, k, x, z, ry, o) { const w = o.w ?? 2.6, g = G(k, x, z, ry, "shelf"), seed = o.seed ?? 0; [-1, 1].forEach((s) => k.box(0.07, 2.3, 0.55, 0xdfe8ee, s * w / 2, 1.15, 0, 0.01, g));
-    for (let l = 0; l < 3; l++) { const y = 0.25 + l * 0.75; k.box(w, 0.05, 0.58, 0xbfe6f2, 0, y, 0, 0.01, g); const n = Math.floor(w / 0.42);
-      for (let i = 0; i < n; i++) { const px = -w / 2 + 0.28 + i * ((w - 0.35) / n), t = (l * 3 + i + seed) % 4;
-        if (t === 0) { k.box(0.22, 0.4, 0.22, 0xf8f8f8, px, y + 0.23, 0, 0.02, g); k.box(0.225, 0.12, 0.225, 0x2a6ad6, px, y + 0.22, 0, 0.01, g); }
-        else if (t === 1) { k.cyl(0.12, 0.12, 0.3, 0xd6262e, px, y + 0.18, 0, g, 14); k.cyl(0.06, 0.06, 0.06, 0xf2f2ee, px, y + 0.36, 0, g, 10); }
-        else if (t === 2) { const q = k.box(0.3, 0.2, 0.26, 0xf2c84a, px, y + 0.13, 0, 0.03, g); q.rotation.y = 0.4; }
-        else { [-0.08, 0.08].forEach((e) => k.ball(0.09, 0x4caf50, px + e, y + 0.12, 0, g)); } } } void A; },
+  food_shelf(A, k, x, z, ry, o) { P9.foodShelf(k, G(k, x, z, ry, "shelf"), o.w ?? 2.6, o.seed ?? 0); void A; },
   cheese_table(A, k, x, z, ry, o) { const w = o.w ?? 2.2, g = G(k, x, z, ry, "table"); k.box(w, 0.06, 0.8, 0xd6262e, 0, 0.78, 0, 0.02, g); legs4(k, g, w - 0.1, 0.7, 0.76, 0x8a5a34, 0.06);
     const n = Math.floor(w / 0.42); for (let i = 0; i < n; i++) { const px = -w / 2 + 0.25 + i * ((w - 0.45) / Math.max(1, n - 1)); for (let j = 0; j < 1 + (i % 3 === 1 ? 1 : 0); j++) { k.cyl(0.17, 0.17, 0.13, 0xf2c84a, px, 0.875 + j * 0.135, 0, g, 16); k.ball(0.028, 0xd8a020, px + 0.06, 0.945 + j * 0.135, 0.08, g); } }
     k.box(0.5, 0.3, 0.04, 0xf2f2ee, 0, 0.55, 0.42, 0.01, g); A.label(k, [o.text ?? "$1"], 0.44, 0.24, "#f2f2ee", "#1d1d22", x + Math.sin(ry) * 0.45, 0.55, z + Math.cos(ry) * 0.45, ry); },
@@ -666,9 +674,12 @@ export const PROPS: Record<string, PropFn> = {
       k.ups.push((t: number) => { piv.rotation.z = 0.5 * Math.sin(t * 1.3 + i * 1.7); piv.rotation.x = 0.35 + 0.25 * Math.sin(t * 0.9 + i); }); } },
   speaker_stack(A, k, x, z, ry, o) { PZ.speakerStack(A, k, G(k, x, z, ry, "speaker"), o.n ?? 3, seedAt(x, z)); },
   dj_booth(A, k, x, z, ry, o) { PC.djBooth(A, k, G(k, x, z, ry, "counter"), o.text ?? "DJ"); },
-  dance_floor(A, k, x, z, ry, o) { const w = o.w ?? 6, d = o.d ?? 4, cs = [0xff3ad0, 0x3ad0ff, 0xffd23a, 0x7a3aff, 0x3aff7a]; const tiles: [O, number][] = [];
-    for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) { const m = A.flat(k, cs[(i + j) % cs.length], 0.94, 0.94, x - w / 2 + 0.5 + i, 0.015, z - d / 2 + 0.5 + j); m.material = A.T(cs[(i + j) % cs.length], 0.6); tiles.push([m, i * 3 + j * 7]); }
-    k.ups.push((t: number) => { const s = Math.floor(t * 2.5); tiles.forEach(([m, q]) => { m.material = A.T(cs[(q + s) % cs.length], 0.6); }); }); void ry; },
+  /** PISTA DE BAILE (rehecha el 25-12-2026: 54 planchas sueltas de colores fijos, y él bailaba en el suelo liso de delante). Baldosas de luz con las esquinas redondas sobre un marco oscuro; dos veces por
+   *  segundo se encienden otras: unas de color y otras apagadas. Una malla por color. */
+  dance_floor(A, k, x, z, ry, o) { const { THREE } = A, w = o.w ?? 6, d = o.d ?? 4, cs = [0xff4ad0, 0x35c8ff, 0xffd23a, 0x8a4aff, 0x2e2454], n = Math.round(w) * Math.round(d), N = Math.round(w), g = k.group(x, 0, z); g.userData.air = g.userData.decor = true; void ry;
+    const base = A.flat(k, 0x15102a, w + 0.16, d + 0.16, x, 0.01, z); base.material = A.T(0x15102a); const e = 0.46, r = 0.1, sh = new THREE.Shape(); sh.moveTo(-e + r, -e); sh.lineTo(e - r, -e); sh.quadraticCurveTo(e, -e, e, -e + r); sh.lineTo(e, e - r); sh.quadraticCurveTo(e, e, e - r, e); sh.lineTo(-e + r, e); sh.quadraticCurveTo(-e, e, -e, e - r); sh.lineTo(-e, -e + r); sh.quadraticCurveTo(-e, -e, -e + r, -e);
+    const geo = new THREE.ShapeGeometry(sh, 5).rotateX(-Math.PI / 2), M = new THREE.Matrix4(), L = cs.map((c, i) => { const im = new THREE.InstancedMesh(geo, A.T(c, i === 4 ? 0.1 : 0.62), n); im.receiveShadow = true; im.frustumCulled = false; im.userData.plane = im.userData.decor = im.userData.air = true; g.add(im); return im; });
+    let was = -1; k.ups.push((t: number) => { const s = Math.floor(t * 2); if (s === was) return; was = s; const cnt = cs.map(() => 0); for (let i = 0; i < n; i++) { const q = i % N, v = Math.floor(i / N), h = Math.abs(Math.sin(q * 12.9898 + v * 78.233 + s * 37.719) * 43758.5453) % 1, c = h < 0.36 ? 4 : Math.floor(((h - 0.36) / 0.64) * 4); M.makeTranslation(q - w / 2 + 0.5, 0.016, v - d / 2 + 0.5); L[c].setMatrixAt(cnt[c]++, M); } L.forEach((im: O, i: number) => { im.count = cnt[i]; im.instanceMatrix.needsUpdate = true; }); }); },
   disco_ball(A, k, x, z, ry, o) { const y = o.y ?? 3.2; const g = k.group(x, y, z); g.userData.air = true; k.box(0.02, (o.ceil ?? 4.6) - y, 0.02, 0x8a8e96, 0, ((o.ceil ?? 4.6) - y) / 2, 0, 0.001, g);
     const b = PC.mirrorBall(k, g, o.r ?? 0.45); k.ups.push((t: number) => { b.rotation.y = t * 1.2; }); void ry; void A; },
   neon(A, k, x, z, ry, o) { const w = o.w ?? 2.4, h = o.h ?? 0.8; const g = k.group(x, o.y ?? 2.6, z); g.userData.air = true; g.userData.wallSign = true;   // como los demás letreros: si cae detrás del titular, se quita en ese plano
@@ -1124,7 +1135,8 @@ export const PROPS: Record<string, PropFn> = {
     const scr = glow(A, k.box(w, h, 0.02, C(o, "c", 0xdff0ff), 0, o.y ?? 2.4, 0.07, 0.005, g), C(o, "c", 0xdff0ff), 0.8);
     if (!o.movie && !o.text) onScreen(A, k, g, w, h, 0, o.y ?? 2.4, 0.085, (o.show as Show | undefined) ?? showFor(PLACE), Math.round(Math.abs(x) * 7));   // sin texto ya no es un rectángulo blanco (24-12-2026)
     if (o.movie) moviePicture(A, scr, w, h, o.seed ?? 0);   // 21-12-2026: la pantalla del autocine ya no está en blanco
-    if (o.text) A.label(k, [o.text], w * 0.8, h * 0.4, o.bg ?? "#dff0ff", o.fg ?? "#1d3a6a", x, o.y ?? 2.4, z + 0.09, ry, true); },
+    if (o.text && has("cel_look")) { const back = showBehind(PLACE); if (back === "movie") moviePicture(A, scr, w, h, o.seed ?? 0); else onScreen(A, k, g, w, h, 0, o.y ?? 2.4, 0.083, back, Math.round(Math.abs(x) * 7)); }   // detrás del texto también echa algo: con el titular encima se quedaba vacía (25-12-2026)
+    if (o.text) A.label(k, [o.text], w * 0.8, h * 0.4, o.bg ?? "#dff0ff", o.fg ?? "#1d3a6a", x, (o.y ?? 2.4) - (has("cel_look") ? 0.24 * h : 0), z + 0.09, ry, true); },   // en su tercio de abajo: en medio caía detrás del titular (25-12-2026)
   arcade(A, k, x, z, ry, o) { const c = C(o, "c", 0x8a2ad6); const g = G(k, x, z, ry, "machine"); k.box(0.7, 1.8, 0.7, c, 0, 0.9, 0, 0.04, g); k.box(0.7, 0.3, 0.3, A.shade(c, 1.2), 0, 1.05, 0.45, 0.04, g);
     glow(A, k.box(0.5, 0.42, 0.02, 0x3ad0ff, 0, 1.45, 0.36, 0.01, g), [0x3ad0ff, 0xff4ab4, 0x3ad06a][(o.i ?? 0) % 3], 0.9); onScreen(A, k, g, 0.5, 0.42, 0, 1.45, 0.375, "game", Math.round(Math.abs(x) * 3)); glow(A, k.box(0.66, 0.16, 0.02, 0xffd23a, 0, 1.72, 0.36, 0.01, g), 0xffd23a, 0.9); k.ball(0.04, 0xd6262e, -0.1, 1.22, 0.52, g); k.ball(0.03, 0xffd23a, 0.12, 1.22, 0.52, g); },
   slot_machine(A, k, x, z, ry, o) { PC.slotMachine(A, k, G(k, x, z, ry, "machine"), o, (g, w, h, px, py, pz) => { glow(A, k.box(w, h, 0.012, 0xfff2c0, px, py, pz - 0.012, 0.004, g), 0xfff2c0, 0.8); onScreen(A, k, g, w, h, px, py, pz, "slots", Math.round(Math.abs(x) * 3)); }); },
@@ -1132,7 +1144,7 @@ export const PROPS: Record<string, PropFn> = {
   barber_chair(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "chair"); k.cyl(0.28, 0.32, 0.08, 0x8a8e96, 0, 0.04, 0, g, 16); k.cyl(0.06, 0.06, 0.4, 0xb8bcc4, 0, 0.28, 0, g, 10); k.box(0.6, 0.15, 0.6, C(o, "c", 0xd6262e), 0, 0.55, 0, 0.06, g);
     k.box(0.6, 0.75, 0.15, C(o, "c", 0xd6262e), 0, 0.98, -0.25, 0.06, g); [-1, 1].forEach((s) => k.box(0.08, 0.06, 0.5, 0xb8bcc4, s * 0.32, 0.75, 0, 0.02, g)); k.box(0.4, 0.06, 0.25, 0x2a2a30, 0, 0.25, 0.4, 0.02, g); },
   mirror_station(A, k, x, z, ry, o) { PM.mirrorStation(A, k, G(k, x, z, ry, "counter"), o.w ?? 1.4, C(o, "c", 0xf2f2ee)); },
-  tv(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "tv"); nearHim(k, g, o, x, z); PM.tvStand(k, g, C(o, "c", 0x5a3a24));
+  tv(A, k, x, z, ry, o) { const g = glows(G(k, x, z, ry, "tv"), 1.5, 0.95, 0.75, "cool"); nearHim(k, g, o, x, z); PM.tvStand(k, g, C(o, "c", 0x5a3a24));
     glow(A, k.box(1.2, 0.66, 0.01, 0x3a8ad6, 0, 1.0, 0.035, 0.005, g), C(o, "screen", 0x5ab0f0), 0.75);
     // 24-12-2026 (30 mejoras, n.º 25): la tele echa algo (un paisaje con sol y un rótulo de noticias), no un rectángulo azul liso
     if (o.blank !== true) onScreen(A, k, g, 1.2, 0.66, 0, 1.0, 0.055, (o.show as Show | undefined) ?? showFor(PLACE), Math.round(Math.abs(x) * 7));   // programa en movimiento (24-12-2026)
@@ -1197,7 +1209,7 @@ export const PROPS: Record<string, PropFn> = {
       [-0.6, 0.0, 0.6].forEach((sx) => k.box(0.05, 0.36, 0.05, Gd, sx, 0.3, rz, 0.01, g)); });
     if (o.sack !== false) { k.ball(0.38, 0x8a5a3a, -0.6, 1.35, 0.15, g).scale.set(1, 1.15, 1); k.box(0.3, 0.25, 0.3, 0x2e9b4a, -0.95, 1.65, -0.25, 0.03, g); k.box(0.26, 0.22, 0.26, 0xd6262e, -0.35, 1.6, -0.3, 0.03, g); }
     if (fly) k.ups.push((t: number) => { g.position.y = fly + 0.15 * Math.sin(t * 3 + 0.6); }); },
-  fireplace(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "fixture"); const Bk = C(o, "c", 0xa84a32); PZ.fireplace(A, k, g, o, Bk);
+  fireplace(A, k, x, z, ry, o) { const g = glows(G(k, x, z, ry, "fixture"), 2.3, 0.55, 0.5); const Bk = C(o, "c", 0xa84a32); PZ.fireplace(A, k, g, o, Bk);
     if (o.chimney) {   // campana de ladrillo que se estrecha y sube, con una corona de Navidad (24-12-2026: era un bloque naranja liso)
       const H = 1.75; k.box(1.06, H, 0.4, A.shade(Bk, 0.8), 0, 1.36 + H / 2, -0.04, 0.012, g); k.box(1.2, 0.09, 0.48, A.shade(Bk, 0.7), 0, 1.36 + H, -0.04, 0.01, g);   // el mismo ladrillo que abajo, con sus juntas (era un bloque naranja con parches)
       for (let r = 0; r < 15; r++) for (let c = -1; c < 4; c++) { const bw = 0.3, x = -0.53 + bw * (c + (r % 2 ? 0.5 : 0)) + bw / 2, x0 = Math.max(-0.53, x - bw / 2 + 0.008), x1 = Math.min(0.53, x + bw / 2 - 0.008); if (x1 - x0 < 0.05) continue; k.box(x1 - x0, 0.106, 0.03, A.shade(Bk, [0.94, 1.1, 1.02, 1.16][(r * 5 + c * 3 + 9) % 4]), (x0 + x1) / 2, 1.42 + r * 0.114, 0.166, 0.008, g); }
@@ -1252,8 +1264,7 @@ export const PROPS: Record<string, PropFn> = {
     const led = k.ball(0.035, 0xff3a34, 0.1, 0.21, 0.27, b); glow(A, led, 0xff2a2a, 1.0); const tl = A.label(k, ["LIVE"], 0.34, 0.13, "#d6262e", "#ffffff", 0, 0, 0); if (tl) { tl.removeFromParent(); tl.position.set(0.162, 0.09, -0.04); tl.rotation.y = Math.PI / 2; b.add(tl); } },
   studio_light(A, k, x, z, ry, o) { PZ.studioLight(A, k, G(k, x, z, ry, "pole")); void o; },
   lab_bench(A, k, x, z, ry, o) { PM.labBench(A, k, G(k, x, z, ry, "counter"), o.w ?? 2.4); },
-  server_rack(A, k, x, z, ry, o) { const n = o.n ?? 3; const g = G(k, x, z, ry, "machine"); for (let i = 0; i < n; i++) { const xx = (i - (n - 1) / 2) * 0.65; k.box(0.6, 2.0, 0.9, 0x1d1d22, xx, 1.0, 0, 0.03, g);
-    for (let r = 0; r < 12; r++) { k.box(0.5, 0.1, 0.02, 0x2a2a30, xx, 0.3 + r * 0.14, 0.46, 0.005, g); glow(A, k.box(0.03, 0.03, 0.01, 0x3ad06a, xx + 0.18, 0.3 + r * 0.14, 0.475, 0.002, g), (r + i) % 4 ? 0x3ad06a : 0xffb02a, 1.0); } } },
+  server_rack(A, k, x, z, ry, o) { P9.serverRack(A, k, G(k, x, z, ry, "machine"), o.n ?? 3, Math.abs(Math.round(x * 3 + z))); },
   display_case(A, k, x, z, ry, o) { // lo que se vende allí (25-12-2026: magdalenas en la vitrina del estudio de tatuajes y de la casa de empeños)
     const items = /bak|cake|donut|pastr|coffee|cafe|diner|wedding|buffet|cook|dessert|restaurant|church/i.test(PLACE) ? "cakes" : /\bnail/i.test(PLACE) ? "bottles" : /phone|tech|device/i.test(PLACE) ? "phones" : /comic|convention|toy|game/i.test(PLACE) ? "comics" : "gems";
     PC.displayCase(A, k, G(k, x, z, ry, "counter"), { items, ...o }); },
@@ -1279,9 +1290,10 @@ export const PROPS: Record<string, PropFn> = {
   cages(A, k, x, z, ry, o) { PC.cages(k, G(k, x, z, ry, "wallunit"), o.n ?? 3); void A; },
   fish_tank(A, k, x, z, ry, o) { PC.fishTank(k, G(k, x, z, ry, "counter"), o); void A; },
   booth(A, k, x, z, ry, o) { PM.booth(k, G(k, x, z, ry, "booth"), C(o, "c", 0xd6262e)); void A; },
-  pizza_oven(A, k, x, z, ry, o) { PZ.pizzaOven(A, k, G(k, x, z, ry, "oven"), seedAt(x, z)); void o; },
-  menu_board(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "board"), my = o.y ?? 2.6; k.box(2.4, 1.0, 0.06, 0x1d1d22, 0, my, 0, 0.02, g); [-1, 1].forEach((s) => k.box(0.05, my - 0.5, 0.05, 0x2a2a30, s * 1.0, (my - 0.5) / 2, 0, 0.01, g));   // `y`: más bajo, a la altura de la cabeza, no queda detrás del titular
-    A.label(k, o.text ?? ["MENU", "BURGER $5 · FRIES $2", "SHAKE $3"], 2.2, 0.85, o.bg ?? "#1d1d22", o.fg ?? "#ffd23a", x + Math.sin(ry) * 0.04, o.y ?? 2.6, z + Math.cos(ry) * 0.04, ry, true); },
+  pizza_oven(A, k, x, z, ry, o) { PZ.pizzaOven(A, k, glows(G(k, x, z, ry, "oven"), 1.7, 1, 0.5), seedAt(x, z)); void o; },
+  menu_board(A, k, x, z, ry, o) { const L = (o.text ? (Array.isArray(o.text) ? o.text : [o.text]) : menuFor(PLACE)) as string[], far = !ROOM || ROOM.z0 < -6, [w, h] = menuSize(L.length, far), my = o.y ?? 2.55, hung = !!ROOM && !ry && z - ROOM.z0 < 0.95 && my - h / 2 > 0.85;   // 25-12-2026 (Boards.ts): con marco, focos y el dibujo de cada plato; en la pared va colgada y se pone donde se lee
+    const g = G(k, x, hung ? ROOM!.z0 + 0.1 : z, ry, "board"); g.userData.wallSign = true; g.userData.signY = my; g.userData.signH = h / 2 + 0.08; if (hung) g.userData.air = true; void w;
+    menuBoard(A, k, g, my, L, o.bg ?? "#23262e", o.fg ?? "#ffd23a", hung, !o.bg, far); g.userData.carta = true; },
   nachos(A, k, x, z, ry, o) { const y = o.y ?? 1.06, g = k.group(x, y, z); g.userData.air = true; g.rotation.y = ry; // bandeja de nachos sobre un mostrador (14-12-2026)
     k.box(0.9, 0.12, 0.5, C(o, "c", 0xd6262e), 0, 0.06, 0, 0.03, g); for (let i = 0; i < 16; i++) { const cx = -0.34 + (i % 6) * 0.135, cz = -0.14 + (i % 3) * 0.13, h = 0.12 + (i % 4) * 0.04; const c = k.cyl(0, 0.11, h * 1.6, 0xffc93a, cx, 0.12 + h * 0.6, cz, g, 3); c.rotation.set((i % 3 - 1) * 0.35, i * 0.9, (i % 5 - 2) * 0.22); }
     for (let i = 0; i < 6; i++) k.ball(0.06, i % 3 ? 0xff9a1a : 0x3f9a44, -0.26 + i * 0.105, 0.2 + (i % 2) * 0.06, (i % 2) * 0.1 - 0.05, g); },
@@ -1349,7 +1361,7 @@ export const PROPS: Record<string, PropFn> = {
   stadium_front(A, k, x, z, ry, o) { PO.stadiumFront(A, k, G(k, x, z, ry, "building"), { ...o, c: o.c ? hex(o.c, 0) : undefined, c2: o.c2 ? hex(o.c2, 0) : undefined }); },
   clothes_line(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.air = true; PO.clothesLine(k, g, o); void A; },
   trash_bags(A, k, x, z, ry, o) { PO.trashBags(k, G(k, x, z, ry, "prop"), o); void A; },
-  lamp(A, k, x, z, ry, o) { if (ROOM) return PZ.floorLamp(A, k, G(k, x, z, 0, "lamp"), o.on !== false, seedAt(x, z)); PZ.streetLamp(A, k, G(k, x, z, 0, "pole"), !!o.on); void ry; },
+  lamp(A, k, x, z, ry, o) { if (ROOM) return PZ.floorLamp(A, k, glows(G(k, x, z, 0, "lamp"), o.on === false ? 0 : 1.8, 1.45, 0, "lamp"), o.on !== false, seedAt(x, z)); PZ.streetLamp(A, k, G(k, x, z, 0, "pole"), !!o.on); void ry; },
   palm(A, k, x, z, ry, o) { PC.palmTree(k, G(k, x, z, ry, "tree"), o, seedAt(x, z)); void A; },
   park_bench(A, k, x, z, ry, o) { PROPS.bench(A, k, x, z, ry, { c: "#7a4a2a", w: 1.8, ...o }); },
   picnic(A, k, x, z, ry, o) { PM.picnic(k, G(k, x, z, ry, "table"), C(o, "c", 0xb07a48), !!o.bare); void A; },
@@ -1664,7 +1676,7 @@ export const PROPS: Record<string, PropFn> = {
   price_sign(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); P5.saleSign(A, k, g, o); },
   date_table(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "table"); nearHim(k, g, o, x, z); P5.dateTable(k, g, o); void A; },
   candle_names(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sign"); g.userData.air = true; PV.candleNames(A, k, g, o); },
-  stink_candle(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); PV.stinkCandle(A, k, g, o); },
+  stink_candle(A, k, x, z, ry, o) { const g = glows(G(k, x, z, ry, "prop"), 1.3, 1, 0); nearHim(k, g, o, x, z); PV.stinkCandle(A, k, g, o); },
   kid_bike(A, k, x, z, ry, o) { const g = G(k, x, z, ry, o.apart ? "rug" : "prop"); if (o.apart) g.userData.decor = true; nearHim(k, g, o, x, z); PV.kidBike(k, g, o); void A; },
   bike_thing(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); if (o.of !== "chair") g.userData.air = true; nearHim(k, g, o, x, z); PV.bikeThing(k, g, o); void A; },
   rubble_house(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pile"); PV.rubbleHouse(k, g, o); void A; },
@@ -1674,7 +1686,7 @@ export const PROPS: Record<string, PropFn> = {
   bulldozer(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); nearHim(k, g, o, x, z); PV.bulldozer(k, g); void A; },
   scroller(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.userData.air = true; g.userData.near = true; const of = String(o.of ?? "house"); if (!PROPS[of]) throw new Error(`scroller: «${of}» no existe`); PV.scroller(k, g, o, (i) => PROPS[of](A, k, 0, i % 2 ? -(o.dz ?? 1.2) : 0, ry, { ...(o.o ?? {}), ...((o.each ?? [])[i % Math.max(1, (o.each ?? []).length)] ?? {}) })); },
   lava_plate(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); g.userData.air = true; nearHim(k, g, o, x, z); PV.lavaPlate(A, k, g, o); },
-  fire_stove(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "appliance"); nearHim(k, g, o, x, z); PV.fireStove(A, k, g); },
+  fire_stove(A, k, x, z, ry, o) { const g = glows(G(k, x, z, ry, "appliance"), 1.7, 1.2); nearHim(k, g, o, x, z); PV.fireStove(A, k, g); },
   straw_tank(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "counter"); nearHim(k, g, o, x, z); PV.strawTank(A, k, g, o); },
   fire_truck(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); nearHim(k, g, o, x, z); PV.fireTruck(A, k, g, o); if (o.v) k.ups.push(() => { g.position.x = x - o.v * BEAT.bt; }); },   // `v`: pasa por detrás (m/s, hacia la izquierda)
   dry_lake(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.decor = true; g.userData.air = true; PV.dryLake(A, k, g); void o; },
@@ -1734,7 +1746,7 @@ export const PROPS: Record<string, PropFn> = {
     const rl = k.group(0, 0, 0, g), m = k.group(0.62, 0.6, 0.06, rl), e = A.setActor?.(k, "santa", { pose: "lie", mood: "dead", fx: 0.3 }); if (!e) return; g.userData.touch = { x: -0.46, y: 0.84, z: 0.16, front: 0.56, feet: 1 }; g.userData.roll = rl; m.rotation.y = Math.PI / 2; e.root.removeFromParent(); m.add(e.root); e.run(0);
     const bu = new A.THREE.Mesh(new A.THREE.SphereGeometry(0.09, 16, 12), new A.THREE.MeshBasicMaterial({ color: 0xdff2ff, transparent: true, opacity: 0.55, depthWrite: false })); g.add(bu); const Z = [0, 1, 2].map(() => { const l = k.group(0, 0, 0, g); l.userData.air = true; k.box(0.18, 0.045, 0.03, 0xffffff, 0, 0.08, 0, 0.008, l); k.box(0.18, 0.045, 0.03, 0xffffff, 0, -0.08, 0, 0.008, l); const dg = k.box(0.2, 0.045, 0.03, 0xffffff, 0, 0, 0, 0.008, l); dg.rotation.z = 0.82; return l; });
     k.ups.push((t: number) => { e.run(t); const u = 0.5 + 0.5 * Math.sin(t * 2.4); m.scale.set(1, 1 + 0.045 * u, 1); bu.position.set(-0.62, 1.0, 0.3); bu.scale.setScalar(0.35 + 0.95 * u); Z.forEach((l: O, i: number) => { const v = (t * 0.45 + i / 3) % 1; l.position.set(-0.8 - 0.62 * v + 0.08 * Math.sin(v * 9), 1.16 + 0.62 * v, 0.3); l.scale.setScalar((0.5 + 0.8 * v) * Math.min(1, (1 - v) / 0.16)); l.visible = v < 0.97; }); }); /* se quedan debajo del titular y se van encogiendo, no de golpe */ if (o.focus) { const f = k.group(-0.25, 1.0, 0.3, g); f.userData.dist = 4.6; k.focus = f; } },
-  popcorn_oven(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "counter"); nearHim(k, g, o, x, z); k.box(1.5, 0.9, 0.65, 0x8a5a34, 0, 0.45, 0, 0.02, g); k.box(1.6, 0.06, 0.72, 0xe8e4da, 0, 0.93, 0, 0.02, g); [-0.38, 0.38].forEach((q) => { k.box(0.68, 0.72, 0.03, 0xa06a3e, q, 0.46, 0.33, 0.02, g); k.ball(0.03, 0xc8ccd4, q * 0.3, 0.6, 0.36, g); });   // microondas con las palomitas estallando y el reloj (24-12-2026)
+  popcorn_oven(A, k, x, z, ry, o) { const g = glows(G(k, x, z, ry, "counter"), 1.5, 1.25, 0.4); nearHim(k, g, o, x, z); k.box(1.5, 0.9, 0.65, 0x8a5a34, 0, 0.45, 0, 0.02, g); k.box(1.6, 0.06, 0.72, 0xe8e4da, 0, 0.93, 0, 0.02, g); [-0.38, 0.38].forEach((q) => { k.box(0.68, 0.72, 0.03, 0xa06a3e, q, 0.46, 0.33, 0.02, g); k.ball(0.03, 0xc8ccd4, q * 0.3, 0.6, 0.36, g); });   // microondas con las palomitas estallando y el reloj (24-12-2026)
     const m = k.group(0, 0.96, 0, g); k.box(1.12, 0.66, 0.5, 0x2a2d36, 0, 0.33, 0, 0.04, m); const win = k.box(0.72, 0.5, 0.02, 0xffc860, -0.15, 0.33, 0.255, 0.02, m); (win.material as O).emissive = new A.THREE.Color(0xffa030); (win.material as O).emissiveIntensity = 0.7; const bag = k.box(0.3, 0.2, 0.05, 0xf8f4ea, -0.15, 0.22, 0.28, 0.04, m); k.box(0.31, 0.05, 0.055, 0xd6262e, -0.15, 0.22, 0.281, 0.01, m);
     const l = A.label(k, [o.time ?? "0:59"], 0.24, 0.13, "#0a140c", o.time === "0:01" ? "#ff4a3a" : "#4aff8a", 0, 0, 0); if (l) { l.removeFromParent(); l.position.set(0.41, 0.5, 0.262); m.add(l); } for (let i = 0; i < 9; i++) k.box(0.05, 0.035, 0.02, 0x8a909c, 0.34 + (i % 3) * 0.07, 0.36 - Math.floor(i / 3) * 0.06, 0.255, 0.006, m);
     const P = [...Array(10)].map(() => { const q = k.group(0, 0, 0, m); [[0, 0], [0.025, 0.015], [-0.02, 0.022]].forEach(([a, b]) => k.ball(0.026, 0xfff4cc, a, b, 0, q)); return q; }); k.ups.push((t: number) => { const j = o.time === "DONE" ? 0 : 1; bag.scale.set(1 + 0.06 * j * Math.sin(t * 31), 1.15 + 0.1 * j * Math.sin(t * 23), 1); m.position.x = 0.008 * j * Math.sin(t * 50); P.forEach((q, i) => { const u = (t * 1.5 + i * 0.137) % 1; q.visible = !!j; q.position.set(-0.15 + 0.3 * Math.sin(i * 2.7) * u, 0.3 + 0.9 * u * (1 - u) - 0.12 * u, 0.29); }); });
@@ -1805,7 +1817,7 @@ export const PROPS: Record<string, PropFn> = {
     if (has("cel_look")) { const R = ROOM, at = (R?.win ?? []).find((v) => Math.abs(v - x) < 0.9), hole = at !== undefined; if (hole) g.position.x = at!; nightWindow(k, g, { hole, snow: R?.snow, cloth: R?.cloth, dz: R ? R.z0 + 0.155 - z : 0 }); return; }
     const m = new A.THREE.Mesh(new A.THREE.PlaneGeometry(1.56, 1.36), new A.THREE.MeshBasicMaterial({ color: 0x0b1433, transparent: true, opacity: 0.8, depthWrite: false })); m.position.set(0, 1.75, 0); g.add(m);
     const mo = new A.THREE.Mesh(new A.THREE.CircleGeometry(0.13, 20), new A.THREE.MeshBasicMaterial({ color: 0xfff4c8 })); mo.position.set(-0.35, 2.1, 0.01); g.add(mo); },
-  open_fridge(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "appliance"), d = P9.openFridge(A, k, g, C(o, "c", 0xf4f6f8), !!o.empty);   // nevera abierta (24-12-2026; por dentro, Pieces9.ts): luz y comida que se reconoce; `empty`: casi vacía
+  open_fridge(A, k, x, z, ry, o) { const g = glows(G(k, x, z, ry, "appliance"), 2.6, 1, 0.7, "cool"), d = P9.openFridge(A, k, g, C(o, "c", 0xf4f6f8), !!o.empty);   // nevera abierta (24-12-2026; por dentro, Pieces9.ts): luz y comida que se reconoce; `empty`: casi vacía
     if (o.fall !== undefined) k.ups.push((t: number) => { const u = BEAT.bt - o.fall, v = Math.min(1, Math.max(0, u / 0.42)), b = u > 0.42 ? 0.05 * Math.abs(Math.sin((u - 0.42) * 15)) * Math.exp(-(u - 0.42) * 8) : 0; d.rotation.x = -(Math.PI / 2 - 0.03) * (v * v - b); d.rotation.z = u < 0 && u > -0.3 ? 0.02 * Math.sin(t * 50) : 0; d.position.y = 0.05 * v; });   // se desencaja y se cae de plano (25-12-2026)
     if (o.focus) { const f = k.group(0, 1.05, 0.2, g); f.userData.dist = 3.2; k.focus = f; } },
   chopper_fleet(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sky"); g.userData.air = true;   // nueve helicópteros con sus focos (24-12-2026; 25-12: con cabina, cola, patines y aspas de verdad)
@@ -1828,6 +1840,8 @@ export const PROPS: Record<string, PropFn> = {
   workbench(A, k, x, z, ry, o) { P9.workbench(A, k, G(k, x, z, ry, "table"), o.w ?? 1.9); },
   flamingo(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); P9.flamingo(k, g, o.s ?? 1); void A; },
   teddy(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); P9.teddy(A, k, g, o.s ?? 1, !!o.blocks); },
+  subway_car(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.air = true; P9.subwayCar(A, k, g, C(o, "c", 0x2f6fe0), String(o.map ?? "DOWNTOWN")); },
+  dino(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "statue"); g.scale.setScalar(o.s ?? 1); P9.dino(A, k, g, String(o.text ?? "T. REX")); },
   baby_mobile(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 2.45, z); g.rotation.y = ry; g.userData.air = true; P9.babyMobile(k, g); void A; },
   finish_arch(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); const w = o.w ?? 9, h = o.h ?? 4.6;   // arco de meta de la maratón (24-12-2026): dos torres hinchables y la pancarta FINISH
     [-1, 1].forEach((sd) => { k.box(0.7, h, 0.7, 0x2a6ad6, sd * w / 2, h / 2, 0, 0.12, g); k.ball(0.45, 0x2a6ad6, sd * w / 2, h, 0, g); });
@@ -1943,7 +1957,7 @@ export const PROPS: Record<string, PropFn> = {
       body.rotation.z = 0.04 * Math.sin(w) * sw; legs.forEach((l, i) => (l.rotation.x = Math.sin(w + i * Math.PI) * 0.5 * sw));
       arms[0].rotation.z = -0.25 - 0.1 * Math.sin(w); arms[1].rotation.z = 2.4 + 0.15 * Math.sin(w * 0.5 + ph); }); },
   // lámpara de lava de pie (1,4 m): pie metálico, cristal violeta y burbujas que suben y bajan
-  lava_lamp(A, k, x, z, ry, o) { PM.lavaLamp(A, k, G(k, x, z, ry, "lamp"), C(o, "c", 0xb03ad0)); },
+  lava_lamp(A, k, x, z, ry, o) { PM.lavaLamp(A, k, glows(G(k, x, z, ry, "lamp"), 1.1, 0.9, 0.1, "lamp"), C(o, "c", 0xb03ad0)); },
   // humo de colores (violeta y verde) que flota y gira despacio, siempre por detrás del personaje
   haze(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.userData.air = true; const n = o.n ?? 16, w = o.w ?? 7;
     const puffs = Array.from({ length: n }, (_, i) => { const m = new A.THREE.Mesh(puffGeo(i, 0.35 + 0.35 * ((i * 37) % 5) / 5), new A.THREE.MeshBasicMaterial({ color: [0xb07ae0, 0x7ad08a, 0xd0a0ff][i % 3], transparent: true, opacity: 0.13, depthWrite: false }));
@@ -2016,7 +2030,7 @@ export const PROPS: Record<string, PropFn> = {
     if (o.bride) { const v = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.55, 1.1, 18, 1, true), new A.THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, side: A.THREE.DoubleSide, depthWrite: false })); v.position.set(0, 0.95, -0.05); b.add(v); k.ball(0.08, 0xff7ab4, 0.55, 0.4, 0.2, b); }
     const arms = [-1, 1].map((sd) => { const a = k.group(sd * 0.5, 0.66, 0, b); k.cyl(0.03, 0.03, 0.3, dough, 0, -0.15, 0, a, 8); k.ball(0.05, 0xffffff, 0, -0.32, 0, a); a.rotation.z = sd * 0.5; return a; });
     const ph = x * 0.9 + z; k.ups.push((t: number) => { b.rotation.z = 0.06 * Math.sin(t * 2.2 + ph); arms.forEach((a, i) => (a.rotation.z = (i ? 1 : -1) * (0.5 + 0.3 * Math.sin(t * 3.4 + ph + i)))); }); },
-  ghost_candle(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); const s = o.s ?? 1, b = k.group(0, 0, 0, g); b.scale.setScalar(s);
+  ghost_candle(A, k, x, z, ry, o) { const g = glows(G(k, x, z, ry, "mascot"), 1.6, 1.2, 0); const s = o.s ?? 1, b = k.group(0, 0, 0, g); b.scale.setScalar(s);
     k.cyl(0.16, 0.18, 0.7, 0xf6ecd0, 0, 0.35, 0, b, 20); k.cyl(0.26, 0.28, 0.05, 0xd8a838, 0, 0.03, 0, b, 20);
     const f = glow(A, k.ball(0.07, 0xffc41a, 0, 0.82, 0, b), 0xffc41a, 1.0); f.scale.set(0.8, 1.7, 0.8);
     const gh = k.group(0, 1.35, 0, b); const hd = k.ball(0.3, 0xffffff, 0, 0.1, 0, gh); hd.scale.set(1, 1.1, 0.9);

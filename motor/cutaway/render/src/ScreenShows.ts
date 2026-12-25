@@ -5,7 +5,7 @@
 type O = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 type Ctx = CanvasRenderingContext2D;
 const rnd = (i: number) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
-export type Show = "sport" | "space" | "chart" | "concert" | "slide" | "bingo" | "startup" | "dating" | "news" | "quiz" | "cartoon" | "game" | "desk" | "slots" | "snow";
+export type Show = "sport" | "space" | "chart" | "concert" | "slide" | "bingo" | "startup" | "dating" | "news" | "quiz" | "cartoon" | "game" | "desk" | "slots" | "snow" | "flights";
 /** Qué echa la pantalla de este sitio, por su nombre y descripción. */
 export function showFor(place: string): Show {
   const t = place.toLowerCase();
@@ -21,10 +21,27 @@ export function showFor(place: string): Show {
   if (/news|police|hospital|waiting|dmv|airport|office|call center/.test(t)) return "news";
   return "cartoon";
 }
+/** Lo que se ve DETRÁS de un texto grande («DELAYED», «PROFITS ↓»): cuando el titular tapa el texto se apaga, y quedaba la pantalla vacía (25-12-2026). */
+export function showBehind(place: string): Show | "movie" {
+  const t = place.toLowerCase();
+  if (/cinema|movie|theater/.test(t)) return "movie";
+  if (/train|airport|baggage|terminal|\bplane|cabin|\bbus\b/.test(t)) return "flights";
+  if (/boardroom|profit|quarter/.test(t)) return "chart";
+  if (/tv studio|\bnews/.test(t)) return "news";
+  if (/tech|gadget|computer/.test(t)) return "desk";
+  return showFor(place);
+}
 const txt = (c: Ctx, s: string, x: number, y: number, px: number, fill: string, align: CanvasTextAlign = "center") => { c.font = `900 ${px}px Montserrat, Arial`; c.textAlign = align; c.textBaseline = "middle"; c.fillStyle = fill; c.fillText(s, x, y); };
 const W = 512;
 const DRAW = {} as Record<Show, (c: Ctx, H: number, t: number, sd: number) => void>;
 Object.assign(DRAW, {
+  flights(c: Ctx, H: number, t: number, sd: number) {   // panel de salidas: hora, destino y estado; cada poco una fila repiquetea y cambia
+    c.fillStyle = "#141a26"; c.fillRect(0, 0, W, H); const hh = Math.max(20, H * 0.13), rh = Math.max(24, H * 0.145), n = Math.ceil((H - hh) / rh), CITY = ["DALLAS", "TAMPA", "RENO", "BOISE", "OMAHA", "TULSA", "AKRON", "FRESNO", "TOLEDO"], ST: [string, string][] = [["DELAYED", "#ff5a4a"], ["LATE", "#ffb02a"], ["LATER", "#ffb02a"], ["ON TIME", "#5ae08a"], ["LOL NO", "#ff5a4a"], ["DELAYED", "#ff5a4a"]];
+    c.fillStyle = "#ffc62e"; c.fillRect(0, 0, W, hh); txt(c, "DEPARTURES", 16, hh * 0.54, hh * 0.7, "#141a26", "left"); txt(c, `${9 + (Math.floor(t / 60) % 3)}:${String((12 + Math.floor(t)) % 60).padStart(2, "0")}`, W - 16, hh * 0.54, hh * 0.7, "#141a26", "right");
+    for (let i = 0; i < n; i++) { const y = hh + i * rh, per = 3.4, k = Math.floor((t + i * 0.83) / per), f = ((t + i * 0.83) % per) / 0.45, seed = i * 7 + k * 3 + sd, city = CITY[(i * 4 + k + sd) % CITY.length], [st, col] = ST[Math.floor(rnd(seed) * ST.length)], px = rh * 0.56; if (i % 2) { c.fillStyle = "#1d2636"; c.fillRect(0, y, W, rh); }
+      const mix = (s: string) => (f >= 1 ? s : s.split("").map((q, j) => (j / s.length < f ? q : "ABCDEFGHKLMNOPRSTUVX"[Math.floor(rnd(j * 3.7 + Math.floor(t * 12) * 1.9 + i) * 20)])).join(""));
+      txt(c, `${7 + ((i * 2 + sd) % 5)}:${["05", "20", "45", "50"][(i + sd) % 4]}`, 16, y + rh * 0.54, px, "#ffd86b", "left"); txt(c, mix(city), 128, y + rh * 0.54, px, "#f4f8ff", "left"); txt(c, mix(st), W - 16, y + rh * 0.54, px, f >= 1 ? col : "#f4f8ff", "right"); }
+  },
   snow(c: Ctx, H: number, t: number) {   // tele sin señal (25-12-2026, «you fixed Grandma's TV»): grano gordo, dos franjas que bajan y la imagen partida
     const f = Math.round(t * 12); c.fillStyle = "#6a7280"; c.fillRect(0, 0, W, H); const q = 16; for (let y = 0, j = 0; y < H; y += q, j++) for (let x = 0, i = 0; x < W; x += q, i++) { const v = rnd(i * 7.3 + j * 131.7 + f * 17.9); if (v > 0.34) { const g = Math.round(40 + 215 * rnd(i * 3.1 + j * 57.3 + f * 5.7)); c.fillStyle = `rgb(${g},${g},${Math.min(255, g + 8)})`; c.fillRect(x, y, q, q); } }
     [0, 0.55].forEach((o, i) => { const y = ((t * 0.7 + o) % 1.2 - 0.1) * H; c.fillStyle = i ? "rgba(16,20,30,.45)" : "rgba(255,255,255,.5)"; c.fillRect(0, y, W, H * 0.13); });

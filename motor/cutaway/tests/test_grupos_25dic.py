@@ -15,6 +15,8 @@ TOON = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
 
 def _node(code: str, extra: str = "") -> dict:
     """Ejecuta un trozo de JS con el motor empaquetado (sin navegador). `extra`: más `export` de módulos del motor, que quedan en `MOD`."""
+    if not (RENDER / "node_modules/esbuild").exists():
+        pytest.skip("sin dependencias del render")      # en ORYNAX el paso del motor corre sin ellas
     head = """
 import { build } from "esbuild"; import path from "node:path"; import { mkdtempSync } from "node:fs"; import os from "node:os"; import { pathToFileURL } from "node:url";
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "getImageData" ? (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => {}), set: () => true });

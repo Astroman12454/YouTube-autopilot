@@ -15,7 +15,7 @@ def test_actions_wired():
     a = (SRC / "Actions3D.ts").read_text(encoding="utf-8")
     assert "export function avoid" in a and "export { buildSeat" in a and "export function buildDoor" in a
     info = (SRC / "InfoScene.tsx").read_text(encoding="utf-8")
-    assert 'door={(cur.b as { door?: string }).door}' in info and '{ drink: "water", eat: tasteOf(grAll ?? gr, g)' in info
+    assert 'door={(cur.b as { door?: string }).door}' in info and '?? "water", eat: tasteOf(grAll ?? gr, g)' in info
 
 
 def test_door_rules():
