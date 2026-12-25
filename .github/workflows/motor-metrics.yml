@@ -7,6 +7,10 @@ on:
     - cron: "27 6 * * *"
     - cron: "27 15 * * *"
   workflow_dispatch:
+    inputs:
+      dias:
+        description: "cuántos días atrás se piden a Buffer (normal: 3; más, para recuperar días perdidos)"
+        default: "3"
 
 env:
   GH_TOKEN_AVISO: ${{ github.token }}
@@ -39,12 +43,14 @@ jobs:
         working-directory: motor
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          METRICS_DAYS: ${{ inputs.dias || '3' }}
           YT_OAUTH_CLIENT_ID: ${{ secrets.YT_OAUTH_CLIENT_ID }}
           YT_OAUTH_CLIENT_SECRET: ${{ secrets.YT_OAUTH_CLIENT_SECRET }}
           YT_OAUTH_REFRESH_TOKEN: ${{ secrets.YT_OAUTH_REFRESH_TOKEN }}
         run: |
           # 21-12-2026: Buffer refresca las cifras una vez al día y su API tiene cupo mensual: solo por la mañana y solo los últimos 2 días
-          if [ "$(date -u +%H)" -lt 12 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          # 25-12-2026: «por la mañana» = el reloj de las 6:27, llegue a la hora que llegue (GitHub lo lanza hacia las 14:00 y no se pedía nunca)
+          if [ "${{ github.event.schedule }}" != "27 15 * * *" ]; then
             python3 publisher/buffer_post_metrics.py /tmp/pub | tail -n 40
           else
             echo "{}" > metrics.json; echo "Buffer: sin consulta en la pasada de la tarde (cupo de API)"
@@ -60,7 +66,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           # 19-12-2026: GitHub escribe motor/analisis/AAAA-MM-DD.md y avisa (la tarea con Claude dejó de correr por el límite de uso)
-          if [ "$(date -u +%H)" -lt 12 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "${{ github.event.schedule }}" != "27 15 * * *" ]; then
             python3 -m cutaway.engine.daily_report --print-summary | tee /tmp/report.txt || true
             SUM=$(grep '^RESUMEN:' /tmp/report.txt | sed 's/^RESUMEN: //' | head -c 900)
             [ -n "$SUM" ] && python3 publisher/auto_produce.py notify "ORYNAX · análisis $(date -u +%d-%m)" "$SUM" || true
