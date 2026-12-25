@@ -1588,7 +1588,7 @@
       "id": "2026-12-25-cat-moon-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 51764480234,
       "render": {
         "qa": "passed",
@@ -1606,7 +1606,18 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-25T19:27:37.000Z",
-        "publish_run": 51764480234
+        "publish_run": 51764480234,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhYhzNfP2QS/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7723325644393696545",
+          "youtube": "https://www.youtube.com/shorts/56MFwr5orXA"
+        }
       },
       "note": "Producción automática (GitHub) 20:30. QA superado (42.67 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
