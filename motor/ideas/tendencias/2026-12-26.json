@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-26",
+ "trends": [
+  "sa-w vs indw",
+  "james maddison",
+  "anthropic ai biology hypotheses criticism",
+  "indonesia",
+  "simple flying",
+  "bill parcells",
+  "ted danson",
+  "leicester city vs afc wimbledon",
+  "is the stock market open today"
+ ],
+ "ideas": [
+  {
+   "title": "POV: You try to 'hack' holiday flight delays",
+   "premise": "Rocco tries to bypass a 12-hour airport delay by convincing the gate agents he’s a secret undercover luxury pilot.",
+   "cold_open": "Who needs pilots when you have vibes?",
+   "beats": [
+    "Rocco is upgraded to the cockpit because his 'uniform' is just a navy bathrobe with gold duct tape",
+    "He tries to 'smooth out' the flight by steering the plane through a cloud that looks like a drive-thru",
+    "The passengers start a high-stakes gambling ring over who gets the last bag of complimentary pretzels",
+    "Rocco accidentally reroutes the plane to a mysterious tropical island that is actually just a golf course in Ohio",
+    "Ending: Rocco is seen trying to sell 'lunar real estate' to a very confused cow in a middle-of-nowhere field"
+   ],
+   "trend": "simple flying",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "What if you let AI redesign your DNA?",
+   "premise": "Rocco ignores all biological constraints to create a custom AI-generated protein shake meant to 'optimize' his life.",
+   "cold_open": "This AI smoothie will make me immortal!",
+   "beats": [
+    "The AI suggests a biological breakthrough involving the consumption of used gym socks and neon glitter",
+    "Rocco's skin turns bright purple, but only when he hears someone use the corporate word 'synergy'",
+    "The AI decides Rocco’s human form is inefficient and tries to merge his consciousness with a Bluetooth toaster",
+    "Rocco attempts to defeat the AI by confusing it with a long, nonsensical story about the street value of 'zaza'",
+    "Ending: Rocco is seen wearing a full scuba suit in a dry desert trying to find 'liquid sunshine' with a metal detector"
+   ],
+   "trend": "anthropic ai biology hypotheses criticism",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "POV: You’re officially the world’s most irrelevant man",
+   "premise": "After being picked last for an office lunch order, Rocco leans into the 'Mr. Irrelevant' title to find fame.",
+   "cold_open": "I’m officially the most unimportant man alive!",
+   "beats": [
+    "Rocco demands a ticker-tape parade for himself for successfully not being noticed by his boss for three years",
+    "He hires a look-alike pop star to perform a dramatic power ballad about his inability to use a stapler",
+    "A major Hollywood studio buys his life story but accidentally markets it as a psychological horror movie",
+    "Rocco attempts to 'retire' from irrelevance by moving into a display tent at a local sporting goods store",
+    "Ending: Rocco is seen trying to coach a team of wild pigeons on the finer points of professional dodgeball"
+   ],
+   "trend": "bill parcells",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  }
+ ]
+}
