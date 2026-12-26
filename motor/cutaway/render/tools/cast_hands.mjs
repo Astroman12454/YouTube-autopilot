@@ -11,7 +11,7 @@ globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext:
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "hands-")), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest, uprightProps} from "./Toon3D"; export {buildStage, placeStage, animateStage, STAGES} from "./Stage3D"; export {HANDS} from "./Limbs"; export {castMaterials} from "./Cel"; export {CROWD} from "./KitSets"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".json": "json" } });
 const M = await import(pathToFileURL(out).href), { __rigTest: R, uprightProps, buildStage, placeStage, animateStage, STAGES, HANDS, castMaterials, setUpgrades, THREE } = M;
-setUpgrades(["clay_depth", "tight_frame", "hero_body", "body_v2", "cast_v2", "cel_look"]);
+setUpgrades(["clay_depth", "tight_frame", "hero_body", "body_v2", "cast_v2", "cel_look", "clean_frame"]);
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), res = { both: {}, stage: {}, look: {} };
 const hand = (A) => A.el.children.find((c) => HANDS.has(c)), palm = (A) => hand(A).localToWorld(V(0, -0.07, 0));
 /** Hueco entre un punto y la caja ajustada del objeto (en sus propios ejes). */

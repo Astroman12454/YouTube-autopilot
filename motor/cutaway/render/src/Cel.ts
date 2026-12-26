@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { has } from "./upgrades";
 
 /** ACABADO DE SERIE DE DIBUJOS (24-12-2026, Luis: «mejorar los gráficos hasta que parezca un dibujo animado, que parezca que es una serie»).
  *
@@ -10,7 +11,7 @@ import * as THREE from "three";
  *    3. EL FONDO ES UN FONDO. Tonos suaves, línea ligera: el personaje se despega sin necesidad de halos.
  *  Todo va en los materiales y en el pase final: vale para lo ya hecho y para lo que se haga, sin tocar ningún modelo. */
 
-/** Número de cada color, guardado en el alfa de la imagen: 0,4 lo menudo del fondo que va sin línea (hierba, florecillas: `softMaterial`); 0,52–0,98 lo que da luz propia (pantallas, tulipas, neones); 1–1,5 el sitio; 1,5–2 la gente y los animales del sitio; 2–2,5 el reparto; 3, lo pintado en la cara (ahí no hay línea que buscar). */
+/** Número de cada color, guardado en el alfa de la imagen: 0,4 lo menudo del fondo que va sin línea (hierba, florecillas: `softMaterial`); 0,45 lo de alambre (`userData.thin`), con una línea fina; 0,52–0,98 lo que da luz propia (pantallas, tulipas, neones); 1–1,5 el sitio; 1,5–2 la gente y los animales del sitio; 2–2,5 el reparto; 3, lo pintado en la cara (ahí no hay línea que buscar). */
 const ID_GLSL = `
 	#ifdef CEL_PAINT
 	gl_FragColor.a = 3.;
@@ -25,7 +26,9 @@ const ID_GLSL = `
 		celN += 0.29;   // una tela estampada y una lisa pueden tener el mismo color de base (la camisa de cuadros sobre la camiseta blanca): son dos prendas
 	#endif
 		celN = 0.46 * fract( celN );
-	#if defined( CEL_CAST )
+	#if defined( CEL_THIN )
+		gl_FragColor.a = 0.45;
+	#elif defined( CEL_CAST )
 		gl_FragColor.a = 2.02 + celN;
 	#elif defined( CEL_EXTRA )
 		gl_FragColor.a = 1.52 + celN;
@@ -43,11 +46,20 @@ const ID_GLSL = `
 const LIGHT_GLSL = `
 	{	// luz de dibujo (Cel.ts)
 		vec3 celP = - vViewPosition, amb = ambientLightColor, key = vec3( 0. ), lamps = vec3( 0. ); float sun = 0., lit = 0., sh = 1.;
+		#if defined( CEL_TIDY ) && ! defined( CEL_CAST ) && ! defined( CEL_EXTRA )
+			// FONDO LIMPIO (26-12-2026): una cosa redonda, dos tonos (su color y su sombra); una cara plana, su tono entero. Antes cada luz ponía sus propias bandas y un cubo de basura tenía seis grises
+			float celUp = dot( normal, normalize( ( viewMatrix * vec4( 0., 1., 0., 0. ) ).xyz ) ), celFlat = 1. - smoothstep( 0.0002, 0.0012, max( length( dFdx( normal ) ), length( dFdy( normal ) ) ) );
+			#define CEL_TAKES ( receiveShadow || celUp > 0.8 )
+		#else
+			#define CEL_TAKES receiveShadow
+		#endif
 		#if NUM_HEMI_LIGHTS > 0
 			#pragma unroll_loop_start
 			for ( int i = 0; i < NUM_HEMI_LIGHTS; i ++ ) {
 				#if defined( CEL_CAST ) || defined( CEL_EXTRA )
 				amb += mix( hemisphereLights[ i ].groundColor, hemisphereLights[ i ].skyColor, 0.66 );
+				#elif defined( CEL_TIDY )
+				amb += mix( hemisphereLights[ i ].groundColor, hemisphereLights[ i ].skyColor, mix( 0.62, celSteps( 0.5 * celUp + 0.5 ), celFlat ) );
 				#else
 				amb += mix( hemisphereLights[ i ].groundColor, hemisphereLights[ i ].skyColor, celSteps( 0.5 * dot( normal, hemisphereLights[ i ].direction ) + 0.5 ) );
 				#endif
@@ -66,7 +78,7 @@ const LIGHT_GLSL = `
 					#if defined( CEL_CAST ) || defined( CEL_EXTRA )
 					// al personaje no le cae encima la sombra del sitio: lo que se tapa a sí mismo lo mira en su propio mapa (celOwn, abajo)
 					#else
-					sh = receiveShadow && nl > 0. ? getShadow( directionalShadowMap[ i ], dls.shadowMapSize, dls.shadowIntensity, dls.shadowBias, dls.shadowRadius, vDirectionalShadowCoord[ i ] ) : 1.0;
+					sh = CEL_TAKES && nl > 0. ? getShadow( directionalShadowMap[ i ], dls.shadowMapSize, dls.shadowIntensity, dls.shadowBias, dls.shadowRadius, vDirectionalShadowCoord[ i ] ) : 1.0;
 					#endif
 					#if ! defined( CEL_CAST ) && ! defined( CEL_EXTRA )
 					sh = celCut( sh, 0.5 );
@@ -74,12 +86,16 @@ const LIGHT_GLSL = `
 					// el borde de la sombra, limpio: cortar por la mitad la penumbra da un contorno suave, sin escalones
 					#if defined( CEL_CAST ) || defined( CEL_EXTRA )
 					key += directionalLights[ i ].color * 0.78; sun += 1.;
+					#elif defined( CEL_TIDY )
+					key += directionalLights[ i ].color * mix( 0.62 * celCut( nl, 0.12 ), celBand( nl ), celFlat ) * sh; sun += 1.;
 					#else
 					key += directionalLights[ i ].color * celBand( nl ) * sh; sun += 1.;
 					#endif
 				#else
 					#if defined( CEL_CAST ) || defined( CEL_EXTRA )
 					amb += directionalLights[ i ].color * 0.4;
+					#elif defined( CEL_TIDY )
+					amb += directionalLights[ i ].color * mix( 0.4, celBand( nl ), celFlat );
 					#else
 					amb += directionalLights[ i ].color * celBand( nl );
 					#endif
@@ -155,7 +171,7 @@ export function installCel() {
   for (const k of ["physical", "standard", "toon", "lambert", "phong", "basic"]) { const l = L[k]; if (!l || l.fragmentShader.includes("celN")) continue; let f = l.fragmentShader;
     const a = f.search(/#include <lights_(?:physical|toon|lambert|phong)_fragment>/), end = "#include <lights_fragment_end>", b = f.indexOf(end);
     if (a > 0 && b > a) f = f.slice(0, a) + LIGHT_GLSL + f.slice(b + end.length);
-    if (a > 0) f = f.replace("void main() {", `${HELP_GLSL}\nvoid main() {`);
+    if (a > 0) f = f.replace("void main() {", `${has("clean_frame") ? "#define CEL_TIDY\n" : ""}${HELP_GLSL}\nvoid main() {`);
     f = `#define CEL_BASE ${/uniform vec3 emissive/.test(f) ? "( max( emissive.r, max( emissive.g, emissive.b ) ) > 0.34 ? 0.52 : 1.02 )" : "1.02"}\n${f}`;
     f = f.replace("#include <dithering_fragment>", `#include <dithering_fragment>${ID_GLSL}`);
     l.fragmentShader = f; }
@@ -179,7 +195,8 @@ let studioRt: THREE.WebGLRenderTarget | undefined; const studioCam = new THREE.O
 export function castLight(r: THREE.WebGLRenderer, s: THREE.Scene, c: THREE.Camera) {
   s.updateMatrixWorld(); c.updateMatrixWorld(); const meshes: THREE.Mesh[] = [];
   s.traverseVisible((o) => { const m = o as THREE.Mesh; if (!m.isMesh || !m.material || Array.isArray(m.material)) return; const d = m.material.defines; if (!d || !("CEL_CAST" in d || "CEL_EXTRA" in d) || (m.material as THREE.Material & { isMeshBasicMaterial?: boolean }).isMeshBasicMaterial) return;
-    wireLight(m.material); if (!("CEL_CAST" in d)) return; if (m.castShadow) { m.layers.enable(LIT); meshes.push(m); } else m.layers.disable(LIT); });
+    wireLight(m.material); let casts = m.castShadow; if (has("clean_frame")) { casts = m.userData.caster ??= m.castShadow; m.castShadow = false; }   // fondo limpio: el reparto se hace sombra a sí mismo, pero en el suelo solo deja su óvalo (ClayDepth.ovals)
+    if (!("CEL_CAST" in d)) return; if (casts) { m.layers.enable(LIT); meshes.push(m); } else m.layers.disable(LIT); });
   // de qué lado viene el sol en este plano; si está justo delante o detrás, la luz va centrada (así no salta de lado cuando la cámara gira)
   let sun: THREE.DirectionalLight | undefined; s.traverseVisible((o) => { const l = o as THREE.DirectionalLight; if (!sun && l.isDirectionalLight && l.castShadow) sun = l; });
   const inv = c.matrixWorldInverse.copy(c.matrixWorld).invert(), key = OWN.key.value; let side = 1; if (sun) { const a = new THREE.Vector3().setFromMatrixPosition(sun.matrixWorld).sub(new THREE.Vector3().setFromMatrixPosition(sun.target.matrixWorld)).normalize().transformDirection(inv); side = THREE.MathUtils.clamp(a.x * 5, -1, 1); }
@@ -196,12 +213,13 @@ export function castLight(r: THREE.WebGLRenderer, s: THREE.Scene, c: THREE.Camer
   OWN.map.value = studioRt.depthTexture; OWN.size.value = OWN_SIZE; OWN.m.value.multiplyMatrices(studioCam.projectionMatrix, toLight).multiply(c.matrixWorld);
 }
 
+const thins = new WeakMap<object, Map<THREE.Material, THREE.Material>>(), thinOf = (c: Map<THREE.Material, THREE.Material>) => thins.get(c) ?? (thins.set(c, new Map()), thins.get(c)!);
 /** Los materiales del reparto: copia propia con la luz y la línea de personaje. Los que no llevan luz (caras, calcomanías) solo se marcan. */
 export function castMaterials(root: THREE.Object3D, skip: Set<THREE.Material>, as: "CEL_CAST" | "CEL_EXTRA" = "CEL_CAST", copies = new Map<THREE.Material, THREE.Material>()) {
   root.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh || Array.isArray(m.material) || !m.material || skip.has(m.material)) return; const src = m.material as THREE.Material & { isMeshBasicMaterial?: boolean };
     if (src.defines && ("CEL_CAST" in src.defines || "CEL_EXTRA" in src.defines || "CEL_PAINT" in src.defines)) return;
     if (src.isMeshBasicMaterial) { src.defines = { ...(src.defines ?? {}), [as]: "" }; return; }
-    let c = copies.get(src); if (!c) { c = src.clone(); c.onBeforeCompile = src.onBeforeCompile; c.defines = { ...(src.defines ?? {}), [as]: "" }; keepCel(c); copies.set(src, c); follow(src, c); } m.material = c; });
+    const L = m.userData.thin ? thinOf(copies) : copies; let c = L.get(src); if (!c) { c = src.clone(); c.onBeforeCompile = src.onBeforeCompile; c.defines = { ...(src.defines ?? {}), [as]: "", ...(m.userData.thin ? { CEL_THIN: "" } : {}) }; keepCel(c); L.set(src, c); follow(src, c); } m.material = c; });
 }
 /** Quien copie luego este material (la barba que encanece, un disfraz) se lleva también su acabado: `clone` de Three se lo deja por el camino y salía con el sombreado de antes. */
 function keepCel(c: THREE.Material) { c.clone = function (this: THREE.Material) { const d = THREE.Material.prototype.clone.call(this) as THREE.Material; d.onBeforeCompile = this.onBeforeCompile; d.defines = { ...(this.defines ?? {}) }; keepCel(d); return d; } as THREE.Material["clone"]; }
@@ -234,7 +252,7 @@ export function keepIds(gl: WebGL2RenderingContext & { celIds?: boolean }) {
 
 const VS = "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }";
 /** Grosores (radio en píxeles a 1080 de ancho) y fuerza de cada clase de línea. */
-export const LINE = { out: 3.0, in: 1.75, fold: 1.3, setNear: 1.45, setFar: 0.65 };
+export const LINE = { out: 3.0, in: 1.75, fold: 1.3, setNear: 1.45, setFar: 0.65, wire: 0.85 };
 
 /** Las líneas, en tres pases: dónde hay borde y de qué clase; y el borde engordado a su grosor en redondo, primero en horizontal y luego en vertical
  *  (el máximo de «grosor² − distancia²» se puede hacer por separado en cada eje, así que sale un trazo redondo con 14 lecturas en vez de 49). */
@@ -248,6 +266,7 @@ export function celLines(w: number, h: number, color: THREE.Texture, normals: TH
     // Fuera = lo que está más de un palmo detrás (puede ser otra persona)
     float alone(vec2 q, float z0){ float m = length(q); if (m == 0.) return 1.; q *= px / m;
       for (int j = 1; j < 7; j++) { float s = 2.5 * float(j) * ${k.toFixed(3)}, d = max(texture2D(tD, vUv + q * s).x, texture2D(tD, vUv - q * s).x); if (d >= 1. || 1. / (zk.x + zk.y * d) - z0 > 0.2) return smoothstep(0.45, 1.05, float(j) / 6.); } return 1.; }
+    float wire(float i){ return step(0.43, i) * step(i, 0.49); }
     void main(){
       vec2 X = vec2(px.x, 0.), Y = vec2(0., px.y);
       float d0 = texture2D(tD, vUv).x, dr = texture2D(tD, vUv + X).x, dl = texture2D(tD, vUv - X).x, du = texture2D(tD, vUv + Y).x, dd = texture2D(tD, vUv - Y).x;
@@ -258,7 +277,9 @@ export function celLines(w: number, h: number, color: THREE.Texture, normals: TH
       // en 1/z (que es lo que guarda la profundidad) un plano da cero por muy inclinado que esté: solo saltan los bordes de verdad
       float jump = max(abs(dr + dl - 2. * d0), abs(du + dd - 2. * d0)) * abs(zk.y) * zn;   // salto, en parte de la distancia
       float metres = jump * zn, hi = max(i0, max(max(ir, il), max(iu, id))), lo = min(i0, min(min(ir, il), min(iu, id)));
-      bool who = hi >= 2., some = hi >= 1.5, edge = some && lo < (who ? 2. : 1.5), other = hi - lo > 0.0015, gap = jump > (paint ? 0.0013 : 0.0042), soft = lo > 0.3 && lo < 0.5;
+      bool who = hi >= 2., some = hi >= 1.5, edge = some && lo < (who ? 2. : 1.5), other = hi - lo > 0.0015, gap = jump > (paint ? 0.0013 : 0.0042), soft = lo > 0.3 && lo < 0.43;
+      // ALAMBRE (26-12-2026): la cesta del carrito son varillas de cuatro píxeles, y con la línea del reparto a cada lado (y la de él, asomando entre ellas) salía un borrón negro
+      if (max(max(wire(i0), max(wire(ir), wire(il))), max(wire(iu), wire(id))) > 0.) { if (gap || other) gl_FragColor = vec4(${LINE.wire.toFixed(2)} * ${k.toFixed(4)} / 8., 0.94, 0., 1.); return; }
       // dos piezas del sitio pegadas y del mismo color son una sola para el ojo: el rótulo pintado en una caja de cartón no lleva un recuadro alrededor
       if (other && !some && !gap) { vec3 v = max(max(abs(cr.rgb - c0.rgb), abs(cl.rgb - c0.rgb)), max(abs(cu.rgb - c0.rgb), abs(cd.rgb - c0.rgb))); if (max(v.r, max(v.g, v.b)) < 0.05 * max(c0.r, max(c0.g, c0.b)) + 0.003) other = false; }
       float t = 0., ink = 0., far = smoothstep(7., 30., zn); vec4 n0 = texture2D(tN, vUv), nr = texture2D(tN, vUv + X), nl = texture2D(tN, vUv - X), nu = texture2D(tN, vUv + Y), nd = texture2D(tN, vUv - Y);

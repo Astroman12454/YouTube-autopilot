@@ -134,7 +134,7 @@ def test_first_frame_is_readable():
     assert 'open0 && beatCam === "whip" ? undefined : beatCam' in info
     assert "bt={open0 ? bt + 1 :" in info
     assert "cur.b.flash && !open0" in info
-    assert "uid={s.id} opener={first}" in next(x for x in (src / "Episode.tsx").read_text(encoding="utf-8").splitlines() if "<InfoScene" in x)
+    assert "uid={s.id} tagBefore={tagBefore(p, s)} opener={first}" in next(x for x in (src / "Episode.tsx").read_text(encoding="utf-8").splitlines() if "<InfoScene" in x)
 
 
 def test_humor_channel_is_not_tagged_as_disaster_or_true_story():

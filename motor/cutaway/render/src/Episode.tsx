@@ -145,6 +145,8 @@ function drift(t: number, dur: number, id: string): string {
   return `translate(${x}px, ${y}px) rotate(${r}deg) scale(${z})`;
 }
 
+/** La etiqueta con la que acabó la escena de antes («DAY 5»): si esta sigue siendo del mismo día, no vuelve a salir. */
+const tagBefore = (p: EpisodeProps, s: SceneProps): string | undefined => { const i = p.scenes.findIndex((q) => q.id === s.id), v = i > 0 ? (p.scenes[i - 1].visual as { tag?: string; beats?: { tag?: string }[] }) : undefined; return v ? ([...(v.beats ?? [])].reverse().find((b) => b.tag !== undefined)?.tag ?? v.tag) : undefined; };
 const SceneBody: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = ({ s, p, first }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -165,7 +167,7 @@ const SceneBody: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = 
     <AbsoluteFill style={{ opacity, transform: tf, filter: blur, clipPath: clip }}>
       {tr === "flash" && frame < 8 ? <AbsoluteFill style={{ background: "#fff", opacity: 1 - frame / 8, zIndex: 5 }} /> : null}
       {v.kind === "world" ? <World v={v} t={t} dur={dur} uid={s.id} chars={p.characters} /> : null}
-      {v.kind === "info" ? <InfoScene v={v} t={t} dur={dur} uid={s.id} opener={first} closer={!!(p as { autoFace?: boolean }).autoFace && p.scenes[p.scenes.length - 1]?.id === s.id} action={first && !!(p as { hookAction?: boolean }).hookAction} ready={first && !!(p as { hookReady?: boolean }).hookReady} fps={fps} upperCaption={!!p.captions && p.captionsStyle === "word" && p.captionsPosition === "top"} /> : null}
+      {v.kind === "info" ? <InfoScene v={v} t={t} dur={dur} uid={s.id} tagBefore={tagBefore(p, s)} opener={first} closer={!!(p as { autoFace?: boolean }).autoFace && p.scenes[p.scenes.length - 1]?.id === s.id} action={first && !!(p as { hookAction?: boolean }).hookAction} ready={first && !!(p as { hookReady?: boolean }).hookReady} fps={fps} upperCaption={!!p.captions && p.captionsStyle === "word" && p.captionsPosition === "top"} /> : null}
       {v.kind === "inv" ? <InvScene v={v} t={t} dur={dur} uid={s.id} opener={first} /> : null}
       {v.kind === "map" || v.kind === "card" ? <AbsoluteFill style={{ transform: drift(t, dur, s.id) }}>
         {v.kind === "map" ? <MapScene v={v} t={t} dur={dur} /> : null}
@@ -348,9 +350,9 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
         <TeaserOpen tz={(p as { teaser?: Teaser }).teaser!} s={p.scenes[(p as { teaser?: Teaser }).teaser!.scene]} p={p} /></Sequence> : null}
       {p.loop && p.scenes.length > 1 ? (   // final en bucle: los últimos fotogramas se funden con el principio, así al repetirse no hay salto
         <Sequence from={Math.max(0, p.total_frames - LOOP)} durationInFrames={LOOP} layout="none"><LoopIn s={p.scenes[0]} p={p} /></Sequence>) : null}
-      <Grain />
+      {has("clean_frame") ? null : <Grain />}
       {p.title ? <Sequence from={0} durationInFrames={titleFrames}><Title text={p.title.text} part={p.title.part} frames={titleFrames} /></Sequence> : null}
-      {(p as { countdown?: boolean }).countdown ? <Countdown total={p.total_frames} fps={p.fps} /> : null}
+      {(p as { countdown?: boolean }).countdown && !has("clean_frame") ? <Countdown total={p.total_frames} fps={p.fps} /> : null}
       {(p as { frame?: string }).frame === "rec" ? <RecFrame fps={p.fps} scenes={p.scenes} /> : null}
       {p.captions ? <Captions scenes={p.scenes} mode={p.captionsStyle} pos={p.captionsPosition} /> : null}
       {p.header ? <Header text={p.header.text} label={p.header.label} /> : p.hookHeader ? <HookHeader text={p.hookHeader.text} hi={p.hookHeader.hi} /> : null}

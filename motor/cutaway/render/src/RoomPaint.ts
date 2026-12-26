@@ -4,6 +4,7 @@
  *  el sitio: papel de rayas o de rombos en una casa, ladrillos sueltos en un bar o un garaje, franja pintada en una clínica o un colegio. Todo aclara u oscurece el color del sitio, sin tapar
  *  su paleta, y a 512 puntos por metro: lo que mide el personaje en pantalla. */
 import * as THREE from "three";
+import { has } from "./upgrades";
 
 export const ROOM_M = 4, WALL_M = 5;   // metros que cubre cada textura (la pared, hasta esa altura; por encima, lisa)
 export type DrawnFloor = "wood" | "tile" | "lino" | "carpet";
@@ -51,7 +52,16 @@ function carpet(c: C, R: () => number) {
   c.lineWidth = 5; for (let i = 0; i < 420; i++) { const x = R() * S, y = R() * S, w = 9 + 9 * R(), up = R() < 0.4; c.strokeStyle = up ? "rgba(255,255,255,.17)" : "rgba(10,6,30,.13)"; for (const ox of [0, x > S - 30 ? -S : x < 30 ? S : 0]) { c.beginPath(); c.moveTo(x + ox - w, y - 3); c.quadraticCurveTo(x + ox, y + 8, x + ox + w, y - 3); c.stroke(); if (!ox) continue; } }
 }
 const FLOORS: Record<DrawnFloor, (c: C, R: () => number) => void> = { wood, tile, lino, carpet };
-export const drawnFloor = (kind: DrawnFloor) => sheet(`suelo-${kind}`, S, S, FLOORS[kind]);
+/** Los mismos, EN LIMPIO (`clean_frame`, 26-12-2026): tablas lisas con su junta y alguna veta suelta; baldosas con la línea de la junta y nada más; linóleo a cuadros suaves; moqueta lisa. */
+const TIDY: typeof FLOORS = {
+  wood: (c, R) => { const n = 10, q = S / n; for (let i = 0; i < n; i++) { const y = i * q, x0 = R() * S, end = x0 + S; let x = x0; while (x < end - 1) { let L = 760 + R() * 520; if (end - x - L < 420) L = end - x; const d = R(), a = R(), b = R(); for (const o of [0, -S]) { const X = x + o; if (X > S || X + L < 0) continue; c.fillStyle = d < 0.5 ? `rgba(50,22,0,${(0.02 + 0.07 * d).toFixed(3)})` : `rgba(255,246,226,${(0.02 + 0.08 * (d - 0.5)).toFixed(3)})`; c.fillRect(X, y, L, q);
+      if (d > 0.35 && d < 0.8) { c.fillStyle = "rgba(58,26,4,.13)"; const u = X + L * (0.12 + 0.3 * a); grain(c, u, u + L * (0.25 + 0.2 * b), y + q * (0.34 + 0.3 * b), (a - 0.5) * 12, 4); } c.fillStyle = "rgba(46,18,2,.3)"; c.fillRect(X - 3, y, 6, q); } x += L; } }
+    c.fillStyle = "rgba(46,18,2,.3)"; for (let i = 0; i <= n; i++) c.fillRect(0, i * q - 3, S, 6); },
+  tile: (c) => { const n = 6, q = S / n; c.fillStyle = "rgba(34,46,72,.2)"; for (let i = 0; i <= n; i++) { c.fillRect(i * q - 3.5, 0, 7, S); c.fillRect(0, i * q - 3.5, S, 7); } },
+  lino: (c) => { const n = 4, q = S / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { c.fillStyle = (i + j) % 2 ? "rgba(20,26,48,.05)" : "rgba(255,255,255,.1)"; c.fillRect(i * q, j * q, q, q); } },
+  carpet: (c, R) => { c.lineWidth = 6; c.strokeStyle = "rgba(10,6,30,.1)"; for (let i = 0; i < 36; i++) { const x = ((i % 6) + 0.2 + 0.6 * R()) * S / 6, y = (Math.floor(i / 6) + 0.2 + 0.6 * R()) * S / 6; c.beginPath(); c.moveTo(x - 17, y - 5); c.quadraticCurveTo(x, y + 11, x + 17, y - 5); c.stroke(); } },
+};
+export const drawnFloor = (kind: DrawnFloor) => (has("clean_frame") ? sheet(`suelo-limpio-${kind}`, S, S, TIDY[kind]) : sheet(`suelo-${kind}`, S, S, FLOORS[kind]));
 
 const CLINIC = /hospital|clinic|dentist|\bdoctor|\blab(oratory)?\b|school|classroom|\bdmv\b|waiting ?room|police|jail|prison|courthouse|locker|pharmacy|\bvet\b|airport|terminal|laundr/i, ROUGH = /\bbar\b|\bpub\b|tavern|garage|basement|\bgym\b|warehouse|\bloft\b|brewery|pizz|barber|tattoo|workshop|backstage|cellar|dive\b|boxing/i, HOME = /living ?room|bedroom|\bden\b|nursery|dining ?room|kitchen|hotel|\bhome\b|\bhouse\b|grandma|apartment|lounge|hallway|entry|mom'?s|parents|family|motel|cottage|cabin/i;
 /** Qué pared le toca a cada sitio por lo que es. El mismo sitio, siempre la misma. */

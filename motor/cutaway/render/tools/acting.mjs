@@ -11,7 +11,7 @@ globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext:
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "acting-")), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest} from "./Toon3D"; export {VARIANTS, MOOD_STANCES, variantOf, STANCE_S} from "./Attitudes"; export {HANDS} from "./Limbs"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".json": "json" } });
 const M = await import(pathToFileURL(out).href), { __rigTest: R, VARIANTS, MOOD_STANCES, STANCE_S, HANDS, setUpgrades, THREE } = M;
-setUpgrades(["clay_depth", "tight_frame", "hero_body", "body_v2", "cast_v2", "cel_look"]);
+setUpgrades(["clay_depth", "tight_frame", "hero_body", "body_v2", "cast_v2", "cel_look", "clean_frame"]);
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), bad = [], out2 = { variants: {}, stand: {} };
 const CAST = [["earl", (k) => R.buildEarl3D(k)], ["rocco", (k) => R.buildRocco3D(k)], ["mom", (k) => R.buildFamily3D(k, "mom")], ["boss", (k) => R.buildFamily3D(k, "boss")]];

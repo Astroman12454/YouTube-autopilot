@@ -2,7 +2,7 @@
  *  Cada mejora nueva se construye detrás de un nombre: solo se activa en los episodios que la piden en "upgrades" (y la pieza
  *  "upgrade" del banco de experimentos), así la audiencia decide si se queda. Uso en cualquier componente: `if (has("squash")) …`.
  *  Los nombres válidos están en spec.json → "upgrades" (un test exige que coincidan con UPGRADES). */
-export const UPGRADES: string[] = ["cam_sfx", "hook_freeze", "impact_frame", "squash_stretch", "cartoon_face", "hook_30", "smooth_30", "clay_depth", "rim_light", "pop_words", "impact_particles", "punch_sfx", "cartoon_ink", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look"];
+export const UPGRADES: string[] = ["cam_sfx", "hook_freeze", "impact_frame", "squash_stretch", "cartoon_face", "hook_30", "smooth_30", "clay_depth", "rim_light", "pop_words", "impact_particles", "punch_sfx", "cartoon_ink", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look", "clean_frame"];
 let ACTIVE = new Set<string>();
 // Usar el reloj absoluto del episodio, para no volver a acelerar en cada escena.
 export const setUpgrades = (u: string[] | null | undefined, frame = 0, fps = 30) => {

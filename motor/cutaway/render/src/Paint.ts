@@ -77,7 +77,7 @@ export const PAINT_GLSL = `uniform sampler2D tP; uniform mat3 camR; uniform vec4
       vec3 a = abs(camR * (texture2D(tN, vUv).xyz * 2. - 1.)); vec2 q = a.y > 0.62 ? p0.xz : a.x > a.z ? p0.zy : p0.xy;
       float l = dot(c, vec3(0.2126, 0.7152, 0.0722)), fine = texture2D(tP, q * 0.3125).r - 0.502, wide = texture2D(tP, q.yx * 0.067 + 0.37).r - 0.502;
       // en lo claro, menos: sobre crema o blanco parecían manchas
-      c *= 1. + (fine * 0.8 * (1. - smoothstep(9., 30., d0)) + wide * 0.5) * mix(1., 0.3, smoothstep(0.12, 0.5, l)); }
+      c *= 1. + (1. - tidy) * (fine * 0.8 * (1. - smoothstep(9., 30., d0)) + wide * 0.5) * mix(1., 0.3, smoothstep(0.12, 0.5, l)); }
     // la luz que entra (o la de los focos) sobre la pared del fondo y lo que cuelga de ella: wallLight, abajo
     if (beam.w > 0. && room && p0.z < roomLimits.x + 0.1 && p0.y > 0.02) c *= 1. + wallBeam(p0) * beam.w * beamC;
     return c;

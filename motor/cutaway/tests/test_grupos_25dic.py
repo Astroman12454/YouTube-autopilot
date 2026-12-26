@@ -96,7 +96,7 @@ e.root.traverse((o) => { if (o.userData.arms || o.userData.handRig) kept++; }); 
 
 def test_lo_que_se_lee_en_el_detalle_queda_encima_del_subtitulo():
     fr, pp = (SRC / "Framing.ts").read_text(encoding="utf-8"), (SRC / "Papers.ts").read_text(encoding="utf-8")
-    assert "export const textsUp = (" in fr and "head - LIFT_TOP" in fr          # sube lo que deja el titular: la cara de la pieza no se mete debajo
+    assert "export const textsUp = (" in fr and "head - (CLEAN ? CLEAN_SAFE : LIFT_TOP)" in fr          # sube lo que deja el titular: la cara de la pieza no se mete debajo
     assert "m.userData.plate = h / 2" in TOON and "m.userData.page = 0.45 * P.h" in pp
     assert "|| m.userData.plate && m.parent !== k.s) continue;" in TOON              # las placas no se funden: se apagan solas si les cae encima el subtítulo
     assert "camBlockers(b.s, c.position, [e3.root, pov.g," in TOON                    # los brazos en primera persona se quitaban por estar «pegados a la cámara»

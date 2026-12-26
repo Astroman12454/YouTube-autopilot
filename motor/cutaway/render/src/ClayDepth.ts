@@ -2,6 +2,11 @@ import * as THREE from "three";
 
 /** Iluminación de acabado en metros del decorado. La cámara puede moverse sin que
  * las sombras o la luz de las lámparas se deslicen sobre las paredes. */
+/** FONDO LIMPIO (`clean_frame`, 26-12-2026, Luis: «que se vean tan limpias… que parezca hecho por un estudio»). El suelo y las paredes eran un muestrario de cosas de ordenador: pinceladas, esquinas
+ *  en penumbra, un charco de luz degradado alrededor de él, sombras con la forma exacta de cada brazo que parecían manchas de agua, y una mancha negra difuminada bajo los pies. En una serie el
+ *  fondo es de color plano, un tono más suave que los personajes, y cada uno pisa un óvalo de sombra. `spots`: x, altura del suelo, z y radio de cada óvalo; `calm`: cuánto baja el color de lo
+ *  que queda detrás de ellos y cuánto se aclara; `focusD`: a qué distancia están. */
+export const SPOTS_N = 20;
 type Room = { z0: number; z1: number; hx: number; ceil: number };
 type Mark = { X: number; Z: number };
 type Light = [number, number, number, number, number]; // x, y, z, radio y color
@@ -17,6 +22,7 @@ const lights: Record<string, Light[]> = {
 export function studioUniforms(texture: THREE.DepthTexture) {
   return {
     depthMap: {value: texture}, toWorld: {value: new THREE.Matrix4()},
+    tidy: {value: 0}, spots: {value: Array.from({length: SPOTS_N}, () => new THREE.Vector4(0, 0, 0, 0))}, calm: {value: new THREE.Vector2(0, 0)}, focusD: {value: 8},
     eye: {value: new THREE.Vector3()}, roomLimits: {value: new THREE.Vector4()}, haze: {value: new THREE.Color()},
     marks: {value: Array.from({length: 3}, () => new THREE.Vector2())},
     bulbs: {value: [new THREE.Vector4(), new THREE.Vector4()]},
@@ -51,6 +57,8 @@ uniform vec3 eye;
 uniform vec2 marks[3];
 uniform vec4 bulbs[2];
 uniform vec3 colors[2];
+uniform float tidy; uniform vec4 spots[${SPOTS_N}]; uniform vec2 calm; uniform float focusD;
+float id0 = 0.;   // de quién es este punto (Cel.ts); lo pone main()
 
 // Este píxel, calculado una sola vez al empezar (24-12-2026) y usado por la tinta, el desenfoque y la luz de estudio:
 // su profundidad, su punto en el mundo, su distancia a la cámara y el rayo de la cámara que pasa por él.
@@ -68,6 +76,18 @@ float contact(vec2 p) {
   vec2 q = p + vec2(0.13, 0.08);
   float body = max(0., 1. - dot(q * vec2(1.42, 3.75), q));
   return 0.48 * nearFoot * nearFoot + 0.38 * body * body;
+}
+float ovals(vec3 p) {
+  float a = 0.;
+  for (int i = 0; i < ${SPOTS_N}; i++) { if (spots[i].w <= 0.) break; if (abs(p.y - spots[i].y) > 0.05) continue;
+    float r = length((p.xz - spots[i].xz) / (spots[i].w * vec2(1., 0.6))), e = (0.003 + 0.0012 * d0) / spots[i].w; a = max(a, 1. - smoothstep(1. - e, 1. + e, r)); }
+  return a;
+}
+// lo de detrás, un tono por debajo de los personajes: menos vivo y algo más claro, para que se despeguen sin rodearlos de nada
+vec3 calmer(vec3 c, vec3 p) {
+  if (id0 > 1.5 || id0 > 0.5 && id0 < 1.) return c;
+  float k = abs(p.y) < 0.05 ? 0.55 : smoothstep(focusD + 0.35, focusD + 1.5, d0), l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+  return mix(mix(c, vec3(l), calm.x * k), roomLimits.w > 0. ? vec3(0.82, 0.8, 0.77) : haze, calm.y * k);   // hacia el blanco de la pared o el del horizonte: hacia un gris quedaba sucio
 }
 vec3 spill(vec3 p, vec4 bulb, vec3 tint) {
   vec3 v = p - bulb.xyz;
@@ -90,7 +110,7 @@ vec3 studio(vec3 rgb) {
     // 24-12-2026: el resto de la sala iba a un 74 % y azulado, y las paredes claras salían de un gris sucio (la oficina color crema se veía
     // cemento). El protagonista sigue llevando la luz buena; la sala conserva su color y solo baja un poco en los rincones.
     vec3 light = mix(vec3(0.99, 0.985, 1.0), vec3(1.25, 1.17, 1.08), key);
-    lit *= mix(vec3(1.), light * (1. - 0.26 * corner - 0.05 * back), room);
+    lit *= tidy > 0.5 ? mix(vec3(1.), vec3(1.12, 1.085, 1.04), room) : mix(vec3(1.), light * (1. - 0.26 * corner - 0.05 * back), room);
     // Las letras luminosas y el fondo negro de un cartel conservan su contraste.
     float albedo = dot(rgb, vec3(0.22, 0.7, 0.08));
     float receive = smoothstep(0.004, 0.046, albedo) * (1. - smoothstep(0.42, 0.92, albedo));
@@ -100,7 +120,8 @@ vec3 studio(vec3 rgb) {
     float farSet = smoothstep(9., 46., d0) * step(d0, 228.);
     lit = mix(rgb * vec3(1.075, 1.035, 1.), haze, 0.19 * farSet);
   }
-  if (abs(p.y) < 0.06) {
+  if (tidy > 0.5) { lit = calmer(lit, p); if (id0 < 1.5) lit *= mix(vec3(1.), vec3(0.62, 0.62, 0.74), ovals(p)); }
+  else if (abs(p.y) < 0.06) {
     float a = max(contact(p.xz - marks[0]), max(contact(p.xz - marks[1]), contact(p.xz - marks[2])));
     lit *= 1. - a * (1. - smoothstep(0.018, 0.06, abs(p.y)));
   }

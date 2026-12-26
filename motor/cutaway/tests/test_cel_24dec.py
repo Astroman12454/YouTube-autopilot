@@ -70,7 +70,7 @@ def cel():
 def test_it_is_the_norm_for_humor():
     ep = {"format": "humor", "scenes": [{"id": "s1", "visual": {"bg": "toon_living"}}]}
     assert "cel_look" in V.hook_upgrades(ep) and "cel_look" not in V.hook_upgrades({"format": "case", "scenes": []})
-    assert "cel_look" in V.SPEC["upgrades"] and '"cel_look"]' in src("upgrades.ts")
+    assert "cel_look" in V.SPEC["upgrades"] and '"cel_look", "clean_frame"]' in src("upgrades.ts")
     for tool in ("check_sets", "named_view", "set_order", "sign_view", "foot_skate"):
         assert '"cel_look"' in (RENDER / "tools" / f"{tool}.mjs").read_text(encoding="utf-8"), tool   # se comprueba con el acabado con el que sale
 
@@ -132,7 +132,7 @@ def test_the_face_is_always_lit():
     """La luz del sitio de lado partía la cara en dos por la mitad, y de espaldas la dejaba entera en sombra: el reparto lleva su propia luz, que va con la cámara."""
     c, t = src("Cel.ts"), src("Toon3D.tsx")
     assert "castLight(r, s, c)" in t and "transformDirection(c.matrixWorld)" in c
-    assert 'if (!("CEL_CAST" in d)) return; if (m.castShadow)' in c                      # solo el reparto hace sombra ahí: ni muebles ni techos
+    assert 'if (!("CEL_CAST" in d)) return; if (casts)' in c                      # solo el reparto hace sombra ahí: ni muebles ni techos
     assert "customProgramCacheKey" in c                                                    # sin su clave, dos materiales distintos compartirían sombreador
 
 

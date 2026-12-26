@@ -11,6 +11,7 @@ import * as THREE from "three";
 import { accentCurve, hash, hearNod, hits, noise, PEAK, seedOf, strongBeat, VOICE, type Arms } from "./Natural";
 import { RUN_K, WALK_K } from "./Gait";
 import { attitudeBody, attitudeHands, freeHand, variantOf } from "./Attitudes";
+import { arrive, LEAD, LIVE, poseKeys } from "./Keys";
 import { CLAP_W, HANDS, WHOLE, armShot, blendArm, chinUp, donHat, duo, enter, holdDoor, holdOne, laughFold, stretchArm, LIE, LYING, inBed } from "./Gestures";
 
 type LegP = { hip: THREE.Object3D; knee: THREE.Object3D };
@@ -204,13 +205,26 @@ const SAME_PROP: Record<string, string> = { phone: "smartphone", mobile: "smartp
   package: "parcel", box: "parcel", mail: "letter", envelope: "letter", bill: "receipt", fine: "ticket", keys: "car_keys", flowers: "bouquet", computer: "laptop", torch: "flashlight", pan: "frying_pan", shovel: "snow_shovel", tissue: "tissues", bear: "teddy", weights: "dumbbell", coat: "jacket", puffer: "jacket", jumper: "sweater", ugly_sweater: "sweater", timer: "stopwatch", coupons: "coupon", bat: "baseball_bat", club: "golf_club", pills: "pill_bottle", medicine: "pill_bottle", clock: "alarm_clock", piggybank: "piggy_bank",
   pump: "gas_nozzle", extinguisher: "fire_extinguisher", plant: "plant_pot", bulb: "lightbulb", goldfish: "fishbowl", lottery_ticket: "scratch_ticket" };
 const AT_EAR = new Set(["phone", "call"]);
-export function blended<Q extends { pose: string; bt: number; prop?: string; from?: string; fromBt?: number; nth?: number; fromNth?: number }, A extends unknown[]>(root: THREE.Object3D, pose: (p: Q, ...a: A) => void) {
-  let js: THREE.Object3D[] | null = null;
+type Snap = { q: THREE.Quaternion; p: THREE.Vector3; s: THREE.Vector3 };
+/** El gesto sostenido (Keys.ts): el mismo gesto calculado en dos instantes y, encima, un hilo del de ahora. `p.hold` = con cuánta boca se calculan esos instantes (sin él, el gesto de siempre). */
+function heldPose<Q extends { bt: number; fx?: number; hold?: number; holdAt?: number; mute?: boolean }, A extends unknown[]>(root: THREE.Object3D, pose: (p: Q, ...a: A) => void) {
+  const bones = (): THREE.Object3D[] | null => { const st = root.userData.steady as { q: BodyParts } | undefined; if (!st) return null; const q = st.q, out = [q.body, q.torso, q.head, q.L.hip, q.L.knee, q.R.hip, q.R.knee]; for (const A of [q.LA, q.RA]) if (A?.sh) out.push(A.sh, A.el); return out; };
+  const snap = (L: THREE.Object3D[]): Snap[] => L.map((o) => ({ q: o.quaternion.clone(), p: o.position.clone(), s: o.scale.clone() })), T = new THREE.Quaternion();
+  return (p: Q, ...a: A) => {
+    const K = p.hold === undefined ? null : poseKeys(p.bt, Math.round((p.fx ?? 0.5) * 97), p.mute, p.holdAt); if (!K) return pose(p, ...a);
+    const at = (s: number) => { const b = [...a] as unknown[]; b[0] = (a[0] as number) - (p.bt - s); b[1] = p.hold; pose({ ...p, bt: s }, ...(b as A)); const L = bones(); return L && snap(L); }, A = at(K[0].s), B = K[1] === K[0] ? A : at(K[1].s);
+    pose(p, ...a); const L = bones(); if (!A || !B || !L || A.length !== L.length || B.length !== L.length) return; const e = K[1] === K[0] ? 1 : arrive(p.bt - (K[1].at - LEAD));
+    L.forEach((o, i) => { const x = A[i], y = B[i]; T.slerpQuaternions(x.q, y.q, e); o.quaternion.copy(T.slerp(o.quaternion, LIVE)); x.p.lerp(y.p, e).lerp(o.position, LIVE); o.position.copy(x.p); x.s.lerp(y.s, e).lerp(o.scale, LIVE); o.scale.copy(x.s); });
+  };
+}
+export function blended<Q extends { pose: string; bt: number; prop?: string; from?: string; fromBt?: number; nth?: number; fromNth?: number; fx?: number; hold?: number; holdFrom?: number; holdAt?: number; mute?: boolean }, A extends unknown[]>(root: THREE.Object3D, live: (p: Q, ...a: A) => void) {
+  let js: THREE.Object3D[] | null = null; const pose = heldPose(root, live);
   return (p: Q, ...a: A) => {
     if (p.prop && SAME_PROP[p.prop]) p = { ...p, prop: SAME_PROP[p.prop] };
     if (p.prop && AT_EAR.has(p.pose) && /^phone_(?!light|dead)/.test(p.prop)) p = { ...p, prop: "smartphone" };   // a la oreja no se le ve la pantalla
     if (p.fromBt === undefined || p.from === undefined || p.bt >= BLEND_S + BLEND_FAR || p.bt < 0 || NO_BLEND.has(p.pose) || NO_BLEND.has(p.from)) return pose(p, ...a);
-    pose({ ...p, pose: p.from, bt: p.fromBt, nth: p.fromNth ?? p.nth, from: undefined, fromBt: undefined }, ...a);
+    const s0 = VOICE.start; if (p.holdFrom !== undefined) VOICE.start = VOICE.now - p.fromBt;   // el gesto del que viene, tal como estaba: con los golpes de voz de SU plano
+    pose({ ...p, pose: p.from, bt: p.fromBt, nth: p.fromNth ?? p.nth, from: undefined, fromBt: undefined, hold: p.holdFrom, holdAt: undefined }, ...a); VOICE.start = s0;
     const arms = ((root.userData.arms as (ArmP | undefined)[] | undefined) ?? []).filter((A): A is ArmP => !!A?.sh), mine = new Set<THREE.Object3D>(arms.flatMap((A) => [A.sh!, A.el]));
     js ??= joints(root); const body = js.filter((o) => !mine.has(o));
     const was = body.map((o) => ({ q: o.quaternion.clone(), p: o.position.clone(), s: o.scale.clone() })), hands = arms.map((A) => armShot(A));
@@ -238,6 +252,14 @@ const HOPS: Record<string, number> = { walk: 0, run: 0.04, dance: 0.06, jump: JU
 /** CÁMARA VIVA (24-12-2026): en los vídeos reales la cámara estaba clavada en casi todos los planos (0,01 px por fotograma). Ahora se acerca
  *  despacio a la cara, sin moverla de su sitio en pantalla, y se desplaza un poco de lado para que el fondo se separe del personaje. */
 export const DRIFT_IN = 0.026, DRIFT_MAX = 0.085, DRIFT_SIDE = 0.07;
+/** CÁMARA DE SERIE (`clean_frame`, 26-12-2026). El acercamiento de arriba entra andando en el decorado y encima se va de lado: el fondo se despega del personaje y se nota que es 3D, como en un videojuego.
+ *  En una serie la cámara está quieta, y cuando se acerca lo hace SOBRE EL DIBUJO: crece todo a la vez, sin que cambie la perspectiva. En los planos cortos, quieta; en los de más de `PUSH_AT` s, se acerca
+ *  despacio a la cara (como mucho un 5,5 %), que sigue en el mismo punto de la pantalla. */
+export const PUSH_AT = 1.7, PUSH_S = 0.02, PUSH_MAX = 0.055;
+export function flatPush(c: THREE.PerspectiveCamera, target: THREE.Vector3, bt: number, bd: number, most = PUSH_MAX, speed = PUSH_S) {
+  const k = 1 + Math.min(most, speed * Math.max(0, bt - 0.12)); if (bd < PUSH_AT || k <= 1) return; c.updateMatrixWorld(); const q = target.clone().project(c), e = c.projectionMatrix.elements;
+  e[0] *= k; e[5] *= k; e[8] = k * e[8] + (k - 1) * q.x; e[9] = k * e[9] + (k - 1) * q.y; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+}
 export function liveCamera(c: THREE.PerspectiveCamera, target: THREE.Vector3, bt: number, shot: number) {
   const b = Math.max(0, bt), k = Math.min(DRIFT_MAX, DRIFT_IN * b), D = c.position.distanceTo(target); if (!(D > 1.2)) return;
   const back = shot % 3 === 2, z = back ? Math.max(0, 0.05 - k) : k;   // uno de cada tres planos se aleja en vez de acercarse

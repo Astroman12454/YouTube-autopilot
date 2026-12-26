@@ -3,6 +3,7 @@
  *  cámara y de «atraviesa la silla» salen antes de gastar el render, con su segundo y su sitio. Se enciende con REMOTION_ENSAYO=1 (tools/ensayo.mjs) y lo lee engine/ensayo.py; en un render normal no hace nada. */
 import * as THREE from "three";
 import { HOW } from "./Framing";
+import { howSeen, namedPieces, type Body, type Piece } from "./Named";
 
 export { ENSAYO } from "./EnsayoOn";
 export type Actor = { n: string; root: THREE.Object3D; pose: string; head: { u: number; v: number; r: number } | null };
@@ -58,6 +59,14 @@ function pops(f: number, id: string, scene: THREE.Object3D, cast: Actor[], c: TH
   const out: string[] = []; if (LAST.f === f - 1 && LAST.id === id) { const seen = (i: number, sign: string, kind: string) => { const o = scene.children.find((q) => q.id === i); if (!o) return; const v = o.visible; o.visible = true; B.setFromObject(o); o.visible = v; if (B.isEmpty()) return; B.getCenter(P); const w = P.clone().project(c); if (w.z < 1 && Math.abs(w.x) < 1.15 && Math.abs(w.y) < 1.1) out.push(`${sign}${kind}@${P.x.toFixed(1)},${P.y.toFixed(1)},${P.z.toFixed(1)}`); };
     on.forEach((k, i) => { if (!LAST.on.has(i)) seen(i, "+", k); }); LAST.on.forEach((k, i) => { if (!on.has(i)) seen(i, "-", k); }); }
   LAST = { f, id, on }; return out;
+}
+/** LO QUE DICE LA FRASE, ¿SE VE? (26-12-2026: «you pass a cow» y la vaca, cortada por el borde detrás de él). Cuánto se ve (0–1) de cada pieza del sitio que nombra la frase, con la cámara de ese
+ *  fotograma y con cada cosa donde está de verdad en ese momento. `undefined` si la frase no nombra nada del sitio. */
+export function namedSeen(scene: THREE.Object3D, c: THREE.PerspectiveCamera, text: string, cast: THREE.Object3D[], top = 0.97): [string, number, string][] | undefined {
+  const list = scene.userData.piezas as Piece[] | undefined, hit = (list?.length && text ? namedPieces(list, text) : []).filter((p) => !p.obj?.userData.decor && p.box.max.x - p.box.min.x < 5); if (!list || !hit.length) return undefined; c.updateMatrixWorld();
+  const now = new Map<Piece, Piece | null>(), P = new THREE.Vector3(), fresh = (p: Piece): Piece | null => { if (!p.obj) return p; if (now.has(p)) return now.get(p)!; let on = true; for (let q: THREE.Object3D | null = p.obj; q; q = q.parent) if (!q.visible) on = false; const box = on ? new THREE.Box3().setFromObject(p.obj) : null, r = box && !box.isEmpty() ? { ...p, box, face: p.face ? p.face.clone().add(box.getCenter(new THREE.Vector3())).sub(p.box.getCenter(P)) : undefined } : null; now.set(p, r); return r; };
+  const me = cast.map((o): Body | null => { const b = new THREE.Box3().setFromObject(o); if (b.isEmpty()) return null; const m = b.getCenter(new THREE.Vector3()), v = (y: number) => P.set(m.x, y, m.z).project(c).y, u = P.copy(m).project(c).x, side = P.set(m.x + 0.32, m.y, m.z).project(c).x; return { u, half: Math.abs(side - u), top: v(b.max.y), low: v(b.min.y), z: m.z }; }).filter((q): q is Body => !!q), all = list.map(fresh).filter((q): q is Piece => !!q);
+  return hit.map((p) => { const q = fresh(p); return [p.kind, q ? Math.round(howSeen(q, c, me, all, 1, top) * 100) / 100 : 0, String(p.obj?.userData.kind ?? "")] as [string, number, string]; });
 }
 /** Un renglón por fotograma. `f`: fotograma del vídeo. */
 export function ensayar(f: number, id: string, scene: THREE.Object3D, c: THREE.PerspectiveCamera, cast: Actor[], extra: Record<string, unknown>) {

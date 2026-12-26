@@ -71,9 +71,18 @@ export const handWorld = (A: Arm) => { const b = baseOf(A); A.el.updateWorldMatr
 /** BRAZOS CRUZADOS de verdad (24-12-2026): a su largo, las manos solo se juntaban en el pecho, como rezando. En los dibujos el antebrazo se estira lo que haga
  *  falta: uno pasa por encima del otro y cada mano llega al brazo contrario. `deep`: cuánto sobresale el pecho. */
 export function crossArms(LA: Arm | undefined, RA: Arm | undefined, e: number, deep = 0.29) {
+  if (has("clean_frame")) return foldArms(LA, RA, e, deep);
   ([[LA, -1, 0.05, 0], [RA, 1, -0.07, 0.07]] as [Arm | undefined, number, number, number][]).forEach(([A, sd, up, out]) => { if (!A?.sh) return; const b = baseOf(A), S = A.sh.position, w = Math.abs(S.x);
     const arm = V(sd * (w + 0.05), S.y - 0.27, 0.1).sub(S).normalize(), elbow = arm.clone().multiplyScalar(b.L1).add(S), fore = V(-sd * w * 0.52, S.y - 0.2 + up, deep + out).sub(elbow), far = fore.length(); fore.divideScalar(far);
     Q1.setFromUnitVectors(DOWN, arm); Q2.setFromUnitVectors(DOWN, fore); const el = Q1.clone().invert().multiply(Q2); A.sh.quaternion.slerp(Q1, e); A.el.quaternion.slerp(el, e); stretchArm(A, 1, 1 + (far / b.L2 - 1) * e); });
+}
+/** …y como los dibuja una serie (26-12-2026): con los dos puños asomando delante del pecho parecía que se ponía en guardia. El brazo de arriba cruza entero y su mano se posa en el bíceps del otro, con los
+ *  dedos hacia fuera; el de abajo se mete por debajo y su mano no se ve. */
+function foldArms(LA: Arm | undefined, RA: Arm | undefined, e: number, deep: number) {
+  ([[LA, -1, false], [RA, 1, true]] as [Arm | undefined, number, boolean][]).forEach(([A, sd, over]) => { if (!A?.sh) return; const b = baseOf(A), S = A.sh.position, w = Math.abs(S.x), h = A.el.children.find((c) => LIMB_HANDS.has(c));
+    const arm = V(sd * (w + 0.06), S.y - 0.27, 0.13).sub(S).normalize(), elbow = arm.clone().multiplyScalar(b.L1).add(S), fore = V(-sd * w * (over ? 0.5 : 0.7), S.y - (over ? 0.232 : 0.262), deep + (over ? 0.06 : -0.075)).sub(elbow), far = fore.length(); fore.divideScalar(far);
+    Q1.setFromUnitVectors(DOWN, arm); Q2.setFromUnitVectors(DOWN, fore); const el = Q1.clone().invert().multiply(Q2); A.sh.quaternion.slerp(Q1, e); A.el.quaternion.slerp(el, e); stretchArm(A, 1, 1 + (far / b.L2 - 1) * e);
+    if (h && e > 0.35) { const T = A.sh.parent!; T.updateWorldMatrix(true, false); const d = V(-sd * 0.3, 0, -1).transformDirection(T.matrixWorld); pinHand(h, { to: over ? "flat" : "fist", palm: [d.x, d.y, d.z], big: over ? 0.94 : 0.3 }); } });
 }
 /** Lo grande que se lleva con las dos manos: cuánto queda por encima y por delante del punto medio de las manos en la postura de llevarlo (medidas del tronco). */
 export function carryOffset(LA: Arm, RA: Arm, inLeft: boolean, p0: THREE.Vector3) {

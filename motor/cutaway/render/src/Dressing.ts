@@ -9,7 +9,7 @@ import { drawPoster, nextPoster, plainWords, posterTheme } from "./Art";
 import { groundGrid, groundKind } from "./Ground";
 import { has } from "./upgrades";
 import { roomText, sidePicture, wallLife, wallView } from "./WallLife";
-import { sameSpot } from "./Same";
+import { sameSpot, SEABED } from "./Same";
 
 type O = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 type Theme = { keys: RegExp; props: string[]; figs: O[]; rug?: string[] | null; in?: boolean };   // in: solo en interiores
@@ -152,7 +152,7 @@ function floorMarks(A: O, k: O, stand: number, seed: number, text: string) {
     else if (kind === "terminal") for (const sd of [-1, 1]) { line(sd * 1.95, -9.5, sd * 1.95, 4.5, 0.34, "rgba(40,48,72,.42)"); line(sd * 1.95, -9.5, sd * 1.95, 4.5, 0.05, "rgba(255,255,255,.4)"); for (let z = -9; z < 4.4; z += 0.9) { c.fillStyle = "rgba(255,214,58,.62)"; c.beginPath(); c.moveTo(X(sd * 1.95), Z(z - 0.14)); c.lineTo(X(sd * 1.95 + 0.12), Z(z)); c.lineTo(X(sd * 1.95), Z(z + 0.14)); c.lineTo(X(sd * 1.95 - 0.12), Z(z)); c.fill(); } }
     else if (kind === "bolera") { for (const z of [0.9, 0.2]) for (let i = -3; i <= 3; i++) { c.fillStyle = "rgba(60,34,16,.6)"; c.beginPath(); c.arc(X(i * 0.42), Z(z), 0.05 * u, 0, Math.PI * 2); c.fill(); } for (let i = -3; i <= 3; i++) arrow(i * 0.42, -2 - (3 - Math.abs(i)) * 0.22, 0.16, "rgba(60,34,16,.55)"); }
     else if (kind === "goma") { for (let z = -9; z < 4.5; z += 1.2) line(-3.2, z, 3.2, z, 0.03, "rgba(10,12,20,.42)"); for (let x = -3; x < 3.2; x += 1.2) line(x, -9.5, x, 4.5, 0.03, "rgba(10,12,20,.42)");   // losetas de goma con motas de color
-      for (let i = 0; i < 520; i++) { c.fillStyle = ["rgba(90,170,255,.5)", "rgba(255,255,255,.4)", "rgba(255,150,70,.45)"][i % 3]; c.fillRect(rnd(i + seed) * 256, rnd(i * 1.7 + 9) * H, 1.5, 1.1); } }
+      if (!has("clean_frame")) for (let i = 0; i < 520; i++) { c.fillStyle = ["rgba(90,170,255,.5)", "rgba(255,255,255,.4)", "rgba(255,150,70,.45)"][i % 3]; c.fillRect(rnd(i + seed) * 256, rnd(i * 1.7 + 9) * H, 1.5, 1.1); } }
     else { for (let z = -9; z < 4.5; z += 2.7) line(-3.2, z, 3.2, z, 0.022, "rgba(30,34,48,.34)"); line(0.75, -9.5, 0.75, 4.5, 0.022, "rgba(30,34,48,.26)");
       for (const sd of [-1, 1]) { line(sd * 1.9, -9.5, sd * 1.9, 4.5, 0.15, "rgba(30,34,48,.3)"); line(sd * 1.9, -9.5, sd * 1.9, 4.5, 0.11, "rgba(255,206,48,.9)"); } arrow(-1.12, 1.35, 0.52, "rgba(255,255,255,.62)"); }
   }, 256 * K, H * K);
@@ -173,7 +173,7 @@ function yardLines(A: O, k: O, stand: number) {
 /** Exterior: por dónde se pasa. En la hierba, un caminito de losas; en la arena, un rastro de huellas; en la tierra, rodadas de coche (24-12-2026:
  *  era una tira marrón que se cortaba en seco a los pies del protagonista, y salía también en azoteas, asfalto y playas). Va desde la cámara hasta el fondo. */
 function groundDetail(A: O, k: O, stand: number, seed: number, kind: SurfaceKind, text = "") {
-  if (kind !== "grass" && kind !== "sand" && kind !== "dirt") return;
+  if (kind !== "grass" && kind !== "sand" && kind !== "dirt" || SEABED.test(text)) return;   // en el fondo del lago no hay rodadas de coche
   const yards = kind === "grass" && /\bfootball\b|gridiron|end ?zone|touchdown/i.test(text); if (yards) { yardLines(A, k, stand); return; } if (kind === "grass" && /\b(golf|soccer|baseball|ball ?field|battlefield|race ?track|stadium|crop circle|swamp|jungle|prehistoric|dinosaur|corn ?field|maze|savanna|safari|river ?bank|lake ?shore|cliff|volcano|mountain|forest|woods|camp ?site)\b/i.test(text)) return;   // en un campo de juego no hay caminito de losas
   const W = 7, L = 16, K = 3, u = 256 / W, H = Math.round(L * u), R = (i: number) => rnd(seed * 3 + i * 7.77);
   const X = (z: number) => { const v = (z + 12) / 16; return 0.35 - 0.5 * v - 2.1 * v * v; };   // m: al fondo, detrás de él; delante, a su izquierda
@@ -194,6 +194,7 @@ function groundDetail(A: O, k: O, stand: number, seed: number, kind: SurfaceKind
 /** Suelo de los LADOS en exteriores (20-12-2026): manchas, grietas y matices suaves en gris/oscuro/claro que valen para cualquier suelo
  *  (hierba, asfalto, arena), para que al girar la cámara no aparezca un plano liso de un solo color. Plano: no tapa nada. */
 function sideGround(A: O, k: O, stand: number, seed: number, kind: SurfaceKind) {
+  if (has("clean_frame")) return;   // fondo limpio: ni motas ni grietas
   const K = 3;
   for (const side of [-1, 1]) {
     const m = canvasMesh(A, 9, 16, (c) => {
@@ -229,7 +230,7 @@ export function surfaceOf(text: string, indoor: boolean, ground?: number, floor?
 }
 export function foreGround(A: O, k: O, stand: number, seed: number, kind: SurfaceKind, y = 0.016, text = "") {
   const field = /\b(football|golf|soccer|baseball|ball ?field|stadium|race ?track|touchdown|end ?zone)\b/i.test(text);   // césped de campo: segado, sin florecillas ni hojas
-  if (kind === "none" || kind === "floor") return;
+  if (kind === "none" || kind === "floor") return; const tidy = has("clean_frame"); k.s.userData.foreDone = true; if (tidy && (kind === "path" || kind === "grass")) return;   // fondo limpio (26-12-2026): de lo que hay en el suelo, solo lo que está puesto a propósito (una raya, unas huellas)
   const R = (i: number) => rnd(seed * 7 + i * 13.37);
   const K = 3, m = canvasMesh(A, 8, 4.6, (c) => {   // K: tres veces más nítida; a 64 puntos por metro los bordes salían a escalones en primer término
     c.scale?.(K, K); c.clearRect(0, 0, 512, 296);
@@ -238,13 +239,14 @@ export function foreGround(A: O, k: O, stand: number, seed: number, kind: Surfac
     const leaf = (i: number, big = 1) => { const x = 20 + R(i + 60) * 470, y = 16 + R(i + 70) * 262, a = R(i + 80) * 6.3, L = (5.2 + 2.6 * R(i + 90)) * big, col = ["#c8702c", "#e0a83a", "#b4552c"][i % 3], p = (u: number, v: number): [number, number] => [x + Math.cos(a) * u - Math.sin(a) * v, y + (Math.sin(a) * u + Math.cos(a) * v) * 0.8];
       c.beginPath(); c.moveTo(...p(-L, 0)); c.quadraticCurveTo(...p(-L * 0.2, -L * 0.85), ...p(L, 0)); c.quadraticCurveTo(...p(-L * 0.2, L * 0.85), ...p(-L, 0)); c.fillStyle = col; c.fill(); c.strokeStyle = "rgba(70,34,12,.7)"; c.lineWidth = 0.7; c.beginPath(); c.moveTo(...p(-L * 1.35, 0)); c.lineTo(...p(L * 0.75, 0)); c.stroke(); };
     if (kind === "moon") {   // cráteres con su borde iluminado, polvo y huellas de bota
-      for (let i = 0; i < 60; i++) dot(R(i) * 512, R(i + 60) * 296, 3 + R(i + 5) * 9, 2 + R(i + 6) * 5, i % 2 ? "rgba(255,255,255,.10)" : "rgba(0,0,0,.10)", R(i) * 3);
+      if (!tidy) for (let i = 0; i < 60; i++) dot(R(i) * 512, R(i + 60) * 296, 3 + R(i + 5) * 9, 2 + R(i + 6) * 5, i % 2 ? "rgba(255,255,255,.10)" : "rgba(0,0,0,.10)", R(i) * 3);
       for (let i = 0; i < 5; i++) { const x = 40 + R(i + 11) * 430, y = 40 + R(i + 21) * 220, r = 16 + R(i + 31) * 30; dot(x, y, r * 1.15, r * 0.66, "rgba(255,255,255,.24)"); dot(x, y - 2, r, r * 0.55, "rgba(30,32,48,.38)"); dot(x + r * 0.14, y + r * 0.1, r * 0.72, r * 0.36, "rgba(255,255,255,.08)"); }
       for (let i = 0; i < 7; i++) { const x = 90 + i * 52, y = 226 + (i % 2) * 26; dot(x, y, 11, 6, "rgba(20,22,36,.34)", -0.2); c.fillStyle = "rgba(255,255,255,.16)"; for (let j = -1; j < 2; j++) c.fillRect(x - 7, y + j * 3.4, 14, 1.4); }
     } else if (kind === "roof") {   // tela asfáltica con sus juntas, parches y charquitos
       for (let j = 1; j < 4; j++) { c.fillStyle = "rgba(0,0,0,.20)"; c.fillRect(0, j * 74, 512, 3); c.fillStyle = "rgba(255,255,255,.10)"; c.fillRect(0, j * 74 + 3, 512, 2); }
-      for (let i = 0; i < 5; i++) { c.fillStyle = "rgba(0,0,0,.12)"; c.fillRect(R(i) * 440, R(i + 7) * 240, 50 + R(i + 3) * 50, 30 + R(i + 4) * 24); }
-      for (let i = 0; i < 26; i++) dot(R(i + 100) * 512, R(i + 110) * 296, 6 + R(i + 120) * 14, 4 + R(i + 130) * 7, i % 2 ? "rgba(255,255,255,.07)" : "rgba(0,0,0,.08)", R(i)); dot(380, 200, 58, 20, "rgba(150,200,235,.28)"); dot(366, 194, 26, 7, "rgba(255,255,255,.30)");
+      if (!tidy) for (let i = 0; i < 5; i++) { c.fillStyle = "rgba(0,0,0,.12)"; c.fillRect(R(i) * 440, R(i + 7) * 240, 50 + R(i + 3) * 50, 30 + R(i + 4) * 24); }
+      if (!tidy) for (let i = 0; i < 26; i++) dot(R(i + 100) * 512, R(i + 110) * 296, 6 + R(i + 120) * 14, 4 + R(i + 130) * 7, i % 2 ? "rgba(255,255,255,.07)" : "rgba(0,0,0,.08)", R(i)); if (!tidy) { dot(380, 200, 58, 20, "rgba(150,200,235,.28)"); dot(366, 194, 26, 7, "rgba(255,255,255,.30)"); }
+    } else if (tidy && kind === "paved") { c.fillStyle = seed % 3 ? "rgba(255,255,255,.62)" : "rgba(255,210,70,.8)"; c.fillRect(20, 246, 200, 11);
     } else if (kind === "paved" || kind === "path") { const road = kind === "paved";
       // 24-12-2026 (vídeo del cubo de basura): las manchas de aceite eran óvalos oscuros de dos metros que parecían agujeros, y la alcantarilla, una sombra
       for (let i = 0; i < 4; i++) crack(R(i) * 400, 40 + R(i + 9) * 220, 7, "rgba(0,0,0,.26)", 1.8);
@@ -257,22 +259,22 @@ export function foreGround(A: O, k: O, stand: number, seed: number, kind: Surfac
     } else if (kind === "court") {
       c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 8; c.beginPath(); c.moveTo(0, 230); c.lineTo(512, 230); c.stroke();
       c.lineWidth = 6; c.beginPath(); c.arc(256, 296, 120, Math.PI, Math.PI * 2); c.stroke();
-      for (let i = 0; i < 14; i++) dot(R(i) * 512, R(i + 9) * 296, 7 + R(i + 3) * 8, 1.1, "rgba(0,0,0,.12)", R(i + 5) * 3);   // rozaduras de zapatillas (de un palmo, no de medio metro)
+      if (!tidy) for (let i = 0; i < 14; i++) dot(R(i) * 512, R(i + 9) * 296, 7 + R(i + 3) * 8, 1.1, "rgba(0,0,0,.12)", R(i + 5) * 3);   // rozaduras de zapatillas (de un palmo, no de medio metro)
     } else if (kind === "grass") {
       for (let i = 0; i < 30; i++) dot(R(i) * 512, R(i + 9) * 296, 22 + R(i + 3) * 30, 12 + R(i + 4) * 14, i % 2 ? "rgba(30,90,30,.24)" : "rgba(190,240,120,.2)", R(i + 5) * 3);   // rodales
       if (!field) for (let i = 0; i < 6; i++) leaf(i);   // hojas caídas, con su forma y su nervio (eran óvalos)
     } else if (kind === "sand" || kind === "dirt") {
       for (let i = 0; i < 9; i++) { const y = 282 - i * 28, x = 300 + (i % 2 ? 9 : -9) + i * 9; footprint(c, x + 0.7, y + 1, 64, 0.3, "rgba(255,250,225,.4)"); footprint(c, x, y, 64, 0.3, "rgba(104,72,34,.34)"); }   // pisadas (eran óvalos de medio metro)
-      for (let i = 0; i < 40; i++) dot(R(i) * 512, R(i + 9) * 296, 2 + R(i + 3) * 4, 1.5 + R(i + 4) * 3, kind === "sand" ? "rgba(255,245,220,.5)" : "rgba(90,70,50,.4)", R(i));
+      if (!tidy) for (let i = 0; i < 40; i++) dot(R(i) * 512, R(i + 9) * 296, 2 + R(i + 3) * 4, 1.5 + R(i + 4) * 3, kind === "sand" ? "rgba(255,245,220,.5)" : "rgba(90,70,50,.4)", R(i));
       if (kind === "sand") for (let i = 0; i < 4; i++) dot(80 + R(i + 50) * 360, 60 + R(i + 60) * 180, 7, 5, "rgba(255,200,190,.8)");   // conchas
-      else {   // tierra: surcos de rastrillo, huellas de herradura y briznas de paja
+      else if (!tidy || /barn|farm|ranch|rodeo|stable|\bhay\b|horse|corral/i.test(text)) {   // tierra: surcos de rastrillo, huellas de herradura y briznas de paja
         c.strokeStyle = "rgba(70,45,20,.22)"; c.lineWidth = 3; for (let j = 0; j < 7; j++) { c.beginPath(); c.arc(256, 560, 300 + j * 26, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); }
         for (let i = 0; i < 9; i++) { const x = 70 + R(i + 150) * 380, y = 30 + R(i + 160) * 240; c.strokeStyle = "rgba(60,38,18,.4)"; c.lineWidth = 4; c.beginPath(); c.arc(x, y, 9, Math.PI * 0.15, Math.PI * 0.85, true); c.stroke(); }
         c.strokeStyle = "rgba(232,200,90,.85)"; c.lineWidth = 2.5; for (let i = 0; i < 26; i++) { const x = R(i + 170) * 512, y = R(i + 180) * 296, a = R(i + 190) * 3; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 16 * Math.cos(a), y + 16 * Math.sin(a)); c.stroke(); }
       }
     } else if (kind === "snow") {
       for (let i = 0; i < 11; i++) { const y = 284 - i * 27, x = 196 + (i % 2 ? 10 : -10) + i * 10; footprint(c, x + 0.8, y + 1.2, 68, 0.35, "rgba(255,255,255,.8)"); footprint(c, x, y, 68, 0.35, "rgba(96,124,176,.42)"); }
-      for (let i = 0; i < 20; i++) dot(R(i) * 512, R(i + 9) * 296, 10 + R(i + 3) * 20, 4, "rgba(150,170,210,.12)", R(i));
+      if (!tidy) for (let i = 0; i < 20; i++) dot(R(i) * 512, R(i + 9) * 296, 10 + R(i + 3) * 20, 4, "rgba(150,170,210,.12)", R(i));
     }
     // Interior: nada (24-12-2026). Llevaba «rozaduras» —óvalos de más de un metro que parecían hojas o sombras sin dueño— y un «charco de
     // luz» que se cortaba en seco a los pies (una raya horizontal en todas las habitaciones), aclaraba solo la mitad de delante y, al

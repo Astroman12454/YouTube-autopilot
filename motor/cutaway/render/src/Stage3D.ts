@@ -12,6 +12,7 @@ import * as THREE from "three";
 import { stageYaw } from "./StageCast";
 import { coffin, flowerStand, monitor, register, xray } from "./Pieces6";
 import data from "./stages.json";
+import { has } from "./upgrades";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -259,9 +260,9 @@ function seenBox(o: THREE.Object3D): THREE.Box3 { const b = new THREE.Box3(), on
 export function detailCam(c: THREE.PerspectiveCamera, target: THREE.Object3D, role: StageRoleObj | undefined, sbt: number, confine: (p: THREE.Vector3) => void): THREE.Vector3 {
   const b = seenBox(target), at = role ? V3(role.g.position.x, 0, role.g.position.z) : b.getCenter(V3()), d = c.position.clone().sub(at).setY(0); if (d.lengthSq() < 1e-4) d.set(0, 0, 1); d.normalize();
   if (role) { const ry = (role.g.userData.yaw as number | undefined) ?? role.g.rotation.y; d.add(V3(Math.sin(ry), 0, Math.cos(ry)).multiplyScalar(2)).normalize(); }
-  const right = V3(d.z, 0, -d.x), tv = Math.tan((40 * Math.PI) / 360), h = ((role?.look?.h as number | undefined) ?? 1.72) * (role?.def.sit ? 0.76 : 1), y0 = role?.g.position.y ?? 0; let lo: number, hi: number, hw = 0.56, hd = 0.2;
+  const airy = has("clean_frame"), right = V3(d.z, 0, -d.x), tv = Math.tan((40 * Math.PI) / 360), h = ((role?.look?.h as number | undefined) ?? 1.72) * (role?.def.sit ? 0.76 : 1), y0 = role?.g.position.y ?? 0; let lo: number, hi: number, hw = 0.56, hd = 0.2;
   if (role) { lo = y0 + (role.def.sit ? 0.5 : (role.def.hold === "guitar" ? 0.33 : 0.44) * h); hi = y0 + h + 0.17; } else { const s = b.getSize(V3()); lo = b.min.y; hi = Math.max(b.max.y, b.min.y + 0.3); hw = (Math.abs(right.x) * s.x + Math.abs(right.z) * s.z) / 2 + 0.06; hd = (Math.abs(d.x) * s.x + Math.abs(d.z) * s.z) / 2; }
-  const far = Math.min(6.5, Math.max(1.1, Math.max((hi - lo) / (0.6 * 2 * tv), hw / (0.92 * tv * c.aspect)) + hd)), dist = far * (1.05 - 0.05 * ease(sbt / 1.6)), C = V3(at.x, (hi + lo) / 2, at.z), mid = 0.23 * tv * dist;   // el centro de lo que se enseña, a un 61 % de la altura: por debajo del titular
+  const far = Math.min(6.5, Math.max(1.1, Math.max((hi - lo) / ((airy ? 0.64 : 0.6) * 2 * tv), hw / (0.92 * tv * c.aspect)) + hd)), dist = far * (1.05 - 0.05 * ease(sbt / 1.6)), C = V3(at.x, (hi + lo) / 2, at.z), mid = (airy ? 0.04 : 0.23) * tv * dist;   // el centro de lo que se enseña, a un 61 % de la altura: por debajo del titular; en pantalla limpia no hay titular y va centrado (el juez hablaba desde media pantalla para abajo)
   c.position.copy(C).addScaledVector(d, dist).add(V3(0.02 * Math.sin(sbt * 0.8), 0.1, 0)); confine(c.position); const real = Math.max(0.5, Math.hypot(c.position.x - C.x, c.position.z - C.z));
   c.fov = Math.min(64, (Math.atan((tv * dist) / real) * 360) / Math.PI); c.updateProjectionMatrix(); const look = V3(C.x, C.y + mid, C.z); c.lookAt(look); c.updateMatrixWorld(); return C;
 }

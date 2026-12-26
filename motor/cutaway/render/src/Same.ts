@@ -18,3 +18,5 @@ export const spotSeed = (name: string) => [...sameSpot(name)[0].name].reduce((q,
 export function common<T>(L: T[]): T { const n = new Map<T, number>(); L.forEach((x) => n.set(x, (n.get(x) ?? 0) + 1)); return L.reduce((a, b) => ((n.get(b) ?? 0) > (n.get(a) ?? 0) ? b : a)); }
 /** Lo que pasa por el cielo una vez (avioneta, patos): en qué plano del sitio toca, y no en todos. */
 export const passesHere = (name: string, seed: number) => { const L = sameSpot(name), n = Math.min(4, L.length); return Math.max(0, L.findIndex((p) => p.name === plain(name))) % n === seed % n; };
+/** Un sitio debajo del agua (mar, lago, estanque, piscina). */
+export const SEABED = /\bunder ?water|\bunder the (water|sea|lake|pond|pool|ocean)\b|\bbottom of the (sea|ocean|lake|pond|pool|river)\b|\b(sea|ocean|lake) ?(bed|floor|bottom)\b/i;

@@ -1,5 +1,6 @@
 import React from "react";
 import { width } from "./Karaoke";
+import { has } from "./upgrades";
 import type { CaptionWord, SceneProps } from "./types";
 
 type Mode = "karaoke" | "word";
@@ -88,7 +89,7 @@ const ink = "#10162d", gold = "#ffda45";
  *  personaje suben lo mismo (Toon3D.FEET_Y) para seguir justo encima. */
 export const CAPTION_TOP = 1436;
 export function ClayCaptions({cue, top}: {cue: Cue; top: boolean}) {
-  const { labels, active, size, progress, single } = cue;
+  const { labels, active, size, progress, single } = cue, tidy = has("clean_frame");   // pantalla limpia (26-12-2026): la palabra que suena cambia de color y ya está; sin subrayado, sin sombra y con la línea más fina
   const fontSize = top ? Math.min(size,94) : size;
   // El acento se dibuja fuera del flujo. Las otras palabras no se desplazan.
   return <div style={{
@@ -101,12 +102,12 @@ export function ClayCaptions({cue, top}: {cue: Cue; top: boolean}) {
       const on = active === j;
       return <span key={j} style={{
         position: "relative", flexShrink: 0, color: on ? gold : "#fffdf5",
-        WebkitTextStroke: `${Math.min(15, fontSize * .17)}px ${ink}`, paintOrder: "stroke fill",
-        textShadow: `0 5px 0 ${ink}, 0 8px 7px rgba(8,12,26,.42)`,
-        transform: on ? `translateY(${-4-4*Math.sin(Math.PI*progress)}px)` : undefined,
+        WebkitTextStroke: `${tidy ? Math.min(13, fontSize * .145) : Math.min(15, fontSize * .17)}px ${ink}`, paintOrder: "stroke fill",
+        textShadow: tidy ? undefined : `0 5px 0 ${ink}, 0 8px 7px rgba(8,12,26,.42)`,
+        transform: on && !tidy ? `translateY(${-4-4*Math.sin(Math.PI*progress)}px)` : undefined,
       }}>
         {text}
-        {on && <span style={{
+        {on && !tidy && <span style={{
           position:"absolute", bottom:-11, left:"3%", width:"94%", height:7,
           borderRadius:5, background:gold, boxShadow:`0 0 0 4px ${ink},0 6px 0 ${ink}`,
           transformOrigin:"left", transform:`scaleX(${.25 + .75 * (1-(1-progress)**2)})`,

@@ -56,8 +56,13 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
             pov = (ep.get("exp") or {}).get("format") == "pov_paranoia"
             vis["shots"] = toon_plan(vis, ws, frames[i], nf, fps, pov)
             if ep.get("format") == "humor":   # sincronía de cifras con la voz: norma con clay_depth (18-12-2026)
-                from .reading import sync_amounts
+                from .reading import sync_amounts, title_adds
                 sync_amounts(vis, ws, frames[i], nf, fps)
+                said = " ".join(str(q.get("narration") or "") for q in ep["scenes"][max(0, i - 1):i + 1])   # pantalla limpia (26-12-2026): el titular que solo repite la voz no sale; el que añade algo, sí
+                for b in vis.get("beats") or []:
+                    b.pop("_adds", None)
+                    if title_adds(b, said):
+                        b["_adds"] = True
         if vis.get("kind") == "inv":   # director de planos del 3D: corte en cada beat y como mucho cada 2 s (ver shots.py)
             from . import shots as _shots
             if vis.get("plan"):   # plano a plano escrito a mano (norma de Luis, 2-12-2026): cada plano con su sitio según la frase

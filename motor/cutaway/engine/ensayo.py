@@ -5,7 +5,8 @@ de un cuerpo está metida en un mueble. Aquí se lee eso y sale, con su segundo 
   · cámara: % de fotogramas quietos, tramo quieto más largo, saltos que nadie pidió, horizonte torcido y objetivo demasiado cerrado o abierto;
   · cuerpos: qué parte de quién está dentro de qué mueble, cuántos centímetros y cuánto dura;
   · caras: quien habla con la cara fuera del cuadro o cortada por el borde;
-  · lo que sale o entra de golpe a mitad de un plano (un vecino que desaparece, un mueble que parpadea).
+  · lo que sale o entra de golpe a mitad de un plano (un vecino que desaparece, un mueble que parpadea);
+  · lo que la frase nombra, está en el sitio y no llega a verse en todo el plano.
 La idea de medir la cámara antes de renderizar es de `WinkLore/cartoon-shorts-kit` (MIT); el código es propio.
 
 Uso: python3 -m cutaway.engine.ensayo <guion.json | props.json> [medidas.jsonl]     (con las medidas ya hechas no repite el ensayo)
@@ -135,6 +136,23 @@ def faces(rows: list[dict]) -> list[tuple[int, int, str, str]]:
     return sorted(out)
 
 
+def unseen(rows: list[dict], beats, least: float = 0.35) -> list[tuple[int, str, str, float, str]]:
+    """Frases que nombran algo del sitio que no llega a verse en todo el plano (26-12-2026, «you pass a cow» con la vaca cortada por el borde): (fotograma, qué, frase, cuánto se vio, qué clase de cosa es)."""
+    out = []
+    for a, z, _, b in beats:
+        R = [r for r in rows if a <= r["f"] < z and r.get("nom")]
+        if not R or any(r["i"] for r in R):      # con un plano de detalle dentro, lo que se enseña es eso
+            continue
+        best: dict = {}; sort = {}
+        for r in R:
+            for kind, seen, cls in r["nom"]:
+                best[kind] = max(best.get(kind, 0.0), seen); sort[kind] = cls
+        k = max(best, key=lambda q: best[q])
+        if best[k] < least:
+            out.append((a, k, " ".join(str(b.get(q) or "") for q in ("head", "hi")).strip(), best[k], sort[k]))
+    return out
+
+
 def pops(rows: list[dict]) -> list[tuple[int, str, str]]:
     """Lo que sale o entra de golpe a mitad de un plano: (fotograma, qué, cuánto lleva el plano)."""
     return [(r["f"], q, f"{r['bt']:.2f} s de plano") for r in rows for q in r.get("pop", []) if r["bt"] > 0.05]
@@ -153,7 +171,7 @@ def load(path: Path) -> list[dict]:
 
 
 def report(props: dict, rows: list[dict]) -> dict:
-    B = beats_of(props); return {"camera": camera(rows, cuts_of(props)), "bodies": bodies(rows, B), "faces": faces(rows), "pops": pops(rows)}
+    B = beats_of(props); return {"camera": camera(rows, cuts_of(props)), "bodies": bodies(rows, B), "faces": faces(rows), "pops": pops(rows), "unseen": unseen(rows, B)}
 
 
 def warnings(props: dict, r: dict) -> list[str]:
@@ -165,6 +183,7 @@ def warnings(props: dict, r: dict) -> list[str]:
     out += [f"ensayo: {q['part']} de {q['who']} dentro de {q['piece']} ({q['cm']:.0f} cm) en {q['f'] / FPS:.1f} s{say(q['f'])}" for q in sorted(r["bodies"], key=lambda q: -q["cm"])[:4] if q["n"] > 1]
     out += [f"ensayo: {who}, con la cara {w} {n / FPS:.1f} s desde {f / FPS:.1f} s{say(f)}" for f, n, who, w in r["faces"][:3] if w == "cortada"]
     out += [f"ensayo: algo {'entra' if q[0] == '+' else 'sale'} de golpe ({q[1:].split('@')[0]}) en {f / FPS:.1f} s{say(f)}" for f, q, _ in r["pops"][:4]]
+    out += [f"ensayo: dice «{t.lower()}» y {k} no se ve en {f / FPS:.1f} s" for f, k, t, _, cls in r["unseen"] if cls in {"animal", "car", "vehicle", "person", "mascot"}][:4]   # de un mueble que no sale, la frase suele hablar de otra cosa («the judge says» y su estrado)
     return out
 
 
@@ -216,6 +235,9 @@ def main(argv=None) -> int:
     print(f"SALE O ENTRA DE GOLPE · {len(r['pops'])}")
     for f, q, w in r["pops"]:
         print(f"  {f / FPS:.1f} s ({f}) {q} a los {w} {say(f)}")
+    print(f"SE NOMBRA Y NO SE VE · {len(r['unseen'])}")
+    for f, k, t, v, _ in r["unseen"]:
+        print(f"  {f / FPS:.1f} s ({f}) {k}: {v:.2f} «{t}»")
     return 0
 
 

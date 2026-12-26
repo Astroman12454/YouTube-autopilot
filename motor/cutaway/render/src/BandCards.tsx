@@ -5,6 +5,7 @@
 import { CardInk } from "./Overlays2D";
 import { Portrait } from "./Portrait";
 import React from "react";
+import { has } from "./upgrades";
 import { EASE, clamp } from "./util";
 
 const SW = 1080, SH = 1920;
@@ -163,14 +164,14 @@ const SKY: Record<Hour, [string, string]> = { night: ["#2f3f8a", "#46589f"], mor
 /** Salto de tiempo: cinta con el cielo de esa hora y un despertador que tiembla mientras le vuelan las agujas. */
 export const TimeRibbon: React.FC<{ text: string; bt: number; px: number }> = ({ text, bt, px }) => {
   const k = EASE.out(clamp(bt / 0.2)) * (1 - EASE.inOut(clamp((bt - 2.3) / 0.3))), spin = (Math.min(bt, 0.9) + 0.25 * Math.max(0, bt - 0.9)) * 2400, hour = hourOf(text), [c, l] = SKY[hour], fast = Math.max(0, 1 - Math.max(0, bt - 0.9) / 1.6), sh = 5 * fast * Math.sin(bt * 70), tx = text.toUpperCase().slice(0, 18), pop = 1 + 0.16 * Math.exp(-bt * 9) * Math.cos(bt * 26);
-  const body = "M -300 -84 H 448 L 414 0 L 448 84 H -300 Z";
+  const body = "M -300 -84 H 448 L 414 0 L 448 84 H -300 Z", flat = has("clean_frame");   // pantalla limpia (26-12-2026): cinta de un color, sin rayos ni sombra debajo
   return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},790) scale(${(0.7 + 0.3 * k) * pop}) rotate(-1.5)`} opacity={k}>
-    <path d={body} transform="translate(7 14)" fill={INK} stroke={INK} strokeWidth={22} strokeLinejoin="round" opacity={0.9} /><path d={body} fill={c} stroke={INK} strokeWidth={20} strokeLinejoin="round" />
+    {flat ? null : <path d={body} transform="translate(7 14)" fill={INK} stroke={INK} strokeWidth={22} strokeLinejoin="round" opacity={0.9} />}<path d={body} fill={c} stroke={INK} strokeWidth={20} strokeLinejoin="round" />
     <clipPath id="ribclip"><path d={body} /></clipPath><g clipPath="url(#ribclip)">
-      {hour === "later" ? [...Array(12)].map((_, i) => <path key={i} d={`M -310 0 L ${-310 + 1100 * Math.cos((i / 12) * Math.PI * 2 + bt * 0.5)} ${1100 * Math.sin((i / 12) * Math.PI * 2 + bt * 0.5)} L ${-310 + 1100 * Math.cos((i / 12) * Math.PI * 2 + bt * 0.5 + 0.26)} ${1100 * Math.sin((i / 12) * Math.PI * 2 + bt * 0.5 + 0.26)} Z`} fill={l} />) : <path d="M -320 34 Q -120 -22 90 26 T 470 10 V 110 H -320 Z" fill={l} />}
+      {hour === "later" ? flat ? null : [...Array(12)].map((_, i) => <path key={i} d={`M -310 0 L ${-310 + 1100 * Math.cos((i / 12) * Math.PI * 2 + bt * 0.5)} ${1100 * Math.sin((i / 12) * Math.PI * 2 + bt * 0.5)} L ${-310 + 1100 * Math.cos((i / 12) * Math.PI * 2 + bt * 0.5 + 0.26)} ${1100 * Math.sin((i / 12) * Math.PI * 2 + bt * 0.5 + 0.26)} Z`} fill={l} />) : <path d="M -320 34 Q -120 -22 90 26 T 470 10 V 110 H -320 Z" fill={l} />}
       {hour === "night" ? <>{[[-150, -56, 9], [-40, -64, 6], [96, -58, 8], [214, -66, 6], [330, -54, 9], [398, -20, 5]].map(([x, y, r], i) => <polygon key={i} points={pts(4, r * 1.5, r * 0.5)} transform={`translate(${x},${y})`} fill="#fff3c0" opacity={0.55 + 0.45 * Math.sin(bt * 6 + i * 2)} />)}</> : null}
       {hour === "day" || hour === "morning" ? [[330, -50], [60, 62]].map(([x, y], i) => <g key={i} transform={`translate(${x + 10 * Math.sin(bt + i)},${y})`} fill="#fff" opacity={0.75}><circle r={24} /><circle cx={26} cy={6} r={18} /><circle cx={-26} cy={6} r={17} /></g>) : null}
-    </g>
+    </g><path d={body} fill="none" stroke={INK} strokeWidth={20} strokeLinejoin="round" />{/* el borde, por encima: el dibujo de dentro se le comía media línea */}
     <text x={84} y={px * 0.355} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={px} fill="#fff" stroke={INK} strokeWidth={px * 0.24} strokeLinejoin="round" paintOrder="stroke">{tx}</text>
     <g transform={`translate(${-338 + sh},${-4 + Math.abs(sh) * 0.6}) rotate(${sh * 1.4 - 6})`} stroke={INK} strokeLinejoin="round" strokeLinecap="round">
       <path d="M -54 84 L -74 112 M 54 84 L 74 112" strokeWidth={26} /><path d="M -54 84 L -74 112 M 54 84 L 74 112" stroke="#ffc62e" strokeWidth={10} />

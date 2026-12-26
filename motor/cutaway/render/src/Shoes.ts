@@ -43,6 +43,7 @@ export const soleColor = (c: number) => (lum(c) > 0.75 ? 0xb9bcc4 : lum(c) < 0.2
 export type ShoeSpec = { /** medio ancho */ w: number; /** de dónde a dónde, en z */ z0: number; z1: number; bottom: number; color: number; sole?: number; paw?: boolean };
 /** Zapato (o pata) colgado de la rodilla: empeine y suela. Devuelve el empeine. */
 export function cartoonShoe(k: Builder, knee: THREE.Object3D, o: ShoeSpec): THREE.Mesh {
+  knee.userData.sole = [o.bottom, (o.z0 + o.z1) / 2];   // dónde pisa (Tidy.feetOf)
   const th = o.paw ? 0.012 : 0.026, h = 1.12 * o.w, top = o.bottom + th - 0.004;
   // el alto baja del empeine a la puntera y vuelve a hincharse un poco en ella: puntera de dibujo
   const high: [number, number][] = o.paw ? [[0, 0.8], [0.35, 1], [0.7, 0.82], [1, 0.62]] : [[0, 0.86], [0.34, 1.08], [0.62, 0.86], [0.82, 0.9], [1, 0.72]];

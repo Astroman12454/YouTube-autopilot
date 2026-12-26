@@ -21,7 +21,7 @@ const lathe = (pts: [number, number][], seg = 40) => new THREE.LatheGeometry(pts
 export const tube = (pts: [number, number, number][], r: number, seg = 24, round = 10, closed = false) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => V(...q)), closed), seg, r, round, closed);
 
 /** Dónde se agarra (izquierda y derecha de la pantalla mirando de frente), en medidas del vehículo ya colocado, y con qué forma de mano. */
-export type Grab = { l: [number, number, number]; r: [number, number, number]; how: "fist" | "over" };
+export type Grab = { l: [number, number, number]; r: [number, number, number]; how: "fist" | "over"; /** el borde entero, por si se gira dentro: medio ancho y medio largo (o redondo) */ rim?: { x: number; z: number; round?: boolean } };
 export type Ride = { lift: number; climb: boolean; push?: boolean; reach?: number; g: THREE.Object3D; hold?: THREE.Object3D; grab?: Grab; update(on: boolean, X: number, Z: number, heading: number, dist: number, t?: number, moving?: boolean): void };
 export const RIDE_K = 0.68;
 
@@ -48,11 +48,11 @@ const MAKE: Record<string, (k: O, g: THREE.Object3D) => Made> = {
   /** Carrito del súper: cesta de alambre que se estrecha hacia abajo, asa, bandeja y ruedas con horquilla. Él, de pie dentro. */
   cart: (k, g) => {
     const y0 = 0.42, y1 = 0.93, w0 = 0.27, w1 = 0.34, z0 = 0.38, z1 = 0.47, wire = 0xb9c1cc, at = (u: number, side: number, y: number): [number, number, number] => { const q = (y - y0) / (y1 - y0), w = w0 + (w1 - w0) * q, z = z0 + (z1 - z0) * q; return side < 2 ? [(side ? 1 : -1) * w, y, u * z] : [u * w, y, (side === 2 ? 1 : -1) * z]; };
-    [y0, y0 + 0.17, y0 + 0.34, y1].forEach((y, i) => k.mesh(tube([[-1, -1], [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0]].map(([x, z]) => { const q = (y - y0) / (y1 - y0); return [x * (w0 + (w1 - w0) * q), y, z * (z0 + (z1 - z0) * q)] as [number, number, number]; }), i === 3 ? 0.024 : 0.009, 60, 8, true), i === 3 ? CHROME : wire, 0, 0, 0, i === 3 ? 0.012 : 0.004, g));
-    for (let s = 0; s < 4; s++) for (let i = -3; i <= 3; i++) { const u = i / 3.4; k.mesh(tube([at(u, s, y0), at(u, s, (y0 + y1) / 2), at(u, s, y1)], 0.008, 4, 6), wire, 0, 0, 0, 0.003, g); }
+    [y0, y0 + 0.17, y0 + 0.34, y1].forEach((y, i) => k.mesh(tube([[-1, -1], [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0]].map(([x, z]) => { const q = (y - y0) / (y1 - y0); return [x * (w0 + (w1 - w0) * q), y, z * (z0 + (z1 - z0) * q)] as [number, number, number]; }), i === 3 ? 0.024 : 0.009, 60, 8, true), i === 3 ? CHROME : wire, 0, 0, 0, i === 3 ? 0.012 : 0.004, g).userData.thin = i < 3);
+    for (let s = 0; s < 4; s++) for (let i = -3; i <= 3; i++) { const u = i / 3.4; k.mesh(tube([at(u, s, y0), at(u, s, (y0 + y1) / 2), at(u, s, y1)], 0.008, 4, 6), wire, 0, 0, 0, 0.003, g).userData.thin = true; }
     k.box(0.52, 0.025, 0.74, wire, 0, y0, 0, 0.01, g); k.box(0.24, 0.15, 0.02, RED, 0, 0.7, 0.45, 0.02, g); k.mesh(tube([[-0.33, 0.93, -0.45], [-0.31, 1.03, -0.56], [0, 1.05, -0.58], [0.31, 1.03, -0.56], [0.33, 0.93, -0.45]], 0.026, 30), RED, 0, 0, 0, 0.012, g);
     k.box(0.5, 0.03, 0.74, CHROME, 0, 0.17, 0, 0.012, g); const W = [[-0.24, 0.36], [0.24, 0.36], [-0.24, -0.36], [0.24, -0.36]].map(([x, z]) => { k.mesh(tube([[x, 0.42, z * 0.95], [x, 0.3, z], [x, 0.13, z]], 0.017, 8, 8), CHROME, 0, 0, 0, 0.008, g); return wheel(k, g, 0.075, 0.05, x, 0.075, z); });
-    return { lift: 0.435, wheels: W, grab: { l: [-0.22, 0.945, 0.46], r: [0.22, 0.945, 0.46], how: "over" } };
+    return { lift: 0.435, wheels: W, grab: { l: [-0.22, 0.945, 0.46], r: [0.22, 0.945, 0.46], how: "over", rim: { x: 0.335, z: 0.46 } } };
   },
   /** Coche de choque: goma gorda, carrocería redonda con su franja, faros, morro con número, asiento, volante y palo con chispa. */
   bumper: (k, g) => {
@@ -106,15 +106,22 @@ export function celRide(k: O, kind: string): Ride | null {
   return { lift: m.lift, climb: !!m.climb, push: m.push, reach: m.reach, g, hold: m.hold, grab: m.grab, update(on, X, Z, heading, dist, t = 0, moving = false) { g.visible = on; if (!on) return; g.position.set(X, 0, Z); g.rotation.y = heading; m.wheels?.forEach((w) => { if (m.roll) w.rotation.y = (m.roll * dist) / R; else w.rotation.x = dist / R; }); m.tick?.(dist, t, moving ? 1 : 0); } };
 }
 /** El cubo de basura y la chimenea, por el borde: los dedos por encima. */
-export const RIM: Record<string, Grab> = { car: { l: [0.5, 0.86, -0.06], r: [0.5, 0.86, 0.2], how: "fist" }, trashcan: { l: [-0.34, 0.965, 0.46], r: [0.34, 0.965, 0.46], how: "over" }, chimney: { l: [-0.34, 1.105, 0.44], r: [0.34, 1.105, 0.44], how: "over" } };
+export const RIM: Record<string, Grab> = { car: { l: [0.5, 0.86, -0.06], r: [0.5, 0.86, 0.2], how: "fist" }, trashcan: { l: [-0.34, 0.965, 0.46], r: [0.34, 0.965, 0.46], how: "over", rim: { x: 0.572, z: 0.572, round: true } }, chimney: { l: [-0.34, 1.105, 0.44], r: [0.34, 1.105, 0.44], how: "over", rim: { x: 0.44, z: 0.44 } } };
 /** Con qué gestos suelta las dos manos y con cuáles una (la del gesto, la derecha). */
 const FREE = new Set(["panic", "clap", "hug", "facepalm", "cover", "cross_arms", "plead", "shiver", "flex", "dance", "lie", "fall", "jump", "phone", "kiss", "stretch"]), ONE = new Set(["cheer", "point", "wave", "salute", "shrug", "thumbs_up", "punch", "throw", "eat", "drink", "give", "grab", "write", "talk", "look"]);
 /** Quien empuja echa el cuerpo hacia delante y levanta la cara. */
 function leanIn(root: THREE.Object3D) { const torso = (root.userData.arms as [Arm, Arm] | undefined)?.[0]?.sh?.parent, head = headOf(root); if (torso) torso.rotation.x += 0.13; if (head) head.rotation.x -= 0.1; }
+/** Punto del borde que le queda delante a esa mano (26-12-2026, vídeo del carrito: se giraba hacia la cámara, las manos seguían en el borde de delante del carro y el brazo izquierdo le atravesaba la
+ *  barriga). Desde él, un rayo hacia donde mira el cuerpo, abierto un poco a cada lado, hasta el borde: mirando de frente cae donde siempre y, al girarse, la mano va corriendo por el borde con él. */
+export function rimPoint(g: THREE.Object3D, torso: THREE.Object3D, grab: Grab, s: number): THREE.Vector3 {
+  const R = grab.rim!, y = grab.r[1], c = g.worldToLocal(torso.getWorldPosition(V(0, 0, 0))), f = g.worldToLocal(torso.localToWorld(V(0, 0, 1))).sub(c), open = Math.atan2(Math.abs(grab.r[0]), Math.abs(grab.r[2])), a = Math.atan2(f.x, f.z) + s * open, dx = Math.sin(a), dz = Math.cos(a), x0 = Math.max(-0.12, Math.min(0.12, c.x)), z0 = Math.max(-0.12, Math.min(0.12, c.z));
+  if (R.round) { const b = x0 * dx + z0 * dz, q = -b + Math.sqrt(Math.max(0, b * b - (x0 * x0 + z0 * z0) + R.x * R.x)); return V(x0 + dx * q, y, z0 + dz * q); }
+  const q = Math.min(Math.abs(dx) < 1e-4 ? 9 : ((dx > 0 ? R.x : -R.x) - x0) / dx, Math.abs(dz) < 1e-4 ? 9 : ((dz > 0 ? R.z : -R.z) - z0) / dz); return V(x0 + dx * q, y, z0 + dz * q);
+}
 /** Se agarra: las manos van al manillar, al volante o al borde, y se quedan ahí aunque el cuerpo se mueva. */
 export function gripRide(root: THREE.Object3D, ride: { g: THREE.Object3D; hold?: THREE.Object3D; push?: boolean }, grab: Grab, pose: string, t: number, prop: "l" | "r" | undefined) {
   if (FREE.has(pose)) return; if (ride.push) leanIn(root); const arms = root.userData.arms as [Arm, Arm] | undefined, torso = arms?.[0]?.sh?.parent; if (!arms || !torso) return; root.updateMatrixWorld(true); ride.g.updateMatrixWorld(true);
   ([[0, "l", -1], [1, "r", 1]] as const).forEach(([i, sd, s]) => { if (prop === sd || (prop && ONE.has(pose)) || (ONE.has(pose) && sd === "r" && !prop)) return; const A = arms[i]; if (!A?.sh) return; A.sh.visible = true;
-    const p = (ride.hold ?? ride.g).localToWorld(V(...grab[sd])); p.y += 0.006 * noise(t * 2.1, 3 + i); const to = torso.worldToLocal(p.clone()); handTo(A, to, s, 1, V(0.95, -0.35, -0.35));
+    const p = (ride.hold ?? ride.g).localToWorld(grab.rim ? rimPoint(ride.hold ?? ride.g, torso, grab, s) : V(...grab[sd])); p.y += 0.006 * noise(t * 2.1, 3 + i); const to = torso.worldToLocal(p.clone()); handTo(A, to, s, 1, V(0.95, -0.35, -0.35));
     const h = A.el.children.find((c) => HANDS.has(c)); if (h) pinHand(h, grab.how === "fist" ? { to: "fist", palm: [0, -1, 0] } : { to: "claw", palm: [0, -1, 0] }); });
 }

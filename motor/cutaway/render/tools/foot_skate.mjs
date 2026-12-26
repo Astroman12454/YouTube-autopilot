@@ -11,7 +11,7 @@ globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext:
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "skate-")), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".json": "json" } });
 const { __rigTest, setUpgrades, THREE } = await import(pathToFileURL(out).href);
-setUpgrades(["clay_depth", "tight_frame", "hero_body", "body_v2", "cel_look"]);
+setUpgrades(["clay_depth", "tight_frame", "hero_body", "body_v2", "cel_look", "clean_frame"]);
 // 24-12-2026: lo que tiene que estar quieto es el punto de la SUELA que toca el suelo (talón al caer, punta al despegar), no el tobillo.
 const res = {}, V = (x, y, z) => new THREE.Vector3(x, y, z);
 for (const who of (process.argv[2] ?? "earl").split(",")) for (const pose of ["walk", "run"]) for (const heading of [0.0, 0.8, Math.PI / 2, -2.2]) {

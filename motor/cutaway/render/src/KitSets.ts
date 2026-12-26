@@ -276,6 +276,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     const xs = new Map<unknown, number>(made.map((m) => [m.pr, m.x])), moved = stepAside(A, name, made, p.indoor ? hx - 0.2 : 9);
     ASIDE.set(name, xs); if (moved.size) { moved.forEach((x, pr) => xs.set(pr, x)); return build(A, p, name, z0, hx); }
   }
+  if (k.s) k.s.userData.wallWins = p.indoor ? winAt : [];   // para correr los letreros sin pisarlas (Tidy.wholeSigns)
   if (has("tight_frame") && k.s?.children && A.baseCam) seatSigns(A, k, name, made, { z0, hx, indoor: !!p.indoor, win: winAt }, p.indoor && p.sign && has("clay_depth") ? { text: p.sign[0], make: (w) => shopSign(p.sign!, w, signLayout(p.props), 2) } : undefined);
   // relleno automático si la franja que se ve detrás del protagonista está pobre (19-12-2026)
   const cam = A.CAMS[name] as { stand: number; pos?: [number, number, number] };
@@ -358,7 +359,7 @@ function seatSigns(A: O, k: O, name: string, made: Placed[], room: { z0: number;
     const S = sightOf(A, name), cam = A.baseCam(name), me = A.personWorld(name, 0.5, 0.33, 0, 0), at = (y: number) => new THREE.Vector3(me.X, y, me.Z).project(cam), hd = at(1.36), rv = at(1.74).y - hd.y, ru = rv * 1.12 * 16 / 9, feet = at(0).y;
     const hid = (u: number, v: number) => STANDS.reduce((a, [fx, w]) => { const du = u - hd.x - (fx - 0.5) * 2; return a + (Math.hypot(du / ru, (v - hd.y) / rv) < 1 || (v < hd.y && v > feet && Math.abs(du) < 0.95 * ru) ? w : 0); }, 0);
     const hull = (ps: Part[]) => { const b = new THREE.Box3(); ps.forEach((q) => b.union(q.b)); return b; };
-    const TOP = 1 - 2 * 672 / 1920, pieces = made.map((m) => ({ objs: m.objs, parts: S.parts(m.objs) }));
+    const airy = has("clean_frame"), TOP = 1 - 2 * (airy ? 500 : 672) / 1920 /* pantalla limpia: sin titular, el cartel puede ir por encima de las cabezas */, pieces = made.map((m) => ({ objs: m.objs, parts: S.parts(m.objs) }));
     const wins = room.win.map((x) => { const b = new THREE.Box3(new THREE.Vector3(x - 0.86, 0.95, room.z0), new THREE.Vector3(x + 0.86, 2.55, room.z0 + 0.35)); return { b, r: { ...S.rect(S.corners(b)), d: 1e9 } }; });
     const text = (objs: O[]) => { const out: O[] = []; objs.forEach((o) => o.traverse((q: O) => { if (q.isMesh && typeof q.userData.texto === "string" && q.userData.texto.trim().length > 1 && !q.userData.noInk) out.push(q); })); return out; };
     const jobs = [...(main ? [{ i: -1, objs: [main], parts: S.parts([main]) }] : []), ...pieces.map((q, i) => ({ i, ...q }))].filter((j) => { if (!text(j.objs).length) return false; if (j.i < 0) return true;
@@ -375,9 +376,9 @@ function seatSigns(A: O, k: O, name: string, made: Placed[], room: { z0: number;
       if (L2) { const w2 = +Math.min(3, 0.5 + 0.29 * Math.max(L2[0].length, L2[1].length)).toFixed(2), H2 = signHeight(2), dz = (box.max.z - box.min.z) / 2;
         forms.push({ w2, pts: [...Array(9)].flatMap((_, a) => [-0.36, -0.12, 0.12, 0.36].map((b) => new THREE.Vector3(c.x + ((a + 0.5) / 9 - 0.5) * 0.9 * w2, c.y + b * H2, pts[0].z))), box: new THREE.Box3(new THREE.Vector3(c.x - w2 / 2, c.y - H2 / 2, c.z - dz), new THREE.Vector3(c.x + w2 / 2, c.y + H2 / 2, c.z + dz)) }); }
       const score = (f: O, dx: number, dy: number, sc: number) => { let ok = 0, cut = 0; const lim = 0.1 * f.pts.length; for (const q of f.pts) { const n = mv(q, dx, dy, sc).project(cam); if (Math.abs(n.x) > 0.95) { if (++cut > lim) return -1; continue; } if (n.y > TOP) continue; if (front.some((r) => n.x > r.u0 && n.x < r.u1 && n.y > r.v0 && n.y < r.v1)) { if (++cut > lim) return -1; continue; } ok += 1 - hid(n.x, n.y); } return ok / f.pts.length; };   // a medias detrás de un mueble queda peor que detrás del titular
-      const fits = (f: O, dx: number, dy: number, sc: number) => { if (mv(new THREE.Vector3(c.x, f.box.max.y, zc), dx, dy, sc).project(cam).y > 0.316) return false; const b = new THREE.Box3(mv(f.box.min, dx, dy, sc), mv(f.box.max, dx, dy, sc)); if (room.indoor && (b.min.y < 1.0 || b.max.x > room.hx - 0.1 || b.min.x < 0.1 - room.hx)) return false; if (pole) { b.expandByScalar(0.06); if (alive.some((q) => q.intersectsBox(b)) || (whole ??= pieces.map((q) => hull(q.parts))).some((q) => !q.isEmpty() && q.intersectsBox(b))) return false; } else b.expandByScalar(-0.012); return !rest.some((q) => q.b.intersectsBox(b)); };
+      const fits = (f: O, dx: number, dy: number, sc: number) => { if (mv(new THREE.Vector3(c.x, f.box.max.y, zc), dx, dy, sc).project(cam).y > (airy ? 0.5 : 0.316)) return false; const b = new THREE.Box3(mv(f.box.min, dx, dy, sc), mv(f.box.max, dx, dy, sc)); if (room.indoor && (b.min.y < 1.0 || b.max.x > room.hx - 0.1 || b.min.x < 0.1 - room.hx)) return false; if (pole) { b.expandByScalar(0.06); if (alive.some((q) => q.intersectsBox(b)) || (whole ??= pieces.map((q) => hull(q.parts))).some((q) => !q.isEmpty() && q.intersectsBox(b))) return false; } else b.expandByScalar(-0.012); return !rest.some((q) => q.b.intersectsBox(b)); };
       const now = Math.max(0, score(forms[0], 0, 0, 1)); let best: Seat | null = null, form = forms[0], top = now + 0.14; if (now > 0.86) continue;
-      for (const f of forms) for (const sc of j.i < 0 ? [1, 0.85, 0.72, 0.6, 0.5] : j.objs[0].userData.carta ? [1, 0.88, 0.76] : [1]) for (let a = -15; a <= 15; a++) for (let b = 0; b <= 16; b++) { const dx = pole ? 0.25 * a - c.x : 0.2 * a, dy = -0.1 * b, r = score(f, dx, dy, sc) - 0.035 * Math.abs(pole ? 0 : dx) - 0.03 * Math.abs(dy) - 0.35 * (1 - sc) - (f.w2 ? 0.03 : 0); if (r > top && fits(f, dx, dy, sc)) { top = r; form = f; best = f.w2 ? [+dx.toFixed(2), +dy.toFixed(2), sc, f.w2] : [+dx.toFixed(2), +dy.toFixed(2), sc]; } }
+      for (const f of forms) for (const sc of j.i < 0 ? [1, 0.85, 0.72, 0.6, 0.5] : j.objs[0].userData.carta ? [1, 0.88, 0.76] : [1]) for (let a = -15; a <= 15; a++) for (let b = airy && !pole ? -12 : 0 /* el de postes no sube: se quedaría en el aire */; b <= 16; b++) { const dx = pole ? 0.25 * a - c.x : 0.2 * a, dy = -0.1 * b, r = score(f, dx, dy, sc) - 0.035 * Math.abs(pole ? 0 : dx) - 0.03 * Math.abs(dy) - 0.35 * (1 - sc) - (f.w2 ? 0.03 : 0); if (r > top && fits(f, dx, dy, sc)) { top = r; form = f; best = f.w2 ? [+dx.toFixed(2), +dy.toFixed(2), sc, f.w2] : [+dx.toFixed(2), +dy.toFixed(2), sc]; } }
       if (best) { seat.set(j.i, best); const [bx, by, bs] = best; j.parts = (form.w2 ? [{ b: form.box, r: j.parts[0].r }] : j.parts).map((q) => { const b = new THREE.Box3(mv(q.b.min, bx, by, bs), mv(q.b.max, bx, by, bs)); return { b, r: S.rect(S.corners(b)) }; }); if (j.i >= 0) pieces[j.i].parts = j.parts; }
     }
   }
@@ -1389,7 +1390,7 @@ export const PROPS: Record<string, PropFn> = {
   // coche (24-12-2026: Cars.ts). `style`: sedan | compact | suv | pickup | van; sin él, uno distinto según el sitio
   car(A, k, x, z, ry, o) { const i = Math.abs(Math.round(x * 3 + z)); k.car(C(o, "c", [0x2a6ad6, 0xd6262e, 0xf2f2ee, 0x3a9a6a, 0xf0a52a, 0x9aa2ae, 0x7a4ac0][(i * 5 + 2) % 7]), x, z, ry, !!o.truck, o.style ?? (o.truck ? "pickup" : anyCar(i))); },
   fence(A, k, x, z, ry, o) { k.fence(x, x + (o.w ?? 6), z); void ry; },
-  flag(A, k, x, z, ry, o) { k.flag(x, z, o.h ?? 4); void ry; },
+  flag(A, k, x, z, ry, o) { if (has("clean_frame") && ROOM) { const pole = PX.roomFlag(k, k.group(x, 0, z), x > 0 ? -1 : 1, Math.min(o.h ?? 2.45, 2.45)); k.solid?.(pole, "pole"); return; } k.flag(x, z, o.h ?? 4); void ry; },
   // 25-12-2026: la azotea y el callejón, con lo suyo (Pieces7)
   ac_unit(A, k, x, z, ry, o) { PO.acUnit(k, G(k, x, z, ry, "appliance"), o); void A; },
   roof_tank(A, k, x, z, ry, o) { PO.roofTank(k, G(k, x, z, ry, "tower"), o); void A; },
@@ -2120,7 +2121,9 @@ export const PROPS: Record<string, PropFn> = {
       m.position.set(-w / 2 + (i + 0.5) * w / n, 2.2 + (i % 3) * 0.5, -((i * 53) % 7) / 7 * 2); g.add(m); return m; });
     k.ups.push((t: number) => puffs.forEach((m, i) => { m.position.x += 0; m.position.y = 2.2 + (i % 3) * 0.5 + 0.25 * Math.sin(t * 0.5 + i); m.scale.setScalar(1 + 0.15 * Math.sin(t * 0.7 + i * 1.3)); })); void ry; },
   // luces de sirena que entran por la ventana: dos focos rojo y azul que se alternan (colgados en la pared, de adorno)
-  cop_lights(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 2.4, z); g.userData.air = true; g.rotation.y = ry;
+  cop_lights(A, k, x, z, ry, o) { if (has("clean_frame") && !ROOM) return;   // en la calle ya destellan las del coche: dos bolas de color en el aire no se sabía qué eran (26-12-2026)
+    const g = k.group(x, o.y ?? 2.4, z); g.userData.air = true; g.rotation.y = ry;
+    if (has("clean_frame")) { const D = [[0xff3a3a, -0.55], [0x3a7aff, 0.55]].map(([c, dx]) => { const m = new A.THREE.Mesh(new A.THREE.CircleGeometry(0.85, 40), new A.THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.3, depthWrite: false, toneMapped: false })); m.position.x = dx; m.userData.noInk = true; g.add(m); return m; }); k.ups.push((t: number) => { const a = Math.floor(t * 5) % 2 === 0; D[0].visible = a; D[1].visible = !a; }); return; }   // en una sala, el destello redondo que entra de fuera
     const r = glow(A, k.ball(0.2, 0xff2a2a, -0.4, 0, 0, g), 0xff2a2a, 1), b = glow(A, k.ball(0.2, 0x2a6aff, 0.4, 0, 0, g), 0x2a6aff, 1);
     const off = A.T(0x3a3e46); const rOn = r.material, bOn = b.material;
     k.ups.push((t: number) => { const a = Math.floor(t * 5) % 2 === 0; r.material = a ? rOn : off; b.material = a ? off : bOn; }); },

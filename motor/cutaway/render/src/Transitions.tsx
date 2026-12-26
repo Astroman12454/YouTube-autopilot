@@ -12,6 +12,7 @@ import React, { useRef } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { SPOT0, Spot, useSpot } from "./HeroSpot";
 import { EASE, clamp } from "./util";
+import { has } from "./upgrades";
 
 /** Duración en fotogramas (igual en transitions.py: FRAMES). */
 export const HTR: Record<string, number> = { whippan: 10, punch: 10, spin: 14, swipe: 14, glitch: 10, iris: 16, smash: 8, blink: 14, whipv: 10, star: 14, poof: 14, splat: 14 };
@@ -205,9 +206,9 @@ const ClockFx: React.FC<Fx> = ({ f, d, who }) => {
   </g></g>;
 };
 /** BARRIDOS: rayas de velocidad afiladas, en la dirección del movimiento. */
-const WhipFx: React.FC<Fx & { v?: boolean }> = ({ f, n, d, v }) => { const N = HTR.whippan, sp = SPEED(f, N), L = v ? H : W, T = v ? W : H, m = Math.round(20 * Math.min(1, sp * 1.5));
+const WhipFx: React.FC<Fx & { v?: boolean }> = ({ f, n, d, v }) => { const tidy = has("clean_frame") /* la imagen ya va corrida: solo unas rayas claras; con las negras y amarillas parecía rota */, N = HTR.whippan, sp = SPEED(f, N), L = v ? H : W, T = v ? W : H, m = Math.round((tidy ? 12 : 20) * Math.min(1, sp * 1.5));
   return <>{Array.from({ length: m }, (_, i) => { const y = ((i * 0.618 + rnd(n)) % 1) * T, len = (0.5 + 0.9 * rnd(n + i * 3)) * L, h = 7 + 17 * rnd(n + i * 5), x0 = L * 1.2 - ((rnd(n + i * 7) * 2.6 * L + f * 0.52 * L) % (2.6 * L)) + 0.2 * L, x = d > 0 ? x0 : L - x0 - len;
-    const p: P[] = [[x, y], [x + len * (d > 0 ? 0.24 : 0.76), y - h], [x + len, y], [x + len * (d > 0 ? 0.24 : 0.76), y + h]]; return <path key={i} d={path(v ? p.map(([a, b]) => [b, a] as P) : p)} fill={[CREAM, INK, CREAM, YEL][i % 4]} />; })}</>; };
+    const p: P[] = [[x, y], [x + len * (d > 0 ? 0.24 : 0.76), y - h], [x + len, y], [x + len * (d > 0 ? 0.24 : 0.76), y + h]]; return <path key={i} d={path(v ? p.map(([a, b]) => [b, a] as P) : p)} fill={(tidy ? [CREAM, "#ffffff", CREAM, "#ffffff"] : [CREAM, INK, CREAM, YEL])[i % 4]} />; })}</>; };
 
 const FX: Record<string, React.FC<Fx>> = { punch: PunchFx, smash: SmashFx, glitch: TripFx, iris: IrisFx, poof: PoofFx, star: StarFx, spin: ClockFx };   // dibujadas alrededor de un centro
 /** Capa de dibujo encima de las dos escenas (no tapa subtítulos ni cuenta atrás, que van después). from / to: escena que sale y que entra; n: número de escena (varía colores y formas). */

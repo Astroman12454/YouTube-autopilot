@@ -15,7 +15,7 @@ const out = path.join(mkdtempSync(path.join(os.tmpdir(), "signs-")), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest as R, initPhysics, TOON_SETS} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const { R, initPhysics, setUpgrades, TOON_SETS, THREE } = await import(pathToFileURL(out).href);
-await initPhysics(); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look"]);
+await initPhysics(); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look", "clean_frame"]);
 const names = (only ?? TOON_SETS).filter((_, i) => !part || i % part[1] === part[0]), res = [];
 const READ = process.argv.includes("--leer"), sum = { letreros: 0, seLeen: 0, titular: 0, personaje: 0, pieza: 0, fuera: 0 }, sites = [];
 const NX = 17, NY = 5, top = (o, s) => { let q = o; while (q.parent && q.parent !== s) q = q.parent; return q; };

@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { has } from "./upgrades";
 import placesData from "./kit_places.json";
 import { drawPoster, nextPoster, plainWords } from "./Art";
 import { canvasTex, fill, INK, oval, paintingTex, poly, portraitTex, slab, stroke, type C2 } from "./WallArt";
@@ -149,7 +150,7 @@ type Bounds = { hx: number; z0: number; stand: number };
 /** LO QUE SE VE DE VERDAD DE LA PARED (medido en fotogramas, 25-12-2026: los cuadros colgaban con el borde de arriba a 2,17 m y salían SIEMPRE
  *  detrás del titular, así que se quitaban; ninguna habitación enseñaba ni uno). Con el plano lleno, la altura de la cámara (2,6 m) cae en el píxel
  *  383 y a 11,5 m un metro son 348 px: `top` = lo que queda justo debajo de las letras, `half` = medio ancho a la vista. */
-export function wallView(b: { z0: number; stand: number }) { const k = 348 * 11.53 / (b.stand + 7.7 - b.z0 - 0.17); return { top: 2.6 - 251 / k, half: 540 / k }; }
+export function wallView(b: { z0: number; stand: number }) { const k = 348 * 11.53 / (b.stand + 7.7 - b.z0 - 0.17); const airy = has("clean_frame"); return { top: 2.6 - (airy ? 120 : 251) / k, half: (airy ? 450 : 540) / k }; /* pantalla limpia: sin titular, los cuadros suben por encima de las cabezas, y el plano es algo más cerrado */ }
 /** Cuelga hasta `most` cosas en lo que se VE libre de la pared del fondo. Devuelve cuántas ha colgado. `same`: habitación (pared y suelo) para que
  *  el mismo salón lleve lo mismo en todos los sitios de una historia. */
 export function wallLife(k: O, b: Bounds, text: string, same: number, most = 3): number {

@@ -485,6 +485,8 @@ def hook_upgrades(ep: dict) -> list:
         ups.append("hd_3d")
     if clay_on(ep) and "cel_look" not in ups:   # acabado de serie de dibujos (color plano, una sola línea, manos con dedos): norma desde el 24-12-2026 (Luis, 20:08)
         ups.append("cel_look")
+    if clay_on(ep) and "clean_frame" not in ups:   # pantalla limpia y fondo de serie: norma desde el 26-12-2026 (Luis, 17:59: «que se vean tan limpias… que parezca que está hecho por un estudio»)
+        ups.append("clean_frame")
     return ups
 
 

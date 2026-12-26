@@ -9,6 +9,7 @@
  *  Todo se dibuja en el infinito (profundidad 1): queda detrás de cualquier casa o loma y la bruma de la distancia no lo apaga. Es función pura del tiempo. */
 import * as THREE from "three";
 import { moonPhase, storyMoon } from "./Kin";
+import { has } from "./upgrades";
 
 export type SkyMode = "day" | "sunset" | "night" | "rain" | "storm" | "snow";
 export type SkySpec = { top: string; bottom: string; seed: number; text?: string; astro?: boolean };
@@ -38,7 +39,7 @@ const NIGHT_ROOF: [string, string][] = [["#22376f", "#33508f"], ["#1a2c5e", "#29
 const FAR = "gl_Position = projectionMatrix * viewMatrix * w; gl_Position = gl_Position.xyww;";
 const DOME_VS = `varying vec3 vD; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vD = w.xyz - cameraPosition; ${FAR} }`;
 const DOME_FS = `precision highp float; varying vec3 vD;
-  uniform vec3 cs[7]; uniform float es[7]; uniform float uT; uniform float uSeed; uniform float uFlash; uniform float uStars; uniform float uCir; uniform vec3 cCir; uniform float uAz;
+  uniform vec3 cs[7]; uniform float es[7]; uniform float uT; uniform float uSeed; uniform float uFlash; uniform float uStars; uniform float uCir; uniform vec3 cCir; uniform float uAz; uniform float uTidy;
   uniform float oK; uniform vec3 oD; uniform vec3 oX; uniform vec3 oY; uniform float oR; uniform float oPh; uniform vec3 oC; uniform vec3 oE; uniform vec3 oG;
   float h1(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
   float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h1(i), h1(i + vec2(1., 0.)), f.x), mix(h1(i + vec2(0., 1.)), h1(i + vec2(1., 1.)), f.x), f.y); }
@@ -46,10 +47,11 @@ const DOME_FS = `precision highp float; varying vec3 vD;
   void main(){
     vec3 d = normalize(vD); float el = asin(clamp(d.y, -1., 1.)) * 57.2958, az = atan(d.x, -d.z) * 57.2958;
     // brocha ancha: el paso de un tono a otro ondula y lleva trazos tumbados
-    float b1 = vn(vec2(az * 0.13 + uSeed, el * 0.8)) - 0.5, b2 = vn(vec2(az * 0.42 + uSeed * 3.1, el * 2.4 + 9.)) - 0.5, e = el + b1 * 2.4 + b2 * 0.9;
+    float b1 = vn(vec2(az * 0.13 + uSeed, el * 0.8)) - 0.5, b2 = vn(vec2(az * 0.42 + uSeed * 3.1, el * 2.4 + 9.)) - 0.5, e = el + (b1 * 2.4 + b2 * 0.9) * (1. - uTidy);
     vec3 c = cs[0]; for (int i = 1; i < 7; i++) c = mix(c, cs[i], smoothstep(es[i - 1], es[i], e));
-    c *= 1. + b2 * 0.055;
-    if (uCir > 0.) { float x = az + uT * 0.05, q = vn(vec2(x * 0.1 + uSeed * 7., el * 0.75 + x * 0.045)) * 0.62 + vn(vec2(x * 0.31 + uSeed * 5., el * 2.6 + x * 0.09)) * 0.38; c = mix(c, cCir, uCir * smoothstep(0.55, 0.72, q) * smoothstep(3.5, 8., el) * (1. - smoothstep(18., 34., el))); }
+    c *= 1. + b2 * 0.055 * (1. - uTidy);
+    if (uCir > 0. && uTidy < 0.5) {   // en pantalla limpia (26-12-2026), ni jirones ni brochazos: el cielo, liso, con sus nubes dibujadas; borrosos, parecían un cielo de foto
+ float x = az + uT * 0.05, q = vn(vec2(x * 0.1 + uSeed * 7., el * 0.75 + x * 0.045)) * 0.62 + vn(vec2(x * 0.31 + uSeed * 5., el * 2.6 + x * 0.09)) * 0.38; c = mix(c, cCir, uCir * smoothstep(0.55, 0.72, q) * smoothstep(3.5, 8., el) * (1. - smoothstep(18., 34., el))); }
     if (uStars > 0.) {
       float m = vn(vec2(az * 0.05 + 3., el * 0.09 + az * 0.02)); c += vec3(0.05, 0.06, 0.13) * smoothstep(0.5, 0.85, m) * uStars * smoothstep(4., 12., el);   // vía láctea, un velo
       for (int k = 0; k < 2; k++) { float cell = k == 0 ? 0.78 : 2.6; vec2 q = vec2(az, el) / cell + float(k) * 17.3, id = floor(q), f = fract(q) - 0.5; float a = h1(id + uSeed), s = h1(id * 1.7 + 5.);
@@ -133,7 +135,7 @@ const SPACE = /surface of the moon|from space|outer space|\bin space\b|\borbit\b
 
 export function buildSky(spec: SkySpec) {
   const root = new THREE.Group(); root.name = "cielo"; root.userData.decor = root.userData.air = root.userData.sky = true; const odd = SPACE.test(spec.text ?? ""), own = ownMode(spec.top, spec.bottom), seed = spec.seed, r = (i: number) => rnd(seed % 9973 + i * 1.618);
-  const U = { cs: { value: [...Array(7)].map(() => new THREE.Color()) }, es: { value: [0, 1, 2, 3, 4, 5, 6] }, uT: { value: 0 }, uSeed: { value: (seed % 89) / 7 }, uFlash: { value: 0 }, uStars: { value: 0 }, uCir: { value: 0 }, cCir: { value: new THREE.Color() }, uAz: { value: 0 },
+  const U = { cs: { value: [...Array(7)].map(() => new THREE.Color()) }, es: { value: [0, 1, 2, 3, 4, 5, 6] }, uT: { value: 0 }, uSeed: { value: (seed % 89) / 7 }, uFlash: { value: 0 }, uStars: { value: 0 }, uCir: { value: 0 }, cCir: { value: new THREE.Color() }, uAz: { value: 0 }, uTidy: { value: has("clean_frame") ? 1 : 0 },
     oK: { value: 0 }, oD: { value: new THREE.Vector3(0, 1, 0) }, oX: { value: new THREE.Vector3(1, 0, 0) }, oY: { value: new THREE.Vector3(0, 1, 0) }, oR: { value: 0.022 }, oPh: { value: 0 }, oC: { value: new THREE.Color() }, oE: { value: new THREE.Color() }, oG: { value: new THREE.Color() } };
   const domeM = new THREE.ShaderMaterial({ vertexShader: DOME_VS, fragmentShader: DOME_FS, uniforms: U, side: THREE.BackSide, depthWrite: false }), dome = new THREE.Mesh((DOME ??= new THREE.SphereGeometry(280, 32, 20)), domeM);
   // se pinta DESPUÉS del sitio (renderOrder alto): donde ya hay una casa no se calcula ni un píxel de cielo

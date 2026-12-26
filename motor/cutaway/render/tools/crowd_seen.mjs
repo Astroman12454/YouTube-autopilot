@@ -9,7 +9,7 @@ const out = path.join(mkdtempSync(path.join(os.tmpdir(), "crowd-")), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest as R, initPhysics} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const { R, initPhysics, setUpgrades, THREE } = await import(pathToFileURL(out).href);
-await initPhysics(); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look"]);
+await initPhysics(); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look", "clean_frame"]);
 const sets = (process.argv[2] || "toon_classroom,toon_lecturehall,toon_boardroom,toon_office,toon_officeparty,toon_xmasden,toon_bar,toon_stadium,toon_church,toon_gym,toon_street,toon_dining").split(","), acts = (process.argv[3] || "cheer,sit_around").split(","), bad = [], V = new THREE.Vector3();
 for (const name of sets) { const b = (() => { try { return R.SETS[name]?.(); } catch { return null; } })(); if (!b) { console.log(`${name}: no monta`); continue; }
   for (const act of acts) for (const fx of [0.5, 0.3]) { const w = R.personWorld(name, fx, 0.33, 0, 0), view = R.crowdView(name, 0.33, 0, 1, [w]), kind = R.crowdKind(name, act), c = R.buildCrowd(b.s, `${act}:6`, [], R.crowdMaker(b.s, kind, act, undefined, R.crowdFolk(name, kind, 24)));

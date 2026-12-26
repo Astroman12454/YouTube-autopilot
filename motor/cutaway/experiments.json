@@ -442,6 +442,11 @@
      "ready": false,
      "since": "2026-12-24",
      "how": "Acabado de serie de dibujos (Luis, 24-12-2026: «mejorar los gráficos hasta que parezca una serie de dibujos animados»): cada color con dos tonos y el corte limpio, una sola línea de tinta sacada de la imagen (gorda en la silueta, fina por dentro, suave en el fondo), brazos y piernas que se curvan de una pieza, manos con tres dedos y pulgar que cambian con el gesto, y reacciones de dibujo (calambrazo con esqueleto, alma con cola, cara roja con vapor por las orejas, tizne y hielo de cuerpo entero). NORMA desde el 24-12-2026: el motor lo pone siempre en el humor 3D (validate.hook_upgrades). Mismo tiempo de render."
+    },
+    "clean_frame": {
+     "ready": false,
+     "since": "2026-12-26",
+     "how": "NORMA desde el 26-12-2026 (Luis, 17:59: «que se vea como si fuera una serie de dibujos animados… que se vean tan limpias… que parezca que está hecho por un estudio»; validate.hook_upgrades lo pone siempre en el humor 3D). El titular solo sale en el gancho (primeros 2,2 s), donde el guion lo pide con \"title\": true o donde dice algo que no se oye; la etiqueta de tiempo («DAY 5») y los rótulos de franja ocupan su sitio; los personajes, más grandes; suelos y paredes de color liso; cada uno pisa un óvalo de sombra; el fondo, un tono más suave que ellos; los letreros del sitio, enteros; la cámara, quieta o acercándose sobre el dibujo; letras planas. Sin viñeta, sin degradados, sin desenfoque."
     }
    }
   },

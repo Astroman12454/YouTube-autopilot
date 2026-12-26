@@ -467,8 +467,10 @@ export function overInk(scene: THREE.Scene, o: THREE.Object3D) { o.layers.set(OV
 /** Símbolos de dibujos que saltan sobre la cabeza al empezar el beat: «!» (susto), «?» (confuso), «#@!» (enfado), «♥» (amor). Dibujados a mano
  *  (24-12-2026: eran letras de Arial con un borde blanco cuadrado): relleno vivo, brillo, tinta gruesa y halo blanco. */
 const EMA: Record<string, [string, string]> = { shock: ["!", "#ff3b30"], scared: ["!!", "#ff3b30"], confused: ["?", "#37a6ff"], angry: ["#@!", "#ff5a1f"], love: ["♥", "#ff3a7a"] };
+/** El borde del signo: con tinta como todo lo demás. El halo blanco de fuera era de pegatina, y en pantalla limpia sobra (26-12-2026). */
+const HALO = (): [number, string][] => (has("clean_frame") ? [[24, "#14141a"]] : [[46, "#ffffff"], [26, "#14141a"]]);
 function drawSign(c: CanvasRenderingContext2D, txt: string, col: string) {
-  c.lineJoin = "round"; c.lineCap = "round"; const both = (path: () => void) => { for (const [w, k] of [[46, "#ffffff"], [26, "#14141a"]] as [number, string][]) { c.lineWidth = w; c.strokeStyle = k; path(); c.stroke(); } c.fillStyle = col; path(); c.fill(); };
+  c.lineJoin = "round"; c.lineCap = "round"; const both = (path: () => void) => { for (const [w, k] of HALO()) { c.lineWidth = w; c.strokeStyle = k; path(); c.stroke(); } c.fillStyle = col; path(); c.fill(); };
   if (txt[0] === "!") {   // cuña que se estrecha hacia abajo y su punto; dos, abiertas en «V»
     const one = (x: number, a: number, k: number) => { c.save(); c.translate(x, 128); c.rotate(a); c.scale(k, k);
       both(() => { c.beginPath(); c.moveTo(-27, -92); c.quadraticCurveTo(0, -106, 27, -92); c.lineTo(13, 34); c.quadraticCurveTo(0, 44, -13, 34); c.closePath(); }); both(() => { c.beginPath(); c.arc(0, 78, 19, 0, Math.PI * 2); });
@@ -477,7 +479,7 @@ function drawSign(c: CanvasRenderingContext2D, txt: string, col: string) {
   } else if (txt === "♥") { both(() => { c.beginPath(); c.moveTo(128, 206); c.bezierCurveTo(20, 132, 40, 44, 92, 48); c.bezierCurveTo(114, 50, 126, 68, 128, 84); c.bezierCurveTo(130, 68, 142, 50, 164, 48); c.bezierCurveTo(216, 44, 236, 132, 128, 206); c.closePath(); });
     c.fillStyle = "rgba(255,255,255,.7)"; c.beginPath(); c.ellipse(82, 84, 13, 21, 0.6, 0, Math.PI * 2); c.fill();
   } else { c.save(); c.translate(128, 132); c.rotate(-0.08); let fs = 190; c.font = `900 ${fs}px Montserrat, Arial`; const w = c.measureText(txt).width || 100; if (w > 184) { fs *= 184 / w; c.font = `900 ${fs}px Montserrat, Arial`; } c.textAlign = "center"; c.textBaseline = "middle";
-    for (const [lw, k] of [[46, "#ffffff"], [26, "#14141a"]] as [number, string][]) { c.lineWidth = lw * Math.min(1, fs / 130); c.strokeStyle = k; c.strokeText(txt, 0, 0); } c.fillStyle = col; c.fillText(txt, 0, 0); c.restore(); }
+    for (const [lw, k] of HALO()) { c.lineWidth = lw * Math.min(1, fs / 130); c.strokeStyle = k; c.strokeText(txt, 0, 0); } c.fillStyle = col; c.fillText(txt, 0, 0); c.restore(); }
 }
 export function buildEmanata(scene: THREE.Scene, hide: Set<THREE.Material>) {
   const sprites: Record<string, THREE.Sprite> = {};

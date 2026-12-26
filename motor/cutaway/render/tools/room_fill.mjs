@@ -6,7 +6,7 @@ globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext:
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "fill-")), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest as R} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: "src" }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
-const { R, setUpgrades, THREE } = await import(pathToFileURL(out).href); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look"]);
+const { R, setUpgrades, THREE } = await import(pathToFileURL(out).href); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look", "clean_frame"]);
 const only = process.argv[2] && process.argv[2] !== "all" ? process.argv[2].split(",") : null, P = JSON.parse(readFileSync("src/kit_places.json", "utf8")).places, rows = [];
 for (const p of P) { if (only ? !only.includes(p.name) : p.indoor === false) continue; const n = "toon_" + p.name; let b; try { b = R.SETS[n](); } catch (e) { console.log("FALLA", p.name, String(e.message).slice(0, 90)); continue; }
   const a = [0, 1, 2, 3].map((k) => R.backdrop(b.s, n, k, [0.5], undefined, true)), z = [0, 1, 2, 3].map((k) => R.fullShot(b.s, n, k, [0.5], undefined)), c = z.map((k) => R.backdrop(b.s, n, k, [0.5], undefined, true)); rows.push([Math.min(...c), p.name, a, z, c]); }

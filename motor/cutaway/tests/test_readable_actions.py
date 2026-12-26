@@ -57,7 +57,7 @@ def test_night_is_readable_and_head_clears_the_card_under_the_title():
     m = re.search(r"export const NIGHT_OUT = \{ sun: ([\d.]+), hemi: ([\d.]+) \}", at)
     assert m and float(m.group(1)) >= 0.6 and float(m.group(2)) >= 0.75      # antes 0,42 y 0,5
     fr = (src / "Framing.ts").read_text(encoding="utf-8")
-    assert "export const TITLE_CARD_SAFE_Y = 800;" in fr and "safeY = TITLE_SAFE_Y" in fr
+    assert "export const TITLE_CARD_SAFE_Y = 800;" in fr and "safeY = CLEAN ? CLEAN_SAFE : TITLE_SAFE_Y" in fr
     assert "lowTitle ? TITLE_CARD_SAFE_Y : undefined" in SRC
     assert 'lowTitle={cur.gr.some((g) => String(g.type) === "mission")}' in (src / "InfoScene.tsx").read_text(encoding="utf-8")
 

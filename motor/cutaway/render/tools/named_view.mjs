@@ -9,7 +9,7 @@ const out = path.join(mkdtempSync(path.join(os.tmpdir(), "named-")), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest as R, initPhysics, SIDE_FROM, NAMED_OK} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export {namedPieces} from "./Named";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const { R, initPhysics, setUpgrades, namedPieces, SIDE_FROM, NAMED_OK } = await import(pathToFileURL(out).href);
-await initPhysics(); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look"]);
+await initPhysics(); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look", "clean_frame"]);
 const SETS = new Map(), get = (n) => { if (!SETS.has(n)) { let b = null; try { b = R.SETS[n]?.() ?? null; } catch { /* sitio que no monta: lo dice check_sets */ } if (SETS.size > 14) SETS.delete(SETS.keys().next().value); SETS.set(n, b); } return SETS.get(n); };   // con 60 guiones a la vez no cabían todos los sitios en memoria
 let named = 0, seen0 = 0, moved = 0, lost = 0;
 for (const f of files) { const d = JSON.parse(readFileSync(f, "utf8"));
