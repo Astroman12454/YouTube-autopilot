@@ -1,0 +1,11 @@
+{"ts": "2026-12-26T08:58:25", "event": "episode_valid", "episode": "2026-12-26-two-foot-villain-01-en", "scenes": 15, "words": 155}
+{"ts": "2026-12-26T08:58:26", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-26T08:58:43", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-26T08:58:43", "event": "voice_pauses", "before_s": 68.97, "after_s": 52.22, "removed_s": 16.75, "longest_gap_s": 0.46}
+{"ts": "2026-12-26T08:58:44", "event": "voice_paced", "raw_s": 68.97, "tight_s": 52.22, "tempo": 1.0, "wps": 2.97}
+{"ts": "2026-12-26T08:58:55", "event": "subtitles_forced", "match": 0.994, "words": 155}
+{"ts": "2026-12-26T08:58:55", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-26T08:58:55", "event": "timeline", "method": "forced", "duration_s": 53.1, "cuts": [4.07, 6.97, 9.57, 12.93, 16.47, 20.1, 23.23, 26.83, 31.6, 34.93, 36.33, 40.67, 44.07, 47.73]}
+{"ts": "2026-12-26T08:58:56", "event": "mouth", "shapes": 14, "accents": 48}
+{"ts": "2026-12-26T08:58:57", "event": "comedy_music", "ok": true, "tunes": [[0.0, "golpe"], [36.33, "heroe"], [40.67, "golpe"]], "stings": [[6.25, "fail"], [21.783, "tada"], [29.25, "dun"], [36.383, "tada"], [47.783, "fail"]]}
+{"ts": "2026-12-26T08:58:59", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
