@@ -1750,7 +1750,7 @@
       "id": "2026-12-26-raccoon-proof-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 51933030557,
       "render": {
         "qa": "passed",
@@ -1767,7 +1767,16 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-26T13:57:38.000Z",
-        "publish_run": 51933030557
+        "publish_run": 51933030557,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dhag1SeCMYA/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7723565268038995239"
+        }
       },
       "note": "Producción automática (GitHub) 15:00. QA superado (52.97 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
