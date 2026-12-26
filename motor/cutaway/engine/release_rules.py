@@ -14,6 +14,7 @@ todas las fichas, así que una ficha que no las cumple no sale.
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import re
 from pathlib import Path
@@ -49,12 +50,28 @@ def _case(rid: str) -> str:
     return re.sub(r"-\d\d-en$", "", rid[11:])
 
 
+BATCH_FROM = "2026-12-26"   # desde este día los vídeos se hacen a la vez y se apuntan según acaban
+
+
 def _order() -> list[str]:
-    """Orden real de producción (episodes/_produced.json); el orden alfabético falla con dos casos del mismo día."""
-    try:
-        return [e["id"] for e in json.loads((REL_DIR.parent / "_produced.json").read_text(encoding="utf-8"))["episodes"]]
-    except (OSError, ValueError, KeyError):
-        return []
+    """Orden en que SALEN: `episodes/_produced.json` por la hora de cada uno, más los del lote del día que aún se están haciendo. El alfabético falla con dos casos del
+    mismo día, y el de la lista también desde que los vídeos de un día se hacen a la vez (26-12-2026: el de las 18:00 acabó después del de las 23:00, los dos con el
+    conjunto B y el A de las 20:30 aún a medias, y la prueba no dejaba pasar el motor a Rocco). Los antiguos se quedan como estaban."""
+    def read(name: str) -> dict:
+        try:
+            d = json.loads((REL_DIR.parent / name).read_text(encoding="utf-8")); return d if isinstance(d, dict) else {}
+        except (OSError, ValueError):
+            return {}
+    out, last = [], ""
+    for e in read("_produced.json").get("episodes") or []:
+        at = str(e.get("scheduled_at") or "")[:16]; key = at if at and e["id"][:10] >= BATCH_FROM else last
+        out.append((key, len(out), e["id"])); last = max(last, key)
+    lote, seen = read("_lote.json"), {q[2] for q in out}; day = str(lote.get("date") or "")
+    for q in (lote.get("items") or []) if day >= BATCH_FROM else []:
+        rid, slot = Path(str(q.get("episode"))).stem, str(q.get("slot") or "")
+        if rid not in seen and slot:   # las 00:00 ya son del día siguiente
+            out.append((f"{day if slot != '00:00' else dt.date.fromisoformat(day) + dt.timedelta(days=1)}T{slot}", len(out), rid))
+    return [rid for _, _, rid in sorted(out)]
 
 
 def _lane(rid: str) -> str:

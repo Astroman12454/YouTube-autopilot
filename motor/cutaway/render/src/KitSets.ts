@@ -10,6 +10,7 @@
 import { BEAT } from "./Beat";
 import placesData from "./kit_places.json";
 import { withFaceLife, turnsTo } from "./FaceLife";
+import * as THREE from "three";
 import { has } from "./upgrades";
 import { hangClock, nightWindow, nowhere, roomKind, roomText, wallView } from "./WallLife";
 import { buffet, pyramid, radius, rolls, servings } from "./ClayDisplays";
@@ -58,7 +59,12 @@ export const ALARM = { bt: 99 };
 export { BEAT };
 /** Lo macizo que se pone justo donde está él va DETRÁS de él: «he stands in front of the TV» y salía metido en el mueble, con las piernas por detrás (26-12-2026). */
 const SOLID_AT_HIM = new Set(["tv", "sofa", "bed", "table", "desk", "counter", "shelf", "fridge", "car", "cabinet"]);
-const nearHim = (k: O, g: O, o0: O, x: number, z: number) => { if (o0.near === undefined) return; const o = o0.near === 0 && o0.nz === undefined && SOLID_AT_HIM.has(String(g.userData.kind)) ? { ...o0, nz: -0.95 } : o0; g.userData.near = true; g.userData.nearX = o.near; k.ups.push(Object.assign(() => { g.position.z = BEAT.on && o.nz !== undefined ? BEAT.z + o.nz : BEAT.on && o.near === 0 ? BEAT.z : z; g.position.x = BEAT.on ? BEAT.x + o.near * BEAT.close + sideways(BEAT.z - g.position.z, g.position.z < ((k.s?.userData.wallZ as number | undefined) ?? -99) + 0.5) : x; }, { near: true })); };
+const nearHim = (k: O, g: O, o0: O, x: number, z: number) => { if (o0.near === undefined) return; const o = o0.near === 0 && o0.nz === undefined && SOLID_AT_HIM.has(String(g.userData.kind)) ? { ...o0, nz: -0.95 } : o0; g.userData.near = true; g.userData.nearX = o.near; k.ups.push(Object.assign(() => { g.position.z = BEAT.on && o.nz !== undefined ? BEAT.z + o.nz : BEAT.on && o.near === 0 ? BEAT.z : z; g.position.x = BEAT.on ? BEAT.x + o.near * BEAT.close + sideways(BEAT.z - g.position.z, g.position.z < ((k.s?.userData.wallZ as number | undefined) ?? -99) + 0.5) : x; behindTwo(g); }, { near: true })); };
+/** Con otro al lado, la mesa que iba junto a él cae justo donde está el otro, y se le metían los brazos en el mantel (26-12-2026, C-76, medido con el ensayo: 15 planos de un vídeo). Entonces va detrás de los dos. */
+const FOOT = new WeakMap<object, { front: number; half: number }>();
+const behindTwo = (g: O) => { if (!BEAT.on || BEAT.two === null || !SOLID_AT_HIM.has(String(g.userData.kind)) || !has("cel_look")) return; let f = FOOT.get(g);
+  if (!f) { const b = new THREE.Box3().setFromObject(g as THREE.Object3D), at = (g as THREE.Object3D).getWorldPosition(new THREE.Vector3()); if (b.isEmpty()) return; f = { front: b.max.z - at.z, half: (b.max.x - b.min.x) / 2 }; FOOT.set(g, f); }
+  if (f.half > 1.4 || Math.abs(g.position.x - BEAT.two) > f.half + 0.5) return; g.position.z = Math.min(g.position.z, BEAT.z - 0.5 - f.front); };
 /** A SU LADO EN TODOS LOS PLANOS (26-12-2026: «YOU PULL IT OUT» y el enchufe a metro y medio de sus manos; «THREE GRANDMAS» y una detrás de él). Lo que lleva pegado (`near`) suele estar uno o dos
  *  metros más atrás que él: de frente quedan juntos, pero con la cámara de lado se separaban medio metro largo hacia un lado y se tapaban por el otro. Se corre lo que se desvía la mirada, y se ve igual que de frente. Lo que está en la pared del fondo (una puerta) no: se montaría en la ventana. */
 const sideways = (back: number, onWall: boolean) => (onWall ? 0 : BEAT.skew * back * Math.max(0, Math.min(1, 6.5 - Math.abs(back))));   // `near`: Toon3D lo repite cuando ya sabe dónde está él, y stackedBehind no lo oculta
@@ -67,7 +73,7 @@ export const CROWD = { on: false, x: 0, z: 0, since: 0, strong: false, stink: fa
 export const WEATHER = { w: "" };
 /** Sin nadie delante: un sitio se monta siempre igual, lo pinte la pestaña que lo pinte. Si quedaba puesto el protagonista de la escena anterior, los animales
  *  nacían mirándole a él, y el plano que enseña al reno salía distinto según qué fotograma se hubiera hecho antes (24-12-2026, visto en el vídeo entero). */
-export const freshBeat = () => { Object.assign(BEAT, { on: false, x: 0, z: 0, bt: 0, close: 1, skew: 0, insert: false, mouth: null }); Object.assign(CROWD, { on: false, x: 0, z: 0, since: 0, strong: false, stink: false, act: "" }); WEATHER.w = ""; ALARM.bt = 99; };
+export const freshBeat = () => { Object.assign(BEAT, { on: false, x: 0, z: 0, bt: 0, close: 1, skew: 0, insert: false, two: null, mouth: null }); Object.assign(CROWD, { on: false, x: 0, z: 0, since: 0, strong: false, stink: false, act: "" }); WEATHER.w = ""; ALARM.bt = 99; };
 export type CrowdUp = ((t: number) => void) & { crowd?: boolean };
 
 export type KitPlace = {

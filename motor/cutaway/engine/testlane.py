@@ -388,6 +388,15 @@ tras el arranque. Un testigo parece espía, dudas de un objeto, ensayas una fras
 fallas físicamente. Ejemplo de ritmo. "One bottle. Act normal. Grandma blinks. That's a signal.
 You rehearse: just water. The cashier says hi. You say: you too. You apologize to the door."
 Corta en cada sospecha, cada 4–5 palabras (~1,3 s). Respeta las opciones de cámara, marco, HUD y subtítulos."""
+    elif exp.get("format") == "eight_beats":
+        guide += """
+OCHO TIEMPOS. Cada escena lleva "step" (de 1 a 8, en orden; una escena puede llevar dos seguidos, [5, 6]).
+1 locura que en el fondo es lista · 2 lo que está en juego, con cifra o plazo · 3 alguien duda, en plano · 4 un rival
+que parece más listo y va ganando · 5 escalada, dos cosas seguidas · 6 desastre de golpe · 7 «Wait… what?» con una
+comparación de andar por casa · 8 vuelta al principio, con otro sentido. Ejemplo de ritmo, sin copiarlo.
+"You put wheels on your couch. Rent is due in an hour. Your landlord laughs. Your neighbor has a real truck.
+The couch passes him. A cop gives it a parking spot. Then the hill starts. Wait... it has a seat, wheels and a ticket?
+It's a car. You built a car. So you put wheels on the fridge." """
     return guide
 
 

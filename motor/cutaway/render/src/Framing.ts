@@ -1,6 +1,10 @@
 import * as THREE from "three";
+import { ENSAYO } from "./EnsayoOn";
 import { atRest } from "./Body";
 import { has } from "./upgrades";
+/** Qué encuadres se han aplicado en este fotograma, en orden (solo en el ensayo, Ensayo.ts): si la lista cambia a mitad de un plano, la cámara da un tirón. */
+export const HOW: string[] = [];
+export const how = (name: string, k?: number) => { if (ENSAYO) HOW.push(k === undefined ? name : `${name} ${k.toFixed(2)}`); };
 
 type Mark = { X: number; Z: number };
 
@@ -34,7 +38,7 @@ export function frameCast(c: THREE.PerspectiveCamera, actors: Mark[], heightM: n
     let fy = 1; for (let i = 0; i < points.length; i += 2) fy = Math.min(fy, points[i].y / widen);
     e[0] *= BIG; e[5] *= BIG; e[8] *= BIG; e[9] = BIG * e[9] - (1 - BIG) * fy;
   }
-  c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+  how("frameCast", widen); c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
 }
 export const BIG = 1.2;
 
@@ -46,11 +50,12 @@ export const FOLLOW_MAX = 2.0, FOLLOW_FILL = 0.4, FOLLOW_FEET = 1 - 2 * 1400 / 1
 export function followIn(c: THREE.PerspectiveCamera, a: Mark, heightM: number, fill = FOLLOW_FILL, max = FOLLOW_MAX): number {
   const f = new THREE.Vector3(a.X, 0, a.Z).project(c), h = new THREE.Vector3(a.X, heightM, a.Z).project(c);
   const tall = Math.abs(h.y - f.y) / 2; if (!(tall > 0.01)) return 1;
-  const k = Math.min(max, fill / tall); if (k <= 1.02) return 1;
-  const e = c.projectionMatrix.elements, cx = f.x * 0.5 - k * f.x;   // tras el zoom queda a mitad de camino del centro
-  const fy = Math.min(f.y, FOLLOW_FEET);   // y los pies bajan a donde van siempre, justo sobre los subtítulos
+  const k = Math.min(max, fill / tall); if (k <= 1) return 1;
+  // lo que se corre (hacia el centro y pies abajo) se deshace a la vez que el zoom: al llegar a tamaño normal se soltaba de golpe y la imagen daba un salto de 90 px (26-12-2026, medido con el ensayo)
+  const s = Math.min(1, (k - 1) / 0.35), w = s * s * (3 - 2 * s), e = c.projectionMatrix.elements, cx = f.x * (1 - 0.5 * w) - k * f.x;   // tras el zoom queda a mitad de camino del centro
+  const fy = f.y + w * (Math.min(f.y, FOLLOW_FEET) - f.y);   // y los pies bajan a donde van siempre, justo sobre los subtítulos
   e[0] *= k; e[5] *= k; e[8] = k * e[8] - cx; e[9] = k * e[9] - (fy - k * f.y);
-  c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+  how("followIn", k); c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
   return k;
 }
 
@@ -74,7 +79,7 @@ export function punchIn(c: THREE.PerspectiveCamera, actors: Mark[], heightM: num
   const e = c.projectionMatrix.elements;
   // NDC' = z·NDC + (1 − z)·centro; con la división por −w de la perspectiva, el término constante va en la columna 3 con signo contrario
   e[0] *= z; e[5] *= z; e[8] = z * e[8] - (1 - z) * cx; e[9] = z * e[9] - (1 - z) * cy;
-  c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+  how("punchIn", z); c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
 }
 /** CORTE DE CERCA QUE SE NOTA (25-12-2026, hojas de los 12 vídeos del día): el corte de relleno acercaba un 30 % (un 15 % con dos en plano) y parecía el mismo plano dando un
  *  tirón; en el tercio de abajo seguía habiendo solo suelo. En una serie se corta a otro tamaño: del plano general, al del personaje de medio cuerpo; y si hay dos, a la cara
@@ -85,7 +90,14 @@ export const headOf = (root: THREE.Object3D): THREE.Object3D | null => { let h: 
 const RIG = new WeakMap<THREE.Object3D, THREE.Object3D>();
 /** El muñeco de dentro (la gente del sitio va metida en un grupo): sin él, la «cabeza en reposo» de un figurante era la de su gesto y el cuadro se movía con ella (26-12-2026). */
 const rigIn = (root: THREE.Object3D) => { let g = RIG.get(root); if (!g) { root.traverse((o) => { if (!g && o.userData.steady) g = o; }); if (g) RIG.set(root, g); } return g ?? root; };
+/** LA GENTE DEL SITIO, EN SU SITIO DEL PLANO (26-12-2026, medido con el ensayo: en «It's the North Pole» la familia baila y, según se balanceaban, el cuadro metía a tres o a cuatro: tres tirones en
+ *  medio segundo). Para decidir el encuadre, cada figurante tiene la cabeza donde estaba en UN momento del plano, siempre el mismo se dibuje el fotograma que se dibuje. */
+const HELD = new WeakMap<THREE.Object3D, { p: THREE.Vector3; s: number; top: THREE.Vector3 }>();
+export function holdHeads(roots: THREE.Object3D[]): void {
+  for (const r of roots) { const h = headOf(r); if (!h) continue; atRest(rigIn(r), () => { h.updateWorldMatrix(true, true); const b = new THREE.Box3().setFromObject(h), p = h.localToWorld(new THREE.Vector3(0, 0.26, 0)); if (!b.isEmpty()) HELD.set(r, { p: p.clone().sub(r.position), s: h.getWorldScale(new THREE.Vector3()).x, top: new THREE.Vector3(p.x, b.max.y, p.z).sub(r.position) }); }); }   // respecto a su sitio: según el plano se les mueve de lado
+}
 export function headAt(c: THREE.PerspectiveCamera, root: THREE.Object3D, screenH = 1920): { u: number; r: number; top: number } | null {
+  const held = HELD.get(root); if (held) { const at = held.p.clone().add(root.position), u = at.clone().project(c).x, right = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion); return { u, r: Math.abs(at.addScaledVector(right, 0.47 * held.s).project(c).x - u), top: (1 - held.top.clone().add(root.position).project(c).y) / 2 * screenH }; }
   const h = headOf(root); if (!h) return null; return atRest(rigIn(root), () => { h.updateWorldMatrix(true, true); const s = h.getWorldScale(new THREE.Vector3()).x, p = h.localToWorld(new THREE.Vector3(0, 0.26, 0)), u = p.clone().project(c).x, right = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion);
     return { u, r: Math.abs(p.addScaledVector(right, 0.47 * s).project(c).x - u), top: headTopPx(c, h, screenH) }; });
 }
@@ -98,10 +110,10 @@ export function headSpot(c: THREE.PerspectiveCamera, root: THREE.Object3D | null
  *  cortada por el borde): si la cabeza no cae cerca del centro, el cuadro se corre hasta ella. */
 export function centerHead(c: THREE.PerspectiveCamera, root: THREE.Object3D, slack = 0.16): void {
   const o = headOf(root); if (!o) return; o.updateWorldMatrix(true, true); const u = o.localToWorld(new THREE.Vector3(0, 0.26, 0)).project(c).x;   // donde está de verdad, con la inclinación del gesto (en reposo no la tiene)
-  if (Math.abs(u) <= slack) return; const e = c.projectionMatrix.elements; e[8] += 0.9 * (u - Math.sign(u) * slack); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }
+  if (Math.abs(u) <= slack) return; const e = c.projectionMatrix.elements; e[8] += 0.9 * (u - Math.sign(u) * slack); how("centerHead"); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }
 export function closeOn(c: THREE.PerspectiveCamera, root: THREE.Object3D, z: number, topPx = CLOSE_TOP, screenH = 1920): boolean {
   const h = headAt(c, root, screenH); if (!h || !(h.top < Infinity)) return false; const e = c.projectionMatrix.elements, dx = -z * h.u, dy = 1 - (2 * topPx) / screenH - z * (1 - (2 * h.top) / screenH);   // NDC' = z·NDC + d
-  e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
+  e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; how("closeOn", z); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
 }
 /** LO QUE ACABA DE COGER, DENTRO (25-12-2026: la caña, la ristra de luces y la bolsa salían por primera vez en un plano de medio cuerpo y se quedaban fuera del cuadro). El plano se
  *  cierra solo hasta donde cabe el objeto (casi dos tercios de él, entre el titular y los subtítulos); si no cabe ni así, 0: se queda en el plano abierto. */
@@ -125,7 +137,7 @@ export function closeOnBox(c: THREE.PerspectiveCamera, b: THREE.Box3, most = 2.1
 /** Lleva ese trozo de pantalla (−1…1) entre `topPx` y `lowPx`, ampliado como mucho `most` veces. */
 function closeOnRect(c: THREE.PerspectiveCamera, u0: number, u1: number, v0: number, v1: number, most: number, topPx: number, lowPx: number, screenH = 1920): boolean {
   const z = Math.min(most, 1.8 / (u1 - u0), (2 * (lowPx - topPx)) / screenH / (v1 - v0)); if (!(z >= 1)) return false;
-  const e = c.projectionMatrix.elements, dx = (-z * (u0 + u1)) / 2, dy = 1 - (topPx + lowPx) / screenH - (z * (v0 + v1)) / 2; e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
+  const e = c.projectionMatrix.elements, dx = (-z * (u0 + u1)) / 2, dy = 1 - (topPx + lowPx) / screenH - (z * (v0 + v1)) / 2; e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; how("closeOnRect", z); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
 }
 /** LO QUE NOMBRA LA FRASE, ENTERO TAMBIÉN EN EL PLANO GENERAL (26-12-2026: «she buys a SIGN» y el letrero que tiene al lado salía cortado por el borde). La imagen se corre hacia ese lado y, si
  *  aun así no caben los dos, se abre un poco con los pies en su sitio. Sin mover la cámara: no cambia la perspectiva. Él nunca se sale por el otro lado. */
@@ -134,7 +146,7 @@ export function fitBeside(c: THREE.PerspectiveCamera, me: Mark, b: THREE.Box3, m
   const at = (dx: number, y: number) => p.set(me.X + dx, y, me.Z).project(c), m0 = at(-0.44, 1.2).x, m1 = at(0.44, 1.2).x, feet = at(0, 0).y, a0 = Math.min(u0, m0), a1 = Math.max(u1, m1); if (a0 > -0.95 && a1 < 0.95) return false;
   const lim = 0.95, z = Math.min(1, Math.max(1 / most, (2 * lim) / (a1 - a0))), want = z * a1 > lim ? lim - z * a1 : z * a0 < -lim ? -lim - z * a0 : 0;   // se corre lo justo
   const dx = Math.max(-lim - z * m0, Math.min(lim - z * m1, want)), dy = (1 - z) * feet, e = c.projectionMatrix.elements;
-  e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
+  e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; how("fitBeside", z); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
 }
 /** NADIE CON LA CARA PARTIDA (26-12-2026, repaso de los 12 guiones del 26: el vecino con media cara en el borde en «A SAFE», el banquero en «GOLD IN THERE?», los padres en «THE KID RAISES HIS HAND»,
  *  la chica de la perrera…). En una serie, quien sale, sale con la cara entera: si ya se le veía una buena parte, el cuadro se corre y se abre lo justo (`most` como mucho) para que quepa, sin que
@@ -143,16 +155,21 @@ export const FACE_LIM = 0.94, FACE_SEEN = 0.38, FACE_CUT = 0.88;
 const seenOf = (f: { u: number; r: number }) => Math.max(0, Math.min(1, (1 - (Math.abs(f.u) - f.r)) / (2 * f.r)));
 export function wholeFaces(c: THREE.PerspectiveCamera, me: THREE.Object3D | null, others: THREE.Object3D[], own: [number, number][] = [], most = 1.24, least = FACE_SEEN): boolean {
   const F = others.flatMap((o) => { const h = headAt(c, o); return h ? [{ u: h.u, r: h.r }] : []; }), whole = F.filter((f) => Math.abs(f.u) + f.r <= 1), cut = F.filter((f) => Math.abs(f.u) + f.r > 1 && seenOf(f) >= least).sort((a, b) => seenOf(b) - seenOf(a)); if (!cut.length) return false;
+  if (ENSAYO) how(`caras ${F.map((f) => `${f.u.toFixed(2)}±${f.r.toFixed(2)}`).join(" ")} · él ${me ? headAt(c, me)?.u.toFixed(2) : "-"} · suyo ${own.map((q) => q.map((x) => x.toFixed(2)).join("…")).join(" ")}`);
   const m = me ? headAt(c, me) : null, base = [...own, ...(m ? [[m.u - 1.3 * m.r, m.u + 1.3 * m.r] as [number, number]] : []), ...whole.map((f) => [f.u - f.r, f.u + f.r] as [number, number])];
   for (let n = cut.length; n > 0; n--) {
     const all = [...base, ...cut.slice(0, n).map((f) => [f.u - f.r, f.u + f.r] as [number, number])], a0 = Math.min(...all.map((q) => q[0])), a1 = Math.max(...all.map((q) => q[1])), z = Math.min(1, (2 * FACE_LIM) / (a1 - a0)); if (z < 1 / (n > 1 ? most * 1.06 : most)) continue;   // con uno a cada lado, un pelo más abierto
     const dx = z * a1 > FACE_LIM ? FACE_LIM - z * a1 : z * a0 < -FACE_LIM ? -FACE_LIM - z * a0 : 0, P = new THREE.Vector3(), feet = me ? me.getWorldPosition(P).project(c).y : -9, v = m && !(feet > -1) ? 1 - (2 * m.top) / 1920 : feet > -1 ? feet : 0, dy = (1 - z) * v, e = c.projectionMatrix.elements;   // al abrir, su coronilla (o sus pies, si se ven) no se mueven del sitio
-    e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
+    e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; how("wholeFaces", z); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
   }
   return false;
 }
+/** Los animales y las cosas con cara del sitio, también en su sitio del plano: el que cruza de lado a lado no manda en el encuadre (26-12-2026: un ganso que se salía del cuadro lo cambiaba un fotograma). */
+const STAY = new WeakMap<THREE.Object3D, { a: THREE.Vector3; b: THREE.Vector3 }>();
+export function holdSpots(os: THREE.Object3D[], end: boolean): void { for (const o of os) { const had = STAY.get(o); if (!had || !end) STAY.set(o, { a: o.position.clone(), b: o.position.clone() }); else had.b.copy(o.position); } }
+export const spotOf = (o: THREE.Object3D): THREE.Vector3 | null => { const q = STAY.get(o); return !q ? o.position : Math.hypot(q.a.x - q.b.x, q.a.z - q.b.z) > 0.25 ? null : q.b; };
 /** Quien se queda con la cara partida por el borde (o con la cara fuera y una mano dentro). */
-export const cutFaces = (c: THREE.PerspectiveCamera, others: THREE.Object3D[], least = FACE_CUT): THREE.Object3D[] => others.filter((o) => { const h = headAt(c, o); return !!h && seenOf(h) < least; });
+export const cutFaces = (c: THREE.PerspectiveCamera, others: THREE.Object3D[], least = FACE_CUT): THREE.Object3D[] => others.filter((o) => { const h = headAt(c, o), out = !!h && seenOf(h) < least; if (out && ENSAYO) how(`fuera ${h!.u.toFixed(2)}±${h!.r.toFixed(2)}`); return out; });
 /** LA CARA Y LA COSA (26-12-2026, vídeo del tornillo: «ONE SCREW LEFT» enseñaba media cara cortada por el borde, con el tornillo detrás del titular). El plano corto de lo que lleva en la
  *  mano es de los dos: su cara y el objeto, enteros, entre el titular y los subtítulos. `pts` son la cabeza y el objeto en varios momentos del plano, así que la cámara no persigue la mano; `u` = por dónde va el plano (0–1): entra un pelo más abierto y se acerca despacio. */
 export const THING_MOST = 2.75;
@@ -172,22 +189,22 @@ export function seenPoints(o: THREE.Object3D, out: THREE.Vector3[]): THREE.Vecto
 /** TUMBADO EN EL SUELO (25-12-2026): con la cámara de siempre era una figura cortada por el borde (sin gorra ni frente) en el tercio de abajo y media pantalla de pared. La cámara baja, se
  *  acerca por donde estaba mirando y lo saca entero, de lado a lado, entre el titular y los subtítulos; en el corte de cerca, la cara y los hombros. `sd` = de qué lado tiene los pies. */
 export const LIE_HALF = 1.06, LIE_FILL = 0.9, LIE_ROW = 1075;
-export function lieShot(c: THREE.PerspectiveCamera, at: { X: number; Z: number; sd: number }, fov: number, close: boolean, confine: (p: THREE.Vector3) => void, screenH = 1920): void {
-  const x = close ? at.X - at.sd * 0.52 : at.X, half = close ? 0.62 : LIE_HALF, y = close ? 0.5 : 0.42, dir = new THREE.Vector3(c.position.x - at.X, 0, c.position.z - at.Z), far = Math.min(9.5, Math.max(4.6, dir.length())); dir.normalize(); dir.x *= 0.7; dir.normalize();
-  const p = new THREE.Vector3(x, 0, at.Z).addScaledVector(dir, far); p.y = close ? 0.95 : 1.25; confine(p); c.position.copy(p);
+export function lieShot(c: THREE.PerspectiveCamera, at: { X: number; Z: number; sd: number; y?: number }, fov: number, close: boolean, confine: (p: THREE.Vector3) => void, screenH = 1920): void {
+  const x = close ? at.X - at.sd * 0.52 : at.X, up = at.y ?? 0 /* encima de una cama o de un sofá */, half = close ? 0.62 : up ? 1.34 : LIE_HALF, y = (close ? 0.5 : 0.42) + up * (close ? 1 : 0.6), dir = new THREE.Vector3(c.position.x - at.X, 0, c.position.z - at.Z), far = Math.min(9.5, Math.max(4.6, dir.length())); dir.normalize(); dir.x *= 0.7; dir.normalize();
+  const p = new THREE.Vector3(x, 0, at.Z).addScaledVector(dir, far); p.y = (close ? 0.95 : 1.25) + 0.7 * up; confine(p); c.position.copy(p);
   const d = Math.max(2.2, Math.hypot(p.x - x, p.z - at.Z) - 0.3), k = half / (LIE_FILL * d * c.aspect); c.fov = Math.min(fov * 1.5, (Math.atan(k) * 360) / Math.PI); c.lookAt(x, y, at.Z); c.updateProjectionMatrix(); c.updateMatrixWorld();
-  c.projectionMatrix.elements[9] -= 1 - (2 * LIE_ROW) / screenH; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();   // el centro de la figura, en LIE_ROW
+  c.projectionMatrix.elements[9] -= 1 - (2 * LIE_ROW) / screenH; how("lieShot"); c.projectionMatrixInverse.copy(c.projectionMatrix).invert();   // el centro de la figura, en LIE_ROW
 }
 /** METIDO EN LA CAMA (25-12-2026): desde los pies y algo por encima, de cabecero a colcha; en el corte de cerca, la cara en el almohadón. */
 export function bedShot(c: THREE.PerspectiveCamera, at: { X: number; Z: number; w: number; top: number }, fov: number, close: boolean, confine: (p: THREE.Vector3) => void, screenH = 1920): void {
   const half = close ? 0.72 : Math.max(1.0, at.w / 2 + 0.24), y = close ? at.top + 0.5 : at.top + 0.24, dir = new THREE.Vector3(c.position.x - at.X, 0, c.position.z - at.Z).normalize(); dir.x *= 0.45; dir.normalize();
   const p = new THREE.Vector3(at.X, 0, at.Z).addScaledVector(dir, 8.2); p.y = close ? 2.1 : 2.75; confine(p); c.position.copy(p); const d = Math.max(2.4, Math.hypot(p.x - at.X, p.z - at.Z) - (close ? -0.5 : 0.9)); c.fov = Math.min(fov * 1.5, (Math.atan(half / (0.92 * d * c.aspect)) * 360) / Math.PI);
-  c.lookAt(at.X, y, at.Z - (close ? 0.6 : 0)); c.updateProjectionMatrix(); c.updateMatrixWorld(); c.projectionMatrix.elements[9] -= 1 - (2 * (close ? 1010 : 1060)) / screenH; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+  c.lookAt(at.X, y, at.Z - (close ? 0.6 : 0)); c.updateProjectionMatrix(); c.updateMatrixWorld(); c.projectionMatrix.elements[9] -= 1 - (2 * (close ? 1010 : 1060)) / screenH; how("bedShot"); c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
 }
 /** Los dos de cerca: lo que quepan las dos cabezas enteras (como mucho ×`most`). */
 export function closeOnTwo(c: THREE.PerspectiveCamera, a: THREE.Object3D, b: THREE.Object3D, most: number, topPx = CLOSE_TOP, screenH = 1920): boolean {
   const p = headAt(c, a, screenH), q = headAt(c, b, screenH); if (!p || !q) return false; const mid = (p.u + q.u) / 2, z = Math.min(most, 0.95 / Math.max(Math.abs(p.u - mid) + p.r, Math.abs(q.u - mid) + q.r)), top = Math.min(p.top, q.top); if (!(z > 1.1) || !(top < Infinity)) return false;
-  const e = c.projectionMatrix.elements, dx = -z * mid, dy = 1 - (2 * topPx) / screenH - z * (1 - (2 * top) / screenH); e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
+  const e = c.projectionMatrix.elements, dx = -z * mid, dy = 1 - (2 * topPx) / screenH - z * (1 - (2 * top) / screenH); e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; how("closeOnTwo", z); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
 }
 /** Segundo plano seguido en el mismo sitio: ya se ha visto dónde están, así que se acerca (la escalera de tamaños de siempre: general, medio, general…). */
 export const AGAIN_ONE = 1.34, AGAIN_TWO = 1.3;
@@ -228,6 +245,8 @@ export function headTopPx(c: THREE.PerspectiveCamera, head: THREE.Object3D, scre
   let top = Infinity;
   const walk = (o: THREE.Object3D) => {
     if (!o.visible) return;
+    if (typeof o.userData.ear === "number" && !o.userData.earAsRest) {   // las orejas, en reposo: cada respingo (y cada cambio de ánimo) subía o bajaba 28 px la imagen entera un tercio de segundo (26-12-2026, medido con el ensayo)
+      const r = o.rotation.clone(), s = o.scale.clone(); o.rotation.set(0, 0, (o.userData.rest as number | undefined) ?? r.z); o.scale.setScalar(1); o.updateMatrixWorld(true); o.userData.earAsRest = true; walk(o); o.userData.earAsRest = false; o.rotation.copy(r); o.scale.copy(s); o.updateMatrixWorld(true); return; }
     const up = o !== head ? (o.userData.donUp as number) || 0 : 0; if (up) { o.position.y -= up; o.updateMatrixWorld(true); }   // el gorro que aún baja cuenta donde se va a quedar: si no, la imagen entera subía con él
     if (o.userData.addon && o !== head) { const keep = top; top = Infinity; o.children.forEach(walk); const y = top; top = keep; if (y < Infinity) { const base = (1 - o.getWorldPosition(HV).project(c).y) / 2 * screenH; top = Math.min(top, y + (o.userData.whole ? 0 : HAT_BEHIND) * Math.max(0, base - y)); } if (up) { o.position.y += up; o.updateMatrixWorld(true); } return; }
     const m = o as THREE.Mesh;
@@ -244,19 +263,16 @@ export function headTopPx(c: THREE.PerspectiveCamera, head: THREE.Object3D, scre
 }
 export const LIFT_TOP = 575;   // px: borde de abajo del titular de dos líneas
 /** LO QUE SE LEE EN UN PLANO DE DETALLE, POR ENCIMA DEL SUBTÍTULO (25-12-2026: en el culo de la vela, el «+ 15 MORE», que es el chiste, quedaba debajo de «OF NAMES»).
- *  `box`: hueco [arriba, abajo] en px; `span`: lo que ocupan los textos; `head`: hasta dónde llega la pieza por arriba. Se sube la imagen lo que deje el titular (el
- *  mapache del cubo no mete la cara debajo) y, si los textos no caben, antes se aleja la cámara. */
-export function liftTexts(c: THREE.PerspectiveCamera, look: THREE.Vector3, span: () => [number, number] | null, head: () => number, box: [number, number], screenH = 1920): void {
-  let y = span(); if (!y || y[1] <= box[1]) return; const room = box[1] - box[0], tall = y[1] - y[0];
-  if (tall > room) { c.position.lerpVectors(look, c.position, Math.min(1.5, tall / room)); c.updateMatrixWorld(); y = span() ?? y; if (y[1] <= box[1]) return; }
-  const up = Math.min(0.25 * screenH, y[1] - box[1], head() - LIFT_TOP); if (up < 4) return; c.projectionMatrix.elements[9] -= up / screenH * 2; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
-}
+ *  `box`: hueco [arriba, abajo] en px; `y`: lo que ocupan los textos. Si no caben, cuánto se aleja la cámara (1 = nada)… */
+export const textsFar = (y: [number, number] | null, box: [number, number]): number => (y && y[1] > box[1] && y[1] - y[0] > box[1] - box[0] ? Math.min(1.5, (y[1] - y[0]) / (box[1] - box[0])) : 1);
+/** …y cuántos px sube la imagen: hasta sacarlos de debajo del subtítulo, sin que la pieza (`head`, su borde de arriba) se meta debajo del titular: el mapache del cubo no mete la cara. */
+export const textsUp = (y: [number, number] | null, head: number, box: [number, number], screenH = 1920): number => { const up = y ? Math.min(0.25 * screenH, y[1] - box[1], head - LIFT_TOP) : 0; return up < 4 ? 0 : up; };
 /** LAS CEJAS, A LA VISTA (24-12-2026, Rocco comiéndose las galletas): en el plano corto de comer, el titular le tapaba la frente y las cejas, que son media
  *  cara. La imagen baja lo justo para que las cejas queden por debajo de las letras. Devuelve cuánto (en parte del alto de la pantalla × 2). */
 export function keepBrowsClear(c: THREE.PerspectiveCamera, root: THREE.Object3D, screenH = 1920, safeY = TITLE_SAFE_Y): number {
   let eyes: number[][] | null = null, M: THREE.Object3D | null = null, r = 0; root.traverse((o) => { const f = (o as THREE.Mesh).geometry?.userData?.face as { eyes: number[][]; r: number } | undefined; if (f && !eyes) { eyes = f.eyes; r = f.r; M = o; } });
   if (!eyes || !M) return 0; let top = Infinity; atRest(root, () => { (M as unknown as THREE.Object3D).updateWorldMatrix(true, false); for (const e of eyes as unknown as number[][]) { HV.set(e[0], e[1] + 2.1 * r, e[2]).applyMatrix4((M as unknown as THREE.Object3D).matrixWorld).project(c); if (HV.z > -1 && HV.z < 1) top = Math.min(top, (1 - HV.y) / 2 * screenH); } });
-  if (!(top < safeY)) return 0; const d = Math.min(0.3, (safeY - top) / screenH * 2); c.projectionMatrix.elements[9] += d; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return d;
+  if (!(top < safeY)) return 0; const d = Math.min(0.3, (safeY - top) / screenH * 2); c.projectionMatrix.elements[9] += d; how("keepBrowsClear"); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return d;
 }
 export function keepHeadsBelowTitle(c: THREE.PerspectiveCamera, roots: (THREE.Object3D | null | undefined)[], screenH = 1920, safeY = TITLE_SAFE_Y): number {
   // si nadie ha recalculado la proyección desde la última vez (planos que no pasan por frameCast), se quita antes el desplazamiento anterior
@@ -276,7 +292,7 @@ export function keepHeadsBelowTitle(c: THREE.PerspectiveCamera, roots: (THREE.Ob
   }
   if (!(top < safeY)) return 0;
   const d = Math.min(TITLE_SHIFT_MAX, (safeY - top) / screenH * 2);
-  c.projectionMatrix.elements[9] += d; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+  c.projectionMatrix.elements[9] += d; how("keepHeadsBelowTitle"); c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
   c.userData.titleShift = { d, sig: c.projectionMatrix.elements.join(",") };
   return d;
 }

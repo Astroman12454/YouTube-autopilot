@@ -218,6 +218,7 @@ function takeRig(head: THREE.Object3D): TakeRig {
   const tongueOf = (h: number, w: number) => new THREE.LatheGeometry([[0, 0], [0.3, 0.1], [0.37, 0.32], [0.27, 0.68], [0.1, 1.05], [0, 1.4]].map(([r, y]) => new THREE.Vector2(Math.max(0.0005, r * w), y * h)), 14), fireM = [toon(0xff4a14, 0.75), toon(0xffa526, 0.85), toon(0xfff0a0, 0.95)];
   const fire = (ears.length === 2 ? ears : [-1, 1].map((sd) => new THREE.Vector3(c.x + sd * 1.0 * R, c.y - 0.06 * R, c.z))).map((q, i) => { const f = new THREE.Group(); f.position.copy(q); f.userData.sd = ears.length === 2 ? Math.sign(q.x - c.x) || 1 : i ? 1 : -1; g.add(f);
     [[0, 0.78, 0.95], [-0.24, 0.5, 0.66], [0.25, 0.55, 0.68]].forEach(([x, h, w], j) => { const t0 = new THREE.Group(); t0.position.x = x * R; t0.userData.j = j; f.add(t0); [1, 0.68, 0.38].forEach((k2, l) => { const m = new THREE.Mesh(tongueOf(h * R * k2, w * R * k2), fireM[l]); m.position.set(0, 0.02 * R * l, 0.13 * R * l); m.castShadow = false; t0.add(m); }); }); return f; });
+  if (has("cel_look")) [...pop, jaw].forEach((q) => castMaterials(q, new Set()));   // se montan al usarlos: salían con la luz del decorado y una rayita gris, en vez de la tinta de su cara (26-12-2026)
   return { fire, puffs, g, pop, jaw, steam, icons, R, c, er, my, mz };
 }
 const ZAPPED = new WeakSet<THREE.Object3D>();   // en el calambrazo manda la silueta negra

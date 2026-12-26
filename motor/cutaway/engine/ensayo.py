@@ -1,0 +1,223 @@
+"""ENSAYO: el vídeo entero medido SIN dibujarlo (C-75, C-76; 26-12-2026). Medio minuto por vídeo, antes de gastar el render.
+
+`render/tools/ensayo.mjs` pasa cada fotograma por la página y, en vez de dibujar, anota la cámara (posición, giro y objetivo), dónde cae cada cara y qué parte
+de un cuerpo está metida en un mueble. Aquí se lee eso y sale, con su segundo y su frase:
+  · cámara: % de fotogramas quietos, tramo quieto más largo, saltos que nadie pidió, horizonte torcido y objetivo demasiado cerrado o abierto;
+  · cuerpos: qué parte de quién está dentro de qué mueble, cuántos centímetros y cuánto dura;
+  · caras: quien habla con la cara fuera del cuadro o cortada por el borde;
+  · lo que sale o entra de golpe a mitad de un plano (un vecino que desaparece, un mueble que parpadea).
+La idea de medir la cámara antes de renderizar es de `WinkLore/cartoon-shorts-kit` (MIT); el código es propio.
+
+Uso: python3 -m cutaway.engine.ensayo <guion.json | props.json> [medidas.jsonl]     (con las medidas ya hechas no repite el ensayo)
+Con un guion saca antes sus planos, sin dibujar ni gastar voz: es lo más barato que hay para ver, antes de lanzarlo, si algo está mal colocado.
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+
+RENDER = Path(__file__).resolve().parents[1] / "render"
+W, H, FPS = 1080, 1920, 30
+STILL_PX = 0.12        # menos de esto entre dos fotogramas: la cámara está parada
+JUMP_PX = 70.0         # más de esto de golpe, con la cámara tranquila antes y después: un salto
+ROLL_DEG = 1.2         # horizonte torcido
+FOV = (7.0, 80.0)      # objetivo efectivo (con el encuadre ya aplicado), en grados de alto
+TILTED = {"dutch", "impact", "shake", "whip", "spin", "tumble"}   # movimientos que tuercen la cámara a propósito
+
+
+def _axes(q):
+    x, y, z, w = q
+    return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                     [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                     [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+
+
+def _shift(a: dict, b: dict, depth: float = 6.0) -> float:
+    """Cuántos píxeles se mueve lo que hay a la distancia del personaje entre dos fotogramas (media de cinco puntos del cuadro)."""
+    Ra, Rb = _axes(a["q"]), _axes(b["q"]); pa, pb = np.array(a["p"]), np.array(b["p"]); ea, eb = a["e"], b["e"]; tot = []
+    for u, v in ((0, 0), (-.6, -.6), (.6, -.6), (-.6, .6), (.6, .6)):
+        cam = np.array([(u + ea[2]) * depth / ea[0], (v + ea[3]) * depth / ea[1], -depth])
+        r = Rb.T @ (Ra @ cam + pa - pb)
+        if r[2] > -.05:
+            return 9999.0
+        tot.append(np.hypot((eb[0] * r[0] / -r[2] - eb[2] - u) * W / 2, (eb[1] * r[1] / -r[2] - eb[3] - v) * H / 2))
+    return float(np.mean(tot))
+
+
+def beats_of(props: dict) -> list[tuple[int, int, str, dict]]:
+    out = []
+    for s in props["scenes"]:
+        B = (s.get("visual") or {}).get("beats") or []
+        for i, b in enumerate(B):
+            a = s["start"] + round(b["at"] * FPS); z = s["start"] + (round(B[i + 1]["at"] * FPS) if i + 1 < len(B) else s["frames"])
+            out.append((a, z, str(b.get("on") or ""), b))
+    return out
+
+
+def cuts_of(props: dict) -> set[int]:
+    """Fotogramas donde el guion corta a propósito: los planos de relleno y los cambios de quien habla."""
+    out = set()
+    for s in props["scenes"]:
+        out |= {s["start"] + round(q["at"] * FPS) for q in (s.get("visual") or {}).get("shots") or []} | {int(t["from"]) for t in s.get("turns") or []}
+    return out
+
+
+def camera(rows: list[dict], cuts: set[int] | None = None) -> dict:
+    by: dict[str, list[dict]] = {}
+    for r in rows:
+        by.setdefault(r["id"], []).append(r)
+    seen = {r["f"]: r for r in rows}; still = dead = run = 0; run_at = best_at = 0; best = 0; jumps, rolls, lens = [], [], []; prev = None; moves = []
+    for f in sorted(seen):
+        r = seen[f]; same = prev is not None and prev["f"] == f - 1 and prev["id"] == r["id"] and prev["i"] == r["i"] and r["bt"] > prev["bt"]
+        px = _shift(prev, r) if same else None; moves.append((f, px, r)); prev = r
+        if px is not None and px < STILL_PX:
+            still += 1
+            if run == 0:
+                run_at = f
+            run += 1
+            if run > best:
+                best, best_at = run, run_at
+        else:
+            run = 0
+        R = _axes(r["q"]); up = R[:, 1]; right = R[:, 0]; roll = float(np.degrees(np.arctan2(right[1], max(1e-6, np.hypot(right[0], right[2])))))
+        if abs(roll) > ROLL_DEG and r.get("m") not in TILTED and abs(up[1]) > .3:
+            rolls.append((f, round(roll, 1), r.get("m")))
+        fov = float(np.degrees(2 * np.arctan(1 / r["e"][1])))
+        if not FOV[0] <= fov <= FOV[1]:
+            lens.append((f, round(fov, 1)))
+    for i, (f, px, r) in enumerate(moves):
+        if px is None or px < JUMP_PX or any(f + d in (cuts or ()) for d in (-1, 0, 1)):
+            continue
+        near = [q for _, q, _ in moves[max(0, i - 3):i] + moves[i + 1:i + 4] if q is not None]
+        if near and px > 4 * max(near):
+            jumps.append((f, round(px), r.get("m")))
+    known = [q for _, q, _ in moves if q is not None]
+    return {"frames": len(seen), "still_pct": round(100 * still / max(1, len(known)), 1), "longest_still_s": round(best / FPS, 2), "longest_still_at": best_at, "jumps": jumps, "rolls": rolls, "lens": lens, "median_px": round(float(np.median(known)), 2) if known else 0}
+
+
+def bodies(rows: list[dict], beats) -> list[dict]:
+    acc: dict[tuple, dict] = {}
+    for r in rows:
+        for who, pose, part, piece, deep, shape, at in r["hits"]:
+            b = next((i for i, (a, z, *_ ) in enumerate(beats) if a <= r["f"] < z), -1); k = (b, who, part, piece)
+            q = acc.setdefault(k, {"f": r["f"], "who": who, "pose": pose, "part": part, "piece": piece, "cm": 0.0, "n": 0, "at": at, "shape": shape, "beat": b}); q["n"] += 1
+            if deep * 100 > q["cm"]:
+                q.update(cm=round(deep * 100, 1), at=at, worst=r["f"])
+    return sorted(acc.values(), key=lambda q: (q["f"], -q["cm"]))
+
+
+def faces(rows: list[dict]) -> list[tuple[int, int, str, str]]:
+    """Caras que se salen o se cortan por los lados más de 0,3 s seguidos: (desde, fotogramas, quién, qué)."""
+    out: list = []; run: dict[str, list] = {}
+    for r in rows:
+        now = {}
+        for who, pose, h in r["who"]:
+            if h and abs(h[0]) > 1:
+                now[who] = "fuera"
+            elif h and abs(h[0]) + .62 * h[2] > 1:
+                now[who] = "cortada"
+        for who in set(run) | set(now):
+            if who in now and who in run and run[who][2] == now[who] and r["f"] - run[who][1] <= 2:
+                run[who][1] = r["f"]
+            else:
+                if who in run:
+                    a, z, w = run.pop(who)
+                    if z - a >= 9:
+                        out.append((a, z - a + 1, who, w))
+                if who in now:
+                    run[who] = [r["f"], r["f"], now[who]]
+    out += [(a, z - a + 1, who, w) for who, (a, z, w) in run.items() if z - a >= 9]
+    return sorted(out)
+
+
+def pops(rows: list[dict]) -> list[tuple[int, str, str]]:
+    """Lo que sale o entra de golpe a mitad de un plano: (fotograma, qué, cuánto lleva el plano)."""
+    return [(r["f"], q, f"{r['bt']:.2f} s de plano") for r in rows for q in r.get("pop", []) if r["bt"] > 0.05]
+
+
+def rehearse(props: Path, out: Path) -> list[dict]:
+    env = {**os.environ}
+    p = subprocess.run(["node", "tools/ensayo.mjs", str(props), str(out)], cwd=RENDER, env=env, capture_output=True, text=True, timeout=420)
+    if p.returncode != 0 or not out.exists():
+        raise RuntimeError(p.stderr[-1500:])
+    return load(out)
+
+
+def load(path: Path) -> list[dict]:
+    return [json.loads(x) for x in Path(path).read_text(encoding="utf-8").splitlines() if x.strip()]
+
+
+def report(props: dict, rows: list[dict]) -> dict:
+    B = beats_of(props); return {"camera": camera(rows, cuts_of(props)), "bodies": bodies(rows, B), "faces": faces(rows), "pops": pops(rows)}
+
+
+def warnings(props: dict, r: dict) -> list[str]:
+    """Lo que se cuenta en el control de calidad: pocas líneas y con su segundo."""
+    B = beats_of(props); say = lambda f: next((f" «{on}»" for a, z, on, _ in B if a <= f < z and on), ""); out = []
+    out += [f"ensayo: la cámara salta {px} px en {f / FPS:.1f} s{say(f)}" for f, px, _ in r["camera"]["jumps"][:4]]
+    if r["camera"]["rolls"]:
+        f, d, _ = r["camera"]["rolls"][0]; out.append(f"ensayo: horizonte torcido {d}° en {f / FPS:.1f} s{say(f)}")
+    out += [f"ensayo: {q['part']} de {q['who']} dentro de {q['piece']} ({q['cm']:.0f} cm) en {q['f'] / FPS:.1f} s{say(q['f'])}" for q in sorted(r["bodies"], key=lambda q: -q["cm"])[:4] if q["n"] > 1]
+    out += [f"ensayo: {who}, con la cara {w} {n / FPS:.1f} s desde {f / FPS:.1f} s{say(f)}" for f, n, who, w in r["faces"][:3] if w == "cortada"]
+    out += [f"ensayo: algo {'entra' if q[0] == '+' else 'sale'} de golpe ({q[1:].split('@')[0]}) en {f / FPS:.1f} s{say(f)}" for f, q, _ in r["pops"][:4]]
+    return out
+
+
+def check(props_path: Path, dest: Path, log=None) -> list[str]:
+    """Para la producción: ensaya, guarda el resumen y devuelve los avisos. Pase lo que pase, el vídeo sigue."""
+    import time
+    t0 = time.time(); raw = Path(dest).with_suffix(".jsonl")
+    try:
+        props = json.loads(Path(props_path).read_text(encoding="utf-8")); r = report(props, rehearse(Path(props_path).resolve(), raw.resolve())); w = warnings(props, r)
+        Path(dest).write_text(json.dumps({**r, "warnings": w}, ensure_ascii=False, indent=1), encoding="utf-8")
+        if log:
+            log.log("rehearsal", seconds=round(time.time() - t0, 1), jumps=len(r["camera"]["jumps"]), bodies=len(r["bodies"]), pops=len(r["pops"]), still_pct=r["camera"]["still_pct"])
+        return w
+    except Exception as err:  # noqa: BLE001 — medir nunca para un vídeo
+        if log:
+            log.log("rehearsal_failed", error=f"{type(err).__name__}: {err}"[:300])
+        return []
+    finally:
+        raw.unlink(missing_ok=True)
+
+
+def props_for(path: Path) -> Path:
+    """Los planos de un guion (con su voz, si ya está hecha; si no, con los tiempos estimados). Un `props.json` se devuelve tal cual."""
+    if "total_frames" in json.loads(Path(path).read_text(encoding="utf-8")):
+        return Path(path)
+    import tempfile
+    from . import run
+    out = Path(tempfile.mkdtemp(prefix="ensayo-")); run.produce(Path(path).resolve(), out, "silence", False)
+    return out / "props.json"
+
+
+def main(argv=None) -> int:
+    a = list(argv or sys.argv[1:]); a[0] = str(props_for(Path(a[0]))); props = json.loads(Path(a[0]).read_text(encoding="utf-8"))
+    rows = load(Path(a[1])) if len(a) > 1 and Path(a[1]).exists() else rehearse(Path(a[0]).resolve(), Path(a[1] if len(a) > 1 else str(a[0]) + ".ensayo.jsonl").resolve())
+    B = beats_of(props); r = report(props, rows); c = r["camera"]; say = lambda f: next((f"«{on}»" for x, z, on, _ in B if x <= f < z), "")
+    print(f"CÁMARA · {c['frames']} fotogramas · quieta el {c['still_pct']} % (lo más largo, {c['longest_still_s']} s en {c['longest_still_at'] / FPS:.1f} s) · se mueve {c['median_px']} px por fotograma")
+    for name, L in (("salto", c["jumps"]), ("torcida", c["rolls"]), ("objetivo", c["lens"])):
+        last = -99
+        for q in L:
+            if q[0] - last > 8:
+                print(f"  {name} en {q[0] / FPS:.2f} s ({q[0]}): {q[1:]} {say(q[0])}")
+            last = q[0]
+    print(f"CUERPOS · {len(r['bodies'])} contactos")
+    for q in r["bodies"]:
+        print(f"  {q['f'] / FPS:.1f} s ({q.get('worst', q['f'])}) {q['who']} [{q['pose']}] {q['part']} dentro de {q['piece']} ({q['shape']}) {q['cm']} cm ×{q['n']} en {q['at']} {say(q['f'])}")
+    print(f"CARAS · {len(r['faces'])}")
+    for f, n, who, w in r["faces"]:
+        print(f"  {f / FPS:.1f} s ({f}) {who} {w} {n / FPS:.1f} s {say(f)}")
+    print(f"SALE O ENTRA DE GOLPE · {len(r['pops'])}")
+    for f, q, w in r["pops"]:
+        print(f"  {f / FPS:.1f} s ({f}) {q} a los {w} {say(f)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

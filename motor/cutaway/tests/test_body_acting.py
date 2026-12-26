@@ -56,7 +56,7 @@ def test_andar_con_path_aprieta_el_paso_para_llegar():
 
 
 def test_el_plano_de_detalle_se_mueve_sin_diente_de_sierra():
-    assert "Math.min(1, t % 3)" not in TOON and "0.07 * Math.max(0, bt)" in TOON
+    assert "Math.min(1, t % 3)" not in TOON and "0.07 * Math.max(0, u)" in TOON and "front(t, p, n, move ? btq : bt);" in TOON
 
 
 def test_salto_de_tiempo_a_camara_rapida():

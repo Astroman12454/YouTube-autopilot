@@ -397,6 +397,23 @@ sitio real cercano. Piezas para contarlo (todas en beats de escenarios `toon_*`)
 - `"graphic": {"type": "sfx_words", "words": ["UNTZ", "UNTZ", "UNTZ"]}`: onomatopeyas de colores que se amontonan (cánticos, ruido).
 - Música: `club` (discoteca, festival, Vegas) o `stadium` (deporte, estadio, 4 de julio), además de las de siempre.
 
+**Guion en ocho tiempos (C-83, 26-12-2026; solo en PRUEBAS: `exp.format: "eight_beats"`; estructura de `nocodehack/animation-engine`, Apache-2.0):**
+cada escena dice qué tiempo cuenta con `"step"` (de 1 a 8 y en orden; una escena puede llevar dos seguidos: `[5, 6]`).
+
+| Tiempo | Qué pasa | Qué lo enseña |
+|---|---|---|
+| 1 | Una locura que en el fondo es **lista** | la acción en el primer fotograma, con el objeto en la mano |
+| 2 | Lo que está en juego: una cifra o un plazo | rótulo, reloj, factura |
+| 3 | Alguien duda, en voz alta | otro personaje en plano (`says`), cara de «¿en serio?» |
+| 4 | Un rival que parece más listo y va ganando | el rival en plano, con algo mejor |
+| 5 | Escalada: la idea funciona, y luego más | dos planos cortos, cada uno más grande |
+| 6 | Desastre, de golpe | caída, choque, cosas que se rompen |
+| 7 | «Wait… what?» con una comparación de andar por casa | alguien se para; el objeto entero, de lejos |
+| 8 | Vuelta al principio, con otro sentido | el mismo encuadre o el mismo objeto del arranque (hace bucle) |
+
+Lo comprueba `story.eight_errors`: que estén los ocho y en orden, que quien duda (3) y el rival (4) salgan en plano, que el 7 pregunte y compare, y que el 8
+recupere una palabra del arranque. Que tenga gracia no lo mide nadie: se decide viendo el vídeo.
+
 **POV paranoia, primeros planos, marco REC, rótulos de videojuego y subtítulos de una palabra (Luis, 15-12-2026: «esto es para los
 vídeos de prueba; todas estas cosas hay que ir probándolas»; referencia de 300.000 likes «vas a la tienda a por agua»).** Solo salen en
 las pruebas (opciones `test_only` del banco):

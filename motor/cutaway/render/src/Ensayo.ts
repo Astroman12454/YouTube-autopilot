@@ -1,0 +1,72 @@
+/** ENSAYO SIN DIBUJAR (C-75 y C-76, 26-12-2026). El vídeo entero pasa por la página tal cual, pero en vez de dibujar cada fotograma se MIDE: dónde está la cámara, hacia dónde mira y con qué
+ *  objetivo, dónde cae cada cara en la pantalla y si alguna parte del cuerpo de alguien está metida en un mueble. Dibujar un vídeo son 20 minutos de máquina; ensayarlo, uno. Con eso los fallos de
+ *  cámara y de «atraviesa la silla» salen antes de gastar el render, con su segundo y su sitio. Se enciende con REMOTION_ENSAYO=1 (tools/ensayo.mjs) y lo lee engine/ensayo.py; en un render normal no hace nada. */
+import * as THREE from "three";
+import { HOW } from "./Framing";
+
+export { ENSAYO } from "./EnsayoOn";
+export type Actor = { n: string; root: THREE.Object3D; pose: string; head: { u: number; v: number; r: number } | null };
+/** Cada cuántos fotogramas se miran los cuerpos contra los muebles (la cámara, en todos). */
+export const BODY_EVERY = 6;
+const DEEP = 0.045;   // metros: el CENTRO de esa parte del cuerpo está dentro del mueble y no es un roce
+const Q = new THREE.Vector3(), S = new THREE.Vector3(), I = new THREE.Matrix4();
+
+type Part = { m: THREE.Mesh; at: THREE.Vector3[]; r: number; name: string };
+const PARTS = new WeakMap<THREE.Object3D, Part[]>();
+const under = (o: THREE.Object3D, test: (q: THREE.Object3D) => boolean) => { for (let q: THREE.Object3D | null = o; q; q = q.parent) if (test(q)) return true; return false; };
+/** Los puntos de dentro del cuerpo: el centro de cada pieza y, en las largas, dos más a lo largo. Ni lo que lleva en la mano, ni la cara pintada, ni los dedos. */
+function partsOf(root: THREE.Object3D): Part[] {
+  const had = PARTS.get(root); if (had) return had; const out: Part[] = [];
+  root.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh || under(o, (q) => !!(q.userData.propName || q.userData.addon || q.userData.handRig || q.userData.noInk))) return; const g = m.geometry; if (!g.boundingBox) g.computeBoundingBox();
+    const b = g.boundingBox!; if (b.isEmpty()) return; const s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()), big = Math.max(s.x, s.y, s.z), small = Math.min(s.x, s.y, s.z); if (big < 0.09 || small < 0.03) return;
+    const at = [c]; if (big > 1.8 * small) { const ax = s.x === big ? "x" : s.y === big ? "y" : "z"; for (const k of [-0.32, 0.32]) { const p = c.clone(); p[ax] += k * big; at.push(p); } }
+    out.push({ m, at, r: small / 2, name: under(o, (q) => !!q.userData.head) ? "cabeza" : under(o, (q) => q.userData.armSide !== undefined) ? "brazo" : "cuerpo" }); });
+  PARTS.set(root, out); return out;
+}
+
+/** ¿Cuántos metros por dentro de la pieza está este punto? 0 = fuera. Las formas sencillas, con su fórmula; lo demás, contando caras en tres direcciones. */
+export function depthIn(m: THREE.Mesh, p: THREE.Vector3): number {
+  const g = m.geometry as THREE.BufferGeometry & { parameters?: Record<string, number | boolean> }; if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox!; Q.copy(p).applyMatrix4(I.copy(m.matrixWorld).invert());
+  if (!b.containsPoint(Q)) return 0; S.setFromMatrixScale(m.matrixWorld); const sx = Math.abs(S.x), sy = Math.abs(S.y), sz = Math.abs(S.z), P = g.parameters ?? {}, c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()), x = Q.x - c.x, y = Q.y - c.y, z = Q.z - c.z;
+  const box = Math.min((s.x / 2 - Math.abs(x)) * sx, (s.y / 2 - Math.abs(y)) * sy, (s.z / 2 - Math.abs(z)) * sz), near = (a: number, q: number) => Math.abs(a - q) < 0.02 * Math.max(a, q, 0.01);
+  if (/Box/.test(g.type)) return box;
+  if (g.type === "SphereGeometry" && near(s.x, 2 * Number(P.radius)) && near(s.y, 2 * Number(P.radius)) && near(s.z, 2 * Number(P.radius))) return Math.max(0, (Number(P.radius) - Math.hypot(x, y, z)) * Math.min(sx, sy, sz));
+  if ((g.type === "CylinderGeometry" || g.type === "ConeGeometry") && !P.openEnded && near(s.y, Number(P.height)) && near(s.x, 2 * Math.max(Number(P.radiusTop ?? 0), Number(P.radiusBottom ?? P.radius ?? 0)))) {
+    const u = y / s.y + 0.5, r = Number(P.radiusBottom ?? P.radius ?? 0) * (1 - u) + Number(P.radiusTop ?? 0) * u; return Math.max(0, Math.min((r - Math.hypot(x, z)) * Math.min(sx, sz), (s.y / 2 - Math.abs(y)) * sy)); }
+  const pos = g.attributes.position, idx = g.index, n = (idx ? idx.count : pos.count) / 3; if (n > 6000) return 0; let votes = 0; const A = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], ray = new THREE.Ray(), hit = new THREE.Vector3();
+  for (const d of [new THREE.Vector3(0.93, 0.31, 0.17), new THREE.Vector3(-0.21, 0.94, 0.27), new THREE.Vector3(0.13, -0.29, 0.95)]) { ray.set(Q, d.normalize()); let k = 0;
+    for (let i = 0; i < n; i++) { for (let j = 0; j < 3; j++) A[j].fromBufferAttribute(pos, idx ? idx.getX(i * 3 + j) : i * 3 + j); if (ray.intersectTriangle(A[0], A[1], A[2], false, hit)) k++; } votes += k % 2; }
+  return votes >= 2 ? box : 0;
+}
+
+/** Lo del sitio que cuenta como mueble: ni gente, ni animales, ni efectos, ni cristal, ni suelo, ni lo que no se ve. */
+const NOT = new Set(["person", "seated", "crowd", "animal", "mascot"]);
+export function furniture(scene: THREE.Object3D, skip: THREE.Object3D[]): THREE.Mesh[] {
+  const out: THREE.Mesh[] = [];
+  const walk = (o: THREE.Object3D) => { if (!o.visible || skip.includes(o) || NOT.has(String(o.userData.kind)) || o.userData.air || o.userData.noInk || o.userData.celActor || o.userData.glass || o.userData.fx) return;
+    const m = o as THREE.Mesh; if (m.isMesh && !(m as THREE.InstancedMesh).isInstancedMesh && !o.userData.merged && m.geometry?.attributes?.position && !Array.isArray(m.material)) { const q = m.material as THREE.Material; if (!(q.transparent && q.opacity < 0.9) && q.side !== THREE.BackSide && q.visible) out.push(m); } o.children.forEach(walk); };
+  walk(scene); return out;
+}
+const label = (m: THREE.Object3D) => { let kind = "", name = ""; for (let q: THREE.Object3D | null = m; q; q = q.parent) { if (!kind && q.userData.kind) kind = String(q.userData.kind); if (!name && (q.userData.propName || q.name)) name = String(q.userData.propName || q.name); } return kind || name || m.name || (m as THREE.Mesh).geometry.type.replace("Geometry", ""); };
+
+const n3 = (v: number) => Math.round(v * 1e4) / 1e4;
+/** Lo que hay a la vista en cada momento: si algo del sitio sale o entra de golpe a mitad de un plano, se apunta. */
+let LAST = { f: -9, id: "", on: new Map<number, string>() };
+function pops(f: number, id: string, scene: THREE.Object3D, cast: Actor[], c: THREE.PerspectiveCamera): string[] {
+  const on = new Map<number, string>(), P = new THREE.Vector3(), B = new THREE.Box3();
+  for (const o of scene.children) { const kind = o.userData.kind ? String(o.userData.kind) : cast.some((a) => a.root === o) ? "reparto" : ""; if (!kind || !o.visible || o.userData.air && kind !== "person" && kind !== "mascot") continue; on.set(o.id, kind); }
+  const out: string[] = []; if (LAST.f === f - 1 && LAST.id === id) { const seen = (i: number, sign: string, kind: string) => { const o = scene.children.find((q) => q.id === i); if (!o) return; const v = o.visible; o.visible = true; B.setFromObject(o); o.visible = v; if (B.isEmpty()) return; B.getCenter(P); const w = P.clone().project(c); if (w.z < 1 && Math.abs(w.x) < 1.15 && Math.abs(w.y) < 1.1) out.push(`${sign}${kind}@${P.x.toFixed(1)},${P.y.toFixed(1)},${P.z.toFixed(1)}`); };
+    on.forEach((k, i) => { if (!LAST.on.has(i)) seen(i, "+", k); }); LAST.on.forEach((k, i) => { if (!on.has(i)) seen(i, "-", k); }); }
+  LAST = { f, id, on }; return out;
+}
+/** Un renglón por fotograma. `f`: fotograma del vídeo. */
+export function ensayar(f: number, id: string, scene: THREE.Object3D, c: THREE.PerspectiveCamera, cast: Actor[], extra: Record<string, unknown>) {
+  scene.updateMatrixWorld(); c.updateMatrixWorld(); const hits: unknown[] = [];
+  if (f % BODY_EVERY === 0 && cast.length) {
+    const W = furniture(scene, cast.map((a) => a.root)), sph = new THREE.Sphere(), p = new THREE.Vector3(), all = new THREE.Box3();
+    for (const a of cast) { all.setFromObject(a.root); if (all.isEmpty()) continue; const near = W.filter((m) => { if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); sph.copy(m.geometry.boundingSphere!).applyMatrix4(m.matrixWorld); return all.intersectsSphere(sph); }); if (!near.length) continue; const worst = new Map<string, [number, string, number[]]>();
+      for (const q of partsOf(a.root)) { if (!under(q.m, (o) => o === a.root) || under(q.m, (o) => !o.visible)) continue; for (const l of q.at) { p.copy(l).applyMatrix4(q.m.matrixWorld); if (p.y < 0.12) continue; for (const m of near) { const d = depthIn(m, p); if (d < DEEP) continue; const k = `${q.name}|${label(m)}`, had = worst.get(k); if (!had || d > had[0]) worst.set(k, [d, m.geometry.type.replace("Geometry", ""), p.toArray().map(n3)]); } } }
+      worst.forEach((v, k) => hits.push([a.n, a.pose, ...k.split("|"), n3(v[0]), v[1], v[2]])); }
+  }
+  console.log("[ensayo]" + JSON.stringify({ f, id, p: c.position.toArray().map(n3), q: c.quaternion.toArray().map(n3), v: n3(c.fov), e: [0, 5, 8, 9].map((i) => n3(c.projectionMatrix.elements[i])), who: cast.map((a) => [a.n, a.pose, a.head ? [n3(a.head.u), n3(a.head.v), n3(a.head.r)] : null]), hits, pop: pops(f, id, scene, cast, c), how: HOW.splice(0), ...extra }));
+}

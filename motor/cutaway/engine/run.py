@@ -599,7 +599,13 @@ def finish(st: dict, out: Path, log: RunLogger, frames: str | None = None, do_re
     ep, tl, manifest, engine, method, voice_wav, music_wav, sfx_wav = (st[k] for k in ("ep", "tl", "manifest", "engine", "method", "voice", "music", "sfx"))
     props_path = out / "props.json"
     if do_render:
-        silent = out / "silent.mp4"
+        silent, rehearsal = out / "silent.mp4", None
+        if ep.get("format") == "humor" and not frames and os.environ.get("CUTAWAY_ENSAYO", "1") != "0":   # C-75 y C-76 (26-12-2026): el vídeo entero medido sin dibujarlo (un minuto); solo avisa
+            from concurrent.futures import ThreadPoolExecutor
+            from cutaway.engine import ensayo
+            rehearsal = ThreadPoolExecutor(1).submit(ensayo.check, props_path, out / "ensayo.json", log)
+            if not (out / "parts.json").exists():   # dibujándolo aquí mismo, primero el ensayo; con los tramos ya hechos en otras máquinas, mientras se une y se mezcla
+                rehearsal.result()
         if frames or not join_parts(out, silent, log):
             render(props_path, silent, log, frames)
         if ep.get("look", "clean") == "ink":   # acabado de tinta y papel, aplicado con ffmpeg (barato) tras Remotion
@@ -622,6 +628,7 @@ def finish(st: dict, out: Path, log: RunLogger, frames: str | None = None, do_re
         (out / "mix.wav").unlink(missing_ok=True)   # 10 MB que ya van dentro del vídeo: que no acaben en la rama `renders`
         silent.unlink(missing_ok=True)
         report = qa.check(final, tl["duration_s"] if not frames else None, engine, method, "humor" if ep.get("format") == "humor" else ep.get("style", "cutaway"))
+        report["warnings"] = [*report.get("warnings", []), *(rehearsal.result() if rehearsal else [])]
         if ep.get("format") == "humor" and not frames:   # 18-12-2026: media pantalla de pared lisa (avión de los reposabrazos) bloquea
             from cutaway.engine import review
             if empty := review.empty_frames(final, tl):

@@ -100,6 +100,15 @@ def test_publisher_refuses_bad_release(tmp_path, monkeypatch, prev_is_a):
         mayday_publish.load_release(str(f))
 
 
+def test_alternan_por_la_hora_en_que_salen(tmp_path, monkeypatch):
+    """26-12-2026: los vídeos de un día se hacen a la vez y se apuntan según acaban; la alternancia va por la hora en que salen, contando los que aún se están haciendo."""
+    monkeypatch.setattr(rr, "REL_DIR", tmp_path / "releases")
+    ep = lambda n, at=None: {"id": f"2026-12-{n}-01-en", **({"scheduled_at": at} if at else {})}
+    (tmp_path / "_produced.json").write_text(json.dumps({"episodes": [ep("24-viejo"), ep("25-otro", "2026-12-25T10:00+0100"), ep("26-noche", "2026-12-27T00:00+0100"), ep("26-tarde", "2026-12-26T18:00+0100"), ep("26-fallido")]}), encoding="utf-8")
+    (tmp_path / "_lote.json").write_text(json.dumps({"date": "2026-12-26", "items": [{"episode": "episodes/2026-12-26-tarde-01-en.json", "slot": "18:00"}, {"episode": "episodes/2026-12-26-medias-01-en.json", "slot": "20:30"}, {"episode": "episodes/2026-12-26-ultimo-01-en.json", "slot": "00:00"}]}), encoding="utf-8")
+    assert [r[11:-6] for r in rr._order()] == ["viejo", "otro", "tarde", "medias", "noche", "fallido", "ultimo"]
+
+
 def test_all_releases_pass():
     for f in sorted((ROOT / "episodes" / "releases").glob("*.json")):
         assert rr.check_file(f) == [], f.name

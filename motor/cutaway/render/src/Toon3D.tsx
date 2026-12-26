@@ -17,7 +17,7 @@ import { buildParticles, type Burst } from "./Particles";
 import { checkGl, dropGl, guardGl } from "./GlGuard";
 import { cartoonShoe } from "./Shoes";
 import { hourPanes } from "./WallLife";
-import { nightLamps, PAINT_GLSL, paintUniforms, setNight } from "./Paint";
+import { nightLamps, PAINT_GLSL, paintUniforms, setNight } from "./Paint"; import { ENSAYO, ensayar } from "./Ensayo";
 import { cartoonEar, chinBeard, curvedPatch, farSide, sidesBack } from "./HeadBits";
 import { setPoseAlias } from "./Attitudes";
 import { BACK_S, buildSmears } from "./Smear";
@@ -42,7 +42,7 @@ import { bellyPass, type BellySpec } from "./Belly";
 import { apron, braces, collar, copShirt, hoodieBits, jacket, nameTag, necktie, pearls, policeCap, ribbon, santaBeard, santaHat, santaTrim, shirtPocket, stethoscope, stripes, swatGear } from "./Roles";
 import { coverage } from "./RayCoverage";
 import { sweep, SWEEP } from "./CutMotion";
-import { perform, blended, liveCamera } from "./Body";
+import { perform, blended, liveCamera, JUMP_H } from "./Body";
 import { gaitLegs as gait, WALK_K, solesOf } from "./Gait";
 import { buildPet, type PetSpec } from "./Pets";
 import { cloudShape, leafShape, bloomGeo, firTier, grassTuft, rockGeo } from "./FxShapes";
@@ -57,7 +57,7 @@ import { carryOffset, FALL_AT, FREE_HANDS, handTo, handWorld, HOP_W, JAB_T0, jab
 import { cornField } from "./Pieces";
 import { heady } from "./Kin";
 import type { SkySpec } from "./Sky";
-import { headOf, headSpot, frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, liftTexts, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, zoomSeeing, closeOnBox, fitBeside, wholeFaces, cutFaces, thingAndFace, seenPoints, centerHead, closeOnTwo, headAt, reactor, singleZoom, lieShot, bedShot } from "./Framing";
+import { headOf, headSpot, holdHeads, holdSpots, spotOf, frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, textsFar, textsUp, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, zoomSeeing, closeOnBox, fitBeside, wholeFaces, cutFaces, thingAndFace, seenPoints, centerHead, closeOnTwo, headAt, reactor, singleZoom, lieShot, bedShot, how } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { CAR_YAW, jiggle, hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, otherFaces, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
@@ -986,7 +986,7 @@ function camera(k: Kit, name: string): Built {
   // El personaje se dibuja delante: nada puede quedar delante de él (si no, una valla le «atravesaría»). Se simulan 40 s del escenario.
   for (let tt = 0; tt <= 40; tt += 0.5) {
     if (tt > 0 && !k.ups.length) break;
-    BEAT.on = false; BEAT.x = 0; BEAT.skew = 0; BEAT.bt = 0; BEAT.insert = false;   // en su sitio, no donde estaba él en la escena anterior (24-12-2026: el pavo caía dentro del árbol y tumbaba el render)
+    BEAT.on = false; BEAT.two = null; BEAT.x = 0; BEAT.skew = 0; BEAT.bt = 0; BEAT.insert = false;   // en su sitio, no donde estaba él en la escena anterior (24-12-2026: el pavo caía dentro del árbol y tumbaba el render)
     k.ups.forEach((u) => u(tt)); k.s.updateMatrixWorld(true);
     const now = items.map((x) => ({ ...x, b: bodyBox(x.o) }));
     const phys = physNow();   // escombros con física (rapier3d.ts): tampoco pueden acabar delante del personaje
@@ -3961,7 +3961,7 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
   if (pose === "jump") {
     const u = (bt % 1.0) / 1.0;
     if (u < 0.18) { const c = Math.sin((u / 0.18) * Math.PI); body.position.y = -0.12 * c; torso.rotation.x = 0.25 * c; L.hip.rotation.x = R.hip.rotation.x = -0.45 * c; L.knee.rotation.x = R.knee.rotation.x = 0.9 * c; }
-    else if (u < 0.78) { const a = (u - 0.18) / 0.6, h = 4 * a * (1 - a), tuck = Math.sin(a * Math.PI); body.position.y = 0.85 * h; L.hip.rotation.x = -0.95 * tuck; R.hip.rotation.x = -0.7 * tuck; L.knee.rotation.x = 1.55 * tuck; R.knee.rotation.x = 1.3 * tuck; torso.rotation.x = -0.12 * tuck; }   // parábola de verdad (sube rápido, flota arriba, cae rápido)
+    else if (u < 0.78) { const a = (u - 0.18) / 0.6, h = 4 * a * (1 - a), tuck = Math.sin(a * Math.PI); body.position.y = JUMP_H * h; L.hip.rotation.x = -0.95 * tuck; R.hip.rotation.x = -0.7 * tuck; L.knee.rotation.x = 1.55 * tuck; R.knee.rotation.x = 1.3 * tuck; torso.rotation.x = -0.12 * tuck; }   // parábola de verdad (sube rápido, flota arriba, cae rápido)
     else { const c = Math.sin(((u - 0.78) / 0.22) * Math.PI); body.position.y = -0.05 * c; L.hip.rotation.x = R.hip.rotation.x = -0.35 * c; L.knee.rotation.x = R.knee.rotation.x = 0.7 * c; }
   } else if (pose === "fall") {
     const e = Math.min(1, bt / 0.32), land = e * e;   // cae en 0,32 s (acelera como de verdad) y se queda pataleando
@@ -5924,8 +5924,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
     { outdoor: !INDOOR.has(toonBase(b.name)), partnerExt: !!person2 && !!STAGES[stKind].roles.partner, partnerProp: stage?.partner }) : null, [b, stKind, stage?.partner, !!person2]);   // eslint-disable-line react-hooks/exhaustive-deps
   const stHidden = useRef<{ key: string; objs: THREE.Object3D[] }>({ key: "", objs: [] });
   // 21-12-2026 (Luis: «aparecen dos personajes uno encima de otro»): figurantes del escenario justo detrás de un personaje principal
-  const cwHidden = useRef<{ key: string; objs: THREE.Object3D[]; turned?: THREE.Object3D[] }>({ key: "", objs: [] });
-  useLayoutEffect(() => () => { cwHidden.current.objs.forEach((o) => { o.visible = true; }); cwHidden.current.turned?.forEach((o) => { o.rotation.y -= Math.PI; }); cwHidden.current = { key: "", objs: [] }; }, [b]);
+  const cwHidden = useRef<{ key: string; objs: THREE.Object3D[]; turned?: THREE.Object3D[]; moved?: [THREE.Object3D, number][] }>({ key: "", objs: [] });
+  useLayoutEffect(() => () => { cwHidden.current.objs.forEach((o) => { o.visible = true; }); cwHidden.current.turned?.forEach((o) => { o.rotation.y -= Math.PI; }); cwHidden.current.moved?.forEach(([o, d]) => { o.position.z += d; }); cwHidden.current = { key: "", objs: [] }; }, [b]);
   useLayoutEffect(() => { if (!stObj) return; b.s.add(stObj.root); return () => { stObj.root.removeFromParent(); stHidden.current.objs.forEach((o) => { o.visible = true; }); stHidden.current = { key: "", objs: [] }; }; }, [b, stObj]);
   const fx = useMemo(() => buildParticles(), [b]);   // impact_particles (18-12-2026)
   const atm = useMemo(() => { const a = buildAtmos((m) => OUTSET.add(m)); a.mats.forEach((m) => OUTSET.add(m)); return a; }, [b]);   // clima y hora del día
@@ -5983,12 +5983,15 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       r.setSize(W * Qr(), H * Qr(), false); r.setPixelRatio(1); r.setClearColor(0x000000, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; rRef.current = r;
     }
     WEATHER.w = weather && !INDOOR.has(toonBase(b.name)) && !insert ? weather : "";   // la gente de fondo reacciona al tiempo (20-12-2026)
-    BEAT.insert = !!insert; BEAT.bt = bt; VOICE.start = VOICE.now - bt; b.ups.forEach((u) => u(t));   // el reloj del beat, antes de mover el sitio: en un plano de detalle sin protagonista las luces de la Tierra no se apagaban nunca (24-12-2026)
+    BEAT.insert = !!insert; VOICE.start = VOICE.now - bt;
+    const setAt = (u: number) => { BEAT.bt = u; b.ups.forEach((f) => f(t - bt + u)); b.s.updateMatrixWorld(true); }, shotKey = `${(t - bt).toFixed(2)}|${bd.toFixed(2)}|${shot}|${insert ?? ""}|${move ?? ""}`;
+    if (has("cel_look") && !insert && b.s.userData.shotKey !== shotKey) { b.s.userData.shotKey = shotKey; const pets = creatures(b.s); setAt(0); holdSpots(pets, false); setAt(Math.min(0.7, bd / 2)); holdSpots(pets, true); holdHeads(b.s.children.filter((o) => (o.userData.kind === "person" || o.userData.kind === "mascot") && !o.userData.going)); }   // dónde está cada uno para decidir el encuadre
+    BEAT.bt = bt; b.ups.forEach((u) => u(t));   // el reloj del beat, antes de mover el sitio: en un plano de detalle sin protagonista las luces de la Tierra no se apagaban nunca (24-12-2026)
     e3.root.visible = !!person;
     let pivot: THREE.Vector3 | null = null;
     const pair = person && e2 && person2 ? pairWorld(b.name, person.fx, person2.fx, person.size ?? size, t, shot) : null;   // nunca uno encima del otro
     const exOn = ex.length > 0 && !person2;   // con caricaturas, Earl en el centro y ellas a los lados (como los alemanes de la referencia)
-    let lieAt: { X: number; Z: number; sd: number } | null = null, lieAt2: { X: number; Z: number; sd: number } | null = null;   // quien está tumbado en el suelo: dónde y hacia qué lado tiene los pies
+    let lieAt: { X: number; Z: number; sd: number; y?: number } | null = null, lieAt2: { X: number; Z: number; sd: number; y?: number } | null = null;   // quien está tumbado en el suelo: dónde y hacia qué lado tiene los pies
     let bedOn: { X: number; Z: number; w: number; top: number } | null = null; for (const q of tucksOf(b.s)) { q.g.visible = false; q.g.removeFromParent(); }   // quien está metido en la cama
     let w1 = pair ? pair[0] : person ? personWorld(b.name, exOn ? 0.5 : person.fx, person.size ?? size, t, shot) : null; let w2 = pair ? pair[1] : null;
     if (!person && person2 && e2 && !w2) w2 = personWorld(b.name, person2.fx, person2.size ?? size, t, shot);   // el otro solo en plano (llamada de teléfono): se le encuadra como al protagonista (24-12-2026)
@@ -6045,6 +6048,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
     // el acompañante también puede andar (path en su gráfico): hacia Earl/Rocco, irse al fondo…
     const roomT2 = roomT;
     const trav2 = person2 && pair && (person2.path || person2.dir) && !insert ? travelWorld(b.name, { ...person2, dur: person2.dur ?? bd }, person?.size ?? size, shot, roomT2, obst) : null;
+    // dónde va a pararse quien anda, si llega antes del corte: lo que estorbe allí se quita desde el principio del plano, no al llegar (26-12-2026: la vecina desaparecía justo cuando él se ponía a su lado)
+    const goalOf = (q: Person3D | null | undefined, tr: { arrived: boolean } | null) => { if (!q?.path || !tr || tr.arrived || !has("cel_look")) return null; const g = travelWorld(b.name, { ...q, dur: q.dur ?? bd, bt: bd }, person?.size ?? size, shot, roomT, obst); return g?.arrived ? { X: g.X, Z: g.Z } : null; }, goal = goalOf(person, trav), goal2 = goalOf(person2, trav2);
     let mate = person2;
     if (person2 && trav2) { w2 = { X: trav2.X, Z: trav2.Z }; mate = { ...person2, heading: trav2.heading, dist: trav2.dist, gaitK: trav2.gaitK, pose: trav2.arrived && person2.path ? "stand" : person2.pose === "run" ? "run" : "walk" }; }
     // 21-12-2026 (Luis: «de repente aparecen dos personajes uno encima de otro»): al andar los dos (`walk`/`path`) los límites de la sala
@@ -6053,9 +6058,10 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
     if (w1 && w2 && person && person2 && !stOn) [w1, w2] = keepApart(w1, w2, person.fx <= person2.fx, roomT ? roomT.hx - 0.7 : undefined);
     // QUE SE TOQUEN (23-12-2026): abrazo, beso, empujón, puñetazo, dar y coger se hacían a 1 m, cada uno en su sitio, sin llegar al otro.
     // En esas acciones se acercan hasta CONTACT (m entre los dos) durante el gesto y vuelven a su sitio al cambiar de pose.
+    let pairEnd: [number, number] | null = null;   // dónde van a quedar los dos cuando acaben de acercarse: el encuadre se decide con eso (26-12-2026: «Baby… who hurt you?» y «you whisper» cambiaban de plano a los 3 fotogramas, según se juntaban)
     if (w1 && w2 && person && person2 && !stOn && !trav && Math.abs(w1.Z - w2.Z) < 0.85) {
       const gap0 = Math.abs(w2.X - w1.X), want = CONTACT[POSE_ALIAS[person.pose] ?? person.pose] ?? CONTACT[POSE_ALIAS[person2.pose] ?? person2.pose];
-      if (want && gap0 > want) { const kk = Math.min(1, Math.max(0, person.bt) / 0.3), d = (gap0 - want) * kk * kk * (3 - 2 * kk) / 2, sg = Math.sign(w2.X - w1.X) || 1;
+      if (want && gap0 > want) { const kk = Math.min(1, Math.max(0, person.bt) / 0.3), d = (gap0 - want) * kk * kk * (3 - 2 * kk) / 2, sg = Math.sign(w2.X - w1.X) || 1; pairEnd = [w1.X + sg * (gap0 - want) / 2, w2.X - sg * (gap0 - want) / 2];
         w1 = { X: w1.X + sg * d, Z: w1.Z }; w2 = { X: w2.X - sg * d, Z: w2.Z }; }
     }
     // con toda la ropa puesta mide más de dos metros de ancho: quien va con él se aparta lo que ocupa la bola (25-12-2026: la abuela y la azafata quedaban metidas detrás)
@@ -6076,16 +6082,16 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       // Un figurante (de pie o sentado) pegado detrás de Earl o de su acompañante se lee en el móvil como «dos personajes encimados»
       // (sala de juntas, 21-12-2026: el jefe tapaba a dos sentados). Se ocultan mientras el personaje está ahí; se decide una vez por
       // colocación (no por fotograma: sin parpadeos) y mientras alguien anda no se toca nada.
-      const mains = stOn || insert ? [] : [trav && !trav.arrived ? null : w1, person2 ? (trav2 && !trav2.arrived ? null : w2) : null].filter((p): p is { X: number; Z: number } => !!p);
+      const pe = pairEnd as [number, number] | null, mains = stOn || insert ? [] : [trav && !trav.arrived || !w1 ? goal : pe ? { X: pe[0], Z: w1.Z } : w1, person2 && w2 ? (trav2 && !trav2.arrived ? goal2 : pe ? { X: pe[1], Z: w2.Z } : w2) : null].filter((p): p is { X: number; Z: number } => !!p);   // donde van a quedar: mientras se acercaban, la gente de detrás salía y entraba
       const ck = `${b.name}|${named && steady ? named : ""}|${punch ? 1 : 0}|` + mains.map((p) => `${p.X.toFixed(1)},${p.Z.toFixed(1)}`).join(";");
-      if (cwHidden.current.key !== ck && !(trav && !trav.arrived) && !(trav2 && !trav2.arrived)) {
+      if (cwHidden.current.key !== ck && !(trav && !trav.arrived && !goal) && !(trav2 && !trav2.arrived && !goal2)) {
         cwHidden.current.objs.forEach((o) => { if (!stHidden.current.objs.includes(o)) o.visible = true; });
-        cwHidden.current.turned?.forEach((o) => { o.rotation.y -= Math.PI; });
-        poseCamera(SIGHT_CAM, camDef(b.name), t, size ? fitPerson(b.name, size).dy : 0, shot, INDOOR.has(toonBase(b.name)) ? ROOMS[toonBase(b.name)] ?? ROOMS.toon_living : undefined);
+        cwHidden.current.turned?.forEach((o) => { o.rotation.y -= Math.PI; }); cwHidden.current.moved?.forEach(([o, d]) => { o.position.z += d; });
+        poseCamera(SIGHT_CAM, camDef(b.name), has("cel_look") ? t - bt : t, size ? fitPerson(b.name, size).dy : 0, shot, INDOOR.has(toonBase(b.name)) ? ROOMS[toonBase(b.name)] ?? ROOMS.toon_living : undefined);
         // lo que nombra el titular no se esconde por estar cerca (la taquilla, la cámara de la tele), salvo que se meta dentro de él
         const said = named && steady ? namedPieces((b.s.userData.piezas as Piece[] | undefined) ?? [], named).filter((q) => !mains.some((m) => q.box.max.x > m.X - 0.32 && q.box.min.x < m.X + 0.32 && q.box.max.z > m.Z - 0.3 && q.box.min.z < m.Z + 0.3)).map((q) => q.obj) : [];
         cwHidden.current = { key: ck, objs: stackedBehind(b.s, mains, { x: SIGHT_CAM.position.x, z: SIGHT_CAM.position.z }).filter((o) => !said.includes(o) && o !== touched?.o && o.parent !== touched?.o) };
-        cwHidden.current.objs.forEach((o) => { o.visible = false; });
+        cwHidden.current.objs.forEach((o) => { o.visible = false; }); if (has("cel_look")) cwHidden.current.moved = elbowRoom(b.s, mains, (o) => said.includes(o) || o === touched?.o);
         if (mains.length) { frameCast(SIGHT_CAM, mains, 1.98); SIGHT_CAM.updateMatrixWorld(); const q = headsIn(b.s, SIGHT_CAM, mains, punch ? (mains.length > 1 ? 1.15 : 1.3) : 1); cwHidden.current.turned = q.turn; q.turn.forEach((o) => { o.rotation.y += Math.PI; }); [...q.hide, ...faceless(b.s, SIGHT_CAM)].filter((o) => !said.includes(o)).forEach((o) => { o.visible = false; cwHidden.current.objs.push(o); }); }
       }
     }
@@ -6151,6 +6157,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       if (bedAt) w1 = { X: bedAt.x, Z: bedAt.z };
       const abed = !bedAt && !insert && !crowd && !ride && !person2 && !trav && abedSays(named ?? "", true) && ABED_POSES.has(aliasOf(String(posed.pose))) ? nearestBed(b.s, w1) : null; if (abed?.tuck && bedFree(b.s, abed)) { bedAt = abed; w1 = { X: abed.x, Z: abed.z }; }   // «SHE'S STILL IN BED» y estaba de pie, al lado (25-12-2026): se mete en la cama y hace desde allí su gesto
       const across = (!bedAt || !!bedAt.across) && crowd?.act !== "lift", down1 = across && !bedAt && LYING.has(aliasOf(String(posed.pose))), side1 = w2 && person2 ? Math.sign(w2.X - w1.X) || 1 : 0; setLieAcross(across);   // en el suelo, tumbado de lado a la cámara
+      if (bedAt?.across && bedAt.y > 0.2 && has("cel_look") && !w2) lieAt = { X: bedAt.x, Z: bedAt.z, sd: 1, y: bedAt.y };   // a lo largo de una cama o un sofá: el cuadro va a donde está tumbado (26-12-2026: en la cama con forma de coche salía pegado al borde y el resto era pared)
       if (down1 && !insert) { if (side1) w1 = { X: w1.X - 0.35 * side1, Z: w1.Z }; lieAt = { X: w1.X, Z: w1.Z, sd: side1 || ((hero.fx ?? 0.5) > 0.62 ? -1 : 1) }; }   // la cabeza, lejos del otro
       Object.assign(LIE, { across, side: down1 ? lieAt?.sd ?? 0 : bedAt ? 1 : 0, yaw: bedAt ? 0 : 0.26, dx: bedAt ? 0.8 : 0.9, asleep: person?.pose === "sleep" || fxKind === "zzz", bed: bedAt?.tuck ? bedAt.tuck.top + 0.07 : 0 }); if (bedAt?.tuck) { tucked(bedAt.tuck, String(hero.mood), t); bedOn = { X: bedAt.x, Z: bedAt.z, w: bedAt.w ?? 1.7, top: bedAt.tuck.top }; }
       heldOn = false; heldObj = null; heldPair = !!person2; heldEats = person?.pose === "eat" || person?.pose === "drink"; e3.root.userData.heldTrack = true;
@@ -6224,7 +6231,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
         pow.update(ap && at2 ? to.clone().add(new THREE.Vector3(0, 0.05, 0.3)) : jab >= 0 ? new THREE.Vector3(w2!.X - 0.24 * dir, 1.5, w2!.Z + 0.34) : null, ap ? hero.bt - throwHit(Math.abs(to.x - from.x)) : jab);
         if (ap) { const spin = Math.min(hero.bt, throwHit(Math.abs(to.x - from.x)) + 0.45); thrown.g.position.copy(ap); thrown.g.rotation.set(spin * 14, spin * 9, 0); Object.entries(thrown.props).forEach(([kk, o]) => { o.visible = kk === (hero!.prop ?? "ball"); }); 
           let q = e3.root.userData.throwK as Record<string, number> | undefined; if (!q) q = e3.root.userData.throwK = {}; const nm = hero.prop ?? "ball"; if (!q[nm]) { let sc = 0; e3.root.traverse((o) => { if (!sc && o.userData.propName === nm) sc = o.getWorldScale(new THREE.Vector3()).x; }); q[nm] = sc ? sc / (thrown.props[nm]?.scale.x || 1.7) : 0.7; } thrown.g.scale.setScalar(q[nm]); } }   // en el aire mide lo mismo que en la mano (salía al doble)
-      const ju = hero.pose === "jump" ? (hero.bt % 1) : -1, air = ju > 0.18 && ju < 0.78 ? (() => { const a = (ju - 0.18) / 0.6; return 4 * a * (1 - a) * 0.85; })() : 0;
+      const ju = hero.pose === "jump" ? (hero.bt % 1) : -1, air = ju > 0.18 && ju < 0.78 ? (() => { const a = (ju - 0.18) / 0.6; return 4 * a * (1 - a) * JUMP_H; })() : 0;
       const arms = e3.root.userData.arms as [ArmQ, ArmQ] | undefined, hd = headOf(e3.root), stick = signObj?.getObjectByName("palo"), signBoth = !!signObj && has("cel_look") && !insert && !SIGN_NOT_HELD.has(aliasOf(String(hero.pose))) && !hero.prop && !ride && !!arms?.[0]?.sh && !!arms[1]?.sh && !!hd; if (stick) stick.visible = !signBoth;
       if (signObj && signBoth) { signObj.visible = true; signObj.scale.setScalar(w2 ? 0.86 : 1); signObj.children.slice(0, 1).forEach((ch) => { ch.position.x = 0; }); holdBoth(signObj, arms!, hd!, [-0.1, 0, 0], t, 0, 0.035 * Math.sin(t * 2.5)); }   // con las dos manos delante del pecho: en alto y a un lado se cortaba con el borde («MISTER WHISKERS», 25-12-2026)
       cartoonPass(e3.root, hero, t, rigFor, air); thingsTrue(e3.root); HG.leadBeams(e3.root, ["walk", "run"].includes(aliasOf(String(posed.pose))), t);   // manos con forma, estirones e inercia (Cartoon.ts)
@@ -6249,7 +6256,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       q.tag.position.set(X, hover - 0.12, Z + 0.45); q.tag.rotation.set(0, 0, 0);
     });
     { // la gente del sitio mira al protagonista cuando hace algo gordo (19-12-2026)
-      ALARM.bt = fxKind === "chirp" ? bt : 99; BEAT.bt = bt; { const bw = w1 ?? w2; BEAT.on = !!bw && !insert; BEAT.skew = bw && has("cel_look") ? lookSkew(b.name, shot) : 0; if (bw) { BEAT.x = bw.X; BEAT.z = bw.Z; } BEAT.mouth = w1 && !insert ? mouthOf(e3.root) : null; b.ups.forEach((u) => { if ((u as { near?: boolean }).near) u(t); }); }
+      ALARM.bt = fxKind === "chirp" ? bt : 99; BEAT.bt = bt; { const bw = w1 ?? w2; BEAT.on = !!bw && !insert; BEAT.skew = bw && has("cel_look") ? lookSkew(b.name, shot) : 0; BEAT.two = w1 && w2 && person2 ? w2.X : null; if (bw) { BEAT.x = bw.X; BEAT.z = bw.Z; } BEAT.mouth = w1 && !insert ? mouthOf(e3.root) : null; b.ups.forEach((u) => { if ((u as { near?: boolean }).near) u(t); }); }
       const gagBig = !!hero && (!!hero.take || ["boom", "zap", "clones", "fireworks", "stink"].includes(String(fxKind)) || !!smash);   // los gags también hacen girarse a la gente (19-12-2026)
       const big = !!hero && !insert && (gagBig || ["fall", "dance", "jump", "cheer", "scared"].includes(String(hero.pose)) || ["shock", "angry", "scared", "evil", "love"].includes(String(hero.mood)) || !!drop);
       if (!person && w2 && person2 && crowd && !insert) crowd.update(true, w2.X, w2.Z, 0, t, crowdT ?? bt, [{ x: w2.X, z: w2.Z }], -1, crowdView(b.name, size, shot, t, [w2]));   // grupo alrededor del secundario cuando el protagonista no sale
@@ -6317,15 +6324,28 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
         if (bx.containsPoint(c.position) || spots.some((q, n) => (folk.has(o) || spots.length === 1 || n === 1 || n === 2 && role?.def.hold !== "gavel") && ray.set(c.position, q.clone().sub(c.position).normalize()).intersectBox(bx, hit) && hit.distanceTo(c.position) < c.position.distanceTo(q) - 0.25 && (folk.has(o) || solid(o, c.position.distanceTo(q) - 0.25)))) { o.visible = false; stOcc.push(o); } }
     } else if (insert && focusO) {   // plano de detalle: la cámara se pone delante de la pantalla (cambia de composición de verdad)
       b.s.updateMatrixWorld(true); const p = focusO.getWorldPosition(new THREE.Vector3()), n = new THREE.Vector3(0, 0, 1).applyQuaternion(focusO.getWorldQuaternion(new THREE.Quaternion()));
-      const w = new THREE.Box3().setFromObject(focusO).getSize(new THREE.Vector3()).x;
-      c.position.copy(p).addScaledVector(n, (focusO.userData.dist ?? Math.max(1.6, w * 2.9))).add(new THREE.Vector3(0.08 * Math.sin(t * 0.9), 0.05, 0));
-      c.fov = 40; c.updateProjectionMatrix(); c.lookAt(p); c.updateMatrixWorld(); e3.root.visible = false; if (e2) e2.root.visible = false;
-      const near2 = siteFolk(b.s).filter((o) => o.getWorldPosition(SIGN_V).distanceTo(p) < 3.2); if (near2.length) {   // quien acompaña a lo que se enseña, con la cara entera (26-12-2026: los dos policías del cubo y los padres del niño, partidos por los bordes)
-        const hw = Math.min(1.1, w / 2), us = [-hw, hw].map((dx) => SIGN_V.set(dx, 0, 0).applyQuaternion(c.quaternion).add(p).project(c).x); wholeFaces(c, null, near2.filter((o) => !within(focusO!, o)), [[Math.max(-0.9, Math.min(...us)), Math.min(0.9, Math.max(...us))]], 1.4); for (const o of cutFaces(c, near2.filter((q) => !within(focusO!, q)))) { o.visible = false; stOcc.push(o); } }
-      if (move) applyMove(c, move, btq, bd, p.clone(), p.clone(), true, room); else { c.position.lerp(p, Math.min(0.14, 0.07 * Math.max(0, bt))); c.position.x += 0.05 * Math.min(3, Math.max(0, bt)) * (shot % 2 ? -1 : 1) * Math.min(1, c.position.distanceTo(p) / 3); confine(c.position, room); c.lookAt(p); c.updateMatrixWorld(); }   // el plano de detalle era una foto fija (24-12-2026)
-      if (!noCaptions() && insert !== "actor") { const ps = platesOf(b.s).filter((m) => m.getWorldPosition(SIGN_V).distanceTo(p) < 1.6), V = new THREE.Vector3();   // los textos de la pieza, por encima del subtítulo
-        liftTexts(c, p, () => { let lo = Infinity, hi = -Infinity; for (const m of ps) { const h = (m.userData.plate ?? m.userData.page) as number, y = [-h, h].map((dy) => { V.set(0, dy, 0).applyMatrix4(m.matrixWorld).project(c); return V.z > 1 || Math.abs(V.x) > 0.95 ? NaN : (1 - V.y) / 2 * H; }); if (y.some(Number.isNaN) || Math.abs(y[0] - y[1]) < 26) continue; lo = Math.min(lo, ...y); hi = Math.max(hi, ...y); } return hi > lo ? [lo, hi] : null; },
-          () => { let g: THREE.Object3D = focusO!; while (g.parent && g.parent !== b.s) g = g.parent; const B = new THREE.Box3().setFromObject(g === focusO ? focusO! : g); let y = H; for (const X of [B.min.x, B.max.x]) for (const Z of [B.min.z, B.max.z]) { V.set(X, B.max.y, Z).project(c); y = Math.min(y, (1 - V.y) / 2 * H); } return y; }, [SIGN_BAND[1], CAPTION_BAND[0] - 8]); }
+      const w = shotWidth(focusO, t - bt, bd, setAt), far = focusO.userData.dist ?? Math.max(1.6, w * 2.9);
+      const front = (q: number, p: THREE.Vector3, n: THREE.Vector3, u: number) => { c.position.copy(p).addScaledVector(n, far).add(new THREE.Vector3(0.08 * Math.sin(q * 0.9), 0.05, 0)); c.fov = 40; c.updateProjectionMatrix(); c.lookAt(p); c.updateMatrixWorld();
+        if (move) applyMove(c, move, u, bd, p.clone(), p.clone(), true, room); else { c.position.lerp(p, Math.min(0.14, 0.07 * Math.max(0, u))); c.position.x += 0.05 * Math.min(3, Math.max(0, u)) * (shot % 2 ? -1 : 1) * Math.min(1, c.position.distanceTo(p) / 3); confine(c.position, room); c.lookAt(p); c.updateMatrixWorld(); } };   // el plano de detalle era una foto fija (24-12-2026)
+      e3.root.visible = false; if (e2) e2.root.visible = false;
+      // a quién se mete en el cuadro se decide UNA vez por plano, al empezar, y qué letreros cuentan, con el sitio de cuando acaba (26-12-2026): uno que rozaba el subtítulo a mitad hacía que la cámara diera un salto de dos metros
+      type Hold = { k: string; z: number; d8: number; d9: number; off: THREE.Object3D[]; r: number; up: number[] }; let H1 = b.s.userData.detailHold as Hold | undefined;
+      if (!phoneSet && H1?.k !== shotKey) { const live = p.clone(), off: THREE.Object3D[] = [], stOcc = { push: (o: THREE.Object3D) => off.push(o) }, at = (u: number) => { setAt(u); focusO.getWorldPosition(p); front(t - bt + u, p, new THREE.Vector3(0, 0, 1).applyQuaternion(focusO.getWorldQuaternion(new THREE.Quaternion())), u); };
+        at(0); const e = c.projectionMatrix.elements, e0 = [e[0], e[8], e[9]]; holdHeads(siteFolk(b.s));
+        const near2 = siteFolk(b.s).filter((o) => o.getWorldPosition(SIGN_V).distanceTo(p) < 3.2); if (near2.length) {   // quien acompaña a lo que se enseña, con la cara entera (26-12-2026: los dos policías del cubo y los padres del niño, partidos por los bordes)
+          const hw = Math.min(1.1, w / 2), us = [-hw, hw].map((dx) => SIGN_V.set(dx, 0, 0).applyQuaternion(c.quaternion).add(p).project(c).x); wholeFaces(c, null, near2.filter((o) => !within(focusO!, o)), [[Math.max(-0.9, Math.min(...us)), Math.min(0.9, Math.max(...us))]], 1.4); for (const o of cutFaces(c, near2.filter((q) => !within(focusO!, q)))) { o.visible = false; stOcc.push(o); } }
+        const z = e[0] / e0[0], d8 = e[8] - z * e0[1], d9 = e[9] - z * e0[2]; off.forEach((o) => { o.visible = true; });
+        // qué letreros cuentan (los que se ven al acabar), cuánto se aleja y cuánto se sube para que queden por encima del subtítulo, mirado en cinco momentos del plano: la distancia, una para todo él; la subida pasa de una a otra sin saltos (si el letrero se mueve, la cámara lo acompaña)
+        const V = new THREE.Vector3(), yOf = (m: THREE.Object3D) => { const h = (m.userData.plate ?? m.userData.page) as number; return [-h, h].map((dy) => { V.set(0, dy, 0).applyMatrix4(m.matrixWorld).project(c); return V.z > 1 || Math.abs(V.x) > 0.95 ? NaN : (1 - V.y) / 2 * H; }); };
+        const look = (u: number, r: number) => { at(u * bd); e[0] *= z; e[5] *= z; e[8] = z * e[8] + d8; e[9] = z * e[9] + d9; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); c.position.lerpVectors(p, c.position, r); c.updateMatrixWorld(); }; look(1, 1);
+        const texts = noCaptions() || insert === "actor" ? [] : platesOf(b.s).filter((m) => { if (m.userData.bare) return false; const y = yOf(m); return m.getWorldPosition(SIGN_V).distanceTo(p) < 1.6 && !y.some(Number.isNaN) && Math.abs(y[0] - y[1]) >= 26 && Math.abs(y[0] + y[1] - H) < H; });   // ni las «Z» sueltas de quien duerme, ni lo que cae fuera de la pantalla: una carta salía un tercio más lejos por unas letras que no se veían
+        const span = (): [number, number] | null => { const y = texts.flatMap(yOf).filter((q) => !Number.isNaN(q)); return y.length ? [Math.min(...y), Math.max(...y)] : null; }, band: [number, number] = [SIGN_BAND[1], CAPTION_BAND[0] - 8], US = [0, 0.25, 0.5, 0.75, 1];
+        const top = () => { let g: THREE.Object3D = focusO!; while (g.parent && g.parent !== b.s) g = g.parent; const B = new THREE.Box3().setFromObject(g); let y = H; for (const X of [B.min.x, B.max.x]) for (const Z of [B.min.z, B.max.z]) { V.set(X, B.max.y, Z).project(c); y = Math.min(y, (1 - V.y) / 2 * H); } return y; };
+        const r = texts.length ? Math.max(...US.map((u) => { look(u, 1); return textsFar(span(), band); })) : 1, up = US.map((u) => { if (!texts.length) return 0; look(u, r); return -textsUp(span(), top(), band) / H * 2; });
+        H1 = b.s.userData.detailHold = { k: shotKey, z, d8, d9, off, r, up }; setAt(bt); p.copy(live); }
+      front(t, p, n, move ? btq : bt);
+      if (H1 && !phoneSet) { const e = c.projectionMatrix.elements, q = Math.max(0, Math.min(3.999, (4 * bt) / Math.max(0.1, bd))), i = Math.floor(q), f = q - i; c.position.lerpVectors(p, c.position, H1.r); e[0] *= H1.z; e[5] *= H1.z; e[8] = H1.z * e[8] + H1.d8; e[9] = H1.z * e[9] + H1.d9 + H1.up[i] + (H1.up[i + 1] - H1.up[i]) * f * f * (3 - 2 * f);
+        c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); c.updateMatrixWorld(); H1.off.forEach((o) => { if (o.visible) { o.visible = false; stOcc.push(o); } }); }
     } else if (move) {
       const look = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion).multiplyScalar(c.position.distanceTo(pivot ?? new THREE.Vector3(0, 1, 0))).add(c.position);
       faceBand = !!wide; faceSep = person2 && w1 && w2 ? Math.hypot(w1.X - w2.X, w1.Z - w2.Z) : 0;
@@ -6334,12 +6354,12 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
     // Plano y contraplano en las conversaciones (21-12-2026, Luis: «ponte a probar eso»): con `says`, mientras el otro dice su frase la cámara
     // corta a un plano medio de él, un poco desde el lado de Earl (se le ve la cara y algo del hombro de Earl); cuando Earl contesta después,
     // el contraplano es suyo. El primer turno de Earl (antes de que hable el otro) sigue en el plano general. No con detalle, acción o POV.
-    const talkFocus = turn && w1 && w2 && person2 && !insert && !stF && !stS && !hero?.pov ? (turn.who !== "main" && second ? [w2, w1] : turn.who === "main" && turn.idx > 0 ? [w1, w2] : null) : null;
-    if (talkFocus) {
+    const talkFocus = turn && w1 && w2 && person2 && !insert && !stF && !stS && !hero?.pov ? (turn.who !== "main" && (second || turn.who === "secondary" || turn.who === who2) ? [w2, w1] : turn.who === "main" && turn.idx > 0 ? [w1, w2] : null) : null;
+    if (talkFocus) { how("talkFocus");
       const [me, other] = talkFocus, head = new THREE.Vector3(me.X, 1.55, me.Z);
       // 24-12-2026 («la casa equivocada» en movimiento): abrazados, el plano de la abuela enseñaba media cabeza de Earl cortada por el borde.
       // Si se están tocando, el que habla no sale solo: el plano es de los dos, con las dos cabezas enteras.
-      const sep = Math.hypot(other.X - me.X, other.Z - me.Z), close = sep < TALK_CLOSE; if (close) head.set((me.X + other.X) / 2, 1.55, (me.Z + other.Z) / 2);
+      const sep = Math.hypot(pairEnd ? pairEnd[1] - pairEnd[0] : other.X - me.X, other.Z - me.Z), close = sep < TALK_CLOSE; if (close) head.set((me.X + other.X) / 2, 1.55, (me.Z + other.Z) / 2);
       const toCam = c.position.clone().sub(head).setY(0).normalize(), toOther = new THREE.Vector3(other.X - me.X, 0, other.Z - me.Z).normalize();
       const dir = toCam.addScaledVector(toOther, close ? 0 : 0.3).normalize(), fovT = camDef(b.name).fov * (has("tight_frame") ? 0.84 : 1);
       const far = close ? Math.max(3.3, (sep / 2 + FACE_HEAD_HALF + 0.12) / (Math.tan(fovT * Math.PI / 360) * 9 / 16)) : 3.3;
@@ -6366,9 +6386,13 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
     }
     setWideFrame(!!wide);
     if (!insert && !stF && !talkFocus && move !== "face" && move !== "prop" && (cutFix() || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M * (insert ? 1 : hero?.pole ? 1.5 : giantFrame(hero) * (vista ?? 1)));
+    // EL ENCUADRE SE DECIDE CON LA CÁMARA QUIETA (26-12-2026, medido con el ensayo): la cámara del sitio se va moviendo despacio y, según por dónde iba, a mitad de plano cambiaba a quién metía o
+    // cuánto abría: un salto de hasta 240 px, o alguien del borde que salía y entraba. Ahora se decide con la cámara del principio del plano y lo decidido vale hasta el corte; el vaivén sigue igual.
+    const ends = pairEnd as [number, number] | null, placed = (end: boolean) => { if (!ends || !w1 || !w2 || !e2) return; const k = end ? 1 : -1; e3.root.position.x += k * (ends[0] - w1.X); e2.root.position.x += k * (ends[1] - w2.X); e3.root.updateMatrixWorld(true); e2.root.updateMatrixWorld(true); };
+    const held = has("cel_look") && !insert && !stF && !talkFocus && !trav && !move && !hero?.pov && !hero?.pole && !lieAt && !lieAt2 && !bedOn && hero?.pose !== "fall" && launch !== "go" && cast.length > 0 ? holdStill(c, () => { poseCamera(c, camDef(b.name), t - bt, size ? fitPerson(b.name, size).dy : 0, shot, INDOOR.has(toonBase(b.name)) ? ROOMS[toonBase(b.name)] ?? ROOMS.toon_living : undefined); placed(true); frameCast(c, cast.map((q) => (q === w1 && ends ? { X: ends[0], Z: q.Z } : q === w2 && ends ? { X: ends[1], Z: q.Z } : q)), PERSON_M * giantFrame(hero) * (vista ?? 1)); }) : null;
     if (move === "prop" && !insert && !stF && !stS && !talkFocus && !heldEats && person && w1) { frameCast(c, w1 ? [w1] : cast, PERSON_M * giantFrame(hero) * (vista ?? 1)); if (!thingAndFace(c, THING_PTS, btq / Math.max(0.5, bd))) closeOn(c, e3.root, CLOSE_ONE); }
     if (bedOn && !insert && !stF && !stS && !talkFocus && move !== "prop" && !hero?.pov && !(w1 && w2 && person2) && !crowd && !exOn) bedShot(c, bedOn, camDef(b.name).fov, punch || move === "face", (q) => confine(q, room));   // en la cama: desde los pies y algo más arriba, con la cara y toda la colcha
-    if ((lieAt ?? lieAt2) && !vista /* con `vista` manda el plano abierto: tumbado delante de la foto de familia (26-12-2026) */ && !insert && !stF && !stS && !talkFocus && move !== "prop" && !hero?.pov && !(lieAt && lieAt2) && (lieAt ? !(w2 && person2) : !w1) && !crowd && !exOn) lieShot(c, (lieAt ?? lieAt2)!, camDef(b.name).fov, punch || move === "face", (q) => confine(q, room));   // solo y en el suelo: la cámara baja hasta él y lo saca entero (o la cara, en el corte de cerca)
+    if ((lieAt ?? lieAt2) && !vista /* con `vista` manda el plano abierto: tumbado delante de la foto de familia (26-12-2026) */ && !insert && !stF && !stS && !talkFocus && move !== "prop" && !hero?.pov && !(lieAt && lieAt2) && (lieAt ? !(w2 && person2) : !w1) && !crowd && !exOn) { const on = lieAt?.y ? headOf(e3.root)?.parent : null; if (on) { on.updateWorldMatrix(true, false); lieAt!.X = on.getWorldPosition(SIGN_V).x; } /* encima de una cama, el centro es su cadera, no el punto de la cama */ lieShot(c, (lieAt ?? lieAt2)!, camDef(b.name).fov, punch || move === "face", (q) => confine(q, room)); }   // solo y en el suelo: la cámara baja hasta él y lo saca entero (o la cara, en el corte de cerca)
     if (hero?.pole && w1 && !insert && !stF) {   // farola: el giro llena el ancho del plano y queda por debajo del titular (24-12-2026: se veía pequeño, detrás de las letras y con medio plano de asfalto)
       const P = new THREE.Vector3(w1.X, 1.15, w1.Z - POLE_R), tv = Math.tan((c.fov * Math.PI) / 360), d = (2.9 * 16) / 9 / (2 * tv), dx = Math.max(-0.35, Math.min(0.35, (c.position.x - P.x) / Math.max(1, c.position.z - P.z)));
       c.position.set(P.x + dx * d, 2.5, P.z + d); c.lookAt(P.x, P.y + 0.09 * 2 * d * tv, P.z); c.updateProjectionMatrix(); c.updateMatrixWorld(); }
@@ -6402,15 +6426,16 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
     const folk = !insert && !stF && !stS && !move && !trav && !hero?.pov && !hero?.pole && !hero?.path ? siteFolk(b.s) : [], facing = move === "face" && !insert && !stF && !stS && !trav ? siteFolk(b.s) : folk, many = facing.length >= 5 /* un corro: que siga por los lados es lo natural; solo se arregla lo que casi cabe y se quita lo que apenas asoma */, pairOn = !!(w1 && w2 && person2 && e2), holding = pairOn && (hero!.gap !== undefined || (mate ?? person2)?.gap !== undefined);
     if (folk.length || pairOn && !insert && !stF && !stS && !move && !trav && !talkFocus && !hero?.pov) { const rig = w1 ? e3.root : e2?.root ?? null, me = rig?.visible && cast.length ? rig : null, own: [number, number][] = [];
       if ((onStar || seeBeside) && !STAR_B.isEmpty()) { let u0 = 9, u1 = -9; for (let i = 0; i < 8; i++) { SIGN_V.set(i & 1 ? STAR_B.max.x : STAR_B.min.x, i & 2 ? STAR_B.max.y : STAR_B.min.y, i & 4 ? STAR_B.max.z : STAR_B.min.z).project(c); u0 = Math.min(u0, SIGN_V.x); u1 = Math.max(u1, SIGN_V.x); } if (u1 - u0 < 1.9) own.push([Math.max(-1, u0), Math.min(1, u1)]); }
-      for (const o of creatures(b.s)) { const q = SIGN_V.set(o.position.x, 1, o.position.z).project(c), u = q.x, r = q.z < 1 ? Math.abs(SIGN_V.set(o.position.x + 0.3, 1, o.position.z).project(c).x - u) : 9; if (Math.abs(u) + r <= 1) own.push([u - r, u + r]); }   // el ganso o el perro que ya cabían no se quedan fuera por meter a otro
+      for (const o of creatures(b.s)) { const at = spotOf(o); if (!at) continue; const q = SIGN_V.set(at.x, 1, at.z).project(c), u = q.x, r = q.z < 1 ? Math.abs(SIGN_V.set(at.x + 0.3, 1, at.z).project(c).x - u) : 9; if (Math.abs(u) + r <= 1) own.push([u - r, u + r]); }   // el ganso o el perro que ya cabían no se quedan fuera por meter a otro
       wholeFaces(c, me, [...folk, ...(pairOn && e2!.root.visible && me === e3.root ? [e2!.root] : [])], own, ...(many ? [1.12, 0.66] as const : [])); }
-    if (!insert) { cheatToCamera(e3.root, c); if (e2) cheatToCamera(e2.root, c); if (w1 && w2 && person2 && e2 && !stS) headsApart(e3.root, e2.root); }   // la cara, hacia el público (23-12-2026)
-    if (!insert && !stF && !hero?.pov && !hero?.pole && move !== "prop" && !(onStar && !(w1 ? e3.root : e2?.root)?.visible)) keepHeadsBelowTitle(c, [person ? e3.root : null, person2 && e2 ? e2.root : null, ...(stS && stObj ? stObj.roles.map((r) => r.g) : [])], 1920, wide ? OVERLAY_SAFE_Y + (move === "face" ? FACE_BAND_LOW : 0) : lowTitle ? TITLE_CARD_SAFE_Y : undefined);   // nadie con la cabeza debajo del titular
-    if (!insert && move === "prop" && heldEats && person) keepBrowsClear(c, e3.root);
     if (!insert && w1 && w2 && person2 && e2) { if (outOfShot(c, w1)) e3.root.visible = false; if (outOfShot(c, w2)) e2.root.visible = false; }   // en el primer plano de uno, del otro asomaba una mano suelta por el borde (24-12-2026)
     if (facing.length) { let cc: THREE.PerspectiveCamera = c; if (hero && w1 && REACT_ZOOM.has(String(hero.take))) { cc = c.clone(); cc.position.lerp(new THREE.Vector3(w1.X, 1.55, w1.Z), 0.24); cc.updateMatrixWorld(); cc.projectionMatrix.copy(c.projectionMatrix); cc.projectionMatrixInverse.copy(c.projectionMatrixInverse); if (seeBeside && !STAR_B.isEmpty()) fitBeside(cc, w1, STAR_B); }   // con la reacción, el plano que cuenta es el de después del acercamiento
       for (const o of cutFaces(cc, facing, many ? 0.34 : undefined)) { o.visible = false; stOcc.push(o); } }
     if (pairOn && !holding && !insert && !stF && !stS && !talkFocus && !move && !trav && !hero?.pov && e2!.root.visible && e3.root.visible && cutFaces(c, [e2!.root], 0.6).length) e2!.root.visible = false;
+    if (held) { held(); placed(false); }   // vuelve la cámara de este fotograma, con el encuadre decidido
+    if (!insert) { cheatToCamera(e3.root, c); if (e2) cheatToCamera(e2.root, c); if (w1 && w2 && person2 && e2 && !stS) headsApart(e3.root, e2.root); }   // la cara, hacia el público (23-12-2026)
+    if (!insert && !stF && !hero?.pov && !hero?.pole && move !== "prop" && !(onStar && !(w1 ? e3.root : e2?.root)?.visible)) keepHeadsBelowTitle(c, [person ? e3.root : null, person2 && e2 ? e2.root : null, ...(stS && stObj ? stObj.roles.map((r) => r.g) : [])], 1920, wide ? OVERLAY_SAFE_Y + (move === "face" ? FACE_BAND_LOW : 0) : lowTitle ? TITLE_CARD_SAFE_Y : undefined);   // nadie con la cabeza debajo del titular
+    if (!insert && move === "prop" && heldEats && person) keepBrowsClear(c, e3.root);
     { const ar = b.s.userData.castArrow as THREE.Group | undefined; if (ar?.visible && ar.userData.flat) {   // la flecha tampoco se mete en el titular (25-12-2026): baja hasta que cabe, y si ya le taparía la cara, no sale
       ar.quaternion.copy(c.quaternion); const lim = (wide ? OVERLAY_BAND : titleRows < 1 ? 0 : TITLE_BOX[3] - (titleRows < 2 ? 85 : 0)) + 16, y0 = ar.position.y, yOf = (y: number) => (1 - SIGN_V.set(ar.position.x, y, ar.position.z).project(c).y) / 2 * H, top = yOf(y0 + ARROW_H), m = Math.max(1, yOf(y0) - yOf(y0 + 1)), down = Math.max(0, lim - top) / m;
       if (down > 0.34) ar.visible = false; else ar.position.y -= down; ar.updateMatrixWorld(true); } }
@@ -6453,11 +6478,14 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       const keep = boomShake > 0 || fxKind === "zap" || ["panic", "run"].includes(String(hero.pose)), burst = keep ? 1 : Math.max(0, 1 - hero.bt / 0.7);
       const a = (0.016 + (fxKind === "zap" ? 0.012 : 0)) * burst + boomShake; c.position.x += a * (Math.sin(t * 13.1) + 0.5 * Math.sin(t * 27.3)); c.position.y += a * 0.7 * Math.sin(t * 17.7 + 1); c.rotateZ(0.004 * burst * Math.sin(t * 11)); c.updateMatrixWorld();
     }
-    if (hero && w1 && !insert && !stF && !stS && !hero.pov && !move && hero.pose !== "walk" && hero.pose !== "run" && !REACT_ZOOM.has(String(hero.take)))
+    if (hero && w1 && !insert && !stF && (!stS || has("cel_look")) && !hero.pov && !move && !trav && hero.pose !== "walk" && hero.pose !== "run" && (has("cel_look") || !REACT_ZOOM.has(String(hero.take))))   // `trav`: al llegar, la cámara daba medio metro de golpe (26-12-2026)
       liveCamera(c, new THREE.Vector3(w2 && person2 ? (w1.X + w2.X) / 2 : w1.X, 1.5, w2 && person2 ? (w1.Z + w2.Z) / 2 : w1.Z), hero.bt, shot);
     // zoom de reacción (19-12-2026): con una reacción extrema la cámara se acerca de golpe a su cara y se queda ahí
     if (hero && w1 && !insert && !stF && !hero.pov && REACT_ZOOM.has(String(hero.take))) {
-      const k = 0.24 * Math.min(1, hero.bt / 0.1); c.position.lerp(new THREE.Vector3(w1.X, 1.55, w1.Z), k); c.updateMatrixWorld(); if (seeBeside) beside();
+      // con otro en el plano, se acerca solo hasta donde la cara del otro cabe entera (26-12-2026: al jefe y a la abuela les cortaba media cara)
+      const eye = new THREE.Vector3(w1.X, 1.55, w1.Z); let most = 0.24;
+      if (has("cel_look") && w2 && person2 && e2?.root.visible) { const from = c.position.clone(), fits = (q: number) => { c.position.lerpVectors(from, eye, q); c.updateMatrixWorld(); const h = headAt(c, e2.root); return !h || Math.abs(h.u) + h.r <= 1; }; placed(true); if (!fits(most)) { let lo = 0, hi = most; for (let i = 0; i < 7; i++) { const m = (lo + hi) / 2; if (fits(m)) lo = m; else hi = m; } most = lo; } placed(false); c.position.copy(from); c.updateMatrixWorld(); }
+      const k = most * Math.min(1, hero.bt / 0.1); c.position.lerp(eye, k); c.updateMatrixWorld(); if (seeBeside) beside();
     }
     // los signos, al final del todo: con la cámara que se acerca de golpe en una reacción, el corazón ya colocado se salía por el borde (26-12-2026)
     const others = w1 && !insert ? otherFaces(b.s, e3.root) : []; ema.fit(c, w1 ? new THREE.Vector3(w1.X, 1.5, w1.Z) : null, others, w1 ? headWorld(e3.root)?.x : undefined); (stream as { fit?: (c: THREE.Camera, f: THREE.Vector3[]) => void } | null)?.fit?.(c, others);
@@ -6493,6 +6521,10 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
     // 21-12-2026: lo que la cámara tiene pegado o la envuelve (un árbol en un giro, una viga del ático con la grúa) no sale en este
     // fotograma (truco de rodaje): si no, el plano cercano lo corta y media pantalla se ve negra. Nunca paredes, suelos ni personajes.
     c.updateMatrixWorld(); for (const o of camBlockers(b.s, c.position, [e3.root, pov.g, ...(e2 ? [e2.root] : [])])) if (o.visible) { o.visible = false; stOcc.push(o); }
+    if (ENSAYO) {   // ensayo: se mide y no se dibuja (Ensayo.ts)
+      const on: { n: string; root: THREE.Object3D; pose: string }[] = []; if (person && !insert && e3.root.visible) on.push({ n: NARRATOR, root: e3.root, pose: String(hero?.pose ?? person.pose) }); if (person2 && e2 && !insert && e2.root.visible) on.push({ n: String(who2 ?? "otro"), root: e2.root, pose: String(person2.pose) });
+      ensayar(Math.round(VOICE.now * 30), `${name}|${shot}`, b.s, c, on.map((q) => ({ ...q, head: headSpot(c, q.root) })), { bt: Math.round(bt * 1000) / 1000, m: move ?? null, i: !!insert, fx: fxKind ?? null });
+      stOcc.forEach((o) => { o.visible = true; }); return; }
     smears?.draw(c);
     if (sid) { const q = insert ? null : (person ? headSpot(c, e3.root) : null) ?? (person2 && e2 ? headSpot(c, e2.root) : null); setHead(sid, q ? { cv: ref.current, ...q } : null); }   // 25-12-2026: el círculo, la estrella y los golpes, centrados en su cara
     if (CAVITY) {
@@ -6519,6 +6551,33 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
   const blur = moveBlur(move, bt);
   return <canvas ref={ref} width={W * Qr()} height={H * Qr()} style={{ position: "absolute", inset: 0, width: W, height: H, opacity, filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined }} />;
 };
+
+/** Pone la cámara como al empezar el plano (`pose`) para decidir el encuadre y devuelve cómo volver a la de este fotograma con lo decidido: el mismo acercamiento y el mismo corrimiento. */
+function holdStill(c: THREE.PerspectiveCamera, pose: () => void): () => void {
+  const p = c.position.clone(), q = c.quaternion.clone(), fov = c.fov, m = c.projectionMatrix.clone(); pose(); const e = c.projectionMatrix.elements, e0 = [e[0], e[8], e[9]];
+  return () => { const z = e[0] / e0[0], d8 = e[8] - z * e0[1], d9 = e[9] - z * e0[2]; c.position.copy(p); c.quaternion.copy(q); c.fov = fov; c.projectionMatrix.copy(m); e[0] *= z; e[5] *= z; e[8] = z * e[8] + d8; e[9] = z * e[9] + d9; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); c.updateMatrixWorld(); };
+}
+
+/** SITIO PARA LOS CODOS (26-12-2026, C-76, medido con el ensayo: en el restaurante la mesa quedaba justo a su espalda y los brazos de los dos se metían hasta 17 cm en el mantel en quince planos). El
+ *  mueble de media altura que tienen pegado por detrás se aparta lo justo (como mucho 60 cm), con lo que lleva encima. Devuelve qué ha movido y cuánto, para volver a ponerlo en su sitio. */
+export const ELBOW = { z: 0.5, x: 0.62, most: 0.6 }, STAYS = new Set(["person", "seated", "crowd", "animal", "mascot", "vehicle", "bed", "sofa", "sign", "building", "fence", "wall"]);
+export function elbowRoom(s: THREE.Object3D, mains: { X: number; Z: number }[], keep: (o: THREE.Object3D) => boolean): [THREE.Object3D, number][] {
+  const out: [THREE.Object3D, number][] = [], B = new THREE.Box3(), Q = new THREE.Box3(), C = new THREE.Vector3(); if (!mains.length) return out;
+  for (const o of s.children) { const kind = String(o.userData.kind ?? ""); if (!kind || !o.visible || STAYS.has(kind) || o.userData.air || o.userData.near || o.userData.nearX !== undefined || o.userData.celActor || keep(o)) continue; B.setFromObject(o); B.getCenter(C);
+    if (B.isEmpty() || B.max.x - B.min.x > 2.6 || B.max.z - B.min.z > 2.2 || B.max.y < 0.62 || B.min.y > 0.5) continue; let push = 0;
+    for (const m of mains) if (B.max.x > m.X - ELBOW.x && B.min.x < m.X + ELBOW.x && C.z < m.Z - 0.2) push = Math.max(push, B.max.z - (m.Z - ELBOW.z));
+    if (push < 0.02 || push > ELBOW.most) continue; const on = s.children.filter((q) => { if (q === o || !q.visible || STAYS.has(String(q.userData.kind ?? "")) || (q as THREE.Mesh).userData.merged) return false; Q.setFromObject(q); if (Q.isEmpty() || Q.min.y < 0.4 || Q.min.y > B.max.y + 0.12) return false; const c = Q.getCenter(new THREE.Vector3()); return c.x > B.min.x && c.x < B.max.x && c.z > B.min.z && c.z < B.max.z && Q.max.x - Q.min.x < B.max.x - B.min.x + 0.1; });
+    for (const q of [o, ...on]) { q.position.z -= push; out.push([q, push]); } }
+  return out;
+}
+
+/** A QUÉ DISTANCIA SE PONE LA CÁMARA EN UN PLANO DE DETALLE (26-12-2026, medido con el ensayo): iba según lo que mide la pieza EN ESE fotograma, y la cámara daba un tirón de casi dos metros
+ *  cuando el oso levantaba la zarpa o se derretía el algodón. Ahora se mide una vez por plano, en cinco momentos (sale igual se dibuje el fotograma que se dibuje), y ya no se mueve. */
+function shotWidth(o: THREE.Object3D, t0: number, d: number, at: (u: number) => void): number {
+  const k = `${t0.toFixed(2)}|${d.toFixed(2)}`, had = o.userData.shotW as { k: string; w: number } | undefined; if (had?.k === k) return had.w; const bt = BEAT.bt, L: number[] = [];
+  for (const u of [0, 0.25, 0.5, 0.75, 1]) { at(u * d); L.push(new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).x); }
+  at(bt); L.sort((a, b) => a - b); const w = Math.max(L[2], 0.86 * L[4]); o.userData.shotW = { k, w }; return w;
+}
 
 /** Escenario completo en 3D (Luis, 12-12-2026: «lo que se genere tiene que ser completo… no vale con generar solo la parte que se ve»):
  *  desde cada plano y con cada movimiento de cámara (giros, grúa, vértigo, latigazo, zoom de choque) se lanzan rayos por todo el encuadre.

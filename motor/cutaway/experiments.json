@@ -84,6 +84,12 @@
     "invention_ladder": {
      "how": "«How you invented X» (escalera de inventos, claude-shorts-skills): primera frase «If you [acto primitivo] to [objetivo], you have a [nombre primitivo].» De tú, sin nombres ni fechas. Luego 3–5 peldaños «But [algo lo rompe]. So you [verbo + material + sitio]. This is a [nombre].», alternando But/So, un solo enemigo que cada vez ataca mejor, y remate «Congratulations, you have built a [objeto].» (encaja con el título y hace bucle).",
      "since": "2026-12-18"
+    },
+    "eight_beats": {
+     "how": "Ocho tiempos (C-83, de `nocodehack/animation-engine`): 1) el protagonista hace una locura que en el fondo es LISTA («You bring your own shopping cart to the airport»); 2) lo que está en juego, con una cifra o un plazo; 3) alguien que duda, en voz alta y en plano; 4) un rival que parece más listo que él y va ganando; 5) escalada: la idea le funciona cada vez mejor, dos cosas seguidas; 6) desastre: se le va de las manos de golpe; 7) «Wait… what?»: el momento en que se entiende por qué, con una comparación de andar por casa («It's a car. You built a car.»); 8) vuelta al principio: la misma acción o el mismo objeto del arranque, ahora con otro sentido. Cada escena lleva `\"step\"` con el tiempo que cuenta (un número, o dos seguidos: [5, 6]).",
+     "boost": true,
+     "test_only": true,
+     "since": "2026-12-27"
     }
    }
   },

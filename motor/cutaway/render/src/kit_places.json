@@ -55479,7 +55479,7 @@
      -2.6,
      0,
      {
-      "text": ""
+      "text": "MY SON ATE HER HAM"
      }
     ],
     [
@@ -55568,11 +55568,13 @@
    "props": [
     [
      "talk_set",
-     0,
+     -0.55,
      -2.6,
      0,
      {
-      "text": ""
+      "text": "MY SON ATE HER HAM",
+      "y": 1.7,
+      "sw": 2.7
      }
     ],
     [

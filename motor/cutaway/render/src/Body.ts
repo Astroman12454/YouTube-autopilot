@@ -6,6 +6,7 @@
  *      poco después, el cuerpo se hunde en los golpes de la frase y coge impulso antes de cada gesto. Con los PIES PLANTADOS (`plant`).
  *   2. `blended`: al cambiar de gesto, cada articulación sale de donde estaba de verdad (el gesto anterior en ese instante).
  *  Todo es función pura del tiempo: Remotion pinta los fotogramas sueltos y desordenados. */
+import { has } from "./upgrades";
 import * as THREE from "three";
 import { accentCurve, hash, hearNod, hits, noise, PEAK, seedOf, strongBeat, VOICE, type Arms } from "./Natural";
 import { RUN_K, WALK_K } from "./Gait";
@@ -106,6 +107,7 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
   for (const A of [q.LA, q.RA]) A?.el.children.forEach((c) => { if (c.userData.pin) c.userData.pin = undefined; });   // manos sueltas otra vez: quien las fije a algo (Hold2, Rides) lo hace después
   stretchArm(q.LA, 1); stretchArm(q.RA, 1); if (root) { root.userData.arms = [q.LA, q.RA]; root.userData.legs = [q.L, q.R]; }
   if (root) root.userData.regrip = undefined;
+  if (root && has("cel_look") && HOPS[ps] !== undefined) root.userData.steady = { q, lift: HOPS[ps] };
   if (ps === "walk" || ps === "run") return stride(p, t, q, mood);
   const H = { p: p.holds && !p.prop ? { ...p, prop: "door" } : p, q, t, bt: Math.max(0, p.bt), e: enter(p.bt), mood, who: Math.round((p.fx ?? 0.5) * 97), open: q.open ?? 0 };
   if (LIE.bed && !LYING.has(ps)) { inBed(H, ps); HANDS[ps]?.(H); return; }   // metido en la cama: el cuerpo tapado y el gesto, de cintura para arriba
@@ -229,6 +231,10 @@ export function atRest<T>(root: THREE.Object3D, f: () => T): T {
   js.forEach((o, i) => { o.quaternion.copy(keep[i].q); o.position.copy(keep[i].p); o.scale.copy(keep[i].s); }); st.q.body.updateWorldMatrix(true, true);
   return out;
 }
+/** Lo que salta y lo que bota (m). El cuadro se queda QUIETO, puesto para el punto más alto (26-12-2026, medido con el ensayo): la cámara iba detrás de la cabeza para que no se metiera en el titular
+ *  y lo que saltaba era la casa entera, 270 px arriba y abajo por segundo, con él clavado en el sitio. El salto baja de 0,85 a 0,64 m para que quepa. */
+export const JUMP_H = 0.64;
+const HOPS: Record<string, number> = { walk: 0, run: 0.04, dance: 0.06, jump: JUMP_H };
 /** CÁMARA VIVA (24-12-2026): en los vídeos reales la cámara estaba clavada en casi todos los planos (0,01 px por fotograma). Ahora se acerca
  *  despacio a la cara, sin moverla de su sitio en pantalla, y se desplaza un poco de lado para que el fondo se separe del personaje. */
 export const DRIFT_IN = 0.026, DRIFT_MAX = 0.085, DRIFT_SIDE = 0.07;

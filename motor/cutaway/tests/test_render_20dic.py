@@ -214,7 +214,7 @@ def test_dialogue_cuts_to_whoever_speaks():
     """21-12-2026 (Luis: «ponte a probar eso»): con `says`, plano medio del que habla y contraplano de Earl cuando contesta."""
     assert "const talkFocus = turn && w1 && w2 && person2" in TOON and "!talkFocus && move !== \"face\"" in TOON
     ep = (Path(__file__).parents[1] / "render/src/Episode.tsx").read_text(encoding="utf-8")
-    assert "function turnAt(" in ep and "<TurnCtx.Provider value={turnAt(p.scenes, frame)}>" in ep
+    assert "export function turnAt(" in (Path(__file__).parents[1] / "render/src/Speech.ts").read_text(encoding="utf-8") and "<TurnCtx.Provider value={turnAt(p.scenes, frame)}>" in ep
 
 
 def test_cast_v2_is_a_named_proposal():
