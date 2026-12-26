@@ -892,7 +892,7 @@ function fitLabels(k: Kit, name: string) {
     const x0 = o.position.x, d = (L < -M ? -M - L : M - R) / per, rest = k.s.children.filter((q) => q !== o && q.userData.kind && !q.userData.air).map((q) => bodyBox(q)); o.position.x = x0 + d; o.updateMatrixWorld(true); const b = bodyBox(o); if (rest.some((q) => q.intersectsBox(b))) o.position.x = x0; o.updateMatrixWorld(true); }
   k.s.updateMatrixWorld(true);
   for (const m of list) {
-    if (m.parent?.userData.signRoom || m.parent?.userData.signPost) continue;
+    if (m.userData.fix || m.parent?.userData.signRoom || m.parent?.userData.signPost) continue;   // `fix`: letras pintadas en su placa (la luz de salida): encogidas solas quedaba un «EXIT» diminuto en un cartel enorme (26-12-2026)
     const w = m.userData.sign as number, c = m.getWorldPosition(new THREE.Vector3()), side = new THREE.Vector3(1, 0, 0).transformDirection(m.matrixWorld), nrm = new THREE.Vector3(0, 0, 1).transformDirection(m.matrixWorld);
     if (nrm.dot(cam.position.clone().sub(c).normalize()) < 0.6 || Math.abs(side.y) > 0.05) continue;   // de canto, de espaldas o tumbado
     const sx = m.getWorldScale(new THREE.Vector3()).x, xAt = (d: number) => c.clone().addScaledVector(side, d * sx).project(cam).x, L = xAt(-w / 2), R = xAt(w / 2), hw = (R - L) / 2, cx = (L + R) / 2;
@@ -3262,7 +3262,7 @@ export function stackedBehind(set: THREE.Object3D, mains: { X: number; Z: number
       const near = (B: THREE.Box3, back: number) => (small(B) ? hits(B, NEAR.back, NEAR.side) : hits(B, back));
       if (!near(bx, 0.3) && !(o.children.length > 3 && hits(bx, NEAR.back, NEAR.side))) continue;
       // conjunto grande (mesa de reunión con sus sillas, 22-12-2026): solo se quita la pieza que le atraviesa, no la mesa entera
-      if (o.children.length > 3 && Math.max(bx.max.x - bx.min.x, bx.max.z - bx.min.z) > 2) { const cb = new THREE.Box3(); o.children.forEach((ch) => { if (ch.visible && near(cb.setFromObject(ch), 0.1)) out.push(ch); }); }
+      if (o.children.length > 3 && Math.max(bx.max.x - bx.min.x, bx.max.z - bx.min.z) > 2) { const cb = new THREE.Box3(), slab = o.userData.kind === "counter"; o.children.forEach((ch) => { if (ch.visible && (slab ? hits(cb.setFromObject(ch), 0.1) : near(cb.setFromObject(ch), 0.1))) out.push(ch); }); }   // un mostrador es un bloque: su placa («TELLER») no es un mueble suelto, y al quitarla quedaban los dos filos dorados (26-12-2026)
       else if (near(bx, 0.3)) out.push(o);
       continue;
     }

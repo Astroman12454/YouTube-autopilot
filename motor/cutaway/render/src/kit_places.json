@@ -47253,14 +47253,14 @@
     ],
     [
      "actor",
-     0.8,
+     0.86,
      0.3,
      -0.3,
      {
       "who": "owner",
-      "pose": "cover",
+      "pose": "stand",
       "mood": "cry",
-      "near": 0.78
+      "near": 0.86
      }
     ]
    ]
@@ -47624,7 +47624,7 @@
       "who": "judge",
       "pose": "point",
       "mood": "angry",
-      "y": 0.62,
+      "y": 0.46,
       "talk": true,
       "keep": true
      }
@@ -47809,13 +47809,13 @@
    "props": [
     [
      "board",
-     0.0,
-     -2.95,
+     0.4,
+     -2.12,
      0,
      {
       "text": "EARL'S RETURNS",
-      "w": 2.9,
-      "h": 0.62,
+      "w": 1.95,
+      "h": 0.5,
       "y": 1.75,
       "bg": "#1d6a3a",
       "fg": "#ffe27a"

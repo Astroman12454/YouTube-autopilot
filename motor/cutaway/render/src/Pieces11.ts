@@ -105,5 +105,5 @@ export function checkerFlag(k: O, g: O, o: O) {
 /** Cartel luminoso de salida: caja verde con EXIT y una flecha, pegado a la pared a la altura `y`. `flip` = hacia la izquierda. */
 export function exitSign(A: O, k: O, g: O, o: O) {
   const w = o.w ?? 0.92, h = w * 0.38, s = o.flip ? -1 : 1, q = k.group(0, o.y ?? 2.1, 0, g); k.box(w + 0.06, h + 0.06, 0.07, 0x20262e, 0, 0, 0, 0.03, q); k.box(w, h, 0.03, 0x1fa855, 0, 0, 0.04, 0.025, q);
-  tag(A, k, q, [o.text ?? "EXIT"], w * 0.6, h * 0.72, "#1fa855", "#ffffff", -s * w * 0.15, 0, 0.058, true); const a = k.group(s * w * 0.33, 0, 0.06, q); const b = k.box(w * 0.17, h * 0.17, 0.012, 0xffffff, -s * w * 0.03, 0, 0, 0.004, a); b.castShadow = false; [-1, 1].forEach((d) => { const m = k.box(w * 0.12, h * 0.17, 0.012, 0xffffff, s * w * 0.03, d * h * 0.115, 0, 0.004, a); m.rotation.z = -s * d * 0.78; m.castShadow = false; });
+  const l = tag(A, k, q, [o.text ?? "EXIT"], w * 0.6, h * 0.72, "#1fa855", "#ffffff", -s * w * 0.15, 0, 0.058, true); if (l) l.userData.fix = true; const a = k.group(s * w * 0.33, 0, 0.06, q); const b = k.box(w * 0.17, h * 0.17, 0.012, 0xffffff, -s * w * 0.03, 0, 0, 0.004, a); b.castShadow = false; [-1, 1].forEach((d) => { const m = k.box(w * 0.12, h * 0.17, 0.012, 0xffffff, s * w * 0.03, d * h * 0.115, 0, 0.004, a); m.rotation.z = -s * d * 0.78; m.castShadow = false; });
 }
