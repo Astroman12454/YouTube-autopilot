@@ -19,6 +19,7 @@ from . import sfx as S
 SR = S.SR
 PLACES_FILE = Path(__file__).resolve().parent.parent / "render" / "src" / "kit_places.json"
 HAMMER_HZ, HAMMER_HIT = 2.1, 0.72        # = Gestures.ts
+PLATES = {"n": 8, "first": 2, "at": 0.42, "step": 0.3}   # = Props28.PLATES
 SALT_W = 19.0                            # = Gestures.ts
 BUILD_HITS = [(n + HAMMER_HIT) / HAMMER_HZ for n in range(3)]   # = Pieces5.BUILD_HITS
 
@@ -589,12 +590,22 @@ def _foley(name: str, seed: int) -> np.ndarray:
     return foley.MAKE[name](seed)
 
 
+def scratch(seed: int) -> np.ndarray:
+    """Una mano para el disco (26-12-2026, «the music stops»): zas hacia atrás, zas hacia delante y un último roce; el surco suena a banda estrecha que sube y baja de tono."""
+    dur = 0.62; t = _t(dur); r = np.random.default_rng(seed); v = np.zeros(len(t))
+    for t0, d, g in ((0.0, 0.17, 1.0), (0.18, 0.13, -0.85), (0.33, 0.24, 0.45)):   # velocidad del disco bajo la aguja en cada tirón
+        u = np.clip((t - t0) / d, 0, 1); v += g * np.sin(np.pi * u) ** 0.8 * ((u > 0) & (u < 1))
+    s = np.abs(v); ph = 2 * np.pi * np.cumsum(140 + 1500 * s) / SR; x = 0.55 * np.sign(np.sin(ph)) * np.abs(np.sin(ph)) ** 0.6 + 0.35 * np.sin(2.02 * ph) + 0.2 * np.sin(3.1 * ph + 1)
+    n = S._band(len(t), 900, 6500, seed + 2); x = (x * (0.75 + 0.25 * r.standard_normal(len(t))) + 0.75 * n) * np.clip(s, 0, 1) ** 0.7
+    k = int(0.004 * SR); x = np.convolve(x, np.hanning(max(3, k // 12)) / np.hanning(max(3, k // 12)).sum(), "same"); return _norm(np.tanh(1.6 * x))
+
+
 HIT_SYNTH = {"clink": clink, "clatter": clatter, "hammer": hammer, "creak": creak, "thud": thud, "collapse": collapse, "quake": quake, "glass": glass, "crash": crash, "wood_crash": wood_crash,
        "car_crash": car_crash, "pop": pop, "clunk": clunk, "lid": lid, "clang": clang, "slam": slam, "strike": strike, "flame": flame, "rip": rip, "tape": tape, "crumple": crumple,
        "zipper": zipper, "burp": burp, "tv_on": tv_on, "tv_off": tv_off, "power_down": power_down, "power_up": power_up, "zap": zap, "ding": ding, "shop_bell": shop_bell, "beep2": beep2,
        "wrong": wrong, "cash": cash, "horn": horn, "speaker": speaker, "slide_open": slide_open, "shutter": shutter, "bells": bells, "fall_whistle": fall_whistle, "flop": flop,
        "salt": salt, "bark": bark, "boing": boing, "gasp": gasp, "sparkle": S.sparkle, "splash": lambda s: _norm(S.splash(s)), "whoosh": lambda s: _norm(S.whoosh(s, 0.45)), "gavel": lambda s: _norm(S.knock(s)), "jingle": jingle, "feedback": feedback, "stretch": stretch,
-       "crunch": lambda seed: _foley("crunch", seed)}
+       "crunch": lambda seed: _foley("crunch", seed), "scribble": lambda seed: _foley("scribble", seed), "scratch": lambda seed: scratch(seed)}
 LOOP_SYNTH = {"rattle": rattle, "scrape": scrape, "diesel": diesel, "rotor": rotor, "fire": fire, "sizzle": sizzle, "slurp": slurp, "water": water, "birds": birds, "waves": waves, "belt": belt,
         "jet": jet, "alarm": alarm, "static": static, "vacuum": vacuum, "purr": purr, "siren": siren, "paper": crackle_paper, "printer": printer, "gulls": gulls, "club_bass": club_bass, "crickets": night, "tick": tick, "snore": snore, "cheer": cheer, "crowd_laugh": crowd_laugh, "screams": screams, "sobs": sobs}
 TAKES = {   # nombre: tomas grabadas [(toma, segundo, volumen)] y síntesis que se le suma
@@ -748,6 +759,31 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
         return [("club_bass", 0.0, 0.26, None)]
     if kind == "news_desk":
         return [("jingle", 0.0, 0.34)]
+    # la barbacoa del barrio (26-12-2026, Pieces12.ts): los tiempos son los de cada pieza
+    if kind == "neighbor_file":
+        return [("paper", 0.0, 0.22, 0.28), ("scribble", 0.3, 0.42)]
+    if kind == "stuff_fridge":
+        if g("burst"):
+            return [("boing", 0.0, 0.34), ("clatter", 0.06, 0.4), ("clang", 0.42, 0.16), ("clatter", 0.62, 0.3)]
+        return [c for t in (0.36, 0.84, 1.32) if t < dur - 0.1 for c in (("creak", t, 0.3), ("clink", t + 0.08, 0.16))]
+    if kind == "salad_close":
+        return [("flop", 0.24 + 0.055 * i, 0.2 if i % 2 else 0.26) for i in range(0, 12, 2)]
+    if kind == "record_stop":
+        return [("scratch", float(g("at", 0.16)) - 0.04, 0.6), ("clunk", float(g("at", 0.16)) + 0.44, 0.24)]
+    if kind == "dog_leaves":
+        return [("tick", float(g("at", 0.25)), 0.2, None)]
+    if kind == "eulogy_page":
+        return [("gavel", float(g("at", 0.12)) + 0.14 + float(g("step", 0.42)) * i, 0.42) for i in range(3)]
+    if kind == "bring_list":
+        return [("gavel", float(g("at", 0.55)) + 0.14, 0.5)]
+    if kind == "family_tree":
+        return [("pop", 0.12 + 0.04 * i, 0.1) for i in range(0, 6, 2)] + [("tape", float(g("at", 0.32)) - 0.1, 0.24), ("gavel", float(g("at", 0.32)) + 0.13, 0.4)]
+    if kind == "tumbleweed":   # el viento del Oeste y las ramitas en cada bote
+        return [("whoosh", 0.05, 0.22), ("whoosh", 1.0, 0.18)] + [("crumple", 3.1416 / 4.6 * i, 0.12) for i in range(1, 3)]
+    if kind == "tray_below":
+        return [("whoosh", 0.05, 0.24)]
+    if kind == "flash_cam":
+        return [("shutter", float(g("at", 0.5)), 0.5)]
     return []
 
 
@@ -798,6 +834,8 @@ def beat_cues(b: dict, bg: str, dur: float, before: str = "") -> list[Cue]:
             out += [("salt", 0.24 + 2 * math.pi / SALT_W * n, 0.26) for n in range(9)]
         elif pose == "finger_pull":
             pass   # la puerta ya suena
+        if m.get("prop") == "plate_tower":   # cada plato que cae en la pila (= Props28.PLATES)
+            out += [("clink", PLATES["at"] + PLATES["step"] * i, 0.24 + 0.02 * i) for i in range(PLATES["n"] - PLATES["first"])]
         bl = m.get("belly")
         if isinstance(bl, list) and bl[1] > bl[0]:   # la tripa que se llena: goma que se estira y un «boing» al acabar
             out += [("stretch", 0.12, 0.2), ("boing", 0.12 + (float(bl[2]) if len(bl) > 2 else 1.2), 0.16)]

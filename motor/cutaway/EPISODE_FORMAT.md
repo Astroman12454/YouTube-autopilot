@@ -9,6 +9,9 @@ python -m cutaway.engine.run episodes/<id>.json --voice kokoro # vídeo completo
 python -m pytest cutaway/tests -q                             # valida todos los episodios del repo
 ```
 
+
+> Campos nuevos del beat (26-12-2026, detalle en `NORMAS.md` §25): `photo`, `music: "stop"`, `hit`, `tag`; en la mascota, `mark: false`; en la escena, `pause_before`. Para ver el ritmo antes del render: `scripts/dev/animatica.py`.
+
 ## Reglas editoriales (las comprueba el validador)
 - Inglés de EE. UU. 60–190 palabras en total (objetivo: 110–150 → 45–65 s). Escena: 3–40 palabras. Gancho (escena 1): ≤ 22 palabras.
 - Cada escena que afirma un hecho lleva `claim_ids`; cada claim, `source_ids` de `sources` (https). Solo `"framing": true` puede ir sin claims

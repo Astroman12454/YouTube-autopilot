@@ -1,0 +1,800 @@
+{
+ "episode_id": "2026-12-27-the-cookout-01-en",
+ "title": "What If You're the Only White Guy at the Cookout?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Idea de Luis (26-12): recién mudado, el único blanco de la manzana, día a día; los vecinos le adoptan y el ridículo es él; bucle con Gary",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "secondary",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're the only white guy on the block. You wave at everybody. Miss Loretta already knows your blood type.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ckblock",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE ONLY WHITE GUY",
+      "hi": "ON THE BLOCK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "scared",
+        "prop": "moving_box",
+        "mark": false
+       }
+      ],
+      "on": "only",
+      "bg": "toon_ckblock",
+      "tag": "DAY 1"
+     },
+     {
+      "head": "YOU WAVE AT",
+      "hi": "EVERYBODY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "on": "wave",
+      "bg": "toon_ckwave",
+      "tag": "DAY 1"
+     },
+     {
+      "head": "",
+      "hi": "MISS LORETTA",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "loretta",
+        "pose": "sit",
+        "mood": "smug",
+        "x": 0.5,
+        "prop": "hand_fan"
+       }
+      ],
+      "on": "Loretta",
+      "bg": "toon_ckporch",
+      "tag": "DAY 1"
+     },
+     {
+      "head": "KNOWS YOUR",
+      "hi": "BLOOD TYPE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "blood",
+      "bg": "toon_ckfile",
+      "insert": "neighbor_file",
+      "nudge": false,
+      "tag": "DAY 1",
+      "sting": "intriga"
+     }
+    ]
+   },
+   "seen": {
+    "block": "porch_house"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Day two. Every neighbor brings you a plate. Your fridge won't close.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ckplates",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "EVERY NEIGHBOR",
+      "hi": "BRINGS A PLATE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "happy",
+        "prop": "plate_tower"
+       }
+      ],
+      "on": "neighbor",
+      "bg": "toon_ckplates",
+      "tag": "DAY 2",
+      "vista": 1.3
+     },
+     {
+      "head": "YOUR FRIDGE",
+      "hi": "WON'T CLOSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.36,
+        "pose": "shove",
+        "mood": "angry"
+       }
+      ],
+      "on": "fridge",
+      "bg": "toon_ckfridge",
+      "tag": "DAY 2"
+     },
+     {
+      "head": "",
+      "hi": "WON'T CLOSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "close",
+      "bg": "toon_ckburst",
+      "tag": "DAY 2"
+     }
+    ]
+   },
+   "seen": {
+    "plate": "plate_tower",
+    "fridge": "stuff_fridge"
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Day five. You say thank you with potato salad. It has marshmallows.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ckcook",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU SAY",
+      "hi": "THANK YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "give",
+        "mood": "love",
+        "prop": "salad_plain",
+        "mark": false
+       }
+      ],
+      "on": "thank",
+      "bg": "toon_ckcook",
+      "crowd": "dance:8",
+      "crowd_cast": [
+       "otis",
+       "loretta",
+       "denise",
+       "marcus",
+       "tanya",
+       "bernice",
+       "odessa",
+       "nia"
+      ],
+      "tag": "DAY 5",
+      "sting": false
+     },
+     {
+      "head": "WITH",
+      "hi": "POTATO SALAD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "give",
+        "mood": "happy",
+        "prop": "salad_plain"
+       }
+      ],
+      "on": "potato",
+      "bg": "toon_ckcook",
+      "cam": "prop",
+      "crowd": "dance:8",
+      "crowd_cast": [
+       "otis",
+       "loretta",
+       "denise",
+       "marcus",
+       "tanya",
+       "bernice",
+       "odessa",
+       "nia"
+      ],
+      "tag": "DAY 5",
+      "hit": true,
+      "sting": false
+     },
+     {
+      "head": "IT HAS",
+      "hi": "MARSHMALLOWS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "marshmallows",
+      "bg": "toon_cksalad",
+      "insert": "salad_close",
+      "nudge": false,
+      "tag": "DAY 5"
+     }
+    ]
+   },
+   "seen": {
+    "salad": "salad_plain"
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The music stops. Baby... who hurt you?",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ckdisc",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "THE MUSIC",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "music",
+      "bg": "toon_ckdisc",
+      "insert": "record_stop",
+      "tag": "DAY 5",
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "STOPS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "scared",
+        "prop": "salad_bowl",
+        "mark": false
+       }
+      ],
+      "on": "stops",
+      "bg": "toon_ckstare",
+      "tag": "DAY 5",
+      "music": false
+     },
+     {
+      "head": "BABY…",
+      "hi": "WHO HURT YOU?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stand",
+        "mood": "sad",
+        "prop": "salad_bowl"
+       },
+       {
+        "type": "mascot",
+        "who": "loretta",
+        "pose": "pat",
+        "mood": "sad",
+        "x": 0.7
+       }
+      ],
+      "on": "Baby",
+      "bg": "toon_ckhurt",
+      "tag": "DAY 5",
+      "music": false,
+      "pause": 0.7
+     }
+    ]
+   },
+   "hard_cut": true,
+   "says": [
+    {
+     "who": "loretta",
+     "text": "Baby... who hurt you?"
+    }
+   ],
+   "figurative": [
+    "hurt"
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "Day six. They bury it. The eulogy is brutal.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ckgrave",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "",
+      "hi": "THEY BURY IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "plead",
+        "mood": "cry",
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#1d1d22"
+        }
+       }
+      ],
+      "on": "bury",
+      "bg": "toon_ckgrave",
+      "weather": "rain",
+      "tag": "DAY 6",
+      "shows": "funeral",
+      "vista": 1.28
+     },
+     {
+      "head": "THE EULOGY",
+      "hi": "IS BRUTAL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "cry"
+       }
+      ],
+      "on": "eulogy",
+      "bg": "toon_ckeulogy",
+      "insert": "eulogy_page",
+      "nudge": false,
+      "tag": "DAY 6",
+      "weather": "rain"
+     }
+    ],
+    "tune": "entierro"
+   },
+   "seen": {
+    "eulogy": "eulogy_page"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Week two. You're only allowed to bring ice. You hold it like a newborn.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cklist",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU CAN ONLY",
+      "hi": "BRING ICE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "sad"
+       }
+      ],
+      "on": "allowed",
+      "bg": "toon_cklist",
+      "insert": "bring_list",
+      "nudge": false,
+      "tag": "WEEK 2"
+     },
+     {
+      "head": "YOU HOLD IT",
+      "hi": "LIKE A NEWBORN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cradle",
+        "mood": "love",
+        "prop": "ice_baby"
+       }
+      ],
+      "on": "hold",
+      "bg": "toon_ckice",
+      "tag": "WEEK 2",
+      "shows": "birth",
+      "sting": false
+     }
+    ],
+    "tune": "nana"
+   },
+   "seen": {
+    "ice": "bring_list"
+   },
+   "pause_before": 0.5
+  },
+  {
+   "id": "s7",
+   "narration": "Week four. Three grandmas ask whose mac and cheese is the best. You answer.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cktrio",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "",
+      "hi": "THREE GRANDMAS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "scared"
+       }
+      ],
+      "on": "grandmas",
+      "bg": "toon_cktrio",
+      "insert": "actor",
+      "time_of_day": "sunset",
+      "tag": "WEEK 4"
+     },
+     {
+      "head": "WHOSE MAC & CHEESE",
+      "hi": "IS THE BEST?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "sit",
+        "mood": "scared",
+        "mark": false
+       }
+      ],
+      "on": "whose",
+      "bg": "toon_ckyardseat",
+      "time_of_day": "sunset",
+      "tag": "WEEK 4",
+      "vista": 1.2,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "YOU ANSWER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "point",
+        "mood": "scared",
+        "dir": -1,
+        "mark": false
+       }
+      ],
+      "on": "answer",
+      "bg": "toon_ckyardrun",
+      "time_of_day": "sunset",
+      "tag": "WEEK 4",
+      "crowd": "flee:10",
+      "weather": "storm",
+      "sting": "dun"
+     }
+    ],
+    "tune": "duelo"
+   },
+   "seen": {
+    "grandmas": "actor",
+    "cheese": "actor"
+   },
+   "pause_before": 0.35
+  },
+  {
+   "id": "s8",
+   "narration": "Month three. You get the family reunion T-shirt. You're not family. You're front row.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ckshirt",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU GET THE",
+      "hi": "REUNION T-SHIRT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "plead",
+        "mood": "cry"
+       },
+       {
+        "type": "mascot",
+        "who": "loretta",
+        "pose": "give",
+        "mood": "happy",
+        "x": 0.7,
+        "prop": "reunion_tee"
+       }
+      ],
+      "on": "get",
+      "bg": "toon_ckshirt",
+      "tag": "MONTH 3"
+     },
+     {
+      "head": "THE REUNION",
+      "hi": "T-SHIRT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "flex",
+        "mood": "cry",
+        "outfit": {
+         "kind": "tee"
+        }
+       },
+       {
+        "type": "mascot",
+        "who": "loretta",
+        "pose": "clap",
+        "mood": "happy",
+        "x": 0.7
+       }
+      ],
+      "on": "T-shirt",
+      "bg": "toon_ckshirt",
+      "tag": "MONTH 3",
+      "hit": true,
+      "sting": false
+     },
+     {
+      "head": "YOU'RE",
+      "hi": "NOT FAMILY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock",
+        "outfit": {
+         "kind": "tee"
+        }
+       }
+      ],
+      "on": "not",
+      "bg": "toon_cktree",
+      "insert": "family_tree",
+      "nudge": false,
+      "tag": "MONTH 3"
+     },
+     {
+      "head": "YOU'RE",
+      "hi": "FRONT ROW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "lie",
+        "mood": "smug",
+        "outfit": {
+         "kind": "tee"
+        }
+       }
+      ],
+      "on": "front",
+      "bg": "toon_ckphoto",
+      "tag": "MONTH 3",
+      "vista": 1.3,
+      "photo": "JOHNSON FAMILY REUNION"
+     }
+    ]
+   },
+   "seen": {
+    "shirt": "reunion_tee",
+    "family": "family_tree"
+   },
+   "pause_before": 0.6
+  },
+  {
+   "id": "s9",
+   "narration": "Then Gary moves in. Hi! I brought potato salad!",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ckgary",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THEN GARY",
+      "hi": "MOVES IN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "stand",
+        "mood": "happy",
+        "x": 0.5,
+        "prop": "moving_box_gary"
+       }
+      ],
+      "on": "Gary",
+      "bg": "toon_ckgary",
+      "tag": "GARY'S DAY 1"
+     },
+     {
+      "head": "I BROUGHT",
+      "hi": "POTATO SALAD!",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "give",
+        "mood": "happy",
+        "x": 0.5,
+        "prop": "salad_bears"
+       }
+      ],
+      "on": "brought",
+      "bg": "toon_ckgary",
+      "tag": "GARY'S DAY 1",
+      "sting": "fail"
+     }
+    ]
+   },
+   "hard_cut": true,
+   "pause_before": 0.5,
+   "says": [
+    {
+     "who": "secondary",
+     "text": "Hi! I brought potato salad!"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "You put a hand on his shoulder, and you whisper—",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ckwhisper",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A HAND ON",
+      "hi": "HIS SHOULDER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "pat",
+        "mood": "sad",
+        "outfit": {
+         "kind": "tee"
+        },
+        "hat": "sunglasses"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "stand",
+        "mood": "happy",
+        "x": 0.7
+       }
+      ],
+      "on": "hand",
+      "bg": "toon_ckwhisper",
+      "tag": "GARY'S DAY 1"
+     },
+     {
+      "head": "AND YOU",
+      "hi": "WHISPER…",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "whisper",
+        "mood": "sad",
+        "outfit": {
+         "kind": "tee"
+        },
+        "mark": false
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "stand",
+        "mood": "confused",
+        "x": 0.68
+       }
+      ],
+      "on": "whisper",
+      "bg": "toon_ckwhisper",
+      "nudge": false,
+      "tag": "GARY'S DAY 1"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿Qué llevarías tú a la barbacoa?; la ensaladilla con nubes de azúcar y a quién señaló",
+ "tune": "barbacoa"
+}

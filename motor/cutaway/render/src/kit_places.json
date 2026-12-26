@@ -58852,6 +58852,3010 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.06,
+     -0.2
+    ],
+    [
+     -0.25,
+     -0.06,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     -0.4
+    ]
+   ],
+   "name": "ckblock",
+   "desc": "a colorful block of porch houses, a moving truck, the whole neighborhood frozen staring at him: a man with a spatula, a man watering his own shoes, a kid and a dog",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -7.6,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -7.85,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -7.6,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "street_strip",
+     0,
+     0,
+     0,
+     {
+      "z": 3.95,
+      "d": 3.3,
+      "cx": -0.6
+     }
+    ],
+    [
+     "moving_van",
+     -4.5,
+     -1.7,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -1.05,
+     0.95,
+     0.6,
+     {
+      "who": "otis",
+      "pose": "stand",
+      "mood": "shock",
+      "still": 2.0,
+      "prop": "spatula",
+      "near": -1.05
+     }
+    ],
+    [
+     "actor",
+     1.12,
+     0.75,
+     -0.6,
+     {
+      "who": "marcus",
+      "pose": "stand",
+      "mood": "shock",
+      "prop": "garden_hose",
+      "near": 1.12
+     }
+    ],
+    [
+     "actor",
+     0.66,
+     1.55,
+     -0.35,
+     {
+      "who": "nia",
+      "pose": "stand",
+      "mood": "confused",
+      "near": 0.66
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     1.62,
+     0.9,
+     {
+      "who": "dog",
+      "pose": "stand",
+      "mood": "confused",
+      "near": -0.62
+     }
+    ],
+    [
+     "actor",
+     1.75,
+     -1.1,
+     -0.4,
+     {
+      "who": "tanya",
+      "pose": "stand",
+      "mood": "shock",
+      "still": 1.2
+     }
+    ],
+    [
+     "actor",
+     -1.05,
+     -5.75,
+     0.1,
+     {
+      "who": "loretta",
+      "pose": "stand",
+      "mood": "smug",
+      "y": 0.42,
+      "prop": "hand_fan"
+     }
+    ],
+    [
+     "actor",
+     0.98,
+     -5.7,
+     -0.1,
+     {
+      "who": "bernice",
+      "pose": "stand",
+      "mood": "shock",
+      "y": 0.42,
+      "still": 1.0
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.06,
+     -0.2
+    ],
+    [
+     -0.25,
+     -0.06,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     -0.4
+    ]
+   ],
+   "name": "ckwave",
+   "desc": "the same block, everybody keeps staring at him, only the little girl waves back and the dog wags its tail",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -7.6,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -7.85,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -7.6,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "street_strip",
+     0,
+     0,
+     0,
+     {
+      "z": 3.95,
+      "d": 3.3,
+      "cx": -0.6
+     }
+    ],
+    [
+     "moving_van",
+     -4.5,
+     -1.7,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -1.05,
+     0.95,
+     0.6,
+     {
+      "who": "otis",
+      "pose": "stand",
+      "mood": "confused",
+      "still": 2.0,
+      "prop": "spatula",
+      "near": -1.05
+     }
+    ],
+    [
+     "actor",
+     1.3,
+     0.45,
+     -0.6,
+     {
+      "who": "marcus",
+      "pose": "stand",
+      "mood": "confused",
+      "prop": "garden_hose",
+      "near": 1.3
+     }
+    ],
+    [
+     "actor",
+     0.74,
+     1.6,
+     -0.35,
+     {
+      "who": "nia",
+      "pose": "wave",
+      "mood": "happy",
+      "near": 0.74
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     1.7,
+     0.9,
+     {
+      "who": "dog",
+      "pose": "cheer",
+      "mood": "happy",
+      "near": -0.62
+     }
+    ],
+    [
+     "actor",
+     1.9,
+     -1.4,
+     -0.4,
+     {
+      "who": "tanya",
+      "pose": "cross_arms",
+      "mood": "confused"
+     }
+    ],
+    [
+     "actor",
+     -1.05,
+     -5.75,
+     0.1,
+     {
+      "who": "loretta",
+      "pose": "stand",
+      "mood": "smug",
+      "y": 0.42,
+      "prop": "hand_fan"
+     }
+    ],
+    [
+     "actor",
+     1.35,
+     -5.7,
+     -0.1,
+     {
+      "who": "bernice",
+      "pose": "cross_arms",
+      "mood": "confused",
+      "y": 0.42
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.06,
+     -0.2
+    ],
+    [
+     -0.25,
+     -0.06,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     -0.4
+    ]
+   ],
+   "name": "ckporch",
+   "desc": "Miss Loretta's front porch, flower baskets, her rocking chair",
+   "props": [
+    [
+     "porch_house",
+     0,
+     0.1200000000000001,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14,
+      "low": true
+     }
+    ],
+    [
+     "porch_house",
+     -6.4,
+     -1.73,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     6.4,
+     -1.73,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "ckfile",
+   "desc": "close-up of Miss Loretta's notebook: a drawing of the new guy and everything she already knows about him, his blood type circled in red",
+   "props": [
+    [
+     "porch_house",
+     0,
+     -5.4,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14,
+      "low": true
+     }
+    ],
+    [
+     "neighbor_file",
+     0,
+     -1.0,
+     0,
+     {
+      "focus": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.06,
+     -0.2
+    ],
+    [
+     -0.25,
+     -0.06,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     -0.4
+    ]
+   ],
+   "name": "ckplates",
+   "desc": "his front steps, a line of smiling neighbors, each one gives him a plate covered in foil",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -7.6,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -7.85,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -7.6,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "street_strip",
+     0,
+     0,
+     0,
+     {
+      "z": 3.95,
+      "d": 3.3,
+      "cx": -0.6
+     }
+    ],
+    [
+     "actor",
+     0.98,
+     2.27,
+     -0.85,
+     {
+      "who": "denise",
+      "pose": "give",
+      "mood": "happy",
+      "prop": "foil_plate",
+      "near": 0.98
+     }
+    ],
+    [
+     "actor",
+     1.52,
+     0.35,
+     -0.6,
+     {
+      "who": "deejay",
+      "pose": "give",
+      "mood": "happy",
+      "prop": "foil_plate",
+      "keep": true
+     }
+    ],
+    [
+     "actor",
+     -0.98,
+     2.22,
+     0.85,
+     {
+      "who": "otis",
+      "pose": "give",
+      "mood": "happy",
+      "prop": "foil_plate",
+      "near": -0.98
+     }
+    ],
+    [
+     "actor",
+     -1.5,
+     0.5,
+     0.6,
+     {
+      "who": "tanya",
+      "pose": "give",
+      "mood": "happy",
+      "prop": "foil_plate",
+      "keep": true
+     }
+    ],
+    [
+     "actor",
+     0.78,
+     -0.35,
+     -0.2,
+     {
+      "who": "bernice",
+      "pose": "give",
+      "mood": "happy",
+      "prop": "foil_plate",
+      "hat": "visor",
+      "keep": true
+     }
+    ],
+    [
+     "actor",
+     -0.74,
+     -0.45,
+     0.2,
+     {
+      "who": "marcus",
+      "pose": "give",
+      "mood": "happy",
+      "prop": "foil_plate",
+      "keep": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#ffe6b0",
+   "side": "#f6d690",
+   "floor": "#d8a878",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.06,
+     -0.2
+    ],
+    [
+     -0.25,
+     -0.06,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     -0.4
+    ]
+   ],
+   "name": "ckfridge",
+   "desc": "his kitchen, the fridge is packed with foil plates to the top and the door does not close",
+   "props": [
+    [
+     "stuff_fridge",
+     0.8,
+     -0.12,
+     0,
+     {
+      "near": 0.8,
+      "nz": -0.72,
+      "grip": 0.42
+     }
+    ],
+    [
+     "kitchen_run",
+     -2.0,
+     -2.6
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#ffe6b0",
+   "side": "#f6d690",
+   "floor": "#d8a878",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.06,
+     -0.2
+    ],
+    [
+     -0.25,
+     -0.06,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     -0.4
+    ]
+   ],
+   "name": "ckburst",
+   "desc": "his kitchen, the fridge bursts open and the plates fly out",
+   "props": [
+    [
+     "stuff_fridge",
+     0.98,
+     -0.12,
+     0,
+     {
+      "near": 0.98,
+      "nz": -0.72,
+      "grip": 0.42,
+      "burst": true
+     }
+    ],
+    [
+     "kitchen_run",
+     -2.0,
+     -2.6
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.06,
+     -0.2
+    ],
+    [
+     -0.25,
+     -0.06,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     -0.4
+    ]
+   ],
+   "name": "ckcook",
+   "desc": "the block cookout: bunting, a long table full of food, a grill and a DJ, everybody dances",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -8.4,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -8.65,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -8.4,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "bunting",
+     0,
+     -1.4,
+     0,
+     {
+      "w": 7.6
+     }
+    ],
+    [
+     "food_spread",
+     -1.0,
+     -0.55,
+     0,
+     {
+      "w": 2.7,
+      "lemonade": 0.98
+     }
+    ],
+    [
+     "grill",
+     -3.5,
+     -0.3,
+     0.3
+    ],
+    [
+     "dj_table",
+     1.9,
+     -2.5,
+     -0.12,
+     {}
+    ],
+    [
+     "actor",
+     1.95,
+     -3.2,
+     -0.1,
+     {
+      "who": "deejay",
+      "pose": "dance",
+      "mood": "happy",
+      "hat": "headphones"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "cksalad",
+   "desc": "close-up of his potato salad on a checkered tablecloth, marshmallows fall on top of it",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -9.6,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -9.85,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -9.6,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "bunting",
+     0,
+     -3.4,
+     0,
+     {
+      "w": 7.6
+     }
+    ],
+    [
+     "salad_close",
+     0,
+     -1.0,
+     0,
+     {
+      "focus": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "ckdisc",
+   "desc": "close-up of the record: a hand stops it and the needle jumps",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -9.6,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -9.85,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -9.6,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "bunting",
+     0,
+     -3.4,
+     0,
+     {
+      "w": 7.6
+     }
+    ],
+    [
+     "record_stop",
+     0,
+     -1.0,
+     0,
+     {
+      "focus": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.06,
+     -0.2
+    ],
+    [
+     -0.25,
+     -0.06,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     -0.4
+    ]
+   ],
+   "name": "ckstare",
+   "desc": "the block cookout, frozen: everybody stares at him with the cup halfway, the DJ too, and the dog walks away with a suitcase",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -8.4,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -8.65,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -8.4,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "bunting",
+     0,
+     -1.4,
+     0,
+     {
+      "w": 7.6
+     }
+    ],
+    [
+     "food_spread",
+     -1.0,
+     -0.55,
+     0,
+     {
+      "w": 2.7,
+      "lemonade": 0.98
+     }
+    ],
+    [
+     "grill",
+     -3.5,
+     -0.3,
+     0.3
+    ],
+    [
+     "dj_table",
+     1.9,
+     -2.5,
+     -0.12,
+     {
+      "stop": true
+     }
+    ],
+    [
+     "actor",
+     1.95,
+     -3.2,
+     -0.1,
+     {
+      "who": "deejay",
+      "pose": "stand",
+      "mood": "shock",
+      "hat": "headphones",
+      "still": 1.0
+     }
+    ],
+    [
+     "dog_leaves",
+     0.6,
+     1.75,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -1.0,
+     1.35,
+     0.6,
+     {
+      "who": "otis",
+      "pose": "stand",
+      "mood": "disgust",
+      "still": 2.0,
+      "prop": "spatula",
+      "near": -1.0
+     }
+    ],
+    [
+     "actor",
+     1.08,
+     1.0,
+     -0.6,
+     {
+      "who": "denise",
+      "pose": "stand",
+      "mood": "shock",
+      "still": 1.0,
+      "prop": "cup",
+      "near": 1.08
+     }
+    ],
+    [
+     "actor",
+     -1.6,
+     0.35,
+     0.45,
+     {
+      "who": "tanya",
+      "pose": "stand",
+      "mood": "shock",
+      "still": 1.4,
+      "prop": "cup"
+     }
+    ],
+    [
+     "actor",
+     1.75,
+     0.1,
+     -0.45,
+     {
+      "who": "marcus",
+      "pose": "stand",
+      "mood": "disgust",
+      "still": 1.4,
+      "prop": "cup"
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     0.35,
+     -0.2,
+     {
+      "who": "odessa",
+      "pose": "stand",
+      "mood": "shock",
+      "still": 0.8,
+      "hat": "sunhat"
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.3,
+     0.2,
+     {
+      "who": "bernice",
+      "pose": "stand",
+      "mood": "shock",
+      "still": 0.8,
+      "hat": "visor"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.06,
+     -0.2
+    ],
+    [
+     -0.25,
+     -0.06,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     -0.4
+    ]
+   ],
+   "name": "ckhurt",
+   "desc": "the block cookout, silence, the neighbors look at each other behind",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -8.4,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -8.65,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -8.4,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "bunting",
+     0,
+     -1.4,
+     0,
+     {
+      "w": 7.6
+     }
+    ],
+    [
+     "food_spread",
+     -1.0,
+     -0.55,
+     0,
+     {
+      "w": 2.7,
+      "lemonade": 0.98
+     }
+    ],
+    [
+     "grill",
+     -3.5,
+     -0.3,
+     0.3
+    ],
+    [
+     "actor",
+     -1.75,
+     0.3,
+     0.45,
+     {
+      "who": "otis",
+      "pose": "stand",
+      "mood": "sad",
+      "still": 1.4
+     }
+    ],
+    [
+     "actor",
+     1.95,
+     0.2,
+     -0.45,
+     {
+      "who": "marcus",
+      "pose": "cover",
+      "mood": "sad"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#5fa84a",
+   "floor": "#5fa84a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.06,
+     -0.2
+    ],
+    [
+     -0.25,
+     -0.06,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     -0.4
+    ]
+   ],
+   "name": "ckgrave",
+   "desc": "a funeral in the rain: a tiny coffin with the potato salad inside, a tombstone that says R.I.P. POTATO SALAD 3:00 PM 3:01 PM, the neighbors dressed in black",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -9.2,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -9.45,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -9.2,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "salad_grave",
+     0.62,
+     1.62,
+     0,
+     {
+      "near": 0.72,
+      "nz": -0.85
+     }
+    ],
+    [
+     "actor",
+     -1.5,
+     0.9,
+     0.4,
+     {
+      "who": "otis",
+      "pose": "stand",
+      "mood": "sad",
+      "mourn": true,
+      "prop": "book",
+      "keep": true
+     }
+    ],
+    [
+     "actor",
+     -1.0,
+     -0.5,
+     0.2,
+     {
+      "who": "loretta",
+      "pose": "cover",
+      "mood": "cry",
+      "mourn": true,
+      "keep": true
+     }
+    ],
+    [
+     "actor",
+     1.72,
+     0.9,
+     -0.4,
+     {
+      "who": "deejay",
+      "pose": "stand",
+      "mood": "sad",
+      "mourn": true,
+      "prop": "umbrella",
+      "keep": true
+     }
+    ],
+    [
+     "actor",
+     1.5,
+     -0.6,
+     -0.25,
+     {
+      "who": "bernice",
+      "pose": "cover",
+      "mood": "cry",
+      "mourn": true,
+      "keep": true
+     }
+    ],
+    [
+     "actor",
+     2.25,
+     -0.5,
+     -0.4,
+     {
+      "who": "marcus",
+      "pose": "stand",
+      "mood": "sad",
+      "mourn": true,
+      "keep": true
+     }
+    ],
+    [
+     "actor",
+     -2.1,
+     -0.4,
+     0.4,
+     {
+      "who": "tanya",
+      "pose": "stand",
+      "mood": "sad",
+      "mourn": true,
+      "prop": "umbrella",
+      "keep": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#5fa84a",
+   "floor": "#5fa84a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "ckeulogy",
+   "desc": "close-up of the eulogy: it had no salt, it had no pepper, it had no friends",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -11.0,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -11.25,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -11.0,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "eulogy_page",
+     0,
+     -1.0,
+     0,
+     {
+      "focus": true,
+      "at": 0.02,
+      "step": 0.3
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "cklist",
+   "desc": "close-up of the cookout list: everybody brings a dish, Earl brings a bag of ice and nothing else",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -9.6,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -9.85,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -9.6,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "bunting",
+     0,
+     -3.4,
+     0,
+     {
+      "w": 7.6
+     }
+    ],
+    [
+     "bring_list",
+     0,
+     -1.0,
+     0,
+     {
+      "focus": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.06,
+     -0.2
+    ],
+    [
+     -0.25,
+     -0.06,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     -0.4
+    ]
+   ],
+   "name": "ckice",
+   "desc": "the cookout goes quiet, the neighbors tiptoe around him so they don't wake up the ice",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -8.4,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -8.65,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -8.4,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "bunting",
+     0,
+     -1.4,
+     0,
+     {
+      "w": 7.6
+     }
+    ],
+    [
+     "food_spread",
+     -1.0,
+     -0.55,
+     0,
+     {
+      "w": 2.7,
+      "lemonade": 0.98
+     }
+    ],
+    [
+     "grill",
+     -3.5,
+     -0.3,
+     0.3
+    ],
+    [
+     "dj_table",
+     1.9,
+     -2.5,
+     -0.12,
+     {}
+    ],
+    [
+     "actor",
+     1.95,
+     -3.2,
+     -0.1,
+     {
+      "who": "deejay",
+      "pose": "dance",
+      "mood": "happy",
+      "hat": "headphones"
+     }
+    ],
+    [
+     "actor",
+     -1.05,
+     1.9200000000000002,
+     0.6,
+     {
+      "who": "denise",
+      "pose": "plead",
+      "mood": "love",
+      "near": -1.05
+     }
+    ],
+    [
+     "actor",
+     1.05,
+     1.87,
+     0.15,
+     {
+      "who": "marcus",
+      "pose": "sneak",
+      "mood": "happy",
+      "near": 1.05
+     }
+    ],
+    [
+     "actor",
+     1.6,
+     0.7,
+     -0.4,
+     {
+      "who": "otis",
+      "pose": "stand",
+      "mood": "love"
+     }
+    ],
+    [
+     "actor",
+     -1.65,
+     0.7,
+     0.4,
+     {
+      "who": "tanya",
+      "pose": "stand",
+      "mood": "love"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "cktrio",
+   "desc": "a western duel at the cookout: three grandmas side by side, each one with her tray of mac and cheese, a tumbleweed rolls by",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -9.6,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -9.85,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -9.6,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "bunting",
+     0,
+     -4.4,
+     0,
+     {
+      "w": 7.6
+     }
+    ],
+    [
+     "tumbleweed",
+     0,
+     -0.35,
+     0,
+     {
+      "x0": -2.1,
+      "v": 1.75
+     }
+    ],
+    [
+     "actor",
+     0,
+     -1.0,
+     0,
+     {
+      "who": "loretta",
+      "pose": "stand",
+      "mood": "angry",
+      "prop": "mac_tray",
+      "focus": true,
+      "fd": 6.6,
+      "fy": 1.12
+     }
+    ],
+    [
+     "actor",
+     -0.98,
+     -1.15,
+     0.12,
+     {
+      "who": "bernice",
+      "pose": "stand",
+      "mood": "angry",
+      "prop": "mac_tray_blue",
+      "hat": "visor"
+     }
+    ],
+    [
+     "actor",
+     0.98,
+     -1.15,
+     -0.12,
+     {
+      "who": "odessa",
+      "pose": "stand",
+      "mood": "angry",
+      "prop": "mac_tray_green",
+      "hat": "sunhat"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.06,
+     -0.2
+    ],
+    [
+     -0.25,
+     -0.06,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     -0.4
+    ]
+   ],
+   "name": "ckyardseat",
+   "desc": "he sits in his own folding chair with a canopy that says EARL, three trays of mac and cheese in his face: one from each side and one from below",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -8.4,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -8.65,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -8.4,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "bunting",
+     0,
+     -2.4,
+     0,
+     {
+      "w": 7.6
+     }
+    ],
+    [
+     "chair_canopy",
+     0,
+     2.47,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -1.05,
+     2.02,
+     0.95,
+     {
+      "who": "bernice",
+      "pose": "give",
+      "mood": "angry",
+      "prop": "mac_tray_blue",
+      "hat": "visor",
+      "keep": true
+     }
+    ],
+    [
+     "actor",
+     1.1,
+     2.0700000000000003,
+     -0.35,
+     {
+      "who": "odessa",
+      "pose": "give",
+      "mood": "angry",
+      "prop": "mac_tray_green",
+      "hat": "sunhat",
+      "keep": true
+     }
+    ],
+    [
+     "tray_below",
+     0,
+     3.47,
+     0,
+     {
+      "nz": 1.0
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.06,
+     -0.2
+    ],
+    [
+     -0.25,
+     -0.06,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     -0.4
+    ]
+   ],
+   "name": "ckyardrun",
+   "desc": "he points at one of the trays: the two other grandmas gasp and the whole yard runs away",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -8.4,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -8.65,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -8.4,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "bunting",
+     0,
+     -1.4,
+     0,
+     {
+      "w": 7.6
+     }
+    ],
+    [
+     "food_spread",
+     -1.0,
+     -0.55,
+     0,
+     {
+      "w": 2.7,
+      "lemonade": 0.98
+     }
+    ],
+    [
+     "grill",
+     -3.5,
+     -0.3,
+     0.3
+    ],
+    [
+     "actor",
+     -1.05,
+     2.1700000000000004,
+     0.75,
+     {
+      "who": "bernice",
+      "pose": "stand",
+      "mood": "happy",
+      "prop": "mac_tray_blue",
+      "hat": "visor",
+      "near": -1.05
+     }
+    ],
+    [
+     "actor",
+     1.02,
+     2.12,
+     -0.75,
+     {
+      "who": "loretta",
+      "pose": "recoil",
+      "mood": "shock",
+      "near": 1.02
+     }
+    ],
+    [
+     "actor",
+     1.62,
+     1.5200000000000002,
+     -0.6,
+     {
+      "who": "odessa",
+      "pose": "facepalm",
+      "mood": "angry",
+      "hat": "sunhat",
+      "keep": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.06,
+     -0.2
+    ],
+    [
+     -0.25,
+     -0.06,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     -0.4
+    ]
+   ],
+   "name": "ckshirt",
+   "desc": "the family reunion, purple T-shirts everywhere, Miss Loretta gives him one",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -8.4,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -8.65,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -8.4,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "bunting",
+     0,
+     -1.4,
+     0,
+     {
+      "w": 7.6
+     }
+    ],
+    [
+     "food_spread",
+     0.0,
+     -0.75,
+     0,
+     {
+      "w": 3.4,
+      "lemonade": 0.98
+     }
+    ],
+    [
+     "actor",
+     -1.93,
+     -6.5,
+     0.2,
+     {
+      "who": "otis",
+      "pose": "clap",
+      "mood": "happy",
+      "tee": true,
+      "y": 0.42
+     }
+    ],
+    [
+     "actor",
+     2.12,
+     -6.5,
+     -0.2,
+     {
+      "who": "tanya",
+      "pose": "clap",
+      "mood": "happy",
+      "tee": true,
+      "y": 0.42
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "cktree",
+   "desc": "close-up of the Johnson family tree: everybody on a branch, and Earl taped outside with a dotted line: allowed",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -9.6,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -9.85,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -9.6,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "bunting",
+     0,
+     -3.4,
+     0,
+     {
+      "w": 7.6
+     }
+    ],
+    [
+     "family_tree",
+     0,
+     -1.0,
+     0,
+     {
+      "focus": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.06,
+     -0.2
+    ],
+    [
+     -0.25,
+     -0.06,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     -0.4
+    ]
+   ],
+   "name": "ckphoto",
+   "desc": "the family reunion photo: the whole family in purple T-shirts smiles in two rows and he lies in front of everybody",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -8.4,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -8.65,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -8.4,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "bunting",
+     0,
+     -1.9,
+     0,
+     {
+      "w": 7.6
+     }
+    ],
+    [
+     "actor",
+     -1.3,
+     0.7200000000000002,
+     0.1,
+     {
+      "who": "otis",
+      "pose": "cheer",
+      "mood": "happy",
+      "tee": true,
+      "keep": true
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     0.5700000000000003,
+     0.05,
+     {
+      "who": "marcus",
+      "pose": "stand",
+      "mood": "happy",
+      "tee": true,
+      "keep": true
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     0.5700000000000003,
+     -0.05,
+     {
+      "who": "deejay",
+      "pose": "cheer",
+      "mood": "happy",
+      "tee": true,
+      "keep": true
+     }
+    ],
+    [
+     "actor",
+     1.3,
+     0.7200000000000002,
+     -0.1,
+     {
+      "who": "tanya",
+      "pose": "stand",
+      "mood": "happy",
+      "tee": true,
+      "keep": true
+     }
+    ],
+    [
+     "actor",
+     -1.0,
+     1.5200000000000002,
+     0.1,
+     {
+      "who": "bernice",
+      "pose": "stand",
+      "mood": "happy",
+      "tee": true,
+      "keep": true
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     1.4700000000000002,
+     0,
+     {
+      "who": "loretta",
+      "pose": "stand",
+      "mood": "love",
+      "tee": true,
+      "keep": true
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     1.5200000000000002,
+     -0.1,
+     {
+      "who": "odessa",
+      "pose": "stand",
+      "mood": "happy",
+      "tee": true,
+      "keep": true
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     1.7200000000000002,
+     0.05,
+     {
+      "who": "nia",
+      "pose": "cheer",
+      "mood": "happy",
+      "tee": true,
+      "keep": true
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     1.7200000000000002,
+     -0.05,
+     {
+      "who": "jay",
+      "pose": "thumbs_up",
+      "mood": "happy",
+      "tee": true,
+      "keep": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.06,
+     -0.2
+    ],
+    [
+     -0.25,
+     -0.06,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     -0.4
+    ]
+   ],
+   "name": "ckgary",
+   "desc": "the same block, the same moving truck, everybody frozen staring at the new guy, and Earl is one of the neighbors on the porch",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -7.6,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -7.85,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -7.6,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "street_strip",
+     0,
+     0,
+     0,
+     {
+      "z": 3.95,
+      "d": 3.3,
+      "cx": -0.6
+     }
+    ],
+    [
+     "moving_van",
+     -4.5,
+     -1.7,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -1.05,
+     0.95,
+     0.6,
+     {
+      "who": "otis",
+      "pose": "stand",
+      "mood": "shock",
+      "still": 2.0,
+      "prop": "spatula",
+      "near": -1.05
+     }
+    ],
+    [
+     "actor",
+     1.08,
+     0.95,
+     -0.5,
+     {
+      "who": "hero",
+      "pose": "stand",
+      "mood": "shock",
+      "still": 2.0,
+      "prop": "hand_fan",
+      "near": 1.08,
+      "outfit": {
+       "kind": "tee"
+      }
+     }
+    ],
+    [
+     "actor",
+     -0.84,
+     1.6,
+     0.45,
+     {
+      "who": "nia",
+      "pose": "stand",
+      "mood": "confused",
+      "near": -0.84
+     }
+    ],
+    [
+     "actor",
+     0.66,
+     1.66,
+     -0.9,
+     {
+      "who": "dog",
+      "pose": "stand",
+      "mood": "confused",
+      "near": 0.66
+     }
+    ],
+    [
+     "actor",
+     1.75,
+     -1.1,
+     -0.4,
+     {
+      "who": "tanya",
+      "pose": "stand",
+      "mood": "shock",
+      "still": 1.2
+     }
+    ],
+    [
+     "actor",
+     -1.05,
+     -5.75,
+     0.1,
+     {
+      "who": "loretta",
+      "pose": "stand",
+      "mood": "smug",
+      "y": 0.42,
+      "prop": "hand_fan"
+     }
+    ],
+    [
+     "actor",
+     0.98,
+     -5.7,
+     -0.1,
+     {
+      "who": "marcus",
+      "pose": "stand",
+      "mood": "shock",
+      "y": 0.42,
+      "still": 1.0
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.06,
+     -0.2
+    ],
+    [
+     -0.25,
+     -0.06,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     -0.4
+    ]
+   ],
+   "name": "ckmyporch",
+   "desc": "Miss Loretta's porch: now he is the one in the rocking chair",
+   "props": [
+    [
+     "porch_house",
+     0,
+     0.1200000000000001,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14,
+      "low": true
+     }
+    ],
+    [
+     "porch_house",
+     -6.4,
+     -1.73,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     6.4,
+     -1.73,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "actor",
+     -1.35,
+     2.37,
+     0.5,
+     {
+      "who": "loretta",
+      "pose": "stand",
+      "mood": "smug",
+      "prop": "hand_fan"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.06,
+     -0.2
+    ],
+    [
+     -0.25,
+     -0.06,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     -0.4
+    ]
+   ],
+   "name": "ckwhisper",
+   "desc": "the block, everybody watches from behind while he puts a hand on the new guy's shoulder",
+   "props": [
+    [
+     "porch_house",
+     -5.3,
+     -7.6,
+     0,
+     {
+      "c": "#f2a65a",
+      "roof": "#6a4a5a",
+      "door": "#2f7a6a",
+      "shut": "#2f5a7a",
+      "number": 12
+     }
+    ],
+    [
+     "porch_house",
+     0.1,
+     -7.85,
+     0,
+     {
+      "c": "#7cc4b4",
+      "roof": "#5c4b60",
+      "door": "#e0503a",
+      "shut": "#7a4ac0",
+      "number": 14
+     }
+    ],
+    [
+     "porch_house",
+     5.5,
+     -7.6,
+     0,
+     {
+      "c": "#ef8a9a",
+      "roof": "#4a5a78",
+      "door": "#ffc83a",
+      "shut": "#3a7a5a",
+      "number": 16
+     }
+    ],
+    [
+     "street_strip",
+     0,
+     0,
+     0,
+     {
+      "z": 3.95,
+      "d": 3.3,
+      "cx": -0.6
+     }
+    ],
+    [
+     "moving_van",
+     -4.5,
+     -1.7,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -1.55,
+     0.4,
+     0.45,
+     {
+      "who": "otis",
+      "pose": "cross_arms",
+      "mood": "sad"
+     }
+    ],
+    [
+     "actor",
+     1.75,
+     0.3,
+     -0.45,
+     {
+      "who": "loretta",
+      "pose": "stand",
+      "mood": "sad",
+      "prop": "hand_fan"
+     }
+    ],
+    [
+     "actor",
+     1.9,
+     -1.6,
+     -0.3,
+     {
+      "who": "tanya",
+      "pose": "cross_arms",
+      "mood": "sad"
+     }
+    ],
+    [
+     "gary_box",
+     1.22,
+     0.2,
+     -0.22,
+     {
+      "near": 1.22,
+      "nz": -0.12
+     }
+    ]
+   ]
   }
  ]
 }

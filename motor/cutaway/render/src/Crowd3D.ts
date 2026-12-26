@@ -210,6 +210,8 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
     // pie, sentados a la mesa o en su pupitre, si ahí se les ve.
     if (view && act !== "sit_around" && spots.length < Math.min(n, 5)) { const had = spots.length; seats(X, Z, taken); const more = spots.slice(had); spots = spots.slice(0, had);
       more.sort((a, b) => Math.abs(view.u(a.x, 1.1, a.z)) - Math.abs(view.u(b.x, 1.1, b.z))).forEach((s) => { const q = seen(1, s.x, s.z); if (q) { blk.push(q); spots.push(s); } }); }
+    // CADA UNO EN SU LADO (26-12-2026: Otis y Loretta se cambiaban de sitio entre dos planos de la misma frase): los huecos salen según la cámara, pero el primero del grupo va siempre a su izquierda, el segundo a su derecha…
+    { const seat = spots.filter((s) => s.seat), L = spots.filter((s) => !s.seat && s.x < X), R = spots.filter((s) => !s.seat && s.x >= X), out: typeof spots = []; while (L.length || R.length) { const [a, b] = out.length % 2 ? [R, L] : [L, R]; out.push((a.length ? a : b).shift()!); } spots = [...out, ...seat]; }
     if (view && spots.length >= Math.min(n, 3)) return;   // los que ya no caben en el cuadro no se ponen: ni se ven ni se pagan (25-12-2026)
     if (act !== "sit_around") for (let row = 0; row < ROWS.n && spots.length < n; row++) {
       const z = Z - ROWS.z0 - row * ROWS.dz, half = ROWS.half + ROWS.grow * row, off = row % 2 ? ROWS.dx / 2 : 0;

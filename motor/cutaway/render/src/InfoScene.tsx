@@ -210,6 +210,21 @@ const Notifs: React.FC<{ items: { from: string; msg: string }[]; bt: number }> =
     </g>; })}
 </svg>;
 /** Rótulo del «ese soy yo»: velo cálido de foto congelada, cartel blanco que entra de golpe y flecha roja a la cabeza. */
+/** FOTO (26-12-2026, «you're front row»): a los PHOTO_AT s salta el destello, la escena se queda quieta y se ve como una foto pegada: marco blanco con su sombra, un pelín torcida, y el pie a
+ *  rotulador. El hueco queda entre el titular y el subtítulo. */
+export const PHOTO_AT = 0.6;
+const SnapShot: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
+  const k = 1 - Math.exp(-bt * 13) * Math.cos(bt * 17), X = 58, Y = 585, W = SW - 2 * X, H = 745, B = 26, FOOT = 128, r = -2.4 + 5 * (1 - k), s = 1 + 0.1 * (1 - k), cx = SW / 2, cy = Y + H / 2, px = Math.min(70, 1230 / Math.max(8, text.length));
+  const box = `M ${X - B} ${Y - B} H ${X + W + B} V ${Y + H + FOOT} H ${X - B} Z M ${X} ${Y} V ${Y + H} H ${X + W} V ${Y} Z`;
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
+    <g transform={`rotate(${r} ${cx} ${cy}) translate(${cx},${cy}) scale(${s}) translate(${-cx},${-cy})`}>
+      <path d={`M ${-SW} ${-SH} H ${2 * SW} V ${2 * SH} H ${-SW} Z M ${X} ${Y} V ${Y + H} H ${X + W} V ${Y} Z`} fillRule="evenodd" fill="#1a1430" opacity={0.5 * clamp(bt / 0.12)} />
+      <path d={box} fillRule="evenodd" fill="#1a1430" opacity={0.35} transform="translate(12,18)" /><path d={box} fillRule="evenodd" fill="#fffdf6" stroke="#1d1d22" strokeWidth={7} strokeLinejoin="round" />
+      <text x={cx} y={Y + H + FOOT * 0.56} textAnchor="middle" dominantBaseline="middle" fontFamily="Montserrat, Arial" fontWeight={900} fontSize={px} fill="#4a1f86">{text}</text>
+    </g>
+    <rect width={SW} height={SH} fill="#ffffff" opacity={bt < 0.05 ? 1 : Math.max(0, 1 - (bt - 0.05) / 0.2) ** 1.6} />
+  </svg>;
+};
 const FreezeTag: React.FC<{ text: string; at: { x: number; y: number; h: number }; bt: number }> = ({ text, at, bt }) => {
   const k = Math.min(1, bt / 0.12), side = at.x > SW / 2 ? -1 : 1, hx = at.x, hy = at.y - at.h * 0.85;
   const words0 = String(text).toUpperCase().slice(0, 40), fs = Math.min(56, 820 / Math.max(8, words0.length)), bw = Math.min(520, words0.length * fs * 0.62 + 70);
@@ -270,11 +285,11 @@ const person3d = (gr: Record<string, unknown>[], bt: number, grAll?: Record<stri
     path: g.path as [number, number][] | undefined, dur: g.move_s as number | undefined, fixed: !!mv,
     take: g.take as string | undefined, belly: g.belly as number | [number, number] | undefined, hat: g.hat as string | undefined, think: g.think as string | undefined, ride: g.ride as string | undefined, scale: typeof g.scale === "number" ? g.scale : undefined, up: typeof g.up === "number" ? g.up : undefined, lights: !!g.lights, pole: !!g.pole, holds: !!g.holds, dir: typeof g.dir === "number" ? g.dir : undefined, sign: g.sign as string | undefined,
     pov: !!g.pov, sides: g.sides as { left: string; right: string; talk?: string } | undefined, glance: g.glance as string | undefined,
-    pants: g.pants as string | undefined, gait: g.gait as string | undefined, fly: g.fly as string | undefined,   // discoteca (21-12-2026): pantalón manchado y andar de pato
+    mark: g.mark as boolean | undefined, pants: g.pants as string | undefined, gait: g.gait as string | undefined, fly: g.fly as string | undefined,   // discoteca (21-12-2026): pantalón manchado y andar de pato
     cues: g.cues as [number, string][] | undefined, listen: g.listen as [number, string][] | undefined, pauses: g.pauses as number[] | undefined };   // gestos que entienden la frase (gestures.py, 20-12-2026)
 };
 // personaje secundario (cast: secondary, 14-12-2026): gráfico mascota con who "secondary", siempre en 3D
-export const CAST2 = ["secondary", "dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma", "mocker", "santa"];   // + reparto nuevo 19-12-2026, burlón 20-12-2026   // familia y mascotas: 18-12-2026
+export const CAST2 = ["secondary", "dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "loretta", "grandma", "mocker", "santa"];   // + reparto nuevo 19-12-2026, burlón 20-12-2026   // familia y mascotas: 18-12-2026
 // 21-12-2026 (Luis: «aparecen dos personajes»): dos guiones escribieron `who: "gary"` en vez de `secondary`; al no estar en la lista salía
 // el muñeco plano 2D del canal antiguo al lado de Earl en plena escena 3D. El nombre propio es un alias del secundario.
 export const WHO_ALIAS: Record<string, string> = { gary: "secondary", neighbor: "secondary" };
@@ -1271,7 +1286,8 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const fz = in3d ? (cur.b as { freeze?: string }).freeze : undefined;
   const worldT0 = freeze ? 2 / 15 + Math.max(0, t - 0.4) + (0.4 - 2 / 15) * recover : t;
   const tbc = in3d && !!(cur.b as { tbc?: boolean }).tbc;   // «TO BE CONTINUED» (19-12-2026): se congela a los 0,35 s en sepia con la flecha
-  const worldT = tbc ? Math.min(worldT0, cur.at + 0.35) : fz ? Math.min(worldT0, cur.at + 0.45) : slowmo ? cur.at + Math.min(bt, 0.15) + Math.max(0, bt - 0.15) * 0.25 : worldT0;
+  const snap = in3d ? (cur.b as { photo?: string }).photo : undefined;   // foto (26-12-2026): destello, la imagen se queda quieta y pasa a ser una foto con su marco y su pie
+  const worldT = tbc ? Math.min(worldT0, cur.at + 0.35) : snap ? Math.min(worldT0, cur.at + PHOTO_AT) : fz ? Math.min(worldT0, cur.at + 0.45) : slowmo ? cur.at + Math.min(bt, 0.15) + Math.max(0, bt - 0.15) * 0.25 : worldT0;
   // Portada en plena acción (23-12-2026): en el primer plano del vídeo los gestos ya están enteros en el fotograma 0, el del
   // protagonista y el de quien le acompaña (antes solo con la entrada action_open y solo el protagonista; el resto de vídeos
   // abría con los dos de pie, quietos, y el gesto llegaba a los 0,3 s). OPEN_LEAD = lo que tarda el muelle en asentarse.
@@ -1315,6 +1331,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
           fill="#ff312d" stroke="#fff" strokeWidth={11} strokeLinejoin="round" />
       </g>
     </svg> : null}
+    {snap && bt >= PHOTO_AT ? <SnapShot text={snap} bt={bt - PHOTO_AT} /> : null}
     {in3d && (cur.b as { crack_screen?: boolean }).crack_screen && bt >= 0.1 ? <ScreenCrack bt={bt - 0.1} /> : null}{/* el cristal roto, por debajo del titular: los radios cruzaban las letras (25-12-2026) */}
     {prv && !in3d && !noTitles && bt < 0.16 ? <Headline b={prv.b} tag={prv.tag} bt={9} out={1 - bt / 0.16} light={LIGHT.has(prv.bg)} /> : null}
     {noTitles ? null : in3d && has("clay_depth") ?

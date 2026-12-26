@@ -194,6 +194,22 @@ def proportional(text_words: list[str], duration: float) -> list[tuple[float, fl
     return out
 
 
+def spoken(ep: dict, text_words: list[str], wps: float = 2.85) -> list[tuple[float, float, str]]:
+    """Tiempos de la vista previa del humor como los dirá la voz (26-12-2026): respiración tras cada frase, comas cortas y las pausas que pide el guion (`pause_before`, `pause`).
+    `proportional` estiraba la última palabra de cada frase en vez de dejar el silencio, y las pausas del remate no se veían hasta el render."""
+    from .acting import plan
+    end = [w.rstrip("\"'”’)»") for w in text_words]
+    gap = [0.38 if w.endswith((".", "!", "?", "…")) else 0.14 if w.endswith((",", ";", ":", "—", "-")) else 0.0 for w in end]
+    weights = [max(2, len(w)) + 1.6 for w in text_words]
+    speech = max(len(text_words) / 4.4, len(text_words) / wps - sum(gap[:-1])); k = speech / sum(weights)
+    extra = {i: p for i, p, _ in plan(ep) if i}
+    out, t = [], 0.0
+    for i, (w, g) in enumerate(zip(text_words, weights)):
+        t += extra.get(i, 0.0); d = g * k
+        out.append((t, t + d * 0.96, w)); t += d + gap[i]
+    return out
+
+
 def lead_on(ep: dict) -> bool:
     """El plano entra al EMPEZAR su frase (25-12-2026). En los 12 vídeos del día, 40 planos salían entre 0,5 y 1,7 s tarde: la voz decía «you drink
     the fire truck» con la pecera todavía en pantalla, y el camión, que es el gag, duraba 0,8 s. `"beat_lead": false` lo apaga."""

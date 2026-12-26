@@ -1015,7 +1015,7 @@ def _common(v: dict, where: str, errs: list[str]) -> None:
 FLAT_OBJECTS = {"fire_river", "rocket", "shark", "gull"}
 
 
-CAST_NEW = {"cop", "boss", "doctor", "cashier", "grandma", "santa"}   # reparto nuevo (19-12-2026): necesita humor.cast_approved
+CAST_NEW = {"cop", "boss", "doctor", "cashier", "loretta", "grandma", "santa"}   # reparto nuevo (19-12-2026): necesita humor.cast_approved
 MOCKER = {"mocker"}   # personaje burlón (20-12-2026): necesita humor.mocker_approved
 FAMILY_PEOPLE = {"dad", "mom", "brother", "sister", "girlfriend"} | CAST_NEW | MOCKER   # familia de Toon3D.tsx (FAMILY; 18-12-2026)
 FAMILY_PETS = {"dog", "cat"}   # mascotas de Toon3D.tsx (PETS): salen pero no hablan
@@ -1148,7 +1148,7 @@ POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "nod", "shake_head", "sore", "cover", "clap", "give", "grab", "write",
             "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
             "shove", "high_five", "handshake", "whisper", "pat", "shake",
-            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
+            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "cradle")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
 PANTS = ("soiling", "soiled")
 FLY = ("up", "hover", "launch", "land", "sputter", "crash")   # = Flight.FLY (22-12-2026): vuela con los sopladores de la armadura casera   # pantalón manchado (21-12-2026): crece en el beat / ya está
 GAITS = ("waddle",)   # andar de pato con pose walk (21-12-2026)
@@ -1180,7 +1180,7 @@ GLANCES = ("left", "right", "up", "down", "cam")
 TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow", "fire_ears")
 FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones", "stink", "siren", "feetfire", "splash", "dust", "breach", "breached", "chirp")   # stink: peste con moscas (21-12-2026)   # fireworks/boom/zap + Cartoon.STREAMS
 LINES = ("speed", "focus")
-HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel")   # = Cartoon.HATS   # = Cartoon.TAKES
+HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones")   # = Cartoon.HATS   # = Cartoon.TAKES
 RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big", "clothes_belt", "clothes_car", "car")   # = Cartoon.RIDES
 SMASHES = ("vase", "tv", "cake", "plate", "piggy", "lamp")   # = Cartoon.SMASHES
 
@@ -1194,6 +1194,9 @@ def _look_rules(ep: dict, errs: list[str]) -> None:
             where = f"escena {s.get('id')} beat {i}"
             in3d = str(b.get("bg") or v.get("bg") or "").startswith("toon_")
             errs += _phone.errors(b, where, in3d)
+            ph = b.get("photo")   # foto (26-12-2026): destello y marco con su pie (InfoScene.SnapShot)
+            if ph is not None and (not isinstance(ph, str) or not 2 <= len(ph) <= 28 or not in3d or b.get("insert") or b.get("freeze") or b.get("slowmo")):
+                errs.append(f"{where}: photo es el pie de la foto (2–28 letras), solo en escenarios 3D y no con insert, freeze ni slowmo")
             fz = b.get("freeze")
             if fz is not None and (not isinstance(fz, str) or not 2 <= len(fz) <= 40 or not in3d):
                 errs.append(f"{where}: freeze es el rótulo del «ese soy yo» (2–40 letras) y solo en escenarios 3D")
@@ -1466,6 +1469,13 @@ def _outfit_rules(ep: dict, errs: list[str]) -> None:
                     if set(o) - {"kind", "c1"} or not _re.fullmatch(r"#[0-9a-fA-F]{6}", str(o.get("c1", "#000000"))):
                         errs.append(f"escena {s.get('id')}: outfit {o.get('kind')}: solo kind y c1 en #rrggbb")
                     continue
+                if isinstance(o, dict) and o.get("kind") == "tee":   # camiseta con letras (26-12-2026: la de la reunión familiar)
+                    tx = o.get("text", ["JOHNSON", "FAMILY", "REUNION"])
+                    if set(o) - {"kind", "c1", "c2", "text"} or any(not _re.fullmatch(r"#[0-9a-fA-F]{6}", str(o.get(c, "#000000"))) for c in ("c1", "c2")) or not isinstance(tx, list) or not 1 <= len(tx) <= 3 or any(not isinstance(t, str) or not 1 <= len(t) <= 12 for t in tx):
+                        errs.append(f"escena {s.get('id')}: outfit tee: {{\"kind\": \"tee\", \"text\": [1–3 renglones de ≤ 12 letras], \"c1\": color, \"c2\": letras}}")
+                    elif m.get("who") not in (None, "earl", "rocco", "main"):
+                        errs.append(f"escena {s.get('id')}: la camiseta con letras (outfit tee) solo la lleva el protagonista; en la gente del sitio va con \"tee\"")
+                    continue
                 if isinstance(o, dict) and o.get("kind") == "bowtie":   # pajarita (25-12-2026): bodas, galas y juicios; la lleva cualquiera
                     if set(o) - {"kind", "c1"} or not _re.fullmatch(r"#[0-9a-fA-F]{6}", str(o.get("c1", "#000000"))):
                         errs.append(f"escena {s.get('id')}: outfit bowtie: solo kind y c1 en #rrggbb")
@@ -1511,7 +1521,7 @@ def _who_rules(ep: dict, errs: list[str]) -> None:
 
 SAYS_ROLE = {   # cómo llama la narración a cada personaje con voz (en inglés), para ver diálogo contado con la voz del narrador
     "cop": r"cop|officer|police(?:man|woman)?|sheriff|deputy|doug", "boss": r"boss|manager|supervisor|hargrove|ceo",
-    "doctor": r"doctor|doc|nurse|dr\.? reyes|reyes", "cashier": r"cashier|clerk|tasha|teller", "grandma": r"grandma|granny|grandmother|june",
+    "doctor": r"doctor|doc|nurse|dr\.? reyes|reyes", "cashier": r"cashier|clerk|tasha|teller", "loretta": r"loretta", "grandma": r"grandma|granny|grandmother|june",
     "mom": r"mom|mother|mama|linda", "dad": r"dad|father|pops", "brother": r"brother|danny", "sister": r"sister|kayla",
     "girlfriend": r"girlfriend|brittany|date", "mocker": r"brayden|dex", "santa": r"santa|saint nick|st\.? nick|ho,? ho", "secondary": r"gary|neighbou?r",
 }
@@ -1958,7 +1968,7 @@ def validate(ep: dict) -> list[str]:
 
 
 STILL_CAM_MAX = 0.60        # parte de los beats 3D que puede llevar `cam`; por encima, aviso (los virales contados: 50 % de planos quietos)
-_SELF_MOVING = ("stage", "drop", "smash", "fx", "slowmo", "freeze", "panels", "door")   # el beat ya se mueve solo: ahí sobra la cámara
+_SELF_MOVING = ("stage", "drop", "smash", "fx", "slowmo", "freeze", "photo", "panels", "door")   # el beat ya se mueve solo: ahí sobra la cámara
 _MOVING_POSES = ("walk", "run", "jump", "fall", "dance", "panic", "spin", "throw", "punch", "sneak", "cheer")
 
 
@@ -2196,8 +2206,8 @@ def _seen_rules(ep: dict, errs: list[str]) -> None:
 # discoteca empezó a bailar y nadie empieza a bailar; dice que hay una reunión y no hay nadie»). Campo del beat «crowd» (Crowd3D.ts):
 # gente alrededor y detrás del protagonista haciendo el acto; «ride: truck|bar|table» le sube encima. Control: si la frase de una escena
 # 3D cuenta que un grupo hace algo, que se sube a algo o que hay una reunión/clase/fiesta, algún beat de esa escena lo tiene que enseñar.
-CROWD_CAST = {"n_dad", "n_mom", "n_brother", "n_sister", "soldier", "soldier2", "dave", "banker", "owner", "judge", "detective", "pj_dad", "pj_mom", "pj_guy", "pj_gal", "jk_a", "jk_b", "jk_c", "jk_d"} | {
-    f"h_{w}" for w in ("dad", "mom", "brother", "sister", "girlfriend", "cop", "boss", "doctor", "cashier", "mocker", "santa", "grandma")}   # = Toon3D.CROWD_CAST
+CROWD_CAST = {"n_dad", "n_mom", "n_brother", "n_sister", "soldier", "soldier2", "dave", "banker", "owner", "judge", "detective", "pj_dad", "pj_mom", "pj_guy", "pj_gal", "jk_a", "jk_b", "jk_c", "jk_d", "bernice", "odessa", "otis", "deejay", "tanya", "marcus", "denise", "nia", "jay"} | {
+    f"h_{w}" for w in ("dad", "mom", "brother", "sister", "girlfriend", "cop", "boss", "doctor", "cashier", "mocker", "santa", "grandma", "loretta")}   # = Toon3D.CROWD_CAST
 CROWD_ACTS = ("dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee", "sing", "sled", "cry")   # = Crowd3D.CROWD_ACTS
 CROWD_FROM = "2026-12-22"
 _GROUP = (r"\b(?:every(?:body|one)|the (?:whole |entire )?(?:crowd|room|club|party|bar|office|stadium|lot|parking lot|team|class|town|audience|"
@@ -2455,7 +2465,7 @@ def _visible_words(v: dict, beats: list[dict]) -> set[str]:
     return out
 
 
-_OUTFIT_WORDS = {"necktie": {"tie", "necktie"}, "bowtie": {"tie", "bowtie", "bow"}, "pet_collar": {"collar", "leash"}, "jersey": {"jersey", "shirt"}, "hero": {"cape", "suit"},
+_OUTFIT_WORDS = {"necktie": {"tie", "necktie"}, "bowtie": {"tie", "bowtie", "bow"}, "pet_collar": {"collar", "leash"}, "jersey": {"jersey", "shirt"}, "tee": {"shirt", "t-shirt", "tee", "tshirt"}, "hero": {"cape", "suit"},
                  "hero_plus": {"cape", "suit"}, "armor": {"armor", "suit"}}
 
 

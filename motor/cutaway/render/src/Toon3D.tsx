@@ -6,7 +6,7 @@ import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
 import { buildCrowd, type CrowdView } from "./Crowd3D";
 import { hisDoing, howSeen, namedPieces, starFor, starsRead, starsTold, starsOf, type Body, type Piece } from "./Named";
 import { clayArm, poseArm, strideArms, HAND_RIG } from "./ClayArms";
-import { ballTop, cartoonHand, HANDS, limb, pinHand, rings, type Grip } from "./Limbs";
+import { ballTop, cartoonHand, HANDS, limb, pinHand, rings, shoulderOf, type Grip } from "./Limbs";
 import { actEars, bushyTail, TUCKED } from "./Critter";
 import { drapedSkirt } from "./Skirt";
 import { headsApart, headsBack } from "./Heads";
@@ -51,7 +51,7 @@ import { planeSeat } from "./Pieces6";
 import { dressFig, FIG_LIVE, figSpec, figState, type FigInfo } from "./FigureCast";
 import { dressStage, filmArm, readArms, STAGE_PROP, stageArms, stageDo, stageHands, stageItem, stageSpec } from "./StageCast";
 import { CAR_ACT, carSpec, dressCar } from "./CaricatureCast";
-import { celOutfits } from "./Outfits";
+import { celOutfits, chestText, floral } from "./Outfits";
 import { celRide, gripRide, RIM, type Ride } from "./Rides";
 import { carryOffset, FALL_AT, FREE_HANDS, handTo, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, seatedAct, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS, LIE, LYING } from "./Gestures";
 import { cornField } from "./Pieces";
@@ -3021,9 +3021,10 @@ const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_dr
 function baseCam(name: string): THREE.PerspectiveCamera { const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 900), f = fitPerson(name, 0.33), at = personWorld(name, 0.5, 0.33, 0, 0); poseCamera(cam, camDef(name), 0, f.dy, 0); frameCast(cam, [at], 1.98); cam.updateMatrixWorld(); return cam; }
 /** Un personaje del reparto (con su cuerpo, su cara y sus gestos) para ponerlo dentro de un sitio: pieza `actor` del kit (24-12-2026). `t` = tiempo
  *  del plano; hace su pose en bucle. */
-function setActor(k: Kit, who: string, o: { pose?: string; mood?: string; prop?: string; hat?: string; talk?: boolean; fx?: number; pair?: number; gap?: number; wrap?: number; turn?: number; sync?: boolean; heading?: number; outfit?: Outfit; tail?: boolean }) {
+function setActor(k: Kit, who: string, o: { pose?: string; mood?: string; prop?: string; hat?: string; talk?: boolean; fx?: number; pair?: number; gap?: number; wrap?: number; turn?: number; sync?: boolean; heading?: number; outfit?: Outfit; tail?: boolean; tee?: boolean | string[]; mourn?: boolean }) {
+  const dressed = (f: FamSpec): FamSpec => (o.tee ? teeOf(f, Array.isArray(o.tee) ? o.tee : undefined) : o.mourn ? mournOf(f) : f);   // con la camiseta de la reunión familiar, o de luto (26-12-2026)
   // `hero` = el protagonista del canal; en el de Rocco, la familia también es de mapaches (24-12-2026: ponía a la madre persona); Papá Noel, no
-  const e = who === "hero" ? buildNarrator(k) : who === "gary" ? buildGary3D(k) /* el vecino perfecto, como pieza del sitio (26-12-2026: sentado en su silla) */ : who in NARRATORS ? NARRATORS[who as keyof typeof NARRATORS](k) : who === "possum" ? buildRocco3D(k, RACCOON_FAMILY.possum) : NARRATOR === "rocco" && who !== "santa" && who in RACCOON_FAMILY ? buildCast2(k, who, o.hat === "veil") : FAMILY[who] || CROWD_CAST[who] ? buildFamily3D(k, who, FAMILY[who] ? (o.hat === "veil" ? brideOf(FAMILY[who]) : undefined) : CROWD_CAST[who]) : buildCast2(k, who); if (!e) return null;
+  const e = who === "hero" ? buildNarrator(k) : who === "gary" ? buildGary3D(k) /* el vecino perfecto, como pieza del sitio (26-12-2026: sentado en su silla) */ : who in NARRATORS ? NARRATORS[who as keyof typeof NARRATORS](k) : who === "possum" ? buildRocco3D(k, RACCOON_FAMILY.possum) : NARRATOR === "rocco" && who !== "santa" && who in RACCOON_FAMILY ? buildCast2(k, who, o.hat === "veil") : FAMILY[who] || CROWD_CAST[who] ? buildFamily3D(k, who, dressed(FAMILY[who] ? (o.hat === "veil" ? brideOf(FAMILY[who]) : FAMILY[who]) : CROWD_CAST[who])) : buildCast2(k, who); if (!e) return null;
   // `pair` (hacia dónde tiene al otro: 1 derecha, -1 izquierda) con `gap` (m) hace los gestos a dos de verdad: empujar, abrazar, dar (25-12-2026: los dos
   // que ayudaban a empujar salían de pie mirando a la puerta). `sync` = el gesto empieza con el plano, no en bucle.
   const p = { fx: o.fx ?? 0.4, mood: o.mood ?? "neutral", pose: o.pose ?? "stand", prop: o.prop, ...(o.pair ? { pair: o.pair, gap: o.gap ?? 0.95, wrap: o.wrap ?? 0 } : {}), ...(o.turn !== undefined ? { turn: o.turn } : {}), ...(o.heading !== undefined ? { heading: o.heading } : {}), ...(o.outfit ? { outfit: o.outfit } : {}) } as unknown as Person3D;
@@ -3044,11 +3045,11 @@ export const TOON_SETS = Object.keys(SETS);
 // El mismo diseño (gorra USA, mullet, barba, camisa de cuadros sin mangas, vaqueros, botas) hecho con las piezas y el sombreado de los
 // escenarios: así le da la misma luz, el mismo contorno y proyecta sombra de verdad. Mide 1,8 m. Cara en una textura que se redibuja
 // (ojos, cejas y boca que habla con la voz).
-export type Outfit = { kind?: "jersey" | "hero" | "hero_plus" | "armor" | "bowtie" | "necktie" | "pet_collar"; c1?: string; c2?: string; num?: string; scarf?: boolean; /** quinceañero: sin barba, con granos y aparato */ teen?: boolean };
+export type Outfit = { kind?: "jersey" | "tee" | "hero" | "hero_plus" | "armor" | "bowtie" | "necktie" | "pet_collar"; text?: string[]; c1?: string; c2?: string; num?: string; scarf?: boolean; /** quinceañero: sin barba, con granos y aparato */ teen?: boolean };
 const POLE_R = 1.9;   // radio de la vuelta a la farola: de los pies a la farola, con los brazos estirados
 export type Person3D = { /** metros que está por encima del suelo (encima de una pila, cogido por el cuello) */ up?: number; /** cuántas veces ha salido ya este gesto en el vídeo y por dónde empieza a variar (Attitudes.ts) */ nth?: number; vs?: number; fromNth?: number; /** ahora habla el otro */ mute?: boolean; /** lo que lleva en la mano sale ahora por primera vez (o la frase lo nombra) */ newProp?: boolean; fx: number; pose: string; mood: string; prop?: string; bt: number; fromBt?: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; pole?: boolean; holds?: boolean; face?: number; outfit?: Outfit;
-  path?: [number, number][]; dur?: number; heading?: number; dist?: number; gaitK?: number; pair?: number; gap?: number; wrap?: number; dz?: number; dy?: number; knock?: number; don?: boolean; fixed?: boolean; turn?: number;
-  dir?: number; from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; pauses?: number[]; hat?: string; think?: string; take?: string; belly?: BellySpec; ride?: string; poof?: number; sign?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string }; pants?: string; gait?: string; fly?: string };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
+  path?: [number, number][]; dur?: number; heading?: number; dist?: number; gaitK?: number; pair?: number; gap?: number; /** altura del hombro del otro (m) */ sh?: number; wrap?: number; dz?: number; dy?: number; knock?: number; don?: boolean; fixed?: boolean; turn?: number;
+  dir?: number; from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; pauses?: number[]; hat?: string; think?: string; take?: string; belly?: BellySpec; ride?: string; poof?: number; sign?: string; mark?: boolean; pov?: boolean; sides?: { left: string; right: string; talk?: string }; pants?: string; gait?: string; fly?: string };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
   recoil: [71, 48, 85, 40, -17, 0], plead: [33, 86, 33, 86, 12, 0], look: [8, 10, 31, 75, -16, 0],
   clench: [14, 20, 14, 20, 6, 0],   // aguantarse (21-12-2026): las manos van atrás en actArms; piernas juntas en bigPose
@@ -3277,7 +3278,7 @@ export const POSES_3D = ["stand", "talk", "point", "think", "shrug", "jump", "fa
   "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch", "hang", "hide",
   "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "nod", "shake_head", "sore", "cover", "clap", "give", "grab", "write", "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
   "shove", "high_five", "handshake", "whisper", "pat", "shake",   // a dos (24-12-2026): Gestures.DUO
-  "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up"] as const;   // 25-12-2026: mirar por debajo, manos a la obra, martillazos, tirar con un dedo
+  "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "cradle"] as const;   // 25-12-2026: mirar por debajo, manos a la obra, martillazos, tirar con un dedo
 /** Acciones de la vida diaria (19-12-2026, Luis: «que puedan estar sentados, que se levanten, abrir una puerta, beber agua…»).
  *  `sit` (sentado en una silla que aparece debajo: nunca flota), `stand_up` (se levanta de la silla en 0,7 s), `drink` (se lleva la
  *  botella o el vaso a la boca, echa la cabeza atrás y baja; en bucle de 2,2 s) y `open_door` (alarga el brazo y empuja la puerta del
@@ -3442,8 +3443,8 @@ const sm01 = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * 
 export function pickBend(bt: number) { const b = Math.max(0, bt); return pickLow * (b < GRAB_AT ? sm01(b / GRAB_AT) : b < GRAB_AT + 0.08 ? 1 : 1 - sm01((b - GRAB_AT - 0.08) / PICK_UP_S)); }
 export function pickFloor(bt: number) { const b = Math.max(0, bt); return b < GRAB_AT ? 1 : 1 - sm01((b - GRAB_AT) / 0.12); }
 let pickProp: string | undefined;   // objeto que lleva quien se está posando (lo necesita la postura de cuerpo entero)
-export const TWO_HANDS = new Set(["steering_wheel", "pizza_box", "pie", "toaster", "turkey", "sample_tray", "ham", "cookies", "bomb", "trophy", "gift", "parcel", "laptop", "controller"]);
-export const CARRY_IDLE = new Set(["stand", "talk", "think", "look", "shrug", "walk", "run", "plead", "recoil", "sit", "sneak"]);
+export const TWO_HANDS = new Set(["steering_wheel", "pizza_box", "pie", "toaster", "turkey", "sample_tray", "ham", "cookies", "bomb", "trophy", "gift", "parcel", "laptop", "controller", "moving_box", "moving_box_gary", "plate_tower", "foil_plate", "salad_bowl", "salad_plain", "salad_bears", "ice_bag", "ice_baby", "mac_tray", "mac_tray_blue", "mac_tray_green", "reunion_tee"]);
+export const CARRY_IDLE = new Set(["cradle", "stand", "talk", "think", "look", "shrug", "walk", "run", "plead", "recoil", "sit", "sneak"]);
 /** EN QUÉ MANO VA EL OBJETO (Luis, 23-12-2026: «pasa de mano a mano rapidísimo»). Se elegía en CADA fotograma el brazo que en ese
  *  instante estaba más alto; con los brazos moviéndose (hablar, bailar, celebrar) el objeto saltaba de una mano a otra varias veces por
  *  segundo. Ahora depende solo de la pose: la mano que esa pose levanta en reposo, y la derecha si las dos están igual. No cambia
@@ -3538,7 +3539,8 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
     if (has("cel_look") && o.userData.feeding && head && fk === 0) {   // COME DEL PLATO (25-12-2026): el recipiente en una mano y la otra, del plato a la boca
       const A = root.userData.arms as [ArmQ, ArmQ] | undefined; if (A?.[0]?.sh && A[1]?.sh) { eatFrom(o, TOOL_OF.get(o), A, head, b, t, (o.userData.bt as number) ?? 0, String(o.userData.propName)); steamUp(o); continue; } }
     if (has("cel_look") && o.userData.both && !root.userData.bigDuo && fk === 0 && k === 0 && head && canHoldBoth(String(o.userData.propName))) {   // con las dos manos, delante del cuerpo (Hold2.ts)
-      const A = root.userData.arms as [ArmQ, ArmQ] | undefined; if (A?.[0]?.sh && A[1]?.sh) { holdBoth(o, A, head, b, t, JOLT_UP * jolt, JOLT_TILT * wob, o.userData.both === 2 ? sm01(((o.userData.bt as number) ?? 0) / 0.3) : 0); continue; } }
+      const A = root.userData.arms as [ArmQ, ArmQ] | undefined; if (A?.[0]?.sh && A[1]?.sh) { holdBoth(o, A, head, b, t, JOLT_UP * jolt, JOLT_TILT * wob, o.userData.both === 2 ? sm01(((o.userData.bt as number) ?? 0) / 0.3) : 0);
+        for (const ch of o.children) (ch.userData.live as ((t: number, bt: number) => void) | undefined)?.(upT, (o.userData.bt as number) ?? 0); continue; } }   // lo que se mueve solo también vive en lo que se lleva con las dos manos (26-12-2026)
     if (root.userData.bigDuo && fk === 0 && k === 0 && TWO_HANDS.has(String(o.userData.propName))) {   // lo grande que se ofrece a otro (Gestures.DUO.give): en medio de las dos manos, estén donde estén
       const [la, ra] = root.userData.arms as [ArmQ, ArmQ], D = (o.userData.bigD ??= carryOffset(la, ra, o.parent === la.el, o.userData.p0 as THREE.Vector3)) as THREE.Vector3, sc = root.getWorldScale(UP_T).x;
       const m = handWorld(la).add(handWorld(ra)).multiplyScalar(0.5); m.y += D.y * sc; m.z += Math.abs(D.z) * sc; o.position.copy(o.parent!.worldToLocal(m)); }
@@ -3983,7 +3985,8 @@ export const COMMON_PROPS = ["match", "hammer", "salt", "screw", "steering_wheel
   "cereal", "soup", "mash", "spaghetti", "salad", "kibble", "tuna", "beans", "pudding", "noodles", "chips", "pancakes", "eggs", "hash_browns", "cake_slice", "pie_slice", "sushi", "corn", "watermelon", "pretzel", "cheese", "chocolate", "lobster", "smoothie", "juice", "energy", "cocktail", "baby_bottle",
   "jacket", "stopwatch", "coupon", "pillow", "newspaper", "balloon", "baseball_bat", "golf_club", "bowling_ball", "bucket", "sponge", "thermometer", "pill_bottle", "alarm_clock", "piggy_bank", "gas_nozzle", "fire_extinguisher", "popsicle", "plant_pot", "lightbulb", "tape_measure", "fishbowl", "scratch_ticket",
   "calendar", "cotton_candy", "candy_stick", "lid_box", "lid_box_red", "gravy_tie", "lollipop", "wet_paper", "store_key", "magnifier", "dog_treat", "milk_bottle", "photo", "suitcase", "tennis_ball", "calendar_bite",
-  "note", "receipt", "letter", "ticket", "list", "champagne", "champagne_bottle", "sparkler", "party_horn", "parcel", "car_keys", "controller", "laptop", "flashlight", "plunger", "toilet_paper", "frying_pan", "spatula", "tongs", "bouquet", "teddy", "dumbbell", "wrench", "drill", "broom", "snow_shovel", "leaf_blower", "umbrella", "briefcase", "tumbler", "scissors", "tissues"] as const;
+  "note", "receipt", "letter", "ticket", "list", "champagne", "champagne_bottle", "sparkler", "party_horn", "parcel", "car_keys", "controller", "laptop", "flashlight", "plunger", "toilet_paper", "frying_pan", "spatula", "tongs", "bouquet", "teddy", "dumbbell", "wrench", "drill", "broom", "snow_shovel", "leaf_blower", "umbrella", "briefcase", "tumbler", "scissors", "tissues",
+  "moving_box", "moving_box_gary", "foil_plate", "plate_tower", "salad_bowl", "salad_plain", "salad_bears", "ice_bag", "ice_baby", "mac_tray", "mac_tray_blue", "mac_tray_green", "hand_fan", "garden_hose", "reunion_tee"] as const;
 /** Pala de pickleball (22-12-2026): mango y cara redonda con borde; cuelga de la mano y sigue al brazo. */
 function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) { const g = k.group(0, y, 0.08, parent); HG.paddle(k, g); return g;
 }
@@ -4300,6 +4303,7 @@ export const RACCOON_FAMILY: Record<string, RaccoonVar> = {
   doctor: { role: "doctor", fur: 0x9a9ea6, hood: 0x6ac0d8, scarf: null, glasses: true, lashes: true, h: 0.96 },
   cashier: { role: "cashier", hood: 0xd6262e, scarf: null, cap: 0xd6262e, lashes: true, h: 0.96 },
   mocker: { fur: 0x9ca0a8, hood: 0x2ecc71, scarf: null, cap: 0xffd23a, glasses: true, h: 1.03 },
+  loretta: { fur: 0xb6b9c0, hood: 0xa678e0, scarf: 0xfff2dc, glasses: true, lashes: true, pearls: true, bow: 0x7a4ac0, h: 0.92 },   // Miss Loretta en el mundo de Rocco (26-12-2026)
   santa: { role: "santa", fur: 0xa8acb4, hood: 0xd6262e, scarf: null, h: 1.04 },   // Papá Noel mapache (21-12-2026)
   grandma: { fur: 0xc4c6cc, hood: 0x8a5ab0, scarf: null, glasses: true, lashes: true, pearls: true, bow: 0xe8d8f0, h: 0.9 },  possum: { kind: "possum", role: "boss", fur: 0xd9d8dc, hood: 0xf4f4f2, scarf: null, h: 1.02 },   // el jefe que también disimula (26-12-2026): zarigüeya, cara blanca, orejas negras, nariz y cola rosas
 };
@@ -4593,9 +4597,14 @@ function buildGary3D(k: Kit) {
 // mascota `who: "dad" | "mom" | "brother" | "sister" | "girlfriend" | "dog" | "cat"` y hablan con `speaker: <el mismo>` (voz en
 // channel.json → humor.family). Mismo acabado, contorno, poses (RIG) y escala real que Earl; los animales a su tamaño real.
 type FamSpec = { h: number; skin: number; top: number; top2?: number; bottom: number; skirt?: boolean; shoes: number; belly: number;
-  hair: "bald" | "bun" | "spiky" | "ponytail" | "long" | "short" | "crop"; hairC: number; glasses?: boolean; stache?: number; lashes?: boolean; lips?: string;
+  hair: "bald" | "bun" | "spiky" | "ponytail" | "long" | "short" | "crop" | "curls" | "afro" | "braids" | "locs" | "puffs" | "fade" | "bob"; hairC: number; glasses?: boolean; stache?: number; lashes?: boolean; lips?: string;
   pearls?: boolean; hoodie?: boolean; suspenders?: number; earrings?: number; santa?: boolean 
-  hat?: "police" | "cap" | "cap_back" | "none"; hatC?: number; tank?: boolean; badge?: boolean; tie?: number; coat?: number; apron?: number; tag?: boolean; steth?: boolean; swat?: boolean; stripe?: number; long?: boolean; beard?: number; gown?: boolean };
+  hat?: "police" | "cap" | "cap_back" | "none"; hatC?: number; tank?: boolean; badge?: boolean; tie?: number; coat?: number; apron?: number; tag?: boolean; steth?: boolean; swat?: boolean; stripe?: number; long?: boolean; beard?: number; gown?: boolean; /** camisa o vestido de flores: color de la flor */ floral?: string; /** letras en el pecho (camiseta de la reunión familiar) */ tee?: string[] };
+/** La misma persona con la camiseta de la reunión familiar (26-12-2026). */
+export const REUNION = { c: 0x6a2fb8, ink: "#ffd23a", text: ["JOHNSON", "FAMILY", "REUNION"] };
+export const teeOf = (f: FamSpec, text: string[] = REUNION.text): FamSpec => ({ ...f, top: REUNION.c, top2: undefined, coat: undefined, apron: undefined, hoodie: false, suspenders: undefined, stripe: undefined, floral: undefined, tie: undefined, tag: false, pearls: false, bottom: f.skirt ? 0xf4f1e8 : f.bottom === REUNION.c ? 0x2a3a5a : f.bottom, tee: text });
+/** La misma persona de luto: ellos, traje y corbata negros; ellas, de negro entero. */
+export const mournOf = (f: FamSpec): FamSpec => (f.lashes || f.skirt ? { ...f, top: 0x2a2a36, top2: undefined, bottom: 0x24242e, apron: undefined, hoodie: false, floral: undefined, stripe: undefined, tee: undefined, shoes: 0x17171c } : { ...f, top: 0xf4f4f2, top2: undefined, coat: 0x2a2a36, bottom: 0x24242e, tie: 0x15151c, apron: undefined, hoodie: false, floral: undefined, stripe: undefined, suspenders: undefined, tee: undefined, shoes: 0x17171c });
 /** Quien lleva velo va de novia (25-12-2026, «you get married at the door»: salía con velo, blusa roja y falda negra): la misma persona, de blanco y con falda hasta los pies. */
 export const brideOf = (f: FamSpec): FamSpec => ({ ...f, top: 0xffffff, top2: undefined, bottom: 0xffffff, coat: undefined, apron: undefined, hoodie: false, tag: false, skirt: true, gown: true, shoes: 0xf4f4f2 });
 export const FAMILY: Record<string, FamSpec> = {
@@ -4616,11 +4625,23 @@ export const FAMILY: Record<string, FamSpec> = {
   // Papá Noel (21-12-2026, idea de Luis: «pillas a un ladrón y es Papá Noel»): traje rojo con ribete blanco, cinturón negro con hebilla
   // dorada, barba y bigote blancos de algodón, gorro con borla, guantes blancos y botas negras. Personaje libre (tradición popular).
   santa: { h: 1.78, skin: 0xf4c2a8, top: 0xd6262e, bottom: 0xd6262e, shoes: 0x1d1d22, belly: 1.42, hair: "short", hairC: 0xf4f4f2, santa: true },
+  // Miss Loretta (26-12-2026, idea de Luis: el único blanco del barrio): la vecina que manda en la calle desde su mecedora. Habla (voz en channel.json → humor.family.loretta)
+  loretta: { h: 1.62, skin: 0xa86e4a, top: 0xfff2dc, top2: 0xa678e0, bottom: 0x7a4ac0, skirt: true, shoes: 0x5a3a7a, belly: 1.08, hair: "curls", hairC: 0xdfe0ea, glasses: true, pearls: true, lashes: true, lips: "#a83a5a", earrings: 0xfff6e0 },
   grandma: { h: 1.6, skin: 0xf0c8b0, top: 0xe8d8f0, top2: 0x8a5ab0, bottom: 0x8a5ab0, skirt: true, shoes: 0x5a3a2a, belly: 1.05, hair: "bun", hairC: 0xe8e8e8, glasses: true, pearls: true, lips: "#c8607a" },
 };
-export const CAST_NEW = ["cop", "boss", "doctor", "cashier", "grandma", "mocker", "santa"] as const;
+export const CAST_NEW = ["cop", "boss", "doctor", "cashier", "loretta", "grandma", "mocker", "santa"] as const;
 // Vecinos para crowd_cast (23-12-2026, Nochebuena en la casa equivocada): otra familia con jersey de Navidad, distinta de la de Earl
 export const CROWD_CAST: Record<string, FamSpec> = {
+  // LOS VECINOS DE LA BARBACOA (26-12-2026): gente con nombre, cada uno con su peinado, su ropa y su manera de estar
+  bernice: { h: 1.76, skin: 0x8a5638, top: 0x18b4aa, top2: 0xffffff, bottom: 0x129089, shoes: 0xf4f4f2, belly: 0.94, hair: "bob", hairC: 0x9a9aa6, hoodie: true, lashes: true, lips: "#d0406a", earrings: 0xffd23a },
+  odessa: { h: 1.5, skin: 0x9a6040, top: 0xffa62e, bottom: 0xf08a1e, skirt: true, shoes: 0xd6404a, belly: 1.24, hair: "afro", hairC: 0xf0f0f4, lashes: true, lips: "#b8324a", earrings: 0xff5aa8, floral: "#ffffff" },
+  otis: { h: 1.86, skin: 0x8f5a3c, top: 0x2f86e0, bottom: 0xe8d8b0, shoes: 0x8a5a34, belly: 1.36, hair: "bald", hairC: 0xe4e4ea, stache: 0xe4e4ea, floral: "#ffe27a" },
+  deejay: { h: 1.8, skin: 0xa86e4a, top: 0xffc62e, top2: 0xe0902a, bottom: 0x3a3e4e, shoes: 0xf4f4f2, belly: 0.96, hair: "locs", hairC: 0x2a1c18, hoodie: true },
+  tanya: { h: 1.7, skin: 0xb07a54, top: 0xf0506a, bottom: 0xf4f1e8, shoes: 0xf4f4f2, belly: 0.96, hair: "braids", hairC: 0x2a1c18, lashes: true, lips: "#c8304a", earrings: 0xffd23a },
+  marcus: { h: 1.84, skin: 0x7e4e34, top: 0x34a860, bottom: 0x2f4a78, shoes: 0xf4f4f2, belly: 1.02, hair: "fade", hairC: 0x221814, stache: 0x221814, stripe: 0xf4f4f2 },
+  denise: { h: 1.68, skin: 0x9a6040, top: 0xffe04a, bottom: 0xffd23a, skirt: true, shoes: 0xf4f1e8, belly: 1.02, hair: "afro", hairC: 0x2a1c18, lashes: true, lips: "#c8304a", earrings: 0xffffff, floral: "#ff6a8a" },
+  nia: { h: 1.22, skin: 0xa86e4a, top: 0xff7ab8, bottom: 0x7a5ae0, skirt: true, shoes: 0xffd23a, belly: 1.0, hair: "puffs", hairC: 0x2a1c18, lashes: true },
+  jay: { h: 1.28, skin: 0x8a5638, top: 0xf07a2a, top2: 0xc85a1a, bottom: 0x3a5a9a, shoes: 0xf4f4f2, belly: 0.98, hair: "fade", hairC: 0x221814, hoodie: true },
   // dos soldados, uno de cada bando (25-12-2026: «two armies say it to each other»)
   soldier: { h: 1.8, skin: 0xf0b48c, top: 0x5f7f3c, top2: 0x3f5a28, bottom: 0x4a6632, shoes: 0x2a2420, belly: 1.05, hair: "crop", hairC: 0x3a2a1a, stache: 0x5a3a1a },
   soldier2: { h: 1.76, skin: 0xc08050, top: 0xd0ae6e, top2: 0x9a7c44, bottom: 0xa88a54, shoes: 0x5a3a1a, belly: 1.0, hair: "crop", hairC: 0x1d1d22 },
@@ -4714,6 +4735,8 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec, bare = false) {   //
     if (BODY2) hoodieBits(k, torso, TF, sp.top2 ?? sp.top);
     else k.box(0.22, 0.12, 0.02, sp.top2 ?? sp.top, 0, 0.18, 0.145 * sp.belly, 0.01, torso); }   // capucha y bolsillo canguro
   if (sp.stripe !== undefined && BODY2) stripes(k, torso, TF, sp.stripe);
+  if (sp.floral && BODY2) floral(torso, { ...TF, y0: sp.skirt ? -0.02 : -0.035, y1: 0.64 }, sp.floral);
+  if (sp.tee && BODY2) chestText(torso, { ...TF, r: (y) => TF.r(y) + 0.012 }, sp.tee, REUNION.ink, "#2c1050", 0.13, 0.33, 0.15 * Math.min(1.25, Math.max(1, sp.belly)));
   if (sp.suspenders && BODY2) braces(k, torso, TF, sp.suspenders);
   else if (sp.suspenders) [-1, 1].forEach((s) => k.box(0.035, 0.56, 0.02, sp.suspenders!, 0.09 * s, 0.32, 0.15 * sp.belly, 0.005, torso));
   // uniformes y ropa de trabajo (reparto nuevo, 19-12-2026)
@@ -4855,6 +4878,7 @@ const buildPet3D = (k: Kit, who: string) => buildPet(k, PETS[who] ?? PETS.dog, w
 const CR_SKINS = [0xf6d2b8, 0xf0c09a, 0xe0a878, 0xc68a5a, 0xa06a42, 0x7a4e30, 0x5a3a24];
 const CR_HAIR = [0x1d1414, 0x3a2214, 0x6a4a22, 0xa87a3a, 0xd8b060, 0x8a2a1a, 0xb8b8b8, 0xe8e8e8];
 const CR_TOPS = [0xd6262e, 0x2a6ad6, 0x3a9a4a, 0xffb02a, 0x8a4ac8, 0x2ab8b8, 0xe8508a, 0xf4f4f2, 0x3a3a40, 0x6a8ab8, 0xc87a3a, 0x9ac83a];
+const BLOCK = new Set(["block", "reunion", "mourners"]), BLOCK_SKINS = [0xb07a54, 0x7e4e34, 0x9a6040, 0x6e432c, 0xa86e4a, 0x8a5638];   // la barbacoa del barrio (26-12-2026)
 const CR_HAIRS: FamSpec["hair"][] = ["short", "long", "bun", "ponytail", "spiky", "bald", "short", "long"];
 export function crowdSpec(i: number, kind: string): FamSpec {
   const r = (k: number) => { const x = Math.sin((i + 1) * 91.7 + k * 37.3) * 43758.5453; return x - Math.floor(x); };
@@ -4870,6 +4894,10 @@ export function crowdSpec(i: number, kind: string): FamSpec {
   else if (r(20) < 0.3) { sp.hoodie = true; sp.top2 = A_shade(top); }
   else if (r(21) < 0.3) sp.top2 = pick(CR_TOPS, 22);
   else if (r(28) < 0.45) { sp.stripe = pick(CR_TOPS, 29); if (sp.stripe === sp.top) sp.stripe = 0xf4f4f2; }
+  if (BLOCK.has(kind)) {   // la gente de la barbacoa del barrio (26-12-2026): peinados, tonos y ropa de verano como los de Miss Loretta y compañía
+    const old = r(30) < 0.24; sp.skin = pick(BLOCK_SKINS, 31); sp.hair = fem ? pick(old ? ["curls", "bob", "afro"] : ["afro", "braids", "locs", "bob", "puffs", "curls"] as FamSpec["hair"][], 32) as FamSpec["hair"] : pick(["fade", "bald", "locs", "fade", "afro", "crop"] as FamSpec["hair"][], 32); sp.hairC = old ? pick([0xdfe0ea, 0x9a9aa6, 0xf0f0f4], 33) : pick([0x2a1c18, 0x221814, 0x3a2620], 33);
+    sp.top = pick([0xf0506a, 0xffc62e, 0x2f86e0, 0x34a860, 0xf07a2a, 0x18b4aa, 0xa678e0, 0xfff2dc, 0xff7ab8], 34); sp.top2 = undefined; sp.hoodie = false; sp.stripe = undefined; sp.bottom = pick([0x2f4a78, 0xf4f1e8, 0xe8d8b0, 0x3a3e4e, 0x7a5ae0], 35); sp.stache = !fem && r(13) < 0.4 ? sp.hairC : undefined; sp.floral = r(36) < 0.38 ? pick(["#ffffff", "#ffe27a", "#ff6a8a"], 37) : undefined; sp.shoes = pick([0xf4f4f2, 0x8a5a34, 0xd6404a, 0xffd23a], 9);
+    if (kind === "reunion") return { ...teeOf(sp) }; if (kind === "mourners") return { ...mournOf(sp) }; return sp; }
   if (kind) sp.stripe = undefined;   // con uniforme, sin rayas
   if (kind === "samples") { sp.top = 0xf4f4f2; sp.coat = undefined; sp.top2 = undefined; sp.apron = 0xd6262e; sp.hoodie = false; sp.bottom = 0x2a2a35; sp.hat = "cap"; sp.hatC = 0xd6262e; sp.tie = undefined; sp.tag = true; }   // polo blanco con delantal rojo y gorra de la tienda
   if (kind === "choir") { sp.coat = 0xb01e2a; sp.top = 0xf4f4f2; sp.hoodie = false; sp.tie = undefined; sp.glasses = r(25) < 0.3; }   // túnica roja de coro, cuello blanco
@@ -4911,12 +4939,16 @@ export const CROWD_ROLES: Record<string, Record<string, string[]>> = {
   lab: { stare: ["notes", "stand", "coffee", "notes", "phone", "papers"], point: ["point", "notes", "point", "coffee", "point"], cheer: ["cheer", "notes", "clap", "cheer"],
     clap: ["clap", "notes", "clap", "coffee"], laugh: ["laugh", "notes", "laugh_coffee"], panic: ["panic", "papers_drop", "panic"], sit_around: ["laptop", "notes", "coffee", "laptop"],
     dance: ["dance", "dance", "clap"], chant: ["cheer", "notes", "clap"] },
+  block: { dance: ["dance", "dance_cup", "dance", "clap", "dance", "dance"], cheer: ["cheer", "cup", "clap", "cheer", "hotdog", "cheer"], stare: ["cup", "stand", "eat", "stand", "phone", "hotdog"], laugh: ["laugh", "laugh_cup", "laugh", "point"], point: ["point", "cup", "point", "stand"],
+    clap: ["clap", "cup", "clap", "cheer"], panic: ["panic", "cup_drop", "panic", "panic"], sit_around: ["cup", "eat", "stand", "hotdog"], chant: ["cheer", "clap", "cup"] },
+  reunion: { cheer: ["cheer", "clap", "cheer", "cup", "cheer"], clap: ["clap", "cheer", "clap"], dance: ["dance", "dance_cup", "dance", "clap"], stare: ["stand", "cup", "stand"], laugh: ["laugh", "laugh_cup", "laugh"], point: ["point", "stand", "point"], panic: ["panic", "panic"], sit_around: ["cup", "eat"], chant: ["cheer", "clap"] },
   casual: { dance: ["dance", "dance", "dance_cup", "clap", "film", "dance"], cheer: ["cheer", "cup", "clap", "film", "cheer", "hotdog"],
     stare: ["stand", "cup", "phone", "hotdog"], laugh: ["laugh", "laugh_cup", "point", "film"], point: ["point", "film", "point", "cup"],
     clap: ["clap", "cup", "clap", "film"], panic: ["panic", "cup_drop", "panic", "phone"], sit_around: ["cup", "phone", "papers", "stand", "hotdog"], chant: ["cheer", "cup", "clap"] },
 };
 export function crowdKind(place: string, spec: string) {
   if (spec.startsWith("lineup")) return "suspect";
+  if (/^(toon_)?ck/.test(place)) return /photo|shirt|tree|gary|whisper/.test(place) ? "reunion" : /grave|eulogy/.test(place) ? "mourners" : "block";   // la barbacoa del barrio: de verano, con la camiseta de la familia o de luto
   if (/meatthrone|sample/.test(place)) return "samples";   // las señoras de las muestras del almacén (23-12-2026)
   if (/launch|space|nasa|mission|rocket|moon/.test(place)) return "lab";   // científicos con bata (23-12-2026)
   if (/carol|choir/.test(place) || spec.startsWith("sing")) return "choir";   // coro con túnica roja y cuello blanco (23-12-2026)
@@ -4955,14 +4987,14 @@ function signBoard(k: Kit, parent: THREE.Object3D, i: number) {
 /** Quiénes son los del grupo (25-12-2026): salían siempre los mismos dos (el calvo de la sudadera morada y la rubia de la camiseta turquesa) en todos los vídeos, y a veces dos
  *  gemelos seguidos. Cada sitio tiene su gente —la misma si allí pasan varias cosas— y nadie comparte peinado y color de pelo, ni camiseta, con los cuatro anteriores. */
 /** Piel clara, media u oscura: dos seguidos nunca del mismo tono, para que en cada grupo haya de todo (en la calle salían cinco de seis iguales). */
-const skinTone = (f: FamSpec) => (f.skin >= 0xd00000 ? 0 : f.skin >= 0x900000 ? 1 : 2);
+const skinTone = (f: FamSpec, kind = "") => BLOCK.has(kind) ? f.skin : (f.skin >= 0xd00000 ? 0 : f.skin >= 0x900000 ? 1 : 2);
 export function crowdFolk(place: string, kind: string, n: number): number[] {
   let h = 7; for (const c of place) h = (h * 31 + c.charCodeAt(0)) % 9973; const out: number[] = [], sp: FamSpec[] = [];
   for (let j = 0; j < n; j++) for (let q = 0; q < 40; q++) { const i = (h % 499) + j * 3 + q * 101, a = crowdSpec(i, kind), near = sp.slice(-4);
-    if (q < 39 && (near.length && skinTone(near[near.length - 1]) === skinTone(a) || near.some((b) => (b.hair === a.hair && (b.hairC === a.hairC || b.skin === a.skin)) || (!FIXED_TOP.has(kind) && b.top === a.top && b.coat === a.coat) || (b.stache !== undefined && a.stache !== undefined)))) continue; out.push(i); sp.push(a); break; }
+    if (q < 39 && (near.length && skinTone(near[near.length - 1], kind) === skinTone(a, kind) || near.some((b) => (b.hair === a.hair && (b.hairC === a.hairC || b.skin === a.skin)) || (!FIXED_TOP.has(kind) && b.top === a.top && b.coat === a.coat) || (b.stache !== undefined && a.stache !== undefined)))) continue; out.push(i); sp.push(a); break; }
   return out;
 }
-const FIXED_TOP = new Set(["office", "samples", "choir", "swat", "police", "lab", "suspect"]);   // van de uniforme: la ropa se repite
+const FIXED_TOP = new Set(["office", "samples", "choir", "swat", "police", "lab", "suspect", "reunion", "mourners"]);   // van de uniforme: la ropa se repite
 export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: string[], folk?: number[]) => (i0: number, j = 0) => {
   const i = folk?.[j] ?? i0, k = new Kit(); k.s = scene;
   // crowd_cast (23-12-2026, cena de Nochebuena): los primeros del grupo son personajes del reparto (abuela, madre, padre, hermano…),
@@ -5105,7 +5137,7 @@ function castFigures(k: Kit, stand: number) {
     play(n * 1.37); if (n < FIG_LIVE) { (play as CrowdUp).crowd = !f.walk; k.ups.push(play); }
   });
 }
-export const FAMILY_WHO = ["dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma", "mocker", "santa"] as const;
+export const FAMILY_WHO = ["dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "loretta", "grandma", "mocker", "santa"] as const;
 const buildCast2 = (k: Kit, who: string, bride = false) => who in PETS ? buildPet3D(k, who)
   : NARRATOR === "rocco" && who in RACCOON_FAMILY ? buildRocco3D(k, bride ? { ...RACCOON_FAMILY[who], role: undefined, hood: 0xffffff, scarf: null, cap: undefined, pearls: true, gown: true } : RACCOON_FAMILY[who])   // en ORYNAX la familia es de mapaches
   : who in FAMILY ? buildFamily3D(k, who, bride ? brideOf(FAMILY[who]) : undefined) : null;
@@ -5739,7 +5771,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
   const handy = useMemo(() => b.s.children.some((o) => o.userData.near || o.userData.nearX !== undefined), [b]);   // el sitio le pone algo al lado (la puerta, el regalo…)
   const stars = useMemo(() => (handy ? starsOf(b.s) : []), [b, handy]);
   const naming = useMemo(() => !!named && namedPieces((b.s.userData.piezas as Piece[] | undefined) ?? [], named).length > 0, [b, named]);   // la frase nombra algo que está en el sitio
-  const e3 = useMemo(() => { const k = new Kit(); k.s = b.s; const actor = buildNarrator(k); if (actor) rimLight(actor.root); return actor; }, [b]);
+  const e3 = useMemo(() => { const k = new Kit(); k.s = b.s; const actor = buildNarrator(k); if (actor) { rimLight(actor.root); actor.root.userData.shY = shoulderOf(actor.root); } return actor; }, [b]);
   // Segunda tanda de dibujos (19-12-2026 19:14, «mete todo»): estela de velocidad, nube de humo, cosas que se rompen, vehículos,
   // cartel en la mano y tele con el chiste
   const speed = useMemo(() => e3 ? buildSpeed(b.s, e3.root) : null, [b, e3]);
@@ -5851,7 +5883,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
   // hueco 2: el secundario del canal o, si el gráfico lo pide, alguien de la familia o la mascota (18-12-2026)
   const fam2 = who2 && (FAMILY_WHO as readonly string[]).includes(who2) ? who2 : "";
   const bride2 = person2?.hat === "veil";
-  const e2 = useMemo(() => { const k = new Kit(); k.s = b.s; const actor = fam2 ? buildCast2(k, fam2, bride2) : buildSecondary(k); if (actor) rimLight(actor.root); if (actor && fam2 === "cat" && has("cel_look")) actor.root.scale.multiplyScalar(1.3); /* de compañera de escena, algo más grande: a 38 cm no se le veía la cara en el móvil (25-12-2026) */ return actor; }, [b, fam2, bride2]);
+  const e2 = useMemo(() => { const k = new Kit(); k.s = b.s; const actor = fam2 ? buildCast2(k, fam2, bride2) : buildSecondary(k); if (actor) { rimLight(actor.root); actor.root.userData.shY = shoulderOf(actor.root); } if (actor && fam2 === "cat" && has("cel_look")) actor.root.scale.multiplyScalar(1.3); /* de compañera de escena, algo más grande: a 38 cm no se le veía la cara en el móvil (25-12-2026) */ return actor; }, [b, fam2, bride2]);
   useLayoutEffect(() => { if (!e2) return; b.s.add(e2.root); return () => { e2.root.removeFromParent(); }; }, [b, e2]);
   // caricaturas a los lados de Earl (beat.extras, máx. 2; no con el secundario en plano)
   const exKey = (extras ?? []).slice(0, 2).join(",");
@@ -5999,7 +6031,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
     }
     // con toda la ropa puesta mide más de dos metros de ancho: quien va con él se aparta lo que ocupa la bola (25-12-2026: la abuela y la azafata quedaban metidas detrás)
     if (w1 && w2 && (person?.ride === "clothes_big" || person?.ride === "clothes_belt") && !stOn && !insert) { const sg = Math.sign(w2.X - w1.X) || 1, lack = ((who2 ?? "") in PETS ? 1.35 : 1.5) - Math.abs(w2.X - w1.X); if (lack > 0) { w1 = { X: w1.X - sg * lack * 0.35, Z: w1.Z }; w2 = { X: w2.X + sg * lack * 0.65, Z: w2.Z }; } }
-    if (w1 && w2 && hero && mate) { const g = Math.min(1.25, Math.abs(w2.X - w1.X)); hero = { ...hero, gap: g }; mate = { ...mate, gap: g };   // Gestures.DUO: las manos van a donde está el otro
+    if (w1 && w2 && hero && mate) { const g = Math.min(1.25, Math.abs(w2.X - w1.X)); hero = { ...hero, gap: g, sh: e2?.root.userData.shY as number | undefined }; mate = { ...mate, gap: g, sh: e3?.root.userData.shY as number | undefined };   // Gestures.DUO: las manos van a donde está el otro
       if (hero.pose === "shove" && hero.bt > SHOVE_AT) { const X = w2.X + (Math.sign(w2.X - w1.X) || 1) * 0.3 * (1 - Math.exp(-7 * (hero.bt - SHOVE_AT))); w2 = { X: roomT ? Math.min(roomT.hx - 0.6, Math.max(-roomT.hx + 0.6, X)) : X, Z: w2.Z }; } }   // el empujón lo echa hacia atrás
     BEAT.close = 1;
     let lone = stOn || insert ? null : hero && w1 && !person2 && !trav ? hero : !person && mate && w2 && !trav2 ? mate : null;   // el único personaje del plano, sea quien sea (también su madre)
@@ -6143,7 +6175,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       const hw = headWorld(e3.root);
       const solo = !insert && !(stS && stS.step.shot === "detail" && stS.step.focus);   // en el plano de detalle de una acción manda otro: los signos de su cabeza (sudor, «!!», corazones) quedaban flotando delante
       dizzy.update(solo && dizzyOn(String(hero.pose), hero.take, hero.bt, String(hero.mood ?? ""), fxKind === "zzz"), hw, t);
-      ema.update(!solo || hero.take === "soul" ? undefined : String(hero.mood), hw, hero.bt, hero.gap !== undefined && !person2 ? -(hero.pair ?? 1) : saidSide ? -saidSide : person2 ? (hero.fx > 0.5 ? 1 : -1) : showSide || signSide(String(hero.pose), hero.fx));   // con alguien al lado, el signo sale por fuera: entre los dos le tapaba la cara al otro
+      ema.update(!solo || hero.take === "soul" || hero.mark === false /* `mark: false`: sin el signo, que tapaba la cara del vecino de al lado (26-12-2026) */ ? undefined : String(hero.mood), hw, hero.bt, hero.gap !== undefined && !person2 ? -(hero.pair ?? 1) : saidSide ? -saidSide : person2 ? (hero.fx > 0.5 ? 1 : -1) : showSide || signSide(String(hero.pose), hero.fx));   // con alguien al lado, el signo sale por fuera: entre los dos le tapaba la cara al otro
       crack.update(!insert, w1.X, w1.Z, crackAt(String(hero.pose), hero.take, hero.bt));
       shock.update(w1.X, w1.Z, insert ? -1 : crackAt(String(hero.pose), hero.take, hero.bt));
       think?.update(!solo ? null : hw, hero.bt, hero.fx > 0.5 ? -1 : 1);
@@ -6305,7 +6337,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
     if (!insert && !stF && !talkFocus && move !== "face" && move !== "prop" && (cutFix() || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M * (insert ? 1 : hero?.pole ? 1.5 : giantFrame(hero) * (vista ?? 1)));
     if (move === "prop" && !insert && !stF && !stS && !talkFocus && !heldEats && person && w1) { frameCast(c, w1 ? [w1] : cast, PERSON_M * giantFrame(hero) * (vista ?? 1)); if (!thingAndFace(c, THING_PTS, btq / Math.max(0.5, bd))) closeOn(c, e3.root, CLOSE_ONE); }
     if (bedOn && !insert && !stF && !stS && !talkFocus && move !== "prop" && !hero?.pov && !(w1 && w2 && person2) && !crowd && !exOn) bedShot(c, bedOn, camDef(b.name).fov, punch || move === "face", (q) => confine(q, room));   // en la cama: desde los pies y algo más arriba, con la cara y toda la colcha
-    if ((lieAt ?? lieAt2) && !insert && !stF && !stS && !talkFocus && move !== "prop" && !hero?.pov && !(lieAt && lieAt2) && (lieAt ? !(w2 && person2) : !w1) && !crowd && !exOn) lieShot(c, (lieAt ?? lieAt2)!, camDef(b.name).fov, punch || move === "face", (q) => confine(q, room));   // solo y en el suelo: la cámara baja hasta él y lo saca entero (o la cara, en el corte de cerca)
+    if ((lieAt ?? lieAt2) && !vista /* con `vista` manda el plano abierto: tumbado delante de la foto de familia (26-12-2026) */ && !insert && !stF && !stS && !talkFocus && move !== "prop" && !hero?.pov && !(lieAt && lieAt2) && (lieAt ? !(w2 && person2) : !w1) && !crowd && !exOn) lieShot(c, (lieAt ?? lieAt2)!, camDef(b.name).fov, punch || move === "face", (q) => confine(q, room));   // solo y en el suelo: la cámara baja hasta él y lo saca entero (o la cara, en el corte de cerca)
     if (hero?.pole && w1 && !insert && !stF) {   // farola: el giro llena el ancho del plano y queda por debajo del titular (24-12-2026: se veía pequeño, detrás de las letras y con medio plano de asfalto)
       const P = new THREE.Vector3(w1.X, 1.15, w1.Z - POLE_R), tv = Math.tan((c.fov * Math.PI) / 360), d = (2.9 * 16) / 9 / (2 * tv), dx = Math.max(-0.35, Math.min(0.35, (c.position.x - P.x) / Math.max(1, c.position.z - P.z)));
       c.position.set(P.x + dx * d, 2.5, P.z + d); c.lookAt(P.x, P.y + 0.09 * 2 * d * tv, P.z); c.updateProjectionMatrix(); c.updateMatrixWorld(); }

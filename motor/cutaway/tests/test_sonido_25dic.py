@@ -131,5 +131,5 @@ def test_sin_voz_tambien_mezcla(tmp_path):
 
 
 def test_el_guion_no_puede_pedir_lo_que_no_existe():
-    s = inspect.getsource(V); assert "score.NAMES" in s and set(C.THEMED) < set(C.tunes()) and len(C.tunes()) == 18 and C.pick("a") not in C.THEMED
+    s = inspect.getsource(V); assert "score.NAMES" in s and set(C.THEMED) < set(C.tunes()) and len(C.tunes()) == 20 and C.pick("a") not in C.THEMED
     assert all(-19 < t["lufs"] < -15 for t in C.tunes().values())

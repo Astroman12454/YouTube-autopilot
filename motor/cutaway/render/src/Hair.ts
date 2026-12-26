@@ -75,6 +75,14 @@ export const CUTS: Record<string, HairCut> = {
   long: { front: 0.57, part: 1, thick: 0.14, puff: 0.08, locks: 13, wave: 0.12, nape: -1.62, flare: 0.05, sway: 0.1, groove: 0.72 },
   crop: { front: 0.56, thick: 0.08, puff: 0.02, locks: 13, wave: 0.05 },
   puff: { front: 0.5, thick: 0.4, puff: 0.16, locks: 13, wave: 0.05, burn: 0.14, nape: -0.35, groove: 0.1 },   // afro: masa redonda, sin mechones
+  // 26-12-2026 (vídeo de la barbacoa del barrio): rizos, afro, trenzas, rastas, dos moños de niña, degradado y media melena. El casquete va debajo; lo que da la forma sale de `coils`
+  curls: { front: 0.6, thick: 0.1, puff: 0.04, locks: 9, wave: 0.02, burn: 0.12, nape: -0.42, groove: 0.03 },
+  afro: { front: 0.56, thick: 0.16, puff: 0.1, locks: 9, wave: 0.02, burn: 0.12, nape: -0.4, groove: 0.02 },
+  braids: { front: 0.58, thick: 0.09, puff: 0.03, locks: 15, wave: 0.02, burn: 0.0, nape: -0.55, groove: 0.62 },
+  locs: { front: 0.58, thick: 0.1, puff: 0.05, locks: 11, wave: 0.03, burn: 0.0, nape: -0.55, groove: 0.4 },
+  puffs: { front: 0.58, thick: 0.075, puff: 0.02, locks: 11, wave: 0.02, burn: 0.0, nape: -0.5, groove: 0.3 },
+  fade: { front: 0.54, thick: 0.06, puff: 0.05, locks: 15, wave: 0.0, burn: -0.1, nape: -0.4, groove: 0.02 },
+  bob: { front: 0.56, part: 1, thick: 0.17, puff: 0.1, locks: 11, wave: 0.05, nape: -1.02, flare: 0.12, sway: 0.16, groove: 0.78 },
 };
 
 /** Barba de una pieza: de patilla a patilla por debajo de la boca, con mechones, y colgando `len` cráneos por delante. Entre mechón y mechón hay un pliegue de
@@ -110,6 +118,40 @@ export function ponyGeo(): THREE.BufferGeometry {
   cache.set(key, g); return g;
 }
 
+const pack = (key: string, pos: number[], nor: number[], idx: number[]) => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); g.setIndex(idx); cache.set(key, g); return g; };
+/** Muchas bolas en una sola malla. `soft` 1 = las normales salen del centro de la cabeza: por dentro va liso y solo el borde queda a bultos (afro); 0 = cada rizo se marca con su línea. */
+export function blobsGeo(key: string, list: [number, number, number, number][], soft: number, c: [number, number, number] = [0, 0, 0], seg = 16): THREE.BufferGeometry {
+  const hit = cache.get(key); if (hit) return hit; const pos: number[] = [], nor: number[] = [], idx: number[] = [];
+  for (const [x, y, z, r] of list) { const g = new THREE.SphereGeometry(r, seg, Math.max(8, Math.round(seg * 0.7))), P = g.attributes.position, N = g.attributes.normal, I = g.index!, b = pos.length / 3;
+    for (let i = 0; i < P.count; i++) { const px = P.getX(i) + x, py = P.getY(i) + y, pz = P.getZ(i) + z, L = Math.hypot(px - c[0], py - c[1], pz - c[2]) || 1, a = N.getX(i) * (1 - soft) + ((px - c[0]) / L) * soft, d = N.getY(i) * (1 - soft) + ((py - c[1]) / L) * soft, e = N.getZ(i) * (1 - soft) + ((pz - c[2]) / L) * soft, M = Math.hypot(a, d, e) || 1; pos.push(px, py, pz); nor.push(a / M, d / M, e / M); }
+    for (let i = 0; i < I.count; i++) idx.push(I.getX(i) + b); }
+  return pack(key, pos, nor, idx);
+}
+/** Trenzas o rastas en una sola malla: cada una sigue sus puntos, con el nudo de la trenza (`knot`) y la punta redonda. */
+export function strandsGeo(key: string, paths: [number, number, number][][], r: number, knot = 0.14, turns = 9, seg = 9, n = 34): THREE.BufferGeometry {
+  const hit = cache.get(key); if (hit) return hit; const pos: number[] = [], nor: number[] = [], idx: number[] = [], P = new THREE.Vector3(), T = new THREE.Vector3(), X = new THREE.Vector3(), Y = new THREE.Vector3(), up = new THREE.Vector3(0, 0, 1);
+  for (const q of paths) { const C = new THREE.CatmullRomCurve3(q.map((v) => new THREE.Vector3(...v)), false, "centripetal"), b = pos.length / 3;
+    for (let i = 0; i <= n; i++) { const v = i / n; C.getPointAt(v, P); C.getTangentAt(v, T); X.crossVectors(T, up).normalize(); Y.crossVectors(T, X).normalize(); const w = r * (1 + knot * Math.abs(Math.sin(v * Math.PI * turns)) - knot / 2) * Math.pow(Math.max(0, 1 - Math.pow(Math.max(0, (v - 0.86) / 0.14), 2.2)), 0.5);
+      for (let j = 0; j < seg; j++) { const a = (j / seg) * Math.PI * 2, cx = Math.cos(a), sx = Math.sin(a), nx = X.x * cx + Y.x * sx, ny = X.y * cx + Y.y * sx, nz = X.z * cx + Y.z * sx; pos.push(P.x + nx * w, P.y + ny * w, P.z + nz * w); nor.push(nx, ny, nz); } }
+    for (let i = 0; i < n; i++) for (let j = 0; j < seg; j++) { const j2 = (j + 1) % seg, a = b + i * seg + j, d = b + i * seg + j2, e = a + seg, f = d + seg; idx.push(a, d, e, d, f, e); } }
+  return pack(key, pos, nor, idx);
+}
+/** Puntos repartidos por el cráneo por encima de la línea del pelo. */
+const scalp = (n: number, front: number, side: number, nape: number, R: number, r: (i: number) => number): [number, number, number, number][] => { const out: [number, number, number, number][] = []; for (let i = 0; i < n; i++) { const y = 1 - (2 * (i + 0.5)) / n, f = ((i * 2.399963) % (Math.PI * 2)) - Math.PI, a = Math.abs(f), end = a < 1.0 ? mix(front, side, step(0.72, 1.0, a)) : a < 1.62 ? side : mix(side, nape, step(1.62, 2.15, a)); if (y < end) continue; const q = Math.sqrt(1 - y * y); out.push([R * q * Math.sin(f), R * y, R * q * Math.cos(f), r(i)]); } return out; };
+/** Lo que va por encima del casquete en los peinados rizados y trenzados. */
+function coils(add: (g: THREE.BufferGeometry, x: number, y: number, z: number, c?: number) => THREE.Mesh, style: string, R: [number, number, number]) {
+  const [rx, ry, rz] = R, wob = (i: number) => 0.5 + 0.5 * Math.sin(i * 12.9898);
+  // `crownHair`: a cuánto se queda (x, y, z) con un sombrero encima; por debajo del ala sigue asomando (Cartoon.hatPass)
+  if (style === "curls") add(sized(blobsGeo("curls", scalp(74, 0.62, 0.22, -0.3, 1.07, (i) => 0.2 + 0.05 * wob(i)), 0.25), rx, ry, rz), 0, 0, 0).userData.crownHair = [0.96, 0.6, 0.96];
+  if (style === "afro") add(sized(blobsGeo("afro", scalp(96, 0.72, 0.3, -0.12, 1.27, (i) => 0.3 + 0.05 * wob(i)), 0.94, [0, 0.12, 0]), rx, ry, rz), 0, 0.05, -0.03).userData.crownHair = [0.9, 0.48, 0.9];
+  if (style === "puffs") for (const s of [-1, 1]) { const L: [number, number, number, number][] = [...Array(26)].map((_, i) => { const y = 1 - (2 * (i + 0.5)) / 26, f = i * 2.399963, q = Math.sqrt(1 - y * y); return [0.27 * q * Math.sin(f), 0.27 * y, 0.27 * q * Math.cos(f), 0.2 + 0.03 * wob(i)]; }); add(sized(blobsGeo("puff1", L, 0.92), rx, ry, rz), s * 0.92, 0.86, -0.12); const t = add(sized(new THREE.TorusGeometry(0.17, 0.075, 10, 22), rx, rx, rx), s * 0.63, 0.66, -0.06, s < 0 ? 0xff5aa8 : 0xffc62e); t.rotation.set(1.15, s * 0.5, 0); }
+  if (style === "braids" || style === "locs") { const B = style === "braids", A = B ? [1.2, 1.42, 1.66, 1.9, 2.15, 2.42, 2.7, 2.98] : [1.22, 1.5, 1.8, 2.12, 2.46, 2.84], low = B ? -1.72 : -1.2;
+    const paths = A.flatMap((f, i) => [-1, 1].map((s): [number, number, number][] => { const x = s * Math.sin(f), z = Math.cos(f), fw = f < 1.6 ? 0.26 : f < 2 ? 0.02 : -0.16, k = 0.5 + 0.5 * Math.sin(i * 4.1 + s), end = low + (B ? 0.22 : 0.18) * k + (f < 1.6 ? 0.1 : 0); return [[x * 0.93, 0.36, z * 0.93], [x * 1.13, 0.08, z * 1.12], [x * 1.2, -0.42, z * 1.16 + fw * 0.35], [x * 1.2, -0.95, z * 1.14 + fw * 0.8], [x * 1.14, end, z * 1.1 + fw]]; }));
+    add(sized(strandsGeo(style, paths, B ? 0.078 : 0.12, B ? 0.3 : 0.16, B ? 11 : 6), rx, ry, rz), 0, 0, 0);
+    if (B) paths.forEach((q, i) => { if (i % 3) return; const e = q[4], b = add(sized(new THREE.CylinderGeometry(0.092, 0.092, 0.15, 12), rx, ry, rz), e[0], e[1] + 0.3, e[2], 0xffc62e); b.castShadow = false; });   // cuentas doradas
+    else { const h = add(sized(new THREE.TorusGeometry(1.08, 0.085, 10, 40), rx, rz, ry), 0, 0.5, 0, 0xf08a2a); h.rotation.x = Math.PI / 2 - 0.12; } }   // cinta
+}
+
 type Maker = { mesh(g: THREE.BufferGeometry, c: number, x: number, y: number, z: number, line?: number, p?: THREE.Object3D): THREE.Mesh };
 const sized = (g: THREE.BufferGeometry, x: number, y: number, z: number) => { const key = `s${g.uuid}|${x}|${y}|${z}`, hit = cache.get(key); if (hit) return hit; const h = g.clone().scale(x, y, z); cache.set(key, h); return h; };
 /** Peina una cabeza: `R` = radios de la calavera (x, y, z) y `cy` su centro. Lleva el pelo, y las púas, el moño o la coleta del corte. */
@@ -117,6 +159,7 @@ export function combHair(k: Maker, head: THREE.Object3D, style: string, color: n
   if (style === "bald") { k.mesh(sized(fringeGeo(), R[0], R[1], R[2]), color, 0, cy, 0, line, head); return; }
   const [rx, ry, rz] = R, add = (g: THREE.BufferGeometry, x: number, y: number, z: number, c = color) => k.mesh(g, c, x * rx, cy + y * ry, z * rz, line, head);
   add(sized(hairGeo({ ...(CUTS[style] ?? CUTS.short), ...cut }), rx, ry, rz), 0, 0, 0);
+  coils(add as never, style, R);
   if (style === "spiky") {   // púas gordas en dos filas, de punta redonda y echadas hacia un lado, como un tupé de dibujos
     const T1 = sized(tuftGeo(0.66, 0.34, 0.5), rx, ry, rz), T2 = sized(tuftGeo(0.52, 0.32, 0.45), rx, ry, rz);
     // de atrás adelante y todas peinadas hacia el mismo lado: en fila y abiertas en abanico parecían una corona

@@ -168,9 +168,12 @@ export const HANDS: Record<string, (h: H) => void> = {
     handTo(A, V(sd * mix(0.2, 0.42, up), mix(0.3, 1.02, up), mix(0.56, 0.2, up)), sd, k, V(1, -0.5, -0.4)); handTo(B, V(-sd * 0.1, 0.18, 0.5), -sd, k, V(1, -0.5, 0)); },
   sprinkle: ({ q, bt, e }) => {   // ECHAR SAL: el salero boca abajo a la altura del pecho, a sacudidas, con la otra mano debajo
     const sd = q.inLeft ? -1 : 1, A = q.inLeft ? q.LA : q.RA, B = q.inLeft ? q.RA : q.LA, k = Math.min(1, e), w = 0.05 * Math.sin(bt * SALT_W); handTo(A, V(0.27 * sd, 0.72 + w, 0.5), sd, k, V(1, -0.6, -0.1)); handTo(B, V(0.02 * sd, 0.22, 0.46), -sd, k, V(1, -0.6, 0)); },
+  cradle: ({ q, bt, e }) => {   // MECER (26-12-2026, «you hold it like a newborn»): el cuerpo se balancea de un pie a otro, la cabeza ladeada y la mirada en lo que lleva en brazos
+    const k = Math.min(1, e), w = Math.sin(bt * ROCK_W); q.body.rotation.z += 0.045 * w * k; q.torso.rotation.z += 0.075 * w * k; q.torso.rotation.y += 0.13 * w * k; q.torso.position.y += 0.012 * Math.abs(w) * k; q.head.rotation.x += 0.13 * k; q.head.rotation.z += (0.13 - 0.06 * w) * k; },
   finger_pull: ({ q, bt, e }) => {   // TIRAR CON UN DEDO: engancha el tirador y lo trae hacia sí sin esfuerzo, con la otra mano en la cadera
     const k = Math.min(1, e), u = sm((bt - PULL_AT) / PULL_S); handTo(q.RA, V(mix(0.78, 0.5, u), mix(0.5, 0.44, u), mix(0.24, 0.52, u)), 1, k, V(0.6, -0.9, -0.1)); handTo(q.LA, V(-0.27, 0.06, 0.1), -1, k, V(1, 0.1, -0.3)); },
 };
+export const ROCK_W = 2.6;   // rad/s del balanceo de mecer
 export const SALT_W = 19, WORK_W = 10.5, HAMMER_HZ = 2.1, PULL_AT = 0.35, PULL_S = 0.55;
 /** 1 = martillo arriba, 0 = en la mesa. Cae en HAMMER_HIT (foley.py pone ahí el golpe). */
 export const HAMMER_HIT = 0.72;
@@ -187,6 +190,7 @@ export function holdOne({ p, q, t, e, open }: H, ps: string) {
   const sd = q.inLeft ? -1 : 1, A = q.inLeft ? q.LA : q.RA, free = q.inLeft ? q.RA : q.LA, k = Math.min(1, e), s = (p.fx ?? 0.5) * 9;
   if (say) handTo(A, at(q, 0.12 * sd, -0.2, 0.46), sd, k, V(0.7, -1, 0.1));
   else if (p.prop === "paddle") handTo(A, V(sd * (0.58 + 0.012 * Math.sin(t * 2.6)), 0.5 + 0.03 * Math.sin(t * 2.6 + 0.6) + 0.02 * open, 0.3), sd, k, V(0.75, -1, 0.1));   // la pala, en alto y a la vista: colgando del brazo se quedaba por debajo del plano (25-12-2026)
+  else if (p.prop === "hand_fan") handTo(A, V(sd * 0.43, 0.56 + 0.02 * noise(t * 0.9, 3 + s), 0.3), sd, k, V(0.8, -1, -0.1));   // el abanico, a un lado de la cara (26-12-2026)
   else if (p.prop === "foam_finger") handTo(A, V(sd * (0.4 + 0.1 * Math.sin(t * 5.4)), 1.22, 0.1), sd, k, V(1, 0, -0.2));
   else if (/^phone_(?!light)/.test(p.prop)) handTo(A, V(sd * 0.31, 0.31 + 0.018 * noise(t * 0.9, 3 + s) + 0.02 * open, 0.44), sd, k, V(0.7, -1, -0.4));   // la pantalla que cuenta algo, a la altura del pecho y a la vista (26-12-2026)
   else handTo(A, V(sd * 0.34, (HELD_FLAT.has(p.prop) ? 0.17 : 0.27) + 0.018 * noise(t * 0.9, 3 + s) + 0.03 * open, HELD_FLAT.has(p.prop) ? 0.36 : 0.4), sd, k, V(0.7, -1, -0.4));
@@ -251,10 +255,11 @@ export const DUO: Record<string, Duo> = {
     hands: ({ p, q, sd, gap, k, cam, cs, back, bs, t, bt }) => { const y = 0.93 + 0.055 * Math.sin(t * 10) * (0.35 + 0.65 * Math.exp(-Math.max(0, bt - 1.1) * 1.6)); handTo(back, near(q, sd * gap * 0.5, y, 0.2), bs, k, V(0.6, -1, 0)); if (!p.prop) handTo(cam, near(q, sd * (gap * 0.5 - 0.07), y - 0.07, 0.27), cs, k * sm((bt - 0.7) / 0.35), V(0.6, -1, 0.2)); } },   // al rato pone la otra mano encima: qué efusivo
   /** CUCHICHEAR: se inclina a la oreja del otro con la mano de pantalla en la boca. */
   whisper: { yaw: 0.5, body: ({ q, sd, k, t }) => { q.torso.rotation.z -= sd * 0.13 * k; q.torso.rotation.x += 0.05 * k; q.head.rotation.z -= sd * 0.13 * k; q.head.rotation.y += sd * 0.1 * k; q.head.rotation.x += 0.02 * Math.sin(t * 9); },
-    hands: ({ p, q, sd, k, cam, cs, back, bs }) => { handTo(cam, at(q, sd * 0.3, 0.14, 0.46), cs, k, V(0.5, -1, 0.2)); if (has("cel_look")) palmW(cam, "flat", V(sd * 0.75, 0, -0.6)); if (!p.prop) handTo(back, near(q, sd * 0.1, 0.86, 0.32), bs, 0.8 * k, V(1, -0.5, 0)); } },
+    hands: ({ p, q, sd, k, cam, cs, back, bs }) => { handTo(cam, at(q, sd * 0.2, 0.24, 0.45), cs, k, V(0.5, -1, 0.2)); if (has("cel_look")) palmW(cam, "flat", V(sd * 0.75, 0, -0.6));   /* junto a la boca (26-12-2026: quedaba en el pecho del otro) */ if (!p.prop) handTo(back, near(q, sd * 0.1, 0.86, 0.32), bs, 0.8 * k, V(1, -0.5, 0)); } },
   /** PALMADITA en la espalda o en el hombro: consuela o da la enhorabuena. */
   pat: { yaw: 0.55, body: ({ q, sd, k }) => { q.head.rotation.z -= sd * 0.08 * k; },
-    hands: ({ p, q, sd, gap, wrap, k, cam, back, cs, bs, bt }) => { const d = Math.abs(Math.sin(bt * 7.5)); void wrap; const top = (p as { top?: number }).top; handTo(back, top ? near(q, sd * (gap - 0.04), top + 0.15 + 0.07 * d, -0.06) : near(q, sd * (gap - 0.2), 1.13 + 0.1 * d, 0.1), bs, k, V(0.8, -0.6, 0)); if (!p.prop) handTo(cam, near(q, -sd * 0.1, 0.84, 0.34), cs, 0.85 * k, V(1, -0.3, -0.2)); } },
+    hands: ({ p, q, sd, gap, wrap, k, cam, back, cs, bs, bt }) => { const d = Math.abs(Math.sin(bt * 7.5)); void wrap; const { top, sh } = p as { top?: number; sh?: number };   // `sh`: a qué altura tiene el hombro el otro (26-12-2026: a Gary le ponía la mano en la boca)
+      handTo(back, top ? near(q, sd * (gap - 0.04), top + 0.15 + 0.07 * d, -0.06) : sh ? near(q, sd * (gap - 0.19), sh + 0.05 + 0.05 * d, 0.03) : near(q, sd * (gap - 0.2), 1.13 + 0.1 * d, 0.1), bs, k, V(0.8, -0.6, 0)); if (sh && has("cel_look")) palmW(back, "flat", V(sd * 0.25, -1, 0.1)); if (!p.prop) handTo(cam, near(q, -sd * 0.1, 0.84, 0.34), cs, 0.85 * k, V(1, -0.3, -0.2)); } },
 };
 /** SUJETAR LA PUERTA (25-12-2026, «you're holding the door for a guy»: la puerta estaba abierta sola y él, a su lado, señalando). Con `holds` la
  *  mano derecha está siempre agarrada al tirador, haga lo que haga el resto: lo que se hacía con esa mano pasa a la otra. HOLD = dónde queda el
@@ -395,7 +400,7 @@ export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: num
     q.body.rotation.x = q.body.rotation.z = 0; q.body.position.x = 0; q.body.position.y = -SIT_DROP_G; q.L.hip.userData.sitHip = true;
     if (p.nib) return false;   // comiendo a la mesa: lo lleva actArms
     const lap = (A: Arm | undefined, sd: number, z = 0.3, y = 0.0) => handTo(A, V(0.17 * sd, y, z), sd, 1, V(1, 0.1, -0.4));
-    const cup = () => { const c = (bt + who) % 4.2, sip = 0; void c; handTo(q.RA, V(0.3, 0.34 + 0.06 * n + sip, 0.4), 1, 1, V(1, -0.7, 0)); };
+    const cup = () => { const c = (bt + who) % 4.2, sip = 0; void c; if (p.prop === "hand_fan") { handTo(q.RA, V(0.42, 0.56 + 0.02 * n, 0.3), 1, 1, V(0.8, -1, -0.1)); return; } handTo(q.RA, V(0.3, 0.34 + 0.06 * n + sip, 0.4), 1, 1, V(1, -0.7, 0)); };
     const say = (A: Arm | undefined, sd: number, d: number) => { const g = Math.max(0, Math.sin(bt * 5.1 + d)) * talk; handTo(A, V((0.17 + 0.3 * g) * sd, 0.02 + 0.56 * g, 0.3 + 0.1 * g), sd, 1, V(1, -0.5, -0.1)); };
     if (mood === "smug") {   // el jefe: repantigado, tobillo sobre la rodilla y brazo por detrás del respaldo
       q.torso.rotation.set(-0.2 + breathe, 0.1 * n, 0.05); q.head.rotation.x = 0.1; q.head.rotation.z += 0.06; legs(q, [-1.5, 0.1, 1.5], [-1.78, 0.34, 0.95 + 0.1 * Math.sin(t * 5)]); q.R.hip.rotation.y = -0.75;

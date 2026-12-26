@@ -8,7 +8,7 @@ import { onTrunk, patch, trunkGeo, type Trunk } from "./Wear";
 import { necktie, ribbon, type Tailor } from "./Roles";
 
 type P = THREE.Object3D;
-type Wearing = { kind?: string; c1?: string; c2?: string; num?: string; scarf?: boolean };
+type Wearing = { kind?: string; c1?: string; c2?: string; num?: string; scarf?: boolean; text?: string[] };
 const hex = (c: string | undefined, d: string) => new THREE.Color(c ?? d).getHex(), V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const dark = (c: number, k: number) => { const q = new THREE.Color(c); return q.multiplyScalar(k).getHex(); };
 
@@ -27,6 +27,29 @@ function jersey(k: Tailor, torso: P, T: Trunk, o: Wearing): P {
     ([[0.195, 0.3, 0.06], [0.245, 0.2, 0.2]] as const).forEach(([x, L, tilt], q) => { const f = onTrunk(J, Math.asin(Math.min(0.9, x / (T.sx * J.r(0.5)))), 0.5, 0.03).p, h = k.group(x, J.y1 - 0.06, f.z + 0.012 * (1 - q), g); h.rotation.z = tilt; const S = 4;
       for (let i = 0; i < S; i++) k.box(0.092, L / S + 0.002, 0.026, (i + q) % 2 ? c2 : c1, 0, -(L * (i + 0.5)) / S, 0, 0.008, h); for (let i = 0; i < 4; i++) k.box(0.013, 0.045, 0.014, c2, -0.033 + 0.022 * i, -L - 0.02, 0, 0.004, h); }); }
   return g;
+}
+/** LETRAS EN EL PECHO (26-12-2026, la camiseta de la reunión familiar): cada renglón lo más grande que cabe, con su borde; el primero manda. Sigue la curva del tronco. */
+export function chestText(g: P, J: Trunk, lines: string[], ink: string, edge: string, y0 = 0.2, h = 0.3, half = 0.15, back = false) {
+  const W = 512, H = Math.round((W * h) / (2 * half)), cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d")!; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
+  const px = lines.map((t) => { c.font = "900 200px Montserrat, Arial"; return Math.min(H * 0.62, (200 * W * 0.94) / (c.measureText(t).width || 200)); }), sy = Math.min(1.7, (H * 0.95) / px.reduce((a, b) => a + b * 0.84, 0)); let y = (H - sy * px.reduce((a, b) => a + b * 0.84, 0)) / 2;   // cada renglón, de lado a lado; si sobra alto, letras más altas
+  lines.forEach((t, i) => { const p = px[i], h2 = p * 0.84 * sy; c.font = `900 ${p}px Montserrat, Arial`; c.save(); c.translate(W / 2, y + h2 / 2 + p * 0.02 * sy); c.scale(1, sy); c.lineWidth = p * 0.15; c.strokeStyle = edge; c.strokeText(t, 0, 0); c.fillStyle = i ? "#ffffff" : ink; c.fillText(t, 0, 0); c.restore(); y += h2; });
+  const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; const m = new THREE.Mesh(patch(J, (v) => [y0 + h * v, back ? half : -half, back ? -half : half], 0.005, 14, 12, back), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })); m.userData.noInk = true; m.renderOrder = 2; g.add(m); return m;
+}
+/** Estampado de flores por todo el tronco (camisa hawaiana, vestido de verano). `c`: la flor; `c2`: el centro. */
+export function floral(g: P, J: Trunk, c = "#ffffff", c2 = "#ffd23a", leaf = "#2f9e58", n = 26) {
+  const cv = document.createElement("canvas"); cv.width = 1024; cv.height = 512; const x = cv.getContext("2d")!, r = (i: number) => { const q = Math.sin(i * 78.233 + 1.7) * 43758.5453; return q - Math.floor(q); };
+  for (let i = 0; i < n; i++) { const cx = ((i * 0.618034) % 1) * 1024, cy = 36 + ((i + 0.5) / n) * 440, s = 30 + 13 * r(i), a0 = r(i + 9) * 6.28; for (const dx of [-1024, 0, 1024]) { x.save(); x.translate(cx + dx, cy); x.rotate(a0); x.fillStyle = leaf; for (const q of [0.6, 3.6]) { x.save(); x.rotate(q); x.beginPath(); x.ellipse(s * 1.12, 0, s * 0.62, s * 0.24, 0, 0, 6.3); x.fill(); x.restore(); }
+      x.fillStyle = c; for (let j = 0; j < 5; j++) { x.save(); x.rotate((j / 5) * 6.2832); x.beginPath(); x.ellipse(s * 0.52, 0, s * 0.46, s * 0.32, 0, 0, 6.3); x.fill(); x.restore(); } x.fillStyle = c2; x.beginPath(); x.arc(0, 0, s * 0.24, 0, 6.3); x.fill(); x.restore(); } }
+  const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; const m = new THREE.Mesh(trunkGeo(J, 0.004, 44, 22), new THREE.MeshLambertMaterial({ map, transparent: true, depthWrite: false })); m.userData.noInk = true; m.renderOrder = 1; g.add(m); return m;
+}
+/** Camiseta con letras sobre lo que lleve puesto: cuerpo entero, cuello y bajo con ribete y las letras delante. */
+function tee(k: Tailor, torso: P, T: Trunk, o: Wearing): P {
+  const g = k.group(0, 0, 0, torso), c1 = hex(o.c1, "#6a2fb8"), low = Math.max(-0.085, T.y0 - 0.02), hip = T.r(0.12);
+  const J: Trunk = { ...T, y0: low, y1: Math.min(T.y1, 0.67), r: (y) => Math.max(T.r(y), y < 0.14 ? hip * (1 + 0.1 * Math.min(1, (0.14 - y) / 0.2)) : 0) + 0.036, belly: (y) => (T.belly ? 0.8 * T.belly(y) : 0) };
+  k.mesh(trunkGeo(J, 0, 44, 26), c1, 0, 0, 0, 0.02, g); const ring = (y: number, w: number, c: number) => { const pts: THREE.Vector3[] = []; for (let i = 0; i < 40; i++) pts.push(onTrunk(J, (i / 40) * Math.PI * 2, y, 0.002).p); k.mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 64, w, 8, true), c, 0, 0, 0, 0.006, g); };
+  ring(J.y1 - 0.02, 0.016, dark(c1, 0.78));   // el cuello, arriba del todo: más abajo asomaba por la manga al levantar el brazo
+  ring(low + 0.012, 0.013, dark(c1, 0.8));
+  chestText(g, J, o.text ?? ["JOHNSON", "FAMILY", "REUNION"], o.c2 ?? "#ffd23a", `#${dark(c1, 0.42).toString(16).padStart(6, "0")}`, 0.115, 0.36, 0.175); return g;
 }
 /** Capa de héroe: nace en los hombros, cae abriéndose por los dos lados y ondea; broches, emblema de estrella y cinturón con hebilla. */
 function cape(k: Tailor, torso: P, T: Trunk, o: Wearing, big: boolean): { g: P; wave: (t: number) => void } {
@@ -62,11 +85,11 @@ function bowTie(k: Tailor, torso: P, T: Trunk, o: Wearing): P { const g = k.grou
 export function celOutfits(k: Tailor, torso: P, T: Trunk, arms: () => { sh: THREE.Object3D }[], under: P[], neck: P[] = []) {   // `neck`: el pañuelo, que se quita con corbata, pajarita o collar
   let key = "", now: { g: P; wave?: (t: number) => void } | null = null; const made = new Map<string, { g: P; wave?: (t: number) => void }>(); const mine = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>();
   return (o?: Wearing, t = 0) => {
-    const kind = o?.kind && ["jersey", "hero", "hero_plus", "necktie", "pet_collar", "bowtie"].includes(o.kind) ? o.kind : "", k2 = kind ? `${kind}|${o!.c1}|${o!.c2}|${o!.num}|${o!.scarf}` : "";
+    const kind = o?.kind && ["jersey", "tee", "hero", "hero_plus", "necktie", "pet_collar", "bowtie"].includes(o.kind) ? o.kind : "", k2 = kind ? `${kind}|${o!.c1}|${o!.c2}|${o!.num}|${o!.scarf}|${o!.text}` : "";
     if (k2 !== key) { key = k2; if (now) now.g.visible = false; now = null; mine.forEach((m, q) => { q.material = m; });
-      if (kind) { let h = made.get(k2); if (!h) { h = kind === "jersey" ? { g: jersey(k, torso, T, o!) } : kind === "necktie" ? { g: officeTie(k, torso, T, o!) } : kind === "pet_collar" ? { g: petCollar(k, torso, T, o!) } : kind === "bowtie" ? { g: bowTie(k, torso, T, o!) } : cape(k, torso, T, o!, kind === "hero_plus"); castMaterials(h.g, new Set()); made.set(k2, h); } h.g.visible = true; now = h; }
-      const J = kind === "jersey"; under.forEach((u) => { u.visible = !J; }); neck.forEach((u) => { u.visible = !["necktie", "pet_collar", "bowtie"].includes(kind); });
-      if (J) { const c1 = hex(o!.c1, "#2e8b3a"); for (const A of arms()) for (const c of A.sh.children) { const q = c as THREE.Mesh; if (!q.isMesh || !q.userData.limb) continue; if (!mine.has(q)) mine.set(q, q.material); const m = (mine.get(q) as THREE.MeshToonMaterial).clone(); m.onBeforeCompile = (mine.get(q) as THREE.Material).onBeforeCompile; m.defines = { ...((mine.get(q) as THREE.Material).defines ?? {}) }; m.color = new THREE.Color(c1); m.map = null; q.material = m; break; } } }
+      if (kind) { let h = made.get(k2); if (!h) { h = kind === "jersey" ? { g: jersey(k, torso, T, o!) } : kind === "tee" ? { g: tee(k, torso, T, o!) } : kind === "necktie" ? { g: officeTie(k, torso, T, o!) } : kind === "pet_collar" ? { g: petCollar(k, torso, T, o!) } : kind === "bowtie" ? { g: bowTie(k, torso, T, o!) } : cape(k, torso, T, o!, kind === "hero_plus"); castMaterials(h.g, new Set()); made.set(k2, h); } h.g.visible = true; now = h; }
+      const J = kind === "jersey" || kind === "tee"; under.forEach((u) => { u.visible = !J; }); neck.forEach((u) => { u.visible = !["necktie", "pet_collar", "bowtie"].includes(kind); });
+      if (J) { const c1 = hex(o!.c1, kind === "tee" ? "#6a2fb8" : "#2e8b3a"); for (const A of arms()) for (const c of A.sh.children) { const q = c as THREE.Mesh; if (!q.isMesh || !q.userData.limb) continue; if (!mine.has(q)) mine.set(q, q.material); const m = (mine.get(q) as THREE.MeshToonMaterial).clone(); m.onBeforeCompile = (mine.get(q) as THREE.Material).onBeforeCompile; m.defines = { ...((mine.get(q) as THREE.Material).defines ?? {}) }; m.color = new THREE.Color(c1); m.map = null; q.material = m; break; } } }
     now?.wave?.(t);
   };
 }

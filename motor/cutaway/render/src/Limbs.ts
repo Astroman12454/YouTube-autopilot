@@ -122,3 +122,7 @@ export function stillHand(side: number, to: Grip = "soft"): THREE.BufferGeometry
   const key = `${side < 0 ? -1 : 1}|${to}`, hit = STILL.get(key); if (hit) return hit;
   const h = cartoonHand({ mesh: (g) => new THREE.Mesh(g) }, new THREE.Group(), 0, 0, side < 0 ? -1 : 1); HANDS.get(h)!.pose({ to }); const g = h.geometry.clone(); g.boundingBox = null; g.boundingSphere = null; STILL.set(key, g); return g;
 }
+/** Altura del hombro (m) de un personaje recién hecho, antes de moverlo: a dónde va la mano de quien le consuela. Los animales no tienen. */
+export function shoulderOf(root: THREE.Object3D): number | undefined {
+  root.updateMatrixWorld(true); let y: number | undefined; const v = new THREE.Vector3(); root.traverse((o) => { if (y === undefined && HANDS.has(o) && o.parent?.parent) y = o.parent.parent.getWorldPosition(v).y; }); return y === undefined ? undefined : y - root.getWorldPosition(v).y;
+}

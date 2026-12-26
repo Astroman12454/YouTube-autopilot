@@ -28,7 +28,7 @@ def tunes() -> dict:
 
 
 # Piezas con un tema claro: solo si el guion las pide o las pide una escena (score.py). «humo» es la de ir fumado.
-THEMED = {"humo", "nana", "disco", "bolero", "duelo", "susto", "navidad", "heroe", "playa", "espacio"}
+THEMED = {"humo", "nana", "disco", "bolero", "duelo", "susto", "navidad", "heroe", "playa", "espacio", "barbacoa", "entierro"}
 
 
 def pick(ep_id: str) -> str:

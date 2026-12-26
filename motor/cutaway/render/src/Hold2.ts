@@ -10,7 +10,8 @@ type Arm = { sh?: THREE.Object3D; el: THREE.Object3D };
 type Way = "side" | "under" | "rim";
 /** Por dónde se coge y a qué altura van las manos (en mitades de su alto: 0 el centro, −1 la base). */
 const WAY: Record<string, [Way, number]> = { gift: ["side", -0.5], toaster: ["side", -0.35], bomb: ["side", -0.45], trophy: ["side", -0.1], pie: ["under", -1], pizza_box: ["under", -1], turkey: ["under", -1], ham: ["side", -0.35], cookies: ["under", -1],
-  sample_tray: ["under", -1], steering_wheel: ["rim", 0.1], parcel: ["side", -0.35], laptop: ["under", -1], controller: ["side", -0.35] };
+  sample_tray: ["under", -1], steering_wheel: ["rim", 0.1], parcel: ["side", -0.35], laptop: ["under", -1], controller: ["side", -0.35],
+  moving_box: ["under", -1], moving_box_gary: ["under", -1], plate_tower: ["under", -1], foil_plate: ["under", -1], salad_bowl: ["side", -0.3], salad_plain: ["side", -0.3], salad_bears: ["side", -0.3], ice_bag: ["side", -0.35], ice_baby: ["under", -1], mac_tray: ["side", -0.25], mac_tray_blue: ["side", -0.25], mac_tray_green: ["side", -0.25], reunion_tee: ["rim", 0.72] };
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0);
 type Box = { c: THREE.Vector3; h: THREE.Vector3 };
 const BOXES = new WeakMap<THREE.Object3D, Box>(), BELLY = new WeakMap<THREE.Object3D, number>(), RIGS = new WeakMap<THREE.Object3D, THREE.Object3D | null>();
@@ -44,7 +45,8 @@ export function holdBoth(o: THREE.Object3D, arms: [Arm, Arm], head: THREE.Object
   // manos: el lado de cada una, en el eje del objeto
   const inv = torso.getWorldQuaternion(new THREE.Quaternion()).invert(), ax = V(1, 0, 0).applyQuaternion(turn).applyQuaternion(inv), fw = V(0, 0, 1).applyQuaternion(turn).applyQuaternion(inv);
   ([[LA, -1], [RA, 1]] as const).forEach(([A, sd]) => {
-    const p = C.clone().setY(hy); if (way === "under") p.addScaledVector(ax, sd * Math.max(0.1, 0.62 * hw)).addScaledVector(fw, 0.1 * hd); else if (way === "rim") p.addScaledVector(ax, sd * hw * 0.93); else p.addScaledVector(ax, sd * (hw + 0.026)).addScaledVector(fw, 0.35 * hd);
+    const p = C.clone().setY(hy); if (way === "under") { const sl = (o.userData.slope as number | undefined) ?? 0, far = Math.max(0.1, 0.62 * hw); p.addScaledVector(ax, sd * far).addScaledVector(fw, 0.1 * hd); if (sl) p.y += sd * sl < 0 ? 2 * far * Math.tan(Math.abs(sl)) : 0; }   // lo que va inclinado (el bebé): cada mano, a su altura
+    else if (way === "rim") p.addScaledVector(ax, sd * hw * 0.93); else p.addScaledVector(ax, sd * (hw + 0.026)).addScaledVector(fw, 0.35 * hd);
     handTo(A, p, sd, 1, V(0.9, -0.75, -0.25)); const h = rigOf(A); if (!h) return; const inw = V(-sd, 0, 0).applyQuaternion(turn);
     pinHand(h, way === "under" ? { to: "flat", palm: [0, 1, 0] } : way === "rim" ? { to: "fist", palm: [inw.x, 0, inw.z] } : { to: "claw", palm: [inw.x, 0.15, inw.z] }); });
   // el objeto, en su sitio, derecho (y vencido lo que le toque al plato)

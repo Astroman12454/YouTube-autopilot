@@ -251,16 +251,16 @@ export function takePass(root: THREE.Object3D, take: string | undefined, bt: num
   rig.icons.forEach((pair, k) => pair.forEach((m, i) => { m.visible = take === (k ? "money_eyes" : "heart_eyes"); m.scale.setScalar(sp * (1 + 0.18 * Math.abs(Math.sin(t * 9 + i)))); }));
 }
 
-/** Nube de humo «¡puf!» con estrellas (transformación, cambio de traje): 0,55 s. */
+/** Nube de humo «¡puf!» con estrellas (transformación, cambio de traje): 0,5 s, y se abre hacia los lados para que se vea pronto lo que hay detrás (26-12-2026). */
 export function buildPoof(scene: THREE.Scene) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
   const m = puffMat(0xffffff, 0.5), m2 = puffMat(0xd9e2f4, 0.42), st = toon(0xffd23a, 0.6);
   const puffs = [...Array(11)].map((_, i) => { const b = new THREE.Mesh(cloudShape(i), i % 3 === 1 ? m2 : m); g.add(b); b.userData.d = new THREE.Vector3(Math.cos(i * 2.4) * (i ? 1 : 0), 0.3 + 1.1 * rnd(i, 1), (i % 3 === 1 ? -0.5 : 0.25) + 0.05 * i); return b; });   // las de detrás, en sombra
   const stars = [...Array(6)].map((_, i) => { const s = new THREE.Mesh(starGeo(), st); g.add(s); s.userData.d = new THREE.Vector3(Math.cos(i * 1.05), 1.2 + rnd(i, 3), Math.sin(i * 1.05) * 0.5); return s; });
   return { update(on: boolean, X: number, Z: number, u: number) {
-    g.visible = on && u >= 0 && u < 0.7; if (!g.visible) return; g.position.set(X, 0, Z + 0.15);
-    const k = Math.min(1, u / 0.18), fade = u < 0.35 ? 1 : Math.max(0, 1 - (u - 0.35) / 0.35);
-    puffs.forEach((b, i) => { const d = b.userData.d as THREE.Vector3; b.position.set(d.x * (0.6 + 0.25 * u) * k, 0.9 + (d.y - 0.6) * k + 0.25 * u, d.z * 0.5 * k); b.rotation.z = (rnd(i, 4) - 0.5) * (0.6 + u); b.scale.setScalar(Math.max(0.01, (0.42 + 0.55 * k) * Math.sqrt(fade) * (0.8 + 0.4 * rnd(i, 2)))); });
+    g.visible = on && u >= 0 && u < 0.52; if (!g.visible) return; g.position.set(X, 0, Z + 0.15);
+    const k = Math.min(1, u / 0.14), out = Math.max(0, u - 0.16), fade = u < 0.18 ? 1 : Math.max(0, 1 - (u - 0.18) / 0.34);
+    puffs.forEach((b, i) => { const d = b.userData.d as THREE.Vector3; b.position.set((d.x + (i ? 0 : 0.5)) * (0.6 + 1.9 * out) * k, 0.9 + (d.y - 0.6) * k + 0.8 * out, d.z * 0.5 * k); b.rotation.z = (rnd(i, 4) - 0.5) * (0.6 + u); b.scale.setScalar(Math.max(0.01, (0.42 + 0.55 * k) * Math.sqrt(fade) * (0.8 + 0.4 * rnd(i, 2)))); });
     stars.forEach((s) => { const d = s.userData.d as THREE.Vector3; s.position.set(d.x * 1.2 * k, 0.4 + d.y * k, d.z * k + 0.3); s.rotation.set(0, 0, u * 7); s.scale.setScalar(Math.max(0.01, 1.6 * fade)); });
   } };
 }
@@ -490,26 +490,30 @@ export function buildEmanata(scene: THREE.Scene, hide: Set<THREE.Material>) {
     Object.entries(sprites).forEach(([k, s]) => {
       s.visible = !!p && k === mood && bt < 1.1; if (!s.visible || !p) return;
       const sp = popScale(bt * 1.4), out = bt > 0.85 ? Math.max(0, 1 - (bt - 0.85) / 0.25) : 1;
-      s.position.set(p.x + side * 0.54, p.y - 0.32 + 0.1 * sp, p.z + 0.1); s.scale.setScalar((k === "angry" || k === "scared" ? 0.62 : 0.54) * sp * out);   // al lado de la cabeza (24-12-2026): encima caía detrás del titular y se leía «#I FLY IN»
+      s.position.set(p.x + side * 0.54, p.y - 0.32 + 0.1 * sp, p.z + 0.1); s.scale.setScalar(EMA_SIZE(k) * sp * out);   // al lado de la cabeza (24-12-2026): encima caía detrás del titular y se leía «#I FLY IN»
     });
   },
-  /** Con la cámara ya puesta: el signo que asomaba cortado por el borde se arrima a la cabeza lo justo para caber (24-12-2026, el «?» de la cena con la suegra). */
-  fit(cam: THREE.Camera, head?: THREE.Vector3 | null, faces: THREE.Vector3[] = [], mid = head?.x ?? 0) { const gone = !!head && Math.abs(EM_V.copy(head).project(cam).x) > 0.95;   // en el primer plano del otro, el signo de quien no sale tampoco (salía un «?» gigante cortado)
-    Object.values(sprites).forEach((s) => { if (!s.visible) return; if (gone) { s.visible = false; return; } const x0 = s.position.x; let h = s.scale.x * (s === sprites.love || s === sprites.angry ? 0.45 : 0.37); const y = s.position.y, z = s.position.z, at = (d: number) => EM_V.set(s.position.x + d, y, z).project(cam).x; let a = at(-h), b = at(h), w = b - a; const near = w > EMA_MAX;
-    if (near) { const f = EMA_MAX / w; s.scale.multiplyScalar(f); h *= f; a = at(-h); b = at(h); w = b - a; }   // en el primer plano ocupaba media pantalla (25-12-2026)
-    if (w > 0.01) s.position.x += (a < -0.97 ? (-0.97 - a) / w : b > 0.97 ? (0.97 - b) / w : 0) * 2 * h;
-    if (near && head && Math.abs(s.position.x - head.x) - h < 0.24) s.visible = false;   // …y si no cabe al lado de la cara no sale: «!!» tapaba el ojo justo cuando la cara lo decía todo
-    // el signo de uno no le tapa la cara a otro (26-12-2026: el corazón de Earl, encima de la cara de su otra madre): se pasa al otro lado de su cabeza, y si allí tampoco cabe, no sale
-    const over = () => { const sx = at(0), sy = EM_V.y, r = Math.abs(at(h) - sx) * 0.82; return faces.some((f) => { const fx = EM_V.copy(f).project(cam).x, fy = EM_V.y, q = Math.abs(EM_V.set(f.x + 0.27, f.y, f.z).project(cam).x - fx); return Math.abs(fx - sx) < q + r && Math.abs(fy - sy) * (16 / 9) < q + r; }); };
-    const own = () => !!head && Math.abs(s.position.x - mid) < 0.24 + h;   // arrimado por el borde hasta taparle la frente a él mismo
-    if (s.visible && head && (own() || (faces.length && over()))) { s.position.x = mid + Math.sign(mid - x0 || 1) * Math.max(0.54, Math.abs(x0 - mid)); if (at(-h) < -0.97 || at(h) > 0.97 || own() || over()) s.visible = false; } }); } };
+  /** Con la cámara ya puesta: el signo que asomaba cortado por el borde se arrima a la cabeza lo justo para caber (24-12-2026, el «?» de la cena con la suegra); en el primer plano ocupa como mucho EMA_MAX (25-12-2026) y
+   *  no tapa su cara ni la de otro (26-12-2026: el corazón de Earl, encima de la cara de su otra madre): si de un lado no cabe, sale del otro, y si tampoco, no sale.
+   *  Se decide con su TAMAÑO FINAL, no con el que tiene mientras sale, y encoge poco a poco donde deja de caber: decidido fotograma a fotograma parpadeaba (el corazón salía un solo fotograma; el «#@!», dos sí y tres no). */
+  fit(cam: THREE.Camera, head?: THREE.Vector3 | null, faces: THREE.Vector3[] = [], mid = head?.x ?? 0) {
+    const gone = !!head && Math.abs(EM_V.copy(head).project(cam).x) > 0.95;   // en el primer plano del otro, el signo de quien no sale tampoco (salía un «?» gigante cortado)
+    Object.entries(sprites).forEach(([k, s]) => { if (!s.visible) return; if (gone) { s.visible = false; return; }
+      const { y, z } = s.position, x0 = s.position.x, at = (x: number) => EM_V.set(x, y, z).project(cam).x; let h = EMA_SIZE(k) * (k === "love" || k === "angry" ? 0.45 : 0.37); const w0 = at(x0 + h) - at(x0 - h); if (w0 < 0.01) return;
+      const near = w0 > EMA_MAX, f = near ? EMA_MAX / w0 : 1, perM = w0 / (2 * h); h *= f; s.scale.multiplyScalar(f);
+      const a = at(x0 - h), b = at(x0 + h), x1 = x0 + (a < -0.97 ? -0.97 - a : b > 0.97 ? 0.97 - b : 0) / perM;   // arrimado por el borde
+      const F = faces.map((v) => { const fx = EM_V.copy(v).project(cam).x, fy = EM_V.y; return [fx, fy, Math.abs(EM_V.set(v.x + 0.27, v.y, v.z).project(cam).x - fx)]; });
+      const room = (x: number, edge: boolean) => { const sx = at(x), sy = EM_V.y, r = h * perM * 0.82; let m = head ? Math.abs(x - mid) - 0.24 - h : 1; if (edge) m = Math.min(m, (0.97 - Math.abs(sx)) / perM - h);
+        F.forEach(([fx, fy, q]) => { m = Math.min(m, Math.max(Math.abs(fx - sx) - q - r, Math.abs(fy - sy) * (16 / 9) - q - r) / perM); }); return Math.min(1, Math.max(0, 1 + m / 0.06)); };   // 1 = cabe entero; 0 = se mete 6 cm o más
+      let q = room(x1, false), x = x1; if (q < 0.3 && head) { const x2 = mid + (Math.sign(mid - x0) || 1) * Math.max(0.54, Math.abs(x0 - mid)), q2 = room(x2, true); if (q2 > q + 0.4) { q = q2; x = x2; } }   // solo si de verdad no cabe: cambiar de lado a mitad del gesto se ve más que un signo algo más pequeño
+      s.position.x = x; s.scale.multiplyScalar(q); s.visible = q > 0.12; }); } };
 }
 /** Las caras de los demás que se ven en el sitio (figurantes, la vecina en la puerta…), en el mundo. `own`: el dueño del signo. */
 export function otherFaces(s: THREE.Object3D, own?: THREE.Object3D): THREE.Vector3[] {
   type Eyes = { eyes?: number[][] }; const had = s.userData.faceMeshes as { n: number; L: THREE.Object3D[] } | undefined; let L = had?.L; if (!L || had!.n !== s.children.length) { L = []; const M = L; s.traverse((o) => { if (((o as THREE.Mesh).geometry?.userData?.face as Eyes | undefined)?.eyes) M.push(o); }); s.userData.faceMeshes = { n: s.children.length, L }; }
   return L.filter((o) => { for (let q: THREE.Object3D | null = o; q && q !== s; q = q.parent) if (!q.visible || q === own) return false; return true; }).map((o) => { const E = ((o as THREE.Mesh).geometry.userData.face as Eyes).eyes!; return o.localToWorld(new THREE.Vector3((E[0][0] + E[1][0]) / 2, (E[0][1] + E[1][1]) / 2, (E[0][2] + E[1][2]) / 2)); });
 }
-const EM_V = new THREE.Vector3(), EMA_MAX = 0.5;   // ancho del signo en pantalla (de −1 a 1)
+const EM_V = new THREE.Vector3(), EMA_SIZE = (k: string) => (k === "angry" || k === "scared" ? 0.62 : 0.54), EMA_MAX = 0.5;   // ancho del signo en pantalla (de −1 a 1)
 
 /** ¡ZAS! Estrella de golpe de tebeo (24-12-2026): sale donde da algo que se lanza o un puñetazo, 0,26 s. Amarilla con el centro blanco y el
  *  borde de tinta, como las de los dibujos; antes el objeto llegaba al otro y no pasaba nada en pantalla. */
@@ -890,8 +894,10 @@ export function buildStepDust(scene: THREE.Scene) {
 
 /** Sombreros y gafas (campo `hat` de la mascota, 19-12-2026): cowboy, chef, party, helmet (casco de astronauta), grad (birrete),
  *  sunglasses. Van pegados a la cabeza (siguen cada gesto); salvo las gafas, sustituyen a la gorra mientras duran. */
-export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel"] as const;
+export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones"] as const;
 /** Con qué se construyen los sombreros (el Kit de Toon3D: mismo material y mismo contorno que el resto del cuerpo). */
+/** Sombreros con copa: el afro y los rizos se aplastan debajo (26-12-2026: a la abuela de la pamela se le salía el pelo por la copa). */
+const CROWNED = new Set(["cowboy", "chef", "helmet", "grad", "santa", "captain", "mail", "army", "army2", "nightcap", "fedora", "sunhat", "armor"]);
 let hatKit: (() => Tailor) | null = null;
 export const setHatKit = (f: () => Tailor) => { hatKit = f; };
 export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: number, don = false) {
@@ -921,11 +927,12 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
     if (has("cel_look")) Object.values(out).forEach((g) => castMaterials(g, new Set()));   // se hacen al ponérselos: sin esto llevaban la luz y la línea fina del fondo
     return out;
   });
+  memo(root, "crownHair", () => { const l: THREE.Object3D[] = []; head.traverse((o) => { if (o.userData.crownHair) l.push(o); }); return l; }).forEach((m) => { const c = m.userData.crownHair as [number, number, number], on = !!hat && CROWNED.has(hat) && !!hats[hat]; m.scale.set(on ? c[0] : 1, on ? c[1] : 1, on ? c[2] : 1); });
   suitPass(root, hat && hats[hat] ? hat : undefined, hatKit);   // con el casco, el traje entero; con el gorro del oficio, su chaqueta (a quien no le cabe el gorro, nada)
   // con la barba blanca puesta, la suya de debajo también encanece: alrededor de la boca quedaba un parche castaño
   const grey = memo(root, "greyBeard", () => { const l: { m: THREE.Mesh; own: THREE.Material; white: THREE.Material }[] = []; head.traverse((o) => { const m = o as THREE.Mesh; if (!o.userData.beard || !m.isMesh) return; const own = m.material as THREE.MeshToonMaterial, white = own.clone(); white.color.set(0xe9ebf0); l.push({ m, own, white }); }); return l; });
   const old = hat === "beard" || hat === "nest"; grey.forEach((q) => { if (has("cel_look")) { q.m.visible = !old; return; }   /* con el acabado de serie se quita: su patilla asomaba como una esquirla junto a la oreja */ if (old && q.m.material === q.own) q.m.material = q.white; else if (!old && q.m.material === q.white) q.m.material = q.own; });
-  if (cap) cap.visible = !hat || hat === "sunglasses" || hat === "beard" || hat === "headset" || hat === "snorkel" || (don && bt < DON_S - 0.04);   // la gorra de antes, hasta que le cae el otro encima
+  if (cap) cap.visible = !hat || hat === "sunglasses" || hat === "beard" || hat === "headset" || hat === "headphones" || hat === "snorkel" || (don && bt < DON_S - 0.04);   // la gorra de antes, hasta que le cae el otro encima
   Object.entries(hats).forEach(([k, g]) => { g.visible = k === hat; const y0 = (g.userData.y0 ??= g.position.y) as number; g.position.y = y0; g.userData.donUp = don && g.visible ? donLift(bt) : 0; if (!g.visible) return;
     if (!don) { g.scale.setScalar(Math.max(0.01, popScale(bt + 0.3))); return; }
     const a = bt - DON_S, sq = a > 0 ? Math.exp(-a * 7) * Math.cos(a * 24) : 0; g.position.y = y0 + g.userData.donUp; g.scale.set(1 + 0.1 * sq, 1 - 0.2 * sq, 1 + 0.1 * sq); });   // se lo baja él con las manos y al encajar se achafa y rebota

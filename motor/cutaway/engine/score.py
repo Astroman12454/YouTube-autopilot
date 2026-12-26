@@ -18,9 +18,11 @@ from . import comedy_music as C
 SR = C.SR
 STINGS = C.DIR / "golpes"
 NAMES = ("tada", "fail", "dun", "sube", "baja", "arpa", "amor", "redoble", "ups", "idea", "boton", "intriga")
-MIN_S, MAX_SIDE, GAP_S = 4.2, 4, 5.5      # escena más corta que cambia de música · cambios por vídeo · segundos entre golpes
+MIN_S, SAID_S, MAX_SIDE, GAP_S = 4.2, 2.6, 4, 5.5      # escena más corta que cambia de música · cambios por vídeo · segundos entre golpes
 # (pieza, palabras de la escena, sitios, poses/gestos)
 MOODS = (
+    ("entierro", r"\b(bur(?:y|ies|ied)|funerals?|eulog(?:y|ies)|coffins?|tombstones?|rest in peace|r\.i\.p)\b", (), ()),
+    ("barbacoa", r"\b(cookouts?|barbecues?|bbq|block party|family reunion|potato salad)\b", (), ()),
     ("disco", r"\b(danc(e|es|ing)|party(ing)?|disco|night ?club|\bdj\b|twerk\w*)\b", ("club", "concert"), ("dance",)),
     ("bolero", r"\b(kiss(es|ed)?|in love|falls? in love|marr(y|ies|ied)|romantic|first date|soulmates?|i love you)\b", (), ("kiss",)),
     ("espacio", r"\b(on the moon|outer space|astronauts?|aliens?|rocket|spaceship|robots?)\b", ("space",), ()),
@@ -76,12 +78,13 @@ def plan(scenes: list[dict], fps: int, dur: float, main: str) -> list[tuple[floa
     have = set(C.tunes()); q = []
     for i, s in enumerate(scenes):
         a = s["start"] / fps; z = scenes[i + 1]["start"] / fps if i + 1 < len(scenes) else dur; t = mood_of(s) if i else ""   # la primera escena presenta la música del vídeo
-        q.append([a if i else 0.0, z, t if t in have and t != main else main])
-    out = [q[0]] if q else [[0.0, dur, main]]
-    for a, z, t in q[1:]:
-        if t == out[-1][2]: out[-1][1] = z
-        else: out.append([a, z, t])
-    side = sorted((r for r in out if r[2] != main), key=lambda r: r[0] - r[1]); keep = [r for r in side if r[1] - r[0] >= MIN_S][:MAX_SIDE]
+        said = bool(i and (s.get("tune") or (s.get("visual") or {}).get("tune")))   # pedida a mano: le basta una escena más corta (26-12-2026: el entierro de la ensaladilla dura 3,8 s y se quedaba sin su marcha)
+        q.append([a if i else 0.0, z, t if t in have and t != main else main, said])
+    out = [q[0]] if q else [[0.0, dur, main, False]]
+    for a, z, t, said in q[1:]:
+        if t == out[-1][2]: out[-1][1] = z; out[-1][3] = out[-1][3] or said
+        else: out.append([a, z, t, said])
+    side = sorted((r for r in out if r[2] != main), key=lambda r: (not r[3], r[0] - r[1])); keep = [r for r in side if r[1] - r[0] >= (SAID_S if r[3] else MIN_S)][:MAX_SIDE]
     fin: list[list] = []
     for r in out:
         t = r[2] if r[2] == main or r in keep else main
@@ -130,13 +133,27 @@ def stings(scenes: list[dict], fps: int, dur: float, *, loop: bool = False) -> l
     return out
 
 
+STOP_AT, STOP_S = 0.16, 0.5   # `"music": "stop"` en el beat (26-12-2026, «the music stops»): el disco se frena a los 0,16 s (= Pieces12.recordStop) y tarda medio segundo en morir
+
+
+def stops(scenes: list[dict], fps: int, dur: float) -> list[float]:
+    """Segundos en los que la música se para como un disco: baja de tono y de velocidad hasta quedarse quieta."""
+    return [round(t, 3) for s in scenes for b in (s.get("visual") or {}).get("beats") or [] if b.get("music") == "stop" for t in [s["start"] / fps + float(b.get("at", 0.0)) + STOP_AT] if t + STOP_S < dur]
+
+
+def brake(x: np.ndarray, at: float) -> None:
+    """Frena `x` en su sitio desde el segundo `at`: la aguja recorre cada vez menos surco."""
+    i, n = int(at * SR), int(STOP_S * SR); src = x[i:i + n].copy(); t = np.arange(len(src)) / SR; q = np.clip((t - t * t / (2 * STOP_S)) * SR, 0, len(src) - 2); k = q.astype(int); u = (q - k)[:, None]
+    x[i:i + len(src)] = (src[k] * (1 - u) + src[k + 1] * u) * (np.clip(1 - t / STOP_S, 0, 1) ** 0.45)[:, None]
+
+
 def quiet(scenes: list[dict], fps: int, dur: float) -> list[tuple[float, float]]:
     out = []
     for s in scenes:
         beats = (s.get("visual") or {}).get("beats") or []; a = s["start"] / fps
         for k, b in enumerate(beats):
-            if QUIET.match(f'{b.get("head", "")} {b.get("hi", "")}'.strip()) or b.get("music") is False:
-                out.append((a + float(b.get("at", 0.0)), min(dur, a + (float(beats[k + 1].get("at", 0.0)) if k + 1 < len(beats) else s["frames"] / fps))))
+            if QUIET.match(f'{b.get("head", "")} {b.get("hi", "")}'.strip()) or b.get("music") is False or b.get("music") == "stop":
+                out.append((a + float(b.get("at", 0.0)) + (STOP_AT + STOP_S if b.get("music") == "stop" else 0.0), min(dur, a + (float(beats[k + 1].get("at", 0.0)) if k + 1 < len(beats) else s["frames"] / fps))))
     return out
 
 
@@ -162,7 +179,9 @@ def build(scenes: list[dict], fps: int, dur: float, main: str, *, loop: bool = F
         if i: x[:f] *= np.linspace(0, 1, f)[:, None]
         if i + 1 < len(segs) and m > tail: x[-tail:] *= np.linspace(1, 0, tail)[:, None] ** 1.6
         out[int(a * SR):int(a * SR) + m] += x
-    out = C.pocket(out); g = np.ones(N); S = stings(scenes, fps, dur, loop=loop); t = np.arange(N) / SR
+    out = C.pocket(out)
+    for at in stops(scenes, fps, dur): brake(out, at)
+    g = np.ones(N); S = stings(scenes, fps, dur, loop=loop); t = np.arange(N) / SR
     def hole(a, z, floor, r0, r1): nonlocal g; g = np.minimum(g, np.clip(np.maximum((a - t) / r0 + floor * 0, (t - z) / r1), 0, 1) * (1 - floor) + floor)
     for a, z in quiet(scenes, fps, dur): hole(a, z, 0.0, 0.05, 0.12)
     for at, name in S:

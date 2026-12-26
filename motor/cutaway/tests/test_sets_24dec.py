@@ -270,8 +270,8 @@ for (const [n, mk] of [["earl", (k) => R.buildEarl3D(k)], ["rocco", (k) => R.bui
     out[n][h] = [(b.max.x - b.min.x) / 2 / r, (b.min.y - c.y) / r, (b.max.y - c.y) / r]; } }""")
     for who, hats in out.items():
         for h, (half, low, high) in hats.items():
-            assert 0.6 < half < 2.0, (who, h, half)
-            if h not in ("helmet", "sunglasses", "snorkel"):   # las gafas de bucear van en los ojos, con el tubo a un lado
+            assert 0.6 < half < (2.4 if h == "sunhat" else 2.0), (who, h, half)   # la pamela es de ala ancha
+            if h not in ("helmet", "sunglasses", "snorkel", "visor", "headphones"):   # las gafas de bucear van en los ojos, con el tubo a un lado; la visera es una cinta sin copa y los cascos van en las orejas
                 assert -0.66 < low < 0.85 and high > 0.95, (who, h, low, high)      # apoyado en la frente y por encima de la coronilla
 
 

@@ -422,6 +422,9 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
             if b.get("freeze"):   # «ese soy yo»: disco rayado justo cuando se congela la imagen
                 place(record_scratch(si * 31 + k), at + 0.38, 0.4)
             sd0 = si * 41 + k * 3
+            if b.get("photo"):   # el disparo y el flash (= InfoScene.PHOTO_AT = 0,6 s)
+                from . import piece_sounds
+                place(piece_sounds.HIT["shutter"](sd0 + 3), at + 0.58, 0.6); place(S.ping(sd0 + 4) * 0.4, at + 0.61, 0.22)
             if b.get("smash"):   # se rompe en pedazos (Cartoon.SMASH_AT = 0,25 s)
                 place(S.crack(sd0), at + 0.25, 0.55); place(_fade(S.rubble(sd0, 0.9)), at + 0.3, 0.35)
             if b.get("fx") == "boom":   # = Cartoon.BOOM_AT

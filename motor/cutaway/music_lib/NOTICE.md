@@ -1,7 +1,7 @@
 # Música de dibujos (25-12-2026)
 
-Dieciocho piezas originales de este canal, escritas nota a nota en `scripts/dev/compose_comedy.py` y `compose_comedy2.py` y tocadas con FluidSynth y el banco de
-instrumentos FluidR3_GM (Frank Wen, licencia MIT). No llevan grabaciones ni melodías de nadie. Las monta `cutaway/engine/comedy_music.py`.
+Veinte piezas de este canal, escritas nota a nota en `scripts/dev/compose_comedy.py`, `compose_comedy2.py` y `compose_comedy3.py` y tocadas con FluidSynth y el banco de
+instrumentos FluidR3_GM (Frank Wen, licencia MIT). No llevan grabaciones de nadie, y las melodías son propias salvo la de `entierro`: la Marcha fúnebre de Chopin (op. 35, 1839), en dominio público, con arreglo e interpretación nuestros. Las monta `cutaway/engine/comedy_music.py`.
 
 | pieza | carácter | para qué historias |
 |---|---|---|
@@ -23,6 +23,8 @@ instrumentos FluidR3_GM (Frank Wen, licencia MIT). No llevan grabaciones ni melo
 | heroe | fanfarria de héroe, metales y timbales | medallas, ganar, himnos |
 | playa | calipso, tambor metálico y marimba | playa, crucero, vacaciones |
 | espacio | ciencia ficción de garaje, ocarina, vibráfono y coro | luna, robots, marcianos |
+| barbacoa | soul de porche, bajo, piano eléctrico y metales, fa mayor | barbacoas, vecinos, reuniones de familia |
+| entierro | marcha fúnebre de órgano, tuba y campana, si bemol menor | enterrar algo que no lo merece |
 
 Las nueve últimas y los golpes de orquesta de `golpes/` (tada, fail, dun, sube, baja, arpa, amor, redoble, ups, idea, boton, intriga) son también originales: `scripts/dev/compose_comedy2.py`, con el
 mismo banco. La pieza del vídeo cambia con la escena y los golpes caen en los gags: `cutaway/engine/score.py`.

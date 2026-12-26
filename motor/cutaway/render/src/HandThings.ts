@@ -8,6 +8,7 @@ import * as HG from "./HandGear";
 import * as HP from "./HandProps";
 import * as P26 from "./Props26";
 import * as P27 from "./Props27";
+import * as P28 from "./Props28";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -37,5 +38,8 @@ export const THINGS = {
   note: t(0.09, P27.note), receipt: t(0.09, P27.receipt), letter: t(0.09, P27.letter), ticket: t(0.09, P27.fine), list: t(0.09, P27.list), champagne: t(0.09, P27.champagne, { s: 1.25 }), champagne_bottle: t(0.09, P27.champagneBottle), sparkler: t(0.09, P27.sparkler), party_horn: t(0.09, (k, o, sd) => P27.partyHorn(k, o, sd)),
   parcel: t(0.15, P27.parcel, { s: 1.4 }), car_keys: t(0.09, P27.carKeys, { s: 1.5 }), controller: t(0.09, P27.controller, { s: 1.35 }), laptop: t(0.12, P27.laptop), flashlight: t(0.09, (k, o, sd) => P27.flashlight(k, o, sd)), plunger: t(0.09, P27.plunger), toilet_paper: t(0.1, P27.toiletPaper), frying_pan: t(0.1, P27.fryingPan), spatula: t(0.09, P27.spatula), tongs: t(0.09, P27.tongs), bouquet: t(0.1, P27.bouquet), teddy: t(0.1, P27.teddy),
   dumbbell: t(0.09, P27.dumbbell), wrench: t(0.09, P27.wrench), drill: t(0.09, (k, o, sd) => P27.drill(k, o, sd)), broom: t(0.09, P27.broom), snow_shovel: t(0.09, P27.snowShovel), leaf_blower: t(0.11, (k, o, sd) => P27.leafBlower(k, o, sd)), umbrella: t(0.06, (k, o, sd) => P27.umbrella(k, o, sd)), briefcase: t(0.05, P27.briefcase), tumbler: t(0.09, P27.tumbler), scissors: t(0.09, P27.scissors), tissues: t(0.11, P27.tissues),
+  // la barbacoa del barrio (Props28.ts, 26-12-2026)
+  moving_box: t(0.16, P28.movingBox("EARL")), moving_box_gary: t(0.16, P28.movingBox("GARY", true)), foil_plate: t(0.12, P28.foilPlate), plate_tower: t(0.14, P28.plateTower), salad_bowl: t(0.14, P28.saladBowl("marsh")), salad_plain: t(0.14, P28.saladBowl("plain")), salad_bears: t(0.14, P28.saladBowl("bears")), ice_bag: t(0.13, P28.iceBag), ice_baby: t(0.14, P28.iceBaby),
+  mac_tray: t(0.14, P28.macTray(0xe0402e)), mac_tray_blue: t(0.14, P28.macTray(0x2f86d8)), mac_tray_green: t(0.14, P28.macTray(0x2fa866)), hand_fan: t(0.09, P28.handFan), garden_hose: t(0.09, (k, o, sd) => P28.gardenHose(k, o, sd)), reunion_tee: t(0.12, P28.reunionTee),
 } satisfies Record<string, Thing>;
 export type ThingName = keyof typeof THINGS;
