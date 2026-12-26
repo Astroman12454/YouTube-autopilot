@@ -1181,7 +1181,8 @@ TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "s
 FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones", "stink", "siren", "feetfire", "splash", "dust", "breach", "breached", "chirp")   # stink: peste con moscas (21-12-2026)   # fireworks/boom/zap + Cartoon.STREAMS
 LINES = ("speed", "focus")
 HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones")   # = Cartoon.HATS   # = Cartoon.TAKES
-RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big", "clothes_belt", "clothes_car", "car")   # = Cartoon.RIDES
+RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big", "clothes_belt", "clothes_car", "car",
+         "push_cart", "push_mower", "push_stroller", "push_barrow", "push_dolly", "push_bin")   # = Cartoon.RIDES; push_*: lo lleva delante, por el asa (Push.ts, 26-12-2026)
 SMASHES = ("vase", "tv", "cake", "plate", "piggy", "lamp")   # = Cartoon.SMASHES
 
 
@@ -2051,7 +2052,10 @@ def _spread_advice(ep: dict) -> list[str]:
 # Lo que se narra se ve, 2.ª parte (B5, 21-12-2026): verbos de acción de la vida diaria que el motor ya sabe enseñar con una pose, un
 # gag o un campo del beat. `narrated_actions` (bloquea) cubre las acciones grandes del catálogo `stages`; esto avisa de las pequeñas.
 # (nombre, patrón en la narración, poses que la enseñan, campos del beat que la enseñan, campos de la mascota, stages, arreglo)
+_WHEELED = (r"(?:(?:shopping|grocery) )?carts?|strollers?|pram|baby carriages?|lawn ?mowers?|mowers?|wheel ?barrows?|dolly|hand ?trucks?|(?:(?:trash|garbage|recycling) )?(?:cans?|bins?)")   # lo que se empuja por el asa (26-12-2026)
 _SEEN = (
+    ("empujar algo con ruedas", rf"\b(?:push(?:es|ed|ing)?|wheel(?:s|ed|ing)?|roll(?:s|ed|ing)?) (?:out |back )?(?:the|a|an|my|your|his|her|their|our) (?:\w+ )?(?:{_WHEELED})\b|\bmow(?:s|ed|ing)? (?:the|my|your|his|her|their|our|a) (?:\w+ )?(?:lawns?|grass|yard)\b",
+     (), (), (), (), '"ride": "push_cart|push_mower|push_stroller|push_barrow|push_dolly|push_bin" en la mascota (lo lleva por el asa, y con `walk` o `run` anda con ello)'),
     ("correr", r"\b(?:runs?|ran|running|sprint(?:s|ed)?|chas(?:e|es|ed|ing)|flee|flees|fled|escap(?:e|es|ed))\b(?! out of| a | an | the (?:show|company|business|numbers))",
      ("run",), (), ("path", "ride"), (), '"pose": "run" (con "path" si va a un sitio)'),
     ("andar / entrar", r"\b(?:walk(?:s|ed)?|stroll(?:s|ed)?|march(?:es|ed)?|wander(?:s|ed)?|storm(?:s|ed)?|burst(?:s)?) (?:in|into|to|out|up|over|through|across|away|back|past|down)\b|\benter(?:s|ed)?\b",
@@ -2076,7 +2080,7 @@ _SEEN = (
     ("dar la mano", r"\b(?:shakes?|shaking|shook) (?:hands|(?:his|her|your|my|their) hand)\b|\bhandshake\b", ("handshake",), (), (), (), '"pose": "handshake"'),
     ("sacudir", r"\bsh(?:ak(?:e|es|ing)|ook) (?:you|him|her|me|them|it|santa|your (?:mom|dad|brother|sister|boss|buddy|friend|wife|husband))\b", ("shake", "pull"), (), (), (), '"pose": "shake" (agarra al otro por los hombros; también a un personaje del decorado que esté dormido)'),
     ("cuchichear", r"\bwhisper(?:s|ed|ing)?\b", ("whisper", "plead", "sneak", "hug"), (), (), (), '"pose": "whisper" (al oído del otro personaje)'),
-    ("empujar", r"\b(?:shov(?:e|es|ed|ing)|push(?:es|ed|ing)?) (?:you|him|her|me|them|past|aside|your|his|the (?:guy|cop|boss|lady|man))\b", ("shove", "pull"), (), (), (), '"pose": "shove" (el otro sale hacia atrás)'),
+    ("empujar", rf"\b(?:shov(?:e|es|ed|ing)|push(?:es|ed|ing)?) (?:you|him|her|me|them|past|aside|your|his|the (?:guy|cop|boss|lady|man))\b(?! (?:\w+ )?(?:{_WHEELED})\b)", ("shove", "pull"), (), (), (), '"pose": "shove" (el otro sale hacia atrás)'),
     ("dolor de espalda", r"\b(?:your|my|his|her|their) backs? (?:hurts?|aches?|goes out|went out|cracks?|gives out|is (?:killing|gone|broken|out))\b|\bthr(?:ows?|ew) out (?:your|my|his|her|their) backs?\b", ("sore", "lie", "fall"), (), (), (), '"pose": "sore" (una mano en los riñones, doblado)'),
     ("asentir", r"\bnod(?:s|ded|ding)?\b(?! off)", ("nod", "thumbs_up", "lie", "sit"), (), (), (), '"pose": "nod" (dos cabezadas: sí)'),
     ("negar con la cabeza", r"\bsh(?:akes?|ook|aking) (?:his|her|your|my|their) heads?\b", ("shake_head", "facepalm"), (), (), (), '"pose": "shake_head" (no)'),
@@ -2108,7 +2112,7 @@ _SEEN = (
 )
 # Gestos nuevos: solo se exigen en los vídeos hechos desde que existen (el 24-12 pararon la actualización del motor en el canal de Rocco por un
 # «you whisper» de un vídeo ya publicado).
-_SEEN_SINCE = {**{n: "2026-12-28" for n in ("barrer", "pasar la aspiradora", "palear", "regar", "taladrar", "soplar hojas", "batear / golf", "desatascar", "cepillarse los dientes")}, "dolor de espalda": "2026-12-27", "asentir": "2026-12-27", "negar con la cabeza": "2026-12-27", "sacudir": "2026-12-25", "atascarse en la chimenea": "2026-12-25", "meterse en el cubo": "2026-12-25", "chocar los cinco": "2026-12-25", "dar la mano": "2026-12-25", "cuchichear": "2026-12-25", "empujar": "2026-12-25", "palmadita": "2026-12-25"}
+_SEEN_SINCE = {**{n: "2026-12-28" for n in ("empujar algo con ruedas", "barrer", "pasar la aspiradora", "palear", "regar", "taladrar", "soplar hojas", "batear / golf", "desatascar", "cepillarse los dientes")}, "dolor de espalda": "2026-12-27", "asentir": "2026-12-27", "negar con la cabeza": "2026-12-27", "sacudir": "2026-12-25", "atascarse en la chimenea": "2026-12-25", "meterse en el cubo": "2026-12-25", "chocar los cinco": "2026-12-25", "dar la mano": "2026-12-25", "cuchichear": "2026-12-25", "empujar": "2026-12-25", "palmadita": "2026-12-25"}
 UNSEEN_MAX = 4          # avisos de acción sin verse por guion, como mucho (los primeros: el gancho pesa más)
 
 
@@ -2121,6 +2125,8 @@ def _action_seen(row: tuple, beats: list[dict]) -> bool:
             if g.get("pose") in poses or any(g.get(k) for k in mkeys) or (row[0] == "llorar" and g.get("mood") in ("cry", "sad")):
                 return True
             if row[0].startswith("trepar") and g.get("ride") in ("truck", "bar", "table"):   # subirse encima (22-12-2026)
+                return True
+            if row[0] == "empujar algo con ruedas" and (str(g.get("ride") or "").startswith("push_") or g.get("ride") == "cart"):   # «cart» + «push» en la frase: el motor lo pone delante (26-12-2026)
                 return True
         if _stage_role_shows(row[0], str(b.get("stage") or "")):   # lo hace la gente de la acción (bomberos cenando, 23-12-2026)
             return True

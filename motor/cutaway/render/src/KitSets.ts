@@ -38,6 +38,9 @@ import { menuBoard, menuFor, menuSize } from "./Boards";
 import { streetLife } from "./StreetLife";
 import * as WT from "./Water";
 import { goodsOf, lightCone, screenArt, signDoodle } from "./Shops";
+import { shopOf } from "./Town";
+import { common, sameSpot, saysOf, spotSeed, type Spot } from "./Same";
+import { farKind } from "./ClaySky";
 import * as PV from "./Pieces4";
 import * as P5 from "./Pieces5";
 import * as PW from "./Pieces6";
@@ -241,7 +244,8 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     // la calle descrita de noche tenía el cielo oscuro y la luz del mediodía (25-12-2026): ahora lleva la luz de la noche, y su suelo, que ya venía pintado de oscuro, sube para no quedarse en negro
     const dusky = has("cel_look") && !!p.sky && /\bnight\b/i.test(p.desc ?? "") && ownMode(p.sky[0], p.sky[1]) === "night", up = (c: number) => { if (!dusky) return c; const q = new THREE.Color(c), h = { h: 0, s: 0, l: 0 }; q.getHSL(h); return h.l < 0.46 ? q.setHSL(h.h, h.s * 0.7, 0.46 - (0.46 - h.l) * 0.22).getHex() : c; };
     if (dusky) k.s.userData.noche = "sky"; const gnd = up(softGreen(hex(p.ground, 0x7cc95a))); k.light(); k.ground(gnd);
-    A.skyDome(k, p.sky?.[0] ?? "#5aa8e8", p.sky?.[1] ?? "#dff1ff", true, { text: `${name} ${p.desc ?? ""}${BARRIO(p) ? " neighborhood" : ""}`, ground: gnd, seed: [...name].reduce((a: number, ch: string) => a * 31 + ch.charCodeAt(0) | 0, 7) >>> 0 });
+    const says = (q: Spot) => `${saysOf(q)}${BARRIO(q) ? " neighborhood" : ""}`, mates = sameSpot(p.name, p.desc), lands = mates.map((q) => farKind(says(q))), land = common(lands), own = says(p as Spot);   // el paisaje y las nubes, los mismos en todos los planos de este sitio
+    A.skyDome(k, p.sky?.[0] ?? "#5aa8e8", p.sky?.[1] ?? "#dff1ff", true, { text: farKind(own) === land ? own : says(mates[lands.indexOf(land)]), ground: gnd, seed: spotSeed(p.name) });
     if (p.floor) { const fl = A.flat(k, up(hex(p.floor, 0x9a9a9e)), 90, 60, 0, 0.008, -12);   // explanada (plaza, pista…) hasta detrás de la cámara
       if (/cruise ?ship|\b(deck|dock|pier|boardwalk)\b/i.test(`${name} ${String(p.desc ?? "").split(/[,:]/)[0]}`) && floorKind(hex(p.floor, 0x9a9a9e)) === "wood") deckFloor(fl, 90, 60); }
     // cartel del sitio: Toon3D.fitPole lo mete en plano (a x −4,6 no salía casi nunca en el central)
@@ -280,9 +284,10 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   dress(A, k, PROPS, p as unknown as { name: string; desc: string; dress?: boolean; props: unknown[]; windows?: boolean }, { indoor: !!p.indoor, hx, z0, stand: cam?.stand ?? 0.8 });
   if (p.indoor && k.s) for (const o of [...k.s.children] as O[]) if (o.name === "cuadro") clearSign(A, k, o, cam?.pos ?? [0, 1.5, 8.5]);   // ni un cuadro asomando por debajo del menú
   if (p.indoor) hideBehind(A, k, z0, cam?.pos ?? [0, 1.5, 8.5]);
-  if (!p.indoor && k.s && has("cel_look")) { const text = `${p.name} ${p.desc ?? ""}`; k.s.userData.vida = streetLife(A, k, p as unknown as { name: string; desc?: string; life?: boolean }, text, surfaceOf(text, false, hex(p.ground, 0x7cc95a), p.floor ? hex(p.floor, 0x9a9a9e) : undefined), [...p.name].reduce((q, ch) => (q * 31 + ch.charCodeAt(0)) >>> 0, 11) % 9973, { pos: cam?.pos, stand: cam?.stand ?? 0.8 }, A.baseCam ? A.baseCam(name) : undefined); }   // coches al fondo, mariposas, ardilla, luciérnagas y globo (25-12-2026)
+  if (!p.indoor && k.s && has("cel_look")) { const text = `${p.name} ${p.desc ?? ""}`; k.s.userData.vida = streetLife(A, k, p as unknown as { name: string; desc?: string; life?: boolean }, text, surfaceOf(text, false, hex(p.ground, 0x7cc95a), p.floor ? hex(p.floor, 0x9a9a9e) : undefined), spotSeed(p.name) % 9973, { pos: cam?.pos, stand: cam?.stand ?? 0.8 }, A.baseCam ? A.baseCam(name) : undefined); }   // coches al fondo, mariposas, ardilla, luciérnagas y globo (25-12-2026)
   if (SNOWY && k.s) snowCaps(k);   // coches, bancos, vallas, letreros y árboles también con nieve
   if (k.s?.children) listPieces(A, k);
+  if (k.s) k.s.userData.desc = p.desc ?? "";   // para lo que asoma por delante (Fore.ts)
   return A.camera(k, name);
 }
 
@@ -1453,7 +1458,8 @@ export const PROPS: Record<string, PropFn> = {
   pool(A, k, x, z, ry, o) { WT.pool(k, G(k, x, z, ry, "pool"), o.w ?? 8, o.d ?? 4); void A; },
   lounger(A, k, x, z, ry, o) { PM.lounger(k, G(k, x, z, ry, "chair"), C(o, "c", 0xf4f4f2)); void A; },
   grill(A, k, x, z, ry, o) { PC.grill(A, k, G(k, x, z, ry, "appliance")); k.smoke(x, 1.25, z, 0xb4b4b4, 2); void o; },
-  storefront(A, k, x, z, ry, o) { PS.storefront(A, k, G(k, x, z, ry, "building"), { goods: goodsOf(String(o.text ?? ""), PLACE, seedAt(x, z)), ...o }, C(o, "c", 0xd8a878), C(o, "awning", 0xd6262e), seedAt(x, z)); },
+  storefront(A, k, x, z, ry, o) { const c = C(o, "c", 0xd8a878), shop = o.goods || o.awning || (o.h ?? 0) > 8 || /hotel|motel|airport|restaurant|drive-thru|fast food|police station|\bbank\b|school|hospital|court|city hall/i.test(PLACE) ? null : shopOf(c, o.text);   // color de catálogo y sin rótulo: la tienda que le toque a este vídeo (Town.ts)
+    PS.storefront(A, k, G(k, x, z, ry, "building"), { goods: shop?.goods ?? goodsOf(String(o.text ?? ""), PLACE, seedAt(x, z)), ...(shop ? { h: shop.h } : {}), ...o, shop }, shop?.c ?? c, shop?.aw ?? C(o, "awning", 0xd6262e), seedAt(x, z)); },
   dumpster(A, k, x, z, ry, o) { PZ.dumpster(A, k, G(k, x, z, ry, "prop"), C(o, "c", 0x2f6a3a), o.text); },
   cone(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "cone"); k.box(0.36, 0.04, 0.36, 0xff6a1a, 0, 0.02, 0, 0.01, g); const c = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.15, 0.7, 14), A.T(0xff6a1a)); c.position.y = 0.39; g.add(c); k.cyl(0.11, 0.13, 0.1, 0xffffff, 0, 0.4, 0, g, 14); void o; },
   barrier(A, k, x, z, ry, o) { PM.barrier(A, k, G(k, x, z, ry, "barrier")); void o; },

@@ -403,6 +403,42 @@ def events(pose: str, dur: float, *, pair: bool = False, prop: str | None = None
     return [(t, n, g) for t, n, g in out if t < dur - 0.02]
 
 
+# LO QUE RUEDA O LLEVA MOTOR (26-12-2026): lo que empuja (Push.ts) o donde va subido (Rides.ts) se oye mientras se ve; antes, mudo.
+# ride: (bucle de piece_sounds, velocidad de la cinta, dB medios en marcha, dB parado o None si calla, cada cuántos segundos chirría la rueda)
+WHEELS: dict[str, tuple[str, float, float, float | None, float]] = {
+    "cart": ("roll_cart", 1.0, -28.0, None, 0), "push_cart": ("roll_cart", 1.0, -27.0, None, 0), "push_stroller": ("roll_hard", 1.3, -33.0, None, 0), "push_barrow": ("roll_hard", 0.8, -31.0, None, 0.8),
+    "push_dolly": ("roll_hard", 0.92, -30.0, None, 0), "push_bin": ("roll_hard", 0.72, -28.0, None, 0), "push_mower": ("mower", 1.0, -26.0, -29.0, 0), "car": ("engine_car", 1.0, -29.0, -31.5, 0),
+    "clothes_car": ("engine_car", 1.0, -29.0, -31.5, 0), "jetski": ("engine_boat", 1.0, -27.0, -29.0, 0), "golf": ("ev", 1.0, -31.0, -36.0, 0), "scooter": ("ev", 1.35, -31.0, None, 0), "bumper": ("ev", 0.8, -30.0, -33.0, 0)}
+
+
+def eek(seed: int) -> np.ndarray:
+    """La rueda de la carretilla que pide aceite."""
+    t = _t(0.17); u = t / 0.17; f = (1480 + 90 * (seed % 5)) * (1 + 0.34 * np.sin(np.pi * u) ** 0.7); ph = 2 * np.pi * np.cumsum(f) / S.SR
+    return (np.sin(ph) + 0.45 * np.sin(2 * ph + 1) + 0.25 * np.sin(3 * ph)) * np.sin(np.pi * u) ** 0.8 * (0.8 + 0.2 * np.sin(2 * np.pi * 61 * t))
+
+
+@functools.lru_cache(maxsize=1)
+def _scrolls() -> dict[str, float]:
+    """Los sitios que pasan corriendo por detrás (pieza `scroller`) y a cuántos metros por segundo: ahí se rueda aunque él vaya quieto o saludando."""
+    from . import piece_sounds as P
+    v = {n: max([abs(float(q[4].get("v", 0))) for q in props if q and q[0] == "scroller" and len(q) > 4 and isinstance(q[4], dict)], default=0.0) for n, props in P._places().items()}; return {n: x for n, x in v.items() if x >= 1}
+
+
+def wheels(ride: str, pose: str, dur: float, seed: int, slow: bool = False, passing: float = 0.0) -> np.ndarray | None:
+    """Lo que suena la rueda o el motor durante `dur` segundos, ya a su volumen; None si está parado y no lleva motor. `passing`: a cuánto pasa el sitio por detrás."""
+    from . import piece_sounds as P
+    name, rate, on, idle, squeak = WHEELS[ride]; go = pose in ("walk", "run") or passing >= 1; db = on if go else idle
+    if db is None or dur < 0.3:
+        return None
+    k = rate * (1.2 if pose == "run" or passing > 3 else 1.0) * (0.5 if slow else 1.0); n = int(dur * S.SR); x = np.asarray(P.LOOP[name](seed, dur * k + 0.1)); x = np.interp(np.arange(n) * k, np.arange(len(x)), x); x = x / max(1e-9, float(np.sqrt(np.mean(x ** 2))))
+    if squeak and go:
+        step = squeak / k * rate
+        for j in range(int((dur - 0.3) / step) + 1):
+            i = int((0.16 + j * step) * S.SR); y = eek(seed + j); m = min(len(y), n - i); x[i:i + m] += 1.5 * y[:m]
+    i, j = int(0.05 * S.SR), int(0.1 * S.SR); x[:i] *= np.linspace(0, 1, i); x[-j:] *= np.linspace(1, 0, j)
+    return x * 10 ** (db / 20)
+
+
 PLUCK_HZ = (196.0, 146.8, 220.0, 164.8, 185.0)   # las notas de las puntillas, en orden
 
 
@@ -433,6 +469,10 @@ def place(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[float, 
             if both and j:
                 continue
             pan = max(-0.35, min(0.35, (float(m.get("x") or 0.5) - 0.5) * 0.8))
+            if m.get("ride") in WHEELS:   # las ruedas o el motor, todo el plano
+                x = wheels(m["ride"], pose, z - a, 7300 + si * 53 + k * 7 + j, slow > 1, _scrolls().get(str(b.get("bg") or v.get("bg") or "").replace("toon_", "", 1), 0.0))
+                if x is not None:
+                    S._place(buf, x, start + a, 1.0, pan); done += [(round(start + a + q, 2), WHEELS[m["ride"]][0]) for q in range(int(z - a) + 1)]
             for n, (t, name, gain) in enumerate(events(pose, (z - a) + lead, pair=len(who) > 1, prop=m.get("prop"), first=prev.get(j) != pose,
                                                           var=variant(pose, base + nth.get(id(m), 0), pair=len(who) > 1, prop=m.get("prop"), mood=m.get("mood")), start=start + a - lead)):
                 at = a + (t - lead) * slow

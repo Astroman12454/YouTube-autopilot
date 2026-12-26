@@ -1,9 +1,12 @@
 /** LA CALLE Y EL CAMPO, CON VIDA (25-12-2026, repaso de los fondos uno a uno). En un exterior se movían las nubes, los pájaros y las hojas; a la altura de los ojos no pasaba nada en todo el plano.
- *  Aquí está lo que pasa por detrás de los personajes en cualquier serie: coches por la calle del fondo, mariposas en el césped, una ardilla que cruza a saltitos, luciérnagas de noche y un globo que
- *  va despacio por el cielo. Todo lejos, pequeño y con su hueco: los coches solo van por un carril en el que no hay nada (se mide) y que se ve de verdad desde la cámara; nada pasa por delante de nadie.
+ *  Aquí está lo que pasa por detrás de los personajes en cualquier serie: coches por la calle del fondo, mariposas en el césped, una ardilla que cruza a saltitos, luciérnagas de noche y algo que
+ *  va despacio por el cielo (SkyGuests.ts). Todo lejos, pequeño y con su hueco: los coches solo van por un carril en el que no hay nada (se mide) y que se ve de verdad desde la cámara; nada pasa por delante de nadie.
  *  Función pura del tiempo. */
 import * as THREE from "three";
 import { anyCar, slab, softShape } from "./Cars";
+import { buildGuest, PASSING, skyGuest, type SkyGuest } from "./SkyGuests";
+import { TOWN } from "./Town";
+import { passesHere } from "./Same";
 type O = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 const rnd = (n: number) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
 const pick = <V,>(L: V[], s: number): V => L[((Math.floor(s) % L.length) + L.length) % L.length];
@@ -12,7 +15,7 @@ const NEVER = /\b(moon|space|mars|orbit|war|battle|trench|desert|canyon|beach|oc
 const MEADOW = /\b(park|yard|garden|lawn|field|farm|picnic|meadow|suburb|neighborhood|golf|campground|camp|trail|countryside|orchard|porch|trailer|zoo|playground|cemetery|vineyard|ranch)\b/i;
 const COLD = /snow|ski|ice\b|icy|winter|christmas|xmas|santa|blizzard|frozen|holiday/i, DARK = /\bnight|midnight|\b(1[12]|[1-5]) ?a\.?m\b|\bdark\b|moonlit|haunted|halloween/i;
 
-export type LifeInfo = { cars: number | null; butterflies: number; squirrel: boolean; balloon: boolean };
+export type LifeInfo = { cars: number | null; butterflies: number; squirrel: boolean; sky: SkyGuest };
 type Solid = { b: THREE.Box3 };
 const solids = (s: THREE.Object3D): Solid[] => { const out: Solid[] = []; s.updateMatrixWorld(true); s.traverse((o) => { if (!o.userData.kind || o.userData.plane || o.userData.kind === "road") return; const b = new THREE.Box3().setFromObject(o); if (!b.isEmpty()) out.push({ b }); }); return out; };
 /** m a cada lado del centro que el carril tiene libres: a 24 m de fondo se ven ±5,5, y algo más en los planos de lado. */
@@ -56,17 +59,9 @@ function fireflies(A: O, k: O, seed: number) {
   for (let i = 0; i < 9; i++) { const x = (rnd(seed + i * 3) - 0.5) * 6.4, y = 0.5 + 1.3 * rnd(seed + i * 5), z = -2.2 - 4.5 * rnd(seed + i * 7), m = k.ball(0.03, 0xe8ff8a, x, y, z); m.material = A.T(0xe8ff8a, 1); m.castShadow = false; m.userData.air = true; m.userData.noInk = true;
     k.ups.push((t: number) => { const b = Math.max(0, Math.sin(t * 1.7 + i * 2.3)); m.scale.setScalar(0.25 + 0.95 * b * b); m.position.set(x + 0.3 * Math.sin(t * 0.6 + i), y + 0.18 * Math.sin(t * 0.9 + i * 2), z); }); }
 }
-/** Globo aerostático a rayas que cruza el cielo muy despacio, por encima del titular. */
-function balloon(k: O, seed: number, side: number, cam: THREE.PerspectiveCamera) {
-  const eye = cam.position, d = new THREE.Vector3(side * 0.6, 0.76, 0.5).unproject(cam).sub(eye), Z = -52, at = eye.clone().addScaledVector(d, (Z - eye.z) / d.z);   // entre el borde de arriba y el titular, a un lado
-  const g = k.group(at.x, at.y, Z); g.userData.air = true; g.userData.decor = true; const b = k.group(0, 0, 0, g), P = pick([[0xe0402e, 0xfff4dc], [0x3a86e0, 0xffd23a], [0xf0803a, 0x7a4ab0], [0x2fa86a, 0xfff4dc]], seed), n = 10, R = 1.25;
-  for (let i = 0; i < n; i++) { const geo = new THREE.SphereGeometry(R, 5, 18, (i / n) * Math.PI * 2, (Math.PI * 2) / n + 0.01, 0, Math.PI * 0.9), p = geo.attributes.position; for (let j = 0; j < p.count; j++) if (p.getY(j) < 0) { const u = -p.getY(j) / R, q = 1 - 0.34 * u * u; p.setX(j, p.getX(j) * q); p.setZ(j, p.getZ(j) * q); p.setY(j, p.getY(j) * 1.28); } geo.computeVertexNormals(); k.mesh(geo, P[i % 2], 0, 0, 0, i ? 0 : 0.0, b); }
-  k.cyl(0.36, 0.34, 0.16, P[0], 0, -1.62, 0, b, 16); for (const s of [-1, 1]) for (const z of [-1, 1]) k.cyl(0.014, 0.014, 0.62, 0x3a2a20, s * 0.2, -1.98, z * 0.2, b, 6); k.box(0.52, 0.36, 0.52, 0xa8703a, 0, -2.42, 0, 0.05, b); k.box(0.58, 0.07, 0.58, 0x6a4226, 0, -2.25, 0, 0.02, b);
-  k.ups.push((t: number) => { g.position.x = at.x - side * 0.12 * t; g.position.y = at.y + 0.22 * Math.sin(t * 0.5 + seed); b.rotation.z = 0.05 * Math.sin(t * 0.7 + seed); b.rotation.y = 0.12 * t; });
-}
 /** Pone en un exterior lo que le toca. `text` = nombre y descripción del sitio; `surface` = de qué es el suelo. */
 export function streetLife(A: O, k: O, p: { name: string; desc?: string; life?: boolean }, text: string, surface: string, seed: number, cam: { pos: [number, number, number] | undefined; stand: number }, view?: THREE.PerspectiveCamera): LifeInfo {
-  const out: LifeInfo = { cars: null, butterflies: 0, squirrel: false, balloon: false }; if (p.life === false || !k.s || !k.ups) return out;
+  const out: LifeInfo = { cars: null, butterflies: 0, squirrel: false, sky: null }; if (p.life === false || !k.s || !k.ups) return out;
   const night = DARK.test(text), cold = COLD.test(text) || surface === "snow", eye = new THREE.Vector3(cam.pos?.[0] ?? 0, cam.pos?.[1] ?? 2, cam.pos?.[2] ?? cam.stand + 8.4), S = solids(k.s), boxes = S.map((q) => q.b);
   if (STREET.test(text) && !NEVER.test(text)) { const z = freeLane(boxes, eye); if (z !== null) { road(A, k, z, seed, surface === "paved", night, LANE_HALF); out.cars = z; } }
   const green = surface === "grass" || surface === "path" || (surface === "dirt" && MEADOW.test(text));
@@ -75,6 +70,6 @@ export function streetLife(A: O, k: O, p: { name: string; desc?: string; life?: 
     else { const C = [0xff9a3a, 0x5aa8f0, 0xffd84a, 0xf07ab8]; for (let i = 0; i < 3; i++) { const s = i % 2 ? 1 : -1, x = s * (1.15 + 0.75 * rnd(seed + i * 3)), z = -1.6 - 1.7 * rnd(seed + i * 5); butterfly(k, x, 0.75 + 0.7 * rnd(seed + i * 7), z, pick(C, seed + i), i * 2.1 + (seed % 7)); out.butterflies++; }
       if (seed % 5 < 3 && MEADOW.test(text)) for (const z of [-4.2, -4.8, -5.4, -6.0, -3.6, -6.8, -7.6]) { const lane = new THREE.Box3(new THREE.Vector3(-5, 0.02, z - 0.3), new THREE.Vector3(5, 0.7, z + 0.3)); if (boxes.some((b) => b.intersectsBox(lane))) continue; squirrel(k, z, seed); out.squirrel = true; break; } }
   }
-  if (!night && !cold && !/\b(rain|storm|hurricane|tornado|moon|space|mars|underwater|war|battle|heaven|hell|sunset|alien)\b/i.test(text) && seed % 4 === 1 && view) { balloon(k, seed >> 2, -1, view); out.balloon = true; }
+  if (!night && !cold && !/\b(rain|storm|hurricane|tornado|moon|space|mars|underwater|war|battle|heaven|hell|sunset|alien)\b/i.test(text) && view) { out.sky = skyGuest(seed, TOWN.seed, surface === "grass" || surface === "sand"); if (TOWN.seed && PASSING.has(String(out.sky)) && !passesHere(p.name, TOWN.seed + seed)) out.sky = null; /* lo que cruza, en un plano de cada cuatro del mismo sitio; lo que se queda (globo, dirigible, cometa), en todos */ if (out.sky) buildGuest(k, out.sky, (seed >>> 2) + TOWN.seed % 97, TOWN.seed && (seed >>> 5) % 2 ? 1 : -1, view); }
   return out;
 }

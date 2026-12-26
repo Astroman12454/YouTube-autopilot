@@ -16,6 +16,7 @@ import shutil
 import subprocess
 import sys
 import time
+import zlib
 from pathlib import Path
 
 from video_engine.config import load_config
@@ -63,6 +64,11 @@ CALM_STYLE = ("Tell a friend a ridiculous true-sounding story in conversational 
               "voice. Slow, relaxed, unhurried pace from the first word to the last, about two and a half words per second: never speed up as "
               "the story goes on. Stop and take a full breath after every single sentence so each joke lands. Stress one unexpected word per "
               "line and stay deadpan on the punchline. No added words.")
+
+
+def town(ep: dict) -> int:
+    """La calle y las casas de este vídeo (render/src/Town.ts): un número fijo sacado de su identificador, el mismo en la vista previa y en el vídeo."""
+    return zlib.crc32(str(ep.get("episode_id") or ep.get("id") or "").encode()) % 999983 + 1 if ep.get("format") == "humor" else 0
 
 
 def narrator() -> str:
@@ -479,7 +485,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
              "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None, "seconds": ep.get("title_seconds", 2.4)} if ep.get("title_card", ep.get("style") not in ("infographic", "investigation")) else None,
              "captions": ep.get("captions", True) and ep.get("captions_style") != "none", "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"), "loop": bool(ep.get("loop")), "frame": ep.get("frame"),
              "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True),
-             "scenes": tl["scenes"], "watermark": ep.get("watermark"), "header": ep.get("header"), "hookHeader": hook_header(ep), "countdown": ep.get("format") == "humor", "narrator": narrator(), "secondary": secondary().get("character"), "upgrades": hook_upgrades(ep), "hookAction": action_open(ep), "hookReady": opening_ready(ep), "autoFace": auto_face(ep), "teaser": tl.get("teaser")}
+             "scenes": tl["scenes"], "watermark": ep.get("watermark"), "header": ep.get("header"), "hookHeader": hook_header(ep), "countdown": ep.get("format") == "humor", "narrator": narrator(), "town": town(ep), "secondary": secondary().get("character"), "upgrades": hook_upgrades(ep), "hookAction": action_open(ep), "hookReady": opening_ready(ep), "autoFace": auto_face(ep), "teaser": tl.get("teaser")}
     if ep.get("format") == "humor" and engine != "silence":
         from . import foley
         from .lips import envelope, headline_words, track

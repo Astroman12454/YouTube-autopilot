@@ -323,7 +323,7 @@ export function buildSmash(scene: THREE.Scene, kind: string) {
 
 /** Vehículos con el protagonista dentro (campo `ride` de la mascota): carrito del súper (de pie dentro), patinete, coche de choque y
  *  carrito de golf. Se mueven con él (walk/run/path) y las ruedas giran con la distancia. `lift` = cuánto sube el personaje. */
-export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big", "clothes_belt", "clothes_car", "car"] as const;
+export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big", "clothes_belt", "clothes_car", "car", "push_cart", "push_mower", "push_stroller", "push_barrow", "push_dolly", "push_bin"] as const;
 export const CAR_YAW = -0.28;   // el descapotable, con el morro hacia la cámara; quien conduce va en near 1.07, nz 0.25
 export const CAR_K = 0.8;   // el descapotable que conduce él: cabe entero en el plano
 export const TRUCK_K = 0.68;   // tamaño de la camioneta respecto a una real

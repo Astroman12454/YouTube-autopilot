@@ -1,3 +1,4 @@
+import { setTown } from "./Town";
 import { karaoke } from "./Karaoke";
 import { setNoCaptions } from "./Framing";
 import { ownsMoon, setStoryMoon } from "./Kin";
@@ -320,7 +321,7 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
   setSecondary((p as { secondary?: string }).secondary);   // personaje secundario del canal (cast: secondary, 14-12-2026)   // personaje de humor del canal (motor común, 13-12-2026)
   const titleFrames = Math.round((p.title?.seconds ?? 2.4) * p.fps);
   const frame = useCurrentFrame();
-  setUpgrades(p.upgrades, frame, p.fps);
+  setUpgrades(p.upgrades, frame, p.fps); setTown((p as { town?: number }).town);   // la calle y las casas de este vídeo (Town.ts)
   setStoryMoon(p.scenes.some((s) => { const v = s.visual as { bg?: string; beats?: { bg?: string }[] }; return ownsMoon(v.bg) || (v.beats ?? []).some((b) => ownsMoon(b.bg)); }), (p.scenes[0]?.visual as { bg?: string } | undefined)?.bg);
   setNoCaptions(!p.captions);   // sin subtítulos el encuadre usa el hueco de abajo (Framing.NOCAP_K)
   const words = React.useMemo(() => p.scenes.flatMap((s) => s.words ?? []), [p.scenes]);

@@ -150,7 +150,8 @@ export function fireworks(scene: THREE.Scene, times: number[]) {
     const sd = (b / 2) % 2 < 1 ? 1 : -1, off = near ? new THREE.Vector3(sd * (0.86 + 0.1 * rnd(b, 3)), 2.02 + 0.22 * rnd(b, 4), -0.75) : new THREE.Vector3((b % 4 === 1 ? -1 : 1) * (3.2 + 2.6 * rnd(b, 5)), 7.6 + 2.4 * rnd(b, 6), -15); return { at, m, pos, g, off, R: near ? 0.6 : 4.2, b };
   });
   return { update(on: boolean, X: number, Z: number, bt: number) {
-    S.forEach((q) => { const u = (bt - q.at) / 1.35; q.m.visible = on && u > 0 && u < 1; if (!q.m.visible) return; const P = q.pos, V = K + 3; q.m.position.set(X + q.off.x, q.off.y, Z + q.off.z);
+    S.forEach((q) => { const u = (bt - q.at) / 1.35; q.m.visible = on && u > 0 && u < 0.84;   // encogidas del todo quedaba solo su línea: motitas negras sobre las caras (26-12-2026)
+      if (!q.m.visible) return; const P = q.pos, V = K + 3; q.m.position.set(X + q.off.x, q.off.y, Z + q.off.z);
       const grow = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3), die = 1 - ease((u - 0.55) / 0.45), fall = 0.42 * q.R * Math.max(0, u - 0.2) ** 2;
       for (let i = 0; i < OUT + IN; i++) { const inn = i >= OUT, n = inn ? IN : OUT, a = ((i % n) / n) * Math.PI * 2 + 0.16 * (rnd(i, q.b) - 0.5) + (inn ? 0.35 : 0) + q.b, r = q.R * (inn ? 0.56 : 1) * (0.9 + 0.2 * rnd(i, q.b + 7)), h = r * grow(u / 0.6), tl = r * grow((u - 0.13) / 0.62), c = Math.cos(a), s = Math.sin(a), w = q.R * (inn ? 0.05 : 0.062) * die, o = i * V * 3;
         const hx = c * h, hy = s * h - fall, tx = c * tl, ty = s * tl - fall * 0.8; P[o] = hx; P[o + 1] = hy; P[o + 2] = 0.002;

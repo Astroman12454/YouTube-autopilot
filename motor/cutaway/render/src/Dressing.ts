@@ -9,6 +9,7 @@ import { drawPoster, nextPoster, plainWords, posterTheme } from "./Art";
 import { groundGrid, groundKind } from "./Ground";
 import { has } from "./upgrades";
 import { roomText, sidePicture, wallLife, wallView } from "./WallLife";
+import { sameSpot } from "./Same";
 
 type O = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 type Theme = { keys: RegExp; props: string[]; figs: O[]; rug?: string[] | null; in?: boolean };   // in: solo en interiores
@@ -434,7 +435,7 @@ function floorFinish(A: O, k: O, p: { name: string; desc: string; fore?: boolean
   const hx2 = (v?: string) => (v && /^#?[0-9a-f]{6}$/i.test(v) ? parseInt(v.replace("#", ""), 16) : undefined);
   const text = plainWords(`${p.name} ${p.desc}`), law = isLaw(text), th = THEMES.find((t) => (b.indoor || !t.in) && t.keys.test(text)) ?? (b.indoor ? GENERIC_IN : GENERIC_OUT);
   // en un interior manda la habitación (pared y suelo), no el nombre del sitio: el mismo salón sale en seis sitios de una historia y la alfombra tiene que ser la misma
-  const seed = b.indoor ? seedOf(`${(p as O).wall}|${p.floor}|${String(p.floorTex)}`) : seedOf(p.name);
+  const seed = b.indoor ? seedOf(`${(p as O).wall}|${p.floor}|${String(p.floorTex)}`) : seedOf(sameSpot(p.name)[0].name);   // las grietas y las hojas del suelo, las mismas en todos los planos del sitio
   if (p.fore === false) return;   // "fore": false = el sitio pinta su propio suelo (pista de pickleball reglamentaria)
   if (b.indoor && (p.props as unknown[][]).some((q) => Array.isArray(q) && q[0] === "water")) return;   // una habitación inundada: la alfombra se veía a través del agua
   if (!b.indoor) { const sk = surfaceOf(text, false, hx2(p.ground), hx2(p.floor)); k.s.userData.suelo = sk; groundDetail(A, k, b.stand, seed, sk, text); sideGround(A, k, b.stand, seed, sk); foreGround(A, k, b.stand, seed, sk, 0.016, text); return; }

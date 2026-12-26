@@ -4,7 +4,8 @@ import * as THREE from "three";
 import { BEAT } from "./Beat";
 import { puff } from "./FxShapes";
 import { focus, ring, rnd, tag } from "./Pieces4";
-import { pipe, rod, tint, turn } from "./Pieces7";
+import { fold, pillow, quilt } from "./Bedding";
+import { cut, pipe, rod, tint, turn } from "./Pieces7";
 import { LOBES, oneCloud, STRANDS } from "./Props26";
 import { splashUp } from "./Splash";
 
@@ -28,11 +29,16 @@ export function capLake(A: O, k: O, g: O, o: O) {
   const S = [-1, 1].map((s) => { const e = pipe(k, c, [[-0.2, 0.01, s * 0.26], [-0.9, 0.01, s * 0.5], [-2.3, 0, s * 0.95]], 0.034, 0xffffff, 26, 0.006); e.castShadow = false; return e; }); const R = [0, 1, 2].map((i) => { const r = ring(k, c, 0.42, 0.02, 0xffffff, 0, 0.0, 0, 0); r.rotation.x = PI / 2; r.castShadow = false; r.userData.i = i; return r; });
   k.ups.push((t: number) => { const b = Math.max(0, BEAT.bt); c.position.x = (o.x0 ?? -1.25) + (o.v ?? 1.15) * b; c.position.y = 0.04 + 0.028 * Math.sin(t * 5.2); c.rotation.z = 0.05 * Math.sin(t * 4.1); c.rotation.x = 0.04 * Math.sin(t * 3.3); R.forEach((r, i) => { const u = (t * 0.8 + i / 3) % 1; r.scale.setScalar(0.95 + 0.9 * u); (r.material as THREE.Material & { opacity: number }).opacity = 1 - u; r.visible = u < 0.85; }); L.forEach((m, i) => { m.position.x = ((rnd(i + 2) * 12 + t * 0.35 * (i % 2 ? 1 : 0.6)) % 12) - 6; }); void S; }); focus(k, g, { fy: 1.05, ...o }, 1.0, 5.6, 0.2);
 }
-/** Cama de frente, vista desde los pies: cabecero, almohadas y una colcha que tapa hasta el pecho a quien está dentro (los sienta el kit con `cast`). */
+/** Cama de frente, vista desde los pies: cabecero de arco, almohadas con sus picos y la colcha en cuesta hacia el público (Bedding.ts), que tapa hasta el pecho a quien está dentro y le
+ *  marca la barriga, las piernas y los pies (los sienta el kit con `cast`). 26-12-2026, tarde: era un cajón liso con cuatro rombos y parecían asomados a un mostrador. */
 export function bedFront(k: O, g: O, o: O) {
-  const w = o.w ?? 2.4, c = o.c ?? 0x3a7ac0; k.box(w + 0.1, 1.5, 0.14, 0x7a4a26, 0, 0.78, -1.0, 0.1, g); k.box(w - 0.34, 0.82, 0.06, 0x96602f, 0, 1.02, -0.92, 0.08, g); [-1, 1].forEach((s) => { k.cyl(0.07, 0.07, 1.7, 0x7a4a26, s * (w / 2 + 0.05), 0.85, -1.0, g, 16); k.ball(0.1, 0x96602f, s * (w / 2 + 0.05), 1.76, -1.0, g); const p = k.box(w * 0.42, 0.44, 0.2, 0xffffff, s * w * 0.235, 1.02, -0.8, 0.1, g); p.rotation.x = -0.22; });
-  k.box(w, 0.4, 1.95, 0xf2efe6, 0, 0.36, -0.02, 0.09, g); k.box(w + 0.1, 0.56, 1.36, c, 0, 0.56, 0.3, 0.17, g); k.box(w + 0.12, 0.1, 0.34, 0xffffff, 0, 0.83, -0.28, 0.045, g); k.box(w + 0.115, 0.1, 1.375, tint(c, 1.35), 0, 0.5, 0.3, 0.05, g); k.box(w + 0.115, 0.05, 1.375, 0xffffff, 0, 0.4, 0.3, 0.02, g); for (let i = 0; i < 6; i++) { const q = k.box(0.13, 0.13, 0.012, 0xffffff, -w / 2 + (w / 6) * (i + 0.5), 0.665, 0.988, 0.01, g); q.rotation.z = PI / 4; }
-  [-1, 1].forEach((s) => k.cyl(0.07, 0.07, 0.3, 0x7a4a26, s * (w / 2 - 0.12), 0.15, 0.9, g, 14)); void INK; focus(k, g, { fy: 1.28, ...o }, 1.28, 4.9, -0.2);
+  const w = o.w ?? 2.4, c = o.c ?? 0x3a7ac0, H = w / 2 + 0.05, W1 = 0x7a4a26, W2 = 0x96602f, W3 = 0x86552b;
+  cut(k, g, [[-H, 0.12], [H, 0.12], [H, 1.4, 0.1], [H * 0.74, 1.47, 0.12], [H * 0.4, 1.66, 0.2], [-H * 0.4, 1.66, 0.2], [-H * 0.74, 1.47, 0.12], [-H, 1.4, 0.1]], 0.12, W1, 0, 0, -1.0, 0.04, 0.03);
+  for (const [x0, x1, y0, y1] of [[-H * 0.93, -H * 0.39, 1.3, 1.36], [-H * 0.33, H * 0.33, 1.53, 1.53], [H * 0.39, H * 0.93, 1.36, 1.3]]) { cut(k, g, [[x0, 0.6, 0.06], [x1, 0.6, 0.06], [x1, y1, 0.08], [x0, y0, 0.08]], 0.03, W3, 0, 0, -0.93, 0.012, 0.012); cut(k, g, [[x0 + 0.05, 0.65, 0.05], [x1 - 0.05, 0.65, 0.05], [x1 - 0.05, y1 - 0.06, 0.06], [x0 + 0.05, y0 - 0.06, 0.06]], 0.02, W2, 0, 0, -0.905, 0.008, 0.008); }
+  for (const s of [-1, 1]) { turn(k, g, [[0, 0], [0.075, 0], [0.07, 0.3], [0.085, 0.36], [0.066, 0.42], [0.066, 1.42], [0.09, 1.46], [0.07, 1.52], [0, 1.52]], W1, s * (H + 0.02), 0, -1.0, 20, 0.02); k.ball(0.1, W2, s * (H + 0.02), 1.6, -1.0, g); const p = k.group(s * w * 0.235, 1.03, -0.76, g); p.rotation.set(-0.2, 0, -s * 0.035); pillow(k, p, w * 0.45, 0.52, 0.27); }
+  k.box(w, 0.3, 1.9, 0xf2efe6, 0, 0.34, -0.04, 0.09, g); k.box(w + 0.02, 0.17, 0.1, W1, 0, 0.2, 0.9, 0.03, g); for (const s of [-1, 1]) turn(k, g, [[0, 0], [0.05, 0], [0.075, 0.08], [0.06, 0.16], [0, 0.16]], W1, s * (w / 2 - 0.12), 0, 0.88, 16, 0.016);
+  const B = ((o.cast as [string, number][] | undefined) ?? []).map(([, dx]) => [dx, 1] as [number, number]), Y = quilt(k, g, { w, z0: -0.4, z1: 0.98, y0: 0.79, y1: 0.55, low: 0.2, c, bodies: B, style: o.style }); fold(k, g, w, -0.33, Y);
+  void INK; focus(k, g, { fy: 1.28, ...o }, 1.28, 4.9, -0.2);
 }
 /** Plató de tertulia: fondo de paneles, rótulo con bombillas que corren, focos y el borde de la tarima. */
 export function talkSet(A: O, k: O, g: O, o: O) {

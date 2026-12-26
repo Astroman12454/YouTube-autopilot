@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { rockGeo } from "./FxShapes";
 import { slab, softShape } from "./Cars";
+import { field, fold, pillow, quilt, type QuiltO } from "./Bedding";
 import { cut, face, pipe, rod, tint, turn } from "./Pieces7";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -66,23 +67,23 @@ export function placeSet(k: O, g: O, x: number, y: number, z: number, s: number)
 /** QUIEN SE METE EN LA CAMA SE TAPA (25-12-2026, el vídeo de la alarma: «FINALLY ASLEEP» eran dos suelas de zapato y una barriga, encima de la colcha y sin cara). El bulto del cuerpo debajo de la colcha, el embozo
  *  por el pecho y un almohadón de pie contra el cabecero, que es lo que levanta la cabeza hacia el público. Está escondido hasta que alguien se acuesta (Toon3D lo enseña). `top` = alto de la colcha; `z` = de la cadera. */
 export const TUCK = { hip: -0.02, w: 1.04, len: 1.0 };
-export function bedTuck(k: O, g: O, w: number, c: number, top: number, head: number) {
-  const q = k.group(0, 0, 0, g); q.visible = false; q.name = "tapado"; const W = Math.min(TUCK.w, w - 0.08), nx = 22, nz = 26, geo = new THREE.PlaneGeometry(1, 1, nx, nz), P = geo.attributes.position, bump = (v: number, m: number, r: number, h: number) => h * Math.exp(-(((v - m) / r) ** 2));
-  for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const u = (i / nx) * 2 - 1, v = j / nz, tall = (0.23 + bump(v, 0.1, 0.2, 0.09) + bump(v, 0.93, 0.07, 0.11)) * Math.min(1, (1.0 - v) * 9 + 0.04), side = Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u), 2.3)), 0.62), split = 1 - 0.13 * Math.exp(-((u / 0.16) ** 2)) * Math.min(1, Math.max(0, (v - 0.35) * 4)); P.setXYZ(j * (nx + 1) + i, (u * W) / 2, top - 0.035 + tall * side * split + 0.006 * Math.sin(u * 8 + v * 17), TUCK.hip - 0.26 + v * (TUCK.len + 0.2)); }
-  geo.computeVertexNormals(); const m = k.mesh(geo, c, 0, 0, 0, 0.022, q) as THREE.Mesh; (m.material as THREE.Material).side = THREE.DoubleSide;
+export function bedTuck(k: O, g: O, w: number, c: number, top: number, head: number, o: QuiltO = { w, z0: -0.36, z1: 1.03, y0: top, y1: top, low: 0.27, c, style: 2 }) {
+  const q = k.group(0, 0, 0, g); q.visible = false; q.name = "tapado"; const W = Math.min(TUCK.w, w - 0.08), bump = (v: number, m: number, r: number, h: number) => h * Math.exp(-(((v - m) / r) ** 2)), za = TUCK.hip - 0.26, zl = TUCK.len + 0.2;
+  const m = k.group(0, 0, 0, q); field(k, m, o, -W / 2, W / 2, za, za + zl, (x, z) => { const u = (x * 2) / W, v = (z - za) / zl, tall = (0.23 + bump(v, 0.1, 0.2, 0.09) + bump(v, 0.93, 0.07, 0.11)) * Math.min(1, (1.0 - v) * 9 + 0.04), side = Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u), 2.3)), 0.62), split = 1 - 0.13 * Math.exp(-((u / 0.16) ** 2)) * Math.min(1, Math.max(0, (v - 0.35) * 4)); return top - 0.035 + tall * side * split + 0.006 * Math.sin(u * 8 + v * 17); });
   const sh = k.group(0, 0, 0, q), arc: THREE.Vector3[] = []; for (let i = 0; i <= 14; i++) { const u = (i / 14) * 2 - 1; arc.push(new THREE.Vector3((u * (W + 0.1)) / 2, top + 0.0 + 0.3 * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u), 2.4)), 0.6), TUCK.hip - 0.24)); } const roll = k.mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arc), 30, 0.062, 10), WHITE, 0, 0, 0, 0.02, sh) as THREE.Mesh; roll.scale.z = 1; for (const s of [-1, 1]) k.ball(0.062, WHITE, (s * (W + 0.1)) / 2, top, TUCK.hip - 0.24, sh);
   const pw = Math.min(w * 0.62, 1.08), pil = k.group(0, top + 0.36, head, q); pil.rotation.x = -0.3; const pm = k.mesh(slab(softShape([[-pw / 2, -0.29, 0.12], [pw / 2, -0.29, 0.12], [pw / 2 + 0.03, 0, 0.06], [pw / 2, 0.29, 0.12], [-pw / 2, 0.29, 0.12], [-pw / 2 - 0.03, 0, 0.06]]), 0.16, 0.07), 0xfffdf6, 0, 0, -0.08, 0.024, pil) as THREE.Mesh; void pm;
   q.removeFromParent();   // vacía, la cama es la de siempre también para quien la mide (los cuadros de la pared, los huecos): lo pone y lo quita Toon3D
   g.userData.tuck = { g: q, bed: g, sheet: sh, quilt: m, top, hip: TUCK.hip }; return q;
 }
-/** Cama: cabecero en arco con sus paneles, almohadas mullidas, embozo vuelto, colcha que cae por los lados y manta a los pies. */
+/** La colcha de esa cama: el mismo dibujo para la tela y para el bulto de quien se mete dentro. */
+const quiltOf = (w: number, c: number, top = 0.63) => ({ w: w - 0.16, z0: -0.36, z1: 0.95, y0: top, y1: top, low: 0.31, c, band: [0.44, 0.86] as [number, number] });
+/** Cama: cabecero en arco con sus paneles, almohadas mullidas, embozo vuelto, colcha que cae en pliegues y manta a los pies. */
 export function bed(k: O, g: O, w: number, fr: number, c: number) {
   const dk = tint(fr, 0.8), W = w + 0.1, H = W / 2; k.box(W, 0.26, 2.08, fr, 0, 0.24, 0, 0.03, g); for (const a of [-1, 1]) for (const b of [-1, 1]) turn(k, g, [[0, 0], [0.035, 0], [0.055, 0.06], [0.05, 0.13], [0, 0.13]], dk, a * (H - 0.09), 0, b * 0.94, 14, 0.014);
   cut(k, g, [[-H, 0.12], [H, 0.12], [H, 0.92], [H * 0.72, 1.0], [H * 0.34, 1.16], [-H * 0.34, 1.16], [-H * 0.72, 1.0], [-H, 0.92]], 0.09, fr, 0, 0, -1.07, 0.03, 0.03); for (const s of [-1, 1]) { cut(k, g, [[-H * 0.4, 0], [H * 0.4, 0], [H * 0.4, s > 0 ? 0.24 : 0.36], [-H * 0.4, s > 0 ? 0.36 : 0.24]], 0.02, dk, s * H * 0.47, 0.66, -1.02, 0.006, 0.01); k.ball(0.06, fr, s * (H - 0.02), 0.97, -1.07, g); }
-  k.box(w, 0.2, 2.0, WHITE, 0, 0.45, 0.02, 0.06, g); k.box(w + 0.13, 0.3, 1.36, c, 0, 0.48, 0.34, 0.075, g); k.box(w + 0.15, 0.09, 0.26, WHITE, 0, 0.6, -0.3, 0.04, g); k.box(w + 0.16, 0.31, 0.42, tint(c, 0.72), 0, 0.482, 0.68, 0.07, g); [0.52, 0.84].forEach((z) => k.box(w + 0.165, 0.312, 0.035, tint(c, 1.3), 0, 0.482, z, 0.01, g));
-  for (const s of [-1, 1]) { const p = k.group(s * w * 0.245, 0.63, -0.72, g); p.rotation.set(-0.32, 0, s * 0.03); const m = k.mesh(slab(softShape([[-w * 0.2, -0.17, 0.09], [w * 0.2, -0.17, 0.09], [w * 0.215, 0, 0.05], [w * 0.2, 0.17, 0.09], [-w * 0.2, 0.17, 0.09], [-w * 0.215, 0, 0.05]]), 0.15, 0.06), WHITE, 0, 0.02, 0, 0.024, p) as THREE.Mesh; m.rotation.x = -PI / 2; }
-  for (let i = 0; i < 6; i++) { const m = k.mesh(new THREE.CircleGeometry(0.05, 16), tint(c, 1.28), -w * 0.36 + (i % 3) * w * 0.36 + (i > 2 ? w * 0.12 : 0), 0.634, 0.0 + (i > 2 ? 0.26 : 0), 0, g) as THREE.Mesh; m.rotation.x = -PI / 2; m.castShadow = false; }
-  bedTuck(k, g, w, c, 0.63, -0.84);
+  k.box(w, 0.2, 2.0, WHITE, 0, 0.45, 0.0, 0.06, g); const Y = quilt(k, g, quiltOf(w, c)); fold(k, g, w - 0.2, -0.3, Y);
+  for (const s of [-1, 1]) { const p = k.group(s * w * 0.245, 0.655, -0.72, g); p.rotation.set(-PI / 2 + 0.34, 0, s * 0.05); pillow(k, p, w * 0.46, 0.42, 0.2); }
+  bedTuck(k, g, w, c, 0.63, -0.84, quiltOf(w, c));
 }
 /** Mesa de restaurante de carretera: canto cromado, bancos acolchados a canales con ribete blanco, ketchup y mostaza. */
 export function booth(k: O, g: O, c: number) {

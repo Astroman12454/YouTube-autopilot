@@ -73,6 +73,9 @@ RULES: list[tuple] = [
     (r"\b(?P<k>helicopters?|choppers?)\b", "rotor", 0.36, LAST, 1.8),
     (r"\b(?:the|a|your) (?P<k>train)\b|\b(?P<k2>subway)\b(?! sandwich)", "train", 0.24, LAST),
     (r"\b(?P<k>chainsaws?)\b", "chainsaw", 0.24, LAST),
+    (r"\b(?P<k>lawn ?mowers?|mow(?:s|ed|ing)?)\b(?! down)", "mower", 0.24, LAST, 1.7),
+    (r"\b(?P<k>jet ?skis?|speedboats?|motorboats?)\b", "engine_boat", 0.26, LAST, 1.6),
+    (r"\b(?:revs?|revved|revving) (?:the|his|her|your|their|my) (?P<k>engine|motor|car|truck)\b|\b(?:starts?|started) (?:the|his|her|your|their|my) (?P<k2>car|engine|truck)\b", "engine_car", 0.3, LAST, 1.6),
     (r"\b(?:saws?|sawed|sawing) (?:it|the|a|your|his|her) (?P<k>\w+)", "saw", 0.28, HIT),
     (r"\b(?P<k>hammers?|hammered|hammering)\b", "hammer", 0.36, HIT),
     (r"\b(?P<k>pills?|vitamins?|melatonin|aspirin)\b(?! (?:to swallow))", "pills", 0.3, LAST),
@@ -104,7 +107,7 @@ _RX = [(re.compile(r[0]), *r[1:]) for r in RULES]
 # sonidos que son lo mismo para el oído: si uno ya está sonando ahí, el otro sobra
 KIN = [{"crash", "glass", "wood_crash", "car_crash", "collapse", "quake"}, {"applause", "cheer", "slap"}, {"crowd_laugh", "cheer"}, {"ring_clock", "alarm", "alarm_beep", "phone_buzz"}, {"church_bell", "bells"}, {"clink_cup", "clink", "glass"},
        {"slam", "creak", "door_big", "clang"}, {"snort", "snore"}, {"fire", "flame"}, {"water", "splash", "waves", "slurp"}, {"paper", "rip", "crumple"}, {"tape", "zipper"}, {"cash", "coins", "till"}, {"beep2", "alarm", "ding", "phone_buzz"}, {"scribble", "typing", "pen"}, {"fall_whistle", "whoosh"},
-       {"knock", "gavel", "hammer", "thump"}, {"gasp", "screams"}, {"siren", "horn"}, {"rotor", "jet", "diesel"}]
+       {"knock", "gavel", "hammer", "thump"}, {"gasp", "screams"}, {"siren", "horn"}, {"rotor", "jet", "diesel", "mower", "engine_car", "engine_boat", "chainsaw", "vacuum"}]
 
 
 def kin(a: str) -> set[str]:

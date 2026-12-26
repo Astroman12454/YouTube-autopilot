@@ -167,6 +167,7 @@ export function buildSky(spec: SkySpec) {
       U.oD.value.copy(dir); U.oX.value.crossVectors(dir, up).normalize(); U.oY.value.crossVectors(U.oX.value, dir).normalize(); U.oR.value = (night ? 1.32 : low ? 2.3 : 1.15) * RAD; U.oPh.value = night ? moonPhase() : 0;
       if (night) { U.oC.value.set("#fbf6dd"); U.oE.value.set("#dcd3ae"); U.oG.value.set("#a9c0ff"); } else if (low) { U.oC.value.set("#fff6cf"); U.oE.value.set("#ffd777"); U.oG.value.set("#ffd486"); } else { U.oC.value.set("#fffbdc"); U.oE.value.set("#ffe27a"); U.oG.value.set("#fff3c4"); }
     }
+    root.userData.sun = U.oK.value ? U.oD.value : null;   // para que lo que cruza el cielo no se le ponga delante (SkyGuests.ts)
     // nubes: con el color de la hora y, en los cielos propios de un sitio, tirando al suyo
     const T = CLOUD[night ? "night" : mode], sky = U.cs.value[3]; paint(cloudM, T.map((c, i) => (mode === "day" ? mix(c, sky, [0.3, 0.1, 0][i]) : mine ? mix(c, sky, 0.22) : col(c)))); paint(smallM, T.map((c, i) => mix(c, U.cs.value[1], 0.34 + 0.1 * (2 - i))));
     [cloudM, smallM, ...roofM].forEach((m) => { m.uniforms.uFlash.value = flash; }); big.visible = small.visible = !odd && !(w && w !== "snow"); big.rotation.y = -t * 0.17 * RAD; small.rotation.y = -t * 0.07 * RAD; if (night && w) small.visible = big.visible = false;

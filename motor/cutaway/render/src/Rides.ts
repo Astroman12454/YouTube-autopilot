@@ -7,7 +7,9 @@ import { buildCar, slab, softShape } from "./Cars";
 import { puff } from "./FxShapes";
 import { handTo } from "./Gestures";
 import { HANDS, pinHand } from "./Limbs";
+import { headOf } from "./Framing";
 import { noise } from "./Natural";
+import { PUSH } from "./Push";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -16,15 +18,15 @@ const PI = Math.PI, INK = 0x1d1d22, CHROME = 0xc9ced6, RED = 0xd6262e, WHITE = 0
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const tint = (c: number, k: number) => { const f = (s: number) => Math.max(0, Math.min(255, Math.round(((c >> s) & 255) * k))); return (f(16) << 16) | (f(8) << 8) | f(0); };
 const lathe = (pts: [number, number][], seg = 40) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(Math.max(0.0005, r), y)), seg);
-const tube = (pts: [number, number, number][], r: number, seg = 24, round = 10, closed = false) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => V(...q)), closed), seg, r, round, closed);
+export const tube = (pts: [number, number, number][], r: number, seg = 24, round = 10, closed = false) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => V(...q)), closed), seg, r, round, closed);
 
 /** Dónde se agarra (izquierda y derecha de la pantalla mirando de frente), en medidas del vehículo ya colocado, y con qué forma de mano. */
-type Grab = { l: [number, number, number]; r: [number, number, number]; how: "fist" | "over" };
-export type Ride = { lift: number; climb: boolean; g: THREE.Object3D; grab?: Grab; update(on: boolean, X: number, Z: number, heading: number, dist: number): void };
+export type Grab = { l: [number, number, number]; r: [number, number, number]; how: "fist" | "over" };
+export type Ride = { lift: number; climb: boolean; push?: boolean; reach?: number; g: THREE.Object3D; hold?: THREE.Object3D; grab?: Grab; update(on: boolean, X: number, Z: number, heading: number, dist: number, t?: number, moving?: boolean): void };
 export const RIDE_K = 0.68;
 
 /** Ruedas con neumático gordo, llanta y tapacubos; giran con lo recorrido. */
-function wheel(k: O, g: THREE.Object3D, r: number, w: number, x: number, y: number, z: number, rim = 0xe8ebf0): THREE.Object3D {
+export function wheel(k: O, g: THREE.Object3D, r: number, w: number, x: number, y: number, z: number, rim = 0xe8ebf0): THREE.Object3D {
   const h = k.group(x, y, z, g), t = k.mesh(lathe([[r * 0.5, -w / 2], [r * 0.86, -w / 2], [r, -w / 4], [r, w / 4], [r * 0.86, w / 2], [r * 0.5, w / 2]], 26), INK, 0, 0, 0, 0.014, h); t.rotation.z = PI / 2;
   const d = k.cyl(r * 0.58, r * 0.58, w * 0.92, rim, 0, 0, 0, h, 20); d.rotation.z = PI / 2; const c = k.cyl(r * 0.2, r * 0.2, w * 1.04, tint(rim, 0.6), 0, 0, 0, h, 12); c.rotation.z = PI / 2;
   for (let i = 0; i < 3; i++) { const b = k.box(w * 0.98, r * 0.16, r * 0.8, tint(rim, 0.8), 0, 0, 0, 0.004, h); b.rotation.x = (i * PI) / 3; } return h;
@@ -34,7 +36,7 @@ function steer(k: O, g: THREE.Object3D, r: number, x: number, y: number, z: numb
   const q = k.group(x, y, z, g); q.rotation.x = lean; k.mesh(new THREE.TorusGeometry(r, r * 0.15, 12, 34), INK, 0, 0, 0, 0.012, q); [0, 2.09, 4.19].forEach((a) => { const s = k.box(r * 0.2, r, r * 0.12, 0x5a5f69, Math.sin(a) * r * 0.5, Math.cos(a) * r * 0.5, 0, 0.004, q); s.rotation.z = -a; }); k.cyl(r * 0.3, r * 0.3, r * 0.2, RED, 0, 0, 0, q, 20).rotation.x = PI / 2; return q;
 }
 
-type Made = { lift: number; climb?: boolean; grab?: Grab; wheels?: THREE.Object3D[]; roll?: number; tick?: (d: number) => void };
+export type Made = { lift: number; climb?: boolean; /** va delante de él y lo empuja (Push.ts); `reach`: a cuánto le queda el centro */ push?: boolean; reach?: number; /** pieza a la que se agarra, si se mueve sola */ hold?: THREE.Object3D; /** lo menudo, sin línea */ soft?: THREE.Material[]; grab?: Grab; wheels?: THREE.Object3D[]; roll?: number; tick?: (d: number, t: number, moving: number) => void };
 const MAKE: Record<string, (k: O, g: THREE.Object3D) => Made> = {
   /** Patinete: tabla con cola y rueda detrás, cuello inclinado, manillar con puños y cintas. */
   scooter: (k, g) => {
@@ -97,19 +99,22 @@ const MAKE: Record<string, (k: O, g: THREE.Object3D) => Made> = {
   },
 };
 /** Vehículo con el acabado de serie, o null si ese sigue con el de siempre (cubo, chimenea y bola de ropa). */
+export const cartBody = (k: O, g: THREE.Object3D): Made => MAKE.cart(k, g);
 export function celRide(k: O, kind: string): Ride | null {
-  const make = MAKE[kind]; if (!make) return null; const g = new THREE.Group(); g.visible = false; g.userData.air = true; (k.s as THREE.Scene).add(g); const m = make(k, g); castMaterials(g, new Set()); g.userData.celSeen = true;
-  const R = kind === "truck" ? 0.4 * RIDE_K : kind === "golf" ? 0.21 : 0.09;
-  return { lift: m.lift, climb: !!m.climb, g, grab: m.grab, update(on, X, Z, heading, dist) { g.visible = on; if (!on) return; g.position.set(X, 0, Z); g.rotation.y = heading; m.wheels?.forEach((w) => { if (m.roll) w.rotation.y = (m.roll * dist) / R; else w.rotation.x = dist / R; }); m.tick?.(dist); } };
+  const make = MAKE[kind] ?? PUSH[kind]; if (!make) return null; const g = new THREE.Group(); g.visible = false; g.userData.air = true; (k.s as THREE.Scene).add(g); const m = make(k, g); castMaterials(g, new Set(m.soft ?? [])); g.userData.celSeen = true;
+  const R = kind === "truck" ? 0.4 * RIDE_K : kind === "golf" ? 0.21 : kind === "push_barrow" ? 0.17 : m.push ? 0.12 : 0.09;
+  return { lift: m.lift, climb: !!m.climb, push: m.push, reach: m.reach, g, hold: m.hold, grab: m.grab, update(on, X, Z, heading, dist, t = 0, moving = false) { g.visible = on; if (!on) return; g.position.set(X, 0, Z); g.rotation.y = heading; m.wheels?.forEach((w) => { if (m.roll) w.rotation.y = (m.roll * dist) / R; else w.rotation.x = dist / R; }); m.tick?.(dist, t, moving ? 1 : 0); } };
 }
 /** El cubo de basura y la chimenea, por el borde: los dedos por encima. */
 export const RIM: Record<string, Grab> = { car: { l: [0.5, 0.86, -0.06], r: [0.5, 0.86, 0.2], how: "fist" }, trashcan: { l: [-0.34, 0.965, 0.46], r: [0.34, 0.965, 0.46], how: "over" }, chimney: { l: [-0.34, 1.105, 0.44], r: [0.34, 1.105, 0.44], how: "over" } };
 /** Con qué gestos suelta las dos manos y con cuáles una (la del gesto, la derecha). */
 const FREE = new Set(["panic", "clap", "hug", "facepalm", "cover", "cross_arms", "plead", "shiver", "flex", "dance", "lie", "fall", "jump", "phone", "kiss", "stretch"]), ONE = new Set(["cheer", "point", "wave", "salute", "shrug", "thumbs_up", "punch", "throw", "eat", "drink", "give", "grab", "write", "talk", "look"]);
+/** Quien empuja echa el cuerpo hacia delante y levanta la cara. */
+function leanIn(root: THREE.Object3D) { const torso = (root.userData.arms as [Arm, Arm] | undefined)?.[0]?.sh?.parent, head = headOf(root); if (torso) torso.rotation.x += 0.13; if (head) head.rotation.x -= 0.1; }
 /** Se agarra: las manos van al manillar, al volante o al borde, y se quedan ahí aunque el cuerpo se mueva. */
-export function gripRide(root: THREE.Object3D, ride: { g: THREE.Object3D }, grab: Grab, pose: string, t: number, prop: "l" | "r" | undefined) {
-  if (FREE.has(pose)) return; const arms = root.userData.arms as [Arm, Arm] | undefined, torso = arms?.[0]?.sh?.parent; if (!arms || !torso) return; root.updateMatrixWorld(true); ride.g.updateMatrixWorld(true);
+export function gripRide(root: THREE.Object3D, ride: { g: THREE.Object3D; hold?: THREE.Object3D; push?: boolean }, grab: Grab, pose: string, t: number, prop: "l" | "r" | undefined) {
+  if (FREE.has(pose)) return; if (ride.push) leanIn(root); const arms = root.userData.arms as [Arm, Arm] | undefined, torso = arms?.[0]?.sh?.parent; if (!arms || !torso) return; root.updateMatrixWorld(true); ride.g.updateMatrixWorld(true);
   ([[0, "l", -1], [1, "r", 1]] as const).forEach(([i, sd, s]) => { if (prop === sd || (prop && ONE.has(pose)) || (ONE.has(pose) && sd === "r" && !prop)) return; const A = arms[i]; if (!A?.sh) return; A.sh.visible = true;
-    const p = ride.g.localToWorld(V(...grab[sd])); p.y += 0.006 * noise(t * 2.1, 3 + i); const to = torso.worldToLocal(p.clone()); handTo(A, to, s, 1, V(0.95, -0.35, -0.35));
+    const p = (ride.hold ?? ride.g).localToWorld(V(...grab[sd])); p.y += 0.006 * noise(t * 2.1, 3 + i); const to = torso.worldToLocal(p.clone()); handTo(A, to, s, 1, V(0.95, -0.35, -0.35));
     const h = A.el.children.find((c) => HANDS.has(c)); if (h) pinHand(h, grab.how === "fist" ? { to: "fist", palm: [0, -1, 0] } : { to: "claw", palm: [0, -1, 0] }); });
 }

@@ -137,6 +137,11 @@ Las mezclas las monta un guion de trabajo (cortar, igualar volumen, bucle sin co
 | sizzle | 1 | 4-164661-A-12.wav |
 | pills | 2 | Prescription - Roll 1.wav · Prescription - Roll 2.wav |
 | bubbles | 2 | loop_bubbles_1.ogg · loop_bubbles_02.ogg |
+| roll_cart | 2 | Chair Roll 1.wav · Coat Hangers.wav |
+| roll_hard | 2 | Chair Roll 2.wav · Chair Roll 3.wav |
+| mower | 1 | 4-186962-A-44.wav · 3-118972-A-41.wav |
+| engine_car | 1 | 4-186962-A-44.wav |
+| engine_boat | 1 | 4-157611-B-41.wav |
 
 ## Ambientes de los sitios (`amb/`, 25-12-2026)
 Los prepara `scripts/dev/build_ambiences.py` y los monta `cutaway/engine/ambience.py`.

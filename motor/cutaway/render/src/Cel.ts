@@ -119,7 +119,7 @@ const LIGHT_GLSL = `
 			// modelo; y con la misma luz, la que hacen la visera, la barbilla y los brazos
 			lit = celCut( dot( normal, celKey ), 0.06 ) * celOwn( celP, normal );
 			vec3 full = ( amb + key + lamps ) * RECIPROCAL_PI;
-			full = mix( full, vec3( dot( full, vec3( 0.3, 0.5, 0.2 ) ) ), 0.45 * clamp( ( full.b - full.r ) / max( full.b, 0.01 ), 0., 1. ) );   // de noche la piel se quedaba gris violeta: el azul de la luna, a medias
+			full = mix( full, vec3( dot( full, vec3( 0.3, 0.5, 0.2 ) ) ), 0.72 * clamp( ( full.b - full.r ) / max( full.b, 0.01 ), 0., 1. ) );   // de noche la piel se quedaba gris violeta: el azul de la luna, a medias
 			full *= clamp( 0.74 / max( dot( full, vec3( 0.3, 0.5, 0.2 ) ), 0.01 ), 1., 1.9 );   // de noche se tiñe de azul, pero al personaje se le ve la cara: en los dibujos nadie se queda a oscuras
 			float top = max( full.r, max( full.g, full.b ) ); if ( top > 1.12 ) full *= ( 1.12 + ( top - 1.12 ) * 0.25 ) / top;
 			reflectedLight.directDiffuse = diffuseColor.rgb * full * mix( CEL_SHADE, CEL_LIT, lit );
@@ -243,6 +243,11 @@ export function celLines(w: number, h: number, color: THREE.Texture, normals: TH
   const rtE = new THREE.WebGLRenderTarget(w, h, { ...near, type: THREE.UnsignedByteType }), rtH = new THREE.WebGLRenderTarget(w, h, { ...near, type: THREE.HalfFloatType }), rtL = new THREE.WebGLRenderTarget(w, h, { ...near, type: THREE.HalfFloatType });
   const pass = (fragmentShader: string, uniforms: Record<string, THREE.IUniform>) => new THREE.ShaderMaterial({ uniforms, vertexShader: VS, fragmentShader, depthTest: false, depthWrite: false, blending: THREE.NoBlending });
   const find = pass(`uniform sampler2D tC; uniform sampler2D tN; uniform sampler2D tD; uniform vec2 px; uniform vec2 zk; uniform vec3 up; varying vec2 vUv;
+    // un escalón o un pliegue de la misma pieza que va pegado y paralelo a su contorno (el borde del flequillo en la coronilla) daba una segunda línea a puntadas: se queda la de
+    // fuera, y la de dentro nace fina al separarse. «q»: hacia dónde cruza la línea; las que van hacia el contorno (las de los dedos) no lo tocan por ahí y se quedan enteras.
+    // Fuera = lo que está más de un palmo detrás (puede ser otra persona)
+    float alone(vec2 q, float z0){ float m = length(q); if (m == 0.) return 1.; q *= px / m;
+      for (int j = 1; j < 7; j++) { float s = 2.5 * float(j) * ${k.toFixed(3)}, d = max(texture2D(tD, vUv + q * s).x, texture2D(tD, vUv - q * s).x); if (d >= 1. || 1. / (zk.x + zk.y * d) - z0 > 0.2) return smoothstep(0.45, 1.05, float(j) / 6.); } return 1.; }
     void main(){
       vec2 X = vec2(px.x, 0.), Y = vec2(0., px.y);
       float d0 = texture2D(tD, vUv).x, dr = texture2D(tD, vUv + X).x, dl = texture2D(tD, vUv - X).x, du = texture2D(tD, vUv + Y).x, dd = texture2D(tD, vUv - Y).x;
@@ -258,7 +263,9 @@ export function celLines(w: number, h: number, color: THREE.Texture, normals: TH
       if (other && !some && !gap) { vec3 v = max(max(abs(cr.rgb - c0.rgb), abs(cl.rgb - c0.rgb)), max(abs(cu.rgb - c0.rgb), abs(cd.rgb - c0.rgb))); if (max(v.r, max(v.g, v.b)) < 0.05 * max(c0.r, max(c0.g, c0.b)) + 0.003) other = false; }
       float t = 0., ink = 0., far = smoothstep(7., 30., zn); vec4 n0 = texture2D(tN, vUv), nr = texture2D(tN, vUv + X), nl = texture2D(tN, vUv - X), nu = texture2D(tN, vUv + Y), nd = texture2D(tN, vUv - Y);
       if (some) { float k = who ? 1. : mix(0.72, 0.5, far);
-        if (edge && gap || gap && metres > 0.3) { t = ${LINE.out.toFixed(2)} * k; ink = 1.; } else { float g = other ? 1. : smoothstep(paint ? 0.0009 : 0.0026, paint ? 0.0019 : 0.0058, jump); if (g > 0.03) { t = ${LINE.in.toFixed(2)} * k * mix(0.42, 1., g); ink = other || paint ? 0.96 : 0.92; } }
+        if (edge && gap || gap && metres > 0.3) { t = ${LINE.out.toFixed(2)} * k; ink = 1.; } else { float g = other ? 1. : smoothstep(paint ? 0.0009 : 0.0026, paint ? 0.0019 : 0.0058, jump);
+          if (g > 0.03 && !other && !paint) g *= alone(vec2(dr - dl, du - dd), zn);
+          if (g > 0.03) { t = ${LINE.in.toFixed(2)} * k * mix(0.42, 1., g); ink = other || paint ? 0.96 : 0.92; } }
       } else if (soft) return; else if (gap || other && lo > 0.5) {
         // dos colores pegados y los dos mirando al techo (o con un par de centímetros de escalón): una mancha, una huella, una alfombra o una junta del suelo, no el borde de nada
         bool flatTop = metres < 0.5 && n0.a > 0.5 && dot(n0.xyz * 2. - 1., up) > 0.97 && min(min(dot(nr.xyz * 2. - 1., up), dot(nl.xyz * 2. - 1., up)), min(dot(nu.xyz * 2. - 1., up), dot(nd.xyz * 2. - 1., up))) > 0.97;
@@ -266,7 +273,7 @@ export function celLines(w: number, h: number, color: THREE.Texture, normals: TH
       if (t == 0. && n0.a > 0.5) { vec3 a = n0.xyz * 2. - 1.;
         float c = min(min(nr.a > 0.5 ? dot(a, nr.xyz * 2. - 1.) : 1., nl.a > 0.5 ? dot(a, nl.xyz * 2. - 1.) : 1.), min(nu.a > 0.5 ? dot(a, nu.xyz * 2. - 1.) : 1., nd.a > 0.5 ? dot(a, nd.xyz * 2. - 1.) : 1.));
         /* el trazo de un pliegue nace fino y engorda donde el pliegue es más hondo, como con pincel; de golpe, donde el ángulo rozaba el límite salía a puntadas */
-        if (some) { float f = smoothstep(0.7, 0.5, c); if (f > 0.02) { t = ${LINE.fold.toFixed(2)} * (who ? 1. : 0.7) * mix(0.5, 1.08, f); ink = 0.9; } } else { float f = smoothstep(0.84, 0.7, c) * (1. - smoothstep(12., 24., zn)); if (f > 0.02) { t = mix(1.05, 0.55, far) * mix(0.5, 1., f); ink = mix(0.45, 0.2, far); } } }   // a lo lejos, solo siluetas: los pliegues de un árbol a treinta metros eran un garabato
+        if (some) { float f = smoothstep(0.7, 0.5, c); if (f > 0.02 && !paint) { vec3 hx = nr.xyz - nl.xyz, hy = nu.xyz - nd.xyz; f *= alone(vec2(length(hx), length(hy) * (dot(hx, hy) < 0. ? -1. : 1.)), zn); } if (f > 0.02) { t = ${LINE.fold.toFixed(2)} * (who ? 1. : 0.7) * mix(0.5, 1.08, f); ink = 0.9; } } else { float f = smoothstep(0.84, 0.7, c) * (1. - smoothstep(12., 24., zn)); if (f > 0.02) { t = mix(1.05, 0.55, far) * mix(0.5, 1., f); ink = mix(0.45, 0.2, far); } } }   // a lo lejos, solo siluetas: los pliegues de un árbol a treinta metros eran un garabato
       gl_FragColor = vec4(t * ${k.toFixed(4)} / 8., ink, 0., 1.);
     }`, { tC: { value: color }, tN: { value: normals }, tD: { value: depth }, px, zk, up });
   const R = Math.max(2, Math.ceil(LINE.out * k)), taps = [...Array(2 * R + 1)].map((_, i) => i - R);

@@ -382,6 +382,17 @@ def diesel(seed, dur):
     return _norm(S._lp(x, 2400))
 
 
+def roll(seed, dur):
+    """Ruedas duras sobre el suelo (26-12-2026; hay grabación, y con la cesta de alambre para el carro)."""
+    n = int(dur * SR); return _norm(S._band(n, 120, 1800, seed) * S._lfo(n, 11, seed, 0.7))
+
+
+def ev(seed, dur):
+    """Motorcito eléctrico (carro de golf, patinete, coche de choque): zumbido con su pitido de engranajes."""
+    n = int(dur * SR); t = np.arange(n) / SR; f = 118 * (1 + 0.012 * np.sin(2 * np.pi * 0.7 * t + seed)); ph = np.cumsum(f) / SR
+    return _norm(sum(g * np.sin(2 * np.pi * h * ph) for h, g in ((1, 0.5), (2, 1.0), (3, 0.6), (4, 0.45), (6, 0.3), (11, 0.14))) * (0.86 + 0.14 * np.sin(2 * np.pi * 9 * t)) + 0.5 * S._band(n, 250, 2600, seed + 1))
+
+
 def rotor(seed, dur):
     n = int(dur * SR); t = np.arange(n) / SR; ph = (t * 11.5) % 1.0; x = S._band(n, 60, 950, seed) * np.exp(-ph * 5.5) + 0.5 * np.sin(2 * np.pi * 46 * t) * np.exp(-ph * 4) + 0.1 * np.sin(2 * np.pi * 910 * t)
     return _norm(x)
@@ -616,7 +627,8 @@ HIT_SYNTH = {"clink": clink, "clatter": clatter, "hammer": hammer, "creak": crea
        "salt": salt, "bark": bark, "boing": boing, "gasp": gasp, "sparkle": S.sparkle, "splash": lambda s: _norm(S.splash(s)), "whoosh": lambda s: _norm(S.whoosh(s, 0.45)), "gavel": lambda s: _norm(S.knock(s)), "jingle": jingle, "feedback": feedback, "stretch": stretch,
        "crunch": lambda seed: _foley("crunch", seed), "scribble": lambda seed: _foley("scribble", seed), "scratch": lambda seed: scratch(seed)}
 LOOP_SYNTH = {"rattle": rattle, "scrape": scrape, "diesel": diesel, "rotor": rotor, "fire": fire, "sizzle": sizzle, "slurp": slurp, "water": water, "birds": birds, "waves": waves, "belt": belt,
-        "jet": jet, "alarm": alarm, "static": static, "vacuum": vacuum, "purr": purr, "siren": siren, "paper": crackle_paper, "printer": printer, "gulls": gulls, "club_bass": club_bass, "crickets": night, "tick": tick, "snore": snore, "cheer": cheer, "crowd_laugh": crowd_laugh, "screams": screams, "sobs": sobs}
+        "jet": jet, "alarm": alarm, "static": static, "vacuum": vacuum, "purr": purr, "siren": siren, "paper": crackle_paper, "printer": printer, "gulls": gulls, "club_bass": club_bass, "crickets": night, "tick": tick, "snore": snore, "cheer": cheer, "crowd_laugh": crowd_laugh, "screams": screams, "sobs": sobs,
+        "roll_cart": roll, "roll_hard": roll, "mower": diesel, "engine_car": diesel, "engine_boat": diesel, "ev": ev}   # ruedas y motores (foley.WHEELS)
 TAKES = {   # nombre: tomas grabadas [(toma, segundo, volumen)] y síntesis que se le suma
     "slam": ([("door_big", 0, 1.0), ("door_slam", 0.0, 0.5)], [(thud, 0, 0.35)]), "clang": ([("cell_slam", 0, 1.0)], [(lambda s: _ring([(240, 3.2, 1.0), (410, 4, 0.8), (676, 5, 0.6), (1130, 7, 0.45)], 1.1, s, 0.0), 0.02, 0.3)]),
     "creak": ([("creak", 0, 1.0)], []), "horn": ([("horn", 0, 1.0)], []), "zipper": ([("zipper", 0, 1.0)], []), "rip": ([("rip", 0, 1.0)], []), "crumple": ([("paper_ball", 0, 1.0)], []), "tape": ([("tape_pull", 0, 1.0)], []), "burp": ([("burp", 0, 1.0)], []), "boing": ([("boing", 0, 1.0)], []), "fall_whistle": ([("whistle_down", 0, 1.0)], []),
@@ -631,7 +643,8 @@ TAKES = {   # nombre: tomas grabadas [(toma, segundo, volumen)] y síntesis que 
 }
 BEDS = {"diesel": ("earthmover", 0.0), "rotor": ("rotor", 0.0), "fire": ("blaze", 0.0), "siren": ("siren", 0.0), "waves": ("shore", 0.0), "water": ("hose", 0.0), "jet": ("jet", 0.0), "purr": ("purr", 0.0), "scrape": ("drag", 0.0),
         "cheer": ("cheer", 0.0), "crowd_laugh": ("laughs", 0.0), "sobs": ("sobs", 0.0), "screams": ("screams", 0.0), "snore": ("snore", 0.0), "slurp": ("bubbles", 0.0), "paper": ("paper_loop", 0.0), "vacuum": ("vacuum", 0.0), "tick": ("tick", 0.0),
-        "birds": ("birds", 0.0), "gulls": ("gulls", 0.0), "belt": ("belt", 0.0), "rattle": ("rattle", 0.0), "printer": ("printer", 0.0), "crickets": ("crickets", 0.0), "alarm": ("buzzer", 0.0), "sizzle": ("sizzle", 0.0)}
+        "birds": ("birds", 0.0), "gulls": ("gulls", 0.0), "belt": ("belt", 0.0), "rattle": ("rattle", 0.0), "printer": ("printer", 0.0), "crickets": ("crickets", 0.0), "alarm": ("buzzer", 0.0), "sizzle": ("sizzle", 0.0),
+        **{n: (n, 0.0) for n in ("roll_cart", "roll_hard", "mower", "engine_car", "engine_boat")}}
 
 
 def meow(seed):
