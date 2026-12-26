@@ -89,19 +89,20 @@
     "problems": [],
     "warnings": [],
     "motion": {
-      "any_moving_pct": 93.2,
-      "local_moving_pct": 91.9,
-      "dead_pct": 6.8,
+      "any_moving_pct": 93.3,
+      "local_moving_pct": 92.0,
+      "dead_pct": 6.7,
       "longest_dead_s": 0.4,
-      "moving_area_pct": 17.8,
+      "moving_area_pct": 17.7,
       "composition_change_s": 1.35,
-      "hard_cuts": 7
+      "hard_cuts": 8
     },
     "duration_s": 54.13,
     "lufs": -14.1,
-    "size_mb": 48.6
+    "size_mb": 48.4,
+    "flashes": []
   },
-  "commit": "38d5deb0d4dc914d527f9e2e2f4a4b26804e330d",
+  "commit": "e2f9e028176f6f9dd590afe1b182502e192ebbac",
   "audio_sync": {
     "cuts": 13,
     "on_beat_pct": 69.2,
