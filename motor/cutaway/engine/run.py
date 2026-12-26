@@ -608,6 +608,10 @@ def finish(st: dict, out: Path, log: RunLogger, frames: str | None = None, do_re
                 rehearsal.result()
         if frames or not join_parts(out, silent, log):
             render(props_path, silent, log, frames)
+        redone: list[float] = []
+        if ep.get("format") == "humor" and not frames and os.environ.get("CUTAWAY_REPAIR", "1") != "0":   # un fotograma suelto con el suelo o la pared mal puestos (26-12-2026): se vuelve a dibujar y se cambia
+            from cutaway.engine import repair
+            redone = repair.apply(silent, props_path, log)
         if ep.get("look", "clean") == "ink":   # acabado de tinta y papel, aplicado con ffmpeg (barato) tras Remotion
             from cutaway.engine import ink
             t_ink = time.time()
@@ -640,6 +644,7 @@ def finish(st: dict, out: Path, log: RunLogger, frames: str | None = None, do_re
                 report["flashes"] = flashes.seconds(final, tl["cuts_s"], FPS)
             except Exception as exc:   # noqa: BLE001
                 log.log("flashes_failed", error=f"{type(exc).__name__}: {exc}"[:200])
+            report["redrawn"] = redone
         qa.contact_sheet(final, out / "contact.jpg")
         cover_at = cover_time(tl)
         if ep.get("format") == "humor":   # portada con la cara más exagerada y más acción (19-12-2026, mejora 9)
