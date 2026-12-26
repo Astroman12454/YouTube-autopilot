@@ -73,7 +73,7 @@ def test_big_outdoor_grounds_get_a_detail_texture_by_kind():
         assert f'"{kind}"' in g
     assert "export const GROUND_TILE_M = 12" in g and "for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S])" in g   # casa en los bordes
     assert 'if (typeof c.ellipse !== "function") return null;' in g                 # sin lienzo de verdad: suelo liso, no falla
-    assert "new THREE.PlaneGeometry(w, d), groundMat(c, w, d))" in TOON             # el suelo general
+    assert "groundGrid(w, d), groundMat(c, w, d))" in TOON             # el suelo general
     assert "!road && w * d >= 400 ? groundMat(c, w, d) : T(c)" in TOON              # explanadas grandes sí; calzadas y alfombras no
 
 

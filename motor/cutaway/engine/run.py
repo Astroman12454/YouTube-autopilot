@@ -627,6 +627,12 @@ def finish(st: dict, out: Path, log: RunLogger, frames: str | None = None, do_re
             if empty := review.empty_frames(final, tl):
                 report["problems"] = [*report.get("problems", []), *empty]
                 report["passed"] = False
+        if ep.get("format") == "humor" and not frames:   # fogonazos del fondo (26-12-2026): apuntados en la ficha para mirarlos; no bloquean
+            from cutaway.engine import flashes
+            try:
+                report["flashes"] = flashes.seconds(final, tl["cuts_s"], FPS)
+            except Exception as exc:   # noqa: BLE001
+                log.log("flashes_failed", error=f"{type(exc).__name__}: {exc}"[:200])
         qa.contact_sheet(final, out / "contact.jpg")
         cover_at = cover_time(tl)
         if ep.get("format") == "humor":   # portada con la cara más exagerada y más acción (19-12-2026, mejora 9)

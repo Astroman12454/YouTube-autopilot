@@ -94,7 +94,7 @@ def test_same_place_whatever_the_order():
 def test_transparent_labels_have_no_plate():
     """Las «Z» de quien duerme salían en un cuadrado negro: una etiqueta sin fondo es de verdad transparente y no lleva contorno."""
     body = TOON[TOON.index("function label("):TOON.index("/** Suelo de baldosas / tablas")]
-    assert 'bg === "transparent"' in body and "transparent: bare" in body and "m.userData.noInk = true" in body
+    assert 'bg === "transparent"' in body and "transparent: bare" in body and "m.userData.noInk = m.userData.bare = true" in body
     assert "o.userData.noInk" in TOON[TOON.index("function renderCavity("):]
 
 
