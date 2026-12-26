@@ -16,7 +16,7 @@ const k = new R.Kit(), e = R.buildEarl3D(k);
 
 @needs_node
 def test_lo_que_va_a_coger_del_suelo_no_se_mueve():
-    d = _node(HEAD + """console.log(JSON.stringify([0.03, 0.1, 0.17, 0.23, 0.3, 0.37].map((bt) => step(e, { pose: "grab", prop: "burger" }, bt, "plead"))));""", EXTRA)
+    d = _node(HEAD + """console.log(JSON.stringify([0.03, 0.1, 0.17, 0.23, 0.3, 0.37].map((bt) => step(e, { pose: "grab", prop: "wallet" }, bt, "plead"))));""", EXTRA)
     for ax in (0, 1, 2):
         v = [q["at"][ax] for q in d]
         assert max(v) - min(v) < 0.03, (ax, v)
@@ -65,10 +65,10 @@ def test_al_recoger_algo_no_se_hunde_y_lo_grande_va_con_las_dos_manos():
     d = _node(HEAD + """
 const low = (o) => { o.updateWorldMatrix(true, true); const b = new THREE.Box3(), one = new THREE.Box3(); o.traverse((m) => { if (!m.isMesh || m.userData.blob || m.userData.steam !== undefined || m.userData.splash !== undefined || m.userData.crumb !== undefined || m.userData.air) return; let vis = true; for (let a = m; a && a !== o; a = a.parent) if (!a.visible || a.userData.rest || a.userData.air) vis = false; if (!vis) return; m.geometry.computeBoundingBox(); b.union(one.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld)); }); return b; };
 const hands = (root) => { const r = []; root.traverse((o) => { if (o.userData.handRig) r.push(o.getWorldPosition(new THREE.Vector3())); }); return r; }, RES = {};
-for (const [who, rig] of [["earl", e], ["rocco", R.buildRocco3D(k)]]) for (const prop of ["bag", "burger", "ball", "hotdog", "phone_light", "gift", "turkey", "moving_box", "trophy", "laptop", "parcel"]) {
+for (const [who, rig] of [["earl", e], ["rocco", R.buildRocco3D(k)]]) for (const prop of ["bag", "wallet", "ball", "newspaper", "phone_light", "gift", "pillow", "moving_box", "bomb", "suitcase", "parcel"]) {
   RES[who + " " + prop] = [0.05, 0.2, 0.36, 0.42, 0.5, 0.6, 0.72, 0.95].map((bt) => { step(rig, { pose: "grab", prop }, bt, "stand"); const o = find(rig.root, prop), b = low(o); return [+b.min.y.toFixed(3), ...hands(rig.root).map((h) => +b.distanceToPoint(h).toFixed(3))]; }); }
 console.log(JSON.stringify(RES));""", EXTRA)
-    big = {"gift", "turkey", "moving_box", "trophy", "laptop", "parcel"}
+    big = {"gift", "moving_box", "pillow", "bomb", "parcel"}
     for n, row in d.items():
         for i, (y, *h) in enumerate(row):
             assert y > -0.06, (n, i, "se mete en el suelo", y)
@@ -96,3 +96,29 @@ const RES = {}, k = new R.Kit(); for (const [who, e] of [["earl", R.buildEarl3D(
 console.log(JSON.stringify(RES));""", 'export * as GA from "./Gait";')
     bad = {n: q for n, q in d.items() if max(q) > 0.035}
     assert not bad, bad
+
+
+@needs_node
+def test_lo_que_nadie_recoge_del_suelo_sale_de_detras():
+    """«YOU GRAB THE MIC», «STEAL ONE HOT DOG»: los recogía del suelo. Ahora los saca de detrás de la espalda (Hold2.pullFromBack)."""
+    d = _node(HEAD + """
+const RES = {}, hands = (root) => { const r = []; root.traverse((o) => { if (o.userData.handRig) r.push(o.getWorldPosition(new THREE.Vector3())); }); return r; };
+for (const [who, rig] of [["earl", e], ["rocco", R.buildRocco3D(k)]]) for (const prop of ["burger", "hotdog", "coffee", "megaphone", "mic", "turkey", "trophy", "laptop"]) RES[who + " " + prop] = [0.05, 0.2, 0.29, 0.36, 0.45, 0.6, 0.8, 1.2].map((bt) => {
+  const q = { fx: 0.4, mood: "happy", from: "stand", pose: "grab", prop, bt }; MOD.TH.floorSpot(rig.root, "grab", bt, (dt) => rig.pose({ ...q, bt: bt - dt }, 20 + bt - dt, 0, 0, 0)); rig.pose(q, 20 + bt, 0, 0, 0); rig.root.visible = true; T3.uprightProps(rig.root, 20 + bt); MOD.CA.cartoonPass(rig.root, q, 20 + bt, T3.rigFor, 0); MOD.TH.thingsTrue(rig.root); rig.root.updateMatrixWorld(true);
+  const o = find(rig.root, prop); if (!o) return null; const b = new THREE.Box3().setFromObject(o); return [...seen(o).at, ...hands(rig.root).map((h) => +b.distanceToPoint(h).toFixed(3))]; });
+console.log(JSON.stringify(RES));""", EXTRA)
+    for n, row in d.items():
+        assert row[:3] == [None] * 3 and all(row[3:]), (n, "se ve antes de tiempo o no llega a verse", row)
+        assert all(q[1] > 0.35 for q in row[3:]), (n, "sale del suelo", row)
+        assert row[3][2] < row[6][2] - 0.2 and row[6][2] > 0.1, (n, "no pasa de detrás a delante", row)
+        for q in row[5:]:
+            assert (max if n.split()[1] in ("turkey", "trophy", "laptop") else min)(q[3:]) < 0.17, (n, "la mano no lo toca", q)
+
+
+def test_el_sonido_sabe_de_donde_sale():
+    import re
+    from cutaway.engine import foley
+    h = (SRC / "Hold2.ts").read_text(encoding="utf-8"); i = h.index("export const FROM_FLOOR = new Set([")
+    assert set(re.findall(r'"(\w+)"', h[i:h.index("]);", i)])) == foley.FROM_FLOOR
+    assert [e[1] for e in foley.events("grab", 1.5, prop="burger")][-1] == "pop" and "pop" not in [e[1] for e in foley.events("grab", 1.5, prop="bag")]
+    assert "pop" not in [e[1] for e in foley.events("grab", 1.5, prop="burger", pair=True)]

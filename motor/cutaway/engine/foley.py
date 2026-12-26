@@ -237,8 +237,22 @@ def voice_hits(dur: float, start: float, per: float, key: float) -> list[float]:
     return out
 
 
+def pop(seed: int) -> np.ndarray:
+    from . import piece_sounds
+    return piece_sounds.pop(seed)
+
+
 MAKE = {"heart": heart, "twinge": twinge, "rub": rub, "riff": riff, "slap": slap, "thump": thump, "pow": pow_, "smooch": smooch, "crunch": crunch, "glug": glug, "snore": snore, "pluck": pluck,
-        "chatter": chatter, "scribble": scribble, "swish": swish}
+        "chatter": chatter, "scribble": scribble, "swish": swish, "pop": pop}
+
+# Lo que se recoge del suelo; lo demás lo saca de detrás de la espalda, con su «pop» (= Hold2.FROM_FLOOR, 26-12-2026)
+FROM_FLOOR = {
+    "bag", "trash_bag", "cash", "wallet", "card", "ball", "football", "bowling_ball", "tennis_ball", "snowball", "smartphone", "six_socks", "sweater",
+    "three_sweater", "jacket", "tiny_shirt", "reunion_tee", "gift", "parcel", "moving_box", "moving_box_gary", "suitcase", "briefcase", "purse", "bucket",
+    "plant_pot", "pillow", "newspaper", "letter", "note", "receipt", "ticket", "scratch_ticket", "wet_paper", "coupon", "car_keys", "store_key", "teddy",
+    "dog_treat", "lint", "screw", "garden_hose", "leaf_blower", "snow_shovel", "broom", "vacuum", "watering_can", "fishing_rod", "umbrella", "dumbbell",
+    "baseball_bat", "golf_club", "string_lights", "toilet_paper", "lid_box", "lid_box_red", "ice_bag", "controller", "tv_remote", "flashlight", "mushroom",
+    "match", "duct_tape", "tape_measure", "bomb", "fire_extinguisher", "photo", "list"}
 
 
 # Cuántas maneras hay de hacer cada gesto, contando la de siempre (= Attitudes.ts VARIANTS), y cuáles solo valen si está solo.
@@ -344,7 +358,10 @@ def events(pose: str, dur: float, *, pair: bool = False, prop: str | None = None
     elif pose in ("dead", "faint", "lie") and first:
         out.append((0.34, "thump", 0.26))
     elif pose == "grab":
-        out.append((0.1, "swish", 0.13))
+        if prop and not pair and prop not in FROM_FLOOR and not prop.startswith("phone_"):
+            out += [(0.05, "swish", 0.08), (0.32, "swish", 0.16), (0.53, "pop", 0.3)]
+        else:
+            out += [(0.1, "swish", 0.13)] + ([(0.38, "thump", 0.07)] if prop and not pair else [])
     elif pose == "sore":   # la espalda: cada punzada, en la palabra fuerte (Gestures.sorePain)
         out += [(t, "twinge", 0.22 * (1 - 0.12 * j)) for j, t in enumerate(voice_hits(dur, start, SORE_S, SORE_AT)[:3])]
     return [(t, n, g) for t, n, g in out if t < dur - 0.02]

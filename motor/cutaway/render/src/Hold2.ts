@@ -40,7 +40,7 @@ export function holdBoth(o: THREE.Object3D, arms: [Arm, Arm], head: THREE.Object
   const f = V(0, 0, 1).transformDirection(torso.matrixWorld); const yaw = Math.atan2(f.x, f.z), turn = new THREE.Quaternion().setFromAxisAngle(UP, yaw);
   // sitio: a la altura del codo, por delante de la barriga y con lo de arriba por debajo de la barbilla
   const low = S.y - 0.86 * L[0] - 0.03 + 0.05 * give + 0.008 * noise(t * 0.9, 5), chin = torso.worldToLocal(head.localToWorld(V(0, 0.06, 0.2))).y, hold = way === "under" ? 1 : -at;   // `low`: dónde van las manos
-  let y = low + hold * hh + (way === "under" ? 0.045 : 0); y = Math.max(y - 0.24, Math.min(y, chin - hh)); const hy = y - hold * hh - (way === "under" ? 0.045 : 0);
+  let y = low + hold * hh + (way === "under" ? 0.045 : 0); y = Math.max(y - 0.36, Math.min(y, chin - hh)); const hy = y - hold * hh - (way === "under" ? 0.045 : 0);
   const z = Math.max(bellyOf(torso, arms, low) + hd + 0.02, 0.36) + 0.13 * give, C = V(0.012 * noise(t * 0.7, 9), y, z);
   // manos: el lado de cada una, en el eje del objeto
   const inv = torso.getWorldQuaternion(new THREE.Quaternion()).invert(), ax = V(1, 0, 0).applyQuaternion(turn).applyQuaternion(inv), fw = V(0, 0, 1).applyQuaternion(turn).applyQuaternion(inv);
@@ -68,6 +68,29 @@ export function liftBoth(o: THREE.Object3D, arms: [Arm, Arm], head: THREE.Object
   arms.forEach((A, i) => { const sd = i ? 1 : -1, p = mid.clone().addScaledVector(side, sd * (B.h.x * s * (1 - 0.3 * up) + 0.03)); p.y += B.h.y * s * (0.25 - 0.95 * up);   // de los costados, y por debajo cuando ya está arriba
     A.sh!.quaternion.copy(was[i].sh); A.el.quaternion.copy(was[i].el); handTo(A, torso.worldToLocal(p), sd, reach, V(0.9, -0.4, -0.35)); const h = rigOf(A); if (h) pinHand(h, reach > 0.55 ? { to: up > 0.8 ? "flat" : "claw", palm: up > 0.8 ? [0, 1, 0] : [-sd * side.x, 0.1, -sd * side.z] } : { to: "open", palm: [-sd * side.x, -0.4, -sd * side.z] }); });
   o.parent!.updateWorldMatrix(true, false); o.position.copy(o.parent!.worldToLocal(at)); o.quaternion.copy(o.parent!.getWorldQuaternion(new THREE.Quaternion()).invert()).multiply(q);
+}
+
+/** SACARLO DE DETRÁS (26-12-2026). `grab` era siempre agacharse: «YOU GRAB THE MIC» o «STEAL ONE HOT DOG» lo recogían del suelo. Lo que nadie recogería del suelo (comida, bebida, un micro, un trofeo) lo
+ *  saca de detrás de la espalda, como en los dibujos: la mano se esconde, rebusca y sale por el costado con él. `BACK`: s en que llega detrás, en que empieza a salir y en que lo enseña. */
+export const BACK = { hid: 0.2, out: 0.3, show: 0.56 };
+/** Todo lo demás se saca de detrás. */
+export const FROM_FLOOR = new Set(["bag", "trash_bag", "cash", "wallet", "card", "ball", "football", "bowling_ball", "tennis_ball", "snowball", "smartphone", "six_socks", "sweater", "three_sweater", "jacket", "tiny_shirt", "reunion_tee", "gift", "parcel", "moving_box", "moving_box_gary", "suitcase",
+  "briefcase", "purse", "bucket", "plant_pot", "pillow", "newspaper", "letter", "note", "receipt", "ticket", "scratch_ticket", "wet_paper", "coupon", "car_keys", "store_key", "teddy", "dog_treat", "lint", "screw", "garden_hose", "leaf_blower", "snow_shovel", "broom", "vacuum", "watering_can", "fishing_rod", "umbrella",
+  "dumbbell", "baseball_bat", "golf_club", "string_lights", "toilet_paper", "lid_box", "lid_box_red", "ice_bag", "controller", "tv_remote", "flashlight", "mushroom", "match", "duct_tape", "tape_measure", "bomb", "fire_extinguisher", "photo", "list"]);
+export const fromBack = (pose: string, prop?: string, gap?: number): boolean => pose === "grab" && !!prop && gap === undefined && !FROM_FLOOR.has(prop) && !prop.startsWith("phone_");
+const sm3 = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); }, bez = (a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, u: number) => a.clone().multiplyScalar((1 - u) * (1 - u)).addScaledVector(b, 2 * u * (1 - u)).addScaledVector(c, u * u);
+/** Cuánto está la mano detrás (0–1) y cuánto lleva sacado (0–1, se pasa un poco y se asienta). */
+export const backTimes = (bt: number): [number, number] => { const u = Math.min(1, Math.max(0, (bt - BACK.out) / (BACK.show - BACK.out))), over = bt > BACK.show ? 0.1 * Math.exp(-(bt - BACK.show) * 9) * Math.cos((bt - BACK.show) * 17) : 0.1 * u * u * u; return [sm3(bt / BACK.hid) * (1 - sm3(u * 1.6)), sm3(u) + over]; };
+export function pullFromBack(o: THREE.Object3D, arms: [Arm, Arm], head: THREE.Object3D, base: [number, number, number], t: number, bt: number): void {
+  const [LA, RA] = arms, torso = RA.sh?.parent; if (!torso || !RA.sh || !LA.sh) return; const S = RA.sh.position, [l1, l2] = armLengths(RA), L = l1 + l2, [, w] = backTimes(bt), both = canHoldBoth(String(o.userData.propName)); torso.updateWorldMatrix(true, true);
+  const hid = V(S.x * 0.45 + 0.012 * Math.sin(bt * 44), S.y - 0.78 * L + 0.012 * Math.sin(bt * 37), -0.5 * L), out = V(S.x + 0.95 * L, S.y - 0.5 * L, 0.02);
+  const h0 = torso.worldToLocal((rigOf(RA) ?? RA.el).getWorldPosition(V())), grip = !o.userData.upright, show = grip ? V(S.x + 0.52 * L, S.y + 0.1 * L + 0.01 * noise(t * 0.8, 3), 0.4 * L) : V(S.x + 0.32 * L, S.y - 0.24 * L + 0.01 * noise(t * 0.8, 3), 0.72 * L);   // lo que se empuña (micro, megáfono, martillo), con el antebrazo hacia arriba: hacia la cámara se veía de punta
+  if (!both) { handTo(RA, bt < BACK.out ? bez(h0, out, hid, sm3(bt / BACK.hid)) : bez(hid, out, show, w), 1, 1, grip ? V(0.75, -1, -0.1) : V(0.9, -0.7, -0.3)); const h = rigOf(RA); if (h && bt < BACK.hid) pinHand(h, { to: "open", palm: [0, -0.4, -1] }); return; }
+  const was = LA.sh.quaternion.clone(), wasE = LA.el.quaternion.clone(); holdBoth(o, arms, head, base, t); if (bt > BACK.show + 0.5) return;
+  const W1 = o.getWorldPosition(V()), q1 = o.getWorldQuaternion(new THREE.Quaternion()), s = o.getWorldScale(V()).x, B = boxOf(o), hw = (B.h.x * s) / (torso.getWorldScale(V()).x || 1), at = bez(torso.localToWorld(V(0.05, S.y - 0.6 * L, -0.55 * L - hw)), torso.localToWorld(V(S.x + 0.8 * L + hw, S.y - 0.5 * L, 0.05)), W1.clone().add(V(0, 0.35 * Math.max(0, w - 1), 0)), bt < BACK.out ? 0 : Math.min(1, w));   // no se pasa de largo hacia el otro lado: da un botecito
+  const side = V(1, 0, 0).applyQuaternion(q1), mid = at.clone().add(B.c.clone().multiplyScalar(s).applyQuaternion(q1)), late = sm3((w - 0.55) / 0.45), pr = mid.clone().addScaledVector(side, B.h.x * s * 0.75 + 0.02), pl = mid.clone().addScaledVector(side, -B.h.x * s * 0.75 - 0.02); pr.y -= B.h.y * s * 0.7; pl.y -= B.h.y * s * 0.7;
+  handTo(RA, bt < BACK.out ? bez(h0, out, hid, sm3(bt / BACK.hid)) : torso.worldToLocal(pr), 1, 1, V(0.9, -0.7, -0.3)); LA.sh.quaternion.copy(was); LA.el.quaternion.copy(wasE); handTo(LA, torso.worldToLocal(pl), -1, late, V(0.9, -0.6, -0.2));
+  o.parent!.updateWorldMatrix(true, false); o.position.copy(o.parent!.worldToLocal(at)); o.quaternion.copy(o.parent!.getWorldQuaternion(new THREE.Quaternion()).invert()).multiply(q1);
 }
 
 /** ESCRIBIR (25-12-2026, vídeo del jefe: el boli iba pegado a la hoja, la mano que escribía no lo tocaba y los dedos de la otra atravesaban el papel). La libreta, delante del pecho y
