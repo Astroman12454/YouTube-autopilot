@@ -242,8 +242,37 @@ def pop(seed: int) -> np.ndarray:
     return piece_sounds.pop(seed)
 
 
+def drill(seed: int) -> np.ndarray:
+    """Taladro de mano: el motor coge vueltas, se frena al morder y suelta."""
+    n = int(0.74 * S.SR); t = np.arange(n) / S.SR; f = 96 + 62 * np.clip(t / 0.12, 0, 1) - 30 * np.clip((t - 0.16) / 0.1, 0, 1) + 34 * np.clip((t - 0.6) / 0.06, 0, 1)
+    p = np.cumsum(f) / S.SR; x = 2 * (p % 1) - 1 + 0.5 * np.sin(2 * np.pi * 7 * p) + 0.35 * np.random.default_rng(seed).normal(size=n) * (0.5 + 0.5 * np.sin(2 * np.pi * 3 * p))
+    return 0.9 * x / np.max(np.abs(x)) * np.clip(t / 0.02, 0, 1) * np.clip((0.74 - t) / 0.08, 0, 1)
+
+
+def _named(name: str, dur: float | None = None):
+    """Un sonido de los decorados (piece_sounds.py), usado por un gesto. `dur`: los que suenan seguidos, cuánto."""
+    def f(seed: int) -> np.ndarray:
+        from . import piece_sounds as P
+        if dur is None:
+            return P.HIT[name](seed)
+        x = np.asarray(P.LOOP[name](seed, dur))[:int(dur * S.SR)].copy(); m = int(0.12 * S.SR); x[:m] *= np.linspace(0, 1, m); x[-m:] *= np.linspace(1, 0, m); return x
+    return f
+
+
+# USAR LO QUE LLEVA (= compases de Tools.ts, 26-12-2026): segundos de cada vuelta y [(parte del compás, sonido, volumen)]
+TOOLS: dict[str, tuple[float, list[tuple[float, str, float]]]] = {
+    "broom": (0.95, [(0.0, "rub", 0.15), (0.5, "rub", 0.13)]), "vacuum": (1.25, [(0.02, "vacuum", 0.16)]), "snow_shovel": (1.7, [(0.24, "crunch", 0.15), (0.53, "swish", 0.18)]),
+    "baseball_bat": (2.0, [(0.49, "swish", 0.28)]), "golf_club": (2.4, [(0.57, "swish", 0.2), (0.6, "slap", 0.2)]), "leaf_blower": (3.2, [(0.01, "vacuum", 0.17), (0.4, "vacuum", 0.17)]), "drill": (1.2, [(0.12, "drill", 0.17)]),
+    "dumbbell": (1.35, []), "watering_can": (2.8, [(0.05, "glug", 0.09), (0.3, "glug", 0.08), (0.55, "glug", 0.09), (0.8, "glug", 0.08)]), "sponge": (0.72, [(0.0, "rub", 0.1), (0.5, "rub", 0.08)]), "plunger": (0.8, [(0.5, "glug", 0.16)]),
+    "wrench": (1.1, [(0.2, "rub", 0.07), (0.7, "rub", 0.06)]), "tv_remote": (0.8, [(0.02, "click", 0.16)]), "hand_fan": (0.36, [(0.25, "swish", 0.05)]), "fishing_rod": (2.4, [(0.1, "swish", 0.14)]), "umbrella": (3.0, []),
+    "toothbrush": (0.26, [(0.0, "toothbrush", 0.2)]), "laptop": (0.5, [(0.0, "typing", 0.18)]), "controller": (1.6, [(0.02, "typing", 0.1)])}
+LONG_ONES = {"toothbrush": 1.5, "typing": 1.6, "vacuum": 1.25}   # estos llenan solos varias vueltas: no se pisan
+# lo que ya tiene su propio gesto: `use` lo busca solo (= Tools.useAs)
+USE_OWN = {"hammer": "hammer", "salt": "sprinkle", "magnifier": "inspect", "notepad": "write", "three_sweater": "inspect", "smartphone": "phone"}
+
+
 MAKE = {"heart": heart, "twinge": twinge, "rub": rub, "riff": riff, "slap": slap, "thump": thump, "pow": pow_, "smooch": smooch, "crunch": crunch, "glug": glug, "snore": snore, "pluck": pluck,
-        "chatter": chatter, "scribble": scribble, "swish": swish, "pop": pop}
+        "chatter": chatter, "scribble": scribble, "swish": swish, "pop": pop, "drill": drill, "click": lambda seed: S.click(seed), "vacuum": _named("vacuum", 1.25), "toothbrush": _named("toothbrush"), "typing": _named("typing")}
 
 # Lo que se recoge del suelo; lo demás lo saca de detrás de la espalda, con su «pop» (= Hold2.FROM_FLOOR, 26-12-2026)
 FROM_FLOOR = {
@@ -357,6 +386,13 @@ def events(pose: str, dur: float, *, pair: bool = False, prop: str | None = None
         rep(0.2, 1.4, "scribble", 0.1, 2)
     elif pose in ("dead", "faint", "lie") and first:
         out.append((0.34, "thump", 0.26))
+    elif pose == "use" and prop in TOOLS:
+        turn, hits = TOOLS[prop]; last: dict[str, float] = {}
+        for j in range(24):
+            for u, name, gain in hits:
+                at = (j + u) * turn
+                if at < dur - 0.03 and at - last.get(name, -9.0) >= LONG_ONES.get(name, 0.0) - 0.02 and len(out) < 14:
+                    out.append((at, name, gain * (1 - 0.03 * min(j, 6)))); last[name] = at
     elif pose == "grab":
         if prop and not pair and prop not in FROM_FLOOR and not prop.startswith("phone_"):
             out += [(0.05, "swish", 0.08), (0.32, "swish", 0.16), (0.53, "pop", 0.3)]

@@ -1,3 +1,4 @@
+import { useAs } from "./Tools";
 import { seatNamed } from "./Seats";
 import { carried, foodInMind } from "./FoodProps";
 import { kin, seen } from "./Kin";
@@ -35,7 +36,7 @@ export const CHART_Y = 786;
 export const BAND_KEYS = ["gps", "choice", "poll", "chart", "timecard", "loading", "travel", "texts", "news", "rating", "typing", "achievement", "freeze", "vs", "chat"];
 export const bandOnly = (b: unknown): boolean => { const o = (b ?? {}) as Record<string, unknown>;
   return OVERLAY_KEYS.every((k) => { const v = o[k]; const on = v !== undefined && v !== null && v !== false && v !== "" && !(Array.isArray(v) && !v.length); return !on || BAND_KEYS.includes(k); }); };
-const NO_FACE_POSES = ["lie", "sit", "fall", "run", "walk", "kneel", "hide", "bow", "sleep", "dead", "faint", "spin", "dance"];
+const NO_FACE_POSES = ["use", "grab", "lie", "sit", "fall", "run", "walk", "kneel", "hide", "bow", "sleep", "dead", "faint", "spin", "dance"];
 export const autoFaceOk = (b: unknown, gr: Record<string, unknown>[], bg: string): boolean => {
   const o = (b ?? {}) as Record<string, unknown>, cast = gr.filter((g) => g.type === "mascot");
   return bg.startsWith("toon_") && cast.length === 1 && !overlay2d(b) && !o.crowd && !o.stage && !o.insert && !o.shows && !o.drop && !cast[0].ride && !cast[0].pov && !cast[0].scale
@@ -281,7 +282,7 @@ const person3d = (gr: Record<string, unknown>[], bt: number, grAll?: Record<stri
   const both = !grAll && gr.find((x) => x !== g0 && x.type === "mascot" && TOGETHER.has(String(x.pose))), g = both ? { ...g0, pose: both.pose } : g0;   // Earl en 3D por defecto en escenarios 3D (Luis, 11-12-2026)
   const mv = g.move as [number, number] | undefined, md = (g.move_s as number) ?? 1.6, k = Math.min(1, Math.max(0, bt / md));
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) : ((g.x as number) ?? 0.5);
-  return { nth: g._nth as number | undefined, vs: g._vs as number | undefined, fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? (g._prop as string | undefined) ?? ({ drink: (g._mind as string | undefined) ?? "water", eat: tasteOf(grAll ?? gr, g), throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash", write: "notepad", hammer: "hammer" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
+  return { nth: g._nth as number | undefined, vs: g._vs as number | undefined, fx, pose: useAs((g.pose as string) ?? "stand", g.prop as string | undefined), mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? (g._prop as string | undefined) ?? ({ drink: (g._mind as string | undefined) ?? "water", eat: tasteOf(grAll ?? gr, g), throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash", write: "notepad", hammer: "hammer" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
     path: g.path as [number, number][] | undefined, dur: g.move_s as number | undefined, fixed: !!mv,
     take: g.take as string | undefined, belly: g.belly as number | [number, number] | undefined, hat: g.hat as string | undefined, think: g.think as string | undefined, ride: g.ride as string | undefined, scale: typeof g.scale === "number" ? g.scale : undefined, up: typeof g.up === "number" ? g.up : undefined, lights: !!g.lights, pole: !!g.pole, holds: !!g.holds, dir: typeof g.dir === "number" ? g.dir : undefined, sign: g.sign as string | undefined,
     pov: !!g.pov, sides: g.sides as { left: string; right: string; talk?: string } | undefined, glance: g.glance as string | undefined,

@@ -1148,7 +1148,7 @@ POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "nod", "shake_head", "sore", "cover", "clap", "give", "grab", "write",
             "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
             "shove", "high_five", "handshake", "whisper", "pat", "shake",
-            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "cradle")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
+            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "cradle", "use")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
 PANTS = ("soiling", "soiled")
 FLY = ("up", "hover", "launch", "land", "sputter", "crash")   # = Flight.FLY (22-12-2026): vuela con los sopladores de la armadura casera   # pantalón manchado (21-12-2026): crece en el beat / ya está
 GAITS = ("waddle",)   # andar de pato con pose walk (21-12-2026)
@@ -2087,6 +2087,15 @@ _SEEN = (
      ("phone", "call"), ("call", "texts", "typing", "phone"), (), (), '"pose": "phone", su móvil de cerca (`"phone": {"screen": "chat", "text": "MOM", "msgs": [...]}`) o el rótulo "call"/"texts"'),
     ("pagar / dar", r"\b(?:pays?|paid|tip(?:s|ped)?|venmo(?:s|ed)?|hand(?:s|ed)? (?:over|you|him|her|them))\b", ("give", "pay"), ("receipt",), (), ("checkout",), '"pose": "give" (billetes en la mano) o "receipt"'),
     ("coger / robar", r"\b(?:grab(?:s|bed)?|steals?|stole|snatch(?:es|ed)?)\b", ("grab", "pull", "run"), (), (), (), '"pose": "grab"'),
+    ("barrer", r"\b(?:sweep(?:s|ing)?|swept) (?:up |the |your |my |his |her |a )", ("use",), (), (), (), '"pose": "use" con "prop": "broom"'),
+    ("pasar la aspiradora", r"\bvacuum(?:s|ed|ing)\b", ("use",), (), (), (), '"pose": "use" con "prop": "vacuum"'),
+    ("palear", r"\bshovel(?:s|ed|ing)\b", ("use",), (), (), (), '"pose": "use" con "prop": "snow_shovel"'),
+    ("regar", r"\bwater(?:s|ed|ing) (?:the|your|his|her|my|their) (?:plants?|flowers?|lawn|grass|garden|cactus|ferns?|roses?)\b", ("use",), (), (), (), '"pose": "use" con "prop": "watering_can"'),
+    ("taladrar", r"\bdrill(?:s|ed|ing) (?:a|the|into|through|holes?)\b", ("use", "work"), (), (), (), '"pose": "use" con "prop": "drill"'),
+    ("soplar hojas", r"\bleaf[- ]?blow(?:s|ing|ed)\b|\bblow(?:s|ing)? (?:the |all the )?leaves\b", ("use",), (), (), (), '"pose": "use" con "prop": "leaf_blower"'),
+    ("batear / golf", r"\b(?:swings?|swung) (?:the|a|his|her|your|my) (?:bat|club|golf club)\b|\b(?:tees?|teed) off\b", ("use",), (), (), (), '"pose": "use" con "prop": "baseball_bat" o "golf_club"'),
+    ("desatascar", r"\bplung(?:es|ed|ing) (?:the|a|your|his|her|my)\b|\bunclog(?:s|ged|ging)?\b", ("use",), (), (), (), '"pose": "use" con "prop": "plunger"'),
+    ("cepillarse los dientes", r"\bbrush(?:es|ed|ing)? (?:your|his|her|my|their) teeth\b", ("use",), (), (), (), '"pose": "use" con "prop": "toothbrush"'),
     ("firmar / escribir", r"\b(?:signs?|signed|writes?|wrote)\b", ("write", "sign"), ("stamp",), (), ("hired", "wedding"), '"pose": "write"'),
     ("trepar / colgarse", r"\b(?:climb(?:s|ed)?|hang(?:s)? (?:from|off|on)|dangl(?:e|es|ed))\b", ("hang", "jump"), (), (), (), '"pose": "hang"'),
     ("arrodillarse / suplicar", r"\b(?:kneel(?:s|ed)?|knelt|beg(?:s|ged)?|plead(?:s|ed)?)\b", ("kneel", "plead"), (), (), ("proposal",), '"pose": "kneel" o "plead"'),
@@ -2099,7 +2108,7 @@ _SEEN = (
 )
 # Gestos nuevos: solo se exigen en los vídeos hechos desde que existen (el 24-12 pararon la actualización del motor en el canal de Rocco por un
 # «you whisper» de un vídeo ya publicado).
-_SEEN_SINCE = {"dolor de espalda": "2026-12-27", "asentir": "2026-12-27", "negar con la cabeza": "2026-12-27", "sacudir": "2026-12-25", "atascarse en la chimenea": "2026-12-25", "meterse en el cubo": "2026-12-25", "chocar los cinco": "2026-12-25", "dar la mano": "2026-12-25", "cuchichear": "2026-12-25", "empujar": "2026-12-25", "palmadita": "2026-12-25"}
+_SEEN_SINCE = {**{n: "2026-12-28" for n in ("barrer", "pasar la aspiradora", "palear", "regar", "taladrar", "soplar hojas", "batear / golf", "desatascar", "cepillarse los dientes")}, "dolor de espalda": "2026-12-27", "asentir": "2026-12-27", "negar con la cabeza": "2026-12-27", "sacudir": "2026-12-25", "atascarse en la chimenea": "2026-12-25", "meterse en el cubo": "2026-12-25", "chocar los cinco": "2026-12-25", "dar la mano": "2026-12-25", "cuchichear": "2026-12-25", "empujar": "2026-12-25", "palmadita": "2026-12-25"}
 UNSEEN_MAX = 4          # avisos de acción sin verse por guion, como mucho (los primeros: el gancho pesa más)
 
 
@@ -2274,6 +2283,11 @@ def _pose_rules(ep: dict, errs: list[str]) -> None:
             g = b.get("graphic") if isinstance(b, dict) else None
             for m in g if isinstance(g, list) else [g] if g else []:
                 p = str(m.get("pose") or "") if isinstance(m, dict) and m.get("type") == "mascot" else ""
+                if p == "use":
+                    from .foley import TOOLS, USE_OWN
+                    q = str(m.get("prop") or "")
+                    if q not in TOOLS and q not in USE_OWN and not q.startswith("phone"):
+                        errs.append(f"escena {sc.get('id')}: `use` necesita una herramienta en `prop`" + (f" y «{q}» no lo es" if q else "") + f". Las que hay: {', '.join(sorted({**TOOLS, **USE_OWN}))}")
                 if p and p not in POSES_3D and p not in OLD_POSES:
                     errs.append(f"escena {sc.get('id')}: el gesto «{p}» no existe y sale de pie" + (f'; es un ánimo: "mood": "{p}"' if p in MOODS else "") + ". Los que hay: python3 -m cutaway.engine.catalogo")
 

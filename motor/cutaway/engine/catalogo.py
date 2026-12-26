@@ -63,6 +63,13 @@ def any_hand_prop() -> frozenset[str]:
     return frozenset({*hand_props(), *own, *re.findall(r'prop === "([a-z0-9_]+)"', src), "powerbank", "none"})
 
 
+# Lo que se hace con cada herramienta (Tools.ts, 26-12-2026)
+USE_IS = {"broom": "sweep sweeping broom", "vacuum": "vacuuming the carpet", "snow_shovel": "shovel shoveling snow", "baseball_bat": "swing bat home run", "golf_club": "golf swing tee off", "leaf_blower": "leaf blowing leaves",
+          "drill": "drill drilling hole", "dumbbell": "lift weights dumbbell curl", "watering_can": "water watering plants", "sponge": "scrub scrubbing clean wipe window", "plunger": "plunge unclog toilet", "wrench": "fix repair wrench bolt",
+          "tv_remote": "change channel remote click", "hand_fan": "fan fanning heat", "fishing_rod": "fishing reel rod", "umbrella": "umbrella rain hold", "toothbrush": "brush teeth", "laptop": "type typing laptop google",
+          "controller": "play video games controller gaming"}
+
+
 @lru_cache(maxsize=1)
 def entries() -> list[tuple[str, str, str]]:
     """(apartado, nombre, cómo se pide)."""
@@ -70,6 +77,7 @@ def entries() -> list[tuple[str, str, str]]:
     out: list[tuple[str, str, str]] = []
     duo = set(re.findall(r"^  ([a-z_]+): \{ yaw:", (SRC / "Gestures.ts").read_text(encoding="utf-8"), re.M))
     out += [("Gestos (`pose` de la mascota)" if p not in duo else "Gestos a dos (con el otro personaje, o con alguien del sitio)", p, f'"pose": "{p}"') for p in V.POSES_3D]
+    out += [("Usar lo que lleva (`\"pose\": \"use\"` con su `prop`)", w.replace(" ", "_"), f'"pose": "use", "prop": "{p}"') for p, w in USE_IS.items()]
     out += [("En la mano (`prop`)", p, f'"prop": "{p}"') for p in hand_props()]
     out += [("El móvil de cerca, vivo (`phone` en el beat)", n, f'"phone": {h}') for n, h in (
         ("phone_text_messages_chat", '{"screen": "chat", "text": "MOM", "msgs": ["WHERE ARE YOU", ">5 MIN AWAY"]} — uno a uno; los suyos con «>»'), ("phone_call", '{"screen": "call", "text": "BOSS"} — suena'),

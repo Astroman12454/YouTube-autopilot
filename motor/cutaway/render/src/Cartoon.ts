@@ -114,7 +114,7 @@ export function cartoonPass(root: THREE.Object3D, p: P, t: number, rig: (q: P, t
   // estirones en los gestos rápidos
   const dt = 1 / 15;
   if (c.arms.length) {
-    const fast = !STRIDE.has(p.pose) && !(p.prop && (p.pose === "grab" || p.pose === "steal")) && p.bt > 0 && p.bt < 0.6;   // al recoger algo, la mano va justo hasta el objeto: con el tirón lo hundía en el suelo
+    const fast = !STRIDE.has(p.pose) && !(p.prop && (p.pose === "grab" || p.pose === "steal" || p.pose === "use")) && p.bt > 0 && p.bt < 0.6;   // al recoger algo, la mano va justo hasta el objeto: con el tirón lo hundía en el suelo
     const now = fast ? rig(p, t) : null, prev = fast ? rig({ ...p, bt: p.bt - dt }, t - dt) : null;
     c.arms.forEach((a) => {
       const k = now && prev && !a.children.some((e) => e.children.some((h) => h.userData.pin)) ? smearAmount(prev, now, a.userData.armSide as number, dt) : 0, th = 1 / Math.sqrt(1 + k);
