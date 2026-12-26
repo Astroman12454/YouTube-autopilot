@@ -1,11 +1,13 @@
-{"ts": "2026-12-26T08:58:30", "event": "episode_valid", "episode": "2026-12-26-raccoon-proof-01-en", "scenes": 13, "words": 151}
-{"ts": "2026-12-26T08:58:30", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
-{"ts": "2026-12-26T08:58:47", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
-{"ts": "2026-12-26T08:58:47", "event": "voice_pauses", "before_s": 68.08, "after_s": 52.15, "removed_s": 15.93, "longest_gap_s": 0.46}
-{"ts": "2026-12-26T08:58:47", "event": "voice_paced", "raw_s": 68.08, "tight_s": 52.15, "tempo": 1.0, "wps": 2.9}
-{"ts": "2026-12-26T08:58:59", "event": "subtitles_forced", "match": 1.0, "words": 151}
-{"ts": "2026-12-26T08:58:59", "event": "photos", "available": 0, "requested": 0}
-{"ts": "2026-12-26T08:58:59", "event": "timeline", "method": "forced", "duration_s": 52.97, "cuts": [4.23, 7.87, 11.33, 16.1, 19.33, 24.67, 28.57, 33.07, 35.9, 41.23, 43.53, 47.2]}
-{"ts": "2026-12-26T08:59:00", "event": "mouth", "shapes": 14, "accents": 49}
-{"ts": "2026-12-26T08:59:02", "event": "comedy_music", "ok": true, "tunes": [[0.0, "puntillas"]], "stings": [[4.233, "arpa"], [23.15, "amor"], [34.217, "dun"], [42.216, "fail"], [48.25, "tada"]]}
-{"ts": "2026-12-26T08:59:03", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-26T10:13:54", "event": "episode_valid", "episode": "2026-12-26-raccoon-proof-01-en", "scenes": 13, "words": 151}
+{"ts": "2026-12-26T10:13:54", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-26T10:13:54", "event": "voice_pauses", "before_s": 68.08, "after_s": 52.15, "removed_s": 15.93, "longest_gap_s": 0.46}
+{"ts": "2026-12-26T10:13:54", "event": "voice_paced", "raw_s": 68.08, "tight_s": 52.15, "tempo": 1.0, "wps": 2.9}
+{"ts": "2026-12-26T10:14:02", "event": "subtitles_forced", "match": 1.0, "words": 151}
+{"ts": "2026-12-26T10:14:02", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-26T10:14:02", "event": "timeline", "method": "forced", "duration_s": 52.97, "cuts": [4.23, 7.87, 11.33, 16.1, 19.33, 24.67, 28.57, 33.07, 35.9, 41.23, 43.53, 47.2]}
+{"ts": "2026-12-26T10:14:03", "event": "mouth", "shapes": 14, "accents": 49}
+{"ts": "2026-12-26T10:14:04", "event": "comedy_music", "ok": true, "tunes": [[0.0, "puntillas"]], "stings": [[4.233, "arpa"], [23.15, "amor"], [34.217, "dun"], [42.216, "fail"], [48.25, "tada"]]}
+{"ts": "2026-12-26T10:14:05", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-26T10:39:51", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 0.5}
+{"ts": "2026-12-26T10:40:00", "event": "mixdown", "master_lufs": -14.2, "clear": {"words": 150, "covered": 10, "worst_db": 2.0, "now_db": 6.7}, "far": [], "echo": ["hall"]}
+{"ts": "2026-12-26T10:41:51", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 94.9, "local_moving_pct": 90.7, "dead_pct": 5.1, "longest_dead_s": 0.27, "moving_area_pct": 16.1, "composition_change_s": 1.56, "hard_cuts": 11}, "duration_s": 52.97, "lufs": -14.2, "size_mb": 45.5}

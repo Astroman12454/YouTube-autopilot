@@ -1,0 +1,105 @@
+{
+  "episode_id": "2026-12-26-raccoon-proof-01-en",
+  "title": "My Neighbor Bought A Raccoon-Proof Trash Can",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 52.97,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.23
+    },
+    {
+      "id": "s2",
+      "start_s": 4.23,
+      "seconds": 3.63
+    },
+    {
+      "id": "s3",
+      "start_s": 7.87,
+      "seconds": 3.47
+    },
+    {
+      "id": "s4",
+      "start_s": 11.33,
+      "seconds": 4.77
+    },
+    {
+      "id": "s5",
+      "start_s": 16.1,
+      "seconds": 3.23
+    },
+    {
+      "id": "s6",
+      "start_s": 19.33,
+      "seconds": 5.33
+    },
+    {
+      "id": "s7",
+      "start_s": 24.67,
+      "seconds": 3.9
+    },
+    {
+      "id": "s8",
+      "start_s": 28.57,
+      "seconds": 4.5
+    },
+    {
+      "id": "s9",
+      "start_s": 33.07,
+      "seconds": 2.83
+    },
+    {
+      "id": "s10",
+      "start_s": 35.9,
+      "seconds": 5.33
+    },
+    {
+      "id": "s11",
+      "start_s": 41.23,
+      "seconds": 2.3
+    },
+    {
+      "id": "s12",
+      "start_s": 43.53,
+      "seconds": 3.67
+    },
+    {
+      "id": "s13",
+      "start_s": 47.2,
+      "seconds": 5.77
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 19.83,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 94.9,
+      "local_moving_pct": 90.7,
+      "dead_pct": 5.1,
+      "longest_dead_s": 0.27,
+      "moving_area_pct": 16.1,
+      "composition_change_s": 1.56,
+      "hard_cuts": 11
+    },
+    "duration_s": 52.97,
+    "lufs": -14.2,
+    "size_mb": 45.5
+  },
+  "commit": "fe3e894002f949e0d4c663399439c1dcd048dc4e",
+  "audio_sync": {
+    "cuts": 12,
+    "on_beat_pct": 66.7,
+    "median_offset_ms": 52
+  }
+}
