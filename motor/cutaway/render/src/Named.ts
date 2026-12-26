@@ -24,28 +24,40 @@ export function namedPieces(list: Piece[], text: string): Piece[] {
 
 /** LO QUE EL SITIO LE PONE AL LADO (`near`: la gata con el vaso, la bici, el enchufe). Su caja se mide una vez, recién montado el sitio, respecto a su propio punto: en el
  *  plano se mueve con ella (`at`), sin perseguir cada coletazo. `userData.star` = [x0, x1, y0, y1] cuando la pieza sabe qué trozo importa. */
-export type Star = { obj: THREE.Object3D; box: THREE.Box3; words: string[] };
-const ALSO: Record<string, string> = { checkin_scale: "suitcase pound bag", mailbox: "mail", heli: "helicopter", order_can: "trash", news_tv: "news", straw_tank: "fish", bike_box: "box", home_window: "kitchen" };
+export type Star = { obj: THREE.Object3D; box: THREE.Box3; words: string[]; /** lo que lleva escrito («for sale $9,000,000»): en un plano más cerrado no puede salir cortado por la mitad */ text?: string };
+const PLAIN = new Set(["this", "that", "with", "your", "have", "from", "they", "what", "when", "were", "will", "just", "only", "into", "over", "them", "then", "than", "here", "there"]);
+/** Las palabras y las cifras de un rótulo que también están en la frase («WORTH $9,000,000» y el cartel de «se vende»). */
+const signTokens = (t: string) => (t.toLowerCase().match(/[a-z]{4,}|\d[\d,.]*\d|\d/g) ?? []).filter((w) => !PLAIN.has(w));
+const sameSign = (s: Star, text: string) => { if (!s.text) return false; const mine = new Set(signTokens(s.text)); return signTokens(text).some((w) => mine.has(w)); };
+const ALSO: Record<string, string> = { checkin_scale: "suitcase pound bag", mailbox: "mail", heli: "helicopter", order_can: "trash", news_tv: "news", straw_tank: "fish", bike_box: "box", home_window: "kitchen", cafe: "door shop", mega_plug: "cord cable" };
 export function starsOf(set: THREE.Object3D): Star[] {
   const out: Star[] = []; set.updateMatrixWorld(true);
-  for (const o of set.children) { const nx = o.userData.nearX as number | undefined; const st = o.userData.star as [number, number, number, number] | undefined, mid = typeof nx === "number" ? Math.abs(nx + (st ? (st[0] + st[1]) / 2 : 0)) : 0; if (typeof nx !== "number" || mid < 0.45 || mid > 1.4 || (!st && /building|vehicle|boat|rug/.test(String(o.userData.kind ?? ""))) || (o.userData.kind === "table" && !st && !o.userData.of)) continue;
+  for (const o of set.children) { const nx = o.userData.nearX as number | undefined, gr = o.userData.grip as number | undefined, held = typeof nx === "number" && typeof gr === "number" && Math.abs(gr) < 3;   // lo que empuja o de lo que tira (la puerta de la cafetería, el enchufe): el trozo donde pone las manos
+    const st = (o.userData.star as [number, number, number, number] | undefined) ?? (held ? (gr! > 0 ? [gr! - nx! - 0.1, gr! - nx! + 1.25, 0.15, 2] : [gr! - nx! - 1.25, gr! - nx! + 0.1, 0.15, 2]) as [number, number, number, number] : undefined), mid = typeof nx === "number" ? Math.abs(nx + (st ? (st[0] + st[1]) / 2 : 0)) : 0; if (typeof nx !== "number" || mid < 0.45 || mid > 1.4 || (!st && /building|vehicle|boat|rug/.test(String(o.userData.kind ?? ""))) || (o.userData.kind === "table" && !st && !o.userData.of)) continue;
     const b = new THREE.Box3(), part = new THREE.Box3(); o.traverse((m) => { const me = m as THREE.Mesh; if (!me.isMesh || !me.geometry) return; for (let q: THREE.Object3D | null = me; q && q !== set; q = q.parent) if (!q.visible) return; b.union(part.setFromObject(me)); });
     if (b.isEmpty()) continue; b.translate(o.position.clone().negate()); if (st) { b.min.x = st[0]; b.max.x = st[1]; b.min.y = st[2]; b.max.y = st[3]; } else { const cx = (b.min.x + b.max.x) / 2, h = Math.min(0.98, (b.max.x - b.min.x) / 2); b.min.x = cx - h; b.max.x = cx + h; b.min.y = Math.max(b.min.y, b.max.y - 1.5); }
-    if (b.max.y - b.min.y < 0.4) continue; const cz = (b.min.z + b.max.z) / 2; b.min.z = b.max.z = cz; const kind = `${o.userData.pieza ?? ""}_${o.userData.kind ?? ""}_${o.userData.who ?? ""}_${o.userData.of ?? ""}_${ALSO[String(o.userData.pieza)] ?? ""}_${ALSO[String(o.userData.of)] ?? ""}`.toLowerCase();
-    out.push({ obj: o, box: b, words: [...new Set(kind.split(/[^a-z]+/).filter((w) => w.length > 1 && !/^(prop|mascot|person|animal|table|kid|guy|push|order|thing|stuff|row|counter|actor|appliance|of|the|building)$/.test(w)).map(one))] }); }
+    if (b.max.y - b.min.y < 0.4) continue; const cz = (b.min.z + b.max.z) / 2; b.min.z = b.max.z = cz; const written: string[] = []; o.traverse((q) => { if (typeof q.userData.texto === "string" && q.userData.texto.trim().length > 1) written.push(q.userData.texto.trim()); });
+    const kind = `${o.userData.pieza ?? ""}_${o.userData.kind ?? ""}_${o.userData.who ?? ""}_${o.userData.of ?? ""}_${ALSO[String(o.userData.pieza)] ?? ""}_${ALSO[String(o.userData.of)] ?? ""}`.toLowerCase();
+    out.push({ obj: o, box: b, words: [...new Set(kind.split(/[^a-z]+/).filter((w) => w.length > 1 && !/^(prop|mascot|person|animal|table|kid|guy|push|order|thing|stuff|row|counter|actor|appliance|of|the|building)$/.test(w)).map(one))], ...(written.length ? { text: written.join(" ") } : {}) }); }
   // lo que va junto (la hermana dentro de la caja de la bici) es una sola cosa
-  for (const a of out) for (const q of out) if (a !== q && Math.abs((a.obj.userData.nearX as number) - (q.obj.userData.nearX as number)) < 0.3) { const d = q.box.clone().translate(q.obj.position).translate(a.obj.position.clone().negate()); a.box.union(d); a.words = [...new Set([...a.words, ...q.words])]; }
+  for (const a of out) for (const q of out) if (a !== q && Math.abs((a.obj.userData.nearX as number) - (q.obj.userData.nearX as number)) < 0.3) { const d = q.box.clone().translate(q.obj.position).translate(a.obj.position.clone().negate()); a.box.union(d); a.words = [...new Set([...a.words, ...q.words])]; if (q.text && !(a.text ?? "").includes(q.text)) a.text = `${a.text ?? ""} ${q.text}`.trim(); }
   return out;
 }
 /** ¿A quién va el corte? A la pieza si la frase la nombra, si el sujeto es ella («she pushes the TV», «now it's a chair») o si él le hace algo («so you light it»); a él
  *  en todo lo demás («you say no», «where is it from?») y cuando lo que se nombra es lo que lleva en la mano. */
 const GO = /^\W*(?:(?:and|so|but|then|now|because|when|plus)\b\W*)+/i, SHE = /^\W*(she|he|it|they|this|that|she's|he's|it's|they're|that's|there's)\b/i, DOES = /^\W*you \w+ (it|her|him|them|his|the)\b/i;
 /** ¿La frase nombra algo de lo que tiene a los lados? («three grandmas», con una a cada lado): el plano se queda abierto, no se cierra sobre él. */
-export const starsTold = (stars: Star[], text: string) => { const ws = wordsIn(text); return stars.some((s) => ws.some((w) => s.words.includes(w) || (SAME[w] ?? []).some((q) => s.words.includes(q)))); };
+/** Las cosas de al lado que nombra la frase («three grandmas»: todas las abuelas). */
+export const starsNamed = (stars: Star[], text: string) => stars.filter((s) => starsTold([s], text));
+export const starsTold = (stars: Star[], text: string) => { const ws = wordsIn(text); return stars.some((s) => ws.some((w) => s.words.includes(w) || (SAME[w] ?? []).some((q) => s.words.includes(q))) || sameSign(s, text)); };
+/** ¿Hay al lado algo con letras? */
+export const starsRead = (stars: Star[]) => stars.some((s) => !!s.text);
+/** ¿La frase la protagoniza él? («you tape everything», «and you push it»): hay que verle haciéndolo. «The moon», «she thinks about it» y «your car» son de lo otro. */
+export const hisDoing = (text: string) => /^\W*(?:you|i|we)(?:'(?:re|ve|ll|d|m))?\b/i.test(text.replace(/[’]/g, "'").replace(GO, ""));
 export function starFor(stars: Star[], text: string, o: { held?: string; lone?: boolean; whole?: boolean } = {}): Star | null {
   if (!stars.length || !text.trim() || (stars.some((s) => s.obj.userData.nearX < 0) && stars.some((s) => s.obj.userData.nearX > 0))) return null;   // con cosas a los dos lados, el plano general
   const ws = wordsIn(text), inHand = (o.held ?? "").toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 2).map(one); if (inHand.some((w) => ws.includes(w))) return null;
-  const hit = stars.find((s) => ws.some((w) => s.words.includes(w) || (SAME[w] ?? []).some((q) => s.words.includes(q)))), say = text.replace(/[’]/g, "'").replace(GO, "");
+  const hit = stars.find((s) => ws.some((w) => s.words.includes(w) || (SAME[w] ?? []).some((q) => s.words.includes(q))) || sameSign(s, text)), say = text.replace(/[’]/g, "'").replace(GO, "");
   const s = hit ?? (!o.lone && !o.whole && !/\?/.test(text) && (SHE.test(say) || DOES.test(say)) ? [...stars].sort((a, b) => Math.abs(a.obj.userData.nearX) - Math.abs(b.obj.userData.nearX))[0] : null); if (!s) return null;
   return s;
 }

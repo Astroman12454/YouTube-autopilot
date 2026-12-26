@@ -342,6 +342,26 @@ def squelch(seed: int) -> np.ndarray:
     return x / (np.abs(x).max() + 1e-9)
 
 
+def phone_buzz(dur: float, seed: int) -> np.ndarray:
+    """El móvil que vibra en la mano: motor de ~175 Hz con sus armónicos (los que da el altavoz de un móvil) y el traqueteo contra la funda."""
+    n = int(dur * S.SR)
+    t = np.arange(n) / S.SR
+    f = 175 * (1 + 0.012 * np.sin(2 * np.pi * 7 * t))
+    ph = 2 * np.pi * np.cumsum(f) / S.SR
+    x = np.sin(ph) + 0.7 * np.sin(2 * ph + 0.4) + 0.55 * np.sin(3 * ph + 1.1) + 0.35 * np.sin(5 * ph) + 0.2 * np.sin(7 * ph + 0.7)
+    x += 0.35 * S._lp(np.random.default_rng(seed).normal(0, 1, n), 3200) * (np.sin(ph) > 0.3)
+    env = np.minimum(1, t / 0.02) * np.minimum(1, (dur - t) / 0.05)
+    return np.asarray(x * env / 2.6, dtype=np.float64)
+
+
+def alarm_beep(seed: int) -> np.ndarray:
+    """Un pitido de despertador digital, 80 ms."""
+    n = int(0.08 * S.SR)
+    t = np.arange(n) / S.SR
+    x = np.sin(2 * np.pi * 1960 * t) + 0.45 * np.sin(2 * np.pi * 3920 * t) + 0.3 * np.sin(2 * np.pi * 980 * t)
+    return np.asarray(x * np.minimum(1, t / 0.004) * np.minimum(1, (0.08 - t) / 0.012) / 1.7, dtype=np.float64)
+
+
 def fly_buzz(dur: float, seed: int) -> np.ndarray:
     """Zumbido de moscas que van y vienen (tres a ~190–230 Hz con vibrato y volumen que se acerca y se aleja)."""
     n = _n(dur); t = np.arange(n) / S.SR; out = np.zeros(n); r = S._rng(seed)
@@ -475,6 +495,28 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                     place(S.click(sd0 + 115), at + 0.24, 0.5)
                 elif kind == "text":
                     place(S.ping(sd0 + 116) * 0.8, at + 0.16, 0.35)
+            says = b.get("phone_says")
+            if says:   # el móvil que lleva en la mano (phone.in_hand, 26-12-2026)
+                beats = v.get("beats") or []
+                end = float(beats[k + 1].get("at", dur)) if k + 1 < len(beats) else dur
+                if says == "call":   # suena y tiembla a la vez que en la imagen (`buzz` en PhoneArt.ts: 1,15 s, dos sacudidas y pausa)
+                    for j in range(3):
+                        if 1.15 * j < end - at - 0.3:
+                            for q in range(3):
+                                place(S.ping(sd0 + 90 + q) * 0.55, at + 1.15 * j + 0.05 + q * 0.09, 0.3)
+                            for q in (0.0, 0.44):
+                                place(phone_buzz(0.34, sd0 + 118), at + 1.15 * j + q, 0.2)
+                elif says == "alarm":
+                    for j in range(3):
+                        if 1.15 * j < end - at - 0.3:
+                            for q in range(4):
+                                place(alarm_beep(sd0 + 119), at + 1.15 * j + 0.13 * q + (0.12 if q > 1 else 0), 0.24)
+                elif says == "dead":
+                    place(chiptune("game_over", sd0 + 114), at + 0.3, 0.2)
+                elif says == "light":
+                    place(S.click(sd0 + 115), at + 0.12, 0.5)
+                elif says == "text":
+                    place(S.ping(sd0 + 113), at + 0.12, 0.32)
             if b.get("typing"):
                 for j in range(int(min(2.4, 6) / 0.4)):
                     place(S.click(sd0 + 94 + j) * 0.25, at + 0.2 + 0.4 * j, 0.25)
@@ -482,6 +524,13 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                 place(S.ping(sd0 + 100) * 0.5, at + 0.1, 0.3); place(S.ping(sd0 + 101) * 0.5, at + 0.25, 0.3)
             for j in range(max(0, min(5, len(b.get("calendar") or [])) - 1)):   # hoja arrancada
                 place(_fade(S.whoosh(sd0 + 102 + j, 0.3)), at + 0.3 + 0.35 * j, 0.25)
+            if b.get("choice"):   # los dos botones y el reloj: 3, 2, 1 (Choice en BandCards.tsx)
+                beats = v.get("beats") or []
+                end = float(beats[k + 1].get("at", dur)) if k + 1 < len(beats) else dur
+                place(_fade(S.whoosh(sd0 + 120, 0.24)), at, 0.34); place(S.hit(sd0 + 120) * 0.6, at + 0.22, 0.35)
+                for j in range(4):
+                    if 0.35 + 0.8 * j < end - at - 0.05:
+                        place(S.ping(sd0 + 123) if j == 3 else S.click(sd0 + 121 + j % 2), at + 0.35 + 0.8 * j, 0.32 if j == 3 else 0.55)
             if b.get("poll"):
                 place(S.click(sd0 + 80) * 0.7, at + 0.05, 0.3); place(S.ping(sd0 + 80) * 0.5, at + 1.4, 0.3)
             if b.get("chart"):

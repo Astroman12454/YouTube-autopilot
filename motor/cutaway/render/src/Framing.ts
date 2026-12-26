@@ -124,6 +124,15 @@ function closeOnRect(c: THREE.PerspectiveCamera, u0: number, u1: number, v0: num
   const z = Math.min(most, 1.8 / (u1 - u0), (2 * (lowPx - topPx)) / screenH / (v1 - v0)); if (!(z >= 1)) return false;
   const e = c.projectionMatrix.elements, dx = (-z * (u0 + u1)) / 2, dy = 1 - (topPx + lowPx) / screenH - (z * (v0 + v1)) / 2; e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
 }
+/** LO QUE NOMBRA LA FRASE, ENTERO TAMBIÉN EN EL PLANO GENERAL (26-12-2026: «she buys a SIGN» y el letrero que tiene al lado salía cortado por el borde). La imagen se corre hacia ese lado y, si
+ *  aun así no caben los dos, se abre un poco con los pies en su sitio. Sin mover la cámara: no cambia la perspectiva. Él nunca se sale por el otro lado. */
+export function fitBeside(c: THREE.PerspectiveCamera, me: Mark, b: THREE.Box3, most = 1.22): boolean {
+  let u0 = 9, u1 = -9; const p = new THREE.Vector3(); for (let i = 0; i < 8; i++) { p.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(c); if (p.z > 1) return false; u0 = Math.min(u0, p.x); u1 = Math.max(u1, p.x); }
+  const at = (dx: number, y: number) => p.set(me.X + dx, y, me.Z).project(c), m0 = at(-0.44, 1.2).x, m1 = at(0.44, 1.2).x, feet = at(0, 0).y, a0 = Math.min(u0, m0), a1 = Math.max(u1, m1); if (a0 > -0.95 && a1 < 0.95) return false;
+  const lim = 0.95, z = Math.min(1, Math.max(1 / most, (2 * lim) / (a1 - a0))), want = z * a1 > lim ? lim - z * a1 : z * a0 < -lim ? -lim - z * a0 : 0;   // se corre lo justo
+  const dx = Math.max(-lim - z * m0, Math.min(lim - z * m1, want)), dy = (1 - z) * feet, e = c.projectionMatrix.elements;
+  e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
+}
 /** LA CARA Y LA COSA (26-12-2026, vídeo del tornillo: «ONE SCREW LEFT» enseñaba media cara cortada por el borde, con el tornillo detrás del titular). El plano corto de lo que lleva en la
  *  mano es de los dos: su cara y el objeto, enteros, entre el titular y los subtítulos. `pts` son la cabeza y el objeto en varios momentos del plano, así que la cámara no persigue la mano; `u` = por dónde va el plano (0–1): entra un pelo más abierto y se acerca despacio. */
 export const THING_MOST = 2.75;

@@ -51,6 +51,20 @@ export const Poll: React.FC<{ q: string; a: string[]; win: number; bt: number }>
       <Txt s={String(t).toUpperCase().slice(0, 13)} x={-366} y={52} px={46} a="start" fill={i === win && pct(i) > 25 ? "#fff" : "#1d1d22"} /><Txt s={`${pct(i)}%`} x={370} y={52} px={46} a="end" stroke="#fff" /></g>)}
   </Band>;
 };
+/** ELIGE (`"choice": ["CALL MOM", "RUN"]`, 26-12-2026): dos botones, A y B, que entran por los lados, y en medio un reloj que se vacía: 3, 2, 1. Para el final que se contesta en los comentarios. */
+export const CHOICE_T0 = 0.35, CHOICE_STEP = 0.8;
+export const Choice: React.FC<{ a: string[]; bt: number }> = ({ a, bt }) => {
+  const k = EASE.out(clamp(bt / 0.24)), u = clamp((bt - CHOICE_T0) / (3 * CHOICE_STEP)), n = Math.max(1, 3 - Math.floor(u * 3)), tick = Math.max(0, bt - CHOICE_T0) % CHOICE_STEP, pop = u < 1 ? 1 + 0.22 * Math.exp(-tick * 9) : 1, R = 76, ang = Math.PI * 2 * (1 - u), big = ang > Math.PI ? 1 : 0;
+  const half = (s: string) => { const w = s.toUpperCase().slice(0, 16).trim().split(/\s+/); if (w.length < 2) return w; let b = 1, d = 99; for (let i = 1; i < w.length; i++) { const q = Math.abs(w.slice(0, i).join(" ").length - w.slice(i).join(" ").length); if (q < d) { d = q; b = i; } } return [w.slice(0, b).join(" "), w.slice(b).join(" ")]; };
+  return <Band k={Math.max(0.001, k)}>
+    {a.slice(0, 2).map((t, i) => { const s = i ? 1 : -1, L = half(t), px = Math.min(...L.map((l) => fitPx(l, 300, L.length > 1 ? 74 : 92))), beat = u < 1 ? 0.035 * Math.max(0, Math.sin(bt * 7.8 + i * Math.PI)) : 0;
+      return <g key={i} transform={`translate(${s * (262 + 620 * (1 - k))},0) rotate(${s * 2}) scale(${1 + beat})`}>
+        <rect x={-204} y={-110} width={408} height={236} rx={44} fill="#1d1d22" /><rect x={-204} y={-124} width={408} height={236} rx={44} fill={i ? "#2a7de1" : "#ef3b3b"} stroke="#1d1d22" strokeWidth={9} /><path d="M -166 -98 Q -186 -98 -186 -72" stroke="#fff" strokeWidth={11} strokeLinecap="round" fill="none" opacity={0.75} />
+        {L.map((l, j) => <Txt key={j} s={l} x={s * 26} y={(j - (L.length - 1) / 2) * px * 1.08 + px * 0.36 + 4} px={px} fill="#fff" stroke="#1d1d22" />)}
+        <circle cx={s * 158} cy={-112} r={50} fill="#ffd23a" stroke="#1d1d22" strokeWidth={9} /><Txt s={i ? "B" : "A"} x={s * 158} y={-88} px={68} /></g>; })}
+    <g transform={`scale(${pop})`}><circle r={R + 12} fill="#1d1d22" /><circle r={R} fill="#fff" />{u < 1 ? <path d={`M 0 0 L 0 ${-R} A ${R} ${R} 0 ${big} 0 ${(-Math.sin(ang) * R).toFixed(2)} ${(-Math.cos(ang) * R).toFixed(2)} Z`} fill="#ffd23a" /> : null}<circle r={R - 20} fill="#fff" stroke="#1d1d22" strokeWidth={6} /><Txt s={u < 1 ? String(n) : "?"} y={32} px={90} /></g>
+  </Band>;
+};
 /** Gráfica de bolsa (`"chart": "up|down|crash"`): la línea avanza en zigzag con su flecha; en crash cae a pique y se pone roja. */
 export const StockChart: React.FC<{ kind: string; bt: number }> = ({ kind, bt }) => {
   const up = kind === "up", n = 14, k = clamp((bt - 0.1) / 1.1), pts: [number, number][] = [];

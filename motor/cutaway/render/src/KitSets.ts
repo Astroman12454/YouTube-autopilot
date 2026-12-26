@@ -11,7 +11,7 @@ import { BEAT } from "./Beat";
 import placesData from "./kit_places.json";
 import { withFaceLife, turnsTo } from "./FaceLife";
 import { has } from "./upgrades";
-import { hangClock, nightWindow, roomKind, roomText, wallView } from "./WallLife";
+import { hangClock, nightWindow, nowhere, roomKind, roomText, wallView } from "./WallLife";
 import { buffet, pyramid, radius, rolls, servings } from "./ClayDisplays";
 import { shopSign, signHeight, signLayout, signWidth, twoLines } from "./ClaySigns";
 import { packaging } from "./ClayPackaging";
@@ -57,13 +57,16 @@ export const ALARM = { bt: 99 };
 export { BEAT };
 /** Lo macizo que se pone justo donde está él va DETRÁS de él: «he stands in front of the TV» y salía metido en el mueble, con las piernas por detrás (26-12-2026). */
 const SOLID_AT_HIM = new Set(["tv", "sofa", "bed", "table", "desk", "counter", "shelf", "fridge", "car", "cabinet"]);
-const nearHim = (k: O, g: O, o0: O, x: number, z: number) => { if (o0.near === undefined) return; const o = o0.near === 0 && o0.nz === undefined && SOLID_AT_HIM.has(String(g.userData.kind)) ? { ...o0, nz: -0.95 } : o0; g.userData.near = true; g.userData.nearX = o.near; k.ups.push(Object.assign(() => { g.position.x = BEAT.on ? BEAT.x + o.near * BEAT.close : x; g.position.z = BEAT.on && o.nz !== undefined ? BEAT.z + o.nz : BEAT.on && o.near === 0 ? BEAT.z : z; }, { near: true })); };   // `near`: Toon3D lo repite cuando ya sabe dónde está él, y stackedBehind no lo oculta
+const nearHim = (k: O, g: O, o0: O, x: number, z: number) => { if (o0.near === undefined) return; const o = o0.near === 0 && o0.nz === undefined && SOLID_AT_HIM.has(String(g.userData.kind)) ? { ...o0, nz: -0.95 } : o0; g.userData.near = true; g.userData.nearX = o.near; k.ups.push(Object.assign(() => { g.position.z = BEAT.on && o.nz !== undefined ? BEAT.z + o.nz : BEAT.on && o.near === 0 ? BEAT.z : z; g.position.x = BEAT.on ? BEAT.x + o.near * BEAT.close + sideways(BEAT.z - g.position.z, g.position.z < ((k.s?.userData.wallZ as number | undefined) ?? -99) + 0.5) : x; }, { near: true })); };
+/** A SU LADO EN TODOS LOS PLANOS (26-12-2026: «YOU PULL IT OUT» y el enchufe a metro y medio de sus manos; «THREE GRANDMAS» y una detrás de él). Lo que lleva pegado (`near`) suele estar uno o dos
+ *  metros más atrás que él: de frente quedan juntos, pero con la cámara de lado se separaban medio metro largo hacia un lado y se tapaban por el otro. Se corre lo que se desvía la mirada, y se ve igual que de frente. Lo que está en la pared del fondo (una puerta) no: se montaría en la ventana. */
+const sideways = (back: number, onWall: boolean) => (onWall ? 0 : BEAT.skew * back * Math.max(0, Math.min(1, 6.5 - Math.abs(back))));   // `near`: Toon3D lo repite cuando ya sabe dónde está él, y stackedBehind no lo oculta
 export const CROWD = { on: false, x: 0, z: 0, since: 0, strong: false, stink: false, act: "" };   // act: el acto del campo «crowd» del beat (22-12-2026)   // stink: se apartan tapándose la nariz (21-12-2026)
 /** Clima del beat en un exterior (lo pone Toon3D antes de animar el sitio): la gente de fondo reacciona a la lluvia, la nieve y el viento. */
 export const WEATHER = { w: "" };
 /** Sin nadie delante: un sitio se monta siempre igual, lo pinte la pestaña que lo pinte. Si quedaba puesto el protagonista de la escena anterior, los animales
  *  nacían mirándole a él, y el plano que enseña al reno salía distinto según qué fotograma se hubiera hecho antes (24-12-2026, visto en el vídeo entero). */
-export const freshBeat = () => { Object.assign(BEAT, { on: false, x: 0, z: 0, bt: 0, close: 1, insert: false, mouth: null }); Object.assign(CROWD, { on: false, x: 0, z: 0, since: 0, strong: false, stink: false, act: "" }); WEATHER.w = ""; ALARM.bt = 99; };
+export const freshBeat = () => { Object.assign(BEAT, { on: false, x: 0, z: 0, bt: 0, close: 1, skew: 0, insert: false, mouth: null }); Object.assign(CROWD, { on: false, x: 0, z: 0, since: 0, strong: false, stink: false, act: "" }); WEATHER.w = ""; ALARM.bt = 99; };
 export type CrowdUp = ((t: number) => void) & { crowd?: boolean };
 
 export type KitPlace = {
@@ -208,8 +211,9 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
       } else if (has("cel_look") && p.floorTex && p.size !== "arena" && p.finish !== "plain" && (back.material as O).isMeshStandardMaterial) finishWall(back, 2 * hx + 3, wh, `${p.name} ${p.desc ?? ""}`);
     }
     k.box(2 * hx, 0.14, 0.04, A.shade(wall, 0.7), 0, 0.07, z0 + 0.17, 0.005);   // rodapié
+    if (k.s) k.s.userData.wallZ = z0;   // para `nearHim`
     if (!deep) {   // la pared nunca lisa: cuadros y un reloj donde no hay ventana ni mueble alto
-      const lived = has("cel_look") && !!roomKind(roomText(p));   // la cuelga WallLife después de los muebles (25-12-2026)
+      const lived = has("cel_look") && (!!roomKind(roomText(p)) || nowhere(`${p.name} ${p.desc ?? ""}`));   // la cuelga WallLife después de los muebles (25-12-2026)
       const seen = wallView({ z0, stand: (A.CAMS[name] as { stand?: number } | undefined)?.stand ?? 0.8 }), pics = lived ? [] : near(has("cel_look") ? 0.67 * seen.half : 1.45).filter((x) => !(glazed && winX.some((q) => Math.sign(q) === Math.sign(x))));
       const art = ["#8ac0e0", "#f2c84a", "#e88a6a", "#9ad08a"];
       pics.forEach((x, i) => { const f = k.group(x, has("cel_look") ? seen.top - 0.385 : 1.8, z0 + 0.17); f.name = "cuadro"; f.userData.air = true; f.userData.wallSign = true; k.box(1.0, 0.75, 0.05, 0x5a3a24, 0, 0, 0, 0.01, f); const pc = A.label(k, [""], 0.86, 0.6, art[(i + p.name.length) % 4], "#000", 0, 0, 0); pc.removeFromParent(); pc.position.set(0, 0, 0.03); f.add(pc); if (has("clay_depth")) paintPlate(pc, art[(i + p.name.length) % 4], p.name.length * 3 + i, `${p.name} ${p.desc ?? ""}`); });
@@ -232,7 +236,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     if (dusky) k.s.userData.noche = "sky"; const gnd = up(softGreen(hex(p.ground, 0x7cc95a))); k.light(); k.ground(gnd);
     A.skyDome(k, p.sky?.[0] ?? "#5aa8e8", p.sky?.[1] ?? "#dff1ff", true, { text: `${name} ${p.desc ?? ""}${BARRIO(p) ? " neighborhood" : ""}`, ground: gnd, seed: [...name].reduce((a: number, ch: string) => a * 31 + ch.charCodeAt(0) | 0, 7) >>> 0 });
     if (p.floor) { const fl = A.flat(k, up(hex(p.floor, 0x9a9a9e)), 90, 60, 0, 0.008, -12);   // explanada (plaza, pista…) hasta detrás de la cámara
-      if (/cruise ?ship|\b(deck|dock|pier|boardwalk)\b/i.test(`${name} ${p.desc ?? ""}`) && floorKind(hex(p.floor, 0x9a9a9e)) === "wood") deckFloor(fl, 90, 60); }
+      if (/cruise ?ship|\b(deck|dock|pier|boardwalk)\b/i.test(`${name} ${String(p.desc ?? "").split(/[,:]/)[0]}`) && floorKind(hex(p.floor, 0x9a9a9e)) === "wood") deckFloor(fl, 90, 60); }
     // cartel del sitio: Toon3D.fitPole lo mete en plano (a x −4,6 no salía casi nunca en el central)
     if (p.sign) { const sx = p.signX ?? -4.6; const g = k.solid(k.group(sx, 0, -5.4), "pole"); if (p.signX === undefined || p.name === "motel") g.userData.poleSign = true; [-0.9, 0.9].forEach((xx) => k.box(0.16, 2.8, 0.1, 0x6a6e76, xx, 1.4, 0, 0.02, g));
       k.box(2.8, 0.85, 0.12, 0x3a3a40, 0, 3.1, 0, 0.02, g); k.focus = A.label(k, [p.sign[0]], 2.6, 0.7, p.sign[1], p.sign[2], sx, 3.1, -5.33); g.userData.placeSign = true; k.focus!.removeFromParent(); k.focus!.position.set(0, 3.1, 0.07); g.add(k.focus!); }

@@ -52,3 +52,44 @@ def test_reaccion_de_cerca_y_muebles_detras():
     info = read("InfoScene.tsx"); assert 'reactCut ? "face"' in info and "const reactCut = !!shot?.extra && !!(cur.b as { insert?: string }).insert" in info
     kit = read("KitSets.ts"); assert '"tv"' in re.search(r"SOLID_AT_HIM = new Set\((.*?)\)", kit).group(1) and "g.userData.along = 0.72 + o.hang" in kit and "o.userData.along ?" in read("Toon3D.tsx")
     assert "chapitas" not in read("Dressing.ts") and "boxers(k, fly)" in read("Pieces10.ts")
+
+
+# ---------------------------------------------------------------- 23 objetos de mano más (Props29.ts)
+MORE = ("jacket stopwatch coupon pillow newspaper balloon baseball_bat golf_club bowling_ball bucket sponge thermometer pill_bottle alarm_clock piggy_bank gas_nozzle fire_extinguisher popsicle plant_pot lightbulb tape_measure "
+        "fishbowl scratch_ticket").split()
+
+
+def test_los_objetos_nuevos_se_pueden_pedir():
+    from cutaway.engine import catalogo as C
+    assert len(MORE) == 23 and set(MORE) <= set(C.hand_props()); src = read("HandThings.ts"); assert all(re.search(rf"\b{n}: t\(", src) for n in MORE)
+    for alias, real in (("coat", "jacket"), ("pills", "pill_bottle"), ("plant", "plant_pot"), ("bat", "baseball_bat")): assert f'{alias}: "{real}"' in read("Body.ts") and alias in C.any_hand_prop()
+    for n in ("pillow", "bowling_ball", "piggy_bank", "plant_pot", "fishbowl"): assert f'"{n}"' in re.search(r"\n\[(.*?)\]\.forEach\(\(n\) => TWO_HANDS\.add\(n\)\)", read("Toon3D.tsx")).group(1) and f"{n}: [" in read("Hold2.ts")
+
+
+@needs_node
+def test_la_frase_elige_el_objeto_nuevo():
+    T = {("give", "YOU FORGOT YOUR JACKET"): "jacket", ("give", "SHE HAS A COUPON"): "coupon", ("throw", "PILLOW FIGHT"): "pillow", ("give", "TAKE YOUR MEDICINE"): "pill_bottle", ("eat", "A POPSICLE"): "popsicle", ("give", "HE BRINGS A BALLOON"): "balloon", ("give", "A GIFT CARD"): "card", ("give", "YOUR PLANT DIED"): "plant_pot"}
+    d = _node("const T = %s; console.log(JSON.stringify(T.map(([p, s]) => MOD.FP.propFromText(p, s) ?? null)));" % json.dumps([list(k) for k in T]), 'export * as FP from "./FoodProps";'); assert d == list(T.values()), d
+
+
+# ---------------------------------------------------------------- la punzada suena, y donde se ve
+@needs_node
+def test_el_sonido_del_gesto_cae_donde_el_gesto():
+    """`onVoice` (Natural.ts) y `on_voice` (foley.py) son la misma cuenta: si se separan, la espalda cruje antes o después de la punzada."""
+    from cutaway.engine import foley as F
+    acc = [[0.31, 1.0], [0.9, 0.5], [1.7, 0.8], [2.2, 0.7], [4.9, 0.9], [9.4, 1.0]]
+    ts = [round(0.05 * j, 2) for j in range(240)]
+    d = _node("const N = MOD.N, T = %s; N.VOICE.list = %s; N.VOICE.start = 0.2; const on = T.map((t) => N.onVoice(t, 2.2, 0.5)); N.VOICE.list = null; console.log(JSON.stringify({ on, off: T.map((t) => N.onVoice(t, 2.2, 0.5)), soft: N.SOFT, sore: [MOD.G.SORE_S, MOD.G.SORE_AT] }));" % (json.dumps(ts), json.dumps(acc)), 'export * as N from "./Natural"; export * as G from "./Gestures";')
+    assert d["soft"] == F.SOFT and d["sore"] == [F.SORE_S, F.SORE_AT]
+    try:
+        F.VOICE = acc
+        for t, (x, n) in zip(ts, d["on"]):
+            y, m = F.on_voice(t, 0.2, 2.2, 0.5); assert abs(x - y) < 1e-6 and n == m, (t, x, y, n, m)
+        hits = F.voice_hits(9.0, 0.2, 2.2, 0.5)
+        assert any(abs(h + 0.2 - 4.9) < 0.04 for h in hits), hits   # la palabra fuerte de los 4,9 s
+    finally:
+        F.VOICE = None
+    for t, (x, n) in zip(ts, d["off"]):
+        y, m = F.on_voice(t, 0.2, 2.2, 0.5); assert abs(x - y) < 1e-6 and n == m
+    assert [e[1] for e in F.events("sore", 5.0)] == ["twinge"] * 3 and abs(F.events("sore", 5.0)[0][0] - 0.5) < 0.02
+

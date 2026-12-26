@@ -179,15 +179,16 @@ export const hammerUp = (bt: number) => { const c = (Math.max(0, bt) * HAMMER_HZ
  *  en los planos medios no se veían; hablando, el brazo del objeto se estiraba hacia un lado, y el micro y el megáfono no se acercaban a la
  *  boca. Ahora lo lleva con el codo doblado delante de la barriga, la otra mano gesticula, y al micro se le habla. Lo que cuelga (bolsas,
  *  regadera, caña, luces) sigue colgando. */
-const HANG_LOW = new Set(["bag", "suitcase", "trash_bag", "watering_can", "fishing_rod", "catch_net", "pbank", "flag", "sign", "bat", "ruler", "clipboard", "selfie", "banana", "briefcase"]);
+const HANG_LOW = new Set(["bag", "suitcase", "trash_bag", "watering_can", "fishing_rod", "catch_net", "pbank", "flag", "sign", "bat", "ruler", "clipboard", "selfie", "banana", "briefcase", "bucket", "golf_club", "fire_extinguisher"]);
 export const SPEAK_PROPS = new Set(["mic", "megaphone"]), SPEAK_POSES = new Set(["talk", "stand", "shrug", "point", "scream", "laugh", "look"]);
-const HELD_FLAT = new Set(["smartphone", "phone", "phone_light", "phone_dead", "card", "scanner", "paddle", "diploma"]);   // siguen a la mano: algo más bajos, para que se les vea la cara
+const HELD_FLAT = new Set(["smartphone", "phone", "phone_light", "phone_dead", "phone_chat", "phone_call", "phone_alarm", "phone_map", "phone_photo", "phone_video", "phone_search", "phone_shop", "phone_broke", "phone_paid", "phone_love", "card", "scanner", "paddle", "diploma"]);   // siguen a la mano: algo más bajos, para que se les vea la cara
 export function holdOne({ p, q, t, e, open }: H, ps: string) {
   if (!p.prop || q.inLeft === undefined || q.big || HANG_LOW.has(p.prop)) return; const say = SPEAK_PROPS.has(p.prop) && SPEAK_POSES.has(ps); if (!say && ps !== "talk" && ps !== "stand") return;
   const sd = q.inLeft ? -1 : 1, A = q.inLeft ? q.LA : q.RA, free = q.inLeft ? q.RA : q.LA, k = Math.min(1, e), s = (p.fx ?? 0.5) * 9;
   if (say) handTo(A, at(q, 0.12 * sd, -0.2, 0.46), sd, k, V(0.7, -1, 0.1));
   else if (p.prop === "paddle") handTo(A, V(sd * (0.58 + 0.012 * Math.sin(t * 2.6)), 0.5 + 0.03 * Math.sin(t * 2.6 + 0.6) + 0.02 * open, 0.3), sd, k, V(0.75, -1, 0.1));   // la pala, en alto y a la vista: colgando del brazo se quedaba por debajo del plano (25-12-2026)
   else if (p.prop === "foam_finger") handTo(A, V(sd * (0.4 + 0.1 * Math.sin(t * 5.4)), 1.22, 0.1), sd, k, V(1, 0, -0.2));
+  else if (/^phone_(?!light)/.test(p.prop)) handTo(A, V(sd * 0.31, 0.31 + 0.018 * noise(t * 0.9, 3 + s) + 0.02 * open, 0.44), sd, k, V(0.7, -1, -0.4));   // la pantalla que cuenta algo, a la altura del pecho y a la vista (26-12-2026)
   else handTo(A, V(sd * 0.34, (HELD_FLAT.has(p.prop) ? 0.17 : 0.27) + 0.018 * noise(t * 0.9, 3 + s) + 0.03 * open, HELD_FLAT.has(p.prop) ? 0.36 : 0.4), sd, k, V(0.7, -1, -0.4));
   if (ps === "talk" && !p.cues?.length) { const a = t * 1.5 + s; handTo(free, V(-sd * (0.36 + 0.12 * noise(a, 41)), 0.26 + 0.2 * noise(a * 1.2, 7) + 0.1 * open, 0.36 + 0.07 * noise(a, 19)), -sd, 0.9 * k, V(0.9, -0.6, -0.1)); }
 }
@@ -240,7 +241,7 @@ export const DUO: Record<string, Duo> = {
     hands: ({ q, sd, gap, k, cam, back, cs, bs, bt }) => { const d = gap - 0.17 + 0.07 * Math.sin(bt * SHAKE_W); handTo(cam, near(q, sd * d, 1.07, 0.2), cs, k, V(0.7, -1, 0)); handTo(back, near(q, sd * (d + 0.02), 1.1, -0.03), bs, k, V(0.7, -1, 0)); } },
   /** EMPUJÓN: toma impulso y le planta las dos manos en el pecho. */
   shove: { yaw: 0.85, body: ({ q, sd, bt, wrap }) => { const x = wrap === 0 ? strain(bt) : push(bt); q.torso.rotation.x += -0.12 * (1 - x) + (wrap === 0 ? 0.4 : 0.26) * x; if (wrap === 0) q.head.rotation.x -= 0.16 * x; return sd * 0.13 * x; },
-    hands: ({ q, sd, gap, wrap, k, cam, back, cs, bs, bt }) => { const d = mix(0.22, gap - 0.2, wrap === 0 ? strain(bt) : push(bt)); handTo(cam, near(q, sd * d, 1.03, 0.2), cs, k, V(1, -0.5, -0.2)); handTo(back, near(q, sd * d, 1.05, 0.0), bs, k, V(1, -0.5, -0.2)); } },
+    hands: ({ q, sd, gap, wrap, k, cam, back, cs, bs, bt }) => { const d = wrap === 0 ? mix(0.4, gap + 0.02, strain(bt)) : mix(0.22, gap - 0.2, push(bt)); handTo(cam, near(q, sd * d, 1.03, 0.2), cs, k, V(1, -0.5, -0.2)); handTo(back, near(q, sd * d, 1.05, 0.0), bs, k, V(1, -0.5, -0.2)); } },
   /** CHOCA ESOS CINCO: la mano atrás, palmada arriba en medio de los dos, y puño de celebración. */
   high_five: { yaw: 0.55, body: ({ q, bt }) => { const c = five(bt); q.torso.rotation.x += -0.1 * c.wind + 0.06 * c.hit; q.body.position.y += 0.02 * c.hit; q.head.rotation.x -= 0.08 * c.hit; },
     hands: ({ p, q, sd, gap, cam, back, cs, bs, bt }) => { const c = five(bt), A = p.prop && q.inLeft === (back === q.LA) ? cam : back, a = A === back ? bs : cs, B = A === back ? cam : back, b = A === back ? cs : bs;

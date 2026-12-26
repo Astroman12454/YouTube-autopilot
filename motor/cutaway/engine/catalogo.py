@@ -26,7 +26,8 @@ SAME = {"trash": "trashcan", "garbage": "trashcan", "dumpster": "trashcan", "bin
         "pancake": "waffle", "soda": "can", "clothes": "laundry", "sock": "laundry", "doughnut": "donut", "tree": "xmas", "gym": "treadmill", "oven": "stove", "stove": "kitchen", "suitcase": "suitcases", "explosion": "boom",
         "explode": "boom", "fart": "stink", "smell": "stink", "stinks": "stink", "lightning": "zap", "electrocuted": "zap", "firework": "fireworks", "sleep": "zzz", "snore": "zzz", "stuck": "chimney", "crowned": "crown", "king": "crown",
         "package": "parcel", "delivery": "parcel", "mail": "letter", "envelope": "letter", "bill": "receipt", "invoice": "receipt", "key": "car", "flower": "bouquet", "rose": "bouquet", "computer": "laptop", "pan": "frying", "skillet": "frying",
-        "weight": "dumbbell", "kleenex": "tissue", "resolution": "list", "stuffed": "teddy", "toast": "champagne", "horn": "party", "noisemaker": "party", "citation": "ticket"}
+        "weight": "dumbbell", "kleenex": "tissue", "resolution": "list", "stuffed": "teddy", "toast": "champagne", "horn": "party", "noisemaker": "party", "citation": "ticket",
+        "coat": "jacket", "hoodie": "jacket", "puffer": "jacket", "timer": "stopwatch", "pills": "pill", "medicine": "pill", "aspirin": "pill", "fever": "thermometer", "savings": "piggy", "gas": "nozzle", "goldfish": "fishbowl", "lottery": "scratch", "discount": "coupon", "mop": "bucket"}
 
 
 def _one(w: str) -> str:

@@ -14,6 +14,7 @@ CUT_LEAD, OPEN_LEAD = 0.1, 0.4                      # = InfoScene.tsx
 JAB_HZ, SHOVE_AT, FIVE_AT = 2.3, 0.26, 0.42         # = Gestures.ts
 JAB_T0 = 0.12 + 0.16 / JAB_HZ
 CLAP_W, HOP_W, SNEAK_W, SHAKE_W = 8.5, 6.2, 3.2, 15   # = Gestures.ts
+SORE_S, SORE_AT = 2.2, 0.5                          # = Gestures.ts
 EAT_S, BITE_AT = 1.6, 0.42                          # = actArms «eat»: el bocado, en cuanto llega a la boca
 TOGETHER = ("high_five", "handshake")               # los hacen los dos a la vez: suenan una
 MAX_REPS = 6
@@ -126,7 +127,61 @@ def rub(seed: int) -> np.ndarray:
     return _norm(x)
 
 
-MAKE = {"rub": rub, "riff": riff, "slap": slap, "thump": thump, "pow": pow_, "smooch": smooch, "crunch": crunch, "glug": glug, "snore": snore, "pluck": pluck,
+def twinge(seed: int) -> np.ndarray:
+    """La punzada de la espalda (Gestures.sorePain): las vértebras que crujen, tres chasquidos secos muy juntos, y una cuerda que se tensa y se queda temblando."""
+    x = np.zeros(int(0.62 * S.SR)); r = np.random.default_rng(seed)
+    for j, (at, g) in enumerate(((0.0, 1.0), (0.034, 0.7), (0.061, 0.85))):
+        t = _t(0.03); f = r.uniform(1500, 2100) * (1 - 0.1 * j); one = (np.sin(2 * np.pi * f * t) + 0.8 * r.normal(0, 1, len(t))) * np.exp(-t * 190); a = int(at * S.SR); x[a:a + len(one)] += g * one
+    t = _t(0.5); f = 430 + 210 * (1 - np.exp(-t * 22)) + 16 * np.sin(2 * np.pi * 13 * t) * np.exp(-t * 3); ph = 2 * np.pi * np.cumsum(f) / S.SR
+    s = (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.28 * np.sin(3 * ph) + 0.14 * np.sin(5 * ph)) * np.minimum(1, t / 0.004) * np.exp(-t * 7.5); a = int(0.07 * S.SR); m = min(len(s), len(x) - a); x[a:a + m] += 0.8 * s[:m]
+    return _norm(x)
+
+
+# ------------------------------------------------- en hora con la voz (26-12-2026): = `onVoice` de Natural.ts
+VOICE: list | None = None   # los golpes de voz del vídeo entero, [[segundo, fuerza]] (lips.track); los pone run.py antes de los efectos
+SOFT = 0.66                 # = Natural.SOFT
+
+
+def on_voice(bt: float, start: float, per: float, key: float) -> tuple[float, int]:
+    """En qué punto de su vuelta va un gesto que se repite y qué vuelta es: su golpe (segundo `key` de cada vuelta de `per`) cae en una palabra fuerte."""
+    if not VOICE or bt < 0:
+        return bt % per, max(0, math.floor(bt / per))
+    at0, n = 0.0, 0
+    for a, k in VOICE:
+        at = a - start - key
+        if k < SOFT or at < at0:
+            continue
+        if not n and at0 == 0 and at <= 0.35:
+            if bt < at:
+                return 0.0, 0
+            at0 = at
+            continue
+        if at < at0 + 0.8 * per:
+            continue
+        m = max(1, math.floor((at - at0) / per + 0.5))
+        one = (at - at0) / m
+        if bt < at:
+            u = (bt - at0) / one
+            i = min(m - 1, math.floor(u))
+            return (u - i) * per, n + i
+        at0, n = at, n + m
+    u = (bt - at0) / per
+    i = math.floor(u)
+    return (u - i) * per, n + i
+
+
+def voice_hits(dur: float, start: float, per: float, key: float) -> list[float]:
+    """Los segundos del gesto en los que da su golpe, si dura `dur` y empezó en el segundo `start` del vídeo."""
+    out, last = [], -1.0
+    for j in range(int(dur * 60) + 1):
+        x = on_voice(j / 60, start, per, key)[0]
+        if last >= 0 and last < key <= x:
+            out.append(j / 60)
+        last = x
+    return out
+
+
+MAKE = {"twinge": twinge, "rub": rub, "riff": riff, "slap": slap, "thump": thump, "pow": pow_, "smooch": smooch, "crunch": crunch, "glug": glug, "snore": snore, "pluck": pluck,
         "chatter": chatter, "scribble": scribble, "swish": swish}
 
 
@@ -162,9 +217,9 @@ def variant(pose: str, start: int, *, pair: bool = False, prop: str | None = Non
     return 0
 
 
-def events(pose: str, dur: float, *, pair: bool = False, prop: str | None = None, first: bool = False, var: int = 0) -> list[tuple[float, str, float]]:
+def events(pose: str, dur: float, *, pair: bool = False, prop: str | None = None, first: bool = False, var: int = 0, start: float = 0.0) -> list[tuple[float, str, float]]:
     """[(segundo del GESTO, sonido, volumen)] de un gesto que dura `dur`. `first`: el gesto acaba de empezar (no venía del beat anterior).
-    `var`: qué versión del gesto se ve (`variant`)."""
+    `var`: qué versión del gesto se ve (`variant`). `start`: en qué segundo del vídeo empieza."""
     out: list[tuple[float, str, float]] = []
 
     def rep(t0: float, step: float, name: str, gain: float, top: int = MAX_REPS) -> None:
@@ -234,6 +289,8 @@ def events(pose: str, dur: float, *, pair: bool = False, prop: str | None = None
         out.append((0.34, "thump", 0.26))
     elif pose == "grab":
         out.append((0.1, "swish", 0.13))
+    elif pose == "sore":   # la espalda: cada punzada, en la palabra fuerte (Gestures.sorePain)
+        out += [(t, "twinge", 0.22 * (1 - 0.12 * j)) for j, t in enumerate(voice_hits(dur, start, SORE_S, SORE_AT)[:3])]
     return [(t, n, g) for t, n, g in out if t < dur - 0.02]
 
 
@@ -268,7 +325,7 @@ def place(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[float, 
                 continue
             pan = max(-0.35, min(0.35, (float(m.get("x") or 0.5) - 0.5) * 0.8))
             for n, (t, name, gain) in enumerate(events(pose, (z - a) + lead, pair=len(who) > 1, prop=m.get("prop"), first=prev.get(j) != pose,
-                                                          var=variant(pose, base + nth.get(id(m), 0), pair=len(who) > 1, prop=m.get("prop"), mood=m.get("mood")))):
+                                                          var=variant(pose, base + nth.get(id(m), 0), pair=len(who) > 1, prop=m.get("prop"), mood=m.get("mood")), start=start + a - lead)):
                 at = a + (t - lead) * slow
                 if at < a - 0.02 or at >= z - 0.02:
                     continue

@@ -55,6 +55,8 @@ export const PAINT_GLSL = `uniform sampler2D tP; uniform mat3 camR; uniform vec4
     float e = 0.012 + 0.003 * d0, r = length(vec3(p0.x - nightC.x, 0.7 * (p0.y - 1.), p0.z - nightC.y)) / nightC.z, a = 1. - smoothstep(0.6 - e, 0.6 + e, r), b = 1. - smoothstep(1. - e, 1. + e, r);
     float ca = 0., cb = 0.; for (int i = 0; i < ${NIGHT_N}; i++) if (nightL[i].w != 0.) { float R = abs(nightL[i].w), q = distance(p0, nightL[i].xyz) / R, u = 1. - smoothstep(0.55 - e, 0.55 + e, q), v = 1. - smoothstep(1. - e, 1. + e, q); if (nightL[i].w > 0.) { a = max(a, u); b = max(b, v); } else { ca = max(ca, u); cb = max(cb, v); } }
     vec3 m = mix(mix(nightA, mix(nightA, vec3(1.02, 0.94, 0.9), 0.52), b), vec3(1.08, 0.99, 0.84), a), cool = mix(mix(nightA, vec3(0.86, 0.98, 1.08), 0.42), vec3(0.88, 1., 1.1), ca); m = mix(m, max(m, cool), cb); b = max(b, cb);
+    // lo que está en la sala o cuelga de la pared (un sofá, un cojín, una cortina) no cambia de color a la mitad: el escalón cruzaba el respaldo y parecía una mancha gris (26-12-2026). La penumbra entera es de las paredes, el techo y el suelo
+    if (p0.y > (p0.z > roomLimits.x + 0.32 ? 0.05 : 0.2) && p0.z > roomLimits.x + 0.05 && abs(p0.x) < roomLimits.z - 0.32 && p0.y < roomLimits.w - 0.1) { m = mix(mix(nightA, vec3(1.02, 0.94, 0.9), 0.52), vec3(1.08, 0.99, 0.84), a); b = 1.; }
     float lu = dot(c, vec3(0.2126, 0.7152, 0.0722)), k = nightC.w * mix(0.3, 1., smoothstep(0.02, 0.2, lu));   // lo que ya es oscuro casi no baja más: una cocina pintada de azul marino se quedaba en negro
     c = mix(c, vec3(lu), 0.68 * (1. - b) * smoothstep(0.03, 0.2, lu) * nightC.w);   // en la penumbra los colores se apagan antes de teñirse: una pared amarilla por azul daba gris cemento
     return c * mix(vec3(1.), m, k);

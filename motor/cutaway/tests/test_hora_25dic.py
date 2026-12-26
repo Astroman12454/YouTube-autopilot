@@ -157,7 +157,7 @@ console.log(JSON.stringify(RES));""")
 def test_the_phone_lights_his_face_in_the_dark():
     cel, toon = ((SRC / f).read_text(encoding="utf-8") for f in ("Cel.ts", "Toon3D.tsx"))
     assert "sh.uniforms.celShade = OWN.shade" in cel and "mix( CEL_SHADE, CEL_LIT, lit )" in cel
-    assert 'person.prop === "smartphone"' in toon and "screenGlow(" in toon
+    assert "phone_(?!light|dead)" in toon and 'person.prop === "smartphone"' in toon and "screenGlow(" in toon
 
 
 def test_the_phone_up_close_can_be_read():

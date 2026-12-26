@@ -73,3 +73,4 @@ export function writeOn(o: THREE.Object3D, arms: [Arm, Arm], t: number, bt: numb
 export function padAtRest(o: THREE.Object3D): void {
   o.scale.setScalar(o.userData.s0w as number); for (const m of o.children) { if (m.userData.line !== undefined) { m.visible = true; m.scale.x = 1; m.position.x = 0; } else if (m.userData.pen) { m.position.set(0.06, -0.03, 0.03); m.quaternion.setFromEuler(new THREE.Euler(0, 0, -0.5)); } }
 }
+Object.assign(WAY, { pillow: ["side", -0.3], bowling_ball: ["under", -1], piggy_bank: ["side", -0.35], plant_pot: ["side", -0.6], fishbowl: ["side", -0.4] });   // Props29.ts

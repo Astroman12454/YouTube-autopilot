@@ -67,7 +67,7 @@ export function buildHats(k: Tailor, head: P, S: Skull): Record<string, P> {
   { // astronauta: burbuja de cristal con sus brillos y el aro del traje
     const g = up(0), r = Math.min(1.72 * R, S.far * 1.1); const gl = new THREE.Mesh(new THREE.SphereGeometry(r, 40, 28), bubble()); gl.renderOrder = 4; g.add(gl);
     for (const [t, a, l, y] of [[0.05, 2.25, 0.85, 0], [0.028, 2.45, 0.45, 0]] as [number, number, number, number][]) { const q = new THREE.Mesh(new THREE.TorusGeometry(r * (t > 0.04 ? 0.8 : 0.66), t * r, 8, 24, l), glassy(0xffffff, 0.8)); q.position.set(0, y, r * 0.56); q.rotation.z = a; q.scale.z = 0.3; q.renderOrder = 5; g.add(q); }
-    [[0.66, 0.085, 0xf2f3f6, -0.73], [0.68, 0.036, 0xd6262e, -0.82]].forEach(([rr, t, col, y]) => { const q = k.mesh(new THREE.TorusGeometry(rr * r, t * r, 12, 40), col, 0, y * r, 0, 0.016, g); q.rotation.x = PI / 2; }); k.box(0.2 * r, 0.12 * r, 0.1 * r, 0x2a6ad6, 0.0, -0.7 * r, 0.78 * r, 0.01, g); out.helmet = g; }
+    [[0.74, 0.08, 0xf2f3f6, -0.66], [0.72, 0.036, 0xd6262e, -0.745]].forEach(([rr, t, col, y]) => { const q = k.mesh(new THREE.TorusGeometry(rr * r, t * r, 12, 40), col, 0, y * r, 0, 0.016, g); q.rotation.x = PI / 2; }); k.box(0.2 * r, 0.12 * r, 0.1 * r, 0x2a6ad6, 0.0, -0.64 * r, 0.8 * r, 0.01, g); out.helmet = g; }
   { // birrete: casquete, tabla en rombo, botón y borla que cuelga
     const g = up(0.48), ink = 0x262833, gold = 0xffc83a; g.rotation.set(0.05, 0, -0.08); k.mesh(lathe([[0.87, -0.1], [0.9, -0.06], [0.88, 0.34], [0.8, 0.42], [0, 0.42]], w, 44), ink, 0, 0, 0, 0.018, g);
     const b = k.box(1.92 * w, 0.08 * w, 1.92 * w, ink, 0, 0.47 * w, 0, 0.012, g); b.rotation.y = PI / 4; ball(0.075 * w, gold, 0, 0.53 * w, 0, g, 0.008);

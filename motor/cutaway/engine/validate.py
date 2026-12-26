@@ -1145,10 +1145,10 @@ STAGE_FROM = "2026-12-19"
 # poses del protagonista en 3D (= Toon3D.tsx POSES_3D; 19-12-2026: 22 movimientos nuevos sacados de lo que piden los guiones del canal)
 POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
             "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch",
-            "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write",
+            "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "nod", "shake_head", "sore", "cover", "clap", "give", "grab", "write",
             "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
-            "nod", "shake_head", "shove", "high_five", "handshake", "whisper", "pat", "shake",
-            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "sore")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
+            "shove", "high_five", "handshake", "whisper", "pat", "shake",
+            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
 PANTS = ("soiling", "soiled")
 FLY = ("up", "hover", "launch", "land", "sputter", "crash")   # = Flight.FLY (22-12-2026): vuela con los sopladores de la armadura casera   # pantalón manchado (21-12-2026): crece en el beat / ya está
 GAITS = ("waddle",)   # andar de pato con pose walk (21-12-2026)
@@ -1240,9 +1240,12 @@ def _look_rules(ep: dict, errs: list[str]) -> None:
             cal = b.get("calendar")
             if cal is not None and (not in3d or not isinstance(cal, list) or not 2 <= len(cal) <= 5 or any(not isinstance(x, str) or not 1 <= len(x) <= 9 for x in cal)):
                 errs.append(f"{where}: calendar = 2–5 hojas [\"MON\", \"TUE\", \"WED\"] (≤ 9 letras), solo 3D")
-            if sum(1 for fl in ("call", "typing", "gps", "calendar", "poll", "chart", "vs", "timecard", "stamp", "rating", "chat", "loading",
+            if sum(1 for fl in ("call", "typing", "gps", "calendar", "choice", "poll", "chart", "vs", "timecard", "stamp", "rating", "chat", "loading",
                                   "news", "achievement", "receipt", "travel") if b.get(fl)) > 2:
                 errs.append(f"{where}: como mucho 2 rótulos en un mismo beat (se tapan entre ellos y no se leen)")
+            ch2 = b.get("choice")
+            if ch2 is not None and (not in3d or not isinstance(ch2, list) or len(ch2) != 2 or any(not isinstance(x, str) or not 2 <= len(x) <= 14 for x in ch2) or b.get("poll") or b.get("vs")):
+                errs.append(f"{where}: choice = [\"CALL MOM\", \"RUN\"]: dos opciones (2–14 letras) para que elijan en los comentarios; sin poll ni vs en ese beat, solo 3D")
             pl = b.get("poll")
             if pl is not None and (not in3d or not isinstance(pl, dict) or not isinstance(pl.get("q"), str) or not 3 <= len(pl["q"]) <= 22
                                    or not isinstance(pl.get("a"), list) or len(pl["a"]) != 2 or any(not isinstance(x, str) or not 1 <= len(x) <= 12 for x in pl["a"])
@@ -2392,7 +2395,9 @@ PAPER_IS = {"note": "note", "receipt": "receipt bill invoice check", "letter": "
 # …y lo que lleva en la mano, con los nombres que le da un guion (Props27.ts, 26-12-2026)
 HAND_IS = {"parcel": "package box delivery mail", "letter": "mail envelope notice contract", "receipt": "bill invoice check", "ticket": "fine citation", "list": "resolutions", "note": "message", "bouquet": "flowers flower roses rose", "car_keys": "keys key",
            "frying_pan": "pan skillet", "tumbler": "cup", "snow_shovel": "shovel", "dumbbell": "weights weight", "teddy": "bear", "controller": "game", "laptop": "computer", "champagne": "glass drink", "champagne_bottle": "bottle",
-           "tissues": "tissue kleenex", "party_horn": "horn noisemaker", "leaf_blower": "blower", "flashlight": "light torch", "toilet_paper": "roll", "smartphone": "phone", "tv_remote": "remote", "trash_bag": "trash garbage", "gift": "present"}
+           "tissues": "tissue kleenex", "party_horn": "horn noisemaker", "leaf_blower": "blower", "flashlight": "light torch", "toilet_paper": "roll", "smartphone": "phone", "tv_remote": "remote", "trash_bag": "trash garbage", "gift": "present",
+           "jacket": "coat hoodie sweatshirt", "sweater": "jumper pullover cardigan", "stopwatch": "timer clock", "coupon": "coupons discount", "newspaper": "paper news", "baseball_bat": "bat", "golf_club": "club", "bowling_ball": "ball", "pill_bottle": "pills pill medicine aspirin vitamins", "thermometer": "fever temperature",
+           "alarm_clock": "alarm clock", "piggy_bank": "savings piggy", "gas_nozzle": "gas pump", "fire_extinguisher": "extinguisher", "plant_pot": "plant plants", "lightbulb": "bulb light", "tape_measure": "tape", "fishbowl": "goldfish fish", "scratch_ticket": "lottery ticket scratch"}
 
 
 def _place_words(bg: str) -> set[str]:

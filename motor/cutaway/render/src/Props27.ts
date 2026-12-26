@@ -7,22 +7,22 @@ import { pipe } from "./Pieces7";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
-type Bend = (u: number, v: number) => number;
+export type Bend = (u: number, v: number) => number;
 const PI = Math.PI, INK = 0x1d1d22, STEEL = 0xc4cad4, WOOD = 0xc98a4c, RED = 0xe0302e, GOLD = 0xffc63a;
 /** Lo menudo que brilla o vuela: transparente, para que la línea de tinta no se lo coma (una chispa de dos píxeles salía negra). */
-const spark = (c: number) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false, transparent: true, opacity: 0.99, depthWrite: false });
-const flat = (c: number, op = 1) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false, ...(op < 1 ? { transparent: true, opacity: op, depthWrite: false } : {}) });
+export const spark = (c: number) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false, transparent: true, opacity: 0.99, depthWrite: false });
+export const flat = (c: number, op = 1) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false, ...(op < 1 ? { transparent: true, opacity: op, depthWrite: false } : {}) });
 const bent = (q: THREE.BufferGeometry, w: number, h: number, b: Bend, dz = 0) => { const p = q.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) + dz + b(p.getX(i) / (w / 2), p.getY(i) / (h / 2))); q.computeVertexNormals(); return q; };
 /** Una hoja con su canto, su línea y lo que lleva pintado, curvada como papel. */
-function sheet(k: O, g: O, w: number, h: number, c: number, b: Bend, draw: (c: CanvasRenderingContext2D, W: number, H: number) => void) {
+export function sheet(k: O, g: O, w: number, h: number, c: number, b: Bend, draw: (c: CanvasRenderingContext2D, W: number, H: number) => void) {
   k.mesh(bent(new THREE.BoxGeometry(w, h, 0.004, 10, 20, 1), w, h, b), c, 0, 0, 0, 0.009, g);
   const cv = document.createElement("canvas"); cv.width = 256; cv.height = Math.round((256 * h) / w); const x = cv.getContext("2d")!; x.fillStyle = "#" + c.toString(16).padStart(6, "0"); x.fillRect(0, 0, cv.width, cv.height); draw(x, cv.width, cv.height);
   const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; const m = new THREE.Mesh(bent(new THREE.PlaneGeometry(w * 0.97, h * 0.975, 10, 20), w * 0.97, h * 0.975, b, 0.0036), new THREE.MeshBasicMaterial({ map, color: 0xf2f2f2 })); m.userData.noInk = true; g.add(m); return g;
 }
 /** Un renglón de garabatos: se ve que hay algo escrito, no qué. */
-const squiggle = (c: CanvasRenderingContext2D, x0: number, x1: number, y: number, col: string, w = 7, seed = 1) => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = "round"; c.beginPath(); c.moveTo(x0, y); for (let x = x0, i = 0; x < x1; i++) { const s = 13 + 7 * Math.abs(Math.sin(i * 2.7 + seed)); c.quadraticCurveTo(x + s / 2, y - 13 * Math.sin(i * 1.9 + seed * 3) - (i % 2 ? 6 : -6), Math.min(x1, x + s), y); x += s; } c.stroke(); };
+export const squiggle = (c: CanvasRenderingContext2D, x0: number, x1: number, y: number, col: string, w = 7, seed = 1) => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = "round"; c.beginPath(); c.moveTo(x0, y); for (let x = x0, i = 0; x < x1; i++) { const s = 13 + 7 * Math.abs(Math.sin(i * 2.7 + seed)); c.quadraticCurveTo(x + s / 2, y - 13 * Math.sin(i * 1.9 + seed * 3) - (i % 2 ? 6 : -6), Math.min(x1, x + s), y); x += s; } c.stroke(); };
 const rows = (c: CanvasRenderingContext2D, W: number, H: number) => { c.strokeStyle = "rgba(70,125,205,0.55)"; c.lineWidth = 3; for (let y = 0.17 * H; y < 0.96 * H; y += 0.115 * H) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); } c.strokeStyle = "rgba(214,50,60,0.6)"; c.beginPath(); c.moveTo(0.14 * W, 0); c.lineTo(0.14 * W, H); c.stroke(); };
-const PAGE: Bend = (u, v) => 0.012 * u * u - 0.03 * Math.max(0, v - 0.1) ** 2;
+export const PAGE: Bend = (u, v) => 0.012 * u * u - 0.03 * Math.max(0, v - 0.1) ** 2;
 
 /** Nota de libreta arrancada, a rotulador, con lo importante en rojo y subrayado. */
 export function note(k: O, g0: O) { const g = k.group(0, 0.075, 0.014, g0); g.rotation.z = -0.06;
@@ -100,7 +100,7 @@ export function dumbbell(k: O, g0: O) { const g = k.group(0, 0.0, 0.02, g0); g.r
 /** Llave inglesa. */
 export function wrench(k: O, g0: O) { const g = k.group(0, 0.03, 0.014, g0); g.rotation.z = -0.16; k.box(0.027, 0.2, 0.015, STEEL, 0, 0, 0, 0.007, g); cut(k, g, [[-0.026, -0.02, 0.012], [0.026, -0.02, 0.012], [0.046, 0.03, 0.014], [0.034, 0.066, 0.006], [0.014, 0.058, 0.003], [0.015, 0.022, 0.006], [-0.015, 0.022, 0.006], [-0.014, 0.058, 0.003], [-0.034, 0.066, 0.006], [-0.046, 0.03, 0.014]], 0.019, STEEL, 0, 0.118, 0); const r = k.mesh(new THREE.TorusGeometry(0.02, 0.0105, 8, 22), STEEL, 0, -0.116, 0, 0.009, g); void r; }
 /** Lo que apunta a algún sitio apunta hacia fuera, lo lleve en la mano que lo lleve (el taladro le apuntaba al pecho). `sd`: 1 la mano que se ve a la derecha, −1 la otra. */
-const outward = (k: O, g0: O, sd: number) => { const w = k.group(0, 0, 0, g0); w.rotation.y = sd > 0 ? 0 : PI; return w; };
+export const outward = (k: O, g0: O, sd: number) => { const w = k.group(0, 0, 0, g0); w.rotation.y = sd > 0 ? 0 : PI; return w; };
 /** Taladro sin cable, con la broca girando. */
 export function drill(k: O, o: O, sd = 1) { const g0 = outward(k, o, sd), g = k.group(0, 0.03, 0, g0); k.box(0.036, 0.1, 0.044, 0x2a2d36, -0.012, -0.03, 0, 0.012, g).rotation.z = -0.14; k.box(0.082, 0.036, 0.062, GOLD, -0.018, -0.092, 0, 0.01, g); [-1, 1].forEach((f) => painted(k.box(0.05, 0.012, 0.003, INK, -0.018, -0.092, 0.032 * f, 0.002, g))); const b = k.cyl(0.034, 0.034, 0.12, GOLD, 0.006, 0.05, 0, g, 24); b.rotation.z = PI / 2; const n = k.cyl(0.018, 0.028, 0.044, 0x2a2d36, 0.086, 0.05, 0, g, 18); n.rotation.z = -PI / 2; k.box(0.012, 0.026, 0.016, RED, 0.014, 0.006, 0, 0.004, g); [-1, 1].forEach((f) => [-0.03, -0.018, -0.006].forEach((x) => painted(k.box(0.005, 0.03, 0.003, INK, x, 0.052, 0.0335 * f, 0.001, g))));
   const q = k.group(0.11, 0.08, 0, g0), t0 = k.group(0, 0, 0, q); k.cyl(0.0052, 0.0052, 0.075, STEEL, 0.034, 0, 0, t0, 6).rotation.z = PI / 2; [0, 1, 2].forEach((i) => { const f = painted(k.box(0.005, 0.0125, 0.004, 0x7a808c, 0.014 + i * 0.02, 0, 0.0045, 0.001, t0)); f.rotation.z = 0.5; }); g0.userData.live = (t: number) => { t0.rotation.x = t * 40; q.position.y = 0.08 + 0.0016 * Math.sin(t * 90); }; g0.userData.live(0.2, 0.2); }

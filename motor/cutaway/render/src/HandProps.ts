@@ -8,6 +8,7 @@ import { bow } from "./Pieces3";
 import { cloudShape } from "./FxShapes";
 import { has } from "./upgrades";
 import { painted } from "./FoodProps";
+import { BUZZING, buzz, handScreen, type HandScreen } from "./PhoneArt";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -124,14 +125,14 @@ export function steamPuff(g: O, i: number): THREE.Mesh {
 
 // ------------------------------------------------------------------------------------------------ 25-12-2026: los que a la distancia del plano no se leían
 /** MÓVIL, un tercio más grande y con la pantalla dibujada: `on` = con sus mensajes; `light` = linterna encendida (destello con rayos); `dead` = pila roja vacía. */
-export function phone(k: O, g: O, mode: "on" | "light" | "dead") {
-  const body = mode === "on" ? 0x2b3344 : 0x20232c; k.box(0.112, 0.216, 0.02, body, 0, 0, 0, 0.018, g); k.box(0.004, 0.034, 0.012, 0x8a92a4, 0.058, 0.035, 0, 0.002, g);
+export function phone(k: O, g0: O, mode: HandScreen) {
+  const body = mode === "dead" || mode === "light" ? 0x20232c : 0x2b3344, g = k.group(0, 0, 0, g0); k.box(0.112, 0.216, 0.02, body, 0, 0, 0, 0.018, g); k.box(0.004, 0.034, 0.012, 0x8a92a4, 0.058, 0.035, 0, 0.002, g);
   k.box(0.118, 0.222, 0.012, mode === "dead" ? 0x596275 : 0x3b86e8, 0, 0, -0.0085, 0.02, g); k.box(0.05, 0.05, 0.008, 0x1d2433, -0.024, 0.072, -0.0165, 0.012, g); [[-0.035, 0.083], [-0.013, 0.061]].forEach(([x, y]) => { k.ball(0.0115, 0xe6eefa, x, y, -0.021, g).scale.z = 0.35; });   // la funda y las cámaras: al hablar se le ve la espalda
-  const m = art(`movil-${mode}`, (c) => { const W = 256; c.fillStyle = mode === "dead" ? "#07080c" : mode === "light" ? "#26344f" : "#7fd2ff"; c.fillRect(0, 0, W, W);
-    if (mode === "on") { c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, 34); [[26, 58, 130, "#ffffff"], [100, 106, 130, "#48c866"], [26, 154, 150, "#ffffff"], [120, 202, 110, "#48c866"]].forEach(([x, y, w, col]) => { c.fillStyle = String(col); c.beginPath(); c.roundRect?.(Number(x), Number(y), Number(w), 36, 15); c.fill(); }); c.fillStyle = "#1d2433"; c.fillRect(100, 13, 56, 9); }
-    else if (mode === "dead") { c.strokeStyle = "#ff3b3b"; c.lineWidth = 13; c.strokeRect(62, 92, 118, 72); c.fillStyle = "#ff3b3b"; c.fillRect(184, 112, 15, 32); c.fillRect(74, 104, 20, 48); }
-    else { c.fillStyle = "#ffe27a"; c.beginPath(); c.arc(128, 118, 34, 0, 7); c.fill(); c.strokeStyle = "#ffe27a"; c.lineWidth = 11; for (let i = 0; i < 8; i++) { const a = (i * PI) / 4; c.beginPath(); c.moveTo(128 + Math.cos(a) * 48, 118 + Math.sin(a) * 48); c.lineTo(128 + Math.cos(a) * 70, 118 + Math.sin(a) * 70); c.stroke(); } } });
-  sticker(g, m, 0.096, 0.188, 0, 0, 0.0112);
+  const m = new THREE.MeshBasicMaterial({ map: handScreen(mode), toneMapped: false }), q = sticker(g, m, 0.096, 0.188, 0, 0, 0.0112); q.userData.noInk = true;
+  if (!BUZZING.has(mode)) return;
+  const zz = k.group(0, 0, 0, g0), b = new THREE.MeshBasicMaterial({ color: mode === "call" ? 0xffd23a : 0xff7a2f, toneMapped: false });   // suena: tiembla en la mano y le salen dos arcos a cada lado
+  [-1, 1].forEach((s) => [0.086, 0.114].forEach((x, i) => { const a = 0.62 + i * 0.12, r = 0.05 + i * 0.022, e = new THREE.Mesh(new THREE.TorusGeometry(r, 0.0062, 8, 16, a * 2), b); e.position.set(s * (x - r), 0.045, 0.012); e.rotation.z = (s > 0 ? 0 : PI) - a; zz.add(e); }));
+  g.userData.live = (t: number) => { const on = buzz(t); g.rotation.z = on * 0.085 * Math.sin(t * 71); g.position.x = on * 0.0045 * Math.sin(t * 83); zz.visible = on > 0; zz.scale.setScalar(1 + 0.1 * on * Math.abs(Math.sin(t * 24))); }; g.userData.live(0);
 }
 /** TARJETA: casi el doble, con su banda, su chip, los números en relieve y el brillo en diagonal. */
 export function card(k: O, g: O) {

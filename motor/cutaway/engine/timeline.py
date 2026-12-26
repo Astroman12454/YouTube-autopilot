@@ -72,6 +72,9 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
     dress(ep, scenes)
     from . import phone
     phone.apply(scenes)   # `"phone"`: su mano con el móvil, viva (25-12-2026)
+    phone.in_hand(scenes, fps)   # y el que lleva en la mano enseña lo que dice la frase (26-12-2026)
+    from . import roles
+    roles.apply(ep, scenes, fps)   # el cartero, con su gorra (26-12-2026)
     from . import gags
     gags.apply(ep, scenes, fps)   # gags de dibujos que pide la propia frase (19-12-2026)
     from . import daylight
