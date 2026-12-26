@@ -43,12 +43,19 @@ concurrency:   # 20-12-2026: uno por episodio (antes todos en fila: una producci
   cancel-in-progress: false
 
 jobs:
-  render:
+  # RENDER REPARTIDO (26-12-2026). Dibujar un vídeo de 50 s cuesta de 38 a 80 min según la máquina que toque (1,4 o 2,8 s por fotograma) y ese día cinco
+  # se quedaron a medias al cumplirse la hora. Ahora: `prep` (voz, planos y sonido) → `part` (cuatro máquinas a la vez, un tramo de imagen cada una) →
+  # `render` (une los tramos sin recodificar, mezcla, controla y guarda). Si un tramo falla, `render` lo dibuja él: el vídeo sale igual, solo más tarde.
+  prep:
     runs-on: ubuntu-24.04   # fijado (10-12-2026): ubuntu-latest pasó a 26.04 y ahí apt no encuentra ffmpeg
     defaults:
       run:
         working-directory: motor
-    timeout-minutes: 150   # el límite solo corta un render colgado (26-12-2026: los más largos pasan de la hora)
+    timeout-minutes: 30
+    outputs:
+      episode: ${{ steps.pick.outputs.episode }}
+      id: ${{ steps.pick.outputs.id }}
+      parts: ${{ steps.prep.outputs.parts }}
     env:
       GEMINI_API_KEY: ${{ inputs.key == 'pruebas' && secrets.GEMINI_API_KEY_PRUEBAS || (inputs.key != 'pruebas' && secrets.GEMINI_API_KEY || '') }}   # una prueba nunca cae en la clave de verdad
       PYTHONUNBUFFERED: "1"
@@ -58,15 +65,168 @@ jobs:
           fetch-depth: 2
           ref: ${{ inputs.ref }}
 
-      - name: Episodios a renderizar
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            motor/cutaway/requirements.txt
+            motor/cutaway/requirements-align.txt
+
+      - name: FFmpeg
+        run: |
+          sudo rm -f /var/lib/man-db/auto-update
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+
+      - name: Caché de paquetes Python instalados (11-12-2026, la instalación tardaba ~47 s en cada render)
+        id: pycache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.pythonLocation }}
+          key: pyenv-${{ runner.os }}-${{ env.pythonLocation }}-${{ hashFiles('motor/cutaway/requirements.txt', 'motor/cutaway/requirements-align.txt') }}
+
+      - name: Dependencias Python
+        if: steps.pycache.outputs.cache-hit != 'true'
+        run: |
+          pip install -r cutaway/requirements.txt
+          pip install -r cutaway/requirements-align.txt || echo "::warning::sin alineación forzada (se usará Whisper)"
+
+      - uses: actions/setup-node@v4
+        if: inputs.tests != false
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: motor/cutaway/render/package-lock.json
+
+      - name: Dependencias del render
+        if: inputs.tests != false   # aquí no se dibuja: solo las usan las pruebas
+        working-directory: motor/cutaway/render
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+
+      - name: Caché de modelos (Whisper y Kokoro)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/orynax/models
+          key: models-v3
+
+      - name: Pruebas del motor
+        if: inputs.tests != false
+        run: python -m pytest cutaway/tests -q
+
+      - name: Episodio a renderizar
         id: pick
         run: |
-          if [ -n "${{ inputs.episode }}" ]; then
-            echo "list=${{ inputs.episode }}" >> "$GITHUB_OUTPUT"
-          else
-            L=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'motor/episodes/*.json' | sed 's#^motor/##' | tr '\n' ' ')
-            echo "list=$L" >> "$GITHUB_OUTPUT"
-          fi
+          EP="${{ inputs.episode }}"
+          echo "episode=$EP" >> "$GITHUB_OUTPUT"
+          echo "id=$(basename "$EP" .json)" >> "$GITHUB_OUTPUT"
+
+      - name: Voz, planos y sonido
+        id: prep
+        env:
+          CUTAWAY_MACHINES: "4"
+        run: |
+          D="/tmp/pub/${{ steps.pick.outputs.id }}"; mkdir -p "$D"
+          python -m cutaway.engine.run "${{ steps.pick.outputs.episode }}" --voice "${{ inputs.voice || 'auto' }}" --out "$D" --stage prep || echo "::warning::${{ steps.pick.outputs.id }}: no se pudo preparar (ver run.log.jsonl)"
+          echo "parts=$(python -c "import json,os; p='$D/parts.json'; print(json.dumps(list(range(len(json.load(open(p))))) if os.path.exists(p) else []))")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prep-${{ steps.pick.outputs.id }}
+          path: /tmp/pub
+          retention-days: 3
+          compression-level: 1
+
+  part:
+    needs: prep
+    if: ${{ needs.prep.outputs.parts != '[]' }}
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: motor
+    timeout-minutes: 60
+    continue-on-error: true   # un tramo que falla no tumba el vídeo: lo dibuja `render`
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.prep.outputs.parts) }}
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          ref: ${{ inputs.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            motor/cutaway/requirements.txt
+            motor/cutaway/requirements-align.txt
+
+      - name: Caché de paquetes Python instalados (11-12-2026, la instalación tardaba ~47 s en cada render)
+        id: pycache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.pythonLocation }}
+          key: pyenv-${{ runner.os }}-${{ env.pythonLocation }}-${{ hashFiles('motor/cutaway/requirements.txt', 'motor/cutaway/requirements-align.txt') }}
+
+      - name: Dependencias Python
+        if: steps.pycache.outputs.cache-hit != 'true'
+        run: |
+          pip install -r cutaway/requirements.txt
+          pip install -r cutaway/requirements-align.txt || echo "::warning::sin alineación forzada (se usará Whisper)"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: motor/cutaway/render/package-lock.json
+
+      - name: Dependencias del render
+        working-directory: motor/cutaway/render
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: prep-${{ needs.prep.outputs.id }}
+          path: /tmp/pub
+
+      - name: Dibujar el tramo
+        env:
+          CUTAWAY_CONCURRENCY: "1"   # una pestaña por Chrome (varias pestañas rompen el WebGL por software)
+          CUTAWAY_PROCS: "1"         # 11-12-2026: repartir en 4 Chrome de la misma máquina fue MÁS lento (1073 s frente a 744 s): se reparte en máquinas
+        run: python -m cutaway.engine.run "${{ needs.prep.outputs.episode }}" --out "/tmp/pub/${{ needs.prep.outputs.id }}" --stage part --part ${{ matrix.part }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ needs.prep.outputs.id }}-${{ matrix.part }}
+          path: /tmp/pub/${{ needs.prep.outputs.id }}/parts/p${{ matrix.part }}.mp4
+          retention-days: 3
+          compression-level: 0
+
+  render:
+    needs: [prep, part]
+    if: ${{ !cancelled() && needs.prep.result == 'success' }}
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: motor
+    timeout-minutes: 150   # el límite solo corta uno colgado: si faltan tramos, los dibuja aquí
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          ref: ${{ inputs.ref }}
 
       - uses: actions/setup-python@v5
         with:
@@ -114,24 +274,29 @@ jobs:
             ~/.cache/orynax/models
           key: models-v3
 
-      - name: Pruebas del motor
-        if: inputs.tests != false
-        run: python -m pytest cutaway/tests -q
+      - uses: actions/download-artifact@v4
+        with:
+          name: prep-${{ needs.prep.outputs.id }}
+          path: /tmp/pub
 
-      - name: Render
+      - uses: actions/download-artifact@v4
+        if: ${{ needs.prep.outputs.parts != '[]' }}
+        continue-on-error: true
+        with:
+          pattern: part-${{ needs.prep.outputs.id }}-*
+          path: /tmp/pub/${{ needs.prep.outputs.id }}/parts
+          merge-multiple: true
+
+      - name: Unir, mezclar y controlar
         env:
           CUTAWAY_CONCURRENCY: "1"   # una pestaña por Chrome (varias pestañas rompen el WebGL por software)
-          CUTAWAY_PROCS: "1"         # 11-12-2026: repartir en 4 Chrome fue MÁS lento en el runner (1073 s frente a 744 s): un solo proceso
+          CUTAWAY_PROCS: "1"         # 11-12-2026: repartir en 4 Chrome de la misma máquina fue MÁS lento (1073 s frente a 744 s): se reparte en máquinas
         run: |
-          set -e
-          mkdir -p /tmp/pub
-          for EP in ${{ steps.pick.outputs.list }}; do
-            ID=$(basename "$EP" .json)
-            echo "::group::$ID"
-            python -m cutaway.engine.run "$EP" --voice "${{ inputs.voice || 'auto' }}" --out "/tmp/pub/$ID" || echo "::warning::$ID no pasó el control técnico (ver manifest.json)"
-            rm -f /tmp/pub/$ID/voice.wav /tmp/pub/$ID/music.wav /tmp/pub/$ID/voice_acted.wav
-            echo "::endgroup::"
-          done
+          D="/tmp/pub/${{ needs.prep.outputs.id }}"
+          if [ -f "$D/state.pkl" ]; then
+            python -m cutaway.engine.run "${{ needs.prep.outputs.episode }}" --out "$D" --stage finish || echo "::warning::${{ needs.prep.outputs.id }} no pasó el control técnico (ver manifest.json)"
+          fi
+          rm -rf "$D/parts" "$D/parts.json" "$D/state.pkl" "$D/voice.wav" "$D/music.wav" "$D/voice_acted.wav"
 
       - name: Guardar en la rama renders
         run: |

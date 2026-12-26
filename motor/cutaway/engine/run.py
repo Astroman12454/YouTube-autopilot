@@ -442,7 +442,7 @@ def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: flo
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(dest)], check=True, timeout=1800)
 
 
-def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool = True, frames: str | None = None) -> dict:
+def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool = True, frames: str | None = None, stage: str = "all") -> dict:
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     log = RunLogger(out)
@@ -529,9 +529,79 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
                 "voice_engine": engine, "alignment": method, "alignment_match": getattr(word_times, "match", None), "duration_s": round(tl["duration_s"], 2),
                 "scenes": [{"id": s["id"], "start_s": round(s["start"] / FPS, 2), "seconds": round(s["frames"] / FPS, 2)} for s in tl["scenes"]],
                 "sources": ep["sources"], "claims": ep["claims"], "metadata": ep.get("metadata", {}), "synthetic_media": True}
+    st = {"ep": ep, "tl": tl, "manifest": manifest, "engine": engine, "method": method, "voice": Path(voice_wav), "music": Path(music_wav), "sfx": Path(sfx_wav) if sfx_wav else None}
+    if stage == "prep":   # render repartido (26-12-2026): esta máquina deja todo listo; otras dibujan los tramos y la última lo monta
+        import pickle
+        (out / "state.pkl").write_bytes(pickle.dumps(st)); (out / "parts.json").write_text(json.dumps(cut_parts(props, int(os.environ.get("CUTAWAY_MACHINES", 4)))), encoding="utf-8")
+        return manifest
+    return finish(st, out, log, frames, do_render)
+
+
+def cut_parts(props: dict, n: int) -> list[list[int]]:
+    """Tramos [primer fotograma, último] para dibujar el vídeo en `n` máquinas a la vez: parecidos de largo y cortados siempre donde empieza una
+    escena (ahí la transición tapa el cambio y nada de lo que se recuerda de un fotograma a otro pasa de un tramo al siguiente)."""
+    total, starts = int(props["total_frames"]), sorted({int(s["start"]) for s in props["scenes"]})
+    cuts = [0]
+    for i in range(1, n):
+        ideal = total * i / n; near = [f for f in starts if cuts[-1] + 45 < f < total - 45]
+        if near:
+            cuts.append(min(near, key=lambda f: abs(f - ideal)))
+    cuts = sorted(set(cuts)) + [total]
+    return [[x, y - 1] for x, y in zip(cuts, cuts[1:])]
+
+
+def render_part(out: Path, i: int) -> int:
+    """Dibuja el tramo `i` de lo que dejó `--stage prep` (una máquina por tramo) → parts/p<i>.mp4."""
+    out = Path(out).resolve(); parts = json.loads((out / "parts.json").read_text(encoding="utf-8"))
+    if i >= len(parts):
+        print(f"tramo {i}: no hace falta ({len(parts)} tramos)"); return 0
+    d = out / "parts"; d.mkdir(exist_ok=True); log = RunLogger(d); t0 = time.time(); a, b = parts[i]
+    _photos_here(out, log)
+    render(out / "props.json", d / f"p{i}.mp4", log, f"{a}-{b}")
+    log.log("part_done", part=i, frames=b - a + 1, seconds=round(time.time() - t0, 1))
+    return 0
+
+
+def _photos_here(out: Path, log: RunLogger) -> None:
+    """Las fotos reales que pida el episodio viven junto al motor, no en `out`: en otra máquina hay que traerlas otra vez (el humor no lleva)."""
+    import pickle
+    from . import photos
+    ep = pickle.loads((out / "state.pkl").read_bytes())["ep"]
+    if any(True for _ in photos._graphics(ep)):
+        photos.fetch(ep, log)
+
+
+def join_parts(out: Path, dest: Path, log: RunLogger) -> bool:
+    """Une los tramos dibujados en otras máquinas (sin recodificar). El que falte o llegue corto se dibuja aquí: el vídeo sale igual, solo tarda más."""
+    f, d = out / "parts.json", out / "parts"
+    if not f.exists():
+        return False
+    d.mkdir(exist_ok=True); parts, redone, t0 = json.loads(f.read_text(encoding="utf-8")), [], time.time()
+    _photos_here(out, log)
+    for i, (a, b) in enumerate(parts):
+        p = d / f"p{i}.mp4"
+        if not p.exists() or n_frames(p) != b - a + 1:
+            redone.append(i); render(out / "props.json", p, log, f"{a}-{b}")
+    lst = d / "list.txt"; lst.write_text("".join(f"file '{d / f'p{i}.mp4'}'\n" for i in range(len(parts))), encoding="utf-8")
+    ok = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(dest)]).returncode == 0
+    ok = ok and n_frames(dest) == int(json.loads((out / "props.json").read_text(encoding="utf-8"))["total_frames"])
+    log.log("parts_joined", parts=len(parts), redone=redone, ok=ok, seconds=round(time.time() - t0, 1))
+    return ok
+
+
+def n_frames(video: Path) -> int:
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", str(video)], capture_output=True, text=True)
+    return int(r.stdout.strip().strip(",") or 0) if r.returncode == 0 else 0
+
+
+def finish(st: dict, out: Path, log: RunLogger, frames: str | None = None, do_render: bool = True) -> dict:
+    """La imagen (dibujada aquí o en varias máquinas), la mezcla, el control y la ficha del vídeo."""
+    ep, tl, manifest, engine, method, voice_wav, music_wav, sfx_wav = (st[k] for k in ("ep", "tl", "manifest", "engine", "method", "voice", "music", "sfx"))
+    props_path = out / "props.json"
     if do_render:
         silent = out / "silent.mp4"
-        render(props_path, silent, log, frames)
+        if frames or not join_parts(out, silent, log):
+            render(props_path, silent, log, frames)
         if ep.get("look", "clean") == "ink":   # acabado de tinta y papel, aplicado con ffmpeg (barato) tras Remotion
             from cutaway.engine import ink
             t_ink = time.time()
@@ -605,13 +675,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--voice", default="auto", choices=["auto", "gemini", "kokoro", "silence"])
     ap.add_argument("--no-render", action="store_true")
     ap.add_argument("--frames", default=None)
+    ap.add_argument("--stage", default="all", choices=["all", "prep", "part", "finish"], help="render repartido en varias máquinas: prep (voz, planos, sonido) → part (un tramo de imagen) → finish (unir, mezclar, controlar)")
+    ap.add_argument("--part", type=int, default=0)
     a = ap.parse_args(argv)
     ep_path = Path(a.episode)
     out = Path(a.out) if a.out else ROOT / "out" / ep_path.stem
+    if a.stage == "part":
+        return render_part(out, a.part)
     if shutil.which("npx") is None and not a.no_render:
         print("Falta Node/npx para renderizar", file=sys.stderr)
         return 2
-    m = produce(ep_path, out, a.voice, not a.no_render, a.frames)
+    if a.stage == "finish":
+        import pickle
+        m = finish(pickle.loads((out / "state.pkl").read_bytes()), out.resolve(), RunLogger(out))
+    else:
+        m = produce(ep_path, out, a.voice, not a.no_render, a.frames, a.stage)
     ok = m.get("qa", {}).get("passed", True)
     print(json.dumps({"episode": m["episode_id"], "duration_s": m["duration_s"], "voice": m["voice_engine"], "qa_passed": ok}))
     return 0 if ok else 1

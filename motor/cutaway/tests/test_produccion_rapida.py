@@ -20,7 +20,7 @@ def test_tests_run_in_parallel_and_still_gate_the_publication():
     assert any("pytest cutaway/tests" in r for r in steps)             # …que siguen corriendo enteras, en otra máquina
     assert set(jobs["gate"]["needs"]) == {"check", "render", "pruebas"} and "needs.pruebas.result == 'success'" in jobs["gate"]["if"]   # y sin pruebas verdes no se publica
     rn = _load("cutaway-render.yml")
-    step = next(s for s in rn["jobs"]["render"]["steps"] if s.get("name") == "Pruebas del motor")
+    step = next(s for s in rn["jobs"]["prep"]["steps"] if s.get("name") == "Pruebas del motor")
     assert step["if"] == "inputs.tests != false"                       # a mano o desde las pruebas automáticas, como siempre
 
 
@@ -69,3 +69,46 @@ def test_un_render_ya_hecho_se_programa_sin_repetirlo():
     lote = WF / "lanzar-lote.yml"
     if lote.exists():
         q = lote.read_text(encoding="utf-8"); assert "solo_publicar" in q and "buffer_check.py" in q
+
+
+def test_el_video_se_dibuja_en_varias_maquinas_a_la_vez():
+    """26-12-2026: con guiones de 50 s, cinco renders seguidos se quedaron a medias al cumplirse la hora (según la máquina, 1,4 o 2,8 s por fotograma)."""
+    rn = _load("cutaway-render.yml")["jobs"]
+    assert set(rn) == {"prep", "part", "render"} and rn["part"]["needs"] == "prep" and rn["render"]["needs"] == ["prep", "part"]
+    assert rn["part"]["continue-on-error"] is True and rn["part"]["strategy"]["fail-fast"] is False   # un tramo que falla no tumba el vídeo…
+    assert "!cancelled()" in rn["render"]["if"] and "part" not in rn["render"]["if"].replace("needs.prep", "")   # …lo dibuja el último trabajo
+    assert "GEMINI_API_KEY" in rn["prep"]["env"] and "GEMINI_API_KEY" not in rn["part"]["env"]          # la voz se pide una sola vez
+    last = "\n".join(s.get("run", "") for s in rn["render"]["steps"])
+    assert "--stage finish" in last and "state.pkl" in last and last.index("rm -rf") < last.index("push_renders.py")   # lo de paso no acaba en `renders`
+
+
+def test_tramos_enteros_sin_huecos_y_cortados_en_un_cambio_de_escena():
+    from cutaway.engine.run import cut_parts
+    starts = [0, 146, 343, 488, 637, 790, 1055, 1200]
+    props = {"total_frames": 1382, "scenes": [{"start": s} for s in starts]}
+    parts = cut_parts(props, 4)
+    assert parts[0][0] == 0 and parts[-1][1] == 1381 and all(b + 1 == c for (_, b), (c, _) in zip(parts, parts[1:]))
+    assert all(a in starts for a, _ in parts) and max(b - a for a, b in parts) < 1382 * 0.36
+    assert cut_parts({"total_frames": 200, "scenes": [{"start": 0}]}, 4) == [[0, 199]]                    # una sola escena: un tramo
+
+
+def test_el_que_falta_se_dibuja_y_se_unen_todos(tmp_path, monkeypatch):
+    import json
+    import pickle
+    from cutaway.engine import run
+    (tmp_path / "parts").mkdir(); (tmp_path / "parts.json").write_text("[[0, 9], [10, 19]]"); (tmp_path / "props.json").write_text(json.dumps({"total_frames": 20}))
+    (tmp_path / "state.pkl").write_bytes(pickle.dumps({"ep": {"scenes": []}}))
+    size = {}
+    def draw(props, out, log, frames=None):
+        a, b = map(int, frames.split("-")); out.write_bytes(b"v"); size[out.name] = b - a + 1
+    (tmp_path / "parts" / "p0.mp4").write_bytes(b"v"); size["p0.mp4"] = 10
+    monkeypatch.setattr(run, "render", draw); monkeypatch.setattr(run, "n_frames", lambda p: size.get(p.name, sum(size.values()) if p.exists() else 0))
+    def concat(cmd, **k):
+        Path(cmd[-1]).write_bytes(b"v"); return type("R", (), {"returncode": 0})()
+    monkeypatch.setattr(run.subprocess, "run", concat)
+    seen = []
+    class Log:
+        def log(self, ev, **d): seen.append((ev, d))
+    assert run.join_parts(tmp_path, tmp_path / "silent.mp4", Log()) and seen[-1][1]["redone"] == [1]
+    size["p1.mp4"] = 4   # llegó cortado: no cuadra con lo que tenía que durar y se repite
+    assert run.join_parts(tmp_path, tmp_path / "silent.mp4", Log()) and seen[-1][1]["redone"] == [1]
