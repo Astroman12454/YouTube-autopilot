@@ -48,7 +48,7 @@ jobs:
     defaults:
       run:
         working-directory: motor
-    timeout-minutes: 120   # 24-12-2026: todos los vídeos a 30 imágenes por segundo; el límite solo corta un render colgado (los más largos rondan 55–65 min)
+    timeout-minutes: 150   # el límite solo corta un render colgado (26-12-2026: los más largos pasan de la hora)
     env:
       GEMINI_API_KEY: ${{ inputs.key == 'pruebas' && secrets.GEMINI_API_KEY_PRUEBAS || (inputs.key != 'pruebas' && secrets.GEMINI_API_KEY || '') }}   # una prueba nunca cae en la clave de verdad
       PYTHONUNBUFFERED: "1"

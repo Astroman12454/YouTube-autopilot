@@ -350,6 +350,10 @@ def render_split(props: Path, out: Path, log: RunLogger, procs: int) -> bool:
 CAPTURE_Q = ["--jpeg-quality=95", "--crf=12"]
 
 
+# Tope de un render entero (26-12-2026): estaba en 1 h y ese día cuatro vídeos seguidos se quedaron a medias al cumplirla. Solo corta uno colgado.
+RENDER_MAX_S = 6900
+
+
 def render(props: Path, out: Path, log: RunLogger, frames: str | None = None) -> None:
     if frames is None and needs_webgl(props):
         t0 = time.time(); procs = int(os.environ.get("CUTAWAY_PROCS", min(4, os.cpu_count() or 1)))
@@ -369,12 +373,12 @@ def render(props: Path, out: Path, log: RunLogger, frames: str | None = None) ->
         cmd.append("--gl=swangle")
     t0 = time.time()
     try:
-        subprocess.run(cmd, cwd=RENDER, check=True, timeout=3600)
+        subprocess.run(cmd, cwd=RENDER, check=True, timeout=RENDER_MAX_S)
     except subprocess.CalledProcessError:
         # Chrome puede caerse por memoria («Target closed») con escenas de mucha gente: reintento con un solo hilo.
         log.log("render_retry", reason="browser_crash", concurrency=1)
         cmd = [c for c in cmd if not c.startswith("--concurrency=")] + ["--concurrency=1"]
-        subprocess.run(cmd, cwd=RENDER, check=True, timeout=3600)
+        subprocess.run(cmd, cwd=RENDER, check=True, timeout=RENDER_MAX_S)
     if needs_webgl(props) and "--concurrency=1" not in cmd:
         # WebGL por software con varias pestañas a la vez puede devolver fotogramas rotos (imagen repetida en bandas, 11-12-2026):
         # si aparece alguno se repite el render con una sola pestaña, que no los produce.
@@ -383,7 +387,7 @@ def render(props: Path, out: Path, log: RunLogger, frames: str | None = None) ->
         if bad:
             log.log("render_retry", reason="broken_frames", n=len(bad), first=bad[:5], concurrency=1)
             cmd = [c for c in cmd if not c.startswith("--concurrency=")] + ["--concurrency=1"]
-            subprocess.run(cmd, cwd=RENDER, check=True, timeout=5400)
+            subprocess.run(cmd, cwd=RENDER, check=True, timeout=RENDER_MAX_S)
     log.log("render_done", seconds=round(time.time() - t0, 1))
 
 
