@@ -1,41 +1,41 @@
 {
- "date": "en espera (26-12)",
- "launched": null,
+ "date": "2026-12-26",
+ "launched": "2026-12-26T08:56:50+00:00",
  "items": [
   {
    "episode": "episodes/2026-12-26-two-foot-villain-01-en.json",
    "slot": "13:00",
-   "sha": "22d99e17ca55d01479cdcc2650c949888baf69c1",
+   "sha": "75e4b5789eb2a56881ab8641014f7ad83e505e0d",
    "key": "pruebas"
   },
   {
    "episode": "episodes/2026-12-26-raccoon-proof-01-en.json",
    "slot": "15:00",
-   "sha": "22d99e17ca55d01479cdcc2650c949888baf69c1",
+   "sha": "75e4b5789eb2a56881ab8641014f7ad83e505e0d",
    "key": "pruebas"
   },
   {
    "episode": "episodes/2026-12-26-office-raccoon-01-en.json",
    "slot": "17:00",
-   "sha": "22d99e17ca55d01479cdcc2650c949888baf69c1",
+   "sha": "38d5deb0d4dc914d527f9e2e2f4a4b26804e330d",
    "key": "pruebas"
   },
   {
    "episode": "episodes/2026-12-26-trash-christmas-01-en.json",
    "slot": "18:00",
-   "sha": "22d99e17ca55d01479cdcc2650c949888baf69c1",
+   "sha": "75e4b5789eb2a56881ab8641014f7ad83e505e0d",
    "key": ""
   },
   {
    "episode": "episodes/2026-12-26-shelter-dog-01-en.json",
    "slot": "20:30",
-   "sha": "22d99e17ca55d01479cdcc2650c949888baf69c1",
+   "sha": "38d5deb0d4dc914d527f9e2e2f4a4b26804e330d",
    "key": ""
   },
   {
    "episode": "episodes/2026-12-26-cotton-candy-01-en.json",
    "slot": "23:00",
-   "sha": "22d99e17ca55d01479cdcc2650c949888baf69c1",
+   "sha": "38d5deb0d4dc914d527f9e2e2f4a4b26804e330d",
    "key": ""
   }
  ]
