@@ -1,0 +1,115 @@
+{
+  "episode_id": "2026-12-26-two-foot-villain-01-en",
+  "title": "I'm The Villain, But I'm Two Feet Tall",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.994,
+  "duration_s": 53.1,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.07
+    },
+    {
+      "id": "s2",
+      "start_s": 4.07,
+      "seconds": 2.9
+    },
+    {
+      "id": "s3",
+      "start_s": 6.97,
+      "seconds": 2.6
+    },
+    {
+      "id": "s4",
+      "start_s": 9.57,
+      "seconds": 3.37
+    },
+    {
+      "id": "s5",
+      "start_s": 12.93,
+      "seconds": 3.53
+    },
+    {
+      "id": "s6",
+      "start_s": 16.47,
+      "seconds": 3.63
+    },
+    {
+      "id": "s7",
+      "start_s": 20.1,
+      "seconds": 3.13
+    },
+    {
+      "id": "s8",
+      "start_s": 23.23,
+      "seconds": 3.6
+    },
+    {
+      "id": "s9",
+      "start_s": 26.83,
+      "seconds": 4.77
+    },
+    {
+      "id": "s10",
+      "start_s": 31.6,
+      "seconds": 3.33
+    },
+    {
+      "id": "s11",
+      "start_s": 34.93,
+      "seconds": 1.4
+    },
+    {
+      "id": "s12",
+      "start_s": 36.33,
+      "seconds": 4.33
+    },
+    {
+      "id": "s13",
+      "start_s": 40.67,
+      "seconds": 3.4
+    },
+    {
+      "id": "s14",
+      "start_s": 44.07,
+      "seconds": 3.67
+    },
+    {
+      "id": "s15",
+      "start_s": 47.73,
+      "seconds": 5.37
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 6.7,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 99.1,
+      "local_moving_pct": 97.5,
+      "dead_pct": 0.9,
+      "longest_dead_s": 0.13,
+      "moving_area_pct": 18.2,
+      "composition_change_s": 1.43,
+      "hard_cuts": 6
+    },
+    "duration_s": 53.1,
+    "lufs": -14.3,
+    "size_mb": 44.7
+  },
+  "commit": "b34972d823421d882f69d3262b925eda79b3daea",
+  "audio_sync": {
+    "cuts": 14,
+    "on_beat_pct": 92.9,
+    "median_offset_ms": 39
+  }
+}
