@@ -1697,7 +1697,7 @@
       "id": "2026-12-26-cotton-candy-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 51927378058,
       "render": {
         "qa": "passed",
@@ -1715,7 +1715,18 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-26T21:57:21.000Z",
-        "publish_run": 51927378058
+        "publish_run": 51927378058,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhbXu-HsU0f/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7723688925079817511",
+          "youtube": "https://www.youtube.com/shorts/YXSnTaW3iJM"
+        }
       },
       "note": "Producción automática (GitHub) 23:00. QA superado (53.2 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
