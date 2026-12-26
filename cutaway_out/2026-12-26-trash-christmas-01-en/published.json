@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-26-trash-christmas-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2fa11e73b72b98a414601c",
+      "cover_s": 2.63
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2fa11e6a8dfd2bf72ed1e3",
+      "cover_s": 2.63
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2fa11f2b0a87107439477a",
+      "cover_s": 2.63
+    }
+  },
+  "due_at": "2026-12-26T16:57:26.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798283547/mayday/episodes/2026-12-26-trash-christmas-01-en/4d29ee01a06954fc0921.mp4"
+}
