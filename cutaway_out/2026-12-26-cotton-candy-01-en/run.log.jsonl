@@ -1,0 +1,14 @@
+{"ts": "2026-12-26T09:21:27", "event": "episode_valid", "episode": "2026-12-26-cotton-candy-01-en", "scenes": 15, "words": 146}
+{"ts": "2026-12-26T09:21:27", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-26T09:21:48", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-26T09:21:48", "event": "voice_pauses", "before_s": 88.44, "after_s": 57.66, "removed_s": 30.78, "longest_gap_s": 0.46}
+{"ts": "2026-12-26T09:21:48", "event": "voice_paced", "raw_s": 88.44, "tight_s": 57.66, "tempo": 1.1, "wps": 2.78}
+{"ts": "2026-12-26T09:21:56", "event": "subtitles_forced", "match": 0.986, "words": 146}
+{"ts": "2026-12-26T09:21:56", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-26T09:21:56", "event": "timeline", "method": "forced", "duration_s": 53.2, "cuts": [7.27, 11.17, 13.9, 16.4, 18.77, 22.53, 26.0, 27.93, 31.0, 35.37, 40.43, 42.7, 46.3, 50.27]}
+{"ts": "2026-12-26T09:21:56", "event": "mouth", "shapes": 14, "accents": 54}
+{"ts": "2026-12-26T09:21:57", "event": "comedy_music", "ok": true, "tunes": [[0.0, "patitas"]], "stings": [[2.05, "amor"], [8.417, "intriga"], [26.05, "tada"], [33.45, "dun"], [40.433, "arpa"], [49.417, "fail"]]}
+{"ts": "2026-12-26T09:21:59", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-26T09:59:42", "event": "render_done", "seconds": 2263.6}
+{"ts": "2026-12-26T09:59:51", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 145, "covered": 18, "worst_db": 4.3, "now_db": 6.9}, "far": [], "echo": ["hall", "hard"]}
+{"ts": "2026-12-26T10:01:36", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 98.2, "local_moving_pct": 93.0, "dead_pct": 1.8, "longest_dead_s": 0.1, "moving_area_pct": 20.7, "composition_change_s": 1.27, "hard_cuts": 10}, "duration_s": 53.2, "lufs": -14.1, "size_mb": 51.9}

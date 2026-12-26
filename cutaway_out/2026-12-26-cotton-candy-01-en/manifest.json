@@ -1,0 +1,115 @@
+{
+  "episode_id": "2026-12-26-cotton-candy-01-en",
+  "title": "I Washed My Cotton Candy",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.986,
+  "duration_s": 53.2,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 7.27
+    },
+    {
+      "id": "s2",
+      "start_s": 7.27,
+      "seconds": 3.9
+    },
+    {
+      "id": "s3",
+      "start_s": 11.17,
+      "seconds": 2.73
+    },
+    {
+      "id": "s4",
+      "start_s": 13.9,
+      "seconds": 2.5
+    },
+    {
+      "id": "s5",
+      "start_s": 16.4,
+      "seconds": 2.37
+    },
+    {
+      "id": "s6",
+      "start_s": 18.77,
+      "seconds": 3.77
+    },
+    {
+      "id": "s7",
+      "start_s": 22.53,
+      "seconds": 3.47
+    },
+    {
+      "id": "s8",
+      "start_s": 26.0,
+      "seconds": 1.93
+    },
+    {
+      "id": "s9",
+      "start_s": 27.93,
+      "seconds": 3.07
+    },
+    {
+      "id": "s10",
+      "start_s": 31.0,
+      "seconds": 4.37
+    },
+    {
+      "id": "s11",
+      "start_s": 35.37,
+      "seconds": 5.07
+    },
+    {
+      "id": "s12",
+      "start_s": 40.43,
+      "seconds": 2.27
+    },
+    {
+      "id": "s13",
+      "start_s": 42.7,
+      "seconds": 3.6
+    },
+    {
+      "id": "s14",
+      "start_s": 46.3,
+      "seconds": 3.97
+    },
+    {
+      "id": "s15",
+      "start_s": 50.27,
+      "seconds": 2.93
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 7.77,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 98.2,
+      "local_moving_pct": 93.0,
+      "dead_pct": 1.8,
+      "longest_dead_s": 0.1,
+      "moving_area_pct": 20.7,
+      "composition_change_s": 1.27,
+      "hard_cuts": 10
+    },
+    "duration_s": 53.2,
+    "lufs": -14.1,
+    "size_mb": 51.9
+  },
+  "commit": "38d5deb0d4dc914d527f9e2e2f4a4b26804e330d",
+  "audio_sync": {
+    "cuts": 14,
+    "on_beat_pct": 64.3,
+    "median_offset_ms": 52
+  }
+}
