@@ -3,6 +3,7 @@
  *  Mismas reglas que FoodProps.ts: metros antes del ×1,7, +y arriba, +z hacia la cámara, el puño en el origen; lo que se mueve solo, en `userData.live(t, bt)` de un hijo directo. */
 import * as THREE from "three";
 import { cut, painted, tube, turn } from "./FoodProps";
+import { fine } from "./Hd";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -11,13 +12,13 @@ const PI = Math.PI, rnd = (n: number) => { const x = Math.sin(n * 91.3458 + 47.1
 const shade = (c: number, k: number) => new THREE.Color(c).multiplyScalar(k).getHex();
 /** Letras sobre la pieza, con fondo transparente si no se dice color. */
 export function inked(g: O, lines: string[], w: number, h: number, x: number, y: number, z: number, ink = "#3a2416", o: { bg?: string; edge?: string; rot?: number; px?: number } = {}) {
-  const cv = document.createElement("canvas"); cv.width = 512; cv.height = Math.round((512 * h) / w); const c = cv.getContext("2d")!; if (o.bg) { c.fillStyle = o.bg; c.fillRect(0, 0, 512, cv.height); } c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round"; const rh = cv.height / lines.length;
+  const cv = document.createElement("canvas"); cv.width = 512; const CH = (cv.height = Math.round((512 * h) / w)); fine(cv); const c = cv.getContext("2d")!; if (o.bg) { c.fillStyle = o.bg; c.fillRect(0, 0, 512, CH); } c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round"; const rh = CH / lines.length;
   lines.forEach((t, i) => { c.font = "900 200px Montserrat, Arial"; const px = Math.min(rh * (o.px ?? 0.92), (200 * 480) / (c.measureText(t).width || 200)); c.font = `900 ${px}px Montserrat, Arial`; const yy = rh * (i + 0.53); if (o.edge) { c.lineWidth = px * 0.17; c.strokeStyle = o.edge; c.strokeText(t, 256, yy); } c.fillStyle = ink; c.fillText(t, 256, yy); });
   const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map, toneMapped: false, transparent: !o.bg, depthWrite: !!o.bg })); m.position.set(x, y, z); if (o.rot) m.rotation.z = o.rot; m.userData.noInk = true; m.renderOrder = 2; g.add(m); return m;
 }
 /** Un dibujo plano pegado a la pieza (cubitos de hielo, la flor del abanico): sin línea de tinta, que a esa distancia eran manchas negras. */
 export function drawn(g: O, w: number, h: number, x: number, y: number, z: number, draw: (c: CanvasRenderingContext2D, W: number, H: number) => void, geo?: THREE.BufferGeometry) {
-  const cv = document.createElement("canvas"); cv.width = 384; cv.height = Math.round((384 * h) / w); draw(cv.getContext("2d")!, cv.width, cv.height); const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
+  const cv = document.createElement("canvas"); cv.width = 384; const CH = (cv.height = Math.round((384 * h) / w)); fine(cv); draw(cv.getContext("2d")!, 384, CH); const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
   const m = new THREE.Mesh(geo ?? new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map, toneMapped: false, transparent: true, depthWrite: false })); m.position.set(x, y, z); m.userData.noInk = true; m.renderOrder = 2; g.add(m); return m;
 }
 /** Cubitos de hielo: cuadrados blandos con su cara clara, su sombra y su brillo. */

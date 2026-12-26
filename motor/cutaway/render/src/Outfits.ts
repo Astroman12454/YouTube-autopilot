@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { castMaterials } from "./Cel";
 import { onTrunk, patch, trunkGeo, type Trunk } from "./Wear";
 import { necktie, ribbon, type Tailor } from "./Roles";
+import { fine } from "./Hd";
 
 type P = THREE.Object3D;
 type Wearing = { kind?: string; c1?: string; c2?: string; num?: string; scarf?: boolean; text?: string[] };
@@ -19,8 +20,8 @@ function jersey(k: Tailor, torso: P, T: Trunk, o: Wearing): P {
   k.mesh(trunkGeo(J, 0, 44, 26), c1, 0, 0, 0, 0.02, g); const ring = (y: number, w: number, c: number) => { const pts: THREE.Vector3[] = []; for (let i = 0; i < 40; i++) pts.push(onTrunk(J, (i / 40) * Math.PI * 2, y, 0.002).p); k.mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 64, w, 8, true), c, 0, 0, 0, 0.006, g); };
   ring(low + 0.012, 0.017, c2); ring(J.y1 - 0.075, 0.02, c2);
   [-1, 1].forEach((s) => k.mesh(patch(J, (v) => { const x = s * T.sx * J.r(low + 0.06 + 0.42 * v) * 0.86; return [low + 0.045 + 0.46 * v, Math.min(x, x + s * 0.034), Math.max(x, x + s * 0.034)]; }, 0.006, 4, 16), c2, 0, 0, 0, 0, g));   // franjas de los costados
-  const cv = document.createElement("canvas"); cv.width = cv.height = 256; const cx = cv.getContext("2d")!, n = (o.num ?? "1").slice(0, 2); cx.font = "900 210px Montserrat, Arial"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.lineJoin = "round"; cx.lineWidth = 26; cx.strokeStyle = `#${dark(c1, 0.35).toString(16).padStart(6, "0")}`; cx.fillStyle = o.c2 ?? "#ffffff";
-  const w = cx.measureText(n).width || 200, sq = Math.min(1, 218 / w); cx.setTransform(sq, 0, 0, 1, 128, 140); cx.strokeText(n, 0, 0); cx.fillText(n, 0, 0); const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace;
+  const cv = document.createElement("canvas"); cv.width = cv.height = 256; fine(cv); const cx = cv.getContext("2d")!, n = (o.num ?? "1").slice(0, 2); cx.font = "900 210px Montserrat, Arial"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.lineJoin = "round"; cx.lineWidth = 26; cx.strokeStyle = `#${dark(c1, 0.35).toString(16).padStart(6, "0")}`; cx.fillStyle = o.c2 ?? "#ffffff";
+  const w = cx.measureText(n).width || 200, sq = Math.min(1, 218 / w); cx.translate(128, 140); cx.scale(sq, 1); cx.strokeText(n, 0, 0); cx.fillText(n, 0, 0); const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace;
   [false, true].forEach((back) => { const m = new THREE.Mesh(patch(J, (v) => [0.2 + 0.27 * v, back ? 0.145 : -0.145, back ? -0.145 : 0.145], 0.005, 10, 10, back), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })); m.userData.noInk = true; m.renderOrder = 2; g.add(m); });
   if (o.scarf !== false) {   // bufanda a franjas: vuelta al cuello y dos caídas con flecos
     const R = T.sx * T.r(0.6) * 0.86, N = 14; for (let i = 0; i < N; i++) { const a = (i / N) * Math.PI * 2, t = k.mesh(new THREE.TorusGeometry(R, 0.058, 12, 6, (Math.PI * 2) / N + 0.01), i % 2 ? c2 : c1, 0, J.y1 - 0.035, 0.012, 0.008, g); t.rotation.set(Math.PI / 2, 0, a, "XYZ"); t.scale.set(1, 0.92, 1.05); }
@@ -30,7 +31,7 @@ function jersey(k: Tailor, torso: P, T: Trunk, o: Wearing): P {
 }
 /** LETRAS EN EL PECHO (26-12-2026, la camiseta de la reunión familiar): cada renglón lo más grande que cabe, con su borde; el primero manda. Sigue la curva del tronco. */
 export function chestText(g: P, J: Trunk, lines: string[], ink: string, edge: string, y0 = 0.2, h = 0.3, half = 0.15, back = false) {
-  const W = 512, H = Math.round((W * h) / (2 * half)), cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d")!; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
+  const W = 512, H = Math.round((W * h) / (2 * half)), cv = document.createElement("canvas"); cv.width = W; cv.height = H; fine(cv); const c = cv.getContext("2d")!; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
   const px = lines.map((t) => { c.font = "900 200px Montserrat, Arial"; return Math.min(H * 0.62, (200 * W * 0.94) / (c.measureText(t).width || 200)); }), sy = Math.min(1.7, (H * 0.95) / px.reduce((a, b) => a + b * 0.84, 0)); let y = (H - sy * px.reduce((a, b) => a + b * 0.84, 0)) / 2;   // cada renglón, de lado a lado; si sobra alto, letras más altas
   lines.forEach((t, i) => { const p = px[i], h2 = p * 0.84 * sy; c.font = `900 ${p}px Montserrat, Arial`; c.save(); c.translate(W / 2, y + h2 / 2 + p * 0.02 * sy); c.scale(1, sy); c.lineWidth = p * 0.15; c.strokeStyle = edge; c.strokeText(t, 0, 0); c.fillStyle = i ? "#ffffff" : ink; c.fillText(t, 0, 0); c.restore(); y += h2; });
   const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; const m = new THREE.Mesh(patch(J, (v) => [y0 + h * v, back ? half : -half, back ? -half : half], 0.005, 14, 12, back), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })); m.userData.noInk = true; m.renderOrder = 2; g.add(m); return m;

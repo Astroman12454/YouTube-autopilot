@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { buildCar, roofOf, slab, softShape } from "./Cars";
 import { turnsTo } from "./FaceLife";
+import { fine } from "./Hd";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -43,7 +44,7 @@ function pane(k: O, g: O, w: number, h: number, x: number, y: number, z: number,
 /** Lienzo pintado como material (azulejos de espejo, rejillas, dorsales): uno por dibujo, aunque la pieza se repita. */
 const PAINT = new Map<string, THREE.Material | null>();
 function painted(key: string, w: number, h: number, draw: (c: CanvasRenderingContext2D) => void): THREE.Material | null {
-  if (typeof document === "undefined") return null; if (PAINT.has(key)) return PAINT.get(key)!; PAINT.set(key, null); const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const c = cv.getContext("2d"); if (!c || !(c as unknown as { fillRect?: unknown }).fillRect) return null;
+  if (typeof document === "undefined") return null; if (PAINT.has(key)) return PAINT.get(key)!; PAINT.set(key, null); const cv = document.createElement("canvas"); cv.width = w; cv.height = h; fine(cv); const c = cv.getContext("2d"); if (!c || !(c as unknown as { fillRect?: unknown }).fillRect) return null;
   draw(c); const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; const m = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.62 }); PAINT.set(key, m); return m;
 }
 /** El mismo color visto por las dos caras (o solo por detrás), compartido: así las piezas repetidas se funden en una sola malla. */

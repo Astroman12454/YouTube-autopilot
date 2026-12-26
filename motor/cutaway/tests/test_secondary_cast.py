@@ -78,6 +78,8 @@ def test_dialogue_is_redone_with_one_model_when_a_model_runs_out(monkeypatch, tm
     import subprocess
     from video_engine import voice
     monkeypatch.setattr(voice, "_EXHAUSTED", set())
+    from cutaway.engine import force_align
+    monkeypatch.setattr(force_align, "ready", lambda: False)   # aquí se prueba el camino de un turno por petición (la toma por voz, en test_dialogue_27dic.py)
     calls = []
 
     def fake(sub, dest, mode, log):

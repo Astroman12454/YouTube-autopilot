@@ -5,6 +5,7 @@
  *  función pura del tiempo. */
 import * as THREE from "three";
 import { has } from "./upgrades";
+import { fine } from "./Hd";
 import { puff as cloudPuff } from "./FxShapes";
 import { slab, softShape } from "./Cars";
 import { turnsTo } from "./FaceLife";
@@ -31,7 +32,7 @@ const LIT_WIN = 0xffdf9c;   // cristal encendido de noche
 const flat = (k: O, g: O, pts: Rnd[], c: number, z: number, x = 0, y = 0, night?: number) => { const m = k.mesh(new THREE.ShapeGeometry(softShape(pts), 8), c, x, y, z, 0, g) as THREE.Mesh; if (night && has("cel_look")) shopLight(m, night); return m; };
 const tag = (A: O, k: O, g: O, text: string[], w: number, h: number, bg: string, fg: string, x: number, y: number, z: number, glow = false) => { const l = A.label(k, text, w, h, bg, fg, 0, 0, 0, 0, glow) as THREE.Mesh; l.removeFromParent(); l.position.set(x, y, z); g.add(l); return l; };
 function painted(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void): THREE.MeshStandardMaterial | null {
-  if (typeof document === "undefined") return null; const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const c = cv.getContext("2d"); if (!c) return null;
+  if (typeof document === "undefined") return null; const cv = document.createElement("canvas"); cv.width = w; cv.height = h; fine(cv); const c = cv.getContext("2d"); if (!c) return null;
   draw(c); const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.62 });
 }
 /** Faldón festoneado a rayas: `n` tiras que caen desde (y, z) hacia delante y acaban en onda. */

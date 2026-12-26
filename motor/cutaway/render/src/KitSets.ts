@@ -12,6 +12,7 @@ import placesData from "./kit_places.json";
 import { withFaceLife, turnsTo } from "./FaceLife";
 import * as THREE from "three";
 import { has } from "./upgrades";
+import { fine } from "./Hd";
 import { hangClock, nightWindow, nowhere, roomKind, roomText, wallView } from "./WallLife";
 import { buffet, pyramid, radius, rolls, servings } from "./ClayDisplays";
 import { shopSign, signHeight, signLayout, signWidth, twoLines } from "./ClaySigns";
@@ -468,9 +469,9 @@ const glow = (A: O, m: O, c: number, e = 0.85) => { m.material = A.T(c, e); retu
  *  un coche. Sin texto ni personajes de nadie. Con canvas de verdad; sin él (comprobaciones en Node), la pantalla se queda lisa. */
 function moviePicture(A: O, scr: O, w: number, h: number, seed: number) {
   if (typeof document === "undefined") return;
-  const cv = document.createElement("canvas"); cv.width = 512; cv.height = Math.round(512 * h / w); const c = cv.getContext("2d") as CanvasRenderingContext2D | null;
+  const cv = document.createElement("canvas"); cv.width = 512; cv.height = Math.round(512 * h / w); fine(cv); const c = cv.getContext("2d") as CanvasRenderingContext2D | null;
   if (!c || !c.createLinearGradient) return;
-  const H = cv.height, sky = c.createLinearGradient(0, 0, 0, H); if (!sky?.addColorStop) return; sky.addColorStop(0, ["#3a1a6a", "#0e2a5a", "#5a1a3a"][seed % 3]); sky.addColorStop(1, "#ff8a4a"); c.fillStyle = sky; c.fillRect(0, 0, 512, H);
+  const H = Math.round(512 * h / w), sky = c.createLinearGradient(0, 0, 0, H); if (!sky?.addColorStop) return; sky.addColorStop(0, ["#3a1a6a", "#0e2a5a", "#5a1a3a"][seed % 3]); sky.addColorStop(1, "#ff8a4a"); c.fillStyle = sky; c.fillRect(0, 0, 512, H);
   c.fillStyle = "#fff4c8"; c.beginPath(); c.arc(410, H * 0.22, 26, 0, Math.PI * 2); c.fill();
   c.fillStyle = "#2a1a3a"; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= 512; x += 64) c.lineTo(x, H * (0.62 + 0.12 * Math.sin(x * 0.02 + seed))); c.lineTo(512, H); c.fill();
   c.fillStyle = "#1a0e26"; c.fillRect(0, H * 0.86, 512, H * 0.14);
@@ -842,7 +843,9 @@ export const PROPS: Record<string, PropFn> = {
     k.ups.push((t: number) => { sp.forEach((m: O, j: number) => { m.scale.setScalar(0.6 + 0.6 * Math.max(0, Math.sin(t * 5 + j * 1.7))); }); }); },
   billboard_tower(A, k, x, z, ry, o) { const w = o.w ?? 8, h = o.h ?? 24, g = G(k, x, z, ry, "building"); PZ.screenTower(k, g, w, h, C(o, "c", 0x3a3e4a), (o.seed ?? 0) + 3, has("cel_look") && (o.screens as unknown[] | undefined)?.length === 0);
     const ts = (o.screens as string[][] | undefined) ?? [["SALE"], ["NEW!"]]; const cols = ["#d6262e", "#2a6ad6", "#ffd23a", "#ff3ad0", "#3ad06a"];
-    ts.forEach((t, i) => { const sh = Math.min(5, (h - 4) / ts.length - 0.6); const l = A.label(k, t, w - 0.6, sh, cols[(i + (o.seed ?? 0)) % 5], "#ffffff", 0, 0, 0, 0, true); const y = o.low === false ? h - 2 - i * (sh + 0.6) - sh / 2 : 3.2 + i * (sh + 0.6) + sh / 2; l.removeFromParent(); l.position.set(0, y, 3.32); g.add(l); screenArt(A, k, g, i + (o.seed ?? 0) * 2, w - 0.6, sh, y, 3.2, hex(cols[(i + (o.seed ?? 0)) % 5], 0xd6262e)); PZ.screenFrame(A, k, g, w - 0.6, sh, y, 3.2, hex(cols[(i + (o.seed ?? 0) + 2) % 5], 0xffd23a)); });   // pantallas desde abajo: se ven en un plano vertical
+    ts.forEach((t, i) => { const sh = Math.min(5, (h - 4) / ts.length - 0.6); const wide = has("clean_frame") && w > 14, l = A.label(k, wide ? [""] : t, w - 0.6, sh, cols[(i + (o.seed ?? 0)) % 5], "#ffffff", 0, 0, 0, 0, true); const y = o.low === false ? h - 2 - i * (sh + 0.6) - sh / 2 : 3.2 + i * (sh + 0.6) + sh / 2; l.removeFromParent(); l.position.set(0, y, 3.32); g.add(l);
+      if (wide) { const tw = 11.2, th = 1.75, q = A.label(k, t, tw, th, cols[(i + (o.seed ?? 0)) % 5], "#ffffff", 0, 0, 0, 0, true); if (ry) { q.removeFromParent(); q.position.set(0, y + sh / 2 - th / 2 - 0.45, 3.35); g.add(q); } else { q.position.set(x, y + sh / 2 - th / 2 - 0.45, z + 3.48); q.userData.wallSign = true; q.userData.air = true; } }   // más ancha que el plano (26-12-2026: del «GAME DAY» del estadio se leía «AME D»): las letras, en el trozo que ve la cámara y por encima de su cabeza
+      screenArt(A, k, g, i + (o.seed ?? 0) * 2, w - 0.6, sh, y, 3.2, hex(cols[(i + (o.seed ?? 0)) % 5], 0xd6262e)); PZ.screenFrame(A, k, g, w - 0.6, sh, y, 3.2, hex(cols[(i + (o.seed ?? 0) + 2) % 5], 0xffd23a)); });   // pantallas desde abajo: se ven en un plano vertical
     if (o.ball) { const b = k.ball(1.2, 0xd8dce4, 0, h + 2.4, 0, g); b.material = A.T(0xd8dce4, 0.5); k.cyl(0.15, 0.15, 2.4, 0x6a6e76, 0, h + 1.0, 0, g, 8); } },
   gator(A, k, x, z, ry, o) { PC.gator(k, G(k, x, z, ry, "animal")); void A; void o; },
   airboat(A, k, x, z, ry, o) { PC.airboat(k, G(k, x, z, ry, "boat")); void A; void o; },
@@ -1178,7 +1181,7 @@ export const PROPS: Record<string, PropFn> = {
       } } },
   // Vidriera: arco apuntado de piedra con cristales de colores que dejan pasar la luz (iglesias)
   stained_glass(A, k, x, z, ry, o) { const w = o.w ?? 1.1, h = o.h ?? 2.6, y0 = o.y ?? 1.5; const g = G(k, x, z, ry, "wallart"); g.userData.air = true; g.userData.decor = true;
-    const cv = document.createElement("canvas"); cv.width = 256; cv.height = Math.round(256 * h / w); const c = cv.getContext("2d")!, W2 = 256, H2 = cv.height, PAL = ["#e23b4e", "#2f7fe0", "#ffc53d", "#36b37e", "#9b5de5", "#ff8a3d", "#5bc8f5"];
+    const cv = document.createElement("canvas"); cv.width = 256; cv.height = Math.round(256 * h / w); fine(cv); const c = cv.getContext("2d")!, W2 = 256, H2 = Math.round(256 * h / w), PAL = ["#e23b4e", "#2f7fe0", "#ffc53d", "#36b37e", "#9b5de5", "#ff8a3d", "#5bc8f5"];
     const arch = () => { c.beginPath(); c.moveTo(0, H2); c.lineTo(0, W2 * 0.75); c.quadraticCurveTo(0, W2 * 0.2, W2 / 2, 0); c.quadraticCurveTo(W2, W2 * 0.2, W2, W2 * 0.75); c.lineTo(W2, H2); c.closePath(); };
     c.clearRect(0, 0, W2, H2); c.save(); arch(); c.clip(); const cx = W2 / 2, cy = W2 * 0.78; c.lineWidth = 6; c.strokeStyle = "#1c1a26";
     for (let r = 0; r < 9; r++) for (let q = 0; q < 6; q++) { c.fillStyle = PAL[(r * 3 + q * 5 + (o.i ?? 0)) % PAL.length]; const yy = (r * H2) / 9, ox = r % 2 ? -W2 / 12 : 0; c.beginPath(); c.moveTo(ox + (q * W2) / 5, yy); c.lineTo(ox + ((q + 0.5) * W2) / 5 + 14, yy + H2 / 18); c.lineTo(ox + ((q + 1) * W2) / 5, yy); c.lineTo(ox + ((q + 1) * W2) / 5, yy + H2 / 9); c.lineTo(ox + (q * W2) / 5, yy + H2 / 9); c.closePath(); c.fill(); c.stroke(); }
@@ -2063,7 +2066,7 @@ export const PROPS: Record<string, PropFn> = {
   baby_mobile(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 2.45, z); g.rotation.y = ry; g.userData.air = true; P9.babyMobile(k, g); void A; },
   finish_arch(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); const w = o.w ?? 9, h = o.h ?? 4.6;   // arco de meta de la maratón (24-12-2026): dos torres hinchables y la pancarta FINISH
     [-1, 1].forEach((sd) => { k.box(0.7, h, 0.7, 0x2a6ad6, sd * w / 2, h / 2, 0, 0.12, g); k.ball(0.45, 0x2a6ad6, sd * w / 2, h, 0, g); });
-    k.box(w, 1.2, 0.5, 0x2a6ad6, 0, h - 0.4, 0, 0.1, g); if (o.text !== "") A.label(k, [o.text ?? "FINISH"], w * 0.8, 0.95, "#2a6ad6", "#ffffff", x + Math.sin(ry) * 0.27, h - 0.4, z + Math.cos(ry) * 0.27, ry);
+    k.box(w, 1.2, 0.5, 0x2a6ad6, 0, h - 0.4, 0, 0.1, g); if (o.text !== "" || has("clean_frame")) A.label(k, [o.text || "FINISH"], has("clean_frame") ? Math.min(w * 0.8, 4.3) : w * 0.8, 0.95, "#2a6ad6", "#ffffff", x + Math.sin(ry) * 0.27, h - 0.4, z + Math.cos(ry) * 0.27, ry);
     k.box(w, 0.02, 0.5, 0xffffff, 0, 0.012, 0.6, 0.002, g); for (let i = 0; i < 18; i++) k.box(w / 18 - 0.02, 0.021, 0.25, i % 2 ? 0x1d1d22 : 0xffffff, -w / 2 + (i + 0.5) * w / 18, 0.013, 0.6, 0.001, g); },
   great_wall(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "wall"); const n = o.n ?? 14, st = 0xb8a98a, dk = 0x8a7a5e;   // muralla de piedra que serpentea por las colinas con torres y almenas
     for (let i = 0; i < n; i++) { const zz = -i * 4.2, xx = Math.sin(i * 0.55) * 3.2, yy = Math.max(0, i - 2) * 0.55, seg = k.group(xx, yy, zz, g); seg.rotation.y = Math.cos(i * 0.55) * 0.5;

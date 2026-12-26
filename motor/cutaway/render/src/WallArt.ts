@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { fine } from "./Hd";
 
 /** CUADROS DE SERIE (25-12-2026; Luis: «los escenarios… hasta el más mínimo detalle»). Los cuadros de las paredes eran formas lisas sin línea
  *  de tinta (dos colinas, un velero de tres triángulos, círculos de colores), que al lado de los personajes dibujados parecían de otro vídeo.
@@ -92,7 +93,7 @@ const cache = new Map<string, THREE.Texture>();
 /** Lienzo → textura, con la misma clave una sola vez. En las pruebas de Node no hay lienzo de verdad: devuelve la textura vacía sin romper. */
 export function canvasTex(key: string, w: number, h: number, draw: Draw): THREE.Texture {
   const hit = cache.get(key); if (hit) return hit;
-  const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const c = cv.getContext("2d")!;
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h; fine(cv); const c = cv.getContext("2d")!;
   try { draw(c); } catch { /* lienzo de mentira */ }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; cache.set(key, t); return t;
 }

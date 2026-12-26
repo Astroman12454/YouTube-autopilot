@@ -161,7 +161,7 @@ def test_nudge_false_deja_un_solo_plano():
     sc = lambda q: [{"start": 0, "frames": 180, "visual": {"kind": "info", "beats": [dict({"at": 0.0}, **q)]}}]
     a = sc({}); T.nudges(a, 30); b = sc({"nudge": False}); T.nudges(b, 30)
     assert a[0]["visual"].get("nudges") and not b[0]["visual"].get("nudges")
-    s = src("InfoScene.tsx"); assert "nudge === false ? v.shots!.find" in s and re.search(r"const autoFace = [^;]*nudge !== false", s)
+    s = src("InfoScene.tsx"); assert "nudge === false) ? v.shots!.find" in s and re.search(r"const autoFace = [^;]*nudge !== false", s)
 
 
 def test_cada_grabacion_que_se_nombra_esta_en_la_carpeta():

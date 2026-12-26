@@ -7,6 +7,7 @@ import { HAND_RIG } from "./ClayArms";
 import { HANDS, type Grip } from "./Limbs";
 import { cloneRig, crownGeo, fireworks, bolts, earSteam, iceBlock, skeleton, spirit, tintActor, wingGeo } from "./CelFx";
 import { has } from "./upgrades";
+import { fine } from "./Hd";
 import { noise } from "./Natural";
 import { buildHats, skullOf } from "./Hats";
 import { suitPass } from "./Suits";
@@ -593,7 +594,7 @@ export function throwArc(from: THREE.Vector3, to: THREE.Vector3, bt: number, dur
 
 // ======================= Cuarta tanda (Luis, 19-12-2026 19:46: «otras 10 mejoras y añadidos visuales») =======================
 function glyphTex(txt: string, col: string, size = 128) {
-  const cv = document.createElement("canvas"); cv.width = cv.height = size; const c = cv.getContext("2d")!;
+  const cv = document.createElement("canvas"); cv.width = cv.height = size; fine(cv); const c = cv.getContext("2d")!;
   c.font = `900 ${size * 0.78}px Arial`; c.textAlign = "center"; c.textBaseline = "middle"; c.lineWidth = size * 0.09; c.lineJoin = "round"; c.strokeStyle = "#ffffff";   // sin esquinas redondas, al corazón le salía un rabo de aguja
   c.strokeText(txt, size / 2, size * 0.54); c.fillStyle = col; c.fillText(txt, size / 2, size * 0.54);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
@@ -603,9 +604,10 @@ const sprite = (map: THREE.Texture, hide: Set<THREE.Material>, scene: THREE.Scen
   const s = new THREE.Sprite(m); s.visible = false; s.userData.air = true; scene.add(s); return s;
 };
 
+const BELT = new THREE.Box3(), BELT_C = new THREE.Vector3();
 /** 1. Bocadillo de pensamiento sobre la cabeza (`think: "TEXTO"` en la mascota): nube con burbujitas que sale con rebote. */
 export function buildThink(scene: THREE.Scene, hide: Set<THREE.Material>, text: string) {
-  const cv = document.createElement("canvas"); cv.width = 512; cv.height = 360; const c = cv.getContext("2d")!;
+  const cv = document.createElement("canvas"); cv.width = 512; cv.height = 360; fine(cv); const c = cv.getContext("2d")!;
   c.fillStyle = "#fff"; c.strokeStyle = "#1d1d22"; c.lineWidth = 10;
   const blobs = [[256, 150, 150, 105], [140, 150, 85, 75], [372, 150, 85, 75], [200, 95, 80, 60], [312, 95, 80, 60]];
   blobs.forEach(([x, y, rx, ry]) => { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); c.stroke(); });
@@ -764,7 +766,7 @@ export const STREAMS: Record<string, [string, string]> = { hearts: ["♥", "#ff3
 export function buildStream(scene: THREE.Scene, hide: Set<THREE.Material>, kind: string) {
   const [txt, col] = STREAMS[kind] ?? STREAMS.hearts, tex = glyphTex(txt, col);
   if (kind === "siren") {   // «WEE-OO» que salen disparados de la boca a los dos lados, rojo y naranja alternos, con ondas
-    const wide = (c2: string) => { const cv = document.createElement("canvas"); cv.width = 384; cv.height = 128; const c = cv.getContext("2d")!; c.font = "900 82px Montserrat, Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
+    const wide = (c2: string) => { const cv = document.createElement("canvas"); cv.width = 384; cv.height = 128; fine(cv); const c = cv.getContext("2d")!; c.font = "900 82px Montserrat, Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
       c.lineWidth = 30; c.strokeStyle = "#ffffff"; c.strokeText(txt, 192, 68, 340); c.lineWidth = 16; c.strokeStyle = "#14141a"; c.strokeText(txt, 192, 68, 340); c.fillStyle = c2; c.fillText(txt, 192, 68, 340); const t2 = new THREE.CanvasTexture(cv); t2.colorSpace = THREE.SRGBColorSpace; return t2; };
     const T = [wide("#ff3b30"), wide("#ff8a00")], ws = [...Array(4)].map((_, i) => sprite(T[i % 2], hide, scene));
     return { update(on: boolean, p: THREE.Vector3 | null, t: number, side = 1) { void side;
@@ -856,13 +858,14 @@ export function buildCostumes(scene: THREE.Scene, root: THREE.Object3D) {
   const tail = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.025, 8, 20, Math.PI * 1.3), redM); devil.add(tail); const tip = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.14, 4), redM); devil.add(tip);
   void horns;
   return { lift(take: string | undefined, bt: number) { return take === "float" ? Math.min(1.4, Math.max(0, bt - 0.2) * 0.55) : 0; },
-    update(take: string | undefined, bt: number, t: number) {
+    update(take: string | undefined, bt: number, t: number, lying = false) {
       const on = (k: string) => take === k;
       ice.visible = on("frozen"); if (ice.visible) { ice.position.set(root.position.x, 0, root.position.z); ice.rotation.y = 0; ice.scale.setScalar(Math.max(0.01, popScale(bt))); }
       if (soot) { soot.cl.visible = on("burnt"); if (on("burnt")) { soot.sync(); soot.cl.position.copy(root.position); soot.cl.scale.copy(root.scale).multiplyScalar(1.004); } }
       const hp = headWorld(root);
       smoke.forEach((m, i) => { m.visible = on("burnt") && !!hp; if (!m.visible || !hp) return; const u = (t * 0.9 + i / 6) % 1; m.position.set(hp.x + 0.15 * Math.sin(i * 2 + t * 2), hp.y + 0.05 + 0.9 * u, hp.z); if (CEL) m.rotation.z = 0.6 * Math.sin(i * 3); m.scale.setScalar(CEL ? Math.max(0.01, 0.46 * puffScale(0.05 + 0.95 * u) * (0.75 + 0.4 * u)) : 0.6 + 2.2 * u); });
-      bal.visible = on("float"); if (bal.visible) { bal.position.set(root.position.x, root.position.y, root.position.z); bal.rotation.z = 0.06 * Math.sin(t * 1.7); }
+      bal.visible = on("float"); if (bal.visible) { bal.position.set(root.position.x, root.position.y, root.position.z); bal.rotation.z = 0.06 * Math.sin(t * 1.7);
+        if (lying && has("clean_frame")) { BELT.setFromObject(root); BELT.getCenter(BELT_C); bal.position.set(BELT_C.x - 0.25, BELT_C.y - 1.33, BELT_C.z); } }   // tumbado, los hilos salen del cinturón: colgaban del aire, atados a nada (26-12-2026)
       angel.visible = on("angel") && !!hp; if (angel.visible && hp) { angel.position.set(hp.x, hp.y - 0.55, hp.z - 0.25); halo.position.set(0, 0.78 + 0.03 * Math.sin(t * 3), 0.25); wings.forEach((w) => { w.rotation.y = (w.userData.sd as number) * (0.35 + 0.3 * Math.sin(t * 9)); }); }
       devil.visible = on("devil") && !!hp; if (devil.visible && hp) { devil.position.set(hp.x, hp.y - 0.05, hp.z); horns.forEach((h, i) => { h.position.set((i ? 1 : -1) * 0.2, 0.08 * popScale(bt), 0.04); h.scale.setScalar(Math.max(0.01, popScale(bt))); }); tail.position.set(0, -0.95, -0.32); tail.rotation.set(0, 0, Math.PI * 0.6 + 0.25 * Math.sin(t * 3)); tip.position.set(-0.22, -0.72 + 0.05 * Math.sin(t * 3), -0.32); }
     } };

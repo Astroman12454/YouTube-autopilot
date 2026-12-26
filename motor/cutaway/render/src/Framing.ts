@@ -15,11 +15,14 @@ let CLEAN = false;
 export const setClean = (v: boolean) => { CLEAN = v; };
 export const clean = () => CLEAN;
 export const CLEAN_TOP = 420, CLEAN_CLOSE = 452, CLEAN_MOST = 1.38, CLEAN_SAFE = 300, CLEAN_UP = 210;   // px de alto (de 1920): coronilla en el plano general y de cerca, y lo más arriba que puede ir (lo que tapan las apps); CLEAN_UP = CLOSE_TOP − CLEAN_CLOSE
+export const STAGE_FEET = 1392;
 /** Un límite de arriba pensado para que quepa el titular; sin titular, más arriba. */
 export const under = (px: number): number => (CLEAN ? px - CLEAN_UP : px);
 /** El encuadre de un plano limpio, cuando ya está decidido lo demás: si se ven los pies, crecen todos sobre ellos hasta que la coronilla llega a su sitio, sin que se salga ninguna cara ni lo que se
- *  enseña (`own`, trozos de −1 a 1); si no caben más grandes, el conjunto sube para no dejar el cielo vacío. De cerca (sin pies a la vista), solo sube. `loose`: anda o se mueve, y los lados no mandan. */
-export function openFrame(c: THREE.PerspectiveCamera, roots: THREE.Object3D[], cast: Mark[], own: [number, number][] = [], most = CLEAN_MOST, loose = false, screenH = 1920): number {
+ *  enseña (`own`, trozos de −1 a 1); si no caben más grandes, el conjunto sube para no dejar el cielo vacío. De cerca (sin pies a la vista), solo sube. `loose`: anda o se mueve, y los lados no mandan.
+ *  `ground`: a qué altura (px) quedan los pies en las acciones con mucha gente (boda, juicio, noticias; 26-12-2026): salían pequeños en la mitad de arriba, con media pantalla de suelo vacío debajo;
+ *  ahora pisan justo encima del subtítulo y lo que se ve de más es el sitio. */
+export function openFrame(c: THREE.PerspectiveCamera, roots: THREE.Object3D[], cast: Mark[], own: [number, number][] = [], most = CLEAN_MOST, loose = false, screenH = 1920, ground = 0): number {
   const F = roots.flatMap((r) => { const h = r.visible ? headAt(c, r, screenH) : null; return h && h.top < Infinity && Math.abs(h.u) < 1.1 ? [h] : []; }); if (!F.length) return 1;
   const P = new THREE.Vector3(), e = c.projectionMatrix.elements, top = Math.min(...F.map((h) => h.top)), feet = cast.length ? Math.max(...cast.map((a) => { P.set(a.X, 0, a.Z).project(c); return P.z > 1 ? 9e3 : ((1 - P.y) / 2) * screenH; })) : 9e3;
   let z = 1, dx = 0, dy = 0;
@@ -27,9 +30,16 @@ export function openFrame(c: THREE.PerspectiveCamera, roots: THREE.Object3D[], c
   else {
     const all = [...F.map((h) => [h.u - 1.16 * h.r, h.u + 1.16 * h.r] as [number, number]), ...own], a0 = Math.min(...all.map((q) => q[0])), a1 = Math.max(...all.map((q) => q[1])), lim = 0.955;
     z = Math.max(1, Math.min(most, (feet - CLEAN_TOP) / Math.max(80, feet - top), loose ? most : (2 * lim) / Math.max(0.2, a1 - a0)));
-    const up = Math.max(0, Math.min(150, 0.6 * (feet - z * (feet - top) - CLEAN_TOP))), mid = loose ? 0 : (a0 + a1) / 2; dx = (1 - z) * mid; if (!loose) dx += Math.min(0, lim - (z * a1 + dx)) + Math.max(0, -lim - (z * a0 + dx)); dy = (1 - z) * (1 - (2 * feet) / screenH) + (2 * up) / screenH;
+    const up = ground ? feet - ground : Math.max(0, Math.min(150, 0.6 * (feet - z * (feet - top) - CLEAN_TOP))), mid = loose ? 0 : (a0 + a1) / 2; dx = (1 - z) * mid; if (!loose) dx += Math.min(0, lim - (z * a1 + dx)) + Math.max(0, -lim - (z * a0 + dx)); dy = (1 - z) * (1 - (2 * feet) / screenH) + (2 * up) / screenH;
   }
   e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; how("openFrame", z); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return z;
+}
+
+/** MONTADO Y EN MARCHA (26-12-2026, la moto de agua): el vehículo entero, quieto en el cuadro, con un poco más de sitio por delante (`dir`: hacia dónde va) que por detrás. Salía pegado al borde con la proa
+ *  cortada. `hull`: su caja, en su sitio y sin girar (sin el chorro ni el humo). */
+export function rideFrame(c: THREE.PerspectiveCamera, hull: THREE.Box3, g: THREE.Object3D, dir: number): void {
+  const q = new THREE.Vector3(); let u0 = 9, u1 = -9, v0 = 9; g.updateMatrixWorld(true); for (let i = 0; i < 8; i++) { q.set(i & 1 ? hull.max.x : hull.min.x, i & 2 ? hull.max.y : hull.min.y, i & 4 ? hull.max.z : hull.min.z).applyMatrix4(g.matrixWorld).project(c); if (q.z > 1) return; u0 = Math.min(u0, q.x); u1 = Math.max(u1, q.x); v0 = Math.min(v0, q.y); }
+  const e = c.projectionMatrix.elements, k = Math.min(1, 1.76 / Math.max(0.1, u1 - u0)), dx = -0.05 * dir - (k * (u0 + u1)) / 2, dy = (1 - k) * v0; e[0] *= k; e[5] *= k; e[8] = k * e[8] - dx; e[9] = k * e[9] - dy; how("montado", k); c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
 }
 
 /** Corrección óptica tras el movimiento de cámara. No desplaza pies ni decorado.
@@ -126,7 +136,17 @@ export function holdMain(root: THREE.Object3D, key: string, at: (bt: number) => 
   if (root.userData.heldMain === key && HELD.has(root)) return; HELD.delete(root); const h = headOf(root); if (!h) return; let was: { p: THREE.Vector3; s: number; top: THREE.Vector3 } | undefined;
   for (const T of times) { at(T); root.updateMatrixWorld(true); HELD.delete(root); holdHeads([root]); const q = HELD.get(root); if (q && was && was.top.y > q.top.y) q.top.y = was.top.y; was = q; } root.userData.heldMain = key;
 }
-export const freeMain = (root: THREE.Object3D): void => { HELD.delete(root); root.userData.heldMain = undefined; };
+export const freeMain = (root: THREE.Object3D): void => { HELD.delete(root); REACH.delete(root); root.userData.heldMain = undefined; };
+/** LAS MANOS Y LO QUE LLEVA, DENTRO DEL CUADRO (26-12-2026, «talks»: con los brazos en alto le faltaba media mano por el borde; «next Christmas»: levantaba un regalo cortado por la mitad). Se
+ *  miden una vez, en el mismo instante que la cabeza, y el encuadre los cuenta como parte de él. En un corte de cerca, lo que lleva sale entero o no sale: a medias, no. */
+type Reach = { hands?: THREE.Box3; thing?: THREE.Box3 };
+const REACH = new WeakMap<THREE.Object3D, Reach>(), HAND_R = 0.13;
+export function keepReach(root: THREE.Object3D, held: THREE.Object3D | null, first: boolean): void {
+  if (first) { REACH.delete(root); return; } root.updateMatrixWorld(true); const back = root.position.clone().negate(), H = new THREE.Box3(), T = new THREE.Box3(), P = new THREE.Vector3();
+  for (const A of (root.userData.arms ?? []) as ({ el?: THREE.Object3D } | undefined)[]) if (A?.el) H.expandByPoint(A.el.localToWorld(P.set(0, -0.36, 0))); if (!H.isEmpty()) H.expandByScalar(HAND_R).translate(back); if (held?.visible) T.setFromObject(held);
+  REACH.set(root, { hands: H.isEmpty() ? undefined : H, thing: T.isEmpty() ? undefined : T.translate(back) });
+}
+export const reachOf = (root: THREE.Object3D | null | undefined): Reach => { const r = root && REACH.get(root); return r ? { hands: r.hands?.clone().translate(root!.position), thing: r.thing?.clone().translate(root!.position) } : {}; };
 export function headAt(c: THREE.PerspectiveCamera, root: THREE.Object3D, screenH = 1920): { u: number; r: number; top: number } | null {
   const held = HELD.get(root); if (held) { const at = held.p.clone().add(root.position), u = at.clone().project(c).x, right = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion); return { u, r: Math.abs(at.addScaledVector(right, 0.47 * held.s).project(c).x - u), top: (1 - held.top.clone().add(root.position).project(c).y) / 2 * screenH }; }
   const h = headOf(root); if (!h) return null; return atRest(rigIn(root), () => { h.updateWorldMatrix(true, true); const s = h.getWorldScale(new THREE.Vector3()).x, p = h.localToWorld(new THREE.Vector3(0, 0.26, 0)), u = p.clone().project(c).x, right = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion);
@@ -148,8 +168,11 @@ export function actorUp(c: THREE.PerspectiveCamera, h: { v: number; r: number })
  *  (`boxes`), entre lo alto del cuadro y el subtítulo. */
 export function actorFill(c: THREE.PerspectiveCamera, folk: THREE.Box3[], reads: THREE.Box3[] = [], most = 1.3): void {
   const q = new THREE.Vector3(), edges = (L: THREE.Box3[]) => { const r = [9, -9, 9, -9]; for (const b of L) for (let i = 0; i < 8; i++) { q.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(c); r[0] = Math.min(r[0], q.x); r[1] = Math.max(r[1], q.x); r[2] = Math.min(r[2], q.y); r[3] = Math.max(r[3], q.y); } return r; };
-  const [, , feet] = edges(folk), [u0, u1, v0, v1] = edges([...folk, ...reads]); if (!folk.length || feet < -0.44 || u0 < -0.99 || u1 > 0.99 || v1 > 0.97 || v0 < -1) return; const k = Math.min(most, 1.42 / (v1 - feet), 1.9 / (u1 - u0)); if (k < 1.05) return;
-  const s = Math.max(-0.95 - k * u0, Math.min(0.95 - k * u1, 0)), t = Math.min(0.9 - k * v1, Math.max(-0.52 - k * feet, 0.08 - k * (feet + v1) / 2)), e = c.projectionMatrix.elements;
+  const [, , feet] = edges(folk), [u0, u1, v0, v1] = edges([...folk, ...reads]); if (!folk.length || feet < -0.44 || v1 > 0.97 || v0 < -1) return; const cut = u0 < -0.99 || u1 > 0.99, e = c.projectionMatrix.elements;
+  // 26-12-2026 (la cola que llega a Ohio): con el cartel rozando el borde se quedaba todo como estaba, los pies a media pantalla y debajo, césped vacío. Si lo que falta es poco, se abre hasta que cabe; y si no, al menos los pies bajan hasta el subtítulo
+  const k = !cut ? Math.min(most, 1.42 / (v1 - feet), 1.9 / (u1 - u0)) : u1 - u0 < 2.25 ? Math.min(1, 1.9 / (u1 - u0)) : 1;
+  if (k >= 1 && k < 1.05) { const low = reads.length ? edges(reads)[2] : 9, t = Math.min(0, Math.max(-0.45 - feet, -0.5 - low)), s = cut && u1 - u0 <= 1.9 ? Math.max(-0.95 - u0, Math.min(0.95 - u1, 0)) : 0; if (t < -0.04 || s) { e[8] -= s; e[9] -= t; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); how("baja", t); } return; }
+  const s = Math.max(-0.95 - k * u0, Math.min(0.95 - k * u1, 0)), t = Math.min(0.9 - k * v1, Math.max(-0.52 - k * feet, 0.08 - k * (feet + v1) / 2));
   e[0] *= k; e[5] *= k; e[8] = k * e[8] - s; e[9] = k * e[9] - t; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); how("llena", k);
 }
 /** PRIMER PLANO CON LA CARA EN SU SITIO (25-12-2026, «the next shop»: al empujar, el cuerpo se inclina medio metro, la cámara miraba a los pies y salía media cara
@@ -164,12 +187,13 @@ export function closeOn(c: THREE.PerspectiveCamera, root: THREE.Object3D, z: num
 /** LO QUE ACABA DE COGER, DENTRO (25-12-2026: la caña, la ristra de luces y la bolsa salían por primera vez en un plano de medio cuerpo y se quedaban fuera del cuadro). El plano se
  *  cierra solo hasta donde cabe el objeto (casi dos tercios de él, entre el titular y los subtítulos); si no cabe ni así, 0: se queda en el plano abierto. */
 const SEE_B = new THREE.Box3(), SEE_V = new THREE.Vector3();
-export function zoomSeeing(c: THREE.PerspectiveCamera, root: THREE.Object3D, obj: THREE.Object3D, z: number, topPx = under(CLOSE_TOP), screenH = 1920): number {
-  const h = headAt(c, root, screenH); if (!h || !z) return z; obj.updateWorldMatrix(true, true); SEE_B.setFromObject(obj); if (SEE_B.isEmpty()) return z;
+export function zoomSeeing(c: THREE.PerspectiveCamera, root: THREE.Object3D, obj: THREE.Object3D | null, z: number, topPx = under(CLOSE_TOP), screenH = 1920, whole?: { box: THREE.Box3; must: boolean }): number {
+  const h = headAt(c, root, screenH); if (!h || !z) return z; if (whole) SEE_B.copy(whole.box); else if (obj) { obj.updateWorldMatrix(true, true); SEE_B.setFromObject(obj); } else return z; if (SEE_B.isEmpty()) return z;
   let u0 = 9, u1 = -9, y0 = 9e4, y1 = -9e4; for (let i = 0; i < 8; i++) { SEE_V.set(i & 1 ? SEE_B.max.x : SEE_B.min.x, i & 2 ? SEE_B.max.y : SEE_B.min.y, i & 4 ? SEE_B.max.z : SEE_B.min.z).project(c); const y = ((1 - SEE_V.y) / 2) * screenH; u0 = Math.min(u0, SEE_V.x); u1 = Math.max(u1, SEE_V.x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
   const part = (a: number, b: number, lo: number, hi: number) => Math.max(0, Math.min(b, hi) - Math.max(a, lo)) / Math.max(1e-6, b - a);
-  for (let q = z; q > 1.1; q -= 0.06) if (part(q * (u0 - h.u), q * (u1 - h.u), -0.98, 0.98) * part(topPx + q * (y0 - h.top), topPx + q * (y1 - h.top), under(560), 1480) >= SEE_MIN) return q;
-  return 0;
+  const seen = (q: number) => part(q * (u0 - h.u), q * (u1 - h.u), -0.98, 0.98) * part(topPx + q * (y0 - h.top), topPx + q * (y1 - h.top), under(560), whole ? 1400 : 1480), first = (least: number) => { for (let q = z; q > 1.1; q -= 0.06) if (seen(q) >= least) return q; return 0; };
+  if (whole) { const s = seen(z); return s >= 0.94 || (s <= 0.1 && !whole.must) ? z : first(0.94) || (whole.must ? first(SEE_MIN) : 0); }   // pantalla limpia: entero, o fuera del todo
+  return first(SEE_MIN);
 }
 export const SEE_MIN = 0.62;
 /** CORTE A LO QUE PASA AL LADO (25-12-2026, vídeo de la gata: en «…off the table» el corte de relleno se acercaba a él y el vaso que se cae se salía del plano; en

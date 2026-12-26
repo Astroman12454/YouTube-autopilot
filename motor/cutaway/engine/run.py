@@ -197,14 +197,35 @@ def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, s
                 ps.append(p); es.append(eng)
             return ps, es
 
-        parts, order = turns()
+        def by_voice() -> tuple[list[Path], list[str]] | None:
+            """Una petición por voz en vez de una por turno (27-12-2026, dialogue.py): «La moneda» pedía 20 y el cupo es de 10 al día."""
+            from . import dialogue, force_align
+
+            if not force_align.ready():
+                return None
+            calm = ep.get("_calm") or len(words(narration_text(ep))) > LONG_WORDS
+
+            def say(who: str, lines: list[str], wav: Path) -> tuple[Path, str]:
+                ov = other_voice(who) if who != "main" else {}
+                style = (ov.get("style") or HUMOR_STYLE) if who != "main" else delivery({**ep, "_calm": calm})
+                sub = {**ep, "scenes": [{"id": f"v{i}", "narration": x} for i, x in enumerate(lines)], "_text": "\n\n".join(lines),
+                       "voice": {**(ep.get("voice") or {}), **({"name": ov["voice"]} if ov else {}), "style": style + (dialogue.NOTE if len(lines) > 1 else "")}}
+                return synthesize(sub, wav, mode, log)
+
+            try:
+                return dialogue.one_take_per_voice(runs, dest, say, force_align.align, words, log)
+            except Exception as err:  # noqa: BLE001 — sin alineador (torch) o sin cupo: turno a turno, como siempre
+                log.log("voice_by_voice_error", error=str(err)[:300])
+                return None
+
+        parts, order = by_voice() or turns()
         engines = set(order)
         if len(engines) > 1 and all(e.startswith("gemini") for e in engines):
             # 14-12-2026: un modelo de voz de Gemini se quedó sin cupo a mitad del vídeo y Earl y Gary salieron de modelos distintos.
             # Se rehace el diálogo entero con el último modelo que respondió (mismas voces), en vez de perder el vídeo.
             voice._EXHAUSTED.update(engines - {order[-1]})
             log.log("voice_dialogue_redo", models=sorted(engines), keep=order[-1])
-            parts, order = turns()
+            parts, order = by_voice() or turns()
             engines = set(order)
         if len(engines) > 1:   # nunca mezclar Gemini con la voz de reserva: sonarían dos motores distintos
             raise RuntimeError(f"cast secondary: los tramos salieron con motores distintos ({sorted(engines)})")
@@ -219,7 +240,7 @@ def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, s
     cfg = copy.deepcopy(load_config())
     humor = ep.get("format") == "humor"
     cfg["voice"]["style_default"] = cfg["voice"]["style_by_language"]["en"] = delivery(ep)
-    sb = {"language": "en-US", "narration": {"full_text": narration_text(ep), "voice": {"voice_name": ep.get("voice", {}).get("name") or channel().get("humor", {}).get("voice") or HUMOR_VOICE} if humor else ({"voice_name": ep["voice"]["name"]} if ep.get("voice", {}).get("name") else {})}}
+    sb = {"language": "en-US", "narration": {"full_text": ep.get("_text") or narration_text(ep), "voice": {"voice_name": ep.get("voice", {}).get("name") or channel().get("humor", {}).get("voice") or HUMOR_VOICE} if humor else ({"voice_name": ep["voice"]["name"]} if ep.get("voice", {}).get("name") else {})}}
     engine = {"auto": None, "gemini": None, "kokoro": "kokoro", "silence": "silence"}[mode]
     return voice.synthesize(sb, cfg, dest, allow_fallback=mode != "gemini", log=log, engine=engine)
 

@@ -88,6 +88,7 @@ export function posterTheme(text: string): string {
   if (/\bvet\b/.test(t)) return "clinic";
   if (/gym|fitness|crossfit|boxing|weights|basketball|tennis|volleyball|pickleball|\barena\b/.test(t)) return "gym";
   if (/wedding|chapel|church|reception|banquet/.test(t)) return "wedding";
+  if (/\bcourt(?:room|house|clerk)?\b|\bjudge\b|\bjury\b|tribunal/.test(t)) return "law";   // 26-12-2026: en el juzgado, detrás del juez, colgaban carteles de «SE BUSCA»
   if (/police|lineup|jail|court|dmv|sheriff|precinct|interrogation/.test(t)) return "police";
   if (/office/.test(t) && !/doctor|dentist|dental|orthodont|clinic/.test(t)) return "office";
   if (/club|disco|concert|karaoke|\brave\b|\bbar\b|sportsbar|\bpub\b|festival/.test(t)) return "club";
@@ -105,6 +106,7 @@ const POSTERS: Record<string, string[][]> = {
   school: [["READ!", ""], ["A B C", "D E F"], ["WORLD", "MAP"], ["2+2=4", ""]],
   wedding: [["J & M", "FOREVER"], ["LOVE", ""], ["JUST", "MARRIED"], ["J & M", "2026"]],
   police: [["WANTED", ""], ["NOTICE", ""], ["MISSING", "CAT"], ["TAKE A", "NUMBER"]],
+  law: [["JUSTICE", ""], ["TELL THE", "TRUTH"], ["ORDER", "IN COURT"], ["WE THE", "PEOPLE"]],
   club: [["DJ", "NACHO"], ["THE LOUD", "RACCOONS"], ["LADIES", "NIGHT"], ["LIVE", "TONIGHT"]],
   clinic: [["WASH", "HANDS"], ["SAY", "AHH"], ["FLU", "SHOTS"], ["STAY", "CALM"]],
   store: [["SALE", "50%"], ["NEW!", ""], ["BUY 1", "GET 1"], ["LOW", "PRICES"]],
@@ -114,7 +116,7 @@ export function drawPoster(c: CanvasRenderingContext2D, theme: string, idx: numb
   const L = POSTERS[theme]; if (!L) return false;
   const [l1, l2] = L[idx % L.length], W = 256, H = 192;
   const bgs: Record<string, string[]> = { gym: ["#1d1d22", "#d6262e", "#ffd23a"], food: ["#fff2d0", "#d6262e", "#2a6ad6"], office: ["#eaf2fa", "#2a4a8a", "#3a8a4a"],
-    school: ["#f4f2d8", "#2a6ad6", "#d6262e"], wedding: ["#fff0f6", "#e85a8a", "#c8a04a"], police: ["#f4ead0", "#1d1d22", "#8a2a1a"],
+    school: ["#f4f2d8", "#2a6ad6", "#d6262e"], wedding: ["#fff0f6", "#e85a8a", "#c8a04a"], police: ["#f4ead0", "#1d1d22", "#8a2a1a"], law: ["#f1e6cf", "#6a3420", "#c8943a"],
     club: ["#2a1450", "#ff4ab4", "#3ad0ff"], clinic: ["#eaf8f6", "#2a8a7a", "#d6262e"], store: ["#ffd23a", "#d6262e", "#1d1d22"] };
   const [bg, a, b2] = bgs[theme] ?? [pal[2], pal[0], pal[1]];
   c.fillStyle = bg; c.fillRect(0, 0, W, H);
@@ -126,6 +128,7 @@ export function drawPoster(c: CanvasRenderingContext2D, theme: string, idx: numb
   else if (theme === "school") { c.fillStyle = "#5aa8e8"; c.fillRect(56, 18, 144, 66); c.fillStyle = "#3a9a4a"; c.beginPath(); c.ellipse(96, 50, 22, 16, 0.4, 0, Math.PI * 2); c.fill(); c.beginPath(); c.ellipse(160, 46, 26, 14, -0.3, 0, Math.PI * 2); c.fill(); }   // mapa
   else if (theme === "wedding") { const hrt = (x: number, y: number, r: number) => { c.beginPath(); c.arc(x - r / 2, y, r / 2, Math.PI, 0); c.arc(x + r / 2, y, r / 2, Math.PI, 0); c.lineTo(x, y + r); c.closePath(); c.fill(); }; hrt(112, 40, 34); c.fillStyle = b2; hrt(146, 48, 26); }   // corazones
   else if (theme === "police") { c.fillStyle = "#3a3a40"; c.beginPath(); c.arc(128, 44, 22, 0, Math.PI * 2); c.fill(); c.fillRect(100, 62, 56, 26); }   // silueta
+  else if (theme === "law") { c.lineCap = c.lineJoin = "round"; c.beginPath(); c.moveTo(128, 16); c.lineTo(128, 84); c.moveTo(104, 86); c.lineTo(152, 86); c.moveTo(74, 30); c.lineTo(182, 30); c.stroke(); c.lineWidth = 3; for (const x of [74, 182]) { c.beginPath(); c.moveTo(x, 30); c.lineTo(x - 20, 62); c.lineTo(x + 20, 62); c.closePath(); c.stroke(); c.fillStyle = b2; c.beginPath(); c.arc(x, 62, 21, 0, Math.PI); c.closePath(); c.fill(); c.stroke(); } }   // la balanza
   else if (theme === "club") { for (let i = 0; i < 5; i++) { c.fillStyle = [a, b2, "#ffd23a"][i % 3]; c.beginPath(); c.arc(50 + i * 40, 50 + (i % 2) * 14, 14, 0, Math.PI * 2); c.fill(); } }   // luces
   else if (theme === "clinic") { c.fillStyle = b2; c.fillRect(116, 18, 24, 66); c.fillRect(95, 39, 66, 24); }   // cruz
   else if (theme === "store") { c.fillStyle = "#ffffff"; c.beginPath(); c.moveTo(70, 30); c.lineTo(186, 30); c.lineTo(200, 60); c.lineTo(186, 90); c.lineTo(70, 90); c.closePath(); c.fill(); c.fillStyle = a; c.font = "bold 40px Arial Black, Arial"; c.textAlign = "center"; c.fillText("%", 128, 76); }   // etiqueta

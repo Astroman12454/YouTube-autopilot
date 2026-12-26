@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { crisp } from "./Hd";
 import { has } from "./upgrades";
 
 /** ACABADO DE SERIE DE DIBUJOS (24-12-2026, Luis: «mejorar los gráficos hasta que parezca un dibujo animado, que parezca que es una serie»).
@@ -200,7 +201,7 @@ export function castLight(r: THREE.WebGLRenderer, s: THREE.Scene, c: THREE.Camer
   // de qué lado viene el sol en este plano; si está justo delante o detrás, la luz va centrada (así no salta de lado cuando la cámara gira)
   let sun: THREE.DirectionalLight | undefined; s.traverseVisible((o) => { const l = o as THREE.DirectionalLight; if (!sun && l.isDirectionalLight && l.castShadow) sun = l; });
   const inv = c.matrixWorldInverse.copy(c.matrixWorld).invert(), key = OWN.key.value; let side = 1; if (sun) { const a = new THREE.Vector3().setFromMatrixPosition(sun.matrixWorld).sub(new THREE.Vector3().setFromMatrixPosition(sun.target.matrixWorld)).normalize().transformDirection(inv); side = THREE.MathUtils.clamp(a.x * 5, -1, 1); }
-  key.set(0.4 * side, 0.52, 0.76).lerp(new THREE.Vector3(0.1 * side, -0.86, 0.48), GLOW).normalize(); if (!meshes.length) { OWN.size.value = 0; return; }
+  (has("clean_frame") ? key.set(0.5 * side, 0.26, 0.83) : key.set(0.4 * side, 0.52, 0.76)).lerp(new THREE.Vector3(0.1 * side, -0.86, 0.48), GLOW).normalize(); if (!meshes.length) { OWN.size.value = 0; return; }
   const dir = key.clone().transformDirection(c.matrixWorld); studioCam.position.set(0, 0, 0); studioCam.up.set(0, 1, 0).transformDirection(c.matrixWorld); studioCam.lookAt(dir.clone().negate()); studioCam.updateMatrixWorld(true);
   const box = new THREE.Box3(), q = new THREE.Vector3(), toLight = studioCam.matrixWorld.clone().invert();
   for (const m of meshes) { const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const b = g.boundingSphere!; if (!(b.radius > 0)) continue; q.copy(b.center).applyMatrix4(m.matrixWorld).applyMatrix4(toLight); const R = b.radius * m.matrixWorld.getMaxScaleOnAxis(); box.min.min(new THREE.Vector3(q.x - R, q.y - R, q.z - R)); box.max.max(new THREE.Vector3(q.x + R, q.y + R, q.z + R)); }
@@ -241,7 +242,7 @@ export function paintMask(face: THREE.Mesh) {
   if (face.userData.celPaint) return; face.userData.celPaint = true; const src = face.material as THREE.MeshBasicMaterial; src.depthWrite = false;
   const m = new THREE.MeshBasicMaterial({ map: src.map, alphaTest: 0.8, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.ZeroFactor, blendDst: THREE.OneFactor,
     blendEquationAlpha: THREE.MaxEquation, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneFactor, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
-  m.defines = { CEL_PAINT: "" }; const q = new THREE.Mesh(face.geometry, m); q.userData.celPaint = true; q.userData.noInk = true; q.renderOrder = face.renderOrder + 1; q.layers.mask = face.layers.mask; face.add(q);
+  crisp(m); m.defines = { CEL_PAINT: "" }; const q = new THREE.Mesh(face.geometry, m); q.userData.celPaint = true; q.userData.noInk = true; q.renderOrder = face.renderOrder + 1; q.layers.mask = face.layers.mask; face.add(q);
 }
 
 /** Lo transparente (cara, cristal, humo) no cambia el número de lo que tiene detrás: el alfa se queda con el mayor de los dos. */

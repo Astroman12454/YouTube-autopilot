@@ -5,6 +5,7 @@ import { envelope, hits, seedOf } from "./Natural";
 type Eyes = {
   x: number; y: number; rx: number; ry: number;
   iris: string; brow: string; thickness: number; dark?: boolean;   // `dark`: antifaz oscuro (Rocco): las líneas van en claro
+  lashes?: boolean;   // pestañas que salen de la esquina de fuera del ojo y se mueven con el párpado (26-12-2026; antes, tres rayitas sueltas entre el ojo y la ceja)
 };
 type Cue = { pose: string; mood: string; bt: number; fx: number; glance?: string; pauses?: number[]; take?: string };
 
@@ -134,6 +135,21 @@ export type EyeAct = { shut?: 0 | 1 | 2 | 3; only?: -1 | 1; wide?: number };
 let ACT: (p: Cue, t: number) => EyeAct | null = () => null;
 export const setEyeAct = (f: typeof ACT) => { ACT = f; };
 
+/** Tres pestañas en abanico en la esquina de fuera, con su curva. Con el ojo cerrado, hacia abajo desde la punta del arco. */
+function lashFan(c: CanvasRenderingContext2D, rx: number, ry: number, side: number, y0 = 0) {
+  c.save(); c.strokeStyle = "#191722"; c.lineWidth = 5; c.lineCap = "round";
+  for (let j = 0; j < 3; j++) { c.beginPath();
+    if (ry > 3) { const a = 0.32 + 0.4 * j, x = side * rx * Math.cos(a), y = -ry * Math.sin(a), L = 13 - 1.5 * j; c.moveTo(x, y); c.quadraticCurveTo(x + side * L * 0.75, y - L * 0.12 * (1 + j), x + side * L * (0.98 - 0.26 * j), y - L * (0.42 + 0.3 * j)); }
+    else { const x = side * rx * (0.96 - 0.3 * j), y = y0 + 3 * j; c.moveTo(x, y); c.lineTo(x + side * (7 - 2 * j), y + 9); }
+    c.stroke(); }
+  c.restore();
+}
+/** La ceja, con su línea de tinta como la barba, el bigote y el pelo (26-12-2026, nivel de estudio): era lo único de la cara sin contorno y parecía pegada encima. */
+function browStroke(c: CanvasRenderingContext2D, eyes: Eyes, k = 1) {
+  if (has("clean_frame")) { c.strokeStyle = eyes.dark ? "#2a2430" : "#191722"; c.lineWidth = eyes.thickness * k + 6; c.stroke(); }
+  c.strokeStyle = eyes.brow; c.lineWidth = eyes.thickness * k; c.stroke();
+}
+
 /** Textura sobre el relieve. El recorte del párpado conserva redondos iris y reflejos al cerrar. */
 export function drawEyes(c: CanvasRenderingContext2D, eyes: Eyes, p: Cue, t: number, speech: number) {
   const { mood } = p, { x, y, aperture, iris, lift } = gaze(p, t);
@@ -154,14 +170,15 @@ export function drawEyes(c: CanvasRenderingContext2D, eyes: Eyes, p: Cue, t: num
     // ojos de `take: eyes_pop` están fuera, en la cara quedan las cuencas vacías, no un segundo par de ojos mirando.
     const shut = p.pose === "ears" && p.bt > 0.1 ? 1 : p.take === "eyes_pop" || p.take === "money_eyes" || p.take === "heart_eyes" || act?.only && act.only !== side ? 0 : act?.shut ?? 0;
     if (shut >= 2) {   // de risa o de gusto, hacia arriba; en calma, hacia abajo
-      const u = shut === 2 ? 1 : -1, y0 = eyes.ry * (u > 0 ? 0.3 : 0.02); c.lineWidth = 9; c.strokeStyle = eyes.dark ? "#f7f3ea" : "#191722"; c.beginPath(); c.moveTo(-rx * 0.86, y0); c.quadraticCurveTo(0, y0 - u * eyes.ry * (u > 0 ? 1.15 : 0.72), rx * 0.86, y0); c.stroke();
-      if (mood === "sad" || mood === "cry" || mood === "scared") { c.strokeStyle = eyes.brow; c.lineWidth = eyes.thickness; c.beginPath(); c.moveTo(-20, -eyes.ry - 8 + side * 7); c.quadraticCurveTo(0, -eyes.ry - 16, 20, -eyes.ry - 8 - side * 7); c.stroke(); } else { c.strokeStyle = eyes.brow; c.lineWidth = eyes.thickness; c.beginPath(); c.moveTo(-20, -eyes.ry - 11); c.quadraticCurveTo(0, -eyes.ry - 23, 20, -eyes.ry - 11); c.stroke(); }
+      const u = shut === 2 ? 1 : -1, y0 = eyes.ry * (u > 0 ? 0.3 : 0.02); c.lineWidth = 9; c.strokeStyle = eyes.dark ? "#f7f3ea" : "#191722"; c.beginPath(); c.moveTo(-rx * 0.86, y0); c.quadraticCurveTo(0, y0 - u * eyes.ry * (u > 0 ? 1.15 : 0.72), rx * 0.86, y0); c.stroke(); if (eyes.lashes) lashFan(c, rx * 0.9, 0, side, y0);
+      c.beginPath(); if (mood === "sad" || mood === "cry" || mood === "scared") { c.moveTo(-20, -eyes.ry - 8 + side * 7); c.quadraticCurveTo(0, -eyes.ry - 16, 20, -eyes.ry - 8 - side * 7); } else { c.moveTo(-20, -eyes.ry - 11); c.quadraticCurveTo(0, -eyes.ry - 23, 20, -eyes.ry - 11); } browStroke(c, eyes);
       c.restore(); continue; }
     if (shut === 1) {   // «IT'S LOUD»: ojos apretados, > <
       c.lineWidth = 10; c.strokeStyle = eyes.dark ? "#f7f3ea" : "#191722"; c.lineJoin = "round"; c.beginPath(); c.moveTo(side * rx * 0.72, -eyes.ry * 0.46); c.lineTo(-side * rx * 0.62, eyes.ry * 0.08); c.lineTo(side * rx * 0.72, eyes.ry * 0.56); c.stroke(); c.restore(); continue; }
     if (p.take === "eyes_pop") { oval(0, 0, rx * 0.92, (eyes.ry + 4) * 0.92, "#3a2230"); c.stroke(); c.restore(); continue; }
     if (p.take === "money_eyes" || p.take === "heart_eyes") { oval(0, 0, rx, ry, "#f7f3ea"); c.stroke(); c.restore(); continue; }   // debajo del dólar o del corazón, solo el blanco del ojo
     const ryS = mood === "disgust" && side === 1 ? ry * 0.45 : ry;   // asco: un ojo entornado
+    if (eyes.lashes) lashFan(c, rx, ryS, side);
     if (ryS > 3) {
       c.save();
       oval(0, 0, rx, ryS, "#c4ccdd"); c.stroke(); c.clip();
@@ -204,9 +221,8 @@ export function drawEyes(c: CanvasRenderingContext2D, eyes: Eyes, p: Cue, t: num
     const B = BROW[mood] ?? { arch: 0, raise: 0 };
     const arch = B.arch, up = B.raise + (side === 1 ? B.side ?? 0 : mood === "confused" ? -5 : 0);
     const browY = -eyes.ry - 6 - lift - speech * 1.2 - browAccent(p, t, speech, side) - up + (mood === "angry" || mood === "evil" ? 3 : 0);
-    c.strokeStyle = eyes.brow; c.lineWidth = eyes.thickness * (mood === "angry" ? 1.25 : 1);
     c.beginPath(); c.moveTo(-20, browY - side * arch);
-    c.quadraticCurveTo(0, browY - (B.flat ? 2 : 10), 20, browY + side * arch); c.stroke();
+    c.quadraticCurveTo(0, browY - (B.flat ? 2 : 10), 20, browY + side * arch); browStroke(c, eyes, mood === "angry" ? 1.25 : 1);
     c.restore();
   }
 }

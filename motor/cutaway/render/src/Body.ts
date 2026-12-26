@@ -11,7 +11,7 @@ import * as THREE from "three";
 import { accentCurve, hash, hearNod, hits, noise, PEAK, seedOf, strongBeat, VOICE, type Arms } from "./Natural";
 import { RUN_K, WALK_K } from "./Gait";
 import { attitudeBody, attitudeHands, freeHand, variantOf } from "./Attitudes";
-import { arrive, LEAD, LIVE, poseKeys } from "./Keys";
+import { arrive, asideKeys, LEAD, LIVE, poseKeys } from "./Keys";
 import { CLAP_W, HANDS, WHOLE, armShot, blendArm, chinUp, donHat, duo, enter, holdDoor, holdOne, laughFold, stretchArm, LIE, LYING, inBed } from "./Gestures";
 
 type LegP = { hip: THREE.Object3D; knee: THREE.Object3D };
@@ -207,17 +207,17 @@ const SAME_PROP: Record<string, string> = { phone: "smartphone", mobile: "smartp
 const AT_EAR = new Set(["phone", "call"]);
 type Snap = { q: THREE.Quaternion; p: THREE.Vector3; s: THREE.Vector3 };
 /** El gesto sostenido (Keys.ts): el mismo gesto calculado en dos instantes y, encima, un hilo del de ahora. `p.hold` = con cuánta boca se calculan esos instantes (sin él, el gesto de siempre). */
-function heldPose<Q extends { bt: number; fx?: number; hold?: number; holdAt?: number; mute?: boolean }, A extends unknown[]>(root: THREE.Object3D, pose: (p: Q, ...a: A) => void) {
+function heldPose<Q extends { bt: number; fx?: number; hold?: number; holdAt?: number; mute?: boolean; aside?: number }, A extends unknown[]>(root: THREE.Object3D, pose: (p: Q, ...a: A) => void) {
   const bones = (): THREE.Object3D[] | null => { const st = root.userData.steady as { q: BodyParts } | undefined; if (!st) return null; const q = st.q, out = [q.body, q.torso, q.head, q.L.hip, q.L.knee, q.R.hip, q.R.knee]; for (const A of [q.LA, q.RA]) if (A?.sh) out.push(A.sh, A.el); return out; };
   const snap = (L: THREE.Object3D[]): Snap[] => L.map((o) => ({ q: o.quaternion.clone(), p: o.position.clone(), s: o.scale.clone() })), T = new THREE.Quaternion();
   return (p: Q, ...a: A) => {
-    const K = p.hold === undefined ? null : poseKeys(p.bt, Math.round((p.fx ?? 0.5) * 97), p.mute, p.holdAt); if (!K) return pose(p, ...a);
+    const seed = Math.round((p.fx ?? 0.5) * 97), K = p.hold === undefined ? null : p.aside !== undefined ? asideKeys(p.bt, p.aside) : poseKeys(p.bt, seed, p.mute, p.holdAt); if (!K) return pose(p, ...a);
     const at = (s: number) => { const b = [...a] as unknown[]; b[0] = (a[0] as number) - (p.bt - s); b[1] = p.hold; pose({ ...p, bt: s }, ...(b as A)); const L = bones(); return L && snap(L); }, A = at(K[0].s), B = K[1] === K[0] ? A : at(K[1].s);
     pose(p, ...a); const L = bones(); if (!A || !B || !L || A.length !== L.length || B.length !== L.length) return; const e = K[1] === K[0] ? 1 : arrive(p.bt - (K[1].at - LEAD));
     L.forEach((o, i) => { const x = A[i], y = B[i]; T.slerpQuaternions(x.q, y.q, e); o.quaternion.copy(T.slerp(o.quaternion, LIVE)); x.p.lerp(y.p, e).lerp(o.position, LIVE); o.position.copy(x.p); x.s.lerp(y.s, e).lerp(o.scale, LIVE); o.scale.copy(x.s); });
   };
 }
-export function blended<Q extends { pose: string; bt: number; prop?: string; from?: string; fromBt?: number; nth?: number; fromNth?: number; fx?: number; hold?: number; holdFrom?: number; holdAt?: number; mute?: boolean }, A extends unknown[]>(root: THREE.Object3D, live: (p: Q, ...a: A) => void) {
+export function blended<Q extends { pose: string; bt: number; prop?: string; from?: string; fromBt?: number; nth?: number; fromNth?: number; fx?: number; hold?: number; holdFrom?: number; holdAt?: number; mute?: boolean; aside?: number }, A extends unknown[]>(root: THREE.Object3D, live: (p: Q, ...a: A) => void) {
   let js: THREE.Object3D[] | null = null; const pose = heldPose(root, live);
   return (p: Q, ...a: A) => {
     if (p.prop && SAME_PROP[p.prop]) p = { ...p, prop: SAME_PROP[p.prop] };

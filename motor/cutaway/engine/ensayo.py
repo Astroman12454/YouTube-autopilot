@@ -14,6 +14,7 @@ Con un guion saca antes sus planos, sin dibujar ni gastar voz: es lo más barato
 """
 from __future__ import annotations
 
+import functools
 import json
 import os
 import subprocess
@@ -60,11 +61,24 @@ def beats_of(props: dict) -> list[tuple[int, int, str, dict]]:
     return out
 
 
+@functools.lru_cache(maxsize=1)
+def _planos() -> dict[str, list[float]]:
+    """Sitio → segundos en los que su cámara puesta a mano salta dentro del plano (`"cuts"` de la pieza `plano`, NORMAS §31)."""
+    out = {}
+    for p in json.loads((RENDER / "src" / "kit_places.json").read_text(encoding="utf-8"))["places"]:
+        t = [c.get("t") for q in p.get("props") or [] if q and q[0] == "plano" and len(q) > 4 for c in (q[4] or {}).get("cuts") or []]
+        if t:
+            out["toon_" + str(p["name"])] = [float(x) for x in t if isinstance(x, (int, float))]
+    return out
+
+
 def cuts_of(props: dict) -> set[int]:
-    """Fotogramas donde el guion corta a propósito: los planos de relleno y los cambios de quien habla."""
+    """Fotogramas donde el guion corta a propósito: los planos de relleno, los cambios de quien habla y los saltos de una cámara puesta a mano."""
     out = set()
     for s in props["scenes"]:
-        out |= {s["start"] + round(q["at"] * FPS) for q in (s.get("visual") or {}).get("shots") or []} | {int(t["from"]) for t in s.get("turns") or []}
+        v = s.get("visual") or {}
+        out |= {s["start"] + round(q["at"] * FPS) for q in v.get("shots") or []} | {int(t["from"]) for t in s.get("turns") or []}
+        out |= {s["start"] + round((b["at"] + t) * FPS) for b in v.get("beats") or [] if b.get("insert") == "plano" for t in _planos().get(str(b.get("bg")), [])}
     return out
 
 

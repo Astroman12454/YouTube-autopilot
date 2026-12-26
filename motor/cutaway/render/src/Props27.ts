@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { cut, painted, turn } from "./FoodProps";
 import { pipe } from "./Pieces7";
+import { fine as sharp } from "./Hd";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -16,7 +17,7 @@ const bent = (q: THREE.BufferGeometry, w: number, h: number, b: Bend, dz = 0) =>
 /** Una hoja con su canto, su línea y lo que lleva pintado, curvada como papel. */
 export function sheet(k: O, g: O, w: number, h: number, c: number, b: Bend, draw: (c: CanvasRenderingContext2D, W: number, H: number) => void) {
   k.mesh(bent(new THREE.BoxGeometry(w, h, 0.004, 10, 20, 1), w, h, b), c, 0, 0, 0, 0.009, g);
-  const cv = document.createElement("canvas"); cv.width = 256; cv.height = Math.round((256 * h) / w); const x = cv.getContext("2d")!; x.fillStyle = "#" + c.toString(16).padStart(6, "0"); x.fillRect(0, 0, cv.width, cv.height); draw(x, cv.width, cv.height);
+  const cv = document.createElement("canvas"); cv.width = 256; const CH = (cv.height = Math.round((256 * h) / w)); sharp(cv); const x = cv.getContext("2d")!; x.fillStyle = "#" + c.toString(16).padStart(6, "0"); x.fillRect(0, 0, 256, CH); draw(x, 256, CH);
   const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; const m = new THREE.Mesh(bent(new THREE.PlaneGeometry(w * 0.97, h * 0.975, 10, 20), w * 0.97, h * 0.975, b, 0.0036), new THREE.MeshBasicMaterial({ map, color: 0xf2f2f2 })); m.userData.noInk = true; g.add(m); return g;
 }
 /** Un renglón de garabatos: se ve que hay algo escrito, no qué. */

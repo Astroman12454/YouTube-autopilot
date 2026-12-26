@@ -2,6 +2,7 @@
  *  pantalla un programa de verdad (cocina, concurso, directo o noticias, según lo que diga) con el texto en su faldón. Dibujo quieto: función pura. */
 import * as THREE from "three";
 import { painted, turn } from "./FoodProps";
+import { fine } from "./Hd";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -34,15 +35,23 @@ const BACK: Record<Program, (c: C2, W: number, H: number) => void> = {
   },
 };
 export function screenTexture(text: string): THREE.Texture {
-  const cv = document.createElement("canvas"), W = 640, H = 388; cv.width = W; cv.height = H; const c = cv.getContext("2d")!, T = text.toUpperCase().replace(/^LIVE: ?/, "").slice(0, 26), kind = programFor(text), L = twoLines(T), bh = L.length > 1 ? 150 : 108, y0 = H - bh - 14; BACK[kind](c, W, H);
+  const cv = document.createElement("canvas"), W = 640, H = 388; cv.width = W; cv.height = H; fine(cv); const c = cv.getContext("2d")!, T = text.toUpperCase().replace(/^LIVE: ?/, "").slice(0, 26), kind = programFor(text), L = twoLines(T), bh = L.length > 1 ? 150 : 108, y0 = H - bh - 14; BACK[kind](c, W, H);
   box(c, -10, y0, W + 20, bh, kind === "show" ? "#ffc62e" : kind === "cook" ? "#e2553a" : "#d6262e", 9); box(c, -10, y0 + bh - 8, W + 20, 30, INK); const fs0 = L.length > 1 ? 66 : 82; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
   L.forEach((t, i) => { let fs = fs0; c.font = `900 ${fs}px Montserrat, Arial`; const w = c.measureText(t).width; if (w > W - 46) { fs *= (W - 46) / w; c.font = `900 ${fs}px Montserrat, Arial`; } const y = y0 + (bh - 8) * ((i + 0.5) / L.length) + (L.length > 1 ? (i ? -4 : 5) : 2); c.strokeStyle = INK; c.lineWidth = 13; c.strokeText(t, W / 2, y); c.fillStyle = "#ffffff"; c.fillText(t, W / 2, y); });
   if (kind === "live" || /^live/i.test(text)) { box(c, 40, 34, 118, 44, "#e23b30", 6); dot(c, 62, 56, 9, "#ffffff"); c.font = "900 30px Montserrat, Arial"; c.fillStyle = "#ffffff"; c.fillText("LIVE", 112, 58); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
-export function tvSet(k: O, g: O, text: string) {
-  const W = 0x9a5c30, D = 0x7a4422; k.box(1.18, 0.42, 0.42, W, 0, 0.31, 0, 0.03, g); k.box(1.24, 0.05, 0.47, 0xb06f3c, 0, 0.54, 0, 0.016, g); for (const s of [-1, 1]) { k.box(0.52, 0.32, 0.02, 0xb57a46, s * 0.285, 0.31, 0.213, 0.014, g); painted(k.box(0.43, 0.23, 0.004, D, s * 0.285, 0.31, 0.2245, 0.008, g)); painted(k.box(0.41, 0.21, 0.004, 0xa9683a, s * 0.285, 0.31, 0.2262, 0.008, g)); k.ball(0.02, 0xffc62e, s * 0.06, 0.33, 0.236, g); for (const z of [-0.13, 0.14]) turn(k, g, [[0, 0], [0.022, 0], [0.036, 0.1], [0, 0.1]], D, s * 0.5, 0, z, 0.01, 14); }
-  k.box(0.34, 0.03, 0.2, 0x2b3045, 0, 0.58, 0, 0.012, g); k.box(0.08, 0.09, 0.05, 0x2b3045, 0, 0.63, -0.02, 0.01, g); k.box(1.16, 0.74, 0.07, 0x2b3045, 0, 1.03, 0, 0.03, g); painted(k.box(1.09, 0.675, 0.004, 0x11131f, 0, 1.036, 0.0365, 0.012, g)); const s = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.637), new THREE.MeshBasicMaterial({ map: screenTexture(text), toneMapped: false })); s.position.set(0, 1.036, 0.0405); s.userData.sign = 1.05; s.userData.texto = text; s.userData.plate = 0.32; g.add(s);
+/** AL AIRE LIBRE NO HAY MUEBLE DE SALÓN (26-12-2026, «you land on the jumbotron»: en medio del campo de fútbol salía la tele del salón encima de su aparador). En el estadio, en la calle o en la base de
+ *  lanzamiento la pantalla va en un pie de evento: dos postes con sus travesaños, patas anchas, cajón con ruedas y un altavoz a cada lado. */
+function eventStand(k: O, g: O) {
+  const M = 0x323a56, L = 0x6b7596, D = 0x232840; for (const s of [-1, 1]) { k.cyl(0.026, 0.026, 1.12, L, s * 0.4, 0.58, -0.05, g, 12); k.box(0.09, 0.05, 0.6, M, s * 0.4, 0.045, 0, 0.018, g); for (const z of [-0.24, 0.24]) k.ball(0.03, D, s * 0.4, 0.03, z, g).scale.y = 0.8;
+    k.box(0.2, 0.4, 0.2, M, s * 0.205, 0.27, 0.02, 0.022, g); painted(k.box(0.16, 0.35, 0.006, D, s * 0.205, 0.27, 0.121, 0.012, g)); for (const [y, r] of [[0.2, 0.062], [0.355, 0.036]] as const) { const o = painted(k.cyl(r, r, 0.012, L, s * 0.205, y, 0.126, g, 22)); o.rotation.x = PI / 2; const i = painted(k.cyl(r * 0.62, r * 0.62, 0.014, D, s * 0.205, y, 0.13, g, 20)); i.rotation.x = PI / 2; } }
+  for (const y of [0.52, 0.66]) k.box(0.84, 0.032, 0.032, L, 0, y, -0.05, 0.008, g); [-0.24, 0, 0.24].forEach((x, i) => { const d = k.box(0.02, 0.19, 0.02, L, x, 0.59, -0.05, 0.005, g); d.rotation.z = i % 2 ? 0.8 : -0.8; });
+}
+export function tvSet(k: O, g0: O, text: string, out = false) {
+  if (out) eventStand(k, g0); const g = out ? k.group(0, 0.13, 0, g0) : g0;
+  const W = 0x9a5c30, D = 0x7a4422; if (!out) { k.box(1.18, 0.42, 0.42, W, 0, 0.31, 0, 0.03, g); k.box(1.24, 0.05, 0.47, 0xb06f3c, 0, 0.54, 0, 0.016, g); for (const s of [-1, 1]) { k.box(0.52, 0.32, 0.02, 0xb57a46, s * 0.285, 0.31, 0.213, 0.014, g); painted(k.box(0.43, 0.23, 0.004, D, s * 0.285, 0.31, 0.2245, 0.008, g)); painted(k.box(0.41, 0.21, 0.004, 0xa9683a, s * 0.285, 0.31, 0.2262, 0.008, g)); k.ball(0.02, 0xffc62e, s * 0.06, 0.33, 0.236, g); for (const z of [-0.13, 0.14]) turn(k, g, [[0, 0], [0.022, 0], [0.036, 0.1], [0, 0.1]], D, s * 0.5, 0, z, 0.01, 14); }
+  k.box(0.34, 0.03, 0.2, 0x2b3045, 0, 0.58, 0, 0.012, g); k.box(0.08, 0.09, 0.05, 0x2b3045, 0, 0.63, -0.02, 0.01, g); } k.box(1.16, 0.74, 0.07, 0x2b3045, 0, 1.03, 0, 0.03, g); painted(k.box(1.09, 0.675, 0.004, 0x11131f, 0, 1.036, 0.0365, 0.012, g)); const s = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.637), new THREE.MeshBasicMaterial({ map: screenTexture(text), toneMapped: false })); s.position.set(0, 1.036, 0.0405); s.userData.sign = 1.05; s.userData.texto = text; s.userData.plate = 0.32; g.add(s);
   painted(k.ball(0.008, 0x3dff8a, 0.52, 0.683, 0.037, g)); const sh = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.8), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.12, depthWrite: false, toneMapped: false })); sh.position.set(-0.34, 1.04, 0.043); sh.rotation.z = -0.35; sh.scale.y = 0.78; sh.userData.noInk = true; g.add(sh);
-  k.box(0.07, 0.02, 0.16, 0x3d4664, 0.46, 0.575, 0.1, 0.006, g).rotation.y = 0.5;
+  if (!out) k.box(0.07, 0.02, 0.16, 0x3d4664, 0.46, 0.575, 0.1, 0.006, g).rotation.y = 0.5;
 }

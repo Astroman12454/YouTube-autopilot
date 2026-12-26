@@ -7,6 +7,7 @@ import { slab, softShape } from "./Cars";
 import { bow } from "./Pieces3";
 import { cloudShape } from "./FxShapes";
 import { has } from "./upgrades";
+import { fine } from "./Hd";
 import { painted } from "./FoodProps";
 import { BUZZING, buzz, handScreen, type HandScreen } from "./PhoneArt";
 
@@ -21,7 +22,7 @@ const tube = (k: O, g: O, pts: [number, number, number][], r: number, c: number,
 /** Dibujo pintado en una lámina (el «#1» del dedo, el logo del vaso). */
 const ART = new Map<string, THREE.Material>();
 function art(key: string, draw: (c: CanvasRenderingContext2D) => void): THREE.Material {
-  const old = ART.get(key); if (old) return old; const cv = document.createElement("canvas"); cv.width = cv.height = 256; draw(cv.getContext("2d")!);
+  const old = ART.get(key); if (old) return old; const cv = document.createElement("canvas"); cv.width = cv.height = 256; fine(cv); draw(cv.getContext("2d")!);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.4, toneMapped: false }); ART.set(key, m); return m;
 }
 const sticker = (g: O, m: THREE.Material, w: number, h: number, x: number, y: number, z: number) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); q.position.set(x, y, z); g.add(q); return q; };

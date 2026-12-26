@@ -138,15 +138,17 @@ export const Achievement: React.FC<{ text: string; bt: number }> = ({ text, bt }
 };
 /** Un sello, el cartel VS y el logro: norma de la franja (21-12-2026): ningún rótulo sobre el personaje; el logro va arriba, como un aviso de consola. */
 export const OVER_TOP_Y = 235;
+/** Renglones del ticket: el concepto que no cabe se parte por una palabra y el precio va en el segundo (26-12-2026: «NACHOS x60,000» salía «NACHOS X60,0», que era otra cosa). */
+export const billRows = (items: [string, string][]): [string, string][] => items.slice(0, 5).flatMap(([a, b]): [string, string][] => { const A = String(a).toUpperCase().trim(); if (A.length <= 12) return [[A, b]]; const c = A.lastIndexOf(" ", 12); return c > 1 ? [[A.slice(0, c), ""], [A.slice(c + 1, c + 15), b]] : [[A.slice(0, 16), b]]; }).slice(0, 6);
 /** Recibo que se imprime línea a línea (`"receipt": [["PRETZEL", "$9"], …]`), pegado al borde derecho: con el protagonista en el centro deja la cara libre. */
 export const Receipt: React.FC<{ items: [string, string][]; bt: number }> = ({ items, bt }) => {
-  const its = items.slice(0, 5), shown = Math.min(its.length, Math.floor(bt / 0.3) + 1), u = clamp((bt - (shown - 1) * 0.3) / 0.16), row = its.length > 3 ? 56 : 64, h = 104 + (shown - 1 + u) * row, W2 = 188;   // estrecho y pegado al borde: ni con cinco líneas pisa la gorra
+  const its = billRows(items), shown = Math.min(its.length, Math.floor(bt / 0.3) + 1), u = clamp((bt - (shown - 1) * 0.3) / 0.16), row = its.length > 3 ? 56 : 64, h = 104 + (shown - 1 + u) * row, W2 = 188;   // estrecho y pegado al borde: ni con cinco líneas pisa la gorra
   return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW - W2 - 26},606) rotate(2)`}>
     <path d={`M ${-W2} 0 H ${W2} V ${h} ${[...Array(10)].map((_, i) => `L ${W2 - (i + 0.5) * 37.6} ${h + 16} L ${W2 - (i + 1) * 37.6} ${h}`).join(" ")} Z`} fill="#141a33" stroke="#141a33" strokeWidth={20} strokeLinejoin="round" />
     <rect x={-W2 + 6} y={8} width={W2 * 2} height={h} fill="#000" opacity={0.22} /><rect x={-W2} y={0} width={W2 * 2} height={h} fill="#fbfbf6" stroke="#bdbdb0" strokeWidth={4} />
     <path d={`M ${-W2} ${h} ${[...Array(10)].map((_, i) => `L ${-W2 + (i + 0.5) * 37.6} ${h + 16} L ${-W2 + (i + 1) * 37.6} ${h}`).join(" ")}`} fill="#fbfbf6" stroke="#bdbdb0" strokeWidth={4} />
     <Txt s="RECEIPT" y={50} px={44} mono /><line x1={-W2 + 22} x2={W2 - 22} y1={66} y2={66} stroke="#1d1d22" strokeWidth={4} strokeDasharray="14 9" />
-    {its.slice(0, shown).map(([a, b], i) => { const tot = /total/i.test(a), A = String(a).toUpperCase().slice(0, 12), B = String(b).slice(0, 9), px = Math.min(42, Math.floor(336 / ((A.length + B.length + 1) * 0.602))); return <g key={i} opacity={i === shown - 1 ? u : 1}>
+    {its.slice(0, shown).map(([a, b], i) => { const tot = /total/i.test(a), A = a, B = String(b).slice(0, 9), px = Math.min(42, Math.floor(336 / ((A.length + B.length + 1) * 0.602))); return <g key={i} opacity={i === shown - 1 ? u : 1}>
       <Txt s={A} x={-W2 + 18} y={112 + i * row} px={px} a="start" mono fill={tot ? "#d6262e" : "#1d1d22"} /><Txt s={B} x={W2 - 18} y={112 + i * row} px={px} a="end" mono fill={tot ? "#d6262e" : "#1d1d22"} /></g>; })}
   </g></svg>;
 };

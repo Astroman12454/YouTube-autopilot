@@ -8,6 +8,7 @@ import { handTo } from "./Gestures";
 import { holdBoth } from "./Hold2";
 import { HANDS, pinHand, type Grip } from "./Limbs";
 import { onTrunk, patch, stick, trunkGeo, type Trunk } from "./Wear";
+import { fine } from "./Hd";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -68,7 +69,7 @@ export function stageSpec(costume: string, i: number, base: (seed: number, kind:
 const lathe = (pts: [number, number][], seg = 36) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(Math.max(0.0005, r), y)), seg);
 const tube = (pts: THREE.Vector3[], r: number, closed = false, seg = 28) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, closed), seg, r, 8, closed);
 function decal(torso: P, T: Trunk, txt: string, fg: string, edge: string, y0: number, y1: number, w: number) {
-  const cv = document.createElement("canvas"); cv.width = cv.height = 256; const c = cv.getContext("2d")!; c.font = "900 210px Montserrat, Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round"; c.lineWidth = 24; c.strokeStyle = edge; c.fillStyle = fg; const m = c.measureText(txt).width || 200; c.setTransform(Math.min(1, 220 / m), 0, 0, 1, 128, 138); c.strokeText(txt, 0, 0); c.fillText(txt, 0, 0);
+  const cv = document.createElement("canvas"); cv.width = cv.height = 256; fine(cv); const c = cv.getContext("2d")!; c.font = "900 210px Montserrat, Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round"; c.lineWidth = 24; c.strokeStyle = edge; c.fillStyle = fg; const m = c.measureText(txt).width || 200; c.translate(128, 138); c.scale(Math.min(1, 220 / m), 1); c.strokeText(txt, 0, 0); c.fillText(txt, 0, 0);
   const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; const q = new THREE.Mesh(patch(T, (v) => [y0 + (y1 - y0) * v, -w, w], 0.012, 10, 10), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, toneMapped: false })); q.userData.noInk = true; q.renderOrder = 2; torso.add(q);
 }
 /** `k`: constructor de piezas (Kit). Devuelve el sombrero que hay que ponerle (Cartoon.hatPass), si lleva. */

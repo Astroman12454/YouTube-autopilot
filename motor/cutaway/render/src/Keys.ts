@@ -4,6 +4,7 @@
  *  fotogramas, pasándose un pelo; entre medias, quieto. A 30 imágenes por segundo, nada de saltos: lo que cambia es CUÁNDO se mueve, no cuántas veces se dibuja. La cara, la ropa que cuelga, el rabo y las
  *  orejas siguen vivos. Solo para gestos de estar y hablar: los que son movimiento (andar, bailar, reír, comer, encogerse de hombros…) no se tocan. */
 import { hash, VOICE } from "./Natural";
+import { has } from "./upgrades";
 
 export const HOLD_POSES = new Set(["stand", "talk", "point", "think", "look", "cross_arms", "recoil", "plead", "clench", "facepalm", "ready", "salute", "thumbs_up", "sore", "hands_up", "phone", "cover", "give"]);
 /** `ENTER`: lo que tarda en entrar en el gesto (de ahí para atrás, el de siempre). `MOVE`: de una pose a otra. `NEAR`/`FAR`: ni dos cambios pegados ni más de segundo y medio igual. `LIVE`: el hilo de vida. */
@@ -20,5 +21,15 @@ export function poseKeys(bt: number, seed: number, mute = false, enter = ENTER):
   }
   return [a, b];
 }
+/** LA GENTE DE ALREDEDOR (26-12-2026): se mecía sin parar detrás del protagonista, todos a la vez y cada uno a lo suyo, y la vista se iba al fondo. En una serie los de atrás están quietos, parpadean,
+ *  miran a quien habla y de vez en cuando cambian de postura. Con su propio reloj (`NEAR`–`FAR` s entre cambios, distinto para cada uno): nunca todos a la vez ni siguiendo la voz. */
+export const ASIDE_NEAR = 1.5, ASIDE_FAR = 3.2;
+export function asideKeys(bt: number, seed: number): [Key, Key] | null {
+  if (bt < ENTER) return null; let a: Key = { at: ENTER, s: ENTER }, b = a;
+  for (let n = 1; n < 400; n++) { const at = b.at + ASIDE_NEAR + (ASIDE_FAR - ASIDE_NEAR) * hash(n, seed * 1.7 + 5); if (at - LEAD > bt) break; a = b; b = { at, s: at }; }
+  return [a, b];
+}
+/** Lo que hace la gente de alrededor cuando no está haciendo nada especial. Lo que es movimiento (bailar, animar, reír, huir, comer) sigue moviéndose. */
+export const calmly = (pose: string, who: number): { hold?: number; aside?: number } => (has("clean_frame") && (HOLD_POSES.has(pose) || pose === "sit") ? { hold: 0, aside: who } : {});
 /** Cuánto se ha llegado a la pose nueva: arranca y frena suave, se pasa un pelo y se asienta. */
 export function arrive(x: number): number { const s = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); }; return x < MOVE ? (1 + OVER) * s(x / MOVE) : 1 + OVER * (1 - s((x - MOVE) / SETTLE)); }

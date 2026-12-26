@@ -21,6 +21,8 @@ def test_un_salto_de_camara_se_ve_y_uno_pedido_no_cuenta():
     c = ensayo.camera(rows); assert [j[0] for j in c["jumps"]] == [30] and 100 < c["jumps"][0][1] < 120
     assert not ensayo.camera(rows, {30})["jumps"]
     assert ensayo.camera([row(f) for f in range(60)])["still_pct"] == 100 and c["still_pct"] < 5
+    # los cuatro saltos seguidos de la moneda en la gorra están escritos en la cámara de ese sitio
+    assert ensayo.cuts_of({"scenes": [{"start": 100, "frames": 60, "visual": {"beats": [{"at": 1, "bg": "toon_qtflash", "insert": "plano"}]}}]}) == {130, 138, 146, 154}
 
 
 def test_cuerpos_y_caras_se_cuentan_por_frase():

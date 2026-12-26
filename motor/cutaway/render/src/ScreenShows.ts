@@ -2,6 +2,7 @@
  *  control de la misión, bolsa, concierto…) eran un rectángulo blanco encendido, y las teles, un paisaje quieto. Ahora cada pantalla echa lo que
  *  tocaría en ese sitio y se mueve: partido, cohete, bolsa que se hunde, ecualizador, bingo, concurso, noticias… Marcas, equipos y textos
  *  inventados. Se pinta en un lienzo 12 veces por segundo en función del tiempo (el mismo fotograma sale siempre igual). */
+import { fine } from "./Hd";
 type O = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 type Ctx = CanvasRenderingContext2D;
 const rnd = (i: number) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -120,9 +121,9 @@ Object.assign(DRAW, {
 export function screenShow(A: O, k: O, scr: O, w: number, h: number, kind: Show, seed = 0): boolean {
   if (typeof document === "undefined") return false;
   const shows = (k.__shows ??= new Map()) as Map<string, O>, key = `${kind}|${seed % 5}|${Math.round((100 * h) / w)}`, hit = shows.get(key); if (hit) { scr.material = hit; return true; }   // las pantallas iguales comparten lienzo
-  const cv = document.createElement("canvas"); cv.width = W; cv.height = Math.max(120, Math.round((W * h) / w)); const c = cv.getContext("2d") as Ctx | null; if (!c || !c.createLinearGradient) return false;
+  const cv = document.createElement("canvas"); cv.width = W; const CH = (cv.height = Math.max(120, Math.round((W * h) / w))); fine(cv); const c = cv.getContext("2d") as Ctx | null; if (!c || !c.createLinearGradient) return false;
   const probe = c.createLinearGradient(0, 0, 0, 1); if (!probe?.addColorStop) return false;
   const tex = new A.THREE.CanvasTexture(cv); tex.colorSpace = A.THREE.SRGBColorSpace; scr.material = new A.THREE.MeshBasicMaterial({ map: tex, toneMapped: false }); shows.set(key, scr.material);
-  let last = -1; const paint = (t: number) => { const f = Math.floor(t * 12); if (f === last) return; last = f; c.save(); DRAW[kind](c, cv.height, f / 12, seed % 5); c.restore(); tex.needsUpdate = true; };
+  let last = -1; const paint = (t: number) => { const f = Math.floor(t * 12); if (f === last) return; last = f; c.save(); DRAW[kind](c, CH, f / 12, seed % 5); c.restore(); tex.needsUpdate = true; };
   paint(0); k.ups?.push(paint); return true;
 }

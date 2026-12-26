@@ -22,7 +22,7 @@ export const tube = (pts: [number, number, number][], r: number, seg = 24, round
 
 /** Dónde se agarra (izquierda y derecha de la pantalla mirando de frente), en medidas del vehículo ya colocado, y con qué forma de mano. */
 export type Grab = { l: [number, number, number]; r: [number, number, number]; how: "fist" | "over"; /** el borde entero, por si se gira dentro: medio ancho y medio largo (o redondo) */ rim?: { x: number; z: number; round?: boolean } };
-export type Ride = { lift: number; climb: boolean; push?: boolean; reach?: number; g: THREE.Object3D; hold?: THREE.Object3D; grab?: Grab; update(on: boolean, X: number, Z: number, heading: number, dist: number, t?: number, moving?: boolean): void };
+export type Ride = { lift: number; climb: boolean; push?: boolean; reach?: number; g: THREE.Object3D; /** su caja, de proa a popa, sin girar */ hull?: THREE.Box3; hold?: THREE.Object3D; grab?: Grab; update(on: boolean, X: number, Z: number, heading: number, dist: number, t?: number, moving?: boolean): void };
 export const RIDE_K = 0.68;
 
 /** Ruedas con neumático gordo, llanta y tapacubos; giran con lo recorrido. */
@@ -101,9 +101,9 @@ const MAKE: Record<string, (k: O, g: THREE.Object3D) => Made> = {
 /** Vehículo con el acabado de serie, o null si ese sigue con el de siempre (cubo, chimenea y bola de ropa). */
 export const cartBody = (k: O, g: THREE.Object3D): Made => MAKE.cart(k, g);
 export function celRide(k: O, kind: string): Ride | null {
-  const make = MAKE[kind] ?? PUSH[kind]; if (!make) return null; const g = new THREE.Group(); g.visible = false; g.userData.air = true; (k.s as THREE.Scene).add(g); const m = make(k, g); castMaterials(g, new Set(m.soft ?? [])); g.userData.celSeen = true;
+  const make = MAKE[kind] ?? PUSH[kind]; if (!make) return null; const g = new THREE.Group(); g.visible = false; g.userData.air = true; (k.s as THREE.Scene).add(g); const m = make(k, g); castMaterials(g, new Set(m.soft ?? [])); g.userData.celSeen = true; const hull = new THREE.Box3().setFromObject(g);   // de proa a popa, sin el chorro (que todavía no ha salido)
   const R = kind === "truck" ? 0.4 * RIDE_K : kind === "golf" ? 0.21 : kind === "push_barrow" ? 0.17 : m.push ? 0.12 : 0.09;
-  return { lift: m.lift, climb: !!m.climb, push: m.push, reach: m.reach, g, hold: m.hold, grab: m.grab, update(on, X, Z, heading, dist, t = 0, moving = false) { g.visible = on; if (!on) return; g.position.set(X, 0, Z); g.rotation.y = heading; m.wheels?.forEach((w) => { if (m.roll) w.rotation.y = (m.roll * dist) / R; else w.rotation.x = dist / R; }); m.tick?.(dist, t, moving ? 1 : 0); } };
+  return { hull, lift: m.lift, climb: !!m.climb, push: m.push, reach: m.reach, g, hold: m.hold, grab: m.grab, update(on, X, Z, heading, dist, t = 0, moving = false) { g.visible = on; if (!on) return; g.position.set(X, 0, Z); g.rotation.y = heading; m.wheels?.forEach((w) => { if (m.roll) w.rotation.y = (m.roll * dist) / R; else w.rotation.x = dist / R; }); m.tick?.(dist, t, moving ? 1 : 0); } };
 }
 /** El cubo de basura y la chimenea, por el borde: los dedos por encima. */
 export const RIM: Record<string, Grab> = { car: { l: [0.5, 0.86, -0.06], r: [0.5, 0.86, 0.2], how: "fist" }, trashcan: { l: [-0.34, 0.965, 0.46], r: [0.34, 0.965, 0.46], how: "over", rim: { x: 0.572, z: 0.572, round: true } }, chimney: { l: [-0.34, 1.105, 0.44], r: [0.34, 1.105, 0.44], how: "over", rim: { x: 0.44, z: 0.44 } } };

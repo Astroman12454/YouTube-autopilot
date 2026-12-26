@@ -8,6 +8,7 @@ import * as THREE from "three";
 import { drawPoster, nextPoster, plainWords, posterTheme } from "./Art";
 import { groundGrid, groundKind } from "./Ground";
 import { has } from "./upgrades";
+import { fine } from "./Hd";
 import { roomText, sidePicture, wallLife, wallView } from "./WallLife";
 import { sameSpot, SEABED } from "./Same";
 
@@ -45,6 +46,7 @@ const THEMES: Theme[] = [
   { keys: /club|disco|\brave\b|\bdance|party|\bprom\b|promgym/i, props: ["speaker", "plant", "velvet_rope", "speaker"], figs: [{ act: "drink" }, { dress: true, act: "drink" }, {}, { phone: true }], rug: null },
   { keys: /desert|canyon|dune|mesa/i, props: ["cactus", "rock", "cactus", "rock", "cactus"], figs: [{ cap: true }], rug: null },
   { keys: /construction|building site|work site|roadwork/i, props: ["cone", "barrier", "girders", "porta_potty", "cone"], figs: [{ cap: true, capC: "#f2c21a" }, { cap: true, capC: "#f2c21a" }], rug: null },
+  { keys: /goalposts|yard lines|football field|soccer field|baseball diamond|\bend ?zone\b/i, props: ["bench", "cooler", "cone", "bench"], figs: [{ cap: true }, { cap: true }], rug: null },   // el césped, antes que el pasillo del estadio: en medio del campo salía una maceta (26-12-2026)
   { keys: /concourse|stadium|arena|ballpark|food hall|\bsection \d/i, props: ["trash_can", "vending", "plant", "trash_can"], figs: [{ phone: true }, { act: "eat" }, { ketchup: true }, { dress: true, act: "drink" }], rug: null },
   { keys: /basement|garage|attic|storage/i, props: ["case_stack", "plant", "armchair", "tire_stack"], figs: [{}], rug: ["#7a4a3a", "#c89a6a"] },
   { keys: /\balley\b|back street|dumpster/i, props: ["trash_bags", "trash_can", "cone"], figs: [{ phone: true }], rug: null },
@@ -122,7 +124,7 @@ function rug(A: O, k: O, cols: string[] | null, x: number, z: number, w: number,
 }
 
 function canvasMesh(A: O, w: number, d: number, draw: (c: CanvasRenderingContext2D) => void, px = 256, py = 256) {
-  const cv = document.createElement("canvas"); cv.width = px; cv.height = py; draw(cv.getContext("2d")!);
+  const cv = document.createElement("canvas"); cv.width = px; cv.height = py; if (Math.max(px, py) < 700) fine(cv); draw(cv.getContext("2d")!);
   const tex = new A.THREE.CanvasTexture(cv); tex.colorSpace = A.THREE.SRGBColorSpace;
   return new A.THREE.Mesh(groundGrid(w, d), new A.THREE.MeshStandardMaterial({ map: tex, roughness: 0.95, transparent: true }));
 }
@@ -231,6 +233,10 @@ export function surfaceOf(text: string, indoor: boolean, ground?: number, floor?
 export function foreGround(A: O, k: O, stand: number, seed: number, kind: SurfaceKind, y = 0.016, text = "") {
   const field = /\b(football|golf|soccer|baseball|ball ?field|stadium|race ?track|touchdown|end ?zone)\b/i.test(text);   // césped de campo: segado, sin florecillas ni hojas
   if (kind === "none" || kind === "floor") return; const tidy = has("clean_frame"); k.s.userData.foreDone = true; if (tidy && (kind === "path" || kind === "grass")) return;   // fondo limpio (26-12-2026): de lo que hay en el suelo, solo lo que está puesto a propósito (una raya, unas huellas)
+  if (tidy && kind === "paved") {   // la raya de la calzada, en su propia pieza: cada plano la pone por debajo del subtítulo (Tidy.lowStripe)
+    const white = seed % 3, s = new A.THREE.Mesh(new A.THREE.PlaneGeometry(3.125, 0.172), new A.THREE.MeshStandardMaterial({ color: white ? 0xffffff : 0xffd246, transparent: true, opacity: white ? 0.62 : 0.8, roughness: 0.95 }));
+    s.rotation.x = -Math.PI / 2; s.position.set(-2.125, y, stand + 3.917); s.receiveShadow = true; Object.assign(s.userData, { plane: true, stripe: true, noInk: true }); s.name = "suelo_delante"; k.s.add(s); return;
+  }
   const R = (i: number) => rnd(seed * 7 + i * 13.37);
   const K = 3, m = canvasMesh(A, 8, 4.6, (c) => {   // K: tres veces más nítida; a 64 puntos por metro los bordes salían a escalones en primer término
     c.scale?.(K, K); c.clearRect(0, 0, 512, 296);
@@ -246,7 +252,6 @@ export function foreGround(A: O, k: O, stand: number, seed: number, kind: Surfac
       for (let j = 1; j < 4; j++) { c.fillStyle = "rgba(0,0,0,.20)"; c.fillRect(0, j * 74, 512, 3); c.fillStyle = "rgba(255,255,255,.10)"; c.fillRect(0, j * 74 + 3, 512, 2); }
       if (!tidy) for (let i = 0; i < 5; i++) { c.fillStyle = "rgba(0,0,0,.12)"; c.fillRect(R(i) * 440, R(i + 7) * 240, 50 + R(i + 3) * 50, 30 + R(i + 4) * 24); }
       if (!tidy) for (let i = 0; i < 26; i++) dot(R(i + 100) * 512, R(i + 110) * 296, 6 + R(i + 120) * 14, 4 + R(i + 130) * 7, i % 2 ? "rgba(255,255,255,.07)" : "rgba(0,0,0,.08)", R(i)); if (!tidy) { dot(380, 200, 58, 20, "rgba(150,200,235,.28)"); dot(366, 194, 26, 7, "rgba(255,255,255,.30)"); }
-    } else if (tidy && kind === "paved") { c.fillStyle = seed % 3 ? "rgba(255,255,255,.62)" : "rgba(255,210,70,.8)"; c.fillRect(20, 246, 200, 11);
     } else if (kind === "paved" || kind === "path") { const road = kind === "paved";
       // 24-12-2026 (vídeo del cubo de basura): las manchas de aceite eran óvalos oscuros de dos metros que parecían agujeros, y la alcantarilla, una sombra
       for (let i = 0; i < 4; i++) crack(R(i) * 400, 40 + R(i + 9) * 220, 7, "rgba(0,0,0,.26)", 1.8);

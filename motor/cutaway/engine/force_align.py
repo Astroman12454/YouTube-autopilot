@@ -116,6 +116,12 @@ def _load(audio) -> np.ndarray:
     return _load_pcm16k(audio)
 
 
+def ready() -> bool:
+    """¿Está el alineador (torch y transformers)? Se mira antes de pedir una toma larga que sin él no se podría cortar."""
+    from importlib.util import find_spec
+    return bool(find_spec("torch") and find_spec("transformers"))
+
+
 def align(words: list[str], audio) -> tuple[list[tuple[float, float, str]], float]:
     """Tiempos por palabra del guion en el audio. Lanza ImportError si faltan torch/transformers."""
     import torch

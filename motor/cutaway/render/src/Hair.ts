@@ -3,6 +3,7 @@
  *  redondeado con grosor y mechones que se marcan solos con la línea de tinta. Medidas en cráneos: la cabeza es una esfera de radio 1;
  *  quien lo usa la escala como la calavera. Todo es geometría fija: nada depende del tiempo. */
 import * as THREE from "three";
+import { has } from "./upgrades";
 
 export type HairCut = {
   front?: number;    // altura de la línea de la frente (0 = ojos, 1 = coronilla)
@@ -156,7 +157,7 @@ type Maker = { mesh(g: THREE.BufferGeometry, c: number, x: number, y: number, z:
 const sized = (g: THREE.BufferGeometry, x: number, y: number, z: number) => { const key = `s${g.uuid}|${x}|${y}|${z}`, hit = cache.get(key); if (hit) return hit; const h = g.clone().scale(x, y, z); cache.set(key, h); return h; };
 /** Peina una cabeza: `R` = radios de la calavera (x, y, z) y `cy` su centro. Lleva el pelo, y las púas, el moño o la coleta del corte. */
 export function combHair(k: Maker, head: THREE.Object3D, style: string, color: number, R: [number, number, number], cy: number, line = 0.028, cut?: HairCut) {
-  if (style === "bald") { k.mesh(sized(fringeGeo(), R[0], R[1], R[2]), color, 0, cy, 0, line, head); return; }
+  if (style === "bald") { k.mesh(sized(has("clean_frame") ? tuftsGeo() : fringeGeo(), R[0], R[1], R[2]), color, 0, cy, 0, line, head); return; }
   const [rx, ry, rz] = R, add = (g: THREE.BufferGeometry, x: number, y: number, z: number, c = color) => k.mesh(g, c, x * rx, cy + y * ry, z * rz, line, head);
   add(sized(hairGeo({ ...(CUTS[style] ?? CUTS.short), ...cut }), rx, ry, rz), 0, 0, 0);
   coils(add as never, style, R);
@@ -191,6 +192,12 @@ export function stacheGeo(up = -1): THREE.BufferGeometry {
   for (let i = 0; i < N; i++) { const i2 = (i + 1) % N; idx.push(lo, i2, i, (R - 1) * N + i, (R - 1) * N + i2, hi); }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); g.setIndex(idx); g.computeVertexNormals();
   cache.set(key, g); return g; }
+/** El mismo, en mechones redondos (26-12-2026, nivel de estudio: de cerca la herradura parecía una plancha con esquinas pegada a la cabeza). Dos filas de bultos de la sien a la nuca, más gordos por encima
+ *  de la oreja; por dentro va liso y el borde queda ondulado. [ángulo desde la nuca, alto, radio] en radios de la cabeza. */
+export function tuftsGeo(): THREE.BufferGeometry {
+  const L: [number, number, number][] = [[1.93, 0.2, 0.13], [1.76, 0.31, 0.19], [1.5, 0.35, 0.235], [1.2, 0.29, 0.25], [0.88, 0.2, 0.26], [0.54, 0.12, 0.27], [0.18, 0.08, 0.27], [1.18, -0.02, 0.2], [0.92, -0.16, 0.23], [0.6, -0.26, 0.24], [0.2, -0.3, 0.25]];
+  return blobsGeo("tufts", L.flatMap(([f, y, r]) => [-1, 1].map((s): [number, number, number, number] => { const q = 0.95 * Math.sqrt(1 - y * y); return [s * q * Math.sin(f), y, -q * Math.cos(f), r]; })), 0.72, [0, 0, 0], 20);
+}
 /** Pelo de calvo: la herradura de oreja a oreja por la nuca, que pasa por encima de las orejas (antes, dos bolas como botones). */
 export function fringeGeo(): THREE.BufferGeometry {
   const key = "fringe", hit = cache.get(key); if (hit) return hit;

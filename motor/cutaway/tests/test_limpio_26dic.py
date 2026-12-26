@@ -179,5 +179,6 @@ def test_el_encuadre_con_la_cabeza_donde_va_a_estar():
     """La barbacoa: al ponerle la mano en el hombro, la imagen se abría en el tercer fotograma y aparecían dos vecinos."""
     t, f = src("Toon3D.tsx"), src("Framing.ts")
     assert "export function holdMain(" in f and "holdMain(e3.root, `${shotKey}|" in t and "holdMain(e2.root, `${shotKey}|" in t
+    assert t.count("; hatPass(e3.root, hero!.hat ??") >= 1 and "body2(p2.bt - q); hatPass(e2.root, p2.hat, q);" in t   # con el sombrero ya puesto: medido antes, el cuadro subía 163 px según por qué fotograma empezara cada máquina
     assert "openFrame(c, mains, castE, own," in t and "q.obj.userData.nearX === undefined ? 0 : goes" in t
     i = t.index("    mine();   // en una transición"); assert i < t.index('    if (has("clean_frame")) homeSigns(b.s);')

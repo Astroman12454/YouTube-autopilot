@@ -46,7 +46,7 @@ def test_la_tele_pone_un_programa_y_el_texto_cabe():
     d = _node("""const T = ["HOW TO COOK A TURKEY", "BRINE IT 2 DAYS", "VOTE: FAN FAVORITE", "I LOST MY TRUCK", "LIVE: RACCOON ON MOON", "EARL DANCES ON PORCH", "STOCKS ARE DOWN"]; console.log(JSON.stringify([T.map(MOD.TV.programFor), T.map(MOD.TV.twoLines), MOD.TV.twoLines("BEEP!")]));""", EXTRA)
     assert d[0] == ["cook", "cook", "show", "show", "live", "show", "news"], d[0]
     assert all(len(x) == 2 and all(len(q) <= 14 for q in x) for x in d[1]) and d[2] == ["BEEP!"], d
-    assert "tvSet(k, g, tv)" in read("Toon3D.tsx")
+    assert "tvSet(k, g, tv, " in read("Toon3D.tsx")
 
 
 @needs_node
