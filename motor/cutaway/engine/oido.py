@@ -6,6 +6,7 @@
     python -m cutaway.engine.oido --file final.mp4               # la mezcla final
     python -m cutaway.engine.oido --places                       # el ambiente de cada tipo de sitio, a ciegas
     python -m cutaway.engine.oido --stings                       # los golpes de orquesta
+    python -m cutaway.engine.oido --ab-fx a.mp3 b.mp3 …          # lo mismo con solo la pista de efectos (y a.txt con lo que se dice)
     python -m cutaway.engine.oido --ab a.mp3 b.mp3 …             # parejas antes/ahora, sin decirle cuál es cuál y en los dos órdenes
 
 A ciegas = se le mandan numerados y sin decirle qué son: si no reconoce una casa cayéndose, el público tampoco."""
@@ -78,7 +79,7 @@ def episode(path: str, ask=None) -> str:
     from . import timeline as T
     from .free_ai import preguntar
     ep = json.loads(Path(path).read_text(encoding="utf-8")); ws = [w for s in ep["scenes"] for w in T.words(s["narration"])]; tl = T.build(ep, T.proportional(ws, len(ws) / 3.0), 30)
-    ups = ep.get("upgrades") or []; x = S.build(tl["scenes"], 30, tl["duration_s"] + 0.5, cam_sfx="cam_sfx" in ups, punch="punch_sfx" in ups, loop=bool(ep.get("loop")))
+    ups = ep.get("upgrades") or []; x = S.build(tl["scenes"], 30, tl["duration_s"] + 0.5, cam_sfx=S.quiet_titles(ep), punch="punch_sfx" in ups, loop=bool(ep.get("loop")))
     lines = "\n".join(f"{s['start'] / 30:.1f}s: {q['narration']}" for s, q in zip(tl["scenes"], ep["scenes"]))
     return (ask or (lambda q, a: preguntar(q, audios=[a], solo=["gemini"])[0]))("This is ONLY the sound-effects track (no voice, no music) of a funny animated short. The narration that goes on top, with its times:\n" + lines
         + "\nAs a strict sound designer, list the moments (time in seconds) where an effect is annoying, much louder than the rest, unrecognizable or does not match what is being told, worst first, max 12 lines. Then one line with the overall score 1-10.",
@@ -177,8 +178,24 @@ def _old(M, name: str, seconds: float) -> np.ndarray:
             return np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").reshape(-1, w.getnchannels()).astype(np.float64) / 32768
 
 
+def ab_fx(files: list[str], ask=None) -> None:
+    """Como `ab`, pero solo la pista de efectos, sin voz ni música: así se juzga el efecto y no la mezcla. Si al lado hay un `.txt` con lo que se dice y cuándo, se le enseña (26-12-2026)."""
+    from .free_ai import preguntar
+    ask = ask or (lambda q, a: preguntar(q, audios=a, solo=["gemini"])[0]); tally = {"antes": [], "ahora": []}
+    for a, b in zip(files[::2], files[1::2]):
+        t = Path(a).with_suffix(".txt"); says = f" What the narrator says over it (seconds and words): {t.read_text(encoding='utf-8')[:2500]}" if t.exists() else ""
+        for x, y, tx, ty in ((a, b, "antes", "ahora"), (b, a, "ahora", "antes")):
+            r = ask("X and Y are two versions of ONLY the sound effects track (no voice, no music, silences are normal) of the SAME funny cartoon short, like an animated TV series for adults." + says +
+                    " As the supervising sound editor of the series: which one would you put on air? Judge: can you tell what each sound is, does it fit what is happening, does it feel like a cartoon series and not like stock whooshes, is anything annoying or repeated too much. "
+                    'Answer ONLY one line of JSON: {"x": score 1-10, "y": score 1-10, "x_worst": "time + what", "y_worst": "time + what", "x_best": "time + what", "y_best": "time + what", "why": "max 25 words"}', [("X:", Path(x).read_bytes()), ("Y:", Path(y).read_bytes())])
+            print(f"== {Path(a).stem} · X={tx} Y={ty}\n{r}\n", flush=True); m = re.search(r'"x"\s*:\s*([\d.]+).*?"y"\s*:\s*([\d.]+)', r, re.S)
+            if m:
+                tally[tx].append(float(m[1])); tally[ty].append(float(m[2]))
+    print("NOTAS", {k: (round(sum(v) / len(v), 2), v) for k, v in tally.items() if v}, flush=True)
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(); ap.add_argument("--bank", action="store_true"); ap.add_argument("--only", default=""); ap.add_argument("--episode", nargs="*", default=[]); ap.add_argument("--file"); ap.add_argument("--places", nargs="*", default=None); ap.add_argument("--stings", action="store_true"); ap.add_argument("--loose", default=""); ap.add_argument("--blind", action="store_true", help="--bank solo a ciegas, sin nota: la mitad de preguntas"); ap.add_argument("--ab", nargs="*", default=[]); ap.add_argument("--music", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--bank", action="store_true"); ap.add_argument("--only", default=""); ap.add_argument("--episode", nargs="*", default=[]); ap.add_argument("--file"); ap.add_argument("--places", nargs="*", default=None); ap.add_argument("--stings", action="store_true"); ap.add_argument("--loose", default=""); ap.add_argument("--blind", action="store_true", help="--bank solo a ciegas, sin nota: la mitad de preguntas"); ap.add_argument("--ab", nargs="*", default=[]); ap.add_argument("--ab-fx", nargs="*", default=[]); ap.add_argument("--music", action="store_true"); a = ap.parse_args()
     if a.music:
         music()
     if a.places is not None:
@@ -189,6 +206,8 @@ def main() -> None:
         loose(a.loose.split(","))
     if a.ab:
         ab(a.ab)
+    if a.ab_fx:
+        ab_fx(a.ab_fx)
     if a.bank or a.only:
         bank([n for n in a.only.split(",") if n] or [*P.HIT, *P.LOOP], blind_only=a.blind)
     for e in a.episode:

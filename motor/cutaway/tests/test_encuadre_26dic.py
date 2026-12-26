@@ -115,3 +115,18 @@ def test_de_noche_el_sofa_no_cambia_de_color_a_la_mitad():
     paint = read("Paint.ts"); i = paint.index("vec3 nightRoom("); body = paint[i:paint.index("vec3 gouache(", i)]
     keep = "p0.z > roomLimits.x + 0.05 && abs(p0.x) < roomLimits.z - 0.32"
     assert keep in body and body.index(keep) > body.index("b = max(b, cb);") and body.index(keep) < body.index("float lu =")   # después de las lámparas y antes de apagar el color
+
+
+@needs_node
+def test_nadie_con_la_cara_partida_por_el_borde():
+    """El vecino, el banquero y la chica de la perrera, con media cara fuera: o caben enteros o no salen, y él nunca se sale."""
+    d = _node("""const cam = () => { const c = new THREE.PerspectiveCamera(34, 9 / 16, 0.1, 100); c.position.set(0, 1.6, 8); c.lookAt(0, 1.2, 0); c.updateMatrixWorld(); return c; };
+const man = (x) => { const g = new THREE.Group(), h = new THREE.Group(); g.position.x = x; h.position.y = 1.25; h.scale.setScalar(0.62); h.userData.head = true; h.add(new THREE.Mesh(new THREE.SphereGeometry(0.4))); g.add(h); g.updateMatrixWorld(true); return g; };
+const run = (me, xs, own) => { const c = cam(), M = man(me), O = xs.map(man), did = F.wholeFaces(c, M, O, own ?? []), seen = (o) => { const h = F.headAt(c, o); return [+(h.u - h.r).toFixed(3), +(h.u + h.r).toFixed(3)]; }; return { did, me: seen(M), all: O.map(seen), gone: F.cutFaces(c, O).map((o) => O.indexOf(o)) }; };
+console.log(JSON.stringify({ ok: run(-0.5, [0.6]), cut: run(-0.5, [1.35]), two: run(0, [-1.35, 1.35]), far: run(-0.5, [2.6]), hopeless: run(-1.0, [1.5, 2.1]), star: run(-0.5, [1.35], [[-0.95, 0.2]]) }));""")
+    assert not d["ok"]["did"] and d["ok"]["gone"] == []
+    for k in ("cut", "two"): assert d[k]["did"] and d[k]["gone"] == [] and all(-0.96 < a and b < 0.96 for a, b in [d[k]["me"], *d[k]["all"]]), (k, d[k])
+    assert not d["far"]["did"] and d["far"]["gone"] == [0]                      # el que apenas asoma, fuera del todo
+    assert 1 in d["hopeless"]["gone"] and d["hopeless"]["me"][0] > -1, d["hopeless"]
+    assert d["star"]["did"] and d["star"]["me"][0] > -0.96
+    toon = read("Toon3D.tsx"); assert "wholeFaces(c, me, [...folk" in toon and "for (const o of cutFaces(cc, facing, many ? 0.34 : undefined))" in toon and "of creatures(b.s)" in toon and "!o.userData.going && !o.userData.big" in toon

@@ -4,6 +4,7 @@ un beso, un bocado o un ronquido salían mudos. Cada gesto suena en el instante 
 Sonidos cortos, de dibujos, y siempre por debajo de la voz."""
 from __future__ import annotations
 
+import functools
 import math
 
 import numpy as np
@@ -29,6 +30,45 @@ def _norm(x: np.ndarray, peak: float = 0.9) -> np.ndarray:
     return x * (peak / m) if m > 0 else x
 
 
+def _strong(x: np.ndarray) -> float:
+    """Los 80 ms más fuertes: lo que se percibe como volumen de un golpe."""
+    n = int(0.08 * S.SR)
+    if len(x) <= n:
+        return float(np.sqrt(np.sum(x ** 2) / n)) if len(x) else 0.0
+    c = np.concatenate([[0.0], np.cumsum(x ** 2)]); return float(np.sqrt(np.max(c[n:] - c[:-n]) / n))
+
+
+LONG = 1.9   # s, lo más que dura el sonido de un gesto
+
+
+def _real(name: str, seed: int, synth: np.ndarray) -> np.ndarray:
+    """La grabación (sfx_lib, 26-12-2026) con el mismo volumen percibido que la síntesis a la que sustituye; sin archivos, la síntesis."""
+    from . import sfx_lib
+    x = sfx_lib.hit(name, seed, 0.9); want = _strong(synth)
+    if x is None or not len(x):
+        return synth
+    y = x * min(0.95 / 0.9, want / max(1e-9, _strong(x)))
+    for k in (1.4, 2.0, 2.8, 4.0):   # un golpe muy picudo se queda flojo aunque su pico llegue arriba: se le aprieta el pico, no se le sube el volumen
+        if _strong(y) >= 0.8 * want:
+            break
+        y = np.tanh(k * x); y *= min(0.95 / float(np.max(np.abs(y))), want / max(1e-9, _strong(y)))
+    if len(y) > LONG * S.SR:   # un gesto dura lo que dura: un ronquido grabado de 2,2 s se montaba encima del siguiente
+        n = int(LONG * S.SR); m = int(0.25 * S.SR); y = y[:n].copy(); y[-m:] *= np.linspace(1, 0, m) ** 1.5
+    return y
+
+
+def recorded(name: str):
+    """Decorador: la síntesis de siempre, sustituida por la toma grabada `name`."""
+    def deco(f):
+        @functools.wraps(f)
+        def g(seed: int, *a) -> np.ndarray:
+            return _real(name, seed, f(seed, *a))
+        g.synth = f
+        return g
+    return deco
+
+
+@recorded("clap_one")
 def slap(seed: int) -> np.ndarray:
     """Palmada seca: tres chasquidos casi juntos y un poco de cuerpo."""
     t = _t(0.2); n = len(t); x = np.zeros(n)
@@ -37,6 +77,7 @@ def slap(seed: int) -> np.ndarray:
     return _norm(x + 0.35 * np.sin(2 * np.pi * 210 * t) * np.exp(-t * 55))
 
 
+@recorded("punch")
 def thump(seed: int) -> np.ndarray:
     """Golpe blando en el cuerpo: grave corto que cae."""
     t = _t(0.3)
@@ -45,7 +86,7 @@ def thump(seed: int) -> np.ndarray:
 
 def pow_(seed: int) -> np.ndarray:
     """Puñetazo de dibujos: chasquido y golpe a la vez."""
-    a, b = thump(seed), slap(seed + 7); x = a.copy(); x[: len(b)] += 0.75 * b
+    a, b = thump(seed), _norm(_real("smack", seed, slap.synth(seed + 7))); x = np.zeros(max(len(a), len(b))); x[: len(a)] += 0.7 * a; x[: len(b)] += b
     return _norm(x)
 
 
@@ -58,6 +99,7 @@ def smooch(seed: int) -> np.ndarray:
     return _norm(squeak + air + popx)
 
 
+@recorded("bite")
 def crunch(seed: int) -> np.ndarray:
     """Bocado crujiente: varios granos cortos que se apagan."""
     r = np.random.default_rng(seed); t = _t(0.3); n = len(t); x = np.zeros(n)
@@ -66,6 +108,7 @@ def crunch(seed: int) -> np.ndarray:
     return _norm(x)
 
 
+@recorded("gulp")
 def glug(seed: int) -> np.ndarray:
     """Tres tragos: burbuja que sube de tono."""
     x = np.zeros(int(S.SR * 0.62)); t = _t(0.11); f = 170 + 260 * (t / t[-1]) ** 1.6
@@ -75,6 +118,7 @@ def glug(seed: int) -> np.ndarray:
     return _norm(x)
 
 
+@recorded("snort")
 def snore(seed: int) -> np.ndarray:
     """Ronquido: entra el aire rascando y sale silbando flojito."""
     t = _t(1.9); n = len(t); inn = (t < 0.95); e = np.where(inn, np.sin(np.pi * np.clip(t / 0.95, 0, 1)) ** 0.8, 0.0)
@@ -84,7 +128,11 @@ def snore(seed: int) -> np.ndarray:
 
 
 def pluck(seed: int, f: float = 196.0) -> np.ndarray:
-    """Nota de cuerda pellizcada (de puntillas, como en los dibujos)."""
+    """Nota de cuerda pellizcada (de puntillas, como en los dibujos). Desde el 26-12-2026 es un violonchelo de verdad, llevado a la nota."""
+    from . import sfx_lib
+    base, hz = ("pizz_a3", 220.0) if f > 170 else ("pizz_d3", 146.8); real = sfx_lib.hit(base, seed, 0.9)
+    if real is not None:
+        k = f / hz; n = min(int(0.75 * S.SR), int(len(real) / k)); y = np.interp(np.arange(n) * k, np.arange(len(real)), real); return _norm(y * np.exp(-np.arange(n) / S.SR * 3.2) * np.minimum(1, (n - np.arange(n)) / (0.06 * S.SR)))
     n = int(S.SR * 0.42); p = max(2, int(S.SR / f)); buf = np.random.default_rng(seed).uniform(-1, 1, p); buf = (buf + np.roll(buf, 1)) / 2; x = np.empty(n)
     for a in range(0, n, p):   # cada vuelta de la cuerda, un poco más apagada
         m = min(p, n - a); x[a:a + m] = buf[:m]; buf = 0.982 * 0.5 * (buf + np.roll(buf, 1))
@@ -99,10 +147,18 @@ def chatter(seed: int) -> np.ndarray:
     return _norm(x)
 
 
+@recorded("pen")
 def scribble(seed: int) -> np.ndarray:
     """Bolígrafo sobre el papel, a trazos."""
     t = _t(1.1)
     return _norm(S._band(len(t), 2600, 8200, seed) * np.abs(np.sin(2 * np.pi * 4.7 * t)) ** 1.5 * np.minimum(1, (t[-1] - t) / 0.12))
+
+
+@recorded("heart")
+def heart(seed: int) -> np.ndarray:
+    """Latido: dos golpes sordos (sin archivo, dos golpes de cuerpo)."""
+    a = thump.synth(seed); x = np.zeros(int(0.5 * S.SR)); x[: len(a)] += a; b = int(0.2 * S.SR); m = min(len(a), len(x) - b); x[b:b + m] += 0.7 * a[:m]
+    return _norm(x)
 
 
 def swish(seed: int) -> np.ndarray:
@@ -181,7 +237,7 @@ def voice_hits(dur: float, start: float, per: float, key: float) -> list[float]:
     return out
 
 
-MAKE = {"twinge": twinge, "rub": rub, "riff": riff, "slap": slap, "thump": thump, "pow": pow_, "smooch": smooch, "crunch": crunch, "glug": glug, "snore": snore, "pluck": pluck,
+MAKE = {"heart": heart, "twinge": twinge, "rub": rub, "riff": riff, "slap": slap, "thump": thump, "pow": pow_, "smooch": smooch, "crunch": crunch, "glug": glug, "snore": snore, "pluck": pluck,
         "chatter": chatter, "scribble": scribble, "swish": swish}
 
 
@@ -248,7 +304,7 @@ def events(pose: str, dur: float, *, pair: bool = False, prop: str | None = None
     elif pose == "recoil" and var == 1:   # salto del susto: despega y cae
         out += [(0.04, "swish", 0.15), (0.45, "thump", 0.2)]
     elif pose == "recoil" and var == 4:   # la mano al pecho: el corazón
-        rep(0.3, 0.73, "thump", 0.13, 2); rep(0.5, 0.73, "thump", 0.09, 2)
+        rep(0.3, 0.73, "heart", 0.2, 3)
     elif pose == "recoil" and var == 5:   # se da la vuelta y se tapa
         out.append((0.04, "swish", 0.15))
     elif pose == "look" and var == 1:   # se frota los ojos: no se lo cree

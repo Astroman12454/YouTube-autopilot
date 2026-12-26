@@ -469,8 +469,14 @@ def _toon_accents(buf: np.ndarray, scene: dict, si: int, fps: int) -> None:
     for word in reversed(scene.get("words", [])):
         t = word["s"] / fps
         if after <= t < end and _norm(word["w"]) == key:
-            _place(buf, pin_drop(si), t, 0.24)
+            _place(buf, accent(si), t, 0.24)
             break
+
+
+def accent(si: int) -> np.ndarray:
+    """El toque en la palabra del remate. No siempre el mismo (26-12-2026): el «plin» sonaba igual en cada escena, siete veces en medio minuto."""
+    from . import piece_sounds as P
+    return (pin_drop, P.clink, P.HIT["ding"])[si % 3](si)
 
 
 def _js_rnd(n: float) -> float:
@@ -623,7 +629,7 @@ def applause(dur: float, seed: int) -> np.ndarray:
         a = int(r.uniform(0, max(1, n - 900))); m = min(900, n - a); tt = np.arange(m) / SR
         x[a:a + m] += _band(m, 1200, 6500, seed + a)[:m] * np.exp(-tt * 70) * r.uniform(0.4, 1.0)
     e = np.minimum(1, np.minimum(np.arange(n) / (0.15 * SR), (n - np.arange(n)) / (0.4 * SR)))
-    return x * e * 0.6
+    return _rec("applause", x, seed) * e * 0.6   # un aplauso de verdad (26-12-2026): el de antes sonaba a petardos
 
 
 def knock(seed: int) -> np.ndarray:
@@ -751,16 +757,19 @@ def _toon_foley(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[f
     return done
 
 # ----------------------------------------------------------------- pista completa
-def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, cam_sfx: bool = False, punch: bool = False, loop: bool = False) -> np.ndarray:
+def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, cam_sfx: bool = False, punch: bool = False, loop: bool = False, hear: bool = True) -> np.ndarray:
     total = int((duration + 1.0) * SR)
     buf = np.zeros((total, 2))
     fade = 0.35
+    taken: list[tuple[float, str]] = []; toons: set[int] = set()   # lo que ya suena en cada segundo y las escenas de dibujos: heard.py pone el resto
     for si, s in enumerate(scenes):
         start = s["start"] / fps
         dur = s["frames"] / fps
         v = s.get("visual", {})
         toon = cam_sfx and v.get("kind") == "info" and bool(v.get("beats")) and (
             (v.get("bg") or "").startswith("toon_") or (v["beats"][0].get("bg") or "").startswith("toon_"))
+        if toon:
+            toons.add(si)
         L = scene_layers(v)
         a0 = max(0.0, start - fade / 2)
         n = int((dur + fade) * SR)
@@ -810,13 +819,13 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, c
                 if b.get("screen"):
                     _place(buf, hit(si * 41 + k), start + at + (0.75 if b["screen"].get("stamp") else 0.2), 0.4)
         if v.get("kind") == "info" and v.get("beats"):
-            _toon_weather(buf, s, si, fps)
-            _toon_foley(buf, s, si, fps)
+            taken += _toon_weather(buf, s, si, fps)
+            taken += _toon_foley(buf, s, si, fps)
             from . import foley
-            foley.place(buf, s, si, fps)   # sonido de los gestos (24-12-2026)
+            taken += foley.place(buf, s, si, fps)   # sonido de los gestos (24-12-2026)
             from . import piece_sounds
-            piece_sounds.place(buf, s, si, fps, piece_sounds.last_bg(scenes[si - 1]) if si else "")   # lo que pasa en el sitio y la gente (25-12-2026)
-            _toon_stage(buf, s, si, fps)
+            taken += piece_sounds.place(buf, s, si, fps, piece_sounds.last_bg(scenes[si - 1]) if si else "") or []   # lo que pasa en el sitio y la gente (25-12-2026)
+            taken += _toon_stage(buf, s, si, fps)
             _toon_viral(buf, s, si, fps)
         if v.get("kind") == "info":   # cada cambio de titular: barrido suave; golpes en tonos de alarma y en impactos
             if toon:
@@ -852,10 +861,19 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, c
             sfx2.transition_sound(buf, v, si, start)
     if loop and len(scenes) > 1 and any(s["visual"].get("transition") in sfx2.HUMOR_SOUNDS for s in scenes):   # 25-12-2026: el bucle entra barriendo, y suena
         sfx2.loop_sound(buf, len(scenes), (scenes[-1]["start"] + scenes[-1]["frames"]) / fps)
+    if toons and hear:   # se oye lo que se dice (26-12-2026)
+        from . import heard
+        heard.place(buf, scenes, fps, taken, duration, toons)
     if punch:   # punch_sfx (18-12-2026): efecto de dibujos en la palabra del remate
         from cutaway.engine import stings
         stings.place(buf, scenes, fps, loop)
     return limit(buf[: int(duration * SR)])
+
+
+def quiet_titles(ep: dict) -> bool:
+    """Sin soplido en cada titular (26-12-2026). Los vídeos de humor llevaban un «fshh» en cada frase y otro cada dos segundos, unos cincuenta por minuto, y tapaban lo que de verdad pasa
+    (los pasos, la puerta, la vaca). Desde ahora suena lo que se mueve: la cámara cuando da el latigazo, los gestos, las piezas y lo que nombra la frase. `"title_whoosh": true` los devuelve."""
+    return ep.get("format") == "humor" and ep.get("title_whoosh") is not True
 
 
 LIMIT_TOP, LIMIT_KNEE = 0.5, 0.34
@@ -871,8 +889,8 @@ def limit(buf: np.ndarray) -> np.ndarray:
     return buf
 
 
-def write(scenes: list[dict], fps: int, duration: float, dest: Path, *, cam_sfx: bool = False, punch: bool = False, loop: bool = False) -> Path:
-    x = build(scenes, fps, duration, cam_sfx=cam_sfx, punch=punch, loop=loop)
+def write(scenes: list[dict], fps: int, duration: float, dest: Path, *, cam_sfx: bool = False, punch: bool = False, loop: bool = False, hear: bool = True) -> Path:
+    x = build(scenes, fps, duration, cam_sfx=cam_sfx, punch=punch, loop=loop, hear=hear)
     pcm = (np.clip(x, -1, 1) * 32767).astype("<i2")
     with wave.open(str(dest), "wb") as w:
         w.setnchannels(2)

@@ -82,8 +82,11 @@ export function punchIn(c: THREE.PerspectiveCamera, actors: Mark[], heightM: num
 export const CLOSE_ONE = 1.68, SINGLE_MIN = 1.75, SINGLE_MAX = 2.6, CLOSE_TOP = 662;
 export const headOf = (root: THREE.Object3D): THREE.Object3D | null => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h; };
 /** Cabeza en pantalla, en reposo: centro (NDC), media anchura y coronilla (px). */
+const RIG = new WeakMap<THREE.Object3D, THREE.Object3D>();
+/** El muñeco de dentro (la gente del sitio va metida en un grupo): sin él, la «cabeza en reposo» de un figurante era la de su gesto y el cuadro se movía con ella (26-12-2026). */
+const rigIn = (root: THREE.Object3D) => { let g = RIG.get(root); if (!g) { root.traverse((o) => { if (!g && o.userData.steady) g = o; }); if (g) RIG.set(root, g); } return g ?? root; };
 export function headAt(c: THREE.PerspectiveCamera, root: THREE.Object3D, screenH = 1920): { u: number; r: number; top: number } | null {
-  const h = headOf(root); if (!h) return null; return atRest(root, () => { h.updateWorldMatrix(true, true); const s = h.getWorldScale(new THREE.Vector3()).x, p = h.localToWorld(new THREE.Vector3(0, 0.26, 0)), u = p.clone().project(c).x, right = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion);
+  const h = headOf(root); if (!h) return null; return atRest(rigIn(root), () => { h.updateWorldMatrix(true, true); const s = h.getWorldScale(new THREE.Vector3()).x, p = h.localToWorld(new THREE.Vector3(0, 0.26, 0)), u = p.clone().project(c).x, right = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion);
     return { u, r: Math.abs(p.addScaledVector(right, 0.47 * s).project(c).x - u), top: headTopPx(c, h, screenH) }; });
 }
 /** Dónde está la cara AHORA, con su gesto (−1…1, y la media anchura): el centro de las transiciones (HeroSpot.tsx). */
@@ -133,6 +136,23 @@ export function fitBeside(c: THREE.PerspectiveCamera, me: Mark, b: THREE.Box3, m
   const dx = Math.max(-lim - z * m0, Math.min(lim - z * m1, want)), dy = (1 - z) * feet, e = c.projectionMatrix.elements;
   e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
 }
+/** NADIE CON LA CARA PARTIDA (26-12-2026, repaso de los 12 guiones del 26: el vecino con media cara en el borde en «A SAFE», el banquero en «GOLD IN THERE?», los padres en «THE KID RAISES HIS HAND»,
+ *  la chica de la perrera…). En una serie, quien sale, sale con la cara entera: si ya se le veía una buena parte, el cuadro se corre y se abre lo justo (`most` como mucho) para que quepa, sin que
+ *  se salga nadie que ya cabía ni lo que se está enseñando (`own`, trozos de pantalla de −1 a 1). `cutFaces` dice quién sigue partido después: ese no sale en ese plano. */
+export const FACE_LIM = 0.94, FACE_SEEN = 0.38, FACE_CUT = 0.88;
+const seenOf = (f: { u: number; r: number }) => Math.max(0, Math.min(1, (1 - (Math.abs(f.u) - f.r)) / (2 * f.r)));
+export function wholeFaces(c: THREE.PerspectiveCamera, me: THREE.Object3D | null, others: THREE.Object3D[], own: [number, number][] = [], most = 1.24, least = FACE_SEEN): boolean {
+  const F = others.flatMap((o) => { const h = headAt(c, o); return h ? [{ u: h.u, r: h.r }] : []; }), whole = F.filter((f) => Math.abs(f.u) + f.r <= 1), cut = F.filter((f) => Math.abs(f.u) + f.r > 1 && seenOf(f) >= least).sort((a, b) => seenOf(b) - seenOf(a)); if (!cut.length) return false;
+  const m = me ? headAt(c, me) : null, base = [...own, ...(m ? [[m.u - 1.3 * m.r, m.u + 1.3 * m.r] as [number, number]] : []), ...whole.map((f) => [f.u - f.r, f.u + f.r] as [number, number])];
+  for (let n = cut.length; n > 0; n--) {
+    const all = [...base, ...cut.slice(0, n).map((f) => [f.u - f.r, f.u + f.r] as [number, number])], a0 = Math.min(...all.map((q) => q[0])), a1 = Math.max(...all.map((q) => q[1])), z = Math.min(1, (2 * FACE_LIM) / (a1 - a0)); if (z < 1 / (n > 1 ? most * 1.06 : most)) continue;   // con uno a cada lado, un pelo más abierto
+    const dx = z * a1 > FACE_LIM ? FACE_LIM - z * a1 : z * a0 < -FACE_LIM ? -FACE_LIM - z * a0 : 0, P = new THREE.Vector3(), feet = me ? me.getWorldPosition(P).project(c).y : -9, v = m && !(feet > -1) ? 1 - (2 * m.top) / 1920 : feet > -1 ? feet : 0, dy = (1 - z) * v, e = c.projectionMatrix.elements;   // al abrir, su coronilla (o sus pies, si se ven) no se mueven del sitio
+    e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
+  }
+  return false;
+}
+/** Quien se queda con la cara partida por el borde (o con la cara fuera y una mano dentro). */
+export const cutFaces = (c: THREE.PerspectiveCamera, others: THREE.Object3D[], least = FACE_CUT): THREE.Object3D[] => others.filter((o) => { const h = headAt(c, o); return !!h && seenOf(h) < least; });
 /** LA CARA Y LA COSA (26-12-2026, vídeo del tornillo: «ONE SCREW LEFT» enseñaba media cara cortada por el borde, con el tornillo detrás del titular). El plano corto de lo que lleva en la
  *  mano es de los dos: su cara y el objeto, enteros, entre el titular y los subtítulos. `pts` son la cabeza y el objeto en varios momentos del plano, así que la cámara no persigue la mano; `u` = por dónde va el plano (0–1): entra un pelo más abierto y se acerca despacio. */
 export const THING_MOST = 2.75;

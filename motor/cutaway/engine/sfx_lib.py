@@ -1,6 +1,6 @@
-"""Efectos grabados de Lumina SFX (19-12-2026, permiso de Luis).
+"""Efectos grabados: Lumina SFX (19-12-2026, permiso de Luis) y grabaciones de dominio público (26-12-2026).
 
-Los archivos viven en `cutaway/sfx_lib/` (FLAC mono, 48 kHz, 3 tomas por sonido: `<nombre>_01.flac`…).
+Los archivos viven en `cutaway/sfx_lib/` (FLAC u OGG mono, 48 kHz, 2-4 tomas por sonido: `<nombre>_01.flac`…).
 Se decodifican con ffmpeg y se guardan en memoria. Si falta el archivo o ffmpeg, `take()` devuelve None
 y `sfx.py` usa su síntesis de siempre: el vídeo nunca se queda sin sonido.
 Licencia: ver `cutaway/sfx_lib/NOTICE.md` (uso en vídeos sin atribución; prohibido redistribuirlos como pack).
@@ -22,12 +22,19 @@ NAMES = ("rain", "thunder", "thunder_far", "wind", "wind_strong", "crickets", "s
          "door_slam", "cell_slam", "creak", "horn", "zipper", "rip", "paper_bag", "bark", "shutter", "flop", "lid", "clunk", "hammer", "collapse", "rubble", "car_crash", "planks", "quake", "splash", "coins",
          "arc", "meow", "slide", "smash", "earthmover", "rotor", "blaze", "siren", "shore", "jet", "purr", "drag", "robin", "screw", "screws",
          "cheer", "laughs", "sobs", "screams", "gasp", "snore", "slurp", "vacuum", "bells", "tick", "birds", "gulls", "belt", "rattle", "parts", "shards", "printer", "hose", "flare", "shaker",
-         "intercom", "feedback", "rubber", "buzzer", "till")
+         "intercom", "feedback", "rubber", "buzzer", "till",
+         # 26-12-2026: dominio público, elegidas una a una con un reconocedor de sonidos (scripts/dev/build_takes.py, docs/sonidos.md)
+         "door_knock", "boing", "whistle_down", "whistle_up", "tape_pull", "paper_ball", "pen", "ting", "tins", "nail", "clap_one", "smack", "punch", "punch_big", "heart", "door_big", "slide_door", "bite", "gulp", "burp", "snort",
+         "ring_clock", "clink_cup", "pizz_d3", "pizz_a3", "applause", "paper_loop", "bubbles",
+         "cow", "pig", "sheep", "rooster", "hen", "crow", "frog", "fly", "baby", "sneeze", "cough", "flush", "typing", "train", "chainsaw", "saw", "fireworks", "toothbrush", "church_bell")
 LOOPS = {"rain", "wind", "wind_strong", "crickets", "earthmover", "rotor", "blaze", "siren", "shore", "jet", "purr", "drag", "cheer", "laughs", "sobs", "screams", "gasp", "snore",
-         "vacuum", "tick", "birds", "gulls", "belt", "rattle", "printer", "hose", "buzzer"}
+         "vacuum", "tick", "birds", "gulls", "belt", "rattle", "printer", "hose", "buzzer", "applause", "paper_loop", "bubbles"}
 
 
-@functools.lru_cache(maxsize=140)
+WHOLE = {"snore", "sobs", "drag", "laughs", "applause", "gasp", "bubbles"}   # lo que tiene principio (un ronquido, una llorera): empezado por la mitad no se reconoce
+
+
+@functools.lru_cache(maxsize=260)
 def _load(path: str) -> np.ndarray | None:
     if not shutil.which("ffmpeg"):
         return None
@@ -41,7 +48,7 @@ def _load(path: str) -> np.ndarray | None:
 
 
 def takes(name: str) -> list[Path]:
-    return sorted(DIR.glob(f"{name}_[0-9][0-9].flac"))
+    return sorted(p for p in DIR.glob(f"{name}_[0-9][0-9].*") if p.suffix in (".flac", ".ogg"))
 
 
 def take(name: str, seed: int) -> np.ndarray | None:
@@ -65,7 +72,7 @@ def bed(name: str, n: int, seed: int, like: np.ndarray) -> np.ndarray:
     fade = min(int(0.25 * SR), len(x) // 4)
     out = np.zeros(n)
     pos, k = 0, 0
-    off = (seed * 7919) % max(1, len(x) - fade)          # cada escena empieza en otro punto de la grabación
+    off = 0 if name in WHOLE else (seed * 7919) % max(1, len(x) - fade)          # cada escena empieza en otro punto de la grabación
     seg = np.concatenate([x[off:], x[:off]])
     ramp = np.linspace(0, 1, fade)
     while pos < n:

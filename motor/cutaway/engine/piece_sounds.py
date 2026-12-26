@@ -111,7 +111,7 @@ def creak(seed, dur=0.7):
 
 
 def thud(seed):
-    t = _t(0.45); return _norm(np.sin(2 * np.pi * (78 * t - 38 * t ** 2)) * np.exp(-t * 11) + 0.35 * S._band(len(t), 90, 700, seed) * np.exp(-t * 26))
+    t = _t(0.45); return _lib("punch_big", seed, _norm(np.sin(2 * np.pi * (78 * t - 38 * t ** 2)) * np.exp(-t * 11) + 0.35 * S._band(len(t), 90, 700, seed) * np.exp(-t * 26)))
 
 
 def collapse(seed):
@@ -609,18 +609,19 @@ HIT_SYNTH = {"clink": clink, "clatter": clatter, "hammer": hammer, "creak": crea
 LOOP_SYNTH = {"rattle": rattle, "scrape": scrape, "diesel": diesel, "rotor": rotor, "fire": fire, "sizzle": sizzle, "slurp": slurp, "water": water, "birds": birds, "waves": waves, "belt": belt,
         "jet": jet, "alarm": alarm, "static": static, "vacuum": vacuum, "purr": purr, "siren": siren, "paper": crackle_paper, "printer": printer, "gulls": gulls, "club_bass": club_bass, "crickets": night, "tick": tick, "snore": snore, "cheer": cheer, "crowd_laugh": crowd_laugh, "screams": screams, "sobs": sobs}
 TAKES = {   # nombre: tomas grabadas [(toma, segundo, volumen)] y síntesis que se le suma
-    "slam": ([("door_slam", 0, 1.0)], [(thud, 0, 0.35)]), "clang": ([("cell_slam", 0, 1.0)], [(lambda s: _ring([(240, 3.2, 1.0), (410, 4, 0.8), (676, 5, 0.6), (1130, 7, 0.45)], 1.1, s, 0.0), 0.02, 0.3)]),
-    "creak": ([("creak", 0, 1.0)], []), "horn": ([("horn", 0, 1.0)], []), "zipper": ([("zipper", 0, 1.0)], []), "rip": ([("rip", 0, 1.0)], []), "crumple": ([("paper_bag", 0, 1.0)], [(crumple, 0.02, 0.35)]),
+    "slam": ([("door_big", 0, 1.0), ("door_slam", 0.0, 0.5)], [(thud, 0, 0.35)]), "clang": ([("cell_slam", 0, 1.0)], [(lambda s: _ring([(240, 3.2, 1.0), (410, 4, 0.8), (676, 5, 0.6), (1130, 7, 0.45)], 1.1, s, 0.0), 0.02, 0.3)]),
+    "creak": ([("creak", 0, 1.0)], []), "horn": ([("horn", 0, 1.0)], []), "zipper": ([("zipper", 0, 1.0)], []), "rip": ([("rip", 0, 1.0)], []), "crumple": ([("paper_ball", 0, 1.0)], []), "tape": ([("tape_pull", 0, 1.0)], []), "burp": ([("burp", 0, 1.0)], []), "boing": ([("boing", 0, 1.0)], []), "fall_whistle": ([("whistle_down", 0, 1.0)], []),
+    "knock": ([("door_knock", 0, 1.0), ("door_knock", 0.21, 0.85), ("door_knock", 0.42, 1.0)], []),
     "bark": ([("bark", 0, 1.0)], []), "shutter": ([("shutter", 0, 1.0)], []), "flop": ([("flop", 0, 1.0)], []), "lid": ([("lid", 0, 1.0)], []), "clunk": ([("clunk", 0, 1.0)], [(thud, 0.0, 0.7)]),
-    "hammer": ([("hammer", 0, 1.0)], [(lambda s: _ring([(1180, 30, 0.6), (2460, 38, 0.5), (3900, 55, 0.3)], 0.3, s), 0.0, 0.3)]), "collapse": ([("collapse", 0, 1.0), ("rubble", 0.35, 0.7)], [(thud, 0.05, 0.6)]),
+    "hammer": ([("nail", 0, 1.0), ("hammer", 0, 0.4)], []), "collapse": ([("collapse", 0, 1.0), ("rubble", 0.35, 0.7)], [(thud, 0.05, 0.6)]),
     "car_crash": ([("car_crash", 0, 1.0)], []), "wood_crash": ([("planks", 0, 1.0), ("collapse", 0.05, 0.5)], [(thud, 0.0, 0.6)]), "quake": ([("quake", 0, 1.0)], [(lambda s: _norm(S.boom(s)), 0.0, 0.8)]),
-    "splash": ([("splash", 0, 1.0)], []), "cash": ([("till", 0, 1.0)], [(ding, 0.0, 0.7)]), "zap": ([("arc", 0, 1.0)], []), "slide_open": ([("slide", 0, 1.0)], []),
-    "crash": ([("smash", 0, 1.0), ("arc", 0.16, 0.3)], [(thud, 0, 0.6)]), "clink": ([("screw", 0, 1.0)], []), "clatter": ([("parts", 0, 1.0)], []), "glass": ([("shards", 0, 1.0)], []),
-    "bells": ([("bells", 0, 1.0)], []), "gasp": ([("gasp", 0, 1.0)], []), "flame": ([("flare", 0, 1.0)], []), "salt": ([("shaker", 0, 1.0)], []), "speaker": ([("intercom", 0, 1.0)], []),
+    "splash": ([("splash", 0, 1.0)], []), "cash": ([("till", 0, 0.8), ("coins", 0.1, 0.8)], [(ding, 0.0, 0.7)]), "zap": ([("arc", 0, 1.0)], []), "slide_open": ([("slide_door", 0, 1.0)], []),
+    "crash": ([("smash", 0, 1.0), ("shards", 0.03, 0.8), ("arc", 0.16, 0.3)], [(thud, 0, 0.6)]), "clink": ([("ting", 0, 1.0)], []), "clatter": ([("tins", 0, 1.0), ("ting", 0.09, 0.45), ("tins", 0.3, 0.55), ("ting", 0.44, 0.3)], []), "glass": ([("shards", 0, 1.0)], []),
+    "bells": ([("bells", 0, 1.0)], []), "gasp": ([("gasp", 0, 1.0), ("gasp", 0.05, 0.45)], []), "flame": ([("flare", 0, 1.0)], []), "salt": ([("shaker", 0, 1.0)], []), "speaker": ([("intercom", 0, 1.0)], []),
     "feedback": ([("feedback", 0, 1.0)], []), "stretch": ([("rubber", 0, 1.0)], [(stretch, 0.0, 0.3)]),
 }
-BEDS = {"diesel": ("earthmover", 0.0), "rotor": ("rotor", 0.0), "fire": ("blaze", 0.0), "siren": ("siren", 0.0), "waves": ("shore", 0.0), "water": ("hose", 0.0), "jet": ("jet", 0.0), "purr": ("purr", 0.0), "scrape": ("drag", 0.2),
-        "cheer": ("cheer", 0.0), "crowd_laugh": ("laughs", 0.0), "sobs": ("sobs", 0.0), "screams": ("screams", 0.0), "snore": ("snore", 0.0), "slurp": ("slurp", 0.0), "vacuum": ("vacuum", 0.0), "tick": ("tick", 0.0),
+BEDS = {"diesel": ("earthmover", 0.0), "rotor": ("rotor", 0.0), "fire": ("blaze", 0.0), "siren": ("siren", 0.0), "waves": ("shore", 0.0), "water": ("hose", 0.0), "jet": ("jet", 0.0), "purr": ("purr", 0.0), "scrape": ("drag", 0.0),
+        "cheer": ("cheer", 0.0), "crowd_laugh": ("laughs", 0.0), "sobs": ("sobs", 0.0), "screams": ("screams", 0.0), "snore": ("snore", 0.0), "slurp": ("bubbles", 0.0), "paper": ("paper_loop", 0.0), "vacuum": ("vacuum", 0.0), "tick": ("tick", 0.0),
         "birds": ("birds", 0.0), "gulls": ("gulls", 0.0), "belt": ("belt", 0.0), "rattle": ("rattle", 0.0), "printer": ("printer", 0.0), "crickets": ("crickets", 0.0), "alarm": ("buzzer", 0.0)}
 
 
@@ -631,7 +632,17 @@ def meow(seed):
 
 
 HIT_SYNTH["meow"] = meow; TAKES["meow"] = ([("meow", 0, 1.0)], [])
+HIT_SYNTH["knock"] = lambda s: _norm(np.concatenate([S.knock(s), np.zeros(int(0.05 * SR)), S.knock(s + 1)]))
+def _short(x: np.ndarray, dur: float, out: float = 0.6) -> np.ndarray:
+    n = int(dur * SR); m = int(out * SR); y = x[:n].copy(); y[-m:] *= np.linspace(1, 0, min(m, len(y))) if len(x) > n else 1.0; return y
+
+
+# lo que nombra la frase (heard.py): solo grabado; sin archivos, silencio
+NAMED = ("cow", "pig", "sheep", "rooster", "hen", "crow", "frog", "fly", "baby", "sneeze", "cough", "flush", "typing", "train", "chainsaw", "saw", "fireworks", "toothbrush", "church_bell", "ring_clock", "applause", "coins", "clink_cup", "heart", "whistle_up", "snort", "pen", "door_big")
+for _n in NAMED:
+    HIT_SYNTH[_n] = lambda s: np.zeros(int(0.1 * SR)); TAKES[_n] = ([(_n, 0, 1.0)], [])
 HIT = {n: (lambda f: lambda seed: _loud(f(seed)))(_tape_of(*[TAKES[n][0], fn, TAKES[n][1]]) if n in TAKES else fn) for n, fn in HIT_SYNTH.items()}
+HIT["applause"] = (lambda f: lambda seed: _short(f(seed), 3.0))(HIT["applause"])   # suelto, un aplauso corto; el largo es el del público (`sfx.applause`)
 LOOP = {n: _bed_of(BEDS[n][0], fn, BEDS[n][1]) if n in BEDS else fn for n, fn in LOOP_SYNTH.items()}
 # Lo que suena seguido bajo la voz tiene un techo de volumen MEDIO (25-12-2026): normalizar por el pico dejaba el arrastre de la cafetería, el
 # motor del camión o la cinta de maletas 8 dB por encima de los ambientes de siempre y se comían la narración.
