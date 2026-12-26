@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-26-cotton-candy-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2f90b32b0a8710743379cc",
+      "cover_s": 7.77
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2f90b3b240e18b87e1e57d",
+      "cover_s": 7.77
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2f90b46a8dfd2bf7297ab8",
+      "cover_s": 7.77
+    }
+  },
+  "due_at": "2026-12-26T21:57:21.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798279344/mayday/episodes/2026-12-26-cotton-candy-01-en/d1b4f1f0a59bd25630ac.mp4"
+}
