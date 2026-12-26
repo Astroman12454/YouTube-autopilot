@@ -2127,21 +2127,23 @@ def _action_seen(row: tuple, beats: list[dict]) -> bool:
         act = str(b.get("crowd") or "").split(":")[0]   # lo hace la gente de alrededor (22-12-2026)
         if act and act in _CROWD_SHOWS.get(row[0], ()):
             return True
+        if row[0] == "llorar" and "cry" in _set_poses(str(b.get("bg") or ""), "mood"):   # el policía que llora de pie, a lágrima viva, también se ve (26-12-2026)
+            return True
         if any(q in poses for q in _set_poses(str(b.get("bg") or ""))):   # lo hace quien está puesto en el sitio (pieza `actor`: la gata que se va, el que corre; 25-12-2026)
             return True
     return False
 
 
 @functools.lru_cache(maxsize=None)
-def _set_poses(bg: str) -> tuple:
-    """Lo que hacen los personajes puestos en un sitio del kit con la pieza `actor`."""
+def _set_poses(bg: str, what: str = "pose") -> tuple:
+    """Lo que hacen (o, con `what="mood"`, la cara que ponen) los personajes puestos en un sitio del kit con la pieza `actor`."""
     try:
         kit = json.loads((Path(__file__).resolve().parents[1] / "render" / "src" / "kit_places.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return ()
     for pl in kit.get("places", []):
         if "toon_" + pl["name"] == bg:
-            return tuple(str(q[4].get("pose")) for q in pl.get("props") or [] if q[0] == "actor" and len(q) > 4 and isinstance(q[4], dict) and q[4].get("pose"))
+            return tuple(str(q[4].get(what)) for q in pl.get("props") or [] if q[0] == "actor" and len(q) > 4 and isinstance(q[4], dict) and q[4].get(what))
     return ()
 
 

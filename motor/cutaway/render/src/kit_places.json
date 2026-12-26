@@ -53003,14 +53003,15 @@
     ],
     [
      "actor",
-     0.8,
+     0.84,
      0.4,
      -0.35,
      {
       "who": "cop",
-      "pose": "cover",
+      "pose": "stand",
       "mood": "cry",
-      "near": 0.82
+      "near": 0.84,
+      "nz": -0.1
      }
     ]
    ]
@@ -54234,7 +54235,7 @@
       "mood": "happy",
       "near": 1.0,
       "hat": "mail",
-      "prop": "pizza_box"
+      "prop": "parcel"
      }
     ]
    ]
@@ -56202,6 +56203,43 @@
   {
    "indoor": true,
    "dress": false,
+   "wall": "#d8c8a8",
+   "side": "#c8b898",
+   "floor": "#8a5a34",
+   "windows": true,
+   "name": "lidsec",
+   "desc": "mom's dining room: Gary next to him, eating a second drumstick with love",
+   "props": [
+    [
+     "family_photos",
+     -1.7,
+     -3.04
+    ],
+    [
+     "armchair",
+     2.3,
+     -2.1,
+     -0.4
+    ],
+    [
+     "actor",
+     1.02,
+     -0.4,
+     0.25,
+     {
+      "who": "gary",
+      "pose": "eat",
+      "mood": "love",
+      "prop": "drumstick",
+      "near": 1.02,
+      "nz": -0.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
    "wall": "#f0dcb0",
    "side": "#e2cc9e",
    "floor": "#c89a68",
@@ -56966,7 +57004,7 @@
       "who": "judge",
       "pose": "point",
       "mood": "angry",
-      "y": 0.62,
+      "y": 0.46,
       "keep": true
      }
     ]
@@ -57055,7 +57093,7 @@
       "who": "judge",
       "pose": "look",
       "mood": "confused",
-      "y": 0.62,
+      "y": 0.46,
       "keep": true
      }
     ]
@@ -57261,7 +57299,7 @@
       "who": "judge",
       "pose": "stand",
       "mood": "shock",
-      "y": 0.62,
+      "y": 0.46,
       "keep": true
      }
     ],
@@ -57329,7 +57367,62 @@
       "who": "judge",
       "pose": "look",
       "mood": "confused",
-      "y": 0.62,
+      "y": 0.46,
+      "keep": true
+     }
+    ],
+    [
+     "actor",
+     1.05,
+     0.0,
+     -0.35,
+     {
+      "who": "h_cop",
+      "pose": "think",
+      "mood": "confused",
+      "near": 1.05
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a4a30",
+   "side": "#6c4028",
+   "floor": "#9a6a40",
+   "name": "cnbitb",
+   "desc": "the courtroom: the judge watches from his chair, right between him and the officer",
+   "props": [
+    [
+     "judge_bench",
+     0,
+     -2.3,
+     0,
+     {
+      "text": "JUDGE"
+     }
+    ],
+    [
+     "flag",
+     -2.7,
+     -2.7
+    ],
+    [
+     "flag",
+     2.7,
+     -2.7
+    ],
+    [
+     "actor",
+     0.0,
+     -2.62,
+     -0.1,
+     {
+      "who": "judge",
+      "pose": "look",
+      "mood": "confused",
+      "y": 0.36,
       "keep": true
      }
     ],
@@ -57795,7 +57888,7 @@
       "open": true,
       "at": 0.0,
       "c": "#d6262e",
-      "bg": "#ffffff"
+      "bg": "#1d6a3a"
      }
     ]
    ]

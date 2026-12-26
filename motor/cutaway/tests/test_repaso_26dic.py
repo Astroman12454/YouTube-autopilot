@@ -93,3 +93,11 @@ def test_el_sonido_del_gesto_cae_donde_el_gesto():
         y, m = F.on_voice(t, 0.2, 2.2, 0.5); assert abs(x - y) < 1e-6 and n == m
     assert [e[1] for e in F.events("sore", 5.0)] == ["twinge"] * 3 and abs(F.events("sore", 5.0)[0][0] - 0.5) < 0.02
 
+
+
+def test_quien_llora_de_pie_en_el_sitio_cuenta_como_visto():
+    """26-12-2026: el policía que llora a lágrima viva, de pie, se ve llorar: no hace falta que se tape la cara (la tapaba a él y a Earl)."""
+    row = next(r for r in V._SEEN if r[0] == "llorar")
+    assert "cry" in V._set_poses("toon_slcry", "mood") and "stand" in V._set_poses("toon_slcry")
+    assert V._action_seen(row, [{"bg": "toon_slcry", "graphic": [{"type": "mascot", "who": "earl", "mood": "happy"}]}])
+    assert not V._action_seen(row, [{"bg": "toon_xtrcurb", "graphic": [{"type": "mascot", "who": "earl", "mood": "happy"}]}])
