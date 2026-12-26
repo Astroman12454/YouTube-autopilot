@@ -1,0 +1,11 @@
+{"ts": "2026-12-26T09:13:43", "event": "episode_valid", "episode": "2026-12-26-shelter-dog-01-en", "scenes": 14, "words": 156}
+{"ts": "2026-12-26T09:13:43", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-26T09:14:03", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-26T09:14:03", "event": "voice_pauses", "before_s": 78.33, "after_s": 57.45, "removed_s": 20.89, "longest_gap_s": 0.46}
+{"ts": "2026-12-26T09:14:04", "event": "voice_paced", "raw_s": 78.33, "tight_s": 57.45, "tempo": 1.049, "wps": 2.85}
+{"ts": "2026-12-26T09:14:12", "event": "subtitles_forced", "match": 1.0, "words": 156}
+{"ts": "2026-12-26T09:14:12", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-26T09:14:12", "event": "timeline", "method": "forced", "duration_s": 55.57, "cuts": [5.1, 8.27, 12.1, 15.33, 18.3, 22.5, 26.8, 30.6, 33.7, 39.23, 45.33, 49.57, 53.13]}
+{"ts": "2026-12-26T09:14:12", "event": "mouth", "shapes": 14, "accents": 54}
+{"ts": "2026-12-26T09:14:14", "event": "comedy_music", "ok": true, "tunes": [[0.0, "porche"]], "stings": [[3.783, "amor"], [12.15, "intriga"], [20.417, "tada"], [29.483, "dun"], [38.35, "tada"], [44.45, "ups"], [50.684, "dun"]]}
+{"ts": "2026-12-26T09:14:15", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
