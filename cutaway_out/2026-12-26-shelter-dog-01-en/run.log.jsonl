@@ -1,13 +1,14 @@
-{"ts": "2026-12-26T10:33:09", "event": "episode_valid", "episode": "2026-12-26-shelter-dog-01-en", "scenes": 14, "words": 156}
-{"ts": "2026-12-26T10:33:09", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
-{"ts": "2026-12-26T10:33:09", "event": "voice_pauses", "before_s": 78.33, "after_s": 57.45, "removed_s": 20.89, "longest_gap_s": 0.46}
-{"ts": "2026-12-26T10:33:09", "event": "voice_paced", "raw_s": 78.33, "tight_s": 57.45, "tempo": 1.049, "wps": 2.85}
-{"ts": "2026-12-26T10:33:17", "event": "subtitles_forced", "match": 1.0, "words": 156}
-{"ts": "2026-12-26T10:33:17", "event": "photos", "available": 0, "requested": 0}
-{"ts": "2026-12-26T10:33:17", "event": "timeline", "method": "forced", "duration_s": 55.57, "cuts": [5.1, 8.27, 12.1, 15.33, 18.3, 22.5, 26.8, 30.6, 33.7, 39.23, 45.33, 49.57, 53.13]}
-{"ts": "2026-12-26T10:33:18", "event": "mouth", "shapes": 14, "accents": 54}
-{"ts": "2026-12-26T10:33:18", "event": "comedy_music", "ok": true, "tunes": [[0.0, "porche"]], "stings": [[3.783, "amor"], [12.15, "intriga"], [20.417, "tada"], [29.483, "dun"], [38.35, "tada"], [44.45, "ups"], [50.684, "dun"]]}
-{"ts": "2026-12-26T10:33:19", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
-{"ts": "2026-12-26T10:52:43", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 0.5}
-{"ts": "2026-12-26T10:52:55", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 153, "covered": 9, "worst_db": 1.8, "now_db": 6.7}, "far": [], "echo": ["hall", "hard"]}
-{"ts": "2026-12-26T10:55:23", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 99.0, "local_moving_pct": 98.0, "dead_pct": 1.0, "longest_dead_s": 0.23, "moving_area_pct": 21.6, "composition_change_s": 1.35, "hard_cuts": 7}, "duration_s": 55.57, "lufs": -14.1, "size_mb": 57.8}
+{"ts": "2026-12-26T11:55:57", "event": "episode_valid", "episode": "2026-12-26-shelter-dog-01-en", "scenes": 14, "words": 156}
+{"ts": "2026-12-26T11:55:57", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-26T11:55:57", "event": "voice_pauses", "before_s": 78.33, "after_s": 57.45, "removed_s": 20.89, "longest_gap_s": 0.46}
+{"ts": "2026-12-26T11:55:57", "event": "voice_paced", "raw_s": 78.33, "tight_s": 57.45, "tempo": 1.049, "wps": 2.85}
+{"ts": "2026-12-26T11:56:06", "event": "subtitles_forced", "match": 1.0, "words": 156}
+{"ts": "2026-12-26T11:56:06", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-26T11:56:06", "event": "timeline", "method": "forced", "duration_s": 55.57, "cuts": [5.1, 8.27, 12.1, 15.33, 18.3, 22.5, 26.8, 30.6, 33.7, 39.23, 45.33, 49.57, 53.13]}
+{"ts": "2026-12-26T11:56:06", "event": "mouth", "shapes": 14, "accents": 54}
+{"ts": "2026-12-26T11:56:07", "event": "comedy_music", "ok": true, "tunes": [[0.0, "porche"]], "stings": [[3.783, "amor"], [12.15, "intriga"], [20.417, "tada"], [29.483, "dun"], [38.35, "tada"], [44.45, "ups"], [50.684, "dun"]]}
+{"ts": "2026-12-26T11:56:08", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-26T12:17:33", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 0.8}
+{"ts": "2026-12-26T12:17:50", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 153, "covered": 9, "worst_db": 1.8, "now_db": 6.7}, "far": [], "echo": ["hall", "hard"]}
+{"ts": "2026-12-26T12:19:50", "event": "rehearsal", "seconds": 138.3, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 0.4}
+{"ts": "2026-12-26T12:22:19", "event": "qa", "passed": true, "problems": [], "warnings": ["color: quemado % 52 (bien: 0–24) de 27.0 a 28.5 s"], "motion": {"any_moving_pct": 99.2, "local_moving_pct": 98.0, "dead_pct": 0.8, "longest_dead_s": 0.2, "moving_area_pct": 20.9, "composition_change_s": 1.35, "hard_cuts": 7}, "color": {"claridad": 55.3, "contraste": 20.9, "negro %": 1.6, "quemado %": 0.5, "color": 28.2, "sombra": 11.7}, "duration_s": 55.57, "lufs": -14.1, "size_mb": 57.6, "flashes": [27.27]}
