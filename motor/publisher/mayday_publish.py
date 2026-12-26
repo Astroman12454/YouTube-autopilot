@@ -7,6 +7,7 @@
 Solo se ejecuta con PUBLISH_CONFIRM=YES (lo pone el workflow manual). Escribe el resultado en --output, sin secretos.
 """
 import argparse
+import datetime as dt
 import json
 import os
 import sys
@@ -184,7 +185,7 @@ def net_due(net: str, due_at):
     try:
         sys.path.insert(0, str(Path.cwd()))
         from cutaway.engine.best_hours import offset_due
-        return offset_due(net, due_at, json.loads((Path.cwd() / "channel.json").read_text(encoding="utf-8")))
+        return offset_due(net, due_at, json.loads((Path.cwd() / "channel.json").read_text(encoding="utf-8")), now=dt.datetime.now(dt.timezone.utc))
     except Exception as err:   # noqa: BLE001 — si algo falla, la hora del hueco
         print("network_offsets:", err)
         return due_at

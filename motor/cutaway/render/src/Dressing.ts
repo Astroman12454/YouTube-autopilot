@@ -6,7 +6,7 @@
  *  Determinista (semilla = nombre del sitio). El sitio puede pedir `"dress": false` para quedarse como está. */
 import * as THREE from "three";
 import { drawPoster, nextPoster, plainWords, posterTheme } from "./Art";
-import { groundKind } from "./Ground";
+import { groundGrid, groundKind } from "./Ground";
 import { has } from "./upgrades";
 import { roomText, sidePicture, wallLife, wallView } from "./WallLife";
 
@@ -123,7 +123,7 @@ function rug(A: O, k: O, cols: string[] | null, x: number, z: number, w: number,
 function canvasMesh(A: O, w: number, d: number, draw: (c: CanvasRenderingContext2D) => void, px = 256, py = 256) {
   const cv = document.createElement("canvas"); cv.width = px; cv.height = py; draw(cv.getContext("2d")!);
   const tex = new A.THREE.CanvasTexture(cv); tex.colorSpace = A.THREE.SRGBColorSpace;
-  return new A.THREE.Mesh(new A.THREE.PlaneGeometry(w, d), new A.THREE.MeshStandardMaterial({ map: tex, roughness: 0.95, transparent: true }));
+  return new A.THREE.Mesh(groundGrid(w, d), new A.THREE.MeshStandardMaterial({ map: tex, roughness: 0.95, transparent: true }));
 }
 
 /** Sol que entra por la ventana y se dibuja en el suelo, con la cruz del marco (24-12-2026): el sitio con ventanas lo lleva de día; de noche o

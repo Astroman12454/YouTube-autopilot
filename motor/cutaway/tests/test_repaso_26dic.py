@@ -107,7 +107,7 @@ def test_el_suelo_gigante_va_en_cuadricula():
     """Vídeo real de la línea recta: detrás de su cara, el asfalto y la hierba se turnaban (11 cambios en un segundo). El suelo era un solo cuadrado de 1.200 m."""
     t, g = (SRC / "Toon3D.tsx").read_text(encoding="utf-8"), (SRC / "Ground.ts").read_text(encoding="utf-8")
     assert "groundGrid(w, d), groundMat(c, w, d)" in t and "groundGrid(w, d), !road && w * d >= 400" in t   # el del sitio y las explanadas
-    assert "export function groundGrid" in g and "[15, 30, 45, 60, 120, 300]" in g
+    assert "export function groundGrid" in g and "[2, 4, 6, 8, 10, 12, 15, 30, 45, 60, 120, 300]" in g and "groundGrid(w, d)" in (SRC / "Dressing.ts").read_text(encoding="utf-8")
 
 
 def test_las_letras_sueltas_no_salen_en_un_cuadrado_negro():

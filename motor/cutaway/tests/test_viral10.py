@@ -1,4 +1,5 @@
 """19-12-2026 (Luis: «haz las 10»): las 10 mejoras de viralidad."""
+import datetime as dt
 import json
 from pathlib import Path
 
@@ -49,6 +50,10 @@ def test_best_hours():
     ch = {"humor": {"network_offsets": {"tiktok": 180}}}
     assert best_hours.offset_due("tiktok", "2026-12-20T18:00:00Z", ch) == "2026-12-20T21:00:00Z"
     assert best_hours.offset_due("youtube", "2026-12-20T18:00:00Z", ch) == "2026-12-20T18:00:00Z"
+    # 26-12-2026: el TikTok de Rocco sale 3 h antes; si esa hora ya ha pasado, sale a la del hueco (Buffer rechazaba el vídeo)
+    ant = {"humor": {"network_offsets": {"tiktok": -180}}}; ahora = dt.datetime(2026, 12, 26, 10, 30, tzinfo=dt.timezone.utc)
+    assert best_hours.offset_due("tiktok", "2026-12-26T12:00:00Z", ant, now=ahora) == "2026-12-26T12:00:00Z"
+    assert best_hours.offset_due("tiktok", "2026-12-26T16:00:00Z", ant, now=ahora) == "2026-12-26T13:00:00Z"
 
 
 def test_trends_filter_and_parse(monkeypatch):

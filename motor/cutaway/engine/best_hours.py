@@ -85,10 +85,13 @@ def apply(channel: Path | None = None) -> list[str]:
     return lines
 
 
-def offset_due(net: str, due_at: str | None, channel: dict) -> str | None:
-    """Hora de salida de una red: la del hueco + su desplazamiento (YouTube nunca se mueve)."""
+def offset_due(net: str, due_at: str | None, channel: dict, now: dt.datetime | None = None) -> str | None:
+    """Hora de salida de una red: la del hueco + su desplazamiento (YouTube nunca se mueve). Si con el desplazamiento la hora ya ha pasado, la del hueco
+    (26-12-2026: el TikTok de Rocco va 3 h antes; con el render tarde se pedía una hora pasada, Buffer la rechazaba y ese día no salía en TikTok)."""
     m = int(((channel.get("humor") or {}).get("network_offsets") or {}).get(net, 0) or 0)
     if not due_at or not m or net == "youtube":
         return due_at
     t = dt.datetime.fromisoformat(due_at.replace("Z", "+00:00")) + dt.timedelta(minutes=m)
+    if now is not None and t < now + dt.timedelta(minutes=3):
+        return due_at
     return t.isoformat().replace("+00:00", "Z")
