@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-26-shelter-dog-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2fb1afb240e18b87eda84f",
+      "cover_s": 4.23
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2fb1af9150bd720aac3b98",
+      "cover_s": 4.23
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2fb1b03b7750b7eafa59a1",
+      "cover_s": 4.23
+    }
+  },
+  "due_at": "2026-12-26T19:28:08.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798287788/mayday/episodes/2026-12-26-shelter-dog-01-en/adca354369a9c3075726.mp4"
+}
