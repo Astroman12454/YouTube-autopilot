@@ -58,6 +58,16 @@ export function groundTexture(kind: GroundKind): THREE.Texture | null {
   }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; cache.set(kind, t); return t;
 }
+/** SUELO GRANDE EN CUADRÍCULA (26-12-2026). El suelo de los exteriores era UN cuadrado de 1.200 m: visto a ras, sus cuatro esquinas caen a cinco puntos del horizonte y el dibujo por software
+ *  las redondea a 1/16 de punto; de ahí a los pies del protagonista ese redondeo son ±1 cm, y el asfalto va 8 mm por encima. Resultado, en el vídeo real de la línea recta: detrás de su cara el
+ *  asfalto y la hierba se turnaban (11 cambios en un segundo). Con trozos de 15 m cerca de la cámara el error se queda en 1 mm. Misma imagen, mismo material, 400 triángulos. */
+export function groundGrid(w: number, d: number): THREE.PlaneGeometry {
+  if (Math.max(w, d) <= 30) return new THREE.PlaneGeometry(w, d);
+  const cuts = (L: number) => { const h = L / 2, q = [15, 30, 45, 60, 120, 300].filter((v) => v < h - 1); return [-h, ...q.map((v) => -v).reverse(), 0, ...q, h]; };
+  const X = cuts(w), Y = cuts(d).reverse(), g = new THREE.PlaneGeometry(w, d, X.length - 1, Y.length - 1), p = g.attributes.position as THREE.BufferAttribute, uv = g.attributes.uv as THREE.BufferAttribute;
+  for (let j = 0, n = 0; j < Y.length; j++) for (let i = 0; i < X.length; i++, n++) { p.setXY(n, X[i], Y[j]); uv.setXY(n, X[i] / w + 0.5, Y[j] / d + 0.5); }
+  return g;
+}
 /** Material del suelo: el color del sitio × la textura de su tipo (el 1,12 compensa el gris claro de base para no oscurecer el sitio). */
 export function groundMaterial(base: THREE.MeshStandardMaterial, color: number, raw: number, w: number, d: number) {
   const tex = groundTexture(groundKind(raw)); if (!tex) return null;

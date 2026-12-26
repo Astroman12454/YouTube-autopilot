@@ -101,3 +101,16 @@ def test_quien_llora_de_pie_en_el_sitio_cuenta_como_visto():
     assert "cry" in V._set_poses("toon_slcry", "mood") and "stand" in V._set_poses("toon_slcry")
     assert V._action_seen(row, [{"bg": "toon_slcry", "graphic": [{"type": "mascot", "who": "earl", "mood": "happy"}]}])
     assert not V._action_seen(row, [{"bg": "toon_xtrcurb", "graphic": [{"type": "mascot", "who": "earl", "mood": "happy"}]}])
+
+
+def test_el_suelo_gigante_va_en_cuadricula():
+    """Vídeo real de la línea recta: detrás de su cara, el asfalto y la hierba se turnaban (11 cambios en un segundo). El suelo era un solo cuadrado de 1.200 m."""
+    t, g = (SRC / "Toon3D.tsx").read_text(encoding="utf-8"), (SRC / "Ground.ts").read_text(encoding="utf-8")
+    assert "groundGrid(w, d), groundMat(c, w, d)" in t and "groundGrid(w, d), !road && w * d >= 400" in t   # el del sitio y las explanadas
+    assert "export function groundGrid" in g and "[15, 30, 45, 60, 120, 300]" in g
+
+
+def test_las_letras_sueltas_no_salen_en_un_cuadrado_negro():
+    """Las «Z» del oso dormido: al pasar por detrás del titular se les quitaba la transparencia y no se les devolvía."""
+    t = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert "m.userData.noInk = m.userData.bare = true" in t and "h === undefined || m.userData.bare" in t
