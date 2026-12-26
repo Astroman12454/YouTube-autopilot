@@ -1,18 +1,38 @@
 {
   "episode_id": "2026-12-26-office-raccoon-01-en",
   "mode": "later",
-  "due_at": "2026-12-26T15:57:15.000Z",
-  "recovered": true,
   "posts": {
     "instagram": {
       "ok": true,
       "via": "buffer",
-      "post_id": "6b2f9123b240e18b87e21b87"
+      "post_id": "6b2fa8d89150bd720aa8d3c6",
+      "cover_s": 8.27
     },
     "tiktok": {
       "ok": true,
       "via": "buffer",
-      "post_id": "6b2f91233b7750b7eaef6b3b"
+      "post_id": "6b2fa8d89150bd720aa8d3ea",
+      "cover_s": 8.27
     }
-  }
+  },
+  "due_at": "2026-12-26T15:57:24.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798285526/mayday/episodes/2026-12-26-office-raccoon-01-en/bd286f8fd43d365703b5.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-12-26T15:57:15.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b2f9123b240e18b87e21b87"
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b2f91233b7750b7eaef6b3b"
+        }
+      }
+    }
+  ]
 }
