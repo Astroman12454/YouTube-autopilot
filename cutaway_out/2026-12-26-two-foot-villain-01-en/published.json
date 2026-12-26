@@ -9,10 +9,30 @@
       "cover_s": 6.7
     },
     "tiktok": {
-      "ok": false,
-      "error": "Scheduled time must be in future"
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2fa15b9150bd720aa64c60",
+      "cover_s": 6.7
     }
   },
-  "due_at": "2026-12-26T11:57:29.000Z",
-  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798283071/mayday/episodes/2026-12-26-two-foot-villain-01-en/940180a93467f24f0e6d.mp4"
+  "due_at": "2026-12-26T14:57:29.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798283071/mayday/episodes/2026-12-26-two-foot-villain-01-en/940180a93467f24f0e6d.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-12-26T11:57:29.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b2f9f419150bd720aa5a8ce",
+          "cover_s": 6.7
+        },
+        "tiktok": {
+          "ok": false,
+          "error": "Scheduled time must be in future"
+        }
+      }
+    }
+  ]
 }
