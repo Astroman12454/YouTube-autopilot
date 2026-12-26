@@ -125,11 +125,11 @@ def test_las_manos_rapidas_dejan_trazo_y_las_lentas_no():
 import { build } from "esbuild"; import { pathToFileURL } from "node:url"; import path from "node:path"; import os from "node:os"; import { rmSync } from "node:fs";
 const out = path.join(os.tmpdir(), `trazos-${process.pid}.mjs`); await build({ stdin: { contents: 'export * from "./Smear"; export { setUpgrades } from "./upgrades"; export * as THREE from "three";', resolveDir: path.resolve("src"), loader: "ts" }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error" });
 const { buildSmears, strandWidth, THREE } = await import(pathToFileURL(out).href); rmSync(out, { force: true });
-const run = (vel, moved = 0) => { const s = new THREE.Scene(), root = new THREE.Group(), sh = new THREE.Group(), h = new THREE.Group(); sh.userData.armSide = 1; h.userData.handRig = true; sh.add(h); root.add(sh); s.add(root); const cam = new THREE.PerspectiveCamera(); cam.position.set(0, 1.3, 6); cam.updateMatrixWorld(true);
+const run = (vel, moved = 0, near = 6) => { const s = new THREE.Scene(), root = new THREE.Group(), sh = new THREE.Group(), h = new THREE.Group(); sh.userData.armSide = 1; h.userData.handRig = true; sh.add(h); root.add(sh); s.add(root); const cam = new THREE.PerspectiveCamera(); cam.position.set(0, 1.3, near); cam.updateMatrixWorld(true);
   const pose = (dt) => { const a = 1.2 - vel * dt; sh.position.set(0, 1.3, 0); h.position.set(0.6 * Math.cos(a), 0.6 * Math.sin(a), 0); }, S = buildSmears(s); S.past(1, root, pose); pose(0); S.here(1); if (moved) h.position.x += moved; S.draw(cam);
   const on = s.children.filter((o) => o.isMesh && o.visible); const box = new THREE.Box3(); on.forEach((m) => { m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox); }); S.draw(cam);
   return { n: on.length, box: on.length ? [box.min.toArray(), box.max.toArray()] : null, after: s.children.filter((o) => o.isMesh && o.visible).length, hand: h.getWorldPosition(new THREE.Vector3()).toArray(), pos: on[0] ? [...on[0].geometry.attributes.position.array] : [] }; };
-console.log(JSON.stringify({ slow: run(1), fast: run(9), again: run(9), pinned: run(9, 0.4), w: [0, 0.3, 0.7, 1].map(strandWidth) }));
+console.log(JSON.stringify({ slow: run(1), fast: run(9), again: run(9), pinned: run(9, 0.4), close: run(9, 0, 1.1), w: [0, 0.3, 0.7, 1].map(strandWidth) }));
 """
     f = ROOT / "render/tools/_trazos_test.mjs"; f.write_text(code, encoding="utf-8")
     try:
@@ -139,7 +139,7 @@ console.log(JSON.stringify({ slow: run(1), fast: run(9), again: run(9), pinned: 
     assert r.returncode == 0, r.stderr[-900:]
     d = json.loads(r.stdout.strip().splitlines()[-1])
     assert d["slow"]["n"] == 0 and d["fast"]["n"] == 6 and d["pinned"]["n"] == 0 and d["fast"]["after"] == 0   # y si en el fotograma siguiente nadie se mueve, desaparecen
-    assert d["fast"] == d["again"]
+    assert d["fast"] == d["again"] and d["close"]["n"] == 0   # en un primer plano, las rayas cruzaban el cuadro de lado a lado (26-12-2026)
     lo, hi = d["fast"]["box"]
     assert 0.25 < hi[0] - lo[0] < 0.75, d["fast"]   # a lo largo del camino, no por toda la pantalla
     hand, pts = d["fast"]["hand"], [d["fast"]["pos"][i:i + 3] for i in range(0, len(d["fast"]["pos"]), 3)]
@@ -147,3 +147,4 @@ console.log(JSON.stringify({ slow: run(1), fast: run(9), again: run(9), pinned: 
     assert d["w"][0] == 0 and d["w"][2] > d["w"][1]
     toon = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     assert "smears?.draw(c)" in toon and toon.index("smears!.past(1, e3.root, body3)") < toon.index("body3(0)") and 'TRAIL_OFF = new Set(["walk", "run"' in toon
+    assert toon.count("!!smears && bt >= BACK_S && !insert") == 2   # recién cortado el plano, no: serían las rayas del plano de antes

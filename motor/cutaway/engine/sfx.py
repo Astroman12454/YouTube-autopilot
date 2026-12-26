@@ -281,10 +281,16 @@ def rubble(seed, dur=2.2):
 
 
 def whoosh(seed, dur=0.55):
-    n = int(SR * dur)
-    x = _band(n, 300, 6000, seed, tilt=-0.4)
-    e = np.sin(np.linspace(0, np.pi, n)) ** 2
-    return x * e
+    """Algo que pasa deprisa: aire que baja de tono según se aleja (y una de cada tres veces, sube al llegar). Hasta el 26-12-2026 era ruido parado con un volumen que sube y baja; es el sonido que
+    más se repite (unas veinte veces por minuto), así que cada vez es un poco distinto."""
+    r = np.random.default_rng(seed * 7 + 3); n = int(SR * dur); W, H = 1024, 256; f = np.fft.rfftfreq(W, 1 / SR); win = np.hanning(W); up = seed % 3 == 1; hi = 3400 * r.uniform(0.84, 1.18); lo = 420 * r.uniform(0.85, 1.2)
+    out = np.zeros((n // H + 6) * H + W); lf = np.log2(np.maximum(f, 20))
+    for i in range(n // H + 6):
+        u = min(1.0, max(0.0, (i * H - W / 2) / n)); fc = lo * (hi / lo) ** (u if up else 1 - u)
+        mag = np.exp(-0.5 * ((lf - np.log2(fc)) / 0.9) ** 2) + 0.5 * np.exp(-0.5 * ((lf - np.log2(fc * 2.6)) / 0.9) ** 2); mag /= np.sqrt((mag ** 2).sum())
+        out[i * H:i * H + W] += np.fft.irfft(mag * (r.standard_normal(len(f)) + 1j * r.standard_normal(len(f)))) * win
+    x = out[W // 2:W // 2 + n]; u = np.linspace(0, 1, n); x = x * np.where(u < 0.52, np.sin(np.pi / 2 * u / 0.52), np.cos(np.pi / 2 * (u - 0.52) / 0.48)) ** 2
+    return 0.85 * x / max(1e-9, float(np.max(np.abs(x))))
 
 
 def pin_drop(seed):

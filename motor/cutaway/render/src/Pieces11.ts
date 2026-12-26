@@ -6,6 +6,7 @@ import { puff } from "./FxShapes";
 import { focus, ring, rnd, tag } from "./Pieces4";
 import { pipe, rod, tint, turn } from "./Pieces7";
 import { LOBES, oneCloud, STRANDS } from "./Props26";
+import { splashUp } from "./Splash";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -64,11 +65,12 @@ export function washCandy(k: O, g: O, o: O) {
   const f = k.group(0.62, Y - 0.62, 0.12, g), c = 0xf08a3a; f.scale.setScalar(1.05); k.ball(0.2, c, 0, 0, 0, f).scale.set(1.12, 0.94, 0.7); const E = [-0.115, 0.05].map((x) => { k.ball(0.075, 0xffffff, x, 0.075, 0.125, f).scale.z = 0.55; const e = k.ball(0.032, INK, x, 0.075, 0.172, f); e.userData.x = x; return e; }); ring(k, f, 0.036, 0.015, tint(c, 0.6), -0.05, -0.065, 0.142, 0); const tl = k.group(0.2, 0, -0.02, f); [-1, 1].forEach((d) => { k.ball(0.1, tint(c, 0.82), 0.09, d * 0.07, 0, tl).scale.set(1.15, 0.62, 0.3); });
   // la pata con el algodón boca abajo
   const q = k.group(0, 2.3, 0.18, g), F0 = k.group(0, 0, 0, q); F0.rotation.z = PI; const F = fluff(k, F0, 0.92), base = F.map((m: O) => m.position.clone()); const h = k.group(0, 0.74, 0.02, q); k.ball(0.135, 0x363c48, 0, 0, 0.02, h).scale.set(1.1, 0.95, 0.9); [-0.085, 0, 0.085].forEach((x) => { const b = k.ball(0.052, 0x363c48, x, -0.06, 0.11, h); b.scale.set(0.86, 1.25, 0.9); }); k.ball(0.05, 0x363c48, 0.13, 0.02, 0.07, h).scale.set(0.9, 1.3, 0.9); rod(k, h, [0, 0.06, -0.01], [0.1, 0.42, -0.04], 0.095, 0x9aa0a8); rod(k, h, [0.09, 0.36, -0.03], [0.26, 1.5, -0.1], 0.165, 0x18a08a);
-  const D = [...Array(7)].map((_, i) => { const d = k.ball(0.042, 0xd4f2ff, 0, 0, 0.3, g); d.castShadow = false; d.userData.i = i; return d; }), T = o.at ?? 0.62, R = (u: number) => Math.min(1, Math.max(0, u)), sm = (u: number) => { const v = R(u); return v * v * (3 - 2 * v); };
+  const wet = splashUp(k, g, { x: -0.06, y: Y, z: 0.3 }), wet2 = splashUp(k, g, { x: -0.06, y: Y, z: 0.32, w: 0.55, h: 0.34, n: 8, seed: 9 }), T = o.at ?? 0.62, R = (u: number) => Math.min(1, Math.max(0, u)), sm = (u: number) => { const v = R(u); return v * v * (3 - 2 * v); };
   k.ups.push((t: number) => { const b = Math.max(0, BEAT.bt), dn = sm((b - 0.12) / 0.24), up = sm((b - T - 0.62) / 0.24), y = 2.36 - 1.42 * dn + 1.2 * up, rub = dn * (1 - up); q.position.set(0.085 * Math.sin(b * 21) * rub - 0.06, y + 0.035 * Math.cos(b * 26) * rub, 0.18); q.rotation.z = 0.1 * Math.sin(b * 21) * rub; const e = (i: number) => sm((b - T + 0.08 - 0.04 * (i % 4)) / 0.5);
     F.forEach((m: O, i: number) => { const v = e(i), p0 = base[i]; m.position.set(p0.x * (1 + 0.5 * v), p0.y * (1 + 0.35 * v), p0.z); m.scale.setScalar(Math.max(0.001, 1 - v)); });
     P.forEach((m, i) => { const u = R((b - T + 0.02 - 0.03 * i) / 0.75), a = m.userData.a as number[], z = sm(u); m.visible = u > 0; m.position.set(a[0] * z, Y + a[1] - 0.14 * z, -0.13 + 0.012 * i); const r = Math.max(0.001, 0.35 + 1.15 * z); m.scale.set(r, r * 0.82, 0.02); });
-    D.forEach((d, i) => { const u = (b - 0.3) / (0.34 + 0.05 * (i % 3)), s = (i - 3) / 3; d.visible = u > 0 && u < 1; d.position.set(-0.06 + s * (0.25 + 0.55 * u), Y + 0.06 + 0.62 * Math.sin(PI * Math.min(1, u)) * (1 - 0.35 * Math.abs(s)), 0.32); }); L.forEach((m, i) => { m.position.x += 0; m.scale.x = 1 + 0.18 * Math.sin(t * 2.2 + i * 2); });
+    wet(b - 0.25); wet2(b - 0.72);   // al entrar y, frotando, otra más pequeña
+    L.forEach((m, i) => { m.position.x += 0; m.scale.x = 1 + 0.18 * Math.sin(t * 2.2 + i * 2); });
     f.position.y = Y - 0.62 + 0.03 * Math.sin(t * 2.4); f.rotation.z = 0.05 * Math.sin(t * 1.9); tl.rotation.y = 0.55 * Math.sin(t * 9); E.forEach((m) => { m.position.x = m.userData.x - 0.024; m.position.y = 0.075 + 0.024 * (1 - dn * (1 - up)); }); }); focus(k, g, { fy: 1.42, ...o }, 1.42, 4.2, 0.1);
 }
 /** El óvalo visto desde arriba: todos giran a la izquierda y, entre los coches, un carrito del súper con una gorra roja que va más deprisa que nadie. */

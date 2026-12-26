@@ -236,7 +236,8 @@ export const DUO: Record<string, Duo> = {
       const mine = p.prop && q.inLeft !== undefined ? (q.inLeft ? -1 : 1) : cs, A = mine < 0 ? q.LA : q.RA, B = mine < 0 ? q.RA : q.LA; handTo(A, near(q, sd * d, y, 0.24), mine, k, V(0.7, -1, 0)); handTo(B, near(q, sd * 0.14, 0.9, 0.27), -mine, k * 0.9, V(1, -0.6, 0)); } },
   /** QUITAR: echa mano a lo que tiene el otro y tira hacia sí, una y otra vez. */
   grab: { yaw: 0.72, body: ({ q, sd, k, bt }) => { const w = tug(bt); q.torso.rotation.x += (0.2 - 0.36 * w) * k; return -sd * 0.08 * w; },
-    hands: ({ q, sd, gap, k, cam, back, cs, bs, bt }) => { const d = mix(gap - 0.24, gap * 0.52, tug(bt)); handTo(cam, near(q, sd * d, 0.94, 0.3), cs, k, V(0.8, -0.8, 0)); handTo(back, near(q, sd * d, 0.98, 0.1), bs, k, V(0.8, -0.8, 0)); } },
+    hands: ({ q, sd, gap, k, cam, back, cs, bs, bt }) => { const d = mix(gap - 0.24, gap * 0.52, tug(bt)); if (q.big && q.body.parent) q.body.parent.userData.bigDuo = true;   // lo grande, entre las dos manos
+       handTo(cam, near(q, sd * d, 0.94, 0.3), cs, k, V(0.8, -0.8, 0)); handTo(back, near(q, sd * d, 0.98, 0.1), bs, k, V(0.8, -0.8, 0)); } },
   /** TIRAR DEL OTRO: agarrado a su brazo con las dos manos, echado hacia atrás y a tirones. */
   pull: { yaw: 0.8, body: ({ q, sd, k, bt }) => { const w = tug(bt); q.torso.rotation.x = -(0.2 + 0.13 * w) * k; q.head.rotation.x += 0.17 * k; return -sd * (0.05 + 0.07 * w) * k; },
     hands: ({ q, sd, gap, k, cam, back, cs, bs }) => { handTo(cam, near(q, sd * (gap - 0.2), 0.9, 0.24), cs, k, V(0.6, -1, 0)); handTo(back, near(q, sd * (gap - 0.28), 0.84, 0.12), bs, k, V(0.6, -1, 0)); } },

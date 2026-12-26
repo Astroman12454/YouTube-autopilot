@@ -25,7 +25,6 @@ no se publica ni se ofrece aparte.
 | paper_bag | unrolling-a-strip-of-seed-tape |
 | bark | dog-double-bark |
 | flop | close-palm-slap-with-wet-tail |
-| lid | apartment-recycling-lid-loose-lid-closes |
 | clunk | armored-hatch-latch-dogs-engage |
 | hammer | drive-fence-stake |
 | collapse | charred-wood-trestle-progressive-collapse |
@@ -66,7 +65,7 @@ usaron las marcadas CC0. Usuario y número de sonido: Agaxly 233607, AlaskaRobot
 Las mezclas las monta un guion de trabajo (cortar, igualar volumen, bucle sin costura); aquí queda solo el resultado.
 
 ## Dominio público (CC0), 26-12-2026
-63 sonidos, montados con `scripts/dev/build_takes.py` (qué archivo, de dónde a dónde y a qué velocidad: ahí está todo y se puede rehacer). Son de uso libre, sin atribución; se citan igual.
+66 sonidos, montados con `scripts/dev/build_takes.py` (qué archivo, de dónde a dónde y a qué velocidad: ahí está todo y se puede rehacer). Son de uso libre, sin atribución; se citan igual.
 - [CC0-Public-Domain-Sounds](https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds): paquetes de sonidos cuyos autores los ponen en el dominio público (Kenney, rubberduck, BB…), según el README de cada uno.
 - [ESC-50](https://github.com/karolpiczak/ESC-50) (los que se llaman `1-103995-A-30.wav`): la colección entera NO es libre; solo se han usado recortes que su `LICENSE.txt` marca **[CC0]** uno a uno.
 
@@ -134,6 +133,9 @@ Las mezclas las monta un guion de trabajo (cortar, igualar volumen, bucle sin co
 | hose | 1 | loop_water_03.ogg |
 | drag | 1 | Metal Lid 4.wav · Plastic Clatter 4.wav |
 | paper_loop | 1 | Paper Scraps.wav |
+| lid | 2 | bfh1_metal_falling_01.ogg |
+| sizzle | 1 | 4-164661-A-12.wav |
+| pills | 2 | Prescription - Roll 1.wav · Prescription - Roll 2.wav |
 | bubbles | 2 | loop_bubbles_1.ogg · loop_bubbles_02.ogg |
 
 ## Ambientes de los sitios (`amb/`, 25-12-2026)

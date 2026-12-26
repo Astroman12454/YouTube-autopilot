@@ -25,10 +25,10 @@ NAMES = ("rain", "thunder", "thunder_far", "wind", "wind_strong", "crickets", "s
          "intercom", "feedback", "rubber", "buzzer", "till",
          # 26-12-2026: dominio público, elegidas una a una con un reconocedor de sonidos (scripts/dev/build_takes.py, docs/sonidos.md)
          "door_knock", "boing", "whistle_down", "whistle_up", "tape_pull", "paper_ball", "pen", "ting", "tins", "nail", "clap_one", "smack", "punch", "punch_big", "heart", "door_big", "slide_door", "bite", "gulp", "burp", "snort",
-         "ring_clock", "clink_cup", "pizz_d3", "pizz_a3", "applause", "paper_loop", "bubbles",
+         "ring_clock", "clink_cup", "pizz_d3", "pizz_a3", "applause", "paper_loop", "bubbles", "sizzle", "pills",
          "cow", "pig", "sheep", "rooster", "hen", "crow", "frog", "fly", "baby", "sneeze", "cough", "flush", "typing", "train", "chainsaw", "saw", "fireworks", "toothbrush", "church_bell")
 LOOPS = {"rain", "wind", "wind_strong", "crickets", "earthmover", "rotor", "blaze", "siren", "shore", "jet", "purr", "drag", "cheer", "laughs", "sobs", "screams", "gasp", "snore",
-         "vacuum", "tick", "birds", "gulls", "belt", "rattle", "printer", "hose", "buzzer", "applause", "paper_loop", "bubbles"}
+         "vacuum", "tick", "birds", "gulls", "belt", "rattle", "printer", "hose", "buzzer", "applause", "paper_loop", "bubbles", "sizzle"}
 
 
 WHOLE = {"snore", "sobs", "drag", "laughs", "applause", "gasp", "bubbles"}   # lo que tiene principio (un ronquido, una llorera): empezado por la mitad no se reconoce

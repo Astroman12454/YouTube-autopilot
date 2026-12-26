@@ -6,10 +6,13 @@ import { overInk } from "./Cartoon";
 
 /** Tres rayas de velocidad por mano, blancas con un filo oscuro (se ven igual en una pared clara que de noche), en punta por la cola. Se dibujan al final, por encima de la tinta. Una media luna
  *  transparente parecía un trozo de cristal, y con la línea negra del reparto, una cuchilla. [a qué lado (radios de mano), cuánto del camino, medio grosor (radios), color] */
-const BACK_S = 0.1, N = 18, WAYS = [[-0.78, 0.78], [0.04, 1], [0.8, 0.6]] as const, STRANDS = [...WAYS.map(([a, b], i) => [a, b, i === 1 ? 0.145 : 0.12, 0x1b1430, 0.42] as const), ...WAYS.map(([a, b], i) => [a, b, i === 1 ? 0.09 : 0.07, 0xffffff, 1] as const)];
+/** Segundos atrás que se miran. Recién cortado el plano no hay trazos: ese «hace una décima» era el plano de antes, y con dos personajes cada corte entraba con doce rayas cruzadas (26-12-2026). */
+export const BACK_S = 0.1;
+const N = 18, WAYS = [[-0.78, 0.78], [0.04, 1], [0.8, 0.6]] as const, STRANDS = [...WAYS.map(([a, b], i) => [a, b, i === 1 ? 0.145 : 0.12, 0x1b1430, 0.42] as const), ...WAYS.map(([a, b], i) => [a, b, i === 1 ? 0.09 : 0.07, 0xffffff, 1] as const)];
 /** Metros en `BACK_S`: por debajo de `slow` no hay trazo; a partir de `fast`, entero. Solo lo que va deprisa de verdad: en un gesto normal eran cuatro pizcas sueltas. `fold`: cuánto más largo que la
- *  línea recta puede ser el camino (una mano que va y vuelve no deja un trazo, deja un garabato). */
-export const SMEAR = { slow: 0.3, fast: 0.44, off: 0.13, fold: 1.14 };
+ *  línea recta puede ser el camino (una mano que va y vuelve no deja un trazo, deja un garabato). `wide`: lo más que puede medir en pantalla (1 = medio ancho): en un primer plano, dos manos que
+ *  bajan de golpe tras el corte cruzaban el cuadro con una «W» de rayas (26-12-2026, vídeo de la parrilla, «CASH»). */
+export const SMEAR = { slow: 0.3, fast: 0.44, off: 0.13, fold: 1.14, wide: 0.8 };
 type Hand = { h: THREE.Object3D; sh: THREE.Object3D | null; at: THREE.Vector3[] };
 type Actor = { root: THREE.Object3D; hands: Hand[]; on: boolean };
 const HANDS = new WeakMap<THREE.Object3D, Hand[]>(), W = new THREE.Vector3();
@@ -36,7 +39,7 @@ export function buildSmears(scene: THREE.Scene, hands = 4) {
       let n = 0; for (const a of actors.values()) { if (!a.on) continue; a.on = false; let seen = true; for (let o: THREE.Object3D | null = a.root; o; o = o.parent) if (!o.visible) seen = false; if (!seen) continue; a.root.updateMatrixWorld(true); const s = a.root.getWorldScale(S).x;
         for (const q of a.hands) { if (n >= hands) break; let vis = true; for (let o: THREE.Object3D | null = q.h; o && o !== a.root; o = o.parent) if (!o.visible) vis = false; if (!vis) continue;
           q.h.getWorldPosition(P2); a.root.localToWorld(P1.copy(q.at[2])); if (P1.distanceTo(P2) > SMEAR.off * s) continue;   // un paso posterior se la ha llevado a otro sitio (volante, manillar…): el camino no es ese
-          const way = P2.clone().sub(P1); a.root.localToWorld(P0.copy(q.at[0])).add(way); const d = P0.distanceTo(P2) / s; const k = THREE.MathUtils.smoothstep(d, SMEAR.slow, SMEAR.fast); if (k < 0.05) continue; if (q.at[0].distanceTo(q.at[1]) + q.at[1].distanceTo(q.at[2]) > SMEAR.fold * q.at[0].distanceTo(q.at[2])) continue;
+          const way = P2.clone().sub(P1); a.root.localToWorld(P0.copy(q.at[0])).add(way); const d = P0.distanceTo(P2) / s; const k = THREE.MathUtils.smoothstep(d, SMEAR.slow, SMEAR.fast); if (k < 0.05) continue; { const a0 = V.copy(P0).project(cam), x = a0.x, y = a0.y, b0 = V.copy(P2).project(cam); if (Math.hypot(b0.x - x, ((b0.y - y) * 16) / 9) > SMEAR.wide) continue; } if (q.at[0].distanceTo(q.at[1]) + q.at[1].distanceTo(q.at[2]) > SMEAR.fold * q.at[0].distanceTo(q.at[2])) continue;
           const mid = a.root.localToWorld(P1.copy(q.at[1])).add(way); P1.copy(mid).multiplyScalar(2).addScaledVector(P0, -0.5).addScaledVector(P2, -0.5);   // la curva pasa por donde estaba a medio camino
           const R = 0.115 * s, eye = V.setFromMatrixPosition(cam.matrixWorld).clone(), along = (v: number) => C.copy(P0).multiplyScalar((1 - v) * (1 - v)).addScaledVector(P1, 2 * v * (1 - v)).addScaledVector(P2, v * v); let end = 1; while (end > 0.1 && along(end).distanceTo(P2) < 1.05 * R) end -= 0.03;   // acaba justo detrás de la mano, sin pisarla
           STRANDS.forEach(([side, len, th], j) => { const m = bars[n * STRANDS.length + j], pos = m.geometry.attributes.position as THREE.BufferAttribute; m.visible = true;

@@ -70,3 +70,19 @@ def test_cada_pantalla_es_un_objeto_y_la_llamada_tiembla():
 const k = new R.Kit(), g = k.group(0, 0, 0); MOD.HT.THINGS.phone_call.make(k, g, 1, {}); const live = g.children.find((c) => c.userData.live), arcs = g.children.find((c) => c !== live), at = (t) => { live.userData.live(t); return [live.rotation.z, arcs.visible]; };
 console.log(JSON.stringify({ on: [0.03, 0.1, 0.2, 0.5].map(at), off: [0.4, 0.9, 1.1].map(at) }));""", 'export * as HT from "./HandThings";')
     assert max(abs(q[0]) for q in d["on"]) > 0.03 and all(q[1] for q in d["on"]) and all(abs(q[0]) < 1e-9 and not q[1] for q in d["off"]), d
+
+
+def test_la_linterna_alumbra_hacia_donde_corre():
+    """Vídeo del móvil perdido: pegado a una mano que bracea, el haz daba latigazos de un lado a otro en cada fotograma al correr."""
+    from cutaway.tests.test_grupos_25dic import _node
+    d = _node("""
+const root = new THREE.Group(), body = new THREE.Group(), arm = new THREE.Group(), g = new THREE.Group(); root.add(body); body.add(arm); arm.position.set(0.3, 1, 0); arm.add(g); g.position.set(0, -0.4, 0.1); MOD.HG.phoneBeam(g);
+const beam = g.userData.beam, dir = () => { root.updateMatrixWorld(true); return new THREE.Vector3(0, -1, 0).applyQuaternion(beam.getWorldQuaternion(new THREE.Quaternion())).toArray().map((v) => +v.toFixed(3)); };
+const run = (yaw, moving) => { const out = []; body.rotation.y = yaw; for (let i = 0; i < 12; i++) { beam.visible = true; arm.rotation.set(1.2 * Math.sin(i), 0.4 * Math.cos(i * 2), 0.3 * Math.sin(i * 3)); MOD.HG.leadBeams(root, moving, i / 30); out.push([...dir(), beam.visible]); } return out; };
+console.log(JSON.stringify({ right: run(1.3, true), left: run(-1.3, true), front: run(0.1, true), hand: run(1.3, false) }));
+""", 'export * as HG from "./HandGear";')
+    for k, sgn in (("right", 1), ("left", -1)):
+        assert all(q[0] * sgn > 0.8 and q[1] < -0.25 and q[3] for q in d[k]), (k, d[k])        # hacia donde va y al suelo, sin latigazos
+        assert max(q[0] for q in d[k]) - min(q[0] for q in d[k]) < 0.05, d[k]
+    assert not any(q[3] for q in d["front"])                                                     # hacia la cámara sería un disco gris
+    assert max(q[0] for q in d["hand"]) - min(q[0] for q in d["hand"]) > 0.3, d["hand"]          # parado, sale de la mano

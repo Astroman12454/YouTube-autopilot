@@ -157,7 +157,27 @@ export function popcorn(k: O, g: O) {
 /** Linterna del móvil: destello con halo que se lee de lejos y su cono de luz (`userData.beam`). */
 export function phoneBeam(g: O) {
   const flat = (c: number, op = 1) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false, ...(op < 1 ? { transparent: true, opacity: op, depthWrite: false } : {}) }), glow = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), flat(WHITE)); glow.position.set(0, 0.075, -0.024); g.add(glow);
-  const halo = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 10), flat(0xfff3c4, 0.35)); halo.position.copy(glow.position); halo.userData.air = true; g.add(halo); const m = flat(0xfff6d8, 0.3); m.side = THREE.DoubleSide; const beam = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.75, 20, 1, true), m); beam.rotation.x = PI / 2; beam.position.set(0, 0.075, -0.42); beam.userData.air = true; g.add(beam); g.userData.beam = beam;
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 10), flat(0xfff3c4, 0.35)); halo.position.copy(glow.position); halo.userData.air = true; g.add(halo); const m = flat(0xfff6d8, 0.3); m.side = THREE.DoubleSide; const cone = new THREE.ConeGeometry(0.2, 0.75, 20, 1, true), P = cone.attributes.position, fade = new Float32Array(P.count * 4).fill(1); for (let q = 0; q < P.count; q++) fade[q * 4 + 3] = P.getY(q) > 0 ? 1.5 : 0.12; cone.setAttribute("color", new THREE.BufferAttribute(fade, 4)); m.vertexColors = true;   // se apaga a lo lejos: con el mismo tono hasta el final parecía un cucurucho
+  const beam = new THREE.Mesh(cone, m); beam.rotation.x = PI / 2; beam.position.set(0, 0.075, -0.42); beam.userData.air = true; g.add(beam); g.userData.beam = beam;
+}
+/** ANDANDO O CORRIENDO, la luz va hacia donde va él (26-12-2026, vídeo del móvil perdido): pegada a una mano que bracea, el haz daba latigazos de un lado a otro en cada fotograma. `body`: el cuerpo, que
+ *  dice hacia dónde va; sin él, la luz vuelve a salir de la mano. Si va hacia la cámara o de espaldas no se dibuja: era un disco gris. */
+const SB_Q = new THREE.Quaternion(), SB_D = new THREE.Vector3(), SB_P = new THREE.Vector3(), SB_UP = new THREE.Vector3(0, 1, 0);
+function steadyBeam(bm: THREE.Object3D, body: THREE.Object3D | null, t: number) {
+  const up = bm.parent; if (!body || !up) { if (bm.userData.led) { bm.rotation.set(PI / 2, 0, 0); bm.position.set(0, 0.075, -0.42); bm.userData.led = false; } return; }
+  SB_D.set(0, 0, 1).applyQuaternion(body.getWorldQuaternion(SB_Q)).setY(0).normalize(); const a = 0.36 + 0.05 * Math.sin(t * 6.3), side = Math.abs(SB_D.z) < 0.8; SB_D.multiplyScalar(Math.cos(a)).setY(-Math.sin(a));
+  up.updateWorldMatrix(true, false); const s = up.getWorldScale(SB_P).x; bm.position.copy(up.worldToLocal(up.localToWorld(SB_P.set(0, 0.075, -0.024)).addScaledVector(SB_D, 0.395 * s)));
+  bm.quaternion.copy(up.getWorldQuaternion(SB_Q).invert()).multiply(new THREE.Quaternion().setFromUnitVectors(SB_UP, SB_D.negate())); bm.userData.led = true; bm.visible = side;
+}
+const BEAMS = new WeakMap<THREE.Object3D, THREE.Object3D[]>();
+/** Con el muñeco ya en su postura definitiva. */
+export function leadBeams(root: THREE.Object3D, moving: boolean, t: number) {
+  let L = BEAMS.get(root); if (!L) { L = []; const M = L; root.traverse((o) => { if (o.userData.beam) M.push(o.userData.beam as THREE.Object3D); }); BEAMS.set(root, L); }
+  for (const b of L) {   // `body`: lo que cuelga directamente del muñeco, que es lo que gira al andar
+    let on = true, body: THREE.Object3D = b; for (let o: THREE.Object3D | null = b.parent; o && o !== root; o = o.parent) { if (!o.visible) on = false; body = o; }
+    if (on || b.userData.led) steadyBeam(b, on && moving ? body : null, t); const m = (b as THREE.Mesh).material as THREE.Material; m.opacity = 0.3; if (!on || moving) continue;
+    b.updateWorldMatrix(true, false); const e = b.matrixWorld.elements, nz = Math.abs(e[6]) / (Math.hypot(e[4], e[5], e[6]) || 1); m.opacity *= 1 - THREE.MathUtils.smoothstep(nz, 0.4, 0.7);   // se apaga poco a poco al girarse hacia la cámara: de golpe era un fogonazo
+    if (nz > 0.7 || ((b.parent!.userData.floorK as number) ?? 0) > 0) b.visible = false; }   // en el suelo, o de frente a la cámara, era un disco gris
 }
 /** Un par de patatas y un puñado de palomitas: lo que se lleva a la boca. */
 export function fryPair(k: O, g: O) { [[-0.02, 0.3, 0xffd04a], [0.02, -0.25, 0xf6b92e], [0.0, 0.02, 0xffd97a]].forEach(([x, r, c]) => { k.box(0.02, 0.16, 0.02, c, x, 0.02, x ? 0 : -0.012, 0.004, g).rotation.z = r; }); }

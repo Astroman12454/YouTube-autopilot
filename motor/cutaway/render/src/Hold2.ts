@@ -54,6 +54,22 @@ export function holdBoth(o: THREE.Object3D, arms: [Arm, Arm], head: THREE.Object
   o.parent!.updateWorldMatrix(true, false); o.position.copy(o.parent!.worldToLocal(W)); o.quaternion.copy(o.parent!.getWorldQuaternion(new THREE.Quaternion()).invert()).multiply(q);
 }
 
+/** A qué altura queda el centro de un objeto apoyado sobre su base (m, ya con su tamaño): la bolsa de la compra esperaba hundida en el suelo y solo se le veían las barras de pan (26-12-2026). */
+export const restHeight = (o: THREE.Object3D, base: [number, number, number] = [0, 0, 0]): number => {   // `base`: cómo se tumba (el perrito caliente va de lado)
+  const B = boxOf(o), up = V(0, 1, 0).applyQuaternion(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, base[1], base[2], "YXZ")).invert()); return (Math.abs(up.x) * B.h.x + Math.abs(up.y) * B.h.y + Math.abs(up.z) * B.h.z - up.dot(B.c)) * o.getWorldScale(V()).y;
+};
+/** RECOGER ALGO GRANDE (26-12-2026): espera en el suelo, delante de los pies; las dos manos bajan a sus costados, lo suben y acaba como siempre (`holdBoth`). Con una sola mano, la caja de la mudanza
+ *  subía pegada a un puño. `reach`: cuánto han llegado las manos (0–1); `up`: cuánto lo ha levantado (0 en el suelo, 1 en brazos); `floor`: dónde apoya su base (mundo). */
+export function liftBoth(o: THREE.Object3D, arms: [Arm, Arm], head: THREE.Object3D, base: [number, number, number], t: number, reach: number, up: number, floor: THREE.Vector3): void {
+  const torso = arms[0].sh?.parent; if (!torso || !arms[1].sh) return; const was = arms.map((A) => ({ sh: A.sh!.quaternion.clone(), el: A.el.quaternion.clone() }));
+  holdBoth(o, arms, head, base, t); if (up >= 1) return;
+  const W1 = o.getWorldPosition(V()), q1 = o.getWorldQuaternion(new THREE.Quaternion()), s = o.getWorldScale(V()).x, B = boxOf(o), f = V(0, 0, 1).transformDirection(torso.parent!.matrixWorld), q0 = new THREE.Quaternion().setFromAxisAngle(UP, Math.atan2(f.x, f.z)), q = q0.clone().slerp(q1, up);
+  const at = V(floor.x, floor.y + (B.h.y - B.c.y) * s, floor.z).lerp(W1, up), side = V(1, 0, 0).applyQuaternion(q), mid = at.clone().add(B.c.clone().multiplyScalar(s).applyQuaternion(q));
+  arms.forEach((A, i) => { const sd = i ? 1 : -1, p = mid.clone().addScaledVector(side, sd * (B.h.x * s * (1 - 0.3 * up) + 0.03)); p.y += B.h.y * s * (0.25 - 0.95 * up);   // de los costados, y por debajo cuando ya está arriba
+    A.sh!.quaternion.copy(was[i].sh); A.el.quaternion.copy(was[i].el); handTo(A, torso.worldToLocal(p), sd, reach, V(0.9, -0.4, -0.35)); const h = rigOf(A); if (h) pinHand(h, reach > 0.55 ? { to: up > 0.8 ? "flat" : "claw", palm: up > 0.8 ? [0, 1, 0] : [-sd * side.x, 0.1, -sd * side.z] } : { to: "open", palm: [-sd * side.x, -0.4, -sd * side.z] }); });
+  o.parent!.updateWorldMatrix(true, false); o.position.copy(o.parent!.worldToLocal(at)); o.quaternion.copy(o.parent!.getWorldQuaternion(new THREE.Quaternion()).invert()).multiply(q);
+}
+
 /** ESCRIBIR (25-12-2026, vídeo del jefe: el boli iba pegado a la hoja, la mano que escribía no lo tocaba y los dedos de la otra atravesaban el papel). La libreta, delante del pecho y
  *  vuelta hacia el público, sujeta por un lado; la otra mano lleva el boli y va escribiendo los renglones; al acabar la hoja, empieza otra. */
 export const LINE_S = 0.6, PAD_BIG = 1.4;

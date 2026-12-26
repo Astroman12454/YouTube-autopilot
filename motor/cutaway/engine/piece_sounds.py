@@ -554,7 +554,16 @@ def _loud(x: np.ndarray, ref: float = 0.24) -> np.ndarray:
     if p < 1e-9:
         return x
     c = np.concatenate([[0.0], np.cumsum(x ** 2)]); r = math.sqrt(float(np.max(c[n:] - c[:-n])) / n) if len(x) > n else math.sqrt(float(np.mean(x ** 2)))
-    return x * min(0.9 / p, ref / max(r, 1e-9))
+    y = x * min(0.9 / p, ref / max(r, 1e-9))
+    if r * min(0.9 / p, ref / max(r, 1e-9)) >= 0.8 * ref:
+        return y
+    # lo que es todo picos (rasgar papel, monedas, teclas) no llegaba: un chasquido suelto ponía el tope y el resto se quedaba catorce decibelios por debajo (26-12-2026). Se le aplastan los picos.
+    for k in (1.5, 2.2, 3.2, 4.6, 6.6, 9.5):
+        y = np.tanh(k * x / p); c = np.concatenate([[0.0], np.cumsum(y ** 2)]); r = math.sqrt(float(np.max(c[n:] - c[:-n])) / n) if len(y) > n else math.sqrt(float(np.mean(y ** 2)))
+        y = y * min(0.9 / float(np.max(np.abs(y))), ref / max(r, 1e-9))
+        if r * min(0.9 / float(np.max(np.abs(np.tanh(k * x / p)))), ref / max(r, 1e-9)) >= 0.8 * ref:
+            break
+    return y
 
 
 def _tape_of(names, synth, extra=()):
@@ -622,7 +631,7 @@ TAKES = {   # nombre: tomas grabadas [(toma, segundo, volumen)] y síntesis que 
 }
 BEDS = {"diesel": ("earthmover", 0.0), "rotor": ("rotor", 0.0), "fire": ("blaze", 0.0), "siren": ("siren", 0.0), "waves": ("shore", 0.0), "water": ("hose", 0.0), "jet": ("jet", 0.0), "purr": ("purr", 0.0), "scrape": ("drag", 0.0),
         "cheer": ("cheer", 0.0), "crowd_laugh": ("laughs", 0.0), "sobs": ("sobs", 0.0), "screams": ("screams", 0.0), "snore": ("snore", 0.0), "slurp": ("bubbles", 0.0), "paper": ("paper_loop", 0.0), "vacuum": ("vacuum", 0.0), "tick": ("tick", 0.0),
-        "birds": ("birds", 0.0), "gulls": ("gulls", 0.0), "belt": ("belt", 0.0), "rattle": ("rattle", 0.0), "printer": ("printer", 0.0), "crickets": ("crickets", 0.0), "alarm": ("buzzer", 0.0)}
+        "birds": ("birds", 0.0), "gulls": ("gulls", 0.0), "belt": ("belt", 0.0), "rattle": ("rattle", 0.0), "printer": ("printer", 0.0), "crickets": ("crickets", 0.0), "alarm": ("buzzer", 0.0), "sizzle": ("sizzle", 0.0)}
 
 
 def meow(seed):
@@ -638,7 +647,7 @@ def _short(x: np.ndarray, dur: float, out: float = 0.6) -> np.ndarray:
 
 
 # lo que nombra la frase (heard.py): solo grabado; sin archivos, silencio
-NAMED = ("cow", "pig", "sheep", "rooster", "hen", "crow", "frog", "fly", "baby", "sneeze", "cough", "flush", "typing", "train", "chainsaw", "saw", "fireworks", "toothbrush", "church_bell", "ring_clock", "applause", "coins", "clink_cup", "heart", "whistle_up", "snort", "pen", "door_big")
+NAMED = ("cow", "pig", "sheep", "rooster", "hen", "crow", "frog", "fly", "baby", "sneeze", "cough", "flush", "typing", "train", "chainsaw", "saw", "fireworks", "toothbrush", "church_bell", "ring_clock", "applause", "coins", "clink_cup", "heart", "whistle_up", "snort", "pen", "door_big", "pills")
 for _n in NAMED:
     HIT_SYNTH[_n] = lambda s: np.zeros(int(0.1 * SR)); TAKES[_n] = ([(_n, 0, 1.0)], [])
 HIT = {n: (lambda f: lambda seed: _loud(f(seed)))(_tape_of(*[TAKES[n][0], fn, TAKES[n][1]]) if n in TAKES else fn) for n, fn in HIT_SYNTH.items()}

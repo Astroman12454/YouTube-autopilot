@@ -745,14 +745,20 @@ def _paper(seed: int) -> np.ndarray:
     return _top((S._band(n, 1800, 8000, seed) if x is None else _pad(x, n)) * np.sin(np.pi * u) ** 0.8)
 
 
+def _bump(seed: int) -> np.ndarray:
+    """El golpe con el que entra un plano: un porrazo grabado, distinto cada vez, con un poco de grave debajo (hasta el 26-12-2026, el bombo de una caja de ritmos, siempre igual)."""
+    from .piece_sounds import thud
+    low = S.hit(seed); x = np.zeros(max(len(low), int(0.6 * S.SR))); x[: len(low)] += 0.3 * low / max(1e-9, float(np.max(np.abs(low)))); y = thud(seed); x[: len(y)] += 0.85 * y / max(1e-9, float(np.max(np.abs(y)))); return x
+
+
 HUMOR_SOUNDS = {   # el sonido empieza con la imagen; los golpes, en el fotograma en que el dibujo tapa la pantalla (Transitions.tsx)
     "whippan": lambda b, si, st, d: S._place(b, S.whoosh(si + 501, 0.38), st - 0.03, 0.38, 0.55 * d),
-    "punch": lambda b, si, st, d: (S._place(b, S.whoosh(si + 503, 0.32), st - 0.12, 0.3), S._place(b, S.hit(si + 505), st + 0.09, 0.3)),
+    "punch": lambda b, si, st, d: (S._place(b, S.whoosh(si + 503, 0.32), st - 0.12, 0.3), S._place(b, _bump(si + 505), st + 0.09, 0.4)),
     "spin": lambda b, si, st, d: (S._place(b, S.whoosh(si + 507, 0.6), st - 0.06, 0.16, -0.4 * d), S._place(b, _clock_run(si + 508), st, 0.3)),
     "swipe": lambda b, si, st, d: (S._place(b, S.whoosh(si + 509, 0.45), st - 0.05, 0.28, 0.6 * d), S._place(b, _paper(si + 510), st, 0.13, 0.4 * d)),
     "glitch": lambda b, si, st, d: S._place(b, _wobble(si + 511), st, 0.17),
     "iris": lambda b, si, st, d: S._place(b, _iris(si + 513), st, 0.24),
-    "smash": lambda b, si, st, d: S._place(b, S.hit(si + 515), st, 0.5),
+    "smash": lambda b, si, st, d: S._place(b, _bump(si + 515), st, 0.55),
     "blink": lambda b, si, st, d: S._place(b, S.whoosh(si + 517, 0.5) * 0.6, st + 0.05, 0.2),
     "whipv": lambda b, si, st, d: S._place(b, S.whoosh(si + 519, 0.38), st - 0.03, 0.38),
     "star": lambda b, si, st, d: (S._place(b, S.whoosh(si + 521, 0.4), st + 0.12, 0.25), S._place(b, S.sparkle(si + 523), st + 0.05, 0.25)),

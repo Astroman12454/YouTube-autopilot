@@ -121,7 +121,7 @@ def test_las_tres_pendientes_de_la_noche_del_23():
     assert "export const TABLE_BOOST = 0.22, TABLE_NEAR = 1.5;" in crowd and "p.cushion" in crowd and "(boost ? PAD : 0) - u.y" in crowd   # 25-12-2026: los muslos en el asiento y un cojín fino, la cara igual de alta
     # recoger del suelo: el objeto está visible desde el principio y sube con la mano
     assert "export function pickBend(" in SRC and "export function pickFloor(" in SRC and "g0.visible = b >= GRAB_AT" not in SRC
-    assert 'case "grab": { if (!pickProp) return;' in SRC and SRC.count("pickProp = (p as { prop?: string }).prop;") == 4
+    assert 'case "grab": { if (!pickProp) return;' in SRC and SRC.count("pickProp = (p as { gap?: number }).gap === undefined ? (p as { prop?: string }).prop : undefined;") == 4
     # el objeto reacciona
     assert "export const JOLT_POSES = new Set([" in SRC and "JOLT_UP * jolt" in SRC
     # plano corto del objeto
