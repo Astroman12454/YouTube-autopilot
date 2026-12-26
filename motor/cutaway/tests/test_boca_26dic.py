@@ -83,7 +83,7 @@ JS = r"""
 import { build } from "esbuild"; import path from "node:path"; import { mkdtempSync } from "node:fs"; import os from "node:os"; import { pathToFileURL } from "node:url";
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true }); globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "boca-")), "s.mjs");
-await build({ stdin: { contents: 'export * from "./ClaySpeech"; export {VOICE, PEAK, SOFT, hits, headNod, hearNod, accentCurve, talkGesture} from "./Natural"; export {mouthFor} from "./Gestures"; export {thingAndFace, seenPoints, THING_MOST} from "./Framing"; export * as THREE from "three";', resolveDir: path.resolve("src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
+await build({ stdin: { contents: 'export * from "./ClaySpeech"; export {VOICE, PEAK, SOFT, hits, headNod, hearNod, accentCurve, talkGesture, onVoice, strongBeat} from "./Natural"; export {shrugUp} from "./Attitudes"; export {yesNo} from "./Body"; export {mouthFor} from "./Gestures"; export {thingAndFace, seenPoints, THING_MOST} from "./Framing"; export * as THREE from "three";', resolveDir: path.resolve("src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const M = await import(pathToFileURL(out).href), { THREE, VOICE } = M, res = {};
 const draw = (v, amount, who = "beard", mood = "happy", before = v) => { const ops = []; const c = new Proxy({}, { get: (_, k) => (...a) => { ops.push([k, ...a.map((x) => (typeof x === "number" ? Math.round(x * 10) / 10 : x))]); }, set: (_, k, v2) => { ops.push([k, v2]); return true; } }); M.setViseme(v, before); M.drawLips(c, who, amount, mood); return JSON.stringify(ops); };
@@ -95,7 +95,10 @@ M.setViseme("m", "a"); res.gesture = ["cheer", "point", "scream", "laugh"].map((
 // golpes de la voz
 VOICE.list = [[1, 1], [2, 0.5], [3, 0.95], [4, 0.9]]; VOICE.start = 0.4; const H = M.hits(3.9, 77).concat(M.hits(1.9, 77)); res.hits = H.map((h) => [h.at + M.PEAK * h.dur + VOICE.start, h.kind, h.amp]); res.soft = M.SOFT;
 const nod = []; for (let t = 0; t < 4.4; t += 1 / 30) nod.push([t + VOICE.start, M.headNod(t, 77, 1), M.hearNod(t, 5)[0] + Math.abs(M.hearNod(t, 5)[1])]); res.nod = nod;
-VOICE.list = null; res.before = [M.hits(3, 77).length, M.hearNod(1, 5)];
+// un gesto en bucle (vuelta de 2,3 s, golpe a los 0,2) y el dedo que señala
+VOICE.list = [[0.9, 0.8], [1.5, 0.9], [2.1, 0.5], [3.4, 1], [8.9, 0.95], [9.6, 0.9]]; VOICE.start = 0.4; res.loop = []; for (let t = 0; t < 11; t += 1 / 30) { const [c, n] = M.onVoice(t, 2.3, 0.2); res.loop.push([t, c, n, M.shrugUp(c, n), M.strongBeat(t, 77)]); }
+VOICE.list = null; res.free = [M.onVoice(5, 2.3, 0.2), M.strongBeat(1, 77)]; res.before = [M.hits(3, 77).length, M.hearNod(1, 5)];
+res.yesno = {}; for (const ps of ["nod", "shake_head"]) { res.yesno[ps] = []; for (let t = 0; t < 4; t += 1 / 30) { const h = new THREE.Group(), b = new THREE.Group(); M.yesNo(ps, t, h, b); res.yesno[ps].push([h.rotation.x, h.rotation.y]); } }
 // la cara y la cosa, enteras y entre el titular y los subtítulos
 const frame = (x0, x1, y0, y1) => { const c = new THREE.PerspectiveCamera(30, 9 / 16, 0.1, 100); c.position.set(0.4, 1.6, 9); c.lookAt(0.1, 1.2, 0); c.updateMatrixWorld(); const b = []; for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [-0.3, 0.3]) b.push(new THREE.Vector3(x, y, z)); const ok = M.thingAndFace(c, b, 0.5), p = []; for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [-0.3, 0.3]) { const v = new THREE.Vector3(x, y, z).project(c); p.push([(v.x + 1) * 540, (1 - v.y) * 960]); } return [ok, Math.min(...p.map((q) => q[0])), Math.max(...p.map((q) => q[0])), Math.min(...p.map((q) => q[1])), Math.max(...p.map((q) => q[1]))]; };
 res.shot = [frame(-0.4, 0.6, 1.2, 2.1), frame(-0.35, 0.3, 1.3, 2.0), M.thingAndFace(new THREE.PerspectiveCamera(30, 9 / 16, 0.1, 100), [], 0)];
@@ -165,3 +168,38 @@ def test_el_buscador_encuentra_un_parpadeo_y_un_salto_y_no_se_queja_de_lo_que_se
     F = np.full((40, P.H, P.W, 3), 90, np.uint8)
     for t in range(40): F[t, 200:260, 10 + 3 * t:40 + 3 * t] = 200      # algo que anda: ni una cosa ni la otra
     assert not P.find(F); F[12, 60:120, 60:120] = 250; F[25:, 300:360, 120:200] = 20; r = P.find(F); kinds = {(k, t) for k, t, *_ in r}; assert kinds == {("parpadeo", 12), ("salto", 25)}, r
+
+
+def test_los_gestos_en_bucle_van_en_hora_con_la_voz(js):
+    """Encogerse de hombros cae en la palabra fuerte, entre dos lejanas da las vueltas que quepan (nunca se para) y ninguna vuelta da un tirón."""
+    L = np.array(js["loop"]); t, c, n, up, jab = L.T; key = [float(t[(abs(c - 0.2)).argmin()])]
+    hit = [t[i] for i in range(1, len(t)) if c[i - 1] < 0.2 <= c[i]]; assert all(min(abs(h + 0.4 - a) for h in hit) < 0.08 for a in (0.9, 3.4, 8.9)), (hit, key)
+    assert max(b - a for a, b in zip(hit, hit[1:])) < 1.6 * 2.3 and (np.diff(n) >= 0).all() and n[-1] >= 4
+    assert np.abs(np.diff(up)).max() < 0.36, np.abs(np.diff(up)).max()          # el hombro sube en seis fotogramas, no en uno
+    for a in (0.9, 1.5, 3.4): assert jab[abs(t + 0.4 - a).argmin()] > 0.4
+    assert abs(js["free"][0][0] - 5 % 2.3) < 1e-6 and js["free"][0][1] == 2 and js["free"][1] is None
+
+
+# ---------------------------------------------------------------- sí y no con la cabeza, y gestos que no existen
+def test_un_gesto_que_no_existe_se_rechaza_y_decir_que_si_o_que_no_se_ve():
+    from cutaway.engine import validate as V
+    ep = lambda p, day="2026-12-27": {"format": "humor", "episode_id": f"{day}-x-01-en", "scenes": [{"id": "s1", "visual": {"beats": [{"graphic": [{"type": "mascot", "who": "earl", "pose": p}]}]}}]}
+    def errs(e): out = []; V._pose_rules(e, out); return out
+    assert any("no existe" in x for x in errs(ep("swim"))) and any('"mood": "cry"' in x for x in errs(ep("cry"))) and not errs(ep("swim", "2026-12-19")) and not any(errs(ep(p)) for p in ("nod", "shake_head", "talk", "yell", "surrender"))
+    toon = (RENDER / "src/Toon3D.tsx").read_text(encoding="utf-8"); alias = set(re.findall(r"(\w+): \"", re.search(r"POSE_ALIAS[^=]*= \{(.*?)\};", toon, re.S).group(1))); assert alias == V.OLD_POSES | {"nod", "shake_head"}, alias ^ V.OLD_POSES
+    rows = {r[0]: r for r in V._SEEN}
+    assert re.search(rows["asentir"][1], "Then he nods.") and re.search(rows["negar con la cabeza"][1], "She shakes her head.") and not re.search(rows["asentir"][1], "He nods off")
+
+
+def test_la_cabeza_dice_que_si_o_que_no(js):
+    yes, no = (np.array(js["yesno"][k]) for k in ("nod", "shake_head")); t = np.arange(len(yes)) / 30
+    assert yes[:, 0].max() > 0.35 and abs(yes[:, 1]).max() == 0 and ((yes[1:-1, 0] > yes[:-2, 0]) & (yes[1:-1, 0] >= yes[2:, 0]) & (yes[1:-1, 0] > 0.1))[t[1:-1] < 1.2].sum() == 3      # dos cabezadas y una pequeña
+    assert no[:, 1].max() > 0.33 and no[:, 1].min() < -0.33 and (np.diff(np.sign(no[(t > 0.1) & (t < 1.3), 1])) != 0).sum() >= 4                                                     # a un lado y a otro
+    assert max(np.abs(np.diff(yes[:, 0])).max(), np.abs(np.diff(no[:, 1])).max()) < 0.24
+
+
+# ---------------------------------------------------------------- «ONE SCREW LEFT» entero (26-12-2026): el sol salía delante de los cerros y la caja flotaba
+def test_el_sol_sale_por_detras_de_los_cerros_y_la_caja_esta_en_el_suelo():
+    kit = (RENDER / "src/KitSets.ts").read_text(encoding="utf-8"); far = float(re.search(r"sunrise\(A, k, x, z, ry, o\) \{ const F = Math\.max\(1, (\d+) /", kit).group(1)); assert 222 < far < 262      # cerros a 150–220 m, cúpula del cielo a 265
+    box = re.search(r"export function boxNote\(.*?\n\}", (RENDER / "src/Pieces4.ts").read_text(encoding="utf-8"), re.S).group(0)
+    half, tall = float(re.search(r"y = ([\d.]+) \* s", box).group(1)), float(re.search(r"k\.box\(1\.7, ([\d.]+),", box).group(1)); assert abs(half - tall / 2) < 1e-6

@@ -78,6 +78,20 @@ export function accentCurve(x: number): number {
   if (x < 0.05) { const u = (x + 0.05) / 0.1; return 1.25 * u * u * (3 - 2 * u); }
   const y = x - 0.05; return 1.25 * Math.exp(-4.6 * y) * Math.cos(7.5 * y);
 }
+/** El golpe de voz fuerte de ahora (0–1,25), para los gestos que insisten: señalar golpea con el dedo en la palabra, no cada segundo y cuarto. Sin voz medida, `null`. */
+export function strongBeat(bt: number, seed: number): number | null {
+  if (!VOICE.list) return null; let v = 0; for (const h of hits(bt + 0.12, seed)) if (h.kind !== 5) v = Math.max(v, accentCurve(bt - h.at - PEAK * h.dur) * Math.min(1, h.amp)); return v;
+}
+/** Un gesto que se repite cada `per` segundos con su golpe en el segundo `key`, PUESTO EN HORA CON LA VOZ: su golpe cae en una palabra fuerte (encogerse de hombros en «I don't KNOW», no cuando toque).
+ *  Entre dos palabras fuertes lejanas da las vueltas que quepan, estirándolas un poco: nunca se queda parado. Devuelve el segundo dentro de la vuelta (0–per) y qué vuelta es. Sin voz medida, el bucle de siempre. */
+export function onVoice(bt: number, per: number, key: number): [number, number] {
+  if (!VOICE.list || bt < 0) return [((bt % per) + per) % per, Math.max(0, Math.floor(bt / per))]; let from = 0, n = 0;   // `from`: cuándo empieza la vuelta que toca
+  for (const [a, k] of VOICE.list) { const at = a - VOICE.start - key; if (k < SOFT || at < from) continue; if (!n && from === 0 && at <= 0.35) { if (bt < at) return [0, 0]; from = at; continue; }   // la primera cae enseguida: espera un instante
+    if (at < from + 0.8 * per) continue;   // demasiado cerca: no da tiempo a otra vuelta entera
+    const gap = at - from, m = Math.max(1, Math.round(gap / per)), one = gap / m; if (bt < at) { const u = (bt - from) / one, i = Math.min(m - 1, Math.floor(u)); return [(u - i) * per, n + i]; }
+    from = at; n += m; }
+  const u = (bt - from) / per, i = Math.floor(u); return [(u - i) * per, n + i];
+}
 /** Lo que oye el que escucha: los golpes fuertes del otro le llegan un pelo más tarde y asiente (o ladea la cabeza). Radianes [asiente, ladea]. */
 export function hearNod(bt: number, seed: number): [number, number] {
   if (!VOICE.list) return [0, 0]; const T = VOICE.start + bt; let n = 0, z = 0;

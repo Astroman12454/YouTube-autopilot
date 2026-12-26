@@ -9,9 +9,9 @@
  *   3. `freeHand`: en los gestos de una mano, la otra no cuelga siempre.
  *  Todo es función pura del tiempo. Medidas del tronco: x hacia fuera de cada brazo, y desde la cintura, z hacia delante (hombro en 0,31 · 0,59 · 0). */
 import * as THREE from "three";
-import { cueArms, hash, hits, nearCue, noise, seedOf } from "./Natural";
+import { cueArms, hash, hits, nearCue, noise, onVoice, seedOf } from "./Natural";
 import { HANDS as LIMB_HANDS, pinHand, type Grip } from "./Limbs";
-import { LIE, NOD_AT, NOD_S, WHOLE, at, crossArms, handTo, legs, lieWay, palmTo, tug, type H } from "./Gestures";
+import { LIE, NOD_AT, NOD_S, WHOLE, at, crossArms, handTo, legs, lieWay, palmTo, sorePain, tug, type H } from "./Gestures";
 import { has } from "./upgrades";
 import type { BodyParts } from "./Body";
 import { setEyeAct, type EyeAct } from "./ClayEyes";
@@ -149,10 +149,12 @@ const HANDS_LOOK = (h: H) => { const k = Math.min(1, h.e); handTo(h.q.RA, at(h.q
 const toward = (h: H) => (h.p.pair !== undefined ? Math.sign(h.p.pair) || 1 : (h.p.fx ?? 0.5) > 0.58 ? -1 : 1);
 const arm = (h: H, s: number) => (s < 0 ? h.q.LA : h.q.RA);
 const still = (q: BodyParts) => { legs(q, [0, -0.04, 0], [0, 0.04, 0]); q.body.position.y = 0; q.torso.rotation.x = 0; };
+/** Hombros arriba en dos décimas, y a la mitad al rato; la vuelta siguiente sale desde ahí (caían de golpe a cero en un fotograma, 26-12-2026). */
+export const shrugUp = (c: number, nth: number) => { const up = sm(c / 0.2); return (nth ? 0.45 : 0) * (1 - up) + up * (1 - 0.55 * sm((c - 1.5) / 0.3)); };
 export const VARIANTS: Record<string, Variant[]> = {
   point: [
-    { body: (h) => { const s = toward(h), k = Math.min(1, h.e), j = bell((h.bt % 1.15) / 1.15, 0.35, 0.6) * (h.bt > 0.3 ? 1 : 0); if (alone(h)) h.q.body.rotation.y += s * 0.4 * k; h.q.torso.rotation.z -= s * 0.05 * k; h.q.head.rotation.y += s * 0.12 * k; h.q.torso.rotation.x += 0.05 * j; return { dx: -s * 0.05 * k, dy: 0.03 * j, bend: 0.28 * k, side: -s }; },   // brazo estirado hacia un lado, la otra mano en la cadera
-      hands: (h) => { const s = toward(h), k = Math.min(1, h.e), j = bell((h.bt % 1.15) / 1.15, 0.35, 0.6) * (h.bt > 0.3 ? 1 : 0); put(arm(h, s), s, S([0.86 - 0.14 * j, 0.64 + 0.03 * j, 0.22], [0.6, -1, -0.2], "point"), k); grip(arm(h, s), "point"); put(arm(h, -s), -s, HIP, k); grip(arm(h, -s), "fist"); } },
+    { body: (h) => { const s = toward(h), k = Math.min(1, h.e), j = bell(onVoice(h.bt, 1.15, 0.546)[0] / 1.15, 0.35, 0.6) * (h.bt > 0.3 ? 1 : 0); if (alone(h)) h.q.body.rotation.y += s * 0.4 * k; h.q.torso.rotation.z -= s * 0.05 * k; h.q.head.rotation.y += s * 0.12 * k; h.q.torso.rotation.x += 0.05 * j; return { dx: -s * 0.05 * k, dy: 0.03 * j, bend: 0.28 * k, side: -s }; },   // brazo estirado hacia un lado, la otra mano en la cadera
+      hands: (h) => { const s = toward(h), k = Math.min(1, h.e), j = bell(onVoice(h.bt, 1.15, 0.546)[0] / 1.15, 0.35, 0.6) * (h.bt > 0.3 ? 1 : 0); put(arm(h, s), s, S([0.86 - 0.14 * j, 0.64 + 0.03 * j, 0.22], [0.6, -1, -0.2], "point"), k); grip(arm(h, s), "point"); put(arm(h, -s), -s, HIP, k); grip(arm(h, -s), "fist"); } },
     { solo: true, body: (h) => { const k = Math.min(1, h.e); h.q.torso.rotation.x += 0.05 * k; h.q.head.rotation.x -= 0.03 * k; if (alone(h)) h.q.body.rotation.y -= 0.2 * k; return { dx: -0.05 * k, dy: 0.02 * Math.max(0, Math.sin(h.bt * 10.5)), bend: 0.25 * k, side: -1 }; },   // un dedo en alto que advierte
       hands: (h) => { const k = Math.min(1, h.e), w = 0.06 * Math.sin(h.bt * 10.5) * sm((h.bt - 0.25) / 0.3); put(h.q.RA, 1, S([0.68 + w, 0.9, 0.3], [0.7, -1, -0.1], "one"), k); grip(h.q.RA, "one"); put(h.q.LA, -1, HIP, k); grip(h.q.LA, "fist"); } },
     { body: (h) => { const s = toward(h), k = Math.min(1, h.e); if (alone(h)) h.q.body.rotation.y += s * 0.34 * k; h.q.torso.rotation.z -= s * 0.07 * k; h.q.head.rotation.z += s * 0.05 * k; return { dx: -s * 0.06 * k, dy: 0.02 * Math.abs(Math.sin(h.bt * 4.4)), bend: 0.3 * k, side: s }; },   // «¡mira esto!»: las dos manos lo presentan
@@ -194,8 +196,8 @@ export const VARIANTS: Record<string, Variant[]> = {
   ],
   shrug: [
     // GRANDE: brazos abiertos del todo, palmas al cielo y la cabeza ladeada
-    { body: (h) => { const { q } = h, c = h.bt % 2.3, k = sm(c / 0.2) * (1 - 0.55 * sm((c - 1.5) / 0.3)), s = Math.floor(h.bt / 2.3) % 2 ? -1 : 1; q.torso.rotation.x = -0.05 * k; q.torso.position.y += 0.03 * k; q.head.rotation.z += 0.17 * s * k; q.head.position.y -= 0.03 * k; return { dy: 0.025 * k, bend: 0.2 * k, side: s }; },
-      hands: (h) => { const c = h.bt % 2.3, k = sm(c / 0.2) * (1 - 0.55 * sm((c - 1.5) / 0.3)); for (const s of [-1, 1]) { put(arm(h, s), s, S([mix(0.44, 0.68, k), mix(0.24, 0.44, k), 0.32], [0.8, -1, -0.2], "open"), Math.min(1, h.e)); palmTo(h.q, arm(h, s), "open", V(0.15 * s, 1, 0.45)); } } },
+    { body: (h) => { const { q } = h, [c, nth] = onVoice(h.bt, 2.3, 0.2), k = shrugUp(c, nth), s = nth % 2 ? -1 : 1; q.torso.rotation.x = -0.05 * k; q.torso.position.y += 0.03 * k; q.head.rotation.z += 0.17 * s * k; q.head.position.y -= 0.03 * k; return { dy: 0.025 * k, bend: 0.2 * k, side: s }; },
+      hands: (h) => { const k = shrugUp(...onVoice(h.bt, 2.3, 0.2)); for (const s of [-1, 1]) { put(arm(h, s), s, S([mix(0.44, 0.68, k), mix(0.24, 0.44, k), 0.32], [0.8, -1, -0.2], "open"), Math.min(1, h.e)); palmTo(h.q, arm(h, s), "open", V(0.15 * s, 1, 0.45)); } } },
     // CON UNA MANO: «¿y a mí qué?», la otra en la cadera
     { body: (h) => { const k = Math.min(1, h.e), s = toward(h); if (alone(h)) h.q.body.rotation.y += s * 0.26 * k; h.q.torso.rotation.x = -0.04 * k; h.q.head.rotation.z -= s * 0.13 * k; return { dx: -s * 0.07 * k, dy: 0.02 * Math.max(0, Math.sin(h.bt * 5)), bend: 0.32 * k, side: s }; },
       hands: (h) => { const k = Math.min(1, h.e), s = toward(h), y = 0.05 * Math.max(0, Math.sin(h.bt * 5)); put(arm(h, s), s, S([0.62, 0.5 + y, 0.32], [0.7, -1, -0.2], "open"), k); palmTo(h.q, arm(h, s), "open", V(0.2 * s, 1, 0.4)); put(arm(h, -s), -s, HIP, k); grip(arm(h, -s), "fist"); } },
@@ -212,8 +214,8 @@ export const VARIANTS: Record<string, Variant[]> = {
     // DE RODILLAS, con las manos juntas
     { solo: true, whole: (h) => { WHOLE.kneel({ ...h, mood: "sad" }); } },
     // «TE LO SUPLICO»: abre los brazos hacia el otro y se los lleva al pecho, una y otra vez
-    { body: (h) => { const { q } = h, u = (h.bt % 1.5) / 1.5, o = sm(u / 0.2) * (1 - sm((u - 0.5) / 0.18)); q.torso.rotation.x = mix(0.05, 0.2, o); q.head.rotation.x -= mix(0.05, 0.16, o); return { dy: 0.03 + 0.05 * o, bend: 0.2, side: 1 }; },
-      hands: (h) => { const u = (h.bt % 1.5) / 1.5, o = sm(u / 0.2) * (1 - sm((u - 0.5) / 0.18)), k = Math.min(1, h.e); for (const s of [-1, 1]) { put(arm(h, s), s, S([mix(-0.02, 0.4, o), mix(0.42, 0.36, o), mix(0.28, 0.52, o)], [0.9, -0.8, 0], "open"), k); if (o > 0.5) palmTo(h.q, arm(h, s), "open", V(0, 1, 0.5)); else grip(arm(h, s), "flat"); } } },
+    { body: (h) => { const { q } = h, u = onVoice(h.bt, 1.5, 0.3)[0] / 1.5, o = sm(u / 0.2) * (1 - sm((u - 0.5) / 0.18)); q.torso.rotation.x = mix(0.05, 0.2, o); q.head.rotation.x -= mix(0.05, 0.16, o); return { dy: 0.03 + 0.05 * o, bend: 0.2, side: 1 }; },
+      hands: (h) => { const u = onVoice(h.bt, 1.5, 0.3)[0] / 1.5, o = sm(u / 0.2) * (1 - sm((u - 0.5) / 0.18)), k = Math.min(1, h.e); for (const s of [-1, 1]) { put(arm(h, s), s, S([mix(-0.02, 0.4, o), mix(0.42, 0.36, o), mix(0.28, 0.52, o)], [0.9, -0.8, 0], "open"), k); if (o > 0.5) palmTo(h.q, arm(h, s), "open", V(0, 1, 0.5)); else grip(arm(h, s), "flat"); } } },
   ],
   facepalm: [
     // LAS DOS MANOS: se tapa la cara y se la estira hacia abajo
@@ -349,6 +351,7 @@ export const POSE_EYES: Record<string, (bt: number, p: H["p"], md: string) => Ey
   stretch: (bt) => (during(bt, 3.6, 0.35, 2.3) ? { shut: 3 } : null),
   facepalm: (bt) => { const c = Math.max(0, bt - 0.7) % 2.9; return bt > 0.16 && (c < 0.8 || c > 2.5) ? { shut: 3 } : null; },   // cerrados mientras la mano los tapa; al bajarla, mira al público
   pull: (bt) => (tug(bt) > 0.45 ? { shut: 1 } : null),
+  sore: (bt) => { const { x } = sorePain(bt); return x > 0 && x < 0.85 ? { shut: 1 } : null; },   // el pinchazo: los aprieta
   drink: (bt) => (during(bt, 2.4, 0.5, 1.15) ? { shut: 3 } : null),
   cover: (bt) => (bt > 0.14 && bt % 3.3 < 2.5 ? { shut: 1 } : null),
   sit: (bt, p, md) => { const c = bt % NOD_S; return md === "bored" && !p.prop ? (c > 0.95 && c < NOD_AT + 0.08 ? { shut: 3 } : c > NOD_AT + 0.12 && c < NOD_AT + 0.7 ? { wide: 0.8 } : null) : null; },   // se va durmiendo y se despierta de golpe

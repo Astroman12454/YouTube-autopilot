@@ -6,6 +6,7 @@ import { DISHES, PLATE_FOOD, TOOLS } from "./FoodPlates";
 import * as HG from "./HandGear";
 import * as HP from "./HandProps";
 import * as P26 from "./Props26";
+import * as P27 from "./Props27";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -28,5 +29,9 @@ export const THINGS = {
   purse: t(0.12, HG.purse), six_socks: t(0.15, HG.sixSocks), three_sweater: t(0.16, HG.threeSweater), tiny_shirt: t(0.09, HG.tinyShirt), lint: t(0.12, HG.lint),
   calendar: t(0.09, P26.calendar), calendar_bite: t(0.09, P26.calendarBite), cotton_candy: t(0.09, P26.cottonCandy), candy_stick: t(0.09, P26.candyStick), lid_box: t(0.1, (k, o) => P26.lidBox(k, o, 0x2a6ad6)), lid_box_red: t(0.1, (k, o) => P26.lidBox(k, o, 0xd6262e)), gravy_tie: t(0.09, P26.gravyTie), lollipop: t(0.09, P26.lollipop), wet_paper: t(0.09, P26.wetPaper), store_key: t(0.09, P26.storeKey),
   magnifier: t(0.09, P26.magnifier), dog_treat: t(0.09, P26.dogTreat), milk_bottle: t(0.1, P26.milkBottle), photo: t(0.09, P26.photo), suitcase: t(0.1, P26.suitcase), tennis_ball: t(0.05, P26.tennisBall),   // vídeos del 26-12-2026
+  // de todos los días (Props27.ts): papeles, Nochevieja, casa y garaje
+  note: t(0.09, P27.note), receipt: t(0.09, P27.receipt), letter: t(0.09, P27.letter), ticket: t(0.09, P27.fine), list: t(0.09, P27.list), champagne: t(0.09, P27.champagne, { s: 1.25 }), champagne_bottle: t(0.09, P27.champagneBottle), sparkler: t(0.09, P27.sparkler), party_horn: t(0.09, (k, o, sd) => P27.partyHorn(k, o, sd)),
+  parcel: t(0.15, P27.parcel, { s: 1.4 }), car_keys: t(0.09, P27.carKeys, { s: 1.5 }), controller: t(0.09, P27.controller, { s: 1.35 }), laptop: t(0.12, P27.laptop), flashlight: t(0.09, (k, o, sd) => P27.flashlight(k, o, sd)), plunger: t(0.09, P27.plunger), toilet_paper: t(0.1, P27.toiletPaper), frying_pan: t(0.1, P27.fryingPan), spatula: t(0.09, P27.spatula), tongs: t(0.09, P27.tongs), bouquet: t(0.1, P27.bouquet), teddy: t(0.1, P27.teddy),
+  dumbbell: t(0.09, P27.dumbbell), wrench: t(0.09, P27.wrench), drill: t(0.09, (k, o, sd) => P27.drill(k, o, sd)), broom: t(0.09, P27.broom), snow_shovel: t(0.09, P27.snowShovel), leaf_blower: t(0.11, (k, o, sd) => P27.leafBlower(k, o, sd)), umbrella: t(0.06, (k, o, sd) => P27.umbrella(k, o, sd)), briefcase: t(0.05, P27.briefcase), tumbler: t(0.09, P27.tumbler), scissors: t(0.09, P27.scissors), tissues: t(0.11, P27.tissues),
 } satisfies Record<string, Thing>;
 export type ThingName = keyof typeof THINGS;

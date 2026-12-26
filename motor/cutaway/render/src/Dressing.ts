@@ -8,7 +8,7 @@ import * as THREE from "three";
 import { drawPoster, nextPoster, plainWords, posterTheme } from "./Art";
 import { groundKind } from "./Ground";
 import { has } from "./upgrades";
-import { sidePicture, wallLife, wallView } from "./WallLife";
+import { roomText, sidePicture, wallLife, wallView } from "./WallLife";
 
 type O = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 type Theme = { keys: RegExp; props: string[]; figs: O[]; rug?: string[] | null; in?: boolean };   // in: solo en interiores
@@ -234,6 +234,8 @@ export function foreGround(A: O, k: O, stand: number, seed: number, kind: Surfac
     c.scale?.(K, K); c.clearRect(0, 0, 512, 296);
     const dot = (x: number, y: number, rx: number, ry: number, col: string, a = 0) => { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, a, 0, Math.PI * 2); c.fill(); };
     const crack = (x: number, y: number, n: number, col: string, lw = 4) => { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(x, y); for (let q = 0; q < n; q++) { x += 14 + R(x + q) * 18; y += (R(y + q * 3) - 0.5) * 26; c.lineTo(x, y); } c.stroke(); };
+    const leaf = (i: number, big = 1) => { const x = 20 + R(i + 60) * 470, y = 16 + R(i + 70) * 262, a = R(i + 80) * 6.3, L = (5.2 + 2.6 * R(i + 90)) * big, col = ["#c8702c", "#e0a83a", "#b4552c"][i % 3], p = (u: number, v: number): [number, number] => [x + Math.cos(a) * u - Math.sin(a) * v, y + (Math.sin(a) * u + Math.cos(a) * v) * 0.8];
+      c.beginPath(); c.moveTo(...p(-L, 0)); c.quadraticCurveTo(...p(-L * 0.2, -L * 0.85), ...p(L, 0)); c.quadraticCurveTo(...p(-L * 0.2, L * 0.85), ...p(-L, 0)); c.fillStyle = col; c.fill(); c.strokeStyle = "rgba(70,34,12,.7)"; c.lineWidth = 0.7; c.beginPath(); c.moveTo(...p(-L * 1.35, 0)); c.lineTo(...p(L * 0.75, 0)); c.stroke(); };
     if (kind === "moon") {   // cráteres con su borde iluminado, polvo y huellas de bota
       for (let i = 0; i < 60; i++) dot(R(i) * 512, R(i + 60) * 296, 3 + R(i + 5) * 9, 2 + R(i + 6) * 5, i % 2 ? "rgba(255,255,255,.10)" : "rgba(0,0,0,.10)", R(i) * 3);
       for (let i = 0; i < 5; i++) { const x = 40 + R(i + 11) * 430, y = 40 + R(i + 21) * 220, r = 16 + R(i + 31) * 30; dot(x, y, r * 1.15, r * 0.66, "rgba(255,255,255,.24)"); dot(x, y - 2, r, r * 0.55, "rgba(30,32,48,.38)"); dot(x + r * 0.14, y + r * 0.1, r * 0.72, r * 0.36, "rgba(255,255,255,.08)"); }
@@ -250,15 +252,14 @@ export function foreGround(A: O, k: O, stand: number, seed: number, kind: Surfac
       if (road) { const X = 404, Y = 206; dot(X, Y, 24, 24, "rgba(18,20,30,.34)"); dot(X, Y, 22, 22, "rgba(124,130,146,.95)"); c.strokeStyle = "rgba(30,33,46,.9)"; c.lineWidth = 1.6; for (const r of [22, 18.4]) { c.beginPath(); c.arc(X, Y, r, 0, Math.PI * 2); c.stroke(); }
         for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) if (Math.hypot(a * 5, b * 5) < 16) { c.fillStyle = "rgba(30,33,46,.62)"; c.fillRect(X + a * 5 - 1.5, Y + b * 5 - 1.5, 3, 3); } c.strokeStyle = "rgba(255,255,255,.42)"; c.lineWidth = 1.3; c.beginPath(); c.arc(X, Y, 20.2, Math.PI * 1.05, Math.PI * 1.6); c.stroke(); }   // tapa de alcantarilla con su aro y su dibujo
       if (road) { c.fillStyle = seed % 3 ? "rgba(255,255,255,.5)" : "rgba(255,206,58,.62)"; c.fillRect(20, 246, 200, 11); } if (road) for (let i = 0; i < 26; i++) { c.fillStyle = "rgba(110,114,128,.5)"; c.fillRect(20 + R(i + 300) * 198, 246 + R(i + 310) * 9, 1 + R(i + 320) * 5, 0.8 + R(i + 330) * 1.6); }   // raya pintada, con la pintura desgastada
-      for (let i = 0; i < 8; i++) dot(R(i + 60) * 512, R(i + 70) * 296, 6, 4, ["rgba(255,255,255,.6)", "rgba(214,38,46,.6)", "rgba(240,200,60,.6)"][i % 3], R(i));   // chapitas y papelitos
+      for (let i = 0; i < (road ? 4 : 6); i++) leaf(i, 0.95); for (let i = 0; i < 6; i++) dot(R(i + 160) * 512, R(i + 170) * 296, 1.7, 1.3, "rgba(60,58,72,.4)", R(i));   // hojas que trae el viento y algún chicle: eran óvalos rojos, blancos y amarillos de un palmo que nadie sabía qué eran (26-12-2026)
     } else if (kind === "court") {
       c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 8; c.beginPath(); c.moveTo(0, 230); c.lineTo(512, 230); c.stroke();
       c.lineWidth = 6; c.beginPath(); c.arc(256, 296, 120, Math.PI, Math.PI * 2); c.stroke();
       for (let i = 0; i < 14; i++) dot(R(i) * 512, R(i + 9) * 296, 7 + R(i + 3) * 8, 1.1, "rgba(0,0,0,.12)", R(i + 5) * 3);   // rozaduras de zapatillas (de un palmo, no de medio metro)
     } else if (kind === "grass") {
       for (let i = 0; i < 30; i++) dot(R(i) * 512, R(i + 9) * 296, 22 + R(i + 3) * 30, 12 + R(i + 4) * 14, i % 2 ? "rgba(30,90,30,.24)" : "rgba(190,240,120,.2)", R(i + 5) * 3);   // rodales
-      if (!field) for (let i = 0; i < 6; i++) { const x = 20 + R(i + 60) * 470, y = 16 + R(i + 70) * 262, a = R(i + 80) * 6.3, L = 5.2 + 2.6 * R(i + 90), col = ["#c8702c", "#e0a83a", "#b4552c"][i % 3];   // hojas caídas, con su forma y su nervio (eran óvalos)
-        const p = (u: number, v: number): [number, number] => [x + Math.cos(a) * u - Math.sin(a) * v, y + (Math.sin(a) * u + Math.cos(a) * v) * 0.8]; c.beginPath(); c.moveTo(...p(-L, 0)); c.quadraticCurveTo(...p(-L * 0.2, -L * 0.85), ...p(L, 0)); c.quadraticCurveTo(...p(-L * 0.2, L * 0.85), ...p(-L, 0)); c.fillStyle = col; c.fill(); c.strokeStyle = "rgba(70,34,12,.7)"; c.lineWidth = 0.7; c.beginPath(); c.moveTo(...p(-L * 1.35, 0)); c.lineTo(...p(L * 0.75, 0)); c.stroke(); }
+      if (!field) for (let i = 0; i < 6; i++) leaf(i);   // hojas caídas, con su forma y su nervio (eran óvalos)
     } else if (kind === "sand" || kind === "dirt") {
       for (let i = 0; i < 9; i++) { const y = 282 - i * 28, x = 300 + (i % 2 ? 9 : -9) + i * 9; footprint(c, x + 0.7, y + 1, 64, 0.3, "rgba(255,250,225,.4)"); footprint(c, x, y, 64, 0.3, "rgba(104,72,34,.34)"); }   // pisadas (eran óvalos de medio metro)
       for (let i = 0; i < 40; i++) dot(R(i) * 512, R(i + 9) * 296, 2 + R(i + 3) * 4, 1.5 + R(i + 4) * 3, kind === "sand" ? "rgba(255,245,220,.5)" : "rgba(90,70,50,.4)", R(i));
@@ -450,7 +451,7 @@ export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, 
                       p: { name: string; desc: string; dress?: boolean; fore?: boolean; props: unknown[]; ground?: string; floor?: string; floorTex?: unknown; windows?: boolean }, b: DressBounds): number {
   if (!k.s || !k.ups) return 0;   // kits de prueba sin escena: nada que rellenar
   // la misma habitación (pared y suelo) lleva lo mismo colgado en todos los sitios de una historia
-  const walls = () => (b.indoor && has("cel_look") && (p as O).walls !== false ? wallLife(k, b, `${p.name} ${p.desc}`, seedOf(`${(p as O).wall}|${p.floor}|${String(p.floorTex)}`)) : 0);
+  const walls = () => (b.indoor && has("cel_look") && (p as O).walls !== false ? wallLife(k, b, roomText(p as { name: string; desc?: string; indoor?: boolean; wall?: string; floor?: string }), seedOf(`${(p as O).wall}|${p.floor}|${String(p.floorTex)}`)) : 0);
   if (p.dress === false) { floorFinish(A, k, p, b); return walls(); }   // el sitio trae puesto lo suyo; el suelo que pisa y la pared pelada se terminan igual (24 y 25-12-2026)
   const text = plainWords(`${p.name} ${p.desc}`), law = isLaw(text);
   const th = THEMES.find((t) => (b.indoor || !t.in) && t.keys.test(text)) ?? (b.indoor ? GENERIC_IN : GENERIC_OUT);

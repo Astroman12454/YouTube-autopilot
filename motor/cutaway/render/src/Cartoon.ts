@@ -1,7 +1,7 @@
 import { clothesBall, openCar } from "./Pieces4";
 import * as THREE from "three";
 import { castMaterials } from "./Cel";
-import { FALL_AT, donLift, DON_S } from "./Gestures";
+import { FALL_AT, donLift, DON_S, sorePain } from "./Gestures";
 import { cloudShape, dropGeo, flameGeo, puffScale, streakGeo } from "./FxShapes";
 import { HAND_RIG } from "./ClayArms";
 import { HANDS, type Grip } from "./Limbs";
@@ -71,6 +71,18 @@ export function smearAmount(prev: Rig6, now: Rig6, side: number, dt: number): nu
   return Math.max(0, Math.min(0.5, (w - 250) / 900));
 }
 
+/** ESTRELLA DE DOLOR en los riñones (gesto `sore`, 26-12-2026): un estallido rojo y amarillo, siempre de cara a la cámara, que da el latigazo con el pinchazo y luego late. */
+function painStar(T: THREE.Object3D): THREE.Group {
+  const g = new THREE.Group(), star = (R: number, r: number, n: number, c: number, z: number, turn: number) => { const s = new THREE.Shape(); for (let i = 0; i < 2 * n; i++) { const a = turn + (i / (2 * n)) * Math.PI * 2, q = i % 2 ? r : R * (0.82 + 0.3 * Math.abs(Math.sin(i * 2.7 + 1))); if (i) s.lineTo(Math.cos(a) * q, Math.sin(a) * q); else s.moveTo(Math.cos(a) * q, Math.sin(a) * q); } s.closePath();
+    const m = new THREE.Mesh(new THREE.ShapeGeometry(s), new THREE.MeshBasicMaterial({ color: c, toneMapped: false })); m.position.z = z; g.add(m); };
+  star(0.23, 0.12, 9, 0xe8262a, 0, 0.1); star(0.16, 0.08, 9, 0xffd23a, 0.015, 0.1); star(0.07, 0.036, 7, 0xffffff, 0.03, 0.4); g.userData.air = true; T.add(g); return g;
+}
+const QT = new THREE.Quaternion();
+function painPass(T: THREE.Object3D | null | undefined, p: P, t: number) {
+  if (!T || (p.pose !== "sore" && !T.userData.pain)) return; const g = (T.userData.pain ??= painStar(T)) as THREE.Group; g.visible = p.pose === "sore"; if (!g.visible) return;
+  const { x } = sorePain(p.bt), s = (T.userData.painSide as number | undefined) ?? 1; g.position.set(s * 0.14, 0.17, -0.5); T.updateWorldMatrix(true, false); g.quaternion.copy(T.getWorldQuaternion(QT).invert()); g.rotateZ(x > 0 ? 0.25 * Math.exp(-x * 5) * Math.sin(x * 40) : 0.05 * Math.sin(t * 7));
+  g.scale.setScalar(Math.max(0.001, x > 0 ? (0.62 + 0.05 * Math.sin(t * 11)) * (1 - Math.exp(-x * 45)) + 0.75 * Math.exp(-x * 3.6) * (1 - Math.exp(-x * 45)) : p.bt < 0.12 ? p.bt * 3 : 0.4 + 0.04 * Math.sin(t * 9)));
+}
 export function cartoonPass(root: THREE.Object3D, p: P, t: number, rig: (q: P, t: number) => Rig6, airY = 0) {
   const c: Cache = memo(root, "cartoon", (): Cache => {
     const hands: THREE.Mesh[] = [], arms: THREE.Object3D[] = [], jig: THREE.Object3D[] = [];
@@ -98,6 +110,7 @@ export function cartoonPass(root: THREE.Object3D, p: P, t: number, rig: (q: P, t
       if (s === "thumb") r.thumb.scale.set(THUMB_UP[0], THUMB_UP[1], THUMB_UP[0]); else r.thumb.scale.set(.02, .017, .02);
     });
   }
+  painPass(c.arms[0]?.parent, p, t);
   // estirones en los gestos rápidos
   const dt = 1 / 15;
   if (c.arms.length) {
@@ -481,11 +494,20 @@ export function buildEmanata(scene: THREE.Scene, hide: Set<THREE.Material>) {
     });
   },
   /** Con la cámara ya puesta: el signo que asomaba cortado por el borde se arrima a la cabeza lo justo para caber (24-12-2026, el «?» de la cena con la suegra). */
-  fit(cam: THREE.Camera, head?: THREE.Vector3 | null) { const gone = !!head && Math.abs(EM_V.copy(head).project(cam).x) > 0.95;   // en el primer plano del otro, el signo de quien no sale tampoco (salía un «?» gigante cortado)
-    Object.values(sprites).forEach((s) => { if (!s.visible) return; if (gone) { s.visible = false; return; } let h = s.scale.x * 0.37; const y = s.position.y, z = s.position.z, at = (d: number) => EM_V.set(s.position.x + d, y, z).project(cam).x; let a = at(-h), b = at(h), w = b - a; const near = w > EMA_MAX;
+  fit(cam: THREE.Camera, head?: THREE.Vector3 | null, faces: THREE.Vector3[] = [], mid = head?.x ?? 0) { const gone = !!head && Math.abs(EM_V.copy(head).project(cam).x) > 0.95;   // en el primer plano del otro, el signo de quien no sale tampoco (salía un «?» gigante cortado)
+    Object.values(sprites).forEach((s) => { if (!s.visible) return; if (gone) { s.visible = false; return; } const x0 = s.position.x; let h = s.scale.x * (s === sprites.love || s === sprites.angry ? 0.45 : 0.37); const y = s.position.y, z = s.position.z, at = (d: number) => EM_V.set(s.position.x + d, y, z).project(cam).x; let a = at(-h), b = at(h), w = b - a; const near = w > EMA_MAX;
     if (near) { const f = EMA_MAX / w; s.scale.multiplyScalar(f); h *= f; a = at(-h); b = at(h); w = b - a; }   // en el primer plano ocupaba media pantalla (25-12-2026)
     if (w > 0.01) s.position.x += (a < -0.97 ? (-0.97 - a) / w : b > 0.97 ? (0.97 - b) / w : 0) * 2 * h;
-    if (near && head && Math.abs(s.position.x - head.x) - h < 0.24) s.visible = false; }); } };   // …y si no cabe al lado de la cara no sale: «!!» tapaba el ojo justo cuando la cara lo decía todo
+    if (near && head && Math.abs(s.position.x - head.x) - h < 0.24) s.visible = false;   // …y si no cabe al lado de la cara no sale: «!!» tapaba el ojo justo cuando la cara lo decía todo
+    // el signo de uno no le tapa la cara a otro (26-12-2026: el corazón de Earl, encima de la cara de su otra madre): se pasa al otro lado de su cabeza, y si allí tampoco cabe, no sale
+    const over = () => { const sx = at(0), sy = EM_V.y, r = Math.abs(at(h) - sx) * 0.82; return faces.some((f) => { const fx = EM_V.copy(f).project(cam).x, fy = EM_V.y, q = Math.abs(EM_V.set(f.x + 0.27, f.y, f.z).project(cam).x - fx); return Math.abs(fx - sx) < q + r && Math.abs(fy - sy) * (16 / 9) < q + r; }); };
+    const own = () => !!head && Math.abs(s.position.x - mid) < 0.24 + h;   // arrimado por el borde hasta taparle la frente a él mismo
+    if (s.visible && head && (own() || (faces.length && over()))) { s.position.x = mid + Math.sign(mid - x0 || 1) * Math.max(0.54, Math.abs(x0 - mid)); if (at(-h) < -0.97 || at(h) > 0.97 || own() || over()) s.visible = false; } }); } };
+}
+/** Las caras de los demás que se ven en el sitio (figurantes, la vecina en la puerta…), en el mundo. `own`: el dueño del signo. */
+export function otherFaces(s: THREE.Object3D, own?: THREE.Object3D): THREE.Vector3[] {
+  type Eyes = { eyes?: number[][] }; const had = s.userData.faceMeshes as { n: number; L: THREE.Object3D[] } | undefined; let L = had?.L; if (!L || had!.n !== s.children.length) { L = []; const M = L; s.traverse((o) => { if (((o as THREE.Mesh).geometry?.userData?.face as Eyes | undefined)?.eyes) M.push(o); }); s.userData.faceMeshes = { n: s.children.length, L }; }
+  return L.filter((o) => { for (let q: THREE.Object3D | null = o; q && q !== s; q = q.parent) if (!q.visible || q === own) return false; return true; }).map((o) => { const E = ((o as THREE.Mesh).geometry.userData.face as Eyes).eyes!; return o.localToWorld(new THREE.Vector3((E[0][0] + E[1][0]) / 2, (E[0][1] + E[1][1]) / 2, (E[0][2] + E[1][2]) / 2)); });
 }
 const EM_V = new THREE.Vector3(), EMA_MAX = 0.5;   // ancho del signo en pantalla (de −1 a 1)
 
@@ -749,7 +771,10 @@ export function buildStream(scene: THREE.Scene, hide: Set<THREE.Material>, kind:
     ss.forEach((s, i) => { s.visible = on && !!p; if (!s.visible || !p) return; const u = (t * (zz ? 0.42 : 0.5) + i / N) % 1, k = u < 0.12 ? u / 0.12 : u > 0.82 ? (1 - u) / 0.18 : 1;
       if (zz) { s.position.set(p.x + side * (0.42 + 0.75 * u + 0.05 * Math.sin(u * 9 + i)), p.y + 0.02 + 0.4 * Math.sin(u * Math.PI / 2), p.z + 0.2); s.scale.setScalar(k * (0.17 + 0.3 * u)); (s.material as THREE.SpriteMaterial).rotation = side * -0.16 * Math.sin(u * 6 + i); return; }
       const sd = i % 2 ? 1 : -1, col = Math.floor(i / 2) % 2; s.position.set(p.x + sd * (0.6 + 0.3 * col + 0.07 * Math.sin(t * 2.6 + i * 1.7)), p.y - 0.85 + 1.2 * u, p.z + 0.2); s.scale.setScalar(k * (kind === "notes" ? 1.45 : kind === "hearts" ? 1.2 : 1) * (0.24 + 0.06 * ((i * 5) % 3)) * (1 + 0.1 * Math.sin(t * 7 + i))); (s.material as THREE.SpriteMaterial).rotation = 0.22 * Math.sin(t * 2.2 + i * 2.1); });
-  } };
+  },
+  /** Con la cámara puesta: los que pasan por delante de la cara de otro encogen al llegar y crecen al salir, como si pasaran por detrás (26-12-2026). */
+  fit(cam: THREE.Camera, faces: THREE.Vector3[]) { if (!faces.length || !ss.some((s) => s.visible)) return; const F = faces.map((f) => { const x = EM_V.copy(f).project(cam).x, y = EM_V.y; return [x, y, Math.abs(EM_V.set(f.x + 0.27, f.y, f.z).project(cam).x - x)]; });
+    ss.forEach((s) => { if (!s.visible) return; const x = EM_V.copy(s.position).project(cam).x, y = EM_V.y, r = Math.abs(EM_V.set(s.position.x + s.scale.x * 0.4, s.position.y, s.position.z).project(cam).x - x), d = Math.min(...F.map(([fx, fy, q]) => (Math.hypot(fx - x, (fy - y) * (16 / 9)) - q) / Math.max(0.01, r))); if (d < 1) s.scale.multiplyScalar(Math.max(0.001, d)); }); } };
 }
 
 /** 8. Onda expansiva en el suelo al caer o aplastarse (anillo que se abre y se apaga). */

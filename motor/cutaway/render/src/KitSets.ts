@@ -11,7 +11,7 @@ import { BEAT } from "./Beat";
 import placesData from "./kit_places.json";
 import { withFaceLife, turnsTo } from "./FaceLife";
 import { has } from "./upgrades";
-import { hangClock, nightWindow, roomKind, wallView } from "./WallLife";
+import { hangClock, nightWindow, roomKind, roomText, wallView } from "./WallLife";
 import { buffet, pyramid, radius, rolls, servings } from "./ClayDisplays";
 import { shopSign, signHeight, signLayout, signWidth, twoLines } from "./ClaySigns";
 import { packaging } from "./ClayPackaging";
@@ -55,7 +55,9 @@ export const ALARM = { bt: 99 };
 /** Beat en curso (24-12-2026): segundos desde que empezó y dónde está el protagonista (o quien salga solo). Una pieza con `near` se coloca a
  *  esa distancia de él en cada beat, así nunca se queda fuera del plano cuando la cámara cambia de lado. */
 export { BEAT };
-const nearHim = (k: O, g: O, o: O, x: number, z: number) => { if (o.near === undefined) return; g.userData.near = true; g.userData.nearX = o.near; k.ups.push(Object.assign(() => { g.position.x = BEAT.on ? BEAT.x + o.near * BEAT.close : x; g.position.z = BEAT.on && o.nz !== undefined ? BEAT.z + o.nz : BEAT.on && o.near === 0 ? BEAT.z : z; }, { near: true })); };   // `near`: Toon3D lo repite cuando ya sabe dónde está él, y stackedBehind no lo oculta
+/** Lo macizo que se pone justo donde está él va DETRÁS de él: «he stands in front of the TV» y salía metido en el mueble, con las piernas por detrás (26-12-2026). */
+const SOLID_AT_HIM = new Set(["tv", "sofa", "bed", "table", "desk", "counter", "shelf", "fridge", "car", "cabinet"]);
+const nearHim = (k: O, g: O, o0: O, x: number, z: number) => { if (o0.near === undefined) return; const o = o0.near === 0 && o0.nz === undefined && SOLID_AT_HIM.has(String(g.userData.kind)) ? { ...o0, nz: -0.95 } : o0; g.userData.near = true; g.userData.nearX = o.near; k.ups.push(Object.assign(() => { g.position.x = BEAT.on ? BEAT.x + o.near * BEAT.close : x; g.position.z = BEAT.on && o.nz !== undefined ? BEAT.z + o.nz : BEAT.on && o.near === 0 ? BEAT.z : z; }, { near: true })); };   // `near`: Toon3D lo repite cuando ya sabe dónde está él, y stackedBehind no lo oculta
 export const CROWD = { on: false, x: 0, z: 0, since: 0, strong: false, stink: false, act: "" };   // act: el acto del campo «crowd» del beat (22-12-2026)   // stink: se apartan tapándose la nariz (21-12-2026)
 /** Clima del beat en un exterior (lo pone Toon3D antes de animar el sitio): la gente de fondo reacciona a la lluvia, la nieve y el viento. */
 export const WEATHER = { w: "" };
@@ -207,7 +209,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     }
     k.box(2 * hx, 0.14, 0.04, A.shade(wall, 0.7), 0, 0.07, z0 + 0.17, 0.005);   // rodapié
     if (!deep) {   // la pared nunca lisa: cuadros y un reloj donde no hay ventana ni mueble alto
-      const lived = has("cel_look") && !!roomKind(`${p.name} ${p.desc ?? ""}`);   // la cuelga WallLife después de los muebles (25-12-2026)
+      const lived = has("cel_look") && !!roomKind(roomText(p));   // la cuelga WallLife después de los muebles (25-12-2026)
       const seen = wallView({ z0, stand: (A.CAMS[name] as { stand?: number } | undefined)?.stand ?? 0.8 }), pics = lived ? [] : near(has("cel_look") ? 0.67 * seen.half : 1.45).filter((x) => !(glazed && winX.some((q) => Math.sign(q) === Math.sign(x))));
       const art = ["#8ac0e0", "#f2c84a", "#e88a6a", "#9ad08a"];
       pics.forEach((x, i) => { const f = k.group(x, has("cel_look") ? seen.top - 0.385 : 1.8, z0 + 0.17); f.name = "cuadro"; f.userData.air = true; f.userData.wallSign = true; k.box(1.0, 0.75, 0.05, 0x5a3a24, 0, 0, 0, 0.01, f); const pc = A.label(k, [""], 0.86, 0.6, art[(i + p.name.length) % 4], "#000", 0, 0, 0); pc.removeFromParent(); pc.position.set(0, 0, 0.03); f.add(pc); if (has("clay_depth")) paintPlate(pc, art[(i + p.name.length) % 4], p.name.length * 3 + i, `${p.name} ${p.desc ?? ""}`); });
@@ -1740,7 +1742,8 @@ export const PROPS: Record<string, PropFn> = {
   geese_hr(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "table"); g.userData.air = true; nearHim(k, g, o, x, z); PX.geeseHR(A, k, g, o); },
   bear_ceo(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); nearHim(k, g, o, x, z); PX.bearCeo(A, k, g, o); },
   pancakes(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sign"); g.userData.air = true; PX.pancakePlate(A, k, g, o); },
-  car_bed(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "bed"); g.userData.hang = o.hang ?? 0.5; PX.carBed(A, k, g, { ...o, c: C(o, "c", 0xd6262e) }); },
+  // con `hang` se tumba él, a lo largo y con los pies por fuera (de perfil, un pelo girada); de adorno, a tres cuartos y con el morro hacia el centro del plano
+  car_bed(A, k, x, z, ry, o) { const g = G(k, x, z, o.hang ? 0 : ry + (x > 0.6 ? Math.PI + 0.62 : -0.62), "bed"); if (o.hang) g.userData.along = 0.72 + o.hang; PX.carBed(A, k, g, { ...o, c: C(o, "c", 0xd6262e) }); },
   nine_feet(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "rug"); g.userData.decor = true; nearHim(k, g, o, x, z); PX.nineFeet(A, k, g, o); },
   sad_bank(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); nearHim(k, g, o, x, z); PX.sadBank(A, k, g, o); },
   boot_row(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); PX.bootRow(A, k, g, o); },
@@ -1776,7 +1779,8 @@ export const PROPS: Record<string, PropFn> = {
   // enchufe del planeta, gato que tira cosas, pesquero y celda, maleta con una libra de más y autoservicio sin coche
   // ---- repaso plano a plano del 25-12-2026 (Pieces5.ts): lo que se decía y no se veía
   screw_row(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); g.userData.air = true; nearHim(k, g, o, x, z); P5.screwRow(k, g, o); void A; },
-  sunrise(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.air = true; g.userData.decor = true; P5.sunrise(k, g, o); void A; },
+  sunrise(A, k, x, z, ry, o) { const F = Math.max(1, 236 / Math.max(20, Math.hypot(x, z))), g = k.group(x * F, 0, z * F); g.scale.setScalar(F); g.rotation.y = ry;   // detrás de los cerros (están a 150–220 m) y del mismo tamaño a la vista: salía delante de ellos (26-12-2026)
+    g.userData.air = true; g.userData.decor = true; P5.sunrise(k, g, o); void A; },
   house_fall(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"); g.userData.air = true; P5.houseFall(k, g, o, () => PROPS.house(A, k, 0, 0, 0, o)); },
   house_build(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"); g.userData.air = true; P5.houseBuild(k, g, o, () => PROPS.house(A, k, 0, 0, 0, o)); },
   open_gift(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); P5.openGift(k, g, o); void A; },

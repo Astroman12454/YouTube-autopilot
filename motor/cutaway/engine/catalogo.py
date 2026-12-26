@@ -24,7 +24,9 @@ TAKE_IS = {"fire_ears": "orejas en llamas (algo picante)", "eyes_pop": "ojos que
 SAME = {"trash": "trashcan", "garbage": "trashcan", "dumpster": "trashcan", "bin": "trashcan", "pickup": "truck", "jet": "jetski", "sofa": "couch", "couch": "sofa", "present": "gift", "gift": "present", "beer": "can",
         "fridge": "refrigerator", "refrigerator": "fridge", "tv": "television", "television": "tv", "money": "cash", "cash": "money", "cop": "police", "police": "cop", "dollar": "cash", "bucks": "cash", "phone": "smartphone",
         "pancake": "waffle", "soda": "can", "clothes": "laundry", "sock": "laundry", "doughnut": "donut", "tree": "xmas", "gym": "treadmill", "oven": "stove", "stove": "kitchen", "suitcase": "suitcases", "explosion": "boom",
-        "explode": "boom", "fart": "stink", "smell": "stink", "stinks": "stink", "lightning": "zap", "electrocuted": "zap", "firework": "fireworks", "sleep": "zzz", "snore": "zzz", "stuck": "chimney", "crowned": "crown", "king": "crown"}
+        "explode": "boom", "fart": "stink", "smell": "stink", "stinks": "stink", "lightning": "zap", "electrocuted": "zap", "firework": "fireworks", "sleep": "zzz", "snore": "zzz", "stuck": "chimney", "crowned": "crown", "king": "crown",
+        "package": "parcel", "delivery": "parcel", "mail": "letter", "envelope": "letter", "bill": "receipt", "invoice": "receipt", "key": "car", "flower": "bouquet", "rose": "bouquet", "computer": "laptop", "pan": "frying", "skillet": "frying",
+        "weight": "dumbbell", "kleenex": "tissue", "resolution": "list", "stuffed": "teddy", "toast": "champagne", "horn": "party", "noisemaker": "party", "citation": "ticket"}
 
 
 def _one(w: str) -> str:
@@ -56,6 +58,7 @@ def hand_props() -> list[str]:
 def any_hand_prop() -> frozenset[str]:
     """Todo lo que alguien puede llevar en la mano: lo común y lo propio de cada uno (la cerveza de Earl, el plato de Rocco, el silbato de Gary, la corona)."""
     src = (SRC / "Toon3D.tsx").read_text(encoding="utf-8"); own = {w for m in re.findall(r"asThings\(\{([^}]*)\}\)", src) for w in re.findall(r"\w+", m)}
+    same = re.search(r"SAME_PROP[^=]*= \{(.*?)\}", (SRC / "Body.ts").read_text(encoding="utf-8"), re.S); own |= set(re.findall(r"(\w+): \"", same.group(1))) if same else set()   # los otros nombres de cada uno («package», «mail»)
     return frozenset({*hand_props(), *own, *re.findall(r'prop === "([a-z0-9_]+)"', src), "powerbank", "none"})
 
 

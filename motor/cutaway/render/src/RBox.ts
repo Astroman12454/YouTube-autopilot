@@ -32,4 +32,6 @@ export function roundedBox(w: number, h: number, d: number, segments = 4, r = 0.
 }
 /** Tramos del canto según su radio (m): el error de la silueta se queda por debajo de un milímetro, menos de medio píxel a la distancia del personaje. */
 export const boxSegments = (r: number) => (r < 0.009 ? 1 : r < 0.035 ? 2 : r < 0.07 ? 3 : 4);
-export const ballSegments = (r: number): [number, number] => (r < 0.02 ? [12, 8] : r < 0.045 ? [18, 12] : [24, 16]);
+export const ballSegments = (r: number): [number, number] => (r < 0.02 ? [12, 8] : r < 0.045 ? [18, 12] : r < 0.24 ? [24, 16] : r < 0.6 ? [38, 24] : [56, 36]);   // de cerca, a una barriga de un metro se le contaban las esquinas (26-12-2026)
+/** Lados de un cilindro según su grosor: lo mismo, para el canto de una mesa redonda o de un bidón. */
+export const roundSegments = (r: number) => (r < 0.25 ? 20 : r < 0.6 ? 32 : 48);

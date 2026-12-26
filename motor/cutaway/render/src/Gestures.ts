@@ -9,7 +9,7 @@
 import { voiceMeasured } from "./ClaySpeech";
 import * as THREE from "three";
 import { HAND_RIG } from "./ClayArms";
-import { hash, noise } from "./Natural";
+import { hash, noise, onVoice } from "./Natural";
 import type { BodyParts } from "./Body";
 import { HANDS as LIMB_HANDS, pinHand, type Grip } from "./Limbs";
 import { has } from "./upgrades";
@@ -179,7 +179,7 @@ export const hammerUp = (bt: number) => { const c = (Math.max(0, bt) * HAMMER_HZ
  *  en los planos medios no se veían; hablando, el brazo del objeto se estiraba hacia un lado, y el micro y el megáfono no se acercaban a la
  *  boca. Ahora lo lleva con el codo doblado delante de la barriga, la otra mano gesticula, y al micro se le habla. Lo que cuelga (bolsas,
  *  regadera, caña, luces) sigue colgando. */
-const HANG_LOW = new Set(["bag", "suitcase", "trash_bag", "watering_can", "fishing_rod", "catch_net", "pbank", "flag", "sign", "bat", "ruler", "clipboard", "selfie", "banana"]);
+const HANG_LOW = new Set(["bag", "suitcase", "trash_bag", "watering_can", "fishing_rod", "catch_net", "pbank", "flag", "sign", "bat", "ruler", "clipboard", "selfie", "banana", "briefcase"]);
 export const SPEAK_PROPS = new Set(["mic", "megaphone"]), SPEAK_POSES = new Set(["talk", "stand", "shrug", "point", "scream", "laugh", "look"]);
 const HELD_FLAT = new Set(["smartphone", "phone", "phone_light", "phone_dead", "card", "scanner", "paddle", "diploma"]);   // siguen a la mano: algo más bajos, para que se les vea la cara
 export function holdOne({ p, q, t, e, open }: H, ps: string) {
@@ -253,7 +253,7 @@ export const DUO: Record<string, Duo> = {
     hands: ({ p, q, sd, k, cam, cs, back, bs }) => { handTo(cam, at(q, sd * 0.3, 0.14, 0.46), cs, k, V(0.5, -1, 0.2)); if (has("cel_look")) palmW(cam, "flat", V(sd * 0.75, 0, -0.6)); if (!p.prop) handTo(back, near(q, sd * 0.1, 0.86, 0.32), bs, 0.8 * k, V(1, -0.5, 0)); } },
   /** PALMADITA en la espalda o en el hombro: consuela o da la enhorabuena. */
   pat: { yaw: 0.55, body: ({ q, sd, k }) => { q.head.rotation.z -= sd * 0.08 * k; },
-    hands: ({ p, q, sd, gap, wrap, k, cam, back, cs, bs, bt }) => { const d = Math.abs(Math.sin(bt * 7.5)); void wrap; handTo(back, near(q, sd * (gap - 0.2), 1.13 + 0.1 * d, 0.1), bs, k, V(0.8, -0.6, 0)); if (!p.prop) handTo(cam, near(q, -sd * 0.1, 0.84, 0.34), cs, 0.85 * k, V(1, -0.3, -0.2)); } },
+    hands: ({ p, q, sd, gap, wrap, k, cam, back, cs, bs, bt }) => { const d = Math.abs(Math.sin(bt * 7.5)); void wrap; const top = (p as { top?: number }).top; handTo(back, top ? near(q, sd * (gap - 0.04), top + 0.15 + 0.07 * d, -0.06) : near(q, sd * (gap - 0.2), 1.13 + 0.1 * d, 0.1), bs, k, V(0.8, -0.6, 0)); if (!p.prop) handTo(cam, near(q, -sd * 0.1, 0.84, 0.34), cs, 0.85 * k, V(1, -0.3, -0.2)); } },
 };
 /** SUJETAR LA PUERTA (25-12-2026, «you're holding the door for a guy»: la puerta estaba abierta sola y él, a su lado, señalando). Con `holds` la
  *  mano derecha está siempre agarrada al tirador, haga lo que haga el resto: lo que se hacía con esa mano pasa a la otra. HOLD = dónde queda el
@@ -283,6 +283,10 @@ export const FIVE_AT = 0.42;   // s: cuándo suena la palmada
 const five = (bt: number) => ({ wind: sm(bt / 0.2) * (1 - sm((bt - 0.28) / 0.12)), hit: sm((bt - 0.28) / (FIVE_AT - 0.28)) * (1 - sm((bt - 0.8) / 0.25)), end: sm((bt - 0.85) / 0.3) });
 /** Gestos de contacto que, si no hay nadie al lado, se hacen de otra manera. */
 const fold = (bt: number) => { const u = (Math.max(0, bt) % 2.3) / 2.3; return sm((u - 0.42) / 0.12) * (1 - sm((u - 0.86) / 0.12)); };
+
+/** El pinchazo de la espalda: `x` = segundos desde que da (negativo = aún enderezándose), `bend` = cuánto está doblado. Da en la palabra fuerte de la voz y vuelve cada dos segundos largos. */
+export const SORE_S = 2.2, SORE_AT = 0.5;
+export function sorePain(bt: number) { const x = onVoice(Math.max(0, bt), SORE_S, SORE_AT)[0] - SORE_AT; return { x, bend: x < 0 ? mix(0.5, 0.22, sm((x + SORE_AT) / (SORE_AT - 0.03))) : 0.5 - 0.28 * Math.exp(-x * 26) + 0.17 * Math.exp(-x * 4.5) * Math.sin(x * 21) }; }
 
 // ------------------------------------------------------------------ cuerpo entero
 export const legs = (q: BodyParts, l: [number, number, number], r: [number, number, number]) => { q.L.hip.rotation.set(l[0], 0, l[1]); q.L.knee.rotation.set(l[2], 0, 0); q.R.hip.rotation.set(r[0], 0, r[1]); q.R.knee.rotation.set(r[2], 0, 0); };
@@ -442,6 +446,15 @@ export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: num
     F.hip.rotation.set(mix(-1.95, -1.6, s) * k, 0, 0); F.knee.rotation.set(mix(2.15, 1.55, s) * k, 0, 0); B.hip.rotation.set(mix(-0.72, -0.62, s) * k, 0, 0); B.knee.rotation.set(mix(2.0, 1.25, s) * k, 0, 0);
     if (flat) { const S = (l: typeof F) => l.hip.position.y + l.knee.position.y; flat(F.knee, 0.35 * k, S(F)); flat(B.knee, 0.15 * k, S(B)); }
     handToFloor(q, q.LA, -1, 0.1, k); handToFloor(q, q.RA, 1, 0.1, k); return true; },
+  /** LE DUELE LA ESPALDA (26-12-2026: «your back hurts» era una reverencia con la visera tapándole la cara). De medio perfil y doblado, una mano en los riñones y la otra en el muslo; intenta
+   *  enderezarse, le da el pinchazo en la palabra fuerte y se queda clavado. La estrella de dolor la pone Cartoon.ts. */
+  sore: ({ p, q, t, bt, e }, flat) => {
+    const { x, bend } = sorePain(bt), k = Math.min(1, e), pair = p.pair !== undefined, s = p.prop ? (q.inLeft ? 1 : -1) : pair ? -(Math.sign(p.pair!) || 1) : (p.fx ?? 0.5) > 0.6 ? -1 : 1, buzz = x > 0 && x < 0.7 ? 0.014 * Math.sin(t * 52) * (1 - x / 0.7) : 0, ow = x > 0 ? Math.exp(-x * 4.5) : 0;   // s: hacia qué lado del plano queda la espalda
+    q.body.rotation.set(0, pair ? q.body.rotation.y : mix(q.body.rotation.y, -0.62 * s, k), 0); q.body.position.set(0, (-0.03 - 0.02 * ow) * k, -0.04 * k); legs(q, [-0.34 * k, -0.06 * k, 0.5 * k], [-0.22 * k, 0.06 * k, 0.36 * k]);
+    if (flat) [q.L, q.R].forEach((l) => flat(l.knee, -(l.hip.rotation.x + l.knee.rotation.x), l.hip.position.y + l.knee.position.y));
+    q.torso.rotation.set(bend * k + buzz, -0.1 * s * k, 0.05 * s * k); q.head.rotation.set((-0.8 * bend - 0.2 * ow) * k, (pair ? 0 : 0.34 * s) * k, 0.1 * s * k + buzz);
+    q.torso.userData.painSide = s; const back = s > 0 ? q.RA : q.LA, front = s > 0 ? q.LA : q.RA; handTo(back, V(s * 0.12, 0.08, -0.25), s, k, V(s, 0.15, -0.7)); palmTo(q, back, "flat", V(0, 0, 1)); if (!p.prop) { handTo(front, V(-s * 0.17, -0.06, 0.31), -s, k, V(-s, -0.1, -0.25)); palmTo(q, front, "flat", V(0.1 * s, -1, -0.35)); }
+    return true; },
   /** ESCONDERSE: encogido, manos sobre la cabeza y temblando; cada poco asoma a mirar. */
   hide: ({ q, t, bt, e, who }) => {
     const k = Math.min(1, e), c = (bt + 0.4) % 2.3, peek = sm((c - 1.25) / 0.2) * (1 - sm((c - 2.0) / 0.2)), tr = 0.014 * Math.sin(t * 48) * (1 - peek);
@@ -481,7 +494,7 @@ export function mouthFor(p: { pose?: string; bt: number; mood?: string }, open: 
 /** LA VISERA NO TAPA LOS OJOS: en lo que se inclina hacia delante la cabeza compensa y la cara sigue mirando al público. */
 export const FACE_DOWN = 0.13, BOWED = new Set(["bow", "lie", "fall", "grab", "sleep", "ready", "eat", "drink", "write"]);
 export function chinUp(q: BodyParts, pose: string) {
-  if (BOWED.has(pose)) return; const pitch = q.body.rotation.x + q.torso.rotation.x + q.head.rotation.x, max = pose === "facepalm" || pose === "hide" ? 0.3 : FACE_DOWN;
+  if (BOWED.has(pose)) return; const quick = (q.head.userData.quick as number | undefined) ?? 0, pitch = q.body.rotation.x + q.torso.rotation.x + q.head.rotation.x - quick, max = pose === "facepalm" || pose === "hide" ? 0.3 : FACE_DOWN;
   if (pitch > max) q.head.rotation.x -= 0.9 * (pitch - max);
 }
 /** Gestos que necesitan las dos manos libres: ahí no se saca la carpeta por defecto (Gary). */

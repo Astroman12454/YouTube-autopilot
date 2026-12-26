@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import placesData from "./kit_places.json";
 import { drawPoster, nextPoster, plainWords } from "./Art";
 import { canvasTex, fill, INK, oval, paintingTex, poly, portraitTex, slab, stroke, type C2 } from "./WallArt";
 
@@ -121,6 +122,16 @@ const ROOMS: [RegExp, RoomKind][] = [[/luggage store|store checkout/i, "store"],
   [/police|dispatch|911|precinct|sheriff|\bdmv\b/i, "police"], [/airport|terminal|baggage|check-?in|\bgate\b/i, "airport"], [/church|chapel|wedding (venue|hall|reception)|\baltar\b/i, "church"], [/\bgym\b|fitness|boxing|crossfit|locker/i, "gym"], [/\bbar\b|\bpub\b|tavern|saloon|poker|pool hall|bowling/i, "bar"], [/restaurant|diner|cafe|coffee|bakery|pizz|taco|burger|buffet|bistro/i, "food"], [/kitchen/i, "kitchen"],
   [/^(?!.*(station|convention|museum|polling|voting|warehouse|water ?park|concert|town hall|city hall|haunted|venue|dance hall|tax)).*(entrance|hallway|\bhall\b|front door|foyer|porch)/i, "hall"], [/\boffice\b|meeting|conference|cubicle|boardroom|\bbank\b|\bhr\b|call center/i, "office"], [/store|shop\b|\bmall\b|market|checkout/i, "store"], [/living|\bden\b|\bhome\b|house|apartment|dining|christmas dinner|couch|grandma|\bparty\b/i, "living"]];
 export function roomKind(text: string): RoomKind { const t = plainWords(text); if (BARE.test(t)) return ""; for (const [re, k] of ROOMS) if (re.test(t)) return k; return ""; }
+/** DE QUÉ HABITACIÓN ES UN SITIO QUE NO LO DICE («the shelves fly by, the cart goes left»): la de otro sitio de su misma historia con la misma pared y el mismo suelo. Sin esto, en el supermercado colgaban
+ *  bodegones y un cactus al atardecer (26-12-2026). Devuelve el texto con el que se elige lo que cuelga. */
+type Spot = { name: string; desc?: string; indoor?: boolean; wall?: string; floor?: string };
+const SPOTS = (placesData as unknown as { places: Spot[] }).places, SIBLING = new Map<string, string>();
+export function roomText(p: Spot): string {
+  const own = `${p.name} ${p.desc ?? ""}`; if (!p.indoor || roomKind(own)) return own; const had = SIBLING.get(p.name); if (had !== undefined) return had || own;
+  const i = SPOTS.findIndex((q) => q.name === p.name), pre = p.name.slice(0, 2); let t = "";
+  for (let d = 1; i >= 0 && d < 40 && !t; d++) for (const q of [SPOTS[i - d], SPOTS[i + d]]) if (!t && q?.indoor && q.name.startsWith(pre) && q.wall === p.wall && q.floor === p.floor && roomKind(`${q.name} ${q.desc ?? ""}`)) t = `${q.name} ${q.desc ?? ""}`;
+  SIBLING.set(p.name, t); return t || own;
+}
 const KINDS: Record<Exclude<RoomKind, "">, Hang[]> = {
   nursery: [letters, moonStars, smallPainting, shelf], laundry: [socks, jars, clock, calendar], garage: [tools, plates, clock, calendar, darts], kitchen: [pans, clock, jars, dishes, calendar],
   bedroom: [shelf, guitar, trio, pennant, painting, clock], hall: [mirror, trio, painting, hooks, clock], living: [painting, trio, shelf, fish, clock, dishes, smallPainting],

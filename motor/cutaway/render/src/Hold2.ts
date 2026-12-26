@@ -10,7 +10,7 @@ type Arm = { sh?: THREE.Object3D; el: THREE.Object3D };
 type Way = "side" | "under" | "rim";
 /** Por dónde se coge y a qué altura van las manos (en mitades de su alto: 0 el centro, −1 la base). */
 const WAY: Record<string, [Way, number]> = { gift: ["side", -0.5], toaster: ["side", -0.35], bomb: ["side", -0.45], trophy: ["side", -0.1], pie: ["under", -1], pizza_box: ["under", -1], turkey: ["under", -1], ham: ["side", -0.35], cookies: ["under", -1],
-  sample_tray: ["under", -1], steering_wheel: ["rim", 0.1] };
+  sample_tray: ["under", -1], steering_wheel: ["rim", 0.1], parcel: ["side", -0.35], laptop: ["under", -1], controller: ["side", -0.35] };
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0);
 type Box = { c: THREE.Vector3; h: THREE.Vector3 };
 const BOXES = new WeakMap<THREE.Object3D, Box>(), BELLY = new WeakMap<THREE.Object3D, number>(), RIGS = new WeakMap<THREE.Object3D, THREE.Object3D | null>();

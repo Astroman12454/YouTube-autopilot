@@ -170,7 +170,7 @@ export function singleZoom(c: THREE.PerspectiveCamera, a: THREE.Object3D, b: THR
 const REACTS: Record<string, number> = { shock: 6, scared: 6, cry: 6, disgust: 5, angry: 5, love: 5, evil: 4, stoned: 4, sad: 4, confused: 3, smug: 2, happy: 2, bored: 2 };
 export function reactor(a: string | undefined, b: string | undefined, bTalks: boolean, k: number): 0 | 1 { const x = REACTS[a ?? ""] ?? 0, y = REACTS[b ?? ""] ?? 0; return x !== y ? (x > y ? 0 : 1) : bTalks ? 0 : k % 2 ? 0 : 1; }
 /** Gestos que se cuentan con todo el cuerpo (o en el suelo): ahí el corte de cerca es el de siempre. */
-export const FULL_FIGURE = new Set(["walk", "run", "jump", "fall", "dance", "lie", "kneel", "sneak", "hide", "hang", "spin", "ready", "grab", "sit", "stand_up", "bow", "clench"]);
+export const FULL_FIGURE = new Set(["walk", "run", "jump", "fall", "dance", "lie", "kneel", "sneak", "hide", "hang", "spin", "ready", "grab", "sit", "stand_up", "bow", "clench", "sore"]);
 // Plano sin el zoom del plano lleno para el beat actual (rótulos 2D: sello, VS, chat…). Lo fija Toon3D antes de encuadrar.
 let WIDE = false;
 export const setWideFrame = (w: boolean) => { WIDE = w; };

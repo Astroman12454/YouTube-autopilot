@@ -1147,8 +1147,8 @@ POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance",
             "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write",
             "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
-            "shove", "high_five", "handshake", "whisper", "pat", "shake",
-            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
+            "nod", "shake_head", "shove", "high_five", "handshake", "whisper", "pat", "shake",
+            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "sore")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
 PANTS = ("soiling", "soiled")
 FLY = ("up", "hover", "launch", "land", "sputter", "crash")   # = Flight.FLY (22-12-2026): vuela con los sopladores de la armadura casera   # pantalón manchado (21-12-2026): crece en el beat / ya está
 GAITS = ("waddle",)   # andar de pato con pose walk (21-12-2026)
@@ -1798,6 +1798,7 @@ def validate(ep: dict) -> list[str]:
     _snd_rules(ep, errs)
     _mood_rules(ep, errs)
     _hand_rules(ep, errs)
+    _pose_rules(ep, errs)
     _no_facts(ep, errs)
     _outfit_rules(ep, errs)
     _drop_rules(ep, errs)
@@ -2063,6 +2064,9 @@ _SEEN = (
     ("sacudir", r"\bsh(?:ak(?:e|es|ing)|ook) (?:you|him|her|me|them|it|santa|your (?:mom|dad|brother|sister|boss|buddy|friend|wife|husband))\b", ("shake", "pull"), (), (), (), '"pose": "shake" (agarra al otro por los hombros; también a un personaje del decorado que esté dormido)'),
     ("cuchichear", r"\bwhisper(?:s|ed|ing)?\b", ("whisper", "plead", "sneak", "hug"), (), (), (), '"pose": "whisper" (al oído del otro personaje)'),
     ("empujar", r"\b(?:shov(?:e|es|ed|ing)|push(?:es|ed|ing)?) (?:you|him|her|me|them|past|aside|your|his|the (?:guy|cop|boss|lady|man))\b", ("shove", "pull"), (), (), (), '"pose": "shove" (el otro sale hacia atrás)'),
+    ("dolor de espalda", r"\b(?:your|my|his|her|their) backs? (?:hurts?|aches?|goes out|went out|cracks?|gives out|is (?:killing|gone|broken|out))\b|\bthr(?:ows?|ew) out (?:your|my|his|her|their) backs?\b", ("sore", "lie", "fall"), (), (), (), '"pose": "sore" (una mano en los riñones, doblado)'),
+    ("asentir", r"\bnod(?:s|ded|ding)?\b(?! off)", ("nod", "thumbs_up", "lie", "sit"), (), (), (), '"pose": "nod" (dos cabezadas: sí)'),
+    ("negar con la cabeza", r"\bsh(?:akes?|ook|aking) (?:his|her|your|my|their) heads?\b", ("shake_head", "facepalm"), (), (), (), '"pose": "shake_head" (no)'),
     ("palmadita", r"\bpat(?:s|ted|ting)? (?:you|him|her|me|them|your|his|my) ?(?:on|back|shoulder|head)?\b", ("pat",), (), (), (), '"pose": "pat"'),
     ("pegar", r"\b(?:punch(?:es|ed)?|fights?|fought|slap(?:s|ped)?|kick(?:s|ed)?)\b", ("punch",), ("vs",), (), ("boss_fight",), '"pose": "punch" (o "stage": "boss_fight")'),
     ("lanzar", r"\b(?:throws?|threw|toss(?:es|ed)?|yeet(?:s|ed)?)\b", ("throw",), ("drop", "smash"), (), ("dunk", "touchdown"), '"pose": "throw" (el "prop" vuela hasta el otro personaje)'),
@@ -2082,7 +2086,7 @@ _SEEN = (
 )
 # Gestos nuevos: solo se exigen en los vídeos hechos desde que existen (el 24-12 pararon la actualización del motor en el canal de Rocco por un
 # «you whisper» de un vídeo ya publicado).
-_SEEN_SINCE = {"sacudir": "2026-12-25", "atascarse en la chimenea": "2026-12-25", "meterse en el cubo": "2026-12-25", "chocar los cinco": "2026-12-25", "dar la mano": "2026-12-25", "cuchichear": "2026-12-25", "empujar": "2026-12-25", "palmadita": "2026-12-25"}
+_SEEN_SINCE = {"dolor de espalda": "2026-12-27", "asentir": "2026-12-27", "negar con la cabeza": "2026-12-27", "sacudir": "2026-12-25", "atascarse en la chimenea": "2026-12-25", "meterse en el cubo": "2026-12-25", "chocar los cinco": "2026-12-25", "dar la mano": "2026-12-25", "cuchichear": "2026-12-25", "empujar": "2026-12-25", "palmadita": "2026-12-25"}
 UNSEEN_MAX = 4          # avisos de acción sin verse por guion, como mucho (los primeros: el gancho pesa más)
 
 
@@ -2245,6 +2249,22 @@ def _mood_rules(ep: dict, errs: list[str]) -> None:
                     errs.append(f"escena {sc.get('id')}: belly es un número de 0 a 2 o [de, a] (o [de, a, segundos]), no {bl!r}")
 
 
+OLD_POSES = {"dead", "faint", "sleep", "struggle", "shock", "call", "surrender", "arms_up", "sprint_start", "on_your_marks", "yell", "pay", "sign", "yawn", "duck", "tiptoe", "twirl", "hold", "steal", "cold", "hold_it", "clutch"}   # = Toon3D.POSE_ALIAS (test)
+
+
+def _pose_rules(ep: dict, errs: list[str]) -> None:
+    """Un gesto que no existe («swim», «cry») era quedarse de pie sin avisar (26-12-2026)."""
+    if ep.get("format") != "humor" or str(ep.get("episode_id", ""))[:10] < "2026-12-27":
+        return
+    for sc in ep.get("scenes") or []:
+        for b in ((sc.get("visual") or {}).get("beats") or []):
+            g = b.get("graphic") if isinstance(b, dict) else None
+            for m in g if isinstance(g, list) else [g] if g else []:
+                p = str(m.get("pose") or "") if isinstance(m, dict) and m.get("type") == "mascot" else ""
+                if p and p not in POSES_3D and p not in OLD_POSES:
+                    errs.append(f"escena {sc.get('id')}: el gesto «{p}» no existe y sale de pie" + (f'; es un ánimo: "mood": "{p}"' if p in MOODS else "") + ". Los que hay: python3 -m cutaway.engine.catalogo")
+
+
 def _hand_rules(ep: dict, errs: list[str]) -> None:
     """Un objeto de mano que no existe («letter», «colander») salía como una mano vacía sin avisar (26-12-2026)."""
     if ep.get("format") != "humor" or str(ep.get("episode_id", ""))[:10] < "2026-12-26":
@@ -2258,7 +2278,7 @@ def _hand_rules(ep: dict, errs: list[str]) -> None:
                 if p and p not in any_hand_prop():
                     near = sorted(q for q in any_hand_prop() if words(q) & words(p) or p[:4] == q[:4])
                     errs.append(f"escena {sc.get('id')}: el objeto de mano «{p}» no existe y la mano sale vacía" + (f" (parecidos: {', '.join(near)})" if near else "")
-                                + "; una carta, un recibo o una nota: `prop: \"paper\"`. Todos: python3 -m cutaway.engine.catalogo")
+                                + ". Todos: python3 -m cutaway.engine.catalogo")
 
 
 def _snd_rules(ep: dict, errs: list[str]) -> None:
@@ -2369,6 +2389,12 @@ def _toks(x) -> set[str]:
 PAPER_IS = {"note": "note", "receipt": "receipt bill invoice check", "letter": "letter notice mail contract lawsuit", "fine": "fine ticket citation", "list": "list"}
 
 
+# …y lo que lleva en la mano, con los nombres que le da un guion (Props27.ts, 26-12-2026)
+HAND_IS = {"parcel": "package box delivery mail", "letter": "mail envelope notice contract", "receipt": "bill invoice check", "ticket": "fine citation", "list": "resolutions", "note": "message", "bouquet": "flowers flower roses rose", "car_keys": "keys key",
+           "frying_pan": "pan skillet", "tumbler": "cup", "snow_shovel": "shovel", "dumbbell": "weights weight", "teddy": "bear", "controller": "game", "laptop": "computer", "champagne": "glass drink", "champagne_bottle": "bottle",
+           "tissues": "tissue kleenex", "party_horn": "horn noisemaker", "leaf_blower": "blower", "flashlight": "light torch", "toilet_paper": "roll", "smartphone": "phone", "tv_remote": "remote", "trash_bag": "trash garbage", "gift": "present"}
+
+
 def _place_words(bg: str) -> set[str]:
     global _PLACE_WORDS
     if _PLACE_WORDS is None:
@@ -2415,6 +2441,7 @@ def _visible_words(v: dict, beats: list[dict]) -> set[str]:
         walk(b)
         for m in _mascots(b):   # lo que lleva puesto también se ve (26-12-2026: «I wore a tie» con la corbata puesta)
             out |= _OUTFIT_WORDS.get(str((m.get("outfit") or {}).get("kind")) if isinstance(m.get("outfit"), dict) else "", set())
+            out |= _toks(HAND_IS.get(str(m.get("prop") or ""), ""))
         bg = str(b.get("bg") or v.get("bg") or "")
         out |= _place_words(bg)
         st = str(b.get("stage") or b.get("shows") or "").split(":")[0]
