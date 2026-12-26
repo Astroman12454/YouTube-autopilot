@@ -1885,7 +1885,17 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-26T19:28:08.000Z",
-        "publish_run": 51944029490
+        "publish_run": 51944029490,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "scheduled"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhbGukezjYk/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7723650468655762721"
+        }
       },
       "note": "Producción automática (GitHub) 20:30. QA superado (55.57 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
