@@ -645,7 +645,7 @@
        }
       ],
       "on": "bite",
-      "bg": "toon_cnbite"
+      "bg": "toon_cnbitb"
      },
      {
       "head": "",
@@ -739,7 +739,7 @@
        }
       ],
       "on": "gone",
-      "bg": "toon_cnbite",
+      "bg": "toon_cnbitb",
       "sting": "fail"
      }
     ]

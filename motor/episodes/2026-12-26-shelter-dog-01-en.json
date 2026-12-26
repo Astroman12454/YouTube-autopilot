@@ -477,7 +477,7 @@
   },
   {
    "id": "s8",
-   "narration": "The vet looks at my chart. He looks at me. He knows.",
+   "narration": "The vet looks at my chart. She looks at me. She knows.",
    "framing": true,
    "pace": "fast",
    "visual": {
@@ -505,7 +505,7 @@
       "insert": "vet_chart"
      },
      {
-      "head": "HE LOOKS",
+      "head": "SHE LOOKS",
       "hi": "AT ME",
       "graphic": [
        {
@@ -524,7 +524,7 @@
       "bg": "toon_dgvet"
      },
      {
-      "head": "HE",
+      "head": "SHE",
       "hi": "KNOWS",
       "graphic": [
        {
@@ -551,7 +551,7 @@
   },
   {
    "id": "s9",
-   "narration": "I slide him twenty bucks. He says, beautiful dog.",
+   "narration": "I slide her twenty bucks. She says, beautiful dog.",
    "framing": true,
    "pace": "fast",
    "visual": {
@@ -560,7 +560,7 @@
     "transition": "auto",
     "beats": [
      {
-      "head": "I SLIDE HIM",
+      "head": "I SLIDE HER",
       "hi": "20 BUCKS",
       "graphic": [
        {
