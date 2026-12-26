@@ -705,6 +705,18 @@ def beat_word_indices(narration: str, beats: list[dict]) -> list[int | None]:
     return out
 
 
+def mark_indices(narration: str, beats: list[dict]) -> list[list[int | None]]:
+    """Índice de palabra de cada `marks` de cada beat (26-12-2026): las palabras de un plano largo en las que pasa algo dentro del sitio («m0», «m1»… = timeline._marks, Beat.when). Se buscan en orden desde la palabra del beat."""
+    ws = [_norm(w) for w in words(narration)]; out: list[list[int | None]] = []
+    for b, j in zip(beats, beat_word_indices(narration, beats)):
+        got: list[int | None] = []; pos = j or 0
+        for m in b.get("marks") or []:
+            want = [_norm(w) for w in words(str(m))]; q = next((i for i in range(pos, len(ws) - len(want) + 1) if want and ws[i:i + len(want)] == want), None)
+            got.append(q); pos = q + len(want) if q is not None else pos
+        out.append(got)
+    return out
+
+
 def _info_graphic(g: dict, where: str, errs: list[str]) -> None:
     t = g.get("type")
     if t not in SPEC["info_graphics"]:
@@ -854,7 +866,7 @@ def _info(v: dict, narration: str, where: str, errs: list[str]) -> None:
         w = f"{where}.beats[{k}]"
         if k > 0 and idx[k] is None:
             errs.append(f"{w}.on '{b.get('on')}' no aparece en la narración de la escena después del beat anterior")
-        if not (b.get("head") or b.get("hi") or b.get("pre")):
+        if not (b.get("head") or b.get("hi") or b.get("pre")) and b.get("insert") != "plano":   # con la cámara puesta a mano y un corte por frase, el subtítulo basta (`_plano_rules`, 26-12-2026)
             errs.append(f"{w}: necesita head (o hi/pre): el titular cuenta la historia")
         for f, lim in (("head", "info_head_chars"), ("hi", "info_head_chars"), ("pre", "info_head_chars"), ("sub", "info_sub_chars"), ("note", "info_sub_chars"), ("tag", "info_tag_chars")):
             if len(str(b.get(f) or "")) > LIM[lim]:
@@ -889,7 +901,14 @@ def _info(v: dict, narration: str, where: str, errs: list[str]) -> None:
     if beats and beats[0].get("graphic") is None and "graphic" not in beats[0]:
         pass   # un titular solo sobre fondo es válido
     # ritmo de la referencia: el titular cambia cada 2–3 s → como mucho ~14 palabras entre cambios
-    good = [i for i in idx if i is not None]
+    mk = mark_indices(narration, beats)
+    for k, (b, got) in enumerate(zip(beats, mk)):
+        for m, i in zip(b.get("marks") or [], got):
+            if i is None:
+                errs.append(f"{where}.beats[{k}].marks: «{m}» no se dice en la escena después de «{b.get('on')}»")
+        if b.get("marks") and b.get("insert") != "plano":
+            errs.append(f"{where}.beats[{k}].marks: solo con la cámara puesta a mano (\"insert\": \"plano\"), que es donde el sitio las usa («m0», «m1+0.2»)")
+    good = sorted({i for i in idx if i is not None} | {i for got in mk for i in got if i is not None})   # lo que cambia dentro del plano también cuenta como cambio
     for a, b in zip(good, good[1:] + [n]):
         if b - a > LIM["info_beat_words"]:
             errs.append(f"{where}: {b - a} palabras sin cambiar de titular (máximo {LIM['info_beat_words']}; añade un beat)")
@@ -1017,7 +1036,7 @@ def _common(v: dict, where: str, errs: list[str]) -> None:
 FLAT_OBJECTS = {"fire_river", "rocket", "shark", "gull"}
 
 
-CAST_NEW = {"cop", "boss", "doctor", "cashier", "loretta", "grandma", "santa"}   # reparto nuevo (19-12-2026): necesita humor.cast_approved
+CAST_NEW = {"cop", "boss", "doctor", "cashier", "loretta", "grandma", "santa", "margaret"}   # reparto nuevo (19-12-2026): necesita humor.cast_approved
 MOCKER = {"mocker"}   # personaje burlón (20-12-2026): necesita humor.mocker_approved
 FAMILY_PEOPLE = {"dad", "mom", "brother", "sister", "girlfriend"} | CAST_NEW | MOCKER   # familia de Toon3D.tsx (FAMILY; 18-12-2026)
 FAMILY_PETS = {"dog", "cat"}   # mascotas de Toon3D.tsx (PETS): salen pero no hablan
@@ -1150,7 +1169,7 @@ POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "nod", "shake_head", "sore", "cover", "clap", "give", "grab", "write",
             "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
             "shove", "high_five", "handshake", "whisper", "pat", "shake",
-            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "cradle", "use")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
+            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "cradle", "use", "crawl", "kick")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
 PANTS = ("soiling", "soiled")
 FLY = ("up", "hover", "launch", "land", "sputter", "crash")   # = Flight.FLY (22-12-2026): vuela con los sopladores de la armadura casera   # pantalón manchado (21-12-2026): crece en el beat / ya está
 GAITS = ("waddle",)   # andar de pato con pose walk (21-12-2026)
@@ -1182,7 +1201,7 @@ GLANCES = ("left", "right", "up", "down", "cam")
 TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow", "fire_ears")
 FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones", "stink", "siren", "feetfire", "splash", "dust", "breach", "breached", "chirp")   # stink: peste con moscas (21-12-2026)   # fireworks/boom/zap + Cartoon.STREAMS
 LINES = ("speed", "focus")
-HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones")   # = Cartoon.HATS   # = Cartoon.TAKES
+HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones", "quarter")   # = Cartoon.HATS   # = Cartoon.TAKES
 RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big", "clothes_belt", "clothes_car", "car",
          "push_cart", "push_mower", "push_stroller", "push_barrow", "push_dolly", "push_bin")   # = Cartoon.RIDES; push_*: lo lleva delante, por el asa (Push.ts, 26-12-2026)
 SMASHES = ("vase", "tv", "cake", "plate", "piggy", "lamp")   # = Cartoon.SMASHES
@@ -1524,7 +1543,7 @@ def _who_rules(ep: dict, errs: list[str]) -> None:
 
 SAYS_ROLE = {   # cómo llama la narración a cada personaje con voz (en inglés), para ver diálogo contado con la voz del narrador
     "cop": r"cop|officer|police(?:man|woman)?|sheriff|deputy|doug", "boss": r"boss|manager|supervisor|hargrove|ceo",
-    "doctor": r"doctor|doc|nurse|dr\.? reyes|reyes", "cashier": r"cashier|clerk|tasha|teller", "loretta": r"loretta", "grandma": r"grandma|granny|grandmother|june",
+    "doctor": r"doctor|doc|nurse|dr\.? reyes|reyes", "cashier": r"cashier|clerk|tasha|teller", "loretta": r"loretta", "grandma": r"grandma|granny|grandmother|june", "margaret": r"margaret|ghost",
     "mom": r"mom|mother|mama|linda", "dad": r"dad|father|pops", "brother": r"brother|danny", "sister": r"sister|kayla",
     "girlfriend": r"girlfriend|brittany|date", "mocker": r"brayden|dex", "santa": r"santa|saint nick|st\.? nick|ho,? ho", "secondary": r"gary|neighbou?r",
 }
@@ -1538,13 +1557,22 @@ def _says_rules(ep: dict, errs: list[str], ch: dict | None = None) -> None:
     contarlo, se dice en estilo directo con su voz («Tasha leans in: How are you today?» + says)."""
     if ep.get("format") != "humor":
         return
+    if ch is None:
+        try:
+            ch = json.loads((Path(__file__).resolve().parents[2] / "channel.json").read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            ch = {}
+    # voces de cosas del sitio (el canguro de la moneda, 26-12-2026): en channel.json con `"piece": true`; quien la lleva es una pieza con `"voice": "<nombre>"`
+    things = {w for w, x in ((ch.get("humor") or {}).get("family") or {}).items() if isinstance(x, dict) and x.get("piece")}
     for s in ep.get("scenes") or []:
         text, sid = s.get("narration") or "", s.get("id")
-        shown = {m.get("who") for b in ((s.get("visual") or {}).get("beats") or []) for m in (b.get("graphic") if isinstance(b.get("graphic"), list) else [b.get("graphic")])
+        beats = (s.get("visual") or {}).get("beats") or []
+        shown = {m.get("who") for b in beats for m in (b.get("graphic") if isinstance(b.get("graphic"), list) else [b.get("graphic")])
                  if isinstance(m, dict) and m.get("type") == "mascot"}
+        shown |= {p[4].get("voice") for b in beats if things for p in _kit_place(str(b.get("bg") or (s.get("visual") or {}).get("bg") or "")) if len(p) > 4 and isinstance(p[4], dict) and p[4].get("voice") in things}
         for q in s.get("says") or []:
             w, t = (q or {}).get("who"), str((q or {}).get("text") or "").strip()
-            if w not in FAMILY_PEOPLE | {"secondary"}:
+            if w not in FAMILY_PEOPLE | {"secondary"} | things:
                 errs.append(f"escena {sid}: says who «{w}»: solo hablan con su voz secondary o {', '.join(sorted(FAMILY_PEOPLE))} (las mascotas no hablan)")
                 continue
             i = text.find(t) if t else -1
@@ -1565,11 +1593,6 @@ def _says_rules(ep: dict, errs: list[str], ch: dict | None = None) -> None:
     talk = {str(s.get("speaker")) for s in ep.get("scenes") or [] if s.get("speaker") not in (None, "main")}
     talk |= {str(q.get("who")) for s in ep.get("scenes") or [] for q in s.get("says") or [] if isinstance(q, dict)}
     if talk:   # dos que hablan en el mismo vídeo nunca con la misma voz (brother y mocker eran los dos Fenrir)
-        if ch is None:
-            try:
-                ch = json.loads((Path(__file__).resolve().parents[2] / "channel.json").read_text(encoding="utf-8"))
-            except FileNotFoundError:
-                ch = {}
         h = ch.get("humor") or {}
         vo = {"main": ep.get("voice", {}).get("name") or h.get("voice"), "secondary": (h.get("secondary") or {}).get("voice")}
         vo.update({k: (x or {}).get("voice") for k, x in (h.get("family") or {}).items() if isinstance(x, dict)})
@@ -1677,7 +1700,8 @@ def _opening_errors(ep: dict) -> list[str]:
         errs.append(mismatch)
     if v.get("kind") != "info" or not str(b.get("bg", v.get("bg"))).startswith("toon_"):
         errs.append("arranque: la primera imagen debe ser una escena toon_*")
-    if b.get("insert") or ep.get("title_card"):
+    byhand = b.get("insert") == "plano"   # cámara puesta a mano: el protagonista va en el sitio como pieza (26-12-2026)
+    if (b.get("insert") and not byhand) or ep.get("title_card"):
         errs.append("arranque: muestra al protagonista antes del detalle, sin insert ni title_card")
     if not any(str(b.get(f) or "").strip() for f in ("head", "hi")):
         errs.append("arranque: falta un titular legible desde el fotograma 0 (head o hi)")
@@ -1687,7 +1711,7 @@ def _opening_errors(ep: dict) -> list[str]:
                  and (x.get("look") == "3d" or (x.get("who") in NARRATORS and x.get("look") != "2d"))), None)
     if not hero:
         errs.append("arranque: falta el protagonista (mascot con look 3d)")
-    elif hero.get("pose") not in {"panic", "run", "point", "cheer", "shrug", "facepalm", "wave", "recoil", "plead", "jump", "fall", "shove", "pull", "scream", "open_door"}:   # empujar, tirar, gritar y abrir también son acción (25-12-2026)
+    elif not ({hero.get("pose")} if not byhand else set(_hero_poses(str(b.get("bg", v.get("bg")))))) & {"panic", "run", "point", "cheer", "shrug", "facepalm", "wave", "recoil", "plead", "jump", "fall", "shove", "pull", "scream", "open_door", "crawl", "use", "kick"}:   # empujar, tirar, gritar y abrir también son acción (25-12-2026)
         errs.append("arranque: empieza en plena acción (panic, run, point, cheer, shrug, facepalm, wave, recoil, plead, jump o fall)")
     return errs
 
@@ -1812,6 +1836,9 @@ def validate(ep: dict) -> list[str]:
     _face_rules(ep, errs)
     _crowd_rules(ep, errs)
     _snd_rules(ep, errs)
+    _plano_rules(ep, errs)
+    if ep.get("end_hold") is not None and (not isinstance(ep["end_hold"], (int, float)) or not 0 <= ep["end_hold"] <= 2.5 or ep.get("loop")):
+        errs.append("end_hold: segundos (0–2,5) que se queda la última imagen después de la última palabra; con el final en bucle, no")
     _mood_rules(ep, errs)
     _hand_rules(ep, errs)
     _pose_rules(ep, errs)
@@ -2087,7 +2114,7 @@ _SEEN = (
     ("asentir", r"\bnod(?:s|ded|ding)?\b(?! off)", ("nod", "thumbs_up", "lie", "sit"), (), (), (), '"pose": "nod" (dos cabezadas: sí)'),
     ("negar con la cabeza", r"\bsh(?:akes?|ook|aking) (?:his|her|your|my|their) heads?\b", ("shake_head", "facepalm"), (), (), (), '"pose": "shake_head" (no)'),
     ("palmadita", r"\bpat(?:s|ted|ting)? (?:you|him|her|me|them|your|his|my) ?(?:on|back|shoulder|head)?\b", ("pat",), (), (), (), '"pose": "pat"'),
-    ("pegar", r"\b(?:punch(?:es|ed)?|fights?|fought|slap(?:s|ped)?|kick(?:s|ed)?)\b", ("punch",), ("vs",), (), ("boss_fight",), '"pose": "punch" (o "stage": "boss_fight")'),
+    ("pegar", r"\b(?:punch(?:es|ed)?|fights?|fought|slap(?:s|ped)?|kick(?:s|ed)?)\b", ("punch", "kick"), ("vs",), (), ("boss_fight",), '"pose": "punch" (o "stage": "boss_fight")'),
     ("lanzar", r"\b(?:throws?|threw|toss(?:es|ed)?|yeet(?:s|ed)?)\b", ("throw",), ("drop", "smash"), (), ("dunk", "touchdown"), '"pose": "throw" (el "prop" vuela hasta el otro personaje)'),
     ("llamar / escribir al móvil", r"\b(?:calls?|called|texts?|texted|dial(?:s|ed)?|facetime(?:s|d)?) (?:you|your|his|her|my|the|him|me|mom|dad|911|them|a|an)\b",
      ("phone", "call"), ("call", "texts", "typing", "phone"), (), (), '"pose": "phone", su móvil de cerca (`"phone": {"screen": "chat", "text": "MOM", "msgs": [...]}`) o el rótulo "call"/"texts"'),
@@ -2151,8 +2178,30 @@ def _set_poses(bg: str, what: str = "pose") -> tuple:
         return ()
     for pl in kit.get("places", []):
         if "toon_" + pl["name"] == bg:
-            return tuple(str(q[4].get(what)) for q in pl.get("props") or [] if q[0] == "actor" and len(q) > 4 and isinstance(q[4], dict) and q[4].get(what))
+            acts = [o for q in pl.get("props") or [] if len(q) > 4 and isinstance(q[4], dict) and (q[0] == "actor" or q[4].get("seq")) for o in [q[4], *(q[4].get("seq") or [])]]   # `seq`: lo que hace en cada momento del plano (26-12-2026)
+            return tuple(str(o.get(what)) for o in acts if o.get(what))
     return ()
+
+
+def _hero_poses(bg: str) -> list[str]:
+    """Lo que hace el protagonista en un sitio con la cámara puesta a mano: va dentro como pieza (`actor` con `who: "hero"`, o la que ya lo lleva, como `coin_drop`)."""
+    return [str(o.get("pose")) for q in _kit_place(bg) if len(q) > 4 and isinstance(q[4], dict) and (q[4].get("who") == "hero" or q[0] in HERO_PIECES) for o in ([q[4]] if q[4].get("pose") else []) + list(q[4].get("seq") or []) if o.get("pose")]
+
+
+HERO_PIECES = ("coin_drop",)   # piezas que ya llevan dentro al protagonista
+
+
+def _plano_rules(ep: dict, errs: list[str]) -> None:
+    """LA CÁMARA PUESTA A MANO (26-12-2026, recreaciones que manda Luis): el sitio que lleva la pieza `plano` se ve con `insert: "plano"` (si no, el protagonista del beat sale encima del que ya está en el sitio)
+    y al revés. Y sin titular ni subtítulos no se entiende sin sonido: uno de los dos."""
+    for sc in ep.get("scenes") or []:
+        v = sc.get("visual") or {}
+        for k, b in enumerate(b for b in v.get("beats") or [] if isinstance(b, dict)):
+            bg = str(b.get("bg") or v.get("bg") or ""); has = any(p and p[0] == "plano" for p in _kit_place(bg)); ins = b.get("insert") == "plano"; w = f"escena {sc.get('id')}, beat {k}"
+            if has != ins:
+                errs.append(f"{w}: {bg} lleva la cámara puesta a mano (pieza «plano»): pon \"insert\": \"plano\"" if has else f"{w}: \"insert\": \"plano\" y {bg} no tiene la pieza «plano» que coloca la cámara")
+            if ins and ep.get("captions_style") == "none" and not (b.get("head") or b.get("hi") or b.get("pre")):
+                errs.append(f"{w}: sin subtítulos hace falta el titular (head o hi)")
 
 
 _STAGE_ROLE_ACTS = {"comer": ("eat",), "beber": ("drink",), "bailar": ("dance",), "aplaudir / celebrar": ("clap", "cheer"), "llorar": ("cry",)}
@@ -2216,7 +2265,7 @@ def _seen_rules(ep: dict, errs: list[str]) -> None:
         if not any(str(b.get("bg") or v.get("bg") or "").startswith("toon_") for b in beats):
             continue
         sents = [x for x in re.split(r"(?<=[.!?])\s+", str(sc.get("narration", "")).strip()) if len(x.split()) >= 3]
-        if len(beats) < len(sents):
+        if len(beats) + sum(len(b.get("marks") or []) for b in beats) < len(sents):   # `marks`: lo que pasa dentro de un plano largo, en su palabra (26-12-2026)
             errs.append(f"lo que se narra se ve: escena {sc.get('id')} tiene {len(sents)} frases y {len(beats)} beat(s); cada frase "
                         "necesita su beat (on = una palabra de esa frase) que enseñe lo que cuenta")
 
@@ -2428,7 +2477,7 @@ PAPER_IS = {"note": "note", "receipt": "receipt bill invoice check", "letter": "
 
 # …y lo que lleva en la mano, con los nombres que le da un guion (Props27.ts, 26-12-2026)
 HAND_IS = {"parcel": "package box delivery mail", "letter": "mail envelope notice contract", "receipt": "bill invoice check", "ticket": "fine citation", "list": "resolutions", "note": "message", "bouquet": "flowers flower roses rose", "car_keys": "keys key",
-           "frying_pan": "pan skillet", "tumbler": "cup", "snow_shovel": "shovel", "dumbbell": "weights weight", "teddy": "bear", "controller": "game", "laptop": "computer", "champagne": "glass drink", "champagne_bottle": "bottle",
+           "frying_pan": "pan skillet", "tumbler": "cup", "snow_shovel": "shovel", "spade": "shovel", "quarter": "coin", "dumbbell": "weights weight", "teddy": "bear", "controller": "game", "laptop": "computer", "champagne": "glass drink", "champagne_bottle": "bottle",
            "tissues": "tissue kleenex", "party_horn": "horn noisemaker", "leaf_blower": "blower", "flashlight": "light torch", "toilet_paper": "roll", "smartphone": "phone", "tv_remote": "remote", "trash_bag": "trash garbage", "gift": "present",
            "jacket": "coat hoodie sweatshirt", "sweater": "jumper pullover cardigan", "stopwatch": "timer clock", "coupon": "coupons discount", "newspaper": "paper news", "baseball_bat": "bat", "golf_club": "club", "bowling_ball": "ball", "pill_bottle": "pills pill medicine aspirin vitamins", "thermometer": "fever temperature",
            "alarm_clock": "alarm clock", "piggy_bank": "savings piggy", "gas_nozzle": "gas pump", "fire_extinguisher": "extinguisher", "plant_pot": "plant plants", "lightbulb": "bulb light", "tape_measure": "tape", "fishbowl": "goldfish fish", "scratch_ticket": "lottery ticket scratch"}
@@ -2615,9 +2664,15 @@ _COVER_ROLE = (r"\b(?:your|my|his|her|the|a|an)\s+(brother|sister|mom|mother|dad
                r"officer|doctor|dentist|barber|waiter|waitress|cashier|pastor|priest|dog|cat)\b")
 
 
+@functools.lru_cache(maxsize=1)
+def _kit_by_place(stamp: float) -> dict:
+    """Las piezas de cada sitio del kit (se vuelve a leer si el archivo cambia)."""
+    return {f"toon_{p['name']}": p.get("props") or [] for p in json.loads((STAGES_FILE.parent / "kit_places.json").read_text(encoding="utf-8"))["places"]}
+
+
 def _kit_place(bg: str) -> list:
     """Piezas del sitio del kit (lista vacía si no es del kit)."""
-    return next((p.get("props") or [] for p in json.loads((STAGES_FILE.parent / "kit_places.json").read_text(encoding="utf-8"))["places"] if f"toon_{p['name']}" == bg), [])
+    return _kit_by_place((STAGES_FILE.parent / "kit_places.json").stat().st_mtime).get(bg, [])
 
 
 def _cover_unseen(ep: dict) -> list[str]:

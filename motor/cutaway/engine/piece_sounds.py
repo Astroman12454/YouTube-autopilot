@@ -10,6 +10,7 @@ from __future__ import annotations
 import functools
 import json
 import math
+import re
 from pathlib import Path
 
 import numpy as np
@@ -817,6 +818,64 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
         return [("whoosh", 0.05, 0.24)]
     if kind == "flash_cam":
         return [("shutter", float(g("at", 0.5)), 0.5)]
+    # la moneda que acaba en Ohio (26-12-2026, Pieces13.ts): los tiempos son los de cada pieza
+    if kind == "coin_drop":   # salta de los dedos dando vueltas y cae en la gorra
+        T = float(g("T", 0.62)) - float(g("lead", 0.12)); return [("clink", 0.0, 0.42), ("clink", T, 0.3), ("pop", T + 0.02, 0.18)]
+    if kind == "quarter_big":
+        return [("whoosh", 0.02, 0.2), ("clink", 0.42, 0.42), ("sparkle", 0.5, 0.3)]
+    if kind == "glints":
+        return [("clink", 0.3, 0.34), ("sparkle", 0.34, 0.34)]
+    if kind == "red_circle":
+        return []   # el montaje: un golpe por salto (`plano.cuts`)
+    if kind == "plano" and g("cuts"):
+        return [("pop", max(0.0, float(c.get("t", 0.0))) + 0.01, 0.4) for c in o["cuts"]]
+    if kind == "hoe_works":
+        return [("diesel", 0.0, 0.26, None), ("creak", 0.35, 0.14)]
+    if kind == "sink_car" and g("d1") is not None and float(g("d1", 0)) - float(g("d0", 0)) > 0.3:
+        at = float(g("at", 0.0)); return [("creak", at + 0.05, 0.36), ("collapse", at + 0.42, 0.5), ("horn", at + 0.75, 0.2)]
+    if kind == "dig_city":
+        return [("diesel", 0.0, 0.18, None), ("collapse", 0.25, 0.5), ("wood_crash", 0.75, 0.36)]
+    if kind == "ohio_pit":
+        return [("quake", 0.0, 0.6), ("collapse", 0.3, 0.5), ("whoosh", 0.05, 0.3)]
+    if kind == "oil_gush":
+        p = g("plug"); return [("water", 0.0, 0.3, None if p is None else float(p))] + ([("quake", 0.0, 0.34)] if p is None else [("fall_whistle", max(0.0, float(p) - 0.32), 0.2), ("clunk", float(p), 0.6), ("rattle", float(p) + 0.1, 0.14, None)])
+    if kind == "grandpa_box":
+        return [("creak", 0.04, 0.3), ("slam", float(o["shut"]) + 0.16, 0.5), ("clink", float(o["shut"]) + 0.62, 0.2)] if "shut" in o else [("creak", 0.0, 0.42), ("clatter", 0.3, 0.32)]
+    if kind == "socket_pile":
+        return [("sparkle", 0.12, 0.34), ("clink", 0.3, 0.18), ("clink", 0.52, 0.14)]
+    if kind == "earth_shaft":
+        v = float(g("v", 2.6)); return [("scrape", 0.0, 0.16, None)] if v > 0 else [("whoosh", 0.0, 0.42), ("scrape", 0.0, 0.24, None), ("whoosh", 0.55, 0.36)]
+    if kind == "legs_out":
+        at = float(g("at", 0.18)); return [("quake", 0.0, 0.2), ("pop", at, 0.6), ("boing", at + 0.05, 0.3)]
+    if kind == "kangaroo":
+        return [("boing", 0.32, 0.12)] if not g("voice") else []
+    if kind == "big_bone":
+        return [("bark", 0.12, 0.42), ("clunk", 0.55, 0.14)]
+    if kind == "shovel_stand":
+        return [("cash", 0.45, 0.4)]
+    # la novia del compañero de piso (26-12-2026, Pieces14.ts)
+    if kind == "flat_house" and g("bang"):   # pared, suelo y techo, cada uno con su golpe; al final cae el cuadro
+        w, f, c = (float(x) for x in o["bang"]); return [("thud", w, 0.8), ("rattle", w + 0.05, 0.22, w + 0.45), ("quake", f, 0.6), ("thud", f, 0.6), ("clatter", f + 0.12, 0.2), ("wood_crash", c, 0.62), ("slam", c + 0.42, 0.46), ("clatter", c + 0.7, 0.24)]
+    if kind == "wave_words":
+        if not g("jag"):
+            return [("whoosh", max(0.0, float(g("at", 0.0))), 0.2)]
+        at = float(g("at", 0.0)); return [(("clang", "clink", "clatter")[i % 3], at + i * float(g("step", 0.17)), (0.42, 0.34, 0.3)[i % 3]) for i in range(min(5, len(str(g("text", "")))))]
+    if kind == "spook_tv":
+        off = float(g("off", 1.5)); return [("jingle", 0.0, 0.3), ("beep2", max(0.0, off - 0.9), 0.14), ("beep2", max(0.0, off - 0.6), 0.16), ("tv_off", off, 0.55), ("whoosh", off + 0.28, 0.24)]
+    if kind == "frost":
+        return [("creak", 0.05, 0.18), ("clink", 0.28, 0.24), ("clink", 0.5, 0.18), ("glass", 0.9, 0.12)] if g("rime") else []
+    if kind == "polter":
+        return [("rattle", 0.0, 0.1, None), ("clink", 0.5, 0.2), ("whoosh", 1.2, 0.12), ("clink", 1.9, 0.18), ("clink", 3.1, 0.16)]
+    if kind == "lease_page":
+        return [("paper", 0.0, 0.26, 0.3), ("scribble", float(g("at", 0.35)), 0.46)]
+    if kind == "burst_door" and "shut" in o:   # la cierran
+        at = float(o["shut"]); return [("creak", max(0.0, at - 0.1), 0.24), ("slam", at + 0.33, 0.55)]
+    if kind == "burst_door":
+        at = float(g("at", 0.7)); return [("wood_crash", at, 0.75), ("slam", at + 0.03, 0.5), ("creak", at + 0.42, 0.26)]
+    if kind == "float_bed":
+        return [("creak", 0.1, 0.2), ("clink", 0.34, 0.14), ("clink", 1.1, 0.12)]
+    if kind == "dish_magic":
+        return [("water", 0.0, 0.14, None)] + [("clink", 0.2 + 0.35 * i, 0.2) for i in range(6)]
     return []
 
 
@@ -837,18 +896,49 @@ def kinds_in(bg: str) -> set[str]:
     return {str(pr[0]) for pr in _places().get(bg[5:] if bg.startswith("toon_") else bg, [])}
 
 
+DIG_S, DIG_IN, DIG_UP = 1.25, 0.16, 0.55     # = Tools.ts (spade): vuelta, clava, lanza
+MARK = re.compile(r"^m(\d)([+-][\d.]+)?$")     # = Beat.when
+
+
+def timed(o, marks: list[float] | None):
+    """Las opciones de una pieza con las palabras («m0», «m1+0.2») cambiadas por su segundo (= Beat.when)."""
+    if isinstance(o, dict):
+        return {k: timed(v, marks) for k, v in o.items()}
+    if isinstance(o, list):
+        return [timed(v, marks) for v in o]
+    m = MARK.match(o) if isinstance(o, str) else None
+    if not m:
+        return o
+    i = int(m.group(1)); return (marks[i] if marks and i < len(marks) else 0.4 + 1.1 * i) + float(m.group(2) or 0)
+
+
+def _actors(props: list, dur: float, out: list[Cue]) -> list[Cue]:
+    """Lo que hace la gente que va puesta en el sitio (`actor`): los que cavan, los que gritan de alegría y a quien se le ponen ojos de dólar. Como mucho dos palas: ocho a la vez son ruido."""
+    A = [(pr, pr[4] if len(pr) > 4 and isinstance(pr[4], dict) else {}) for pr in props if str(pr[0]) == "actor"]; got: list[Cue] = []
+    for n, (_, o) in enumerate([q for q in A if q[1].get("pose") == "use" and q[1].get("prop") == "spade"][:2]):
+        T = DIG_S / float(o.get("rate", 1.0)); t = -float(o.get("ph", 0.0)) * T   # el mismo reloj que su pala y su tierra (KitSets.actor)
+        while t < dur:
+            got += [(nm, round(t + u * T, 3), gn) for nm, u, gn in (("crunch", DIG_IN, 0.34 - 0.1 * n), ("whoosh", DIG_UP, 0.13)) if 0.0 <= t + u * T < dur - 0.05]; t += T
+    if sum(1 for _, o in A if o.get("pose") == "cheer") >= 3 and not any(c[0] == "cheer" for c in out):
+        got.append(("cheer", 0.0, 0.26, None))
+    money = [float(st.get("t", 0.0)) for _, o in A for st in (o.get("seq") or []) if st.get("take") == "money_eyes"] + [0.05 for _, o in A if o.get("take") == "money_eyes"]
+    return got + ([("cash", min(money), 0.42)] if money else [])
+
+
 def beat_cues(b: dict, bg: str, dur: float, before: str = "") -> list[Cue]:
     """Todo lo que suena en un beat: sus piezas, su gente, los gestos nuevos y lo que pida el guion (`snd`). `before` = sitio del plano anterior."""
     out: list[Cue] = []; was = kinds_in(before) if before else set()
     if not b.get("mute_set"):
         seen: set[str] = set()
-        for pr in _places().get(bg[5:] if bg.startswith("toon_") else bg, []):
+        props = timed(_places().get(bg[5:] if bg.startswith("toon_") else bg, []), b.get("marks_at"))
+        for pr in props:
             kind, o = str(pr[0]), (pr[4] if len(pr) > 4 and isinstance(pr[4], dict) else {})
             if kind in seen and kind in ("crab", "bag_belt", "suitcase", "home_window", "speaker_stack", "water", "scroller", "cat_push"):
                 continue
             seen.add(kind)
             if kind not in ENTER or kind not in was:
                 out += cues(kind, o, dur)
+        out += _actors(props, dur, out)
     act = str(b.get("crowd") or "").partition(":")[0]
     if act == "stare":
         out.append(("gasp", 0.04, 0.26))

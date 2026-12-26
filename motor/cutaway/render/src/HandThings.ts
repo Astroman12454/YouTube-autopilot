@@ -9,6 +9,7 @@ import * as HP from "./HandProps";
 import * as P26 from "./Props26";
 import * as P27 from "./Props27";
 import * as P28 from "./Props28";
+import * as P30 from "./Props30";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -41,5 +42,6 @@ export const THINGS = {
   // la barbacoa del barrio (Props28.ts, 26-12-2026)
   moving_box: t(0.16, P28.movingBox("EARL")), moving_box_gary: t(0.16, P28.movingBox("GARY", true)), foil_plate: t(0.12, P28.foilPlate), plate_tower: t(0.14, P28.plateTower), salad_bowl: t(0.14, P28.saladBowl("marsh")), salad_plain: t(0.14, P28.saladBowl("plain")), salad_bears: t(0.14, P28.saladBowl("bears")), ice_bag: t(0.13, P28.iceBag), ice_baby: t(0.14, P28.iceBaby),
   mac_tray: t(0.14, P28.macTray(0xe0402e)), mac_tray_blue: t(0.14, P28.macTray(0x2f86d8)), mac_tray_green: t(0.14, P28.macTray(0x2fa866)), hand_fan: t(0.09, P28.handFan), garden_hose: t(0.09, (k, o, sd) => P28.gardenHose(k, o, sd)), reunion_tee: t(0.12, P28.reunionTee),
+  spade: t(0.09, P30.spade), quarter: t(0.09, P30.quarter, { s: 1.15 }),   // la moneda (Props30.ts, 26-12-2026)
 } satisfies Record<string, Thing>;
 export type ThingName = keyof typeof THINGS;

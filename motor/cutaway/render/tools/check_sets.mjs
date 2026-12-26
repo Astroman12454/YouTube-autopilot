@@ -18,7 +18,7 @@ if (args.length && !(args.length === 1 && args[0] === "--base") && !(args.length
   throw new Error("Uso: node tools/check_sets.mjs [--base | --upgrade clay_depth]");
 }
 const here = path.dirname(fileURLToPath(import.meta.url));
-const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true });
+const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "sets-")), "sets.mjs");
 await build({ stdin: { contents: 'export {checkAllSets, initPhysics, TOON_SETS} from "./Toon3D"; export {setUpgrades} from "./upgrades";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", jsx: "automatic" });

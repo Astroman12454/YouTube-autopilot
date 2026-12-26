@@ -1,3 +1,8 @@
 /** Dónde está el protagonista en este fotograma y qué hace: lo que está en el sitio (piezas pegadas a él, objetos con cara, animales) reacciona a él.
  *  `mouth`: dónde tiene la boca ahora mismo (lo que echa por ella sale de ahí: una llamarada, un chorro). `insert`: es un plano de detalle (lo que solo existe de cerca, como el papel en la mano, se enseña ahí). `close` < 1: se arriman (abrazo, puñetazo, choque de manos… con quien es parte del sitio). `skew`: cuánto se va hacia un lado lo que está un metro más atrás que él, por mirar la cámara de lado (0 = de frente). Lo pone Toon3D. */
-export const BEAT = { bt: 0, x: 0, z: 0, on: false, close: 1, skew: 0, insert: false, two: null as number | null /* dónde está el otro */, mouth: null as { x: number; y: number; z: number } | null };
+export const BEAT = { bt: 0, x: 0, z: 0, on: false, close: 1, skew: 0, insert: false, two: null as number | null /* dónde está el otro */, mouth: null as { x: number; y: number; z: number } | null, /** la voz de este fotograma: cuánto abre la boca y quién habla (`main` = el narrador o él) */ open: 0, who: "main", /** cuándo dice la voz las palabras `marks` del beat (s desde que entra el plano) */ marks: [] as number[] };
+const MARK = /^m(\d)([+-][\d.]+)?$/;
+/** CUÁNDO PASA ALGO DENTRO DE UN PLANO LARGO (26-12-2026): un número son segundos desde que entra el plano; `"m0"`, `"m1+0.2"`… la palabra 0, 1… de `marks` del beat (la dice la voz en ese momento), con su retraso. Así el golpe
+ *  cae en su palabra aunque la voz vaya más deprisa o más despacio. Sin voz (hojas de prueba) se reparten solas. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const when = (v: any, d = 0): number => { if (typeof v === "number") return v; if (typeof v !== "string") return d; const m = MARK.exec(v); return m ? (BEAT.marks[+m[1]] ?? 0.4 + 1.1 * +m[1]) + Number(m[2] ?? 0) : Number(v) || d; };

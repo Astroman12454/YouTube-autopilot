@@ -9,7 +9,7 @@ import os from "node:os";
 import { pathToFileURL, fileURLToPath } from "node:url";
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 ? process.argv[i + 1] : d; };
 const here = path.dirname(fileURLToPath(import.meta.url)), only = arg("--only")?.split(","), part = arg("--part")?.split("/").map(Number), MIN = +arg("--min", 0.08), SHOTS = arg("--shots", "0").split(",").map(Number);
-const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true });
+const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "signs-")), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest as R, initPhysics, TOON_SETS} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",

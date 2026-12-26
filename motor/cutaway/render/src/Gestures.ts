@@ -454,6 +454,19 @@ export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: num
     else if (mood === "angry" || mood === "smug" || mood === "neutral") { handTo(q.RA, V(0.2, 0.0, 0.42), 1, k, V(1, 0.2, -0.2)); handTo(q.LA, V(-0.2, 0.02, 0.4), -1, k, V(1, 0.2, -0.2)); }   // manos en la rodilla, concentrado
     else { const y = 0.44 + 0.06 * Math.sin(bt * 9); handTo(q.LA, V(-0.045, y, 0.4), -1, k, V(1, -0.7, 0)); handTo(q.RA, V(0.045, y, 0.4), 1, k, V(1, -0.7, 0)); q.head.rotation.x -= 0.12; }
     return true; },
+  /** A GATAS, BUSCANDO ALGO EN EL SUELO (26-12-2026, la moneda que se cae: «you get down to look for it»): rodillas y manos en el suelo, la cabeza rastreando de un lado a otro; las manos palpan a turnos y
+   *  cada poco levanta la cara. `turn`: hacia dónde mira el cuerpo (sin él, de medio lado). */
+  crawl: ({ p, q, t, bt, e, who, mood }, flat) => {
+    const k = Math.min(1, e), yaw = p.turn ?? ((p.fx ?? 0.5) > 0.55 ? -0.95 : 0.95), w = t * 5.2 + who * 1.7, s = Math.sin(w), drop = q.L.hip.position.y + q.L.knee.position.y - 0.085, c = (bt + (who % 7) * 0.31) % 2.7, alert = mood === "shock" || mood === "scared", up = alert ? 1 : sm((c - 1.55) / 0.2) * (1 - sm((c - 2.35) / 0.25));
+    q.body.rotation.set(0, mix(q.body.rotation.y, yaw, k), 0); q.body.position.set(0, (-drop + 0.014 * Math.abs(s)) * k, 0);
+    ([[q.L, -1], [q.R, 1]] as const).forEach(([l, sd]) => { const a = 0.13 * s * sd * (1 - up); l.hip.rotation.set(a * k, 0, sd * 0.08 * k); l.knee.rotation.set((1.5 - a) * k, 0, 0); flat?.(l.knee, 1.2 * k, l.hip.position.y + l.knee.position.y); });
+    q.torso.rotation.set((1.24 - 0.1 * up) * k, 0, 0.05 * s * k * (1 - up)); q.head.rotation.set((-0.62 - 0.55 * up) * k, 0.34 * noise(t * 0.9, who) * (1 - up) * k, 0.1 * noise(t * 0.7, who + 9) * k);
+    const pat = 1 - up; handToFloor(q, q.LA, -1, 0.08 + 0.13 * s * pat, k, 0.05 + 0.08 * Math.max(0, Math.cos(w)) * pat); handToFloor(q, q.RA, 1, 0.08 - 0.13 * s * pat, k, 0.05 + 0.08 * Math.max(0, -Math.cos(w)) * pat); return true; },
+  /** PATADA (26-12-2026, «you kick the door open»): la rodilla al pecho, la pierna que se estira de golpe hacia delante, un instante clavada y la baja; el cuerpo se echa atrás y los brazos hacen de contrapeso. Da a los 0,3 s. */
+  kick: ({ p, q, t, bt, e }, flat) => {
+    const k = Math.min(1, e), dir = p.turn !== undefined ? 1 : (p.fx ?? 0.5) > 0.55 ? -1 : 1, up = sm(bt / 0.2), hit = sm((bt - 0.23) / 0.07), down = sm((bt - 0.95) / 0.3), a = up * (1 - down), sh = hit * (1 - down), buzz = bt > 0.3 && bt < 0.55 ? 0.02 * Math.sin(t * 60) * (1 - (bt - 0.3) / 0.25) : 0;
+    q.body.rotation.set(0, mix(q.body.rotation.y, p.turn ?? dir * 1.05, k), 0); q.body.position.set(0, -0.03 * a * k, (0.06 * sh - 0.05 * (a - sh)) * k); q.R.hip.rotation.set((-1.75 * a + 0.32 * sh) * k + buzz, 0, 0.06 * a * k); q.R.knee.rotation.set((1.9 * a - 1.78 * sh) * k, 0, 0); q.L.hip.rotation.set(0.1 * a * k, 0, -0.05 * a * k); q.L.knee.rotation.set(0.16 * a * k, 0, 0); flat?.(q.L.knee, -(q.L.hip.rotation.x + q.L.knee.rotation.x), q.L.hip.position.y + q.L.knee.position.y);
+    q.torso.rotation.set((-0.12 * a - 0.24 * sh) * k + buzz, 0, 0); q.head.rotation.set((0.1 * a + 0.2 * sh) * k, 0, 0); handTo(q.LA, V(-0.46, 0.36 + 0.16 * sh, 0.2 - 0.1 * sh), -1, k, V(-0.4, 0.3, 1)); handTo(q.RA, V(0.46, 0.36 + 0.1 * sh, 0.12 - 0.2 * sh), 1, k, V(0.4, 0.3, 1)); return true; },
   /** SALIDA DE VELOCISTA («OLYMPIC SPRINTER» era arrodillarse con los brazos abiertos): manos en el suelo, y al final del plano sube la cadera. */
   ready: ({ p, q, t, bt, e }, flat) => {
     const k = Math.min(1, e), dir = (p.fx ?? 0.5) > 0.62 ? -1 : 1, T = Math.max(0.7, (p.dur ?? 1.9) - 0.5), s = sm((bt - T) / 0.22), tr = 0.006 * Math.sin(t * 44) * s;

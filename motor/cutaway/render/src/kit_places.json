@@ -61951,6 +61951,8493 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#46598c",
+   "floor": "#46598c",
+   "sky": [
+    "#141e46",
+    "#465aa0"
+   ],
+   "horizon": "#465aa0",
+   "name": "ghhear",
+   "desc": "a two-room apartment over a closed laundromat after dark, cut open like a dollhouse: he sits awake in his bed, next door the curtain glows green and a shadow with a bun and a long dress floats by",
+   "props": [
+    [
+     "flat_house",
+     0,
+     0,
+     0,
+     {
+      "lift": 2.6,
+      "sil": "walk"
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.1,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 2.62,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "look",
+        "mood": "confused"
+       },
+       {
+        "t": "m1",
+        "pose": "recoil",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     1.25,
+     0,
+     {
+      "text": "oooOOoh",
+      "from": [
+       -0.12,
+       4.1
+      ],
+      "to": [
+       -2.1,
+       5.050000000000001
+      ],
+      "at": "m1",
+      "size": 0.42,
+      "dur": 1.25,
+      "step": 0.17
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 4.0,
+      "pitch": 0.0,
+      "d": 14.2,
+      "to": {
+       "d": 12.6,
+       "y": 4.1
+      },
+      "T": 6.0,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#46598c",
+   "floor": "#46598c",
+   "sky": [
+    "#141e46",
+    "#465aa0"
+   ],
+   "horizon": "#465aa0",
+   "name": "ghmoan",
+   "desc": "his half of the apartment after dark: big pale letters OoooOOOoooh float out of the wall over his head, he pulls back with his eyes wide open",
+   "props": [
+    [
+     "flat_house",
+     0,
+     0,
+     0,
+     {
+      "lift": 2.6,
+      "sil": "walk",
+      "ph": 2.4
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.1,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 2.62,
+      "pose": "recoil",
+      "mood": "scared"
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     1.25,
+     0,
+     {
+      "text": "OoooOOOooh",
+      "from": [
+       -0.12,
+       4.35
+      ],
+      "to": [
+       -2.25,
+       4.95
+      ],
+      "at": -0.3,
+      "size": 0.56,
+      "dur": 1.3,
+      "step": 0.2,
+      "amp": 0.17
+     }
+    ],
+    [
+     "plano",
+     -0.55,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 4.62,
+      "pitch": 0.0,
+      "d": 8.2,
+      "to": {
+       "d": 7.4
+      },
+      "T": 2.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4f7fb8",
+   "floor": "#8a6a4a",
+   "name": "ghtv",
+   "desc": "his bedroom at night from behind his head: he turns up the volume of the TV and the TV turns itself off, a pale face shows for a second in the black screen",
+   "props": [
+    [
+     "spook_tv",
+     0.0,
+     -2.2,
+     0,
+     {
+      "w": 2.0,
+      "off": "m0"
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.9,
+     3.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry",
+        "prop": "tv_remote"
+       },
+       {
+        "t": "m0+0.3",
+        "pose": "stand",
+        "mood": "shock",
+        "prop": "tv_remote"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     -1.4,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.03,
+      "d": 5.5,
+      "to": {
+       "d": 5.25
+      },
+      "T": 2.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#46598c",
+   "floor": "#46598c",
+   "sky": [
+    "#141e46",
+    "#465aa0"
+   ],
+   "horizon": "#465aa0",
+   "name": "ghchain",
+   "desc": "the two-room apartment after dark cut open like a dollhouse: next door the shadow lifts her arms with chains, CLANK comes out of the wall, he gives the wall a thumbs up",
+   "props": [
+    [
+     "flat_house",
+     0,
+     0,
+     0,
+     {
+      "lift": 2.6,
+      "sil": "chains"
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.1,
+     0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 2.62,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "t": "m0-0.15",
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     1.25,
+     0,
+     {
+      "text": "CLANK",
+      "from": [
+       -0.12,
+       4.35
+      ],
+      "to": [
+       -2.2,
+       4.95
+      ],
+      "at": 0.2,
+      "size": 0.58,
+      "dur": 1.0,
+      "step": 0.17,
+      "jag": true,
+      "c": "#ffd84a",
+      "edge": "#5a2a12"
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     1.3,
+     0,
+     {
+      "text": "CLANK",
+      "from": [
+       -0.12,
+       4.2
+      ],
+      "to": [
+       -2.2,
+       4.7
+      ],
+      "at": 1.35,
+      "size": 0.52,
+      "dur": 1.0,
+      "step": 0.17,
+      "jag": true,
+      "c": "#ffd84a",
+      "edge": "#5a2a12"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 3.8,
+      "pitch": 0.0,
+      "d": 12.2,
+      "to": {
+       "d": 11.5
+      },
+      "T": 2.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fa8d6",
+   "floor": "#8a6a4a",
+   "name": "ghcold",
+   "desc": "his bedroom at night frozen solid: icicles on the headboard, frost on the wall, the thermostat says 12, he shivers in bed and his breath comes out in clouds",
+   "props": [
+    [
+     "bed_front",
+     0,
+     -0.6,
+     0,
+     {
+      "c": "#d6463a",
+      "w": 2.2,
+      "cast": [
+       [
+        "hero",
+        0,
+        "shiver",
+        "scared"
+       ]
+      ],
+      "sy": 0.12
+     }
+    ],
+    [
+     "frost",
+     0,
+     -1.52,
+     0,
+     {
+      "w": 2.3,
+      "y": 1.56
+     }
+    ],
+    [
+     "frost",
+     0,
+     -2.9,
+     0,
+     {
+      "w": 4.2,
+      "y": 3.3,
+      "rime": [
+       4.4,
+       3.0,
+       1.75
+      ]
+     }
+    ],
+    [
+     "thermostat",
+     0.98,
+     -2.92,
+     0,
+     {
+      "y": 2.2,
+      "s": 0.95,
+      "text": "12°"
+     }
+    ],
+    [
+     "breath",
+     0.16,
+     0.05,
+     0,
+     {
+      "y": 1.2,
+      "d": [
+       0.62,
+       0.1,
+       0.3
+      ],
+      "T": 1.35,
+      "r": 0.1
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     -0.6,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.04,
+      "d": 5.6,
+      "to": {
+       "d": 4.9
+      },
+      "T": 2.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2d9a0",
+   "floor": "#c98a5a",
+   "windows": true,
+   "name": "ghkitchen",
+   "desc": "their kitchen in the morning: he talks to his roommate at the table and behind them mugs, plates, a toaster and a milk carton float in the air, nobody notices",
+   "props": [
+    [
+     "kitchen_run",
+     0,
+     -2.6,
+     0,
+     {
+      "w": 4.2
+     }
+    ],
+    [
+     "polter",
+     0,
+     -0.9,
+     0,
+     {
+      "w": 2.1,
+      "h": 2.05
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.9,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "talk",
+        "mood": "confused",
+        "prop": "coffee",
+        "voice": "main"
+       },
+       {
+        "t": "m0",
+        "pose": "drink",
+        "mood": "bored",
+        "prop": "coffee"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.64,
+     0.8,
+     -0.45,
+     {
+      "who": "mocker",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cradle",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-0.1",
+        "pose": "talk",
+        "mood": "love",
+        "voice": "mocker"
+       },
+       {
+        "t": "m1-0.1",
+        "pose": "shrug",
+        "mood": "happy",
+        "voice": "mocker"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.6,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.03,
+      "d": 6.2,
+      "to": {
+       "d": 5.6
+      },
+      "T": 4.5,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2d9a0",
+   "floor": "#c98a5a",
+   "windows": true,
+   "name": "ghlease",
+   "desc": "close-up of the apartment lease: heat, water, parking and MARGARET since 1893, circled in red",
+   "props": [
+    [
+     "kitchen_run",
+     0,
+     -2.6,
+     0,
+     {
+      "w": 4.2
+     }
+    ],
+    [
+     "lease_page",
+     0,
+     0.6,
+     0,
+     {
+      "y": 1.4,
+      "at": 0.12
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.6,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.36,
+      "pitch": 0.0,
+      "d": 5.0,
+      "to": {
+       "y": 1.28,
+       "d": 4.3
+      },
+      "T": 0.7
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#46598c",
+   "floor": "#46598c",
+   "sky": [
+    "#141e46",
+    "#465aa0"
+   ],
+   "horizon": "#465aa0",
+   "name": "ghbang",
+   "desc": "the two-room apartment after dark cut open like a dollhouse: something hits the wall, then the floor and then the roof next door jumps up, he bounces in his bed",
+   "props": [
+    [
+     "flat_house",
+     0,
+     0,
+     0,
+     {
+      "lift": 2.6,
+      "bang": [
+       "m0",
+       "m1",
+       "m2"
+      ],
+      "sil": "walk",
+      "ph": 4.0
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.1,
+     0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 2.62,
+      "hop": [
+       "m0",
+       "m1",
+       "m2"
+      ],
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "bored"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "t": "m1",
+        "pose": "look",
+        "mood": "scared"
+       },
+       {
+        "t": "m2",
+        "pose": "panic",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     1.3,
+     0,
+     {
+      "text": "BAM!",
+      "from": [
+       -0.95,
+       4.75
+      ],
+      "to": [
+       -1.5,
+       4.5
+      ],
+      "at": "m0",
+      "size": 0.62,
+      "dur": 0.8,
+      "row": true,
+      "c": "#ff5a3a",
+      "edge": "#ffffff"
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     1.45,
+     0,
+     {
+      "text": "BAM!",
+      "from": [
+       1.2,
+       2.95
+      ],
+      "to": [
+       1.0,
+       2.1
+      ],
+      "at": "m1",
+      "size": 0.62,
+      "dur": 0.8,
+      "row": true,
+      "c": "#ff5a3a",
+      "edge": "#ffffff"
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     1.45,
+     0,
+     {
+      "text": "BAM!",
+      "from": [
+       1.25,
+       7.15
+      ],
+      "to": [
+       1.1,
+       7.0
+      ],
+      "at": "m2",
+      "size": 0.7,
+      "dur": 0.85,
+      "row": true,
+      "c": "#ff5a3a",
+      "edge": "#ffffff"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 4.0,
+      "pitch": 0.0,
+      "d": 13.4,
+      "still": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a3a72",
+   "floor": "#5a3a34",
+   "name": "ghkick",
+   "desc": "the roommate's bedroom from inside at night: the door with a DO NOT DISTURB sign bursts open and he stands there with the light behind him",
+   "props": [
+    [
+     "burst_door",
+     0,
+     -1.4,
+     0,
+     {
+      "at": "m0+0.12"
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     -2.3,
+     0.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.001,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       },
+       {
+        "t": "m0-0.18",
+        "pose": "kick",
+        "mood": "angry",
+        "turn": 0.22
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     -1.2,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.02,
+      "d": 5.6,
+      "to": {
+       "d": 5.0
+      },
+      "at": 0.4,
+      "T": 0.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a3a72",
+   "floor": "#5a3a34",
+   "name": "ghlair",
+   "desc": "the bedroom next door at night: a four-poster bed floats with candles around it and chains hanging, a pale lady ghost from 1893 with a bun and pearls floats over it next to the roommate, they were playing cards",
+   "props": [
+    [
+     "float_bed",
+     0,
+     -0.6,
+     0,
+     {
+      "up": 0.55
+     }
+    ],
+    [
+     "ghost_portrait",
+     -1.05,
+     -2.55,
+     0.05,
+     {
+      "y": 2.5,
+      "s": 0.72
+     }
+    ],
+    [
+     "candle_float",
+     -1.35,
+     0.2,
+     0,
+     {
+      "y": 1.9,
+      "i": 0
+     }
+    ],
+    [
+     "candle_float",
+     1.4,
+     0.0,
+     0,
+     {
+      "y": 2.2,
+      "i": 1
+     }
+    ],
+    [
+     "candle_float",
+     1.15,
+     -1.4,
+     0,
+     {
+      "y": 2.75,
+      "i": 2
+     }
+    ],
+    [
+     "candle_float",
+     -1.55,
+     -1.6,
+     0,
+     {
+      "y": 1.5,
+      "i": 3
+     }
+    ],
+    [
+     "mist",
+     0,
+     0.9,
+     0,
+     {
+      "w": 5.0
+     }
+    ],
+    [
+     "actor",
+     0.52,
+     0.25,
+     -0.35,
+     {
+      "who": "margaret",
+      "keep": true,
+      "ghost": {
+       "up": 0.5
+      },
+      "pose": "hands_up",
+      "mood": "shock"
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.35,
+     0.35,
+     {
+      "who": "mocker",
+      "keep": true,
+      "y": 0.42,
+      "rock": true,
+      "pose": "recoil",
+      "mood": "shock",
+      "legs": false
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     -0.2,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.02,
+      "d": 6.8,
+      "to": {
+       "d": 6.0
+      },
+      "T": 0.8
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a3a72",
+   "floor": "#5a3a34",
+   "name": "ghlove",
+   "desc": "close-up in the bedroom at night: the roommate looks at the lady ghost with hearts in his eyes, she fixes her bun",
+   "props": [
+    [
+     "float_bed",
+     0,
+     -0.6,
+     0,
+     {
+      "up": 0.55
+     }
+    ],
+    [
+     "ghost_portrait",
+     -1.05,
+     -2.55,
+     0.05,
+     {
+      "y": 2.5,
+      "s": 0.72
+     }
+    ],
+    [
+     "candle_float",
+     -1.35,
+     0.2,
+     0,
+     {
+      "y": 1.9,
+      "i": 0
+     }
+    ],
+    [
+     "candle_float",
+     1.4,
+     0.0,
+     0,
+     {
+      "y": 2.2,
+      "i": 1
+     }
+    ],
+    [
+     "candle_float",
+     1.15,
+     -1.4,
+     0,
+     {
+      "y": 2.75,
+      "i": 2
+     }
+    ],
+    [
+     "candle_float",
+     -1.55,
+     -1.6,
+     0,
+     {
+      "y": 1.5,
+      "i": 3
+     }
+    ],
+    [
+     "mist",
+     0,
+     0.9,
+     0,
+     {
+      "w": 5.0
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     0.35,
+     -0.75,
+     {
+      "who": "margaret",
+      "keep": true,
+      "ghost": {
+       "up": 0.42
+      },
+      "pose": "wave",
+      "mood": "love"
+     }
+    ],
+    [
+     "actor",
+     -0.52,
+     0.3,
+     0.7,
+     {
+      "who": "mocker",
+      "keep": true,
+      "pose": "cradle",
+      "mood": "love",
+      "take": "heart_eyes"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.3,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.62,
+      "pitch": 0.0,
+      "d": 5.2,
+      "to": {
+       "d": 4.7
+      },
+      "T": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a3a72",
+   "floor": "#5a3a34",
+   "name": "ghline",
+   "desc": "close-up in the bedroom at night of the lady ghost: hands on her hips, annoyed, she tells him off",
+   "props": [
+    [
+     "float_bed",
+     0,
+     -0.6,
+     0,
+     {
+      "up": 0.55
+     }
+    ],
+    [
+     "ghost_portrait",
+     -1.05,
+     -2.55,
+     0.05,
+     {
+      "y": 2.5,
+      "s": 0.72
+     }
+    ],
+    [
+     "candle_float",
+     -1.35,
+     0.2,
+     0,
+     {
+      "y": 1.9,
+      "i": 0
+     }
+    ],
+    [
+     "candle_float",
+     1.4,
+     0.0,
+     0,
+     {
+      "y": 2.2,
+      "i": 1
+     }
+    ],
+    [
+     "candle_float",
+     1.15,
+     -1.4,
+     0,
+     {
+      "y": 2.75,
+      "i": 2
+     }
+    ],
+    [
+     "candle_float",
+     -1.55,
+     -1.6,
+     0,
+     {
+      "y": 1.5,
+      "i": 3
+     }
+    ],
+    [
+     "mist",
+     0,
+     0.9,
+     0,
+     {
+      "w": 5.0
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     0.6,
+     0.0,
+     {
+      "who": "margaret",
+      "keep": true,
+      "ghost": {
+       "up": 0.4
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry",
+        "voice": "margaret"
+       },
+       {
+        "t": "m0",
+        "pose": "shrug",
+        "mood": "bored",
+        "voice": "margaret"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.6,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.7,
+      "pitch": 0.0,
+      "d": 3.9,
+      "to": {
+       "d": 3.4
+      },
+      "T": 2.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8c49a",
+   "floor": "#8a6a4a",
+   "name": "ghclose",
+   "desc": "the hallway: he closes the door slowly, turns around to the camera and shrugs",
+   "props": [
+    [
+     "burst_door",
+     0.42,
+     -1.4,
+     0,
+     {
+      "shut": 0.42,
+      "c": "#d8c49a",
+      "door": "#3a6fa8",
+      "glow": "#8fd8ff"
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -2.75,
+     -0.1,
+     {
+      "who": "margaret",
+      "keep": true,
+      "ghost": {
+       "up": 0.3
+      },
+      "pose": "wave",
+      "mood": "happy"
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -0.35,
+     2.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "open_door",
+        "mood": "scared"
+       },
+       {
+        "t": "m0-0.25",
+        "pose": "shrug",
+        "mood": "bored",
+        "ry": 0.05,
+        "voice": "main"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.2,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.02,
+      "d": 5.0,
+      "to": {
+       "d": 4.5
+      },
+      "T": 2.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8a9ad0",
+   "floor": "#c98a5a",
+   "windows": true,
+   "name": "ghdish",
+   "desc": "the kitchen at night: the lady ghost at the sink, plates wash themselves and fly to the rack, he eats cereal happily in front",
+   "props": [
+    [
+     "kitchen_run",
+     0,
+     -1.5,
+     0,
+     {
+      "w": 4.2
+     }
+    ],
+    [
+     "dish_magic",
+     0,
+     -1.25,
+     0,
+     {
+      "sx": -0.35,
+      "rx": 0.85
+     }
+    ],
+    [
+     "actor",
+     -0.8,
+     -0.75,
+     1.1,
+     {
+      "who": "margaret",
+      "keep": true,
+      "ghost": {
+       "up": 0.4
+      },
+      "pose": "use",
+      "prop": "sponge",
+      "mood": "happy"
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     0.9,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "pose": "eat",
+      "prop": "cereal",
+      "mood": "happy"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.2,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.03,
+      "d": 5.6,
+      "to": {
+       "d": 5.1
+      },
+      "T": 2.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#46598c",
+   "floor": "#46598c",
+   "sky": [
+    "#141e46",
+    "#465aa0"
+   ],
+   "horizon": "#465aa0",
+   "name": "ghend",
+   "desc": "the two-room apartment after dark with both rooms open like a dollhouse: he sleeps happily, next door the lady ghost and the roommate dance with candles",
+   "props": [
+    [
+     "flat_house",
+     0,
+     0,
+     0,
+     {
+      "lift": 2.6,
+      "open": true
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.1,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 2.62,
+      "pose": "stand",
+      "mood": "happy"
+     }
+    ],
+    [
+     "actor",
+     1.55,
+     0.35,
+     -0.7,
+     {
+      "who": "margaret",
+      "keep": true,
+      "ghost": {
+       "up": 0.36
+      },
+      "y": 2.6,
+      "pose": "dance",
+      "mood": "love"
+     }
+    ],
+    [
+     "actor",
+     0.78,
+     0.3,
+     0.7,
+     {
+      "who": "mocker",
+      "keep": true,
+      "y": 2.6,
+      "pose": "dance",
+      "mood": "love"
+     }
+    ],
+    [
+     "mist",
+     1.15,
+     0.7,
+     0,
+     {
+      "y": 2.6,
+      "w": 2.0,
+      "n": 5
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 4.0,
+      "pitch": 0.0,
+      "d": 13.0,
+      "still": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#cfcabf",
+   "floor": "#cfcabf",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtdrop",
+   "desc": "a sunny downtown street: he is at a parking meter that says EXPIRED, his red pickup parked behind him, the quarter jumps out of his fingers and lands on his cap",
+   "props": [
+    [
+     "curb_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "storefront",
+     -7.0,
+     -9.6,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#e8a86a",
+      "awning": "#d6262e",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.0,
+     -9.9,
+     0,
+     {
+      "text": "BARBER",
+      "c": "#7cc4b4",
+      "awning": "#2a6ad6",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     7.0,
+     -9.6,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#ef9a8a",
+      "awning": "#2f9a5a",
+      "w": 6
+     }
+    ],
+    [
+     "sink_car",
+     -1.9,
+     -1.05,
+     0,
+     {
+      "d0": 0,
+      "d1": 0
+     }
+    ],
+    [
+     "park_meter",
+     0.62,
+     0.62,
+     -0.12,
+     {}
+    ],
+    [
+     "coin_drop",
+     -0.12,
+     1.05,
+     0.22,
+     {
+      "seq": [
+       {
+        "t": 0,
+        "pose": "panic",
+        "mood": "shock",
+        "voice": "main"
+       },
+       {
+        "t": 0.74,
+        "pose": "look",
+        "mood": "confused",
+        "voice": "main"
+       }
+      ],
+      "from": [
+       0.42,
+       1.42,
+       0.35
+      ]
+     }
+    ],
+    [
+     "actor",
+     2.35,
+     -3.0,
+     -0.5,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "write",
+      "mood": "smug",
+      "prop": "notepad"
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0.8,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.24,
+      "pitch": 0.05,
+      "d": 4.5
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#cfcabf",
+   "floor": "#cfcabf",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtlook",
+   "desc": "the sidewalk seen from the ground: he is on his hands and knees next to his red pickup",
+   "props": [
+    [
+     "curb_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "storefront",
+     -7.0,
+     -9.6,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#e8a86a",
+      "awning": "#d6262e",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.0,
+     -9.9,
+     0,
+     {
+      "text": "BARBER",
+      "c": "#7cc4b4",
+      "awning": "#2a6ad6",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     7.0,
+     -9.6,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#ef9a8a",
+      "awning": "#2f9a5a",
+      "w": 6
+     }
+    ],
+    [
+     "sink_car",
+     -1.9,
+     -1.05,
+     0,
+     {
+      "d0": 0,
+      "d1": 0
+     }
+    ],
+    [
+     "park_meter",
+     1.0,
+     0.75,
+     -0.12,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     1.35,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused",
+      "voice": "main"
+     }
+    ],
+    [
+     "plano",
+     0,
+     1.6,
+     0.12,
+     {
+      "focus": true,
+      "y": 0.72,
+      "pitch": 0.06,
+      "d": 3.3
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#cfcabf",
+   "floor": "#cfcabf",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qttwo",
+   "desc": "the sidewalk from the ground: a man in a suit is on his hands and knees next to him",
+   "props": [
+    [
+     "curb_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "storefront",
+     -7.0,
+     -9.6,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#e8a86a",
+      "awning": "#d6262e",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.0,
+     -9.9,
+     0,
+     {
+      "text": "BARBER",
+      "c": "#7cc4b4",
+      "awning": "#2a6ad6",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     7.0,
+     -9.6,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#ef9a8a",
+      "awning": "#2f9a5a",
+      "w": 6
+     }
+    ],
+    [
+     "sink_car",
+     -1.9,
+     -1.05,
+     0,
+     {
+      "d0": 0,
+      "d1": 0
+     }
+    ],
+    [
+     "park_meter",
+     1.75,
+     0.7,
+     -0.12,
+     {}
+    ],
+    [
+     "actor",
+     -0.5,
+     1.35,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused"
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     1.5,
+     -0.42,
+     {
+      "who": "boss",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused"
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     1.6,
+     0.05,
+     {
+      "focus": true,
+      "y": 0.76,
+      "pitch": 0.06,
+      "d": 3.7
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#cfcabf",
+   "floor": "#cfcabf",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtthree",
+   "desc": "the sidewalk from the ground: now a cop is on his hands and knees too",
+   "props": [
+    [
+     "curb_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "storefront",
+     -7.0,
+     -9.6,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#e8a86a",
+      "awning": "#d6262e",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.0,
+     -9.9,
+     0,
+     {
+      "text": "BARBER",
+      "c": "#7cc4b4",
+      "awning": "#2a6ad6",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     7.0,
+     -9.6,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#ef9a8a",
+      "awning": "#2f9a5a",
+      "w": 6
+     }
+    ],
+    [
+     "sink_car",
+     -1.9,
+     -1.05,
+     0,
+     {
+      "d0": 0,
+      "d1": 0
+     }
+    ],
+    [
+     "park_meter",
+     1.95,
+     0.7,
+     -0.12,
+     {}
+    ],
+    [
+     "actor",
+     0.0,
+     1.0,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused"
+     }
+    ],
+    [
+     "actor",
+     0.78,
+     1.6,
+     -0.3,
+     {
+      "who": "boss",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused"
+     }
+    ],
+    [
+     "actor",
+     -0.78,
+     1.62,
+     0.32,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     1.6,
+     0.0,
+     {
+      "focus": true,
+      "y": 0.88,
+      "pitch": 0.08,
+      "d": 5.5
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#cfcabf",
+   "floor": "#cfcabf",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtgran",
+   "desc": "a grandma crawls right up to the camera looking at the ground through her glasses, everybody else behind her",
+   "props": [
+    [
+     "curb_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "storefront",
+     -7.0,
+     -9.6,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#e8a86a",
+      "awning": "#d6262e",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.0,
+     -9.9,
+     0,
+     {
+      "text": "BARBER",
+      "c": "#7cc4b4",
+      "awning": "#2a6ad6",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     7.0,
+     -9.6,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#ef9a8a",
+      "awning": "#2f9a5a",
+      "w": 6
+     }
+    ],
+    [
+     "sink_car",
+     -1.9,
+     -1.05,
+     0,
+     {
+      "d0": 0,
+      "d1": 0
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     2.75,
+     0.12,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused",
+      "legs": false
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     0.95,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused"
+     }
+    ],
+    [
+     "actor",
+     0.8,
+     1.05,
+     -0.3,
+     {
+      "who": "boss",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused"
+     }
+    ],
+    [
+     "actor",
+     0.1,
+     0.35,
+     0.0,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     2.9,
+     0.06,
+     {
+      "focus": true,
+      "y": 0.86,
+      "pitch": 0.05,
+      "d": 2.75,
+      "to": {
+       "d": 2.35
+      },
+      "T": 0.9
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#cfcabf",
+   "floor": "#cfcabf",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtring",
+   "desc": "the sidewalk from above: seven people on their hands and knees in a circle, looking at nothing",
+   "props": [
+    [
+     "curb_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "storefront",
+     -7.0,
+     -9.6,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#e8a86a",
+      "awning": "#d6262e",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.0,
+     -9.9,
+     0,
+     {
+      "text": "BARBER",
+      "c": "#7cc4b4",
+      "awning": "#2a6ad6",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     7.0,
+     -9.6,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#ef9a8a",
+      "awning": "#2f9a5a",
+      "w": 6
+     }
+    ],
+    [
+     "sink_car",
+     -1.2,
+     -1.05,
+     0,
+     {
+      "d0": 0,
+      "d1": 0
+     }
+    ],
+    [
+     "park_meter",
+     2.3,
+     0.75,
+     -0.12,
+     {}
+    ],
+    [
+     "actor",
+     7.960204194457797e-17,
+     4.2,
+     -3.141592653589793,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused"
+     }
+    ],
+    [
+     "actor",
+     -1.0163809272084388,
+     3.7105367424163536,
+     2.243994752564138,
+     {
+      "who": "boss",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused"
+     }
+    ],
+    [
+     "actor",
+     -1.2674062858363708,
+     2.610722785856791,
+     1.346396851538483,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused"
+     }
+    ],
+    [
+     "actor",
+     -0.5640488608528258,
+     1.728740471726855,
+     0.4487989505128278,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused"
+     }
+    ],
+    [
+     "actor",
+     0.5640488608528254,
+     1.7287404717268549,
+     -0.4487989505128274,
+     {
+      "who": "dad",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused"
+     }
+    ],
+    [
+     "actor",
+     1.2674062858363706,
+     2.6107227858567907,
+     -1.3463968515384825,
+     {
+      "who": "doctor",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused"
+     }
+    ],
+    [
+     "actor",
+     1.016380927208439,
+     3.7105367424163536,
+     -2.243994752564138,
+     {
+      "who": "sister",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused"
+     }
+    ],
+    [
+     "plano",
+     0,
+     2.95,
+     0.0,
+     {
+      "focus": true,
+      "y": 0.3,
+      "pitch": 1.18,
+      "d": 8.2,
+      "to": {
+       "d": 9.6
+      },
+      "T": 1.3,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#cfcabf",
+   "floor": "#cfcabf",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtask",
+   "desc": "face to face on their hands and knees: grandma asks him what they are looking for",
+   "props": [
+    [
+     "curb_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "storefront",
+     -7.0,
+     -9.6,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#e8a86a",
+      "awning": "#d6262e",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.0,
+     -9.9,
+     0,
+     {
+      "text": "BARBER",
+      "c": "#7cc4b4",
+      "awning": "#2a6ad6",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     7.0,
+     -9.6,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#ef9a8a",
+      "awning": "#2f9a5a",
+      "w": 6
+     }
+    ],
+    [
+     "sink_car",
+     -1.9,
+     -1.05,
+     0,
+     {
+      "d0": 0,
+      "d1": 0
+     }
+    ],
+    [
+     "park_meter",
+     2.6,
+     0.7,
+     -0.12,
+     {}
+    ],
+    [
+     "actor",
+     -0.78,
+     1.5,
+     0.95,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused"
+     }
+    ],
+    [
+     "actor",
+     0.72,
+     1.6,
+     -0.95,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused",
+      "voice": "grandma"
+     }
+    ],
+    [
+     "actor",
+     0.05,
+     0.1,
+     0.0,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     1.6,
+     0.0,
+     {
+      "focus": true,
+      "y": 0.88,
+      "pitch": 0.05,
+      "d": 3.4
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#cfcabf",
+   "floor": "#cfcabf",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtmine",
+   "desc": "close-up: on his hands and knees he answers in a low voice, the quarter is stuck on his cap",
+   "props": [
+    [
+     "curb_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "storefront",
+     -7.0,
+     -9.6,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#e8a86a",
+      "awning": "#d6262e",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.0,
+     -9.9,
+     0,
+     {
+      "text": "BARBER",
+      "c": "#7cc4b4",
+      "awning": "#2a6ad6",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     7.0,
+     -9.6,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#ef9a8a",
+      "awning": "#2f9a5a",
+      "w": 6
+     }
+    ],
+    [
+     "sink_car",
+     -1.9,
+     -1.05,
+     0,
+     {
+      "d0": 0,
+      "d1": 0
+     }
+    ],
+    [
+     "park_meter",
+     2.6,
+     0.7,
+     -0.12,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     1.5,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "scared",
+      "voice": "main"
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     0.75,
+     -0.5,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "smug"
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     1.7,
+     0.1,
+     {
+      "focus": true,
+      "y": 0.92,
+      "pitch": 0.04,
+      "d": 2.3
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#cfcabf",
+   "floor": "#cfcabf",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtpass1",
+   "desc": "on the ground, the cop passes it on to the doctor in a whisper",
+   "props": [
+    [
+     "curb_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "storefront",
+     -7.0,
+     -9.6,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#e8a86a",
+      "awning": "#d6262e",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.0,
+     -9.9,
+     0,
+     {
+      "text": "BARBER",
+      "c": "#7cc4b4",
+      "awning": "#2a6ad6",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     7.0,
+     -9.6,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#ef9a8a",
+      "awning": "#2f9a5a",
+      "w": 6
+     }
+    ],
+    [
+     "sink_car",
+     -1.9,
+     -1.05,
+     0,
+     {
+      "d0": 0,
+      "d1": 0
+     }
+    ],
+    [
+     "park_meter",
+     2.6,
+     0.7,
+     -0.12,
+     {}
+    ],
+    [
+     "actor",
+     -0.72,
+     1.5,
+     0.95,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "smug",
+      "voice": "cop"
+     }
+    ],
+    [
+     "actor",
+     0.72,
+     1.55,
+     -0.95,
+     {
+      "who": "doctor",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused"
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     1.6,
+     0.0,
+     {
+      "focus": true,
+      "y": 0.94,
+      "pitch": 0.05,
+      "d": 3.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#cfcabf",
+   "floor": "#cfcabf",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtpass2",
+   "desc": "on the ground, the doctor passes it on to the man in the suit",
+   "props": [
+    [
+     "curb_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "storefront",
+     -7.0,
+     -9.6,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#e8a86a",
+      "awning": "#d6262e",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.0,
+     -9.9,
+     0,
+     {
+      "text": "BARBER",
+      "c": "#7cc4b4",
+      "awning": "#2a6ad6",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     7.0,
+     -9.6,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#ef9a8a",
+      "awning": "#2f9a5a",
+      "w": 6
+     }
+    ],
+    [
+     "sink_car",
+     -1.9,
+     -1.05,
+     0,
+     {
+      "d0": 0,
+      "d1": 0
+     }
+    ],
+    [
+     "park_meter",
+     2.6,
+     0.7,
+     -0.12,
+     {}
+    ],
+    [
+     "actor",
+     -0.72,
+     1.5,
+     0.95,
+     {
+      "who": "doctor",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "shock",
+      "voice": "doctor"
+     }
+    ],
+    [
+     "actor",
+     0.72,
+     1.55,
+     -0.95,
+     {
+      "who": "boss",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "shock"
+     }
+    ],
+    [
+     "plano",
+     0.14,
+     1.6,
+     0.0,
+     {
+      "focus": true,
+      "y": 0.94,
+      "pitch": 0.05,
+      "d": 3.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#cfcabf",
+   "floor": "#cfcabf",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtpass3",
+   "desc": "the man in the suit jumps to his feet with dollar signs in his eyes, everybody looks up at him",
+   "props": [
+    [
+     "curb_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "storefront",
+     -7.0,
+     -9.6,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#e8a86a",
+      "awning": "#d6262e",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.0,
+     -9.9,
+     0,
+     {
+      "text": "BARBER",
+      "c": "#7cc4b4",
+      "awning": "#2a6ad6",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     7.0,
+     -9.6,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#ef9a8a",
+      "awning": "#2f9a5a",
+      "w": 6
+     }
+    ],
+    [
+     "sink_car",
+     -1.9,
+     -1.05,
+     0,
+     {
+      "d0": 0,
+      "d1": 0
+     }
+    ],
+    [
+     "park_meter",
+     2.6,
+     0.7,
+     -0.12,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     1.3,
+     0.0,
+     {
+      "who": "boss",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "crawl",
+        "turn": 0,
+        "mood": "shock"
+       },
+       {
+        "t": 0.16,
+        "pose": "cheer",
+        "mood": "shock",
+        "take": "money_eyes",
+        "voice": "boss"
+       }
+      ],
+      "lead": 0.2
+     }
+    ],
+    [
+     "actor",
+     -1.05,
+     1.7,
+     0.5,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "shock"
+     }
+    ],
+    [
+     "actor",
+     1.08,
+     1.7,
+     -0.5,
+     {
+      "who": "doctor",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "shock"
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     2.55,
+     2.6,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "shock"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     1.4,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.0,
+      "d": 4.3,
+      "to": {
+       "y": 1.42,
+       "d": 3.2
+      },
+      "at": 0.15,
+      "T": 0.4
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#cfcabf",
+   "floor": "#cfcabf",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtshov",
+   "desc": "the sidewalk full of holes: the cop, the man in the suit, grandma, the doctor and dad dig like crazy, dirt flies everywhere, he stands in the middle in a panic",
+   "props": [
+    [
+     "curb_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "storefront",
+     -7.0,
+     -9.6,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#e8a86a",
+      "awning": "#d6262e",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.0,
+     -9.9,
+     0,
+     {
+      "text": "BARBER",
+      "c": "#7cc4b4",
+      "awning": "#2a6ad6",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     7.0,
+     -9.6,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#ef9a8a",
+      "awning": "#2f9a5a",
+      "w": 6
+     }
+    ],
+    [
+     "sink_car",
+     -2.3,
+     -1.05,
+     0,
+     {
+      "d0": 0.12,
+      "d1": 0.12
+     }
+    ],
+    [
+     "pit",
+     -1.05,
+     1.5,
+     0,
+     {
+      "r": 0.6,
+      "seed": 4
+     }
+    ],
+    [
+     "pit",
+     1.08,
+     1.42,
+     0,
+     {
+      "r": 0.6,
+      "seed": 13
+     }
+    ],
+    [
+     "pit",
+     0.72,
+     -0.6,
+     0,
+     {
+      "r": 0.7,
+      "seed": 4,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "pit",
+     0.7,
+     3.0,
+     0,
+     {
+      "r": 0.55,
+      "seed": 15
+     }
+    ],
+    [
+     "pit",
+     -0.72,
+     3.1,
+     0,
+     {
+      "r": 0.55,
+      "seed": 5
+     }
+    ],
+    [
+     "actor",
+     -1.05,
+     1.45,
+     0.5,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "use",
+      "prop": "spade",
+      "mood": "happy",
+      "y": -0.34,
+      "ph": 0.13
+     }
+    ],
+    [
+     "actor",
+     1.08,
+     1.38,
+     -0.5,
+     {
+      "who": "boss",
+      "keep": true,
+      "pose": "use",
+      "prop": "spade",
+      "mood": "happy",
+      "y": -0.34,
+      "ph": 0.62
+     }
+    ],
+    [
+     "actor",
+     0.7,
+     2.95,
+     -0.7,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "use",
+      "prop": "spade",
+      "mood": "happy",
+      "y": -0.34,
+      "ph": 0.2
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     3.05,
+     0.7,
+     {
+      "who": "dad",
+      "keep": true,
+      "pose": "use",
+      "prop": "spade",
+      "mood": "happy",
+      "y": -0.34,
+      "ph": 0.13
+     }
+    ],
+    [
+     "actor",
+     0.72,
+     -0.65,
+     -0.1,
+     {
+      "who": "doctor",
+      "keep": true,
+      "pose": "use",
+      "prop": "spade",
+      "mood": "happy",
+      "y": -0.34,
+      "ph": 0.43
+     }
+    ],
+    [
+     "dirt_spray",
+     -1.05,
+     1.45,
+     0,
+     {
+      "v": [
+       -0.7,
+       0.1
+      ],
+      "seed": 9,
+      "ph": 0.13
+     }
+    ],
+    [
+     "dirt_spray",
+     1.08,
+     1.38,
+     0,
+     {
+      "v": [
+       0.7,
+       0.1
+      ],
+      "seed": 19,
+      "ph": 0.62
+     }
+    ],
+    [
+     "dirt_spray",
+     0.7,
+     2.95,
+     0,
+     {
+      "v": [
+       0.7,
+       0.3
+      ],
+      "seed": 31,
+      "ph": 0.2
+     }
+    ],
+    [
+     "dirt_spray",
+     -0.72,
+     3.05,
+     0,
+     {
+      "v": [
+       -0.7,
+       0.3
+      ],
+      "seed": 25,
+      "ph": 0.13
+     }
+    ],
+    [
+     "dirt_spray",
+     0.72,
+     -0.6,
+     0,
+     {
+      "v": [
+       0.5,
+       -0.4
+      ],
+      "seed": 3,
+      "ph": 0.52
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     1.0,
+     0.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "panic",
+      "mood": "shock"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     1.6,
+     0.0,
+     {
+      "focus": true,
+      "y": 0.98,
+      "pitch": 0.27,
+      "d": 7.4
+     }
+    ],
+    [
+     "cone",
+     -2.55,
+     2.0
+    ],
+    [
+     "cone",
+     2.5,
+     2.3
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#cfcabf",
+   "floor": "#cfcabf",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qthoe",
+   "desc": "a big yellow excavator tears up the street and his red pickup sinks into the hole",
+   "props": [
+    [
+     "curb_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "storefront",
+     -7.0,
+     -9.6,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#e8a86a",
+      "awning": "#d6262e",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.0,
+     -9.9,
+     0,
+     {
+      "text": "BARBER",
+      "c": "#7cc4b4",
+      "awning": "#2a6ad6",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     7.0,
+     -9.6,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#ef9a8a",
+      "awning": "#2f9a5a",
+      "w": 6
+     }
+    ],
+    [
+     "pit",
+     -0.7,
+     -1.0,
+     0,
+     {
+      "r": 2.0,
+      "q": 0.5,
+      "seed": 4,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "sink_car",
+     -1.0,
+     -1.05,
+     0,
+     {
+      "d0": 0.1,
+      "d1": 1.05,
+      "T": 1.1,
+      "at": 0.0
+     }
+    ],
+    [
+     "hoe_works",
+     2.5,
+     -3.7,
+     2.75,
+     {}
+    ],
+    [
+     "actor",
+     0.62,
+     1.75,
+     -2.75,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "recoil",
+      "mood": "shock"
+     }
+    ],
+    [
+     "pit",
+     -0.95,
+     1.9,
+     0,
+     {
+      "r": 0.55,
+      "seed": 2
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     1.85,
+     0.5,
+     {
+      "who": "boss",
+      "keep": true,
+      "pose": "use",
+      "prop": "spade",
+      "mood": "happy",
+      "y": -0.34,
+      "ph": 0.0
+     }
+    ],
+    [
+     "dirt_spray",
+     -0.95,
+     1.85,
+     0,
+     {
+      "v": [
+       -0.7,
+       0.2
+      ],
+      "seed": 13,
+      "ph": 0.0
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.0,
+     0.0,
+     {
+      "focus": true,
+      "depth": 5.5,
+      "y": 1.35,
+      "pitch": 0.17,
+      "d": 8.2,
+      "to": {
+       "d": 7.6
+      },
+      "T": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#cfcabf",
+   "floor": "#cfcabf",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtcents",
+   "desc": "he stands on a pile of dirt and shouts through a megaphone at everybody with shovels",
+   "props": [
+    [
+     "curb_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "storefront",
+     -7.0,
+     -9.6,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#e8a86a",
+      "awning": "#d6262e",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.0,
+     -9.9,
+     0,
+     {
+      "text": "BARBER",
+      "c": "#7cc4b4",
+      "awning": "#2a6ad6",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     7.0,
+     -9.6,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#ef9a8a",
+      "awning": "#2f9a5a",
+      "w": 6
+     }
+    ],
+    [
+     "pit",
+     -1.6,
+     -1.0,
+     0,
+     {
+      "r": 2.0,
+      "q": 0.5,
+      "seed": 4,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "sink_car",
+     -1.9,
+     -1.05,
+     0,
+     {
+      "d0": 1.05,
+      "d1": 1.05
+     }
+    ],
+    [
+     "dirt_pile",
+     0,
+     1.0,
+     0,
+     {
+      "r": 1.15,
+      "h": 0.62
+     }
+    ],
+    [
+     "actor",
+     0,
+     1.0,
+     0.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "point",
+      "mood": "angry",
+      "prop": "megaphone",
+      "y": 0.58,
+      "voice": "main"
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     2.5,
+     2.9,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "stand",
+      "mood": "confused",
+      "prop": "spade"
+     }
+    ],
+    [
+     "actor",
+     0.74,
+     2.55,
+     -2.9,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "stand",
+      "mood": "confused",
+      "prop": "spade"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     1.2,
+     0.0,
+     {
+      "focus": true,
+      "depth": 3.0,
+      "y": 1.45,
+      "pitch": 0.02,
+      "d": 5.4
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#cfcabf",
+   "floor": "#cfcabf",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtchest",
+   "desc": "dad and grandma with shovels in their hands and dollar signs in their eyes",
+   "props": [
+    [
+     "curb_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "storefront",
+     -7.0,
+     -9.6,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#e8a86a",
+      "awning": "#d6262e",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.0,
+     -9.9,
+     0,
+     {
+      "text": "BARBER",
+      "c": "#7cc4b4",
+      "awning": "#2a6ad6",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     7.0,
+     -9.6,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#ef9a8a",
+      "awning": "#2f9a5a",
+      "w": 6
+     }
+    ],
+    [
+     "hoe_works",
+     3.6,
+     -3.4,
+     2.75,
+     {}
+    ],
+    [
+     "pit",
+     -0.5,
+     1.45,
+     0,
+     {
+      "r": 0.52,
+      "seed": 2
+     }
+    ],
+    [
+     "pit",
+     0.52,
+     1.5,
+     0,
+     {
+      "r": 0.52,
+      "seed": 9
+     }
+    ],
+    [
+     "actor",
+     -0.46,
+     1.4,
+     0.2,
+     {
+      "who": "dad",
+      "keep": true,
+      "pose": "cheer",
+      "mood": "shock",
+      "y": -0.2,
+      "take": "money_eyes",
+      "voice": "dad",
+      "prop": "spade"
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     1.5,
+     -0.2,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "cheer",
+      "mood": "happy",
+      "y": -0.12,
+      "take": "money_eyes",
+      "prop": "spade"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     1.5,
+     0.0,
+     {
+      "focus": true,
+      "depth": 3.0,
+      "y": 1.34,
+      "pitch": 0.0,
+      "d": 5.0,
+      "to": {
+       "d": 4.3
+      },
+      "T": 0.35
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#cfcabf",
+   "floor": "#cfcabf",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtchest2",
+   "desc": "everybody in the street jumps for joy with their shovels in the air",
+   "props": [
+    [
+     "curb_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "storefront",
+     -7.0,
+     -9.6,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#e8a86a",
+      "awning": "#d6262e",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.0,
+     -9.9,
+     0,
+     {
+      "text": "BARBER",
+      "c": "#7cc4b4",
+      "awning": "#2a6ad6",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     7.0,
+     -9.6,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#ef9a8a",
+      "awning": "#2f9a5a",
+      "w": 6
+     }
+    ],
+    [
+     "sink_car",
+     -2.6,
+     -1.05,
+     0,
+     {
+      "d0": 1.05,
+      "d1": 1.05
+     }
+    ],
+    [
+     "pit",
+     -1.05,
+     1.5,
+     0,
+     {
+      "r": 0.6,
+      "seed": 4
+     }
+    ],
+    [
+     "pit",
+     1.08,
+     1.42,
+     0,
+     {
+      "r": 0.6,
+      "seed": 13
+     }
+    ],
+    [
+     "pit",
+     0.72,
+     -0.6,
+     0,
+     {
+      "r": 0.7,
+      "seed": 4,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "pit",
+     0.7,
+     3.0,
+     0,
+     {
+      "r": 0.55,
+      "seed": 15
+     }
+    ],
+    [
+     "pit",
+     -0.72,
+     3.1,
+     0,
+     {
+      "r": 0.55,
+      "seed": 5
+     }
+    ],
+    [
+     "actor",
+     -1.2,
+     1.0,
+     0.3,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "cheer",
+      "mood": "happy",
+      "prop": "spade",
+      "y": 0.001
+     }
+    ],
+    [
+     "actor",
+     1.2,
+     0.95,
+     -0.3,
+     {
+      "who": "boss",
+      "keep": true,
+      "pose": "cheer",
+      "mood": "happy",
+      "prop": "spade",
+      "y": 0.001
+     }
+    ],
+    [
+     "actor",
+     0.8,
+     2.5,
+     -0.2,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "cheer",
+      "mood": "happy",
+      "prop": "spade",
+      "voice": "grandma",
+      "y": 0.001
+     }
+    ],
+    [
+     "actor",
+     -0.8,
+     2.55,
+     0.2,
+     {
+      "who": "dad",
+      "keep": true,
+      "pose": "cheer",
+      "mood": "happy",
+      "y": 0.001
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     0.0,
+     -0.1,
+     {
+      "who": "doctor",
+      "keep": true,
+      "pose": "cheer",
+      "mood": "happy",
+      "prop": "spade",
+      "y": 0.001
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     -0.05,
+     0.1,
+     {
+      "who": "sister",
+      "keep": true,
+      "pose": "cheer",
+      "mood": "happy",
+      "prop": "spade",
+      "y": 0.001
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     1.75,
+     0.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "facepalm",
+      "mood": "sad"
+     }
+    ],
+    [
+     "gold_flag",
+     -1.6,
+     -0.6
+    ],
+    [
+     "plano",
+     0.0,
+     1.7,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.15,
+      "d": 7.4
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#cfcabf",
+   "floor": "#cfcabf",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtstreet",
+   "desc": "the whole street is one long trench full of people digging, the excavator works, the red pickup is upside down in the hole",
+   "props": [
+    [
+     "curb_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "storefront",
+     -7.0,
+     -9.6,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#e8a86a",
+      "awning": "#d6262e",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.0,
+     -9.9,
+     0,
+     {
+      "text": "BARBER",
+      "c": "#7cc4b4",
+      "awning": "#2a6ad6",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     7.0,
+     -9.6,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#ef9a8a",
+      "awning": "#2f9a5a",
+      "w": 6
+     }
+    ],
+    [
+     "pit",
+     -1.3,
+     -1.6,
+     0,
+     {
+      "r": 2.6,
+      "q": 0.46,
+      "seed": 9,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "pit",
+     3.4,
+     -1.9,
+     0,
+     {
+      "r": 1.9,
+      "q": 0.5,
+      "seed": 5,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "sink_car",
+     -2.1,
+     -1.05,
+     0,
+     {
+      "d0": 0.95,
+      "d1": 0.95
+     }
+    ],
+    [
+     "hoe_works",
+     3.7,
+     -3.3,
+     2.6,
+     {}
+    ],
+    [
+     "dirt_pile",
+     -3.4,
+     1.4,
+     0,
+     {
+      "r": 1.0,
+      "h": 0.8,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     2.9,
+     1.6,
+     0,
+     {
+      "r": 0.9,
+      "h": 0.7
+     }
+    ],
+    [
+     "pit",
+     -1.4,
+     1.9,
+     0,
+     {
+      "r": 0.72,
+      "seed": 5
+     }
+    ],
+    [
+     "pit",
+     0.35,
+     1.2,
+     0,
+     {
+      "r": 0.72,
+      "seed": 7
+     }
+    ],
+    [
+     "pit",
+     1.5,
+     2.6,
+     0,
+     {
+      "r": 0.72,
+      "seed": 19
+     }
+    ],
+    [
+     "pit",
+     -0.4,
+     3.6,
+     0,
+     {
+      "r": 0.7,
+      "seed": 9
+     }
+    ],
+    [
+     "actor",
+     -1.4,
+     1.85,
+     0.4,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "use",
+      "prop": "spade",
+      "mood": "happy",
+      "y": -0.34,
+      "ph": 0.66
+     }
+    ],
+    [
+     "actor",
+     0.35,
+     1.15,
+     0.0,
+     {
+      "who": "doctor",
+      "keep": true,
+      "pose": "use",
+      "prop": "spade",
+      "mood": "happy",
+      "y": -0.34,
+      "ph": 0.48
+     }
+    ],
+    [
+     "actor",
+     1.5,
+     2.55,
+     -0.5,
+     {
+      "who": "boss",
+      "keep": true,
+      "pose": "use",
+      "prop": "spade",
+      "mood": "happy",
+      "y": -0.34,
+      "ph": 0.39
+     }
+    ],
+    [
+     "actor",
+     -0.4,
+     3.55,
+     0.3,
+     {
+      "who": "dad",
+      "keep": true,
+      "pose": "use",
+      "prop": "spade",
+      "mood": "happy",
+      "y": -0.34,
+      "ph": 0.26
+     }
+    ],
+    [
+     "actor",
+     0.4,
+     -1.5,
+     0.2,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "use",
+      "prop": "spade",
+      "mood": "happy",
+      "y": -0.5,
+      "ph": 0.37
+     }
+    ],
+    [
+     "dirt_spray",
+     -1.4,
+     1.85,
+     0,
+     {
+      "v": [
+       -0.9,
+       0.2
+      ],
+      "seed": 11,
+      "ph": 0.66
+     }
+    ],
+    [
+     "dirt_spray",
+     0.35,
+     1.15,
+     0,
+     {
+      "v": [
+       0.7,
+       0.2
+      ],
+      "seed": 13,
+      "ph": 0.48
+     }
+    ],
+    [
+     "dirt_spray",
+     1.5,
+     2.55,
+     0,
+     {
+      "v": [
+       0.9,
+       0.2
+      ],
+      "seed": 31,
+      "ph": 0.39
+     }
+    ],
+    [
+     "dirt_spray",
+     -0.4,
+     3.55,
+     0,
+     {
+      "v": [
+       -0.8,
+       0.3
+      ],
+      "seed": 31,
+      "ph": 0.26
+     }
+    ],
+    [
+     "dirt_spray",
+     0.4,
+     -1.5,
+     0,
+     {
+      "v": [
+       0.6,
+       0.3
+      ],
+      "seed": 13,
+      "ph": 0.37
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.9,
+     0.12,
+     {
+      "focus": true,
+      "depth": 5.0,
+      "y": 0.5,
+      "pitch": 0.5,
+      "d": 8.6,
+      "to": {
+       "d": 10.6,
+       "pitch": 0.6
+      },
+      "T": 1.1
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#59606d",
+   "floor": "#59606d",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtblock",
+   "desc": "the whole neighborhood from the sky: every block and every street is full of holes, little houses fall in",
+   "props": [
+    [
+     "dig_city",
+     0,
+     0,
+     0,
+     {
+      "n": 6
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.4,
+     0.42,
+     {
+      "focus": true,
+      "depth": 90,
+      "y": 0.2,
+      "pitch": 0.9,
+      "d": 9.5,
+      "to": {
+       "d": 17.0
+      },
+      "T": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#6cb84a",
+   "floor": "#6cb84a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtgpa",
+   "desc": "an old cemetery on a green hill: they dug up a coffin and Grandpa, a skeleton with a hat, glasses and a bow tie, sits up and waves",
+   "props": [
+    [
+     "gravestone",
+     -2.4,
+     -1.9,
+     0.1,
+     {}
+    ],
+    [
+     "gravestone",
+     2.3,
+     -2.1,
+     -0.1,
+     {}
+    ],
+    [
+     "gravestone",
+     0.2,
+     -3.4,
+     0,
+     {}
+    ],
+    [
+     "gravestone",
+     -1.0,
+     -5.0,
+     0.1,
+     {}
+    ],
+    [
+     "gravestone",
+     3.4,
+     -4.4,
+     -0.1,
+     {}
+    ],
+    [
+     "tree",
+     -4.2,
+     -6.0,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     4.6,
+     -7.2,
+     0,
+     {}
+    ],
+    [
+     "fence",
+     0,
+     -8.6,
+     0,
+     {
+      "w": 14
+     }
+    ],
+    [
+     "pit",
+     0.0,
+     1.0,
+     0,
+     {
+      "r": 1.55,
+      "q": 0.62,
+      "seed": 3,
+      "chunks": false
+     }
+    ],
+    [
+     "grandpa_box",
+     0.0,
+     1.0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -1.14,
+     0.5,
+     0.6,
+     {
+      "who": "dad",
+      "keep": true,
+      "pose": "recoil",
+      "mood": "shock"
+     }
+    ],
+    [
+     "actor",
+     1.18,
+     0.45,
+     -0.6,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "recoil",
+      "mood": "shock"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     1.0,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.16,
+      "d": 6.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#6cb84a",
+   "floor": "#6cb84a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtgpa2",
+   "desc": "at the cemetery they close Grandpa's coffin and his bony hand gives a thumbs up",
+   "props": [
+    [
+     "gravestone",
+     -2.4,
+     -1.9,
+     0.1,
+     {}
+    ],
+    [
+     "gravestone",
+     2.3,
+     -2.1,
+     -0.1,
+     {}
+    ],
+    [
+     "gravestone",
+     0.2,
+     -3.4,
+     0,
+     {}
+    ],
+    [
+     "gravestone",
+     -1.0,
+     -5.0,
+     0.1,
+     {}
+    ],
+    [
+     "gravestone",
+     3.4,
+     -4.4,
+     -0.1,
+     {}
+    ],
+    [
+     "tree",
+     -4.2,
+     -6.0,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     4.6,
+     -7.2,
+     0,
+     {}
+    ],
+    [
+     "fence",
+     0,
+     -8.6,
+     0,
+     {
+      "w": 14
+     }
+    ],
+    [
+     "pit",
+     0.0,
+     1.0,
+     0,
+     {
+      "r": 1.55,
+      "q": 0.62,
+      "seed": 3,
+      "chunks": false
+     }
+    ],
+    [
+     "grandpa_box",
+     0.0,
+     1.0,
+     0,
+     {
+      "shut": 0.34
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     -0.1,
+     0.35,
+     {
+      "who": "dad",
+      "keep": true,
+      "pose": "stand",
+      "mood": "sad",
+      "voice": "dad"
+     }
+    ],
+    [
+     "actor",
+     0.24,
+     -0.15,
+     -0.2,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "salute",
+      "mood": "sad"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     1.0,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.14,
+      "d": 5.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#8fd06a",
+   "floor": "#8fd06a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtohio",
+   "desc": "the map of Ohio from the sky: a giant hole in the exact shape of the state, OHIO WAS HERE at the bottom, tiny excavators on the edge",
+   "props": [
+    [
+     "ohio_pit",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     -0.3,
+     0.1,
+     0.0,
+     {
+      "focus": true,
+      "depth": 90,
+      "y": 1.5,
+      "pitch": 1.05,
+      "d": 14.0,
+      "to": {
+       "d": 21.5
+      },
+      "T": 1.0
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtoil",
+   "desc": "a giant hole in the ground: black oil shoots up into the sky, the diggers around it are not impressed",
+   "props": [
+    [
+     "hoe_works",
+     5.2,
+     -6.4,
+     2.6,
+     {
+      "ph": 1.0
+     }
+    ],
+    [
+     "dirt_pile",
+     -4.6,
+     -4.2,
+     0,
+     {
+      "r": 1.8,
+      "h": 1.4,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     3.4,
+     -3.6,
+     0,
+     {
+      "r": 1.4,
+      "h": 1.0,
+      "seed": 3
+     }
+    ],
+    [
+     "tilt",
+     -6.4,
+     -12.6,
+     0.1,
+     {
+      "of": "storefront",
+      "rz": 0.16,
+      "y": -1.4,
+      "with": {
+       "text": "BAKERY",
+       "c": "#e8a86a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     1.6,
+     -13.4,
+     0,
+     {
+      "of": "storefront",
+      "rz": -0.12,
+      "y": -2.0,
+      "with": {
+       "text": "BARBER",
+       "c": "#7cc4b4",
+       "awning": "#2a6ad6",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "pit",
+     0,
+     -0.3,
+     0,
+     {
+      "r": 0.95,
+      "seed": 2,
+      "chunks": false
+     }
+    ],
+    [
+     "oil_gush",
+     0,
+     -0.3,
+     0,
+     {
+      "h": 3.0
+     }
+    ],
+    [
+     "actor",
+     -1.08,
+     0.9,
+     0.5,
+     {
+      "who": "boss",
+      "keep": true,
+      "pose": "stand",
+      "mood": "bored",
+      "prop": "spade"
+     }
+    ],
+    [
+     "actor",
+     1.1,
+     0.9,
+     -0.5,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "stand",
+      "mood": "bored",
+      "prop": "spade"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.2,
+     0.0,
+     {
+      "focus": true,
+      "depth": 3.0,
+      "y": 1.75,
+      "pitch": 0.02,
+      "d": 8.0
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtoilq",
+   "desc": "grandma, covered in drops of oil, asks a question with the black fountain behind her",
+   "props": [
+    [
+     "hoe_works",
+     5.2,
+     -6.4,
+     2.6,
+     {
+      "ph": 1.0
+     }
+    ],
+    [
+     "dirt_pile",
+     -4.6,
+     -4.2,
+     0,
+     {
+      "r": 1.8,
+      "h": 1.4,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     3.4,
+     -3.6,
+     0,
+     {
+      "r": 1.4,
+      "h": 1.0,
+      "seed": 3
+     }
+    ],
+    [
+     "tilt",
+     -6.4,
+     -12.6,
+     0.1,
+     {
+      "of": "storefront",
+      "rz": 0.16,
+      "y": -1.4,
+      "with": {
+       "text": "BAKERY",
+       "c": "#e8a86a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     1.6,
+     -13.4,
+     0,
+     {
+      "of": "storefront",
+      "rz": -0.12,
+      "y": -2.0,
+      "with": {
+       "text": "BARBER",
+       "c": "#7cc4b4",
+       "awning": "#2a6ad6",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "pit",
+     0.35,
+     -1.4,
+     0,
+     {
+      "r": 0.95,
+      "seed": 3,
+      "chunks": false
+     }
+    ],
+    [
+     "oil_gush",
+     0.35,
+     -1.4,
+     0,
+     {
+      "h": 3.0
+     }
+    ],
+    [
+     "actor",
+     -0.52,
+     1.4,
+     0.35,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "shrug",
+      "mood": "confused",
+      "voice": "grandma"
+     }
+    ],
+    [
+     "actor",
+     0.66,
+     1.2,
+     -0.5,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "stand",
+      "mood": "bored",
+      "prop": "spade"
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     1.3,
+     0.0,
+     {
+      "focus": true,
+      "depth": 4.5,
+      "y": 1.36,
+      "pitch": 0.02,
+      "d": 5.0
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtoilno",
+   "desc": "the cop drops a traffic cone on top of the oil fountain and it stops",
+   "props": [
+    [
+     "hoe_works",
+     5.2,
+     -6.4,
+     2.6,
+     {
+      "ph": 1.0
+     }
+    ],
+    [
+     "dirt_pile",
+     -4.6,
+     -4.2,
+     0,
+     {
+      "r": 1.8,
+      "h": 1.4,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     3.4,
+     -3.6,
+     0,
+     {
+      "r": 1.4,
+      "h": 1.0,
+      "seed": 3
+     }
+    ],
+    [
+     "tilt",
+     -6.4,
+     -12.6,
+     0.1,
+     {
+      "of": "storefront",
+      "rz": 0.16,
+      "y": -1.4,
+      "with": {
+       "text": "BAKERY",
+       "c": "#e8a86a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     1.6,
+     -13.4,
+     0,
+     {
+      "of": "storefront",
+      "rz": -0.12,
+      "y": -2.0,
+      "with": {
+       "text": "BARBER",
+       "c": "#7cc4b4",
+       "awning": "#2a6ad6",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "pit",
+     0.0,
+     0.2,
+     0,
+     {
+      "r": 0.85,
+      "seed": 2,
+      "chunks": false
+     }
+    ],
+    [
+     "oil_gush",
+     0.0,
+     0.2,
+     0,
+     {
+      "h": 2.6,
+      "plug": 0.42
+     }
+    ],
+    [
+     "actor",
+     0.86,
+     0.75,
+     -0.6,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "shake_head",
+      "mood": "bored",
+      "voice": "cop"
+     }
+    ],
+    [
+     "actor",
+     -0.88,
+     0.8,
+     0.55,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "stand",
+      "mood": "sad"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.4,
+     0.0,
+     {
+      "focus": true,
+      "depth": 3.0,
+      "y": 1.16,
+      "pitch": 0.06,
+      "d": 7.0
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtrex",
+   "desc": "at the bottom of the big hole: a T. rex skeleton sticks out of the ground, the diggers look at it",
+   "props": [
+    [
+     "hoe_works",
+     5.2,
+     -6.4,
+     2.6,
+     {
+      "ph": 1.0
+     }
+    ],
+    [
+     "dirt_pile",
+     -4.6,
+     -4.2,
+     0,
+     {
+      "r": 1.8,
+      "h": 1.4,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     3.4,
+     -3.6,
+     0,
+     {
+      "r": 1.4,
+      "h": 1.0,
+      "seed": 3
+     }
+    ],
+    [
+     "tilt",
+     -6.4,
+     -12.6,
+     0.1,
+     {
+      "of": "storefront",
+      "rz": 0.16,
+      "y": -1.4,
+      "with": {
+       "text": "BAKERY",
+       "c": "#e8a86a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     1.6,
+     -13.4,
+     0,
+     {
+      "of": "storefront",
+      "rz": -0.12,
+      "y": -2.0,
+      "with": {
+       "text": "BARBER",
+       "c": "#7cc4b4",
+       "awning": "#2a6ad6",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "pit",
+     0.4,
+     -1.2,
+     0,
+     {
+      "r": 2.5,
+      "q": 0.5,
+      "seed": 7,
+      "chunks": false
+     }
+    ],
+    [
+     "tilt",
+     0.2,
+     -1.2,
+     0,
+     {
+      "of": "dino",
+      "story": true,
+      "y": -0.75,
+      "with": {
+       "text": " "
+      }
+     }
+    ],
+    [
+     "actor",
+     2.02,
+     1.15,
+     -2.75,
+     {
+      "who": "doctor",
+      "keep": true,
+      "pose": "point",
+      "mood": "shock"
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     1.35,
+     2.75,
+     {
+      "who": "dad",
+      "keep": true,
+      "pose": "stand",
+      "mood": "bored",
+      "prop": "spade"
+     }
+    ],
+    [
+     "plano",
+     1.2,
+     0.0,
+     0.0,
+     {
+      "focus": true,
+      "depth": 4.0,
+      "y": 1.55,
+      "pitch": 0.0,
+      "d": 9.4,
+      "to": {
+       "y": 1.7,
+       "d": 8.4
+      },
+      "T": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtrexq",
+   "desc": "grandma looks at a huge dinosaur tooth through a magnifying glass, the skull right behind her",
+   "props": [
+    [
+     "hoe_works",
+     5.2,
+     -6.4,
+     2.6,
+     {
+      "ph": 1.0
+     }
+    ],
+    [
+     "dirt_pile",
+     -4.6,
+     -4.2,
+     0,
+     {
+      "r": 1.8,
+      "h": 1.4,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     3.4,
+     -3.6,
+     0,
+     {
+      "r": 1.4,
+      "h": 1.0,
+      "seed": 3
+     }
+    ],
+    [
+     "tilt",
+     -6.4,
+     -12.6,
+     0.1,
+     {
+      "of": "storefront",
+      "rz": 0.16,
+      "y": -1.4,
+      "with": {
+       "text": "BAKERY",
+       "c": "#e8a86a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     1.6,
+     -13.4,
+     0,
+     {
+      "of": "storefront",
+      "rz": -0.12,
+      "y": -2.0,
+      "with": {
+       "text": "BARBER",
+       "c": "#7cc4b4",
+       "awning": "#2a6ad6",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     -1.75,
+     -1.6,
+     -0.15,
+     {
+      "of": "dino",
+      "story": true,
+      "y": -1.35,
+      "with": {
+       "text": " "
+      }
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     1.5,
+     0.4,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "inspect",
+      "mood": "confused",
+      "prop": "magnifier",
+      "voice": "grandma"
+     }
+    ],
+    [
+     "actor",
+     0.66,
+     1.35,
+     -0.45,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "shake_head",
+      "mood": "bored",
+      "voice": "cop"
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     1.4,
+     0.0,
+     {
+      "focus": true,
+      "depth": 5.0,
+      "y": 1.4,
+      "pitch": 0.0,
+      "d": 5.0
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtrexno",
+   "desc": "everybody goes back to digging in front of the T. rex skeleton, a dog runs away with a giant bone",
+   "props": [
+    [
+     "hoe_works",
+     5.2,
+     -6.4,
+     2.6,
+     {
+      "ph": 1.0
+     }
+    ],
+    [
+     "dirt_pile",
+     -4.6,
+     -4.2,
+     0,
+     {
+      "r": 1.8,
+      "h": 1.4,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     3.4,
+     -3.6,
+     0,
+     {
+      "r": 1.4,
+      "h": 1.0,
+      "seed": 3
+     }
+    ],
+    [
+     "tilt",
+     -6.4,
+     -12.6,
+     0.1,
+     {
+      "of": "storefront",
+      "rz": 0.16,
+      "y": -1.4,
+      "with": {
+       "text": "BAKERY",
+       "c": "#e8a86a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     1.6,
+     -13.4,
+     0,
+     {
+      "of": "storefront",
+      "rz": -0.12,
+      "y": -2.0,
+      "with": {
+       "text": "BARBER",
+       "c": "#7cc4b4",
+       "awning": "#2a6ad6",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "pit",
+     0.6,
+     -2.4,
+     0,
+     {
+      "r": 2.5,
+      "q": 0.5,
+      "seed": 7,
+      "chunks": false
+     }
+    ],
+    [
+     "tilt",
+     0.4,
+     -2.4,
+     0,
+     {
+      "of": "dino",
+      "story": true,
+      "y": -0.75,
+      "with": {
+       "text": " "
+      }
+     }
+    ],
+    [
+     "pit",
+     -1.1,
+     1.2,
+     0,
+     {
+      "r": 0.66,
+      "seed": 5,
+      "chunks": false
+     }
+    ],
+    [
+     "pit",
+     1.1,
+     1.25,
+     0,
+     {
+      "r": 0.66,
+      "seed": 12,
+      "chunks": false
+     }
+    ],
+    [
+     "actor",
+     -1.1,
+     1.15,
+     0.4,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "use",
+      "prop": "spade",
+      "mood": "angry",
+      "y": -0.34,
+      "ph": 0.89
+     }
+    ],
+    [
+     "actor",
+     1.1,
+     1.2,
+     -0.4,
+     {
+      "who": "boss",
+      "keep": true,
+      "pose": "use",
+      "prop": "spade",
+      "mood": "angry",
+      "y": -0.34,
+      "ph": 0.35
+     }
+    ],
+    [
+     "dirt_spray",
+     -1.1,
+     1.15,
+     0,
+     {
+      "v": [
+       -0.9,
+       0.2
+      ],
+      "seed": 6,
+      "ph": 0.89
+     }
+    ],
+    [
+     "dirt_spray",
+     1.1,
+     1.2,
+     0,
+     {
+      "v": [
+       0.9,
+       0.2
+      ],
+      "seed": 17,
+      "ph": 0.35
+     }
+    ],
+    [
+     "actor",
+     -1.5,
+     2.6,
+     0.0,
+     {
+      "who": "dog",
+      "keep": true,
+      "pose": "run",
+      "mood": "happy",
+      "gox": 2.6
+     }
+    ],
+    [
+     "big_bone",
+     -1.12,
+     2.72,
+     0.25,
+     {
+      "gox": 2.6,
+      "y": 0.32
+     }
+    ],
+    [
+     "plano",
+     0.42,
+     0.9,
+     0.0,
+     {
+      "focus": true,
+      "depth": 5.0,
+      "y": 1.55,
+      "pitch": 0.08,
+      "d": 8.4
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtsock",
+   "desc": "at the very bottom of the hole: a shining mountain of thousands of ten millimeter sockets like a treasure",
+   "props": [
+    [
+     "hoe_works",
+     5.2,
+     -6.4,
+     2.6,
+     {
+      "ph": 1.0
+     }
+    ],
+    [
+     "dirt_pile",
+     -4.6,
+     -4.2,
+     0,
+     {
+      "r": 1.8,
+      "h": 1.4,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     3.4,
+     -3.6,
+     0,
+     {
+      "r": 1.4,
+      "h": 1.0,
+      "seed": 3
+     }
+    ],
+    [
+     "socket_pile",
+     0,
+     -0.8,
+     0,
+     {
+      "r": 2.1,
+      "h": 1.7,
+      "n": 90
+     }
+    ],
+    [
+     "actor",
+     -1.5,
+     1.5,
+     2.5,
+     {
+      "who": "dad",
+      "keep": true,
+      "pose": "recoil",
+      "mood": "shock"
+     }
+    ],
+    [
+     "actor",
+     1.55,
+     1.5,
+     -2.5,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "stand",
+      "mood": "shock",
+      "prop": "spade"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     -0.2,
+     0.0,
+     {
+      "focus": true,
+      "depth": 3.0,
+      "y": 1.0,
+      "pitch": 0.05,
+      "d": 6.4,
+      "to": {
+       "y": 1.65,
+       "d": 5.9
+      },
+      "T": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtsock2",
+   "desc": "close-up of the king of the pile: a chrome ten millimeter socket",
+   "props": [
+    [
+     "hoe_works",
+     5.2,
+     -6.4,
+     2.6,
+     {
+      "ph": 1.0
+     }
+    ],
+    [
+     "dirt_pile",
+     -4.6,
+     -4.2,
+     0,
+     {
+      "r": 1.8,
+      "h": 1.4,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     3.4,
+     -3.6,
+     0,
+     {
+      "r": 1.4,
+      "h": 1.0,
+      "seed": 3
+     }
+    ],
+    [
+     "socket_pile",
+     0,
+     -0.8,
+     0,
+     {
+      "r": 2.1,
+      "h": 1.7,
+      "n": 90
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     -0.7,
+     0.0,
+     {
+      "focus": true,
+      "depth": 3.0,
+      "y": 1.9,
+      "pitch": 0.02,
+      "d": 4.6,
+      "to": {
+       "y": 2.0,
+       "d": 3.7
+      },
+      "T": 1.0
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtdads",
+   "desc": "three dads on their knees in front of the mountain of sockets, crying with happiness, one hugs a socket like a baby",
+   "props": [
+    [
+     "hoe_works",
+     5.2,
+     -6.4,
+     2.6,
+     {
+      "ph": 1.0
+     }
+    ],
+    [
+     "dirt_pile",
+     -4.6,
+     -4.2,
+     0,
+     {
+      "r": 1.8,
+      "h": 1.4,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     3.4,
+     -3.6,
+     0,
+     {
+      "r": 1.4,
+      "h": 1.0,
+      "seed": 3
+     }
+    ],
+    [
+     "socket_pile",
+     0,
+     -1.6,
+     0,
+     {
+      "r": 2.1,
+      "h": 1.7,
+      "n": 80
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     1.5,
+     0.0,
+     {
+      "who": "dad",
+      "keep": true,
+      "pose": "kneel",
+      "mood": "cry",
+      "turn": 0.35
+     }
+    ],
+    [
+     "socket",
+     0.27,
+     2.12,
+     0,
+     {
+      "s": 0.44,
+      "y": 0.86,
+      "yaw": 0.3
+     }
+    ],
+    [
+     "actor",
+     -0.9,
+     0.7,
+     0.35,
+     {
+      "who": "n_dad",
+      "keep": true,
+      "pose": "cover",
+      "mood": "cry"
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     0.7,
+     -0.35,
+     {
+      "who": "otis",
+      "keep": true,
+      "pose": "cover",
+      "mood": "cry"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     1.3,
+     0.0,
+     {
+      "focus": true,
+      "depth": 4.5,
+      "y": 1.1,
+      "pitch": 0.04,
+      "d": 5.6,
+      "to": {
+       "d": 5.0
+      },
+      "T": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#cfcabf",
+   "floor": "#cfcabf",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtneed",
+   "desc": "the torn up street: he begs in front of the parking meter that still says EXPIRED while the cop writes him a ticket from inside a hole",
+   "props": [
+    [
+     "curb_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "storefront",
+     -7.0,
+     -9.6,
+     0,
+     {
+      "text": "BAKERY",
+      "c": "#e8a86a",
+      "awning": "#d6262e",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.0,
+     -9.9,
+     0,
+     {
+      "text": "BARBER",
+      "c": "#7cc4b4",
+      "awning": "#2a6ad6",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     7.0,
+     -9.6,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#ef9a8a",
+      "awning": "#2f9a5a",
+      "w": 6
+     }
+    ],
+    [
+     "pit",
+     -2.2,
+     -1.2,
+     0,
+     {
+      "r": 2.0,
+      "q": 0.5,
+      "seed": 4,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "sink_car",
+     -2.6,
+     -1.05,
+     0,
+     {
+      "d0": 1.05,
+      "d1": 1.05
+     }
+    ],
+    [
+     "park_meter",
+     0.6,
+     0.95,
+     -0.12,
+     {}
+    ],
+    [
+     "actor",
+     -0.35,
+     1.3,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "plead",
+      "mood": "cry",
+      "voice": "main"
+     }
+    ],
+    [
+     "pit",
+     1.42,
+     1.5,
+     0,
+     {
+      "r": 0.5,
+      "seed": 15
+     }
+    ],
+    [
+     "actor",
+     1.42,
+     1.45,
+     -0.55,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "write",
+      "mood": "smug",
+      "prop": "notepad",
+      "y": -0.5
+     }
+    ],
+    [
+     "plano",
+     0.48,
+     1.2,
+     0.0,
+     {
+      "focus": true,
+      "depth": 3.0,
+      "y": 1.18,
+      "pitch": 0.05,
+      "d": 6.7
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtshop",
+   "desc": "a wooden stand that sells shovels in the middle of the chaos, a guy with sunglasses fans himself with cash, he gives him a bill",
+   "props": [
+    [
+     "hoe_works",
+     5.2,
+     -6.4,
+     2.6,
+     {
+      "ph": 1.0
+     }
+    ],
+    [
+     "dirt_pile",
+     -4.6,
+     -4.2,
+     0,
+     {
+      "r": 1.8,
+      "h": 1.4,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     3.4,
+     -3.6,
+     0,
+     {
+      "r": 1.4,
+      "h": 1.0,
+      "seed": 3
+     }
+    ],
+    [
+     "shovel_stand",
+     0.25,
+     -0.1,
+     0,
+     {
+      "bx": 1.75
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.85,
+     -0.2,
+     {
+      "who": "mocker",
+      "keep": true,
+      "pose": "stand",
+      "mood": "smug",
+      "prop": "cash",
+      "hat": "sunglasses"
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     1.35,
+     2.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "sad",
+        "prop": "cash"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.4,
+     0.0,
+     {
+      "focus": true,
+      "depth": 3.0,
+      "y": 1.06,
+      "pitch": 0.05,
+      "d": 6.2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtprice",
+   "desc": "close-up of the sign of the stand: SHOVELS, five and ten dollars crossed out, twenty dollars",
+   "props": [
+    [
+     "hoe_works",
+     5.2,
+     -6.4,
+     2.6,
+     {
+      "ph": 1.0
+     }
+    ],
+    [
+     "dirt_pile",
+     -4.6,
+     -4.2,
+     0,
+     {
+      "r": 1.8,
+      "h": 1.4,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     3.4,
+     -3.6,
+     0,
+     {
+      "r": 1.4,
+      "h": 1.0,
+      "seed": 3
+     }
+    ],
+    [
+     "shovel_stand",
+     0.25,
+     -0.1,
+     0,
+     {
+      "bx": 1.75
+     }
+    ],
+    [
+     "plano",
+     0.24,
+     0.35,
+     0.0,
+     {
+      "focus": true,
+      "y": 0.5,
+      "pitch": 0.0,
+      "d": 5.4,
+      "to": {
+       "x": 0.26,
+       "y": 0.42,
+       "d": 4.9
+      },
+      "T": 0.5
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#5e361e",
+   "floor": "#5e361e",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtshaft1",
+   "desc": "a cross-section of the ground: he digs straight down through dirt, roots, worms and pipes",
+   "props": [
+    [
+     "earth_shaft",
+     0,
+     0,
+     0,
+     {
+      "kind": "dirt",
+      "v": 2.3,
+      "top": 2.05
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.05,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "use",
+      "prop": "spade",
+      "mood": "angry",
+      "rate": 2.1
+     }
+    ],
+    [
+     "dirt_spray",
+     0.12,
+     0.3,
+     0,
+     {
+      "v": [
+       0.42,
+       0.1
+      ],
+      "seed": 4,
+      "ph": 0.0,
+      "T": 0.6
+     }
+    ],
+    [
+     "dirt_spray",
+     -0.12,
+     0.3,
+     0,
+     {
+      "v": [
+       -0.42,
+       0.1
+      ],
+      "seed": 3,
+      "ph": 0.3,
+      "T": 0.6
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "depth": 90,
+      "y": 1.66,
+      "pitch": 0.0,
+      "d": 6.6,
+      "still": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#5e361e",
+   "floor": "#5e361e",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtshaft2",
+   "desc": "a cross-section of the Earth: he digs through purple rock with fossils and gems",
+   "props": [
+    [
+     "earth_shaft",
+     0,
+     0,
+     0,
+     {
+      "kind": "rock",
+      "v": 2.9,
+      "off": 0.12
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.05,
+     -0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "use",
+      "prop": "spade",
+      "mood": "angry",
+      "rate": 2.1
+     }
+    ],
+    [
+     "dirt_spray",
+     0.12,
+     0.3,
+     0,
+     {
+      "v": [
+       0.42,
+       0.1
+      ],
+      "seed": 4,
+      "ph": 0.0,
+      "T": 0.6
+     }
+    ],
+    [
+     "dirt_spray",
+     -0.12,
+     0.3,
+     0,
+     {
+      "v": [
+       -0.42,
+       0.1
+      ],
+      "seed": 3,
+      "ph": 0.3,
+      "T": 0.6
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "depth": 90,
+      "y": 1.66,
+      "pitch": 0.0,
+      "d": 6.6,
+      "still": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#5e361e",
+   "floor": "#5e361e",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtshaft3",
+   "desc": "a cross-section of the Earth: he digs through the glowing core, a sign says NO SWIMMING, he sweats in sunglasses",
+   "props": [
+    [
+     "earth_shaft",
+     0,
+     0,
+     0,
+     {
+      "kind": "core",
+      "v": 1.3,
+      "off": 0.3
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.05,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "use",
+      "prop": "spade",
+      "mood": "scared",
+      "rate": 2.1
+     }
+    ],
+    [
+     "dirt_spray",
+     0.12,
+     0.3,
+     0,
+     {
+      "v": [
+       0.42,
+       0.1
+      ],
+      "seed": 4,
+      "ph": 0.0,
+      "T": 0.6
+     }
+    ],
+    [
+     "dirt_spray",
+     -0.12,
+     0.3,
+     0,
+     {
+      "v": [
+       -0.42,
+       0.1
+      ],
+      "seed": 3,
+      "ph": 0.3,
+      "T": 0.6
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "depth": 90,
+      "y": 1.66,
+      "pitch": 0.0,
+      "d": 6.6,
+      "still": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#d9703c",
+   "floor": "#d9703c",
+   "sky": [
+    "#4a9fe6",
+    "#ffe6c0"
+   ],
+   "horizon": "#ffe6c0",
+   "name": "qtoz",
+   "desc": "the red desert of Australia: his legs pop out of the ground upside down, kicking, a kangaroo stares at him",
+   "props": [
+    [
+     "rock",
+     -5.2,
+     -7.5,
+     0,
+     {
+      "s": 2.6,
+      "c": "#b8502a"
+     }
+    ],
+    [
+     "rock",
+     5.6,
+     -9.0,
+     0,
+     {
+      "s": 3.4,
+      "c": "#c25a30"
+     }
+    ],
+    [
+     "tree",
+     -3.6,
+     -10.5,
+     0,
+     {
+      "s": 1.4,
+      "c": "#8aa84a"
+     }
+    ],
+    [
+     "oz_sign",
+     -0.12,
+     -3.2,
+     0.05,
+     {}
+    ],
+    [
+     "pit",
+     -0.55,
+     1.2,
+     0,
+     {
+      "r": 0.62,
+      "seed": 1,
+      "chunks": false
+     }
+    ],
+    [
+     "legs_out",
+     -0.55,
+     1.2,
+     0.3,
+     {
+      "at": 0.18,
+      "up": 0.98
+     }
+    ],
+    [
+     "kangaroo",
+     0.72,
+     0.75,
+     -0.55,
+     {
+      "look": -0.35
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0.9,
+     0.0,
+     {
+      "focus": true,
+      "depth": 6.0,
+      "y": 1.06,
+      "pitch": 0.05,
+      "d": 5.0
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#d9703c",
+   "floor": "#d9703c",
+   "sky": [
+    "#4a9fe6",
+    "#ffe6c0"
+   ],
+   "horizon": "#ffe6c0",
+   "name": "qtozmate",
+   "desc": "the red desert of Australia: the kangaroo with a shovel tells him the news, he listens with his head sticking out of the ground",
+   "props": [
+    [
+     "rock",
+     -5.2,
+     -7.5,
+     0,
+     {
+      "s": 2.6,
+      "c": "#b8502a"
+     }
+    ],
+    [
+     "rock",
+     5.6,
+     -9.0,
+     0,
+     {
+      "s": 3.4,
+      "c": "#c25a30"
+     }
+    ],
+    [
+     "tree",
+     -3.6,
+     -10.5,
+     0,
+     {
+      "s": 1.4,
+      "c": "#8aa84a"
+     }
+    ],
+    [
+     "oz_sign",
+     -0.12,
+     -3.2,
+     0.05,
+     {}
+    ],
+    [
+     "pit",
+     -0.72,
+     1.35,
+     0,
+     {
+      "r": 0.62,
+      "seed": 2,
+      "chunks": false
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     1.3,
+     0.75,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "stand",
+      "mood": "confused",
+      "y": -0.75
+     }
+    ],
+    [
+     "kangaroo",
+     0.62,
+     1.05,
+     -0.6,
+     {
+      "prop": "spade",
+      "voice": "roo",
+      "look": -0.3
+     }
+    ],
+    [
+     "plano",
+     -0.04,
+     1.2,
+     0.0,
+     {
+      "focus": true,
+      "depth": 6.0,
+      "y": 1.14,
+      "pitch": 0.04,
+      "d": 5.2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#d9703c",
+   "floor": "#d9703c",
+   "sky": [
+    "#4a9fe6",
+    "#ffe6c0"
+   ],
+   "horizon": "#ffe6c0",
+   "name": "qtoznews",
+   "desc": "a line of kangaroos with shovels dig in the red desert, a flag with a quarter on it",
+   "props": [
+    [
+     "rock",
+     -5.2,
+     -7.5,
+     0,
+     {
+      "s": 2.6,
+      "c": "#b8502a"
+     }
+    ],
+    [
+     "rock",
+     5.6,
+     -9.0,
+     0,
+     {
+      "s": 3.4,
+      "c": "#c25a30"
+     }
+    ],
+    [
+     "tree",
+     -3.6,
+     -10.5,
+     0,
+     {
+      "s": 1.4,
+      "c": "#8aa84a"
+     }
+    ],
+    [
+     "pit",
+     -0.86,
+     0.6,
+     0,
+     {
+      "r": 0.6,
+      "seed": 5,
+      "chunks": false
+     }
+    ],
+    [
+     "pit",
+     0.86,
+     0.5,
+     0,
+     {
+      "r": 0.6,
+      "seed": 9,
+      "chunks": false
+     }
+    ],
+    [
+     "pit",
+     0.0,
+     -1.0,
+     0,
+     {
+      "r": 0.6,
+      "seed": 4,
+      "chunks": false
+     }
+    ],
+    [
+     "kangaroo",
+     -0.86,
+     0.5,
+     0.5,
+     {
+      "prop": "spade",
+      "voice": "roo"
+     }
+    ],
+    [
+     "kangaroo",
+     0.86,
+     0.4,
+     -0.5,
+     {
+      "prop": "spade"
+     }
+    ],
+    [
+     "kangaroo",
+     0.0,
+     -1.1,
+     0.1,
+     {
+      "prop": "spade"
+     }
+    ],
+    [
+     "dirt_spray",
+     -0.86,
+     0.6,
+     0,
+     {
+      "v": [
+       -0.6,
+       0.2
+      ],
+      "seed": 2,
+      "ph": 0.04,
+      "T": 0.9
+     }
+    ],
+    [
+     "dirt_spray",
+     0.86,
+     0.5,
+     0,
+     {
+      "v": [
+       0.6,
+       0.2
+      ],
+      "seed": 10,
+      "ph": 0.13,
+      "T": 0.9
+     }
+    ],
+    [
+     "dirt_spray",
+     0,
+     -1.0,
+     0,
+     {
+      "v": [
+       0.5,
+       0.2
+      ],
+      "seed": 10,
+      "ph": 0.9,
+      "T": 0.9
+     }
+    ],
+    [
+     "gold_flag",
+     1.9,
+     -0.9
+    ],
+    [
+     "plano",
+     0.0,
+     0.4,
+     0.0,
+     {
+      "focus": true,
+      "depth": 3.5,
+      "y": 1.12,
+      "pitch": 0.07,
+      "d": 6.9
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#d9703c",
+   "floor": "#d9703c",
+   "sky": [
+    "#4a9fe6",
+    "#ffe6c0"
+   ],
+   "horizon": "#ffe6c0",
+   "name": "qtozwow",
+   "desc": "close-up: his eyes turn into dollar signs in the middle of the desert",
+   "props": [
+    [
+     "rock",
+     -5.2,
+     -7.5,
+     0,
+     {
+      "s": 2.6,
+      "c": "#b8502a"
+     }
+    ],
+    [
+     "rock",
+     5.6,
+     -9.0,
+     0,
+     {
+      "s": 3.4,
+      "c": "#c25a30"
+     }
+    ],
+    [
+     "tree",
+     -3.6,
+     -10.5,
+     0,
+     {
+      "s": 1.4,
+      "c": "#8aa84a"
+     }
+    ],
+    [
+     "oz_sign",
+     -0.12,
+     -3.2,
+     0.05,
+     {}
+    ],
+    [
+     "pit",
+     0.0,
+     1.35,
+     0,
+     {
+      "r": 0.62,
+      "seed": 5,
+      "chunks": false
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     1.3,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused",
+        "voice": "main"
+       },
+       {
+        "t": 0.18,
+        "pose": "cheer",
+        "mood": "shock",
+        "take": "money_eyes",
+        "voice": "main"
+       }
+      ],
+      "y": -0.5
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     1.4,
+     0.0,
+     {
+      "focus": true,
+      "depth": 6.0,
+      "y": 1.02,
+      "pitch": 0.0,
+      "d": 3.6,
+      "to": {
+       "y": 1.12,
+       "d": 2.7
+      },
+      "at": 0.15,
+      "T": 0.3
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#5e361e",
+   "floor": "#5e361e",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtback",
+   "desc": "a cross-section of the Earth: he shoots back up through the glowing core digging with both hands",
+   "props": [
+    [
+     "earth_shaft",
+     0,
+     0,
+     0,
+     {
+      "kind": "core",
+      "v": -9.0,
+      "off": 0.4,
+      "floor": false,
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.05,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "cheer",
+      "prop": "spade",
+      "mood": "shock",
+      "y": 0.12
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "depth": 90,
+      "y": 1.66,
+      "pitch": 0.0,
+      "d": 6.6,
+      "still": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#5e361e",
+   "floor": "#5e361e",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtback2",
+   "desc": "a cross-section of the Earth: he flies up through the purple rock even faster",
+   "props": [
+    [
+     "earth_shaft",
+     0,
+     0,
+     0,
+     {
+      "kind": "rock",
+      "v": -14.0,
+      "off": 0.2,
+      "floor": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.05,
+     -0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "cheer",
+      "prop": "spade",
+      "mood": "happy",
+      "y": 0.12
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "depth": 90,
+      "y": 1.66,
+      "pitch": 0.0,
+      "d": 6.6,
+      "still": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtpop",
+   "desc": "the city in ruins, full of holes: he pops out of the ground right next to the parking meter, the only thing still standing",
+   "props": [
+    [
+     "tilt",
+     -6.6,
+     -11.0,
+     0.08,
+     {
+      "of": "storefront",
+      "rz": 0.2,
+      "y": -1.5,
+      "with": {
+       "text": "BAKERY",
+       "c": "#e8a86a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     0.4,
+     -12.4,
+     0,
+     {
+      "of": "storefront",
+      "rz": -0.14,
+      "y": -2.1,
+      "with": {
+       "text": "BARBER",
+       "c": "#7cc4b4",
+       "awning": "#2a6ad6",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     7.2,
+     -11.0,
+     -0.08,
+     {
+      "of": "storefront",
+      "rz": -0.22,
+      "y": -1.4,
+      "with": {
+       "text": "PIZZA",
+       "c": "#ef9a8a",
+       "awning": "#2f9a5a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "dirt_pile",
+     -4.2,
+     -3.6,
+     0,
+     {
+      "r": 1.7,
+      "h": 1.2,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     4.4,
+     -4.2,
+     0,
+     {
+      "r": 1.6,
+      "h": 1.1,
+      "seed": 5
+     }
+    ],
+    [
+     "pit",
+     -2.6,
+     -2.4,
+     0,
+     {
+      "r": 1.5,
+      "seed": 2,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "pit",
+     2.2,
+     -2.9,
+     0,
+     {
+      "r": 1.3,
+      "seed": 6,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "park_meter",
+     0.72,
+     1.0,
+     -0.12,
+     {}
+    ],
+    [
+     "pit",
+     -0.42,
+     1.35,
+     0,
+     {
+      "r": 0.66,
+      "seed": 2
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     1.3,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy",
+        "y": -1.9,
+        "T": 0.01
+       },
+       {
+        "t": 0.12,
+        "pose": "cheer",
+        "mood": "happy",
+        "y": -0.15,
+        "T": 0.24,
+        "voice": "main"
+       }
+      ],
+      "y": -1.9
+     }
+    ],
+    [
+     "dirt_spray",
+     -0.42,
+     1.35,
+     0,
+     {
+      "v": [
+       -0.6,
+       0.3
+      ],
+      "seed": 11,
+      "ph": 0.45,
+      "T": 1.1
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     1.2,
+     0.0,
+     {
+      "focus": true,
+      "depth": 2.5,
+      "y": 1.2,
+      "pitch": 0.05,
+      "d": 4.7
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtgold",
+   "desc": "the city in ruins: he asks where the gold is, everybody covered in dirt with shovels shrugs and stares at his cap",
+   "props": [
+    [
+     "tilt",
+     -6.6,
+     -11.0,
+     0.08,
+     {
+      "of": "storefront",
+      "rz": 0.2,
+      "y": -1.5,
+      "with": {
+       "text": "BAKERY",
+       "c": "#e8a86a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     0.4,
+     -12.4,
+     0,
+     {
+      "of": "storefront",
+      "rz": -0.14,
+      "y": -2.1,
+      "with": {
+       "text": "BARBER",
+       "c": "#7cc4b4",
+       "awning": "#2a6ad6",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     7.2,
+     -11.0,
+     -0.08,
+     {
+      "of": "storefront",
+      "rz": -0.22,
+      "y": -1.4,
+      "with": {
+       "text": "PIZZA",
+       "c": "#ef9a8a",
+       "awning": "#2f9a5a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "dirt_pile",
+     -4.2,
+     -3.6,
+     0,
+     {
+      "r": 1.7,
+      "h": 1.2,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     4.4,
+     -4.2,
+     0,
+     {
+      "r": 1.6,
+      "h": 1.1,
+      "seed": 5
+     }
+    ],
+    [
+     "pit",
+     -2.6,
+     -2.4,
+     0,
+     {
+      "r": 1.5,
+      "seed": 2,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "pit",
+     2.2,
+     -2.9,
+     0,
+     {
+      "r": 1.3,
+      "seed": 6,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "actor",
+     -1.2,
+     0.55,
+     0.45,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "stand",
+      "mood": "bored",
+      "prop": "spade"
+     }
+    ],
+    [
+     "actor",
+     1.25,
+     0.5,
+     -0.45,
+     {
+      "who": "boss",
+      "keep": true,
+      "pose": "stand",
+      "mood": "bored",
+      "prop": "spade"
+     }
+    ],
+    [
+     "actor",
+     -0.78,
+     -0.35,
+     0.2,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "stand",
+      "mood": "bored",
+      "prop": "spade"
+     }
+    ],
+    [
+     "actor",
+     0.85,
+     -0.4,
+     -0.2,
+     {
+      "who": "dad",
+      "keep": true,
+      "pose": "stand",
+      "mood": "bored",
+      "prop": "spade"
+     }
+    ],
+    [
+     "actor",
+     0.05,
+     1.35,
+     0.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "shrug",
+      "mood": "shock",
+      "voice": "main"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     1.0,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.22,
+      "pitch": 0.06,
+      "d": 6.4
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtkid",
+   "desc": "a little girl points up at his cap, he looks at her confused",
+   "props": [
+    [
+     "tilt",
+     -6.6,
+     -11.0,
+     0.08,
+     {
+      "of": "storefront",
+      "rz": 0.2,
+      "y": -1.5,
+      "with": {
+       "text": "BAKERY",
+       "c": "#e8a86a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     0.4,
+     -12.4,
+     0,
+     {
+      "of": "storefront",
+      "rz": -0.14,
+      "y": -2.1,
+      "with": {
+       "text": "BARBER",
+       "c": "#7cc4b4",
+       "awning": "#2a6ad6",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     7.2,
+     -11.0,
+     -0.08,
+     {
+      "of": "storefront",
+      "rz": -0.22,
+      "y": -1.4,
+      "with": {
+       "text": "PIZZA",
+       "c": "#ef9a8a",
+       "awning": "#2f9a5a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "dirt_pile",
+     -4.2,
+     -3.6,
+     0,
+     {
+      "r": 1.7,
+      "h": 1.2,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     4.4,
+     -4.2,
+     0,
+     {
+      "r": 1.6,
+      "h": 1.1,
+      "seed": 5
+     }
+    ],
+    [
+     "pit",
+     -2.6,
+     -2.4,
+     0,
+     {
+      "r": 1.5,
+      "seed": 2,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "pit",
+     2.2,
+     -2.9,
+     0,
+     {
+      "r": 1.3,
+      "seed": 6,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     1.6,
+     -0.65,
+     {
+      "who": "nia",
+      "keep": true,
+      "pose": "point",
+      "mood": "bored",
+      "pair": -1,
+      "gap": 1.1
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     1.35,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "stand",
+      "mood": "confused"
+     }
+    ],
+    [
+     "plano",
+     0.08,
+     1.4,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.14,
+      "pitch": 0.0,
+      "d": 4.7
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qthat",
+   "desc": "close-up of his red cap: the quarter is stuck right next to the USA patch, shining",
+   "props": [
+    [
+     "tilt",
+     -6.6,
+     -11.0,
+     0.08,
+     {
+      "of": "storefront",
+      "rz": 0.2,
+      "y": -1.5,
+      "with": {
+       "text": "BAKERY",
+       "c": "#e8a86a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     0.4,
+     -12.4,
+     0,
+     {
+      "of": "storefront",
+      "rz": -0.14,
+      "y": -2.1,
+      "with": {
+       "text": "BARBER",
+       "c": "#7cc4b4",
+       "awning": "#2a6ad6",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     7.2,
+     -11.0,
+     -0.08,
+     {
+      "of": "storefront",
+      "rz": -0.22,
+      "y": -1.4,
+      "with": {
+       "text": "PIZZA",
+       "c": "#ef9a8a",
+       "awning": "#2f9a5a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "dirt_pile",
+     -4.2,
+     -3.6,
+     0,
+     {
+      "r": 1.7,
+      "h": 1.2,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     4.4,
+     -4.2,
+     0,
+     {
+      "r": 1.6,
+      "h": 1.1,
+      "seed": 5
+     }
+    ],
+    [
+     "pit",
+     -2.6,
+     -2.4,
+     0,
+     {
+      "r": 1.5,
+      "seed": 2,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "pit",
+     2.2,
+     -2.9,
+     0,
+     {
+      "r": 1.3,
+      "seed": 6,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     1.35,
+     -0.12,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "stand",
+      "mood": "shock"
+     }
+    ],
+    [
+     "plano",
+     0.06,
+     1.6,
+     0.12,
+     {
+      "focus": true,
+      "y": 1.56,
+      "pitch": 0.1,
+      "d": 2.5,
+      "to": {
+       "x": 0.12,
+       "y": 1.66,
+       "d": 1.45
+      },
+      "T": 0.4
+     }
+    ],
+    [
+     "glints",
+     0.17,
+     1.75,
+     0,
+     {
+      "y": 1.78,
+      "coin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtflash",
+   "desc": "a quick montage: at the meter, on his hands and knees, digging and in Australia, always with the quarter on his cap inside a red circle",
+   "props": [
+    [
+     "tilt",
+     -30,
+     -6.0,
+     0,
+     {
+      "of": "storefront",
+      "with": {
+       "text": "BARBER",
+       "c": "#7cc4b4",
+       "awning": "#2a6ad6",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "actor",
+     -30,
+     1.2,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "panic",
+      "mood": "shock"
+     }
+    ],
+    [
+     "red_circle",
+     -30,
+     1.3,
+     0,
+     {
+      "y": 1.72,
+      "r": 0.17,
+      "coin": true
+     }
+    ],
+    [
+     "dirt_pile",
+     0,
+     -2.6,
+     0,
+     {
+      "r": 2.6,
+      "h": 2.2
+     }
+    ],
+    [
+     "actor",
+     0,
+     1.2,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "crawl",
+      "turn": 0,
+      "mood": "confused"
+     }
+    ],
+    [
+     "red_circle",
+     0,
+     1.3,
+     0,
+     {
+      "y": 1.1,
+      "r": 0.17,
+      "coin": true
+     }
+    ],
+    [
+     "dirt_pile",
+     30,
+     -2.6,
+     0,
+     {
+      "r": 2.8,
+      "h": 2.4,
+      "spade": true
+     }
+    ],
+    [
+     "actor",
+     30,
+     1.2,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "use",
+      "prop": "spade",
+      "mood": "angry"
+     }
+    ],
+    [
+     "red_circle",
+     30,
+     1.3,
+     0,
+     {
+      "y": 1.62,
+      "r": 0.17,
+      "coin": true
+     }
+    ],
+    [
+     "rock",
+     59.0,
+     -3.6,
+     0,
+     {
+      "s": 2.8,
+      "c": "#b8502a"
+     }
+    ],
+    [
+     "actor",
+     60,
+     1.2,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "quarter",
+      "pose": "cheer",
+      "mood": "shock",
+      "take": "money_eyes"
+     }
+    ],
+    [
+     "red_circle",
+     60,
+     1.3,
+     0,
+     {
+      "y": 1.72,
+      "r": 0.17,
+      "coin": true
+     }
+    ],
+    [
+     "plano",
+     -30,
+     1.2,
+     0.0,
+     {
+      "focus": true,
+      "depth": 90,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 2.9,
+      "cuts": [
+       {
+        "t": 0.0,
+        "x": -30,
+        "y": 1.5
+       },
+       {
+        "t": 0.27,
+        "x": 0.14,
+        "y": 0.98
+       },
+       {
+        "t": 0.54,
+        "x": 30,
+        "y": 1.45
+       },
+       {
+        "t": 0.81,
+        "x": 60,
+        "y": 1.5
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#5a3a7a",
+   "floor": "#5a3a7a",
+   "sky": [
+    "#4a2a7a",
+    "#f29ac0"
+   ],
+   "horizon": "#f29ac0",
+   "name": "qtcoin",
+   "desc": "close-up of the quarter between his fingers with rays of light behind: the coin has his own face on it",
+   "props": [
+    [
+     "quarter_big",
+     0,
+     0,
+     0,
+     {
+      "r": 0.5,
+      "y": 1.42,
+      "spin": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.34,
+      "pitch": 0.0,
+      "d": 3.3,
+      "to": {
+       "d": 2.8
+      },
+      "T": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtsilent",
+   "desc": "the city in ruins: the whole town covered in dirt stares at him in silence with their shovels, a tumbleweed rolls by",
+   "props": [
+    [
+     "tilt",
+     -6.6,
+     -11.0,
+     0.08,
+     {
+      "of": "storefront",
+      "rz": 0.2,
+      "y": -1.5,
+      "with": {
+       "text": "BAKERY",
+       "c": "#e8a86a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     0.4,
+     -12.4,
+     0,
+     {
+      "of": "storefront",
+      "rz": -0.14,
+      "y": -2.1,
+      "with": {
+       "text": "BARBER",
+       "c": "#7cc4b4",
+       "awning": "#2a6ad6",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     7.2,
+     -11.0,
+     -0.08,
+     {
+      "of": "storefront",
+      "rz": -0.22,
+      "y": -1.4,
+      "with": {
+       "text": "PIZZA",
+       "c": "#ef9a8a",
+       "awning": "#2f9a5a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "dirt_pile",
+     -4.2,
+     -3.6,
+     0,
+     {
+      "r": 1.7,
+      "h": 1.2,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     4.4,
+     -4.2,
+     0,
+     {
+      "r": 1.6,
+      "h": 1.1,
+      "seed": 5
+     }
+    ],
+    [
+     "pit",
+     -2.6,
+     -2.4,
+     0,
+     {
+      "r": 1.5,
+      "seed": 2,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "pit",
+     2.2,
+     -2.9,
+     0,
+     {
+      "r": 1.3,
+      "seed": 6,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "actor",
+     -1.02,
+     0.35,
+     0.3,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "stand",
+      "mood": "angry",
+      "prop": "spade",
+      "still": 1.0
+     }
+    ],
+    [
+     "actor",
+     1.05,
+     0.3,
+     -0.3,
+     {
+      "who": "boss",
+      "keep": true,
+      "pose": "stand",
+      "mood": "angry",
+      "prop": "spade",
+      "still": 1.3
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     1.35,
+     0.12,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "stand",
+      "mood": "angry",
+      "prop": "spade",
+      "still": 1.6
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     1.3,
+     -0.12,
+     {
+      "who": "dad",
+      "keep": true,
+      "pose": "stand",
+      "mood": "cry",
+      "prop": "spade",
+      "still": 1.9
+     }
+    ],
+    [
+     "actor",
+     0.02,
+     0.0,
+     0.0,
+     {
+      "who": "doctor",
+      "keep": true,
+      "pose": "stand",
+      "mood": "bored",
+      "prop": "spade",
+      "still": 2.2
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     -1.0,
+     0.15,
+     {
+      "who": "sister",
+      "keep": true,
+      "pose": "stand",
+      "mood": "bored",
+      "prop": "spade",
+      "still": 2.5
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     -1.05,
+     -0.15,
+     {
+      "who": "mocker",
+      "keep": true,
+      "pose": "stand",
+      "mood": "smug",
+      "prop": "spade",
+      "still": 2.8
+     }
+    ],
+    [
+     "tumbleweed",
+     0,
+     2.7,
+     0,
+     {
+      "x0": -2.6,
+      "v": 2.3
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     1.0,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.05,
+      "d": 6.6,
+      "to": {
+       "d": 6.0
+      },
+      "T": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtwalk",
+   "desc": "the city in ruins: he walks like a hero up to the parking meter with the quarter in his hand, the crowd behind him holds its breath",
+   "props": [
+    [
+     "tilt",
+     -6.6,
+     -11.0,
+     0.08,
+     {
+      "of": "storefront",
+      "rz": 0.2,
+      "y": -1.5,
+      "with": {
+       "text": "BAKERY",
+       "c": "#e8a86a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     0.4,
+     -12.4,
+     0,
+     {
+      "of": "storefront",
+      "rz": -0.14,
+      "y": -2.1,
+      "with": {
+       "text": "BARBER",
+       "c": "#7cc4b4",
+       "awning": "#2a6ad6",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     7.2,
+     -11.0,
+     -0.08,
+     {
+      "of": "storefront",
+      "rz": -0.22,
+      "y": -1.4,
+      "with": {
+       "text": "PIZZA",
+       "c": "#ef9a8a",
+       "awning": "#2f9a5a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "dirt_pile",
+     -4.2,
+     -3.6,
+     0,
+     {
+      "r": 1.7,
+      "h": 1.2,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     4.4,
+     -4.2,
+     0,
+     {
+      "r": 1.6,
+      "h": 1.1,
+      "seed": 5
+     }
+    ],
+    [
+     "pit",
+     -2.6,
+     -2.4,
+     0,
+     {
+      "r": 1.5,
+      "seed": 2,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "pit",
+     2.2,
+     -2.9,
+     0,
+     {
+      "r": 1.3,
+      "seed": 6,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "park_meter",
+     0.62,
+     1.5,
+     -0.55,
+     {}
+    ],
+    [
+     "actor",
+     -2.0,
+     -0.3,
+     0.4,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "plead",
+      "mood": "happy"
+     }
+    ],
+    [
+     "actor",
+     -1.15,
+     -0.75,
+     0.3,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "plead",
+      "mood": "happy"
+     }
+    ],
+    [
+     "actor",
+     1.9,
+     -0.6,
+     -0.3,
+     {
+      "who": "dad",
+      "keep": true,
+      "pose": "plead",
+      "mood": "happy"
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -1.2,
+     0.0,
+     {
+      "who": "boss",
+      "keep": true,
+      "pose": "plead",
+      "mood": "happy"
+     }
+    ],
+    [
+     "actor",
+     -1.25,
+     0.75,
+     0.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": null,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "smug",
+        "prop": "quarter",
+        "to": [
+         -0.22,
+         1.45
+        ],
+        "T": 1.25,
+        "ry": 0.0,
+        "voice": "main"
+       },
+       {
+        "t": 1.25,
+        "pose": "give",
+        "mood": "smug",
+        "prop": "quarter",
+        "ry": 0.9
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.05,
+     1.1,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.14,
+      "pitch": -0.03,
+      "d": 5.2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtapp",
+   "desc": "close-up of the parking meter: the coin slot is covered with a paper that says APP ONLY, NO COINS, SORRY",
+   "props": [
+    [
+     "tilt",
+     -6.6,
+     -11.0,
+     0.08,
+     {
+      "of": "storefront",
+      "rz": 0.2,
+      "y": -1.5,
+      "with": {
+       "text": "BAKERY",
+       "c": "#e8a86a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     0.4,
+     -12.4,
+     0,
+     {
+      "of": "storefront",
+      "rz": -0.14,
+      "y": -2.1,
+      "with": {
+       "text": "BARBER",
+       "c": "#7cc4b4",
+       "awning": "#2a6ad6",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     7.2,
+     -11.0,
+     -0.08,
+     {
+      "of": "storefront",
+      "rz": -0.22,
+      "y": -1.4,
+      "with": {
+       "text": "PIZZA",
+       "c": "#ef9a8a",
+       "awning": "#2f9a5a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "dirt_pile",
+     -4.2,
+     -3.6,
+     0,
+     {
+      "r": 1.7,
+      "h": 1.2,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     4.4,
+     -4.2,
+     0,
+     {
+      "r": 1.6,
+      "h": 1.1,
+      "seed": 5
+     }
+    ],
+    [
+     "pit",
+     -2.6,
+     -2.4,
+     0,
+     {
+      "r": 1.5,
+      "seed": 2,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "pit",
+     2.2,
+     -2.9,
+     0,
+     {
+      "r": 1.3,
+      "seed": 6,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "park_meter",
+     0,
+     1.4,
+     0.0,
+     {
+      "app": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     1.6,
+     0.06,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.0,
+      "d": 2.3,
+      "to": {
+       "d": 1.5
+      },
+      "T": 0.45
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#a8754a",
+   "floor": "#a8754a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "qtlaugh",
+   "desc": "the city in ruins: he laughs like a madman next to the parking meter with the quarter in his hand",
+   "props": [
+    [
+     "tilt",
+     -6.6,
+     -11.0,
+     0.08,
+     {
+      "of": "storefront",
+      "rz": 0.2,
+      "y": -1.5,
+      "with": {
+       "text": "BAKERY",
+       "c": "#e8a86a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     0.4,
+     -12.4,
+     0,
+     {
+      "of": "storefront",
+      "rz": -0.14,
+      "y": -2.1,
+      "with": {
+       "text": "BARBER",
+       "c": "#7cc4b4",
+       "awning": "#2a6ad6",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "tilt",
+     7.2,
+     -11.0,
+     -0.08,
+     {
+      "of": "storefront",
+      "rz": -0.22,
+      "y": -1.4,
+      "with": {
+       "text": "PIZZA",
+       "c": "#ef9a8a",
+       "awning": "#2f9a5a",
+       "w": 6
+      }
+     }
+    ],
+    [
+     "dirt_pile",
+     -4.2,
+     -3.6,
+     0,
+     {
+      "r": 1.7,
+      "h": 1.2,
+      "spade": true
+     }
+    ],
+    [
+     "dirt_pile",
+     4.4,
+     -4.2,
+     0,
+     {
+      "r": 1.6,
+      "h": 1.1,
+      "seed": 5
+     }
+    ],
+    [
+     "pit",
+     -2.6,
+     -2.4,
+     0,
+     {
+      "r": 1.5,
+      "seed": 2,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "pit",
+     2.2,
+     -2.9,
+     0,
+     {
+      "r": 1.3,
+      "seed": 6,
+      "chunks": "#6d7482"
+     }
+    ],
+    [
+     "park_meter",
+     0.62,
+     0.62,
+     -0.12,
+     {
+      "app": true
+     }
+    ],
+    [
+     "actor",
+     1.7,
+     -0.3,
+     -0.4,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "facepalm",
+      "mood": "sad"
+     }
+    ],
+    [
+     "actor",
+     -1.5,
+     -0.2,
+     0.4,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "facepalm",
+      "mood": "sad"
+     }
+    ],
+    [
+     "actor",
+     -0.12,
+     1.05,
+     0.22,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": null,
+      "pose": "laugh",
+      "mood": "happy",
+      "prop": "quarter",
+      "voice": "main"
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0.8,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.24,
+      "pitch": 0.05,
+      "d": 4.5
+     }
+    ]
+   ]
   }
  ]
 }

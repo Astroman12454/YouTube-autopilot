@@ -19,7 +19,7 @@ def test_cada_objeto_de_mano_tiene_su_dibujo():
 const RES = {}; for (const [n, q] of Object.entries(MOD.HT.THINGS)) { const k = new R.Kit(), g = k.group(0, 0, 0); q.make(k, g, 1, { bill: () => new THREE.MeshBasicMaterial(), screw: (kk, o) => { for (let i = 0; i < 6; i++) kk.ball(0.05, 0, 0.05 * i, 0, 0, o); } }); RES[n] = box(g); } console.log(JSON.stringify(RES));""", EXTRA)
     assert len(d) >= 110, len(d)
     small = {"fry", "kernel", "chip", "kib"}   # lo que se lleva a la boca
-    big = {"fishing_rod": 1.7, "vacuum": 1.0, "catch_net": 1.2, "leaf_blower": 0.8, "broom": 0.8, "snow_shovel": 0.8, "umbrella": 1.25, "balloon": 0.8, "golf_club": 0.7, "gas_nozzle": 0.7, "phone_light": 1.0, "three_sweater": 0.72, "sweater": 0.72, "string_lights": 0.8, "six_socks": 0.65, "pizza_box": 0.7}
+    big = {"fishing_rod": 1.7, "vacuum": 1.0, "catch_net": 1.2, "leaf_blower": 0.8, "broom": 0.8, "snow_shovel": 0.8, "spade": 0.8, "umbrella": 1.25, "balloon": 0.8, "golf_club": 0.7, "gas_nozzle": 0.7, "phone_light": 1.0, "three_sweater": 0.72, "sweater": 0.72, "string_lights": 0.8, "six_socks": 0.65, "pizza_box": 0.7}
     for n, q in d.items():
         assert not q["bad"], (n, "geometría rota", q)
         assert q["n"] >= 3, (n, "sigue siendo una caja", q)

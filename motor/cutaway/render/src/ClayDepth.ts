@@ -83,10 +83,10 @@ float ovals(vec3 p) {
     float r = length((p.xz - spots[i].xz) / (spots[i].w * vec2(1., 0.6))), e = (0.003 + 0.0012 * d0) / spots[i].w; a = max(a, 1. - smoothstep(1. - e, 1. + e, r)); }
   return a;
 }
-// lo de detrás, un tono por debajo de los personajes: menos vivo y algo más claro, para que se despeguen sin rodearlos de nada
+// (con focusD enorme, todo es la historia: el mapa de Ohio o el corte de la Tierra) lo de detrás, un tono por debajo de los personajes: menos vivo y algo más claro, para que se despeguen sin rodearlos de nada
 vec3 calmer(vec3 c, vec3 p) {
   if (id0 > 1.5 || id0 > 0.5 && id0 < 1.) return c;
-  float k = abs(p.y) < 0.05 ? 0.55 : smoothstep(focusD + 0.35, focusD + 1.5, d0), l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+  float k = focusD > 60. ? 0. : abs(p.y) < 0.05 ? 0.55 : smoothstep(focusD + 0.35, focusD + 1.5, d0), l = dot(c, vec3(0.2126, 0.7152, 0.0722));
   return mix(mix(c, vec3(l), calm.x * k), roomLimits.w > 0. ? vec3(0.82, 0.8, 0.77) : haze, calm.y * k);   // hacia el blanco de la pared o el del horizonte: hacia un gris quedaba sucio
 }
 vec3 spill(vec3 p, vec4 bulb, vec3 tint) {

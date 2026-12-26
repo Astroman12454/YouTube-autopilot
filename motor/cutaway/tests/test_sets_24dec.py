@@ -266,7 +266,7 @@ for (const [n, mk] of [["earl", (k) => R.buildEarl3D(k)], ["rocco", (k) => R.bui
   const k = new R.Kit(), e = mk(k); e.pose({ fx: 0.5, mood: "happy", pose: "stand", bt: 1 }, 1, 0, 0, 0); out[n] = {};
   const up = (o) => { for (let q = o; q; q = q.parent) if (q.userData.head) return false; return true; };   // la chaqueta del oficio (botones, charreteras) no es el gorro
   let F, M; e.root.traverse((o) => { if (o.geometry?.userData.face) { F = o.geometry.userData.face; M = o; } });
-  for (const h of HATS) { if (["armor", "beard", "nest", "veil", "headset"].includes(h)) continue; hatPass(e.root, h, 5); k.s.updateMatrixWorld(true); const c = M.localToWorld(new THREE.Vector3()), r = M.localToWorld(new THREE.Vector3(F.R, 0, 0)).distanceTo(c), b = new THREE.Box3(); e.root.traverse((o) => { if (o.userData.addon && o.visible && !up(o)) o.traverse((q) => { if (q.isMesh) b.expandByObject(q); }); });
+  for (const h of HATS) { if (["armor", "beard", "nest", "veil", "headset", "quarter"].includes(h)) continue; hatPass(e.root, h, 5); k.s.updateMatrixWorld(true); const c = M.localToWorld(new THREE.Vector3()), r = M.localToWorld(new THREE.Vector3(F.R, 0, 0)).distanceTo(c), b = new THREE.Box3(); e.root.traverse((o) => { if (o.userData.addon && o.visible && !up(o)) o.traverse((q) => { if (q.isMesh) b.expandByObject(q); }); });
     out[n][h] = [(b.max.x - b.min.x) / 2 / r, (b.min.y - c.y) / r, (b.max.y - c.y) / r]; } }""")
     for who, hats in out.items():
         for h, (half, low, high) in hats.items():

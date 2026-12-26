@@ -13,7 +13,7 @@ def test_santa_is_cast_with_voice_everywhere():
     assert "santa" in v.CAST_NEW and "santa" in v.HATS
     ch = json.loads((ROOT / "channel.json").read_text())
     assert ch["humor"]["family"]["santa"]["voice"]
-    for f, s in [("InfoScene.tsx", '"mocker", "santa"]'), ("Comedy.tsx", '"mocker", "santa"]'), ("Toon3D.tsx", '"grandma", "mocker", "santa"] as const')]:
+    for f, s in [("InfoScene.tsx", '"mocker", "santa", "margaret"]'), ("Comedy.tsx", '"mocker", "santa", "margaret"]'), ("Toon3D.tsx", '"grandma", "mocker", "santa", "margaret"] as const')]:
         assert s in (SRC / f).read_text(), f
 
 

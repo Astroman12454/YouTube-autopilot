@@ -11,6 +11,7 @@ import { noise } from "./Natural";
 import { buildHats, skullOf } from "./Hats";
 import { suitPass } from "./Suits";
 import type { Tailor } from "./Roles";
+import { CAP_COIN, CAP_COIN_R, capCoin } from "./Props30";
 const MEMO = new WeakMap<THREE.Object3D, Record<string, unknown>>();   // cachés por personaje (fuera de userData: clonable)
 const memo = <T,>(o: THREE.Object3D, k: string, f: () => T): T => { const m = MEMO.get(o) ?? {}; MEMO.set(o, m); if (!(k in m)) m[k] = f(); return m[k] as T; };
 
@@ -897,7 +898,7 @@ export function buildStepDust(scene: THREE.Scene) {
 
 /** Sombreros y gafas (campo `hat` de la mascota, 19-12-2026): cowboy, chef, party, helmet (casco de astronauta), grad (birrete),
  *  sunglasses. Van pegados a la cabeza (siguen cada gesto); salvo las gafas, sustituyen a la gorra mientras duran. */
-export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones"] as const;
+export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones", "quarter"] as const;
 /** Con qué se construyen los sombreros (el Kit de Toon3D: mismo material y mismo contorno que el resto del cuerpo). */
 /** Sombreros con copa: el afro y los rizos se aplastan debajo (26-12-2026: a la abuela de la pamela se le salía el pelo por la copa). */
 const CROWNED = new Set(["cowboy", "chef", "helmet", "grad", "santa", "captain", "mail", "army", "army2", "nightcap", "fedora", "sunhat", "armor"]);
@@ -927,6 +928,7 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
       const tipB = ball(0.07 * R, toon(0x3ad06a)); tipB.position.set(0.62 * R, Y1 + 0.69 * R, -0.3 * R); g.add(tipB);
       const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.1 * R, 0.08 * R, 0.4 * R, 12), toon(0x2a2a30)); lamp.rotation.x = Math.PI / 2; lamp.position.set(-X - 0.1 * R, 0.55 * R, 0.4 * R); g.add(lamp);   // linterna pegada con cinta
       box(0.06 * R, 0.24 * R, 0.24 * R, -X - 0.03 * R, 0.55 * R, 0.4 * R, tp); out.armor = g; }
+    if (hatKit) { const g = new THREE.Group(); g.userData.addon = true; g.visible = false; (cap ?? head).add(g); const K = hatKit() as never as Record<string, never>, r = cap ? CAP_COIN_R : CAP_COIN_R * R / 0.3, m = capCoin(K, g, r); if (cap) { m.position.set(CAP_COIN[0], CAP_COIN[1], CAP_COIN[2]); m.rotation.set(CAP_COIN[3], CAP_COIN[4], 0, "YXZ"); } else m.position.set(c.x, c.y + R, c.z); out.quarter = g; }   // la moneda que se le quedó en la gorra (26-12-2026): la gorra sigue puesta
     if (has("cel_look")) Object.values(out).forEach((g) => castMaterials(g, new Set()));   // se hacen al ponérselos: sin esto llevaban la luz y la línea fina del fondo
     return out;
   });
@@ -935,7 +937,7 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
   // con la barba blanca puesta, la suya de debajo también encanece: alrededor de la boca quedaba un parche castaño
   const grey = memo(root, "greyBeard", () => { const l: { m: THREE.Mesh; own: THREE.Material; white: THREE.Material }[] = []; head.traverse((o) => { const m = o as THREE.Mesh; if (!o.userData.beard || !m.isMesh) return; const own = m.material as THREE.MeshToonMaterial, white = own.clone(); white.color.set(0xe9ebf0); l.push({ m, own, white }); }); return l; });
   const old = hat === "beard" || hat === "nest"; grey.forEach((q) => { if (has("cel_look")) { q.m.visible = !old; return; }   /* con el acabado de serie se quita: su patilla asomaba como una esquirla junto a la oreja */ if (old && q.m.material === q.own) q.m.material = q.white; else if (!old && q.m.material === q.white) q.m.material = q.own; });
-  if (cap) cap.visible = !hat || hat === "sunglasses" || hat === "beard" || hat === "headset" || hat === "headphones" || hat === "snorkel" || (don && bt < DON_S - 0.04);   // la gorra de antes, hasta que le cae el otro encima
+  if (cap) cap.visible = !hat || hat === "sunglasses" || hat === "beard" || hat === "headset" || hat === "headphones" || hat === "snorkel" || hat === "quarter" || (don && bt < DON_S - 0.04);   // la gorra de antes, hasta que le cae el otro encima
   Object.entries(hats).forEach(([k, g]) => { g.visible = k === hat; const y0 = (g.userData.y0 ??= g.position.y) as number; g.position.y = y0; g.userData.donUp = don && g.visible ? donLift(bt) : 0; if (!g.visible) return;
     if (!don) { g.scale.setScalar(Math.max(0.01, popScale(bt + 0.3))); return; }
     const a = bt - DON_S, sq = a > 0 ? Math.exp(-a * 7) * Math.cos(a * 24) : 0; g.position.y = y0 + g.userData.donUp; g.scale.set(1 + 0.1 * sq, 1 - 0.2 * sq, 1 + 0.1 * sq); });   // se lo baja él con las manos y al encajar se achafa y rebota

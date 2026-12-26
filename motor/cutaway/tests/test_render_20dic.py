@@ -258,5 +258,5 @@ def test_capture_and_final_encode_quality():
 
 def test_hd_3d_norm_keeps_effects_in_reference_pixels():
     """21-12-2026: el 3D se dibuja a tamaño final; tinta, resplandor y nitidez se miden en píxeles de 810 de ancho."""
-    assert 'const Qr = () => (has("hd_3d") ? 1 : Q);' in TOON and "W * Q," not in TOON.replace("Math.min(w, W * Q)", "")
-    assert "const rw = Math.min(w, W * Q), rh = Math.min(h, H * Q);" in TOON and TOON.count("1 / rw, 1 / rh") == 1
+    assert 'const Qr = () => (has("draft_3d") ? 0.6 : has("hd_3d") ? 1 : Q);' in TOON   # `draft_3d`: solo la vista previa (animatica.py); nunca en las props de un vídeo
+    assert 'const rw = has("draft_3d") ? W * Q : Math.min(w, W * Q), rh = has("draft_3d") ? H * Q : Math.min(h, H * Q);' in TOON and TOON.count("1 / rw, 1 / rh") == 1

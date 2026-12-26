@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import copy
 
-from .validate import NARRATORS, beat_word_indices, words
+from .validate import NARRATORS, _norm, beat_word_indices, words
 
 LEAD_S = 0.25        # silencio antes de la primera palabra
 TAIL_S = 0.9         # respiro tras la última palabra
@@ -29,7 +29,7 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
     for c in counts:
         starts.append(timed[idx][0] + lead)
         idx += c
-    end_audio = timed[-1][1] + lead + TAIL_S
+    end_audio = timed[-1][1] + lead + TAIL_S + (0.0 if ep.get("loop") else float(ep.get("end_hold") or 0))   # `end_hold`: la imagen final, un rato más después de la última palabra (26-12-2026: la llamada a mandárselo a alguien no daba tiempo a leerla)
     bounds = [0.0] + starts[1:] + [end_audio]
     # escenas demasiado cortas: se empuja el corte (la voz sigue sincronizada con sus palabras)
     for i in range(1, len(bounds) - 1):
@@ -245,7 +245,7 @@ def resolve_beats(scene: dict, ws: list[dict], start: int, fps: int, lead: bool 
                 if isinstance(g, dict) and g.get("type") == "mascot" and g.get("who") in NARRATORS:
                     g.setdefault("look", "3d")
         if k == 0:
-            b["at"] = 0.0
+            b["at"] = 0.0; _marks(b, ws, 0, start, fps)
             continue
         if j is None or j >= len(ws):
             raise ValueError(f"escena {scene['id']}: beat {k} sin palabra '{b.get('on')}'")
@@ -254,8 +254,22 @@ def resolve_beats(scene: dict, ws: list[dict], start: int, fps: int, lead: bool 
             if q > prev:   # la frase no tiene otro plano antes
                 j = q
         b["at"] = round(max(last + 0.6, (ws[j]["s"] - start) / fps - 0.1), 3)
-        last, prev = b["at"], j
+        last, prev = b["at"], j; _marks(b, ws, j, start, fps)
     return v
+
+
+def _marks(b: dict, ws: list[dict], j: int, start: int, fps: int) -> None:
+    """`marks` del beat (26-12-2026): palabras de un plano largo en las que pasa algo («hits the WALL. Then the FLOOR.»). Deja en `marks_at` cuándo las dice la voz, en segundos desde que entra el plano; el sitio las usa como «m0», «m1+0.2»… (Beat.when)."""
+    b.pop("marks_at", None)
+    if not b.get("marks"):
+        return
+    txt = [_norm(w["w"]) for w in ws]; out = []; pos = j
+    for m in b["marks"]:
+        want = [_norm(x) for x in words(str(m))]; q = next((i for i in range(pos, len(txt) - len(want) + 1) if txt[i:i + len(want)] == want), None)
+        if q is None:
+            raise ValueError(f"marks: «{m}» no se dice después de «{b.get('on')}»")
+        out.append(round(max(0.0, (ws[q]["s"] - start) / fps - b["at"] - 0.04), 3)); pos = q + len(want)
+    b["marks_at"] = out
 
 
 def resolve_plan(scene: dict, ws: list[dict], start: int, fps: int) -> list[dict]:

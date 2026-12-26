@@ -11,6 +11,8 @@ python -m pytest cutaway/tests -q                             # valida todos los
 
 
 > Campos nuevos del beat (26-12-2026, detalle en `NORMAS.md` §25): `photo`, `music: "stop"`, `hit`, `tag`; en la mascota, `mark: false`; en la escena, `pause_before`. Para ver el ritmo antes del render: `scripts/dev/animatica.py`.
+>
+> **Cámara puesta a mano** (26-12-2026, `NORMAS.md` §31): `"insert": "plano"` + `"nudge": false` con un sitio que lleva la pieza `plano`; `marks` (palabras en las que pasa algo dentro del plano, «m0», «m1+0.2» en el sitio) y, en el episodio, `end_hold` (segundos que se queda la última imagen).
 
 ## Reglas editoriales (las comprueba el validador)
 - Inglés de EE. UU. 60–190 palabras en total (objetivo: 110–150 → 45–65 s). Escena: 3–40 palabras. Gancho (escena 1): ≤ 22 palabras.

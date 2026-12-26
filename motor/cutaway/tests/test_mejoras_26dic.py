@@ -22,7 +22,7 @@ def test_el_primer_fotograma_no_lleva_el_golpe_en_blanco_y_negro():
 def test_la_falda_se_apoya_en_el_muslo():
     code = (SRC / "Skirt.ts").read_text(encoding="utf-8")
     assert "export function drapedSkirt(" in code and "computeVertexNormals" in code
-    assert "drapedSkirt(k as never, torso, sp.bottom" in TOON and "posed(...q); fall(L, R);" in TOON
+    assert "drapedSkirt(k as never, torso, sp.bottom" in TOON and "else fall?.(L, R);" in TOON
 
 
 def test_manos_arriba_es_una_postura_y_no_flota():

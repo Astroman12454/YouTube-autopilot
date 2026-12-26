@@ -19,7 +19,7 @@ export function selfShade(o: THREE.Object3D) { const m = thingSize(o), hung = m 
 
 /** LO QUE SALE EN LA HISTORIA NO ES FONDO (26-12-2026). En una serie, el cubo, la barbacoa o la caja fuerte que alguien toca se dibujan en la misma hoja que los personajes: con su color entero y su
  *  línea negra. Aquí es lo que el guion pone junto a él (`near`) y mide menos de dos metros y medio; con el color bajado como la pared, el cubo dorado salía beige. */
-export const isProp = (o: THREE.Object3D) => { if (!o.userData.near || o.userData.plane || o.userData.decor || o.userData.wallSign) return false; const m = thingSize(o); return m > 0 && m <= 2.5; };
+export const isProp = (o: THREE.Object3D) => { if (o.userData.story) return true;   /* `"story": true` en la pieza: es la historia aunque sea enorme (el tiranosaurio) */ if (!o.userData.near || o.userData.plane || o.userData.decor || o.userData.wallSign) return false; const m = thingSize(o); return m > 0 && m <= 2.5; };
 
 /** LETREROS ENTEROS (26-12-2026). Con el encuadre más cerrado, «RETURNS» salía en un plano como «RETUR» y en el siguiente como «ARL'S RETURNS». En los dibujos se hace trampa con el fondo: el cartel de
  *  la pared se corre lo justo para que quepa (y si es más ancho que el plano, se encoge un poco); y el que apenas asoma, no sale. Con la cámara del plano quieta (`cam`), así que no se mueve dentro

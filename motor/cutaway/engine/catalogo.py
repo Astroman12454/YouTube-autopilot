@@ -66,7 +66,7 @@ def any_hand_prop() -> frozenset[str]:
 
 
 # Lo que se hace con cada herramienta (Tools.ts, 26-12-2026)
-USE_IS = {"broom": "sweep sweeping broom", "vacuum": "vacuuming the carpet", "snow_shovel": "shovel shoveling snow", "baseball_bat": "swing bat home run", "golf_club": "golf swing tee off", "leaf_blower": "leaf blowing leaves",
+USE_IS = {"broom": "sweep sweeping broom", "vacuum": "vacuuming the carpet", "snow_shovel": "shovel shoveling snow", "spade": "dig digging hole shovel dirt", "baseball_bat": "swing bat home run", "golf_club": "golf swing tee off", "leaf_blower": "leaf blowing leaves",
           "drill": "drill drilling hole", "dumbbell": "lift weights dumbbell curl", "watering_can": "water watering plants", "sponge": "scrub scrubbing clean wipe window", "plunger": "plunge unclog toilet", "wrench": "fix repair wrench bolt",
           "tv_remote": "change channel remote click", "hand_fan": "fan fanning heat", "fishing_rod": "fishing reel rod", "umbrella": "umbrella rain hold", "toothbrush": "brush teeth", "laptop": "type typing laptop google",
           "controller": "play video games controller gaming"}

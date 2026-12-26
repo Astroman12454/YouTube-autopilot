@@ -261,7 +261,7 @@ def _named(name: str, dur: float | None = None):
 
 # USAR LO QUE LLEVA (= compases de Tools.ts, 26-12-2026): segundos de cada vuelta y [(parte del compás, sonido, volumen)]
 TOOLS: dict[str, tuple[float, list[tuple[float, str, float]]]] = {
-    "broom": (0.95, [(0.0, "rub", 0.15), (0.5, "rub", 0.13)]), "vacuum": (1.25, [(0.02, "vacuum", 0.16)]), "snow_shovel": (1.7, [(0.24, "crunch", 0.15), (0.53, "swish", 0.18)]),
+    "broom": (0.95, [(0.0, "rub", 0.15), (0.5, "rub", 0.13)]), "vacuum": (1.25, [(0.02, "vacuum", 0.16)]), "snow_shovel": (1.7, [(0.24, "crunch", 0.15), (0.53, "swish", 0.18)]), "spade": (1.25, [(0.16, "crunch", 0.2), (0.55, "swish", 0.16)]),
     "baseball_bat": (2.0, [(0.49, "swish", 0.28)]), "golf_club": (2.4, [(0.57, "swish", 0.2), (0.6, "slap", 0.2)]), "leaf_blower": (3.2, [(0.01, "vacuum", 0.17), (0.4, "vacuum", 0.17)]), "drill": (1.2, [(0.12, "drill", 0.17)]),
     "dumbbell": (1.35, []), "watering_can": (2.8, [(0.05, "glug", 0.09), (0.3, "glug", 0.08), (0.55, "glug", 0.09), (0.8, "glug", 0.08)]), "sponge": (0.72, [(0.0, "rub", 0.1), (0.5, "rub", 0.08)]), "plunger": (0.8, [(0.5, "glug", 0.16)]),
     "wrench": (1.1, [(0.2, "rub", 0.07), (0.7, "rub", 0.06)]), "tv_remote": (0.8, [(0.02, "click", 0.16)]), "hand_fan": (0.36, [(0.25, "swish", 0.05)]), "fishing_rod": (2.4, [(0.1, "swish", 0.14)]), "umbrella": (3.0, []),
@@ -279,7 +279,7 @@ FROM_FLOOR = {
     "bag", "trash_bag", "cash", "wallet", "card", "ball", "football", "bowling_ball", "tennis_ball", "snowball", "smartphone", "six_socks", "sweater",
     "three_sweater", "jacket", "tiny_shirt", "reunion_tee", "gift", "parcel", "moving_box", "moving_box_gary", "suitcase", "briefcase", "purse", "bucket",
     "plant_pot", "pillow", "newspaper", "letter", "note", "receipt", "ticket", "scratch_ticket", "wet_paper", "coupon", "car_keys", "store_key", "teddy",
-    "dog_treat", "lint", "screw", "garden_hose", "leaf_blower", "snow_shovel", "broom", "vacuum", "watering_can", "fishing_rod", "umbrella", "dumbbell",
+    "dog_treat", "lint", "screw", "garden_hose", "leaf_blower", "snow_shovel", "spade", "quarter", "broom", "vacuum", "watering_can", "fishing_rod", "umbrella", "dumbbell",
     "baseball_bat", "golf_club", "string_lights", "toilet_paper", "lid_box", "lid_box_red", "ice_bag", "controller", "tv_remote", "flashlight", "mushroom",
     "match", "duct_tape", "tape_measure", "bomb", "fire_extinguisher", "photo", "list"}
 
