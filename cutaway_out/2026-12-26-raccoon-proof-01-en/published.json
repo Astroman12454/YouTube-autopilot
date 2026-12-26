@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-26-raccoon-proof-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2f9a216a8dfd2bf72c69e4",
+      "cover_s": 19.83
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2f9a222b0a87107436da62",
+      "cover_s": 19.83
+    }
+  },
+  "due_at": "2026-12-26T13:57:38.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798281759/mayday/episodes/2026-12-26-raccoon-proof-01-en/492e9c6c11df8c6a67dd.mp4"
+}
