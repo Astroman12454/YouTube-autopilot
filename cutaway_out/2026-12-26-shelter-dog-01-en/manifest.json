@@ -1,0 +1,110 @@
+{
+  "episode_id": "2026-12-26-shelter-dog-01-en",
+  "title": "The Shelter Thinks I'm A Dog",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 55.57,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 5.1
+    },
+    {
+      "id": "s2",
+      "start_s": 5.1,
+      "seconds": 3.17
+    },
+    {
+      "id": "s3",
+      "start_s": 8.27,
+      "seconds": 3.83
+    },
+    {
+      "id": "s4",
+      "start_s": 12.1,
+      "seconds": 3.23
+    },
+    {
+      "id": "s5",
+      "start_s": 15.33,
+      "seconds": 2.97
+    },
+    {
+      "id": "s6",
+      "start_s": 18.3,
+      "seconds": 4.2
+    },
+    {
+      "id": "s7",
+      "start_s": 22.5,
+      "seconds": 4.3
+    },
+    {
+      "id": "s8",
+      "start_s": 26.8,
+      "seconds": 3.8
+    },
+    {
+      "id": "s9",
+      "start_s": 30.6,
+      "seconds": 3.1
+    },
+    {
+      "id": "s10",
+      "start_s": 33.7,
+      "seconds": 5.53
+    },
+    {
+      "id": "s11",
+      "start_s": 39.23,
+      "seconds": 6.1
+    },
+    {
+      "id": "s12",
+      "start_s": 45.33,
+      "seconds": 4.23
+    },
+    {
+      "id": "s13",
+      "start_s": 49.57,
+      "seconds": 3.57
+    },
+    {
+      "id": "s14",
+      "start_s": 53.13,
+      "seconds": 2.43
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 4.23,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 99.0,
+      "local_moving_pct": 98.0,
+      "dead_pct": 1.0,
+      "longest_dead_s": 0.23,
+      "moving_area_pct": 21.6,
+      "composition_change_s": 1.35,
+      "hard_cuts": 7
+    },
+    "duration_s": 55.57,
+    "lufs": -14.1,
+    "size_mb": 57.8
+  },
+  "commit": "dd744aec81c5de975efae557f7e674730201e958",
+  "audio_sync": {
+    "cuts": 13,
+    "on_beat_pct": 84.6,
+    "median_offset_ms": 54
+  }
+}
