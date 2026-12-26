@@ -1723,7 +1723,7 @@
       "id": "2026-12-26-office-raccoon-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 51939399240,
       "render": {
         "qa": "passed",
@@ -1740,7 +1740,16 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-26T15:57:24.000Z",
-        "publish_run": 51942992607
+        "publish_run": 51942992607,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhauiDsugSP/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7723596133389372705"
+        }
       },
       "note": "Producción automática (GitHub) 17:00. QA superado (54.13 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer) Versión corregida (Luis, 26-12 12:05): sustituye a la de las 10:35.",
       "lane": "test",
