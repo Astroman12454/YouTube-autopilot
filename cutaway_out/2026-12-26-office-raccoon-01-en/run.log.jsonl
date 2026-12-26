@@ -1,0 +1,14 @@
+{"ts": "2026-12-26T09:13:34", "event": "episode_valid", "episode": "2026-12-26-office-raccoon-01-en", "scenes": 14, "words": 145}
+{"ts": "2026-12-26T09:13:34", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-26T09:13:53", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-26T09:13:53", "event": "voice_pauses", "before_s": 69.33, "after_s": 58.57, "removed_s": 10.76, "longest_gap_s": 0.46}
+{"ts": "2026-12-26T09:13:53", "event": "voice_paced", "raw_s": 69.33, "tight_s": 58.57, "tempo": 1.1, "wps": 2.72}
+{"ts": "2026-12-26T09:14:01", "event": "subtitles_forced", "match": 0.993, "words": 145}
+{"ts": "2026-12-26T09:14:01", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-26T09:14:01", "event": "timeline", "method": "forced", "duration_s": 54.13, "cuts": [4.0, 5.4, 11.67, 14.6, 17.6, 21.77, 25.57, 28.83, 32.7, 34.67, 38.1, 44.83, 47.63]}
+{"ts": "2026-12-26T09:14:02", "event": "mouth", "shapes": 14, "accents": 53}
+{"ts": "2026-12-26T09:14:04", "event": "comedy_music", "ok": true, "tunes": [[0.0, "ascensor"]], "stings": [[7.817, "amor"], [21.817, "tada"], [30.35, "dun"], [36.95, "tada"], [47.683, "dun"]]}
+{"ts": "2026-12-26T09:14:05", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-26T10:00:16", "event": "render_done", "seconds": 2771.4}
+{"ts": "2026-12-26T10:00:31", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 145, "covered": 8, "worst_db": 4.0, "now_db": 6.9}, "far": [], "echo": ["small"]}
+{"ts": "2026-12-26T10:03:15", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 93.2, "local_moving_pct": 91.9, "dead_pct": 6.8, "longest_dead_s": 0.4, "moving_area_pct": 17.8, "composition_change_s": 1.35, "hard_cuts": 7}, "duration_s": 54.13, "lufs": -14.1, "size_mb": 48.6}

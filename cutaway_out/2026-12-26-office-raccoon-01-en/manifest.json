@@ -1,0 +1,110 @@
+{
+  "episode_id": "2026-12-26-office-raccoon-01-en",
+  "title": "Nobody At Work Knows I'm A Raccoon",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.993,
+  "duration_s": 54.13,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.0
+    },
+    {
+      "id": "s2",
+      "start_s": 4.0,
+      "seconds": 1.4
+    },
+    {
+      "id": "s3",
+      "start_s": 5.4,
+      "seconds": 6.27
+    },
+    {
+      "id": "s4",
+      "start_s": 11.67,
+      "seconds": 2.93
+    },
+    {
+      "id": "s5",
+      "start_s": 14.6,
+      "seconds": 3.0
+    },
+    {
+      "id": "s6",
+      "start_s": 17.6,
+      "seconds": 4.17
+    },
+    {
+      "id": "s7",
+      "start_s": 21.77,
+      "seconds": 3.8
+    },
+    {
+      "id": "s8",
+      "start_s": 25.57,
+      "seconds": 3.27
+    },
+    {
+      "id": "s9",
+      "start_s": 28.83,
+      "seconds": 3.87
+    },
+    {
+      "id": "s10",
+      "start_s": 32.7,
+      "seconds": 1.97
+    },
+    {
+      "id": "s11",
+      "start_s": 34.67,
+      "seconds": 3.43
+    },
+    {
+      "id": "s12",
+      "start_s": 38.1,
+      "seconds": 6.73
+    },
+    {
+      "id": "s13",
+      "start_s": 44.83,
+      "seconds": 2.8
+    },
+    {
+      "id": "s14",
+      "start_s": 47.63,
+      "seconds": 6.5
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 8.27,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 93.2,
+      "local_moving_pct": 91.9,
+      "dead_pct": 6.8,
+      "longest_dead_s": 0.4,
+      "moving_area_pct": 17.8,
+      "composition_change_s": 1.35,
+      "hard_cuts": 7
+    },
+    "duration_s": 54.13,
+    "lufs": -14.1,
+    "size_mb": 48.6
+  },
+  "commit": "38d5deb0d4dc914d527f9e2e2f4a4b26804e330d",
+  "audio_sync": {
+    "cuts": 13,
+    "on_beat_pct": 69.2,
+    "median_offset_ms": 55
+  }
+}
