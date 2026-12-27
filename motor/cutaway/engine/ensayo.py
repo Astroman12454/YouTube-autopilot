@@ -6,7 +6,8 @@ de un cuerpo está metida en un mueble. Aquí se lee eso y sale, con su segundo 
   · cuerpos: qué parte de quién está dentro de qué mueble, cuántos centímetros y cuánto dura;
   · caras: quien habla con la cara fuera del cuadro o cortada por el borde;
   · lo que sale o entra de golpe a mitad de un plano (un vecino que desaparece, un mueble que parpadea);
-  · lo que la frase nombra, está en el sitio y no llega a verse en todo el plano.
+  · lo que la frase nombra, está en el sitio y no llega a verse en todo el plano;
+  · letreros que se cortan por los lados.
 La idea de medir la cámara antes de renderizar es de `WinkLore/cartoon-shorts-kit` (MIT); el código es propio.
 
 Uso: python3 -m cutaway.engine.ensayo <guion.json | props.json> [medidas.jsonl]     (con las medidas ya hechas no repite el ensayo)
@@ -30,6 +31,7 @@ STILL_PX = 0.12        # menos de esto entre dos fotogramas: la cámara está pa
 JUMP_PX = 70.0         # más de esto de golpe, con la cámara tranquila antes y después: un salto
 ROLL_DEG = 1.2         # horizonte torcido
 FOV = (7.0, 80.0)      # objetivo efectivo (con el encuadre ya aplicado), en grados de alto
+TEXT_EVERY = 6         # cada cuántos fotogramas se miran los letreros (BODY_EVERY de Ensayo.ts)
 TILTED = {"dutch", "impact", "shake", "whip", "spin", "tumble"}   # movimientos que tuercen la cámara a propósito
 
 
@@ -173,6 +175,20 @@ def pops(rows: list[dict]) -> list[tuple[int, str, str]]:
     return [(r["f"], q, f"{r['bt']:.2f} s de plano") for r in rows for q in r.get("pop", []) if r["bt"] > 0.05]
 
 
+def texts(rows: list[dict], beats, least: float = 0.04) -> list[tuple[int, str, int, float]]:
+    """Letreros que se cortan por los lados (27-12-2026: «SURPRISE!» se leía «URPRIS»): (primer fotograma, texto, tanto por ciento fuera en el peor momento, segundos cortado). Menos de 0,4 s no se llega a ver."""
+    out = []
+    for a, z, _, _b in beats:
+        acc: dict[str, list] = {}
+        for r in rows:
+            if a <= r["f"] < z:
+                for t, cut in r.get("txt") or []:
+                    if cut >= least:
+                        q = acc.setdefault(t, [r["f"], 0.0, 0]); q[1] = max(q[1], cut); q[2] += 1
+        out += [(f, t, round(100 * c), round(n * TEXT_EVERY / FPS, 1)) for t, (f, c, n) in acc.items() if n * TEXT_EVERY >= 0.4 * FPS]
+    return sorted(out)
+
+
 def rehearse(props: Path, out: Path) -> list[dict]:
     env = {**os.environ}
     p = subprocess.run(["node", "tools/ensayo.mjs", str(props), str(out)], cwd=RENDER, env=env, capture_output=True, text=True, timeout=420)
@@ -187,7 +203,7 @@ def load(path: Path) -> list[dict]:
 
 
 def report(props: dict, rows: list[dict]) -> dict:
-    B = beats_of(props); return {"camera": camera(rows, cuts_of(props)), "bodies": bodies(rows, B), "faces": faces(rows), "pops": pops(rows), "unseen": unseen(rows, B)}
+    B = beats_of(props); return {"camera": camera(rows, cuts_of(props)), "bodies": bodies(rows, B), "faces": faces(rows), "pops": pops(rows), "unseen": unseen(rows, B), "texts": texts(rows, B)}
 
 
 def warnings(props: dict, r: dict) -> list[str]:
@@ -199,6 +215,7 @@ def warnings(props: dict, r: dict) -> list[str]:
     out += [f"ensayo: {q['part']} de {q['who']} dentro de {q['piece']} ({q['cm']:.0f} cm) en {q['f'] / FPS:.1f} s{say(q['f'])}" for q in sorted(r["bodies"], key=lambda q: -q["cm"])[:4] if q["n"] > 1]
     out += [f"ensayo: {who}, con la cara {w} {n / FPS:.1f} s desde {f / FPS:.1f} s{say(f)}" for f, n, who, w in r["faces"][:3] if w == "cortada"]
     out += [f"ensayo: algo {'entra' if q[0] == '+' else 'sale'} de golpe ({q[1:].split('@')[0]}) en {f / FPS:.1f} s{say(f)}" for f, q, _ in r["pops"][:4]]
+    out += [f"ensayo: el letrero «{t}» se corta por el borde ({cut} %) en {f / FPS:.1f} s{say(f)}" for f, t, cut, _ in sorted(r["texts"], key=lambda q: -q[2])[:3]]
     out += [f"ensayo: dice «{t.lower()}» y {k} no se ve en {f / FPS:.1f} s" for f, k, t, _, cls in r["unseen"] if cls in {"animal", "car", "vehicle", "person", "mascot"}][:4]   # de un mueble que no sale, la frase suele hablar de otra cosa («the judge says» y su estrado)
     return out
 
@@ -254,6 +271,9 @@ def main(argv=None) -> int:
     print(f"SE NOMBRA Y NO SE VE · {len(r['unseen'])}")
     for f, k, t, v, _ in r["unseen"]:
         print(f"  {f / FPS:.1f} s ({f}) {k}: {v:.2f} «{t}»")
+    print(f"LETREROS CORTADOS · {len(r['texts'])}")
+    for f, t, cut, s in r["texts"]:
+        print(f"  {f / FPS:.1f} s ({f}) «{t}»: {cut} % fuera, {s} s {say(f)}")
     return 0
 
 

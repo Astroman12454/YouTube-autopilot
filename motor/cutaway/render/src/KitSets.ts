@@ -2095,6 +2095,7 @@ export const PROPS: Record<string, PropFn> = {
   gala_table(A, k, x, z, ry, o) { PM21.galaTable(k, own(k, x, z, ry, o), nums(o)); void A; },
   hide_bush(A, k, x, z, ry, o) { PM21.hideBush(k, own(k, x, z, ry, o), nums(o)); void A; },
   sleepy_house(A, k, x, z, ry, o) { PM21.sleepyHouse(k, own(k, x, z, ry, o), nums(o)); void A; },
+  wall_plungers(A, k, x, z, ry, o) { const g = own(k, x, z, ry, o); g.userData.air = true; PM21.wallPlungers(k, g, nums(o)); void A; },
   peekers(A, k, x, z, ry, o) { PM21.peekers(k, own(k, x, z, ry, o), nums(o)); void A; },
   scream_stair(A, k, x, z, ry, o) { PM21.screamStair(k, own(k, x, z, ry, o), nums(o)); void A; },
   portrait_frame(A, k, x, z, ry, o) { PM21.portraitFrame(k, own(k, x, z, ry, o), nums(o)); void A; },

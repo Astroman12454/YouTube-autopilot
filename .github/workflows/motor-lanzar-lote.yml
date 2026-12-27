@@ -1,19 +1,35 @@
 name: Motor - Lanzar el lote del día (voz nueva a las 09:00)
 
-# 24-12-2026 (Luis: «prefiero que los hagas todos de una y los programes todos de una»): la voz buena tiene 10 peticiones al día por clave y
-# se renueva a las 09:00 de Madrid. Los guiones se dejan revisados la noche antes en episodes/_lote.json y este flujo los lanza en cuanto hay
-# voz nueva. Las pruebas, una por minuto; los de YouTube, cada 8 min (publican en fila: el cupo de YouTube se mira uno a uno).
-# Las pasadas siguientes repasan: lo que no quedó programado y aún llega a su hora se vuelve a lanzar (como mucho 2 veces más).
-# Sin lote para hoy no hace nada.
+# 24-12-2026 (Luis: «prefiero que los hagas todos de una y los programes todos de una»): la voz buena tiene ~10 peticiones al día por clave y
+# se renueva a las 09:00 de Madrid. Los guiones se dejan revisados la víspera en episodes/_lote.json y este flujo graba las voces que falten,
+# una vez y encima del commit aprobado, y lanza la producción de cada uno. Las pruebas, una por minuto; los de YouTube, cada 8 min (publican
+# en fila: el cupo de YouTube se mira uno a uno). Las pasadas siguientes repasan: lo que no quedó programado y aún llega a su hora se vuelve
+# a lanzar (como mucho 2 veces más). Sin lote para hoy no hace nada. La lógica, en cutaway/engine/lote.py.
+# 28-12-2026: GitHub arrancaba estos horarios hasta ocho horas tarde (el de las 09:03, a las 15:46). Ahora la primera pasada que vea el lote,
+# aunque sea la víspera, espera dentro hasta las 09:01; un trabajo dura seis horas como mucho, así que se releva a sí mismo las veces que haga
+# falta. Al dejar listo el lote la víspera se lanza a mano: gh workflow run lanzar-lote.yml --ref main
 on:
   schedule:
+    - cron: "13 0 * * *"
+    - cron: "13 2 * * *"
+    - cron: "13 4 * * *"
+    - cron: "13 6 * * *"
     - cron: "3 8 * * *"
-    - cron: "33 8 * * *"
     - cron: "33 10 * * *"
-    - cron: "33 12 * * *"
-    - cron: "33 14 * * *"
+    - cron: "33 13 * * *"
     - cron: "33 16 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Vacío = hoy. AAAA-MM-DD: como si fuera ese día y sin esperar a las 09:01"
+        default: ""
+      solo_voces:
+        description: "si = graba las voces que falten y no lanza nada"
+        default: ""
+
+defaults:
+  run:
+    working-directory: motor
 
 permissions:
   contents: write
@@ -24,57 +40,87 @@ concurrency:
   group: lanzar-lote
   cancel-in-progress: false
 
+env:
+  LOTE_FECHA: ${{ inputs.fecha }}
+  LOTE_SOLO_VOCES: ${{ inputs.solo_voces }}
+
 jobs:
   lanzar:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Esperar a la voz nueva
+        id: hoy
+        run: python3 -m cutaway.engine.lote espera
+      - name: Relevo (aún falta para las 09:01)
+        if: steps.hoy.outputs.relevo == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          F="$(basename "${GITHUB_WORKFLOW_REF%@*}")"
+          for k in 1 2 3 4 5; do gh api -X POST "repos/${{ github.repository }}/actions/workflows/$F/dispatches" -f ref=main && exit 0; sleep 30; done; exit 1
+      - name: Lo último de main (mientras se esperaba puede haber cambiado)
+        if: steps.hoy.outputs.hoy == 'si'
+        run: git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
+      - uses: actions/setup-python@v5
+        if: steps.hoy.outputs.voces != '0'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            motor/cutaway/requirements.txt
+            motor/cutaway/requirements-align.txt
+      - name: Preparar la voz
+        if: steps.hoy.outputs.voces != '0'
+        continue-on-error: true
+        run: |
+          sudo rm -f /var/lib/man-db/auto-update
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+          pip install -q -r cutaway/requirements.txt
+          pip install -q -r cutaway/requirements-align.txt
+      - name: Caché de modelos
+        if: steps.hoy.outputs.voces != '0'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/orynax/models
+          key: voz-modelos-${{ runner.os }}
+      - name: Voces de las pruebas (su clave)
+        if: steps.hoy.outputs.voces != '0'
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_PRUEBAS }}
+          PYTHONUNBUFFERED: "1"
+        run: python -m cutaway.engine.lote voces pruebas
+      - name: Voces de los de YouTube
+        if: steps.hoy.outputs.voces != '0'
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: python -m cutaway.engine.lote voces
+      - name: Guardar las voces encima del commit aprobado
+        if: steps.hoy.outputs.voces != '0'
+        run: |
+          git config user.name "motor-bot"; git config user.email "actions@users.noreply.github.com"
+          python -m cutaway.engine.lote guarda
+          git add episodes/_lote.json episodes/voz
+          git diff --cached --quiet || { git commit -qm "Voces del lote del día"; bash scripts/dev/git_save.sh "No se guardaron las voces del lote"; }
       - name: Qué toca lanzar
         id: plan
+        if: steps.hoy.outputs.hoy == 'si'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-        run: |
-          python3 - <<'PY'
-          import json, os, subprocess
-          from datetime import datetime, timedelta, timezone
-          from zoneinfo import ZoneInfo
-          F, AP, R = "motor/episodes/_lote.json", "motor-auto-produce.yml", os.environ["REPO"]
-          out = lambda n: open(os.environ["GITHUB_OUTPUT"], "a").write(f"n={n}\n")
-          api = lambda path, *h: subprocess.run(["gh", "api", path, *h], capture_output=True, text=True)
-          def listo(ID, sha):   # 25-12-2026: el render de este mismo commit ya está hecho y con el QA superado (falló al programarlo)
-              try:
-                  M = json.loads(api(f"repos/{R}/contents/cutaway_out/{ID}/manifest.json?ref=renders", "-H", "Accept: application/vnd.github.raw").stdout)
-                  return M.get("commit") == sha and bool((M.get("qa") or {}).get("passed"))
-              except ValueError:
-                  return False
-          now = datetime.now(ZoneInfo("Europe/Madrid"))
-          if not os.path.exists(F) or (L := json.load(open(F))).get("date") != now.date().isoformat():
-              print("no hay lote para hoy"); out(0); raise SystemExit
-          if not L.get("launched"):
-              todo = L["items"]; L["launched"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-          else:
-              since = L["launched"][:19] + "Z"
-              runs = json.loads(api(f"repos/{R}/actions/workflows/{AP}/runs?per_page=50&created=%3E%3D{since}").stdout)["workflow_runs"]
-              if any(r["status"] != "completed" for r in runs):
-                  print("aún hay producciones en marcha"); out(0); raise SystemExit
-              todo = []; PF = os.path.join(os.path.dirname(F), "_produced.json")   # 25-12-2026: lo apuntado como programado tampoco se repite, aunque se perdiera su published.json
-              puesto = {e.get("id") for e in json.load(open(PF)).get("episodes", []) if e.get("status") in ("scheduled", "published")} if os.path.exists(PF) else set()
-              for it in L["items"]:
-                  h, m = map(int, it["slot"].split(":")); due = now.replace(hour=h, minute=m, second=0, microsecond=0) + timedelta(days=1 if h < 6 else 0)
-                  ID = os.path.basename(it["episode"])[:-5]; done = ID in puesto or api(f"repos/{R}/contents/cutaway_out/{ID}/published.json?ref=renders").returncode == 0
-                  if not done and due - now > timedelta(minutes=8) and listo(ID, it["sha"]):
-                      todo.append({**it, "solo": "si"}); print(ID, "ya está hecho: solo se programa"); continue
-                  if done or it.get("retries", 0) >= 2 or due - now < timedelta(minutes=50):
-                      print(ID, "programado" if done else "no se relanza"); continue
-                  it["retries"] = it.get("retries", 0) + 1; todo.append(it)
-          json.dump(L, open(F, "w"), indent=1); json.dump(todo, open("/tmp/todo.json", "w")); out(len(todo)); print("a lanzar:", [t["episode"] for t in todo])
-          PY
+        run: python3 -m cutaway.engine.lote plan
       - name: La clave de Buffer vale
-        if: steps.plan.outputs.n != '0'
+        if: steps.hoy.outputs.hoy == 'si' && steps.plan.outputs.n != '0'
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           GH_TOKEN_AVISO: ${{ github.token }}
@@ -82,20 +128,20 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |   # 25-12-2026: la clave de Earl caducó de madrugada; los vídeos se hacen igual y se programan en la pasada siguiente a renovarla
-          python3 motor/publisher/buffer_check.py || python3 motor/publisher/auto_produce.py notify "Buffer no acepta la clave" \
+          python3 publisher/buffer_check.py || python3 publisher/auto_produce.py notify "Buffer no acepta la clave" \
             "Los vídeos de hoy se hacen, pero no se pueden programar hasta poner una clave nueva de Buffer en el secreto BUFFER_API_KEY." || true
       - name: Lanzar
-        if: steps.plan.outputs.n != '0'
+        if: steps.hoy.outputs.hoy == 'si' && steps.plan.outputs.n != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          git config user.name "bot"; git config user.email "actions@users.noreply.github.com"
-          git add motor/episodes/_lote.json
-          git diff --cached --quiet || { git commit -qm "Lote del día: lanzados ${{ steps.plan.outputs.n }}"; bash motor/scripts/dev/git_save.sh "No se guardó el lote: no se lanza nada"; }
+          git config user.name "motor-bot"; git config user.email "actions@users.noreply.github.com"
+          git add episodes/_lote.json
+          git diff --cached --quiet || { git commit -qm "Lote del día: lanzados ${{ steps.plan.outputs.n }}"; bash scripts/dev/git_save.sh "No se guardó el lote: no se lanza nada"; }
           for i in $(seq 0 $((${{ steps.plan.outputs.n }}-1))); do
             [ $i = 0 ] || { [ -n "$(jq -r ".[$i].key" /tmp/todo.json)" ] && sleep 60 || sleep 480; }
             jq ".[$i] | {ref:\"main\", inputs:{episode, slot, sha, key, solo_publicar:(.solo // \"\")}}" /tmp/todo.json > /tmp/d.json
-            for k in 1 2 3; do gh api -X POST "repos/${{ github.repository }}/actions/workflows/motor-auto-produce.yml/dispatches" --input /tmp/d.json && break; sleep 20; done
+            for k in 1 2 3; do gh api -X POST "repos/${{ github.repository }}/actions/workflows/${{ steps.plan.outputs.flujo }}/dispatches" --input /tmp/d.json && break; sleep 20; done
             jq -r ".[$i] | \"lanzado \(.episode) (\(.slot))\"" /tmp/todo.json
           done
