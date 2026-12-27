@@ -12,35 +12,35 @@
   {
    "episode": "episodes/2026-12-28-last-slice-01-en.json",
    "slot": "15:00",
-   "sha": "f68065a3c6124b6a4d97ea9b727cbd9713cc54cb",
+   "sha": "11152b2b52b09d90e6aa3bc686cfa90b3837531c",
    "key": "pruebas",
    "espera": true
   },
   {
    "episode": "episodes/2026-12-28-one-drop-over-01-en.json",
    "slot": "17:00",
-   "sha": "f68065a3c6124b6a4d97ea9b727cbd9713cc54cb",
+   "sha": "11152b2b52b09d90e6aa3bc686cfa90b3837531c",
    "key": "pruebas",
    "espera": true
   },
   {
    "episode": "episodes/2026-12-28-friends-job-01-en.json",
    "slot": "18:00",
-   "sha": "f68065a3c6124b6a4d97ea9b727cbd9713cc54cb",
+   "sha": "11152b2b52b09d90e6aa3bc686cfa90b3837531c",
    "key": "pruebas",
    "espera": true
   },
   {
    "episode": "episodes/2026-12-28-sneaking-in-01-en.json",
    "slot": "20:30",
-   "sha": "f68065a3c6124b6a4d97ea9b727cbd9713cc54cb",
+   "sha": "11152b2b52b09d90e6aa3bc686cfa90b3837531c",
    "key": "",
    "espera": true
   },
   {
    "episode": "episodes/2026-12-28-im-fine-town-01-en.json",
    "slot": "23:00",
-   "sha": "f68065a3c6124b6a4d97ea9b727cbd9713cc54cb",
+   "sha": "11152b2b52b09d90e6aa3bc686cfa90b3837531c",
    "key": "",
    "espera": true
   }
