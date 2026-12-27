@@ -1,6 +1,6 @@
 {
   "episode_id": "2026-12-27-why-am-i-in-the-kitchen-01-en",
-  "mode": "later",
+  "mode": "now",
   "posts": {
     "instagram": {
       "ok": true,
@@ -17,10 +17,36 @@
     "youtube": {
       "ok": true,
       "via": "buffer",
-      "post_id": "6b30ff337ef1858d8513585e",
+      "post_id": "6b319f2dcd21efd262ca5014",
       "cover_s": 1.55
     }
   },
-  "due_at": "2026-12-27T19:29:08.000Z",
-  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798373168/mayday/episodes/2026-12-27-why-am-i-in-the-kitchen-01-en/950e7582704f50655e9b.mp4"
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798373168/mayday/episodes/2026-12-27-why-am-i-in-the-kitchen-01-en/950e7582704f50655e9b.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-12-27T19:29:08.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b30ff32e1a66c0620bc3fa4",
+          "cover_s": 1.55
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b30ff32cd21efd2628987f0",
+          "cover_s": 1.55
+        },
+        "youtube": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b30ff337ef1858d8513585e",
+          "cover_s": 1.55
+        }
+      }
+    }
+  ]
 }
