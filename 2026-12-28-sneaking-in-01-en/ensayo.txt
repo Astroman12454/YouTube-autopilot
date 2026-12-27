@@ -8,5 +8,5 @@ SALE O ENTRA DE GOLPE · 0
 SE NOMBRA Y NO SE VE · 0
 LETREROS CORTADOS · 3
   7.4 s (222) «SQUEAK?»: 5 % fuera, 0.4 s «sound»
-  19.8 s (594) «AAAAH!»: 4 % fuera, 0.4 s «The»
+  19.4 s (582) «AAAAH!»: 7 % fuera, 0.8 s «The»
   38.4 s (1152) «SURPRISE!»: 4 % fuera, 0.4 s «Then»
