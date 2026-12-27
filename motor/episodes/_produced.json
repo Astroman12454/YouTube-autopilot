@@ -2056,7 +2056,7 @@
       "id": "2026-12-27-why-am-i-in-the-kitchen-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "publish_failed",
       "render_run": 52102010200,
       "render": {
         "qa": "passed",
@@ -2078,12 +2078,15 @@
         "status_check": {
           "instagram": "sent",
           "tiktok": "sent",
-          "youtube": "scheduled"
+          "youtube": "error"
         },
-        "confirm_tries": 2,
+        "confirm_tries": 3,
         "links": {
           "instagram": "https://www.instagram.com/reel/DhdrkB_CyIQ/",
           "tiktok": "https://tiktok.com/@orynaxx/video/7724021799540772135"
+        },
+        "failed": {
+          "youtube": "There appears to be an issue with the Google Business API. If there are no active issues on our Status Page, please reach out for support."
         }
       },
       "note": "Producción automática (GitHub) 20:30. QA superado (48.97 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
