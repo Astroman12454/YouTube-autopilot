@@ -1,8 +1,12 @@
 /tmp/f/sheet.jpg
 Revisión: 0 fotogramas · 0 errores · 0 avisos (revisa sheet.jpg: imagen y frase deben cuadrar)
 /tmp/f/hoja.jpg (2304, 1820) 31 de 31 fotogramas
-CÁMARA · 1702 fotogramas · quieta el 8.3 % (lo más largo, 1.1 s en 55.3 s) · se mueve 1.51 px por fotograma
+CÁMARA · 1702 fotogramas · quieta el 10.6 % (lo más largo, 1.47 s en 53.0 s) · se mueve 1.52 px por fotograma
 CUERPOS · 0 contactos
 CARAS · 0
 SALE O ENTRA DE GOLPE · 0
 SE NOMBRA Y NO SE VE · 0
+LETREROS CORTADOS · 3
+  7.4 s (222) «SQUEAK?»: 5 % fuera, 0.4 s «sound»
+  19.8 s (594) «AAAAH!»: 4 % fuera, 0.4 s «The»
+  38.4 s (1152) «SURPRISE!»: 4 % fuera, 0.4 s «Then»
