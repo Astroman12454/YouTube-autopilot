@@ -10,10 +10,10 @@ import { has } from "./upgrades";
 import * as THREE from "three";
 import { accentCurve, hash, hearNod, hits, noise, PEAK, seedOf, strongBeat, VOICE, type Arms } from "./Natural";
 import { braking, cycleOf, stepOf } from "./Gait"; import { pace, sway } from "./Pace";
-import { attitudeBody, attitudeHands, freeHand, freeKey, variantOf } from "./Attitudes";
+import { attitudeBody, attitudeHands, freeHand, freeKey, seatLife, seatTurn, variantOf } from "./Attitudes";
 import { ENTER, ANTIC, asideKeys, changesNear, takeBack, LEAD, lineOf, LIVE, MOVE, poseKeys, SPAN, SWAPS, swing, type Key } from "./Keys";
 import { chairMove, climbLegs } from "./Moves";
-import { CLAP_W, HANDS, WHOLE, armShot, blendArm, nudgeHand, swingArm, type ArmShot, chinUp, donHat, duo, enter, holdDoor, holdOne, laughFold, stretchArm, LIE, LYING, inBed, handTo } from "./Gestures";
+import { CLAP_W, HANDS, WHOLE, armShot, blendArm, nudgeHand, offLap, swingArm, type ArmShot, chinUp, donHat, duo, enter, holdDoor, holdOne, laughFold, stretchArm, LIE, LYING, inBed, handTo } from "./Gestures";
 const stretch = (A: ArmP, u: ArmShot, v: ArmShot, e: number) => stretchArm(A as never, u.s + (v.s - u.s) * e, u.f + (v.f - u.f) * e);
 
 type LegP = { hip: THREE.Object3D; knee: THREE.Object3D };
@@ -112,17 +112,18 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
   q.torso.position.y = (q.torso.userData.y0 ??= q.torso.position.y) as number;   // se suma cada fotograma: siempre desde su altura
   q.body.position.z = 0; q.head.userData.sway = undefined;
   if (ps === "walk" || ps === "run") q.body.position.x = 0;
-  const root = q.body.parent; if (root) { root.userData.steady = undefined; root.userData.bigDuo = false; root.userData.walks = ps === "walk" || ps === "run"; root.userData.seated = p.firm && UPPER_ONLY.has(ps) ? q : undefined; }
+  const root = q.body.parent; if (root) { root.userData.steady = undefined; root.userData.bigDuo = false; root.userData.walks = ps === "walk" || ps === "run"; root.userData.seated = UPPER_ONLY.has(ps) && (p.firm || has("clean_frame")) ? q : undefined; }
   for (const A of [q.LA, q.RA]) A?.el.children.forEach((c) => { if (c.userData.pin) c.userData.pin = undefined; });   // manos sueltas otra vez: quien las fije a algo (Hold2, Rides) lo hace después
   stretchArm(q.LA, 1); stretchArm(q.RA, 1); if (root) { root.userData.arms = [q.LA, q.RA]; root.userData.legs = [q.L, q.R]; }
   if (root) { root.userData.regrip = undefined; root.userData.rig = q; }
   if (root && has("cel_look") && HOPS[ps] !== undefined) root.userData.steady = { q, lift: HOPS[ps] };
   if (ps === "walk" || ps === "run") return stride(p, t, q, mood);
-  const H = { p: p.holds && !p.prop ? { ...p, prop: "door" } : p, q, t, bt: Math.max(0, p.bt), e: p.came ? 1 : enter(p.bt), mood, who: Math.round((p.fx ?? 0.5) * 97), open: q.open ?? 0 };
+  const H = { p: p.holds && !p.prop ? { ...p, prop: "door" } : p, q, t, bt: Math.max(0, p.bt), e: p.came ? 1 : enter(p.bt), mood, who: Math.round((p.fx ?? 0.5) * 97), open: q.open ?? 0, ...(UPPER_ONLY.has(ps) && has("clean_frame") ? { settle: () => { seatLife(H as never); sitTight(q, p); } } : {}) };
   if (LIE.bed && !LYING.has(ps)) { inBed(H, ps); HANDS[ps]?.(H); return; }   // metido en la cama: el cuerpo tapado y el gesto, de cintura para arriba
   const vr = variantOf(H, ps);   // otra manera de hacer el mismo gesto (Attitudes.ts)
   if (vr?.whole) { vr.whole(H); chinUp(q, ps); return; }
   q.L.hip.userData.seatOff = undefined; if (has("cel_look") && (ps === "stand_up" || ps === "sit_down")) { chairMove(ps, H); chinUp(q, ps); return; } if (ps === "climb") { climbLegs(H, flat); return; }   // sentarse, levantarse y escaleras (Moves.ts)
+  if (UPPER_ONLY.has(ps) && seatTurn(H, ps)) return;   // sentado: en la palabra fuerte, otra postura (Attitudes.ts)
   if (WHOLE[ps]?.(H, flat)) { chinUp(q, ps); return; }
   if (OWN_BODY.has(ps)) { if (ps === "hang") HANDS.hang(H); return; }
   if (root && !UPPER_ONLY.has(ps)) root.userData.steady = { q, lift: ps === "cheer" ? 0.1 : 0 };   // el encuadre mide la cabeza en reposo (atRest)
@@ -217,6 +218,12 @@ function inPlace(q: BodyParts, p: P, at: THREE.Vector3, dx: number, dy: number):
   for (let i = 0; i < 2; i++) { const h = headAt(q, dx, dy).sub(at), o = over(h.x * rx + h.z * rz, lo, hi), X = -o * rx - over(h.x - o * rx, -2 * r, 2 * r), Z = -o * rz - over(h.z - o * rz, -2 * r, 2 * r), L = X * sb + Z * cb; q.torso.rotation.x += L / H0; dx += X - L * sb; dy -= over(-h.y, -2 * r, 2 * r); }   // `L`: lo que se arregla inclinándose, hacia donde mira
   return [dx, dy];
 }
+/** …y sentado no hay cadera que mover: la cara vuelve a su sitio enderezando el tronco. Hacia delante tiene el doble de sitio, que en pantalla casi no se nota, pero sin meter la cara en lo que hay delante (27-12-2026: la
+ *  tarjeta de seguridad del avión, la mesa). */
+function sitTight(q: BodyParts, p: P) {
+  const at = p.at0, r = p.room; if (!at || r === undefined) return; const [lo, hi, rx, rz] = p.span ?? [-r, r, 1, 0], over = (v: number, a: number, b: number) => v - Math.max(a, Math.min(b, v)), sb = Math.sin(q.body.rotation.y), cb = Math.cos(q.body.rotation.y);
+  for (let i = 0; i < 3; i++) { const h = headAt(q, 0, 0), d = h.clone().sub(at), H0 = Math.max(0.4, h.y - q.body.position.y - q.torso.position.y), o = over(d.x * rx + d.z * rz, 1.3 * lo - 0.012, 1.3 * hi + 0.012), X = -o * rx, Z = -o * rz - over(d.z - o * rz, -3 * r, 2.2 * r); q.torso.rotation.x += (X * sb + Z * cb) / H0; q.torso.rotation.z -= (X * cb - Z * sb) / H0; }
+}
 function stayPut(q: BodyParts, M0: THREE.Matrix4, sd: number) {   // `sd`: con qué brazo toca
   const A = sd < 0 ? q.LA : q.RA; if (!A?.sh) return; const s = armShot(A as never), S = A.sh.position, m = S.clone().add(s.hand).multiplyScalar(0.5).sub(s.elbow).negate();
   handTo(A as never, s.hand.clone().applyMatrix4(torsoAt(q, 0, 0).invert().multiply(M0)), sd, 1, m.lengthSq() > 1e-5 ? new THREE.Vector3(m.x * sd, m.y, m.z) : undefined);
@@ -256,6 +263,8 @@ function poke(arms: Required<ArmP>[], bt: number) {
 }
 /** `"calm": true`: puesto el gesto, ni un cambio de figura. */
 const STATUE: [Key, Key] = (() => { const k: Key = { at: 0.55, s: 0.55, n: 0, v: 0 }; return [k, k]; })();
+/** Cada ánimo cambia de postura a su paso: el triste se arrastra, el colocado flota, el que se da importancia no tiene prisa (27-12-2026: todos saltaban de una a otra en los mismos seis fotogramas). */
+const PACE_OF: Record<string, number> = { sad: 1.45, cry: 1.35, stoned: 1.6, bored: 1.45, smug: 1.2, love: 1.15, scared: 0.92, shock: 0.92, angry: 0.92 };
 /** El gesto sostenido (Keys.ts): el mismo gesto calculado en dos instantes y, encima, un hilo del de ahora. `p.hold` = con cuánta boca se calculan esos instantes (sin él, el gesto de siempre).
  *  De una pose a otra (27-12-2026) cada parte va a su tiempo: se echa atrás, se hunde, tira la cadera, llega el pecho, la cabeza un fotograma después haciendo un arco, y las manos las últimas, por su propio camino. */
 function heldPose<Q extends { bt: number; fx?: number; hold?: number; holdAt?: number; mute?: boolean; aside?: number; prop?: string; kn?: number; kv?: number; kx?: number; kj?: number; stir?: number; kb?: number[]; take?: string; bd?: number; swap?: boolean; firm?: boolean; pin?: boolean; calm?: boolean; room?: number; at0?: THREE.Vector3; loose?: boolean }, A extends unknown[]>(root: THREE.Object3D, pose: (p: Q, ...a: A) => void) {
@@ -275,7 +284,7 @@ function heldPose<Q extends { bt: number; fx?: number; hold?: number; holdAt?: n
     const nods = go ? A?.b[6].q.angleTo(B?.b[6].q ?? A.b[6].q) ?? 0 : 0;
     pose({ ...p, kn: now.n, kv: vOf(now), kx: go && (k1.v !== k0.v || nods > 0.18) ? x : undefined, kj: go ? x : undefined, kb }, ...a); root.userData.kj = go ? x : undefined; const q = parts(); if (!A || !B || !q) return; const L = bones(q), arms = armsOf(q); if (B.a.length !== arms.length) return;
     const soft = p.aside !== undefined ? 0.5 : 1, big = go && k1.v !== k0.v, live = moves ? 0 : LIVE * (!go ? 1 : x < 0 ? 1 - smooth((x + ANTIC) / ANTIC) : smooth((x - MOVE - 0.1) / 0.25)), own = arms.map(armShot);   // de camino, ni un hilo del gesto de ahora: el de antes y el de después son otros
-    const mv = MOVE * (1 + 0.55 * smooth((A.b[0].q.angleTo(B.b[0].q) + A.b[5].q.angleTo(B.b[5].q) - 0.3) / 0.6)), eB = swing(x + 0.015, 0.04 * soft, 0.05 * soft, mv), glide = go && !moves ? smooth((x - 0.3) / 1.1) : 0, eT = swing(x, 0.1 * soft, 0.11 * soft, mv) + 0.05 * glide, eH = swing(x - 0.034, 0.12 * soft, 0.17 * soft, mv) + 0.07 * glide;   // darse media vuelta lleva algo más que ladear la cabeza. `glide`: y una vez puesto sigue cediendo un hilo hacia ese lado, que es lo que separa una pose sostenida de una foto
+    const mv = (moves ? 1 : PACE_OF[(p as { mood?: string }).mood ?? ""] ?? 1) * MOVE * (1 + 0.55 * smooth((A.b[0].q.angleTo(B.b[0].q) + A.b[5].q.angleTo(B.b[5].q) - 0.3) / 0.6)), eB = swing(x + 0.015, 0.04 * soft, 0.05 * soft, mv), glide = go && !moves ? smooth((x - 0.3) / 1.1) : 0, eT = swing(x, 0.1 * soft, 0.11 * soft, mv) + 0.05 * glide, eH = swing(x - 0.034, 0.12 * soft, 0.17 * soft, mv) + 0.07 * glide;   // darse media vuelta lleva algo más que ladear la cabeza. `glide`: y una vez puesto sigue cediendo un hilo hacia ese lado, que es lo que separa una pose sostenida de una foto
     const gap = go ? [1, 3].map((i) => footOf(A.b[0], A.b[i], A.b[i + 1]).distanceTo(footOf(B.b[0], B.b[i], B.b[i + 1]))) : [0, 0], late = gap[0] >= gap[1] ? [0, 0.06] : [0.06, 0], eF = late.map((d) => swing(x + 0.02 - d, 0, 0, mv));   // UN PASITO: el pie que cambia de sitio se levanta (primero uno y luego el otro), no resbala
     L.forEach((o, i) => { const u = A.b[i], v = B.b[i], e = i === 0 ? eB : i < 5 ? eF[i < 3 ? 0 : 1] : i === 5 ? eT : eH; T.slerpQuaternions(u.q, v.q, e); o.quaternion.copy(T.slerp(o.quaternion, live)); u.p.lerp(v.p, e).lerp(o.position, live); o.position.copy(u.p); u.s.lerp(v.s, e).lerp(o.scale, live); o.scale.copy(u.s); });
     [1, 3].forEach((i, j) => { const k = smooth((gap[j] - 0.025) / 0.09) * bell(x + 0.02 - late[j], 0.01, mv - 0.01); if (k > 0) { L[i].rotateX(-0.42 * k); L[i + 1].rotateX(0.84 * k); } });
@@ -284,8 +293,9 @@ function heldPose<Q extends { bt: number; fx?: number; hold?: number; holdAt?: n
     q.head.updateMatrix(); const tied = !!p.prop && BOTH_HANDS.has(p.prop);
     arms.forEach((R, i) => { const u = A.a[i], v = B.a[i], sd = side(R), a0 = withHead(A.n[i], q.head, u.hand), b0 = withHead(B.n[i], q.head, v.hand), far = a0.distanceTo(b0);
       if (tied) { R.sh.quaternion.slerpQuaternions(u.sh, v.sh, eT); R.el.quaternion.slerpQuaternions(u.el, v.el, eT); stretch(R, u, v, eT); }   // lo que lleva entre las dos manos no se le abre ni se le cierra
-      else { const w = swing(x - 0.045, 0.05 * soft, 0.13 * soft, mv + 0.07 * Math.min(1, far)); swingArm(R, sd, u, v, a0, b0, w, swing(x - 0.015, 0, 0, mv), go ? smooth((x - mv - 0.1) / 0.24) : 1, (A.n[i]?.k ?? 0) * (B.n[i]?.k ?? 0)); }
+      else { const w = swing(x - 0.045, 0.05 * soft, 0.13 * soft, mv + 0.07 * Math.min(1, far) + 0.2 * Math.max(0, far - 0.6)); swingArm(R, sd, u, v, a0, b0, w, swing(x - 0.015, 0, 0, mv), go ? smooth((x - mv - 0.1) / 0.24) : 1, (A.n[i]?.k ?? 0) * (B.n[i]?.k ?? 0)); }
       if (live > 0) { R.sh.quaternion.slerp(own[i].sh, live); R.el.quaternion.slerp(own[i].el, live); } });
+    if (root.userData.seated && go && x > -ANTIC && x < SPAN) arms.forEach((R) => { const h = offLap(q, armShot(R).hand); if (h) nudgeHand(R, h); });   // sentado: la mano pasa por encima de la pierna, no a través
     if ((p as { pose?: string }).pose === "point" && VOICE.list) poke(arms, p.bt);
     if (root.userData.regrip) { const keep = arms.map((R) => onFace(q, armShot(R).hand)); root.userData.regrip = () => { q.head.updateMatrix(); arms.forEach((R, i) => { if (keep[i]) nudgeHand(R, withHead(keep[i], q.head, armShot(R).hand)); }); }; }   // al volver la cara hacia el público, las manos que están en ella van con ella
   };

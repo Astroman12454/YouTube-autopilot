@@ -10,6 +10,7 @@ import { drape } from "./Pieces6";
 import { cut, pipe, rod, tint, turn } from "./Pieces7";
 import { slab, softShape } from "./Cars";
 import { has } from "./upgrades";
+import { acts, still } from "./Beast";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -259,7 +260,7 @@ export function goose(k: O, g: O, x: number, y: number, z: number, s: number, i 
   const b = k.ball(0.32, W, 0, 0.45, -0.04, q); b.scale.set(0.95, 0.86, 1.15); [-1, 1].forEach((d) => { const w = k.ball(0.24, 0xe6eaf0, d * 0.27, 0.47, -0.06, q); w.scale.set(0.32, 0.78, 1.15); w.rotation.z = d * 0.1; k.ups.push((t: number) => { w.rotation.z = d * (0.1 + 0.25 * Math.max(0, Math.sin(t * 7 + i * 1.7)) * (Math.sin(t * 1.1 + i) > 0.4 ? 1 : 0.1)); }); });
   const n = k.group(0, 0.6, 0.16, q); pipe(k, n, [[0, 0, 0], [0, 0.2, 0.09], [0, 0.42, 0.05], [0, 0.6, 0.08]], 0.088, W, 20); const h = k.group(0, 0.66, 0.1, n); k.ball(0.145, W, 0, 0, 0, h).scale.set(0.95, 0.95, 1.08); const up = cut(k, h, [[-0.075, 0], [0.075, 0], [0.045, 0.24], [-0.045, 0.24]], 0.05, OR, 0, -0.02, 0.1); up.rotation.x = PI / 2; const lo = cut(k, h, [[-0.06, 0], [0.06, 0], [0.035, 0.2], [-0.035, 0.2]], 0.035, tint(OR, 0.8), 0, -0.065, 0.1); lo.rotation.x = PI / 2;
   [-1, 1].forEach((d) => { k.ball(0.026, INK, d * 0.066, 0.045, 0.128, h); ring(k, h, 0.058, 0.011, INK, d * 0.068, 0.045, 0.135, 0); }); k.box(0.03, 0.012, 0.012, INK, 0, 0.05, 0.15, 0.002, h); const tc = [RED, 0x2a6ad6, 0x2a9a5a, 0x8a4ab0][i % 4]; cut(k, q, [[-0.035, 0.08], [0.035, 0.08], [0.06, -0.14], [0, -0.21], [-0.06, -0.14]], 0.03, tc, 0, 0.56, 0.31).rotation.x = 0.12;
-  k.ups.push((t: number) => { n.rotation.x = 0.06 * Math.sin(t * 2.6 + i); n.rotation.z = 0.07 * Math.sin(t * 1.9 + i * 2); const hk = Math.sin(t * 1.3 + i * 1.6) > 0.55 ? Math.max(0, Math.sin(t * 16)) : 0; lo.rotation.x = PI / 2 + 0.55 * hk; h.rotation.x = -0.15 * hk; }); return q;
+  acts(k, h, { nose: "z", temper: "bird", seed: 11 + i * 7 }); k.ups.push((t: number) => { n.rotation.x = still() * 0.06 * Math.sin(t * 2.6 + i); n.rotation.z = still() * 0.07 * Math.sin(t * 1.9 + i * 2); const hk = Math.sin(t * 1.3 + i * 1.6) > 0.55 ? Math.max(0, Math.sin(t * 16)) : 0; lo.rotation.x = PI / 2 + 0.55 * hk; h.rotation.x = -0.15 * hk; }); return q;
 }
 /** Recursos Humanos: cuatro ocas detrás de su mesa. */
 export function geeseHR(A: O, k: O, g: O, o: O) { const w = 2.7; k.box(w, 0.08, 0.62, 0xa8703e, 0, 0.72, 0.2, 0.03, g); k.box(w - 0.14, 0.62, 0.05, 0x8a5a30, 0, 0.4, 0.42, 0.03, g); k.box(0.86, 0.36, 0.05, 0x1d3a6a, 0, 0.42, 0.46, 0.03, g); tag(A, k, g, ["HR"], 0.6, 0.28, "#1d3a6a", "#ffffff", 0, 0.42, 0.49); [-0.99, -0.33, 0.33, 0.99].forEach((x, i) => goose(k, g, x, 0.34, -0.22, 0.98 + 0.05 * (i % 2), i)); focus(k, g, o, 1.12, 4.7); }

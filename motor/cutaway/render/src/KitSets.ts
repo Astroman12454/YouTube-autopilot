@@ -63,6 +63,7 @@ import { noise } from "./Natural";
 import { heap } from "./Heaps";
 import { heldPaper, paperMesh, PAPERS, type Paper } from "./Papers";
 import { phoneInHand } from "./PhoneHand";
+import { still } from "./Beast";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -1259,13 +1260,13 @@ export const PROPS: Record<string, PropFn> = {
       k.cyl(0.06, 0.045, 0.82, B, 0, -0.41, 0, lg, 10); k.cyl(0.055, 0.06, 0.07, 0x2a1a12, 0, -0.85, 0, lg, 10); legs.push(lg); void i; });
     const nk = k.group(0.55, 1.2, 0, g); const neck = k.mesh(new A.THREE.CapsuleGeometry(0.14, 0.35, 6, 12), B, 0.08, 0.2, 0, 0.03, nk); neck.rotation.z = -0.6;
     k.ball(0.32, 0xf6f6f2, 0.02, 0.05, 0, nk).scale.set(0.9, 0.7, 1.0);   // pechera de pelo
-    const hd = k.group(0.32, 0.5, 0, nk); k.ball(0.17, B, 0, 0, 0, hd).scale.set(1.3, 1, 0.95); k.ball(0.11, L, 0.2, -0.04, 0, hd).scale.set(1.2, 0.8, 0.9);
+    const ears: O[] = [], hd = k.group(0.32, 0.5, 0, nk); k.ball(0.17, B, 0, 0, 0, hd).scale.set(1.3, 1, 0.95); k.ball(0.11, L, 0.2, -0.04, 0, hd).scale.set(1.2, 0.8, 0.9);
     k.ball(0.05, 0x1d1d22, 0.33, -0.02, 0, hd);   // nariz negra
     [-1, 1].forEach((sd) => { k.ball(0.066, 0xffffff, 0.075, 0.075, 0.1 * sd, hd); k.ball(0.036, 0x1d1d22, 0.122, 0.078, 0.118 * sd, hd); k.ball(0.011, 0xffffff, 0.15, 0.092, 0.122 * sd, hd);
-      const ear = k.mesh(new A.THREE.ConeGeometry(0.05, 0.16, 8), B, -0.06, 0.12, 0.15 * sd, 0.01, hd); ear.rotation.x = 1.1 * sd;
+      const ear = k.mesh(new A.THREE.ConeGeometry(0.05, 0.16, 8), B, -0.06, 0.12, 0.15 * sd, 0.01, hd); ear.rotation.x = 1.1 * sd; ears.push(ear);
       const ant = k.group(-0.05, 0.14, 0.08 * sd, hd); const a0 = k.cyl(0.02, 0.025, 0.42, 0x6a4a2a, 0, 0.2, 0, ant, 6); void a0; ant.rotation.x = 0.45 * sd; ant.rotation.z = 0.25;
       [0.12, 0.26, 0.36].forEach((ty, j) => { const t2 = k.cyl(0.013, 0.016, 0.16, 0x6a4a2a, 0.04, ty, 0, ant, 6); t2.rotation.z = -0.9 - 0.2 * j; });
-      if (o.angry) { const br = k.box(0.05, 0.034, 0.13, 0x2a1a12, 0.11, 0.155, 0.095 * sd, 0.012, hd); br.rotation.x = 0.5 * sd; } }); turnsTo(k, nk, 0.95);
+      if (o.angry) { const br = k.box(0.05, 0.034, 0.13, 0x2a1a12, 0.11, 0.155, 0.095 * sd, 0.012, hd); br.rotation.x = 0.5 * sd; } }); turnsTo(k, nk, 0.95, { head: hd, ears });
     if (o.lamp) { k.cyl(0.19, 0.19, 0.05, 0xf2c84a, -0.02, 0.1, 0, hd, 16); const lp = k.cyl(0.05, 0.06, 0.07, 0xffffff, 0.12, 0.13, 0, hd, 12); lp.rotation.z = Math.PI / 2; lp.material = A.T(0xfff4c0, 0.95); }   // Kevin: casco de minero (el reno nuestro)
     k.ball(0.07, 0xf6f6f2, -0.62, 1.15, 0, g);   // rabito
     const harn = k.cyl(0.33, 0.33, 0.1, 0xd6262e, 0.1, 1.05, 0, g, 18); harn.rotation.z = Math.PI / 2; harn.scale.set(1, 1, 1.05);
@@ -2238,7 +2239,7 @@ export const PROPS: Record<string, PropFn> = {
     [[-0.5, 0.2], [-0.5, -0.2], [0.5, 0.2], [0.5, -0.2]].forEach(([xx, zz]) => { k.cyl(0.09, 0.075, 1.05, c, xx, 0.55, zz, b); k.ball(0.11, d, xx, 0.07, zz, b).scale.y = 0.6; });
     const n = k.group(0.68, 1.45, 0, b); const nk = k.cyl(0.13, 0.18, 0.85, c, 0.16, 0.32, 0, n); nk.rotation.z = -0.42; const h = k.group(0.36, 0.78, 0, n); k.ball(0.2, c, 0, 0, 0, h).scale.set(1.15, 0.95, 0.9); const mz = k.ball(0.15, 0xe0b680, 0.22, -0.06, 0, h); mz.scale.set(1.25, 0.8, 0.9);
     [0.14, -0.14].forEach((zz) => { k.ball(0.06, 0xffffff, 0.06, 0.09, zz, h); k.ball(0.03, 0x1d1d22, 0.09, 0.09, zz * 1.3, h); k.ball(0.05, d, -0.1, 0.18, zz, h); });
-    k.ups.push((t: number) => { mz.position.y = -0.06 + 0.02 * Math.sin(t * 7); n.rotation.z = 0.05 * Math.sin(t * 1.7); h.rotation.y = 0.35 * Math.sin(t * 0.9); }); turnsTo(k, h, 1.1); },
+    k.ups.push((t: number) => { mz.position.y = -0.06 + 0.02 * Math.sin(t * 7); n.rotation.z = still() * 0.05 * Math.sin(t * 1.7); h.rotation.y = still() * 0.35 * Math.sin(t * 0.9); }); turnsTo(k, h, 1.1); },
   toaster(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); g.userData.decor = true; const y = o.y ?? 0.92; PC.toaster(k, g, y, !!o.toast); void A;   // tostadora en la encimera (24-12-2026)
     if (o.focus) { const f = k.group(0, y + 0.27, 0, g); f.userData.dist = 1.7; k.focus = f; } },
   /** Primer plano: su mano con el móvil (PhoneHand.ts). `screen`: flash, dead, chat (`msgs`), call o text (`text`, `bg`). */

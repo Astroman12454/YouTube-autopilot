@@ -18,7 +18,11 @@ const D1 = new THREE.Vector3(0, -1, 0), D2 = new THREE.Vector3(), E = new THREE.
 const onWorld = (m: THREE.Object3D, before: () => void) => { const base = m.updateMatrixWorld; m.updateMatrixWorld = function (force?: boolean) { before(); base.call(this, force); }; };
 
 /** Articulaciones de cada tubo (fuera de userData: un personaje se tiene que poder clonar). */
-export const JOINTS = new WeakMap<THREE.Object3D, { from: THREE.Object3D; mid: THREE.Object3D; end: THREE.Object3D | null; L2: number }>();
+export const JOINTS = new WeakMap<THREE.Object3D, { from: THREE.Object3D; mid: THREE.Object3D; end: THREE.Object3D | null; L2: number; L1?: number; rings?: Ring[] }>();
+/** Lo gorda que es la manguera que sale de `from` a la altura `u` de su primer tramo (0, la articulación; 1, la siguiente): para apoyar algo encima sin que se hunda. */
+export function girth(from: THREE.Object3D, u: number): number | undefined {
+  for (const m of from.children) { const j = JOINTS.get(m); if (!j?.rings || j.from !== from) continue; const s = u * (j.L1 ?? 1), k = j.rings.findIndex((r) => r[0] >= s), [b, a] = [j.rings[Math.max(0, k)], j.rings[Math.max(0, k - 1)]], w = b[0] === a[0] ? 0 : (s - a[0]) / (b[0] - a[0]); return (a[1] + (b[1] - a[1]) * w) * ((m.userData.thick as number | undefined) ?? 1); } return undefined;
+}
 /** Tubo de `parent` (hombro) a `tip` (mano) pasando por `child` (codo). `L1`, `L2`: largos con los que se dibujó el perfil. */
 export function limb(k: Builder, parent: THREE.Object3D, child: THREE.Object3D, tip: THREE.Object3D | null, L1: number, L2: number, color: number, rings: Ring[], o: { sides?: number; soft?: number } = {}): THREE.Mesh {
   const M = o.sides ?? 18, N = rings.length, pos = new Float32Array(N * (M + 1) * 3), nor = new Float32Array(N * (M + 1) * 3), uv = new Float32Array(N * (M + 1) * 2), idx: number[] = [];
@@ -26,7 +30,7 @@ export function limb(k: Builder, parent: THREE.Object3D, child: THREE.Object3D, 
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.BufferAttribute(nor, 3)); g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); g.setIndex(idx);
   // la pendiente del perfil entra en la normal: el hombro es una bola y el puño de la manga tiene canto
   const lean = rings.map((_, i) => { const a = rings[Math.max(0, i - 1)], b = rings[Math.min(N - 1, i + 1)], ds = b[0] - a[0], dr = b[1] - a[1], l = Math.hypot(ds, dr) || 1; return [ds / l, -dr / l]; });
-  const m = k.mesh(g, color, 0, 0, 0, 0, parent); m.frustumCulled = false; m.userData.limb = true; JOINTS.set(m, { from: parent, mid: child, end: tip, L2 }); let last = "";
+  const m = k.mesh(g, color, 0, 0, 0, 0, parent); m.frustumCulled = false; m.userData.limb = true; JOINTS.set(m, { from: parent, mid: child, end: tip, L2, L1, rings }); let last = "";
   const bend = () => {
     const q = child.quaternion, l1 = -child.position.y, l2 = tip ? -tip.position.y : L2, fat = (m.userData.thick as number | undefined) ?? 1, key = `${fat}|${q.x.toFixed(4)},${q.y.toFixed(4)},${q.z.toFixed(4)},${q.w.toFixed(4)},${l1.toFixed(4)},${l2.toFixed(4)}`; if (key === last) return; last = key;
     D2.set(0, -1, 0).applyQuaternion(q); E.set(0, -l1, 0); const b = (o.soft ?? 0.62) * Math.min(l1, l2); let w = 0;

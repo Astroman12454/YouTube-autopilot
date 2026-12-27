@@ -69,7 +69,7 @@ def test_cambia_de_figura_sin_salirse_de_su_sitio():
 
 def test_la_norma_y_la_puerta_de_salida():
     t = src("Toon3D.tsx")
-    assert "still = q?.calm ?? o.calm, now = { ...vive(q?.pose, still), calm: still }" in t and 'lead = who === "hero" || !!o.voice || !!o.seq?.some((a) => a.voice)' in t
+    assert "still = q?.calm ?? o.calm, rest = !!(q?.asleep ?? o.asleep)" in t and "calm: still }, was = " in t and 'lead = who === "hero" || !!o.voice || !!o.seq?.some((a) => a.voice)' in t
     n = (__import__("pathlib").Path(__file__).resolve().parents[2] / "NORMAS.md")
     if n.exists():
         assert '`"calm": true`' in n.read_text(encoding="utf-8")

@@ -3,6 +3,8 @@
  *  sola, sin que la pieza tenga que hacer nada: se apuntan las bolas que crea y se buscan las parejas. Función pura del tiempo. */
 import { BEAT } from "./Beat";
 import { hash } from "./Natural";
+import { beastSeed, layer, wild, type Temper } from "./Beast";
+import { has } from "./upgrades";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = any;
 type Ball = { r: number; c: number; x: number; y: number; z: number; p: O; m: O };
@@ -46,10 +48,11 @@ export function withFaceLife(k: O, seed: number, build: () => void, beat?: { x: 
 }
 /** LA CABEZA, HACIA ÉL (24-12-2026, «THE REINDEER LOOK AT YOU» y el reno miraba al horizonte). Los animales del kit miran con el morro hacia +x; `h` es el
  *  grupo de la cabeza (o del cuello). Se gira hacia el protagonista hasta donde le da el cuello y, si lo tiene a la espalda, mira al público. */
-export function turnsTo(k: O, h: O, max = 0.95) {
-  if (!k.ups) return; const root = topOf(k, h), base = h.rotation.y; root.userData.cara = h;
-  k.ups.push(Object.assign((t: number) => { if (!BEAT.on) return;
+export function turnsTo(k: O, h: O, max = 0.95, o: { temper?: Temper; ears?: O[]; /** la cabeza, si `h` es el cuello */ head?: O; k?: number } = {}) {
+  if (!k.ups) return; const root = topOf(k, h), base = h.rotation.y; root.userData.cara = h; const seed = beastSeed(k, h), H = layer(o.head ?? h), E = (o.ears ?? []).map((e: O) => layer(e)), Y = layer(h), kk = o.k ?? 1;
+  k.ups.push(Object.assign((t: number) => { const live = has("clean_frame"), w = wild(t, seed, o.temper);   // y actúa: se queda quieto, ladea la cabeza, levanta las orejas (Beast.ts, 27-12-2026)
+    if (live) { H("z", -kk * w.pitch); H("x", kk * w.tilt); E.forEach((e, i) => e("x", (i % 2 ? -1 : 1) * (0.22 * w.ear - 0.5 * w.flick[i % 2]))); if (!BEAT.on) return Y("y", kk * w.yaw); } if (!BEAT.on) return;
     h.updateWorldMatrix(true, false); const e = h.matrixWorld.elements, dx = BEAT.x - e[12], dz = BEAT.z + 0.35 - e[14]; let a = Math.atan2(-dz, dx) - root.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a));
     if (Math.abs(a) > 2.2) { a = -Math.PI / 2 - root.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); }
-    h.rotation.y = Math.max(-max, Math.min(max, a)) * 0.92 + base * 0.08 + 0.05 * Math.sin(t * 0.9 + root.position.x); }, { near: true }));
+    h.rotation.y = Math.max(-max, Math.min(max, a)) * 0.92 + base * 0.08 + (live ? 0.55 * kk * w.yaw : 0.05 * Math.sin(t * 0.9 + root.position.x)); }, { near: true }));
 }

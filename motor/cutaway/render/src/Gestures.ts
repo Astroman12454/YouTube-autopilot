@@ -12,7 +12,7 @@ import * as THREE from "three";
 import { HAND_RIG } from "./ClayArms";
 import { hash, noise, onVoice } from "./Natural";
 import type { BodyParts } from "./Body";
-import { HANDS as LIMB_HANDS, pinHand, type Grip } from "./Limbs";
+import { girth, HANDS as LIMB_HANDS, pinHand, type Grip } from "./Limbs";
 import { has } from "./upgrades";
 
 type Arm = { sh?: THREE.Object3D; el: THREE.Object3D };
@@ -113,6 +113,22 @@ export const at = (q: BodyParts, x: number, y: number, z: number) => { q.head.up
 export function palmTo(q: BodyParts, A: Arm | undefined, to: Grip, dir: THREE.Vector3, big = 1, flex = 0) { const h = A?.el.children.find((c) => LIMB_HANDS.has(c)); if (!h) return; q.torso.updateWorldMatrix(true, false); const d = dir.transformDirection(q.torso.matrixWorld); pinHand(h, { to, palm: [d.x, d.y, d.z], big, ...(flex ? { flex } : {}) }); }
 /** Lo mismo, con la dirección ya en el mundo (gestos a dos). */
 function palmW(A: Arm | undefined, to: Grip, d: THREE.Vector3) { const h = A?.el.children.find((c) => LIMB_HANDS.has(c)); if (h) pinHand(h, { to, palm: [d.x, d.y, d.z] }); }
+/** LA MANO APOYADA EN EL MUSLO: encima de la tela, nunca dentro, con la muñeca doblada para que la palma asiente (27-12-2026: de cerca se le hundían los dedos en el pantalón). `u`: de la cadera (0) a la rodilla (1);
+ *  `out`: hacia el costado del muslo (rad); `turn`: los dedos hacia dentro (rad); `up`: lo que se levanta (tamborilear); `lift`: a dónde se va cuando sale a hablar, y cuánto (0–1). */
+export function onLap(q: BodyParts, A: Arm | undefined, sd: number, o: { u?: number; out?: number; turn?: number; up?: number; g?: Grip; pole?: THREE.Vector3; lift?: [THREE.Vector3, number] } = {}) {
+  if (!A?.sh) return; const L = sd < 0 ? q.L : q.R, u = o.u ?? 0.82, g = o.g ?? "flat", tilt = o.out ?? 0.12, turn = o.turn ?? 0.12, k = Math.max(0, Math.min(1, o.lift?.[1] ?? 0)); q.torso.updateMatrix();
+  const td = V(0, -1, 0).applyQuaternion(L.hip.quaternion), up = V(0, 1, 0).addScaledVector(td, -td.y).normalize(), out = up.clone().cross(td).multiplyScalar(sd), n = up.multiplyScalar(Math.cos(tilt)).addScaledVector(out, Math.sin(tilt)), inv = q.torso.matrix.clone().invert();
+  const to = L.hip.position.clone().addScaledVector(td, -L.knee.position.y * u).addScaledVector(n, (girth(L.hip, u) ?? 0.11) + (g === "fist" ? 0.056 : 0.036) + (o.up ?? 0)).applyMatrix4(inv), pole = o.pole ?? V(0.35, 0, -1); if (k > 0) { to.lerp(o.lift![0], k); pole.lerp(V(1, -0.5, -0.1), k); }
+  handTo(A, to, sd, 1, pole); if (k > 0.3) return grip(A, "open"); const f = td.multiplyScalar(Math.cos(turn)).addScaledVector(out, -Math.sin(turn)).transformDirection(inv), pd = n.negate().transformDirection(inv), s = armShot(A), fd = s.hand.clone().sub(s.elbow).normalize(), pp = pd.clone().addScaledVector(fd, -pd.dot(fd)).normalize();
+  palmTo(q, A, g, pd, 1, (1 - k / 0.3) * Math.max(-1.3, Math.min(1.3, Math.atan2(f.dot(pp), f.dot(fd)))));
+}
+/** Por dónde sale una mano que se ha metido en un muslo (medidas del tronco), o nada: al ir de una postura a otra la mano cruzaba la pierna. `gap`: lo que tiene que quedar entre la palma y la tela. */
+export function offLap(q: BodyParts, hand: THREE.Vector3, gap = 0.028): THREE.Vector3 | null {
+  q.torso.updateMatrix(); const inv = q.torso.matrix.clone().invert(); let out: THREE.Vector3 | null = null;
+  for (const L of [q.L, q.R]) { const p = out ?? hand, a = L.hip.position.clone().applyMatrix4(inv), d = V(0, L.knee.position.y, 0).applyQuaternion(L.hip.quaternion).add(L.hip.position).applyMatrix4(inv).sub(a), len = d.length(); d.divideScalar(len); const u = p.clone().sub(a).dot(d) / len; if (u < 0.12 || u > 1.05) continue;
+    const c = a.addScaledVector(d, u * len), n = p.clone().sub(c), r = (girth(L.hip, Math.min(1, u)) ?? 0.11) + gap; if (n.length() >= r) continue; if (n.y < 0.02) n.y = 0.02 + 0.5 * Math.abs(n.y); out = c.addScaledVector(n.normalize(), r); }
+  return out;
+}
 export const HUG_STRETCH = 1.5;   // para rodear al otro el brazo da de sí
 /** Las dos palmas, una frente a otra (rogar, aplaudir). */
 const palms = (q: BodyParts) => { palmTo(q, q.LA, "flat", V(1, 0, 0.12)); palmTo(q, q.RA, "flat", V(-1, 0, 0.12)); };
@@ -122,7 +138,7 @@ const carry = (A: Arm | undefined, sd: number) => set(A, -0.35, sd * 0.12, -0.95
 
 /** Dónde pasa la farola, en medidas del personaje: a la altura de la cara y un palmo por delante. */
 export const POLE_GRIP: [number, number] = [1.5, 0.52];
-export type H = { p: GP; q: BodyParts; t: number; bt: number; e: number; mood: string; who: number; open: number };
+export type H = { p: GP; q: BodyParts; t: number; bt: number; e: number; mood: string; who: number; open: number; /** sentado: la figura del cambio y la cara en su sitio, entre poner el cuerpo y poner las manos (Body.perform) */ settle?: () => void };
 /** Entrada del gesto: 0→1 en 0,28 s, pasándose un poco (los gestos nuevos arrancan ya empezados en el corte: bt > 0). */
 export const enter = (bt: number) => { const u = Math.max(0, bt) / 0.28; return u >= 1.5 ? 1 : 1 - Math.exp(-u * 4.4) * Math.cos(u * 4.6); };
 
@@ -354,6 +370,10 @@ export function sorePain(bt: number) { const x = onVoice(Math.max(0, bt), SORE_S
 
 // ------------------------------------------------------------------ cuerpo entero
 export const legs = (q: BodyParts, l: [number, number, number], r: [number, number, number]) => { q.L.hip.rotation.set(l[0], 0, l[1]); q.L.knee.rotation.set(l[2], 0, 0); q.R.hip.rotation.set(r[0], 0, r[1]); q.R.knee.rotation.set(r[2], 0, 0); };
+/** ¿Lleva falda? */
+export const skirted = (q: BodyParts): boolean => (q.torso.userData.skirted ??= q.torso.children.some((c) => c.userData.skirt || c.userData.gown)) as boolean;
+/** Sentado con una pierna encima de la otra: el tobillo en la rodilla y, con falda, rodilla sobre rodilla (27-12-2026). `sw`: el pie que se mueve. */
+export function overLeg(q: BodyParts, sw = 0, out = 0.12) { if (has("clean_frame") && skirted(q)) { legs(q, [-1.5, 0.04, 1.5], [-1.9, -0.31, 1.2 + sw]); q.R.hip.rotation.y = 0; return; } legs(q, [-1.5, out, 1.5], [-1.77, 0.32, 0.95 + sw]); q.R.hip.rotation.y = -0.72; }
 const grip = (A: Arm | undefined, g: Grip) => { const h = A?.el.children.find((c) => LIMB_HANDS.has(c)); if (h) pinHand(h, { to: g }); };
 /** Tumbado en el suelo: `across` = atravesado en pantalla; `side` = de qué lado quedan los pies (0 = lo decide el gesto); `yaw` = cuánto se acerca la cabeza a la cámara; `dx` = para que quede centrado. Lo pone Toon3D. */
 export const LIE = { across: false, side: 0, yaw: 0.26, dx: 0.9, asleep: false, /** metido en la cama: a qué altura le queda la cadera */ bed: 0 };
@@ -384,6 +404,8 @@ function handToFloor(q: BodyParts, A: Arm | undefined, sd: number, fwd: number, 
 }
 /** El que se duerme sentado: cada cuánto y cuándo se le resbala la cabeza. */
 export const NOD_S = 3.5, NOD_AT = 2.15;
+/** Cada uno, a su compás: tres en una fila de sillas se despertaban a la vez (27-12-2026). */
+export const nodClock = (bt: number, who: number) => (has("clean_frame") ? (bt * (0.86 + 0.3 * ((who * 0.371) % 1))) % NOD_S : bt % NOD_S);
 export const KNEEL_DROP = 0.345, SIT_DROP_G = 0.3;
 /** De qué manera se sienta esta vez (25-12-2026: contento se sentaba siempre igual, con las manos en las rodillas): va cambiando cada vez que se sienta en el vídeo. */
 const sitWay = (p: GP) => { const q = p as GP & { nth?: number; vs?: number }; return ((q.nth ?? 0) + (q.vs ?? 0)) % 4; };
@@ -453,47 +475,47 @@ export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: num
     const o1 = V(-0.58, 0.8, 0.42).lerp(V(-0.42, 0.16, -0.12), r), o2 = mad || !pump ? V(-0.345, 0.075, 0.06) : V(-0.42, 0.66 + 0.22 * h, 0.32); handTo(O, o1.lerp(o2, back), -1, w, back > 0.5 && !pump ? V(1, 0.12, -0.28) : V(0.9, -0.7, -0.2)); if (back > 0.5) grip(O, "fist");
     if (pump) q.body.position.y += 0.05 * h * back; return true; },
   /** SENTADO CON ACTITUD: cada ánimo se sienta de una manera; gesticula al hablar y no para quieto. */
-  sit: ({ p, q, t, bt, mood, who, open }) => {
+  sit: ({ p, q, t, bt, mood, who, open, settle = () => {} }) => {
     const n = noise(t * 0.6, who + 3), talk = Math.min(1, open * 2.4), hold = !!p.prop, breathe = 0.02 * Math.sin(t * 2.3);
     q.body.rotation.x = q.body.rotation.z = 0; q.body.position.x = 0; q.body.position.y = -SIT_DROP_G; q.L.hip.userData.sitHip = true;
     if (p.nib) return false;   // comiendo a la mesa: lo lleva actArms
-    const lap = (A: Arm | undefined, sd: number, z = 0.3, y = 0.0) => handTo(A, V(0.17 * sd, y, z), sd, 1, V(1, 0.1, -0.4));
+    const clean = has("clean_frame"), lap = (A: Arm | undefined, sd: number, z = 0.3, y = 0.0) => (clean ? onLap(q, A, sd, { u: Math.min(0.98, 0.78 + 1.4 * (z - 0.3)), up: Math.max(0, y) }) : handTo(A, V(0.17 * sd, y, z), sd, 1, V(1, 0.1, -0.4)));
     const cup = () => { const c = (bt + who) % 4.2, sip = 0; void c; if (p.prop === "hand_fan") { handTo(q.RA, V(0.42, 0.56 + 0.02 * n, 0.3), 1, 1, V(0.8, -1, -0.1)); return; } handTo(q.RA, V(0.3, 0.34 + 0.06 * n + sip, 0.4), 1, 1, V(1, -0.7, 0)); };
-    const say = (A: Arm | undefined, sd: number, d: number) => { const g = Math.max(0, Math.sin(bt * 5.1 + d)) * talk; handTo(A, V((0.17 + 0.3 * g) * sd, 0.02 + 0.56 * g, 0.3 + 0.1 * g), sd, 1, V(1, -0.5, -0.1)); };
+    const say = (A: Arm | undefined, sd: number, d: number) => { const g = Math.max(0, Math.sin(bt * 5.1 + d)) * talk; if (clean) return onLap(q, A, sd, { lift: [V(0.47 * sd, 0.58, 0.4), g] }); handTo(A, V((0.17 + 0.3 * g) * sd, 0.02 + 0.56 * g, 0.3 + 0.1 * g), sd, 1, V(1, -0.5, -0.1)); };
     const slap = (p as unknown as { slap?: number }).slap;
     if (slap !== undefined) {   // «WELP» (27-12-2026, la despedida): levanta las dos manos, se da en las rodillas a los `slap` s y se queda a punto de levantarse
       const c = bt - slap, up = sm((c + 0.42) / 0.2) * (1 - sm((c + 0.08) / 0.08)), hit = c > 0 ? Math.exp(-c * 9) : 0; q.torso.rotation.set(0.12 - 0.12 * up + 0.2 * sm((c + 0.08) / 0.12) + breathe, 0, 0); q.head.rotation.x = -0.1 + 0.12 * hit; legs(q, [-1.5, -0.2, 1.5], [-1.5, 0.2, 1.5]); q.body.position.y -= 0.03 * hit;
       [-1, 1].forEach((sd) => { const A = sd < 0 ? q.LA : q.RA; handTo(A, V((0.25 + 0.12 * up) * sd, 0.02 + 0.46 * up, 0.4), sd, 1, V(1, 0.1, -0.4)); }); return true;
     }
     if (mood === "smug") {   // el jefe: repantigado, tobillo sobre la rodilla y brazo por detrás del respaldo
-      q.torso.rotation.set(-0.2 + breathe, 0.1 * n, 0.05); q.head.rotation.x = 0.1; q.head.rotation.z += 0.06; legs(q, [-1.5, 0.1, 1.5], [-1.78, 0.34, 0.95 + 0.1 * Math.sin(t * 5)]); q.R.hip.rotation.y = -0.75;
+      q.torso.rotation.set(-0.2 + breathe, 0.1 * n, 0.05); q.head.rotation.x = 0.1; q.head.rotation.z += 0.06; if (clean) overLeg(q, 0.1 * Math.sin(t * 5), 0.1); else { legs(q, [-1.5, 0.1, 1.5], [-1.78, 0.34, 0.95 + 0.1 * Math.sin(t * 5)]); q.R.hip.rotation.y = -0.75; } settle();
       handTo(q.LA, V(-0.56, 0.42, -0.16), -1, 1, V(1, 0.2, -0.4)); if (hold) cup(); else say(q.RA, 1, 0);
     } else if (mood === "bored" && !hold && has("cel_look")) {   // SE DUERME (25-12-2026): la mejilla en el puño, la cabeza que se va cayendo… se le resbala, da un respingo y vuelta a empezar
-      const c = bt % NOD_S, sink = sm((c - 0.4) / 1.6) * (1 - sm((c - NOD_AT) / 0.09)), slip = bell(c, NOD_AT, NOD_AT + 0.36), up = bell(c, NOD_AT + 0.3, NOD_AT + 0.62);
-      q.torso.rotation.set(0.34 + 0.09 * sink - 0.12 * up + breathe, 0, -0.07); legs(q, [-1.5, -0.14, 1.5], [-1.5, 0.12, 1.5]); q.head.rotation.x = -0.08 + 0.13 * sink - 0.1 * up; q.head.rotation.z = -0.15 - 0.1 * sink;
+      const c = nodClock(bt, who), sink = sm((c - 0.4) / 1.6) * (1 - sm((c - NOD_AT) / 0.09)), slip = bell(c, NOD_AT, NOD_AT + 0.36), up = bell(c, NOD_AT + 0.3, NOD_AT + 0.62);
+      q.torso.rotation.set(0.34 + 0.09 * sink - 0.12 * up + breathe, 0, -0.07); legs(q, [-1.5, -0.14, 1.5], [-1.5, 0.12, 1.5]); q.head.rotation.x = -0.08 + 0.13 * sink - 0.1 * up; q.head.rotation.z = -0.15 - 0.1 * sink; settle();
       const fist = () => { handTo(q.RA, at(q, 0.31, 0.02, 0.24), 1, 1, V(0.35, -1, 0.35), 1, 1.4); grip(q.RA, "fist"); }; fist(); const root = q.body.parent; if (root && slip < 0.05) root.userData.regrip = fist;   // cuando la cabeza se vuelve hacia el público, el puño va con ella
       q.head.rotation.x += 0.36 * slip; q.head.rotation.z -= 0.14 * slip; lap(q.LA, -1, 0.36, 0.015 + 0.03 * Math.max(0, Math.sin(t * 9)) * (1 - sink));
     } else if (mood === "sad" || mood === "cry" || mood === "bored") {   // hundido, codos en las rodillas
-      q.torso.rotation.set(0.42 + breathe, 0, 0.03 * n); q.head.rotation.x = -0.12 + 0.06 * Math.sin(t * 0.9); legs(q, [-1.5, -0.12, 1.5], [-1.5, 0.12, 1.5]);
+      q.torso.rotation.set(0.42 + breathe, 0, 0.03 * n); q.head.rotation.x = -0.12 + 0.06 * Math.sin(t * 0.9); legs(q, [-1.5, -0.12, 1.5], [-1.5, 0.12, 1.5]); settle();
       handTo(q.LA, V(-0.09, 0.02, 0.44), -1, 1, V(1, -0.2, 0)); if (hold) handTo(q.RA, V(0.12, 0.06, 0.46), 1, 1, V(1, -0.2, 0)); else handTo(q.RA, V(0.09, 0.02, 0.44), 1, 1, V(1, -0.2, 0));
     } else if (mood === "angry") {   // brazos cruzados y la pierna que no para
-      q.torso.rotation.set(0.05 + breathe, 0.1 * n, 0); legs(q, [-1.5, -0.1, 1.5], [-1.5 - 0.05 * Math.abs(Math.sin(t * 13)), 0.1, 1.5 - 0.05 * Math.abs(Math.sin(t * 13))]);
-      handTo(q.LA, V(0.2, 0.3, 0.27), -1, 1, V(0.9, -0.6, 0.4)); if (hold) cup(); else handTo(q.RA, V(-0.2, 0.36, 0.29), 1, 1, V(0.9, -0.6, 0.4));
+      q.torso.rotation.set(0.05 + breathe, 0.1 * n, 0); legs(q, [-1.5, -0.1, 1.5], [-1.5 - 0.05 * Math.abs(Math.sin(t * 13)), 0.1, 1.5 - 0.05 * Math.abs(Math.sin(t * 13))]); settle();
+      if (!hold && has("clean_frame")) crossArms(q.LA, q.RA, 1); else { handTo(q.LA, V(0.2, 0.3, 0.27), -1, 1, V(0.9, -0.6, 0.4)); if (hold) cup(); else handTo(q.RA, V(-0.2, 0.36, 0.29), 1, 1, V(0.9, -0.6, 0.4)); }   // cruzados de verdad, como de pie (27-12-2026: le asomaban las dos manos por los lados)
     } else if (mood === "scared" || mood === "shock") {   // tieso, agarrado a las rodillas
-      q.torso.rotation.set(-0.05, 0, 0.012 * Math.sin(t * 41)); q.head.rotation.y += 0.3 * Math.sign(noise(t * 0.9, who + 8)); legs(q, [-1.52, 0.1, 1.5 + 0.03 * Math.sin(t * 39)], [-1.52, -0.1, 1.5 - 0.03 * Math.sin(t * 39)]);
+      q.torso.rotation.set(-0.05, 0, 0.012 * Math.sin(t * 41)); q.head.rotation.y += 0.3 * Math.sign(noise(t * 0.9, who + 8)); legs(q, [-1.52, 0.1, 1.5 + 0.03 * Math.sin(t * 39)], [-1.52, -0.1, 1.5 - 0.03 * Math.sin(t * 39)]); settle();
       lap(q.LA, -1, 0.42, -0.02); if (hold) cup(); else lap(q.RA, 1, 0.42, -0.02);
     } else if (mood === "stoned") {   // derretido en la silla
-      q.torso.rotation.set(-0.3 + breathe, 0, 0.1 * Math.sin(t * 0.9)); q.head.rotation.x += 0.12; q.head.rotation.z += 0.14 * Math.sin(t * 0.9 - 0.8); legs(q, [-1.38, -0.3, 1.18], [-1.38, 0.3, 1.18]);
-      handTo(q.LA, V(-0.28, -0.06, 0.24), -1); if (hold) cup(); else handTo(q.RA, V(0.28, -0.06, 0.24), 1);
+      q.torso.rotation.set(-0.3 + breathe, 0, 0.1 * Math.sin(t * 0.9)); q.head.rotation.x += 0.12; q.head.rotation.z += 0.14 * Math.sin(t * 0.9 - 0.8); legs(q, [-1.38, -0.3, 1.18], [-1.38, 0.3, 1.18]); settle();
+      const limp = (A: Arm | undefined, sd: number) => (clean ? onLap(q, A, sd, { u: 0.62, out: 0.85, g: "soft" }) : handTo(A, V(0.28 * sd, -0.06, 0.24), sd)); limp(q.LA, -1); if (hold) cup(); else limp(q.RA, 1);
     } else if (sitWay(p) === 1 && !hold) {   // a gusto: echado hacia atrás, las manos detrás de la cabeza y el tobillo sobre la rodilla, moviendo el pie
-      q.torso.rotation.set(-0.24 + breathe, 0.06 * n, 0); q.head.rotation.x += 0.17; legs(q, [-1.5, 0.12, 1.5], [-1.77, 0.32, 0.95 + 0.09 * Math.sin(t * 4.4)]); q.R.hip.rotation.y = -0.72;
-      handTo(q.LA, V(-0.29, 1.0, -0.12), -1, 1, V(1, 0.3, 0.15)); handTo(q.RA, V(0.29, 1.0, -0.12), 1, 1, V(1, 0.3, 0.15));
+      q.torso.rotation.set(-0.24 + breathe, 0.06 * n, 0); q.head.rotation.x += 0.17; overLeg(q, 0.09 * Math.sin(t * 4.4)); settle();
+      [-1, 1].forEach((sd) => handTo(sd < 0 ? q.LA : q.RA, clean ? at(q, 0.29 * sd, 0.28, -0.12) : V(0.29 * sd, 1.0, -0.12), sd, 1, V(1, 0.3, 0.15)));
     } else if (sitWay(p) === 3 && !hold) {   // embobado: los codos en las rodillas y la barbilla en los puños, balanceando los pies
-      const sw = 0.2 * Math.sin(t * 2.6); q.torso.rotation.set(0.36 + breathe, 0, 0.03 * n); q.head.rotation.x = -0.3 + 0.03 * Math.sin(t * 1.6); q.head.rotation.z += 0.07 * Math.sin(t * 1.1); legs(q, [-1.5, -0.12, 1.5 - Math.max(0, sw)], [-1.5, 0.12, 1.5 - Math.max(0, -sw)]);
-      handTo(q.LA, V(-0.13, 0.62, 0.4), -1, 1, V(0.7, -1, 0.3)); handTo(q.RA, V(0.13, 0.62, 0.4), 1, 1, V(0.7, -1, 0.3));
+      const sw = 0.2 * Math.sin(t * 2.6); q.torso.rotation.set(0.36 + breathe, 0, 0.03 * n); q.head.rotation.x = -0.3 + 0.03 * Math.sin(t * 1.6); q.head.rotation.z += 0.07 * Math.sin(t * 1.1); legs(q, [-1.5, -0.12, 1.5 - Math.max(0, sw)], [-1.5, 0.12, 1.5 - Math.max(0, -sw)]); settle();
+      [-1, 1].forEach((sd) => { const A = sd < 0 ? q.LA : q.RA; if (clean) { handTo(A, at(q, 0.17 * sd, 0.02, 0.29), sd, 1, V(0.6, -1, 0.35)); grip(A, "fist"); } else handTo(A, V(0.13 * sd, 0.62, 0.4), sd, 1, V(0.7, -1, 0.3)); });
     } else {   // atento: se inclina hacia quien habla, balancea los pies y gesticula
       const sw = 0.16 * Math.sin(t * 3.1), c = (bt + who * 0.13) % 2.8, drum = has("cel_look") && !talk ? sm((c - 0.5) / 0.15) * (1 - sm((c - 1.7) / 0.15)) : 0, tk = (d: number) => 0.075 * drum * Math.max(0, Math.sin(t * 15 + d));   // sin nada que decir, tamborilea en las rodillas y mira alrededor (25-12-2026: tres segundos con las manos quietas)
-      q.torso.rotation.set(0.1 + 0.06 * talk + breathe, 0.12 * n, 0.04 * Math.sin(t * 1.3)); legs(q, [-1.5, -0.1, 1.5 - Math.max(0, sw)], [-1.5, 0.1, 1.5 - Math.max(0, -sw)]); q.head.rotation.z += 0.05 * drum * Math.sin(t * 7.5); if (!talk && has("cel_look")) q.head.rotation.y += 0.24 * noise(t * 0.8, who + 4) * (1 - drum);
+      q.torso.rotation.set(0.1 + 0.06 * talk + breathe, 0.12 * n, 0.04 * Math.sin(t * 1.3)); legs(q, [-1.5, -0.1, 1.5 - Math.max(0, sw)], [-1.5, 0.1, 1.5 - Math.max(0, -sw)]); q.head.rotation.z += 0.05 * drum * Math.sin(t * 7.5); if (!talk && has("cel_look")) q.head.rotation.y += 0.24 * noise(t * 0.8, who + 4) * (1 - drum); settle();
       if (drum > 0) { lap(q.LA, -1, 0.36, tk(0)); if (hold) cup(); else lap(q.RA, 1, 0.36, tk(Math.PI)); } else { say(q.LA, -1, 2.4); if (hold) cup(); else say(q.RA, 1, 0); }
     }
     q.head.rotation.x -= 0.05 * talk; return true; },

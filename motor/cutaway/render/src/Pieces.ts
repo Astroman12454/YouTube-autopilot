@@ -9,6 +9,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { buildCar, roofOf, slab, softShape } from "./Cars";
 import { turnsTo } from "./FaceLife";
+import { acts, still, wild } from "./Beast";
 import { fine } from "./Hd";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -201,11 +202,11 @@ export function cow(k: O, g: O, seed: number) {
   [[[0.15, 0.35, 1], 0.42], [[-0.12, 0.62, 0.9], 0.3], [[-0.75, 0.25, 0.7], 0.34], [[0.7, 0.75, 0.35], 0.26], [[0.1, 0.45, -1], 0.42], [[-0.65, 0.5, -0.6], 0.36], [[-0.95, 0.35, 0.1], 0.3]].forEach(([d, a]) => spot(d as P3, a as number));
   [[-0.52, 0.22], [-0.52, -0.22], [0.5, 0.22], [0.5, -0.22]].forEach(([x, z]) => { turn(k, g, [[0.075, 0], [0.085, 0.1], [0.075, 0.13], [0.072, 0.38], [0.12, 0.66], [0.13, 0.88]], W, x, 0, z, 14); k.cyl(0.088, 0.095, 0.1, B, x, 0.05, z, g, 12); });
   k.ball(0.15, 0xffb0b8, -0.28, 0.6, 0, g).scale.set(1.2, 0.8, 1); const tail = k.group(-0.79, 1.12, 0, g); pipe(k, tail, [[0, 0, 0], [-0.08, -0.12, 0], [-0.07, -0.36, 0], [-0.09, -0.5, 0]], 0.022, W, 0.014, 12); k.ball(0.055, B, -0.09, -0.54, 0, tail).scale.y = 1.5;
-  const h = k.group(0.88, 1.3, 0, g); k.ball(0.2, W, 0, 0, 0, h).scale.set(1.15, 1, 0.92); rod(k, g, [0.62, 1.08, 0], [0.86, 1.24, 0], 0.15, W, 0); const mz = k.group(0.17, -0.1, 0, h); k.ball(0.15, 0xffb0b8, 0, 0, 0, mz).scale.set(0.95, 0.75, 1.12); [-1, 1].forEach((s) => { k.ball(0.018, 0xc8687a, 0.135, 0.02, s * 0.05, mz); const e = k.ball(0.07, B, -0.06, 0.1, s * 0.22, h); e.scale.set(0.6, 0.55, 1.35); pipe(k, h, [[-0.02, 0.17, s * 0.1], [0.0, 0.24, s * 0.17], [0.03, 0.31, s * 0.16]], 0.026, 0xeadbb0, 0.008, 8); });
+  const h = k.group(0.88, 1.3, 0, g); k.ball(0.2, W, 0, 0, 0, h).scale.set(1.15, 1, 0.92); rod(k, g, [0.62, 1.08, 0], [0.86, 1.24, 0], 0.15, W, 0); const mz = k.group(0.17, -0.1, 0, h), ears: O[] = []; k.ball(0.15, 0xffb0b8, 0, 0, 0, mz).scale.set(0.95, 0.75, 1.12); [-1, 1].forEach((s) => { k.ball(0.018, 0xc8687a, 0.135, 0.02, s * 0.05, mz); const e = k.ball(0.07, B, -0.06, 0.1, s * 0.22, h); e.scale.set(0.6, 0.55, 1.35); ears.push(e); pipe(k, h, [[-0.02, 0.17, s * 0.1], [0.0, 0.24, s * 0.17], [0.03, 0.31, s * 0.16]], 0.026, 0xeadbb0, 0.008, 8); });
   eyes(k, h, 0.13, 0.06, 0, 0.05, 0.1, true); const pt = k.mesh(new THREE.SphereGeometry(0.203, 14, 10, 1.9, 1.3, 0.5, 1.1), B, 0, 0, 0, 0, h) as THREE.Mesh; pt.scale.set(1.15, 1, 0.92);
   h.rotation.y = -0.42; const bell = k.group(0.8, 1.0, 0.09, g); turn(k, bell, [[0.001, -0.11], [0.066, -0.12], [0.08, -0.12], [0.062, -0.08], [0.05, -0.02], [0.03, 0], [0.001, 0]], 0xf2c23a, 0, 0, 0, 14); k.ball(0.022, 0x8a6420, 0, -0.125, 0, bell);
-  k.ups.push((t: number) => { h.rotation.z = 0.1 * Math.sin(t * 1.1 + seed); mz.position.z = 0.02 * Math.sin(t * 5.5 + seed); bell.rotation.x = 0.16 * Math.sin(t * 2.2 + seed); tail.rotation.x = 0.45 * Math.sin(t * 2.6 + seed); });
-  turnsTo(k, h, 1.0);
+  k.ups.push((t: number) => { const q = still(), chew = q < 1 ? Math.max(0, Math.min(1, 2.2 * Math.sin(t * 0.9 + seed) + 0.9)) : 1; h.rotation.z = q * 0.1 * Math.sin(t * 1.1 + seed); mz.position.z = 0.02 * chew * Math.sin(t * 5.5 + seed); bell.rotation.x = q * 0.16 * Math.sin(t * 2.2 + seed) + (q < 1 ? 0.3 * wild(t, seed + 7).tail : 0); tail.rotation.x = q < 1 ? 0.75 * wild(t, seed + 3).tail : 0.45 * Math.sin(t * 2.6 + seed); });   // rumia a ratos y se espanta las moscas
+  turnsTo(k, h, 1.0, { ears });
 }
 /** Alce: joroba, patas largas, papada, morro caído y cuernas de pala con sus puntas. 2,1 m con la cornamenta. */
 export function moose(k: O, g: O) {
@@ -213,11 +214,11 @@ export function moose(k: O, g: O) {
   [[-0.6, 0.24], [-0.6, -0.24], [0.48, 0.24], [0.48, -0.24]].forEach(([x, z]) => { turn(k, g, [[0.055, 0.06], [0.055, 0.4], [0.075, 0.55], [0.13, 0.95]], tint(c, 1.1), x, 0, z, 10); k.cyl(0.06, 0.08, 0.11, INK, x, 0.055, z, g, 10); });
   k.ball(0.07, d, -0.86, 1.25, 0, g); rod(k, g, [0.55, 1.4, 0], [0.95, 1.62, 0], 0.22, c, 0); const h = k.group(1.0, 1.66, 0, g);
   k.ball(0.2, c, 0, 0.02, 0, h).scale.set(1.1, 1, 0.9); const m = k.mesh(new THREE.CapsuleGeometry(0.13, 0.26, 6, 16), c, 0.22, -0.1, 0, 0.03, h) as THREE.Mesh; m.rotation.z = PI / 2 - 0.42; k.ball(0.15, tint(c, 1.18), 0.38, -0.2, 0, h).scale.set(0.95, 0.9, 1.05); [-1, 1].forEach((s) => k.ball(0.022, INK, 0.505, -0.16, s * 0.055, h));
-  pipe(k, h, [[0.02, -0.14, 0], [0.03, -0.3, 0], [0.0, -0.4, 0]], 0.05, d, 0.015, 8); eyes(k, h, 0.12, 0.08, 0, 0.05, 0.1, true); [-1, 1].forEach((s) => { const e = k.ball(0.06, c, -0.1, 0.13, s * 0.2, h); e.scale.set(0.6, 0.7, 1.5); });
+  pipe(k, h, [[0.02, -0.14, 0], [0.03, -0.3, 0], [0.0, -0.4, 0]], 0.05, d, 0.015, 8); eyes(k, h, 0.12, 0.08, 0, 0.05, 0.1, true); const ears = [-1, 1].map((s) => { const e = k.ball(0.06, c, -0.1, 0.13, s * 0.2, h); e.scale.set(0.6, 0.7, 1.5); return e; });
   const pal: Rnd[] = [[0, 0, 0.02], [0.1, -0.03, 0.03], [0.34, 0.06, 0.05], [0.62, 0.12, 0.03], [0.68, 0.24, 0.02], [0.56, 0.23, 0.03], [0.57, 0.36, 0.02], [0.45, 0.28, 0.03], [0.42, 0.42, 0.02], [0.32, 0.29, 0.03], [0.26, 0.4, 0.02], [0.19, 0.22, 0.04], [0.06, 0.08, 0.03]];
   [-1, 1].forEach((s) => { const a = cut(k, h, pal, 0.06, 0xe2c88e, -0.04, 0.17, s * 0.08, 0.02); a.scale.setScalar(1.35); if (s > 0) a.rotation.y = -PI / 2 * 0.86; else a.rotation.y = PI / 2 * 0.86; });
-  k.ups.push((t: number) => { h.rotation.z = 0.06 * Math.sin(t * 1.3); h.rotation.y = 0.1 * Math.sin(t * 0.7); });
-  turnsTo(k, h, 0.95);
+  k.ups.push((t: number) => { h.rotation.z = still() * 0.06 * Math.sin(t * 1.3); h.rotation.y = still() * 0.1 * Math.sin(t * 0.7); });
+  turnsTo(k, h, 0.95, { ears });
 }
 /** Caimán: cuerpo bajo con cresta, cola que se ondula, morro largo con dientes y ojos arriba. */
 export function gator(k: O, g: O) {
@@ -227,8 +228,8 @@ export function gator(k: O, g: O) {
   const tail = k.group(-0.6, y, 0, g); pipe(k, tail, [[0.05, 0, 0], [-0.35, -0.03, 0.05], [-0.75, -0.09, -0.06], [-1.15, -0.14, 0.05]], 0.2, c, 0.03, 20, 0.028); for (let i = 0; i < 5; i++) k.mesh(new THREE.ConeGeometry(0.045, 0.1, 5), d, -0.1 - i * 0.2, 0.2 - i * 0.055, 0.02, 0.01, tail);
   const h = k.group(0.68, y + 0.02, 0, g); k.ball(0.25, c, 0, 0, 0, h).scale.set(1.1, 0.75, 1.05); const up = k.group(0.1, 0.02, 0, h); cut(k, up, [[0, -0.03, 0.02], [0.72, -0.03, 0.05], [0.76, 0.06, 0.05], [0.5, 0.07, 0.05], [0.05, 0.16, 0.06]], 0.3, c, 0, 0, 0, 0.05); const lo = cut(k, h, [[0.05, -0.15, 0.04], [0.76, -0.1, 0.05], [0.78, -0.03, 0.02], [0.05, -0.03, 0.02]], 0.27, 0xd9dd9a, 0.1, 0, 0, 0.04); void lo;
   for (let i = 0; i < 7; i++) [-1, 1].forEach((s) => { const q = k.mesh(new THREE.ConeGeometry(0.018, 0.05, 6), 0xffffff, 0.18 + i * 0.09, -0.045, s * 0.145, 0.006, up) as THREE.Mesh; q.rotation.x = PI; }); [-1, 1].forEach((s) => { k.ball(0.022, d, 0.72, 0.065, s * 0.05, up); k.ball(0.07, c, 0.06, 0.17, s * 0.11, h); k.ball(0.052, 0xfff3a8, 0.1, 0.19, s * 0.115, h); const p = k.ball(0.026, INK, 0.14, 0.195, s * 0.12, h); p.scale.y = 1.6; });
-  k.ups.push((t: number) => { tail.rotation.y = 0.22 * Math.sin(t * 1.7); up.rotation.z = Math.max(0, Math.sin(t * 0.9)) * 0.22; });
-  turnsTo(k, h, 0.45);
+  k.ups.push((t: number) => { tail.rotation.y = 0.22 * Math.sin(t * 1.7); const u = (t % 3.6) / 3.6; up.rotation.z = still() < 1 ? (u < 0.55 ? 0.3 * Math.pow(u / 0.55, 0.7) : u < 0.585 ? 0.3 * (1 - (u - 0.55) / 0.035) : 0) : Math.max(0, Math.sin(t * 0.9)) * 0.22; });   // la abre poco a poco y… ¡zas!
+  turnsTo(k, h, 0.45, { temper: "stern" });
 }
 
 // ------------------------------------------------------------------------------------------------ vehículos y máquinas
@@ -407,7 +408,7 @@ export function trashCan(k: O, g: O, c: number, open: boolean) {
 }
 /** Paloma posada, que mira a un lado y a otro a saltitos de cabeza. */
 export function pigeon(k: O, g: O, x: number, y: number, z: number) {
-  const p = k.group(x, y, z, g); k.ball(0.075, 0x9aa4b4, 0, 0.07, 0, p).scale.set(1.35, 0.9, 0.85); k.ball(0.045, 0x7a8498, 0.09, 0.15, 0, p); const bk = k.mesh(new THREE.ConeGeometry(0.014, 0.04, 6), 0xf0a52a, 0.145, 0.148, 0, 0.006, p) as THREE.Mesh; bk.rotation.z = -PI / 2; k.ball(0.01, INK, 0.105, 0.16, 0.036, p); const tl = k.box(0.1, 0.02, 0.06, 0x7a8498, -0.12, 0.08, 0, 0.006, p); tl.rotation.z = -0.2; k.ups.push((t: number) => { p.rotation.y = 0.8 * Math.sin(Math.floor(t * 0.9) * 2.1); });
+  const p = k.group(x, y, z, g); k.ball(0.075, 0x9aa4b4, 0, 0.07, 0, p).scale.set(1.35, 0.9, 0.85); k.ball(0.045, 0x7a8498, 0.09, 0.15, 0, p); const bk = k.mesh(new THREE.ConeGeometry(0.014, 0.04, 6), 0xf0a52a, 0.145, 0.148, 0, 0.006, p) as THREE.Mesh; bk.rotation.z = -PI / 2; k.ball(0.01, INK, 0.105, 0.16, 0.036, p); const tl = k.box(0.1, 0.02, 0.06, 0x7a8498, -0.12, 0.08, 0, 0.006, p); tl.rotation.z = -0.2; k.ups.push((t: number) => { p.rotation.y = still() < 1 ? 0 : 0.8 * Math.sin(Math.floor(t * 0.9) * 2.1); }); acts(k, p, { nose: "x", temper: "bird", k: 1.25 });
 }
 /** La misma textura en gris: si no, el rojo de los cuadros y de los mofletes se cuela en el bronce. */
 const grey = (t: THREE.Texture): THREE.Texture => { const im = t.image as HTMLCanvasElement | undefined; if (!im?.width || !im.height) return t; const cv = document.createElement("canvas"); cv.width = im.width; cv.height = im.height; const c = cv.getContext("2d")!; c.filter = "grayscale(1)"; c.drawImage(im, 0, 0);

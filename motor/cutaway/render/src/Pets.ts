@@ -9,6 +9,7 @@
 import * as THREE from "three";
 import { spline } from "./Gait";
 import { has } from "./upgrades";
+import { still, wild } from "./Beast";
 
 type O = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 export type PetSpec = { h: number; fur: number; fur2: number; ear: "flop" | "point"; len: number; tail: "wag" | "curl"; collar: number; nose: number };
@@ -85,7 +86,8 @@ export function buildPet(k: O, sp: PetSpec, who: string, T: (c: number) => THREE
     // quieto: respira, mira a un lado y a otro (gestos secos, no un vaivén) y ladea la cabeza
     const g = t / 1.7 + p.fx * 3, n = Math.floor(g), e = sm((g - n) * 1.7 / 0.16), at = (i: number, a: number) => (rnd(i * 7 + a) - 0.5) * 2, LK = at(n - 1, 1) * (1 - e) + at(n, 1) * e, NK = at(n - 1, 2) * (1 - e) + at(n, 2) * e, TK = at(n - 1, 3) * (1 - e) + at(n, 3) * e;
     s.y += 0.005 * Math.sin(t * 3.1); s.look = 0.34 * LK; s.nod = 0.1 * NK; s.tilt = dog ? 0.3 * Math.max(0, Math.abs(TK) - 0.35) * Math.sign(TK) : 0.1 * TK; s.jaw = dog && !scared ? -0.16 - 0.07 * Math.sin(t * 13) : 0;
-    s.tx = dog ? (happy ? 0.95 : 0.5) * Math.sin(t * w) : 0.35 * Math.sin(t * 1.3); s.tz = dog ? 0.55 : 0.5 + 0.35 * Math.sin(t * 0.9); s.wig = dog && happy ? 0.1 * Math.sin(t * w + 0.8) : 0; s.ex = dog ? 0.05 * Math.sin(t * 3) : 0;
+    const live = still() < 1, a0 = live ? alive(t) : null; if (a0) { s.look = 1.05 * a0.yaw; s.nod = -a0.pitch; s.tilt = (dog ? 1 : 0.6) * a0.tilt; s.y += 0.004 * Math.sin(t * 2.2); if (dog && !happy && !scared) s.jaw = -0.12 - (0.05 + 0.06 * Math.sin(t * 13)) * Math.max(0, Math.min(1, 1.6 * Math.sin(t * 0.8) + 0.5)); }   // quieto de verdad y, de golpe, otra cosa (Beast.ts, 27-12-2026)
+    s.tx = dog ? (happy ? 0.95 : 0.5) * (live && !happy ? 0.3 + 0.7 * Math.max(0, Math.min(1, 1.6 * Math.sin(t * 0.85 + 1) + 0.6)) : 1) * Math.sin(t * w) : 0.35 * Math.sin(t * 1.3); s.tz = dog ? 0.55 : 0.5 + 0.35 * Math.sin(t * 0.9); s.wig = dog && happy ? 0.1 * Math.sin(t * w + 0.8) : 0; s.ex = dog ? (a0 ? -0.2 * a0.ear : 0.05 * Math.sin(t * 3)) : 0;
     if (scared) { s.look *= 0.3; s.tilt = 0; s.jaw = 0; if (dog) { s.y = HIP - 0.13 + 0.004 * Math.sin(t * 61); s.x = 0.006 * Math.sin(t * 57); s.pitch = -0.05; s.neck = -0.42; s.tz = 2.75; s.tx = 0; s.ex = -0.45; } else { s.y = HIP + 0.02; s.sq = 1.16; s.st = 0.86; s.neck = 0.25; s.tz = 0.05; s.tx = 0.05 * Math.sin(t * 31); s.f = legs.map((l) => [l.fx * X4 * 0.72, 0]); } return s; }
     if (["sit", "plead", "kneel", "wave", "point", "give", "salute", "think", "raise_hand", "thumbs_up", "yawn"].includes(pose)) {
       s.pitch = 0.56; s.y = 0.29; s.x = -0.03; s.f = [[-0.05, 0], [-0.03, 0], [0.24, 0], [0.24, 0]]; s.neck = -0.36; s.tz = 1.1; s.wig *= 0.4;
@@ -104,7 +106,7 @@ export function buildPet(k: O, sp: PetSpec, who: string, T: (c: number) => THREE
     if (["sad", "cry"].includes(mood)) { s.neck = -0.45; s.tz = 2.5; s.tx = 0.08 * Math.sin(t * 2); s.ex = -0.12; }
     void open; return s;
   }
-  const V = new THREE.Vector2();
+  const V = new THREE.Vector2(), alive = (t: number) => wild(t, dog ? 17 : 29, dog ? "curious" : "calm");
   const apply = (s: St, open: number, scared: boolean, mood: string, t: number) => {
     const bark = Math.min(1, Math.max(0, open) * 1.4); s.y += 0.03 * bark; s.pitch += 0.05 * bark;
     spine.position.set(s.x, s.y, 0); spine.rotation.set(0, s.wig, s.pitch); spine.scale.set(1, s.sq, 1); trunk.scale.set(1, s.st, 1); belly.scale.x = L * 2.1 * s.st;
@@ -113,16 +115,17 @@ export function buildPet(k: O, sp: PetSpec, who: string, T: (c: number) => THREE
     legs.forEach((l, i) => { const hx = l.fx * X4 * s.st; l.hip.position.x = hx; const dx = s.f[i][0] - s.x, dy = s.f[i][1] - s.y; V.set(dx * c - dy * n - hx, (dx * n + dy * c) / s.sq);
       const d = Math.min(A + B - 0.002, Math.max(Math.abs(A - B) + 0.03, V.length())), a0 = Math.atan2(V.x, -V.y), al = Math.acos(Math.max(-1, Math.min(1, (A * A + d * d - B * B) / (2 * A * d)))), be = Math.PI - Math.acos(Math.max(-1, Math.min(1, (A * A + B * B - d * d) / (2 * A * B)))), sg = l.fx;
       l.hip.rotation.z = a0 + sg * al; l.knee.rotation.z = -sg * be; l.paw.rotation.z = -(l.hip.rotation.z + l.knee.rotation.z + s.pitch) - (s.f[i][1] > 0.02 ? 0.6 * Math.min(1, s.f[i][1] / 0.12) : 0); });   // en el aire la pezuña cuelga
-    neck.rotation.set(0, 0, s.neck - 0.15 * bark + 0.35 * bark); head.rotation.set(s.tilt, head.rotation.y + s.look, s.nod - s.neck * 0.55 - s.pitch * 0.55);
+    neck.rotation.set(0, 0, s.neck - 0.15 * bark + 0.35 * bark); head.rotation.set(s.tilt, head.rotation.y + s.look - (still() < 1 ? 0.92 * s.wig : 0), s.nod - s.neck * 0.55 - s.pitch * 0.55);   // menea el culo, no la cara
     jaw.rotation.z = Math.min(s.jaw, -0.6 * bark); tailG.rotation.set(s.tx, 0, s.tz); tailG.scale.setScalar(!dog && scared ? 1.5 : 1);
-    ears.forEach((g, i) => { const sd = i ? 1 : -1; if (sp.ear === "flop") g.rotation.set(-sd * s.ex, 0, s.ez); else g.rotation.set(scared ? sd * 0.7 : 0, 0, scared ? 0.35 : 0.15 * s.ez); });
-    const blink = s.shut > 0.4 || Math.sin(t * 1.6 + who.length) > 0.985, wide = !dog && s.jaw < -0.35; maw.visible = wide; fangs.forEach((f) => { f.visible = wide; }); if (!dog) tongue.visible = wide; const smug = !dog && !scared && mood !== "happy", low = smug || ["sad", "cry", "bored", "stoned"].includes(mood);
+    const a1 = still() < 1 && !scared && s.shut < 0.4 ? alive(t) : null;
+    ears.forEach((g, i) => { const sd = i ? 1 : -1, fl = a1 ? 0.55 * a1.flick[i ? 1 : 0] : 0; if (sp.ear === "flop") g.rotation.set(-sd * (s.ex - fl), 0, s.ez); else g.rotation.set(scared ? sd * 0.7 : sd * (fl - (a1 ? 0.12 * a1.ear : 0)), 0, scared ? 0.35 : 0.15 * s.ez); });
+    const blink = s.shut > 0.4 || Math.sin(t * 1.6 + who.length) > 0.985 || (a1?.blink ?? 0) > 0.55, wide = !dog && s.jaw < -0.35; maw.visible = wide; fangs.forEach((f) => { f.visible = wide; }); if (!dog) tongue.visible = wide; const smug = !dog && !scared && mood !== "happy", low = smug || ["sad", "cry", "bored", "stoned"].includes(mood);
     lids.forEach((l) => { l.visible = low && !blink; l.rotation.z = dog ? -0.9 : -0.42; }); shutEyes.forEach((q) => { q.visible = blink; }); eyes.forEach((e) => { e.scale.setScalar(scared ? 1.35 : 1); e.visible = !blink; });   // al cerrar los ojos la pupila asomaba por delante del párpado
     brows.forEach((b, i) => { const sd = i ? 1 : -1, a = mood === "angry" ? 1 : scared || ["sad", "cry"].includes(mood) ? -1 : 0; b.rotation.x = -sd * 0.55 * a; b.position.y = (scared ? 0.175 : 0.14) - (a > 0 ? 0.012 : 0); });
   };
   const pose = (p: PP, t: number, open: number, X: number, Z: number) => {
     root.position.set(X, 0, Z); const go = p.pose === "run" || p.pose === "walk", right = p.fx > 0.5;   // quieto mira hacia el centro del plano y a cámara; andando, hacia donde va
-    const toR = go && p.heading !== undefined ? Math.sin(p.heading) > 0 : !right, sway = 0.05 * Math.sin(t * 0.7);
+    const toR = go && p.heading !== undefined ? Math.sin(p.heading) > 0 : !right, sway = still(0.1) * 0.05 * Math.sin(t * 0.7);
     body.rotation.y = go ? (p.heading !== undefined ? p.heading - Math.PI / 2 : right ? Math.PI : 0) : right ? Math.PI + 0.55 + sway : -0.55 + sway;
     head.rotation.set(0, go ? (p.heading === undefined ? (right ? 0.5 : -0.5) : Math.cos(p.heading) > 0.6 ? 0 : toR ? -0.5 : 0.5) : right ? 0.75 : -0.75, 0);
     const mood = p.mood ?? "neutral", scared = ["panic", "recoil", "shiver", "hide"].includes(p.pose) || ["shock", "scared"].includes(mood), bt = Math.max(0, p.bt), k2 = p.from !== undefined && p.from !== p.pose ? sm(bt / 0.22) : 1;

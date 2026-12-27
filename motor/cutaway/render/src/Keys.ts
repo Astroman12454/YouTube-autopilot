@@ -6,7 +6,9 @@
 import { hash, VOICE } from "./Natural";
 import { has } from "./upgrades";
 
-export const HOLD_POSES = new Set(["stand", "talk", "point", "think", "shush", "cough", "look", "cross_arms", "recoil", "plead", "clench", "facepalm", "ready", "salute", "thumbs_up", "sore", "hands_up", "raise_hand", "phone", "cover", "give"]);
+export const HOLD_POSES = new Set(["stand", "talk", "point", "think", "shush", "cough", "look", "cross_arms", "recoil", "plead", "clench", "facepalm", "ready", "salute", "thumbs_up", "sore", "hands_up", "raise_hand", "phone", "cover", "give", "sit"]);
+/** Sentado y aburrido, sin nada en la mano: se va durmiendo, se le resbala la cabeza y se despierta de golpe. Es un gag que dura tres segundos: no se sostiene. */
+export const dozes = (pose: string, mood?: string, prop?: string) => pose === "sit" && mood === "bored" && !prop;
 /** `ENTER`: lo que tarda en entrar en el gesto (de ahí para atrás, el de siempre). `MOVE`: de una pose a otra. `NEAR`/`FAR`: ni dos cambios pegados ni más de segundo y medio igual. `LIVE`: el hilo de vida. */
 export const ENTER = 0.55, MOVE = 0.2, SETTLE = 0.17, LEAD = 0.1, NEAR = 0.58, FAR = 1.3, LIVE = 0.1, OVER = 0.07;
 /** `at`: segundo del beat en que llega; `s`: qué instante del gesto enseña; `n`: cuántos cambios lleva; `v`: cuántos de los GRANDES (otra manera de hacer el gesto). */
@@ -39,7 +41,7 @@ export function asideKeys(bt: number, seed: number, stir = 0): [Key, Key] | null
 /** Los cambios de postura de alrededor de ahora (segundos del beat): en ellos ya se parpadea, y otro parpadeo al lado sería un tic. */
 export const changesNear = (keys: (bt: number) => [Key, Key] | null, bt: number): number[] => [...new Set([bt, bt + 0.55].flatMap((u) => (keys(u) ?? []).filter((k) => k.n > 0).map((k) => k.at - LEAD)))];
 /** Lo que hace la gente de alrededor cuando no está haciendo nada especial. Lo que es movimiento (bailar, animar, reír, huir, comer) sigue moviéndose. */
-export const calmly = (pose: string, who: number, stir?: number): { hold?: number; aside?: number; stir?: number } => (has("clean_frame") && (HOLD_POSES.has(pose) || pose === "sit") ? { hold: 0, aside: who, ...(stir === undefined ? {} : { stir }) } : {});
+export const calmly = (pose: string, who: number, stir?: number): { hold?: number; aside?: number; stir?: number } => (has("clean_frame") && HOLD_POSES.has(pose) ? { hold: 0, aside: who, ...(stir === undefined ? {} : { stir }) } : {});
 /** Cuánto se ha llegado a la pose nueva: arranca y frena suave, se pasa un pelo y se asienta. */
 export function arrive(x: number): number { const s = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); }; return x < MOVE ? (1 + OVER) * s(x / MOVE) : 1 + OVER * (1 - s((x - MOVE) / SETTLE)); }
 /** DE UNA POSE A OTRA, COMO LO DIBUJA UN ANIMADOR (27-12-2026, Luis: «sigue mejorando animaciones»). Todo el cuerpo llegaba a la vez, con la misma curva: así se mueve un robot. Ahora, antes de salir se echa un

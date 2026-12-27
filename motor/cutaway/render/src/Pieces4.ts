@@ -8,6 +8,7 @@ import { slab, softShape } from "./Cars";
 import { BEAT } from "./Beat";
 import { bow } from "./Pieces3";
 import { taco as tacoHand } from "./HandProps";
+import { acts, still } from "./Beast";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -266,7 +267,7 @@ export function cityCat(A: O, k: O, g: O, o: O) {
   [-1, 1].forEach((s) => { const e = k.cyl(0, 0.3, 0.58, c, s * 0.5, 0.72, 0, h, 4); e.rotation.z = -s * 0.28; const i = k.cyl(0, 0.17, 0.36, 0xf4a8a0, s * 0.5, 0.68, 0.12, h, 4); i.rotation.z = -s * 0.28; k.ball(0.24, l, s * 0.2, -0.24, 0.58, h).scale.set(1, 0.75, 0.7); [-0.08, 0.04].forEach((q) => { const w = k.box(0.6, 0.016, 0.016, 0xffffff, s * 0.62, -0.24 + q, 0.62, 0.003, h); w.rotation.z = s * q * 1.6; }); }); [-0.2, 0, 0.2].forEach((q) => { const s = k.box(0.09, 0.32, 0.04, d, q, 0.56 - Math.abs(q) * 0.3, 0.52, 0.03, h); s.rotation.x = -0.5; });
   [-1, 1].forEach((s) => { const w = k.ball(0.22, 0xd8f05a, s * 0.3, 0.1, 0.58, h); w.scale.set(1.05, 1.05, 0.5); const p = k.ball(0.12, 0x14140f, s * 0.3, 0.1, 0.69, h); p.scale.set(0.55, 1.2, 0.35); const lid = k.box(0.5, 0.13, 0.12, c, s * 0.3, 0.29, 0.64, 0.05, h); lid.rotation.z = s * -0.1; }); k.ball(0.075, 0xe8706a, 0, -0.12, 0.76, h).scale.set(1.2, 0.8, 0.8);
   const arm = k.group(0.62, 1.35, 0.35, m); const up = k.cyl(0.24, 0.2, 1.15, c, 0, -0.5, 0, arm, 18); void up; k.ball(0.27, l, 0, -1.08, 0.05, arm).scale.set(1.05, 0.85, 1.15); const tl = k.group(-0.75, 0.4, -0.5, m); pipe(k, tl, [[0, 0, 0], [-0.55, 0.05, 0], [-0.95, 0.55, 0], [-0.8, 1.15, 0]], 0.17, c, 24, 0.03); [-1, 1].forEach((s) => void s);
-  k.ups.push((t: number) => { const u = o.calm ? 0 : sm((BEAT.bt - 0.1) / 0.4), p = o.hold || o.calm ? 0 : sm((BEAT.bt - (o.t0 ?? 0.55)) / 0.35); arm.rotation.z = u * (1.35 + 0.35 * p); h.rotation.z = 0.05 * Math.sin(t * 1.2); h.rotation.y = 0.1 * Math.sin(t * 0.8); tl.rotation.z = 0.16 * Math.sin(t * 1.9); }); if (o.focus) focus(k, g, o, 2.2 * (o.s ?? 1), 6.5 * (o.s ?? 1), 0.6);
+  k.ups.push((t: number) => { const u = o.calm ? 0 : sm((BEAT.bt - 0.1) / 0.4), p = o.hold || o.calm ? 0 : sm((BEAT.bt - (o.t0 ?? 0.55)) / 0.35); arm.rotation.z = u * (1.35 + 0.35 * p); h.rotation.z = still() * 0.05 * Math.sin(t * 1.2); h.rotation.y = still() * 0.1 * Math.sin(t * 0.8); tl.rotation.z = 0.16 * Math.sin(t * 1.9); }); acts(k, h, { nose: "z", temper: "curious", k: 0.7 }); if (o.focus) focus(k, g, o, 2.2 * (o.s ?? 1), 6.5 * (o.s ?? 1), 0.6);
 }
 
 // ------------------------------------------------------------------------------------------------ mar, juicio y celda
