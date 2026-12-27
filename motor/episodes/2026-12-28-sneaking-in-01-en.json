@@ -828,7 +828,8 @@
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "everybody"
+       "hides",
+       "and"
       ]
      }
     ]

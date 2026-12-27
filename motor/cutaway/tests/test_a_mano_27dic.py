@@ -32,8 +32,11 @@ def test_each_hand_camera_is_sane(name):
     cams = [q for q in KIT[name]["props"] if q[0] == "plano"]; assert len(cams) == 1
     o = cams[0][4]; assert 1.2 <= o.get("d", 6) <= 25
     if o.get("cuts"):
-        t = [c["t"] for c in o["cuts"]]; assert t == sorted(t) and t[0] == 0
-    assert not (o.get("to") and o.get("cuts")), "o se mueve o salta, no las dos cosas"
+        t = [c["t"] for c in o["cuts"]]
+        if all(isinstance(x, (int, float)) for x in t):   # a segundos fijos: salta desde el principio y no se mueve
+            assert t == sorted(t) and t[0] == 0 and not o.get("to"), "o se mueve o salta, no las dos cosas"
+        else:   # en una palabra (28-12): se mueve hasta la primera y ahí corta; las palabras, en su orden
+            assert all(re.fullmatch(r"m\d([+-][\d.]+)?", str(x)) for x in t) and [int(x[1]) for x in t] == sorted(int(x[1]) for x in t)
 
 
 def test_hand_camera_needs_its_insert_and_the_other_way_round():

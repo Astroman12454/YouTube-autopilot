@@ -92,6 +92,8 @@ def camera(rows: list[dict], cuts: set[int] | None = None) -> dict:
     seen = {r["f"]: r for r in rows}; still = dead = run = 0; run_at = best_at = 0; best = 0; jumps, rolls, lens = [], [], []; prev = None; moves = []
     for f in sorted(seen):
         r = seen[f]; same = prev is not None and prev["f"] == f - 1 and prev["id"] == r["id"] and prev["i"] == r["i"] and r["bt"] > prev["bt"]
+        if same and prev.get("k") != r.get("k"):   # la cámara puesta a mano corta en una palabra (`cuts` con `t: "m0"`): lo pide el guion
+            same = False
         px = _shift(prev, r) if same else None; moves.append((f, px, r)); prev = r
         if px is not None and px < STILL_PX:
             still += 1

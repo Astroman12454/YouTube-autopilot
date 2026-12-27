@@ -88170,6 +88170,59 @@
    "desc": "his room: a huge computer screen with the terms and a green button that says I AGREE, he presses it with his finger, the terms come out printed on an endless roll of paper that crosses the floor",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.3,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "horse",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.3,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "boat",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "horse",
+     -1.16,
+     -2.35,
+     0.35,
+     {
+      "name": "TERMS",
+      "c": "#a8642e",
+      "mane": "#4a2a18",
+      "blaze": true
+     }
+    ],
+    [
+     "confetti_rain",
+     0.2,
+     -0.2,
+     0,
+     {}
+    ],
+    [
      "panel",
      0.27,
      -0.45,
@@ -88433,18 +88486,92 @@
    "desc": "close-up of page four of the terms: a line highlighted in yellow says YOU WILL TAKE THE HORSE",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.16,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "horse",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.16,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "boat",
+         "c": "#3a5a8a"
+        }
+       ],
+       [
+        "clock",
+        0,
+        3.42,
+        0.6,
+        0.6,
+        0,
+        {
+         "c": "#ffd23a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "terms_page",
      0,
      0,
      0,
      {
-      "y": 1.42,
+      "y": 1.46,
       "page": 4,
       "clause": [
        "YOU WILL TAKE",
        "THE HORSE"
       ],
-      "at": 0.55
+      "at": "m0"
+     }
+    ],
+    [
+     "arm_in",
+     -0.86,
+     0.12,
+     0,
+     {
+      "y": 0.62,
+      "a": -0.38,
+      "rx": 0,
+      "s": 1.05,
+      "len": 1.1,
+      "to": "grip",
+      "side": -1
+     }
+    ],
+    [
+     "arm_in",
+     0.86,
+     0.12,
+     0,
+     {
+      "y": 0.62,
+      "a": 0.38,
+      "rx": 0,
+      "s": 1.05,
+      "len": 1.1,
+      "to": "grip"
      }
     ],
     [
@@ -88454,13 +88581,13 @@
      0,
      {
       "focus": true,
-      "y": 1.4,
+      "y": 1.42,
       "pitch": 0,
-      "d": 6.2,
+      "d": 5.4,
       "to": {
-       "d": 5.2
+       "d": 4.6
       },
-      "T": 1.8,
+      "T": 2.4,
       "lin": true
      }
     ]
@@ -88475,6 +88602,51 @@
    "name": "cktwo",
    "desc": "the hallway of his house: two horses with a red gift bow stand at the door, one brown and one white, he looks at them with his mouth open",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.16,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "horse",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.16,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "boat",
+         "c": "#3a5a8a"
+        }
+       ],
+       [
+        "clock",
+        0,
+        3.42,
+        0.6,
+        0.6,
+        0,
+        {
+         "c": "#ffd23a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "horse",
      -0.42,
@@ -88551,6 +88723,51 @@
    "desc": "close-up of the brown horse with a golden tag that says TERMS",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.16,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "horse",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.16,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "boat",
+         "c": "#3a5a8a"
+        }
+       ],
+       [
+        "clock",
+        0,
+        3.42,
+        0.6,
+        0.6,
+        0,
+        {
+         "c": "#ffd23a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "horse",
      0,
      -0.4,
@@ -88591,6 +88808,51 @@
    "name": "ckconds",
    "desc": "close-up of the white horse chewing his TV remote, his golden tag says CONDITIONS",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.16,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "horse",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.16,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "boat",
+         "c": "#3a5a8a"
+        }
+       ],
+       [
+        "clock",
+        0,
+        3.42,
+        0.6,
+        0.6,
+        0,
+        {
+         "c": "#ffd23a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "horse",
      0,
@@ -88636,6 +88898,51 @@
    "name": "ckcall",
    "desc": "his living room: he is on the phone, very annoyed, while the two horses eat his sofa behind him",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.16,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "horse",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.16,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "boat",
+         "c": "#3a5a8a"
+        }
+       ],
+       [
+        "clock",
+        0,
+        3.42,
+        0.6,
+        0.6,
+        0,
+        {
+         "c": "#ffd23a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "sofa",
      0.35,
@@ -88770,13 +89077,38 @@
      }
     ],
     [
-     "table",
+     "bar_front",
      0,
-     0.55,
+     0.5,
      0,
      {
-      "w": 2.4,
-      "h": 0.78
+      "kind": "desk",
+      "w": 3.2,
+      "d": 0.6,
+      "h": 0.8,
+      "c": "#b8865a"
+     }
+    ],
+    [
+     "wall_art",
+     0,
+     -2.4,
+     0,
+     {
+      "items": [
+       [
+        "hang",
+        0,
+        3.4,
+        1.9,
+        0.7,
+        0,
+        {
+         "t": "HAPPY TO HELP",
+         "bg": "#1f7a36"
+        }
+       ]
+      ]
      }
     ],
     [
@@ -88837,11 +89169,11 @@
     ],
     [
      "arm_in",
-     0.62,
+     0.9,
      0.62,
      0,
      {
-      "y": 0.62,
+      "y": 0.42,
       "a": 0.25,
       "rx": -0.62,
       "s": 1.25,
@@ -88945,11 +89277,11 @@
      0,
      {
       "focus": true,
-      "y": 1.34,
+      "y": 1.36,
       "pitch": 0.04,
-      "d": 6.4,
+      "d": 7.0,
       "to": {
-       "d": 5.9
+       "d": 6.6
       },
       "T": 1.5,
       "lin": true,
@@ -89109,11 +89441,11 @@
      0,
      {
       "focus": true,
-      "y": 1.4,
+      "y": 1.42,
       "pitch": 0.04,
-      "d": 6.2,
+      "d": 7.0,
       "to": {
-       "d": 5.8
+       "d": 6.6
       },
       "T": 0.8,
       "lin": true,
@@ -89274,12 +89606,57 @@
    "desc": "close-up of page sixty of the terms: the highlighted line says THIS IS YOUR WIFE",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.16,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "horse",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.16,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "boat",
+         "c": "#3a5a8a"
+        }
+       ],
+       [
+        "clock",
+        0,
+        3.42,
+        0.6,
+        0.6,
+        0,
+        {
+         "c": "#ffd23a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "terms_page",
      0,
      0,
      0,
      {
-      "y": 1.42,
+      "y": 1.46,
       "page": 60,
       "clause": [
        "THIS IS YOUR",
@@ -89289,19 +89666,48 @@
      }
     ],
     [
+     "arm_in",
+     -0.86,
+     0.12,
+     0,
+     {
+      "y": 0.62,
+      "a": -0.38,
+      "rx": 0,
+      "s": 1.05,
+      "len": 1.1,
+      "to": "grip",
+      "side": -1
+     }
+    ],
+    [
+     "arm_in",
+     0.86,
+     0.12,
+     0,
+     {
+      "y": 0.62,
+      "a": 0.38,
+      "rx": 0,
+      "s": 1.05,
+      "len": 1.1,
+      "to": "grip"
+     }
+    ],
+    [
      "plano",
      0,
      0,
      0,
      {
       "focus": true,
-      "y": 1.4,
+      "y": 1.42,
       "pitch": 0,
-      "d": 5.8,
+      "d": 5.4,
       "to": {
-       "d": 5.1
+       "d": 4.7
       },
-      "T": 1.2,
+      "T": 1.5,
       "lin": true
      }
     ]
@@ -89398,11 +89804,11 @@
      0,
      {
       "focus": true,
-      "y": 1.3,
+      "y": 1.34,
       "pitch": 0.04,
-      "d": 5.8,
+      "d": 6.6,
       "to": {
-       "d": 5.3
+       "d": 6.2
       },
       "T": 1.3,
       "lin": true
@@ -89566,12 +89972,22 @@
       "focus": true,
       "y": 1.62,
       "pitch": 0.04,
-      "d": 7.4,
+      "d": 8.0,
       "to": {
-       "d": 6.9
+       "d": 7.6
       },
-      "T": 2.6,
-      "lin": true
+      "T": 1.9,
+      "lin": true,
+      "cuts": [
+       {
+        "t": "m0-0.05",
+        "x": 0,
+        "y": 1.95,
+        "z": -1.8,
+        "d": 3.7,
+        "pitch": -0.02
+       }
+      ]
      }
     ]
    ]
@@ -89660,11 +90076,11 @@
      0,
      {
       "focus": true,
-      "y": 1.24,
+      "y": 1.3,
       "pitch": 0.04,
-      "d": 5.9,
+      "d": 7.3,
       "to": {
-       "d": 5.5
+       "d": 6.9
       },
       "T": 1.4,
       "lin": true
@@ -89736,19 +90152,52 @@
   {
    "indoor": true,
    "dress": false,
-   "wall": "#3a3040",
+   "wall": "#4a3f66",
    "floor": "#4a3a3a",
    "windows": false,
+   "mood": "dark",
+   "walls": false,
    "name": "ckhermit",
    "desc": "a dark archive: on top of a mountain of pages, under a ray of light, there is an old man with a very long white beard reading",
    "props": [
+    [
+     "page_mountain",
+     -1.35,
+     -2.3,
+     0,
+     {
+      "h": 1.0,
+      "light": false
+     }
+    ],
+    [
+     "page_mountain",
+     1.4,
+     -2.4,
+     0,
+     {
+      "h": 1.5,
+      "light": false
+     }
+    ],
+    [
+     "spot_cone",
+     0,
+     -1.0,
+     0,
+     {
+      "w": 2.2,
+      "h": 4.4
+     }
+    ],
     [
      "page_mountain",
      0,
      -0.8,
      0,
      {
-      "h": 1.35
+      "h": 1.35,
+      "light": false
      }
     ],
     [
@@ -89806,19 +90255,52 @@
   {
    "indoor": true,
    "dress": false,
-   "wall": "#3a3040",
+   "wall": "#4a3f66",
    "floor": "#4a3a3a",
    "windows": false,
+   "mood": "dark",
+   "walls": false,
    "name": "cklast",
-   "desc": "the archive: close-up of the old man reading the last page, tears run down his beard",
+   "desc": "the archive: close-up of the old man reading the last page: AND THEY LIVED HAPPILY EVER AFTER, THE END",
    "props": [
+    [
+     "page_mountain",
+     -1.35,
+     -2.3,
+     0,
+     {
+      "h": 1.0,
+      "light": false
+     }
+    ],
+    [
+     "page_mountain",
+     1.4,
+     -2.4,
+     0,
+     {
+      "h": 1.5,
+      "light": false
+     }
+    ],
+    [
+     "spot_cone",
+     0,
+     -0.9,
+     0,
+     {
+      "w": 2.4,
+      "h": 4.4
+     }
+    ],
     [
      "page_mountain",
      0,
      -0.6,
      0,
      {
-      "h": 0.6
+      "h": 0.6,
+      "light": false
      }
     ],
     [
@@ -89836,16 +90318,88 @@
         "pose": "stand",
         "mood": "sad",
         "prop": "last_page"
-       },
-       {
-        "t": "m0",
-        "pose": "stand",
-        "mood": "cry",
-        "prop": "last_page",
-        "voice": "dad"
        }
       ],
       "lead": 0.5
+     }
+    ],
+    [
+     "plano",
+     0.06,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.04,
+      "d": 4.0,
+      "to": {
+       "d": 3.5
+      },
+      "T": 1.3,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a3f66",
+   "floor": "#4a3a3a",
+   "windows": false,
+   "mood": "dark",
+   "walls": false,
+   "name": "ckcrying",
+   "desc": "the archive: very close to the old man's face, two rivers of tears run down his white beard",
+   "props": [
+    [
+     "page_mountain",
+     -1.35,
+     -2.3,
+     0,
+     {
+      "h": 1.0,
+      "light": false
+     }
+    ],
+    [
+     "page_mountain",
+     1.4,
+     -2.4,
+     0,
+     {
+      "h": 1.5,
+      "light": false
+     }
+    ],
+    [
+     "spot_cone",
+     0,
+     -0.9,
+     0,
+     {
+      "w": 2.4,
+      "h": 4.4
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "beard",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "cry"
+       }
+      ],
+      "lead": 0.6
      }
     ],
     [
@@ -89855,13 +90409,139 @@
      0,
      {
       "focus": true,
-      "y": 1.42,
+      "y": 1.52,
       "pitch": 0.04,
-      "d": 4.2,
+      "d": 3.0,
       "to": {
-       "d": 3.4
+       "d": 2.7
       },
-      "T": 2.6,
+      "T": 1.1,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a3f66",
+   "floor": "#4a3a3a",
+   "windows": false,
+   "mood": "dark",
+   "walls": false,
+   "name": "ckbeauty",
+   "desc": "the archive: the old man hugs the last page on top of the mountain of pages, next to him the policeman cries too and throws his cap",
+   "props": [
+    [
+     "page_mountain",
+     -1.35,
+     -2.3,
+     0,
+     {
+      "h": 1.0,
+      "light": false
+     }
+    ],
+    [
+     "page_mountain",
+     1.4,
+     -2.4,
+     0,
+     {
+      "h": 1.5,
+      "light": false
+     }
+    ],
+    [
+     "spot_cone",
+     0,
+     -1.0,
+     0,
+     {
+      "w": 2.6,
+      "h": 4.4
+     }
+    ],
+    [
+     "page_mountain",
+     0,
+     -0.8,
+     0,
+     {
+      "h": 0.75,
+      "light": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.7,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "y": 0.7,
+      "hat": "beard",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "cry",
+        "prop": "last_page",
+        "voice": "dad"
+       }
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
+     "actor",
+     -0.9,
+     0.0,
+     0.4,
+     {
+      "who": "cop",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "facepalm",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.88,
+     0.05,
+     -0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 6.0,
+      "to": {
+       "d": 5.4
+      },
+      "T": 1.6,
       "lin": true
      }
     ]
@@ -89876,6 +90556,51 @@
    "name": "ckbuzz",
    "desc": "his living room: the phone in his hand says WE'VE UPDATED OUR TERMS, he looks at it",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.16,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "horse",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.16,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "boat",
+         "c": "#3a5a8a"
+        }
+       ],
+       [
+        "clock",
+        0,
+        3.42,
+        0.6,
+        0.6,
+        0,
+        {
+         "c": "#ffd23a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      -0.12,
@@ -89892,7 +90617,7 @@
         "prop": "phone_terms"
        },
        {
-        "t": 0.8,
+        "t": 0.55,
         "pose": "point",
         "mood": "shock",
         "prop": "phone_terms"
@@ -89910,11 +90635,164 @@
       "focus": true,
       "y": 1.42,
       "pitch": 0.04,
-      "d": 4.0,
+      "d": 4.2,
       "to": {
-       "d": 3.4
+       "d": 3.8
       },
-      "T": 2,
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c9b6e0",
+   "floor": "#9a6a44",
+   "windows": true,
+   "name": "ckupdate",
+   "desc": "his living room: extreme close-up of the phone in his hand, it vibrates: WE'VE UPDATED OUR TERMS, now 9,000 pages, and the green button that says I AGREE beats like a heart",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.16,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "horse",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.16,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "boat",
+         "c": "#3a5a8a"
+        }
+       ],
+       [
+        "clock",
+        0,
+        3.42,
+        0.6,
+        0.6,
+        0,
+        {
+         "c": "#ffd23a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "panel",
+     0,
+     0.02,
+     0,
+     {
+      "y": 1.42,
+      "w": 1.3,
+      "h": 2.0,
+      "r": 0.08,
+      "frame": "#1d1d22",
+      "bg": "#f4f7fc",
+      "sway": 1.5,
+      "top": {
+       "t": "GOOD NEWS!",
+       "h": 0.13,
+       "s": 0.066,
+       "bg": "#2f6fd0"
+      },
+      "lines": [
+       {
+        "t": "WE'VE",
+        "y": 0.25,
+        "s": 0.075
+       },
+       {
+        "t": "UPDATED",
+        "y": 0.35,
+        "s": 0.1
+       },
+       {
+        "t": "OUR TERMS",
+        "y": 0.45,
+        "s": 0.085
+       },
+       {
+        "t": "NOW 9,000 PAGES",
+        "y": 0.57,
+        "s": 0.05,
+        "c": "#d6262e"
+       }
+      ],
+      "btn": {
+       "t": "I AGREE",
+       "y": 0.77,
+       "h": 0.17,
+       "w": 0.84,
+       "pulse": true
+      }
+     }
+    ],
+    [
+     "arm_in",
+     -0.8,
+     0.12,
+     0,
+     {
+      "y": 0.22,
+      "a": -0.38,
+      "rx": 0,
+      "s": 1.05,
+      "len": 1.1,
+      "to": "grip",
+      "side": -1
+     }
+    ],
+    [
+     "arm_in",
+     0.8,
+     0.12,
+     0,
+     {
+      "y": 0.22,
+      "a": 0.38,
+      "rx": 0,
+      "s": 1.05,
+      "len": 1.1,
+      "to": "grip"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0,
+      "d": 4.8,
+      "to": {
+       "d": 4.2
+      },
+      "T": 1.8,
       "lin": true
      }
     ]
@@ -89929,6 +90807,51 @@
    "name": "ckno",
    "desc": "his living room: the two horses look at the camera and shake their heads, no",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.16,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "horse",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.16,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "boat",
+         "c": "#3a5a8a"
+        }
+       ],
+       [
+        "clock",
+        0,
+        3.42,
+        0.6,
+        0.6,
+        0,
+        {
+         "c": "#ffd23a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "horse",
      -0.42,
@@ -89986,6 +90909,40 @@
    "name": "cklook",
    "desc": "his living room: his finger trembles in front of the green I AGREE button, he bites his lip",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.3,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "horse",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.3,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "boat",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "panel",
      0.27,
@@ -90121,6 +91078,42 @@
    "desc": "the living room at night: his dad sleeps in his brown recliner in front of the TV with the remote on his belly, he points at him with a finger on his lips",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_grad",
+         "t": "2012",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "boat_tv",
      1.12,
      -1.9,
@@ -90240,6 +91233,55 @@
    "desc": "the living room at night: close-up of his dad snoring with his mouth open",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.3,
+        1.02,
+        0.8,
+        0.015,
+        {
+         "of": "dad_beach",
+         "t": "2004",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_coaster",
+         "t": "2016",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "recliner",
      0,
      -0.35,
@@ -90329,6 +91371,40 @@
    "desc": "the living room at night, seen from behind the recliner: the bald head of his dad and, in front, the TV with a boat on the sea",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.62,
+        3.5,
+        0.7,
+        0.56,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.62,
+        3.5,
+        0.7,
+        0.56,
+        0,
+        {
+         "of": "boat",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "boat_tv",
      0,
      -1.75,
@@ -90378,10 +91454,20 @@
       "pitch": 0.04,
       "d": 6.4,
       "to": {
-       "d": 5.8
+       "d": 5.9
       },
-      "T": 2,
-      "lin": true
+      "T": 1.6,
+      "lin": true,
+      "cuts": [
+       {
+        "t": "m0",
+        "x": 0,
+        "y": 1.98,
+        "z": -1.7,
+        "d": 5.3,
+        "pitch": 0
+       }
+      ]
      }
     ]
    ]
@@ -90454,6 +91540,55 @@
    "name": "dttouch",
    "desc": "the living room at night: extreme close-up of the remote on his dad's belly, his finger touches it",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.3,
+        1.02,
+        0.8,
+        0.015,
+        {
+         "of": "dad_beach",
+         "t": "2004",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_coaster",
+         "t": "2016",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "recliner",
      0,
@@ -90538,6 +91673,55 @@
    "desc": "the living room at night: close-up of his dad, with his eyes closed he says he was watching that",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.3,
+        1.02,
+        0.8,
+        0.015,
+        {
+         "of": "dad_beach",
+         "t": "2004",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_coaster",
+         "t": "2016",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "recliner",
      0,
      -0.35,
@@ -90593,6 +91777,55 @@
    "name": "dtsnore",
    "desc": "the living room at night: his dad snores so hard that his cap and the curtains fly toward his mouth, he hides behind the chair with his hand out",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.3,
+        1.02,
+        0.8,
+        0.015,
+        {
+         "of": "dad_beach",
+         "t": "2004",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_coaster",
+         "t": "2016",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "recliner",
      0.22,
@@ -90701,6 +91934,55 @@
    "desc": "close-up of the TV: the volume goes from 24 to 23, on the screen a boat goes up and down",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_grad",
+         "t": "2012",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     -0.1,
+     0,
+     {
+      "kind": "desk",
+      "w": 2.9,
+      "d": 0.6,
+      "h": 0.5,
+      "c": "#7a4a2e"
+     }
+    ],
+    [
      "boat_tv",
      0,
      0,
@@ -90715,7 +91997,7 @@
         24
        ],
        [
-        "m0",
+        "m0-0.5",
         23
        ]
       ]
@@ -90749,6 +92031,55 @@
    "name": "dtagain",
    "desc": "the living room at night: extreme close-up of his dad's face with his eyes closed and one eyebrow up",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.3,
+        1.02,
+        0.8,
+        0.015,
+        {
+         "of": "dad_beach",
+         "t": "2004",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_coaster",
+         "t": "2016",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "recliner",
      0,
@@ -90805,6 +92136,42 @@
    "name": "dtwait",
    "desc": "the living room at night: he waits sitting on the floor next to the recliner with cobwebs all over him, behind a calendar says THURSDAY",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_grad",
+         "t": "2012",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "panel",
      -0.72,
@@ -90956,6 +92323,55 @@
    "desc": "the living room at night: from behind the recliner he lowers the hook of a fishing pole down to the remote on his dad's belly",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.3,
+        1.02,
+        0.8,
+        0.015,
+        {
+         "of": "dad_beach",
+         "t": "2004",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_coaster",
+         "t": "2016",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "recliner",
      0.1,
      -0.4,
@@ -91065,6 +92481,55 @@
    "desc": "the living room at night: close-up of his dad with his eyes closed, he holds the hook between two fingers and says it again",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.3,
+        1.02,
+        0.8,
+        0.015,
+        {
+         "of": "dad_beach",
+         "t": "2004",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_coaster",
+         "t": "2016",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "recliner",
      0,
      -0.35,
@@ -91144,12 +92609,61 @@
   {
    "indoor": true,
    "dress": false,
-   "wall": "#d8c8a8",
+   "wall": "#7f9fc0",
    "floor": "#8a5a3a",
-   "windows": false,
+   "windows": true,
    "name": "dtdoc",
    "desc": "the living room in the morning: his mom is on the phone, a woman in a white coat is already there, his dad keeps snoring in the recliner",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.3,
+        1.02,
+        0.8,
+        0.015,
+        {
+         "of": "dad_beach",
+         "t": "2004",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_coaster",
+         "t": "2016",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "recliner",
      0.1,
@@ -91244,9 +92758,9 @@
   {
    "indoor": true,
    "dress": false,
-   "wall": "#d8c8a8",
+   "wall": "#7f9fc0",
    "floor": "#8a5a3a",
-   "windows": false,
+   "windows": true,
    "name": "dteye",
    "desc": "extreme close-up of his dad's eye with a flashlight on it: inside the pupil there is a little boat on the sea",
    "props": [
@@ -91299,12 +92813,61 @@
   {
    "indoor": true,
    "dress": false,
-   "wall": "#d8c8a8",
+   "wall": "#7f9fc0",
    "floor": "#8a5a3a",
-   "windows": false,
+   "windows": true,
    "name": "dtblock",
    "desc": "the living room in the morning: the woman in the white coat stands in front of the TV with a flashlight, his dad leans to one side with his eyes closed and says you're blocking the boat",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.3,
+        1.02,
+        0.8,
+        0.015,
+        {
+         "of": "dad_beach",
+         "t": "2004",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_coaster",
+         "t": "2016",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "recliner",
      -0.42,
@@ -91392,6 +92955,55 @@
    "name": "dttake",
    "desc": "the living room at night: he tiptoes away with the whole TV in his arms, the cable drags on the floor, his dad sleeps behind",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.3,
+        1.02,
+        0.8,
+        0.015,
+        {
+         "of": "dad_beach",
+         "t": "2004",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_coaster",
+         "t": "2016",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "recliner",
      0.55,
@@ -91543,6 +93155,55 @@
    "name": "dtooh",
    "desc": "the living room at night: close-up of his dad with his eyes closed, he smiles at the wall and says nice boat",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.3,
+        1.02,
+        0.8,
+        0.015,
+        {
+         "of": "dad_beach",
+         "t": "2004",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_coaster",
+         "t": "2016",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "recliner",
      0,
@@ -91846,12 +93507,61 @@
   {
    "indoor": true,
    "dress": false,
-   "wall": "#d8c8a8",
+   "wall": "#7f9fc0",
    "floor": "#8a5a3a",
-   "windows": false,
+   "windows": true,
    "name": "dtup",
    "desc": "the living room in the morning: his dad gets up from the recliner for the first time and stretches, his mom, his sister and him step back scared",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.3,
+        1.02,
+        0.8,
+        0.015,
+        {
+         "of": "dad_beach",
+         "t": "2004",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_coaster",
+         "t": "2016",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "recliner",
      0,
@@ -91946,12 +93656,61 @@
   {
    "indoor": true,
    "dress": false,
-   "wall": "#d8c8a8",
+   "wall": "#7f9fc0",
    "floor": "#8a5a3a",
-   "windows": false,
+   "windows": true,
    "name": "dtrest",
    "desc": "the living room in the morning: close-up of his dad standing with half-open eyes, he says he was just resting his eyes",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.3,
+        1.02,
+        0.8,
+        0.015,
+        {
+         "of": "dad_beach",
+         "t": "2004",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_coaster",
+         "t": "2016",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "recliner",
      0,
@@ -92008,6 +93767,42 @@
    "name": "dtbed",
    "desc": "the hallway of the house at night: his dad walks away to bed with his pillow under his arm",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_grad",
+         "t": "2012",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "door",
      0.25,
@@ -92077,6 +93872,55 @@
    "desc": "the living room at night: the empty recliner shines like a golden throne, he looks at it with hearts in his eyes",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.3,
+        1.02,
+        0.8,
+        0.015,
+        {
+         "of": "dad_beach",
+         "t": "2004",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_coaster",
+         "t": "2016",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "recliner",
      0.26,
      -0.75,
@@ -92133,6 +93977,55 @@
    "name": "dtwarm",
    "desc": "the living room at night: he sits in the recliner and melts with pleasure",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.3,
+        1.02,
+        0.8,
+        0.015,
+        {
+         "of": "dad_beach",
+         "t": "2004",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_coaster",
+         "t": "2016",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "recliner",
      0,
@@ -92198,6 +94091,55 @@
    "name": "dtfeet",
    "desc": "the living room at night: the footrest comes out, his feet go up and his eyes close little by little",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.3,
+        1.02,
+        0.8,
+        0.015,
+        {
+         "of": "dad_beach",
+         "t": "2004",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_coaster",
+         "t": "2016",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "recliner",
      0,
@@ -92274,6 +94216,42 @@
    "name": "dtlater",
    "desc": "the living room at night, thirty years later: he is the one who sleeps in the same recliner, with gray hair and the remote on his belly, a little boy with a red cap touches the remote",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_grad",
+         "t": "2012",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "boat_tv",
      1.05,
@@ -92379,6 +94357,55 @@
    "desc": "the living room at night: close-up of him with a gray beard and his eyes closed, he says he was watching that",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.3,
+        1.02,
+        0.8,
+        0.015,
+        {
+         "of": "dad_beach",
+         "t": "2004",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_coaster",
+         "t": "2016",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "recliner",
      0,
      -0.35,
@@ -92447,6 +94474,55 @@
    "name": "dtshh",
    "desc": "the living room at night: the boy's mom puts a finger on her lips and carries the boy away, he keeps sleeping behind",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.12,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.3,
+        1.02,
+        0.8,
+        0.015,
+        {
+         "of": "dad_beach",
+         "t": "2004",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.12,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_coaster",
+         "t": "2016",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "recliner",
      0.5,
@@ -92546,6 +94622,42 @@
    "name": "gfwalk",
    "desc": "his grandma's house: he comes in with his hands on a big full belly, his grandma waits for him with open arms and a ladle in her hand",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.08,
+        0.92,
+        0.86,
+        -0.03,
+        {
+         "of": "earl_a",
+         "t": "2019",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.08,
+        0.92,
+        0.86,
+        0.03,
+        {
+         "of": "earl_c",
+         "t": "2026",
+         "c": "#c8282e"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "door",
      -0.75,
@@ -92658,6 +94770,53 @@
    "desc": "the kitchen of the house: close-up of him with sauce on his face, he pats a huge full belly",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.08,
+        0.92,
+        0.86,
+        -0.03,
+        {
+         "of": "earl_a",
+         "t": "2019",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.08,
+        0.92,
+        0.86,
+        0.03,
+        {
+         "of": "earl_c",
+         "t": "2026",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.3,
+        1.24,
+        0.78,
+        0,
+        {
+         "t": "EAT."
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "actor",
      0,
      0,
@@ -92703,6 +94862,53 @@
    "name": "gfskin",
    "desc": "his grandma's house: she pinches his cheek with a very worried face, he has a giant belly",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.08,
+        0.92,
+        0.86,
+        -0.03,
+        {
+         "of": "earl_a",
+         "t": "2019",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.08,
+        0.92,
+        0.86,
+        0.03,
+        {
+         "of": "earl_c",
+         "t": "2026",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.3,
+        1.24,
+        0.78,
+        0,
+        {
+         "t": "YOU LOOK|THIN"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      -0.4,
@@ -92752,10 +94958,19 @@
       "pitch": 0.04,
       "d": 4.9,
       "to": {
-       "d": 4.5
+       "d": 4.6
       },
-      "T": 1.4,
-      "lin": true
+      "T": 1.2,
+      "lin": true,
+      "cuts": [
+       {
+        "t": "m0",
+        "x": -0.1,
+        "y": 1.3,
+        "z": 0.1,
+        "d": 2.9
+       }
+      ]
      }
     ]
    ]
@@ -92769,6 +94984,53 @@
    "name": "gffeet",
    "desc": "his feet seen from up close with a little sign between the shoes that says WE'RE STILL DOWN HERE, the camera goes up to his enormous belly",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.08,
+        0.92,
+        0.86,
+        -0.03,
+        {
+         "of": "earl_a",
+         "t": "2019",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.08,
+        0.92,
+        0.86,
+        0.03,
+        {
+         "of": "earl_c",
+         "t": "2026",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.3,
+        1.24,
+        0.78,
+        0,
+        {
+         "t": "YOU LOOK|THIN"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "panel",
      0.44,
@@ -92850,6 +95112,41 @@
    "name": "gfplate",
    "desc": "the kitchen of the house: his grandma shows him a tiny empty plate with a very innocent smile",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "plates",
+        -1.18,
+        3.0,
+        1.1,
+        0.8
+       ],
+       [
+        "stitch",
+        0,
+        3.3,
+        1.24,
+        0.78,
+        0,
+        {
+         "t": "NOBODY LEAVES|HUNGRY"
+        }
+       ],
+       [
+        "cuckoo",
+        1.2,
+        2.95,
+        0.62,
+        1.0
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      0,
@@ -92935,6 +95232,41 @@
    "desc": "the kitchen of the house: his grandma wheels in a green wheelbarrow full of spaghetti with giant meatballs, he looks at it with his mouth open",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "plates",
+        -1.18,
+        3.0,
+        1.1,
+        0.8
+       ],
+       [
+        "stitch",
+        0,
+        3.3,
+        1.24,
+        0.78,
+        0,
+        {
+         "t": "NOBODY LEAVES|HUNGRY"
+        }
+       ],
+       [
+        "cuckoo",
+        1.2,
+        2.95,
+        0.62,
+        1.0
+       ]
+      ]
+     }
+    ],
+    [
      "food_barrow",
      0.0,
      0.1,
@@ -92984,16 +95316,16 @@
     ],
     [
      "plano",
-     0.18,
+     0.16,
      -0.1,
      0,
      {
       "focus": true,
-      "y": 1.2,
+      "y": 1.3,
       "pitch": 0.04,
-      "d": 8.2,
+      "d": 9.2,
       "to": {
-       "d": 7.7
+       "d": 8.7
       },
       "T": 1.4,
       "lin": true
@@ -93010,6 +95342,41 @@
    "name": "gffinish",
    "desc": "the kitchen of the house: the wheelbarrow is empty, he has a belly like a barrel and sauce everywhere, then his face changes",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "plates",
+        -1.18,
+        3.0,
+        1.1,
+        0.8
+       ],
+       [
+        "stitch",
+        0,
+        3.3,
+        1.24,
+        0.78,
+        0,
+        {
+         "t": "NOBODY LEAVES|HUNGRY"
+        }
+       ],
+       [
+        "cuckoo",
+        1.2,
+        2.95,
+        0.62,
+        1.0
+       ]
+      ]
+     }
+    ],
     [
      "food_barrow",
      0.5,
@@ -93070,6 +95437,41 @@
    "name": "gflikes",
    "desc": "the kitchen of the house: his grandma, with a satisfied smile, in front of a line of three more wheelbarrows full of spaghetti and a sign that says HE LIKES IT",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "plates",
+        -1.18,
+        3.0,
+        1.1,
+        0.8
+       ],
+       [
+        "stitch",
+        0,
+        3.3,
+        1.24,
+        0.78,
+        0,
+        {
+         "t": "NOBODY LEAVES|HUNGRY"
+        }
+       ],
+       [
+        "cuckoo",
+        1.2,
+        2.95,
+        0.62,
+        1.0
+       ]
+      ]
+     }
+    ],
     [
      "panel",
      0,
@@ -93170,8 +95572,79 @@
    "desc": "his grandma's house: he sits at the table in front of a mountain of spaghetti, he raises a trembling hand and says it",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.08,
+        0.92,
+        0.86,
+        -0.03,
+        {
+         "of": "earl_a",
+         "t": "2019",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.08,
+        0.92,
+        0.86,
+        0.03,
+        {
+         "of": "earl_c",
+         "t": "2026",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.3,
+        1.24,
+        0.78,
+        0,
+        {
+         "t": "EAT."
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "actor",
-     -0.02,
+     0.82,
+     -0.95,
+     -0.35,
+     {
+      "who": "grandma",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "love",
+        "prop": "foil_plate"
+       },
+       {
+        "t": "m0+0.35",
+        "pose": "cover",
+        "mood": "shock"
+       }
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
+     "actor",
+     -0.12,
      -0.42,
      0,
      {
@@ -93227,16 +95700,16 @@
     ],
     [
      "plano",
-     0,
+     0.04,
      0,
      0,
      {
       "focus": true,
-      "y": 1.22,
+      "y": 1.24,
       "pitch": 0.04,
-      "d": 4.6,
+      "d": 4.9,
       "to": {
-       "d": 4.0
+       "d": 4.4
       },
       "T": 2,
       "lin": true
@@ -93295,6 +95768,53 @@
    "name": "gfgrandpa",
    "desc": "his grandma's house: his grandpa, with a white mustache, looks at him with his mouth open and his fork falls on the floor",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.08,
+        0.92,
+        0.86,
+        -0.03,
+        {
+         "of": "earl_a",
+         "t": "2019",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.08,
+        0.92,
+        0.86,
+        0.03,
+        {
+         "of": "earl_c",
+         "t": "2026",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.3,
+        1.24,
+        0.78,
+        0,
+        {
+         "t": "EAT."
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      0,
@@ -93365,6 +95885,53 @@
    "desc": "his grandma's house: she calls on an old phone with a hand on her forehead, he hides his face behind",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.08,
+        0.92,
+        0.86,
+        -0.03,
+        {
+         "of": "earl_a",
+         "t": "2019",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.08,
+        0.92,
+        0.86,
+        0.03,
+        {
+         "of": "earl_c",
+         "t": "2026",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.3,
+        1.24,
+        0.78,
+        0,
+        {
+         "t": "YOU LOOK|THIN"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "actor",
      0.28,
      0.2,
@@ -93430,6 +95997,53 @@
    "desc": "his grandma's house: a woman in a white coat listens to his giant belly with a notepad in her hand and asks him something very seriously",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.08,
+        0.92,
+        0.86,
+        -0.03,
+        {
+         "of": "earl_a",
+         "t": "2019",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.08,
+        0.92,
+        0.86,
+        0.03,
+        {
+         "of": "earl_c",
+         "t": "2026",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.3,
+        1.24,
+        0.78,
+        0,
+        {
+         "t": "YOU LOOK|THIN"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "actor",
      -0.45,
      0,
@@ -93478,10 +96092,19 @@
       "pitch": 0.04,
       "d": 4.8,
       "to": {
-       "d": 4.4
+       "d": 4.5
       },
-      "T": 1.6,
-      "lin": true
+      "T": 1.2,
+      "lin": true,
+      "cuts": [
+       {
+        "t": "m0",
+        "x": 0.36,
+        "y": 1.46,
+        "z": 0.1,
+        "d": 2.9
+       }
+      ]
      }
     ]
    ]
@@ -93557,6 +96180,53 @@
    "desc": "his grandma's house: the woman in the white coat looks at the camera very seriously, next to him there is a drip bag full of gravy plugged into his arm",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.08,
+        0.92,
+        0.86,
+        -0.03,
+        {
+         "of": "earl_a",
+         "t": "2019",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.08,
+        0.92,
+        0.86,
+        0.03,
+        {
+         "of": "earl_c",
+         "t": "2026",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.3,
+        1.24,
+        0.78,
+        0,
+        {
+         "t": "YOU LOOK|THIN"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "gravy_drip",
      -0.72,
      -0.35,
@@ -93617,10 +96287,26 @@
       "pitch": 0.04,
       "d": 5.2,
       "to": {
-       "d": 4.7
+       "d": 4.8
       },
-      "T": 1.6,
-      "lin": true
+      "T": 1.2,
+      "lin": true,
+      "cuts": [
+       {
+        "t": "m0",
+        "x": 0.5,
+        "y": 1.48,
+        "z": 0.1,
+        "d": 2.8
+       },
+       {
+        "t": "m0+0.8",
+        "x": -0.2,
+        "y": 1.3,
+        "z": 0,
+        "d": 3.2
+       }
+      ]
      }
     ]
    ]
@@ -93634,6 +96320,53 @@
    "name": "gfleave",
    "desc": "his grandma's house: he tiptoes toward the door with a belly bigger than he is",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.08,
+        0.92,
+        0.86,
+        -0.03,
+        {
+         "of": "earl_a",
+         "t": "2019",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.08,
+        0.92,
+        0.86,
+        0.03,
+        {
+         "of": "earl_c",
+         "t": "2026",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.3,
+        1.24,
+        0.78,
+        0,
+        {
+         "t": "SECONDS ARE|MANDATORY"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "door",
      0.75,
@@ -93865,6 +96598,53 @@
    "desc": "his grandma's house: she pinches the cheek of a firefighter with a red helmet, very worried, the other one looks at his own arms",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.08,
+        0.92,
+        0.86,
+        -0.03,
+        {
+         "of": "earl_a",
+         "t": "2019",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.08,
+        0.92,
+        0.86,
+        0.03,
+        {
+         "of": "earl_c",
+         "t": "2026",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.3,
+        1.24,
+        0.78,
+        0,
+        {
+         "t": "YOU LOOK|THIN"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "actor",
      0.06,
      0.1,
@@ -93944,7 +96724,16 @@
        "d": 4.6
       },
       "T": 2,
-      "lin": true
+      "lin": true,
+      "cuts": [
+       {
+        "t": "m0",
+        "x": 0.72,
+        "y": 1.34,
+        "z": -0.3,
+        "d": 3.1
+       }
+      ]
      }
     ]
    ]
@@ -93958,6 +96747,53 @@
    "name": "gfall",
    "desc": "his grandma's house: two firefighters with red helmets and him eat spaghetti at the same table, she serves more",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.08,
+        0.92,
+        0.86,
+        -0.03,
+        {
+         "of": "earl_a",
+         "t": "2019",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.08,
+        0.92,
+        0.86,
+        0.03,
+        {
+         "of": "earl_c",
+         "t": "2026",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.3,
+        1.24,
+        0.78,
+        0,
+        {
+         "t": "SECONDS ARE|MANDATORY"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      -0.78,
@@ -94090,6 +96926,53 @@
    "name": "gftruck",
    "desc": "his grandma's house: the fire truck sits at the table too, with a napkin around its neck and a meatball on a fork at the end of its ladder",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.08,
+        0.92,
+        0.86,
+        -0.03,
+        {
+         "of": "earl_a",
+         "t": "2019",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.08,
+        0.92,
+        0.86,
+        0.03,
+        {
+         "of": "earl_c",
+         "t": "2026",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.3,
+        1.24,
+        0.78,
+        0,
+        {
+         "t": "SECONDS ARE|MANDATORY"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "truck_guest",
      0,
@@ -94326,6 +97209,53 @@
    "name": "gfsleep",
    "desc": "his grandma's house in the evening: she snores in her armchair with the ladle in her hand, he tiptoes behind her",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.08,
+        0.92,
+        0.86,
+        -0.03,
+        {
+         "of": "earl_a",
+         "t": "2019",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.08,
+        0.92,
+        0.86,
+        0.03,
+        {
+         "of": "earl_c",
+         "t": "2026",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.3,
+        1.24,
+        0.78,
+        0,
+        {
+         "t": "SECONDS ARE|MANDATORY"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "recliner",
      0.25,
@@ -94843,16 +97773,16 @@
     ],
     [
      "plano",
-     0.02,
+     0.12,
      -0.1,
      0,
      {
       "focus": true,
       "y": 1.2,
       "pitch": 0.04,
-      "d": 5.2,
+      "d": 5.8,
       "to": {
-       "d": 4.8
+       "d": 5.4
       },
       "T": 1.2,
       "lin": true
@@ -95026,16 +97956,16 @@
     ],
     [
      "plano",
-     0.05,
+     -0.04,
      -0.1,
      0,
      {
       "focus": true,
       "y": 1.25,
       "pitch": 0.04,
-      "d": 5.6,
+      "d": 6.2,
       "to": {
-       "d": 5.0
+       "d": 5.7
       },
       "T": 1.6,
       "lin": true
@@ -95053,13 +97983,52 @@
    "desc": "a bar at night: a bucking bull machine with a face looks at him sideways, he points at it with a beer in his hand, very drunk, two customers with cowboy hats hold money",
    "props": [
     [
-     "bar_back",
+     "wall_art",
      0,
      -2.6,
      0,
      {
-      "text": "THE THIRSTY BULL"
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.46
+       ],
+       [
+        "poster",
+        -1.45,
+        3.02,
+        0.72,
+        0.94,
+        -0.04,
+        {
+         "t": "WANTED|||1 BEER",
+         "of": "bull",
+         "oy": 0.27,
+         "oh": 0.44,
+         "bg": "#f2e2b8",
+         "fg": "#5a2a14"
+        }
+       ],
+       [
+        "horseshoe",
+        1.42,
+        3.06,
+        0.56,
+        0.6,
+        0.08
+       ]
+      ]
      }
+    ],
+    [
+     "bar_back",
+     0,
+     -1.95,
+     0,
+     {}
     ],
     [
      "mech_bull",
@@ -95127,16 +98096,16 @@
     ],
     [
      "plano",
-     0.08,
+     0.12,
      -0.2,
      0,
      {
       "focus": true,
-      "y": 1.2,
+      "y": 1.24,
       "pitch": 0.04,
-      "d": 7.0,
+      "d": 7.4,
       "to": {
-       "d": 6.4
+       "d": 6.8
       },
       "T": 1.6,
       "lin": true
@@ -95153,6 +98122,47 @@
    "name": "mbeight",
    "desc": "close-up of the electronic board of the bar: 8 SECONDS, under it a table full of bills, a customer hits the table",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.46
+       ],
+       [
+        "poster",
+        -1.3,
+        3.0,
+        0.76,
+        1.0,
+        -0.04,
+        {
+         "t": "WANTED|||1 BEER",
+         "of": "bull",
+         "oy": 0.27,
+         "oh": 0.44,
+         "bg": "#f2e2b8",
+         "fg": "#5a2a14"
+        }
+       ],
+       [
+        "horseshoe",
+        1.3,
+        3.06,
+        0.56,
+        0.6,
+        0.08
+       ]
+      ]
+     }
+    ],
     [
      "panel",
      0,
@@ -95277,13 +98287,64 @@
    "desc": "the bar: he is sitting on the bull with one hand up in the air, very proud",
    "props": [
     [
-     "bar_back",
+     "wall_art",
      0,
      -2.6,
      0,
      {
-      "text": "THE THIRSTY BULL"
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.46
+       ],
+       [
+        "neon",
+        0,
+        3.24,
+        2.0,
+        0.52,
+        0,
+        {
+         "t": "THE THIRSTY BULL",
+         "c": "#ffb02e"
+        }
+       ],
+       [
+        "poster",
+        -1.45,
+        3.02,
+        0.72,
+        0.94,
+        -0.04,
+        {
+         "t": "WANTED|||1 BEER",
+         "of": "bull",
+         "oy": 0.27,
+         "oh": 0.44,
+         "bg": "#f2e2b8",
+         "fg": "#5a2a14"
+        }
+       ],
+       [
+        "horseshoe",
+        1.42,
+        3.06,
+        0.56,
+        0.6,
+        0.08
+       ]
+      ]
      }
+    ],
+    [
+     "bar_back",
+     0,
+     -1.95,
+     0,
+     {}
     ],
     [
      "mech_bull",
@@ -95370,13 +98431,64 @@
    "desc": "the bar: the bull bucks to the left and to the right with him on top, his beer stays level",
    "props": [
     [
-     "bar_back",
+     "wall_art",
      0,
      -2.6,
      0,
      {
-      "text": "THE THIRSTY BULL"
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.46
+       ],
+       [
+        "neon",
+        0,
+        3.24,
+        2.0,
+        0.52,
+        0,
+        {
+         "t": "THE THIRSTY BULL",
+         "c": "#ffb02e"
+        }
+       ],
+       [
+        "poster",
+        -1.45,
+        3.02,
+        0.72,
+        0.94,
+        -0.04,
+        {
+         "t": "WANTED|||1 BEER",
+         "of": "bull",
+         "oy": 0.27,
+         "oh": 0.44,
+         "bg": "#f2e2b8",
+         "fg": "#5a2a14"
+        }
+       ],
+       [
+        "horseshoe",
+        1.42,
+        3.06,
+        0.56,
+        0.6,
+        0.08
+       ]
+      ]
      }
+    ],
+    [
+     "bar_back",
+     0,
+     -1.95,
+     0,
+     {}
     ],
     [
      "mech_bull",
@@ -96237,16 +99349,16 @@
     ],
     [
      "plano",
-     0,
+     -0.12,
      -0.8,
      0,
      {
       "focus": true,
       "y": 3.35,
       "pitch": 0.04,
-      "d": 10.8,
+      "d": 11.6,
       "to": {
-       "d": 9.8
+       "d": 10.8
       },
       "T": 2.6,
       "lin": true,
@@ -96421,8 +99533,24 @@
       "to": {
        "d": 6.6
       },
-      "T": 3,
-      "lin": true
+      "T": 2,
+      "lin": true,
+      "cuts": [
+       {
+        "t": "m0-0.1",
+        "x": 0.34,
+        "y": 1.3,
+        "z": -0.1,
+        "d": 4.7
+       },
+       {
+        "t": "m1-0.2",
+        "x": 0.02,
+        "y": 1.5,
+        "z": -0.4,
+        "d": 6.3
+       }
+      ]
      }
     ]
    ]
@@ -96657,6 +99785,47 @@
    "desc": "the bar: the pink fluffy bull walks in through the hole in the wall with him on top and it stops, the customers turn around",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.46
+       ],
+       [
+        "poster",
+        -1.3,
+        3.0,
+        0.76,
+        1.0,
+        -0.04,
+        {
+         "t": "WANTED|||1 BEER",
+         "of": "bull",
+         "oy": 0.27,
+         "oh": 0.44,
+         "bg": "#f2e2b8",
+         "fg": "#5a2a14"
+        }
+       ],
+       [
+        "horseshoe",
+        1.3,
+        3.06,
+        0.56,
+        0.6,
+        0.08
+       ]
+      ]
+     }
+    ],
+    [
      "wall_burst",
      0,
      -2.9,
@@ -96743,13 +99912,64 @@
    "desc": "the bar: the bull stops dead in the middle of the bar, he sways on top of it, tired, a customer drops his money",
    "props": [
     [
-     "bar_back",
+     "wall_art",
      0,
      -2.6,
      0,
      {
-      "text": "THE THIRSTY BULL"
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.46
+       ],
+       [
+        "neon",
+        0,
+        3.24,
+        2.0,
+        0.52,
+        0,
+        {
+         "t": "THE THIRSTY BULL",
+         "c": "#ffb02e"
+        }
+       ],
+       [
+        "poster",
+        -1.45,
+        3.02,
+        0.72,
+        0.94,
+        -0.04,
+        {
+         "t": "WANTED|||1 BEER",
+         "of": "bull",
+         "oy": 0.27,
+         "oh": 0.44,
+         "bg": "#f2e2b8",
+         "fg": "#5a2a14"
+        }
+       ],
+       [
+        "horseshoe",
+        1.42,
+        3.06,
+        0.56,
+        0.6,
+        0.08
+       ]
+      ]
      }
+    ],
+    [
+     "bar_back",
+     0,
+     -1.95,
+     0,
+     {}
     ],
     [
      "mech_bull",
@@ -96875,13 +100095,64 @@
    "desc": "the bar: he shouts with both arms up on the pink bull, very proud",
    "props": [
     [
-     "bar_back",
+     "wall_art",
      0,
      -2.6,
      0,
      {
-      "text": "THE THIRSTY BULL"
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.46
+       ],
+       [
+        "neon",
+        0,
+        3.24,
+        2.0,
+        0.52,
+        0,
+        {
+         "t": "THE THIRSTY BULL",
+         "c": "#ffb02e"
+        }
+       ],
+       [
+        "poster",
+        -1.45,
+        3.02,
+        0.72,
+        0.94,
+        -0.04,
+        {
+         "t": "WANTED|||1 BEER",
+         "of": "bull",
+         "oy": 0.27,
+         "oh": 0.44,
+         "bg": "#f2e2b8",
+         "fg": "#5a2a14"
+        }
+       ],
+       [
+        "horseshoe",
+        1.42,
+        3.06,
+        0.56,
+        0.6,
+        0.08
+       ]
+      ]
      }
+    ],
+    [
+     "bar_back",
+     0,
+     -1.95,
+     0,
+     {}
     ],
     [
      "mech_bull",
@@ -96930,16 +100201,198 @@
    "floor": "#7a4a34",
    "windows": false,
    "name": "mbplug",
-   "desc": "the bar: the bartender holds up a plug with its cable in front of the camera, very serious",
+   "desc": "the bar: the bartender holds up a plug with its cable in front of the camera, very serious, behind her he keeps both arms up on the pink bull",
    "props": [
     [
-     "bar_back",
+     "wall_art",
      0,
      -2.6,
      0,
      {
-      "text": "THE THIRSTY BULL"
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.46
+       ],
+       [
+        "neon",
+        0,
+        3.24,
+        2.0,
+        0.52,
+        0,
+        {
+         "t": "THE THIRSTY BULL",
+         "c": "#ffb02e"
+        }
+       ],
+       [
+        "poster",
+        -1.45,
+        3.02,
+        0.72,
+        0.94,
+        -0.04,
+        {
+         "t": "WANTED|||1 BEER",
+         "of": "bull",
+         "oy": 0.27,
+         "oh": 0.44,
+         "bg": "#f2e2b8",
+         "fg": "#5a2a14"
+        }
+       ],
+       [
+        "horseshoe",
+        1.42,
+        3.06,
+        0.56,
+        0.6,
+        0.08
+       ]
+      ]
      }
+    ],
+    [
+     "bar_back",
+     0,
+     -1.95,
+     0,
+     {}
+    ],
+    [
+     "mech_bull",
+     -0.72,
+     -0.75,
+     0.1,
+     {
+      "rider": {
+       "seq": [
+        {
+         "prop": "beer_mug",
+         "t": 0,
+         "pose": "cheer",
+         "mood": "happy"
+        }
+       ]
+      },
+      "fluffy": true,
+      "lids": 0.4,
+      "look": [
+       0.8,
+       0.2
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     0.25,
+     -0.1,
+     {
+      "who": "cashier",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "bored",
+        "prop": "plug_end"
+       }
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.04,
+      "d": 5.6,
+      "to": {
+       "d": 5.0
+      },
+      "T": 1.3,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a4a6a",
+   "floor": "#7a4a34",
+   "windows": false,
+   "name": "mbsir",
+   "desc": "the bar: close-up of the bartender with the plug in her hand, very serious, she says she has not turned it on yet",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -2.6,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.46
+       ],
+       [
+        "neon",
+        0,
+        3.24,
+        2.0,
+        0.52,
+        0,
+        {
+         "t": "THE THIRSTY BULL",
+         "c": "#ffb02e"
+        }
+       ],
+       [
+        "poster",
+        -1.45,
+        3.02,
+        0.72,
+        0.94,
+        -0.04,
+        {
+         "t": "WANTED|||1 BEER",
+         "of": "bull",
+         "oy": 0.27,
+         "oh": 0.44,
+         "bg": "#f2e2b8",
+         "fg": "#5a2a14"
+        }
+       ],
+       [
+        "horseshoe",
+        1.42,
+        3.06,
+        0.56,
+        0.6,
+        0.08
+       ]
+      ]
+     }
+    ],
+    [
+     "bar_back",
+     0,
+     -1.95,
+     0,
+     {}
     ],
     [
      "actor",
@@ -96954,12 +100407,6 @@
         "t": 0,
         "pose": "hold_up",
         "mood": "bored",
-        "prop": "plug_end"
-       },
-       {
-        "t": "m0",
-        "pose": "hold_up",
-        "mood": "bored",
         "prop": "plug_end",
         "voice": "cashier"
        }
@@ -96969,18 +100416,18 @@
     ],
     [
      "plano",
-     0.08,
+     0.1,
      0,
      0,
      {
       "focus": true,
-      "y": 1.4,
+      "y": 1.42,
       "pitch": 0.04,
-      "d": 4.4,
+      "d": 3.9,
       "to": {
-       "d": 3.6
+       "d": 3.2
       },
-      "T": 3,
+      "T": 2.6,
       "lin": true
      }
     ]
@@ -96996,13 +100443,64 @@
    "desc": "the bar: everybody turns to look at the bull at the same time, he looks down at it from above",
    "props": [
     [
-     "bar_back",
+     "wall_art",
      0,
      -2.6,
      0,
      {
-      "text": "THE THIRSTY BULL"
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.46
+       ],
+       [
+        "neon",
+        0,
+        3.24,
+        2.0,
+        0.52,
+        0,
+        {
+         "t": "THE THIRSTY BULL",
+         "c": "#ffb02e"
+        }
+       ],
+       [
+        "poster",
+        -1.45,
+        3.02,
+        0.72,
+        0.94,
+        -0.04,
+        {
+         "t": "WANTED|||1 BEER",
+         "of": "bull",
+         "oy": 0.27,
+         "oh": 0.44,
+         "bg": "#f2e2b8",
+         "fg": "#5a2a14"
+        }
+       ],
+       [
+        "horseshoe",
+        1.42,
+        3.06,
+        0.56,
+        0.6,
+        0.08
+       ]
+      ]
      }
+    ],
+    [
+     "bar_back",
+     0,
+     -1.95,
+     0,
+     {}
     ],
     [
      "mech_bull",
@@ -97090,6 +100588,47 @@
    "desc": "close-up of the pink fluffy bull: he looks at the ceiling and whistles",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.46
+       ],
+       [
+        "poster",
+        -1.3,
+        3.0,
+        0.76,
+        1.0,
+        -0.04,
+        {
+         "t": "WANTED|||1 BEER",
+         "of": "bull",
+         "oy": 0.27,
+         "oh": 0.44,
+         "bg": "#f2e2b8",
+         "fg": "#5a2a14"
+        }
+       ],
+       [
+        "horseshoe",
+        1.3,
+        3.06,
+        0.56,
+        0.6,
+        0.08
+       ]
+      ]
+     }
+    ],
+    [
      "mech_bull",
      0,
      0,
@@ -97166,6 +100705,47 @@
    "name": "mbsecond",
    "desc": "the bar: the bull is alone and dizzy, there is a hole in the ceiling with his shape and pieces of wood fall, the board says 1 SECOND",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.46
+       ],
+       [
+        "poster",
+        -1.3,
+        3.0,
+        0.76,
+        1.0,
+        -0.04,
+        {
+         "t": "WANTED|||1 BEER",
+         "of": "bull",
+         "oy": 0.27,
+         "oh": 0.44,
+         "bg": "#f2e2b8",
+         "fg": "#5a2a14"
+        }
+       ],
+       [
+        "horseshoe",
+        1.3,
+        3.06,
+        0.56,
+        0.6,
+        0.08
+       ]
+      ]
+     }
+    ],
     [
      "ceiling_hole",
      0,
@@ -100330,7 +103910,7 @@
      0,
      {
       "sign": "PIZZA",
-      "sx": -1.0,
+      "sx": -0.82,
       "rx": 1.25,
       "rz": 0.8
      }
@@ -102896,7 +106476,7 @@
     ],
     [
      "actor",
-     -0.24,
+     -0.38,
      -1.35,
      0.12,
      {
@@ -104057,7 +107637,7 @@
       "y": 1.32,
       "text": "SQUEAK?",
       "row": true,
-      "size": 0.145,
+      "size": 0.13,
       "at": "m0",
       "dur": 1.4,
       "c": "#ffd23a",
@@ -104726,7 +108306,7 @@
       "y": 2.05,
       "text": "AAAAH!",
       "row": true,
-      "size": 0.34,
+      "size": 0.3,
       "at": 0.12,
       "dur": 1.8,
       "c": "#ff5a4a",
@@ -105643,7 +109223,7 @@
       "y": 2.55,
       "text": "SURPRISE!",
       "row": true,
-      "size": 0.27,
+      "size": 0.25,
       "at": "m0",
       "dur": 1.6,
       "c": "#ffd23a",
@@ -106618,7 +110198,7 @@
    ],
    "horizon": "#12142e",
    "name": "snoff",
-   "desc": "total darkness: only the eyes and the party hats of everybody can be seen, in the middle the red eyes of grandma",
+   "desc": "total darkness: only the eyes and the party hats of everybody can be seen, in the middle the red eyes of grandma, then a door opens with light behind and dad comes in on tiptoe with red eyes and his shoes in his hand",
    "props": [
     [
      "panel",
@@ -106659,12 +110239,67 @@
      }
     ],
     [
+     "panel",
+     -0.72,
+     -1.62,
+     0,
+     {
+      "y": 1.12,
+      "w": 0.74,
+      "h": 1.98,
+      "r": 0.0,
+      "bg": "#ffe9a8",
+      "frame": "#c89a5a",
+      "pop": "m1-0.35"
+     }
+    ],
+    [
+     "actor",
+     -0.86,
+     -1.42,
+     0.5,
+     {
+      "who": "dad",
+      "keep": true,
+      "y": -6,
+      "s": 0.92,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "stoned"
+       },
+       {
+        "t": "m1-0.35",
+        "y": 0.12,
+        "T": 0.05,
+        "pose": "sneak",
+        "mood": "stoned",
+        "prop": "shoes"
+       },
+       {
+        "t": "m1-0.25",
+        "y": 0.12,
+        "to": [
+         -0.6,
+         -1.36
+        ],
+        "T": 1.3,
+        "pose": "sneak",
+        "mood": "stoned",
+        "prop": "shoes"
+       }
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
      "peekers",
-     -0.74,
+     0.1,
      -1.3,
      0,
      {
-      "y": 1.78,
+      "y": 1.8,
       "n": 1,
       "w": 0.4,
       "dark": "#070816",
@@ -106717,11 +110352,11 @@
      0,
      {
       "focus": true,
-      "y": 1.02,
+      "y": 1.08,
       "pitch": 0,
       "d": 4.8,
       "to": {
-       "d": 5.1
+       "d": 5.2
       },
       "T": 1.6,
       "lin": true
@@ -106738,6 +110373,59 @@
    "name": "wbwrong",
    "desc": "inside a family van seen from the windshield: dad drives, mom, three kids very happy and in the middle of all of them him with his eyes popping out and his hands up, he does not know anybody",
    "props": [
+    [
+     "wall_art",
+     0,
+     -2.2,
+     0,
+     {
+      "items": [
+       [
+        "kid",
+        -0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        0.07,
+        {
+         "of": "house"
+        }
+       ],
+       [
+        "kid",
+        -0.26,
+        2.13,
+        0.46,
+        0.3772,
+        -0.05,
+        {}
+       ],
+       [
+        "kid",
+        0.26,
+        2.13,
+        0.46,
+        0.3772,
+        0.05,
+        {
+         "of": "car"
+        }
+       ],
+       [
+        "kid",
+        0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        -0.07,
+        {
+         "of": "kevin"
+        }
+       ]
+      ],
+      "story": true
+     }
+    ],
     [
      "van_front",
      0,
@@ -106927,6 +110615,59 @@
    "desc": "inside the van seen from the last row: the whole family has turned around and looks at him smiling, very friendly",
    "props": [
     [
+     "wall_art",
+     0,
+     -2.2,
+     0,
+     {
+      "items": [
+       [
+        "kid",
+        -0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        0.07,
+        {
+         "of": "house"
+        }
+       ],
+       [
+        "kid",
+        -0.26,
+        2.13,
+        0.46,
+        0.3772,
+        -0.05,
+        {}
+       ],
+       [
+        "kid",
+        0.26,
+        2.13,
+        0.46,
+        0.3772,
+        0.05,
+        {
+         "of": "car"
+        }
+       ],
+       [
+        "kid",
+        0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        -0.07,
+        {
+         "of": "kevin"
+        }
+       ]
+      ],
+      "story": true
+     }
+    ],
+    [
      "van_front",
      0,
      0,
@@ -107060,6 +110801,59 @@
    "name": "wbgonna",
    "desc": "the last row of the van: he raises a finger and opens his mouth to say something, next to him a guy with a beard eats chips",
    "props": [
+    [
+     "wall_art",
+     0,
+     -1.3,
+     0,
+     {
+      "items": [
+       [
+        "kid",
+        -0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        0.07,
+        {
+         "of": "house"
+        }
+       ],
+       [
+        "kid",
+        -0.26,
+        2.13,
+        0.46,
+        0.3772,
+        -0.05,
+        {}
+       ],
+       [
+        "kid",
+        0.26,
+        2.13,
+        0.46,
+        0.3772,
+        0.05,
+        {
+         "of": "car"
+        }
+       ],
+       [
+        "kid",
+        0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        -0.07,
+        {
+         "of": "kevin"
+        }
+       ]
+      ],
+      "story": true
+     }
+    ],
     [
      "van_front",
      0,
@@ -107293,6 +111087,59 @@
    "name": "wbstill",
    "desc": "the last row of the van at night: he still has his finger up and his mouth open, now with bags under his eyes and a spider web on the finger, the guy with the beard sleeps",
    "props": [
+    [
+     "wall_art",
+     0,
+     -1.3,
+     0,
+     {
+      "items": [
+       [
+        "kid",
+        -0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        0.07,
+        {
+         "of": "house"
+        }
+       ],
+       [
+        "kid",
+        -0.26,
+        2.13,
+        0.46,
+        0.3772,
+        -0.05,
+        {}
+       ],
+       [
+        "kid",
+        0.26,
+        2.13,
+        0.46,
+        0.3772,
+        0.05,
+        {
+         "of": "car"
+        }
+       ],
+       [
+        "kid",
+        0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        -0.07,
+        {
+         "of": "kevin"
+        }
+       ]
+      ],
+      "story": true
+     }
+    ],
     [
      "van_front",
      0,
@@ -107578,6 +111425,59 @@
    "desc": "inside the van: mom turns around and hands out brown paper lunch bags with names on them, the kids stretch their arms",
    "props": [
     [
+     "wall_art",
+     0,
+     -2.2,
+     0,
+     {
+      "items": [
+       [
+        "kid",
+        -0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        0.07,
+        {
+         "of": "house"
+        }
+       ],
+       [
+        "kid",
+        -0.26,
+        2.13,
+        0.46,
+        0.3772,
+        -0.05,
+        {}
+       ],
+       [
+        "kid",
+        0.26,
+        2.13,
+        0.46,
+        0.3772,
+        0.05,
+        {
+         "of": "car"
+        }
+       ],
+       [
+        "kid",
+        0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        -0.07,
+        {
+         "of": "kevin"
+        }
+       ]
+      ],
+      "story": true
+     }
+    ],
+    [
      "van_front",
      0,
      0,
@@ -107676,6 +111576,59 @@
    "desc": "extreme close-up of a brown paper bag in his hands with KEVIN written on it with a marker and a heart",
    "props": [
     [
+     "wall_art",
+     0,
+     -1.3,
+     0,
+     {
+      "items": [
+       [
+        "kid",
+        -0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        0.07,
+        {
+         "of": "house"
+        }
+       ],
+       [
+        "kid",
+        -0.26,
+        2.13,
+        0.46,
+        0.3772,
+        -0.05,
+        {}
+       ],
+       [
+        "kid",
+        0.26,
+        2.13,
+        0.46,
+        0.3772,
+        0.05,
+        {
+         "of": "car"
+        }
+       ],
+       [
+        "kid",
+        0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        -0.07,
+        {
+         "of": "kevin"
+        }
+       ]
+      ],
+      "story": true
+     }
+    ],
+    [
      "van_front",
      0,
      0,
@@ -107754,6 +111707,59 @@
    "desc": "the last row of the van: he smiles with a sticker that says HI I'M KEVIN on his chest and a sandwich in his hand, the guy with the beard nods",
    "props": [
     [
+     "wall_art",
+     0,
+     -1.3,
+     0,
+     {
+      "items": [
+       [
+        "kid",
+        -0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        0.07,
+        {
+         "of": "house"
+        }
+       ],
+       [
+        "kid",
+        -0.26,
+        2.13,
+        0.46,
+        0.3772,
+        -0.05,
+        {}
+       ],
+       [
+        "kid",
+        0.26,
+        2.13,
+        0.46,
+        0.3772,
+        0.05,
+        {
+         "of": "car"
+        }
+       ],
+       [
+        "kid",
+        0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        -0.07,
+        {
+         "of": "kevin"
+        }
+       ]
+      ],
+      "story": true
+     }
+    ],
+    [
      "van_front",
      0,
      0,
@@ -107811,6 +111817,12 @@
         "pose": "eat",
         "mood": "love",
         "prop": "sandwich"
+       },
+       {
+        "t": 0.42,
+        "pose": "hold_up",
+        "mood": "love",
+        "prop": "sandwich"
        }
       ],
       "lead": 0.6
@@ -107855,6 +111867,59 @@
    "name": "wbsing",
    "desc": "inside the van seen from the windshield: the whole family sings with their mouths open and their arms in the air, music notes fly",
    "props": [
+    [
+     "wall_art",
+     0,
+     -2.2,
+     0,
+     {
+      "items": [
+       [
+        "kid",
+        -0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        0.07,
+        {
+         "of": "house"
+        }
+       ],
+       [
+        "kid",
+        -0.26,
+        2.13,
+        0.46,
+        0.3772,
+        -0.05,
+        {}
+       ],
+       [
+        "kid",
+        0.26,
+        2.13,
+        0.46,
+        0.3772,
+        0.05,
+        {
+         "of": "car"
+        }
+       ],
+       [
+        "kid",
+        0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        -0.07,
+        {
+         "of": "kevin"
+        }
+       ]
+      ],
+      "story": true
+     }
+    ],
     [
      "van_front",
      0,
@@ -108045,6 +112110,59 @@
    "name": "wbharmony",
    "desc": "the last row of the van: he sings the harmony with his eyes closed and a hand on his ear like a professional, the guy with the beard looks at him impressed",
    "props": [
+    [
+     "wall_art",
+     0,
+     -1.3,
+     0,
+     {
+      "items": [
+       [
+        "kid",
+        -0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        0.07,
+        {
+         "of": "house"
+        }
+       ],
+       [
+        "kid",
+        -0.26,
+        2.13,
+        0.46,
+        0.3772,
+        -0.05,
+        {}
+       ],
+       [
+        "kid",
+        0.26,
+        2.13,
+        0.46,
+        0.3772,
+        0.05,
+        {
+         "of": "car"
+        }
+       ],
+       [
+        "kid",
+        0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        -0.07,
+        {
+         "of": "kevin"
+        }
+       ]
+      ],
+      "story": true
+     }
+    ],
     [
      "van_front",
      0,
@@ -108417,27 +112535,11 @@
    "desc": "the parking lot of the motel: mom points with her finger and counts, very focused, with a notebook",
    "props": [
     [
-     "panel",
-     0.62,
-     -2.4,
+     "motel_front",
      0,
-     {
-      "y": 2.45,
-      "w": 1.35,
-      "h": 0.62,
-      "r": 0.05,
-      "bg": "#1a1420",
-      "frame": "#ff7ab8",
-      "legs": true,
-      "lines": [
-       {
-        "t": "MOTEL",
-        "y": 0.53,
-        "s": 0.6,
-        "c": "#ff7ab8"
-       }
-      ]
-     }
+     -4.2,
+     0,
+     {}
     ],
     [
      "actor",
@@ -108490,6 +112592,13 @@
    "name": "wbfive",
    "desc": "the parking lot of the motel: five kids in a row from the shortest to the tallest, the last two have beards, a number pops up over each head",
    "props": [
+    [
+     "motel_front",
+     0,
+     -4.2,
+     0,
+     {}
+    ],
     [
      "actor",
      -1.08,
@@ -108620,14 +112729,30 @@
      0,
      {
       "focus": true,
-      "y": 1.3,
+      "y": 1.36,
       "pitch": 0.04,
-      "d": 7.1,
+      "d": 7.6,
       "to": {
-       "d": 6.7
+       "d": 7.2
       },
-      "T": 2.4,
-      "lin": true
+      "T": 2.0,
+      "lin": true,
+      "cuts": [
+       {
+        "t": "m2-0.05",
+        "x": 0.45,
+        "y": 1.62,
+        "z": 0,
+        "d": 3.7
+       },
+       {
+        "t": "m3-0.05",
+        "x": 1.02,
+        "y": 1.62,
+        "z": 0,
+        "d": 3.7
+       }
+      ]
      }
     ]
    ]
@@ -108647,27 +112772,11 @@
    "desc": "the parking lot of the motel: close-up of mom with one eye half closed, she starts to count again with her fingers",
    "props": [
     [
-     "panel",
-     0.3,
-     -2.4,
+     "motel_front",
      0,
-     {
-      "y": 2.45,
-      "w": 1.35,
-      "h": 0.62,
-      "r": 0.05,
-      "bg": "#1a1420",
-      "frame": "#ff7ab8",
-      "legs": true,
-      "lines": [
-       {
-        "t": "MOTEL",
-        "y": 0.53,
-        "s": 0.6,
-        "c": "#ff7ab8"
-       }
-      ]
-     }
+     -4.2,
+     0,
+     {}
     ],
     [
      "actor",
@@ -108720,6 +112829,13 @@
    "name": "wblook",
    "desc": "the parking lot of the motel: he slowly turns his head to the guy next to him, the guy with the beard does the same",
    "props": [
+    [
+     "motel_front",
+     0,
+     -4.2,
+     0,
+     {}
+    ],
     [
      "actor",
      -0.42,
@@ -108799,6 +112915,13 @@
    "name": "wbbeard",
    "desc": "close-up of the guy next to him: he has a beard, a sticker that says HI I'M TYLER and a lollipop",
    "props": [
+    [
+     "motel_front",
+     0,
+     -4.2,
+     0,
+     {}
+    ],
     [
      "actor",
      0,
@@ -108969,6 +113092,59 @@
    "desc": "the last row of the van: the guy with the beard whispers something to him very seriously with a bag of chips in his hand",
    "props": [
     [
+     "wall_art",
+     0,
+     -1.3,
+     0,
+     {
+      "items": [
+       [
+        "kid",
+        -0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        0.07,
+        {
+         "of": "house"
+        }
+       ],
+       [
+        "kid",
+        -0.26,
+        2.13,
+        0.46,
+        0.3772,
+        -0.05,
+        {}
+       ],
+       [
+        "kid",
+        0.26,
+        2.13,
+        0.46,
+        0.3772,
+        0.05,
+        {
+         "of": "car"
+        }
+       ],
+       [
+        "kid",
+        0.78,
+        2.1799999999999997,
+        0.46,
+        0.3772,
+        -0.07,
+        {
+         "of": "kevin"
+        }
+       ]
+      ],
+      "story": true
+     }
+    ],
+    [
      "van_front",
      0,
      0,
@@ -109076,6 +113252,13 @@
    "name": "wbsounds",
    "desc": "the parking lot of the motel: mom shrugs, happy, and closes her notebook, in the background the two guys with beards breathe with relief between the kids",
    "props": [
+    [
+     "motel_front",
+     0,
+     -4.2,
+     0,
+     {}
+    ],
     [
      "actor",
      -0.5,
@@ -109392,10 +113575,27 @@
       "pitch": 0.02,
       "d": 4.4,
       "to": {
-       "d": 3.7
+       "d": 4.0
       },
-      "T": 3,
-      "lin": true
+      "T": 2,
+      "lin": true,
+      "cuts": [
+       {
+        "t": "m0-0.05",
+        "x": 0,
+        "y": 1.5,
+        "z": -0.75,
+        "d": 2.7,
+        "pitch": 0
+       },
+       {
+        "t": "m1+0.35",
+        "x": 0,
+        "y": 1.4,
+        "z": 0.2,
+        "d": 4.1
+       }
+      ]
      }
     ]
    ]
@@ -115944,6 +120144,52 @@
    "desc": "the office: the boss, in a suit, on the phone at his desk, worried, asks how bad it is",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -0.92,
+        3.04,
+        0.84,
+        1.04,
+        -0.02,
+        {
+         "t": "DAYS SINCE LAST|SICK CALL:|0",
+         "head": "#d6262e",
+         "s": [
+          0.95,
+          0.8,
+          1.45
+         ]
+        }
+       ],
+       [
+        "clock",
+        0,
+        3.5,
+        0.5,
+        0.5
+       ],
+       [
+        "poster",
+        0.92,
+        3.04,
+        0.84,
+        1.04,
+        0.03,
+        {
+         "t": "SMILE!|IT'S FREE|LABOR",
+         "head": "#2f6fd0"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "actor",
      0,
      -0.25,
@@ -115964,14 +120210,16 @@
      }
     ],
     [
-     "counter",
+     "bar_front",
      0,
-     0.35,
+     0.42,
      0,
      {
-      "w": 2.6,
-      "c": "#8a5a34",
-      "top": "#a8714a"
+      "kind": "desk",
+      "w": 3.0,
+      "d": 0.62,
+      "h": 0.8,
+      "c": "#8a5a34"
      }
     ],
     [
@@ -116155,6 +120403,52 @@
    "desc": "the office: close-up of the boss with one eyebrow up and the phone on his ear, very suspicious",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -0.92,
+        3.04,
+        0.84,
+        1.04,
+        -0.02,
+        {
+         "t": "DAYS SINCE LAST|SICK CALL:|0",
+         "head": "#d6262e",
+         "s": [
+          0.95,
+          0.8,
+          1.45
+         ]
+        }
+       ],
+       [
+        "clock",
+        0,
+        3.5,
+        0.5,
+        0.5
+       ],
+       [
+        "poster",
+        0.92,
+        3.04,
+        0.84,
+        1.04,
+        0.03,
+        {
+         "t": "SMILE!|IT'S FREE|LABOR",
+         "head": "#2f6fd0"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "actor",
      0,
      -0.05,
@@ -116293,6 +120587,52 @@
    "name": "shsoup",
    "desc": "the office: the boss gets up with his coat on and a steaming pot of soup in his hands, very kind",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -0.92,
+        3.04,
+        0.84,
+        1.04,
+        -0.02,
+        {
+         "t": "DAYS SINCE LAST|SICK CALL:|0",
+         "head": "#d6262e",
+         "s": [
+          0.95,
+          0.8,
+          1.45
+         ]
+        }
+       ],
+       [
+        "clock",
+        0,
+        3.5,
+        0.5,
+        0.5
+       ],
+       [
+        "poster",
+        0.92,
+        3.04,
+        0.84,
+        1.04,
+        0.03,
+        {
+         "t": "SMILE!|IT'S FREE|LABOR",
+         "head": "#2f6fd0"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      0,
@@ -117106,6 +121446,62 @@
    "desc": "inside the sand hospital: he operates with a surgeon cap and a tiny yellow beach shovel, very focused, the seagull with the nurse cap helps him, the guy lies on the table",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -0.9,
+        3.0,
+        0.86,
+        0.86,
+        -0.03,
+        {
+         "t": "WASH HANDS|IN THE OCEAN",
+         "head": "#2f86d8",
+         "s": [
+          0.9,
+          0.9
+         ]
+        }
+       ],
+       [
+        "poster",
+        0.9,
+        3.0,
+        0.86,
+        0.86,
+        0.03,
+        {
+         "t": "VISITING HOURS:|LOW TIDE",
+         "head": "#d6262e",
+         "s": [
+          0.85,
+          1
+         ]
+        }
+       ],
+       [
+        "flags",
+        0,
+        3.75,
+        4.4,
+        0.55,
+        0,
+        {
+         "cs": [
+          "#ffffff",
+          "#d6262e"
+         ]
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "table",
      0,
      0.25,
@@ -117207,6 +121603,62 @@
    "name": "shlives",
    "desc": "inside the sand hospital: the guy, with a bandage on his nose, and the crab, with another bandage, raise their arms very happy, he takes off his cap",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -0.9,
+        3.0,
+        0.86,
+        0.86,
+        -0.03,
+        {
+         "t": "WASH HANDS|IN THE OCEAN",
+         "head": "#2f86d8",
+         "s": [
+          0.9,
+          0.9
+         ]
+        }
+       ],
+       [
+        "poster",
+        0.9,
+        3.0,
+        0.86,
+        0.86,
+        0.03,
+        {
+         "t": "VISITING HOURS:|LOW TIDE",
+         "head": "#d6262e",
+         "s": [
+          0.85,
+          1
+         ]
+        }
+       ],
+       [
+        "flags",
+        0,
+        3.75,
+        4.4,
+        0.55,
+        0,
+        {
+         "cs": [
+          "#ffffff",
+          "#d6262e"
+         ]
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      -0.3,
@@ -117507,6 +121959,52 @@
    "desc": "the front door of a house: the boss, with his coat and the pot of soup, stops in front of a TV where he comes out as doctor of the year",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.15,
+        3.15,
+        0.9,
+        0.84,
+        -0.03,
+        {
+         "of": "earl_b",
+         "t": "EMPLOYEE #4",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.36,
+        1.2,
+        0.74,
+        0,
+        {
+         "t": "SOUP FIXES|EVERYTHING"
+        }
+       ],
+       [
+        "frame",
+        1.15,
+        3.15,
+        0.9,
+        0.74,
+        0.03,
+        {
+         "of": "boat",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "panel",
      -0.52,
      -1.1,
@@ -117582,6 +122080,62 @@
    "desc": "inside the sand hospital: the boss walks in through the arch of sand with his pot of soup, looking around, a kid with a nurse cap greets him",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -0.9,
+        3.0,
+        0.86,
+        0.86,
+        -0.03,
+        {
+         "t": "WASH HANDS|IN THE OCEAN",
+         "head": "#2f86d8",
+         "s": [
+          0.9,
+          0.9
+         ]
+        }
+       ],
+       [
+        "poster",
+        0.9,
+        3.0,
+        0.86,
+        0.86,
+        0.03,
+        {
+         "t": "VISITING HOURS:|LOW TIDE",
+         "head": "#d6262e",
+         "s": [
+          0.85,
+          1
+         ]
+        }
+       ],
+       [
+        "flags",
+        0,
+        3.75,
+        4.4,
+        0.55,
+        0,
+        {
+         "cs": [
+          "#ffffff",
+          "#d6262e"
+         ]
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "sand_arch",
      0,
      -1.2,
@@ -117652,6 +122206,62 @@
    "name": "shbed",
    "desc": "inside the sand hospital: he is already in a bed with the blanket up to his neck and a thermometer, faking it, the seagull with the nurse cap looks at the clipboard",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -0.9,
+        3.0,
+        0.86,
+        0.86,
+        -0.03,
+        {
+         "t": "WASH HANDS|IN THE OCEAN",
+         "head": "#2f86d8",
+         "s": [
+          0.9,
+          0.9
+         ]
+        }
+       ],
+       [
+        "poster",
+        0.9,
+        3.0,
+        0.86,
+        0.86,
+        0.03,
+        {
+         "t": "VISITING HOURS:|LOW TIDE",
+         "head": "#d6262e",
+         "s": [
+          0.85,
+          1
+         ]
+        }
+       ],
+       [
+        "flags",
+        0,
+        3.75,
+        4.4,
+        0.55,
+        0,
+        {
+         "cs": [
+          "#ffffff",
+          "#d6262e"
+         ]
+        }
+       ]
+      ]
+     }
+    ],
     [
      "bed_front",
      0,
@@ -118418,6 +123028,45 @@
    "desc": "the office on Monday: he, the boss, the CEO and a coworker, all in suits and red as tomatoes with sunburn, look straight ahead in silence",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.3,
+        3.04,
+        0.84,
+        1.04,
+        -0.02,
+        {
+         "t": "DAYS SINCE LAST|SICK CALL:|0",
+         "head": "#d6262e",
+         "s": [
+          0.95,
+          0.8,
+          1.45
+         ]
+        }
+       ],
+       [
+        "poster",
+        1.3,
+        3.04,
+        0.84,
+        1.04,
+        0.03,
+        {
+         "t": "SMILE!|IT'S FREE|LABOR",
+         "head": "#2f6fd0"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "panel",
      0,
      -1.8,
@@ -118522,6 +123171,45 @@
    "desc": "the office on Tuesday: all the desks are empty, only the seagull is there, sitting at the front desk with a phone that does not stop ringing",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.3,
+        3.04,
+        0.84,
+        1.04,
+        -0.02,
+        {
+         "t": "DAYS SINCE LAST|SICK CALL:|0",
+         "head": "#d6262e",
+         "s": [
+          0.95,
+          0.8,
+          1.45
+         ]
+        }
+       ],
+       [
+        "poster",
+        1.3,
+        3.04,
+        0.84,
+        1.04,
+        0.03,
+        {
+         "t": "SMILE!|IT'S FREE|LABOR",
+         "head": "#2f6fd0"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "panel",
      0,
      -1.8,
@@ -118555,12 +123243,13 @@
      {}
     ],
     [
-     "table",
+     "bar_front",
      0,
      0.05,
      0,
      {
-      "w": 1.8,
+      "kind": "desk",
+      "w": 2.0,
       "d": 0.7,
       "h": 0.8,
       "c": "#8a5a34"
