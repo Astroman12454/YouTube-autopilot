@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[2]
 MADRID = ZoneInfo("Europe/Madrid")
 VOICE_AT = (9, 1)            # el cupo de la voz buena se renueva a las 09:00
-MAX_WAIT = 5.6 * 3600        # un trabajo de GitHub dura como mucho seis horas
+MAX_WAIT = 45   # prueba del relevo
 WORK = Path(os.environ.get("LOTE_WORK", "/tmp/lote"))
 LAST_CALL = timedelta(minutes=50)
 
