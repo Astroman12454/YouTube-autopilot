@@ -1,41 +1,41 @@
 {
- "date": "2026-12-27",
- "launched": "2026-12-27T12:28 a mano",
+ "date": "2026-12-28",
+ "launched": "2026-12-27T15:20:00+00:00",
  "items": [
   {
-   "episode": "episodes/2026-12-27-broccoli-01-en.json",
+   "episode": "episodes/2026-12-28-own-couch-01-en.json",
    "slot": "13:00",
-   "sha": "7ad1f05c1fca8a9778c9441d7ba0a172b7283761",
+   "sha": "",
    "key": "pruebas"
   },
   {
-   "episode": "episodes/2026-12-27-still-watching-01-en.json",
+   "episode": "episodes/2026-12-28-last-slice-01-en.json",
    "slot": "15:00",
-   "sha": "7ad1f05c1fca8a9778c9441d7ba0a172b7283761",
+   "sha": "",
    "key": "pruebas"
   },
   {
-   "episode": "episodes/2026-12-27-happy-birthday-01-en.json",
+   "episode": "episodes/2026-12-28-one-drop-over-01-en.json",
    "slot": "17:00",
-   "sha": "7ad1f05c1fca8a9778c9441d7ba0a172b7283761",
+   "sha": "",
    "key": "pruebas"
   },
   {
-   "episode": "episodes/2026-12-27-fake-phone-call-01-en.json",
+   "episode": "episodes/2026-12-28-friends-job-01-en.json",
    "slot": "18:00",
-   "sha": "7ad1f05c1fca8a9778c9441d7ba0a172b7283761",
+   "sha": "",
    "key": ""
   },
   {
-   "episode": "episodes/2026-12-27-why-am-i-in-the-kitchen-01-en.json",
+   "episode": "episodes/2026-12-28-sneaking-in-01-en.json",
    "slot": "20:30",
-   "sha": "7ad1f05c1fca8a9778c9441d7ba0a172b7283761",
+   "sha": "",
    "key": ""
   },
   {
-   "episode": "episodes/2026-12-27-you-too-01-en.json",
+   "episode": "episodes/2026-12-28-im-fine-town-01-en.json",
    "slot": "23:00",
-   "sha": "7ad1f05c1fca8a9778c9441d7ba0a172b7283761",
+   "sha": "",
    "key": ""
   }
  ]
