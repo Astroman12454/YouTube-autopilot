@@ -901,7 +901,7 @@ export function buildStepDust(scene: THREE.Scene) {
 
 /** Sombreros y gafas (campo `hat` de la mascota, 19-12-2026): cowboy, chef, party, helmet (casco de astronauta), grad (birrete),
  *  sunglasses. Van pegados a la cabeza (siguen cada gesto); salvo las gafas, sustituyen a la gorra mientras duran. */
-export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones", "quarter"] as const;
+export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones", "quarter", "plu", "leaf", "shako"] as const;
 /** Con qué se construyen los sombreros (el Kit de Toon3D: mismo material y mismo contorno que el resto del cuerpo). */
 /** Sombreros con copa: el afro y los rizos se aplastan debajo (26-12-2026: a la abuela de la pamela se le salía el pelo por la copa). */
 const CROWNED = new Set(["cowboy", "chef", "helmet", "grad", "santa", "captain", "mail", "army", "army2", "nightcap", "fedora", "sunhat", "armor"]);
@@ -940,7 +940,7 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
   // con la barba blanca puesta, la suya de debajo también encanece: alrededor de la boca quedaba un parche castaño
   const grey = memo(root, "greyBeard", () => { const l: { m: THREE.Mesh; own: THREE.Material; white: THREE.Material }[] = []; head.traverse((o) => { const m = o as THREE.Mesh; if (!o.userData.beard || !m.isMesh) return; const own = m.material as THREE.MeshToonMaterial, white = own.clone(); white.color.set(0xe9ebf0); l.push({ m, own, white }); }); return l; });
   const old = hat === "beard" || hat === "nest"; grey.forEach((q) => { if (has("cel_look")) { q.m.visible = !old; return; }   /* con el acabado de serie se quita: su patilla asomaba como una esquirla junto a la oreja */ if (old && q.m.material === q.own) q.m.material = q.white; else if (!old && q.m.material === q.white) q.m.material = q.own; });
-  if (cap) cap.visible = !hat || hat === "sunglasses" || hat === "beard" || hat === "headset" || hat === "headphones" || hat === "snorkel" || hat === "quarter" || (don && bt < DON_S - 0.04);   // la gorra de antes, hasta que le cae el otro encima
+  if (cap) cap.visible = !hat || hat === "sunglasses" || hat === "beard" || hat === "headset" || hat === "headphones" || hat === "snorkel" || hat === "quarter" || hat === "plu" || hat === "leaf" || (don && bt < DON_S - 0.04);   // la gorra de antes, hasta que le cae el otro encima
   Object.entries(hats).forEach(([k, g]) => { g.visible = k === hat; const y0 = (g.userData.y0 ??= g.position.y) as number; g.position.y = y0; g.userData.donUp = don && g.visible ? donLift(bt) : 0; if (!g.visible) return;
     if (!don) { g.scale.setScalar(Math.max(0.01, popScale(bt + 0.3))); return; }
     const a = bt - DON_S, sq = a > 0 ? Math.exp(-a * 7) * Math.cos(a * 24) : 0; g.position.y = y0 + g.userData.donUp; g.scale.set(1 + 0.1 * sq, 1 - 0.2 * sq, 1 + 0.1 * sq); });   // se lo baja él con las manos y al encajar se achafa y rebota

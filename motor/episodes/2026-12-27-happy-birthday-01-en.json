@@ -1,0 +1,633 @@
+{
+ "episode_id": "2026-12-27-happy-birthday-01-en",
+ "title": "What Do You Do With Your Face During Happy Birthday",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "desfile",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "apuro que ha pasado todo el mundo (no saber qué hacer mientras te cantan el cumpleaños), exagerado hasta durar un año; bucle",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "number",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "Para comentar qué cara pones tú mientras te lo cantan; en la tarta pone RICKY",
+ "loop": true,
+ "prueba": true,
+ "lane": "test",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "They're singing Happy Birthday to you. What do you do with your face?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hbsing",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THEY'RE SINGING",
+      "hi": "TO YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "They're",
+      "bg": "toon_hbsing",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "What",
+      "bg": "toon_hbface",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "You smile. You look at the cake. You look at Kyle. You look at the cake again. The cake looks away.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hbsmile",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_hbsmile",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "cake",
+      "bg": "toon_hbcake",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Kyle",
+      "bg": "toon_hbkyle",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "again",
+      "bg": "toon_hbcake2",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "again",
+       "away"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You start clapping. Why are you clapping?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hbclap",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_hbclap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Why"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "They get to your name. Nobody agrees on your name. The cake says Ricky.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hbname",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "They",
+      "bg": "toon_hbname",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Nobody"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Ricky",
+      "bg": "toon_hbsays",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "It should be over. But Uncle Ray goes, and many moooore!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hbover",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It",
+      "bg": "toon_hbover",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But",
+      "bg": "toon_hbray",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "many"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "dad",
+     "text": "and many moooore!"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "He does not stop. The sun goes down. He does not breathe.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hblong",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He",
+      "bg": "toon_hblong",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "sun",
+      "bg": "toon_hbdusk",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "breathe",
+      "bg": "toon_hbbreath",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "stop"
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "The waiters join. The kitchen joins. A marching band comes through the wall.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hbwaiters",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The",
+      "bg": "toon_hbwaiters",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "kitchen"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "marching",
+      "bg": "toon_hbband",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "sting": "tada"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Your smile starts to cramp. A doctor steps in.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hbcramp",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your",
+      "bg": "toon_hbcramp",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "doctor"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "The candle burns out. They bring another one.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hbburn",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The",
+      "bg": "toon_hbburn",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "out",
+       "another"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "And finally. Silence.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hbsilence",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And",
+      "bg": "toon_hbsilence",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Silence"
+      ]
+     }
+    ]
+   },
+   "pause_before": 0.2
+  },
+  {
+   "id": "s11",
+   "narration": "You check the calendar. It took a whole year. Which means…",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hbyear",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_hbyear",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "whole"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Which",
+      "bg": "toon_hbagain",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   }
+  }
+ ]
+}

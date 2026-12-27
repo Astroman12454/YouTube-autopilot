@@ -1,0 +1,639 @@
+{
+ "episode_id": "2026-12-27-why-am-i-in-the-kitchen-01-en",
+ "title": "Why Did I Come Into The Kitchen",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "puntillas",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "lo que le pasa a todo el mundo (entrar en la cocina y no saber a qué) con un segundo chiste sin decirlo: la casa se inunda; bucle",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "number",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "El agua sube en cada plano y él no dice nada: que lo comenten ellos (¿en qué segundo te has dado cuenta?)",
+ "loop": true,
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You walk into the kitchen. Why did you come in here?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_kwenter",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "WHY DID YOU",
+      "hi": "COME IN HERE?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_kwenter",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Why",
+      "bg": "toon_kwwhy",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "seen": {
+    "kitchen": "flood_kitchen"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "You open the fridge. That's not it. You close the fridge. You open it again, just in case.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_kwopen",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_kwopen",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "That's",
+      "bg": "toon_kwnotit",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "close",
+      "bg": "toon_kwclose",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "again",
+      "bg": "toon_kwagain",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "marks": [
+       "case"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You check your phone. Now it's forty minutes later. Okay. Think.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_kwphone",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_kwphone",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "later"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Okay",
+      "bg": "toon_kwthink",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "You go back to the couch. That's where you had the idea. And it works! You remember!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_kwwade",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_kwwade",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "That's",
+      "bg": "toon_kwcouch",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And",
+      "bg": "toon_kwworks",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "marks": [
+       "remember"
+      ]
+     }
+    ]
+   },
+   "figurative": [
+    "works"
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "You run to the kitchen. Gone.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_kwrun",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_kwrun",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Gone"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "You ask your goldfish. He doesn't remember either.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_kwfish",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_kwfish",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "remember"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Your mom calls. Did you leave something on? You say no.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_kwcall",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your",
+      "bg": "toon_kwcall",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Did",
+      "bg": "toon_kwmomhome",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "say",
+      "bg": "toon_kwmom",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mom",
+     "text": "Did you leave something on?"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "A guy in a boat asks if you need help. You say, no thanks, I'm just trying to remember something.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_kwboat",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "A",
+      "bg": "toon_kwboat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "say"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Then it hits you. You were thirsty! You get a glass, you fill it up, you drink it. Perfect.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_kwhit",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_kwhit",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "thirsty",
+      "bg": "toon_kwthirst",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "glass",
+      "bg": "toon_kwglass",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "drink",
+      "bg": "toon_kwdrink",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "hits"
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "You leave the water running. You sit back down. And you realize you need something. So…",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_kwhouse",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_kwhouse",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "sit",
+      "bg": "toon_kwsit",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "realize",
+       "So"
+      ]
+     }
+    ]
+   },
+   "figurative": [
+    "running"
+   ]
+  }
+ ]
+}

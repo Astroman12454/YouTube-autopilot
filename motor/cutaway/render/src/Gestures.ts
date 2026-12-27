@@ -111,6 +111,7 @@ export const enter = (bt: number) => { const u = Math.max(0, bt) / 0.28; return 
 // ------------------------------------------------------------------ manos que se colocan al final
 export const CLAP_W = 8.5, HOP_W = 6.2, SNEAK_W = 3.2;   // rad/s de las palmadas, de los botes de «cheer» y de los pasos de puntillas: foley.py pone ahí cada sonido
 export const HANDS: Record<string, (h: H) => void> = {
+  loaded: ({ q, t, e }) => { const k = Math.min(1, e), w = 0.012 * Math.sin(t * 7); handTo(q.LA, V(-0.41, -0.06 + w, 0.1), -1, k, V(-1, 0.1, -0.4)); handTo(q.RA, V(0.41, -0.06 - w, 0.1), 1, k, V(1, 0.1, -0.4)); palmTo(q, q.LA, "fist", V(1, 0, 0)); palmTo(q, q.RA, "fist", V(-1, 0, 0)); q.torso.rotation.z += 0.02 * Math.sin(t * 2.3) * k; },   // CARGADO DE BOLSAS (27-12-2026): los dos brazos rectos por el peso
   cross_arms: ({ p, q, e }) => { if (p.prop || !has("cel_look")) return; crossArms(q.LA, q.RA, Math.min(1, e)); },
   facepalm: ({ p, q, bt, e }) => {   // se tapa los ojos y se arrastra la mano por la cara, resoplando
     const c = Math.max(0, bt - 0.7) % 2.9, drag = sm((c - 0.35) / 0.9) * (1 - sm((c - 2.3) / 0.4)), y = mix(0.34, 0.15, drag), sd = p.prop ? -1 : 1, A = sd > 0 ? q.RA : q.LA;
@@ -412,6 +413,11 @@ export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: num
     const lap = (A: Arm | undefined, sd: number, z = 0.3, y = 0.0) => handTo(A, V(0.17 * sd, y, z), sd, 1, V(1, 0.1, -0.4));
     const cup = () => { const c = (bt + who) % 4.2, sip = 0; void c; if (p.prop === "hand_fan") { handTo(q.RA, V(0.42, 0.56 + 0.02 * n, 0.3), 1, 1, V(0.8, -1, -0.1)); return; } handTo(q.RA, V(0.3, 0.34 + 0.06 * n + sip, 0.4), 1, 1, V(1, -0.7, 0)); };
     const say = (A: Arm | undefined, sd: number, d: number) => { const g = Math.max(0, Math.sin(bt * 5.1 + d)) * talk; handTo(A, V((0.17 + 0.3 * g) * sd, 0.02 + 0.56 * g, 0.3 + 0.1 * g), sd, 1, V(1, -0.5, -0.1)); };
+    const slap = (p as unknown as { slap?: number }).slap;
+    if (slap !== undefined) {   // «WELP» (27-12-2026, la despedida): levanta las dos manos, se da en las rodillas a los `slap` s y se queda a punto de levantarse
+      const c = bt - slap, up = sm((c + 0.42) / 0.2) * (1 - sm((c + 0.08) / 0.08)), hit = c > 0 ? Math.exp(-c * 9) : 0; q.torso.rotation.set(0.12 - 0.12 * up + 0.2 * sm((c + 0.08) / 0.12) + breathe, 0, 0); q.head.rotation.x = -0.1 + 0.12 * hit; legs(q, [-1.5, -0.2, 1.5], [-1.5, 0.2, 1.5]); q.body.position.y -= 0.03 * hit;
+      [-1, 1].forEach((sd) => { const A = sd < 0 ? q.LA : q.RA; handTo(A, V((0.25 + 0.12 * up) * sd, 0.02 + 0.46 * up, 0.4), sd, 1, V(1, 0.1, -0.4)); }); return true;
+    }
     if (mood === "smug") {   // el jefe: repantigado, tobillo sobre la rodilla y brazo por detrás del respaldo
       q.torso.rotation.set(-0.2 + breathe, 0.1 * n, 0.05); q.head.rotation.x = 0.1; q.head.rotation.z += 0.06; legs(q, [-1.5, 0.1, 1.5], [-1.78, 0.34, 0.95 + 0.1 * Math.sin(t * 5)]); q.R.hip.rotation.y = -0.75;
       handTo(q.LA, V(-0.56, 0.42, -0.16), -1, 1, V(1, 0.2, -0.4)); if (hold) cup(); else say(q.RA, 1, 0);
@@ -454,6 +460,11 @@ export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: num
     else if (mood === "angry" || mood === "smug" || mood === "neutral") { handTo(q.RA, V(0.2, 0.0, 0.42), 1, k, V(1, 0.2, -0.2)); handTo(q.LA, V(-0.2, 0.02, 0.4), -1, k, V(1, 0.2, -0.2)); }   // manos en la rodilla, concentrado
     else { const y = 0.44 + 0.06 * Math.sin(bt * 9); handTo(q.LA, V(-0.045, y, 0.4), -1, k, V(1, -0.7, 0)); handTo(q.RA, V(0.045, y, 0.4), 1, k, V(1, -0.7, 0)); q.head.rotation.x -= 0.12; }
     return true; },
+  /** TOCAR EL SUELO CON UN DEDO (27-12-2026, «you touch the grass»): rodilla en tierra; alarga un dedo, lo toca y lo aparta como si quemara, y luego apoya la mano y se queda mirándola. */
+  touch: ({ p, q, t, bt, e }) => {
+    const k = Math.min(1, e), dir = (p.turn ?? 0) !== 0 ? Math.sign(p.turn as number) : (p.fx ?? 0.5) > 0.55 ? -1 : 1, poke = sm((bt - 0.3) / 0.22) * (1 - sm((bt - 0.62) / 0.09)), stay = sm((bt - 1.0) / 0.28), d = Math.max(poke, stay), ow = bt > 0.62 && bt < 1 ? Math.exp(-(bt - 0.62) * 6) : 0, br = 0.012 * Math.sin(t * 2.4);
+    q.body.rotation.set(0, mix(q.body.rotation.y, dir * 0.62, k), 0); q.body.position.set(0, -KNEEL_DROP * k, 0); const F = dir > 0 ? q.L : q.R, B = dir > 0 ? q.R : q.L; F.hip.rotation.set(-1.5 * k, 0, 0); F.knee.rotation.set(1.5 * k, 0, 0); B.hip.rotation.set(0.06 * k, 0, 0); B.knee.rotation.set(1.62 * k, 0, 0);
+    q.torso.rotation.set((0.3 + 0.32 * d - 0.3 * ow) * k + br, -0.12 * dir * k, 0); q.head.rotation.set((0.04 - 0.1 * d - 0.12 * ow) * k, -0.1 * dir * k, 0.06 * dir * k); const T = dir > 0 ? q.RA : q.LA, H = dir > 0 ? q.LA : q.RA; handToFloor(q, T, dir, 0.42 + 0.06 * d, k, 0.05 + 0.42 * (1 - d) + 0.12 * ow); handTo(H, V(-dir * 0.19, 0.02, 0.36), -dir, k, V(1, 0.2, -0.2)); return true; },
   /** A GATAS, BUSCANDO ALGO EN EL SUELO (26-12-2026, la moneda que se cae: «you get down to look for it»): rodillas y manos en el suelo, la cabeza rastreando de un lado a otro; las manos palpan a turnos y
    *  cada poco levanta la cara. `turn`: hacia dónde mira el cuerpo (sin él, de medio lado). */
   crawl: ({ p, q, t, bt, e, who, mood }, flat) => {

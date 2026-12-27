@@ -1,0 +1,77 @@
+name: Motor - Voz por adelantado (sin render ni publicación)
+
+# 27-12-2026: graba la voz buena de uno o varios episodios y la guarda en episodes/voz/. La vista previa animada ya se oye con la voz de verdad y el render
+# no gasta otra petición (el cupo es de ~10 al día por clave y se renueva a las 09:00 de Madrid). No dibuja ni publica nada.
+on:
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: "episodes/<id>.json, separados por espacios"
+        required: true
+      key:
+        description: "pruebas = con la clave de Gemini de las pruebas (otra cuota)"
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: voz
+  cancel-in-progress: false
+jobs:
+  voz:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: motor
+    timeout-minutes: 40
+    env:
+      GEMINI_API_KEY: ${{ inputs.key == 'pruebas' && secrets.GEMINI_API_KEY_PRUEBAS || (inputs.key != 'pruebas' && secrets.GEMINI_API_KEY || '') }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            motor/cutaway/requirements.txt
+            motor/cutaway/requirements-align.txt
+      - name: FFmpeg
+        run: |
+          sudo rm -f /var/lib/man-db/auto-update
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+      - name: Caché de paquetes Python instalados
+        id: pycache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.pythonLocation }}
+          key: pyenv-${{ runner.os }}-${{ env.pythonLocation }}-${{ hashFiles('motor/cutaway/requirements.txt', 'motor/cutaway/requirements-align.txt') }}
+      - name: Dependencias Python
+        if: steps.pycache.outputs.cache-hit != 'true'
+        run: |
+          pip install -r cutaway/requirements.txt
+          pip install -r cutaway/requirements-align.txt
+      - name: Caché de modelos
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/orynax/models
+          key: voz-modelos-${{ runner.os }}
+      - name: Grabar
+        id: rec
+        continue-on-error: true
+        env:
+          EPS: ${{ inputs.episodes }}
+        run: |
+          read -ra E <<< "$EPS"
+          python -m cutaway.engine.voz "${E[@]}"
+      - name: Guardar en main
+        run: |
+          git config user.name "motor-bot"; git config user.email "actions@github.com"
+          git add episodes/voz && (git diff --cached --quiet || git commit -qm "Voz por adelantado")
+          bash scripts/dev/git_save.sh "no se guardó la voz"
+      - name: Resultado
+        if: ${{ steps.rec.outcome != 'success' }}
+        run: exit 1

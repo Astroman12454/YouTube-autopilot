@@ -1,0 +1,615 @@
+{
+ "episode_id": "2026-12-27-you-too-01-en",
+ "title": "I Said You Too To The Waiter",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "bolero",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "lo que se le escapa a todo el mundo (contestar «igualmente» al camarero) y que el mundo se toma en serio; remate con «te quiero» y «gracia",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "number",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "Para mandárselo a quien contesta «you too» al camarero; que cuenten la peor vez que lo han dicho",
+ "end_hold": 1.1,
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "The waiter says, enjoy your meal. You say, you too. Silence.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ytrest",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ENJOY",
+      "hi": "YOUR MEAL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The",
+      "bg": "toon_ytrest",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_ytyoutoo",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "too"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Silence",
+      "bg": "toon_ytsilence",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "boss",
+     "text": "enjoy your meal."
+    }
+   ],
+   "seen": {
+    "meal": "dine_table"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "He sits down. He picks up a fork. He enjoys your meal.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ytsits",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He",
+      "bg": "toon_ytsits",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "fork",
+      "bg": "toon_ytfork",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "enjoys",
+      "bg": "toon_ytenjoys",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "seen": {
+    "fork": "dine_table"
+   },
+   "figurative": [
+    "sits down"
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "At the movies, the guy says, enjoy the movie. You too. Now he's next to you. He talks the whole time.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ytkiosk",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "At",
+      "bg": "toon_ytkiosk",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "too",
+      "bg": "toon_ytoops",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "next",
+      "bg": "toon_ytcine",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "talks"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "brother",
+     "text": "enjoy the movie."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "The pilot says, enjoy your flight. You too. So he does. In 14B. You look at the cockpit.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ytgate",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The",
+      "bg": "toon_ytgate",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "too",
+      "bg": "toon_ytoops2",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "does",
+      "bg": "toon_ytrow",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "look",
+      "bg": "toon_ytcabin",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "boss",
+     "text": "enjoy your flight."
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "You wake up in the hospital. The doctor says, get well soon. You too. She lies down.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ytbed",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_ytbed",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "doctor",
+      "bg": "toon_ytdoc",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "too"
+      ],
+      "shows": "doctor"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "lies",
+      "bg": "toon_ytlies",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "doctor",
+     "text": "get well soon."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "By Friday, nobody's working. Everybody's just… enjoying stuff.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ytclosed",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "By",
+      "bg": "toon_ytclosed",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Everybody's",
+      "bg": "toon_ytfriday",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "working"
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "Then your mom calls. I love you, honey. You say… thanks.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ytmom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_ytmom",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "say",
+      "bg": "toon_ytthanks",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "marks": [
+       "thanks"
+      ],
+      "sting": "dun"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mom",
+     "text": "I love you, honey."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "She's on her way.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ytway",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She's",
+      "bg": "toon_ytway",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "pause_before": 0.35
+  }
+ ]
+}

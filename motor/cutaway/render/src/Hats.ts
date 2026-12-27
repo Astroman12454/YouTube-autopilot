@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import { slab, softShape } from "./Cars";
 import { beardGeo, mustache } from "./Hair";
+import { drawn } from "./Props28";
 import { type Tailor } from "./Roles";
 
 type P = THREE.Object3D;
@@ -51,6 +52,10 @@ export function floppyHat(k: Tailor, g: P, w: number, red = 0xd6262e, W = 0xf6f6
 export function buildHats(k: Tailor, head: P, S: Skull): Record<string, P> {
   const { c, R } = S, w = R * S.f, out: Record<string, P> = {}, up = (h: number) => { const g = k.group(c.x, c.y + h * R, c.z, head); g.userData.addon = true; g.visible = false; return g; };
   const ball = (r: number, col: number, x: number, y: number, z: number, g: P, line = 0.012) => k.mesh(new THREE.SphereGeometry(r, 18, 12), col, x, y, z, line, g);
+  { // pegatina de la frutería en la frente (27-12-2026: «at the grocery store, they put you back»), con su número
+    const g = up(0.3); g.rotation.x = -0.3; const d = k.mesh(new THREE.CylinderGeometry(0.27 * w, 0.27 * w, 0.02 * w, 36), 0xffffff, 0, 0, 0.93 * w, 0.01, g); d.rotation.x = PI / 2; d.scale.x = 1.25; drawn(g as any, 0.6 * w, 0.46 * w, 0, 0, 0.945 * w, (c, W, H) => { c.fillStyle = "#2f9a4a"; c.beginPath(); c.ellipse(W / 2, H / 2, W * 0.48, H * 0.47, 0, 0, PI * 2); c.fill(); c.fillStyle = "#ffffff"; c.beginPath(); c.ellipse(W / 2, H / 2, W * 0.42, H * 0.24, 0, 0, PI * 2); c.fill(); c.fillStyle = "#17171c"; c.textAlign = "center"; c.textBaseline = "middle"; c.font = `900 ${H * 0.3}px Montserrat, Arial`; c.fillText("4060", W / 2, H * 0.52); c.fillStyle = "#ffffff"; c.font = `900 ${H * 0.13}px Montserrat, Arial`; c.fillText("FRESH", W / 2, H * 0.17); }); out.plu = g; }
+  { // hoja de lechuga en la cabeza
+    const g = up(0.62); g.rotation.set(0.1, 0.3, -0.12); const L = k.mesh(bend(new THREE.SphereGeometry(1, 40, 12), (v) => { v.x *= 1.02 * w; v.z *= 0.92 * w; v.y *= 0.13 * w; const r = Math.hypot(v.x, v.z) / w, a = Math.atan2(v.z, v.x); v.y += -0.42 * w * r * r + 0.07 * w * r * Math.sin(a * 9); }), 0x8fd05a, 0, 0.14 * w, 0, 0.014, g); void L; const n = k.mesh(new THREE.CylinderGeometry(0.03 * w, 0.02 * w, 1.1 * w, 8), 0xd9f0a8, 0, 0.17 * w, 0, 0, g); n.rotation.z = PI / 2; n.scale.z = 0.5; out.leaf = g; }
   { // vaquero: ala levantada a los lados, copa con su pliegue, cinta y hebilla
     const g = up(0.44), br = 0x9a6234; g.rotation.x = -0.07;
     k.mesh(bend(lathe([[0.84, -0.03], [1.5, -0.03], [1.56, 0.005], [1.5, 0.04], [0.84, 0.04]], w, 64), (v) => { v.z *= 0.94; v.y += 0.55 * w * Math.pow(Math.max(0, (Math.abs(v.x) / w - 0.82) / 0.78), 1.9) - 0.13 * w * Math.pow(Math.max(0, (Math.abs(v.z) / w - 0.85) / 0.6), 1.4); }), br, 0, 0, 0, 0.02, g);
@@ -108,6 +113,9 @@ export function buildHats(k: Tailor, head: P, S: Skull): Record<string, P> {
     const vs = k.mesh(new THREE.SphereGeometry(1.16 * w, 30, 8, 0, PI, PI * 0.42, PI * 0.1), 0x14161e, 0, -0.1 * w, 0.0, 0.012, g); vs.scale.set(0.84, 0.5, 1.22); vs.rotation.x = 0.16; (vs.material as THREE.Material).side = THREE.DoubleSide; ball(0.13 * w, 0xf2c84a, 0, 0.3 * w, 1.02 * w, g, 0.008).scale.z = 0.4; k.box(0.05 * w, 0.26 * w, 0.04 * w, 0xf2c84a, 0, 0.32 * w, 1.06 * w, 0.006, g); out.captain = g; }
   // casco de soldado, uno por bando
   for (const [n, c, d] of [["army", 0x55733a, 0x3f5a28], ["army2", 0xc8a464, 0x9a7c44]] as const) { const g = up(0.43); g.rotation.x = -0.07; k.mesh(lathe([[1.06, -0.2], [1.24, -0.23], [1.26, -0.17], [1.14, -0.08], [1.1, 0.1], [1.04, 0.3], [0.93, 0.5], [0.76, 0.69], [0.54, 0.83], [0.28, 0.91], [0, 0.93]], w, 46), c, 0, 0, 0, 0.02, g); k.mesh(new THREE.TorusGeometry(1.09 * w, 0.035 * w, 8, 44), d, 0, 0.08 * w, 0, 0.004, g).rotation.x = PI / 2; [-1, 1].forEach((s) => { const b = k.box(0.05 * w, 0.62 * w, 0.03 * w, 0x3a2a1a, s * 1.0 * w, -0.5 * w, 0.16 * w, 0.004, g); b.rotation.z = -s * 0.12; }); (out as Record<string, THREE.Object3D>)[n] = g; }
+  { // chacó de banda de música, con visera, galón y penacho (27-12-2026)
+    const g = up(0.5); g.rotation.x = -0.08; k.mesh(lathe([[0.88, -0.06], [0.93, -0.02], [0.9, 0.2], [0.87, 0.6], [0.93, 1.0], [0.98, 1.06], [0.9, 1.1], [0, 1.08]], w, 48), 0xd6262e, 0, 0, 0, 0.018, g); [[0.93, 0.12], [0.955, 1.0]].forEach(([r, y]) => { k.mesh(new THREE.TorusGeometry(r * w, 0.045 * w, 8, 44), 0xf2c84a, 0, y * w, 0, 0.005, g).rotation.x = PI / 2; });
+    const vs = k.mesh(new THREE.SphereGeometry(1.16 * w, 30, 8, 0, PI, PI * 0.42, PI * 0.1), 0x14161e, 0, -0.14 * w, 0.0, 0.012, g); vs.scale.set(0.84, 0.5, 1.22); vs.rotation.x = 0.16; (vs.material as THREE.Material).side = THREE.DoubleSide; ball(0.2 * w, 0xf2c84a, 0, 0.56 * w, 0.9 * w, g, 0.01).scale.set(1, 1.15, 0.35); ball(0.24 * w, 0xffffff, 0, 1.36 * w, 0.72 * w, g, 0.014).scale.set(0.75, 1.75, 0.75); out.shako = g; }
   { // cartero: plato azul, banda más oscura, visera negra y un sobre blanco en la chapa (25-12-2026)
     const g = up(0.46); g.rotation.x = -0.05; k.mesh(lathe([[0.9, -0.02], [0.93, 0], [0.93, 0.22], [0.9, 0.24]], w, 48), 0x1b3a78, 0, 0, 0, 0.012, g); k.mesh(lathe([[0.9, 0.2], [1.02, 0.3], [1.16, 0.44], [1.17, 0.52], [1.05, 0.6], [0.6, 0.66], [0, 0.67]], w, 48), 0x2f6fd0, 0, 0, 0, 0.02, g);
     const vs = k.mesh(new THREE.SphereGeometry(1.16 * w, 30, 8, 0, PI, PI * 0.42, PI * 0.1), 0x14161e, 0, -0.1 * w, 0.0, 0.012, g); vs.scale.set(0.84, 0.5, 1.22); vs.rotation.x = 0.16; (vs.material as THREE.Material).side = THREE.DoubleSide;

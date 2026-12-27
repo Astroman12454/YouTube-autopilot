@@ -141,6 +141,12 @@
         "name": "Dex",
         "voice": "Sadachbia",
         "style": "Smug raccoon neighbor who laughs at every disaster, loud, smirking, never helps."
+      },
+      "tv": {
+        "name": "The TV",
+        "voice": "Erinome",
+        "piece": true,
+        "style": "A caring television that is worried about its owner: soft, gentle, a little disappointed, like a therapist who has seen too many episodes. Slightly electronic calm."
       }
     },
     "cast_note": "Reparto nuevo (19-12-2026): policía, jefe, doctora, cajera y abuela (mapaches). NO se usan hasta que Luis apruebe aspecto y voces (humor.cast_approved). Aprobados por Luis el 19-12-2026 (15:50).",

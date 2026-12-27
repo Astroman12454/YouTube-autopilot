@@ -1,0 +1,639 @@
+{
+ "episode_id": "2026-12-27-fake-phone-call-01-en",
+ "title": "I Faked A Phone Call And Now I Live In Paris",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "ascensor",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "apuro que ha hecho todo el mundo (fingir una llamada para no saludar) y que se le va de las manos hasta París; bucle: en París se encuentr",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "number",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "Para mandárselo a quien se esconde en el súper cuando ve a uno del instituto; ¿quién llama a quién?",
+ "loop": true,
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You see someone from high school at the store. So you do the only adult thing. You fake a phone call.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fcaisle",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SOMEONE FROM",
+      "hi": "HIGH SCHOOL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_fcaisle",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So",
+      "bg": "toon_fcadult",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "fake",
+      "bg": "toon_fcdial",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "phone call"
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "Uh-huh. Yeah. Sell it. Sell everything!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fcsell",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Uh-huh",
+      "bg": "toon_fcsell",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "everything"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Then the phone rings. On your ear. He's looking at you.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fcring",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_fcring",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "rings"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "looking",
+      "bg": "toon_fcstare",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "sting": "dun"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "So you keep going. Hold on, I'm getting a call. On my other phone. Which is this phone.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fckeep",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So",
+      "bg": "toon_fckeep",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Hold"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "other",
+      "bg": "toon_fcsame",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "marks": [
+       "this"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "You pick up. It's him.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fccaller",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_fccaller",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "He was faking one too. He butt-dialed you.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fcboth",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He",
+      "bg": "toon_fcboth",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "butt-dialed"
+      ]
+     }
+    ]
+   },
+   "figurative": [
+    "butt-dialed"
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "Hey, man! Where are you? Paris.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fckwhere",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Hey",
+      "bg": "toon_fckwhere",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Paris",
+      "bg": "toon_fcparis",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mocker",
+     "text": "Hey, man! Where are you?"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "No way. Me too! We should grab lunch!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fcmetoo",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "No",
+      "bg": "toon_fcmetoo",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "We",
+      "bg": "toon_fclunch",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "marks": [
+       "lunch"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mocker",
+     "text": "No way. Me too!"
+    }
+   ],
+   "figurative": [
+    "grab"
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "So now you have to go to Paris. He's on your flight. Same row. You both hide behind the safety card.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fcfly",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So",
+      "bg": "toon_fcfly",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "flight",
+      "bg": "toon_fcrow",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "marks": [
+       "hide"
+      ]
+     }
+    ]
+   },
+   "figurative": [
+    "hide"
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "You're at the Eiffel Tower. He's at the Eiffel Tower.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fctower",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're",
+      "bg": "toon_fctower",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "He's"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "You text him. So sorry. Stuck at work. He writes back. Oh, thank God.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fcchat",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_fcchat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sorry",
+       "Stuck",
+       "thank"
+      ]
+     }
+    ]
+   },
+   "figurative": [
+    "text him",
+    "writes"
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "You celebrate with cheese. You walk into a store. And…",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fccheese",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_fccheese",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "walk",
+      "bg": "toon_fcagain",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   }
+  }
+ ]
+}

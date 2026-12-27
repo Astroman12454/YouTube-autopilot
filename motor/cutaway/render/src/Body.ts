@@ -20,7 +20,7 @@ export type BodyParts = { body: THREE.Object3D; torso: THREE.Object3D; head: THR
 type P = { nth?: number; vs?: number; mute?: boolean; rocco?: boolean; pose: string; pair?: number; knock?: number; bt: number; fx?: number; from?: string; mood?: string; dist?: number; gait?: string; prop?: string; holds?: boolean };
 
 /** Poses que ya mueven todo el cuerpo o no están de pie: aquí no se toca nada. */
-export const OWN_BODY = new Set(["walk", "run", "jump", "fall", "dance", "lie", "hang", "sneak", "hide", "clench", "spin", "panic", "kneel", "stand_up"]);
+export const OWN_BODY = new Set(["walk", "run", "jump", "fall", "dance", "lie", "hang", "sneak", "hide", "clench", "spin", "panic", "kneel", "touch", "stand_up"]);
 /** De cintura para arriba sí, piernas no. */
 export const UPPER_ONLY = new Set(["sit"]);
 /** Gestos con fuerza: cogen más impulso. */

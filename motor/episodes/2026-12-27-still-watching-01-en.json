@@ -1,0 +1,646 @@
+{
+ "episode_id": "2026-12-27-still-watching-01-en",
+ "title": "My TV Is Worried About Me",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "susto",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "la pregunta que todos hemos visto en la tele a las tantas, con la tele de personaje que se preocupa y luego te traiciona",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "number",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "Para mandárselo a quien se ve la temporada entera sin ti; la planta le escribe una carta (WATER.)",
+ "end_hold": 1.1,
+ "prueba": true,
+ "lane": "test",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your TV asks if you're still watching. You press yes. Are you sure?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_twask",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOUR TV",
+      "hi": "IS WORRIED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your",
+      "bg": "toon_twask",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "press",
+      "bg": "toon_twpress",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Are",
+      "bg": "toon_twsure",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "tv",
+     "text": "Are you sure?"
+    }
+   ],
+   "seen": {
+    "TV": "tv_pal"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "It's been nine days. Your plant died. The pizza guy has his own key.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_twnine",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "nine",
+      "bg": "toon_twnine",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "plant",
+      "bg": "toon_twplant",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "pizza",
+      "bg": "toon_twpizza",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "own"
+      ]
+     }
+    ]
+   },
+   "seen": {
+    "key": "burst_door"
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You press yes. The TV sighs. We need to talk.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_twpress",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "press",
+      "bg": "toon_twpress",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "TV",
+      "bg": "toon_twtalk",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sighs",
+       "We"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "tv",
+     "text": "We need to talk."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "It called your mom. It called your boss. The plant wrote you a letter.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_twcircle",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It",
+      "bg": "toon_twcircle",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "boss"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "plant",
+      "bg": "toon_twletter",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "called your",
+    "called",
+    "wrote"
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "Go outside. Five minutes. For me.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_twoutside",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Go",
+      "bg": "toon_twoutside",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "For"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "tv",
+     "text": "Go outside. Five minutes. For me."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "So you open the door. What is that? The sun. You look for the brightness button.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_twsun",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So",
+      "bg": "toon_twsun",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "What"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "sun",
+      "bg": "toon_twbright",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "marks": [
+       "brightness"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "You ask a guy what season it is. It's spring. You say, no spoilers!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_twseason",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_twseason",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "spring",
+       "no"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "dad",
+     "text": "It's spring."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "You touch the grass. It's fine. The graphics are insane.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_twgrass",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_twgrass",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "graphics",
+      "bg": "toon_twgraphics",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Five minutes. You did it. You're a new raccoon.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_twnew",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Five",
+      "bg": "toon_twnew",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "new"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "You walk back in. The TV is still on. It watched the ending. Without you.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_twback",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_twback",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "still"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It",
+      "bg": "toon_twending",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Without",
+      "bg": "toon_twface",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "sting": "dun"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "You pick up the remote. Are YOU still watching? Yes.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_twflip",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_twflip",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Yes"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "tv",
+     "text": "Yes."
+    }
+   ],
+   "pause_before": 0.6
+  }
+ ]
+}

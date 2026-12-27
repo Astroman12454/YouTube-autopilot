@@ -1169,7 +1169,7 @@ POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "nod", "shake_head", "sore", "cover", "clap", "give", "grab", "write",
             "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
             "shove", "high_five", "handshake", "whisper", "pat", "shake",
-            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "cradle", "use", "crawl", "kick")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
+            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "cradle", "use", "crawl", "kick", "raise_hand", "touch", "loaded")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
 PANTS = ("soiling", "soiled")
 FLY = ("up", "hover", "launch", "land", "sputter", "crash")   # = Flight.FLY (22-12-2026): vuela con los sopladores de la armadura casera   # pantalón manchado (21-12-2026): crece en el beat / ya está
 GAITS = ("waddle",)   # andar de pato con pose walk (21-12-2026)
@@ -1201,7 +1201,7 @@ GLANCES = ("left", "right", "up", "down", "cam")
 TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow", "fire_ears")
 FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones", "stink", "siren", "feetfire", "splash", "dust", "breach", "breached", "chirp")   # stink: peste con moscas (21-12-2026)   # fireworks/boom/zap + Cartoon.STREAMS
 LINES = ("speed", "focus")
-HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones", "quarter")   # = Cartoon.HATS   # = Cartoon.TAKES
+HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones", "quarter", "plu", "leaf", "shako")   # = Cartoon.HATS   # = Cartoon.TAKES
 RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big", "clothes_belt", "clothes_car", "car",
          "push_cart", "push_mower", "push_stroller", "push_barrow", "push_dolly", "push_bin")   # = Cartoon.RIDES; push_*: lo lleva delante, por el asa (Push.ts, 26-12-2026)
 SMASHES = ("vase", "tv", "cake", "plate", "piggy", "lamp")   # = Cartoon.SMASHES
@@ -1711,7 +1711,7 @@ def _opening_errors(ep: dict) -> list[str]:
                  and (x.get("look") == "3d" or (x.get("who") in NARRATORS and x.get("look") != "2d"))), None)
     if not hero:
         errs.append("arranque: falta el protagonista (mascot con look 3d)")
-    elif not ({hero.get("pose")} if not byhand else set(_hero_poses(str(b.get("bg", v.get("bg")))))) & {"panic", "run", "point", "cheer", "shrug", "facepalm", "wave", "recoil", "plead", "jump", "fall", "shove", "pull", "scream", "open_door", "crawl", "use", "kick"}:   # empujar, tirar, gritar y abrir también son acción (25-12-2026)
+    elif not ({hero.get("pose")} if not byhand else set(_hero_poses(str(b.get("bg", v.get("bg")))))) & {"panic", "run", "point", "cheer", "shrug", "facepalm", "wave", "recoil", "plead", "jump", "fall", "shove", "pull", "scream", "open_door", "crawl", "use", "kick", "slap", "thumbs_up", "write", "eat", "raise_hand", "phone", "hide"}:   # darse en las rodillas («welp»), escribir, comer, fingir que hablas por teléfono y esconderse (27-12-2026); empujar, tirar, gritar y abrir también son acción (25-12-2026)
         errs.append("arranque: empieza en plena acción (panic, run, point, cheer, shrug, facepalm, wave, recoil, plead, jump o fall)")
     return errs
 
@@ -2185,7 +2185,7 @@ def _set_poses(bg: str, what: str = "pose") -> tuple:
 
 def _hero_poses(bg: str) -> list[str]:
     """Lo que hace el protagonista en un sitio con la cámara puesta a mano: va dentro como pieza (`actor` con `who: "hero"`, o la que ya lo lleva, como `coin_drop`)."""
-    return [str(o.get("pose")) for q in _kit_place(bg) if len(q) > 4 and isinstance(q[4], dict) and (q[4].get("who") == "hero" or q[0] in HERO_PIECES) for o in ([q[4]] if q[4].get("pose") else []) + list(q[4].get("seq") or []) if o.get("pose")]
+    return ["slap" if o.get("slap") is not None else str(o.get("pose")) for q in _kit_place(bg) if len(q) > 4 and isinstance(q[4], dict) and (q[4].get("who") == "hero" or q[0] in HERO_PIECES) for o in ([q[4]] if q[4].get("pose") else []) + list(q[4].get("seq") or []) if o.get("pose")]
 
 
 HERO_PIECES = ("coin_drop",)   # piezas que ya llevan dentro al protagonista
