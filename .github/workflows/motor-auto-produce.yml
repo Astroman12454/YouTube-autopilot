@@ -1,4 +1,5 @@
 name: Motor - Producción automática (render → QA → Buffer)
+run-name: "${{ inputs.episode }} · ${{ inputs.slot }}${{ inputs.solo_publicar == 'si' && ' · solo programar' || '' }}"   # el lote mira aquí qué vídeo es cada ejecución
 
 # Luis, 14-12-2026: «que GitHub asuma mucho más trabajo», sin perder NADA de calidad de vídeo ni de audio.
 # Lo lanza scripts/dev/launch_render.sh <episodio> --slot HH:MM DESPUÉS de las mismas comprobaciones de siempre
