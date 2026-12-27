@@ -44,7 +44,7 @@ import { bellyPass, type BellySpec } from "./Belly";
 import { apron, braces, collar, copShirt, hoodieBits, jacket, nameTag, necktie, pearls, policeCap, ribbon, santaBeard, santaHat, santaTrim, shirtPocket, stethoscope, stripes, swatGear } from "./Roles";
 import { coverage } from "./RayCoverage";
 import { sweep, SWEEP } from "./CutMotion";
-import { perform, blended, flatPush, liveCamera, JUMP_H } from "./Body"; import { calmly, HOLD_POSES } from "./Keys";
+import { perform, blended, flatPush, liveCamera, JUMP_H } from "./Body"; import { calmly, HOLD_POSES, SWAPS } from "./Keys";
 import { gaitLegs as gait, WALK_K, solesOf } from "./Gait";
 import { buildPet, type PetSpec } from "./Pets";
 import { cloudShape, leafShape, bloomGeo, firTier, grassTuft, rockGeo } from "./FxShapes";
@@ -3068,7 +3068,7 @@ function setActor(k: Kit, who: string, o: { pose?: string; mood?: string; prop?:
   const e = who === "hero" ? buildNarrator(k) : who === "gary" ? buildGary3D(k) /* el vecino perfecto, como pieza del sitio (26-12-2026: sentado en su silla) */ : who in NARRATORS ? NARRATORS[who as keyof typeof NARRATORS](k) : who === "possum" ? buildRocco3D(k, RACCOON_FAMILY.possum) : NARRATOR === "rocco" && who !== "santa" && who in RACCOON_FAMILY ? (wear ? buildRocco3D(k, { ...RACCOON_FAMILY[who], ...wear } as RaccoonVar) : buildCast2(k, who, o.hat === "veil")) : FAMILY[who] || CROWD_CAST[who] ? buildFamily3D(k, who, dressed(FAMILY[who] ? (o.hat === "veil" ? brideOf(FAMILY[who]) : FAMILY[who]) : CROWD_CAST[who])) : buildCast2(k, who); if (!e) return null;
   // `pair` (hacia dónde tiene al otro: 1 derecha, -1 izquierda) con `gap` (m) hace los gestos a dos de verdad: empujar, abrazar, dar (25-12-2026: los dos
   // que ayudaban a empujar salían de pie mirando a la puerta). `sync` = el gesto empieza con el plano, no en bucle.
-  const p = { fx: o.fx ?? 0.4, mood: o.mood ?? "neutral", pose: o.pose ?? "stand", prop: o.prop, ...(o.pair ? { pair: o.pair, gap: o.gap ?? 0.95, wrap: o.wrap ?? 0 } : {}), ...(o.turn !== undefined ? { turn: o.turn } : {}), ...(o.heading !== undefined ? { heading: o.heading } : {}), ...(o.outfit ? { outfit: o.outfit } : {}), ...calmly(aliasOf(String(o.pose ?? "stand")), [...who].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, Math.round(97 * (o.fx ?? 0.4)))) } as unknown as Person3D;
+  const p = { fx: o.fx ?? 0.4, mood: o.mood ?? "neutral", pose: o.pose ?? "stand", prop: o.prop, ...(o.pair ? { pair: o.pair, gap: o.gap ?? 0.95, wrap: o.wrap ?? 0 } : {}), ...(o.turn !== undefined ? { turn: o.turn } : {}), ...(o.heading !== undefined ? { heading: o.heading } : {}), ...(o.outfit ? { outfit: o.outfit } : {}), ...calmly(aliasOf(String(o.pose ?? "stand")), [...who].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, Math.round(97 * (o.fx ?? 0.4))), o.seq ? 0 : 0.8) } as unknown as Person3D;   // con su actuación escrita (`seq`), solo la suya
   (e.root as THREE.Object3D).visible = true; (e.root as THREE.Object3D).userData.celActor = true;
   // `q` = lo que hace en este momento (26-12-2026): con `seq` cambia de gesto, de cara y de objeto a mitad del plano, como el protagonista, y con `take` tiene sus reacciones exageradas
   let took = !!o.take; const run = (t: number, q?: Act) => { const P = { ...p, ...(q ?? {}), bt: q ? q.bt ?? 0 : o.sync ? BEAT.bt : t + 2 } as unknown as Person3D, says = q?.talk ?? o.talk, lips = q?.voice ?? o.voice /* con la voz de verdad: `main` o el nombre de quien habla (26-12-2026) */, take = q ? q.take : o.take, hat = q?.hat ?? o.hat;
@@ -3091,7 +3091,7 @@ export const TOON_SETS = Object.keys(SETS);
 // (ojos, cejas y boca que habla con la voz).
 export type Outfit = { kind?: "jersey" | "tee" | "hero" | "hero_plus" | "armor" | "bowtie" | "necktie" | "pet_collar"; text?: string[]; c1?: string; c2?: string; num?: string; scarf?: boolean; /** quinceañero: sin barba, con granos y aparato */ teen?: boolean };
 const POLE_R = 1.9;   // radio de la vuelta a la farola: de los pies a la farola, con los brazos estirados
-export type Person3D = { /** poses que se sostienen (Keys.ts): con cuánta boca se calculan, las del gesto anterior y desde cuándo */ hold?: number; holdFrom?: number; holdAt?: number; /** gente de alrededor: cambia de postura con su propio reloj, no con la voz (Keys.asideKeys); es su número */ aside?: number; /** metros que está por encima del suelo (encima de una pila, cogido por el cuello) */ up?: number; /** cuántas veces ha salido ya este gesto en el vídeo y por dónde empieza a variar (Attitudes.ts) */ nth?: number; vs?: number; fromNth?: number; /** ahora habla el otro */ mute?: boolean; /** lo que lleva en la mano sale ahora por primera vez (o la frase lo nombra) */ newProp?: boolean; fx: number; pose: string; mood: string; prop?: string; bt: number; fromBt?: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; pole?: boolean; holds?: boolean; face?: number; outfit?: Outfit;
+export type Person3D = { /** lo que dura el plano (solo con `take`) */ bd?: number; /** un gesto que se mueve: a otra manera de hacerlo en la palabra fuerte (Keys.swapKeys) */ swap?: boolean; swapFrom?: boolean; /** poses que se sostienen (Keys.ts): con cuánta boca se calculan, las del gesto anterior y desde cuándo */ hold?: number; holdFrom?: number; holdAt?: number; /** gente de alrededor: cambia de postura con su propio reloj, no con la voz (Keys.asideKeys); es su número */ aside?: number; /** metros que está por encima del suelo (encima de una pila, cogido por el cuello) */ up?: number; /** cuántas veces ha salido ya este gesto en el vídeo y por dónde empieza a variar (Attitudes.ts) */ nth?: number; vs?: number; fromNth?: number; /** ahora habla el otro */ mute?: boolean; /** lo que lleva en la mano sale ahora por primera vez (o la frase lo nombra) */ newProp?: boolean; fx: number; pose: string; mood: string; prop?: string; bt: number; fromBt?: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; pole?: boolean; holds?: boolean; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; gaitK?: number; pair?: number; gap?: number; /** altura del hombro del otro (m) */ sh?: number; wrap?: number; dz?: number; dy?: number; knock?: number; don?: boolean; fixed?: boolean; turn?: number;
   dir?: number; from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; pauses?: number[]; hat?: string; think?: string; take?: string; belly?: BellySpec; ride?: string; poof?: number; sign?: string; mark?: boolean; pov?: boolean; sides?: { left: string; right: string; talk?: string }; pants?: string; gait?: string; fly?: string };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
@@ -3374,7 +3374,7 @@ export function soilPants(k: Kit, body: THREE.Object3D, L: Leg, R: Leg, hipY: nu
 }
 export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPair) {
   const p = POSE_ALIAS[p0.pose] ? { ...p0, pose: POSE_ALIAS[p0.pose] } : p0;
-  const e = spring(Math.max(0, p.bt) + 0.06), bt = Math.max(0, p.bt), both = (f: (A: ArmPair, s: number) => void) => { f(LA, -1); f(RA, 1); };
+  const e = (p0 as { came?: boolean }).came ? 1 : spring(Math.max(0, p.bt) + 0.06), bt = Math.max(0, p.bt), both = (f: (A: ArmPair, s: number) => void) => { f(LA, -1); f(RA, 1); };
   // Gesto sostenido con vida (21-12-2026, Luis: «mejorar la forma de los movimientos»): un brazo quieto 3 s delante parecía de maniquí.
   // Tras llegar, deriva suave sin ritmo fijo y, pasado ~1 s, baja un poco como si pesara (k = cuánto: menos si la mano está en la cara).
   const hold = (A: ArmPair, sd: number, k = 1) => { const settle = 0.12 * Math.min(1, Math.max(0, (bt - 0.9) / 1.6));
@@ -3466,9 +3466,9 @@ export function spring(bt: number): number {
   if (u >= 1.6) return 1;
   return 1 - Math.exp(-u * 4.2) * Math.cos(u * 5.2);   // muelle subamortiguado: pasa un poco y vuelve
 }
-export function rigFor(p: { pose: string; bt: number; from?: string }, t: number): [number, number, number, number, number, number] {
+export function rigFor(p: { pose: string; bt: number; from?: string; came?: boolean }, t: number): [number, number, number, number, number, number] {
   const to = rigBase(p, t);
-  if (p.from === undefined || p.from === p.pose) return to;
+  if (p.from === undefined || p.from === p.pose || p.came) return to;
   const fr = rigBase({ pose: p.from, bt: 9 }, t), e = spring(p.bt);
   return to.map((v, i) => fr[i] + (v - fr[i]) * e) as [number, number, number, number, number, number];
 }
@@ -3662,7 +3662,7 @@ export const HELD_AT = new THREE.Vector3(); let heldOn = false, heldEats = false
 export const RIGHT_HAND = new Set(["eat", "drink", "phone", "give", "grab", "write", "throw", "thumbs_up", "salute", "punch", "use"]);
 const aliasOf = (s: string) => POSE_ALIAS[s] ?? s; setPoseAlias(aliasOf);
 /** Si en este plano el cuerpo sostiene sus poses (Keys.ts). No, si se mueve de verdad: andando, montado, empujando o diciendo que sí con la cabeza; y si está cogiendo algo, cuando ya lo tiene. */
-const heldAs = (p: Person3D, mute: boolean, moving: boolean): Partial<Person3D> => { if (!has("clean_frame") || moving || p.ride) return {}; const on = (s?: string) => (s && s !== "nod" && s !== "shake_head" && HOLD_POSES.has(aliasOf(s)) ? (mute ? 0 : 0.3) : undefined); return { hold: on(String(p.pose)), holdFrom: on(p.from), holdAt: p.newProp ? GRAB_AT + 0.95 : undefined }; };
+const heldAs = (p: Person3D, mute: boolean, moving: boolean): Partial<Person3D> => { if (!has("clean_frame") || moving || p.ride) return {}; const on = (s?: string) => (s && s !== "nod" && s !== "shake_head" && HOLD_POSES.has(aliasOf(s)) ? (mute ? 0 : 0.3) : undefined); return { hold: on(String(p.pose)), holdFrom: on(p.from), swap: SWAPS.has(aliasOf(String(p.pose))) ? true : undefined, swapFrom: p.from && SWAPS.has(aliasOf(p.from)) ? true : undefined, holdAt: p.newProp && aliasOf(String(p.pose)) === "grab" ? GRAB_AT + 0.95 : undefined }; };   // solo si lo está recogiendo: con el objeto ya en la mano, el plano entero se quedaba en la pose de entrada (27-12-2026)
 /** Sin trazos de movimiento en las manos: al andar y correr los brazos se balancean todo el rato, y tumbado, sentado o colgado no se mueven deprisa. */
 const TRAIL_OFF = new Set(["walk", "run", "lie", "sit", "hang", "ready", "kneel", "write"]);
 /** De qué lado sale el signo de la cara: lejos de la mano que levanta (24-12-2026: el «#@!» le tapaba el dedo con el que señalaba). */
@@ -3905,7 +3905,7 @@ function jumpArms(bt: number): [number, number, number, number, number, number] 
   const u = (Math.max(0, bt) % 1.0);
   if (u < 0.18) { const c = Math.sin((u / 0.18) * Math.PI * 0.5); return [20 - 12 * c, 10, 20 - 12 * c, 10, 8 * c, 0]; }
   if (u < 0.78) { const a = (u - 0.18) / 0.6, up = Math.min(1, a / 0.25); return [8 + 160 * up, 10, 8 + 160 * up, 10, -12 * up, 0]; }
-  const c = (u - 0.78) / 0.22; return [168 - 80 * c, 10 + 30 * c, 168 - 80 * c, 10 + 30 * c, -12 + 16 * c, 0];
+  const c = (u - 0.78) / 0.22, d = c * c * (3 - 2 * c), k = Math.sin(c * Math.PI); return [168 - 148 * d, 10 + 34 * k, 168 - 148 * d, 10 + 34 * k, -12 + 12 * d + 9 * k, 0];   // y acaba donde empieza el salto siguiente (27-12-2026): entre bote y bote los brazos daban un tirón de 60 cm
 }
 function rigBase(p0: { pose: string; bt: number; fx?: number }, t0: number): [number, number, number, number, number, number] {
   const p = POSE_ALIAS[p0.pose] ? { ...p0, pose: POSE_ALIAS[p0.pose] } : p0;
@@ -6109,7 +6109,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
     const trav = !stOn && person && (!pair || person.path || person.dir) && !exOn && !insert ? travelWorld(b.name, { ...person, dur: person.dur ?? bd }, person.size ?? size, shot, roomT, obst) : null;
     if (has("clean_frame") && trav && person && named && !trav.toward && b.s.userData.piezas) { const L = b.s.userData.piezas as Piece[], hit = namedPieces(L, named), me = person; if (hit.length) passBy(b.s, hit, L, (q) => travelWorld(b.name, { ...me, dur: me.dur ?? bd, bt: q }, me.size ?? size, shot, roomT, obst), bd); }
     let slide = 0; if (has("clean_frame") && trav?.toward && person?.path && !person.ride) { const P = person.path, end = travelWorld(b.name, { ...person, dur: person.dur ?? bd, bt: 60 }, person.size ?? size, shot, roomT, obst); if (end && Math.abs(P[P.length - 1][0] - P[0][0]) < 0.3) slide = stepIn(siteFolk(b.s), end.X, 2 * P[P.length - 1][0] - 1, [trav.Z0, end.Z]); }
-    let hero = person;
+    let hero = person?.take ? { ...person, bd } : person;   // `bd`: la reacción exagerada vuelve a su sitio si el plano da tiempo (Keys.takeTimes)
     if (person && trav) {
       w1 = { X: trav.X, Z: trav.Z };
       const done = trav.arrived && !!person.path;
@@ -6129,7 +6129,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
     const trav2 = person2 && pair && (person2.path || person2.dir) && !insert ? travelWorld(b.name, { ...person2, dur: person2.dur ?? bd }, person?.size ?? size, shot, roomT2, obst) : null;
     // dónde va a pararse quien anda, si llega antes del corte: lo que estorbe allí se quita desde el principio del plano, no al llegar (26-12-2026: la vecina desaparecía justo cuando él se ponía a su lado)
     const goalOf = (q: Person3D | null | undefined, tr: { arrived: boolean } | null) => { if (!q?.path || !tr || tr.arrived || !has("cel_look")) return null; const g = travelWorld(b.name, { ...q, dur: q.dur ?? bd, bt: bd }, person?.size ?? size, shot, roomT, obst); return g?.arrived ? { X: g.X, Z: g.Z } : null; }, goal = goalOf(person, trav), goal2 = goalOf(person2, trav2);
-    let mate = person2;
+    let mate = person2?.take ? { ...person2, bd } : person2;
     if (person2 && trav2) { w2 = { X: trav2.X, Z: trav2.Z }; mate = { ...person2, heading: trav2.heading, dist: trav2.dist, gaitK: trav2.gaitK, pose: trav2.arrived && person2.path ? "stand" : person2.pose === "run" ? "run" : "walk" }; }
     // 21-12-2026 (Luis: «de repente aparecen dos personajes uno encima de otro»): al andar los dos (`walk`/`path`) los límites de la sala
     // podían llevarlos al MISMO punto (pasillo: los dos acababan en el centro, fundidos). Nunca a menos de PAIR_GAP, anden o no.
@@ -6277,7 +6277,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       smashObj?.update(!insert, w1.X + (hero.fx > 0.5 ? -0.85 : 0.85), w1.Z - 0.1, bt);
       if (tvObj) { tvObj.visible = !insert; const far = has("cel_look") ? 0.9 : 1.1; if (has("cel_look")) tvObj.scale.setScalar(0.94); tvObj.position.set(w1.X + (hero.fx > 0.5 ? -far : far) * (smashObj ? -1 : 1), 0, w1.Z - (has("cel_look") ? 0.72 : 0.4)); tvObj.rotation.y = (hero.fx > 0.5 ? 1 : -1) * (smashObj ? -0.35 : 0.35); }
       setTakeNear(!!person2);
-      takePass(e3.root, hero.take, hero.bt, t);   // reacciones extremas y aplastado
+      takePass(e3.root, hero.take, hero.bt, t, hero.bd);   // reacciones extremas y aplastado
       bellyPass(e3.root, insert ? undefined : hero.belly, hero.bt, t, hero.pose);   // tripa que se hincha a tragos (Belly.ts)
       if (hero.scale && !insert) {   // GIGANTE (23-12-2026, Earl y las 47 galletas): «scale» = cuántas veces su tamaño; con take «grow» crece en 1,1 s con rebote
         e3.root.scale.multiplyScalar(giantK(hero)); }
@@ -6374,7 +6374,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       if (down2) { const s2 = w1 ? Math.sign(w2.X - w1.X) || 1 : 0; if (w1) w2 = { X: w1.X + 0.8 * s2, Z: w1.Z + 0.62 }; lieAt2 = { X: w2.X, Z: w2.Z, sd: s2 ? -s2 : 1 }; setLieAcross(true); setAsleep(p2.pose === "sleep" || fxKind === "zzz"); Object.assign(LIE, { across: true, side: lieAt2.sd, yaw: 0.2, dx: 0.9, asleep: p2.pose === "sleep" || fxKind === "zzz" }); }
       const at2 = w2, held2 = heldAs(p2 as Person3D, !second, !!(trav2 && !trav2.arrived)), body2 = (dt: number) => { headsBack(e2.root); e2.pose({ ...p2, ...(second ? {} : { mute: true }), ...held2, ...(dt ? { bt: p2.bt - dt } : {}) }, t - dt, mouth2, at2.X, at2.Z); }, trail2 = !!smears && bt >= BACK_S && !insert && !person2?.ride && !TRAIL_OFF.has(aliasOf(String(p2.pose)));
       if (cleanShot() && !insert && !move && !(trav2 && !trav2.arrived) && !lying2 && !bed2 && !down2) holdMain(e2.root, `${shotKey}|${String(p2.pose)}|${p2.fx}`, (q) => { body2(p2.bt - q); hatPass(e2.root, p2.hat, q); uprightProps(e2.root, t - p2.bt + q); keepReach(e2.root, ownThing(e2.root), q < 0.1); }, [0.08, Math.min(0.9, 0.6 * bd)]); else freeMain(e2.root);
-      if (trail2) smears!.past(2, e2.root, body2); floorSpot(e2.root, insert ? null : spotKind(p2), p2.bt, body2); body2(0); if (trail2) smears!.here(2); if (lying2 || bed2) { setLieAcross(false); setAsleep(false); LIE.across = false; LIE.bed = 0; } cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t); bellyPass(e2.root, insert ? undefined : p2.belly, p2.bt, t, p2.pose); hatPass(e2.root, insert ? undefined : p2.hat, p2.bt); uprightProps(e2.root, t); HG.leadBeams(e2.root, ["walk", "run"].includes(aliasOf(String(p2.pose))), t);
+      if (trail2) smears!.past(2, e2.root, body2); floorSpot(e2.root, insert ? null : spotKind(p2), p2.bt, body2); body2(0); if (trail2) smears!.here(2); if (lying2 || bed2) { setLieAcross(false); setAsleep(false); LIE.across = false; LIE.bed = 0; } cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t, bd); bellyPass(e2.root, insert ? undefined : p2.belly, p2.bt, t, p2.pose); hatPass(e2.root, insert ? undefined : p2.hat, p2.bt); uprightProps(e2.root, t); HG.leadBeams(e2.root, ["walk", "run"].includes(aliasOf(String(p2.pose))), t);
       e2.root.rotation.z = hero?.pose === "shake" && hero.gap !== undefined && w1 && !insert ? -(Math.sign(w2.X - w1.X) || 1) * rocked("shake", hero.bt) : 0;   // le sacuden (24-12-2026)
       if (!person?.ride && person2?.ride) { const go = p2.pose === "walk" || p2.pose === "run"; ride?.update(!insert, w2.X, w2.Z, ride.push ? pushYaw : p2.turn ?? 0, p2.dist ?? (ride?.push && go ? t * 1.3 : 0), t, go); if (ride && !insert) e2.root.position.y += ride.lift; if (ride?.push && ride.grab && !insert && has("cel_look")) gripRide(e2.root, ride, ride.grab, aliasOf(String(p2.pose)), t, undefined); }
       fitSeat(seat2, e2.root, undefined, undefined, p2.pose === "stand_up");

@@ -316,6 +316,72 @@ def variant(pose: str, start: int, *, pair: bool = False, prop: str | None = Non
     return 0
 
 
+# A MITAD DE PLANO, OTRA MANERA DE HACERLO (27-12-2026): celebrar, gritar o reírse más de un segundo pasa a otra versión en una palabra fuerte (= Keys.poseKeys con `moves` y Attitudes.versionOf)
+CYCLE = {"cheer": (0, 1, 2, 3), "shrug": (0, 1, 2), "flex": (0, 2, 1), "wave": (0, 1, 2), "scream": (0, 1, 2), "laugh": (0, 1, 2), "shiver": (0, 1, 2)}
+ENTER, LEAD, ANTIC, NEAR, FIRST, FAR, SWAP = 0.55, 0.1, 0.09, 0.58, 0.14, 1.3, 1.15   # = Keys.ts
+
+
+def _hash(a: float, b: float = 0) -> float:
+    x = math.sin(a * 127.1 + b * 311.7 + 74.7) * 43758.5453
+    return x - math.floor(x)
+
+
+def swap_times(dur: float, start: float, mute: bool = False) -> list[float]:
+    """Segundos del gesto en que pasa a otra manera de hacerlo."""
+    voice = [(a - start, k) for a, k in VOICE or []]
+    at0, n, i, big, out = ENTER, 0, 0, 0.0, []
+    for _ in range(200):
+        first, at = at0 + (NEAR if n else FIRST), None
+        while i < len(voice):
+            t = voice[i][0] + (0.16 if mute else 0)
+            if t >= first and voice[i][1] >= (0.8 if mute else 0.5):
+                at = t
+                break
+            i += 1
+        h = _hash(math.floor(at0 * 30 + 0.5))
+        fill = at0 + (FAR - 0.45 * h if n else 0.72 - 0.22 * h)
+        if at is None or at > fill + 0.3:
+            at, top = fill, 0.3
+            for t, k in ([] if mute else voice):
+                if t > fill + 0.25:
+                    break
+                if t >= first and k > top:
+                    top, at = k, t
+        if at - LEAD - ANTIC > dur:
+            break
+        if at - big >= SWAP:
+            big = at
+            out.append(at - LEAD)
+        at0, n = at, n + 1
+    return out
+
+
+def swapped(pose: str, var: int, kv: int, *, pair: bool = False, mood: str | None = None) -> int:
+    """Qué versión toca tras `kv` cambios si el plano empezó con `var` (= Attitudes.versionOf)."""
+    c = CYCLE.get(pose)
+    if not c or not kv:
+        return var
+    m = POSE_MOOD.get(pose, "neutral") if mood == "neutral" else mood or "smug"
+    i0 = c.index(var) if var in c else -1
+    for j in range(len(c)):
+        v = c[(i0 + kv + j) % len(c)]
+        k = (pose, v)
+        if (pair and k in SOLO_VARIANTS) or (k in ONLY_MOODS and m not in ONLY_MOODS[k]) or m in NOT_MOODS.get(k, ()) or (v == var and j < len(c) - 1):
+            continue
+        return v
+    return var
+
+
+def acted(pose: str, dur: float, *, pair: bool = False, prop: str | None = None, first: bool = False, var: int = 0, start: float = 0.0, mood: str | None = None, mute: bool = False, swaps: bool = True) -> list[tuple[float, str, float]]:
+    """Los sonidos del gesto en el plano entero, con sus cambios de manera."""
+    cuts = [] if prop or not swaps or pose not in CYCLE else swap_times(dur, start, mute)
+    out: list[tuple[float, str, float]] = []
+    for kv in range(len(cuts) + 1):
+        a, z = cuts[kv - 1] if kv else 0.0, cuts[kv] if kv < len(cuts) else dur
+        out += [e for e in events(pose, dur, pair=pair, prop=prop, first=first, var=swapped(pose, var, kv, pair=pair, mood=mood), start=start) if a <= e[0] < z]
+    return out
+
+
 def events(pose: str, dur: float, *, pair: bool = False, prop: str | None = None, first: bool = False, var: int = 0, start: float = 0.0) -> list[tuple[float, str, float]]:
     """[(segundo del GESTO, sonido, volumen)] de un gesto que dura `dur`. `first`: el gesto acaba de empezar (no venía del beat anterior).
     `var`: qué versión del gesto se ve (`variant`). `start`: en qué segundo del vídeo empieza."""
@@ -473,7 +539,7 @@ def place(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[float, 
                 x = wheels(m["ride"], pose, z - a, 7300 + si * 53 + k * 7 + j, slow > 1, _scrolls().get(str(b.get("bg") or v.get("bg") or "").replace("toon_", "", 1), 0.0))
                 if x is not None:
                     S._place(buf, x, start + a, 1.0, pan); done += [(round(start + a + q, 2), WHEELS[m["ride"]][0]) for q in range(int(z - a) + 1)]
-            for n, (t, name, gain) in enumerate(events(pose, (z - a) + lead, pair=len(who) > 1, prop=m.get("prop"), first=prev.get(j) != pose,
+            for n, (t, name, gain) in enumerate(acted(pose, (z - a) + lead, pair=len(who) > 1, prop=m.get("prop"), first=prev.get(j) != pose, mood=m.get("mood"), mute=bool(j), swaps=not m.get("ride"),
                                                           var=variant(pose, base + nth.get(id(m), 0), pair=len(who) > 1, prop=m.get("prop"), mood=m.get("mood")), start=start + a - lead)):
                 at = a + (t - lead) * slow
                 if at < a - 0.02 or at >= z - 0.02:

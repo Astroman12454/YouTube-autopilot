@@ -283,6 +283,14 @@ def render_sound(name: str, dur: float, seed: int) -> np.ndarray:
 _prev_kit: dict[int, str] = {}
 
 
+TAKE_PREP, TAKE_STAY, TAKE_LEAST = 0.1, 1.0, 1.45   # = Keys.takeTimes
+
+
+def take_back(long: float) -> float | None:
+    """Segundo del plano en que los ojos o la mandíbula vuelven a su sitio; None si el plano es corto y el corte llega con ellos fuera."""
+    return min(TAKE_PREP + TAKE_STAY, long - 0.4) if long >= TAKE_LEAST else None
+
+
 def boing(seed: int = 0) -> np.ndarray:
     """Muelle de dibujos (vuelve a su forma tras aplastarse): seno con vibrato que baja, 0,45 s."""
     n = int(SR * 0.45); tt = np.arange(n) / SR
@@ -600,16 +608,20 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                     place(_fade(S.whoosh(sd0 + 9, 1.0)), at + 0.2, 0.3)
                 elif tk == "bighead":
                     place(boing(sd0 + 2), at, 0.4)
+                if tk in ("eyes_pop", "jaw_drop", "heart_eyes", "money_eyes"):   # se encoge, ¡fuera!, y si el plano da tiempo vuelve a su sitio (= Keys.takeTimes)
+                    bs = v.get("beats") or []; long = (float(bs[k + 1].get("at", dur)) if k + 1 < len(bs) else dur) - at; back = take_back(long)
+                    if back is not None and tk in ("eyes_pop", "jaw_drop"):
+                        place(boing(sd0 + 4), at + back + 0.04, 0.16)
                 if tk == "eyes_pop":
-                    place(S.hit(sd0) * 0.4, at + 0.02, 0.4); place(S.ping(sd0), at + 0.05, 0.25)
+                    place(S.hit(sd0) * 0.4, at + 0.1, 0.4); place(S.ping(sd0), at + 0.13, 0.25)
                 elif tk == "jaw_drop":
-                    place(_fade(S.whoosh(sd0, 0.4)), at, 0.4); place(S.hit(sd0) * 0.6, at + 0.35, 0.45)
+                    place(_fade(S.whoosh(sd0, 0.4)), at + 0.06, 0.4); place(S.hit(sd0) * 0.6, at + 0.27, 0.45)
                 elif tk == "steam":
                     place(_fade(S.hiss(int(S.SR * 1.2), sd0)), at + 0.05, 0.25)
                 elif tk == "flat":
                     place(S.hit(sd0), at + 0.03, 0.6); place(boing(sd0), at + 0.8, 0.45)
                 elif tk in ("heart_eyes", "money_eyes"):
-                    place(S.sparkle(sd0), at + 0.05, 0.3)
+                    place(S.sparkle(sd0), at + 0.12, 0.3)
             if b.get("bg") == "storm" or (k == 0 and v.get("bg") == "storm"):
                 place(_fade(render_sound("rain", min(dur - at, 6.0), si * 7 + k)), at, 0.35); place(render_sound("thunder", 2.5, si * 9 + k), at + 0.4, 0.5)
             for j, g in enumerate(gs):

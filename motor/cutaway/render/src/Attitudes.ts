@@ -83,7 +83,7 @@ const SAYS: Say[] = [
 
 /** ¿De quién es la mano que descansa? Cambia con el plano. */
 const flipOf = (h: H, seed: number) => (h.p.fx !== undefined && h.p.fx < 0.42 ? 1 : h.p.fx !== undefined && h.p.fx > 0.58 ? -1 : hash(seed, 3) < 0.5 ? 1 : -1);   // con alguien o algo al lado, la mano libre es la de ese lado
-type Extra = { mute?: boolean; ride?: string; pole?: boolean; sign?: string; lights?: boolean; belly?: unknown; pants?: string; nth?: number; vs?: number; rocco?: boolean };
+type Extra = { /** en qué cambio grande de pose va (Keys.ts) */ kv?: number; /** ya puesto: del paso desde el gesto anterior se encarga Body.blended */ came?: boolean; mute?: boolean; ride?: string; pole?: boolean; sign?: string; lights?: boolean; belly?: unknown; pants?: string; nth?: number; vs?: number; rocco?: boolean };
 const extra = (h: H) => h.p as H["p"] & Extra;
 /** ¿Puede tener postura propia? No si lleva algo grande, va en algo o sujeta un cartel. Con la puerta en la mano (`holds`), sí: cambia el peso y la otra mano hace lo suyo. */
 const tied = (p: H["p"] & Extra) => !!(p.ride || p.pole || p.sign || p.lights || p.pants || p.belly || p.nib), busy = (h: H) => tied(extra(h)) || !!h.q.big;
@@ -95,8 +95,10 @@ function pick(h: H, seed: number, win: number): Stance | "crossed" {
   return s;
 }
 /** La postura de este instante, con el paso de una a la siguiente. */
+/** La entrada propia de un gesto (`s` segundos), que sobra cuando el paso desde el anterior ya lo lleva Body.blended. */
+const inK = (h: H, s: number) => (extra(h).came ? 1 : sm(h.bt / s));
 function stanceNow(h: H) {
-  const seed = (extra(h).vs ?? 0) * 7 + (extra(h).nth ?? 0) * 13 + (seedOf(h.p.fx, h.t - h.p.bt) % 997), win = Math.floor(h.bt / STANCE_S), u = sm((h.bt - win * STANCE_S) / 0.46);
+  const seed = (extra(h).vs ?? 0) * 7 + (extra(h).nth ?? 0) * 13 + (seedOf(h.p.fx, h.t - h.p.bt) % 997), kv = extra(h).kv, win = kv ?? Math.floor(h.bt / STANCE_S), u = kv !== undefined || extra(h).came && win === 0 ? 1 : sm((h.bt - win * STANCE_S) / 0.46);   // con la pose sostenida, cada cambio grande es otra postura, y del paso de una a otra se encarga Body.heldPose
   return { seed, sd: flipOf(h, seed), now: pick(h, seed, win), was: win > 0 && u < 1 ? pick(h, seed, win - 1) : null, u, win };
 }
 /** Cuerpo de la postura (antes de plantar los pies): cadera, giro y tronco. Devuelve cuánto se echa la cadera. */
@@ -108,7 +110,7 @@ export function attitudeBody(h: H): { dx: number; dy: number; bend: number; side
 }
 /** Las manos de la postura, y las que salen a hablar. */
 export function attitudeHands(h: H, ps: string): boolean {
-  if (!has("cel_look") || busy(h)) return false; const { q, bt, p } = h, { seed, sd, now, was, u } = stanceNow(h), cue = cueArms(bt, p.cues as [number, string][] | undefined)?.e ?? 0, K = sm(bt / 0.24) * (1 - Math.max(0, Math.min(1, cue)));
+  if (!has("cel_look") || busy(h)) return false; const { q, bt, p } = h, { seed, sd, now, was, u } = stanceNow(h), cue = cueArms(bt, p.cues as [number, string][] | undefined)?.e ?? 0, K = inK(h, 0.24) * (1 - Math.max(0, Math.min(1, cue)));
   const door = !!p.holds, inHand = door || (!!p.prop && q.inLeft !== undefined), propSd = !door && q.inLeft ? -1 : 1, armOf = (s: number): Arm => (s < 0 ? q.LA : q.RA);
   // gesto al hablar: el último golpe de la frase que ha empezado
   let say: Say | null = null, w = 0, su = 0;
@@ -130,6 +132,12 @@ export function freeHand(h: H, ps: string) {
   if (x < 0.5) { put(A, s, HIP, k); grip(A, "fist"); } else if (x < 0.75) put(A, s, BENT, k, [0, 0.02 * Math.sin(h.t * 3), 0]);
 }
 
+/** CON ALGO EN UNA MANO, LA OTRA TAMBIÉN CAMBIA (27-12-2026): asustado con la vela en la mano, la otra se quedaba en la barbilla todo el plano. Se la lleva a la cabeza, al pecho, la abre. */
+const FREE_KEYS: Record<string, (Spot | "head")[]> = { recoil: ["head", S([0.62, 0.5, 0.32], OPEN, "open"), S([0.02, 0.42, 0.3], [0.9, -0.7, 0.1], "claw")], give: [S([0.6, 0.42, 0.32], OPEN, "open"), HIP, S([0.02, 0.42, 0.3], [0.9, -0.7, 0.1], "flat")], /* a alguien que está al lado: la otra mano a la cadera o al pecho, nunca encima de él */ give_to: [HIP, S([0.02, 0.42, 0.3], [0.9, -0.7, 0.1], "flat")], /* «ni idea»: se rasca la cabeza, la abre otra vez, a la cadera */ shrug: ["head", S([0.62, 0.5, 0.32], OPEN, "open"), HIP] };
+export function freeKey(h: H, ps: string) {
+  const kv = extra(h).kv ?? 0, L = FREE_KEYS[h.p.pair !== undefined && h.p.gap !== undefined && ps === "give" ? "give_to" : ps]; if (!kv || !L || !h.p.prop || h.q.inLeft === undefined || busy(h)) return; const s = h.q.inLeft ? 1 : -1, A = arm(h, s), q = L[(kv - 1) % L.length];
+  if (q === "head") { handTo(A, at(h.q, s * 0.34, 0.47, 0.14), s, 1, V(1, 0.12, -0.12)); grip(A, "claw"); } else { put(A, s, q, 1); grip(A, q.g); }
+}
 // ------------------------------------------------------------------ otras maneras de hacer los gestos más repetidos
 /** Lo que el gesto le hace al cuerpo: cadera a un lado y hacia abajo, y rodilla floja (`bend`) de la pierna que NO carga (`side` = la que carga). */
 export type Move = { dx?: number; dy?: number; bend?: number; side?: number };
@@ -185,14 +193,14 @@ export const VARIANTS: Record<string, Variant[]> = {
     { body: (h) => { const { q } = h, s = toward(h), k = Math.min(1, Math.max(0, h.bt) / 0.2), w = Math.sin(h.bt * 13) * Math.exp(-h.bt * 0.7), F = s > 0 ? q.R : q.L; still(q); if (alone(h)) q.body.rotation.y += s * 0.42 * k; F.hip.rotation.x = (-1.15 + 0.12 * w) * k; F.knee.rotation.x = (1.05 + 0.2 * w) * k; q.torso.rotation.x = -0.27 * k; q.torso.rotation.z = -s * 0.12 * k + 0.05 * w; q.head.rotation.x += 0.12 * k; return { dx: -s * 0.05 * k, dy: 0.03 * k }; },
       hands: (h) => { const s = toward(h), k = Math.min(1, Math.max(0, h.bt) / 0.2), w = Math.exp(-h.bt * 0.7), a = h.bt * 13; put(arm(h, s), s, S([0.62, 0.66 + 0.16 * Math.sin(a) * w, 0.36 + 0.1 * Math.cos(a) * w], [1, -0.5, -0.2], "open"), k); put(arm(h, -s), -s, S([0.72, 0.8 - 0.16 * Math.sin(a + 0.7) * w, 0.02 + 0.1 * Math.cos(a) * w], [1, -0.4, -0.3], "open"), k); grip(arm(h, s), "open"); grip(arm(h, -s), "open"); } },
     // MANOS A LA CABEZA: se agarra la gorra, se dobla hacia atrás y no se lo puede creer
-    { body: (h) => { const { q } = h, k = sm(h.bt / 0.18), n = Math.sin(h.bt * 6.2) * sm((h.bt - 0.4) / 0.25) * (0.5 + 0.5 * Math.abs(Math.sin(h.bt * 0.9))); q.torso.rotation.x = -0.17 * k; q.torso.rotation.z = tremble(h.t, 0.008, 45); q.head.rotation.y += 0.2 * n; return { dx: 0.03 * n, dy: (0.06 + 0.025 * Math.abs(Math.sin(h.bt * 3.1))) * k, bend: 0.24 * k, side: -1 }; },
-      hands: (h) => { const k = sm(h.bt / 0.18), r = 0.012 * Math.sin(h.t * 33); for (const s of [-1, 1]) { handTo(arm(h, s), at(h.q, s * 0.36, 0.44 + r * s, 0.17), s, k, V(1, 0.12, -0.15)); grip(arm(h, s), "claw"); } } },
+    { body: (h) => { const { q } = h, k = inK(h, 0.18), n = Math.sin(h.bt * 6.2) * sm((h.bt - 0.4) / 0.25) * (0.5 + 0.5 * Math.abs(Math.sin(h.bt * 0.9))); q.torso.rotation.x = -0.17 * k; q.torso.rotation.z = tremble(h.t, 0.008, 45); q.head.rotation.y += 0.2 * n; return { dx: 0.03 * n, dy: (0.06 + 0.025 * Math.abs(Math.sin(h.bt * 3.1))) * k, bend: 0.24 * k, side: -1 }; },
+      hands: (h) => { const k = inK(h, 0.18), r = 0.012 * Math.sin(h.t * 33); for (const s of [-1, 1]) { handTo(arm(h, s), at(h.q, s * 0.36, 0.44 + r * s, 0.17), s, k, V(1, 0.12, -0.15)); grip(arm(h, s), "claw"); } } },
     // SE LLEVA LA MANO AL PECHO, se tambalea y busca dónde apoyarse
-    { body: (h) => { const { q } = h, s = toward(h), k = sm(h.bt / 0.18), w = Math.sin(h.bt * 6.4) * Math.exp(-h.bt * 0.6); if (alone(h)) q.body.rotation.y += s * 0.2 * k; q.torso.rotation.z = -s * 0.06 * k + 0.13 * w; q.torso.rotation.x = -0.12 * k + 0.05 * w; q.head.rotation.z += 0.09 * w; return { dx: 0.09 * w, dy: (0.05 + 0.04 * Math.abs(w)) * k, bend: 0.4 * k, side: s }; },
-      hands: (h) => { const s = toward(h), k = sm(h.bt / 0.18), w = Math.exp(-h.bt * 0.35), b = 0.02 * Math.max(0, Math.sin(h.bt * 8.6)); put(arm(h, -s), -s, S([0.0, 0.42, 0.3 + b], [0.9, -0.7, 0.1], "claw"), k); put(arm(h, s), s, S([0.72 + 0.07 * Math.sin(h.bt * 8) * w, 0.5 + 0.1 * Math.sin(h.bt * 10.5) * w, 0.2], [0.7, -0.9, -0.2], "open"), k); grip(arm(h, -s), "claw"); grip(arm(h, s), "open"); } },
+    { body: (h) => { const { q } = h, s = toward(h), k = inK(h, 0.18), w = Math.sin(h.bt * 6.4) * Math.exp(-h.bt * 0.6); if (alone(h)) q.body.rotation.y += s * 0.2 * k; q.torso.rotation.z = -s * 0.06 * k + 0.13 * w; q.torso.rotation.x = -0.12 * k + 0.05 * w; q.head.rotation.z += 0.09 * w; return { dx: 0.09 * w, dy: (0.05 + 0.04 * Math.abs(w)) * k, bend: 0.4 * k, side: s }; },
+      hands: (h) => { const s = toward(h), k = inK(h, 0.18), w = Math.exp(-h.bt * 0.35), b = 0.02 * Math.max(0, Math.sin(h.bt * 8.6)); put(arm(h, -s), -s, S([0.0, 0.42, 0.3 + b], [0.9, -0.7, 0.1], "claw"), k); put(arm(h, s), s, S([0.72 + 0.07 * Math.sin(h.bt * 8) * w, 0.5 + 0.1 * Math.sin(h.bt * 10.5) * w, 0.2], [0.7, -0.9, -0.2], "open"), k); grip(arm(h, -s), "claw"); grip(arm(h, s), "open"); } },
     // SE DA LA VUELTA Y SE TAPA con los antebrazos, una rodilla arriba; luego asoma la cara
-    { solo: true, body: (h) => { const { q } = h, s = toward(h), k = sm(h.bt / 0.17), pk = sm((h.bt - 0.95) / 0.18), F = s > 0 ? q.R : q.L; still(q); q.body.rotation.y -= s * 0.5 * k; F.hip.rotation.x = -1.0 * k * (1 - 0.6 * pk); F.knee.rotation.x = 1.2 * k * (1 - 0.6 * pk); q.torso.rotation.x = 0.1 * k; q.torso.rotation.z = tremble(h.t, 0.012, 47); q.head.rotation.y += s * (0.42 * pk - 0.1) * k; q.head.rotation.x += 0.06 * k * (1 - pk); return { dx: -s * 0.05 * k, dy: 0.03 * k }; },
-      hands: (h) => { const s = toward(h), k = sm(h.bt / 0.17), pk = sm((h.bt - 0.95) / 0.18), r = tremble(h.t, 0.01, 41); put(arm(h, s), s, S([0.4 + r, 0.92 - 0.26 * pk, 0.4], [0.9, -1, 0], "open"), k); put(arm(h, -s), -s, S([-0.16, 0.76 - 0.24 * pk + r, 0.5], [0.6, -1, 0.2], "open"), k); palmTo(h.q, arm(h, s), "open", V(s * 0.6, 0, 0.8)); palmTo(h.q, arm(h, -s), "open", V(s * 0.6, 0, 0.8)); } },
+    { solo: true, body: (h) => { const { q } = h, s = toward(h), k = inK(h, 0.17), pk = sm((h.bt - 0.95) / 0.18), F = s > 0 ? q.R : q.L; still(q); q.body.rotation.y -= s * 0.5 * k; F.hip.rotation.x = -1.0 * k * (1 - 0.6 * pk); F.knee.rotation.x = 1.2 * k * (1 - 0.6 * pk); q.torso.rotation.x = 0.1 * k; q.torso.rotation.z = tremble(h.t, 0.012, 47); q.head.rotation.y += s * (0.42 * pk - 0.1) * k; q.head.rotation.x += 0.06 * k * (1 - pk); return { dx: -s * 0.05 * k, dy: 0.03 * k }; },
+      hands: (h) => { const s = toward(h), k = inK(h, 0.17), pk = sm((h.bt - 0.95) / 0.18), r = tremble(h.t, 0.01, 41); put(arm(h, s), s, S([0.4 + r, 0.92 - 0.26 * pk, 0.4], [0.9, -1, 0], "open"), k); put(arm(h, -s), -s, S([-0.16, 0.76 - 0.24 * pk + r, 0.5], [0.6, -1, 0.2], "open"), k); palmTo(h.q, arm(h, s), "open", V(s * 0.6, 0, 0.8)); palmTo(h.q, arm(h, -s), "open", V(s * 0.6, 0, 0.8)); } },
   ],
   shrug: [
     // GRANDE: brazos abiertos del todo, palmas al cielo y la cabeza ladeada
@@ -294,7 +302,7 @@ export const VARIANTS: Record<string, Variant[]> = {
     { body: (h) => { const { q } = h, k = Math.min(1, h.e), c = h.bt % 3.3, w = sm((c - 0.85) / 0.22) * (1 - sm((c - 2.35) / 0.25)); q.torso.rotation.x += (-0.05 + 0.1 * w) * k; q.head.rotation.x += 0.15 * w * k; q.head.rotation.z -= 0.05 * w * k; return { dx: -0.06 * k, bend: 0.32 * k, side: 1 }; },
       hands: (h) => { const k = Math.min(1, h.e), c = h.bt % 3.3, w = sm((c - 0.85) / 0.22) * (1 - sm((c - 2.35) / 0.25)), tp = c > 1.15 && c < 2.2 ? Math.max(0, Math.sin((c - 1.15) * 18)) : 0; crossArms(h.q.LA, h.q.RA, k); if (w > 0) { put(h.q.LA, -1, S([-0.02, 0.36, 0.42], [1, -0.45, 0], "fist"), w * k); put(h.q.RA, 1, S([0.0, 0.52 - 0.06 * tp, 0.46], [0.8, -0.9, 0], "one"), w * k); if (w > 0.5) { grip(h.q.LA, "fist"); grip(h.q.RA, "one"); } } } },
     // «¡HUM!»: se gira con la barbilla alta… y mira de reojo
-    { solo: true, body: (h) => { const { q } = h, s = toward(h), k = sm(h.bt / 0.3), g = bell(h.bt % 3.1, 1.4, 2.4); q.body.rotation.y -= s * 0.42 * k; q.head.rotation.y -= s * (0.18 - 0.62 * g) * k; q.head.rotation.x -= 0.11 * k * (1 - 0.6 * g); q.torso.rotation.x = -0.06 * k; return { dx: s * 0.05 * k, dy: 0.04 * bell(h.bt, 0, 0.3), bend: 0.28 * k, side: -s }; },
+    { solo: true, body: (h) => { const { q } = h, s = toward(h), k = inK(h, 0.3), g = bell(h.bt % 3.1, 1.4, 2.4); q.body.rotation.y -= s * 0.42 * k; q.head.rotation.y -= s * (0.18 - 0.62 * g) * k; q.head.rotation.x -= 0.11 * k * (1 - 0.6 * g); q.torso.rotation.x = -0.06 * k; return { dx: s * 0.05 * k, dy: 0.04 * bell(h.bt, 0, 0.3), bend: 0.28 * k, side: -s }; },
       hands: (h) => { crossArms(h.q.LA, h.q.RA, Math.min(1, h.e)); } },
   ],
   cover: [
@@ -330,8 +338,18 @@ export const VARIANTS: Record<string, Variant[]> = {
       hands: (h) => { const k = Math.min(1, h.e), w = 0.03 * Math.sin(h.bt * 6); handTo(h.q.RA, at(h.q, 0.24 + w, 0.24, 0.42), 1, k, V(0.6, -1, 0.1)); grip(h.q.RA, "one"); put(h.q.LA, -1, S([-0.04, 0.2, 0.3], [1, -0.2, 0.1], "flat"), k); grip(h.q.LA, "flat"); } },
   ],
 };
+/** EN EL MISMO PLANO, OTRA MANERA DE HACERLO (27-12-2026, Luis: «sigue mejorando animaciones»). El susto, la mano en la cara o los brazos cruzados eran una foto de dos segundos: ahora, en la palabra fuerte pasa a otra
+ *  versión del mismo gesto (del pecho a la cabeza, de taparse los ojos a pellizcarse la nariz). El orden de cada uno; 0 es la de siempre. Los que señalan o saludan a alguien no cambian: ahí el gesto dice algo. */
+export const CYCLE: Record<string, number[]> = { recoil: [0, 3, 4, 1], facepalm: [0, 1, 2], think: [0, 1], cross_arms: [0, 2, 1], cover: [0, 1, 2], plead: [0, 2], thumbs_up: [0, 1],
+  /* los que se mueven (Keys.SWAPS) */ cheer: [0, 1, 2, 3], shrug: [0, 1, 2], flex: [0, 2, 1], wave: [0, 1, 2], scream: [0, 1, 2], laugh: [0, 1, 2], shiver: [0, 1, 2] };
 /** Qué versión del gesto toca en este plano (null = la de siempre). */
 function versionOf(p: H["p"] & Extra, ps: string, now: string, t: number): Variant | null {
+  const L = VARIANTS[ps], first = firstOf(p, ps, now, t), C = p.kv ? CYCLE[ps] : undefined; if (!C || !L || p.prop || tied(p) || first?.whole) return first; /* de rodillas no se levanta y se arrodilla en cada palabra */ const m0 = (p as { mood0?: string }).mood0 ?? p.mood, md = m0 && m0 !== "neutral" ? m0 : now, i0 = C.indexOf(first ? L.indexOf(first) + 1 : 0);
+  for (let j = 0; j < C.length; j++) { const v = C[(((i0 + p.kv! + j) % C.length) + C.length) % C.length], q = v ? L[v - 1] : null; if (q && (q.solo && p.pair !== undefined || q.only && !q.only.includes(md) || q.not?.includes(md))) continue; if (q === first && j < C.length - 1) continue; return q; }
+  return first;
+}
+/** Con cuál empieza el plano. */
+function firstOf(p: H["p"] & Extra, ps: string, now: string, t: number): Variant | null {
   const L = VARIANTS[ps]; if (!L || !has("cel_look") || p.prop || tied(p)) return null; const n = L.length + 1, m0 = (p as { mood0?: string }).mood0 ?? p.mood, md = m0 && m0 !== "neutral" ? m0 : now;   // el ánimo del plano, no el de cada palabra: la versión no cambia a mitad
   const start = p.nth !== undefined ? (p.vs ?? 0) + p.nth : Math.floor(hash(seedOf(p.fx, t - p.bt) % 983, 17) * n);
   for (let i = 0; i < n; i++) { const v = (start + i) % n; if (v === 0) return null; const q = L[v - 1]; if (q.solo && p.pair !== undefined || q.only && !q.only.includes(md) || q.not?.includes(md)) continue; return q; }

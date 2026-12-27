@@ -1,13 +1,14 @@
 import * as THREE from "three";
 import { has } from "./upgrades";
 import { envelope, hits, seedOf } from "./Natural";
+import { TAKE_OUT, takeTimes } from "./Keys";
 
 type Eyes = {
   x: number; y: number; rx: number; ry: number;
   iris: string; brow: string; thickness: number; dark?: boolean;   // `dark`: antifaz oscuro (Rocco): las líneas van en claro
   lashes?: boolean;   // pestañas que salen de la esquina de fuera del ojo y se mueven con el párpado (26-12-2026; antes, tres rayitas sueltas entre el ojo y la ceja)
 };
-type Cue = { pose: string; mood: string; bt: number; fx: number; glance?: string; pauses?: number[]; take?: string };
+type Cue = { pose: string; mood: string; bt: number; fx: number; glance?: string; pauses?: number[]; take?: string; /** lo que dura el plano: la reacción exagerada vuelve a su sitio (Cartoon.takeTimes) */ bd?: number; /** segundos desde que empezó a cambiar de pose (Body.heldPose) */ kx?: number; /** y cuándo cambia, los de alrededor de ahora (Keys.changesNear) */ kb?: number[]; /** en qué cambio de pose va, y si tiene a alguien al lado o solo escucha */ kn?: number; pair?: number; mute?: boolean };
 
 /** Levanta dos casquetes en la misma superficie UV que ya sigue la cabeza.
  * Solo al construirla. La nariz, la boca y los límites de la cara quedan intactos. */
@@ -111,8 +112,10 @@ export function gaze({ pose, mood, bt, fx }: Cue, t: number) {
   // 4 fotogramas (medio, cerrado, cerrado, medio). Nunca en el primer segundo del plano (portada y reacción al corte).
   // 20-12-2026 (Luis: «naturalidad»): además, un parpadeo justo al acabar cada frase, como hace la gente en las pausas (gestures.py)
   const ps = (arguments[0] as Cue).pauses;
-  const atPause = ps?.some((s) => { const f = Math.floor((bt - s - 0.05) * 30); return f >= 0 && f < 4; }) ? 1 : 0;
-  const blink = Math.max(blinkAt(t, fx, ps?.map((s) => s + 0.05 + t - bt)), atPause) * ease((bt - 1.0) / 0.06);
+  const kb = (arguments[0] as Cue).kb, busyAt = (s: number, w: number) => !!kb?.some((q) => Math.abs(q - s) < w);   // ya parpadea al cambiar de postura: dos seguidos son un tic
+  const atPause = ps?.some((s) => { const f = Math.floor((bt - s - 0.05) * 30); return f >= 0 && f < 4 && !busyAt(s + 0.05, 0.42); }) ? 1 : 0;
+  const kx = (arguments[0] as Cue).kx, flick = kx !== undefined && kx > -0.02 && kx < 0.1 ? 1 : 0;   // al cambiar de pose, parpadea (27-12-2026): es lo que hace cualquiera al mover la cabeza, y en un dibujo tapa el fotograma de en medio
+  const blink = Math.max(Math.max(blinkAt(t, fx, ps || kb ? [...(ps ?? []).map((s) => s + 0.05 + t - bt), ...(kb ?? []).map((s) => s + t - bt)] : undefined), atPause) * ease((bt - 1.0) / 0.06), flick);
   const reaction = 1 - ease(bt / 0.34);
   const sc = fear || point || think ? { x: 0, y: 0 } : saccade(bt, fx * 97), sk = ease((bt - 0.6) / 0.1);   // nunca en el primer medio segundo
   // Mirada viva (19-12-2026): el motor le dice a dónde mirar (al otro personaje, a lo que cae, a cámara en el remate)
@@ -130,6 +133,10 @@ export function gaze({ pose, mood, bt, fx }: Cue, t: number) {
     lift: fear ? 5 + 4 * reaction : 3 * reaction,
   };
 }
+
+/** LA MIRADA AL PÚBLICO (27-12-2026): con alguien al lado le miraba a él todo el plano, y lo que cuenta te lo cuenta a ti. Como en una comedia de dibujos: en una palabra fuerte se vuelve hacia la cámara y en la
+ *  siguiente, otra vez hacia el otro (el parpadeo del cambio tapa el salto). Solo el que habla; devuelve cuánto queda de la mirada de lado. */
+export const usLook = (p: Cue): number => (p.kn && p.kn % 2 === 1 && p.pair !== undefined && !p.mute && (p.glance === "left" || p.glance === "right") ? 0.12 : 1);
 
 /** OJOS QUE ACTÚAN (25-12-2026, Luis: «que parezca una serie de dibujos… hasta el más mínimo detalle»): en una serie los ojos hacen la mitad del gesto —apretados al gritar o al
  *  frotárselos, dos arcos al reírse, cerrados al besar, un guiño con el pulgar— y aquí seguían abiertos como platos hicieran lo que hicieran las manos.
@@ -156,10 +163,11 @@ function browStroke(c: CanvasRenderingContext2D, eyes: Eyes, k = 1) {
 
 /** Textura sobre el relieve. El recorte del párpado conserva redondos iris y reflejos al cerrar. */
 export function drawEyes(c: CanvasRenderingContext2D, eyes: Eyes, p: Cue, t: number, speech: number) {
-  const { mood } = p, { x: x0, y, aperture, iris, lift } = gaze(p, t), x = SIDE ? Math.max(-11, Math.min(11, x0 + 17 * SIDE)) : x0;
+  const { mood } = p, { x: x0, y, aperture, iris, lift } = gaze(p, t), toUs = usLook(p), x = (SIDE ? Math.max(-11, Math.min(11, x0 + 17 * SIDE)) : x0) * toUs;
   const fear = mood === "scared" || mood === "shock";
   const pop = fear && has("cartoon_face") ? 1 + 0.14 * Math.max(0, Math.sin(t * 13)) : 1;
   const act = has("cel_look") && !ASLEEP ? ACT(p, t) : null, wide = act?.wide ?? 0;
+  const tk = p.take && TAKE_OUT.has(p.take) ? takeTimes(p.bt, p.bd, p.take) : null, took = tk && (!has("clean_frame") || tk.out > 0.04) ? p.take : undefined;   // `took`: lo que tiene fuera de la cara ahora mismo (Keys.takeTimes)
   const rx = (eyes.rx + (mood === "shock" ? 4 : mood === "stoned" ? 3 : 0)) * (1 + 0.14 * wide);
   const ry = (eyes.ry + (mood === "shock" ? 6 : 0)) * aperture * (1 + 0.3 * wide);
   const oval = (cx: number, cy: number, w: number, h: number, color: string) => {
@@ -172,15 +180,15 @@ export function drawEyes(c: CanvasRenderingContext2D, eyes: Eyes, p: Cue, t: num
     c.lineCap = "round"; c.strokeStyle = "#191722"; c.lineWidth = 6;
     // Ojos saltones (Luis, 22-12-2026: «se separan los ojos del cuerpo, pero debajo sigue teniendo ojos y queda raro»): mientras los
     // ojos de `take: eyes_pop` están fuera, en la cara quedan las cuencas vacías, no un segundo par de ojos mirando.
-    const shut = p.pose === "ears" && p.bt > 0.1 ? 1 : p.take === "eyes_pop" || p.take === "money_eyes" || p.take === "heart_eyes" || act?.only && act.only !== side ? 0 : act?.shut ?? 0;
+    const shut = p.pose === "ears" && p.bt > 0.1 || tk?.shut ? 1 : took === "eyes_pop" || took === "money_eyes" || took === "heart_eyes" || act?.only && act.only !== side ? 0 : act?.shut ?? 0;
     if (shut >= 2) {   // de risa o de gusto, hacia arriba; en calma, hacia abajo
       const u = shut === 2 ? 1 : -1, y0 = eyes.ry * (u > 0 ? 0.3 : 0.02); c.lineWidth = 9; c.strokeStyle = eyes.dark ? "#f7f3ea" : "#191722"; c.beginPath(); c.moveTo(-rx * 0.86, y0); c.quadraticCurveTo(0, y0 - u * eyes.ry * (u > 0 ? 1.15 : 0.72), rx * 0.86, y0); c.stroke(); if (eyes.lashes) lashFan(c, rx * 0.9, 0, side, y0);
       c.beginPath(); if (mood === "sad" || mood === "cry" || mood === "scared") { c.moveTo(-20, -eyes.ry - 8 + side * 7); c.quadraticCurveTo(0, -eyes.ry - 16, 20, -eyes.ry - 8 - side * 7); } else { c.moveTo(-20, -eyes.ry - 11); c.quadraticCurveTo(0, -eyes.ry - 23, 20, -eyes.ry - 11); } browStroke(c, eyes);
       c.restore(); continue; }
     if (shut === 1) {   // «IT'S LOUD»: ojos apretados, > <
       c.lineWidth = 10; c.strokeStyle = eyes.dark ? "#f7f3ea" : "#191722"; c.lineJoin = "round"; c.beginPath(); c.moveTo(side * rx * 0.72, -eyes.ry * 0.46); c.lineTo(-side * rx * 0.62, eyes.ry * 0.08); c.lineTo(side * rx * 0.72, eyes.ry * 0.56); c.stroke(); c.restore(); continue; }
-    if (p.take === "eyes_pop") { oval(0, 0, rx * 0.92, (eyes.ry + 4) * 0.92, "#3a2230"); c.stroke(); c.restore(); continue; }
-    if (p.take === "money_eyes" || p.take === "heart_eyes") { oval(0, 0, rx, ry, "#f7f3ea"); c.stroke(); c.restore(); continue; }   // debajo del dólar o del corazón, solo el blanco del ojo
+    if (took === "eyes_pop") { oval(0, 0, rx * 0.92, (eyes.ry + 4) * 0.92, "#3a2230"); c.stroke(); c.restore(); continue; }
+    if (took === "money_eyes" || took === "heart_eyes") { oval(0, 0, rx, ry, "#f7f3ea"); c.stroke(); c.restore(); continue; }   // debajo del dólar o del corazón, solo el blanco del ojo
     const ryS = mood === "disgust" && side === 1 ? ry * 0.45 : ry;   // asco: un ojo entornado
     if (eyes.lashes) lashFan(c, rx, ryS, side);
     if (ryS > 3) {

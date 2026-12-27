@@ -115,7 +115,7 @@ console.log(JSON.stringify({ laugh: [at("laugh", 0.05)?.shut ?? 0, at("laugh", 1
     for pose, i, seen in d["own"]:   # ninguna versión los deja cerrados todo el rato: el público tiene que verle los ojos
         assert seen[0] == 0 and seen.count(0) >= 0.2 * len(seen), (pose, i, seen)
     eyes = (SRC / "ClayEyes.ts").read_text(encoding="utf-8")
-    assert 'p.take === "eyes_pop"' in eyes and "act?.only && act.only !== side" in eyes   # con los ojos fuera o con dólares, no se cierran; el guiño, uno solo
+    assert 'took === "eyes_pop"' in eyes and "act?.only && act.only !== side" in eyes   # con los ojos fuera o con dólares, no se cierran; el guiño, uno solo
 
 
 @needs_node

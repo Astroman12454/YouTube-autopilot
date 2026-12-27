@@ -156,7 +156,7 @@ def test_un_objeto_de_mano_que_no_existe_se_rechaza():
 
 
 def test_no_parpadea_dos_veces_seguidas(js):
-    src = (RENDER / "src/ClayEyes.ts").read_text(encoding="utf-8"); assert "taken?.some((q) => Math.abs(q - s) < 0.55)" in src and "blinkAt(t, fx, ps?.map(" in src
+    src = (RENDER / "src/ClayEyes.ts").read_text(encoding="utf-8"); assert "taken?.some((q) => Math.abs(q - s) < 0.55)" in src and "blinkAt(t, fx, ps || kb ?" in src
 
 
 # ---------------------------------------------------------------- parpadeos y saltos en un vídeo hecho

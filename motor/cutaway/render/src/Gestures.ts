@@ -66,6 +66,23 @@ export function blendArm(A: Arm, sd: number, from: ArmShot, bt: number) {
   if (a > 0) { A.sh.quaternion.slerp(from.sh, a); A.el.quaternion.slerp(from.el, a); stretchArm(A, mix(s, from.s, a), mix(f, from.f, a)); }
   if (b > 0) { A.sh.quaternion.slerp(to.sh, b); A.el.quaternion.slerp(to.el, b); stretchArm(A, mix(s, to.s, b), mix(f, to.f, b)); }
 }
+/** Lleva la mano hasta `to` girando el brazo entero desde el hombro, sin tocar el codo ni la muñeca: lo que lleva en la mano no se vuelca. Solo para arrimar unos centímetros. */
+export function nudgeHand(A: Arm, to: THREE.Vector3) {
+  if (!A.sh) return; const S = A.sh.position, h = armShot(A).hand.sub(S), g = to.clone().sub(S), l0 = h.length(), l1 = g.length(); if (l0 < 1e-3 || l1 < 1e-3 || h.distanceTo(g) < 1e-5) return;
+  A.sh.quaternion.premultiply(Q1.setFromUnitVectors(h.divideScalar(l0), g.divideScalar(l1))); const b = baseOf(A); stretchArm(A, Math.min(1.45, Math.max(0.85, (b.s * l1) / l0)), b.f);
+}
+/** El mismo viaje con la curva de fuera (Keys.swing, 27-12-2026): `w` = cuánto ha llegado la mano (antes de salir es negativo y al llegar se pasa de 1), `e` = cuánto lleva el codo, que tira de ella, y `fix` = cuánto manda ya
+ *  la pose exacta cuando el hombro da media vuelta. `a`, `b` = de dónde sale y adónde va la mano ahora mismo (si es la cara, donde esté la cara). El giro de la muñeca va repartido por el camino. `round` (0–1): de un sitio de la cara a otro, por fuera y no por delante de los ojos. */
+export function swingArm(A: Arm, sd: number, from: ArmShot, to: ArmShot, a: THREE.Vector3, b: THREE.Vector3, w: number, e: number, fix: number, round = 0) {
+  if (!A.sh) return; const far = a.distanceTo(b), bow = Math.sin(Math.PI * Math.min(1, Math.max(0, w))), arc = 0.2 * far * bow + 0.3 * round * bow * Math.min(1, far / 0.3), p = a.clone().lerp(b, w), c = Math.min(1, Math.max(0, e)), s = mix(from.s, to.s, c), f = mix(from.f, to.f, c); p.x += sd * mix(0.55, 0.95, round) * arc; p.z += mix(0.8, 0.25, round) * arc;
+  if (from.sh.angleTo(to.sh) < 1.8) { A.sh.quaternion.slerpQuaternions(from.sh, to.sh, c); A.el.quaternion.slerpQuaternions(from.el, to.el, c); stretchArm(A, s, f); }
+  else { const pole = from.elbow.clone().lerp(to.elbow, c).sub(A.sh.position); pole.x *= sd; handTo(A, p, sd, 1, pole, Math.min(1.24, Math.max(1, s)), Math.max(ARM_STRETCH, s));
+    const k0 = 1 - sm(w / 0.3); if (k0 > 0) { A.sh.quaternion.slerp(from.sh, k0); A.el.quaternion.slerp(from.el, k0); stretchArm(A, mix(baseOf(A).s, from.s, k0), mix(baseOf(A).f, from.f, k0)); }
+    if (fix > 0) { A.sh.quaternion.slerp(to.sh, fix); A.el.quaternion.slerp(to.el, fix); stretchArm(A, mix(baseOf(A).s, to.s, fix), mix(baseOf(A).f, to.f, fix)); } }
+  nudgeHand(A, p); const q = armShot(A), miss = q.hand.distanceTo(p); if (miss < 0.015) return;   // demasiado cerca del hombro para llegar girando el brazo entero: dobla el codo. Se quedaba a 7 cm y al fotograma siguiente pegaba el salto (27-12-2026)
+  const k = sm((miss - 0.015) / 0.05), pole = q.elbow.clone().sub(A.sh.position); pole.x *= sd; handTo(A, p, sd, 1, pole, 1, Math.max(ARM_STRETCH, s)); const g = armShot(A);
+  A.sh.quaternion.slerpQuaternions(q.sh, g.sh, k); A.el.quaternion.slerpQuaternions(q.el, g.el, k); stretchArm(A, mix(q.s, g.s, k), mix(q.f, g.f, k));
+}
 /** Dónde está la mano ahora mismo, en el mundo. */
 export const handWorld = (A: Arm) => { const b = baseOf(A); A.el.updateWorldMatrix(true, false); return A.el.localToWorld(V(0, -b.L2 * b.s * b.f, 0)); };
 /** BRAZOS CRUZADOS de verdad (24-12-2026): a su largo, las manos solo se juntaban en el pecho, como rezando. En los dibujos el antebrazo se estira lo que haga

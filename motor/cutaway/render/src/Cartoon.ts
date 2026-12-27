@@ -9,6 +9,7 @@ import { cloneRig, crownGeo, fireworks, bolts, earSteam, iceBlock, skeleton, spi
 import { has } from "./upgrades";
 import { fine } from "./Hd";
 import { noise } from "./Natural";
+import { TAKE_OUT, TAKE_PREP, takeTimes } from "./Keys";
 import { buildHats, skullOf } from "./Hats";
 import { suitPass } from "./Suits";
 import type { Tailor } from "./Roles";
@@ -23,7 +24,7 @@ const memo = <T,>(o: THREE.Object3D, k: string, f: () => T): T => { const m = ME
  *  - Inercia: gorra y barriga siguen al cuerpo con retraso y rebote al cambiar de gesto, al andar y al saltar. */
 
 type Rig6 = [number, number, number, number, number, number];
-type P = { pose: string; bt: number; from?: string; prop?: string; mood?: string };
+type P = { pose: string; bt: number; from?: string; prop?: string; mood?: string; /** segundos desde el último cambio de pose dentro del plano (Body.heldPose) */ kj?: number };
 type HandRig = { index: THREE.Object3D; thumb: THREE.Object3D; sx: number; sy: number; sz: number; side: number };
 type Cache = { hands: THREE.Mesh[]; arms: THREE.Object3D[]; jig: THREE.Object3D[] };
 
@@ -64,7 +65,8 @@ export function fingersFor(p: P & { cues?: [number, string][] }, raised: boolean
 export function jiggle(p: P, t: number, airY = 0): number {
   const change = p.from && p.from !== p.pose ? Math.exp(-p.bt * 6) * Math.sin(p.bt * 22) : 0;
   const stride = p.pose === "run" ? 0.5 * Math.sin(t * 22 - 0.8) : p.pose === "walk" ? 0.25 * Math.sin(t * 17 - 0.8) : 0;
-  return Math.max(-1.2, Math.min(1.2, change + stride - 2.5 * airY));
+  const key = p.kj !== undefined && p.kj > 0.03 ? 0.85 * Math.exp(-(p.kj - 0.03) * 5.2) * Math.sin((p.kj - 0.03) * 19) : 0;   // y en cada cambio de pose (27-12-2026): la gorra, la barriga, la coleta, el rabo y las orejas llegan tarde y se pasan
+  return Math.max(-1.2, Math.min(1.2, change + stride + key - 2.5 * airY));
 }
 
 export function smearAmount(prev: Rig6, now: Rig6, side: number, dt: number): number {
@@ -125,7 +127,7 @@ export function cartoonPass(root: THREE.Object3D, p: P, t: number, rig: (q: P, t
   }
   // inercia de gorra y barriga
   if (c.jig.length) {
-    const s = jiggle(p, t, airY);
+    const s = jiggle(p.kj === undefined && root.userData.kj !== undefined ? { ...p, kj: root.userData.kj as number } : p, t, airY);
     c.jig.forEach((o) => {
       const base = memo(o, "jig", () => ({ rx: o.rotation.x, sx: o.scale.x, sy: o.scale.y, sz: o.scale.z }));
       if (o.userData.jig === "pony") { o.rotation.set(0.1 * Math.sin(t * 2.3 + 1), 0, 0.05 * Math.sin(t * 1.9) + 0.34 * s); return; }   // la coleta se queda atrás en cada arranque y se mece
@@ -217,7 +219,7 @@ function takeRig(head: THREE.Object3D): TakeRig {
     if (head.children.some((o) => typeof o.userData.ear === "number")) chin = 0xf7efdf;   // el mapache, su hocico
     const egg = (r: number, m: THREE.Material) => new THREE.Mesh(new THREE.SphereGeometry(r, 48, 32), m); mouth.geometry = new THREE.SphereGeometry(0.42 * R, 48, 32); tongue.geometry = new THREE.SphereGeometry(0.3 * R, 32, 20); const low = new THREE.Mesh(new THREE.CapsuleGeometry(0.07 * R, 0.26 * R, 6, 16), white); low.rotation.z = Math.PI / 2; jaw.add(low, egg(0.52 * R, toon(chin))); }
   const puffs = has("cel_look") ? earSteam(g) : undefined, steam = puffs ? [] : [...Array(10)].map((_, i) => { const m = ball(0.26 * R, steamM); g.add(m); m.userData.side = i % 2 ? 1 : -1; return m; });
-  const icons = (["heart", "money"] as const).map((k) => eye.map((q) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.8 * er, 2.8 * er), new THREE.MeshBasicMaterial({ map: iconTex(k), transparent: true, alphaTest: 0.5, toneMapped: false }));   // alphaTest: las esquinas transparentes dejaban un cuadrado de tinta alrededor de cada ojo (24-12-2026)
+  const icons = (["heart", "money"] as const).map((k) => eye.map((q) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.8 * er, 2.8 * er), new THREE.MeshBasicMaterial({ map: iconTex(k), transparent: true, alphaTest: 0.5, toneMapped: false, side: THREE.DoubleSide }));   // alphaTest: las esquinas transparentes dejaban un cuadrado de tinta alrededor de cada ojo (24-12-2026)
     m.position.set(q.x, q.y, Math.max(q.z + 0.75 * er, c.z + 0.95 * R)); g.add(m); return m; }));
   // OREJAS EN LLAMAS (`fire_ears`, 25-12-2026: «your ears are on fire» echaba humo blanco): tres lenguas de fuego en cada oreja
   const ears: THREE.Vector3[] = []; head.traverse((o) => { if (o.userData.ear) ears.push(head.worldToLocal(o.getWorldPosition(new THREE.Vector3())).add(new THREE.Vector3(0.06 * R * (typeof o.userData.ear === "number" ? o.userData.ear : Math.sign(o.position.x)), 0.16 * R, 0.05 * R))); });
@@ -234,7 +236,7 @@ export function flatScale(bt: number): number {
   if (bt < 0.8) return 0.15;
   const u = bt - 0.8; return u > 0.7 ? 1 : 1 - 0.85 * Math.exp(-u * 7) * Math.cos(u * 18);
 }
-export function takePass(root: THREE.Object3D, take: string | undefined, bt: number, t: number) {
+export function takePass(root: THREE.Object3D, take: string | undefined, bt: number, t: number, bd?: number) {
   if (has("cel_look") && !ZAPPED.has(root)) tintActor(root, take === "burnt" ? "soot" : take === "frozen" ? "ice" : take === "steam" || take === "fire_ears" ? "rage" : null, take === "steam" || take === "fire_ears" ? Math.min(1, bt / 0.5) * (0.86 + 0.14 * Math.sin(t * 9)) : 1);   // tizne, hielo o cara roja: cambia de color él, sin capas transparentes
   const head = memo(root, "head", () => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h as THREE.Object3D | null; });
   const base = memo(root, "flat", () => root.scale.y);
@@ -243,20 +245,22 @@ export function takePass(root: THREE.Object3D, take: string | undefined, bt: num
   if (take === "tiny") root.scale.setScalar(base * (1 - 0.6 * popScale(bt)));   // se encoge (sale con rebote)
   if (!head) return;
   const hs = memo(head, "hs", () => head.scale.x); head.scale.setScalar(take === "bighead" ? hs * bigHeadScale(bt) : hs);   // cabezón
+  const tk = takeTimes(bt, bd, take); if (take && TAKE_OUT.has(take) && tk.y !== 1) { const w = 1 + (1 - tk.y) * 0.55; head.scale.set(hs * w, hs * tk.y, hs * w); const v = 1 + (tk.y - 1) * 0.35; root.scale.set(base * (2 - v), base * v, base * (2 - v)); }   // se encoge y se estira, con los pies en el suelo
   if (!take || ["flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow"].includes(take)) { const r0 = MEMO.get(root)?.take as TakeRig | undefined; if (r0) r0.g.visible = false; return; }
   const rig = memo(root, "take", () => takeRig(head));
   rig.g.visible = !!take && take !== "flat";
   if (!rig.g.visible) return;
-  const sp = popScale(bt), R = rig.R, c = rig.c;
+  const sp = TAKE_OUT.has(take) ? tk.out : popScale(bt), R = rig.R, c = rig.c, calm = has("clean_frame") ? Math.exp(-2.6 * Math.max(0, bt - TAKE_PREP)) : 1, seen = !has("clean_frame") || sp > 0.04;
   let tilt = 0; if (take === "eyes_pop") { head.updateWorldMatrix(true, false); tilt = Math.max(-0.5, Math.min(1.2, Math.asin(Math.max(-1, Math.min(1, new THREE.Vector3(0, 0, 1).transformDirection(head.matrixWorld).y))))); }
-  rig.pop.forEach((e, i) => { e.visible = take === "eyes_pop"; const far = (takeNear ? EYES_NEAR[0] : 1.6) * rig.er * 6.4 * sp; /* hacia la cámara, no hacia donde mira la frente: con la cabeza echada atrás salían por encima, tapando el titular (25-12-2026) */ e.userData.y0 ??= e.position.y; e.position.y = (e.userData.y0 as number) - far * Math.sin(tilt); e.position.z = (e.userData.z as number) + far * Math.cos(tilt); e.rotation.x = tilt; const st = e.userData.st as THREE.Mesh, k = 0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp; st.scale.y = Math.max(0.001, far / k); st.position.z = -far / k / 2; e.scale.setScalar(0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp + 0.05 * Math.sin(t * 30 + i)); });
-  rig.jaw.visible = take === "jaw_drop";
+  rig.pop.forEach((e, i) => { e.visible = take === "eyes_pop" && seen; const far = (takeNear ? EYES_NEAR[0] : 1.6) * rig.er * 6.4 * sp; /* hacia la cámara, no hacia donde mira la frente: con la cabeza echada atrás salían por encima, tapando el titular (25-12-2026) */ e.userData.y0 ??= e.position.y; e.position.y = (e.userData.y0 as number) - far * Math.sin(tilt); e.position.z = (e.userData.z as number) + far * Math.cos(tilt); e.rotation.x = tilt; const st = e.userData.st as THREE.Mesh, k = 0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp; st.scale.y = Math.max(0.001, far / k); st.position.z = -far / k / 2; e.scale.setScalar(0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp + 0.05 * calm * Math.sin(t * 30 + i)); });
+  rig.jaw.visible = take === "jaw_drop" && seen;
   if (take === "jaw_drop") { const ws = head.getWorldScale(new THREE.Vector3()).x, hy = head.getWorldPosition(new THREE.Vector3()).y; const drop = Math.min(JAW_DROP * R, Math.max(0, (hy - 0.15) / ws - 0.55 * R)) * sp; /* hasta el pecho (23-12-2026: con 2,2 llegaba por debajo de las rodillas y se leía como una mancha negra tapando el cuerpo) */ const H = drop + 0.4 * R; rig.jaw.position.y = rig.my + 0.14 * R - H / 2; rig.jaw.position.z = rig.mz; const [mo, tg, te, lo, ch] = rig.jaw.children; mo.scale.set(1, H / (0.84 * R), 0.45); tg.position.y = -H / 2 + 0.25 * R; te.position.set(0, H / 2 - 0.15 * R, 0.1 * R);
     if (ch) { mo.position.z = 0.09 * R; tg.position.set(0, -H / 2 + 0.3 * R, 0.17 * R); te.position.z = 0.24 * R; lo.position.set(0, -H / 2 + 0.11 * R, 0.24 * R); lo.visible = sp > 0.7; ch.position.set(0, -0.06 * R, 0); ch.scale.set(1, (H + 0.16 * R) / (1.04 * R), 0.42); } }
   rig.fire.forEach((f, i) => { f.visible = take === "fire_ears"; if (!f.visible) return; const u = Math.max(0.01, sp); f.scale.set(u, u, u); f.rotation.z = -0.22 * (f.userData.sd as number) + 0.05 * Math.sin(t * 7 + i); f.children.forEach((q) => { const j = q.userData.j as number; q.scale.set(1 + 0.1 * Math.sin(t * 19 + j * 2 + i), 1 + 0.2 * Math.sin(t * 15 + j * 2.4 + i * 1.3), 1); q.rotation.z = 0.12 * Math.sin(t * 9 + j * 1.9 + i); }); });
   rig.puffs?.update(take === "steam", t, c, R, bt);
   rig.steam.forEach((m, i) => { m.visible = take === "steam"; if (!m.visible) return; const u = ((t * 1.6 + i * 0.25) % 1); m.position.set(c.x + m.userData.side * (1.25 * R + 0.5 * R * u), c.y + 1.8 * R * u, c.z + 0.2 * R); m.scale.setScalar((0.7 + 1.6 * u) * (u > 0.8 ? (1 - u) * 5 : 1)); });
-  rig.icons.forEach((pair, k) => pair.forEach((m, i) => { m.visible = take === (k ? "money_eyes" : "heart_eyes"); m.scale.setScalar(sp * (1 + 0.18 * Math.abs(Math.sin(t * 9 + i)))); }));
+  rig.icons.forEach((pair, k) => pair.forEach((m, i) => { m.visible = take === (k ? "money_eyes" : "heart_eyes") && seen; m.scale.setScalar(sp * (1 + 0.18 * Math.abs(Math.sin(t * 9 + i)))); if (k && has("clean_frame")) m.rotation.y = 4 * Math.PI * Math.pow(1 - Math.min(1, Math.max(0, bt - TAKE_PREP) / 0.45), 2);   // el dólar entra girando, como en una tragaperras
+    }));
 }
 
 /** Nube de humo «¡puf!» con estrellas (transformación, cambio de traje): 0,5 s, y se abre hacia los lados para que se vea pronto lo que hay detrás (26-12-2026). */
