@@ -54,7 +54,7 @@ jobs:
           pip install -q pyyaml numpy
           python -m cutaway.engine.shotsheet "${{ inputs.episode }}" --check
       - name: Hora de salida válida
-        run: python publisher/auto_produce.py slot "${{ inputs.slot }}"
+        run: python publisher/auto_produce.py slot "${{ inputs.slot }}" --episode "${{ inputs.episode }}"
       - name: Ficha de publicación escrita y en regla
         run: |   # 27-12-2026: once vídeos bien renderizados se quedaron sin publicar: la ficha no existía y solo se miraba al final
           F="episodes/releases/$(basename "${{ inputs.episode }}" .json).json"
@@ -154,7 +154,7 @@ jobs:
           python publisher/auto_produce.py gate /tmp/manifest.json
       - name: Minutos hasta la salida
         id: slot
-        run: python publisher/auto_produce.py slot "${{ inputs.slot }}"
+        run: python publisher/auto_produce.py slot "${{ inputs.slot }}" --episode "${{ inputs.episode }}"
       - name: Redes que faltan (lo ya programado no se repite)
         id: nets
         env:
