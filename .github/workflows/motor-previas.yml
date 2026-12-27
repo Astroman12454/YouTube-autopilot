@@ -1,0 +1,106 @@
+name: Motor - Vistas previas (hoja de fotos y vídeo a media calidad)
+
+# 28-12-2026. Las vistas previas salían de una en una y tardaban diez minutos cada una; aquí, una máquina por episodio y todas a la vez. No gasta voz buena (usa la grabada, si está; si no, una
+# provisional) ni publica nada. Lo que sale queda en la rama «previas», en <id>/: hoja.jpg, ensayo.txt y previa.mp4.
+on:
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: "Episodios (ids o rutas) separados por espacios"
+        required: true
+      ref:
+        description: "Rama o commit con los episodios y el motor"
+        default: main
+      que:
+        description: "fotos | video | todo | pruebas (las pruebas del motor en ese commit)"
+        default: todo
+      planos:
+        description: "Planos de la hoja de fotos (all, o 1.1,2.3:.2/.8)"
+        default: all
+
+defaults:
+  run:
+    working-directory: motor
+
+permissions:
+  contents: write
+
+jobs:
+  lista:
+    runs-on: ubuntu-24.04
+    outputs:
+      ids: ${{ steps.l.outputs.ids }}
+    steps:
+      - id: l
+        run: echo "ids=$(python3 -c "import json,sys; print(json.dumps([x.split('/')[-1].removesuffix('.json') for x in '''${{ inputs.episodes }}'''.split()]))")" >> "$GITHUB_OUTPUT"
+        working-directory: /tmp
+
+  previa:
+    needs: lista
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJson(needs.lista.outputs.ids) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REMOTION_BROWSER_EXECUTABLE: /usr/bin/google-chrome
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            motor/cutaway/requirements.txt
+            motor/cutaway/requirements-align.txt
+      - name: FFmpeg
+        run: |
+          sudo rm -f /var/lib/man-db/auto-update
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg fonts-dejavu-core
+      - name: Caché de paquetes Python instalados
+        id: pycache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.pythonLocation }}
+          key: pyenv-${{ runner.os }}-${{ env.pythonLocation }}-${{ hashFiles('motor/cutaway/requirements.txt', 'motor/cutaway/requirements-align.txt') }}
+      - name: Dependencias Python
+        if: steps.pycache.outputs.cache-hit != 'true'
+        run: |
+          pip install -r cutaway/requirements.txt
+          pip install -r cutaway/requirements-align.txt || echo "::warning::sin alineación forzada"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: motor/cutaway/render/package-lock.json
+      - name: Dependencias del render
+        working-directory: motor/cutaway/render
+        run: npm ci --no-audit --no-fund
+      - name: Caché de modelos (Whisper y Kokoro)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/orynax/models
+          key: models-v3
+      - name: Pruebas del motor
+        if: inputs.que == 'pruebas'
+        run: pip install -q pytest-xdist && python -m pytest cutaway/tests -q -n 4 -p no:cacheprovider
+      - name: Hoja de fotos y ensayo
+        if: inputs.que == 'fotos' || inputs.que == 'todo'
+        run: |
+          mkdir -p /tmp/out; ID="${{ matrix.id }}"
+          python scripts/dev/fotos.py "episodes/$ID.json" --planos "${{ inputs.planos }}" --out "/tmp/f/hoja.jpg" 2>&1 | tail -n 25 | tee /tmp/out/ensayo.txt; cp /tmp/f/hoja.jpg /tmp/out/ || true
+          python -m cutaway.engine.ensayo /tmp/f/props.json 2>&1 | tail -n 60 | tee -a /tmp/out/ensayo.txt || true
+      - name: Vídeo a media calidad
+        if: inputs.que == 'video' || inputs.que == 'todo'
+        run: |
+          mkdir -p /tmp/out; python scripts/dev/animatica.py "episodes/${{ matrix.id }}.json" --out /tmp/a && cp /tmp/a/animatica.mp4 /tmp/out/previa.mp4
+      - name: Guardar en la rama «previas»
+        if: ${{ !cancelled() && inputs.que != 'pruebas' }}
+        run: bash scripts/dev/sube_previas.sh /tmp/out "${{ matrix.id }}"
