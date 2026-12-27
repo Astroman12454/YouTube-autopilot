@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-27-happy-birthday-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b30fe19d0309689437ca836",
+      "cover_s": 2.48
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b30fe1c7b4f623d926706d2",
+      "cover_s": 2.48
+    }
+  },
+  "due_at": "2026-12-27T15:59:06.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798372868/mayday/episodes/2026-12-27-happy-birthday-01-en/7096f40861cbfc2cc338.mp4"
+}
