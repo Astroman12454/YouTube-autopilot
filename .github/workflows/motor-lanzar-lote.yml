@@ -51,7 +51,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: prueba-relevo
       - name: Esperar a la voz nueva
         id: hoy
         run: python3 -m cutaway.engine.lote espera
