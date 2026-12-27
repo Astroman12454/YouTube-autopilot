@@ -46,6 +46,7 @@ import { coverage } from "./RayCoverage";
 import { sweep, SWEEP } from "./CutMotion";
 import { perform, blended, flatPush, liveCamera, JUMP_H } from "./Body"; import { calmly, HOLD_POSES, SWAPS } from "./Keys";
 import { carryClear, ownPlace } from "./Carry"; import { cycleOf, gaitLegs as gait, stepOf, RUN_K, STOP_RUN, STOP_WALK, WALK_K, solesOf, type Step } from "./Gait";
+import { sameHeight } from "./FloorCheck";
 import { buildPet, type PetSpec } from "./Pets";
 import { cloudShape, leafShape, bloomGeo, firTier, grassTuft, rockGeo } from "./FxShapes";
 import { BACK, backTimes, boxOf, canHoldBoth, fromBack, holdBoth, liftBoth, padAtRest, pullFromBack, restHeight, writeOn } from "./Hold2"; import { eatFrom, eatWay } from "./Eating"; import { DISHES } from "./FoodPlates"; import { type Thing, type ThingName, THINGS } from "./HandThings";
@@ -698,7 +699,7 @@ function drape(k: Kit, x: number, top: number, h: number, w: number, z: number, 
 }
 /** Lo que se ve por las ventanas: patio con césped, valla, árboles y casas (escala real) detrás de la pared del fondo. */
 function yard(k: Kit, z0: number) {
-  const g = new THREE.Mesh(new THREE.PlaneGeometry(600, 300), T(0x7cc95a)); g.rotation.x = -Math.PI / 2; g.position.set(0, has("cel_look") ? 0.012 : -0.01, z0 - 150.2);   /* por encima del suelo de la sala, que sigue diecisiete metros por detrás de la pared: mirando desde arriba se veían las tablas en el jardín (25-12-2026) */ g.userData.plane = true; g.userData.decor = true; k.s.add(g);
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(600, 300), T(0x7cc95a)); g.rotation.x = -Math.PI / 2; g.position.set(0, has("cel_look") ? 0.0145 : -0.01, z0 - 150.2);   /* por encima del suelo de la sala, que sigue diecisiete metros por detrás de la pared: mirando desde arriba se veían las tablas en el jardín (25-12-2026) */ g.userData.plane = true; g.userData.decor = true; k.s.add(g);
   for (let x = -12; x <= 12; x += 2.4) { const p = k.box(0.1, 1.1, 0.1, 0xf4f4f0, x, 0.55, z0 - 7, 0.01); p.userData.decor = true; }
   [0.4, 0.85].forEach((y) => { const r = k.box(24, 0.08, 0.04, 0xf4f4f0, 0, y, z0 - 7, 0.01); r.userData.decor = true; });
   [[-6, -11, 1.6], [3, -13, 1.9], [8, -10, 1.5], [-2, -18, 1.7], [-10, -15, 1.8]].forEach(([x, z, sc], i) => { const t = k.tree(x, z0 + z, sc, [0x4caf50, 0x43a047, 0x5cbf5a][i % 3], i + 50); if (t) (t as THREE.Object3D).userData.decor = true; });
@@ -6850,6 +6851,7 @@ export function checkAllSets(only?: string[]): { name: string; error: string }[]
   return TOON_SETS.filter((n) => !only || only.includes(n)).map((name) => {
     try {
       const b = SETS[name]();
+      const twin = has("clean_frame") ? sameHeight(b.s).find(([a]) => a > 0.25) : undefined; if (twin) throw new Error(`${name}: dos suelos a la misma altura, que parpadean (${twin[0].toFixed(1)} m²: ${twin[1]}); separa uno 3 mm`);
       // el personaje tampoco pisa la calzada, esté donde esté (fx), en cualquier plano y momento
       const roads: THREE.Box3[] = []; b.s.traverse((o) => { if (o.userData.road) roads.push(new THREE.Box3().setFromObject(o)); });
       for (const size of [undefined, 0.33]) for (let fx = 0; fx <= 1.001; fx += 0.1) for (let shot = 0; shot < SHOTS.length; shot++) for (let t = 0; t <= 20; t += 2.5) {

@@ -190,7 +190,7 @@ function groundDetail(A: O, k: O, stand: number, seed: number, kind: SurfaceKind
     else if (kind === "sand") for (let i = 0, z = -11.6; z < 3.9; z += 0.4, i++) { const [x, y] = P(z, i % 2 ? 0.13 : -0.13); footprint(c, x + 0.5, y + 0.7, u, slope(z), "rgba(255,250,225,.5)"); footprint(c, x, y, u, slope(z), "rgba(132,96,48,.34)"); }
     else for (const sd of [-0.62, 0.62]) for (let z = -11.8; z < 4; z += 0.16) { const [x, y] = P(z, sd); c.save?.(); c.translate?.(x, y); c.rotate?.(slope(z)); c.fillStyle = "rgba(70,44,20,.20)"; c.beginPath(); c.moveTo(-3.6, -1); c.lineTo(0, 0.8); c.lineTo(3.6, -1); c.lineTo(3.6, 1); c.lineTo(0, 2.8); c.lineTo(-3.6, 1); c.fill(); c.restore?.(); }
   }, 256 * K, H * K);
-  m.rotation.x = -Math.PI / 2; m.position.set(0, 0.014, stand - 4); m.receiveShadow = true; m.userData.plane = true; m.name = "camino"; k.s.add(m);
+  m.rotation.x = -Math.PI / 2; m.position.set(0, 0.0095, stand - 4); m.receiveShadow = true; m.userData.plane = true; m.name = "camino"; k.s.add(m);   // entre la hierba (0,8 cm) y la calzada (1,4): a la misma altura que ella, las losas y el asfalto parpadeaban (27-12-2026)
 }
 
 /** Suelo de los LADOS en exteriores (20-12-2026): manchas, grietas y matices suaves en gris/oscuro/claro que valen para cualquier suelo
@@ -438,6 +438,8 @@ export type DressBounds = { indoor: boolean; hx: number; z0: number; stand: numb
  *  que entra; fuera, el camino, los lados y el primer término. Siempre plano. Vale también para los sitios con `"dress": false`, que son
  *  todos los que se hacen para los vídeos del día: se quedaban con el suelo pelado desde los pies hasta los subtítulos. */
 const ROOM = /\b(living ?room|bedroom|den|nursery|dining ?room|hotel room|parlor)\b/i, HOME = /\b(home|house|living|apartment|lounge|cozy|grandma)\b/i;
+/** Piezas que ya son la calzada o la acera del sitio: ahí no hay caminito de losas ni rodadas (27-12-2026: iban por encima de la autopista). */
+const ROADWAY = /(^|_)(road|street|track|rails|runway|highway)(_|$)/;
 function floorFinish(A: O, k: O, p: { name: string; desc: string; fore?: boolean; props: unknown[]; ground?: string; floor?: string; floorTex?: unknown; windows?: boolean }, b: DressBounds) {
   const hx2 = (v?: string) => (v && /^#?[0-9a-f]{6}$/i.test(v) ? parseInt(v.replace("#", ""), 16) : undefined);
   const text = plainWords(`${p.name} ${p.desc}`), law = isLaw(text), th = THEMES.find((t) => (b.indoor || !t.in) && t.keys.test(text)) ?? (b.indoor ? GENERIC_IN : GENERIC_OUT);
@@ -445,7 +447,7 @@ function floorFinish(A: O, k: O, p: { name: string; desc: string; fore?: boolean
   const seed = b.indoor ? seedOf(`${(p as O).wall}|${p.floor}|${String(p.floorTex)}`) : seedOf(sameSpot(p.name)[0].name);   // las grietas y las hojas del suelo, las mismas en todos los planos del sitio
   if (p.fore === false) return;   // "fore": false = el sitio pinta su propio suelo (pista de pickleball reglamentaria)
   if (b.indoor && (p.props as unknown[][]).some((q) => Array.isArray(q) && q[0] === "water")) return;   // una habitación inundada: la alfombra se veía a través del agua
-  if (!b.indoor) { const sk = surfaceOf(text, false, hx2(p.ground), hx2(p.floor)); k.s.userData.suelo = sk; groundDetail(A, k, b.stand, seed, sk, text); sideGround(A, k, b.stand, seed, sk); foreGround(A, k, b.stand, seed, sk, 0.016, text); return; }
+  if (!b.indoor) { const sk = surfaceOf(text, false, hx2(p.ground), hx2(p.floor)); k.s.userData.suelo = sk; if (!(p.props as unknown[][]).some((q) => Array.isArray(q) && ROADWAY.test(String(q[0])))) groundDetail(A, k, b.stand, seed, sk, text); sideGround(A, k, b.stand, seed, sk); foreGround(A, k, b.stand, seed, sk, 0.012, text); return; }
   const big = !law && /concourse|stadium|basketball|\bgym\b|promgym|garage|warehouse|parking|train station|terminal|hangar|\bserver|factory|bowling/i.test(text);
   const home = ROOM.test(text) || HOME.test(text) && !/kitchen|laundry|bathroom|garage|office|station|firehouse|white house|dispatch/i.test(text);
   // sin alfombra ni marcas, nada: los óvalos oscuros de «uso» que se pintaban en cualquier interior parecían sombras sin dueño
