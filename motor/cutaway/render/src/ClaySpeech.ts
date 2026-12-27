@@ -51,6 +51,9 @@ export const voiceMeasured = () => MEASURED;
  *  cerrada). La forma de los labios la mandaba siempre la letra que dice el narrador, y en cada pausa o cada «m» la cerraba. Lo pone Toon3D.chew. */
 let BY_GESTURE = false;
 export const setGestureMouth = (v: boolean) => { BY_GESTURE = v; };
+/** Cómo está la boca de quien se está dibujando, para poder volver a dibujar la misma cara más tarde (Cheat.keepFace). */
+export const lipState = () => ({ VISEME, BEFORE, MEASURED, BY_GESTURE });
+export const setLips = (s: ReturnType<typeof lipState>) => { VISEME = s.VISEME; BEFORE = s.BEFORE; MEASURED = s.MEASURED; BY_GESTURE = s.BY_GESTURE; };
 const TALL = { beard: 30, muzzle: 25 }, INKY = "#200f19", UPS = new Set(["happy", "evil", "love", "smug"]), DOWNS = new Set(["sad", "cry", "disgust"]);
 /** La forma que toca, a medio camino de la anterior en el primer fotograma: ni salta de golpe ni se emborrona. */
 export function lipNow(amount: number): (Lip & { force: number }) | null {

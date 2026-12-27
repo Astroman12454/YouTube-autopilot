@@ -3,6 +3,7 @@
  *  dentro estaba hecho, pero no se veía), carritos de la compra que eran una caja con patas, palmeras de cuatro tablas, un alce con dos
  *  chapas por cuernos… Mismo sitio, mismas medidas reales y mismas opciones; cambia el dibujo. KitSets.ts las llama por su nombre.
  *  Cada función recibe el grupo `g` ya colocado (de frente es +z) y es fija: lo que se mueve lo hace con `k.ups`, función pura del tiempo. */
+import { has } from "./upgrades";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { buildCar, roofOf, slab, softShape } from "./Cars";
@@ -459,5 +460,5 @@ export function neonFrame(A: O, k: O, g: O, w: number, h: number, bg: number, fg
   const W = w / 2 + 0.07, H = h / 2 + 0.07, r = Math.min(0.12, H * 0.6), pts: P3[] = []; const arc = (cx: number, cy: number, a: number) => { for (let i = 0; i <= 5; i++) { const q = a + (i / 5) * (PI / 2); pts.push([cx + Math.cos(q) * r, cy + Math.sin(q) * r, 0.03]); } }; arc(W - r, H - r, 0); arc(-W + r, H - r, PI / 2); arc(-W + r, -H + r, PI); arc(W - r, -H + r, 1.5 * PI);
   const back = k.mesh(slab(softShape([[-W - 0.03, -H - 0.03, r + 0.03], [W + 0.03, -H - 0.03, r + 0.03], [W + 0.03, H + 0.03, r + 0.03], [-W - 0.03, H + 0.03, r + 0.03]]), 0.06, 0.015), bg, 0, 0, -0.045, 0.02, g) as THREE.Mesh; back.castShadow = false;
   const cv = new THREE.CatmullRomCurve3(pts.map(V), true, "catmullrom", 0.35), t = k.mesh(new THREE.TubeGeometry(cv, 72, 0.02, 7, true), fg, 0, 0, 0, 0, g) as THREE.Mesh; t.material = A.T(fg, 0.9); t.castShadow = false;
-  [-1, 1].forEach((s) => k.box(0.05, 0.05, 0.04, CHROME, s * W * 0.55, H, 0.02, 0.01, g)); pipe(k, g, [[W * 0.7, H + 0.02, -0.03], [W * 0.74, H + 0.14, -0.05], [W * 0.7, H + 0.34, -0.06]], 0.01, INK, 0.01, 10, 0);
+  [-1, 1].forEach((s) => k.box(0.05, 0.05, 0.04, CHROME, s * W * 0.55, H, 0.02, 0.01, g)); if (!has("clean_frame")) pipe(k, g, [[W * 0.7, H + 0.02, -0.03], [W * 0.74, H + 0.14, -0.05], [W * 0.7, H + 0.34, -0.06]], 0.01, INK, 0.01, 10, 0);
 }

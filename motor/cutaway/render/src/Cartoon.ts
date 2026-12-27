@@ -501,7 +501,7 @@ export function buildEmanata(scene: THREE.Scene, hide: Set<THREE.Material>) {
   /** Con la cámara ya puesta: el signo que asomaba cortado por el borde se arrima a la cabeza lo justo para caber (24-12-2026, el «?» de la cena con la suegra); en el primer plano ocupa como mucho EMA_MAX (25-12-2026) y
    *  no tapa su cara ni la de otro (26-12-2026: el corazón de Earl, encima de la cara de su otra madre): si de un lado no cabe, sale del otro, y si tampoco, no sale.
    *  Se decide con su TAMAÑO FINAL, no con el que tiene mientras sale, y encoge poco a poco donde deja de caber: decidido fotograma a fotograma parpadeaba (el corazón salía un solo fotograma; el «#@!», dos sí y tres no). */
-  fit(cam: THREE.Camera, head?: THREE.Vector3 | null, faces: THREE.Vector3[] = [], mid = head?.x ?? 0) {
+  fit(cam: THREE.Camera, head?: THREE.Vector3 | null, faces: THREE.Vector3[] = [], mid = head?.x ?? 0, words: [number, number, number, number][] = [] /* lo que pone en el sitio, en pantalla (−1 a 1): el corazón encima de «NORTH POLE» dejaba «♥RTH POLE» (27-12-2026) */) {
     const gone = !!head && Math.abs(EM_V.copy(head).project(cam).x) > 0.95;   // en el primer plano del otro, el signo de quien no sale tampoco (salía un «?» gigante cortado)
     Object.entries(sprites).forEach(([k, s]) => { if (!s.visible) return; if (gone) { s.visible = false; return; }
       const { y, z } = s.position, x0 = s.position.x, at = (x: number) => EM_V.set(x, y, z).project(cam).x; let h = EMA_SIZE(k) * (k === "love" || k === "angry" ? 0.45 : 0.37); const w0 = at(x0 + h) - at(x0 - h); if (w0 < 0.01) return;
@@ -511,6 +511,8 @@ export function buildEmanata(scene: THREE.Scene, hide: Set<THREE.Material>) {
       const room = (x: number, edge: boolean) => { const sx = at(x), sy = EM_V.y, r = h * perM * 0.82; let m = head ? Math.abs(x - mid) - 0.24 - h : 1; if (edge) m = Math.min(m, (0.97 - Math.abs(sx)) / perM - h);
         F.forEach(([fx, fy, q]) => { m = Math.min(m, Math.max(Math.abs(fx - sx) - q - r, Math.abs(fy - sy) * (16 / 9) - q - r) / perM); }); return Math.min(1, Math.max(0, 1 + m / 0.06)); };   // 1 = cabe entero; 0 = se mete 6 cm o más
       let q = room(x1, false), x = x1; if (q < 0.3 && head) { const x2 = mid + (Math.sign(mid - x0) || 1) * Math.max(0.54, Math.abs(x0 - mid)), q2 = room(x2, true); if (q2 > q + 0.4) { q = q2; x = x2; } }   // solo si de verdad no cabe: cambiar de lado a mitad del gesto se ve más que un signo algo más pequeño
+      const over = (u: number) => { const sx = at(u), sy = EM_V.y, r = h * perM * 0.75, v = r * 9 / 16; return words.some(([l, d, e, w]) => sx + r > l && sx - r < e && sy + v > d && sy - v < w); };
+      if (head && words.length && over(x)) { const x2 = mid + (Math.sign(mid - x) || 1) * Math.max(0.54, Math.abs(x - mid)); if (!over(x2) && room(x2, true) > 0.9) { q = room(x2, true); x = x2; } else q = 0; }   // y si del otro lado hay alguien, sin signo: el chiste es lo que pone
       s.position.x = x; s.scale.multiplyScalar(q); s.visible = q > 0.12; }); } };
 }
 /** Las caras de los demás que se ven en el sitio (figurantes, la vecina en la puerta…), en el mundo. `own`: el dueño del signo. */

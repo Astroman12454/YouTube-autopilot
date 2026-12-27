@@ -138,10 +138,10 @@ const LIGHT_GLSL = `
 			vec3 full = ( amb + key + lamps ) * RECIPROCAL_PI;
 			full = mix( full, vec3( dot( full, vec3( 0.3, 0.5, 0.2 ) ) ), 0.72 * clamp( ( full.b - full.r ) / max( full.b, 0.01 ), 0., 1. ) );   // de noche la piel se quedaba gris violeta: el azul de la luna, a medias
 			full *= clamp( 0.74 / max( dot( full, vec3( 0.3, 0.5, 0.2 ) ), 0.01 ), 1., 1.9 );   // de noche se tiñe de azul, pero al personaje se le ve la cara: en los dibujos nadie se queda a oscuras
-			float top = max( full.r, max( full.g, full.b ) ); if ( top > 1.12 ) full *= ( 1.12 + ( top - 1.12 ) * 0.25 ) / top;
+			float top = max( full.r, max( full.g, full.b ) ); if ( top > 1.12 ) full *= ( 1.12 + min( ( top - 1.12 ) * 0.25, 0.25 ) ) / top;
 			reflectedLight.directDiffuse = diffuseColor.rgb * full * mix( CEL_SHADE, CEL_LIT, lit );
 		#else
-			vec3 all3 = ( amb + key + lamps ) * RECIPROCAL_PI; float top = max( all3.r, max( all3.g, all3.b ) ); if ( top > 1.15 ) all3 *= ( 1.15 + ( top - 1.15 ) * 0.3 ) / top;
+			vec3 all3 = ( amb + key + lamps ) * RECIPROCAL_PI; float top = max( all3.r, max( all3.g, all3.b ) ); if ( top > 1.15 ) all3 *= ( 1.15 + min( ( top - 1.15 ) * 0.3, 0.3 ) ) / top;   // como mucho, 0,3 de más: en un dibujo una bombilla no quema el cartel que tiene detrás («POPCORN $19» con un sol en medio, 27-12-2026)
 			reflectedLight.directDiffuse = diffuseColor.rgb * all3;
 		#endif
 	}`;
@@ -249,6 +249,13 @@ export function paintMask(face: THREE.Mesh) {
 export function keepIds(gl: WebGL2RenderingContext & { celIds?: boolean }) {
   if (gl.celIds) return; gl.celIds = true; const sep = gl.blendEquationSeparate.bind(gl);
   gl.blendEquation = (m: number) => sep(m, m === gl.FUNC_ADD ? gl.MAX : m); sep(gl.FUNC_ADD, gl.MAX);
+}
+
+/** Un resplandor (el halo del sol, el abanico de una lámpara) no es una cosa: no cambia el número de lo que tiene detrás ni a más ni a menos (27-12-2026: la hierba del horizonte, que va sin línea, salía como un garabato
+ *  negro justo donde la pisaba el halo del sol). La ecuación del alfa es otra a propósito: así three.js vuelve a poner la de `keepIds` para lo siguiente que dibuje. */
+export function noLine(m: THREE.Material) {
+  if (m.userData.noLine) return; m.userData.noLine = true; const add = m.blending === THREE.AdditiveBlending; if (!add && m.blending !== THREE.NormalBlending) return;
+  m.blending = THREE.CustomBlending; m.blendEquation = THREE.AddEquation; m.blendSrc = THREE.SrcAlphaFactor; m.blendDst = add ? THREE.OneFactor : THREE.OneMinusSrcAlphaFactor; m.blendEquationAlpha = THREE.ReverseSubtractEquation; m.blendSrcAlpha = THREE.ZeroFactor; m.blendDstAlpha = THREE.OneFactor;
 }
 
 const VS = "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }";

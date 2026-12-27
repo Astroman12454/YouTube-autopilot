@@ -181,5 +181,6 @@ function paint(mesh: Surface, wall: boolean, metersX: number, metersY: number, r
 export function finishRoom(kind: RoomFinish, wall: Surface, floor: Surface, wallWidth: number, wallHeight: number, ceil: number, floorSize: readonly [number, number]) {
   const brush = paint(wall, true, wallWidth, ceil, 1, wallHeight / ceil);
   ({ acoustic, deco, oak, panel })[kind](brush, wallWidth / 2, ceil);
-  flooring(paint(floor, false, 2.4, 2.4, floorSize[0] / 2.4, floorSize[1] / 2.4), kind);
+  // el suelo, con el dibujado que le toca por su color (Toon3D.indoorFloors). 27-12-2026: aquí se cocía el color dentro de la textura y, al ponerle encima el dibujado, se quedaba en blanco: el casino, el plató, el karaoke y otros 39 sitios tenían el suelo de nieve
+  if (!has("cel_look")) flooring(paint(floor, false, 2.4, 2.4, floorSize[0] / 2.4, floorSize[1] / 2.4), kind);
 }

@@ -50,18 +50,20 @@ function shapeChin(g: THREE.BufferGeometry, l: number, r: number) {
 /** EL LADO LEJANO DE LA CABEZA (25-12-2026, vídeos con el acabado de serie): con la cara vuelta, la oreja y la patilla de aquel lado asomaban dos o tres píxeles por detrás de la mejilla, cada una con
  *  su línea: el borde de la cara salía doble y dentado, como mal recortado. En un dibujo, esa mejilla es una sola línea limpia: la oreja se mete detrás y la patilla baja antes de llegar a ser una
  *  esquirla. De frente no cambia nada. Se pone en cada fotograma según dónde está la cámara, así que no depende de lo que se dibujó antes. */
-type Sides = { ears: { m: THREE.Object3D; x: number; z: number }[]; chins: THREE.Mesh[] };
+type Sides = { ears: { m: THREE.Object3D; x: number; z: number }[]; chins: THREE.Mesh[]; tufts: { m: THREE.Object3D; s: number; x: number }[] };
 const SIDES = new WeakMap<THREE.Object3D, Sides>(), FV = new THREE.Vector3();
 function sidesOf(head: THREE.Object3D): Sides {
-  let q = SIDES.get(head); if (q) return q; q = { ears: [], chins: [] };
-  for (const o of head.children) { if (o.userData.ear === true) q.ears.push({ m: o, x: o.position.x, z: o.position.z }); const m = o as THREE.Mesh; if (m.isMesh && (m.geometry.userData as { chin?: number }).chin) { m.geometry = m.geometry.clone(); m.geometry.userData = { ...m.geometry.userData }; q.chins.push(m); } }
+  let q = SIDES.get(head); if (q) return q; q = { ears: [], chins: [], tufts: [] };
+  for (const o of head.children) { if (o.userData.ear === true) q.ears.push({ m: o, x: o.position.x, z: o.position.z }); if (o.userData.tuft) q.tufts.push({ m: o, s: o.userData.tuft as number, x: o.position.x }); const m = o as THREE.Mesh; if (m.isMesh && (m.geometry.userData as { chin?: number }).chin) { m.geometry = m.geometry.clone(); m.geometry.userData = { ...m.geometry.userData }; q.chins.push(m); } }
   SIDES.set(head, q); return q;
 }
 export function farSide(head: THREE.Object3D, cam: THREE.Camera) {
-  const q = sidesOf(head); if (!q.ears.length && !q.chins.length) return;
+  const q = sidesOf(head); if (!q.ears.length && !q.chins.length && !q.tufts.length) return;
   FV.setFromMatrixPosition(cam.matrixWorld); head.worldToLocal(FV); const a = Math.atan2(FV.x, FV.z), u = Math.min(Math.abs(a), Math.PI - Math.abs(a)), far = a > 0 ? -1 : 1, ear = smooth(u, 0.2, 0.36), burn = 1 - smooth(u, 0.075, 0.095);   // la patilla, casi de golpe: a medio bajar era un pincho con puntitos de tinta
   for (const e of q.ears) { const k = Math.sign(e.x) === far ? ear : 0; e.m.position.x = e.x * (1 - 0.28 * k); e.m.updateMatrix(); e.m.updateMatrixWorld(true); }
   for (const m of q.chins) shapeChin(m.geometry, far < 0 ? burn : 1, far > 0 ? burn : 1);
+  // los mechones de la mejilla que tenemos delante apuntan hacia la nuca: vistos de punta eran dos bolas, como un ocho pegado en la cara (27-12-2026)
+  const v = Math.abs(a), back = 1.2 * smooth(v, 0.3, 0.95) * (1 - smooth(v, 2.1, 2.3)) /* desde detrás vuelven a apuntar hacia fuera */, gone = smooth(v, 0.66, 0.8) * (1 - smooth(v, 1.9, 2.4)); for (const e of q.tufts) { const near = e.s === -far, k = near ? back : 0; e.m.rotation.y = e.s * k; e.m.position.x = near ? e.x + e.s * 0.045 * Math.sin(k) : e.x * (1 - 0.6 * gone) /* los del otro lado, detrás de la cara antes de ser una esquirla */; e.m.updateMatrix(); e.m.updateMatrixWorld(true); }
 }
 /** Después de dibujar, las orejas vuelven a su sitio: quien las busca para agarrarse la cabeza o ponerse unos cascos las encuentra siempre donde van. */
 export const sidesBack = (head: THREE.Object3D) => { for (const e of SIDES.get(head)?.ears ?? []) if (e.m.position.x !== e.x) { e.m.position.x = e.x; e.m.updateMatrix(); e.m.updateMatrixWorld(true); } };

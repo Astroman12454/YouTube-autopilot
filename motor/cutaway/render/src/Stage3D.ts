@@ -17,9 +17,12 @@ import { has } from "./upgrades";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
 export type StageStep = { n: string; shot: "wide" | "two" | "detail"; focus?: string; hero?: { pose?: string; mood?: string; prop?: string };
-  roles?: Record<string, string>; burst?: string; heart?: boolean; lights?: string };
+  roles?: Record<string, string>; burst?: string; heart?: boolean; lights?: string; with?: string[]; see?: StageSee;
+  /** Quién cambia de sitio en este paso (la novia, pegada a él en el beso): [x, z, giro], como en `roles`. */ at?: Record<string, [number, number, number]> };
+/** Piezas de la acción que caben enteras en el cuadro: cuál, medio ancho y, si es más alta que la gente (una canasta), su alto (m). */
+export type StageSee = [number, number, number?][];
 export type StageRole = { at: [number, number, number]; costume: string; hold?: string; chest?: string; sit?: boolean; y?: number };
-export type StageDef = { desc: string; triggers: string[]; alt?: O[]; pieces: [string, number, number, number, O][]; roles: Record<string, StageRole>; steps: StageStep[] };
+export type StageDef = { desc: string; triggers: string[]; alt?: O[]; pieces: [string, number, number, number, O][]; roles: Record<string, StageRole>; steps: StageStep[]; see?: StageSee };
 export const STAGES = (data as unknown as { stages: Record<string, StageDef> }).stages;
 
 /** Paso que toca: el escrito («boda:beso») o, sin paso, los pasos repartidos por el beat (≥ 0,9 s cada uno; siempre acaba en el último). */
@@ -74,7 +77,7 @@ type KitLike = O & { ups: ((t: number) => void)[] };
 type Ctx = { newKit: () => KitLike; piece: (kind: string, k: KitLike, x: number, z: number, ry: number, o: O) => void; T: (c: number, e?: number) => THREE.Material;
   actor?: (k: KitLike, costume: string, hold: string | undefined, n: number, sit: boolean, acts: string[]) => StageActor | null };
 /** Actor del reparto vestido para el papel (Toon3D.stageActor); sin él, la figura sencilla de KitSets. */
-type StageActor = { root: THREE.Object3D; item: THREE.Object3D | null; look?: O; hands?: O[]; act: (a: string, t: number, sbt: number, ph: number, yaw: number, X: number, Y: number, Z: number) => void };
+type StageActor = { root: THREE.Object3D; item: THREE.Object3D | null; look?: O; hands?: O[]; act: (a: string, t: number, sbt: number, ph: number, yaw: number, X: number, Y: number, Z: number, gap?: number) => void };
 
 function accessory(k: KitLike, g: THREE.Object3D, a: string) {
   const f = 0.165;
@@ -156,7 +159,7 @@ export function buildStage(kind: string, ctx: Ctx, opt: { outdoor: boolean; part
     if (p[4]?.out && !opt.outdoor) continue;
     const n0 = root.children.length; k.focus = undefined;
     if (!ownPiece(k, p[0], 0, 0, 0, { T: ctx.T })) ctx.piece(p[0], k, 0, 0, 0, p[4] ?? {});
-    const g = new THREE.Group(); root.children.slice(n0).forEach((c) => g.add(c)); root.add(g); pieces.push({ g, def: p, focus: k.focus as THREE.Object3D | undefined });   // 22-12-2026: el plano de detalle mira a lo que la pieza enseña (pantalla, timbre, plato), no al centro del mueble
+    const g = new THREE.Group(); root.children.slice(n0).forEach((c) => g.add(c)); g.userData.pieza = p[0]; root.add(g); pieces.push({ g, def: p, focus: k.focus as THREE.Object3D | undefined });   // 22-12-2026: el plano de detalle mira a lo que la pieza enseña (pantalla, timbre, plato), no al centro del mueble
   }
   const roles: StageRoleObj[] = [];
   let partnerProp: THREE.Object3D | null = null;
@@ -187,12 +190,13 @@ export function buildStage(kind: string, ctx: Ctx, opt: { outdoor: boolean; part
 
 /** Coloca la acción alrededor del protagonista (X, Z del mundo). sx = 1 normal, −1 en espejo (si a la derecha no cabe); fz comprime la
  *  profundidad si la pared del fondo está cerca. Devuelve dónde queda cada papel (para el encuadre y el hueco de la pareja). */
-export function placeStage(st: StageObj, X: number, Z: number, sx: number, fz: number) {
+export function placeStage(st: StageObj, X: number, Z: number, sx: number, fz: number, step?: StageStep) {
+  const own = has("clean_frame") ? step?.at : undefined;
   const at = (dx: number, dz: number) => ({ X: X + sx * dx, Z: Z + dz * fz });
   for (const p of st.pieces) { const w = at(p.def[1], p.def[2]); p.g.position.set(w.X, 0, w.Z); p.g.rotation.y = sx * p.def[3]; }
   const slots: Record<string, { X: number; Z: number }> = {};
-  for (const [id, r] of Object.entries(STAGES[st.kind].roles)) slots[id] = at(r.at[0], r.at[1]);
-  for (const r of st.roles) { const w = slots[r.id]; r.g.position.set(w.X, 0, w.Z); r.ry = sx * r.def.at[2]; r.g.rotation.set(0, r.ry, 0); r.g.userData.yaw = undefined; }
+  for (const [id, r] of Object.entries(STAGES[st.kind].roles)) { const q = own?.[id] ?? r.at; slots[id] = at(q[0], q[1]); }
+  for (const r of st.roles) { const w = slots[r.id]; r.g.position.set(w.X, 0, w.Z); r.ry = sx * (own?.[r.id] ?? r.def.at)[2]; r.g.rotation.set(0, r.ry, 0); r.g.userData.yaw = undefined; }
   return slots;
 }
 
@@ -216,7 +220,7 @@ export function animateStage(st: StageObj, step: StageStep, t: number, sbt: numb
   const e = ease(sbt / 0.35);
   st.roles.forEach((r, i) => {
     const a = step.roles?.[r.id] ?? "hold", ph = i * 1.3, g = r.g, G = r.gesto;
-    if (r.act) { const { x, z } = g.position; r.act(a, t, sbt, ph, stageYaw(a, r.ry ?? 0, hero.X - x, hero.Z - z), x, r.def.y ?? 0, z); return; }
+    if (r.act) { const { x, z } = g.position; r.act(a, t, sbt, ph, stageYaw(a, r.ry ?? 0, hero.X - x, hero.Z - z), x, r.def.y ?? 0, z, Math.hypot(hero.X - x, hero.Z - z)); return; }
     g.position.y = r.def.y ?? 0; g.rotation.x = 0; g.scale.y = r.sy * (1 + 0.012 * Math.sin(t * 2.1 + ph));
     r.legs.forEach((l) => { l.rotation.x = 0; });
     const face = (k = 1) => { const yaw = Math.atan2(hero.X - g.position.x, hero.Z - g.position.z); g.rotation.y += (yaw - g.rotation.y) * k; };
@@ -224,6 +228,7 @@ export function animateStage(st: StageObj, step: StageStep, t: number, sbt: numb
     switch (a) {
       case "talk": arm(-0.7 - 0.25 * Math.sin(t * 6 + ph), 0.15); break;
       case "raise": arm(-1.45, 0.05); g.position.y += 0.04 * Math.abs(Math.sin(t * 5)); break;
+      case "touchdown": arm(-3.05, 0.05); break;
       case "point": arm(-1.55, 0.25); face(0.5); break;
       case "clap": arm(-1.25 - 0.35 * Math.abs(Math.sin(t * 9 + ph)), -0.55); break;
       case "cheer": arm(-2.9, 0.15); g.position.y += 0.12 * Math.abs(Math.sin(t * 6 + ph)); break;

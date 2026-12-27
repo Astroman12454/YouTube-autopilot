@@ -3,6 +3,7 @@
  *  bufanda, el regalo gigante dos pelotas por lazo, la boca de incendios un tubo… Mismo sitio, mismas medidas y mismas opciones; cambia el
  *  dibujo. Reglas de Pieces.ts: de frente es +z, medidas reales, y lo que se mueve es función pura del tiempo (`k.ups`). */
 import * as THREE from "three";
+import { noLine } from "./Cel";
 import { has } from "./upgrades";
 import { slab, softShape } from "./Cars";
 import { sided } from "./Pieces";
@@ -258,7 +259,7 @@ let SOFT: THREE.Texture | null = null;
 export function halo(c: number, r: number, a: number) {
   if (!SOFT) { const cv = document.createElement("canvas"); cv.width = cv.height = 128; const q = cv.getContext("2d")!, gr = q.createRadialGradient(64, 64, 4, 64, 64, 64); if (gr) { gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.45, "rgba(255,255,255,0.42)"); gr.addColorStop(1, "rgba(255,255,255,0)"); q.fillStyle = gr; q.fillRect(0, 0, 128, 128); } SOFT = new THREE.CanvasTexture(cv); }
   const geo = new THREE.PlaneGeometry(r * 2, r * 2); geo.boundingBox = new THREE.Box3(V([-0.05, -0.05, 0]), V([0.05, 0.05, 0]));
-  const h = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: SOFT, color: c, transparent: true, opacity: a, depthWrite: false })); h.userData.plane = true; h.userData.decor = true; h.userData.noInk = true; return h; }
+  const h = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: SOFT, color: c, transparent: true, opacity: a, depthWrite: false })); h.userData.plane = true; h.userData.decor = true; h.userData.noInk = true; noLine(h.material); return h; }
 /** Lámpara de pie de casa: base, pie fino con sus anillas, pantalla de tela con ribete, cadenita y su luz cálida (25-12-2026: en el cuarto de la niña había una farola de la calle). */
 export function floorLamp(A: O, k: O, g: O, on: boolean, seed: number) {
   const rim = [0xd6262e, 0x2f8f86, 0x7a4ac0, 0xe08a2a][seed % 4], y = 1.34;

@@ -39,7 +39,7 @@ def test_a_paper_counts_as_what_it_is(monkeypatch):
 def test_no_pole_out_of_his_head_and_no_headless_animals():
     t = src("Toon3D.tsx")
     assert "polesOf(o).some((q) => mains.some((p) => poleBehind(cam, p, q)))" in t
-    assert 'backPole(top) || top.userData.kind === "animal") ? top : null' in t      # pieza propia: si se funde con el fondo, ocultarla no quita nada
+    assert 'backPole(top) || backTree(top) || top.userData.kind === "animal") ? top : null' in t      # pieza propia: si se funde con el fondo, ocultarla no quita nada
     assert "const q = headsIn(b.s, SIGHT_CAM, mains, punch ?" in t and "turned?.forEach((o) => { o.rotation.y -= Math.PI; })" in t
     assert "${punch ? 1 : 0}|` +" in t                                               # en el corte de relleno se vuelve a mirar
 

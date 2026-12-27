@@ -22,14 +22,16 @@ export const under = (px: number): number => (CLEAN ? px - CLEAN_UP : px);
  *  enseña (`own`, trozos de −1 a 1); si no caben más grandes, el conjunto sube para no dejar el cielo vacío. De cerca (sin pies a la vista), solo sube. `loose`: anda o se mueve, y los lados no mandan.
  *  `ground`: a qué altura (px) quedan los pies en las acciones con mucha gente (boda, juicio, noticias; 26-12-2026): salían pequeños en la mitad de arriba, con media pantalla de suelo vacío debajo;
  *  ahora pisan justo encima del subtítulo y lo que se ve de más es el sitio. */
-export function openFrame(c: THREE.PerspectiveCamera, roots: THREE.Object3D[], cast: Mark[], own: [number, number][] = [], most = CLEAN_MOST, loose = false, screenH = 1920, ground = 0): number {
+export function openFrame(c: THREE.PerspectiveCamera, roots: THREE.Object3D[], cast: Mark[], own: [number, number][] = [], most = CLEAN_MOST, loose = false, screenH = 1920, ground = 0, tall = 0 /* andando: su altura (m), y no dónde tiene la cabeza en este fotograma: al llegar y pararse, el cuadro daba un salto de un 7 % (27-12-2026) */,
+  roof = CLEAN_TOP /* hasta dónde sube la coronilla: con titular, hasta debajo de las letras */, lid: (Mark & { y: number }) | null = null /* lo más alto que se enseña (la canasta), entero */, least = 1): number {
   const F = roots.flatMap((r) => { const h = r.visible ? headAt(c, r, screenH) : null; return h && h.top < Infinity && Math.abs(h.u) < 1.1 ? [h] : []; }); if (!F.length) return 1;
-  const P = new THREE.Vector3(), e = c.projectionMatrix.elements, top = Math.min(...F.map((h) => h.top)), feet = cast.length ? Math.max(...cast.map((a) => { P.set(a.X, 0, a.Z).project(c); return P.z > 1 ? 9e3 : ((1 - P.y) / 2) * screenH; })) : 9e3;
+  const P = new THREE.Vector3(), e = c.projectionMatrix.elements, top = tall && cast.length ? Math.min(...cast.map((a) => { P.set(a.X, tall, a.Z).project(c); return P.z > 1 ? 9e3 : ((1 - P.y) / 2) * screenH; })) : Math.min(...F.map((h) => h.top)), feet = cast.length ? Math.max(...cast.map((a) => { P.set(a.X, 0, a.Z).project(c); return P.z > 1 ? 9e3 : ((1 - P.y) / 2) * screenH; })) : 9e3;
   let z = 1, dx = 0, dy = 0;
-  if (feet > 1570) dy = (2 * Math.max(0, Math.min(CLEAN_UP + 40, top - CLEAN_CLOSE))) / screenH;
+  if (feet > 1570 && roof === CLEAN_TOP) dy = (2 * Math.max(0, Math.min(CLEAN_UP + 40, top - CLEAN_CLOSE))) / screenH;
   else {
     const all = [...F.map((h) => [h.u - 1.16 * h.r, h.u + 1.16 * h.r] as [number, number]), ...own], a0 = Math.min(...all.map((q) => q[0])), a1 = Math.max(...all.map((q) => q[1])), lim = 0.955;
-    z = Math.max(1, Math.min(most, (feet - CLEAN_TOP) / Math.max(80, feet - top), loose ? most : (2 * lim) / Math.max(0.2, a1 - a0)));
+    const base = ground || feet, high = lid ? ((1 - P.set(lid.X, lid.y, lid.Z).project(c).y) / 2) * screenH : 0;
+    z = Math.max(lid ? 0.55 : least, Math.min(most, (base - roof) / Math.max(80, feet - top), lid ? (base - 140) / Math.max(80, feet - high) : most, loose ? most : (2 * lim) / Math.max(0.2, a1 - a0)));
     const up = ground ? feet - ground : Math.max(0, Math.min(150, 0.6 * (feet - z * (feet - top) - CLEAN_TOP))), mid = loose ? 0 : (a0 + a1) / 2; dx = (1 - z) * mid; if (!loose) dx += Math.min(0, lim - (z * a1 + dx)) + Math.max(0, -lim - (z * a0 + dx)); dy = (1 - z) * (1 - (2 * feet) / screenH) + (2 * up) / screenH;
   }
   e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; how("openFrame", z); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return z;

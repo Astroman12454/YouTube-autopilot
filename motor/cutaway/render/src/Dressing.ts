@@ -301,7 +301,7 @@ function wallDecor(A: O, k: O, b: DressBounds, seed: number, theme = ""): number
     const me = new THREE.Box3(new THREE.Vector3(x - w / 2 - 0.15, y - h / 2 - 0.15, wallZ - 0.1), new THREE.Vector3(x + w / 2 + 0.15, y + h / 2 + 0.15, wallZ + 0.6));
     if (busy.some((bx) => bx.intersectsBox(me))) continue;
     const pal = ART[(seed + i) % ART.length], style = (seed + i * 7) % 3;
-    const g = k.group(x, y, wallZ); g.userData.air = true; g.name = "cuadro"; g.userData.wallSign = true;   // se quita cuando cae detrás del titular (Toon3D, 23-12-2026)
+    const g = k.group(x, y, wallZ); g.userData.air = true; g.name = "cuadro"; g.userData.wallSign = true; if (theme) g.userData.words = true;   // con letras cuenta como letrero: entero o fuera («E THE / OPLE», 27-12-2026). Se quita cuando cae detrás del titular (Toon3D, 23-12-2026)
     if (has("cel_look") && !theme) { sidePicture(k, g, seed + n * 3 + 2, w, h); busy.push(me); n++; continue; }   // con línea de tinta, como los demás
     k.box(w + 0.08, h + 0.08, 0.04, 0x3a2a1e, 0, 0, 0, 0.01, g);
     const pic = canvasMesh(A, w, h, (c) => {
@@ -344,7 +344,7 @@ function sideFill(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, z: n
     const queue: [string, O][] = [];
     th.props.forEach((pr) => queue.push([pr, {}]));
     th.figs.forEach((f, i) => queue.push(["figure", { ...f, phone: f.phone && i % 2 === 1 }]));
-    (b.indoor ? ["plant", "plant"] : th === GENERIC_OUT || /\b(bus|street|city|sidewalk|town|downtown|square|plaza|suburb)\b/.test(th.keys.source)
+    (b.indoor ? ["plant", "plant"] : has("clean_frame") && /goalposts|baseball\|field/.test(th.keys.source) ? ["cooler", "cone", "cone"] /* 27-12-2026: un árbol de cuatro metros en medio del estadio */ : th === GENERIC_OUT || /\b(bus|street|city|sidewalk|town|downtown|square|plaza|suburb)\b/.test(th.keys.source)
       ? ["car", "tree", "hydrant", "bush", "sign_post", "lamp", "car", "trash_can", "bush", "tree"] : ["tree", "bush", "lamp", "bush", "tree", "rock"]).forEach((pr) => queue.push([pr, {}]));
     let si = 0;
     for (let qi = 0; have < want && qi < queue.length * 2; qi++) {

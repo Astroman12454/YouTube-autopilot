@@ -54,7 +54,7 @@ export function artTexture(base: string, seed: number, theme = ""): THREE.Textur
 }
 /** Pone la pintura en un rótulo ya hecho (el plano del cuadro). Si no hay lienzo de verdad (pruebas en Node), lo deja como estaba. */
 export function paintPlate(plate: THREE.Object3D, base: string, seed: number, place = "") {
-  const t = artTexture(base, seed, posterTheme(place)); if (!t) return;
+  const theme = posterTheme(place), t = artTexture(base, seed, theme); if (!t) return; if (theme && plate.parent?.name === "cuadro") plate.parent.userData.words = true;   // un póster con letras es un letrero más
   plate.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
     if (m && "map" in m) { const n = m.clone(); n.map = t; n.color = new THREE.Color(0xffffff); n.needsUpdate = true; (o as THREE.Mesh).material = n; } });
 }

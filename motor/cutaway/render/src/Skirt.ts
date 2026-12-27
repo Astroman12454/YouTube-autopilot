@@ -32,5 +32,5 @@ export function drapedSkirt(k: Kit, torso: THREE.Object3D, c: number, r0: number
     }
     pos[(V - 1) * 3] = sx; pos[(V - 1) * 3 + 1] = sy + 0.03; pos[(V - 1) * 3 + 2] = sz; geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); void Q;
   };
-  drape(); const m = k.mesh(geo, c, 0, 0, 0, 0.03, torso); m.castShadow = true; return { mesh: m, drape };
+  drape(); const m = k.mesh(geo, c, 0, 0, 0, 0.03, torso); m.castShadow = true; m.userData.skirt = true; return { mesh: m, drape };
 }
