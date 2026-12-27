@@ -1,0 +1,92 @@
+{
+  "episode_id": "2026-12-27-you-too-01-en",
+  "title": "I Said You Too To The Waiter",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.98,
+  "duration_s": 40.7,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 5.17
+    },
+    {
+      "id": "s2",
+      "start_s": 5.17,
+      "seconds": 4.47
+    },
+    {
+      "id": "s3",
+      "start_s": 9.63,
+      "seconds": 5.9
+    },
+    {
+      "id": "s4",
+      "start_s": 15.53,
+      "seconds": 7.27
+    },
+    {
+      "id": "s5",
+      "start_s": 22.8,
+      "seconds": 6.17
+    },
+    {
+      "id": "s6",
+      "start_s": 28.97,
+      "seconds": 4.9
+    },
+    {
+      "id": "s7",
+      "start_s": 33.87,
+      "seconds": 4.37
+    },
+    {
+      "id": "s8",
+      "start_s": 38.23,
+      "seconds": 2.47
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.45,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: color 10 (bien: 12–99) de 37.0 a 38.0 s"
+    ],
+    "motion": {
+      "any_moving_pct": 95.4,
+      "local_moving_pct": 93.1,
+      "dead_pct": 4.6,
+      "longest_dead_s": 0.23,
+      "moving_area_pct": 12.1,
+      "composition_change_s": 2.26,
+      "hard_cuts": 12
+    },
+    "color": {
+      "claridad": 55.8,
+      "contraste": 22.9,
+      "negro %": 1.5,
+      "quemado %": 1.7,
+      "color": 18.1,
+      "sombra": 10.3
+    },
+    "duration_s": 40.7,
+    "lufs": -14.1,
+    "size_mb": 24.6,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "b07fd33bfd78610b8db64ebf3d69a93fc4c17df5",
+  "audio_sync": {
+    "cuts": 7,
+    "on_beat_pct": 71.4,
+    "median_offset_ms": 57
+  }
+}
