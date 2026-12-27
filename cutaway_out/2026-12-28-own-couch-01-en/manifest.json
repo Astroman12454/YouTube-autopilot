@@ -1,0 +1,107 @@
+{
+  "episode_id": "2026-12-28-own-couch-01-en",
+  "title": "What If You Bought Your Own Couch Back?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.974,
+  "duration_s": 41.87,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.13
+    },
+    {
+      "id": "s2",
+      "start_s": 3.13,
+      "seconds": 3.63
+    },
+    {
+      "id": "s3",
+      "start_s": 6.77,
+      "seconds": 4.03
+    },
+    {
+      "id": "s4",
+      "start_s": 10.8,
+      "seconds": 3.23
+    },
+    {
+      "id": "s5",
+      "start_s": 14.03,
+      "seconds": 5.57
+    },
+    {
+      "id": "s6",
+      "start_s": 19.6,
+      "seconds": 4.0
+    },
+    {
+      "id": "s7",
+      "start_s": 23.6,
+      "seconds": 6.03
+    },
+    {
+      "id": "s8",
+      "start_s": 29.63,
+      "seconds": 5.27
+    },
+    {
+      "id": "s9",
+      "start_s": 34.9,
+      "seconds": 3.83
+    },
+    {
+      "id": "s10",
+      "start_s": 38.73,
+      "seconds": 3.13
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.75,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 14 (objetivo <= 12)",
+      "color: claridad 84 (bien: 20–84) de 31.5 a 32.5 s",
+      "color: quemado % 32 (bien: 0–24) de 2.0 a 3.0 s",
+      "color: quemado % 56 (bien: 0–24) de 31.5 a 33.5 s",
+      "color: color 7 (bien: 12–99) de 31.5 a 33.5 s",
+      "ensayo: el letrero «MATCHES» se corta por el borde (52 %) en 23.6 s «There's»"
+    ],
+    "motion": {
+      "any_moving_pct": 97.8,
+      "local_moving_pct": 96.7,
+      "dead_pct": 2.2,
+      "longest_dead_s": 0.33,
+      "moving_area_pct": 12.8,
+      "composition_change_s": 1.82,
+      "hard_cuts": 14
+    },
+    "color": {
+      "claridad": 63.4,
+      "contraste": 19.9,
+      "negro %": 1.5,
+      "quemado %": 1.3,
+      "color": 33.7,
+      "sombra": 8.8
+    },
+    "duration_s": 41.87,
+    "lufs": -14.0,
+    "size_mb": 30.8,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "a79cd8096674923d838f60e0f0355a4489b46e62",
+  "audio_sync": {
+    "cuts": 9,
+    "on_beat_pct": 77.8,
+    "median_offset_ms": 51
+  }
+}

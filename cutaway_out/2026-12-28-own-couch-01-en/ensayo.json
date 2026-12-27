@@ -1,0 +1,27 @@
+{
+ "camera": {
+  "frames": 1256,
+  "still_pct": 1.9,
+  "longest_still_s": 0.5,
+  "longest_still_at": 874,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 1.52
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   708,
+   "MATCHES",
+   52,
+   0.4
+  ]
+ ],
+ "warnings": [
+  "ensayo: el letrero «MATCHES» se corta por el borde (52 %) en 23.6 s «There's»"
+ ]
+}
