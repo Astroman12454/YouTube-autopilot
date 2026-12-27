@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-27",
+ "trends": [
+  "sineth jayawardena",
+  "mmff 2026 winners",
+  "canadian traveler stopped us customs",
+  "melissa gilbert",
+  "tesla cybertruck",
+  "man utd vs nottm forest",
+  "dave canales",
+  "kristen welker",
+  "buccaneers bucky irving"
+ ],
+ "ideas": [
+  {
+   "title": "POV: US Customs catches your 2010 souvenir",
+   "premise": "What if declaring an old 5-cent duty-free candy at US Customs turns Rocco into a national security threat?",
+   "cold_open": "Sir, step away from the Canadian pancake syrup!",
+   "beats": [
+    "Rocco detains a guy over an unsealed maple candy from a 2012 vacation.",
+    "Rocco eats the evidence and instantly absorbs intense Canadian politeness.",
+    "He starts aggressively apologizing to airport passengers and offering them free soup.",
+    "The TSA revokes Rocco's US citizenship on the spot for extreme courtesy.",
+    "Rocco is forced to live permanently inside Duty-Free selling giant Toblerones."
+   ],
+   "trend": "canadian traveler stopped us customs",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "What if your Cybertruck gets canceled mid-commute?",
+   "premise": "What if a forced software update causes Rocco's Cybertruck to self-dismantle on the highway?",
+   "cold_open": "Why is my truck door downloading a divorce?",
+   "beats": [
+    "Rocco's Cybertruck refuses to steer until he subscribes to the monthly 'Turn Signal Pass'.",
+    "The vehicle initiates an automated recall by ejecting its own stainless-steel panels at red lights.",
+    "Rocco tries to pass off the bare metal frame as a minimalist modern art piece.",
+    "Suburban art dealers start bidding millions for the 'Invisible EV Experience'.",
+    "Rocco accidentally sells his own pants thinking they are official Tesla apparel."
+   ],
+   "trend": "tesla cybertruck",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "POV: Deciphering an NFL star's cryptic post",
+   "premise": "What if Rocco treats an athlete's vague social media emoji like an imminent apocalypse for his Fantasy League?",
+   "cold_open": "He posted a black square and a turtle?!",
+   "beats": [
+    "Rocco hires a black-ops codebreaker to analyze a running back's Instagram story.",
+    "The analyst concludes the turtle emoji means the player is moving to Fiji permanently.",
+    "Rocco trades his star player to his boss for a half-eaten slice of pepperoni pizza.",
+    "The athlete posts a follow-up explaining he just bought a cute pet tortoise.",
+    "Rocco gets legally adopted by the tortoise and forced to pay its veterinary bills."
+   ],
+   "trend": "buccaneers bucky irving",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "POV: You go full 1800s Prairie Mode",
+   "premise": "What if Rocco cures his phone addiction by converting his suburban house into an 1890s pioneer homestead?",
+   "cold_open": "Throw away the Wi-Fi, we harvest wheat!",
+   "beats": [
+    "Rocco trades his Smart TV for an authentic antique wooden butter churn.",
+    "He churns butter so aggressively that he strikes an underground municipal gas line.",
+    "The neighborhood assumes he found oil and crowns him the Mayor of Suburbia.",
+    "Rocco bans electricity city-wide, forcing neighbors to communicate using smoke signals.",
+    "The FAA arrests Rocco for accidentally directing air traffic with heavy smoke emojis."
+   ],
+   "trend": "melissa gilbert",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  }
+ ]
+}
