@@ -177,6 +177,11 @@ jobs:
               except (OSError, ValueError):
                   prueba = False
               todas = [n for n in todas if n not in puestas and not (prueba and n == "youtube")]
+          try:   # 28-12-2026 (Luis: como mucho cuatro al día en TikTok): `"nets": ["instagram"]` en el episodio = solo esas redes
+              solo = json.load(open(f"episodes/{sys.argv[1]}.json")).get("nets")
+          except (OSError, ValueError):
+              solo = None
+          todas = [n for n in todas if not solo or n in solo]
           print("networks=" + ",".join(todas))
           PY
       - name: Aviso si el QA no pasó (no se publica)

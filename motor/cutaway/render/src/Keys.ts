@@ -6,7 +6,7 @@
 import { hash, VOICE } from "./Natural";
 import { has } from "./upgrades";
 
-export const HOLD_POSES = new Set(["stand", "talk", "point", "think", "shush", "cough", "look", "cross_arms", "recoil", "plead", "clench", "facepalm", "ready", "salute", "thumbs_up", "sore", "hands_up", "raise_hand", "phone", "cover", "give"]);
+export const HOLD_POSES = new Set(["stand", "talk", "point", "think", "shush", "look", "cross_arms", "recoil", "plead", "clench", "facepalm", "ready", "salute", "thumbs_up", "sore", "hands_up", "raise_hand", "phone", "cover", "give"]);
 /** `ENTER`: lo que tarda en entrar en el gesto (de ahí para atrás, el de siempre). `MOVE`: de una pose a otra. `NEAR`/`FAR`: ni dos cambios pegados ni más de segundo y medio igual. `LIVE`: el hilo de vida. */
 export const ENTER = 0.55, MOVE = 0.2, SETTLE = 0.17, LEAD = 0.1, NEAR = 0.58, FAR = 1.3, LIVE = 0.1, OVER = 0.07;
 /** `at`: segundo del beat en que llega; `s`: qué instante del gesto enseña; `n`: cuántos cambios lleva; `v`: cuántos de los GRANDES (otra manera de hacer el gesto). */
