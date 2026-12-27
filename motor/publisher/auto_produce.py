@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -28,14 +29,20 @@ ROOT = Path(__file__).resolve().parents[1]
 PRODUCED = ROOT / "episodes" / "_produced.json"
 
 
-def slot_minutes(slot: str, now: datetime | None = None) -> tuple[int, str, datetime]:
+def slot_minutes(slot: str, now: datetime | None = None, episode: str = "") -> tuple[int, str, datetime]:
     """Minutos hasta la próxima salida HH:MM (Madrid) menos 2, y el modo. «00:00» es la medianoche siguiente.
-    Con menos de 10 minutos de margen: modo now. Una salida que ya pasó hace poco (≤ 30 min) también sale ya."""
+    Con menos de 10 minutos de margen: modo now. Una salida que ya pasó hace poco (≤ 30 min) también sale ya.
+    Con `episode`, el día es el que lleva en el nombre (28-12-2026: hechos la víspera por la tarde, el de las 18:00 habría salido ese mismo día)."""
     now = (now or datetime.now(timezone.utc)).astimezone(MADRID)
     h, m = (int(x) for x in slot.split(":"))
     due = now.replace(hour=h, minute=m, second=0, microsecond=0)
     if due < now - timedelta(minutes=30):
         due += timedelta(days=1)
+    day = re.match(r"\d{4}-\d\d-\d\d", Path(episode).name) if episode else None
+    if day:
+        d = datetime.strptime(day.group(0), "%Y-%m-%d"); own = d.replace(hour=h, minute=m, tzinfo=MADRID) + timedelta(days=1 if h < 6 else 0)
+        if own > due:
+            due = own
     mins = int((due - now).total_seconds() // 60) - 2
     return (max(0, mins), "now" if mins < 10 else "later", due)
 
@@ -74,7 +81,7 @@ def record(ep_id: str, manifest: dict, published: dict, slot: str, render_run: s
         "render_run": int(render_run) if str(render_run).isdigit() else render_run,
         "render": {"qa": "passed" if qa.get("passed") else "failed", "duration_s": qa.get("duration_s"), "voice": manifest.get("voice_engine"),
                    "audio_sync_on_beat_pct": (manifest.get("audio_sync") or {}).get("on_beat_pct")},
-        "scheduled_at": slot_minutes(slot)[2].strftime("%Y-%m-%dT%H:%M%z") if mode == "later" else published.get("due_at"),
+        "scheduled_at": slot_minutes(slot, episode=ep_id)[2].strftime("%Y-%m-%dT%H:%M%z") if mode == "later" else published.get("due_at"),
         "published": {"mode": mode, "networks": sorted(posts), "youtube_via": (posts.get("youtube") or {}).get("via"),
                       "due_at": published.get("due_at"), "publish_run": int(publish_run) if str(publish_run).isdigit() else publish_run},
         "note": f"Producción automática (GitHub) {slot}. " + gate(manifest)[1]
@@ -188,7 +195,7 @@ def notify(title: str, text: str, url: str = "") -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("slot"); s.add_argument("slot")
+    s = sub.add_parser("slot"); s.add_argument("slot"); s.add_argument("--episode", default="")
     g = sub.add_parser("gate"); g.add_argument("manifest")
     r = sub.add_parser("record")
     for a in ("episode", "manifest", "published", "slot", "render_run", "publish_run", "mode"):
@@ -208,7 +215,7 @@ def main(argv: list[str] | None = None) -> int:
                 f.write(line)
 
     if a.cmd == "slot":
-        mins, mode, due = slot_minutes(a.slot)
+        mins, mode, due = slot_minutes(a.slot, episode=a.episode)
         put(minutes=mins, mode=mode, due=due.isoformat())
     elif a.cmd == "gate":
         p = Path(a.manifest)

@@ -5533,7 +5533,7 @@ const ONE_OF = /^(hp_sign|tip_tablet|hoop|goalposts|judge_bench|podium|contest_t
 const siteFolk = (s: THREE.Object3D) => s.children.filter((o) => o.visible && (o.userData.kind === "person" || o.userData.kind === "mascot") && !o.userData.going && !o.userData.big && !!headOf(o));
 /** Los animales y las cosas con cara del sitio que cuentan como alguien. */
 const creatures = (s: THREE.Object3D) => { const had = s.userData.creatures as { n: number; L: THREE.Object3D[] } | undefined; let L = had?.L; if (!L || had!.n !== s.children.length) { L = s.children.filter((o) => { if (o.userData.big || headOf(o) || !(o.userData.kind === "animal" || o.userData.kind === "mascot")) return false; let face = false; o.traverse((q) => { if ((q as THREE.Mesh).geometry?.userData?.face) face = true; }); return face || o.userData.kind === "animal"; }); s.userData.creatures = { n: s.children.length, L }; } return L.filter((o) => o.visible); };
-const NEAR_FACE = new Set(["recoil", "scream", "think", "shush", "whisper", "facepalm", "cover", "ears", "phone", "eat", "drink", "hide", "yawn"]);   // gestos con la mano en la cara
+const NEAR_FACE = new Set(["recoil", "scream", "think", "shush", "cough", "whisper", "facepalm", "cover", "ears", "phone", "eat", "drink", "hide", "yawn"]);   // gestos con la mano en la cara
 const REACT_ZOOM = new Set(["eyes_pop", "jaw_drop", "heart_eyes", "money_eyes", "bighead", "steam"]);
 const NO_BIRDS = new Set(["toon_pixelworld", "toon_launch", "toon_liftoff", "toon_bosslair"]);
 const MOTE_SETS = new Set(["toon_mushroomwoods", "toon_bosslair", "toon_forest", "toon_attic", "toon_garage", "toon_cabin", "toon_clubhall", "toon_karaoke", "toon_stash"]);

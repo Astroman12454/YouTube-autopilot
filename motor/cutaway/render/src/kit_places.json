@@ -95484,10 +95484,9 @@
         "prop": "watering_can"
        },
        {
-        "t": "m1",
+        "t": "m1-0.15",
         "pose": "wave",
-        "mood": "bored",
-        "prop": "watering_can"
+        "mood": "bored"
        }
       ],
       "lead": 0.6
