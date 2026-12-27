@@ -1,7 +1,9 @@
 /tmp/f/sheet.jpg
 Revisión: 0 fotogramas · 0 errores · 0 avisos (revisa sheet.jpg: imagen y frase deben cuadrar)
 /tmp/f/hoja.jpg (2304, 1365) 25 de 25 fotogramas
-CÁMARA · 1524 fotogramas · quieta el 8.3 % (lo más largo, 1.5 s en 36.8 s) · se mueve 1.5 px por fotograma
+CÁMARA · 1524 fotogramas · quieta el 3.3 % (lo más largo, 0.6 s en 2.4 s) · se mueve 1.41 px por fotograma
+  salto en 36.60 s (1098): (307, None) «You»
+  salto en 49.77 s (1493): (298, None) «Then»
 CUERPOS · 0 contactos
 CARAS · 0
 SALE O ENTRA DE GOLPE · 0
