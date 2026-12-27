@@ -62,6 +62,27 @@
       "bg": "toon_xgbeep",
       "insert": "plano",
       "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "one",
+      "bg": "toon_xgdrop",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "over"
+      ],
+      "hit": true
      }
     ]
    },

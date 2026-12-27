@@ -610,6 +610,9 @@
       "bg": "toon_snfour",
       "insert": "plano",
       "nudge": false,
+      "marks": [
+       "PM"
+      ],
       "hit": true
      },
      {
@@ -825,7 +828,8 @@
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "everybody"
+       "hides",
+       "and"
       ]
      }
     ]

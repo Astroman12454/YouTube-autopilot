@@ -455,6 +455,24 @@
       "insert": "plano",
       "nudge": false,
       "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "olive",
+      "bg": "toon_lsolive2",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
      }
     ]
    },

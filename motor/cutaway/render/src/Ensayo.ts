@@ -74,6 +74,15 @@ export function cutTexts(scene: THREE.Object3D, c: THREE.PerspectiveCamera): [st
   const out: [string, number][] = [], P = new THREE.Vector3(), R = new THREE.Vector3(), walk = (o: THREE.Object3D) => { if (!o.visible) return; const a = o.userData.ancho as [string, number] | undefined; if (a && a[0] && a[1] > 0) { const S = R.setFromMatrixColumn(o.matrixWorld, 0).clone().multiplyScalar(a[1] / 2), m = P.setFromMatrixPosition(o.matrixWorld).clone(), u = [m.clone().sub(S).project(c), m.clone().add(S).project(c)], v = m.clone().project(c); if (v.z < 1 && Math.abs(v.y) < 0.97 && Math.abs(v.x) < 1) { const x0 = Math.min(u[0].x, u[1].x), x1 = Math.max(u[0].x, u[1].x), cut = (Math.max(0, x1 - 0.98) + Math.max(0, -0.98 - x0)) / Math.max(1e-6, x1 - x0); if (cut > 0.015 && x1 - x0 > 0.2) out.push([a[0], Math.round(cut * 100) / 100]); } } o.children.forEach(walk); };
   walk(scene); return out.length ? out : undefined;
 }
+/** DÓNDE CAE CADA UNO EN EL CUADRO (28-12-2026, los doce del 28 vistos a tira: cabezas a media altura y el tercio de arriba, pared vacía). En los planos con la cámara a mano, de cada actor: [quién, izquierda, derecha, lo más
+ *  alto de la cabeza, lo más bajo], en tanto por uno del cuadro (0,0 = arriba a la izquierda). Con eso se sabe si el plano se puede cerrar sin cortar a nadie. */
+export function framed(scene: THREE.Object3D, c: THREE.PerspectiveCamera): [string, number, number, number, number][] | undefined {
+  const out: [string, number, number, number, number][] = [], B = new THREE.Box3(), P = new THREE.Vector3(), walk = (o: THREE.Object3D) => { if (!o.visible) return; if (!o.userData.celActor) { o.children.forEach(walk); return; }
+    let head: THREE.Object3D | null = null; o.traverse((q) => { if (!head && q.userData.head) head = q; }); B.setFromObject(o); if (B.isEmpty()) return; let x0 = 9, x1 = -9, y0 = 9, y1 = -9, near = false; for (let i = 0; i < 8; i++) { P.set(i & 1 ? B.max.x : B.min.x, i & 2 ? B.max.y : B.min.y, i & 4 ? B.max.z : B.min.z).project(c); if (P.z < 1) near = true; x0 = Math.min(x0, P.x); x1 = Math.max(x1, P.x); y0 = Math.min(y0, -P.y); y1 = Math.max(y1, -P.y); }
+    if (head) { B.setFromObject(head); let h0 = 9, a0 = 9, a1 = -9; for (let i = 0; i < 8; i++) { P.set(i & 1 ? B.max.x : B.min.x, i & 2 ? B.max.y : B.min.y, i & 4 ? B.max.z : B.min.z).project(c); h0 = Math.min(h0, -P.y); a0 = Math.min(a0, P.x); a1 = Math.max(a1, P.x); } y0 = h0; x0 = Math.min(a0, x0 * 0.7 + a0 * 0.3); x1 = Math.max(a1, x1 * 0.7 + a1 * 0.3); }
+    if (near) out.push([String(o.userData.who ?? ""), ...[x0, x1, y0, y1].map((v) => n3((v + 1) / 2))] as [string, number, number, number, number]); };
+  walk(scene); return out.length ? out : undefined;
+}
 /** Un renglón por fotograma. `f`: fotograma del vídeo. */
 export function ensayar(f: number, id: string, scene: THREE.Object3D, c: THREE.PerspectiveCamera, cast: Actor[], extra: Record<string, unknown>) {
   scene.updateMatrixWorld(); c.updateMatrixWorld(); const hits: unknown[] = [];
@@ -83,5 +92,5 @@ export function ensayar(f: number, id: string, scene: THREE.Object3D, c: THREE.P
       for (const q of partsOf(a.root)) { if (!under(q.m, (o) => o === a.root) || under(q.m, (o) => !o.visible)) continue; for (const l of q.at) { p.copy(l).applyMatrix4(q.m.matrixWorld); if (p.y < 0.12) continue; for (const m of near) { const d = depthIn(m, p); if (d < DEEP) continue; const k = `${q.name}|${label(m)}`, had = worst.get(k); if (!had || d > had[0]) worst.set(k, [d, m.geometry.type.replace("Geometry", ""), p.toArray().map(n3)]); } } }
       worst.forEach((v, k) => hits.push([a.n, a.pose, ...k.split("|"), n3(v[0]), v[1], v[2]])); }
   }
-  console.log("[ensayo]" + JSON.stringify({ f, id, p: c.position.toArray().map(n3), q: c.quaternion.toArray().map(n3), v: n3(c.fov), e: [0, 5, 8, 9].map((i) => n3(c.projectionMatrix.elements[i])), who: cast.map((a) => [a.n, a.pose, a.head ? [n3(a.head.u), n3(a.head.v), n3(a.head.r)] : null]), hits, pop: pops(f, id, scene, cast, c), txt: f % BODY_EVERY ? undefined : cutTexts(scene, c), how: HOW.splice(0), ...extra }));
+  console.log("[ensayo]" + JSON.stringify({ f, id, p: c.position.toArray().map(n3), q: c.quaternion.toArray().map(n3), v: n3(c.fov), e: [0, 5, 8, 9].map((i) => n3(c.projectionMatrix.elements[i])), who: cast.map((a) => [a.n, a.pose, a.head ? [n3(a.head.u), n3(a.head.v), n3(a.head.r)] : null]), hits, pop: pops(f, id, scene, cast, c), txt: f % BODY_EVERY ? undefined : cutTexts(scene, c), box: f % BODY_EVERY ? undefined : framed(scene, c), how: HOW.splice(0), ...extra }));
 }
