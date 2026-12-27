@@ -1,5 +1,5 @@
-{"ts": "2026-12-27T15:13:22", "event": "voice_pauses", "before_s": 53.04, "after_s": 44.98, "removed_s": 8.06, "longest_gap_s": 0.46}
-{"ts": "2026-12-27T15:13:22", "event": "voice_paced", "raw_s": 53.04, "tight_s": 44.98, "tempo": 1.0, "wps": 3.07}
+{"ts": "2026-12-27T17:58:31", "event": "voice_pauses", "before_s": 53.04, "after_s": 44.98, "removed_s": 8.06, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T17:58:31", "event": "voice_paced", "raw_s": 53.04, "tight_s": 44.98, "tempo": 1.0, "wps": 3.07}
 voz grabada: 44.8 s
 /tmp/f/sheet.jpg
 Revisión: 0 fotogramas · 0 errores · 0 avisos (revisa sheet.jpg: imagen y frase deben cuadrar)
@@ -9,3 +9,4 @@ CUERPOS · 0 contactos
 CARAS · 0
 SALE O ENTRA DE GOLPE · 0
 SE NOMBRA Y NO SE VE · 0
+LETREROS CORTADOS · 0
