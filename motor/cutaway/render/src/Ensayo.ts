@@ -68,6 +68,12 @@ export function namedSeen(scene: THREE.Object3D, c: THREE.PerspectiveCamera, tex
   const me = cast.map((o): Body | null => { const b = new THREE.Box3().setFromObject(o); if (b.isEmpty()) return null; const m = b.getCenter(new THREE.Vector3()), v = (y: number) => P.set(m.x, y, m.z).project(c).y, u = P.copy(m).project(c).x, side = P.set(m.x + 0.32, m.y, m.z).project(c).x; return { u, half: Math.abs(side - u), top: v(b.max.y), low: v(b.min.y), z: m.z }; }).filter((q): q is Body => !!q), all = list.map(fresh).filter((q): q is Piece => !!q);
   return hit.map((p) => { const q = fresh(p); return [p.kind, q ? Math.round(howSeen(q, c, me, all, 1, top) * 100) / 100 : 0, String(p.obj?.userData.kind ?? "")] as [string, number, string]; });
 }
+/** LETREROS CORTADOS (27-12-2026: «SURPRISE!» salía «URPRIS» y el letrero del autobús perdía la H y la interrogación al acercarse la cámara). De cada texto a la vista (`userData.ancho`: [texto, metros que
+ *  ocupa]), qué parte cae fuera por los lados. Los que están casi fuera del todo no cuentan: son fondo. */
+export function cutTexts(scene: THREE.Object3D, c: THREE.PerspectiveCamera): [string, number][] | undefined {
+  const out: [string, number][] = [], P = new THREE.Vector3(), R = new THREE.Vector3(), walk = (o: THREE.Object3D) => { if (!o.visible) return; const a = o.userData.ancho as [string, number] | undefined; if (a && a[0] && a[1] > 0) { const S = R.setFromMatrixColumn(o.matrixWorld, 0).clone().multiplyScalar(a[1] / 2), m = P.setFromMatrixPosition(o.matrixWorld).clone(), u = [m.clone().sub(S).project(c), m.clone().add(S).project(c)], v = m.clone().project(c); if (v.z < 1 && Math.abs(v.y) < 0.97 && Math.abs(v.x) < 1) { const x0 = Math.min(u[0].x, u[1].x), x1 = Math.max(u[0].x, u[1].x), cut = (Math.max(0, x1 - 0.98) + Math.max(0, -0.98 - x0)) / Math.max(1e-6, x1 - x0); if (cut > 0.015 && x1 - x0 > 0.2) out.push([a[0], Math.round(cut * 100) / 100]); } } o.children.forEach(walk); };
+  walk(scene); return out.length ? out : undefined;
+}
 /** Un renglón por fotograma. `f`: fotograma del vídeo. */
 export function ensayar(f: number, id: string, scene: THREE.Object3D, c: THREE.PerspectiveCamera, cast: Actor[], extra: Record<string, unknown>) {
   scene.updateMatrixWorld(); c.updateMatrixWorld(); const hits: unknown[] = [];
@@ -77,5 +83,5 @@ export function ensayar(f: number, id: string, scene: THREE.Object3D, c: THREE.P
       for (const q of partsOf(a.root)) { if (!under(q.m, (o) => o === a.root) || under(q.m, (o) => !o.visible)) continue; for (const l of q.at) { p.copy(l).applyMatrix4(q.m.matrixWorld); if (p.y < 0.12) continue; for (const m of near) { const d = depthIn(m, p); if (d < DEEP) continue; const k = `${q.name}|${label(m)}`, had = worst.get(k); if (!had || d > had[0]) worst.set(k, [d, m.geometry.type.replace("Geometry", ""), p.toArray().map(n3)]); } } }
       worst.forEach((v, k) => hits.push([a.n, a.pose, ...k.split("|"), n3(v[0]), v[1], v[2]])); }
   }
-  console.log("[ensayo]" + JSON.stringify({ f, id, p: c.position.toArray().map(n3), q: c.quaternion.toArray().map(n3), v: n3(c.fov), e: [0, 5, 8, 9].map((i) => n3(c.projectionMatrix.elements[i])), who: cast.map((a) => [a.n, a.pose, a.head ? [n3(a.head.u), n3(a.head.v), n3(a.head.r)] : null]), hits, pop: pops(f, id, scene, cast, c), how: HOW.splice(0), ...extra }));
+  console.log("[ensayo]" + JSON.stringify({ f, id, p: c.position.toArray().map(n3), q: c.quaternion.toArray().map(n3), v: n3(c.fov), e: [0, 5, 8, 9].map((i) => n3(c.projectionMatrix.elements[i])), who: cast.map((a) => [a.n, a.pose, a.head ? [n3(a.head.u), n3(a.head.v), n3(a.head.r)] : null]), hits, pop: pops(f, id, scene, cast, c), txt: f % BODY_EVERY ? undefined : cutTexts(scene, c), how: HOW.splice(0), ...extra }));
 }

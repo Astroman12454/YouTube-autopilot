@@ -1,5 +1,6 @@
 /** LO QUE SE ROMPE (`smash`), dibujado (25-12-2026): el jarrón era una pila de cubos azules antes de romperse. Ahora hay un objeto de verdad encima de una mesita: se tambalea, revienta con su
  *  estrella de golpe, y saltan trozos con el color y el borde de lo que era (y lo que llevaba dentro). Vuelo y rebote por fórmula: el mismo fotograma sale siempre igual. */
+import { BENCH } from "./Contact";
 import * as THREE from "three";
 import { cut, painted, pill, tube, turn } from "./FoodProps";
 
@@ -48,15 +49,15 @@ export function buildSmashDrawn(k: O, scene: THREE.Object3D, kind: string) {
 }
 
 /** BANCO DE MARTILLAR (27-12-2026, F-12): el tocón con su tabla y su clavo, justo donde cae el martillo. Cada golpe hunde el clavo un poco y levanta astillas; al hundirse del todo, sale otro al lado. `hit(bt)` = golpes dados y segundos desde el último. */
-export const BENCH = { x: 0.62, y: 0.765, z: 0.6 };
-export function buildBench(k: O, scene: THREE.Object3D, hit: (bt: number) => { n: number; s: number }) {
+export { BENCH };
+export function buildBench(k: O, scene: THREE.Object3D, hit: (bt: number) => { n: number; s: number }, nail: (bt: number) => { i: number; m: number; x: number }, nailX: (i: number) => number) {
   const g = k.group(0, 0, 0, scene) as THREE.Group; g.visible = false; g.userData.air = true; const top = BENCH.y - 0.05;
   turn(k, g, [[0, 0], [0.25, 0], [0.235, 0.05], [0.2, 0.16], [0.195, top - 0.12], [0.205, top - 0.06], [0, top - 0.06]], 0x8a5a34, 0, 0, 0, 0.016, 30); painted(k.cyl(0.175, 0.175, 0.006, 0xe0b888, 0, top - 0.058, 0, g, 30)); painted(k.cyl(0.1, 0.1, 0.007, 0xc89a68, 0, top - 0.057, 0, g, 24));
   const plank = k.box(0.6, 0.05, 0.19, 0xd9a868, 0, top - 0.026, 0, 0.012, g); painted(k.box(0.5, 0.002, 0.006, 0xb98848, 0.01, top + 0.001, 0.04, 0.001, g)); painted(k.box(0.42, 0.002, 0.006, 0xb98848, -0.04, top + 0.001, -0.05, 0.001, g));
   const nails = [0, 1].map(() => { const q = k.group(0, 0, 0, g); k.cyl(0.009, 0.009, 0.1, 0xb9c0ca, 0, 0.05, 0, q, 10); k.cyl(0.024, 0.024, 0.01, 0xd3d9e2, 0, 0.1, 0, q, 16); return q; }), chips = [...Array(6)].map((_, i) => k.box(0.03, 0.01, 0.014, i % 2 ? 0xe0b888 : 0xc89a68, 0, 0, 0, 0.003, g));
   return { g, update(on: boolean, X: number, Z: number, bt: number) {
     g.visible = on; if (!on) return; g.position.set(X + BENCH.x, 0, Z + BENCH.z); const { n, s } = hit(bt), j = s >= 0 ? Math.exp(-s * 16) : 0; plank.rotation.z = 0.02 * j * Math.cos(s * 60);
-    const D = 3, done = Math.floor(n / D), m = n % D; nails[0].position.set(-0.1 * (done % 3), top - 0.02 - 0.026 * m, 0.0); nails[1].visible = done > 0; nails[1].position.set(-0.1 * ((done - 1) % 3), top - 0.092, 0.0);
+    const w = nail(bt); nails[0].position.set(w.x, top - 0.02 - 0.026 * w.m, 0.0); nails[1].visible = w.i > 0; nails[1].position.set(nailX(w.i - 1), top - 0.098, 0.0);
     chips.forEach((c, i) => { c.visible = n > 0 && s >= 0 && s < 0.32; const a = (i / 6) * PI * 2 + n, u = Math.max(0, s); c.position.set(nails[0].position.x + Math.cos(a) * 0.7 * u, Math.max(top, top + 1.5 * u - 5.5 * u * u), Math.sin(a) * 0.5 * u); c.rotation.set(u * 14, a, u * 9); });
   } };
 }

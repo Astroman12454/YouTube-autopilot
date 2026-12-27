@@ -6,7 +6,7 @@
  *   - `WHOLE`: gestos de cuerpo entero con piernas propias. `HANDS`: manos que se colocan al final, cuando el cuerpo ya se ha movido.
  *   - `mouthFor`: la boca del gesto (reír, gritar, bostezar…) aunque no hable.
  *  Todo es función pura del tiempo. */
-import { nearestKnob } from "./Contact";
+import { nearestKnob, BENCH, HAMMER_HEAD } from "./Contact";
 import { voiceMeasured } from "./ClaySpeech";
 import * as THREE from "three";
 import { HAND_RIG } from "./ClayArms";
@@ -207,8 +207,7 @@ export const HANDS: Record<string, (h: H) => void> = {
     one(q.LA, -1, 0); if (!p.prop) one(q.RA, 1, Math.PI); q.head.rotation.x += 0.07 * k; },
   hammer: ({ q, bt, e }) => {   // MARTILLAZOS: lo levanta despacio y lo deja caer con todo el cuerpo; la otra mano sujeta el clavo. 27-12-2026 (F-12): el antebrazo baja del todo, que es lo que tumba el martillo; antes golpeaba el aire con la cabeza hacia arriba
     const k = Math.min(1, e), A = q.inLeft ? q.LA : q.RA, B = q.inLeft ? q.RA : q.LA, sd = q.inLeft ? -1 : 1, up = hammerUp(bt); q.torso.rotation.x += (0.2 - 0.26 * up) * k; q.head.rotation.x += (0.1 + 0.06 * up) * k;
-    Object.assign(OFF, { sd: 1, gap: 9, dz: 0, dy: 0 }); const low = near(q, 0.38 * sd, 0.735, 0.17);   // en metros del mundo: con otro largo de brazo o la espalda más doblada pega a la misma altura, la del banco (Smash.BENCH)
-    handTo(A, low.lerp(V(sd * 0.42, 1.0, 0.16), up), sd, k, V(1, 0.1, -0.7)); handTo(B, V(-sd * 0.06, 0.02, 0.5), -sd, k, V(1, -0.3, -0.2)); },
+    handTo(A, V(sd * mix(0.24, 0.42, up), mix(0.16, 1.0, up), mix(0.52, 0.16, up)), sd, k, V(1, 0.1, -0.7)); handTo(B, V(-sd * 0.06, 0.02, 0.5), -sd, k, V(1, -0.3, -0.2)); },
   sprinkle: ({ q, bt, e }) => {   // ECHAR SAL: el salero boca abajo a la altura del pecho, a sacudidas, con la otra mano debajo
     const sd = q.inLeft ? -1 : 1, A = q.inLeft ? q.LA : q.RA, B = q.inLeft ? q.RA : q.LA, k = Math.min(1, e), w = 0.05 * Math.sin(bt * SALT_W); handTo(A, V(0.27 * sd, 0.72 + w, 0.5), sd, k, V(1, -0.6, -0.1)); handTo(B, V(0.02 * sd, 0.22, 0.46), -sd, k, V(1, -0.6, 0)); },
   cradle: ({ q, bt, e }) => {   // MECER (26-12-2026, «you hold it like a newborn»): el cuerpo se balancea de un pie a otro, la cabeza ladeada y la mirada en lo que lleva en brazos
@@ -221,7 +220,17 @@ export const SALT_W = 19, WORK_W = 10.5, HAMMER_HZ = 2.1, PULL_AT = 0.35, PULL_S
 /** 1 = martillo arriba, 0 = en la mesa. Cae en HAMMER_HIT (foley.py pone ahí el golpe). */
 export const HAMMER_HIT = 0.72;
 /** martillazos dados y segundos desde el último */
+/** El martillazo, con el cuerpo YA colocado: la mano se corrige hasta que la CABEZA del martillo da en el clavo, se incline como se incline el tronco. Arriba no toca nada. */
+export function hammerAt(q: BodyParts, bt: number) {
+  const A = q.inLeft ? q.LA : q.RA, sd = q.inLeft ? -1 : 1, low = 1 - hammerUp(bt); if (!A || low <= 0) return;
+  Object.assign(OFF, { sd: 1, gap: 9, dz: 0, dy: 0 }); const hand = armShot(A).hand.clone(), x = BENCH.x * sd + hammerNail(bt).x, nail = near(q, x, BENCH.y, BENCH.z), to = near(q, x - 0.24 * sd, 0.75, 0.17);
+  for (let i = 0; i < 18; i++) { handTo(A, to, sd, 1, V(1, 0.1, -0.7)); A.el.updateWorldMatrix(true, false); to.add(nail.clone().sub(q.torso.worldToLocal(A.el.localToWorld(V(...HAMMER_HEAD)))).multiplyScalar(0.35)); }   // poco a poco: el mango es más largo que el antebrazo y cada centímetro de mano son dos de martillo
+  handTo(A, hand.lerp(to, low), sd, 1, V(1, 0.1, -0.7));
+}
 export const hammerHits = (bt: number) => { const c = Math.max(0, bt) * HAMMER_HZ - HAMMER_HIT, n = Math.floor(c) + 1; return { n: Math.max(0, n), s: n > 0 ? (c - Math.floor(c)) / HAMMER_HZ : -1 }; };
+/** El clavo que toca: tres golpes cada uno, y el siguiente sale al lado con el martillo ya arriba. `m`, los golpes que lleva; `x`, su sitio en la tabla. */
+export const hammerNail = (bt: number) => { const i = Math.floor(Math.max(0, bt * HAMMER_HZ - 0.5) / 3); return { i, m: Math.min(3, Math.max(0, hammerHits(bt).n - 3 * i)), x: nailX(i) }; };
+export const nailX = (i: number) => [0, -0.1, 0.1][((i % 3) + 3) % 3];
 export const hammerUp = (bt: number) => { const c = (Math.max(0, bt) * HAMMER_HZ) % 1; return c < 0.6 ? sm(c / 0.6) : c < HAMMER_HIT ? 1 - Math.pow((c - 0.6) / (HAMMER_HIT - 0.6), 2) : 0; };
 /** LO QUE LLEVA EN UNA MANO, CERCA Y A LA VISTA (24-12-2026, hoja con los 41 objetos): de pie, el café o el móvil colgaban junto a la rodilla y
  *  en los planos medios no se veían; hablando, el brazo del objeto se estiraba hacia un lado, y el micro y el megáfono no se acercaban a la

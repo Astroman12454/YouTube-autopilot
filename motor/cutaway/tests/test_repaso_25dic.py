@@ -253,4 +253,5 @@ def test_programar_dos_veces_no_publica_dos_veces():
     a, p, lote = f.read_text(encoding="utf-8"), (root / "mayday-publish.yml").read_text(encoding="utf-8"), (root / "lanzar-lote.yml").read_text(encoding="utf-8")
     assert "Redes que faltan" in a and "needs.gate.outputs.networks != ''" in a and "networks: ${{ needs.gate.outputs.networks }}" in a
     assert "git checkout -q -B renders" not in p and "commit-tree" in p and "--filter=blob:none" in p and "exit 1" in p.split("Guardar el resultado")[1]
-    assert "ID in puesto or api(" in lote
+    plan = (root.parents[1] / "cutaway" / "engine" / "lote.py").read_text(encoding="utf-8")   # desde el 28-12 lo decide lote.py, y el flujo lo llama
+    assert "cutaway.engine.lote" in lote and "if i in ok or api(" in plan and "published.json?ref=renders" in plan.split("if i in ok or api(")[1].split("continue")[0]

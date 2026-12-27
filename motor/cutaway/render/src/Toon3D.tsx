@@ -55,7 +55,7 @@ import { dressStage, filmArm, readArms, STAGE_PROP, stageArms, stageDo, stageHan
 import { CAR_ACT, carSpec, dressCar } from "./CaricatureCast";
 import { celOutfits, chestText, floral } from "./Outfits";
 import { celRide, gripRide, RIM, type Ride } from "./Rides"; import { PUSH_TURN, PUSH_YAW } from "./Push";
-import { hammerHits, hammerUp, carryOffset, FALL_AT, FREE_HANDS, handTo, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, seatedAct, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS, LIE, LYING } from "./Gestures";
+import { hammerAt, hammerHits, hammerNail, nailX, hammerUp, carryOffset, FALL_AT, FREE_HANDS, handTo, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, seatedAct, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS, LIE, LYING } from "./Gestures";
 import { cornField } from "./Pieces";
 import { heady } from "./Kin";
 import type { SkySpec } from "./Sky";
@@ -3659,6 +3659,7 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
     }
   }
   armsBack(root, arms0); thingsTrue(root);
+  for (const o of list) { const at = o.userData.hamAt as number | undefined; if (at === undefined) continue; o.userData.hamAt = undefined; let a: THREE.Object3D | null = o; while (a && !a.userData.rig) a = a.parent; if (a) hammerAt(a.userData.rig as Parameters<typeof hammerAt>[0], at); }   // con el brazo ya a su largo: el martillo, al clavo (F-12)
   const held = list.find((o) => o.visible); if (held && root.userData.heldTrack) { held.getWorldPosition(HELD_AT); heldOn = true; heldObj = held; }
 }
 /** Dónde está, en el mundo, el objeto que lleva el protagonista (para el plano corto del objeto). */
@@ -3726,7 +3727,7 @@ function bite(p: { pose?: string; bt: number; prop?: string; gap?: number }, pro
   for (const set of [props, other]) if (set) for (const n of ["fry", "kernel", "cookie", "drumstick", "chip", "kib", "spoon", "fork", "sticks"]) if (set[n]) set[n].userData.fed = false;
   { const g0 = p.prop ? props[p.prop] : undefined, ps0 = POSE_ALIAS[p.pose ?? ""] ?? p.pose;   // al coger, el objeto espera en el suelo y sube con la mano
     for (const q of Object.values(props)) if (q?.userData) { q.userData.floorK = 0; q.userData.jolt = 0; q.userData.earK = 0; q.userData.speakK = 0; q.userData.flipK = 0; q.userData.onTable = false; q.userData.behind = false; q.userData.using = false; }
-    if (g0) { g0.userData.pop = 1; g0.userData.behind = backGrab(p); g0.userData.using = ps0 === "use" && has("cel_look") && !!TOOLS[p.prop!]; g0.userData.raise = ps0 === "cheer" || ps0 === "hands_up" || ps0 === "jump"; g0.userData.hammering = ps0 === "hammer" ? hammerUp(p.bt) : undefined; g0.userData.spill = DROP_POSES.has(ps0 ?? "") && ps0 !== "lie" ? Math.max(0, p.bt) - DROP_AT : -1; g0.userData.floorK = ps0 === "grab" ? (p.gap !== undefined || g0.userData.behind ? 0 : pickFloor(p.bt)) : DROP_POSES.has(ps0 ?? "") ? sm01((Math.max(0, p.bt) - DROP_AT) / 0.22) : 0;   // al caerse o desmayarse, se le cae
+    if (g0) { g0.userData.pop = 1; g0.userData.behind = backGrab(p); g0.userData.using = ps0 === "use" && has("cel_look") && !!TOOLS[p.prop!]; g0.userData.raise = ps0 === "cheer" || ps0 === "hands_up" || ps0 === "jump"; g0.userData.hammering = ps0 === "hammer" ? hammerUp(p.bt) : undefined; g0.userData.hamAt = ps0 === "hammer" && has("cel_look") ? p.bt : undefined; g0.userData.spill = DROP_POSES.has(ps0 ?? "") && ps0 !== "lie" ? Math.max(0, p.bt) - DROP_AT : -1; g0.userData.floorK = ps0 === "grab" ? (p.gap !== undefined || g0.userData.behind ? 0 : pickFloor(p.bt)) : DROP_POSES.has(ps0 ?? "") ? sm01((Math.max(0, p.bt) - DROP_AT) / 0.22) : 0;   // al caerse o desmayarse, se le cae
       // LO QUE LLEVA REACCIONA (mejora 10 de las 20): con un susto, un grito, un salto o una caída, el objeto da un bote y se ladea; corriendo, se bambolea
       g0.userData.flipK = ps0 === "inspect" ? 0.66 * sm01((Math.max(0, p.bt) - 0.22) / 0.4) : ps0 === "sprinkle" ? 1.06 * sm01(Math.max(0, p.bt) / 0.22) : 0; g0.userData.pour = ps0 === "sprinkle" && p.bt > 0.2;   // mirar por debajo: le da la vuelta
       g0.userData.writing = ps0 === "write"; g0.userData.both = TWO_HANDS.has(p.prop!) && (CARRY_IDLE.has(ps0 ?? "") || ps0 === "give") ? (ps0 === "give" ? 2 : 1) : 0; g0.userData.onTable = ps0 === "grab" && p.gap === undefined && !g0.userData.behind;   // con alguien al lado no lo coge del suelo: se lo quita (Gestures.DUO.grab)
@@ -5952,7 +5953,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
   const phoneSet = useMemo(() => owned(b.s, () => { if (!phoneKey) return null; const k = new Kit(); k.s = b.s; const q = phoneBeat(k, JSON.parse(phoneKey) as PhoneSay, heroLook()), flat = new Set<THREE.Material>(OUTSET); q.g.traverse((o) => { if (o.userData.noInk) flat.add((o as THREE.Mesh).material as THREE.Material); }); q.g.userData.celSeen = true; if (has("cel_look")) castMaterials(q.g, flat); return q; }), [b, phoneKey]);   // el móvil vivo del beat (25-12-2026)
   const focusO = phoneSet?.focus ?? b.focus;
   const hammers = person?.pose === "hammer" && has("cel_look");
-  const bench = useMemo(() => owned(b.s, () => { if (!hammers) return null; const k = new Kit(); k.s = b.s; return buildBench(k, b.s, hammerHits); }), [b, hammers]);
+  const bench = useMemo(() => owned(b.s, () => { if (!hammers) return null; const k = new Kit(); k.s = b.s; return buildBench(k, b.s, hammerHits, hammerNail, nailX); }), [b, hammers]);
   useLayoutEffect(() => () => drop_(bench), [bench]);
   const smashObj = useMemo(() => owned(b.s, () => { if (!smash) return null; if (!has("cel_look")) return buildSmash(b.s, smash); const k = new Kit(); k.s = b.s; return buildSmashDrawn(k, b.s, smash); }), [b, smash]);
   const rideAsk = person?.ride ?? person2?.ride, rideKind = rideAsk === "cart" && /\bpush(?:es|ed|ing)?\b/i.test(named ?? "") ? "push_cart" : rideAsk;   /* «you push the cart»: lo empuja, no va dentro (Push.ts, 26-12-2026) */ // también el acompañante (24-12-2026): el agente que se muda al cubo

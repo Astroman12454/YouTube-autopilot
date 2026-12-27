@@ -77,3 +77,11 @@ def test_vistas_previas_en_github():
     for f in ("scripts/dev/fotos.py", "scripts/dev/sube_previas.sh", "scripts/dev/animatica.py"):
         assert (ROOT / f).exists() and f'"{f}"' in exported
         assert wf is None or f in wf.read_text(encoding="utf-8")
+
+
+def test_el_ensayo_canta_los_letreros_cortados():
+    """27-12-2026: «SURPRISE!» salía «URPRIS». Cuenta el peor momento de cada plano; un roce de un instante, no."""
+    from cutaway.engine import ensayo
+    beats = [(0, 60, "Surprise", {}), (60, 120, "The", {})]; rows = [{"f": f, **({"txt": [["SURPRISE!", 0.1 + f / 600], ["EXIT", 0.02]]} if f % 6 == 0 and f < 60 else {"txt": [["PIZZA", 0.3]]} if f in (60, 66) else {})} for f in range(120)]
+    assert ensayo.texts(rows, beats) == [(0, "SURPRISE!", 19, 2.0), (60, "PIZZA", 30, 0.4)] and ensayo.texts(rows[:61], beats) == [(0, "SURPRISE!", 19, 2.0)]
+    src = {n: (ROOT / "cutaway/render/src" / n).read_text(encoding="utf-8") for n in ("Props28.ts", "Pieces18.ts", "Pieces14.ts", "Ensayo.ts")}; assert all("userData.ancho" in s for s in src.values()) and "txt: f % BODY_EVERY" in src["Ensayo.ts"]

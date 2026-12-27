@@ -16,6 +16,17 @@ def test_slot_minutes_madrid():
     assert ap.slot_minutes("17:10", now)[:2] == (0, "now")        # pasó hace poco: sale ya, no mañana
 
 
+def test_made_the_day_before_goes_out_on_its_own_day():
+    """28-12-2026: cuatro vídeos se hicieron la víspera por la tarde; el de las 18:00 habría salido ese mismo día."""
+    now = datetime(2026, 12, 27, 16, 0, tzinfo=timezone.utc)   # 17:00 en Madrid
+    m, mode, due = ap.slot_minutes("18:00", now, "episodes/2026-12-28-grandma-never-full-01-en.json")
+    assert (due.day, due.hour, mode) == (28, 18, "later") and m == 1498
+    assert ap.slot_minutes("00:00", now, "2026-12-28-called-in-sick-01-en")[2].day == 29        # las 00:00, la medianoche que cierra su día
+    assert ap.slot_minutes("18:00", now, "2026-12-27-parallel-parking-01-en")[2].day == 27       # el de hoy, como siempre
+    late = datetime(2026, 12, 28, 18, 10, tzinfo=timezone.utc)   # 19:10: el de las 18:00 llega muy tarde
+    assert ap.slot_minutes("18:00", late, "2026-12-28-x-01-en")[2] == ap.slot_minutes("18:00", late)[2]
+
+
 def test_gate_blocks_failed_qa():
     assert ap.gate({"qa": {"passed": True, "duration_s": 30, "lufs": -14}})[0]
     ok, msg = ap.gate({"qa": {"passed": False, "problems": ["fotogramas negros"]}})
