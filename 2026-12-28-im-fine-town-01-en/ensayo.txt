@@ -1,7 +1,7 @@
 /tmp/f/sheet.jpg
 Revisión: 0 fotogramas · 0 errores · 0 avisos (revisa sheet.jpg: imagen y frase deben cuadrar)
-/tmp/f/hoja.jpg (2304, 1365) 24 de 24 fotogramas
-CÁMARA · 1523 fotogramas · quieta el 7.9 % (lo más largo, 1.17 s en 26.5 s) · se mueve 1.3 px por fotograma
+/tmp/f/hoja.jpg (2304, 1365) 26 de 26 fotogramas
+CÁMARA · 1523 fotogramas · quieta el 3.3 % (lo más largo, 0.83 s en 39.6 s) · se mueve 1.33 px por fotograma
 CUERPOS · 0 contactos
 CARAS · 0
 SALE O ENTRA DE GOLPE · 0
