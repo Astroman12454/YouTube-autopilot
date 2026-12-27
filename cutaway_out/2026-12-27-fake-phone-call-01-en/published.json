@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-27-fake-phone-call-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b30fe727ef1858d8512f0ac",
+      "cover_s": 2.45
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b30fe723e18cd5004a85b82",
+      "cover_s": 2.45
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b30fe73bdeb193644aee50e",
+      "cover_s": 2.45
+    }
+  },
+  "due_at": "2026-12-27T16:58:41.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798372963/mayday/episodes/2026-12-27-fake-phone-call-01-en/33b7c06385f454ef3293.mp4"
+}
