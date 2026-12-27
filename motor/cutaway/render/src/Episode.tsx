@@ -329,7 +329,7 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
   const words = React.useMemo(() => p.scenes.flatMap((s) => s.words ?? []), [p.scenes]);
   // forma de la boca del sonido que suena: medida en la voz (26-12-2026, lips.track) o, en las vistas previas viejas, por la letra (19-12-2026)
   if (p.mouth) setViseme(p.mouth[frame] ?? ".", p.mouth[frame - 1] ?? "."); else setViseme(visemeAt(words, frame));
-  VOICE.now = frame / p.fps; VOICE.list = p.accents ?? null;
+  VOICE.now = frame / p.fps; VOICE.list = p.accents ?? null; VOICE.turns = React.useMemo(() => p.scenes.flatMap((s) => ((s as { turns?: { from: number; who: string }[] }).turns ?? [{ from: s.start, who: "main" }]).map((x) => ({ at: x.from / p.fps, who: x.who }))), [p.scenes, p.fps]);
   return (
     <SpeechCtx.Provider value={p.mouth ? p.voiceLevel?.[frame] ?? 0 : mouthAt(words, frame, p.voiceLevel?.[frame])}>
     <SpeakerCtx.Provider value={speakerAt(p.scenes, frame)}>

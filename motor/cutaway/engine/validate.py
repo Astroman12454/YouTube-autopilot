@@ -2205,6 +2205,13 @@ def _plano_rules(ep: dict, errs: list[str]) -> None:
                 errs.append(f"{w}: {bg} lleva la cámara puesta a mano (pieza «plano»): pon \"insert\": \"plano\"" if has else f"{w}: \"insert\": \"plano\" y {bg} no tiene la pieza «plano» que coloca la cámara")
             if ins and ep.get("captions_style") == "none" and not (b.get("head") or b.get("hi") or b.get("pre")):
                 errs.append(f"{w}: sin subtítulos hace falta el titular (head o hi)")
+            errs += [f"{w}: glance «{g}» no es nadie de ese plano (hay: {', '.join(GLANCES)} o el `who` de otro actor)" for g in _lost_glances(bg)] if ins else []
+
+
+def _lost_glances(bg: str) -> list[str]:
+    """`glance` de un actor puesto a mano: un lado o el nombre de otro del mismo plano (28-12-2026, EyeLine.ts). Si no hay nadie con ese nombre, miraría al público sin avisar."""
+    acts = [q[4] for q in _kit_place(bg) if len(q) > 4 and isinstance(q[4], dict) and q[0] == "actor"]
+    return [str(o["glance"]) for i, a in enumerate(acts) for o in [a, *(a.get("seq") or [])] if o.get("glance") and o["glance"] not in GLANCES and all(o["glance"] != str(b.get("who") or "dad") for j, b in enumerate(acts) if j != i)]
 
 
 _STAGE_ROLE_ACTS = {"comer": ("eat",), "beber": ("drink",), "bailar": ("dance",), "aplaudir / celebrar": ("clap", "cheer"), "llorar": ("cry",)}

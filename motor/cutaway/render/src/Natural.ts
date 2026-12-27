@@ -31,7 +31,7 @@ const GESTURES: Arms[] = [
 export type Hit = { at: number; dur: number; amp: number; kind: number };
 /** LOS GOLPES SON LOS DE LA VOZ (26-12-2026, C-80): qué palabras van con fuerza y en qué instante lo mide lips.py en la voz grabada. Manos, cabeza, tronco y cejas salen todos de `hits`, y hasta
  *  hoy caían en momentos al azar. `now` = segundo del vídeo (Episode), `start` = segundo en que empieza el beat (Toon3D); sin medida (vista previa vieja), los de antes. */
-export const VOICE = { now: 0, start: 0, list: null as [number, number][] | null };
+export const VOICE = { now: 0, start: 0, list: null as [number, number][] | null, /** quién habla y desde qué segundo del vídeo (Episode), para las miradas (EyeLine.ts) */ turns: null as { at: number; who: string }[] | null };
 export const PEAK = 0.3;   // en qué parte del golpe está arriba del todo (`envelope`): ahí cae la vocal fuerte
 export const SOFT = 0.66;   // por debajo de esta fuerza solo lo marca la cabeza
 function voiced(bt: number, seed: number): Hit[] {

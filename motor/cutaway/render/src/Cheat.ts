@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { isAsleep, setAsleep, sideLook } from "./ClayEyes";
+import { eyeLines } from "./EyeLine";
 import { lipState, setLips } from "./ClaySpeech";
 
 /** CARA AL PÚBLICO (27-12-2026, mirando los nueve vídeos de los apuros a tamaño real). En una conversación, quien se gira hacia el otro quedaba de perfil puro: la cabeza es una bola, así que se veía media cara apretada en
@@ -14,6 +15,7 @@ const F = new THREE.Vector3(), U = new THREE.Vector3(), V = new THREE.Vector3(),
 export type Turned = { o: THREE.Object3D; q: THREE.Quaternion; root?: THREE.Object3D }[];
 const shown = (o: THREE.Object3D) => { for (let q: THREE.Object3D | null = o; q; q = q.parent) if (!q.visible) return false; return true; };
 const twist = (o: THREE.Object3D, a: number, out: Turned, root?: THREE.Object3D) => { out.push({ o, q: o.quaternion.clone(), root }); o.parent!.getWorldQuaternion(Q); U.set(0, 1, 0).applyQuaternion(Q.invert()); o.quaternion.premultiply(T.setFromAxisAngle(U, a)); o.updateMatrix(); o.updateWorldMatrix(false, true); };
+const TIP = new THREE.Euler(), tip = (o: THREE.Object3D, down: number, roll: number, out: Turned) => { out.push({ o, q: o.quaternion.clone() }); o.quaternion.multiply(T.setFromEuler(TIP.set(down, 0, roll))); o.updateMatrix(); o.updateWorldMatrix(false, true); };
 type Rig = { root: THREE.Object3D; torso: THREE.Object3D; hands: THREE.Object3D[] };
 const RIGS = new WeakMap<THREE.Object3D, Rig | null>();
 function rigOf(head: THREE.Object3D): Rig | null { const had = RIGS.get(head); if (had !== undefined) return had; let r: THREE.Object3D | null = head; while (r && !r.userData.arms) r = r.parent; const arms = r?.userData.arms as { el: THREE.Object3D }[] | undefined, got = r && arms && head.parent ? { root: r, torso: head.parent, hands: arms.map((a) => a.el) } : null; if (got) RIGS.set(head, got); return got; }
@@ -22,15 +24,17 @@ export function keepFace(f: () => void) { const s = lipState(), z = isAsleep(); 
 /** Gira hacia el público las caras de `heads` para esta cámara; devuelve cómo estaban (`faceBack`). */
 export function faceAudience(heads: THREE.Object3D[], cam: THREE.Camera): Turned {
   E.setFromMatrixPosition(cam.matrixWorld); const L = heads.filter(shown).flatMap((h) => { const rig = rigOf(h); if (!rig) return []; h.updateWorldMatrix(true, true); return [{ h, rig, c: h.localToWorld(new THREE.Vector3(0, 0.3, 0)), s: h.getWorldScale(new THREE.Vector3()).x }]; }), out: Turned = [];
+  const aims = eyeLines(L.map((q) => ({ root: q.rig.root, h: q.h, c: q.c, s: q.s })), E);   // a quién mira cada uno (EyeLine.ts)
   for (const q of L) {
-    F.set(0, 0, 1).transformDirection(q.h.matrixWorld); U.set(0, 1, 0).transformDirection(q.h.matrixWorld); V.copy(E).sub(q.c); const flat = Math.hypot(V.x, V.z); if (flat < 1e-3 || U.y < 0.5) continue;
-    const a = Math.atan2(V.z * F.x - V.x * F.z, V.x * F.x + V.z * F.z), deg = Math.abs(a) * 180 / Math.PI; if (deg <= FAR[1][0] || deg >= FAR[4][0]) continue;
+    const aim = aims.get(q.rig.root), redo = q.rig.root.userData.redoFace as (() => void) | undefined; let near = 9; for (const el of q.rig.hands) near = Math.min(near, el.localToWorld(H.set(0, -0.34, 0.06)).distanceTo(q.c) / q.s);
+    const body = 1 - ss(0.46, 0.72, near), look = (d: number) => { if (redo) { sideLook((aim?.side ?? 0) + (aim ? aim.turn * body : 0) - d, aim?.tall ?? 0, aim?.lid ?? 0); redo(); sideLook(0); } }; if (aim && body < 0.99) { twist(q.h, (1 - body) * aim.turn, out); if (Math.abs(aim.nod) + Math.abs(aim.roll) > 1e-3) tip(q.h, (1 - body) * aim.nod, (1 - body) * aim.roll, out); }   // con la mano en la cara, solo los ojos
+    F.set(0, 0, 1).transformDirection(q.h.matrixWorld); U.set(0, 1, 0).transformDirection(q.h.matrixWorld); V.copy(E).sub(q.c); const flat = Math.hypot(V.x, V.z), skip = () => { if (aim && redo) { look(0); if (!out.length || out[out.length - 1].o !== q.h) out.push({ o: q.h, q: q.h.quaternion.clone() }); out[out.length - 1].root = q.rig.root; } }; if (flat < 1e-3 || U.y < 0.5) { skip(); continue; }
+    const a = Math.atan2(V.z * F.x - V.x * F.z, V.x * F.x + V.z * F.z), deg = Math.abs(a) * 180 / Math.PI; if (deg <= FAR[1][0] || deg >= FAR[4][0]) { skip(); continue; }
     let w = ss(0.5, 0.75, U.y) * (1 - ss(0.7, 1.3, Math.abs(V.y) / flat));   // tumbado, o visto desde arriba, no
     for (const o of L) if (o !== q) { P.copy(o.c).sub(q.c); if (P.x * F.x + P.z * F.z > 0) w *= ss(0.31, 0.36, P.length() / (q.s + o.s)); }   // la cara de alguien pegada a la suya (tocándose es 0,30)
-    const d = Math.sign(a) * (seenAt(deg) - deg) * Math.PI / 180 * w; if (Math.abs(d) < 1e-3) continue;
-    let near = 9; for (const el of q.rig.hands) near = Math.min(near, el.localToWorld(H.set(0, -0.34, 0.06)).distanceTo(q.c) / q.s);
-    const body = 1 - ss(0.46, 0.72, near); if (body > 0.01) twist(q.rig.torso, body * d, out); if (body < 0.99) twist(q.h, (1 - body) * d, out);
-    const redo = q.rig.root.userData.redoFace as (() => void) | undefined; if (redo) { sideLook(-d); redo(); sideLook(0); out[out.length - 1].root = q.rig.root; }
+    const d = Math.sign(a) * (seenAt(deg) - deg) * Math.PI / 180 * w; if (Math.abs(d) < 1e-3) { skip(); continue; }
+    if (body > 0.01) twist(q.rig.torso, body * d, out); if (body < 0.99) twist(q.h, (1 - body) * d, out);
+    if (redo) { look(d); out[out.length - 1].root = q.rig.root; }
   }
   return out;
 }

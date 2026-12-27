@@ -98,8 +98,8 @@ let ASLEEP: boolean | number = false;
 export const setAsleep = (v: boolean | number) => { ASLEEP = v; };
 export const isAsleep = () => ASLEEP;
 /** La cara se ha girado hacia el público `a` radianes menos de lo que mira el cuerpo (Cheat.ts): las pupilas se van a ese lado, que es donde está el otro. */
-let SIDE = 0;
-export const sideLook = (a: number) => { SIDE = a; };
+let SIDE = 0, TALL = 0, LID = 0;
+export const sideLook = (a: number, up = 0, lid = 0) => { SIDE = a; TALL = up; LID = lid; };
 /** Los ojos se anticipan al brazo y vuelven al público. Sin estado entre fotogramas. */
 export function gaze({ pose, mood, bt, fx }: Cue, t: number) {
   if (ASLEEP) return { x: 0, y: 2, aperture: ASLEEP === 2 ? 0 : 1 - ease((bt - 0.55) / 0.35), iris: 14, lift: 0 };
@@ -164,7 +164,7 @@ function browStroke(c: CanvasRenderingContext2D, eyes: Eyes, k = 1) {
 
 /** Textura sobre el relieve. El recorte del párpado conserva redondos iris y reflejos al cerrar. */
 export function drawEyes(c: CanvasRenderingContext2D, eyes: Eyes, p: Cue, t: number, speech: number) {
-  const { mood } = p, { x: x0, y, aperture, iris, lift } = gaze(p, t), toUs = usLook(p), x = (SIDE ? Math.max(-11, Math.min(11, x0 + 17 * SIDE)) : x0) * toUs;
+  const { mood } = p, { x: x0, y: y0, aperture: a0, iris, lift } = gaze(p, t), aperture = a0 * (1 - LID), y = TALL ? Math.max(-9, Math.min(8, y0 - 15 * TALL)) : y0, toUs = usLook(p), x = (SIDE ? Math.max(-11, Math.min(11, x0 + 17 * SIDE)) : x0) * toUs;
   const fear = mood === "scared" || mood === "shock";
   const pop = fear && has("cartoon_face") ? 1 + 0.14 * Math.max(0, Math.sin(t * 13)) : 1;
   const act = has("cel_look") && !ASLEEP ? ACT(p, t) : null, wide = act?.wide ?? 0;
