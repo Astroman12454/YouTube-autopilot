@@ -52,9 +52,11 @@ def test_los_contactos_estan_enganchados_en_el_motor():
 @needs_node
 def test_la_mano_agarra_el_pomo():
     d = _node("""const T3 = MOD.TT, k = new R.Kit(), res = []; for (const who of ["buildEarl3D"]) { const e = R[who](k), S = new THREE.Scene(); S.add(e.root); const leaf = new THREE.Group(); S.add(leaf); MOD.CO.markKnob(k, leaf, -0.48, 1.0, -0.3);
-  for (const bt of [0.35, 0.5]) { e.pose({ fx: 0.6, mood: "neutral", pose: "open_door", turn: -1.2, bt }, 20 + bt, 0, 0, 0); S.updateMatrixWorld(true); const K = new THREE.Vector3(-0.48, 1.0, -0.3); let m = 9; e.root.traverse((o) => { if (o.userData.handRig) m = Math.min(m, o.getWorldPosition(new THREE.Vector3()).distanceTo(K)); }); res.push(m); } }
+  for (const bt of [0.35, 0.5]) { e.pose({ fx: 0.6, mood: "neutral", pose: "open_door", turn: -1.2, bt }, 20 + bt, 0, 0, 0); S.updateMatrixWorld(true); const K = new THREE.Vector3(-0.48, 1.0, -0.3); let m = 9; e.root.traverse((o) => { if (o.userData.handRig) m = Math.min(m, o.getWorldPosition(new THREE.Vector3()).distanceTo(K)); }); res.push(m); }
+  leaf.position.set(-0.9, 0, 0.85); S.updateMatrixWorld(true); e.pose({ fx: 0.6, mood: "neutral", pose: "open_door", turn: -1.2, bt: 1.8 }, 21.8, 0, 0, 0); S.updateMatrixWorld(true); let top = 0; e.root.traverse((o) => { if (o.userData.handRig) top = Math.max(top, o.getWorldPosition(new THREE.Vector3()).y); }); res.push(top); }
 console.log(JSON.stringify(res));""", EXTRA + ' export * as TT from "./Toon3D";')
-    assert max(d) < 0.16, ("la mano no llega al pomo", d)
+    assert max(d[:2]) < 0.16, ("la mano no llega al pomo", d)
+    assert d[2] < 0.95, ("con la puerta ya abierta la mano se queda levantada en el aire", d)
 
 
 def test_en_los_sitios_a_mano_quien_abre_esta_junto_al_pomo():

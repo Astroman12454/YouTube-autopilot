@@ -74,7 +74,7 @@ export const lastHit = (hits: number[] | undefined, bt: number) => { let k = -1;
 /** EL POMO (27-12-2026, Luis: «las manos no acaban de contactar con el pomo… que se vea cómo la mano contacta y tira»). Cada puerta marca dónde lo tiene; quien hace `open_door` cerca lleva la mano hasta ahí de verdad
  *  (Gestures.HANDS.open_door) y, como la marca va con la hoja, la mano va con la puerta mientras la abre o la cierra. */
 export function markKnob(k: { group: (...a: never[]) => THREE.Object3D } | Record<string, unknown>, leaf: THREE.Object3D, x: number, y: number, z: number): THREE.Object3D { void k; const m = new THREE.Object3D(); m.position.set(x, y, z); m.name = "pomo"; m.userData.knob = true; leaf.add(m); return m; }
-export const KNOB_FAR = 1.5;   // más lejos que esto (m, en planta) no es la puerta que abre
+export const KNOB_FAR = 2.4;   // más lejos que esto (m, en planta) no es la puerta que abre. Con 1,5 la perdía al quedar abierta y el brazo se levantaba solo otra vez
 const KW = new THREE.Vector3(), KR = new THREE.Vector3();
 /** el pomo a la vista más cercano a `root`, en coordenadas del mundo, o nada */
 export function nearestKnob(root: THREE.Object3D): THREE.Vector3 | null {
