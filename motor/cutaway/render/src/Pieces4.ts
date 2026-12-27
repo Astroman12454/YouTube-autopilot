@@ -334,7 +334,12 @@ export function metalGate(A: O, k: O, g: O, o: O) {
 }
 /** Lateral del avión con su puerta (pequeña) y la escalerilla. */
 export function planeDoor(k: O, g: O) {
-  const b = k.cyl(1.9, 1.9, 9, 0xf6f8fb, 0, 2.3, -1.3, g, 40); b.rotation.z = PI / 2; const s = k.box(9, 0.22, 0.06, 0x2a6ad6, 0, 1.62, 0.48, 0.01, g); s.rotation.x = 0.35; [-3.2, -2.4, 1.5, 2.3, 3.1].forEach((x) => { const w = k.box(0.36, 0.5, 0.05, 0x3a5a7a, x, 2.55, 0.58, 0.14, g); w.rotation.x = -0.12; }); k.box(1.02, 1.75, 0.12, 0x2a3440, -0.45, 2.15, 0.56, 0.12, g); ring(k, g, 0.05, 0.02, CHROME, 0.02, 2.1, 0.64); [0, 1, 2, 3].forEach((i) => k.box(1.25, 0.12, 0.34, i % 2 ? 0xb8bec8 : 0xd2d7de, -0.45, 0.24 + i * 0.27, 1.75 - i * 0.3, 0.02, g)); [-1.1, 0.2].forEach((x) => { rod(k, g, [x, 1.0, 1.85], [x, 2.05, 0.75], 0.03, GOLD); rod(k, g, [x, 0.0, 1.85], [x, 1.0, 1.85], 0.03, GOLD); });
+  const b = k.cyl(1.9, 1.9, 9, 0xf6f8fb, 0, 2.3, -1.3, g, 40); b.rotation.z = PI / 2; const s = k.box(9, 0.22, 0.06, 0x2a6ad6, 0, 1.62, 0.48, 0.01, g); s.rotation.x = 0.35; [-3.2, -2.5, 1.0, 1.7, 2.4, 3.1].forEach((x) => { const f = k.box(0.46, 0.6, 0.05, 0xd2d7de, x, 2.55, 0.565, 0.18, g), w = k.box(0.34, 0.48, 0.05, 0x7cc4ee, x, 2.55, 0.59, 0.14, g); f.rotation.x = w.rotation.x = -0.12; });
+  // el hueco se ve por dentro (27-12-2026: era una chapa gris que se leía como un panel vacío): luz cálida, dos filas de asientos, la cortina y la hoja abierta a un lado
+  const d = k.group(-0.45, 2.15, 0.6, g); k.box(1.2, 1.94, 0.1, 0xb8bec8, 0, 0, 0, 0.2, d); k.box(1.02, 1.76, 0.1, 0xffe0a4, 0, 0, 0.03, 0.14, d); k.box(1.0, 0.36, 0.04, 0xd89a5a, 0, -0.69, 0.075, 0.02, d); k.box(0.62, 0.07, 0.03, 0xffffff, 0, 0.72, 0.09, 0.03, d);
+  [[0.3, 0.62], [0.24, 0.46]].forEach(([x, h], i) => [-1, 1].forEach((q) => k.box(0.24 - i * 0.05, h, 0.04, i ? 0x4a86dc : 0x2f62b8, q * x, -0.2 + i * 0.05, 0.085 - i * 0.008, 0.07, d))); k.box(0.18, 1.5, 0.03, 0xe0703a, 0.4, 0.08, 0.1, 0.05, d); [0.34, 0.4, 0.46].forEach((x) => k.box(0.014, 1.44, 0.01, 0xb4502a, x, 0.08, 0.118, 0.004, d));
+  const l = k.group(-1.62, 2.15, 0.72, g); k.box(1.0, 1.74, 0.1, 0xe6eaf0, 0, 0, 0, 0.16, l); k.box(0.3, 0.4, 0.04, 0x7cc4ee, 0, 0.32, 0.045, 0.1, l); k.box(0.34, 0.08, 0.06, 0xd6262e, 0, -0.2, 0.06, 0.03, l);
+  [0, 1, 2, 3].forEach((i) => k.box(1.25, 0.12, 0.34, i % 2 ? 0xb8bec8 : 0xd2d7de, -0.45, 0.24 + i * 0.27, 1.75 - i * 0.3, 0.02, g)); [-1.1, 0.2].forEach((x) => { rod(k, g, [x, 1.0, 1.85], [x, 2.05, 0.75], 0.03, GOLD); rod(k, g, [x, 0.0, 1.85], [x, 1.0, 1.85], 0.03, GOLD); });
 }
 /** Bodega del avión: costillas, red y maletas apiladas a los lados. */
 export function cargoHold(k: O, g: O) {

@@ -17,6 +17,7 @@ from __future__ import annotations
 import functools
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -176,7 +177,8 @@ def rehearse(props: Path, out: Path) -> list[dict]:
     env = {**os.environ}
     p = subprocess.run(["node", "tools/ensayo.mjs", str(props), str(out)], cwd=RENDER, env=env, capture_output=True, text=True, timeout=420)
     if p.returncode != 0 or not out.exists():
-        raise RuntimeError(p.stderr[-1500:])
+        why = next((m.group(0) for m in re.finditer(r"^.*(?:Error|error)\b.*$", p.stderr, re.M)), "")   # el motivo va al principio y la pila de llamadas lo empujaba fuera (27-12-2026)
+        raise RuntimeError(f"{why}\n{p.stderr[:1500]}")
     return load(out)
 
 

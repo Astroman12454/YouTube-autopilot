@@ -14,7 +14,7 @@ const dim = (c: number, f: number) => { const q = new THREE.Color(c); return (f 
 /** Destello de cuatro puntas (lo que brilla). */
 const twinkle = (k: O, g: O, r: number, x: number, y: number, z: number) => painted(cut(k, g, Array.from({ length: 8 }, (_, i) => { const a = (i * PI) / 4, R = i % 2 ? r * 0.24 : r; return [Math.cos(a) * R, Math.sin(a) * R, 0.0005] as [number, number, number]; }), 0.004, WHITE, x, y, z, 0));
 /** Brillo alargado en un lado, como los de los dibujos. */
-const shine = (k: O, g: O, x: number, y: number, z: number, len: number, w = 0.006, r = 0, c = WHITE) => { const m = painted(pill(k, g, w, len, c, x, y, z)); m.scale.z = 0.35; m.rotation.z = r; return m; };
+export const shine = (k: O, g: O, x: number, y: number, z: number, len: number, w = 0.006, r = 0, c = WHITE) => { const m = painted(pill(k, g, w, len, c, x, y, z)); m.scale.z = 0.35; m.rotation.z = r; return m; };
 
 /** Bolsa de papel de la compra: boca en zigzag, pliegue a un lado, asas de cuerda, y la barra de pan y las hojas que asoman. */
 export function bag(k: O, g: O) {

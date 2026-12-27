@@ -60384,7 +60384,7 @@
       "pose": "stand",
       "mood": "sad",
       "mourn": true,
-      "prop": "book",
+      "prop": "black_book",
       "keep": true
      }
     ],
@@ -73636,1681 +73636,6 @@
    ]
   },
   {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#b9bcc2",
-   "floor": "#b9bcc2",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjtrunk",
-   "desc": "his driveway: the open trunk of his red car is packed with grocery bags and he points at it with his mouth open",
-   "props": [
-    [
-     "open_trunk",
-     0.62,
-     -0.7,
-     -0.12,
-     {
-      "n": 14
-     }
-    ],
-    [
-     "actor",
-     -0.55,
-     0.15,
-     0.55,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "point",
-        "mood": "shock"
-       }
-      ],
-      "lead": 1.0
-     }
-    ],
-    [
-     "tree",
-     -3.4,
-     -6.5,
-     0,
-     {}
-    ],
-    [
-     "bush",
-     2.6,
-     -5.0,
-     0,
-     {}
-    ],
-    [
-     "plano",
-     0.05,
-     -0.1,
-     0,
-     {
-      "focus": true,
-      "y": 1.12,
-      "pitch": 0.06,
-      "d": 5.8,
-      "to": {
-       "d": 5.3
-      },
-      "T": 1.9,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#b9bcc2",
-   "floor": "#b9bcc2",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjone",
-   "desc": "his driveway: close-up, he raises one finger with a proud face, one single trip",
-   "props": [
-    [
-     "actor",
-     0,
-     0,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "point",
-        "mood": "smug"
-       }
-      ],
-      "lead": 0.5
-     }
-    ],
-    [
-     "open_trunk",
-     0.5,
-     -2.3,
-     -0.1,
-     {
-      "n": 14
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.36,
-      "pitch": 0.02,
-      "d": 3.7,
-      "to": {
-       "d": 3.3
-      },
-      "T": 1.1
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjgary",
-   "desc": "his driveway: Gary the neighbor leans over the white fence and offers a hand, he shakes his head with his arms full of grocery bags",
-   "props": [
-    [
-     "actor",
-     0.64,
-     -0.3,
-     -0.55,
-     {
-      "who": "gary",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "give",
-        "mood": "happy",
-        "voice": "secondary"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     -0.48,
-     0.2,
-     0.45,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 6
-      },
-      "seq": [
-       {
-        "t": 0,
-        "pose": "loaded",
-        "mood": "smug"
-       },
-       {
-        "t": 1.0,
-        "pose": "loaded",
-        "mood": "angry"
-       }
-      ]
-     }
-    ],
-    [
-     "front_porch",
-     1.2,
-     -6.2,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "bg": true
-     }
-    ],
-    [
-     "plano",
-     0.06,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.18,
-      "pitch": 0.04,
-      "d": 5.9,
-      "to": {
-       "d": 5.4
-      },
-      "T": 1.6,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjboth",
-   "desc": "his driveway: both of his arms are completely covered in grocery bags, he lifts them to show it",
-   "props": [
-    [
-     "actor",
-     0,
-     0,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 12,
-       "sway": 0.09
-      },
-      "pose": "loaded",
-      "mood": "smug"
-     }
-    ],
-    [
-     "front_porch",
-     0.6,
-     -6.2,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "bg": true
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.02,
-      "pitch": 0.04,
-      "d": 5.0,
-      "to": {
-       "d": 4.6
-      },
-      "T": 1.0,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjteeth",
-   "desc": "his driveway: close-up, one more grocery bag hangs from his teeth",
-   "props": [
-    [
-     "actor",
-     0,
-     0,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 12,
-       "teeth": true,
-       "sway": 0.05
-      },
-      "pose": "loaded",
-      "mood": "angry"
-     }
-    ],
-    [
-     "front_porch",
-     0.6,
-     -6.2,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "bg": true
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.16,
-      "pitch": 0.02,
-      "d": 3.5,
-      "to": {
-       "d": 3.1
-      },
-      "T": 1.2,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjcoward",
-   "desc": "the sidewalk next door: another man walks home ashamed with one single bag, next to a yard sign that says he takes two trips",
-   "props": [
-    [
-     "actor",
-     -0.62,
-     0.0,
-     0.35,
-     {
-      "who": "brother",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "walk",
-        "mood": "sad",
-        "prop": "bag",
-        "to": [
-         -0.2,
-         0.15
-        ],
-        "T": 2.2
-       }
-      ]
-     }
-    ],
-    [
-     "post_sign",
-     0.6,
-     -0.75,
-     -0.08,
-     {
-      "lines": [
-       "TAKES",
-       "2 TRIPS"
-      ],
-      "w": 1.05,
-      "h": 0.74,
-      "py": 1.62,
-      "bg": "#ffffff",
-      "fgs": "#d6262e"
-     }
-    ],
-    [
-     "front_porch",
-     -1.0,
-     -5.6,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "bg": true
-     }
-    ],
-    [
-     "plano",
-     0.1,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.12,
-      "pitch": 0.04,
-      "d": 5.7,
-      "to": {
-       "d": 5.3
-      },
-      "T": 2.0,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjlift",
-   "desc": "his driveway: he squats and lifts all the bags at once, his face is red, something pops in his back",
-   "props": [
-    [
-     "actor",
-     0,
-     0,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 12,
-       "teeth": true,
-       "sway": 0.03
-      },
-      "seq": [
-       {
-        "t": 0,
-        "y": -0.16,
-        "pose": "loaded",
-        "mood": "angry"
-       },
-       {
-        "t": 0.25,
-        "y": 0.0,
-        "T": 0.7,
-        "pose": "loaded",
-        "mood": "angry",
-        "take": "steam"
-       },
-       {
-        "t": "m0",
-        "y": 0.0,
-        "pose": "loaded",
-        "mood": "shock"
-       }
-      ]
-     }
-    ],
-    [
-     "wave_words",
-     0,
-     0.9,
-     0,
-     {
-      "text": "POP!",
-      "from": [
-       0.05,
-       2.0
-      ],
-      "to": [
-       0.08,
-       2.1
-      ],
-      "at": "m0-0.05",
-      "size": 0.3,
-      "dur": 0.9,
-      "row": true,
-      "c": "#ffd84a",
-      "edge": "#2a2d34"
-     }
-    ],
-    [
-     "front_porch",
-     -1.2,
-     -6.0,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "bg": true
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.08,
-      "pitch": 0.04,
-      "d": 5.2,
-      "to": {
-       "d": 4.5
-      },
-      "T": 2.4,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjouch",
-   "desc": "his driveway: extreme close-up of his frozen face with one tear and the bag in his teeth",
-   "props": [
-    [
-     "actor",
-     0,
-     0,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 6,
-       "teeth": true,
-       "sway": 0.0
-      },
-      "pose": "loaded",
-      "mood": "cry",
-      "still": 0.4
-     }
-    ],
-    [
-     "front_porch",
-     -1.2,
-     -6.0,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "bg": true
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.42,
-      "pitch": 0.0,
-      "d": 3.0,
-      "to": {
-       "d": 2.35
-      },
-      "T": 1.3
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjfingers",
-   "desc": "giant close-up of his hand: the bag handles cut into four fingers that turn purple and throb, then the purple thumb goes up",
-   "props": [
-    [
-     "purple_hand",
-     0,
-     0,
-     0,
-     {
-      "y": 1.5,
-      "s": 1,
-      "at": "m0-0.1",
-      "up": "m1-0.08",
-      "sleeve": "#8c96a3"
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.12,
-      "pitch": 0.0,
-      "d": 4.6,
-      "to": {
-       "d": 4.2
-      },
-      "T": 3.4,
-      "lin": true,
-      "depth": 3
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#b9bcc2",
-   "floor": "#b9bcc2",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjshort",
-   "desc": "his driveway from above on a sunny day: the red car at the bottom and his front door just ten steps away",
-   "props": [
-    [
-     "car",
-     -1.5,
-     0.7,
-     3.05,
-     {
-      "c": "#c8414a"
-     }
-    ],
-    [
-     "front_porch",
-     0.2,
-     -3.4,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "bg": true
-     }
-    ],
-    [
-     "actor",
-     0.55,
-     0.9,
-     2.9,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 9,
-       "sway": 0.05
-      },
-      "pose": "loaded",
-      "mood": "angry"
-     }
-    ],
-    [
-     "mailbox",
-     1.35,
-     1.5,
-     -0.3,
-     {}
-    ],
-    [
-     "plano",
-     0.1,
-     -0.3,
-     0,
-     {
-      "focus": true,
-      "y": 1.0,
-      "pitch": 0.42,
-      "d": 9.2,
-      "to": {
-       "d": 8.6
-      },
-      "T": 1.8,
-      "lin": true,
-      "depth": 14
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#f4f8fc",
-   "floor": "#f4f8fc",
-   "sky": [
-    "#6aa6dc",
-    "#dcecf8"
-   ],
-   "horizon": "#dcecf8",
-   "name": "wjzone",
-   "desc": "his driveway as if it were Mount Everest: snow, prayer flags, a blizzard, his house on the summit and a sign that says DEATH ZONE 30 FEET, he climbs with all the bags",
-   "props": [
-    [
-     "everest_drive",
-     0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "post_sign",
-     0.82,
-     -0.3,
-     -0.08,
-     {
-      "lines": [
-       "DEATH ZONE",
-       "30 FEET"
-      ],
-      "w": 1.12,
-      "h": 0.7,
-      "py": 1.3,
-      "bg": "#d6262e",
-      "fgs": "#ffffff",
-      "sizes": [
-       1.2,
-       1
-      ]
-     }
-    ],
-    [
-     "actor",
-     -0.35,
-     0.2,
-     2.75,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 9,
-       "sway": 0.1
-      },
-      "seq": [
-       {
-        "t": 0,
-        "pose": "walk",
-        "mood": "angry",
-        "to": [
-         -0.05,
-         -1.1
-        ],
-        "T": 3.4
-       }
-      ]
-     }
-    ],
-    [
-     "blizzard",
-     0,
-     0.6,
-     0,
-     {
-      "n": 70
-     }
-    ],
-    [
-     "plano",
-     0.1,
-     -0.4,
-     0,
-     {
-      "focus": true,
-      "y": 1.75,
-      "pitch": -0.03,
-      "d": 7.2,
-      "to": {
-       "d": 6.6
-      },
-      "T": 3.2,
-      "lin": true,
-      "depth": 12
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#f4f8fc",
-   "floor": "#f4f8fc",
-   "sky": [
-    "#6aa6dc",
-    "#dcecf8"
-   ],
-   "horizon": "#dcecf8",
-   "name": "wjdad87",
-   "desc": "the driveway like a frozen mountain: a dad with a mustache stands frozen inside a block of ice with grocery bags in both hands, a brass plate says DAD 1987",
-   "props": [
-    [
-     "ice_block",
-     0.34,
-     -0.25,
-     -0.1,
-     {
-      "w": 1.62,
-      "h": 2.0,
-      "plaque": [
-       "DAD · 1987"
-      ]
-     }
-    ],
-    [
-     "actor",
-     0.34,
-     -0.25,
-     -0.1,
-     {
-      "who": "dad",
-      "keep": true,
-      "pose": "stand",
-      "mood": "shock",
-      "still": 0.4,
-      "load": {
-       "n": 6,
-       "sway": 0.0
-      },
-      "dress": {
-       "top": "#f28a3a"
-      }
-     }
-    ],
-    [
-     "actor",
-     -0.92,
-     0.55,
-     0.75,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 6,
-       "sway": 0.06
-      },
-      "pose": "loaded",
-      "mood": "shock"
-     }
-    ],
-    [
-     "blizzard",
-     0,
-     0.8,
-     0,
-     {
-      "n": 50
-     }
-    ],
-    [
-     "plano",
-     -0.08,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.2,
-      "pitch": 0.03,
-      "d": 5.9,
-      "to": {
-       "d": 5.3
-      },
-      "T": 3.0,
-      "lin": true,
-      "depth": 5
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#f4f8fc",
-   "floor": "#f4f8fc",
-   "sky": [
-    "#6aa6dc",
-    "#dcecf8"
-   ],
-   "horizon": "#dcecf8",
-   "name": "wjeyes",
-   "desc": "extreme close-up of the frozen dad with a mustache inside the ice, only his eyes move and he winks",
-   "props": [
-    [
-     "ice_block",
-     0,
-     0,
-     0,
-     {
-      "w": 1.62,
-      "h": 2.0
-     }
-    ],
-    [
-     "actor",
-     0,
-     0,
-     0,
-     {
-      "who": "dad",
-      "keep": true,
-      "pose": "stand",
-      "mood": "smug",
-      "still": 0.4,
-      "load": {
-       "n": 3,
-       "sway": 0.0
-      },
-      "dress": {
-       "top": "#f28a3a"
-      }
-     }
-    ],
-    [
-     "blizzard",
-     0,
-     0.9,
-     0,
-     {
-      "n": 40
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.42,
-      "pitch": 0.0,
-      "d": 3.4,
-      "to": {
-       "d": 2.8
-      },
-      "T": 1.5
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjeggs",
-   "desc": "next to the mailbox on his street: a carton of eggs falls from his arm and breaks on the ground",
-   "props": [
-    [
-     "mailbox",
-     -0.85,
-     -0.75,
-     0.2,
-     {}
-    ],
-    [
-     "egg_drop",
-     0.32,
-     0.42,
-     -0.1,
-     {
-      "at": "m0-0.1",
-      "dx": -0.2,
-      "from": 0.8
-     }
-    ],
-    [
-     "actor",
-     -0.05,
-     -0.2,
-     0.3,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 9,
-       "sway": 0.06
-      },
-      "seq": [
-       {
-        "t": 0,
-        "pose": "loaded",
-        "mood": "angry"
-       },
-       {
-        "t": "m0+0.1",
-        "pose": "loaded",
-        "mood": "scared"
-       }
-      ]
-     }
-    ],
-    [
-     "front_porch",
-     1.2,
-     -6.2,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "bg": true
-     }
-    ],
-    [
-     "plano",
-     0.05,
-     0.1,
-     0,
-     {
-      "focus": true,
-      "y": 0.98,
-      "pitch": 0.1,
-      "d": 5.0,
-      "to": {
-       "d": 4.6
-      },
-      "T": 2.0,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjnoback",
-   "desc": "his street: he walks toward the camera in sunglasses with all the bags and does not look back while a giant egg explosion goes off behind him",
-   "props": [
-    [
-     "egg_boom",
-     0.1,
-     -3.2,
-     0,
-     {
-      "s": 1.5,
-      "at": 0.12
-     }
-    ],
-    [
-     "mailbox",
-     -1.5,
-     -3.0,
-     0.2,
-     {}
-    ],
-    [
-     "actor",
-     0,
-     -1.3,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 9,
-       "sway": 0.09
-      },
-      "hat": "sunglasses",
-      "seq": [
-       {
-        "t": 0,
-        "pose": "walk",
-        "mood": "smug",
-        "to": [
-         0,
-         0.5
-        ],
-        "T": 1.9
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.12,
-      "pitch": -0.02,
-      "d": 5.6,
-      "to": {
-       "d": 5.2
-      },
-      "T": 1.8,
-      "lin": true,
-      "depth": 8
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjporch",
-   "desc": "his front porch: he arrives with every bag, crying with joy, confetti falls",
-   "props": [
-    [
-     "front_porch",
-     0,
-     -1.7,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "dx": 0.0,
-      "wx": -1.7,
-      "bg": true
-     }
-    ],
-    [
-     "actor",
-     0,
-     -0.55,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "y": 0.16,
-      "load": {
-       "n": 9,
-       "sway": 0.05
-      },
-      "seq": [
-       {
-        "t": 0,
-        "pose": "loaded",
-        "mood": "happy"
-       },
-       {
-        "t": "m0",
-        "pose": "loaded",
-        "mood": "love"
-       }
-      ]
-     }
-    ],
-    [
-     "confetti_rain",
-     0,
-     0.2,
-     0,
-     {
-      "at": "m0",
-      "n": 60
-     }
-    ],
-    [
-     "plano",
-     0,
-     -0.5,
-     0,
-     {
-      "focus": true,
-      "y": 1.25,
-      "pitch": 0.04,
-      "d": 5.4,
-      "to": {
-       "d": 4.8
-      },
-      "T": 2.0,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjlocked",
-   "desc": "his front porch: his smile disappears in front of the locked door with his arms full of bags",
-   "props": [
-    [
-     "front_porch",
-     0,
-     -1.7,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "dx": 0.0,
-      "wx": -1.7,
-      "bg": true
-     }
-    ],
-    [
-     "actor",
-     0,
-     -0.55,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "y": 0.16,
-      "load": {
-       "n": 9,
-       "sway": 0.02
-      },
-      "seq": [
-       {
-        "t": 0,
-        "pose": "loaded",
-        "mood": "happy"
-       },
-       {
-        "t": "m0-0.15",
-        "pose": "loaded",
-        "mood": "shock"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     0,
-     -0.5,
-     0,
-     {
-      "focus": true,
-      "y": 1.42,
-      "pitch": 0.01,
-      "d": 3.9,
-      "to": {
-       "d": 3.2
-      },
-      "T": 1.2
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjpocket",
-   "desc": "giant close-up of his jeans pocket with the house keys sticking out, grocery bags hang on both sides",
-   "props": [
-    [
-     "pocket_keys",
-     0,
-     0,
-     0,
-     {
-      "y": 1.0
-     }
-    ],
-    [
-     "plano",
-     0.0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.02,
-      "pitch": 0.0,
-      "d": 5.0,
-      "to": {
-       "d": 4.3
-      },
-      "T": 1.7,
-      "lin": true,
-      "depth": 3
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjbell",
-   "desc": "seen through the doorbell camera at his front door: his face comes closer and closer until his nose presses the bell",
-   "props": [
-    [
-     "front_porch",
-     1.6,
-     -7.0,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "bg": true
-     }
-    ],
-    [
-     "tree",
-     -2.2,
-     -6.0,
-     0,
-     {}
-    ],
-    [
-     "actor",
-     0,
-     -1.5,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 9,
-       "sway": 0.03
-      },
-      "seq": [
-       {
-        "t": 0,
-        "pose": "loaded",
-        "mood": "bored"
-       },
-       {
-        "t": "m0-0.3",
-        "T": 0.28,
-        "to": [
-         0,
-         0.1
-        ],
-        "pose": "loaded",
-        "mood": "angry"
-       }
-      ]
-     }
-    ],
-    [
-     "bell_cam",
-     0,
-     0.62,
-     0,
-     {
-      "y": 1.36,
-      "r": 0.6
-     }
-    ],
-    [
-     "wave_words",
-     0,
-     0.7,
-     0,
-     {
-      "text": "DING",
-      "from": [
-       -0.05,
-       1.86
-      ],
-      "to": [
-       -0.2,
-       2.0
-      ],
-      "at": "m0-0.02",
-      "size": 0.2,
-      "dur": 1.2,
-      "row": true,
-      "c": "#ffd84a",
-      "edge": "#2a2d34"
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.36,
-      "pitch": 0.0,
-      "d": 4.4,
-      "depth": 9
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjmilk",
-   "desc": "his front porch: his girlfriend opens the door in the evening light with crossed arms and asks for the milk, he stands there loaded with bags",
-   "props": [
-    [
-     "front_porch",
-     0.2,
-     -1.7,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "open": true,
-      "lit": true,
-      "dx": 0.3,
-      "wx": -1.7,
-      "bg": true
-     }
-    ],
-    [
-     "actor",
-     0.56,
-     -0.62,
-     -0.45,
-     {
-      "who": "girlfriend",
-      "keep": true,
-      "y": 0.16,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "cross_arms",
-        "mood": "angry",
-        "voice": "girlfriend"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     -0.58,
-     0.0,
-     0.6,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 9,
-       "sway": 0.02
-      },
-      "seq": [
-       {
-        "t": 0,
-        "pose": "loaded",
-        "mood": "happy"
-       },
-       {
-        "t": "m0+0.35",
-        "pose": "loaded",
-        "mood": "scared"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     0.0,
-     -0.3,
-     0,
-     {
-      "focus": true,
-      "y": 1.24,
-      "pitch": 0.03,
-      "d": 5.9,
-      "to": {
-       "d": 5.4
-      },
-      "T": 1.6,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#b9bcc2",
-   "floor": "#b9bcc2",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjhalo",
-   "desc": "the open trunk of his red car, empty except for one jug of milk with a halo and golden light",
-   "props": [
-    [
-     "open_trunk",
-     0,
-     0,
-     0,
-     {
-      "n": 0,
-      "milk": true,
-      "ms": 1.2
-     }
-    ],
-    [
-     "plano",
-     0,
-     -0.2,
-     0,
-     {
-      "focus": true,
-      "y": 1.12,
-      "pitch": 0.06,
-      "d": 5.0,
-      "to": {
-       "d": 3.7
-      },
-      "T": 1.9,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#b9bcc2",
-   "floor": "#b9bcc2",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjsell",
-   "desc": "his driveway: the red car has a sign that says FOR SALE, MILK INCLUDED, and he hands the keys to a buyer without looking at the trunk",
-   "props": [
-    [
-     "open_trunk",
-     0.0,
-     -1.7,
-     0,
-     {
-      "n": 0,
-      "milk": true
-     }
-    ],
-    [
-     "post_sign",
-     0.0,
-     -2.75,
-     0,
-     {
-      "lines": [
-       "FOR SALE",
-       "MILK INCLUDED"
-      ],
-      "w": 1.9,
-      "h": 0.92,
-      "py": 2.62,
-      "bg": "#ffffff",
-      "fgs": "#d6262e",
-      "sizes": [
-       1.3,
-       0.8
-      ]
-     }
-    ],
-    [
-     "actor",
-     -0.36,
-     0.25,
-     0.6,
-     {
-      "who": "hero",
-      "keep": true,
-      "pose": "give",
-      "mood": "happy",
-      "prop": "car_keys"
-     }
-    ],
-    [
-     "actor",
-     0.66,
-     0.2,
-     -0.6,
-     {
-      "who": "mocker",
-      "keep": true,
-      "pose": "grab",
-      "mood": "confused"
-     }
-    ],
-    [
-     "plano",
-     0.08,
-     -0.2,
-     0,
-     {
-      "focus": true,
-      "y": 1.36,
-      "pitch": 0.02,
-      "d": 6.2,
-      "to": {
-       "d": 5.8
-      },
-      "T": 1.8,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
    "indoor": true,
    "dress": false,
    "wall": "#e8a878",
@@ -79459,17 +77784,21 @@
    ]
   },
   {
-   "indoor": true,
+   "indoor": false,
    "dress": false,
-   "wall": "#e9edf2",
-   "floor": "#5a6a8a",
-   "windows": false,
+   "ground": "#7cc95a",
+   "floor": "#9aa2ae",
+   "sky": [
+    "#4aa0ea",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
    "name": "ytgate",
    "desc": "the door of the plane: a pilot with a mustache and a captain hat salutes him, he walks in with his suitcase",
    "props": [
     [
      "plane_door",
-     0.0,
+     0.47,
      -3.6,
      0,
      {}
@@ -79529,17 +77858,21 @@
    ]
   },
   {
-   "indoor": true,
+   "indoor": false,
    "dress": false,
-   "wall": "#e9edf2",
-   "floor": "#5a6a8a",
-   "windows": false,
+   "ground": "#7cc95a",
+   "floor": "#9aa2ae",
+   "sky": [
+    "#4aa0ea",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
    "name": "ytoops2",
    "desc": "the door of the plane: extreme close-up, he covers his mouth with both hands, too late",
    "props": [
     [
      "plane_door",
-     0.0,
+     1.15,
      -3.6,
      0,
      {}
@@ -81059,7 +79392,8 @@
       "sign": [
        "BEANS"
       ],
-      "sx": 0.3
+      "sx": 0.0,
+      "sy": 3.02
      }
     ],
     [
@@ -81082,11 +79416,11 @@
      0,
      {
       "focus": true,
-      "y": 1.38,
-      "pitch": 0.01,
-      "d": 4.1,
+      "y": 1.42,
+      "pitch": 0.02,
+      "d": 4.3,
       "to": {
-       "d": 3.5
+       "d": 3.9
       },
       "T": 0.9
      }
@@ -81117,8 +79451,8 @@
     ],
     [
      "actor",
-     -0.86,
-     -0.8,
+     -0.72,
+     -0.85,
      0.4,
      {
       "who": "cashier",
@@ -81129,7 +79463,7 @@
     ],
     [
      "actor",
-     0.25,
+     0.32,
      0,
      -0.1,
      {
@@ -81147,16 +79481,16 @@
     ],
     [
      "plano",
-     0.04,
+     0.02,
      0,
      0,
      {
       "focus": true,
       "y": 1.32,
-      "pitch": 0.02,
-      "d": 4.9,
+      "pitch": 0.03,
+      "d": 5.1,
       "to": {
-       "d": 4.4
+       "d": 4.75
       },
       "T": 1.3,
       "lin": true
@@ -81735,1742 +80069,6 @@
       },
       "T": 2.4,
       "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkfear",
-   "desc": "his red car seen from the front: he panics at the wheel with both hands on his head, a man with a coffee and a lady stares at him through the other window",
-   "props": [
-    [
-     "house",
-     -3.6,
-     -7.5,
-     0,
-     {}
-    ],
-    [
-     "house",
-     3.2,
-     -8.0,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     -1.2,
-     -5.2,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     2.0,
-     -4.6,
-     0,
-     {}
-    ],
-    [
-     "car_face",
-     0,
-     0,
-     0,
-     {
-      "c": "#c8414a",
-      "wheel": true,
-      "solo": true
-     }
-    ],
-    [
-     "actor",
-     0.3,
-     -0.98,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "legs": false,
-      "y": 0.12,
-      "pose": "panic",
-      "mood": "scared",
-      "lead": 0.9
-     }
-    ],
-    [
-     "actor",
-     -0.5,
-     -2.05,
-     0.25,
-     {
-      "who": "dad",
-      "keep": true,
-      "y": 0.06,
-      "pose": "stand",
-      "mood": "bored",
-      "prop": "coffee"
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.26,
-      "pitch": 0.03,
-      "d": 6.0,
-      "to": {
-       "d": 5.5
-      },
-      "T": 1.6
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fa870",
-   "floor": "#8fa870",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkstreet",
-   "desc": "a city street seen from above: his red car stops next to the only empty parking space between two parked cars, a man with a coffee on the sidewalk turns to watch",
-   "props": [
-    [
-     "park_street",
-     0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "park_car",
-     0,
-     0,
-     0,
-     {
-      "c": "#c8414a",
-      "path": [
-       [
-        0,
-        4.6,
-        0.75,
-        0
-       ],
-       [
-        1.5,
-        -3.4,
-        0.75,
-        0
-       ]
-      ]
-     }
-    ],
-    [
-     "actor",
-     0.4,
-     -3.7,
-     1.2,
-     {
-      "who": "dad",
-      "keep": true,
-      "s": 1.25,
-      "pose": "think",
-      "mood": "confused"
-     }
-    ],
-    [
-     "plano",
-     -0.3,
-     -1.75,
-     1.5708,
-     {
-      "focus": true,
-      "y": 0.4,
-      "pitch": 0.92,
-      "d": 16.5,
-      "to": {
-       "d": 15.2
-      },
-      "T": 1.8,
-      "lin": true,
-      "depth": 40
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fa870",
-   "floor": "#8fa870",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pktry1",
-   "desc": "the street from above: the red car backs up into the parking space and hits the curb",
-   "props": [
-    [
-     "park_street",
-     0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "park_car",
-     0,
-     0,
-     0,
-     {
-      "c": "#c8414a",
-      "path": [
-       [
-        0,
-        -3.6,
-        0.5,
-        0.0
-       ],
-       [
-        "m0",
-        0.45,
-        -1.55,
-        0.62
-       ]
-      ],
-      "hits": [
-       "m0"
-      ]
-     }
-    ],
-    [
-     "actor",
-     0.2,
-     -4.0,
-     1.2,
-     {
-      "who": "dad",
-      "keep": true,
-      "s": 1.25,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "think",
-        "mood": "confused"
-       },
-       {
-        "t": "m0",
-        "pose": "recoil",
-        "mood": "shock"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     -0.2,
-     -1.75,
-     1.5708,
-     {
-      "focus": true,
-      "y": 0.4,
-      "pitch": 0.92,
-      "d": 15.2,
-      "to": {
-       "d": 14.4
-      },
-      "T": 1.6,
-      "lin": true,
-      "depth": 40
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fa870",
-   "floor": "#8fa870",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pktry2",
-   "desc": "the street from above: the red car now crosses the road and hits the opposite curb",
-   "props": [
-    [
-     "park_street",
-     0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "park_car",
-     0,
-     0,
-     0,
-     {
-      "c": "#c8414a",
-      "path": [
-       [
-        0,
-        0.6,
-        -0.4,
-        0.75
-       ],
-       [
-        "m0",
-        -0.9,
-        3.1,
-        0.95
-       ]
-      ],
-      "hits": [
-       "m0"
-      ]
-     }
-    ],
-    [
-     "plano",
-     -0.2,
-     1.9,
-     1.5708,
-     {
-      "focus": true,
-      "y": 0.4,
-      "pitch": 0.92,
-      "d": 15.2,
-      "to": {
-       "d": 14.4
-      },
-      "T": 1.6,
-      "lin": true,
-      "depth": 40
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkguy",
-   "desc": "the sidewalk: a man with a mustache and suspenders directs him with big confusing hand signals",
-   "props": [
-    [
-     "tree",
-     -1.9,
-     -4.0,
-     0,
-     {}
-    ],
-    [
-     "house",
-     2.4,
-     -8.0,
-     0,
-     {}
-    ],
-    [
-     "actor",
-     0,
-     0,
-     0,
-     {
-      "who": "dad",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "wave",
-        "mood": "happy"
-       },
-       {
-        "t": "m0-0.05",
-        "pose": "pull",
-        "mood": "angry",
-        "voice": "dad"
-       },
-       {
-        "t": "m1-0.05",
-        "pose": "scream",
-        "mood": "angry",
-        "voice": "dad"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.2,
-      "pitch": 0.03,
-      "d": 4.9,
-      "to": {
-       "d": 4.3
-      },
-      "T": 3.2,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkhuh",
-   "desc": "his red car seen from the front: close-up of his face at the wheel, completely confused",
-   "props": [
-    [
-     "house",
-     -3.6,
-     -7.5,
-     0,
-     {}
-    ],
-    [
-     "house",
-     3.2,
-     -8.0,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     -1.2,
-     -5.2,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     2.0,
-     -4.6,
-     0,
-     {}
-    ],
-    [
-     "car_face",
-     0,
-     0,
-     0,
-     {
-      "c": "#c8414a"
-     }
-    ],
-    [
-     "actor",
-     0.24,
-     -0.98,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "legs": false,
-      "y": 0.32,
-      "pose": "sit",
-      "prop": "steering_wheel",
-      "mood": "confused"
-     }
-    ],
-    [
-     "plano",
-     0.12,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.38,
-      "pitch": 0.02,
-      "d": 4.4,
-      "to": {
-       "d": 3.9
-      },
-      "T": 1.6
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkfour",
-   "desc": "the sidewalk: four people point in four different directions and yell at each other",
-   "props": [
-    [
-     "house",
-     0,
-     -8.5,
-     0,
-     {}
-    ],
-    [
-     "actor",
-     -0.92,
-     -0.15,
-     -0.35,
-     {
-      "who": "dad",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "point",
-        "mood": "angry"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     -0.32,
-     -0.75,
-     0.1,
-     {
-      "who": "cop",
-      "keep": true,
-      "pose": "hands_up",
-      "mood": "angry"
-     }
-    ],
-    [
-     "actor",
-     0.3,
-     -0.1,
-     0.2,
-     {
-      "who": "grandma",
-      "keep": true,
-      "pose": "scream",
-      "mood": "angry"
-     }
-    ],
-    [
-     "actor",
-     0.95,
-     -0.45,
-     0.35,
-     {
-      "who": "mocker",
-      "keep": true,
-      "pose": "point",
-      "mood": "smug"
-     }
-    ],
-    [
-     "wave_words",
-     0,
-     0.7,
-     0,
-     {
-      "text": "LEFT",
-      "from": [
-       -0.5,
-       2.02
-      ],
-      "to": [
-       -0.5,
-       2.14
-      ],
-      "at": "m0-0.05",
-      "size": 0.19,
-      "dur": 2.2,
-      "row": true,
-      "c": "#ffd84a",
-      "edge": "#2a2d34"
-     }
-    ],
-    [
-     "wave_words",
-     0,
-     0.7,
-     0,
-     {
-      "text": "STOP",
-      "from": [
-       0.0,
-       2.3
-      ],
-      "to": [
-       0.0,
-       2.42
-      ],
-      "at": "m0+0.15",
-      "size": 0.19,
-      "dur": 2.2,
-      "row": true,
-      "c": "#ff7a6a",
-      "edge": "#2a2d34"
-     }
-    ],
-    [
-     "wave_words",
-     0,
-     0.7,
-     0,
-     {
-      "text": "RIGHT",
-      "from": [
-       0.46,
-       2.04
-      ],
-      "to": [
-       0.46,
-       2.16
-      ],
-      "at": "m0+0.32",
-      "size": 0.19,
-      "dur": 2.2,
-      "row": true,
-      "c": "#7fd0ff",
-      "edge": "#2a2d34"
-     }
-    ],
-    [
-     "plano",
-     0,
-     -0.2,
-     0,
-     {
-      "focus": true,
-      "y": 1.24,
-      "pitch": 0.04,
-      "d": 6.2,
-      "to": {
-       "d": 5.8
-      },
-      "T": 2.4,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkradio",
-   "desc": "close-up of the car radio: his hand turns the volume knob all the way down",
-   "props": [
-    [
-     "radio_dash",
-     0,
-     0,
-     0,
-     {
-      "y": 2.6,
-      "at": "m0-0.15",
-      "from": 31,
-      "to": 2
-     }
-    ],
-    [
-     "plano",
-     0.0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 2.56,
-      "pitch": 0.0,
-      "d": 5.4,
-      "to": {
-       "d": 4.9
-      },
-      "T": 1.5,
-      "lin": true,
-      "depth": 3
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pksee",
-   "desc": "his red car seen from the front: his eyes open wide, now he sees everything perfectly",
-   "props": [
-    [
-     "house",
-     -3.6,
-     -7.5,
-     0,
-     {}
-    ],
-    [
-     "house",
-     3.2,
-     -8.0,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     -1.2,
-     -5.2,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     2.0,
-     -4.6,
-     0,
-     {}
-    ],
-    [
-     "car_face",
-     0,
-     0,
-     0,
-     {
-      "c": "#c8414a"
-     }
-    ],
-    [
-     "actor",
-     0.24,
-     -0.98,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "legs": false,
-      "y": 0.32,
-      "pose": "sit",
-      "prop": "steering_wheel",
-      "mood": "happy",
-      "take": "eyes_pop"
-     }
-    ],
-    [
-     "plano",
-     0.16,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.4,
-      "pitch": 0.01,
-      "d": 3.9,
-      "to": {
-       "d": 3.3
-      },
-      "T": 1.4
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkhotdogs",
-   "desc": "the sidewalk full of spectators: a man sells hot dogs from a cart with a striped umbrella, people eat and watch, a sign says TRY 31",
-   "props": [
-    [
-     "house",
-     -2.6,
-     -8.5,
-     0,
-     {}
-    ],
-    [
-     "post_sign",
-     -0.72,
-     -1.2,
-     0.06,
-     {
-      "lines": [
-       "TRY",
-       "31"
-      ],
-      "w": 0.86,
-      "h": 0.86,
-      "py": 1.95,
-      "bg": "#17171c",
-      "fgs": "#ffb52a",
-      "sizes": [
-       0.62,
-       1.25
-      ]
-     }
-    ],
-    [
-     "snack_cart",
-     0.72,
-     -0.35,
-     -0.12,
-     {}
-    ],
-    [
-     "actor",
-     0.78,
-     -0.95,
-     -0.1,
-     {
-      "who": "brother",
-      "keep": true,
-      "y": 0.12,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "give",
-        "mood": "happy",
-        "prop": "hotdog"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     -0.42,
-     0.1,
-     0.35,
-     {
-      "who": "grandma",
-      "keep": true,
-      "pose": "eat",
-      "mood": "happy",
-      "prop": "hotdog"
-     }
-    ],
-    [
-     "actor",
-     -1.02,
-     -0.3,
-     0.35,
-     {
-      "who": "cop",
-      "keep": true,
-      "pose": "stand",
-      "mood": "happy",
-      "prop": "popcorn"
-     }
-    ],
-    [
-     "plano",
-     0,
-     -0.2,
-     0,
-     {
-      "focus": true,
-      "y": 1.32,
-      "pitch": 0.04,
-      "d": 6.4,
-      "to": {
-       "d": 5.9
-      },
-      "T": 2.6,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkjudges",
-   "desc": "the sidewalk: three judges sit behind a table and lift their scores, two, two and one and a half, a sign says TRY 58",
-   "props": [
-    [
-     "house",
-     2.6,
-     -8.5,
-     0,
-     {}
-    ],
-    [
-     "post_sign",
-     0.0,
-     -1.5,
-     0.06,
-     {
-      "lines": [
-       "TRY",
-       "58"
-      ],
-      "w": 0.86,
-      "h": 0.86,
-      "py": 2.35,
-      "bg": "#17171c",
-      "fgs": "#ffb52a",
-      "sizes": [
-       0.62,
-       1.25
-      ]
-     }
-    ],
-    [
-     "judge_desk",
-     0,
-     0.3,
-     0,
-     {
-      "w": 2.9
-     }
-    ],
-    [
-     "actor",
-     -0.9,
-     -0.3,
-     0.1,
-     {
-      "who": "boss",
-      "keep": true,
-      "pose": "stand",
-      "mood": "bored"
-     }
-    ],
-    [
-     "actor",
-     0.02,
-     -0.3,
-     0,
-     {
-      "who": "grandma",
-      "keep": true,
-      "pose": "stand",
-      "mood": "disgust",
-      "y": 0.12
-     }
-    ],
-    [
-     "actor",
-     0.92,
-     -0.3,
-     -0.1,
-     {
-      "who": "cop",
-      "keep": true,
-      "pose": "stand",
-      "mood": "bored"
-     }
-    ],
-    [
-     "score_paddle",
-     -0.5,
-     0.42,
-     0,
-     {
-      "y": 0.5,
-      "n": "2",
-      "at": "m0-0.2"
-     }
-    ],
-    [
-     "score_paddle",
-     0.42,
-     0.42,
-     0,
-     {
-      "y": 0.5,
-      "n": "2",
-      "at": "m0-0.1"
-     }
-    ],
-    [
-     "score_paddle",
-     1.08,
-     0.42,
-     0,
-     {
-      "y": 0.5,
-      "n": "1.5",
-      "at": "m0"
-     }
-    ],
-    [
-     "plano",
-     0.1,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.34,
-      "pitch": 0.04,
-      "d": 7.0,
-      "to": {
-       "d": 6.7
-      },
-      "T": 2.8,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fa870",
-   "floor": "#8fa870",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkslide",
-   "desc": "the street from above: the red car slides sideways into the space in one perfect move, sparkles all around it",
-   "props": [
-    [
-     "park_street",
-     0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "park_car",
-     0,
-     0,
-     0,
-     {
-      "c": "#c8414a",
-      "path": [
-       [
-        0,
-        -3.4,
-        0.5,
-        0.0
-       ],
-       [
-        "m0-0.35",
-        -1.4,
-        -0.35,
-        0.5
-       ],
-       [
-        "m0+0.25",
-        0.0,
-        -1.35,
-        0.0
-       ]
-      ],
-      "spark": "m0+0.2"
-     }
-    ],
-    [
-     "actor",
-     1.6,
-     -3.9,
-     1.2,
-     {
-      "who": "dad",
-      "keep": true,
-      "s": 1.25,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "think",
-        "mood": "confused"
-       },
-       {
-        "t": "m0+0.2",
-        "pose": "cheer",
-        "mood": "happy"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     -0.6,
-     -4.1,
-     1.2,
-     {
-      "who": "grandma",
-      "keep": true,
-      "s": 1.25,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "stand",
-        "mood": "confused"
-       },
-       {
-        "t": "m0+0.3",
-        "pose": "cheer",
-        "mood": "happy"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     -0.1,
-     -1.75,
-     1.5708,
-     {
-      "focus": true,
-      "y": 0.4,
-      "pitch": 0.92,
-      "d": 15.0,
-      "to": {
-       "d": 13.4
-      },
-      "T": 2.8,
-      "lin": true,
-      "depth": 40
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkhug",
-   "desc": "the sidewalk: two total strangers hug each other and cry while confetti falls",
-   "props": [
-    [
-     "house",
-     -2.4,
-     -8.0,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     2.1,
-     -4.6,
-     0,
-     {}
-    ],
-    [
-     "actor",
-     -0.3,
-     0,
-     0,
-     {
-      "who": "cop",
-      "keep": true,
-      "pose": "hug",
-      "mood": "cry",
-      "pair": 1,
-      "gap": 0.6
-     }
-    ],
-    [
-     "actor",
-     0.3,
-     0,
-     0,
-     {
-      "who": "grandma",
-      "keep": true,
-      "pose": "hug",
-      "mood": "cry",
-      "pair": -1,
-      "gap": 0.6
-     }
-    ],
-    [
-     "actor",
-     1.05,
-     -0.8,
-     -0.3,
-     {
-      "who": "mocker",
-      "keep": true,
-      "pose": "cheer",
-      "mood": "happy"
-     }
-    ],
-    [
-     "confetti_rain",
-     0,
-     0.3,
-     0,
-     {
-      "at": 0,
-      "n": 50
-     }
-    ],
-    [
-     "plano",
-     0.08,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.2,
-      "pitch": 0.03,
-      "d": 5.0,
-      "to": {
-       "d": 4.5
-      },
-      "T": 1.4
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkbow",
-   "desc": "the sidewalk: he stands in front of his perfectly parked car and takes a deep bow while everybody claps",
-   "props": [
-    [
-     "car",
-     0.1,
-     -2.6,
-     1.5708,
-     {
-      "c": "#c8414a"
-     }
-    ],
-    [
-     "actor",
-     -0.98,
-     -0.95,
-     0.3,
-     {
-      "who": "dad",
-      "keep": true,
-      "pose": "clap",
-      "mood": "happy"
-     }
-    ],
-    [
-     "actor",
-     0.98,
-     -0.95,
-     -0.3,
-     {
-      "who": "cop",
-      "keep": true,
-      "pose": "clap",
-      "mood": "love"
-     }
-    ],
-    [
-     "actor",
-     0,
-     0,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "cheer",
-        "mood": "happy"
-       },
-       {
-        "t": "m0-0.1",
-        "pose": "bow",
-        "mood": "smug"
-       }
-      ]
-     }
-    ],
-    [
-     "confetti_rain",
-     0,
-     0.3,
-     0,
-     {
-      "at": 0,
-      "n": 36
-     }
-    ],
-    [
-     "plano",
-     0,
-     -0.1,
-     0,
-     {
-      "focus": true,
-      "y": 1.12,
-      "pitch": 0.04,
-      "d": 5.9,
-      "to": {
-       "d": 5.4
-      },
-      "T": 2.6,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pksign",
-   "desc": "close-up of the street sign above his car: NO PARKING, EVER, and a smaller sign under it that says SERIOUSLY",
-   "props": [
-    [
-     "tree",
-     -1.7,
-     -4.6,
-     0,
-     {}
-    ],
-    [
-     "post_sign",
-     0,
-     0,
-     0,
-     {
-      "lines": [
-       "NO PARKING",
-       "EVER"
-      ],
-      "w": 1.4,
-      "h": 1.06,
-      "py": 1.62,
-      "bg": "#ffffff",
-      "fgs": "#d6262e",
-      "sizes": [
-       0.8,
-       1.2
-      ],
-      "pole": "#8a8e96"
-     }
-    ],
-    [
-     "post_sign",
-     0,
-     0.06,
-     0,
-     {
-      "lines": [
-       "SERIOUSLY"
-      ],
-      "w": 1.05,
-      "h": 0.28,
-      "py": 0.9,
-      "bg": "#ffffff",
-      "fgs": "#d6262e",
-      "pole": "#8a8e96"
-     }
-    ],
-    [
-     "actor",
-     -0.72,
-     0.75,
-     2.7,
-     {
-      "who": "hero",
-      "keep": true,
-      "y": -0.35,
-      "legs": false,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "look",
-        "mood": "confused"
-       },
-       {
-        "t": "m0",
-        "pose": "stand",
-        "mood": "shock"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     -0.02,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.42,
-      "pitch": -0.03,
-      "d": 4.9,
-      "to": {
-       "d": 4.2
-      },
-      "T": 2.6,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pktow",
-   "desc": "a yellow tow truck seen from the front with flashing lights: the driver smiles, then he looks at the tiny space and starts to sweat",
-   "props": [
-    [
-     "house",
-     -3.6,
-     -7.5,
-     0,
-     {}
-    ],
-    [
-     "house",
-     3.2,
-     -8.0,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     -1.2,
-     -5.2,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     2.0,
-     -4.6,
-     0,
-     {}
-    ],
-    [
-     "car_face",
-     0,
-     0,
-     0,
-     {
-      "c": "#f2b830",
-      "tow": true
-     }
-    ],
-    [
-     "actor",
-     0.24,
-     -0.98,
-     0,
-     {
-      "who": "boss",
-      "keep": true,
-      "legs": false,
-      "y": 0.2,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "sit",
-        "mood": "smug",
-        "prop": "steering_wheel"
-       },
-       {
-        "t": "m0",
-        "pose": "sit",
-        "mood": "scared",
-        "prop": "steering_wheel"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.36,
-      "pitch": 0.03,
-      "d": 5.7,
-      "to": {
-       "d": 4.7
-      },
-      "T": 2.8,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkturn",
-   "desc": "the sidewalk: everybody turns around at the same time and stares at the camera with crossed arms and hot dogs, he is in the first row now",
-   "props": [
-    [
-     "house",
-     -2.6,
-     -8.5,
-     0,
-     {}
-    ],
-    [
-     "actor",
-     -0.86,
-     -0.75,
-     0.15,
-     {
-      "who": "dad",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "ry": 2.4,
-        "pose": "stand",
-        "mood": "happy"
-       },
-       {
-        "t": 0.35,
-        "ry": 0.15,
-        "pose": "cross_arms",
-        "mood": "bored"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     0.86,
-     -0.75,
-     -0.15,
-     {
-      "who": "cop",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "ry": -2.4,
-        "pose": "stand",
-        "mood": "happy"
-       },
-       {
-        "t": 0.45,
-        "ry": -0.15,
-        "pose": "stand",
-        "mood": "bored",
-        "prop": "hotdog"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     0.0,
-     -1.35,
-     0,
-     {
-      "who": "grandma",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "ry": 2.6,
-        "pose": "stand",
-        "mood": "happy"
-       },
-       {
-        "t": 0.5,
-        "ry": 0,
-        "pose": "stand",
-        "mood": "bored"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     0,
-     0.05,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "ry": 2.7,
-        "pose": "stand",
-        "mood": "happy"
-       },
-       {
-        "t": 0.4,
-        "ry": 0,
-        "pose": "eat",
-        "mood": "smug",
-        "prop": "hotdog"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     0,
-     -0.2,
-     0,
-     {
-      "focus": true,
-      "y": 1.26,
-      "pitch": 0.04,
-      "d": 5.9,
-      "to": {
-       "d": 5.2
-      },
-      "T": 1.7,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkradio2",
-   "desc": "close-up of the tow truck radio: another hand with a dark sleeve turns the volume knob all the way down",
-   "props": [
-    [
-     "radio_dash",
-     0,
-     0,
-     0,
-     {
-      "y": 2.6,
-      "at": "m0-0.15",
-      "sleeve": "#3a3e46",
-      "from": 28,
-      "to": 2
-     }
-    ],
-    [
-     "plano",
-     0.0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 2.56,
-      "pitch": 0.0,
-      "d": 5.2,
-      "to": {
-       "d": 4.4
-      },
-      "T": 1.8,
-      "lin": true,
-      "depth": 3
      }
     ]
    ]
@@ -85052,7 +81650,7 @@
       "keep": true,
       "pose": "give",
       "mood": "happy",
-      "prop": "cup"
+      "prop": "glass_water"
      }
     ],
     [
@@ -85130,7 +81728,7 @@
       "keep": true,
       "pose": "drink",
       "mood": "love",
-      "prop": "cup"
+      "prop": "glass_water"
      }
     ],
     [
@@ -85326,6 +81924,3403 @@
       },
       "T": 3.4,
       "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkfear",
+   "desc": "his red car seen from the front: he panics at the wheel with both hands on his head, the seat next to him is empty, nobody can help him",
+   "props": [
+    [
+     "house",
+     -3.6,
+     -7.5,
+     0,
+     {}
+    ],
+    [
+     "house",
+     3.2,
+     -8.0,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     -1.2,
+     -5.2,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     2.0,
+     -4.6,
+     0,
+     {}
+    ],
+    [
+     "car_face",
+     0,
+     0,
+     0,
+     {
+      "c": "#c8414a",
+      "wheel": true
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     -0.98,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "legs": false,
+      "y": 0.12,
+      "pose": "panic",
+      "mood": "scared",
+      "lead": 0.9
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.03,
+      "d": 5.4,
+      "to": {
+       "d": 4.8
+      },
+      "T": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fa870",
+   "floor": "#8fa870",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkstreet",
+   "desc": "a city street seen from above: his red car stops next to the only empty parking space between two parked cars, a man with a coffee on the sidewalk turns to watch",
+   "props": [
+    [
+     "park_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "park_car",
+     0,
+     0,
+     0,
+     {
+      "c": "#c8414a",
+      "path": [
+       [
+        0,
+        4.6,
+        0.75,
+        0
+       ],
+       [
+        1.5,
+        -3.4,
+        0.75,
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.4,
+     -3.7,
+     1.2,
+     {
+      "who": "dad",
+      "keep": true,
+      "s": 1.25,
+      "pose": "think",
+      "mood": "confused"
+     }
+    ],
+    [
+     "plano",
+     -0.3,
+     -1.75,
+     1.5708,
+     {
+      "focus": true,
+      "y": 0.4,
+      "pitch": 0.92,
+      "d": 16.5,
+      "to": {
+       "d": 15.2
+      },
+      "T": 1.8,
+      "lin": true,
+      "depth": 40
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fa870",
+   "floor": "#8fa870",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pktry1",
+   "desc": "the street from above: the red car backs up into the parking space and hits the curb",
+   "props": [
+    [
+     "park_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "park_car",
+     0,
+     0,
+     0,
+     {
+      "c": "#c8414a",
+      "path": [
+       [
+        0,
+        -3.6,
+        0.5,
+        0.0
+       ],
+       [
+        "m0",
+        0.45,
+        -1.55,
+        0.62
+       ]
+      ],
+      "hits": [
+       "m0"
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.2,
+     -4.0,
+     1.2,
+     {
+      "who": "dad",
+      "keep": true,
+      "s": 1.25,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.2,
+     -1.75,
+     1.5708,
+     {
+      "focus": true,
+      "y": 0.4,
+      "pitch": 0.92,
+      "d": 15.2,
+      "to": {
+       "d": 14.4
+      },
+      "T": 1.6,
+      "lin": true,
+      "depth": 40
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fa870",
+   "floor": "#8fa870",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pktry2",
+   "desc": "the street from above: the red car now crosses the road and hits the opposite curb",
+   "props": [
+    [
+     "park_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "park_car",
+     0,
+     0,
+     0,
+     {
+      "c": "#c8414a",
+      "path": [
+       [
+        0,
+        0.6,
+        -0.4,
+        0.75
+       ],
+       [
+        "m0",
+        -0.9,
+        3.1,
+        0.95
+       ]
+      ],
+      "hits": [
+       "m0"
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.2,
+     1.9,
+     1.5708,
+     {
+      "focus": true,
+      "y": 0.4,
+      "pitch": 0.92,
+      "d": 15.2,
+      "to": {
+       "d": 14.4
+      },
+      "T": 1.6,
+      "lin": true,
+      "depth": 40
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkguy",
+   "desc": "the sidewalk: a man with a mustache and suspenders directs him with big confusing hand signals",
+   "props": [
+    [
+     "tree",
+     -1.9,
+     -4.0,
+     0,
+     {}
+    ],
+    [
+     "house",
+     2.4,
+     -8.0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-0.05",
+        "pose": "pull",
+        "mood": "angry",
+        "voice": "dad"
+       },
+       {
+        "t": "m1-0.05",
+        "pose": "scream",
+        "mood": "angry",
+        "voice": "dad"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.03,
+      "d": 4.9,
+      "to": {
+       "d": 4.3
+      },
+      "T": 3.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkhuh",
+   "desc": "his red car seen from the front: close-up of his face at the wheel, completely confused",
+   "props": [
+    [
+     "house",
+     -3.6,
+     -7.5,
+     0,
+     {}
+    ],
+    [
+     "house",
+     3.2,
+     -8.0,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     -1.2,
+     -5.2,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     2.0,
+     -4.6,
+     0,
+     {}
+    ],
+    [
+     "car_face",
+     0,
+     0,
+     0,
+     {
+      "c": "#c8414a"
+     }
+    ],
+    [
+     "actor",
+     0.24,
+     -0.98,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "legs": false,
+      "y": 0.32,
+      "pose": "sit",
+      "prop": "steering_wheel",
+      "mood": "confused"
+     }
+    ],
+    [
+     "plano",
+     0.12,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.38,
+      "pitch": 0.02,
+      "d": 4.4,
+      "to": {
+       "d": 3.9
+      },
+      "T": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkfour",
+   "desc": "the sidewalk: four people point in four different directions and yell at each other",
+   "props": [
+    [
+     "house",
+     0,
+     -8.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.86,
+     -0.45,
+     0.35,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.3,
+     -1.0,
+     0.1,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "hands_up",
+      "mood": "angry"
+     }
+    ],
+    [
+     "actor",
+     0.26,
+     -0.1,
+     0.1,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "scream",
+      "mood": "angry"
+     }
+    ],
+    [
+     "actor",
+     0.88,
+     -0.65,
+     -0.35,
+     {
+      "who": "mocker",
+      "keep": true,
+      "pose": "point",
+      "mood": "smug"
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     0.7,
+     0,
+     {
+      "text": "LEFT",
+      "from": [
+       -0.5,
+       2.02
+      ],
+      "to": [
+       -0.5,
+       2.14
+      ],
+      "at": "m0-0.05",
+      "size": 0.19,
+      "dur": 2.2,
+      "row": true,
+      "c": "#ffd84a",
+      "edge": "#2a2d34"
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     0.7,
+     0,
+     {
+      "text": "STOP",
+      "from": [
+       0.0,
+       2.3
+      ],
+      "to": [
+       0.0,
+       2.42
+      ],
+      "at": "m0+0.15",
+      "size": 0.19,
+      "dur": 2.2,
+      "row": true,
+      "c": "#ff7a6a",
+      "edge": "#2a2d34"
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     0.7,
+     0,
+     {
+      "text": "RIGHT",
+      "from": [
+       0.46,
+       2.04
+      ],
+      "to": [
+       0.46,
+       2.16
+      ],
+      "at": "m0+0.32",
+      "size": 0.19,
+      "dur": 2.2,
+      "row": true,
+      "c": "#7fd0ff",
+      "edge": "#2a2d34"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.28,
+      "pitch": 0.04,
+      "d": 6.7,
+      "to": {
+       "d": 6.35
+      },
+      "T": 2.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkradio",
+   "desc": "close-up of the car radio: his hand turns the volume knob all the way down",
+   "props": [
+    [
+     "radio_dash",
+     0,
+     0,
+     0,
+     {
+      "y": 2.6,
+      "at": "m0-0.15",
+      "from": 31,
+      "to": 2
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 2.56,
+      "pitch": 0.0,
+      "d": 5.4,
+      "to": {
+       "d": 4.9
+      },
+      "T": 1.5,
+      "lin": true,
+      "depth": 3
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pksee",
+   "desc": "his red car seen from the front: his eyes open wide, now he sees everything perfectly",
+   "props": [
+    [
+     "house",
+     -3.6,
+     -7.5,
+     0,
+     {}
+    ],
+    [
+     "house",
+     3.2,
+     -8.0,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     -1.2,
+     -5.2,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     2.0,
+     -4.6,
+     0,
+     {}
+    ],
+    [
+     "car_face",
+     0,
+     0,
+     0,
+     {
+      "c": "#c8414a"
+     }
+    ],
+    [
+     "actor",
+     0.24,
+     -0.98,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "legs": false,
+      "y": 0.32,
+      "pose": "sit",
+      "prop": "steering_wheel",
+      "mood": "happy",
+      "take": "eyes_pop"
+     }
+    ],
+    [
+     "plano",
+     0.16,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.01,
+      "d": 3.9,
+      "to": {
+       "d": 3.3
+      },
+      "T": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkhotdogs",
+   "desc": "the sidewalk full of spectators: a man sells hot dogs from a cart with a striped umbrella, people eat and watch, a sign says TRY 31",
+   "props": [
+    [
+     "house",
+     -2.6,
+     -8.5,
+     0,
+     {}
+    ],
+    [
+     "post_sign",
+     -0.72,
+     -1.2,
+     0.06,
+     {
+      "lines": [
+       "TRY",
+       "31"
+      ],
+      "w": 0.86,
+      "h": 0.86,
+      "py": 1.95,
+      "bg": "#17171c",
+      "fgs": "#ffb52a",
+      "sizes": [
+       0.62,
+       1.25
+      ]
+     }
+    ],
+    [
+     "snack_cart",
+     0.72,
+     -0.35,
+     -0.12,
+     {}
+    ],
+    [
+     "actor",
+     0.78,
+     -0.95,
+     -0.1,
+     {
+      "who": "brother",
+      "keep": true,
+      "y": 0.12,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy",
+        "prop": "hotdog"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     0.1,
+     0.35,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "eat",
+      "mood": "happy",
+      "prop": "hotdog"
+     }
+    ],
+    [
+     "actor",
+     -1.02,
+     -0.3,
+     0.35,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "stand",
+      "mood": "happy",
+      "prop": "popcorn"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.32,
+      "pitch": 0.04,
+      "d": 6.4,
+      "to": {
+       "d": 5.9
+      },
+      "T": 2.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkjudges",
+   "desc": "the sidewalk: three judges sit behind a table and lift their scores, two, two and one and a half, a sign says TRY 58",
+   "props": [
+    [
+     "house",
+     2.6,
+     -8.5,
+     0,
+     {}
+    ],
+    [
+     "post_sign",
+     0.0,
+     -1.5,
+     0.06,
+     {
+      "lines": [
+       "TRY",
+       "58"
+      ],
+      "w": 0.86,
+      "h": 0.86,
+      "py": 2.35,
+      "bg": "#17171c",
+      "fgs": "#ffb52a",
+      "sizes": [
+       0.62,
+       1.25
+      ]
+     }
+    ],
+    [
+     "judge_desk",
+     0,
+     0.3,
+     0,
+     {
+      "w": 2.9
+     }
+    ],
+    [
+     "actor",
+     -0.9,
+     -0.3,
+     0.1,
+     {
+      "who": "boss",
+      "keep": true,
+      "pose": "stand",
+      "mood": "bored"
+     }
+    ],
+    [
+     "actor",
+     0.02,
+     -0.3,
+     0,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "stand",
+      "mood": "disgust",
+      "y": 0.12
+     }
+    ],
+    [
+     "actor",
+     0.92,
+     -0.3,
+     -0.1,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "stand",
+      "mood": "bored"
+     }
+    ],
+    [
+     "score_paddle",
+     -0.5,
+     0.42,
+     0,
+     {
+      "y": 0.5,
+      "n": "2",
+      "at": "m0-0.2"
+     }
+    ],
+    [
+     "score_paddle",
+     0.42,
+     0.42,
+     0,
+     {
+      "y": 0.5,
+      "n": "2",
+      "at": "m0-0.1"
+     }
+    ],
+    [
+     "score_paddle",
+     1.08,
+     0.42,
+     0,
+     {
+      "y": 0.5,
+      "n": "1.5",
+      "at": "m0"
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.34,
+      "pitch": 0.04,
+      "d": 7.0,
+      "to": {
+       "d": 6.7
+      },
+      "T": 2.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fa870",
+   "floor": "#8fa870",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkslide",
+   "desc": "the street from above: the red car slides sideways into the space in one perfect move, sparkles all around it",
+   "props": [
+    [
+     "park_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "park_car",
+     0,
+     0,
+     0,
+     {
+      "c": "#c8414a",
+      "path": [
+       [
+        0,
+        -3.4,
+        0.5,
+        0.0
+       ],
+       [
+        "m0-0.35",
+        -1.4,
+        -0.35,
+        0.5
+       ],
+       [
+        "m0+0.25",
+        0.0,
+        -1.35,
+        0.0
+       ]
+      ],
+      "spark": "m0+0.2"
+     }
+    ],
+    [
+     "actor",
+     1.6,
+     -3.9,
+     1.2,
+     {
+      "who": "dad",
+      "keep": true,
+      "s": 1.25,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       },
+       {
+        "t": "m0+0.2",
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     -4.1,
+     1.2,
+     {
+      "who": "grandma",
+      "keep": true,
+      "s": 1.25,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       },
+       {
+        "t": "m0+0.3",
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     -1.75,
+     1.5708,
+     {
+      "focus": true,
+      "y": 0.4,
+      "pitch": 0.92,
+      "d": 15.0,
+      "to": {
+       "d": 13.4
+      },
+      "T": 2.8,
+      "lin": true,
+      "depth": 40
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkhug",
+   "desc": "the sidewalk: two total strangers hug each other and cry while confetti falls",
+   "props": [
+    [
+     "house",
+     -2.4,
+     -8.0,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     2.1,
+     -4.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.3,
+     0,
+     0,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "hug",
+      "mood": "cry",
+      "pair": 1,
+      "gap": 0.6
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     0,
+     0,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "hug",
+      "mood": "cry",
+      "pair": -1,
+      "gap": 0.6
+     }
+    ],
+    [
+     "actor",
+     1.05,
+     -0.8,
+     -0.3,
+     {
+      "who": "mocker",
+      "keep": true,
+      "pose": "cheer",
+      "mood": "happy"
+     }
+    ],
+    [
+     "confetti_rain",
+     0,
+     0.3,
+     0,
+     {
+      "at": 0,
+      "n": 50
+     }
+    ],
+    [
+     "plano",
+     0.08,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.03,
+      "d": 5.0,
+      "to": {
+       "d": 4.5
+      },
+      "T": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkbow",
+   "desc": "the sidewalk: he stands in front of his perfectly parked car and takes a deep bow while everybody claps",
+   "props": [
+    [
+     "car",
+     0.1,
+     -2.6,
+     1.5708,
+     {
+      "c": "#c8414a"
+     }
+    ],
+    [
+     "actor",
+     -0.98,
+     -0.95,
+     0.3,
+     {
+      "who": "dad",
+      "keep": true,
+      "pose": "clap",
+      "mood": "happy"
+     }
+    ],
+    [
+     "actor",
+     0.98,
+     -0.95,
+     -0.3,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "clap",
+      "mood": "love"
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-0.1",
+        "pose": "bow",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "confetti_rain",
+     0,
+     0.3,
+     0,
+     {
+      "at": 0,
+      "n": 36
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.12,
+      "pitch": 0.04,
+      "d": 5.9,
+      "to": {
+       "d": 5.4
+      },
+      "T": 2.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pksign",
+   "desc": "close-up of the street sign above his car: NO PARKING, EVER, and a smaller sign under it that says SERIOUSLY",
+   "props": [
+    [
+     "tree",
+     -1.7,
+     -4.6,
+     0,
+     {}
+    ],
+    [
+     "post_sign",
+     0,
+     0,
+     0,
+     {
+      "lines": [
+       "NO PARKING",
+       "EVER"
+      ],
+      "w": 1.4,
+      "h": 1.06,
+      "py": 1.62,
+      "bg": "#ffffff",
+      "fgs": "#d6262e",
+      "sizes": [
+       0.8,
+       1.2
+      ],
+      "pole": "#8a8e96"
+     }
+    ],
+    [
+     "post_sign",
+     0,
+     0.06,
+     0,
+     {
+      "lines": [
+       "SERIOUSLY"
+      ],
+      "w": 1.05,
+      "h": 0.28,
+      "py": 0.9,
+      "bg": "#ffffff",
+      "fgs": "#d6262e",
+      "pole": "#8a8e96"
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     0.75,
+     2.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": -0.35,
+      "legs": false,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": -0.03,
+      "d": 4.9,
+      "to": {
+       "d": 4.2
+      },
+      "T": 2.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pktow",
+   "desc": "a yellow tow truck seen from the front with flashing lights: the driver smiles, then he looks at the tiny space and starts to sweat",
+   "props": [
+    [
+     "house",
+     -3.6,
+     -7.5,
+     0,
+     {}
+    ],
+    [
+     "house",
+     3.2,
+     -8.0,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     -1.2,
+     -5.2,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     2.0,
+     -4.6,
+     0,
+     {}
+    ],
+    [
+     "car_face",
+     0,
+     0,
+     0,
+     {
+      "c": "#f2b830",
+      "tow": true
+     }
+    ],
+    [
+     "actor",
+     0.24,
+     -0.98,
+     0,
+     {
+      "who": "boss",
+      "keep": true,
+      "legs": false,
+      "y": 0.2,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "smug",
+        "prop": "steering_wheel"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "scared",
+        "prop": "steering_wheel"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.36,
+      "pitch": 0.03,
+      "d": 5.7,
+      "to": {
+       "d": 4.7
+      },
+      "T": 2.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkturn",
+   "desc": "the sidewalk: everybody turns around at the same time and stares at the camera with crossed arms and hot dogs, he is in the first row now",
+   "props": [
+    [
+     "house",
+     -2.6,
+     -8.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.86,
+     -0.75,
+     0.15,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "ry": 2.4,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": 0.35,
+        "ry": 0.15,
+        "pose": "cross_arms",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.86,
+     -0.75,
+     -0.15,
+     {
+      "who": "cop",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "ry": -2.4,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": 0.45,
+        "ry": -0.15,
+        "pose": "stand",
+        "mood": "bored",
+        "prop": "hotdog"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     -1.35,
+     0,
+     {
+      "who": "grandma",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "ry": 2.6,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": 0.5,
+        "ry": 0,
+        "pose": "stand",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.05,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "ry": 2.7,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": 0.4,
+        "ry": 0,
+        "pose": "eat",
+        "mood": "smug",
+        "prop": "hotdog"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.26,
+      "pitch": 0.04,
+      "d": 5.9,
+      "to": {
+       "d": 5.2
+      },
+      "T": 1.7,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkradio2",
+   "desc": "close-up of the tow truck radio: another hand with a dark sleeve turns the volume knob all the way down",
+   "props": [
+    [
+     "radio_dash",
+     0,
+     0,
+     0,
+     {
+      "y": 2.6,
+      "at": "m0-0.15",
+      "sleeve": "#3a3e46",
+      "from": 28,
+      "to": 2
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 2.56,
+      "pitch": 0.0,
+      "d": 5.2,
+      "to": {
+       "d": 4.4
+      },
+      "T": 1.8,
+      "lin": true,
+      "depth": 3
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#b9bcc2",
+   "floor": "#b9bcc2",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "wjtrunk",
+   "desc": "his driveway: the open trunk of his red car is packed with grocery bags and he points at it with his mouth open",
+   "props": [
+    [
+     "open_trunk",
+     0.62,
+     -0.7,
+     -0.12,
+     {
+      "n": 14
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     0.15,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "shock"
+       }
+      ],
+      "lead": 1.0
+     }
+    ],
+    [
+     "tree",
+     -3.4,
+     -6.5,
+     0,
+     {}
+    ],
+    [
+     "bush",
+     2.6,
+     -5.0,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0.05,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.12,
+      "pitch": 0.06,
+      "d": 5.8,
+      "to": {
+       "d": 5.3
+      },
+      "T": 1.9,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#b9bcc2",
+   "floor": "#b9bcc2",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "wjone",
+   "desc": "his driveway: close-up, he raises one finger with a proud face, one single trip",
+   "props": [
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "lead": 0.5
+     }
+    ],
+    [
+     "open_trunk",
+     0.5,
+     -2.3,
+     -0.1,
+     {
+      "n": 14
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.36,
+      "pitch": 0.02,
+      "d": 3.7,
+      "to": {
+       "d": 3.3
+      },
+      "T": 1.1
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc76a",
+   "floor": "#8fc76a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "wjgary",
+   "desc": "his driveway: Gary the neighbor leans over the white fence and offers a hand, he shakes his head with his arms full of grocery bags",
+   "props": [
+    [
+     "actor",
+     0.64,
+     -0.3,
+     -0.55,
+     {
+      "who": "gary",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy",
+        "voice": "secondary"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.48,
+     0.2,
+     0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "load": {
+       "n": 6
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "loaded",
+        "mood": "smug"
+       },
+       {
+        "t": 1.0,
+        "pose": "loaded",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "front_porch",
+     1.2,
+     -6.2,
+     0,
+     {
+      "c": "#e8d3a0",
+      "door": "#2f6a8a",
+      "bg": true
+     }
+    ],
+    [
+     "plano",
+     0.06,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.18,
+      "pitch": 0.04,
+      "d": 5.9,
+      "to": {
+       "d": 5.4
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc76a",
+   "floor": "#8fc76a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "wjboth",
+   "desc": "his driveway: both of his arms are completely covered in grocery bags, he lifts them to show it",
+   "props": [
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "load": {
+       "n": 12,
+       "sway": 0.09
+      },
+      "pose": "loaded",
+      "mood": "smug"
+     }
+    ],
+    [
+     "front_porch",
+     0.6,
+     -6.2,
+     0,
+     {
+      "c": "#e8d3a0",
+      "door": "#2f6a8a",
+      "bg": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.02,
+      "pitch": 0.04,
+      "d": 5.0,
+      "to": {
+       "d": 4.6
+      },
+      "T": 1.0,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc76a",
+   "floor": "#8fc76a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "wjteeth",
+   "desc": "his driveway: close-up, one more grocery bag hangs from his teeth",
+   "props": [
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "load": {
+       "n": 12,
+       "teeth": true,
+       "sway": 0.05
+      },
+      "pose": "loaded",
+      "mood": "angry"
+     }
+    ],
+    [
+     "front_porch",
+     0.6,
+     -6.2,
+     0,
+     {
+      "c": "#e8d3a0",
+      "door": "#2f6a8a",
+      "bg": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.16,
+      "pitch": 0.02,
+      "d": 3.5,
+      "to": {
+       "d": 3.1
+      },
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc76a",
+   "floor": "#8fc76a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "wjcoward",
+   "desc": "the sidewalk next door: another man walks home ashamed with one single bag, next to a yard sign that says he takes two trips",
+   "props": [
+    [
+     "actor",
+     -0.62,
+     0.0,
+     0.35,
+     {
+      "who": "brother",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "sad",
+        "prop": "bag",
+        "to": [
+         -0.2,
+         0.15
+        ],
+        "T": 2.2
+       }
+      ]
+     }
+    ],
+    [
+     "post_sign",
+     0.6,
+     -0.75,
+     -0.08,
+     {
+      "lines": [
+       "TAKES",
+       "2 TRIPS"
+      ],
+      "w": 1.05,
+      "h": 0.74,
+      "py": 1.62,
+      "bg": "#ffffff",
+      "fgs": "#d6262e"
+     }
+    ],
+    [
+     "front_porch",
+     -1.0,
+     -5.6,
+     0,
+     {
+      "c": "#e8d3a0",
+      "door": "#2f6a8a",
+      "bg": true
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.12,
+      "pitch": 0.04,
+      "d": 5.7,
+      "to": {
+       "d": 5.3
+      },
+      "T": 2.0,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc76a",
+   "floor": "#8fc76a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "wjlift",
+   "desc": "his driveway: he squats and lifts all the bags at once, his face is red, something pops in his back",
+   "props": [
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "load": {
+       "n": 12,
+       "teeth": true,
+       "sway": 0.03
+      },
+      "seq": [
+       {
+        "t": 0,
+        "y": -0.16,
+        "pose": "loaded",
+        "mood": "angry"
+       },
+       {
+        "t": 0.25,
+        "y": 0.0,
+        "T": 0.7,
+        "pose": "loaded",
+        "mood": "angry",
+        "take": "steam"
+       },
+       {
+        "t": "m0",
+        "y": 0.0,
+        "pose": "loaded",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     0.9,
+     0,
+     {
+      "text": "POP!",
+      "from": [
+       0.05,
+       2.0
+      ],
+      "to": [
+       0.08,
+       2.1
+      ],
+      "at": "m0-0.05",
+      "size": 0.3,
+      "dur": 0.9,
+      "row": true,
+      "c": "#ffd84a",
+      "edge": "#2a2d34"
+     }
+    ],
+    [
+     "front_porch",
+     -1.2,
+     -6.0,
+     0,
+     {
+      "c": "#e8d3a0",
+      "door": "#2f6a8a",
+      "bg": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.08,
+      "pitch": 0.04,
+      "d": 5.2,
+      "to": {
+       "d": 4.5
+      },
+      "T": 2.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc76a",
+   "floor": "#8fc76a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "wjouch",
+   "desc": "his driveway: extreme close-up of his frozen face with one tear and the bag in his teeth",
+   "props": [
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "load": {
+       "n": 6,
+       "teeth": true,
+       "sway": 0.0
+      },
+      "pose": "loaded",
+      "mood": "cry",
+      "still": 0.4
+     }
+    ],
+    [
+     "front_porch",
+     -1.2,
+     -6.0,
+     0,
+     {
+      "c": "#e8d3a0",
+      "door": "#2f6a8a",
+      "bg": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.0,
+      "d": 3.0,
+      "to": {
+       "d": 2.35
+      },
+      "T": 1.3
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc76a",
+   "floor": "#8fc76a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "wjfingers",
+   "desc": "giant close-up of his hand: the bag handles cut into four fingers that turn purple and throb, then the purple thumb goes up",
+   "props": [
+    [
+     "purple_hand",
+     0,
+     0,
+     0,
+     {
+      "y": 1.5,
+      "s": 1,
+      "at": "m0-0.1",
+      "up": "m1-0.08",
+      "sleeve": "#8c96a3"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.12,
+      "pitch": 0.0,
+      "d": 4.6,
+      "to": {
+       "d": 4.2
+      },
+      "T": 3.4,
+      "lin": true,
+      "depth": 3
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#b9bcc2",
+   "floor": "#b9bcc2",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "wjshort",
+   "desc": "his driveway from above on a sunny day: the red car at the bottom and his front door just ten steps away",
+   "props": [
+    [
+     "car",
+     -1.5,
+     0.7,
+     3.05,
+     {
+      "c": "#c8414a"
+     }
+    ],
+    [
+     "front_porch",
+     0.2,
+     -3.4,
+     0,
+     {
+      "c": "#e8d3a0",
+      "door": "#2f6a8a",
+      "bg": true
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     0.9,
+     2.9,
+     {
+      "who": "hero",
+      "keep": true,
+      "load": {
+       "n": 9,
+       "sway": 0.05
+      },
+      "pose": "loaded",
+      "mood": "angry"
+     }
+    ],
+    [
+     "mailbox",
+     1.35,
+     1.5,
+     -0.3,
+     {}
+    ],
+    [
+     "plano",
+     0.1,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.42,
+      "d": 9.2,
+      "to": {
+       "d": 8.6
+      },
+      "T": 1.8,
+      "lin": true,
+      "depth": 14
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#f4f8fc",
+   "floor": "#f4f8fc",
+   "sky": [
+    "#6aa6dc",
+    "#dcecf8"
+   ],
+   "horizon": "#dcecf8",
+   "name": "wjzone",
+   "desc": "his driveway as if it were Mount Everest: snow, prayer flags, a blizzard, his house on the summit and a sign that says DEATH ZONE 30 FEET, he climbs with all the bags",
+   "props": [
+    [
+     "everest_drive",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "post_sign",
+     0.82,
+     -0.3,
+     -0.08,
+     {
+      "lines": [
+       "DEATH ZONE",
+       "30 FEET"
+      ],
+      "w": 1.12,
+      "h": 0.7,
+      "py": 1.3,
+      "bg": "#d6262e",
+      "fgs": "#ffffff",
+      "sizes": [
+       1.2,
+       1
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     0.2,
+     2.75,
+     {
+      "who": "hero",
+      "keep": true,
+      "load": {
+       "n": 9,
+       "sway": 0.1
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "angry",
+        "to": [
+         -0.05,
+         -1.1
+        ],
+        "T": 3.4
+       }
+      ]
+     }
+    ],
+    [
+     "blizzard",
+     0,
+     0.6,
+     0,
+     {
+      "n": 70
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": -0.03,
+      "d": 7.2,
+      "to": {
+       "d": 6.6
+      },
+      "T": 3.2,
+      "lin": true,
+      "depth": 12
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#f4f8fc",
+   "floor": "#f4f8fc",
+   "sky": [
+    "#6aa6dc",
+    "#dcecf8"
+   ],
+   "horizon": "#dcecf8",
+   "name": "wjdad87",
+   "desc": "the driveway like a frozen mountain: a dad with a mustache stands frozen inside a block of ice with grocery bags in both hands, a brass plate says DAD 1987",
+   "props": [
+    [
+     "ice_block",
+     0.34,
+     -0.25,
+     -0.1,
+     {
+      "w": 1.62,
+      "h": 2.0,
+      "plaque": [
+       "DAD · 1987"
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.34,
+     -0.25,
+     -0.1,
+     {
+      "who": "dad",
+      "keep": true,
+      "pose": "stand",
+      "mood": "shock",
+      "still": 0.4,
+      "load": {
+       "n": 6,
+       "sway": 0.0
+      },
+      "dress": {
+       "top": "#f28a3a"
+      }
+     }
+    ],
+    [
+     "actor",
+     -0.92,
+     0.55,
+     0.75,
+     {
+      "who": "hero",
+      "keep": true,
+      "load": {
+       "n": 6,
+       "sway": 0.06
+      },
+      "pose": "loaded",
+      "mood": "shock"
+     }
+    ],
+    [
+     "blizzard",
+     0,
+     0.8,
+     0,
+     {
+      "n": 50
+     }
+    ],
+    [
+     "plano",
+     -0.08,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.03,
+      "d": 5.9,
+      "to": {
+       "d": 5.3
+      },
+      "T": 3.0,
+      "lin": true,
+      "depth": 5
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#f4f8fc",
+   "floor": "#f4f8fc",
+   "sky": [
+    "#6aa6dc",
+    "#dcecf8"
+   ],
+   "horizon": "#dcecf8",
+   "name": "wjeyes",
+   "desc": "extreme close-up of the frozen dad with a mustache inside the ice, only his eyes move and he winks",
+   "props": [
+    [
+     "ice_block",
+     0,
+     0,
+     0,
+     {
+      "w": 1.62,
+      "h": 2.0
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "pose": "stand",
+      "mood": "smug",
+      "still": 0.4,
+      "load": {
+       "n": 3,
+       "sway": 0.0
+      },
+      "dress": {
+       "top": "#f28a3a"
+      }
+     }
+    ],
+    [
+     "blizzard",
+     0,
+     0.9,
+     0,
+     {
+      "n": 40
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.0,
+      "d": 3.4,
+      "to": {
+       "d": 2.8
+      },
+      "T": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc76a",
+   "floor": "#8fc76a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "wjeggs",
+   "desc": "next to the mailbox on his street: a carton of eggs falls from his arm and breaks on the ground",
+   "props": [
+    [
+     "mailbox",
+     -0.85,
+     -0.75,
+     0.2,
+     {}
+    ],
+    [
+     "egg_drop",
+     0.32,
+     0.42,
+     -0.1,
+     {
+      "at": "m0-0.1",
+      "dx": -0.2,
+      "from": 0.8
+     }
+    ],
+    [
+     "actor",
+     -0.05,
+     -0.2,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "load": {
+       "n": 9,
+       "sway": 0.06
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "loaded",
+        "mood": "angry"
+       },
+       {
+        "t": "m0+0.1",
+        "pose": "loaded",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "front_porch",
+     1.2,
+     -6.2,
+     0,
+     {
+      "c": "#e8d3a0",
+      "door": "#2f6a8a",
+      "bg": true
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 0.98,
+      "pitch": 0.1,
+      "d": 5.0,
+      "to": {
+       "d": 4.6
+      },
+      "T": 2.0,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc76a",
+   "floor": "#8fc76a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "wjnoback",
+   "desc": "his street: he walks toward the camera in sunglasses with all the bags and does not look back while a giant egg explosion goes off behind him",
+   "props": [
+    [
+     "egg_boom",
+     0.1,
+     -3.2,
+     0,
+     {
+      "s": 1.5,
+      "at": 0.12
+     }
+    ],
+    [
+     "mailbox",
+     -1.5,
+     -3.0,
+     0.2,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -1.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "load": {
+       "n": 9,
+       "sway": 0.09
+      },
+      "hat": "sunglasses",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "smug",
+        "to": [
+         0,
+         0.5
+        ],
+        "T": 1.9
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.12,
+      "pitch": -0.02,
+      "d": 5.6,
+      "to": {
+       "d": 5.2
+      },
+      "T": 1.8,
+      "lin": true,
+      "depth": 8
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc76a",
+   "floor": "#8fc76a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "wjporch",
+   "desc": "his front porch: he arrives with every bag, crying with joy, confetti falls",
+   "props": [
+    [
+     "front_porch",
+     0,
+     -1.7,
+     0,
+     {
+      "c": "#e8d3a0",
+      "door": "#2f6a8a",
+      "dx": 0.0,
+      "wx": -1.7,
+      "bg": true
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.55,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.16,
+      "load": {
+       "n": 9,
+       "sway": 0.05
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "loaded",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "loaded",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "confetti_rain",
+     0,
+     0.2,
+     0,
+     {
+      "at": "m0",
+      "n": 60
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 5.4,
+      "to": {
+       "d": 4.8
+      },
+      "T": 2.0,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc76a",
+   "floor": "#8fc76a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "wjlocked",
+   "desc": "his front porch: his smile disappears in front of the locked door with his arms full of bags",
+   "props": [
+    [
+     "front_porch",
+     0,
+     -1.7,
+     0,
+     {
+      "c": "#e8d3a0",
+      "door": "#2f6a8a",
+      "dx": 0.0,
+      "wx": -1.7,
+      "bg": true
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.55,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.16,
+      "load": {
+       "n": 9,
+       "sway": 0.02
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "loaded",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-0.15",
+        "pose": "loaded",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.01,
+      "d": 3.9,
+      "to": {
+       "d": 3.2
+      },
+      "T": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc76a",
+   "floor": "#8fc76a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "wjpocket",
+   "desc": "giant close-up of his jeans pocket with the house keys sticking out, grocery bags hang on both sides",
+   "props": [
+    [
+     "pocket_keys",
+     0,
+     0,
+     0,
+     {
+      "y": 1.0
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.02,
+      "pitch": 0.0,
+      "d": 5.0,
+      "to": {
+       "d": 4.3
+      },
+      "T": 1.7,
+      "lin": true,
+      "depth": 3
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc76a",
+   "floor": "#8fc76a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "wjbell",
+   "desc": "seen through the doorbell camera at his front door: his face comes closer and closer until his nose presses the bell",
+   "props": [
+    [
+     "front_porch",
+     1.6,
+     -7.0,
+     0,
+     {
+      "c": "#e8d3a0",
+      "door": "#2f6a8a",
+      "bg": true
+     }
+    ],
+    [
+     "tree",
+     -2.2,
+     -6.0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -1.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "load": {
+       "n": 9,
+       "sway": 0.03
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "loaded",
+        "mood": "bored"
+       },
+       {
+        "t": "m0-0.3",
+        "T": 0.28,
+        "to": [
+         0,
+         0.1
+        ],
+        "pose": "loaded",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "bell_cam",
+     0,
+     0.62,
+     0,
+     {
+      "y": 1.36,
+      "r": 0.6
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     0.7,
+     0,
+     {
+      "text": "DING",
+      "from": [
+       -0.05,
+       1.86
+      ],
+      "to": [
+       -0.2,
+       2.0
+      ],
+      "at": "m0-0.02",
+      "size": 0.2,
+      "dur": 1.2,
+      "row": true,
+      "c": "#ffd84a",
+      "edge": "#2a2d34"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.36,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 9
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc76a",
+   "floor": "#8fc76a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "wjmilk",
+   "desc": "his front porch: his girlfriend opens the door in the evening light with crossed arms and asks for the milk, he stands there loaded with bags",
+   "props": [
+    [
+     "front_porch",
+     0.2,
+     -1.7,
+     0,
+     {
+      "c": "#e8d3a0",
+      "door": "#2f6a8a",
+      "open": true,
+      "lit": true,
+      "dx": 0.3,
+      "wx": -1.7,
+      "bg": true
+     }
+    ],
+    [
+     "actor",
+     0.56,
+     -0.62,
+     -0.45,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "y": 0.16,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry",
+        "voice": "girlfriend"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.58,
+     0.0,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "load": {
+       "n": 9,
+       "sway": 0.02
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "loaded",
+        "mood": "happy"
+       },
+       {
+        "t": "m0+0.35",
+        "pose": "loaded",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.24,
+      "pitch": 0.03,
+      "d": 5.9,
+      "to": {
+       "d": 5.4
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#b9bcc2",
+   "floor": "#b9bcc2",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "wjhalo",
+   "desc": "the open trunk of his red car, empty except for one jug of milk with a halo and golden light",
+   "props": [
+    [
+     "open_trunk",
+     0,
+     0,
+     0,
+     {
+      "n": 0,
+      "milk": true,
+      "ms": 1.2
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.12,
+      "pitch": 0.06,
+      "d": 5.0,
+      "to": {
+       "d": 3.7
+      },
+      "T": 1.9,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#b9bcc2",
+   "floor": "#b9bcc2",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "wjsell",
+   "desc": "his driveway: the red car has a sign that says FOR SALE, MILK INCLUDED, and he hands the keys to a buyer without looking at the trunk",
+   "props": [
+    [
+     "open_trunk",
+     0.0,
+     -1.7,
+     0,
+     {
+      "n": 0,
+      "milk": true
+     }
+    ],
+    [
+     "post_sign",
+     0.0,
+     -2.75,
+     0,
+     {
+      "lines": [
+       "FOR SALE",
+       "MILK INCLUDED"
+      ],
+      "w": 1.9,
+      "h": 0.92,
+      "py": 2.62,
+      "bg": "#ffffff",
+      "fgs": "#d6262e",
+      "sizes": [
+       1.3,
+       0.8
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.36,
+     0.25,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "pose": "give",
+      "mood": "happy",
+      "prop": "car_keys"
+     }
+    ],
+    [
+     "actor",
+     0.66,
+     0.2,
+     -0.6,
+     {
+      "who": "mocker",
+      "keep": true,
+      "pose": "grab",
+      "mood": "confused"
+     }
+    ],
+    [
+     "plano",
+     0.08,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.36,
+      "pitch": 0.02,
+      "d": 6.2,
+      "to": {
+       "d": 5.8
+      },
+      "T": 1.8,
+      "lin": true,
+      "depth": 3.4
      }
     ]
    ]

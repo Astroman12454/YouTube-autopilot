@@ -975,7 +975,9 @@ function camera(k: Kit, name: string): Built {
   }
   // Norma común (escala real): cada pieza marcada mide lo que mide de verdad junto a una persona de 1,8 m (si no, el render se para).
   const REAL: Record<string, [number, number]> = { car: [1.2, 2.2], house: [4.5, 12], tree: [3.5, 30], person: [1.4, 2.0] };
-  k.s.traverse((o) => { const r = REAL[o.userData.kind as string]; if (!r) return; const h = new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).y;
+  // De una persona se mide el cuerpo, no lo que lleva: con el paraguas abierto «medía» 2,00 m y el render se paraba (27-12-2026, el entierro de la ensalada).
+  const tall = (o: THREE.Object3D) => { if (o.userData.kind !== "person") return new THREE.Box3().setFromObject(o); const b = new THREE.Box3(); const walk = (q: THREE.Object3D) => { if (q.userData.propName || q.userData.upright) return; if ((q as THREE.Mesh).isMesh) { const g = (q as THREE.Mesh).geometry; if (!g.boundingBox) g.computeBoundingBox(); b.union(g.boundingBox!.clone().applyMatrix4(q.matrixWorld)); } q.children.forEach(walk); }; walk(o); return b; };
+  k.s.traverse((o) => { const r = REAL[o.userData.kind as string]; if (!r) return; const h = tall(o).getSize(new THREE.Vector3()).y;
     if (h < r[0] || h > r[1]) throw new Error(`${name}: ${o.userData.kind} de ${h.toFixed(2)} m de alto (real: ${r[0]}–${r[1]} m)`); });
   const loose = items.filter((x) => !x.ok);
   if (loose.length) throw new Error(`${name}: ${loose.length} objeto(s) flotando, p. ej. a ${loose[0].b.min.y.toFixed(2)} m del suelo en x=${loose[0].b.min.x.toFixed(1)}`);
@@ -3523,7 +3525,7 @@ export function reachWith(o: THREE.Object3D, head: THREE.Object3D, to: THREE.Vec
 /** LA CARA DESPEJADA (24-12-2026, vídeo real «Captain Leftovers»: al ladrón le tiran una albóndiga, levanta los brazos para protegerse y el
  *  bolso que lleva le tapa media cara). Si lo que lleva es grande y su gesto se lo pone delante de la cara, ese brazo lo baja hasta debajo de
  *  la barbilla y el resto del gesto sigue igual. Lo que se lee, lo que se come y lo que se lleva con las dos manos van por su cuenta. */
-const FACE_OK = new Set(["book", "newspaper", "letter", "map", "mask", "sign", "balloon", "clipboard", "selfie"]);
+const FACE_OK = new Set(["book", "black_book", "newspaper", "letter", "map", "mask", "sign", "balloon", "clipboard", "selfie"]);
 const HALF = new THREE.Vector3(), CHIN = new THREE.Vector3();
 function clearFace(o: THREE.Object3D, head: THREE.Object3D) {
   const name = String(o.userData.propName ?? ""); if (!name || FACE_OK.has(name) || TWO_HANDS.has(name) || FOLLOW_HAND.has(name)) return;
@@ -3666,7 +3668,7 @@ function chew(p: { pose?: string; bt: number; mood?: string }, open0: number) {
 export const HOT_PROPS = ["coffee", "mug", "soup", "noodles", "mash"], CRUMB_PROPS = ["burger", "hotdog", "taco", "cookie", "drumstick", "fry", "kernel", "pizza_slice", "donut", "sandwich", "cupcake", "steak", "nacho", "cheese"];   // con vapor / con migas al morder
 /** 30 mejoras, segunda mitad (24-12-2026). DRINKS: lo que salpica al correr y con lo que se brinda. EAR_AT: dónde queda el móvil al
  *  hablar (medidas de la cabeza; x se pone del lado de la mano). PICK_TABLE_BEND: cuánto se agacha si lo que coge está en una mesa. */
-export const DRINKS = new Set(["coffee", "mug", "cup", "water", "soda", "milk", "wine", "beer_mug", "smoothie", "juice", "energy", "cocktail", "baby_bottle", "milk_bottle", "champagne", "tumbler"]), TOAST_S = 0.9;
+export const DRINKS = new Set(["coffee", "mug", "cup", "water", "soda", "milk", "wine", "beer_mug", "smoothie", "juice", "energy", "cocktail", "baby_bottle", "milk_bottle", "champagne", "tumbler", "glass_water"]), TOAST_S = 0.9;
 export const EAR_AT: [number, number, number] = [0.3, 0.2, 0.14], PICK_TABLE_BEND = 0.3, PICK_REACH: [number, number] = [0, 0];   // recoger de una mesa: APAGADO (24-12-2026). En la prueba no reconoció la mesa del comedor y no llegó a verse funcionando; con [0.2, 1.0] se enciende
 export const SURF_KINDS = new Set(["table", "counter", "desk"]);
 let pickAt: THREE.Vector3 | null = null, pickLow = 1;   // dónde espera el objeto que va a coger (null = en el suelo, a sus pies) y cuánto se agacha
@@ -4046,7 +4048,7 @@ export const COMMON_PROPS = ["match", "hammer", "salt", "screw", "steering_wheel
   "note", "receipt", "letter", "ticket", "list", "champagne", "champagne_bottle", "sparkler", "party_horn", "parcel", "car_keys", "controller", "laptop", "flashlight", "plunger", "toilet_paper", "frying_pan", "spatula", "tongs", "bouquet", "teddy", "dumbbell", "wrench", "drill", "broom", "snow_shovel", "leaf_blower", "umbrella", "briefcase", "tumbler", "scissors", "tissues",
   "moving_box", "moving_box_gary", "foil_plate", "plate_tower", "salad_bowl", "salad_plain", "salad_bears", "ice_bag", "ice_baby", "mac_tray", "mac_tray_blue", "mac_tray_green", "hand_fan", "garden_hose", "reunion_tee",
   "spade", "quarter",   // la moneda (26-12-2026, Props30.ts)
-  "trumpet", "cup_broccoli", "lunch_broccoli", "bbq_fork", "safety_card"] as const;   // los del 27-12-2026 (Props31.ts)
+  "trumpet", "cup_broccoli", "lunch_broccoli", "bbq_fork", "safety_card", "glass_water", "black_book"] as const;   // los del 27-12-2026 (Props31.ts)
 /** Pala de pickleball (22-12-2026): mango y cara redonda con borde; cuelga de la mano y sigue al brazo. */
 function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) { const g = k.group(0, y, 0.08, parent); HG.paddle(k, g); return g;
 }
@@ -4350,7 +4352,7 @@ function buildEarl3D(k: Kit) {
 // Mapache de pie, con sudadera turquesa con capucha y bolsillo, pañuelo naranja, cola anillada, orejas redondas y antifaz. Mismas piezas,
 // luz, contorno y sombra que los escenarios, mismas poses que Earl (RIG) y boca que habla con la voz. Mide lo mismo que una persona (1,8 m).
 /** Variantes de la familia de Rocco (Luis, 18-12-2026: «dale mapache»): mismo mapache, otra ropa, otro pelaje y detalles. */
-type RaccoonVar = { kind?: "possum"; gown?: boolean; role?: "cop" | "boss" | "doctor" | "cashier" | "santa" | "dad"; fur?: number; hood?: number; scarf?: number | null; h?: number; glasses?: boolean; stache?: boolean; lashes?: boolean; bow?: number; cap?: number; pearls?: boolean };
+type RaccoonVar = { kind?: "possum"; gown?: boolean; role?: "cop" | "boss" | "doctor" | "cashier" | "santa" | "dad"; fur?: number; hood?: number; scarf?: number | null; h?: number; glasses?: boolean; stache?: boolean; lashes?: boolean; bow?: number; cap?: number; apron?: number; pearls?: boolean };
 export const RACCOON_FAMILY: Record<string, RaccoonVar> = {
   dad: { role: "dad", fur: 0x7a7f88, hood: 0x7a5a3a, scarf: null, glasses: true, stache: true },
   mom: { fur: 0xa2a6ae, hood: 0xd86a8a, scarf: null, glasses: true, lashes: true, bow: 0xff6ab4, pearls: true, h: 0.95 },
@@ -4361,7 +4363,7 @@ export const RACCOON_FAMILY: Record<string, RaccoonVar> = {
   cop: { role: "cop", fur: 0x7e838c, hood: 0x2b3a6c, scarf: null, stache: true, h: 1.02 },
   boss: { role: "boss", fur: 0x8a8f98, hood: 0xf4f4f2, scarf: null, glasses: true },
   doctor: { role: "doctor", fur: 0x9a9ea6, hood: 0x6ac0d8, scarf: null, glasses: true, lashes: true, h: 0.96 },
-  cashier: { role: "cashier", hood: 0xd6262e, scarf: null, cap: 0xd6262e, lashes: true, h: 0.96 },
+  cashier: { role: "cashier", hood: 0xf4ecdc, scarf: null, cap: 0x2f8f5a, apron: 0x2f8f5a, lashes: true, h: 0.96 },   // de verde: con gorra y camisa rojas y peto azul recordaba a un personaje protegido (27-12-2026)
   mocker: { fur: 0x9ca0a8, hood: 0x2ecc71, scarf: null, cap: 0xffd23a, glasses: true, h: 1.03 },
   margaret: { fur: 0xc2dcf4, hood: 0xd4e9ff, scarf: null, gown: true, lashes: true, pearls: true, bow: 0x86aee0, h: 0.95 },   // Margaret, la fantasma, en el mundo de Rocco (26-12-2026)
   loretta: { fur: 0xb6b9c0, hood: 0xa678e0, scarf: 0xfff2dc, glasses: true, lashes: true, pearls: true, bow: 0x7a4ac0, h: 0.92 },   // Miss Loretta en el mundo de Rocco (26-12-2026)
@@ -4390,7 +4392,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
   if (v.role === "cop") { copShirt(k, torso, TR, HOOD, T(0xf2c84a, 0.2)); waistBelt(k, torso, 0.286, 0.225, -0.01, 0x1d1d22, 0.07, 0xb8bcc4); }
   else if (v.role === "boss") { jacket(k, torso, TR, 0x3a3e46); necktie(k, torso, TR, 0xc8202a); collar(k, torso, TR, 0xf4f4f2, 0.026); }
   else if (v.role === "doctor") { jacket(k, torso, TR, 0xf6f6f4, true); stethoscope(k, torso, TR); }
-  else if (v.role === "cashier") { apron(k, torso, TR, 0x2a6ad6); nameTag(k, torso, TR); }
+  else if (v.role === "cashier") { apron(k, torso, TR, v.apron ?? 0x2f8f5a); nameTag(k, torso, TR); }
   else if (v.role === "santa") { santaTrim(k, torso, TR); waistBelt(k, torso, 0.292, 0.23, 0.1, 0x1d1d22, 0.08, 0xf2c84a); }
   else if (v.role === "dad") { braces(k, torso, TR, 0xa83232); waistBelt(k, torso, 0.286, 0.225, -0.01, 0x3a2a1a); }
   else if (v.gown) {   // la novia mapache (25-12-2026): vestido hasta los pies, dos volantes y lazo; antes, sudadera blanca y las patas al aire

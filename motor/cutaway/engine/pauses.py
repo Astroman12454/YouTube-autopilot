@@ -96,6 +96,16 @@ def compress(src: Path, dest: Path) -> dict:
     return {"before_s": round(len(y) / sr, 2), "after_s": round(len(out) / sr, 2), "removed_s": round(removed / sr, 2), "longest_gap_s": round(longest, 2)}
 
 
+def shifts(src: Path) -> list[tuple[float, float]]:
+    """Lo que `compress` quita de cada hueco: (segundo donde acaba el hueco, segundos quitados). Para saber dónde cae cada palabra después de acortar (27-12-2026)."""
+    y, sr = read(src); out = []
+    for a, b in gaps(y, sr):
+        g = (b - a) / sr; cut = round((g - target(g)) * sr)
+        if cut > 2 * int(XFADE * sr):
+            out.append((b / sr, cut / sr))
+    return out
+
+
 def longest_gap(path: Path) -> float:
     y, sr = read(path)
     return max([(b - a) / sr for a, b in gaps(y, sr)] or [0.0])

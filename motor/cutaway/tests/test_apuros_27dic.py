@@ -52,3 +52,43 @@ def test_gestos_gorros_y_objetos_nuevos_en_los_dos_lados():
 def test_vista_previa_suelta_la_memoria_del_sonido():
     s = (ROOT / "scripts" / "dev" / "animatica.py").read_text(encoding="utf-8")
     assert "def draw(a)" in s and '"--no-video"' in s and "return draw(a)" in s
+
+
+def test_de_una_persona_se_mide_el_cuerpo_y_no_el_paraguas():
+    # El entierro de la barbacoa paraba el render: con el paraguas abierto, el vecino «medía» 2,00 m
+    from cutaway.tests.test_sets_24dec import rig
+    out = rig("""const d = R.SETS["toon_ckgrave"](); out.n = d.s.children.length;""")
+    assert out["n"] > 5
+
+
+def test_el_ensayo_dice_por_que_ha_fallado():
+    s = (ROOT / "cutaway" / "engine" / "ensayo.py").read_text(encoding="utf-8")
+    assert "p.stderr[-1500:]" not in s and "p.stderr[:1500]" in s
+
+
+def test_el_lado_de_la_mano_no_se_toma_por_un_color():
+    # `make(k, o, lado, …)`: el vaso, la taza, el libro y la mano de espuma tomaban el ±1 del lado por su color y salían negros o blancos
+    things = (SRC / "HandThings.ts").read_text(encoding="utf-8")
+    for mod, f in (("HG", "HandGear.ts"), ("HP", "HandProps.ts")):
+        for name in re.findall(r"export function (\w+)\(k: O, g0?: O, c0? = 0x", (SRC / f).read_text(encoding="utf-8")):
+            assert not re.search(rf"t\([\d.]+, {mod}\.{name}\b", things), f"{mod}.{name} sin envolver"
+
+
+def test_la_dependienta_mapache_no_recuerda_a_nadie():
+    # gorra y camisa rojas con peto azul: parecía un personaje protegido (Luis: nada de Mario/Nintendo)
+    s = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    row = re.search(r"cashier: \{ role: \"cashier\", hood: (0x\w+), .*?cap: (0x\w+), apron: (0x\w+)", s)
+    assert row and row.group(1) != "0xd6262e" and row.group(2) != "0xd6262e" and row.group(3) != "0x2a6ad6"
+
+
+def test_la_vista_previa_con_la_voz_buena_dura_lo_que_el_video():
+    import numpy as np
+    from cutaway.engine import dialogue, pauses
+    import tempfile
+    sr = 24000; tone = lambda s: 0.4 * np.sin(np.arange(int(s * sr)) * 2 * np.pi * 220 / sr).astype(np.float32); quiet = lambda s: np.zeros(int(s * sr), np.float32)
+    x = np.concatenate([tone(1.0), quiet(1.5), tone(1.0), quiet(0.2), tone(0.5)])
+    with tempfile.TemporaryDirectory() as d:
+        a, b = Path(d) / "a.wav", Path(d) / "b.wav"; dialogue.write(a, x); cut = pauses.shifts(a); info = pauses.compress(a, b)
+        assert abs(sum(c for _, c in cut) - info["removed_s"]) < 0.02 and len(cut) == 2
+        y = dialogue.read(b); second = 2.5 - cut[0][1]      # la segunda palabra empezaba en 2,5 s
+        assert abs(np.abs(y[int((second + 0.05) * sr):int((second + 0.2) * sr)]).max() - 0.4) < 0.05 and np.abs(y[int((second - 0.2) * sr):int((second - 0.06) * sr)]).max() < 0.05

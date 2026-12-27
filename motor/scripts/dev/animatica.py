@@ -39,6 +39,16 @@ def speak(ep: dict, say, words, runs) -> tuple[np.ndarray, list]:
     x = np.concatenate(parts); return x / max(1e-6, float(np.abs(x).max())) * 0.85, timed
 
 
+def paced(x, timed, out):
+    """La voz de verdad con el ritmo del render (`run.tighten`): las pausas acortadas y el mismo acelerón, y cada palabra en su sitio nuevo. Sin esto, 62 s de vista previa para un vídeo de 49 (27-12-2026)."""
+    from cutaway.engine import dialogue, pauses, run
+    raw, dest = out / "voz_toma.wav", out / "voz_ritmo.wav"; dialogue.write(raw, x); cut = pauses.shifts(raw)
+    run.tighten(raw, len(timed), dest, run.RunLogger(out / "voz_ritmo.log"), run.HUMOR_WPS, run.HUMOR_KEEP_PAUSE, run.HUMOR_MAX_TEMPO, run.HUMOR_MIN_TEMPO, True)
+    left = len(x) / SR - sum(c for _, c in cut); k = left / (len(dialogue.read(dest)) / SR)   # k: cuánto acelera
+    at = lambda t: (t - sum(c for b, c in cut if b <= t + 0.06)) / k
+    return dialogue.read(dest), [(at(s), at(e), w) for s, e, w in timed]
+
+
 def draw(a) -> int:
     """El vídeo, con lo que ha dejado preparado la parte del sonido (props.json y mix.wav)."""
     from cutaway.engine import run
@@ -77,7 +87,8 @@ def main() -> int:
     key = hashlib.sha1(json.dumps([[w, [p["narration"] for p in ps]] for w, ps in run.speaker_runs(ep)] + [sorted(VOICES.items())]).encode()).hexdigest()[:12]; keep = out / f"voz_{key}.npz"
     if good:
         from cutaway.engine import dialogue
-        x = dialogue.read(real); timed = [(float(a), float(b), str(c)) for a, b, c in good["words"]]; print("voz: la de verdad")
+        x = dialogue.read(real); timed = [(float(a), float(b), str(c)) for a, b, c in good["words"]]
+        x, timed = paced(x, timed, out); print(f"voz: la de verdad, {timed[-1][1]:.1f} s")
     elif keep.exists():
         d = np.load(keep, allow_pickle=False); x = d["x"]; timed = [(float(a), float(b), str(c)) for a, b, c in zip(d["a"], d["b"], d["w"])]
     else:
