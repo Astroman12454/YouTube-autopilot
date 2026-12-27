@@ -1984,7 +1984,7 @@
       "id": "2026-12-27-happy-birthday-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52101728967,
       "render": {
         "qa": "passed",
@@ -2001,7 +2001,16 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-27T15:59:06.000Z",
-        "publish_run": 52105327966
+        "publish_run": 52105327966,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhdTrB7O8RL/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7723967699138792737"
+        }
       },
       "note": "Producción automática (GitHub) 17:00. QA superado (45.2 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
