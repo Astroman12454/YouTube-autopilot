@@ -1,0 +1,107 @@
+{
+  "episode_id": "2026-12-27-happy-birthday-01-en",
+  "title": "What Do You Do With Your Face During Happy Birthday",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.992,
+  "duration_s": 45.2,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.53
+    },
+    {
+      "id": "s2",
+      "start_s": 4.53,
+      "seconds": 7.43
+    },
+    {
+      "id": "s3",
+      "start_s": 11.97,
+      "seconds": 2.87
+    },
+    {
+      "id": "s4",
+      "start_s": 14.83,
+      "seconds": 4.47
+    },
+    {
+      "id": "s5",
+      "start_s": 19.3,
+      "seconds": 4.43
+    },
+    {
+      "id": "s6",
+      "start_s": 23.73,
+      "seconds": 4.03
+    },
+    {
+      "id": "s7",
+      "start_s": 27.77,
+      "seconds": 4.73
+    },
+    {
+      "id": "s8",
+      "start_s": 32.5,
+      "seconds": 3.47
+    },
+    {
+      "id": "s9",
+      "start_s": 35.97,
+      "seconds": 2.73
+    },
+    {
+      "id": "s10",
+      "start_s": 38.7,
+      "seconds": 2.47
+    },
+    {
+      "id": "s11",
+      "start_s": 41.17,
+      "seconds": 4.03
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.48,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: quemado % 34 (bien: 0–24) de 42.0 a 43.5 s"
+    ],
+    "motion": {
+      "any_moving_pct": 97.9,
+      "local_moving_pct": 94.4,
+      "dead_pct": 2.1,
+      "longest_dead_s": 0.23,
+      "moving_area_pct": 18.8,
+      "composition_change_s": 2.05,
+      "hard_cuts": 7
+    },
+    "color": {
+      "claridad": 63.7,
+      "contraste": 22.2,
+      "negro %": 1.8,
+      "quemado %": 2.3,
+      "color": 26.8,
+      "sombra": 9.6
+    },
+    "duration_s": 45.2,
+    "lufs": -14.2,
+    "size_mb": 38.2,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "7ad1f05c1fca8a9778c9441d7ba0a172b7283761",
+  "audio_sync": {
+    "cuts": 10,
+    "on_beat_pct": 90.0,
+    "median_offset_ms": 44
+  }
+}

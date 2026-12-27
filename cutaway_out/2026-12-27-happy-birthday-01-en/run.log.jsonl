@@ -1,0 +1,19 @@
+{"ts": "2026-12-27T11:30:12", "event": "episode_valid", "episode": "2026-12-27-happy-birthday-01-en", "scenes": 11, "words": 122}
+{"ts": "2026-12-27T11:30:12", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-27T11:30:43", "event": "voice_take", "who": "main", "lines": 2, "match": 0.992, "ok": true}
+{"ts": "2026-12-27T11:30:47", "event": "voice_dialogue", "turns": 3, "voices": {"dad": "Algenib"}, "secondary_voice": null}
+{"ts": "2026-12-27T11:30:47", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-27T11:30:47", "event": "voice_pauses", "before_s": 64.78, "after_s": 48.57, "removed_s": 16.22, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T11:30:47", "event": "voice_paced", "raw_s": 64.78, "tight_s": 48.57, "tempo": 1.1, "wps": 2.76}
+{"ts": "2026-12-27T11:30:51", "event": "subtitles_forced", "match": 0.992, "words": 122}
+{"ts": "2026-12-27T11:30:51", "event": "voice_acted", "duration_s": 44.25}
+{"ts": "2026-12-27T11:30:51", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-27T11:30:52", "event": "timeline", "method": "forced", "duration_s": 45.2, "cuts": [4.53, 11.97, 14.83, 19.3, 23.73, 27.77, 32.5, 35.97, 38.7, 41.17]}
+{"ts": "2026-12-27T11:30:52", "event": "mouth", "shapes": 14, "accents": 40}
+{"ts": "2026-12-27T11:30:53", "event": "comedy_music", "ok": true, "tunes": [[0.0, "desfile"]], "stings": [[30.584, "tada"]]}
+{"ts": "2026-12-27T11:30:54", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-27T11:48:38", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 0.6}
+{"ts": "2026-12-27T11:50:45", "event": "rehearsal", "seconds": 128.0, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 7.7}
+{"ts": "2026-12-27T11:52:16", "event": "repair", "checked": 20, "fixed": [], "seconds": 218.3}
+{"ts": "2026-12-27T11:52:25", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 122, "covered": 7, "worst_db": 0.3, "now_db": 6.6}, "far": [], "echo": ["small"]}
+{"ts": "2026-12-27T11:54:24", "event": "qa", "passed": true, "problems": [], "warnings": ["color: quemado % 34 (bien: 0–24) de 42.0 a 43.5 s"], "motion": {"any_moving_pct": 97.9, "local_moving_pct": 94.4, "dead_pct": 2.1, "longest_dead_s": 0.23, "moving_area_pct": 18.8, "composition_change_s": 2.05, "hard_cuts": 7}, "color": {"claridad": 63.7, "contraste": 22.2, "negro %": 1.8, "quemado %": 2.3, "color": 26.8, "sombra": 9.6}, "duration_s": 45.2, "lufs": -14.2, "size_mb": 38.2, "flashes": [], "redrawn": []}
