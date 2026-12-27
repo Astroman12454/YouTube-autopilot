@@ -2020,7 +2020,7 @@
       "id": "2026-12-27-fake-phone-call-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52101994281,
       "render": {
         "qa": "passed",
@@ -2042,12 +2042,13 @@
         "status_check": {
           "instagram": "sent",
           "tiktok": "sent",
-          "youtube": "scheduled"
+          "youtube": "sent"
         },
-        "confirm_tries": 3,
+        "confirm_tries": 4,
         "links": {
           "instagram": "https://www.instagram.com/reel/DhdaXWPO8me/",
-          "tiktok": "https://tiktok.com/@orynaxx/video/7723983015881297191"
+          "tiktok": "https://tiktok.com/@orynaxx/video/7723983015881297191",
+          "youtube": "https://www.youtube.com/shorts/o9ttm2WiQ54"
         }
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (46.73 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
@@ -2056,7 +2057,7 @@
       "id": "2026-12-27-why-am-i-in-the-kitchen-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "publish_failed",
+      "status": "published",
       "render_run": 52102010200,
       "render": {
         "qa": "passed",
@@ -2078,18 +2079,16 @@
         "status_check": {
           "instagram": "sent",
           "tiktok": "sent",
-          "youtube": "error"
+          "youtube": "sent"
         },
-        "confirm_tries": 3,
+        "confirm_tries": 4,
         "links": {
           "instagram": "https://www.instagram.com/reel/DhdrkB_CyIQ/",
-          "tiktok": "https://tiktok.com/@orynaxx/video/7724021799540772135"
-        },
-        "failed": {
-          "youtube": "There appears to be an issue with the Google Business API. If there are no active issues on our Status Page, please reach out for support."
+          "tiktok": "https://tiktok.com/@orynaxx/video/7724021799540772135",
+          "youtube": "https://www.youtube.com/shorts/JXKw9zamKEA"
         }
       },
-      "note": "Producción automática (GitHub) 20:30. QA superado (48.97 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+      "note": "Producción automática (GitHub) 20:30. QA superado (48.97 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer); YouTube falló a las 23:18 (error de Google en Buffer) y se volvió a subir a las 00:28 del 28-12"
     },
     {
       "id": "2026-12-27-you-too-01-en",
