@@ -1,0 +1,20 @@
+{"ts": "2026-12-27T11:32:24", "event": "episode_valid", "episode": "2026-12-27-why-am-i-in-the-kitchen-01-en", "scenes": 10, "words": 137}
+{"ts": "2026-12-27T11:32:24", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-27T11:32:52", "event": "voice_take", "who": "main", "lines": 2, "match": 0.992, "ok": true}
+{"ts": "2026-12-27T11:32:52", "event": "voice_interactions_failed", "model": "gemini-3.8-flash-tts", "error": "Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 3 requests per minute on Free Tier). Please retry in 7s or upgrade your tier at https://aistudio.google.com/rate-limit.', 'code': 'too_many_requests'}}"}
+{"ts": "2026-12-27T11:32:52", "event": "voice_rate_limited", "model": "gemini-3.8-flash-tts", "wait_s": 15, "error": "interactions: Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 3 requests per minute on Free Tier). Please retry in 7s or upgrade your tier at https:"}
+{"ts": "2026-12-27T11:33:10", "event": "voice_dialogue", "turns": 3, "voices": {"mom": "Sulafat"}, "secondary_voice": null}
+{"ts": "2026-12-27T11:33:10", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-27T11:33:10", "event": "voice_pauses", "before_s": 63.64, "after_s": 49.81, "removed_s": 13.83, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T11:33:11", "event": "voice_paced", "raw_s": 63.64, "tight_s": 49.81, "tempo": 1.036, "wps": 2.85}
+{"ts": "2026-12-27T11:33:14", "event": "subtitles_forced", "match": 1.0, "words": 137}
+{"ts": "2026-12-27T11:33:14", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-27T11:33:15", "event": "timeline", "method": "forced", "duration_s": 48.97, "cuts": [3.67, 10.13, 14.37, 20.0, 22.57, 25.7, 29.33, 35.47, 43.0]}
+{"ts": "2026-12-27T11:33:15", "event": "mouth", "shapes": 14, "accents": 49}
+{"ts": "2026-12-27T11:33:16", "event": "comedy_music", "ok": true, "tunes": [[0.0, "puntillas"]], "stings": [[17.617, "tada"], [44.4, "idea"]]}
+{"ts": "2026-12-27T11:33:16", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-27T11:57:46", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 0.6}
+{"ts": "2026-12-27T11:59:47", "event": "rehearsal", "seconds": 121.4, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 5.6}
+{"ts": "2026-12-27T12:01:52", "event": "repair", "checked": 20, "fixed": [20.5], "seconds": 245.2}
+{"ts": "2026-12-27T12:02:02", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 137, "covered": 3, "worst_db": 3.8, "now_db": 6.9}, "far": [], "echo": ["small"]}
+{"ts": "2026-12-27T12:04:07", "event": "qa", "passed": true, "problems": [], "warnings": ["color: sombras grises de 4.0 a 6.0 s", "color: sombras grises de 8.0 a 9.0 s"], "motion": {"any_moving_pct": 97.3, "local_moving_pct": 94.6, "dead_pct": 2.7, "longest_dead_s": 0.27, "moving_area_pct": 14.0, "composition_change_s": 2.45, "hard_cuts": 10}, "color": {"claridad": 67.7, "contraste": 20.7, "negro %": 0.8, "quemado %": 1.8, "color": 27.0, "sombra": 10.4}, "duration_s": 48.97, "lufs": -14.0, "size_mb": 27.0, "flashes": [36.97], "redrawn": [20.5]}
