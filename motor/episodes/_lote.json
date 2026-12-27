@@ -6,7 +6,8 @@
    "episode": "episodes/2026-12-28-own-couch-01-en.json",
    "slot": "13:00",
    "sha": "a79cd8096674923d838f60e0f0355a4489b46e62",
-   "key": "pruebas"
+   "key": "pruebas",
+   "veces": 1
   },
   {
    "episode": "episodes/2026-12-28-last-slice-01-en.json",
