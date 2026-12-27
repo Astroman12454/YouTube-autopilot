@@ -93,6 +93,15 @@ def test_que_se_lanza(canal, monkeypatch, titles, want):
     assert "".join(lote.rid(i)[11] for i in todo) == want and all(i["veces"] == 1 for i in todo) and (want or not Path("/tmp/todo.json").exists())   # por orden de salida; las 00:00, al final
 
 
+def test_lo_que_espera_el_si_de_luis_no_se_lanza(canal, monkeypatch):
+    """27-12-2026 (Luis: «no los mandes a render hasta que yo vea las previews»): con `"espera": true` la voz se graba, pero el vídeo no se lanza."""
+    root, top, sha = canal; L = lote.load(); [i.update(espera=True) for i in L["items"] if lote.rid(i)[11] in "bc"]; (root / "episodes" / "_lote.json").write_text(json.dumps(L))
+    assert "b" in [lote.rid(i)[11] for i in lote.mute(L)]   # su voz sigue en la lista de las que se graban
+    monkeypatch.setenv("REPO", "x/y"); monkeypatch.setattr(lote, "now_", lambda: datetime(2026, 12, 28, 9, 20, tzinfo=lote.MADRID)); real = subprocess.run; Path("/tmp/todo.json").unlink(missing_ok=True)
+    monkeypatch.setattr(lote.subprocess, "run", lambda cmd, *a, **k: real(cmd, *a, **k) if cmd[0] != "gh" else subprocess.CompletedProcess(cmd, *((0, '{"workflow_runs": []}') if "runs?" in cmd[2] else (1, "")), ""))
+    lote.plan(); assert "".join(lote.rid(i)[11] for i in json.loads(Path("/tmp/todo.json").read_text())) == "d"
+
+
 def test_un_lanzado_a_mano_no_rompe_la_pasada():
     assert lote.since({"launched": "2026-12-27T12:28 a mano", "date": "2026-12-27"}) == "2026-12-27T12:28:00Z"   # el 27-12 tumbó las dos pasadas del día
     assert lote.since({"launched": "2026-12-27T15:20:00+00:00"}) == "2026-12-27T15:20:00Z" and lote.since({"launched": "a mano", "date": "2026-12-28"}) == "2026-12-28T00:00:00Z"

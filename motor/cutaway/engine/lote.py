@@ -4,6 +4,7 @@ Los guiones se dejan revisados la víspera en `episodes/_lote.json` (`date`, `la
   voces    graba de una vez las que faltan, encima del commit aprobado (un personaje que sale en tres vídeos, una sola toma), con la clave que le toca a cada vídeo
   guarda   las deja en una rama `lote/<día>` cuyo padre es ese commit y apunta el commit nuevo en el lote: lo que otra sesión haya subido a main después no toca los gráficos aprobados
   plan     qué se lanza, vídeo a vídeo: lo que no está programado ni en marcha y aún llega a su hora (como mucho tres veces; `veces` en el lote)
+           Un vídeo con `"espera": true` no se lanza (Luis quiere ver antes la vista previa): se graba su voz y nada más; al dar el sí se quita y se vuelve a lanzar el flujo
 Solo librería estándar: `espera` y `plan` corren en una máquina recién encendida.   python -m cutaway.engine.lote espera|voces [clave]|guarda|plan"""
 from __future__ import annotations
 
@@ -179,6 +180,8 @@ def plan() -> int:
         i, left, n = rid(it), due(it, L["date"]) - now, it.get("veces", 0)
         if not it.get("sha"):
             print(i, "sin commit aprobado"); continue
+        if it.get("espera"):   # 27-12-2026 (Luis: «no los mandes a render hasta que yo vea las previews»): la voz se graba, el render no se lanza
+            print(i, "espera el visto bueno de Luis"); continue
         if any(f"{i}.json" in t for t in live):
             print(i, "en marcha"); continue
         if i in ok or api(f"repos/{repo}/contents/cutaway_out/{i}/published.json?ref=renders").returncode == 0:
