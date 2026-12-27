@@ -16,7 +16,7 @@ const CALM: Tail = { a0: -0.3, a1: 2, side: 1.32, wag: 0.2, speed: 2.4, puff: 1,
 export function tailFor(pose: string, mood: string): Tail {
   if (pose === "run" || pose === "slide") return { a0: 0.1, a1: 0.7, side: 0.6, wag: 0.35, speed: 9, puff: 1, shake: 0 };
   if (["panic", "scream", "recoil", "shiver"].includes(pose) || mood === "shock" || mood === "scared") return { a0: -0.1, a1: 1.5, side: 1.42, wag: 0.03, speed: 2, puff: 1.5, shake: 0.03 };
-  if (pose === "sit" || pose === "stand_up") return { a0: 0.15, a1: 2, side: 1.45, wag: 0.14, speed: 2, puff: 1, shake: 0 };
+  if (pose === "sit" || pose === "sit_down" || pose === "stand_up") return { a0: 0.15, a1: 2, side: 1.45, wag: 0.14, speed: 2, puff: 1, shake: 0 };
   if (mood === "sad" || mood === "cry" || mood === "bored" || pose === "facepalm") return { a0: -0.85, a1: 0.35, side: 1.25, wag: 0.05, speed: 1.4, puff: 0.92, shake: 0 };
   if (mood === "angry" || mood === "evil" || pose === "cross_arms") return { a0: -0.15, a1: 1.5, side: 1.2, wag: 0.42, speed: 5, puff: 1.14, shake: 0 };
   if (["cheer", "dance", "jump", "clap", "hug", "laugh"].includes(pose) || mood === "love") return { a0: -0.1, a1: 2.1, side: 1.2, wag: 0.45, speed: 8, puff: 1.05, shake: 0 };

@@ -28,6 +28,9 @@ export function fitSeat(seat: THREE.Object3D, root: THREE.Object3D, thigh = 0.08
   seat.position.set(c.x + d.x * fwd, 0, c.z + d.z * fwd); seat.rotation.y = Math.atan2(d.x, d.z);
   // AL LEVANTARSE la silla no crece con él (revisión del 23-12-2026, «THE BOSS STANDS UP»: la silla seguía a la cadera hacia arriba y
   // el jefe quedaba de pie encima de una mesita). Se queda a la altura a la que estaba sentado y un paso por detrás.
+  const off = h.userData.seatOff as [number, number] | undefined;
+  if (off) {   // SENTÁNDOSE O LEVANTÁNDOSE (F-14): la silla está donde la cadera va a acabar (o de donde sale) y no se mueve; antes iba detrás de él y al empezar a levantarse estaba sentado en el aire
+    const s = new THREE.Vector3().setFromMatrixScale(body.matrixWorld).y; c.addScaledVector(d, -off[0] * s); c.y += off[1] * s; seat.position.set(c.x + d.x * fwd, 0, c.z + d.z * fwd); rising = false; }
   if (rising) { const kept = (root.userData.seatScale as number | undefined) ?? 0.86; seat.scale.set(1, kept, 1); seat.position.set(c.x - d.x * 0.34, 0, c.z - d.z * 0.34);
     if (back) { back.scale.y = 1 / kept; back.position.y = (SEAT_TOP * kept + 0.26) / kept; } return; }
   const sy = Math.min(1.25, Math.max(0.35, (c.y - thigh) / SEAT_TOP));

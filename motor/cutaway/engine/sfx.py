@@ -789,7 +789,18 @@ def _toon_foley(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[f
         h = _hero(b)
         pose = h.get("pose")
         thud = "fall" if inside else "fall_soft"
-        if pose in STEP_HZ or (pose == "fall" and h.get("path")):
+        does = str(h.get("does") or "")
+        if does == "sit_down":
+            _hits(buf, done, [("flop", a + 0.55, 0.1)], seed, start)
+        if does.startswith("stairs"):   # cada pie en su peldaño (moves.py)
+            from .moves import climb_times
+            for j, tt in enumerate(climb_times(z - a, pose == "run")):
+                x = sfx_lib.hit("step_wood", seed + j, 0.9)
+                if x is None:
+                    break
+                _place(buf, x, start + a + tt, 0.15 if pose == "run" else 0.12, pan=0.12 * (1 if j % 2 else -1))
+                done.append((round(start + a + tt, 2), "step_wood"))
+        elif pose in STEP_HZ or (pose == "fall" and h.get("path")):
             surf = ("step_tile" if seed % 2 else "step_wood") if inside else ("step_grass" if seed % 2 else "step_gravel")
             if pose == "fall":
                 stop = a + min(z - a - 0.4, float(h.get("move_s") or 1.2))

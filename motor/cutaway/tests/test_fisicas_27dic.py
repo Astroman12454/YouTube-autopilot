@@ -87,3 +87,35 @@ console.log(JSON.stringify(res));""", EXTRA + ' export * as GE from "./Gestures"
     assert max(d["up"]) < 0.01, "el clavo se hunde cuando el martillo está abajo"
     for q in d["head"]:
         assert max(map(abs, q)) < 0.03, ("el martillo no cae en el clavo", [[round(v, 2) for v in h] for h in d["head"]])
+
+
+def test_la_frase_dice_si_se_sienta_sube_o_coge_de_la_mesa():
+    from cutaway.engine.moves import climb_times, does
+    p = {"prop": "coffee"}
+    assert does("sit", "you sit down on the chair", {}, True) == "sit_down" and does("sit", "you sit there for an hour", {}, True) is None
+    assert does("walk", "you walk up the stairs", {}, True) == "stairs_up" and does("run", "you run down your parents' stairs", {}, True) == "stairs_down"
+    assert does("walk", "you go upstairs", {}, True) == "stairs_up" and does("walk", "you walk past your downstairs neighbor", {}, True) is None
+    assert does("walk", "you walk up the stairs", {"path": [[0.2, 0], [0.8, 0]]}, True) is None, "lo que pide el guion manda"
+    assert does("grab", "you grab the coffee off the kitchen counter", p, True) == "from_counter" and does("grab", "you take your phone from the table", p, True) == "from_table"
+    assert does("grab", "you grab it off the table", p, False) is None and does("grab", "you grab the coffee", p, True) is None
+    assert len(climb_times(3)) == 6 and climb_times(3, True)[-1] < 2
+
+    from cutaway.engine import moves
+    ws = [{"w": w, "s": i * 6} for i, w in enumerate("You run up the stairs right now.".split())]
+    sc = {"start": 0, "words": ws, "visual": {"kind": "info", "bg": "toon_backyard", "beats": [{"at": 0, "graphic": [{"type": "mascot", "pose": "run"}]}]}}
+    assert moves.apply({"format": "humor"}, [sc]) == 1 and sc["visual"]["beats"][0]["nudge"] is False, "en la escalera, un solo plano"
+
+
+@needs_node
+def test_sentarse_y_las_escaleras_pisan_de_verdad():
+    d = _node("""const M = MOD.MV, res = { feet: [], jump: 0, chair: [], foot: [] };
+for (const who of ["buildEarl3D", "buildRocco3D"]) for (const down of [false, true]) { const k = new R.Kit(), e = R[who](k), S = new THREE.Scene(); S.add(e.root); let last = null;
+  for (let i = 0; i < 90; i++) { const bt = i / 30; e.pose({ fx: 0.5, mood: "neutral", pose: "climb", down, dur: 3, bt }, 20 + bt, 0, 0, 0); S.updateMatrixWorld(true); const u = M.climbU(bt, 3), g = e.root.userData.rig, sc = e.root.scale.x, S1 = g.L.hip.position.y + g.L.knee.position.y, ank = 0.12 * S1 / 0.36;
+    [1, 0].forEach((L, j) => { const [x, y, air] = M.footStep(u, j, down), q = (L ? g.R : g.L).knee.localToWorld(new THREE.Vector3(0, ank - S1, 0)); if (air < 0.01) res.feet.push(Math.hypot(q.y - ank * sc - y, q.x + M.STEPS * M.STEP_D / 2 - x)); });
+    const b = e.root.userData.rig.body.getWorldPosition(new THREE.Vector3()); if (last && b.distanceTo(last) > res.jump) { res.jump = b.distanceTo(last); res.at = [who, down, u, b.y - last.y]; } last = b; } }
+for (const who of ["buildEarl3D", "buildRocco3D"]) for (const pose of ["sit_down", "stand_up"]) { const k = new R.Kit(), e = R[who](k), S = new THREE.Scene(); S.add(e.root); const seat = new THREE.Group(); S.add(seat); let c0 = null, f0 = null, dc = 0, df = 0;
+  for (let i = 0; i < 19; i++) { const bt = i / 30; e.pose({ fx: 0.5, mood: "neutral", pose, bt }, 20 + bt, 0, 0, 0); MOD.AC.fitSeat(seat, e.root); S.updateMatrixWorld(true); const f = MOD.GT.solesOf(e.root)[0]; c0 ??= seat.position.clone(); f0 ??= f.clone(); dc = Math.max(dc, c0.distanceTo(seat.position)); df = Math.max(df, f0.distanceTo(f)); } res.chair.push(dc); res.foot.push(df); }
+res.feet = [Math.max(...res.feet)]; console.log(JSON.stringify(res));""", EXTRA + ' export * as MV from "./Moves"; export * as GT from "./Gait"; export * as AC from "./Actions3D";')
+    assert d["feet"][0] < 0.03, ("el pie no pisa el peldaño", d)
+    assert d["jump"] < 0.09, ("la subida da un tirón", d)
+    assert max(d["chair"]) < 0.02 and max(d["foot"]) < 0.06, ("al sentarse, ni la silla ni los pies se mueven", d)

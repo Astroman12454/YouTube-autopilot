@@ -1165,7 +1165,7 @@ STAGES = json.loads(STAGES_FILE.read_text(encoding="utf-8"))["stages"]
 STAGE_FROM = "2026-12-19"
 # poses del protagonista en 3D (= Toon3D.tsx POSES_3D; 19-12-2026: 22 movimientos nuevos sacados de lo que piden los guiones del canal)
 POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
-            "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch",
+            "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "climb", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "nod", "shake_head", "sore", "cover", "clap", "give", "grab", "write",
             "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
             "shove", "high_five", "handshake", "whisper", "pat", "shake",
@@ -2133,7 +2133,7 @@ _SEEN = (
     ("desatascar", r"\bplung(?:es|ed|ing) (?:the|a|your|his|her|my)\b|\bunclog(?:s|ged|ging)?\b", ("use",), (), (), (), '"pose": "use" con "prop": "plunger"'),
     ("cepillarse los dientes", r"\bbrush(?:es|ed|ing)? (?:your|his|her|my|their) teeth\b", ("use",), (), (), (), '"pose": "use" con "prop": "toothbrush"'),
     ("firmar / escribir", r"\b(?:signs?|signed|writes?|wrote)\b", ("write", "sign"), ("stamp",), (), ("hired", "wedding"), '"pose": "write"'),
-    ("trepar / colgarse", r"\b(?:climb(?:s|ed)?|hang(?:s)? (?:from|off|on)|dangl(?:e|es|ed))\b", ("hang", "jump"), (), (), (), '"pose": "hang"'),
+    ("trepar / colgarse", r"\b(?:climb(?:s|ed)?|hang(?:s)? (?:from|off|on)|dangl(?:e|es|ed))\b", ("hang", "jump", "climb"), (), (), (), '"pose": "hang"; por una escalera, "climb"'),
     ("arrodillarse / suplicar", r"\b(?:kneel(?:s|ed)?|knelt|beg(?:s|ged)?|plead(?:s|ed)?)\b", ("kneel", "plead"), (), (), ("proposal",), '"pose": "kneel" o "plead"'),
     ("aplaudir / celebrar", r"\b(?:clap(?:s|ped)?|applaud(?:s|ed)?|celebrat(?:e|es|ed)|cheer(?:s|ed)?)\b", ("clap", "cheer", "dance", "jump"), (), (), ("award", "graduation", "party"), '"pose": "cheer" o "clap"'),
     ("atascarse en la chimenea", r"\b(?:stuck|wedged|jammed|trapped) (?:in|inside|halfway down) (?:the|a|an|his|her|your|their|some|santa's) (?:\w+ )?chimney\b|\b(?:down|into) (?:the|a|his|her|your|their) (?:\w+ )?chimney\b",

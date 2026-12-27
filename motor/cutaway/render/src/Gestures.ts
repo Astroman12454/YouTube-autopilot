@@ -302,7 +302,8 @@ export const DUO: Record<string, Duo> = {
     hands: ({ q, sd, gap, k, cam, back, cs, bs, bt }) => { const d = gap - 0.17 + 0.07 * Math.sin(bt * SHAKE_W); handTo(cam, near(q, sd * d, 1.07, 0.2), cs, k, V(0.7, -1, 0)); handTo(back, near(q, sd * (d + 0.02), 1.1, -0.03), bs, k, V(0.7, -1, 0)); } },
   /** EMPUJÓN: toma impulso y le planta las dos manos en el pecho. */
   shove: { yaw: 0.85, body: ({ q, sd, bt, wrap }) => { const x = wrap === 0 ? strain(bt) : push(bt); q.torso.rotation.x += -0.12 * (1 - x) + (wrap === 0 ? 0.4 : 0.26) * x; if (wrap === 0) q.head.rotation.x -= 0.16 * x; return sd * 0.13 * x; },
-    hands: ({ q, sd, gap, wrap, k, cam, back, cs, bs, bt }) => { const d = wrap === 0 ? mix(0.4, gap + 0.02, strain(bt)) : mix(0.22, gap - 0.2, push(bt)); handTo(cam, near(q, sd * d, 1.03, 0.2), cs, k, V(1, -0.5, -0.2)); handTo(back, near(q, sd * d, 1.05, 0.0), bs, k, V(1, -0.5, -0.2)); } },
+    hands: ({ q, sd, gap, wrap, k, cam, back, cs, bs, bt }) => { const d = wrap === 0 ? mix(0.4, gap + 0.02, strain(bt)) : mix(0.22, gap - 0.2, push(bt)); if (wrap !== 0) k *= 1 - sm((bt - 0.72) / 0.36);   // ya le ha empujado: baja los brazos; se quedaba dos segundos con ellos estirados (F-17)
+      handTo(cam, near(q, sd * d, 1.03, 0.2), cs, k, V(1, -0.5, -0.2)); handTo(back, near(q, sd * d, 1.05, 0.0), bs, k, V(1, -0.5, -0.2)); } },
   /** CHOCA ESOS CINCO: la mano atrás, palmada arriba en medio de los dos, y puño de celebración. */
   high_five: { yaw: 0.55, body: ({ q, bt }) => { const c = five(bt); q.torso.rotation.x += -0.1 * c.wind + 0.06 * c.hit; q.body.position.y += 0.02 * c.hit; q.head.rotation.x -= 0.08 * c.hit; },
     hands: ({ p, q, sd, gap, cam, back, cs, bs, bt }) => { const c = five(bt), A = p.prop && q.inLeft === (back === q.LA) ? cam : back, a = A === back ? bs : cs, B = A === back ? cam : back, b = A === back ? cs : bs;
@@ -341,7 +342,7 @@ export const jabHit = (bt: number, every = 1) => { const n = Math.floor((bt - JA
 export const SHOVE_AT = 0.26;
 /** Empujar una COSA (la puerta de la cafetería, 25-12-2026): no es un golpe y ya, sigue empujando a tirones con todo el cuerpo. */
 const strain = (bt: number) => sm((bt + 0.1) / 0.2) * (0.9 + 0.1 * Math.sin(bt * 8.5));
-const push = (bt: number) => sm((bt - 0.14) / (SHOVE_AT - 0.14)) * (1 - 0.35 * sm((bt - 0.9) / 0.5));
+const push = (bt: number) => sm((bt - 0.14) / (SHOVE_AT - 0.14)) * (1 - 0.85 * sm((bt - 0.72) / 0.4));
 export const FIVE_AT = 0.42;   // s: cuándo suena la palmada
 const five = (bt: number) => ({ wind: sm(bt / 0.2) * (1 - sm((bt - 0.28) / 0.12)), hit: sm((bt - 0.28) / (FIVE_AT - 0.28)) * (1 - sm((bt - 0.8) / 0.25)), end: sm((bt - 0.85) / 0.3) });
 /** Gestos de contacto que, si no hay nadie al lado, se hacen de otra manera. */

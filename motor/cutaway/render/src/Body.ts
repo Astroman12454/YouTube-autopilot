@@ -12,6 +12,7 @@ import { accentCurve, hash, hearNod, hits, noise, PEAK, seedOf, strongBeat, VOIC
 import { braking, cycleOf, stepOf } from "./Gait"; import { pace, sway } from "./Pace";
 import { attitudeBody, attitudeHands, freeHand, freeKey, variantOf } from "./Attitudes";
 import { ENTER, ANTIC, asideKeys, changesNear, takeBack, LEAD, lineOf, LIVE, MOVE, poseKeys, SPAN, SWAPS, swing, type Key } from "./Keys";
+import { chairMove, climbLegs } from "./Moves";
 import { CLAP_W, HANDS, WHOLE, armShot, blendArm, nudgeHand, swingArm, type ArmShot, chinUp, donHat, duo, enter, holdDoor, holdOne, laughFold, stretchArm, LIE, LYING, inBed, handTo } from "./Gestures";
 const stretch = (A: ArmP, u: ArmShot, v: ArmShot, e: number) => stretchArm(A as never, u.s + (v.s - u.s) * e, u.f + (v.f - u.f) * e);
 
@@ -21,7 +22,7 @@ export type BodyParts = { body: THREE.Object3D; torso: THREE.Object3D; head: THR
 type P = { /** el gesto ya puesto, sin su propia entrada: del paso de uno a otro se encarga `blended`, con una sola curva */ came?: boolean; nth?: number; vs?: number; mute?: boolean; rocco?: boolean; pose: string; pair?: number; knock?: number; bt: number; fx?: number; from?: string; mood?: string; dist?: number; gait?: string; prop?: string; holds?: boolean; /** en qué cambio de pose va (Keys.ts): `kn` = la figura del cuerpo, `kv` = la manera de hacer el gesto */ kn?: number; kv?: number; /** plano puesto a mano: cuánto se le puede ir la cabeza a un lado (m) al cambiar de figura */ room?: number; /** hacia los lados de la PANTALLA: cuánto puede irse a la izquierda y a la derecha, y hacia dónde cae la derecha visto desde él (x, z) */ span?: [number, number, number, number]; /** y dónde la tenía en la pose con la que lo compusieron */ at0?: THREE.Vector3; /** gesto que se mueve (celebrar, saludar): su vaivén, dentro del plano */ loose?: boolean; aside?: number; /** gente que es parte del sitio: cuánta figura (0 = la que le han puesto, y ya) */ stir?: number; /** el protagonista de un plano puesto a mano (Toon3D.setActor): actúa con la voz, con media figura y sin cambiar de gesto */ firm?: boolean; /** la mano estirada se queda donde está (sin ponerlo, en `TOUCH`) */ pin?: boolean; hold?: number };
 
 /** Poses que ya mueven todo el cuerpo o no están de pie: aquí no se toca nada. */
-export const OWN_BODY = new Set(["walk", "run", "jump", "fall", "dance", "lie", "hang", "sneak", "hide", "clench", "spin", "panic", "kneel", "touch", "stand_up"]);
+export const OWN_BODY = new Set(["sit_down", "climb", "walk", "run", "jump", "fall", "dance", "lie", "hang", "sneak", "hide", "clench", "spin", "panic", "kneel", "touch", "stand_up"]);
 /** De cintura para arriba sí, piernas no. */
 export const UPPER_ONLY = new Set(["sit"]);
 /** Gestos con fuerza: cogen más impulso. */
@@ -121,6 +122,7 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
   if (LIE.bed && !LYING.has(ps)) { inBed(H, ps); HANDS[ps]?.(H); return; }   // metido en la cama: el cuerpo tapado y el gesto, de cintura para arriba
   const vr = variantOf(H, ps);   // otra manera de hacer el mismo gesto (Attitudes.ts)
   if (vr?.whole) { vr.whole(H); chinUp(q, ps); return; }
+  q.L.hip.userData.seatOff = undefined; if (has("cel_look") && (ps === "stand_up" || ps === "sit_down")) { chairMove(ps, H); chinUp(q, ps); return; } if (ps === "climb") { climbLegs(H, flat); return; }   // sentarse, levantarse y escaleras (Moves.ts)
   if (WHOLE[ps]?.(H, flat)) { chinUp(q, ps); return; }
   if (OWN_BODY.has(ps)) { if (ps === "hang") HANDS.hang(H); return; }
   if (root && !UPPER_ONLY.has(ps)) root.userData.steady = { q, lift: ps === "cheer" ? 0.1 : 0 };   // el encuadre mide la cabeza en reposo (atRest)

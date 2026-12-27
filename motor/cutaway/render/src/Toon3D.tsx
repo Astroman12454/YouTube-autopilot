@@ -28,7 +28,7 @@ import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { foreGround, surfaceOf } from "./Dressing";
 import { floorKind, groundGrid, groundKind, groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
-import { armsBack, armsPlain, floorSpot, thingsTrue } from "./TrueThings"; import { dripOff, LOW_TOOLS, toolBody, TOOLS, useTool } from "./Tools"; import * as HP from "./HandProps"; import * as FP from "./FoodProps"; import * as HG from "./HandGear"; import { fallingThing } from "./Falling"; import { buildBench, buildSmashDrawn } from "./Smash"; import { phoneBeat, type PhoneSay } from "./PhoneHand"; import { tvSet } from "./TvSet";
+import { acted, buildStairs, buildTable, TABLE_AT } from "./Moves"; import { armsBack, armsPlain, floorSpot, thingsTrue } from "./TrueThings"; import { dripOff, LOW_TOOLS, toolBody, TOOLS, useTool } from "./Tools"; import * as HP from "./HandProps"; import * as FP from "./FoodProps"; import * as HG from "./HandGear"; import { fallingThing } from "./Falling"; import { buildBench, buildSmashDrawn } from "./Smash"; import { phoneBeat, type PhoneSay } from "./PhoneHand"; import { tvSet } from "./TvSet";
 import { VOICE, cueArms, cueMood, hash, headNod, listenNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
 import { buildAtmos, buildNightKey } from "./Atmos";
 import { buildParty } from "./Party";
@@ -3108,7 +3108,7 @@ export const TOON_SETS = Object.keys(SETS);
 // (ojos, cejas y boca que habla con la voz).
 export type Outfit = { kind?: "jersey" | "tee" | "hero" | "hero_plus" | "armor" | "bowtie" | "necktie" | "pet_collar"; text?: string[]; c1?: string; c2?: string; num?: string; scarf?: boolean; /** quinceañero: sin barba, con granos y aparato */ teen?: boolean };
 const POLE_R = 1.9;   // radio de la vuelta a la farola: de los pies a la farola, con los brazos estirados
-export type Person3D = { /** segundos que le faltan para llegar, si va frenando (Gait.braking); después, negativo */ left?: number; /** protagonista de un plano puesto a mano (`setActor`): actúa con la voz, sin cambiar de gesto; `stir`: cuánto cambia de figura quien no es el que cuenta */ firm?: boolean; stir?: number; pin?: boolean; calm?: boolean; /** plano puesto a mano: cuánto se le puede ir la cabeza a un lado (m) */ room?: number; /** y hacia qué lado de la pantalla (Body.inPlace) */ span?: [number, number, number, number]; /** van los dos andando: al mismo paso, cada uno a su manera (Gait.stepOf) */ evenly?: boolean; shut?: boolean; tug?: boolean; gave?: number; /** le da un manotazo a lo que tiene en la mesita de ese lado (Gestures.punch) */ swat?: number; /** chuta algo que está en el suelo (Contact.ts) */ low?: boolean;  /** lo que dura el plano (solo con `take`) */ bd?: number; /** un gesto que se mueve: a otra manera de hacerlo en la palabra fuerte (Keys.swapKeys) */ swap?: boolean; swapFrom?: boolean; /** poses que se sostienen (Keys.ts): con cuánta boca se calculan, las del gesto anterior y desde cuándo */ hold?: number; holdFrom?: number; holdAt?: number; /** gente de alrededor: cambia de postura con su propio reloj, no con la voz (Keys.asideKeys); es su número */ aside?: number; /** metros que está por encima del suelo (encima de una pila, cogido por el cuello) */ up?: number; /** cuántas veces ha salido ya este gesto en el vídeo y por dónde empieza a variar (Attitudes.ts) */ nth?: number; vs?: number; fromMood?: string; fromNth?: number; /** ahora habla el otro */ mute?: boolean; /** lo que lleva en la mano sale ahora por primera vez (o la frase lo nombra) */ newProp?: boolean; fx: number; pose: string; mood: string; prop?: string; bt: number; fromBt?: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; pole?: boolean; holds?: boolean; face?: number; outfit?: Outfit;
+export type Person3D = { /** coge el objeto de la mesa que tiene al lado (Moves.buildTable) */ tabled?: boolean; /** baja la escalera en vez de subirla */ down?: boolean; hurry?: boolean; /** lo que la frase dice que hace (engine/moves.py) */ does?: string; /** segundos que le faltan para llegar, si va frenando (Gait.braking); después, negativo */ left?: number; /** protagonista de un plano puesto a mano (`setActor`): actúa con la voz, sin cambiar de gesto; `stir`: cuánto cambia de figura quien no es el que cuenta */ firm?: boolean; stir?: number; pin?: boolean; calm?: boolean; /** plano puesto a mano: cuánto se le puede ir la cabeza a un lado (m) */ room?: number; /** y hacia qué lado de la pantalla (Body.inPlace) */ span?: [number, number, number, number]; /** van los dos andando: al mismo paso, cada uno a su manera (Gait.stepOf) */ evenly?: boolean; shut?: boolean; tug?: boolean; gave?: number; /** le da un manotazo a lo que tiene en la mesita de ese lado (Gestures.punch) */ swat?: number; /** chuta algo que está en el suelo (Contact.ts) */ low?: boolean;  /** lo que dura el plano (solo con `take`) */ bd?: number; /** un gesto que se mueve: a otra manera de hacerlo en la palabra fuerte (Keys.swapKeys) */ swap?: boolean; swapFrom?: boolean; /** poses que se sostienen (Keys.ts): con cuánta boca se calculan, las del gesto anterior y desde cuándo */ hold?: number; holdFrom?: number; holdAt?: number; /** gente de alrededor: cambia de postura con su propio reloj, no con la voz (Keys.asideKeys); es su número */ aside?: number; /** metros que está por encima del suelo (encima de una pila, cogido por el cuello) */ up?: number; /** cuántas veces ha salido ya este gesto en el vídeo y por dónde empieza a variar (Attitudes.ts) */ nth?: number; vs?: number; fromMood?: string; fromNth?: number; /** ahora habla el otro */ mute?: boolean; /** lo que lleva en la mano sale ahora por primera vez (o la frase lo nombra) */ newProp?: boolean; fx: number; pose: string; mood: string; prop?: string; bt: number; fromBt?: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; pole?: boolean; holds?: boolean; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; gaitK?: number; pair?: number; gap?: number; /** altura del hombro del otro (m) */ sh?: number; wrap?: number; dz?: number; dy?: number; knock?: number; don?: boolean; fixed?: boolean; turn?: number;
   dir?: number; from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; pauses?: number[]; hat?: string; think?: string; take?: string; belly?: BellySpec; ride?: string; poof?: number; sign?: string; mark?: boolean; pov?: boolean; sides?: { left: string; right: string; talk?: string }; pants?: string; gait?: string; fly?: string };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
@@ -3134,7 +3134,7 @@ const RIG: Record<string, [number, number, number, number, number, number]> = { 
 /** Poses de cuerpo entero de dibujos animados (18-12-2026): `jump` (salto con impulso, en bucle de 1 s), `fall` (resbalón: cae de lado
  *  y patalea en el suelo) y `dance` (baile de celebración). Las usan todos los humanos 3D (Earl, Rocco, Gary, la familia); los brazos
  *  salen de RIG y aquí se mueven el cuerpo y las piernas. Con cualquier otra pose deja el cuerpo derecho. */
-export const BIG_POSES = ["jump", "fall", "dance", "sit", "stand_up", "drink", "open_door", "kneel", "touch",
+export const BIG_POSES = ["jump", "fall", "dance", "sit", "stand_up", "sit_down", "climb", "drink", "open_door", "kneel", "touch",
   "lie", "hang", "hide", "sneak", "spin", "bow", "kiss", "pull", "shiver", "scream", "stretch", "flex", "punch", "clench"] as const;
 /** Nombres que ya usan los guiones del canal (2D) y que en 3D eran «de pie»: ahora tienen su movimiento. */
 /** Figurantes del escenario (`person`/`seated`) que quedan pegados detrás de un personaje principal: a menos de ~0,6 m a los lados
@@ -3339,7 +3339,7 @@ export const POSE_ALIAS: Record<string, string> = { nod: "stand", shake_head: "s
   dead: "lie", faint: "lie", sleep: "lie", struggle: "pull", shock: "recoil", call: "phone",
   surrender: "hands_up", arms_up: "hands_up", sprint_start: "ready", on_your_marks: "ready", yell: "scream", pay: "give", sign: "write", yawn: "stretch", duck: "hide", tiptoe: "sneak", twirl: "spin", hold: "give", steal: "grab", cold: "shiver", hold_it: "clench", clutch: "clench" };
 export const POSES_3D = ["stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
-  "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch", "hang", "hide",
+  "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "climb", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch", "hang", "hide",
   "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "nod", "shake_head", "sore", "cover", "clap", "give", "grab", "write", "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
   "shove", "high_five", "handshake", "whisper", "pat", "shake",   // a dos (24-12-2026): Gestures.DUO
   "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "cradle", "use", "crawl", "kick", "raise_hand", "touch", "loaded", "shush", "cheek", "hold_up", "cough"] as const;   // 25-12-2026: mirar por debajo, manos a la obra, martillazos, tirar con un dedo
@@ -3466,7 +3466,7 @@ export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPa
   } else if (p.pose === "open_door") {
     const e = Math.min(1, Math.max(0, p.bt / 0.45));
     RA.sh.rotation.set(-1.35 * e, 0, 0.1); RA.el.rotation.set(-0.25 * e, 0, 0);
-  } else if (p.pose === "sit" || p.pose === "stand_up") {
+  } else if (p.pose === "sit" || p.pose === "stand_up" || p.pose === "sit_down") {
     const e = p.pose === "sit" ? 1 : 1 - Math.min(1, Math.max(0, p.bt / 0.7));
     for (const [A, s] of [[LA, -1], [RA, 1]] as const) { A.sh.rotation.set(-0.55 * e, 0, s * 0.12); A.el.rotation.set(-0.7 * e, 0, 0); }
   }
@@ -3506,7 +3506,7 @@ export const GRAB_AT = 0.38, PICK_UP_S = 0.34, PICK_FLOOR_Y = 0.1;
 const sm01 = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); };
 export function pickBend(bt: number) { const b = Math.max(0, bt); return pickLow * (b < GRAB_AT ? sm01(b / GRAB_AT) : b < GRAB_AT + 0.08 ? 1 : 1 - sm01((b - GRAB_AT - 0.08) / PICK_UP_S)); }
 export function pickFloor(bt: number) { const b = Math.max(0, bt); return b < GRAB_AT ? 1 : 1 - sm01((b - GRAB_AT) / 0.12); }
-let pickHid = false; const backGrab = (p: { pose?: string; prop?: string; gap?: number }) => has("cel_look") && fromBack(aliasOf(String(p.pose)), p.prop, p.gap);   // lo saca de detrás de la espalda (Hold2.pullFromBack)
+let pickHid = false; const backGrab = (p: { pose?: string; prop?: string; gap?: number; tabled?: boolean }) => has("cel_look") && !p.tabled && fromBack(aliasOf(String(p.pose)), p.prop, p.gap);   // lo saca de detrás de la espalda (Hold2.pullFromBack)
 let pickProp: string | undefined;   // objeto que lleva quien se está posando (lo necesita la postura de cuerpo entero)
 export const TWO_HANDS = new Set(["steering_wheel", "pizza_box", "pie", "toaster", "turkey", "sample_tray", "ham", "cookies", "bomb", "trophy", "gift", "parcel", "laptop", "controller", "moving_box", "moving_box_gary", "plate_tower", "foil_plate", "salad_bowl", "salad_plain", "salad_bears", "ice_bag", "ice_baby", "mac_tray", "mac_tray_blue", "mac_tray_green", "reunion_tee", "whole_pizza", "soup_pot"]);
 export const CARRY_IDLE = new Set(["cradle", "stand", "talk", "think", "look", "shrug", "walk", "run", "plead", "recoil", "sit", "sneak"]);
@@ -5896,6 +5896,8 @@ export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner
 /** Salto de tiempo (`timecard`, 24-12-2026): la gente va a cámara rápida mientras giran las agujas del reloj. */
 export const LAPSE_X = 3, LAPSE_S = 2.3;
 const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean, seatSaid, again, known, lapse, punch, lowTitle, name, t: tRaw, opacity = 1, size, person, person2, shot: shot0 = 0, named, insert, react, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, crowdCast, castMark, crowdT, spotlight, ball, launch, wide, vista, opening }) => {
+  const extra = (q: typeof person) => { const w = q && acted(q); return w?.pose === "climb" ? { ...w, dur: bd } as typeof person : w; };
+  person = extra(person) ?? undefined; person2 = extra(person2) ?? undefined; const tableKind = person?.tabled ? (person.does === "from_table" ? "table" as const : "counter" as const) : null, down = !!(person?.down ?? person2?.down), climbs = person?.pose === "climb" || person2?.pose === "climb";   // lo que la frase dice que hace (Moves.ts)
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move1 = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
   const move = move1 === "prop" && !(person as { prop?: string } | null | undefined)?.prop ? undefined : move1;   // plano del objeto sin objeto en la mano: plano normal
@@ -5967,6 +5969,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
   const phoneSet = useMemo(() => owned(b.s, () => { if (!phoneKey) return null; const k = new Kit(); k.s = b.s; const q = phoneBeat(k, JSON.parse(phoneKey) as PhoneSay, heroLook()), flat = new Set<THREE.Material>(OUTSET); q.g.traverse((o) => { if (o.userData.noInk) flat.add((o as THREE.Mesh).material as THREE.Material); }); q.g.userData.celSeen = true; if (has("cel_look")) castMaterials(q.g, flat); return q; }), [b, phoneKey]);   // el móvil vivo del beat (25-12-2026)
   const focusO = phoneSet?.focus ?? b.focus;
   const hammers = person?.pose === "hammer" && has("cel_look");
+  const pickTable = useMemo(() => owned(b.s, () => { if (!tableKind) return null; const k = new Kit(); k.s = b.s; return buildTable(k, b.s, tableKind); }), [b, tableKind]), stairs = useMemo(() => owned(b.s, () => { if (!climbs) return null; const k = new Kit(); k.s = b.s; return buildStairs(k, b.s, down); }), [b, climbs, down]);
+  useLayoutEffect(() => () => { drop_(pickTable); drop_(stairs); }, [pickTable, stairs]);
   const bench = useMemo(() => owned(b.s, () => { if (!hammers) return null; const k = new Kit(); k.s = b.s; return buildBench(k, b.s, hammerHits, hammerNail, nailX); }), [b, hammers]);
   useLayoutEffect(() => () => drop_(bench), [bench]);
   const smashObj = useMemo(() => owned(b.s, () => { if (!smash) return null; if (!has("cel_look")) return buildSmash(b.s, smash); const k = new Kit(); k.s = b.s; return buildSmashDrawn(k, b.s, smash); }), [b, smash]);
@@ -6092,7 +6096,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
   useLayoutEffect(() => { if (!eggObj) return; b.s.add(eggObj); return () => { eggObj.removeFromParent(); }; }, [b, eggObj]);
   // obstáculos en planta para los recorridos (lo colgado y lo enorme no cuenta)
   const obst = useMemo(() => solids.filter((q) => q.min.y < 1.0 && q.max.x - q.min.x < 14 && q.max.z - q.min.z < 14).map((q) => ({ x0: q.min.x, x1: q.max.x, z0: q.min.z, z1: q.max.z })), [solids]);
-  const chairKind = seatKind(seatSaid, name), bothSit = [person, person2].every((q) => q?.pose === "sit" || q?.pose === "stand_up"), chairW = bothSit ? 0.56 : 1;   // el que nombra la frase (o la de antes, en este sitio) o el del sitio (Seats.ts)
+  const chairKind = seatKind(seatSaid, name), bothSit = [person, person2].every((q) => q?.pose === "sit" || q?.pose === "stand_up" || q?.pose === "sit_down"), chairW = bothSit ? 0.56 : 1;   // el que nombra la frase (o la de antes, en este sitio) o el del sitio (Seats.ts)
   const seat = useMemo(() => buildSeat(T, chairKind, chairW), [b, chairKind, chairW]);
   const seat2 = useMemo(() => buildSeat(T, chairKind, chairW), [b, chairKind, chairW]);   // silla del segundo personaje (22-12-2026)
   const doorHid = useRef<{ k: string; s: THREE.Object3D | null; o: THREE.Object3D[] }>({ k: "", s: null, o: [] });
@@ -6257,12 +6261,12 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       }
     }
     // silla debajo del que se sienta o se levanta (nunca sentado en el aire)
-    const sitting = !!hero && (hero.pose === "sit" || hero.pose === "stand_up") && !insert;
+    const sitting = !!hero && (hero.pose === "sit" || hero.pose === "stand_up" || hero.pose === "sit_down") && !insert;
     seat.visible = sitting && !!w1;
     // la silla va DETRÁS de las caderas según hacia dónde mira (antes siempre 0,1 m hacia el fondo: de lado, el respaldo le cortaba el cuerpo)
     if (sitting && w1) { seat.position.set(w1.X - Math.sin(hero?.turn ?? 0) * SEAT_BACK, 0, w1.Z - Math.cos(hero?.turn ?? 0) * SEAT_BACK); seat.rotation.y = hero?.turn ?? 0; }
     // …y debajo del segundo personaje (Luis, 22-12-2026: «sale el hermano sentado sobre el aire»): la silla solo se ponía al protagonista
-    const sitting2 = !!mate && !((who2 ?? "") in PETS) && (mate.pose === "sit" || mate.pose === "stand_up") && !insert;
+    const sitting2 = !!mate && !((who2 ?? "") in PETS) && (mate.pose === "sit" || mate.pose === "stand_up" || mate.pose === "sit_down") && !insert;
     seat2.visible = sitting2 && !!w2;
     if (sitting2 && w2) { const ty = mate?.turn ?? 0; seat2.position.set(w2.X - Math.sin(ty) * SEAT_BACK, 0, w2.Z - Math.cos(ty) * SEAT_BACK); seat2.rotation.y = ty; }
     if (stS && hero && w1) {   // el protagonista hace lo que pide el paso (pose, cara y objeto) y mira a su pareja
@@ -6309,7 +6313,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       Object.assign(LIE, { across, side: down1 ? lieAt?.sd ?? 0 : bedAt || surf ? 1 : 0, yaw: bedAt || surf ? 0 : 0.26, dx: bedAt ? 0.8 : 0.9, asleep: person?.pose === "sleep" || fxKind === "zzz", bed: bedAt?.tuck ? bedAt.tuck.top + 0.07 : 0 }); if (bedAt?.tuck) { tucked(bedAt.tuck, String(hero.mood), t); bedOn = { X: bedAt.x, Z: bedAt.z, w: bedAt.w ?? 1.7, top: bedAt.tuck.top }; }
       heldOn = false; heldObj = null; heldPair = !!person2; heldEats = person?.pose === "eat" || person?.pose === "drink"; e3.root.userData.heldTrack = true;
       pickAt = null; pickLow = 1;
-      if (hero.pose === "grab" && hero.prop && !insert) { const tops = (b.s.userData.tops ??= surfTops(b.s)) as THREE.Box3[]; pickAt = nearestTop(tops, w1.X, w1.Z); if (pickAt) pickLow = PICK_TABLE_BEND; else if (has("cel_look")) pickLow = bendFor(e3.root, hero.prop); }
+      if (hero.pose === "grab" && hero.prop && !insert) { const tops = (b.s.userData.tops ??= surfTops(b.s)) as THREE.Box3[]; pickAt = person?.tabled ? new THREE.Vector3(w1.X + TABLE_AT.x, TABLE_AT.y + 0.06, w1.Z + TABLE_AT.z) : nearestTop(tops, w1.X, w1.Z); if (pickAt) pickLow = PICK_TABLE_BEND; else if (has("cel_look")) pickLow = bendFor(e3.root, hero.prop); }
       faceShot = move === "face" && !insert;
       setAsleep(person?.pose === "sleep" || (fxKind === "zzz" && (POSE_ALIAS[String(posed.pose)] ?? posed.pose) === "lie")); const at3 = w1, held3 = heldAs(posed, second, !!(trav && !trav.arrived) || !!pushAt || !!hero.pole), body3 = (dt: number) => { headsBack(e3.root); e3.pose({ ...posed, ...(second ? { mute: true } : {}), ...held3, ...(dt ? { bt: posed.bt - dt } : {}) }, t - dt, mouth, at3.X, at3.Z); }, trail3 = !!smears && bt >= BACK_S && !insert && !ride && !hero.pole && !TRAIL_OFF.has(aliasOf(String(posed.pose)));
       THING_PTS.length = 0; if (move === "prop" && !insert && !heldEats && person?.prop) for (const q of [0.5, 0.65, 0.8, 0.95]) {   // por dónde pasa la mano en todo el plano: el encuadre se calcula una vez
@@ -6341,6 +6345,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       speed?.update(!insert && (!ride || !!ride.push) && hero.pose === "run", w1.X, w1.Z, hero.heading ?? Math.PI / 2, hero.bt, t);
       const pu = hero.poof ?? (stS && stS.def === STAGES.powerup && stS.step.n === "transform" ? stS.sbt : -1);
       poof.update(!insert && pu >= 0, w1.X, w1.Z, pu);
+      stairs?.update(!insert && hero.pose === "climb", w1.X, w1.Z); if (pickTable) pickTable.update(!insert, w1.X, w1.Z);
       bench?.update(!insert && hero.pose === "hammer" && !person2 && !stOn && hero.turn === undefined, w1.X, w1.Z, hero.bt);
       smashObj?.update(!insert, w1.X + (hero.fx > 0.5 ? -1 : 1) * (has("cel_look") ? 0.64 : 0.85), w1.Z - 0.1, bt);   // más cerca: la mesita salía cortada por el borde (F-06)
       if (tvObj) { tvObj.visible = !insert; const far = has("cel_look") ? 0.9 : 1.1; if (has("cel_look")) tvObj.scale.setScalar(0.94); tvObj.position.set(w1.X + (hero.fx > 0.5 ? -far : far) * (smashObj ? -1 : 1), 0, w1.Z - (has("cel_look") ? 0.72 : 0.4)); tvObj.rotation.y = (hero.fx > 0.5 ? 1 : -1) * (smashObj ? -0.35 : 0.35); }
@@ -6680,7 +6685,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       const a = (0.016 + (fxKind === "zap" ? 0.012 : 0)) * burst + boomShake; c.position.x += a * (Math.sin(t * 13.1) + 0.5 * Math.sin(t * 27.3)); c.position.y += a * 0.7 * Math.sin(t * 17.7 + 1); c.rotateZ(0.004 * burst * Math.sin(t * 11)); c.updateMatrixWorld();
     }
     if (hero && w1 && !insert && !stF && (!stS || has("cel_look")) && !hero.pov && !move && !trav && hero.pose !== "walk" && hero.pose !== "run" && (has("cel_look") || !REACT_ZOOM.has(String(hero.take))))   // `trav`: al llegar, la cámara daba medio metro de golpe (26-12-2026)
-      { const at = new THREE.Vector3(w2 && person2 ? (w1.X + w2.X) / 2 : w1.X, 1.5, w2 && person2 ? (w1.Z + w2.Z) / 2 : w1.Z); if (has("clean_frame")) flatPush(c, at, hero.bt, bd); else liveCamera(c, at, hero.bt, shot); }
+      { const at = new THREE.Vector3(w2 && person2 ? (w1.X + w2.X) / 2 : w1.X, 1.5, w2 && person2 ? (w1.Z + w2.Z) / 2 : w1.Z); if (hero.pose === "climb") { /* él ya se mueve por el cuadro: acercándose le sacaba por la derecha */ } else if (has("clean_frame")) flatPush(c, at, hero.bt, bd); else liveCamera(c, at, hero.bt, shot); }
     // zoom de reacción (19-12-2026): con una reacción extrema la cámara se acerca de golpe a su cara y se queda ahí
     if (hero && w1 && !insert && !stF && !hero.pov && !(onStar && !STAR_B.isEmpty()) && REACT_ZOOM.has(String(hero.take))) {   // si el plano es de la cosa, no: la cámara se iba hacia donde estaría su cara y el cubo dorado salía cortado (26-12-2026)
       // con otro en el plano, se acerca solo hasta donde la cara del otro cabe entera (26-12-2026: al jefe y a la abuela les cortaba media cara)

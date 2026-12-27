@@ -82,6 +82,8 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
     roles.apply(ep, scenes, fps)   # el cartero, con su gorra (26-12-2026)
     from . import gags
     gags.apply(ep, scenes, fps)   # gags de dibujos que pide la propia frase (19-12-2026)
+    from . import moves
+    moves.apply(ep, scenes, fps)   # sentarse, escaleras y coger de la mesa: se ve hacer (27-12-2026)
     from . import daylight
     daylight.apply(ep, scenes, fps)   # la hora que dice la historia: de noche, de noche (25-12-2026)
     from . import gestures
