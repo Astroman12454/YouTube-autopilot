@@ -449,6 +449,16 @@ def music_level(ep: dict) -> float:
 BT709 = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
 
 
+def to709(video: Path) -> str:
+    """EL COLOR QUE DIBUJA EL MOTOR (27-12-2026): Remotion entrega los fotogramas en BT.601 de rango completo y aquí solo se les ponía la etiqueta BT.709: todos los vídeos salían con los verdes un 14 % más oscuros y los rojos
+    tirando a naranja. Se convierte de verdad; si el vídeo ya viene en 709, solo se ajusta el rango."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=pix_fmt,color_space,color_range", "-of", "json", str(video)], capture_output=True, text=True, timeout=60)
+    v = ((json.loads(r.stdout or "{}").get("streams") or [{}])[0]); fmt = str(v.get("pix_fmt") or "yuv420p"); full = v.get("color_range") == "pc" or fmt.startswith("yuvj")
+    head = "" if fmt in ("yuv420p", "yuvj420p", "yuv422p", "yuvj422p", "yuv444p", "yuvj444p") else "format=yuv420p,"
+    return (f"{head}colorspace=space=bt709:range=tv:primaries=bt709:trc=bt709:iprimaries=bt709:itrc=bt709"
+            f":ispace={'bt709' if v.get('color_space') == 'bt709' else 'bt470bg'}:irange={'pc' if full else 'tv'},format=yuv420p")
+
+
 # Tope de bitrate (3-12-2026): el acabado «ink» con CRF 22 dio 108 MB en 56 s (Koepcke) y GitHub rechaza archivos de >100 MB en `renders`.
 # 8 Mb/s → ~60 MB por minuto; QA bloquea si final.mp4 pasa de MAX_FILE_MB.
 MAX_VIDEO_RATE = "10M"   # 21-12-2026: 8 → 10 Mb/s con CRF 16 (Luis: «más calidad»); 70 s al tope siguen cabiendo en MAX_FILE_MB
@@ -481,7 +491,7 @@ def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: flo
                  f"[v1][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-2:LRA=9[a]")
         inputs = ["-i", str(video), "-i", str(voice_wav), "-i", str(music_wav)]
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs,
-                    "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-t", f"{duration:.3f}",
+                    "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-t", f"{duration:.3f}", "-vf", to709(video),
                     "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-maxrate", MAX_VIDEO_RATE, "-bufsize", "20M", "-pix_fmt", "yuv420p",
                     *BT709,
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(dest)], check=True, timeout=1800)

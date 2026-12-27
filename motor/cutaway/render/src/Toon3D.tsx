@@ -45,7 +45,7 @@ import { apron, braces, collar, copShirt, hoodieBits, jacket, nameTag, necktie, 
 import { coverage } from "./RayCoverage";
 import { sweep, SWEEP } from "./CutMotion";
 import { perform, blended, flatPush, liveCamera, JUMP_H } from "./Body"; import { calmly, HOLD_POSES, SWAPS } from "./Keys";
-import { gaitLegs as gait, WALK_K, solesOf } from "./Gait";
+import { carryClear, ownPlace } from "./Carry"; import { cycleOf, gaitLegs as gait, stepOf, RUN_K, STOP_RUN, STOP_WALK, WALK_K, solesOf, type Step } from "./Gait";
 import { buildPet, type PetSpec } from "./Pets";
 import { cloudShape, leafShape, bloomGeo, firTier, grassTuft, rockGeo } from "./FxShapes";
 import { BACK, backTimes, boxOf, canHoldBoth, fromBack, holdBoth, liftBoth, padAtRest, pullFromBack, restHeight, writeOn } from "./Hold2"; import { eatFrom, eatWay } from "./Eating"; import { DISHES } from "./FoodPlates"; import { type Thing, type ThingName, THINGS } from "./HandThings";
@@ -459,7 +459,7 @@ const toScreen = (v: THREE.Vector3) => { const p = v.clone().project(PCAM); retu
  *  correr 3,4 m/s), mirando hacia donde va, con los pasos al ritmo de lo que avanza (sin patinar), y la cámara le sigue (el 80 %: se nota
  *  que él se mueve y que el sitio pasa). `path`: [[x de pantalla 0–1, profundidad en m (0 = su sitio, negativo = hacia el fondo)], …].
  *  Sin path, camina hacia el centro del plano. Al llegar se para (pose stand). Nunca sale de la sala ni pisa la calzada. */
-export type Travel = { X: number; Z: number; X0: number; Z0: number; heading: number; dist: number; arrived: boolean; tArrive: number; u?: number; toward?: boolean; gaitK?: number; /** montado: cuánto más atrás empieza que lo que dice el guion (la cámara empieza ahí con él) */ shift?: number };
+export type Travel = { X: number; Z: number; X0: number; Z0: number; heading: number; dist: number; arrived: boolean; tArrive: number; u?: number; toward?: boolean; gaitK?: number; /** a qué velocidad va (m/s) y, si frena al llegar, los segundos que le faltan */ v?: number; left?: number; /** montado: cuánto más atrás empieza que lo que dice el guion (la cámara empieza ahí con él) */ shift?: number };
 const WALK_MS = 1.3, RUN_MS = 3.4, WADDLE_MS = 0.8;
 /** Giro sobre sí mismo cada SPIN_S: se agacha y coge impulso al revés, dos vueltas, y sale mareado mirando al público. */
 export const SPIN_S = 2.9, SPIN_TURN = 1.75;
@@ -477,7 +477,7 @@ export function travelWorld(name: string, p: Person3D, frac: number | undefined,
     if (room) return [Math.min(room.hx - 0.7, Math.max(-room.hx + 0.7, X)), Math.min(room.z1 - 1.4, Math.max(room.z0 + 0.8, Z))];
     const w = d.walk ?? [-30, 30]; return [Math.min(w[1], Math.max(w[0], X)), Math.max(-40, Math.min(base.Z + 1.5, Z))];
   };
-  let speed = run ? RUN_MS : p.gait === "waddle" ? WADDLE_MS : WALK_MS;   // andar de pato: más despacio
+  const st = p.ride ? undefined : stepOf(p), base1 = (run ? RUN_MS : p.gait === "waddle" ? WADDLE_MS : WALK_MS) * (p.evenly ? 1 : st?.v ?? 1); let speed = base1;   // andar de pato: más despacio; y cada ánimo, a su paso (Gait.WALKS)
   let pts: [number, number][];
   if (p.path && p.path.length >= 2) pts = p.path.map(([fx, dz]) => lim(personWorld(name, fx, frac, 0, shot).X, base.Z + (dz ?? 0)));
   else { const dir = p.dir ?? (p.fx <= 0.5 ? 1 : -1); pts = [lim(base.X, base.Z), lim(base.X + dir * speed * (p.dur ?? 2), base.Z)]; }
@@ -488,17 +488,19 @@ export function travelWorld(name: string, p: Person3D, frac: number | undefined,
   if (obst && obst.length) pts = avoid(pts, obst).map(([x, z]) => lim(x, z));   // rodea muebles y gente (19-12-2026): nunca los atraviesa
   const seg = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1])), L = seg.reduce((a, b) => a + b, 0);
   if (walk && p.path && p.gait !== "waddle" && p.dur) speed = Math.min(WALK_BRISK, Math.max(speed, L / Math.max(0.5, p.dur - 0.15)));
-  const tRamp = 0.25, sAt = (tt: number) => (tt < tRamp ? (speed * tt * tt) / (2 * tRamp) : speed * (tt - tRamp / 2));   // arranca en 0,25 s
+  if (run && p.path && p.dur && speed < RUN_MS && !p.ride) speed = Math.min(RUN_MS, Math.max(speed, L / Math.max(0.5, p.dur - 0.15)));   // el que corre más despacio por su ánimo, si no llega, corre como todos
   // QUIEN VIENE HACIA NOSOTROS, LLEGA (24-12-2026, «la maratón» y «back home» del borracho a la carrera: salía a 8 m, el plano se acababa a mitad
   // de camino y se quedaba enano). Si no da tiempo a recorrerlo entero, el plano empieza con él ya más cerca.
   const toward = !!p.path && pts.length > 1 && pts[pts.length - 1][1] - pts[0][1] > 1.5, late = toward && p.dur ? Math.max(0, L - speed * Math.max(0.6, p.dur - 0.3)) : 0;
+  const tRamp = 0.25, D0 = L - late, tStop = run ? STOP_RUN : STOP_WALK, tEnd = has("clean_frame") && p.path && !p.ride && p.pose !== "fall" && D0 > speed * (tRamp + tStop) / 2 ? tStop : 0, tGo = D0 / speed + (tRamp - tEnd) / 2;   // arranca en 0,25 s y, al llegar, frena
+  const sAt = (tt: number) => (tt < tRamp ? (speed * tt * tt) / (2 * tRamp) : tEnd && tt > tGo ? D0 - (speed * Math.max(0, tGo + tEnd - tt) ** 2) / (2 * tEnd) : speed * (tt - tRamp / 2));
   const s = Math.min(L, late + sAt(Math.max(0, p.bt))), along = (d: number): [number, number] => { let q = d, k = 0; while (k < seg.length - 1 && q > seg[k]) { q -= seg[k]; k++; } const f = seg[k] ? Math.min(1, q / seg[k]) : 0; return [pts[k][0] + (pts[k + 1][0] - pts[k][0]) * f, pts[k][1] + (pts[k + 1][1] - pts[k][1]) * f]; };
-  const from = late > 0 ? along(late) : pts[0], kk = walk && speed > WALK_MS ? Math.sqrt(WALK_MS / speed) : 1;   // apretando el paso las zancadas se alargan (y los pies siguen sin resbalar)
+  const from = late > 0 ? along(late) : pts[0], kk = (st?.k ?? 1) * (walk && speed > base1 ? Math.sqrt(base1 / speed) : 1);   // apretando el paso las zancadas se alargan (y los pies siguen sin resbalar)
   let acc = 0, i = 0; while (i < seg.length - 1 && acc + seg[i] < s) { acc += seg[i]; i++; }
   const a = pts[i], b = pts[i + 1] ?? pts[i], u = seg[i] ? Math.min(1, (s - acc) / seg[i]) : 1;
   const dx = b[0] - a[0], dz = b[1] - a[1], heading = Math.max(-2.4, Math.min(2.4, Math.atan2(dx, dz || 1e-6)));
-  return { shift, X: a[0] + dx * u, Z: a[1] + dz * u, X0: from[0], Z0: from[1], heading: L > 0.05 ? heading : 0, dist: (s - late) * kk, arrived: s >= L - 1e-3, u: L > late ? (s - late) / (L - late) : 1, toward, gaitK: kk,
-    tArrive: L - late < speed * tRamp / 2 ? Math.sqrt((2 * tRamp * (L - late)) / speed) : (L - late) / speed + tRamp / 2 };
+  return { shift, X: a[0] + dx * u, Z: a[1] + dz * u, X0: from[0], Z0: from[1], heading: L > 0.05 ? heading : 0, dist: (s - late) * kk, arrived: tEnd ? p.bt >= tGo + tEnd : s >= L - 1e-3, v: speed, left: tEnd ? tGo + tEnd - p.bt : undefined, u: L > late ? (s - late) / (L - late) : 1, toward, gaitK: kk,
+    tArrive: tEnd ? tGo + tEnd : L - late < speed * tRamp / 2 ? Math.sqrt((2 * tRamp * (L - late)) / speed) : (L - late) / speed + tRamp / 2 };
 }
 export function personWorld(name: string, fx: number, frac?: number, t = 0, shot = 0) {
   const d = camDef(name), f = frac ? fitPerson(name, frac) : { Z: d.stand, dy: 0 };
@@ -3060,12 +3062,12 @@ function baseCam(name: string): THREE.PerspectiveCamera { const cam = new THREE.
 /** Un personaje del reparto (con su cuerpo, su cara y sus gestos) para ponerlo dentro de un sitio: pieza `actor` del kit (24-12-2026). `t` = tiempo
  *  del plano; hace su pose en bucle. */
 /** Un momento de la actuación de quien hace de pieza del sitio (`seq` de la pieza `actor`). */
-type Act = { t?: number; pose?: string; mood?: string; prop?: string; take?: string; hat?: string; talk?: boolean; turn?: number; pair?: number; gap?: number; voice?: string; bt?: number; from?: string; fromBt?: number; dist?: number; heading?: number; asleep?: boolean; belly?: BellySpec; glance?: string };
+type Act = { t?: number; pose?: string; mood?: string; prop?: string; take?: string; hat?: string; talk?: boolean; turn?: number; pair?: number; gap?: number; voice?: string; bt?: number; from?: string; fromBt?: number; fromMood?: string; dist?: number; heading?: number; asleep?: boolean; belly?: BellySpec; glance?: string; /** quieto como una estatua, a propósito */ calm?: boolean; /** la mano estirada, donde está */ pin?: boolean };
 /** Pelo, barba y patillas grises: el mismo, treinta años después (28-12-2026). Copia el material: el castaño es el de todos. */
 function grayHair(root: THREE.Object3D) { let head: THREE.Object3D | null = null; root.traverse((o) => { if (!head && o.userData.head) head = o; }); const M = new Map<THREE.Material, THREE.Material>(); (head as THREE.Object3D | null)?.traverse((o) => { const m = o as THREE.Mesh, a = m.material as THREE.MeshToonMaterial; if (!m.isMesh || Array.isArray(m.material) || !a.color) return; const c = a.color.getHex(), r = c >> 16, g = (c >> 8) & 255, b = c & 255; if (!(r > g * 1.25 && g > b * 1.15 && r < 0xb0)) return; if (!M.has(a)) { const n = a.clone(); n.color.set(0xcfd3da); M.set(a, n); } m.material = M.get(a)!; }); }
 /** Rojo como un tomate: toda la piel, menos los ojos. */
 function sunburnt(root: THREE.Object3D) { const M = new Map<THREE.Material, THREE.Material>(); root.traverse((o) => { const m = o as THREE.Mesh, a = m.material as THREE.MeshToonMaterial; if (!m.isMesh || Array.isArray(m.material) || !a.color) return; const c = a.color.getHex(), r = c >> 16, g = (c >> 8) & 255, b = c & 255; if (!(r > 0x60 && r > g + 0x18 && g > b + 0x0c && g > 0x3a && g < 0xd8 && g > r * 0.52 && g < r * 0.86)) return; if (!M.has(a)) { const n = a.clone(); n.color.setRGB(Math.min(1, (r * 1.0) / 255), (g * 0.52) / 255, (b * 0.5) / 255, THREE.SRGBColorSpace); M.set(a, n); } m.material = M.get(a)!; }); }
-function setActor(k: Kit, who: string, o: { pose?: string; mood?: string; prop?: string; hat?: string; talk?: boolean; fx?: number; pair?: number; gap?: number; wrap?: number; turn?: number; sync?: boolean; heading?: number; outfit?: Outfit; tail?: boolean; tee?: boolean | string[]; mourn?: boolean; dress?: Record<string, unknown>; take?: string; voice?: string; seq?: Act[]; asleep?: boolean; belly?: BellySpec; gray?: boolean; sunburn?: boolean }) {
+function setActor(k: Kit, who: string, o: { pose?: string; mood?: string; prop?: string; hat?: string; talk?: boolean; fx?: number; pair?: number; gap?: number; wrap?: number; turn?: number; sync?: boolean; heading?: number; outfit?: Outfit; tail?: boolean; tee?: boolean | string[]; mourn?: boolean; dress?: Record<string, unknown>; take?: string; voice?: string; seq?: Act[]; asleep?: boolean; belly?: BellySpec; gray?: boolean; sunburn?: boolean; calm?: boolean; still?: number; rate?: number }) {
   const wear = o.dress && Object.fromEntries(Object.entries(o.dress).map(([n, v]) => [n, typeof v === "string" && v[0] === "#" ? parseInt(v.slice(1), 16) : v]));   // `dress`: cambia lo que lleva puesto (colores de FamSpec o RaccoonVar): el camarero, el piloto (27-12-2026)
   const dressed = (f0: FamSpec): FamSpec => { const f = wear ? { ...f0, ...wear } as FamSpec : f0; return dress0(f); }, dress0 = (f: FamSpec): FamSpec => (o.tee ? teeOf(f, Array.isArray(o.tee) ? o.tee : undefined) : o.mourn ? mournOf(f) : f);   // con la camiseta de la reunión familiar, o de luto (26-12-2026)
   // `hero` = el protagonista del canal; en el de Rocco, la familia también es de mapaches (24-12-2026: ponía a la madre persona); Papá Noel, no
@@ -3073,12 +3075,19 @@ function setActor(k: Kit, who: string, o: { pose?: string; mood?: string; prop?:
   if (o.gray) grayHair(e.root); if (o.sunburn) sunburnt(e.root);   // treinta años después; quemado del sol (28-12-2026)
   // `pair` (hacia dónde tiene al otro: 1 derecha, -1 izquierda) con `gap` (m) hace los gestos a dos de verdad: empujar, abrazar, dar (25-12-2026: los dos
   // que ayudaban a empujar salían de pie mirando a la puerta). `sync` = el gesto empieza con el plano, no en bucle.
-  const p = { fx: o.fx ?? 0.4, mood: o.mood ?? "neutral", pose: o.pose ?? "stand", prop: o.prop, ...(o.pair ? { pair: o.pair, gap: o.gap ?? 0.95, wrap: o.wrap ?? 0 } : {}), ...(o.turn !== undefined ? { turn: o.turn } : {}), ...(o.heading !== undefined ? { heading: o.heading } : {}), ...(o.outfit ? { outfit: o.outfit } : {}), ...calmly(aliasOf(String(o.pose ?? "stand")), [...who].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, Math.round(97 * (o.fx ?? 0.4))), o.seq ? 0 : 0.8) } as unknown as Person3D;   // con su actuación escrita (`seq`), solo la suya
+  const p = { fx: o.fx ?? 0.4, mood: o.mood ?? "neutral", pose: o.pose ?? "stand", prop: o.prop, ...(o.pair ? { pair: o.pair, gap: o.gap ?? 0.95, wrap: o.wrap ?? 0 } : {}), ...(o.turn !== undefined ? { turn: o.turn } : {}), ...(o.heading !== undefined ? { heading: o.heading } : {}), ...(o.outfit ? { outfit: o.outfit } : {}), ...calmly(aliasOf(String(o.pose ?? "stand")), [...who].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, Math.round(97 * (o.fx ?? 0.4))), o.seq ? 0 : 0.8), room: who === "hero" ? 0.035 : 0.05 } as unknown as Person3D;   // con su actuación escrita (`seq`), solo la suya
   (e.root as THREE.Object3D).visible = true; (e.root as THREE.Object3D).userData.celActor = true;
   // `q` = lo que hace en este momento (26-12-2026): con `seq` cambia de gesto, de cara y de objeto a mitad del plano, como el protagonista, y con `take` tiene sus reacciones exageradas
-  let took = !!o.take; const run = (t: number, q?: Act) => { const P = { ...p, ...(q ?? {}), bt: q ? q.bt ?? 0 : o.sync ? BEAT.bt : t + 2 } as unknown as Person3D, says = q?.talk ?? o.talk, lips = q?.voice ?? o.voice /* con la voz de verdad: `main` o el nombre de quien habla (26-12-2026) */, take = q ? q.take : o.take, hat = q?.hat ?? o.hat;
+  // QUIEN ACTÚA EN UN PLANO PUESTO A MANO ESTÁ VIVO (27-12-2026, «You clicked I agree» visto fotograma a fotograma: Earl, dos segundos y medio clavado con el dedo en el botón). Con `seq`, todos heredaban la pose
+  // sostenida de quien está de pie: celebrar, reír, comer o bailar se paraban al medio segundo. Ahora cada gesto va a lo suyo: el que es movimiento se mueve; el que se sostiene, cambia de figura con la voz si es quien
+  // cuenta la historia (`firm`: media figura, sin cambiar de gesto y con la mano estirada en su sitio) y, si es otro, con su propio reloj.
+  const lead = who === "hero" || !!o.voice || !!o.seq?.some((a) => a.voice), solo = lead && !o.seq && !o.sync && !o.calm && o.still === undefined && o.rate === undefined /* quieto o a cámara lenta a propósito */ && has("clean_frame") && (o.pose === "sit" || HOLD_POSES.has(aliasOf(String(o.pose ?? "stand")))) /* sin `seq` ya está puesto al empezar el plano, y cambia con la voz */, vive = (ps0?: string, still = false): Partial<Person3D> => { if (!(o.seq || solo) || still || !has("clean_frame")) return {}; const ps = aliasOf(String(ps0 ?? o.pose ?? "stand")), none = { hold: undefined, aside: undefined, stir: undefined }; if (!HOLD_POSES.has(ps) && ps !== "sit") return { ...none, swap: lead && SWAPS.has(ps) || undefined }; return lead ? { ...none, hold: 0.3, firm: true } : { stir: 0.45 }; };
+  const span = (): Partial<Person3D> => { const f = k.focus as THREE.Object3D | null, r = (p as Person3D).room!; if (!f?.userData.plano) return {}; f.updateWorldMatrix(true, false); e.root.updateWorldMatrix(true, false); const m = (f.matrixWorld as THREE.Matrix4).elements, d = new THREE.Vector3().setFromMatrixPosition(e.root.matrixWorld).sub(new THREE.Vector3(m[12], m[13], m[14])), R = new THREE.Vector3(m[0], m[1], m[2]).normalize(), s = d.dot(R);
+    const half = (((f.userData.dist as number) ?? 6) - d.dot(new THREE.Vector3(m[8], m[9], m[10]).normalize())) * Math.tan((((f.userData.fov as number) ?? 40) * Math.PI) / 360) * (W / H), out = Math.max(0, Math.min(r, half - Math.abs(s) - 0.42)), l = R.applyQuaternion(e.root.getWorldQuaternion(new THREE.Quaternion()).invert()); return { span: s < 0 ? [-out, 2 * r - out, l.x, l.z] : [out - 2 * r, out, l.x, l.z] }; };   // pegado al borde, la figura se va hacia dentro
+  let took = !!o.take; const run = (t: number, q?: Act) => { const still = q?.calm ?? o.calm, now = { ...vive(q?.pose, still), calm: still }, was = q?.from ? vive(q.from) : {}, P = { ...p, ...(q ?? {}), ...now, ...((p as Person3D).room !== undefined && (o.seq || solo) && !still ? span() : {}), ...("hold" in was || "stir" in was ? { holdFrom: "hold" in was ? was.hold : (p as Person3D).hold, swapFrom: was.swap } : {}), bt: q ? q.bt ?? 0 : solo ? BEAT.bt + 0.56 : o.sync ? BEAT.bt : t + 2 } as unknown as Person3D, says = q?.talk ?? o.talk, lips = q?.voice ?? o.voice /* con la voz de verdad: `main` o el nombre de quien habla (26-12-2026) */, take = q ? q.take : o.take, hat = q?.hat ?? o.hat;
     const zz = q?.asleep ?? o.asleep; if (zz) setAsleep(q?.asleep === undefined ? 2 : true);   // dormido: los ojos cerrados, aunque hable (28-12-2026)
-    (e as { pose: (p: Person3D, t: number, open: number, X: number, Z: number) => void }).pose(P, t, lips && P.pose !== "scream" ? (BEAT.who === lips ? BEAT.open : 0) : says && P.pose !== "scream" /* quien grita la abre con su gesto, no con las letras del narrador */ ? Math.max(0, Math.sin(t * 9) * Math.sin(t * 3.1)) : zz ? 0.3 + 0.3 * Math.sin(t * 1.9) : 0, 0, 0); if (has("cel_look")) cartoonPass(e.root, P, t, rigFor);   /* la mano con la forma de su gesto (25-12-2026: el jefe saludaba con el puño cerrado) */ if (zz) setAsleep(false); const by = q?.belly ?? o.belly; if (by !== undefined) bellyPass(e.root, by, P.bt, t, String(P.pose)); if (zz && P.pose === "sit") restArms(e.root, t, typeof by === "number" ? by : 0);
+    const v0 = VOICE.start; if (q && o.seq || solo) VOICE.start = VOICE.now - P.bt;   // las palabras fuertes, contadas desde que empezó ESTE gesto
+    (e as { pose: (p: Person3D, t: number, open: number, X: number, Z: number) => void }).pose(P, t, lips && P.pose !== "scream" ? (BEAT.who === lips ? BEAT.open : 0) : says && P.pose !== "scream" /* quien grita la abre con su gesto, no con las letras del narrador */ ? Math.max(0, Math.sin(t * 9) * Math.sin(t * 3.1)) : zz ? 0.3 + 0.3 * Math.sin(t * 1.9) : 0, 0, 0); VOICE.start = v0; if (has("cel_look")) cartoonPass(e.root, P, t, rigFor);   /* la mano con la forma de su gesto (25-12-2026: el jefe saludaba con el puño cerrado) */ if (zz) setAsleep(false); const by = q?.belly ?? o.belly; if (by !== undefined) bellyPass(e.root, by, P.bt, t, String(P.pose)); if (zz && P.pose === "sit") restArms(e.root, t, typeof by === "number" ? by : 0);
     if (e.root.userData.noLegs) (e.root.userData.legs as { hip: THREE.Object3D }[] | undefined)?.forEach((l) => { l.hip.visible = false; });   // `"legs": false` también en el protagonista: sentado en el coche, las botas salían por debajo del asiento (28-12-2026)
     if (take || took) { took = true; takePass(e.root, take, P.bt, t); } uprightProps(e.root, t); if (hat) hatPass(e.root, hat, 2); };
   // su pose no cambia: lo que no usa (los cincuenta objetos de mano, otros gorros) se quita, que contaba para el tamaño de la pieza y pesaba
@@ -3098,7 +3107,7 @@ export const TOON_SETS = Object.keys(SETS);
 // (ojos, cejas y boca que habla con la voz).
 export type Outfit = { kind?: "jersey" | "tee" | "hero" | "hero_plus" | "armor" | "bowtie" | "necktie" | "pet_collar"; text?: string[]; c1?: string; c2?: string; num?: string; scarf?: boolean; /** quinceañero: sin barba, con granos y aparato */ teen?: boolean };
 const POLE_R = 1.9;   // radio de la vuelta a la farola: de los pies a la farola, con los brazos estirados
-export type Person3D = { shut?: boolean; tug?: boolean; gave?: number; /** le da un manotazo a lo que tiene en la mesita de ese lado (Gestures.punch) */ swat?: number; /** chuta algo que está en el suelo (Contact.ts) */ low?: boolean;  /** lo que dura el plano (solo con `take`) */ bd?: number; /** un gesto que se mueve: a otra manera de hacerlo en la palabra fuerte (Keys.swapKeys) */ swap?: boolean; swapFrom?: boolean; /** poses que se sostienen (Keys.ts): con cuánta boca se calculan, las del gesto anterior y desde cuándo */ hold?: number; holdFrom?: number; holdAt?: number; /** gente de alrededor: cambia de postura con su propio reloj, no con la voz (Keys.asideKeys); es su número */ aside?: number; /** metros que está por encima del suelo (encima de una pila, cogido por el cuello) */ up?: number; /** cuántas veces ha salido ya este gesto en el vídeo y por dónde empieza a variar (Attitudes.ts) */ nth?: number; vs?: number; fromNth?: number; /** ahora habla el otro */ mute?: boolean; /** lo que lleva en la mano sale ahora por primera vez (o la frase lo nombra) */ newProp?: boolean; fx: number; pose: string; mood: string; prop?: string; bt: number; fromBt?: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; pole?: boolean; holds?: boolean; face?: number; outfit?: Outfit;
+export type Person3D = { /** segundos que le faltan para llegar, si va frenando (Gait.braking); después, negativo */ left?: number; /** protagonista de un plano puesto a mano (`setActor`): actúa con la voz, sin cambiar de gesto; `stir`: cuánto cambia de figura quien no es el que cuenta */ firm?: boolean; stir?: number; pin?: boolean; calm?: boolean; /** plano puesto a mano: cuánto se le puede ir la cabeza a un lado (m) */ room?: number; /** y hacia qué lado de la pantalla (Body.inPlace) */ span?: [number, number, number, number]; /** van los dos andando: al mismo paso, cada uno a su manera (Gait.stepOf) */ evenly?: boolean; shut?: boolean; tug?: boolean; gave?: number; /** le da un manotazo a lo que tiene en la mesita de ese lado (Gestures.punch) */ swat?: number; /** chuta algo que está en el suelo (Contact.ts) */ low?: boolean;  /** lo que dura el plano (solo con `take`) */ bd?: number; /** un gesto que se mueve: a otra manera de hacerlo en la palabra fuerte (Keys.swapKeys) */ swap?: boolean; swapFrom?: boolean; /** poses que se sostienen (Keys.ts): con cuánta boca se calculan, las del gesto anterior y desde cuándo */ hold?: number; holdFrom?: number; holdAt?: number; /** gente de alrededor: cambia de postura con su propio reloj, no con la voz (Keys.asideKeys); es su número */ aside?: number; /** metros que está por encima del suelo (encima de una pila, cogido por el cuello) */ up?: number; /** cuántas veces ha salido ya este gesto en el vídeo y por dónde empieza a variar (Attitudes.ts) */ nth?: number; vs?: number; fromMood?: string; fromNth?: number; /** ahora habla el otro */ mute?: boolean; /** lo que lleva en la mano sale ahora por primera vez (o la frase lo nombra) */ newProp?: boolean; fx: number; pose: string; mood: string; prop?: string; bt: number; fromBt?: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; pole?: boolean; holds?: boolean; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; gaitK?: number; pair?: number; gap?: number; /** altura del hombro del otro (m) */ sh?: number; wrap?: number; dz?: number; dy?: number; knock?: number; don?: boolean; fixed?: boolean; turn?: number;
   dir?: number; from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; pauses?: number[]; hat?: string; think?: string; take?: string; belly?: BellySpec; ride?: string; poof?: number; sign?: string; mark?: boolean; pov?: boolean; sides?: { left: string; right: string; talk?: string }; pants?: string; gait?: string; fly?: string };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
@@ -3520,6 +3529,8 @@ export const FOLLOW_HAND = new Set(["flag", "megaphone", "paddle", "mic", "smart
 /** CÓMO SE TUMBA CADA COSA al sujetarla derecha: el perrito va atravesado (no de pie como un palo) y el taco enseña su cara, no el canto. */
 const ON_PALM: Record<string, number> = { cookies: 0.075, sample_tray: 0.062, turkey: 0.112, ham: 0.082, notepad: 0.1, cereal: 0.075, soup: 0.075, mash: 0.075, spaghetti: 0.075, salad: 0.075, kibble: 0.075, pancakes: 0.055, eggs: 0.035, hash_browns: 0.045, cake_slice: 0.055, pie_slice: 0.048, sushi: 0.04, pizza_box: 0.05 };   /* la libreta, por el borde de abajo: los dedos atravesaban la hoja */    // cuánto sube cada plato para quedar encima de la mano (con dedos se veían asomar por en medio de las galletas)
 const PHONE_UP: [number, number, number] = [-0.16, 0, 0.09];
+/** Andando, lo que sigue a la mano iba tumbado como una bandeja (27-12-2026, «He got in the wrong car»: el móvil, una raya negra): derecho y de cara al público, como quien va mirándolo. */
+const WALK_UP: Record<string, [number, number, number]> = { smartphone: PHONE_UP, phone: PHONE_UP, phone_dead: PHONE_UP, card: PHONE_UP, mic: [0.5, 0, 0.1], ruler: [0.4, 0, 0.1], diploma: [0, 0, 0.2] };
 const UP_BASE: Record<string, [number, number, number]> = { hotdog: [0, 0, Math.PI / 2], taco: [0, Math.PI / 2, 0],
   phone_chat: PHONE_UP, phone_call: PHONE_UP, phone_alarm: PHONE_UP, phone_map: PHONE_UP, phone_photo: PHONE_UP, phone_video: PHONE_UP, phone_search: PHONE_UP, phone_shop: PHONE_UP, phone_broke: PHONE_UP, phone_paid: PHONE_UP, phone_love: PHONE_UP,   // la pantalla que cuenta algo, de cara al público (PhoneArt.ts)
   cookies: [0.44, 0, 0], sample_tray: [0.36, 0, 0], turkey: [0.16, 0, 0], ham: [0.16, 0, 0], cereal: [0.42, 0, 0], soup: [0.42, 0, 0], mash: [0.3, 0, 0], spaghetti: [0.36, 0, 0], salad: [0.34, 0, 0], kibble: [0.34, 0, 0], tuna: [0.4, 0, 0], beans: [0.22, 0, 0], pudding: [0.16, 0, 0], noodles: [0.14, 0, 0], pancakes: [0.3, 0, 0], eggs: [0.56, 0, 0], hash_browns: [0.46, 0, 0], cake_slice: [0.3, 0, 0], pie_slice: [0.4, 0, 0], sushi: [0.5, 0, 0], pizza_box: [0.42, 0, 0] };   // plato y bandeja, vencidos hacia el público: con la cámara a la altura de los ojos se veían de canto, una raya negra (24-12-2026)
@@ -3613,13 +3624,15 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
     if (root.userData.bigDuo && fk === 0 && k === 0 && TWO_HANDS.has(String(o.userData.propName))) {   // lo grande que se ofrece a otro (Gestures.DUO.give): en medio de las dos manos, estén donde estén
       const [la, ra] = root.userData.arms as [ArmQ, ArmQ], D = (o.userData.bigD ??= carryOffset(la, ra, o.parent === la.el, o.userData.p0 as THREE.Vector3)) as THREE.Vector3, sc = root.getWorldScale(UP_T).x;
       const m = handWorld(la).add(handWorld(ra)).multiplyScalar(0.5); m.y += D.y * sc; m.z += Math.abs(D.z) * sc; o.position.copy(o.parent!.worldToLocal(m)); }
-    if (head && fk === 0 && k === 0 && ear === 0 && say === 0 && !(picks && bt0 < GRAB_AT + 0.6)) { clearFace(o, head); o.parent!.updateWorldMatrix(true, false); }
+    if (head && fk === 0 && k === 0 && ear === 0 && say === 0 && !(picks && bt0 < GRAB_AT + 0.6) && !(root.userData.walks && ownPlace(o))) { clearFace(o, head); o.parent!.updateWorldMatrix(true, false); }
+    if (has("clean_frame") && head && fk === 0 && k === 0 && ear === 0 && say === 0 && !(picks && bt0 < GRAB_AT + 0.6)) carryClear(o, root, lay, (to) => { reachWith(o, head, to); o.parent!.updateWorldMatrix(true, false); });   // lo que cuelga de la mano no se mete en el suelo (Carry.ts)
     if (o.userData.upright) {
       o.parent!.getWorldQuaternion(UP_P);
       UP_Q.setFromEuler(UP_E.set(b[0] * (1 - fk) - (o.userData.sip ? SIP_TILT * k : 0) - 2.5 * ((o.userData.flipK as number) || 0), b[1], b[2] + JOLT_TILT * wob, "YXZ"));
       o.quaternion.copy(UP_P.invert()).multiply(UP_Q);   // derecho en el mundo, se mueva como se mueva el brazo
       const lift = has("cel_look") ? (ON_PALM[String(o.userData.propName)] ?? 0) * (1 - fk) : 0; if (lift) o.position.add(UP_W.set(0, lift * o.scale.y, 0).applyQuaternion(UP_P));   // apoyado en la palma, no atravesado por ella
     } else if (fk > 0) { o.parent!.getWorldQuaternion(UP_P); UP_Q.identity(); o.quaternion.copy(UP_P.invert()).multiply(UP_Q).slerp(o.userData.q0 as THREE.Quaternion, 1 - fk); }   // en el suelo descansa derecho
+    else if (root.userData.walks && has("clean_frame") && WALK_UP[String(o.userData.propName)] && !((o.userData.earK as number) > 0) && k === 0) { o.parent!.getWorldQuaternion(UP_P); o.quaternion.copy(UP_P.invert()).multiply(UP_Q.setFromEuler(UP_E.set(...WALK_UP[String(o.userData.propName)], "YXZ"))); }
     else if (((o.userData.earK as number) || 0) > 0 && head) {   // MÓVIL A LA OREJA (n.º 6): antes quedaba escondido detrás de la mano y la cabeza
       const ek = o.userData.earK as number; head.updateWorldMatrix(true, false);
       o.getWorldPosition(UP_W); const side = head.worldToLocal(UP_T.copy(UP_W)).x >= 0 ? 1 : -1;
@@ -3781,12 +3794,12 @@ export function settle(p: { pose: string; bt: number; fx?: number; from?: string
   const nod = headNod(p.bt, seed, Math.min(1, open * 1.6)) + (open < 0.05 ? listenNod(p.bt, p.listen) : 0); head.rotation.x += nod; head.userData.quick = nod;
   head.rotation.z += headTilt(p.bt, seed);
   const pd = p as { dist?: number; heading?: number };
-  if (L && R && (p.from === "walk" || p.from === "run") && p.bt < 0.4 && pd.dist !== undefined) {
+  if (L && R && (p.from === "walk" || p.from === "run") && p.bt < 0.4 && pd.dist !== undefined && !(p as { came?: boolean }).came) {   // con la pantalla de serie lo lleva Body.blended, el cuerpo entero
     // 21-12-2026: al llegar ya no salta de la zancada a «de pie» en un fotograma; parte de la zancada en que iba (misma distancia) y se
     // junta en 0,4 s con el cuerpo girando de su rumbo a la postura de quieto
     const run = p.from === "run", w = (() => { const u = p.bt / 0.4; return u * u * (3 - 2 * u); })();
     const rest = [L.hip.rotation.x, R.hip.rotation.x, L.knee.rotation.x, R.knee.rotation.x, body.position.y, body.rotation.y];
-    const gy = gaitLegs(L, R, pd.dist * (run ? 3.5 : WALK_K) + 0.9, run, body.parent?.scale.x ?? 1, (p as { gaitK?: number }).gaitK ?? true);
+    const st = stepOf({ ...p, pose: p.from }), gy = gaitLegs(L, R, cycleOf(pd, t, run, st), run, body.parent?.scale.x ?? 1, (p as { gaitK?: number }).gaitK ?? true, st);
     const g = [L.hip.rotation.x, R.hip.rotation.x, L.knee.rotation.x, R.knee.rotation.x];
     const mix = (x: number, y: number) => x + (y - x) * w;
     L.hip.rotation.x = mix(g[0], rest[0]); R.hip.rotation.x = mix(g[1], rest[1]); L.knee.rotation.x = mix(g[2], rest[2]); R.knee.rotation.x = mix(g[3], rest[3]);
@@ -3887,13 +3900,13 @@ export function waistBelt(k: { mesh: (g: THREE.BufferGeometry, c: number, x: num
 export function flatFoot(knee: THREE.Object3D, ang: number, S: number) {
   let parts = knee.userData.foot as { o: THREE.Object3D; p: THREE.Vector3; rx: number }[] | undefined;
   if (!parts) { parts = knee.children.filter((c) => (c as THREE.Mesh).isMesh && c.position.y < -0.6 * S).map((o) => ({ o, p: o.position.clone(), rx: o.rotation.x })); knee.userData.foot = parts; }
-  const ay = -S + 0.12 * S / 0.36, c = Math.cos(ang), sn = Math.sin(ang);
+  const ay = -S + 0.12 * S / 0.36, c = Math.cos(ang), sn = Math.sin(ang); knee.userData.ang = ang; knee.userData.flat ??= (a: number) => flatFoot(knee, a, S);   // para pasar de un pie a otro (Body.blended)
   for (const f of parts) { const dy = f.p.y - ay, dz = f.p.z; f.o.position.set(f.p.x, ay + dy * c - dz * sn, dy * sn + dz * c); f.o.rotation.x = f.rx + ang; }
 }
 /** Piernas que PISAN (21-12-2026, Luis: «se mueve el suelo debajo… falso movimiento»; ciclo rehecho el 24-12-2026): ver Gait.ts.
  *  Devuelve body.position.y. Mide con tools/foot_skate.mjs. */
 export { WALK_K } from "./Gait";
-export const gaitLegs = (L: Leg, R: Leg, cyc: number, run: boolean, scale: number, travel: boolean | number) => gait(L, R, cyc, run, scale, travel, flatFoot);
+export const gaitLegs = (L: Leg, R: Leg, cyc: number, run: boolean, scale: number, travel: boolean | number, st?: Step) => gait(L, R, cyc, run, scale, travel, flatFoot, st);
 /** Piernas en la dirección en que anda (21-12-2026, Luis: «falso movimiento»): el cuerpo va girado 3/4 hacia la cámara (`cheat3q`) pero
  *  avanza hacia `heading`; si las piernas balanceaban en la dirección del cuerpo, cada pisada resbalaba de lado (hasta 29° de desvío).
  *  Las caderas giran lo que falta (orden YXZ: primero el giro, luego el balanceo) y los pies pisan en la línea del recorrido. */
@@ -4333,8 +4346,8 @@ function buildEarl3D(k: Kit) {
     const r = alive(rigFor(p, t), p, t, open);
     const kk = gesture(p.bt, t, p.from);
     if (run || walk) {
-      const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : WALK_K) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
-      const gy = gaitLegs(L, R, cyc, run, root.scale.x, p.dist !== undefined && (p.gaitK ?? 1)); legsToTravel(L.hip, R.hip, p); void a;   // pies que pisan sin resbalar (21-12-2026)
+      const st = stepOf(p), cyc = cycleOf(p, t, run, st), a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
+      const gy = gaitLegs(L, R, cyc, run, root.scale.x, p.dist !== undefined && (p.gaitK ?? 1), st); legsToTravel(L.hip, R.hip, p); void a;   // pies que pisan sin resbalar (21-12-2026)
       const aa = run ? 1.0 : 0.6; LA.sh.rotation.set(-aa * s1, 0, 0); RA.sh.rotation.set(aa * s1, 0, 0);
       if (has("clay_depth")) strideArms(LA, RA, run, s1);
       else LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
@@ -4527,8 +4540,8 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     const r = alive(rigFor(p, t), p, t, open);
     const kk = gesture(p.bt, t, p.from);
     if (run || walk) {
-      const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : WALK_K) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
-      const gy = gaitLegs(L, R, cyc, run, root.scale.x, p.dist !== undefined && (p.gaitK ?? 1)); legsToTravel(L.hip, R.hip, p); void a;   // pies que pisan sin resbalar (21-12-2026)
+      const st = stepOf(p), cyc = cycleOf(p, t, run, st), a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
+      const gy = gaitLegs(L, R, cyc, run, root.scale.x, p.dist !== undefined && (p.gaitK ?? 1), st); legsToTravel(L.hip, R.hip, p); void a;   // pies que pisan sin resbalar (21-12-2026)
       const aa = run ? 1.0 : 0.6; LA.sh.rotation.set(-aa * s1, 0, 0); RA.sh.rotation.set(aa * s1, 0, 0);
       if (has("clay_depth")) strideArms(LA, RA, run, s1);
       else LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
@@ -4658,8 +4671,8 @@ function buildGary3D(k: Kit) {
     const r = alive(rigFor(p, t), p, t, open);
     const kk = gesture(p.bt, t, p.from);
     if (run || walk) {
-      const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : WALK_K) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
-      const gy = gaitLegs(L, R, cyc, run, root.scale.x, p.dist !== undefined && (p.gaitK ?? 1)); legsToTravel(L.hip, R.hip, p); void a;   // pies que pisan sin resbalar (21-12-2026)
+      const st = stepOf(p), cyc = cycleOf(p, t, run, st), a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
+      const gy = gaitLegs(L, R, cyc, run, root.scale.x, p.dist !== undefined && (p.gaitK ?? 1), st); legsToTravel(L.hip, R.hip, p); void a;   // pies que pisan sin resbalar (21-12-2026)
       const aa = run ? 1.0 : 0.6; LA.sh.rotation.set(-aa * s1, 0, 0); RA.sh.rotation.set(aa * s1, 0, 0); LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
       body.position.y = gy; body.rotation.z = 0; torso.rotation.z = (run ? 0.025 : 0.05) * Math.sin(cyc);   /* vaivén de cadera y vuelo en la carrera (19-12-2026) */ torso.rotation.x = (run ? 0.3 : 0.02) + 0.09 * Math.abs(Math.sin(cyc));   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
     } else {
@@ -4937,8 +4950,8 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec, bare = false) {   //
     body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? cheat3q(p.heading ?? -Math.PI / 2.4) : (p.turn ?? -0.12) - 0.1 * Math.sin(t * 0.6 + who.length);   // mira un poco hacia Earl
     const r = alive(rigFor(p, t), p, t, open), kk = gesture(p.bt, t, p.from);
     if (run || walk) {
-      const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : WALK_K) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
-      const gy = gaitLegs(L, R, cyc, run, root.scale.x, p.dist !== undefined && (p.gaitK ?? 1)); legsToTravel(L.hip, R.hip, p); void a;   // pies que pisan sin resbalar (21-12-2026)
+      const st = stepOf(p), cyc = cycleOf(p, t, run, st), a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
+      const gy = gaitLegs(L, R, cyc, run, root.scale.x, p.dist !== undefined && (p.gaitK ?? 1), st); legsToTravel(L.hip, R.hip, p); void a;   // pies que pisan sin resbalar (21-12-2026)
       const aa = run ? 1.0 : 0.6; LA.sh.rotation.set(-aa * s1, 0, 0); RA.sh.rotation.set(aa * s1, 0, 0);
       if (has("clay_depth")) strideArms(LA, RA, run, s1); else LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
       body.position.y = gy; body.rotation.z = 0; torso.rotation.z = (run ? 0.025 : 0.05) * Math.sin(cyc);   /* vaivén de cadera y vuelo en la carrera (19-12-2026) */ torso.rotation.x = (run ? 0.3 : 0.02) + 0.09 * Math.abs(Math.sin(cyc));   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
@@ -6165,17 +6178,17 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
         trav.X = w1.X; trav.Z = w1.Z;
         hero = done ? { ...person, pose: "fall", bt: tf, heading: trav.heading } : { ...person, pose: "run", heading: trav.heading, dist: trav.dist };
       } else {
-        hero = { ...person, heading: trav.heading, dist: trav.dist, gaitK: trav.gaitK, pose: trav.arrived && !person.path ? person.pose : done ? "stand" : person.pose === "run" ? "run" : "walk" };
-        if (done) hero = { ...hero, bt: person.bt - trav.tArrive, from: person.pose === "run" ? "run" : "walk" };   // al llegar se asienta (settle)
+        hero = { ...person, heading: trav.heading, dist: trav.dist, gaitK: trav.gaitK, left: trav.left, pose: trav.arrived && !person.path ? person.pose : done ? "stand" : person.pose === "run" ? "run" : "walk" };
+        if (done) hero = { ...hero, bt: person.bt - trav.tArrive, from: person.pose === "run" ? "run" : "walk", fromMood: undefined };   // al llegar se asienta (settle)
       }
     }
     // el acompañante también puede andar (path en su gráfico): hacia Earl/Rocco, irse al fondo…
     const roomT2 = roomT;
     const trav2 = person2 && pair && (person2.path || person2.dir) && !insert ? travelWorld(b.name, { ...person2, dur: person2.dur ?? bd }, person?.size ?? size, shot, roomT2, obst) : null;
     // dónde va a pararse quien anda, si llega antes del corte: lo que estorbe allí se quita desde el principio del plano, no al llegar (26-12-2026: la vecina desaparecía justo cuando él se ponía a su lado)
-    const goalOf = (q: Person3D | null | undefined, tr: { arrived: boolean } | null) => { if (!q?.path || !tr || tr.arrived || !has("cel_look")) return null; const g = travelWorld(b.name, { ...q, dur: q.dur ?? bd, bt: bd }, person?.size ?? size, shot, roomT, obst); return g?.arrived ? { X: g.X, Z: g.Z } : null; }, goal = goalOf(person, trav), goal2 = goalOf(person2, trav2);
+    const goalOf = (q: Person3D | null | undefined, tr: { arrived: boolean } | null) => { if (!q?.path || !tr || tr.arrived || !has("cel_look")) return null; const g = travelWorld(b.name, { ...q, dur: q.dur ?? bd, bt: bd }, person?.size ?? size, shot, roomT, obst); return g && (g.arrived || (g.u ?? 0) > 0.93) ? { X: g.X, Z: g.Z } : null; /* casi: el corte lo pilla frenando */ }, goal = goalOf(person, trav), goal2 = goalOf(person2, trav2);
     let mate = person2?.take ? { ...person2, bd } : person2;
-    if (person2 && trav2) { w2 = { X: trav2.X, Z: trav2.Z }; mate = { ...person2, heading: trav2.heading, dist: trav2.dist, gaitK: trav2.gaitK, pose: trav2.arrived && person2.path ? "stand" : person2.pose === "run" ? "run" : "walk" }; }
+    if (person2 && trav2) { w2 = { X: trav2.X, Z: trav2.Z }; mate = { ...person2, heading: trav2.heading, dist: trav2.dist, gaitK: trav2.gaitK, left: trav2.left, pose: trav2.arrived && person2.path ? "stand" : person2.pose === "run" ? "run" : "walk", ...(has("clean_frame") && trav2.arrived && person2.path ? { bt: person2.bt - trav2.tArrive, from: person2.pose === "run" ? "run" : "walk" } : {}) }; }   // también él se asienta al llegar: se quedaba de pie en un fotograma
     // 21-12-2026 (Luis: «de repente aparecen dos personajes uno encima de otro»): al andar los dos (`walk`/`path`) los límites de la sala
     // podían llevarlos al MISMO punto (pasillo: los dos acababan en el centro, fundidos). Nunca a menos de PAIR_GAP, anden o no.
     if (w1 && w2 && hero && mate) { const sd = Math.sign(w2.X - w1.X) || 1; hero = { ...hero, pair: sd }; mate = { ...mate, pair: -sd }; }
@@ -6322,7 +6335,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       { const [tz, tx] = flyTilt(fly, hero.bt, t); e3.root.rotation.z = tz; e3.root.rotation.x = tx; }
       jets?.update(!!fly && hero.outfit?.kind === "armor", fly, hero.bt, t);   // el superhéroe vuela sin sopladores: con su capa (24-12-2026)
       if (person?.ride) ride?.update(!insert, w1.X, w1.Z, ride.push ? pushYaw : rideKind === "clothes_car" || rideKind === "car" ? CAR_YAW : rideKind === "jetski" ? (posed.turn ?? 0) : moving ? (hero.heading ?? 0) : (posed.turn ?? 0), hero.dist ?? t * (moving ? 3 : 0), t, moving);
-      stepDust.update(!insert && (!ride || !!ride.push) && moving, w1.X, w1.Z, hero.heading ?? Math.PI / 2, hero.pose === "run", t);
+      const dusty = has("clean_frame") && trav && person && !person.ride ? { ...person, dist: trav.dist } : null;   // el polvo, donde y cuando pisa (Cartoon.buildStepDust)
+      stepDust.update(!insert && (!ride || !!ride.push) && (moving || !!dusty && trav!.arrived), w1.X, w1.Z, trav?.heading ?? hero.heading ?? Math.PI / 2, (dusty ?? hero).pose === "run", t, dusty ? { c: cycleOf(dusty, t, dusty.pose === "run", stepOf(dusty)), K: (dusty.pose === "run" ? RUN_K : WALK_K) * (trav!.gaitK ?? 1), v: trav!.v ?? 1, after: trav!.arrived ? person!.bt - trav!.tArrive : 0, stomp: ((dusty as { mood0?: string }).mood0 ?? dusty.mood) === "angry" } : undefined);
       speed?.update(!insert && (!ride || !!ride.push) && hero.pose === "run", w1.X, w1.Z, hero.heading ?? Math.PI / 2, hero.bt, t);
       const pu = hero.poof ?? (stS && stS.def === STAGES.powerup && stS.step.n === "transform" ? stS.sbt : -1);
       poof.update(!insert && pu >= 0, w1.X, w1.Z, pu);
@@ -6876,4 +6890,4 @@ export function checkAllSets(only?: string[]): { name: string; error: string }[]
   });
 }
 /** Solo para pruebas en Node (tools/foot_skate.mjs): construir un personaje y posarlo sin navegador. */
-export const __rigTest = { stageActor, signSide, rimLight, buildCaricature, POSES: Object.keys(RIG), buildFamily3D, buildGary3D, buildRocco3D, Kit, buildEarl3D, makePost, renderCavity, setStudio, setLook, OUTSET, SETS, camDef, fitPerson, personWorld, poseCamera, pairWorld, frameCast, punchIn, RACCOON_FAMILY, buildCast2, ROOMS, shotFor: shotPick, backdrop, fullShot, faceless, crowdView, crowdFolk, crowdKind, crowdMaker, buildCrowd };
+export const __rigTest = { setActor, stageActor, signSide, rimLight, buildCaricature, POSES: Object.keys(RIG), buildFamily3D, buildGary3D, buildRocco3D, Kit, buildEarl3D, makePost, renderCavity, setStudio, setLook, OUTSET, SETS, camDef, fitPerson, personWorld, poseCamera, pairWorld, frameCast, punchIn, RACCOON_FAMILY, buildCast2, ROOMS, shotFor: shotPick, backdrop, fullShot, faceless, crowdView, crowdFolk, crowdKind, crowdMaker, buildCrowd };

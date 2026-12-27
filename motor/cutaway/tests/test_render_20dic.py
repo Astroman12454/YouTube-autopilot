@@ -188,7 +188,7 @@ def test_arrival_blends_from_the_stride_and_arms_relax():
     """21-12-2026: al llegar corriendo pasaba de la zancada a «de pie» en un fotograma; los brazos en reposo colgaban rectos."""
     i = TOON.index("export function settle(")
     body = TOON[i:TOON.index("\n}\n", i)]
-    assert "gaitLegs(L, R, pd.dist" in body and "body.rotation.x += (run ? 0.28 : 0.06) * (1 - w)" in body
+    assert "gaitLegs(L, R, cycleOf(pd, t, run, st)" in body and "body.rotation.x += (run ? 0.28 : 0.06) * (1 - w)" in body
     assert TOON.count("relaxArms(LA, RA, r, kk);") == 4
 
 

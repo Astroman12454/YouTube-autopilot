@@ -11,7 +11,7 @@ const [propsPath, outDir, every = "8", range = ""] = process.argv.slice(2);
 const inputProps = JSON.parse(readFileSync(propsPath, "utf8"));
 mkdirSync(outDir, { recursive: true });
 await previewFolder(async (temp) => {
-  const serveUrl = await bundle({ outDir: temp, entryPoint: path.resolve("src/index.ts") });
+  const serveUrl = process.env.STRIP_BUNDLE /* un paquete ya hecho */ || await bundle({ outDir: temp, entryPoint: path.resolve("src/index.ts") });
   const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || null;
   const chromiumOptions = { gl: "swangle" };
   const composition = await selectComposition({ serveUrl, id: "Episode", inputProps, browserExecutable, chromiumOptions });

@@ -2,7 +2,7 @@
 aprobada y el render se cayó en «Hoja de planos aprobada para esta versión»).
 
 Uso: python scripts/dev/prod_busy.py [ruta a episodes/_produced.json]
-Sale con 1 (y lista los episodios) si hay alguno de hoy o de anoche en «queued»/«rendering»: entonces no se tocan los gráficos del
+Sale con 1 (y lista los episodios) si hay alguno de hoy, de anoche o de mañana en «queued»/«rendering»: entonces no se tocan los gráficos del
 motor (cutaway/render/src, shots.py, timeline.py, locations.py) ni se sincroniza ORYNAX. Sale con 0 si no hay ninguno.
 """
 from __future__ import annotations
@@ -21,7 +21,7 @@ def busy(path: Path, now: dt.datetime | None = None) -> list[str]:
         now = now or dt.datetime.now(ZoneInfo("Europe/Madrid"))
     except Exception:   # noqa: BLE001
         now = now or dt.datetime.now()
-    days = {now.date().isoformat(), (now.date() - dt.timedelta(days=1)).isoformat()}
+    days = {(now.date() + dt.timedelta(days=n)).isoformat() for n in (-1, 0, 1)}   # también los de mañana: desde el 27-12-2026 se hacen la víspera
     try:
         d = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):

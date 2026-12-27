@@ -8,6 +8,7 @@ import { HANDS, type Grip } from "./Limbs";
 import { cloneRig, crownGeo, fireworks, bolts, earSteam, iceBlock, skeleton, spirit, tintActor, wingGeo } from "./CelFx";
 import { has } from "./upgrades";
 import { fine } from "./Hd";
+import { RUN_BETA, WALK_BETA } from "./Gait";
 import { noise } from "./Natural";
 import { TAKE_OUT, TAKE_PREP, takeTimes } from "./Keys";
 import { buildHats, skullOf } from "./Hats";
@@ -900,7 +901,13 @@ export function buildBirds(scene: THREE.Scene) {
 /** Polvo de los pasos: una nubecita en cada pisada al andar o correr, que se queda atrás y se deshace. */
 export function buildStepDust(scene: THREE.Scene) {
   const m = puffMat(0xe9dfcd); const puffs = [...Array(4)].map((_, i) => { const b = new THREE.Mesh(cloudShape(i), m); b.visible = false; b.userData.air = true; scene.add(b); return b; });
-  return { update(on: boolean, X: number, Z: number, heading: number, run: boolean, t: number) {
+  return { update(on: boolean, X: number, Z: number, heading: number, run: boolean, t: number, g?: { c: number; K: number; v: number; after: number; stomp?: boolean }) {
+    if (g) {   // CADA NUBE, DE UNA PISADA (27-12-2026): salían a ritmo de reloj, andando también por la moqueta. Corriendo, detrás del pie que empuja; andando, solo a pisotones; y se quedan donde nacen
+      const off = run ? 2 * Math.PI * RUN_BETA : 0, n0 = Math.floor((g.c - off) / Math.PI - 0.5), D = (Math.PI * (run ? RUN_BETA : WALK_BETA)) / g.K;
+      puffs.forEach((b, i) => { const n = n0 - i, gone = (g.c - off - (n + 0.5) * Math.PI) / g.K, u = (gone / g.v + g.after) / (run ? 0.5 : 0.4); b.visible = on && (run || !!g.stomp) && n >= 0 && u >= 0 && u < 1; if (!b.visible) return;
+        const side = n % 2 ? 0.1 : -0.1, s = (run ? 0.3 : 0.17) * (0.8 + 0.4 * rnd(n, 3)) * puffScale(u), far = gone + (run ? D + 0.06 : -D + 0.1); b.visible = s > 0.01;
+        b.position.set(X - Math.sin(heading) * far + Math.cos(heading) * side, 0.05 + (run ? 0.2 : 0.08) * u, Z - Math.cos(heading) * far - Math.sin(heading) * side); b.rotation.set(0, heading + Math.PI / 2, 0.5 * (rnd(n, 9) - 0.5)); b.scale.setScalar(Math.max(0.01, s)); });
+      return; }
     const p = run ? 0.2 : 0.3, v = run ? 3.4 : 1.3;
     puffs.forEach((b, i) => { b.visible = on; if (!on) return; const tk = Math.floor(t / p) * p - i * p, age = t - tk, life = run ? 0.55 : 0.45, u = age / life;
       if (u >= 1) { b.visible = false; return; }

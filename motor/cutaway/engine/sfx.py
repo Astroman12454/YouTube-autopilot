@@ -562,29 +562,87 @@ def _rec_hit(name: str, synth: np.ndarray, seed: int) -> np.ndarray:
 
 
 STEP_K, STEP_MS, STEP_RAMP, WALK_BRISK, SCREEN_M = {"walk": 6.0, "run": 3.5}, {"walk": 1.3, "run": 3.4, "waddle": 0.8}, 0.25, 2.3, 3.1   # = Gait.ts (rad/m) y travelWorld
+STEP_PH, STOP_S = 0.9, {"walk": 0.24, "run": 0.36}   # = Gait.cycleOf (por dónde empieza el ciclo) y Gait.STOP_WALK / STOP_RUN
 FALL_AT = 0.38   # s: cuándo da con la espalda en el suelo (= Gestures.ts)
 
 
-def step_times(pose: str, stop: float, h: dict | None = None, dur: float = 0.0) -> list[float]:
-    """Instantes (s del beat) en que cada pie TOCA el suelo, calculados con el mismo andar que se ve (24-12-2026: los pasos sonaban a ritmo
-    fijo desde 0,08 s y no coincidían con los pies; con el paso apretado, menos). Medio ciclo = un paso; arranca en STEP_RAMP."""
-    h = h or {}
+# Cada ánimo, su paso (27-12-2026; = v y k de Gait.WALKS y Gait.RUNS): lo deprisa que va y lo cortos que son los pasos. El que no está, como el normal
+STEP_MOOD = {"walk": {"happy": (1.05, 0.94), "smug": (0.92, 0.86), "angry": (1.25, 1.02), "sad": (0.72, 1.12), "scared": (0.8, 1.55), "stoned": (0.8, 0.88), "evil": (0.8, 0.98)},
+             "run": {"happy": (1, 0.86), "scared": (1.08, 1.24), "angry": (1.05, 1.04), "sad": (0.78, 1.08), "smug": (0.8, 1.02), "stoned": (0.88, 0.9), "evil": (0.95, 1.25)}}
+STEP_AS = {"love": "happy", "cry": "sad", "bored": "sad", "shock": "scared", "disgust": "angry"}
+STEP_LOUD = {"angry": 1.5, "scared": 0.5, "evil": 0.5, "sad": 0.8}   # a pisotones, de puntillas, a escondidas, arrastrando los pies
+
+
+def _both_go(b: dict) -> bool:
+    """Van dos andando o corriendo en el mismo plano."""
+    g = b.get("graphic")
+    return sum(isinstance(x, dict) and x.get("type") == "mascot" and x.get("pose") in ("walk", "run") for x in (g if isinstance(g, list) else [g])) > 1
+
+
+def _go(pose: str, h: dict, dur: float, even: bool) -> tuple[float, float, float, float]:
+    """(radianes por metro, m/s, metros hasta donde se para o 0, segundos que tarda en frenar) = travelWorld."""
     walk = pose == "walk"
     k, v = STEP_K["walk" if walk else "run"], STEP_MS["waddle" if walk and h.get("gait") == "waddle" else "walk" if walk else "run"]
+    if h and not h.get("gait") and not h.get("ride"):   # sin ánimo en el guion, InfoScene pone «smug»; `even`: van dos andando, al mismo paso
+        m = str(h.get("mood") or "smug")
+        kv, kk = STEP_MOOD["walk" if walk else "run"].get(STEP_AS.get(m, m), (1, 1))
+        k, v = k * kk, v * (1 if even else kv)
+    base = v
     pts = [(float(q[0]), float(q[1]) if len(q) > 1 and q[1] is not None else 0.0) for q in h.get("path") or [] if isinstance(q, (list, tuple)) and q]
     length = sum(math.hypot((b[0] - a[0]) * SCREEN_M, b[1] - a[1]) for a, b in zip(pts, pts[1:]))
     if walk and length and h.get("gait") != "waddle" and dur:
         v = min(WALK_BRISK, max(v, length / max(0.5, dur - 0.15)))
-        k *= math.sqrt(STEP_MS["walk"] / v) if v > STEP_MS["walk"] else 1.0
+        k *= math.sqrt(base / v) if v > base else 1.0
+    elif not walk and length and dur and v < STEP_MS["run"] and not h.get("ride"):
+        v = min(STEP_MS["run"], max(v, length / max(0.5, dur - 0.15)))
+    end = STOP_S["walk" if walk else "run"]
+    return k, v, length, end if pose != "fall" and not h.get("ride") and length > v * (STEP_RAMP + end) / 2 else 0.0
+
+
+def arrive_time(pose: str, h: dict, dur: float = 0.0, even: bool = False) -> float | None:
+    """Segundo en que llega a donde va (o None si no va a ningún sitio)."""
+    _, v, length, end = _go(pose, h, dur, even)
+    return length / v + (STEP_RAMP + end) / 2 if length else None
+
+
+def step_times(pose: str, stop: float, h: dict | None = None, dur: float = 0.0, even: bool = False) -> list[float]:
+    """Instantes (s del beat) en que cada pie TOCA el suelo, calculados con el mismo andar que se ve (24-12-2026: los pasos sonaban a ritmo
+    fijo desde 0,08 s y no coincidían con los pies; con el paso apretado, menos). Medio ciclo = un paso; arranca en STEP_RAMP y, al llegar, frena.
+    27-12-2026: sonaban 0,15 s tarde andando y 0,1 corriendo (faltaba STEP_PH, por dónde va el ciclo al arrancar)."""
+    k, v, length, end = _go(pose, h or {}, dur, even)
     if length:
-        stop = min(stop, length / v + STEP_RAMP / 2 + 0.05)
+        stop = min(stop, length / v + (STEP_RAMP + end) / 2 + 0.05)
     out: list[float] = []
+    n = 0
     while True:
-        d = (len(out) + 0.5) * math.pi / k
-        t = math.sqrt(2 * STEP_RAMP * d / v) if d < v * STEP_RAMP / 2 else d / v + STEP_RAMP / 2
+        d = ((n + 0.5) * math.pi - STEP_PH) / k
+        n += 1
+        if length and d > length:
+            return out
+        if d < v * STEP_RAMP / 2:
+            t = math.sqrt(2 * STEP_RAMP * d / v)
+        elif end and d > length - v * end / 2:
+            t = length / v + (STEP_RAMP + end) / 2 - math.sqrt(2 * end * (length - d) / v)
+        else:
+            t = d / v + STEP_RAMP / 2
         if t >= stop:
             return out
         out.append(t)
+
+
+def stroll_times(far: float, span: float, pose: str, mood: str = "neutral", first: bool = False, last: bool = True) -> list[float]:
+    """Las pisadas de un actor con la actuación escrita (`seq` con `to`): anda `far` metros en `span` segundos (= Gait.stroll). `first`/`last`: arranca o frena."""
+    kind = "walk" if pose == "walk" else "run"
+    kv, kk = STEP_MOOD[kind].get(STEP_AS.get(mood, mood), (1, 1))
+    r0, r1 = min(0.22, span * 0.25) if first else 0.0, min(STOP_S[kind], span * 0.3) if last else 0.0
+    top = far / max(0.05, span - (r0 + r1) / 2)
+    k = STEP_K[kind] * kk * min(1.5 if kind == "walk" else 1.9, max(0.7 if kind == "walk" else 0.8, math.sqrt(STEP_MS[kind] * kv / max(0.2, top))))
+    out: list[float] = []
+    n = 0
+    while (d := ((n + 0.5) * math.pi - STEP_PH) / k) < far:
+        n += 1
+        out.append(math.sqrt(2 * r0 * d / top) if d < top * r0 / 2 else span - math.sqrt(2 * r1 * (far - d) / top) if d > far - top * r1 / 2 else d / top + r0 / 2)
+    return out
 
 
 STEP_HZ = {"walk": 2.5, "run": 3.8}   # pasos por segundo = cadencia de Toon3D (WALK_K 6,0 y 3,5 rad/m a 1,3 y 3,4 m/s; 21-12-2026)
@@ -739,13 +797,18 @@ def _toon_foley(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[f
                 stop = z - 0.05
                 if h.get("path") and h.get("move_s"):
                     stop = min(stop, a + float(h["move_s"]))
-            for j, tt in enumerate(step_times(str(pose), stop - a, h, float(h.get("dur") or z - a))):
+            mo = str(h.get("mood") or "")
+            loud = STEP_LOUD.get(STEP_AS.get(mo, mo), 1.0)
+            for j, tt in enumerate(step_times(str(pose), stop - a, h, float(h.get("dur") or z - a), _both_go(b))):
                 t = a + tt
                 x = sfx_lib.hit(surf, seed + j, 0.9)
                 if x is None:
                     break
-                _place(buf, x, start + t, 0.10 if pose == "walk" else 0.13, pan=0.12 * (1 if j % 2 else -1))
+                _place(buf, x, start + t, (0.10 if pose == "walk" else 0.13) * loud, pan=0.12 * (1 if j % 2 else -1))
                 done.append((round(start + t, 2), surf))
+            there = arrive_time("run", h, float(h.get("dur") or z - a), _both_go(b)) if pose == "run" and not h.get("ride") else None
+            if there is not None and a + there < z:   # frena
+                _hits(buf, done, [("skid", a + there - 0.3, 0.15)], seed, start)
             if pose == "fall":
                 _hits(buf, done, [("skid", stop, 0.22), (thud, min(stop + FALL_AT, z - 0.05), 0.34)], seed, start)
         elif pose == "fall":

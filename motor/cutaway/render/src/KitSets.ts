@@ -26,6 +26,7 @@ import { frondGeo, leafShape, puff, puffGeo, rockGeo } from "./FxShapes";
 import { anyCar, buildCar } from "./Cars";
 import { snowCaps } from "./Snow";
 import { ownMode } from "./Sky";
+import { stroll } from "./Gait";
 import * as PC from "./Pieces";
 import * as PS from "./Pieces2";
 import * as PZ from "./Pieces3";
@@ -592,15 +593,17 @@ const LOOSE = new Set(["lie", "faint", "fall", "dead", "sleep", "jump", "hang", 
 function put(A: O, k: O, p: O, who: string, o: O, s = 1, x = 0, y = 0, z = 0, ry = 0): { q: O; e: { root: O; run: (t: number) => void } } | null {
   if (!A.setActor || !k.s) return null; const q = k.group(x, y, z, p); q.rotation.y = ry; q.scale.setScalar(s); const e = A.setActor(k, who, o); if (!e) return null; e.root.removeFromParent(); q.add(e.root); e.run(0); k.ups.push((t: number) => e.run(t)); return { q, e };
 }
+const isGo = (s?: O | null) => s?.pose === "walk" || s?.pose === "run";
 /** LA ACTUACIÓN DE QUIEN HACE DE PIEZA (26-12-2026, recreaciones con planos de cuatro segundos en los que pasan varias cosas): `seq` = [{t, pose, mood, prop, take, hat, talk, to: [x, z], ry, y, T}…], en segundos desde
  *  que entra el plano. Cada paso sale del gesto anterior; con `to` va andando hasta ese punto (pisando de verdad: `dist`), y `y` lo sube o lo baja (una cama que bota, un agujero). */
 function play(k: O, g: O, q: O, e: { run: (t: number, a?: O) => void }, x: number, z: number, ry: number, o: O, R: O | null = null) {
   const S = o.seq as O[], sm = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); }, spot: number[][] = [[x, z, ry, o.y ?? 0]];
   S.forEach((s, i) => { const [a, b, r, h] = spot[i], to = s.to ?? [a, b], dx = to[0] - a, dz = to[1] - b, go = Math.hypot(dx, dz) > 0.05; spot.push([to[0], to[1], s.ry ?? (go && (s.pose === "walk" || s.pose === "run") ? Math.atan2(dx, dz) * 0.86 : r), s.y ?? h]); });
   const lean: number[][] = [[o.rx ?? 0, o.rz ?? 0]]; S.forEach((s, i) => lean.push([s.rx ?? lean[i][0], s.rz ?? lean[i][1]]));
-  g.userData.near = true; k.ups.push((t: number) => { const u = Math.max(0, BEAT.bt), at = S.map((s) => when(s.t)) /* `t`: segundos, o la palabra de `marks` («m1+0.2») */; let i = 0; while (i + 1 < S.length && u >= at[i + 1]) i++; const s = S[i], v = u - at[i], A = spot[i], B = spot[i + 1], T = Math.max(0.05, s.T ?? (at[i + 1] ?? at[i] + 1) - at[i]), w = Math.min(1, v / T), foot = s.pose === "walk" || s.pose === "run", e1 = foot ? w : sm(w), turn = sm(v / 0.22);
-    g.position.x = A[0] + (B[0] - A[0]) * e1; g.position.z = A[1] + (B[1] - A[1]) * e1; let d = B[2] - A[2]; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; g.rotation.y = A[2] + d * turn; q.position.y = A[3] + (B[3] - A[3]) * e1; const p = i ? S[i - 1] : null; if (R) { const la = lean[i], lb = lean[i + 1]; R.rotation.set(la[0] + (lb[0] - la[0]) * e1, 0, la[1] + (lb[1] - la[1]) * e1 + (s.spin ?? 0) * v); }
-    e.run(t, { ...s, bt: v + (i ? 0 : o.lead ?? 0.3), ...(foot ? { dist: Math.hypot(B[0] - A[0], B[1] - A[1]) * w } : {}), ...(p ? { from: p.pose, fromBt: u - at[i - 1] } : {}) }); });
+  g.userData.near = true; k.ups.push((t: number) => { const u = Math.max(0, BEAT.bt), at = S.map((s) => when(s.t)) /* `t`: segundos, o la palabra de `marks` («m1+0.2») */; let i = 0; while (i + 1 < S.length && u >= at[i + 1]) i++; const s = S[i], v = u - at[i], A = spot[i], B = spot[i + 1], T = Math.max(0.05, s.T ?? (at[i + 1] ?? at[i] + 1) - at[i]), w = Math.min(1, v / T), foot = isGo(s), far = Math.hypot(B[0] - A[0], B[1] - A[1]), trip = foot && far > 0.05 && has("clean_frame") ? stroll(far, T, v, s, i > 0 && !isGo(S[i - 1]) /* si el plano entra con él andando, ya viene andando */, !isGo(S[i + 1])) : null, e1 = trip ? trip.w : foot ? w : sm(w), turn = sm(v / 0.22);
+    g.position.x = A[0] + (B[0] - A[0]) * e1; g.position.z = A[1] + (B[1] - A[1]) * e1; let d = B[2] - A[2]; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; g.rotation.y = A[2] + d * turn; q.position.y = A[3] + (B[3] - A[3]) * e1; const p = i ? S[i - 1] : null, was = i ? spot[i - 1] : A, d0 = Math.hypot(A[0] - was[0], A[1] - was[1]), T0 = p ? Math.max(0.05, p.T ?? at[i] - at[i - 1]) : 1, end = p && !foot && isGo(p) && d0 > 0.05 && has("clean_frame") ? stroll(d0, T0, T0, p, i > 1 && !isGo(S[i - 2]), true) : null, came = end ? { dist: end.dist, gaitK: end.gaitK, left: end.left === undefined ? undefined : -v } : {};   // acaba de llegar: se asienta desde la última zancada
+    if (R) { const la = lean[i], lb = lean[i + 1]; R.rotation.set(la[0] + (lb[0] - la[0]) * e1, 0, la[1] + (lb[1] - la[1]) * e1 + (s.spin ?? 0) * v); }
+    e.run(t, { ...s, bt: v + (i ? 0 : o.lead ?? 0.3), ...(trip ? { dist: trip.dist, gaitK: trip.gaitK, left: trip.left } : foot ? { dist: far * w } : came), ...(p ? { from: p.pose, fromBt: u - at[i - 1], fromMood: p.mood ?? o.mood } : {}) }); });
 }
 /** Los colores escritos en el sitio («#c8414a») pasan a número. */
 const nums = (o: O): O => Object.fromEntries(Object.entries(o).map(([n, v]) => [n, typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v) ? parseInt(v.slice(1), 16) : v]));

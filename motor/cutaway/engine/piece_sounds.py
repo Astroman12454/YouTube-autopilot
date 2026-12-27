@@ -621,12 +621,21 @@ def scratch(seed: int) -> np.ndarray:
     k = int(0.004 * SR); x = np.convolve(x, np.hanning(max(3, k // 12)) / np.hanning(max(3, k // 12)).sum(), "same"); return _norm(np.tanh(1.6 * x))
 
 
+def _step(name: str):
+    def f(seed: int) -> np.ndarray:
+        from . import sfx_lib
+        x = sfx_lib.hit(name, seed, 0.9)
+        return x if x is not None else np.zeros(1)
+    return f
+
+
+STEPS = {True: ("step_wood", "step_tile"), False: ("step_gravel", "step_grass")}   # dentro y fuera (= sfx.py, los del protagonista)
 HIT_SYNTH = {"clink": clink, "clatter": clatter, "hammer": hammer, "creak": creak, "thud": thud, "collapse": collapse, "quake": quake, "glass": glass, "crash": crash, "wood_crash": wood_crash,
        "car_crash": car_crash, "pop": pop, "clunk": clunk, "lid": lid, "clang": clang, "slam": slam, "strike": strike, "flame": flame, "rip": rip, "tape": tape, "crumple": crumple,
        "zipper": zipper, "burp": burp, "tv_on": tv_on, "tv_off": tv_off, "power_down": power_down, "power_up": power_up, "zap": zap, "ding": ding, "shop_bell": shop_bell, "beep2": beep2,
        "wrong": wrong, "cash": cash, "horn": horn, "speaker": speaker, "slide_open": slide_open, "shutter": shutter, "bells": bells, "fall_whistle": fall_whistle, "flop": flop,
        "salt": salt, "bark": bark, "boing": boing, "gasp": gasp, "sparkle": S.sparkle, "splash": lambda s: _norm(S.splash(s)), "whoosh": lambda s: _norm(S.whoosh(s, 0.45)), "gavel": lambda s: _norm(S.knock(s)), "jingle": jingle, "feedback": feedback, "stretch": stretch,
-       "crunch": lambda seed: _foley("crunch", seed), "scribble": lambda seed: _foley("scribble", seed), "scratch": lambda seed: scratch(seed)}
+       "crunch": lambda seed: _foley("crunch", seed), "scribble": lambda seed: _foley("scribble", seed), "scratch": lambda seed: scratch(seed), **{n: _step(n) for q in STEPS.values() for n in q}}
 LOOP_SYNTH = {"rattle": rattle, "scrape": scrape, "diesel": diesel, "rotor": rotor, "fire": fire, "sizzle": sizzle, "slurp": slurp, "water": water, "birds": birds, "waves": waves, "belt": belt,
         "jet": jet, "alarm": alarm, "static": static, "vacuum": vacuum, "purr": purr, "siren": siren, "paper": crackle_paper, "printer": printer, "gulls": gulls, "club_bass": club_bass, "crickets": night, "tick": tick, "snore": snore, "cheer": cheer, "crowd_laugh": crowd_laugh, "screams": screams, "sobs": sobs,
         "roll_cart": roll, "roll_hard": roll, "mower": diesel, "engine_car": diesel, "engine_boat": diesel, "ev": ev}   # ruedas y motores (foley.WHEELS)
@@ -925,6 +934,23 @@ def _actors(props: list, dur: float, out: list[Cue]) -> list[Cue]:
     return got + ([("cash", min(money), 0.42)] if money else [])
 
 
+def _walks(props: list, inside: bool, dur: float) -> list[Cue]:
+    """LOS PASOS DE QUIEN ANDA CON LA ACTUACIÓN ESCRITA (27-12-2026: en los planos puestos a mano entraban y salían en silencio). Cada pisada, cuando el pie toca (sfx.stroll_times). Como mucho dos personas a la vez."""
+    got: list[Cue] = []; people = 0
+    for pr in props:
+        seq = [q for q in (pr[4].get("seq") or [] if len(pr) > 4 and isinstance(pr[4], dict) else []) if isinstance(q, dict)]; spot = (float(pr[1]), float(pr[2])); mine: list[Cue] = []
+        for i, q in enumerate(seq):
+            to, at, end = q.get("to") or spot, float(q.get("t") or 0.0), float(seq[i + 1].get("t") or 0.0) if i + 1 < len(seq) else None; far = math.hypot(to[0] - spot[0], to[1] - spot[1])
+            pose = str(q.get("pose")); goes = [str(seq[j].get("pose")) in ("walk", "run") if 0 <= j < len(seq) else None for j in (i - 1, i + 1)]
+            if pose in ("walk", "run") and far > 0.05:
+                mood = str(q.get("mood") or "neutral"); span = max(0.05, float(q.get("T") or (end - at if end is not None else 1.0))); loud = S.STEP_LOUD.get(S.STEP_AS.get(mood, mood), 1.0) * (0.5 if float(to[1]) < -2.5 else 1.0)
+                mine += [(STEPS[inside][i % 2], round(at + t, 3), (0.10 if pose == "walk" else 0.13) * loud) for t in S.stroll_times(far, span, pose, mood, goes[0] is False, not goes[1]) if 0.0 <= at + t < min(dur - 0.04, (end if end is not None else dur) + 0.05)]
+            spot = (float(to[0]), float(to[1]))
+        if mine and people < 2:
+            got += mine; people += 1
+    return got
+
+
 def beat_cues(b: dict, bg: str, dur: float, before: str = "") -> list[Cue]:
     """Todo lo que suena en un beat: sus piezas, su gente, los gestos nuevos y lo que pida el guion (`snd`). `before` = sitio del plano anterior."""
     out: list[Cue] = []; was = kinds_in(before) if before else set()
@@ -939,6 +965,9 @@ def beat_cues(b: dict, bg: str, dur: float, before: str = "") -> list[Cue]:
             if kind not in ENTER or kind not in was:
                 out += cues(kind, o, dur)
         out += _actors(props, dur, out)
+        if any(len(pr) > 4 and isinstance(pr[4], dict) and pr[4].get("seq") for pr in props):
+            from .validate import _toon_base, indoor_sets
+            out += _walks(props, _toon_base(bg) in indoor_sets(), dur)
     act = str(b.get("crowd") or "").partition(":")[0]
     if act == "stare":
         out.append(("gasp", 0.04, 0.26))
