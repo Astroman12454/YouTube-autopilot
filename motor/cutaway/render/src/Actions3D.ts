@@ -2,6 +2,7 @@
  *  puertas, abrir una puerta, beber agua… y que no choquen»). La silla aparece debajo del que se sienta (nunca flota) y la puerta del
  *  beat `door` delante: `slide` (puertas automáticas de cristal que se abren solas al acercarse) o `swing` (puerta de madera que el
  *  protagonista abre con la mano). Todo determinista (depende de la posición y del tiempo del beat, nunca del fotograma anterior). */
+import { markKnob } from "./Contact";
 import * as THREE from "three";
 
 type Mat = (c: number, e?: number) => THREE.Material;
@@ -65,7 +66,7 @@ export function buildDoor(M: Mat, kind: DoorKind, indoor: boolean) {
     const hinge = new THREE.Group(); hinge.position.set(-W / 2, 0, 0.05); g.add(hinge);
     box(M, W - 0.02, H - 0.03, 0.05, 0x8a5a34, W / 2, H / 2, 0, hinge);
     box(M, W - 0.2, 0.7, 0.02, 0x7a4a2a, W / 2, H * 0.72, 0.03, hinge); box(M, W - 0.2, 0.7, 0.02, 0x7a4a2a, W / 2, H * 0.32, 0.03, hinge);
-    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 8), M(0xf2c84a, 0.2)); knob.position.set(W - 0.12, 1.0, 0.07); hinge.add(knob);
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 8), M(0xf2c84a, 0.2)); knob.position.set(W - 0.12, 1.0, 0.07); hinge.add(knob); markKnob({}, hinge, W - 0.12, 1.0, 0.07);
     panels.push(hinge);
   }
   /** abierta 0–1 según lo cerca que esté el protagonista (slide) o el tiempo desde que llegó (swing) */

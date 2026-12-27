@@ -50,19 +50,23 @@ export type DropOpts = {
   spin?: number;             // giro inicial aleatorio (rad/s), con semilla fija
   seed?: number;
   fixed?: THREE.Object3D[];  // obstáculos quietos con los que chocan (paredes, mesas…), como cajas
+  /** una persona de pie en ese punto: lo que le cae encima choca con su cabeza y sus hombros y sale rebotado (27-12-2026, F-04) */
+  person?: { X: number; Z: number; head?: number; r?: number };
 };
+/** segundos (desde `start`) en que algo le dio en la cabeza a la persona de `person`, en orden */
+export type Dropper = ((t: number) => void) & { hits: number[] };
 
 type Track = { pos: Float32Array; rot: Float32Array };
 
 /** Simula las piezas y devuelve un `ups` para k.ups: coloca cada pieza en su posición del tiempo t. Determinista. */
-export function physicsDrop(objs: THREE.Object3D[], o: DropOpts = {}): (t: number) => void {
+export function physicsDrop(objs: THREE.Object3D[], o: DropOpts = {}): Dropper {
   if (!ready) throw new Error("physicsDrop: Rapier sin cargar (usa usePhysics() en el componente o await initPhysics())");
   const seconds = o.seconds ?? 6, start = o.start ?? 0, gy = o.groundY ?? 0;
-  const tracks = simulate(objs, seconds, gy, o);
+  const hits: number[] = [], tracks = simulate(objs, seconds, gy, o, hits);
   const steps = tracks[0]?.pos.length ? tracks[0].pos.length / 3 : 0;
   const q = new THREE.Quaternion(), qb = new THREE.Quaternion();
   objs.forEach((m) => { m.userData.air = true; m.userData.physics = true; });
-  return (t: number) => {
+  return Object.assign((t: number) => {
     const f = Math.max(0, Math.min(steps - 1, (t - start) * PHYS_HZ));
     const i = Math.floor(f), j = Math.min(steps - 1, i + 1), a = f - i;
     objs.forEach((m, n) => {
@@ -71,7 +75,7 @@ export function physicsDrop(objs: THREE.Object3D[], o: DropOpts = {}): (t: numbe
       q.set(rot[i * 4], rot[i * 4 + 1], rot[i * 4 + 2], rot[i * 4 + 3]); qb.set(rot[j * 4], rot[j * 4 + 1], rot[j * 4 + 2], rot[j * 4 + 3]);
       m.quaternion.copy(q.slerp(qb, a));
     });
-  };
+  }, { hits });
 }
 
 function rng(seed: number) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
@@ -87,7 +91,7 @@ function boxOf(o: THREE.Object3D) {
   return { half: size.multiplyScalar(0.5), center };
 }
 
-function simulate(objs: THREE.Object3D[], seconds: number, gy: number, o: DropOpts): Track[] {
+function simulate(objs: THREE.Object3D[], seconds: number, gy: number, o: DropOpts, hits: number[] = []): Track[] {
   const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
   world.timestep = 1 / PHYS_HZ;
   world.createCollider(RAPIER.ColliderDesc.cuboid(2000, 0.5, 2000).setTranslation(0, gy - 0.5, 0).setFriction(o.friction ?? 0.8));
@@ -96,17 +100,21 @@ function simulate(objs: THREE.Object3D[], seconds: number, gy: number, o: DropOp
     const c = b.getCenter(new THREE.Vector3()), h = b.getSize(new THREE.Vector3()).multiplyScalar(0.5);
     world.createCollider(RAPIER.ColliderDesc.cuboid(h.x, h.y, h.z).setTranslation(c.x, c.y, c.z));
   }
+  const P = o.person, headY = gy + (P?.head ?? 1.5), headR = P?.r ?? 0.34;
+  if (P) { world.createCollider(RAPIER.ColliderDesc.ball(headR).setTranslation(P.X, headY, P.Z).setRestitution(0.5).setFriction(0.3));   // la cabeza
+    world.createCollider(RAPIER.ColliderDesc.capsule(0.42, 0.27).setTranslation(P.X, gy + 0.69, P.Z).setRestitution(0.3)); }   // el cuerpo
   const r = rng(o.seed ?? 7), push = o.push ?? [0, 0, 0], spin = o.spin ?? 0;
   const bodies = objs.map((m) => {
     const { half, center } = boxOf(m);
     const wp = m.getWorldPosition(new THREE.Vector3()), wq = m.getWorldQuaternion(new THREE.Quaternion());
     const body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(wp.x, wp.y, wp.z).setRotation({ x: wq.x, y: wq.y, z: wq.z, w: wq.w })
       .setLinvel(push[0], push[1], push[2]).setAngvel({ x: (r() - 0.5) * 2 * spin, y: (r() - 0.5) * 2 * spin, z: (r() - 0.5) * 2 * spin }));
-    world.createCollider(RAPIER.ColliderDesc.cuboid(Math.max(half.x, 0.01), Math.max(half.y, 0.01), Math.max(half.z, 0.01))
+    const shape = m.userData.shape as string | undefined, rr = Math.max(half.x, half.y, half.z, 0.01);   // lo redondo choca y rueda como redondo, no como una caja
+    world.createCollider((shape === "ball" ? RAPIER.ColliderDesc.ball(rr) : shape === "cyl" ? RAPIER.ColliderDesc.cylinder(Math.max(half.y, 0.01), Math.max(half.x, half.z, 0.01)) : RAPIER.ColliderDesc.cuboid(Math.max(half.x, 0.01), Math.max(half.y, 0.01), Math.max(half.z, 0.01)))
       .setTranslation(center.x, center.y, center.z).setRestitution(o.restitution ?? 0.15).setFriction(o.friction ?? 0.8).setDensity(400), body);
     return body;
   });
-  const steps = Math.max(1, Math.round(seconds * PHYS_HZ)) + 1;
+  const steps = Math.max(1, Math.round(seconds * PHYS_HZ)) + 1, struck = objs.map(() => false), reach = objs.map((m) => { const h = boxOf(m).half; return Math.min(h.x, h.y, h.z) + 0.02; });
   const tracks: Track[] = objs.map(() => ({ pos: new Float32Array(steps * 3), rot: new Float32Array(steps * 4) }));
   // la pieza puede estar dentro de un grupo: se guarda en coordenadas del padre
   const inv = objs.map((m) => (m.parent ? m.parent.matrixWorld.clone().invert() : new THREE.Matrix4()));
@@ -116,6 +124,7 @@ function simulate(objs: THREE.Object3D[], seconds: number, gy: number, o: DropOp
     if (s > 0) world.step();
     bodies.forEach((b, n) => {
       const p = b.translation(), q = b.rotation();
+      if (P && s > 0 && !struck[n] && Math.hypot(p.x - P.X, p.y - headY, p.z - P.Z) < headR + reach[n] + 0.03) { struck[n] = true; hits.push(s / PHYS_HZ); }
       v.set(p.x, p.y, p.z).applyMatrix4(inv[n]); qq.set(q.x, q.y, q.z, q.w).premultiply(pq[n]);
       tracks[n].pos.set([v.x, v.y, v.z], s * 3); tracks[n].rot.set([qq.x, qq.y, qq.z, qq.w], s * 4);
     });

@@ -3,6 +3,7 @@
  *  dentro estaba hecho, pero no se veía), carritos de la compra que eran una caja con patas, palmeras de cuatro tablas, un alce con dos
  *  chapas por cuernos… Mismo sitio, mismas medidas reales y mismas opciones; cambia el dibujo. KitSets.ts las llama por su nombre.
  *  Cada función recibe el grupo `g` ya colocado (de frente es +z) y es fija: lo que se mueve lo hace con `k.ups`, función pura del tiempo. */
+import { markKnob } from "./Contact";
 import { has } from "./upgrades";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -453,7 +454,7 @@ export function piano(k: O, g: O, c: number) {
 }
 /** Puerta: marco, dos cuarterones, bisagras y pomo de latón. */
 export function panelDoor(k: O, g: O, c: number) {
-  [-0.54, 0.54].forEach((x) => k.box(0.12, 2.2, 0.14, 0xf0ebe0, x, 1.1, 0, 0.012, g)); k.box(1.24, 0.13, 0.16, 0xf0ebe0, 0, 2.2, 0, 0.015, g); k.box(0.98, 2.12, 0.07, c, 0, 1.07, 0.01, 0.012, g); [[1.55, 0.86], [0.55, 0.72]].forEach(([y, h]) => { k.box(0.72, h, 0.02, tint(c, 0.74), 0, y, 0.045, 0.02, g); k.box(0.64, h - 0.08, 0.02, tint(c, 1.14), 0, y, 0.052, 0.03, g); }); k.cyl(0.05, 0.05, 0.02, GOLD, 0.39, 1.03, 0.055, g, 16).rotation.x = PI / 2; k.ball(0.045, GOLD, 0.39, 1.03, 0.095, g); [1.75, 0.35].forEach((y) => k.box(0.04, 0.14, 0.03, STEEL, -0.485, y, 0.05, 0.006, g));
+  [-0.54, 0.54].forEach((x) => k.box(0.12, 2.2, 0.14, 0xf0ebe0, x, 1.1, 0, 0.012, g)); k.box(1.24, 0.13, 0.16, 0xf0ebe0, 0, 2.2, 0, 0.015, g); k.box(0.98, 2.12, 0.07, c, 0, 1.07, 0.01, 0.012, g); [[1.55, 0.86], [0.55, 0.72]].forEach(([y, h]) => { k.box(0.72, h, 0.02, tint(c, 0.74), 0, y, 0.045, 0.02, g); k.box(0.64, h - 0.08, 0.02, tint(c, 1.14), 0, y, 0.052, 0.03, g); }); k.cyl(0.05, 0.05, 0.02, GOLD, 0.39, 1.03, 0.055, g, 16).rotation.x = PI / 2; k.ball(0.045, GOLD, 0.39, 1.03, 0.095, g); markKnob(k, g as unknown as THREE.Object3D, 0.39, 1.03, 0.095); [1.75, 0.35].forEach((y) => k.box(0.04, 0.14, 0.03, STEEL, -0.485, y, 0.05, 0.006, g));
 }
 /** Marco de los neones: tablero oscuro, tubo de color encendido alrededor con sus portatubos y el cable que sube. */
 export function neonFrame(A: O, k: O, g: O, w: number, h: number, bg: number, fg: number) {
