@@ -1,0 +1,669 @@
+{
+ "episode_id": "2026-12-28-one-drop-over-01-en",
+ "title": "What If Your Shampoo Was One Drop Over?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "ascensor",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "réplica de «Your Suitcase Was One Pound Over» (1.283 en IG): el aeropuerto y un límite tonto; ahora, una gota de champú de más",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your shampoo is one drop over.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xgbeep",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOUR SHAMPOO IS",
+      "hi": "ONE DROP OVER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your",
+      "bg": "toon_xgbeep",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "seen": {
+    "shampoo": "shampoo_big"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "The guard says, you can't fly with that. But it's the good shampoo.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xgnofly",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The",
+      "bg": "toon_xgnofly",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But",
+      "bg": "toon_xggood",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cop",
+     "text": "you can't fly with that."
+    }
+   ],
+   "seen": {
+    "shampoo": "shampoo_big"
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "So you use it. Right there. All of it. You take a bath in the gray bin.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xguse",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So",
+      "bg": "toon_xguse",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "there",
+       "all"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "bath",
+      "bg": "toon_xgbath",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "seen": {
+    "bin": "gray_bin"
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "You go through the machine. You come out fluffy.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xgmachine",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_xgmachine",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "come",
+      "bg": "toon_xgfluffy",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "seen": {
+    "machine": "xray_lane"
+   },
+   "figurative": [
+    "go through"
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "But there's still soap. It fills the whole airport. The pilots are sledding.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xgsoap",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But",
+      "bg": "toon_xgsoap",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "fills",
+      "bg": "toon_xgfill",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "pilots",
+      "bg": "toon_xgpilots",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "seen": {
+    "soap": "foam_sea"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "You slip. You slide past your gate. You slide past your plane. You wave.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xgslip",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_xgslip",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "gate",
+      "bg": "toon_xggate",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "plane",
+      "bg": "toon_xgplane",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wave"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "slip"
+   ],
+   "seen": {
+    "plane": "airliner",
+    "gate": "gate_hall"
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "You slide all the way to Florida. You land in the hotel pool. First try.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xgmap",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_xgmap",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "land",
+      "bg": "toon_xgpool",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "First"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "seen": {
+    "pool": "pool"
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Now it's the biggest bubble bath in the world. They name it after you.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xgbiggest",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now",
+      "bg": "toon_xgbiggest",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "name",
+      "bg": "toon_xgsign",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Two weeks later, you fly home. Same guard. His hair looks amazing.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xghome",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Two",
+      "bg": "toon_xghome",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Same",
+      "bg": "toon_xghair",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "amazing"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "You took one thing from the hotel. It's a tiny bottle.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xgtook",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_xgtook",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "tiny",
+      "bg": "toon_xgtiny",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "seen": {
+    "bottle": "shampoo_big"
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "He holds it up to the light. He looks at you, and he goes,",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xglight",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He",
+      "bg": "toon_xglight",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "looks",
+      "bg": "toon_xglooks",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "goes"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿Qué es lo más absurdo que te han quitado en un control?; el pelo del guardia lleva TU champú",
+ "replica_of": "2026-12-25-one-pound-over-01-en",
+ "loop": true,
+ "prueba": true,
+ "lane": "test",
+ "nets": [
+  "instagram"
+ ]
+}

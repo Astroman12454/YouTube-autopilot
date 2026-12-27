@@ -95484,9 +95484,10 @@
         "prop": "watering_can"
        },
        {
-        "t": "m1-0.15",
+        "t": "m1",
         "pose": "wave",
-        "mood": "bored"
+        "mood": "bored",
+        "prop": "watering_can"
        }
       ],
       "lead": 0.6
@@ -97478,13 +97479,13 @@
     [
      "wave_words",
      0,
-     0.42,
+     0.35,
      0,
      {
-      "y": 0.66,
-      "text": "GRROAR",
+      "y": 0.62,
+      "text": "GRROOAR",
       "row": true,
-      "size": 0.22,
+      "size": 0.36,
       "at": "m0",
       "dur": 1.6,
       "c": "#ffd23a",
@@ -98312,7 +98313,7 @@
    "props": [
     [
      "actor",
-     -0.12,
+     0,
      -0.2,
      0.1,
      {
@@ -98322,7 +98323,7 @@
       "seq": [
        {
         "t": 0,
-        "pose": "hold_up",
+        "pose": "point",
         "mood": "scared",
         "prop": "tiny_knife"
        }
@@ -98332,14 +98333,14 @@
     ],
     [
      "actor",
-     -0.78,
-     -0.85,
-     0.4,
+     0.82,
+     -0.75,
+     -0.4,
      {
       "who": "sister",
       "keep": true,
       "hat": "surgeon",
-      "pose": "think",
+      "pose": "stand",
       "mood": "scared"
      }
     ],
@@ -98350,11 +98351,11 @@
      0,
      {
       "focus": true,
-      "y": 1.3,
+      "y": 1.32,
       "pitch": 0.04,
-      "d": 3.9,
+      "d": 4.0,
       "to": {
-       "d": 3.4
+       "d": 3.5
       },
       "T": 1,
       "lin": true
@@ -98473,21 +98474,32 @@
    "desc": "a smoking hole in the street where the restaurant was, the crooked sign says PIZZA, he and mom look at it from the edge, black with soot",
    "props": [
     [
+     "tree",
+     -3.4,
+     -5.0,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     3.6,
+     -5.4,
+     0,
+     {}
+    ],
+    [
      "boom_hole",
      0,
-     -0.35,
+     -0.4,
      0,
      {
-      "sign": "PIZZA",
-      "sx": -0.98,
-      "rx": 1.25,
-      "rz": 0.95
+      "sign": "PIZZA"
      }
     ],
     [
      "actor",
-     -0.8,
-     0.95,
+     -0.72,
+     0.75,
      2.5,
      {
       "who": "hero",
@@ -98504,8 +98516,8 @@
     ],
     [
      "actor",
-     0.8,
-     0.95,
+     0.72,
+     0.75,
      -2.5,
      {
       "who": "mom",
@@ -98523,15 +98535,15 @@
     [
      "plano",
      0,
-     -0.25,
+     -0.4,
      0,
      {
       "focus": true,
-      "y": 0.75,
-      "pitch": 0.42,
-      "d": 7.6,
+      "y": 1.35,
+      "pitch": 0.16,
+      "d": 7.4,
       "to": {
-       "d": 7.0
+       "d": 6.8
       },
       "T": 1.8,
       "lin": true
@@ -98901,7 +98913,7 @@
     [
      "actor",
      0.0,
-     -0.3,
+     -0.35,
      0,
      {
       "who": "boss",
@@ -98911,8 +98923,7 @@
         "t": 0,
         "pose": "stand",
         "mood": "bored",
-        "take": "burnt",
-        "prop": "whole_pizza"
+        "take": "burnt"
        }
       ]
      }
@@ -98920,19 +98931,18 @@
     [
      "pizza_pan",
      0,
-     -1.1,
+     0.05,
      0,
      {
-      "y": 1.0,
-      "s": 0.4,
+      "y": 1.08,
+      "s": 1.05,
       "a": [
        [
         0,
-        0
+        360
        ]
       ],
-      "glory": true,
-      "gz": -0.2
+      "glory": true
      }
     ],
     [
@@ -99296,12 +99306,12 @@
     ],
     [
      "thought_cloud",
-     -0.12,
-     -0.6,
+     -0.35,
+     -0.75,
      0,
      {
-      "y": 2.1,
-      "w": 1.12,
+      "y": 2.55,
+      "w": 1.55,
       "words": [
        "DENTIST?",
        "SPY?",
@@ -99311,8 +99321,8 @@
       ],
       "T": 0.52,
       "from": [
-       -0.36,
-       -0.36
+       -0.15,
+       -0.62
       ]
      }
     ],
@@ -99323,11 +99333,11 @@
      0,
      {
       "focus": true,
-      "y": 1.7,
+      "y": 1.42,
       "pitch": 0.04,
-      "d": 5.9,
+      "d": 5.6,
       "to": {
-       "d": 5.3
+       "d": 5.0
       },
       "T": 1.8,
       "lin": true
@@ -99571,7 +99581,7 @@
      {
       "w": 3.0,
       "d": 0.55,
-      "h": 0.8,
+      "h": 0.98,
       "c": "#7a4a2a"
      }
     ],
@@ -99581,7 +99591,7 @@
      0.35,
      0,
      {
-      "y": 0.8,
+      "y": 0.98,
       "s": 0.9,
       "tie": true
      }
@@ -99654,7 +99664,7 @@
      {
       "w": 3.0,
       "d": 0.55,
-      "h": 0.8,
+      "h": 0.98,
       "c": "#7a4a2a"
      }
     ],
@@ -99664,7 +99674,7 @@
      0.32,
      -0.25,
      {
-      "y": 0.8,
+      "y": 0.98,
       "s": 1.05,
       "tie": true
      }
@@ -99737,17 +99747,17 @@
      {
       "w": 3.0,
       "d": 0.55,
-      "h": 0.8,
+      "h": 0.98,
       "c": "#7a4a2a"
      }
     ],
     [
      "suit_duck",
-     0.58,
+     0.62,
      0.34,
      -0.6,
      {
-      "y": 0.8,
+      "y": 0.98,
       "s": 0.9,
       "tie": true
      }
@@ -100012,7 +100022,7 @@
       "seq": [
        {
         "t": 0,
-        "pose": "hold_up",
+        "pose": "use",
         "mood": "smug",
         "prop": "newspaper"
        }
@@ -100678,9 +100688,9 @@
     ],
     [
      "actor",
-     -0.24,
+     0,
      -1.35,
-     0.12,
+     0,
      {
       "who": "hero",
       "keep": true,
@@ -100757,9 +100767,9 @@
     ],
     [
      "actor",
-     -0.24,
+     0,
      -1.35,
-     0.12,
+     0,
      {
       "who": "hero",
       "keep": true,
@@ -100927,86 +100937,44 @@
    "floor": "#6a3040",
    "windows": false,
    "name": "fbcry",
-   "desc": "the gala: a policeman and two big men with mustaches cry rivers of tears next to each other",
+   "desc": "the gala: a policeman and a big man with a mustache hug each other and cry rivers of tears",
    "props": [
     [
      "actor",
-     -0.42,
-     0.05,
-     0.25,
+     -0.28,
+     0,
+     0.8,
      {
       "who": "cop",
       "keep": true,
       "seq": [
        {
         "t": 0,
-        "pose": "plead",
+        "pose": "hug",
         "mood": "cry"
        }
       ],
-      "talk": true
+      "pair": 1,
+      "gap": 0.56
      }
     ],
     [
      "actor",
-     0.42,
-     0.05,
-     -0.25,
+     0.28,
+     0,
+     -0.8,
      {
       "who": "dad",
       "keep": true,
       "seq": [
        {
         "t": 0,
-        "pose": "facepalm",
-        "mood": "cry"
-       },
-       {
-        "t": 0.55,
-        "pose": "plead",
+        "pose": "hug",
         "mood": "cry"
        }
       ],
-      "talk": true
-     }
-    ],
-    [
-     "actor",
-     0,
-     -0.75,
-     0,
-     {
-      "who": "boss",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "cover",
-        "mood": "cry"
-       }
-      ]
-     }
-    ],
-    [
-     "wet_drops",
-     -0.42,
-     0.3,
-     0,
-     {
-      "w": 0.5,
-      "h": 1.45,
-      "n": 8
-     }
-    ],
-    [
-     "wet_drops",
-     0.42,
-     0.3,
-     0,
-     {
-      "w": 0.5,
-      "h": 1.45,
-      "n": 8
+      "pair": -1,
+      "gap": 0.56
      }
     ],
     [
@@ -101071,24 +101039,26 @@
      "actor",
      -0.27,
      -0.1,
-     0.5,
+     0.8,
      {
       "who": "hero",
       "keep": true,
       "seq": [
        {
         "t": 0,
-        "pose": "stand",
+        "pose": "hug",
         "mood": "happy"
        }
-      ]
+      ],
+      "pair": 1,
+      "gap": 0.56
      }
     ],
     [
      "actor",
-     0.31,
-     -0.06,
-     -1.2,
+     0.27,
+     -0.1,
+     -0.8,
      {
       "who": "brother",
       "keep": true,
@@ -101105,7 +101075,7 @@
        }
       ],
       "pair": -1,
-      "gap": 0.58
+      "gap": 0.56
      }
     ],
     [
@@ -101342,14 +101312,14 @@
     ],
     [
      "suit_duck",
-     -0.36,
-     0.5,
+     0.0,
+     0.42,
      0,
      {
       "y": 0.75,
-      "s": 0.8,
+      "s": 0.7,
       "bow": true,
-      "ry": 0.35
+      "ry": 3.0
      }
     ],
     [
@@ -101401,9 +101371,9 @@
     ],
     [
      "actor",
-     -0.4,
+     -0.62,
      0.15,
-     0.6,
+     0.75,
      {
       "who": "hero",
       "keep": true,
@@ -102246,12 +102216,12 @@
    "floor": "#3a3a5a",
    "windows": false,
    "name": "snpet",
-   "desc": "the stairs of the house at night: close-up of the face of the first step, a hand pets it, the step calms down with a little tear",
+   "desc": "the stairs of the house at night: he kneels and pets the first step with one hand, the step calms down with a little tear",
    "props": [
     [
      "scream_stair",
-     0,
-     0,
+     0.1,
+     -0.9,
      0,
      {
       "scream": -9,
@@ -102260,37 +102230,34 @@
      }
     ],
     [
-     "arm_in",
-     -0.12,
-     0.42,
-     0,
+     "actor",
+     -0.42,
+     -0.05,
+     0.75,
      {
-      "y": 0.44,
-      "a": -2.05,
-      "rx": -0.2,
-      "s": 0.62,
-      "len": 1.3,
-      "to": "open",
-      "side": -1,
-      "shake": 1.2,
-      "look": {
-       "hand": "#3a3d44",
-       "sleeve": "#22a39a"
-      }
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kneel",
+        "mood": "stoned"
+       }
+      ]
      }
     ],
     [
      "plano",
-     0,
-     0.2,
+     0.05,
+     -0.3,
      0,
      {
       "focus": true,
-      "y": 0.38,
-      "pitch": 0.08,
-      "d": 3.0,
+      "y": 0.72,
+      "pitch": 0.04,
+      "d": 3.9,
       "to": {
-       "d": 2.6
+       "d": 3.5
       },
       "T": 1.1,
       "lin": true
@@ -102305,12 +102272,12 @@
    "floor": "#3a3a5a",
    "windows": false,
    "name": "snokay",
-   "desc": "the stairs of the house at night: he kneels next to the first step and whispers to it, the step smiles, moved, with a tear",
+   "desc": "the stairs of the house at night: extreme close-up of the face of the step, moved, a tear falls, his hand caresses it",
    "props": [
     [
      "scream_stair",
-     0.25,
-     -0.9,
+     0,
+     0,
      0,
      {
       "scream": -9,
@@ -102319,35 +102286,33 @@
      }
     ],
     [
-     "actor",
-     -0.55,
-     -0.1,
-     0.85,
+     "arm_in",
+     -0.72,
+     0.5,
+     0,
      {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "kneel",
-        "mood": "stoned",
-        "voice": "main"
-       }
-      ]
+      "y": 0.42,
+      "a": -1.25,
+      "rx": -0.3,
+      "s": 0.62,
+      "len": 1.0,
+      "to": "open",
+      "side": -1,
+      "shake": 0.4
      }
     ],
     [
      "plano",
-     0.0,
-     -0.3,
+     0,
+     0.2,
      0,
      {
       "focus": true,
-      "y": 0.75,
-      "pitch": 0.04,
-      "d": 4.0,
+      "y": 0.3,
+      "pitch": 0.06,
+      "d": 2.6,
       "to": {
-       "d": 3.4
+       "d": 2.2
       },
       "T": 1.5,
       "lin": true
@@ -103033,7 +102998,7 @@
      0,
      {
       "focus": true,
-      "y": 1.05,
+      "y": 1.35,
       "pitch": 0,
       "d": 4.8,
       "to": {
@@ -103536,7 +103501,7 @@
     ],
     [
      "actor",
-     -0.92,
+     -0.98,
      -0.2,
      -0.4,
      {
@@ -103554,7 +103519,7 @@
     ],
     [
      "actor",
-     0.92,
+     0.98,
      -0.1,
      0.5,
      {
@@ -103577,11 +103542,11 @@
      0,
      {
       "focus": true,
-      "y": 1.25,
+      "y": 1.2,
       "pitch": 0.04,
-      "d": 5.9,
+      "d": 4.8,
       "to": {
-       "d": 5.5
+       "d": 4.4
       },
       "T": 1.3,
       "lin": true
@@ -103867,7 +103832,7 @@
    "floor": "#4a5262",
    "windows": false,
    "name": "wbwrong",
-   "desc": "inside a family van seen from the windshield: dad drives, mom, three kids very happy and in the middle of all of them him with his eyes popping out and his hands up, he does not know anybody",
+   "desc": "inside a family van seen from the windshield: dad drives, mom, three kids very happy and in the last row him with his mouth open and his backpack, he does not know anybody",
    "props": [
     [
      "van_front",
@@ -103918,8 +103883,71 @@
     ],
     [
      "actor",
-     -0.72,
-     -0.9,
+     -0.7,
+     -0.86,
+     0.1,
+     {
+      "who": "jay",
+      "keep": true,
+      "y": -0.02,
+      "legs": false,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.86,
+     0,
+     {
+      "who": "nia",
+      "keep": true,
+      "y": -0.02,
+      "legs": false,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.7,
+     -0.86,
+     -0.1,
+     {
+      "who": "jay",
+      "keep": true,
+      "y": 0.0,
+      "legs": false,
+      "dress": {
+       "top": "#e0508a",
+       "hairC": "#d8a03a",
+       "skin": "#f2c09a",
+       "skirt": false
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     -1.66,
      0.1,
      {
       "who": "brother",
@@ -103929,7 +103957,7 @@
        "top": "#e8a02a",
        "top2": "#b87a1a"
       },
-      "y": -0.04,
+      "y": 0.3,
       "legs": false,
       "seq": [
        {
@@ -103943,90 +103971,22 @@
     ],
     [
      "actor",
-     0,
-     -0.78,
-     0,
+     0.42,
+     -1.62,
+     -0.05,
      {
       "who": "hero",
       "keep": true,
-      "y": 0.06,
+      "y": 0.34,
       "legs": false,
       "seq": [
        {
         "t": 0,
-        "pose": "recoil",
-        "mood": "shock",
-        "take": "eyes_pop"
-       },
-       {
-        "t": 1.1,
         "pose": "panic",
         "mood": "shock"
        }
       ],
-      "lead": 1
-     }
-    ],
-    [
-     "actor",
-     0.72,
-     -0.9,
-     -0.1,
-     {
-      "who": "jay",
-      "keep": true,
-      "y": 0.06,
-      "legs": false,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "wave",
-        "mood": "happy"
-       }
-      ],
-      "dress": {
-       "top": "#e0508a",
-       "hairC": "#d8a03a",
-       "skin": "#f2c09a"
-      }
-     }
-    ],
-    [
-     "actor",
-     -0.36,
-     -1.7,
-     0,
-     {
-      "who": "nia",
-      "keep": true,
-      "y": 0.62,
-      "legs": false,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "cheer",
-        "mood": "happy"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     0.36,
-     -1.7,
-     0,
-     {
-      "who": "jay",
-      "keep": true,
-      "y": 0.56,
-      "legs": false,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "cheer",
-        "mood": "happy"
-       }
-      ]
+      "lead": 0.6
      }
     ],
     [
@@ -104038,9 +103998,9 @@
       "focus": true,
       "y": 1.46,
       "pitch": 0.02,
-      "d": 4.9,
+      "d": 5.0,
       "to": {
-       "d": 4.3
+       "d": 4.6
       },
       "T": 1.6,
       "lin": true
@@ -104071,12 +104031,12 @@
     [
      "actor",
      0.45,
-     -1.55,
+     -1.5,
      -0.1,
      {
       "who": "dad",
       "keep": true,
-      "y": 0.3,
+      "y": 0.0,
       "legs": false,
       "seq": [
        {
@@ -104090,12 +104050,12 @@
     [
      "actor",
      -0.45,
-     -1.55,
+     -1.5,
      0.1,
      {
       "who": "mom",
       "keep": true,
-      "y": 0.36,
+      "y": 0.05,
       "legs": false,
       "seq": [
        {
@@ -104109,12 +104069,12 @@
     [
      "actor",
      -0.72,
-     -0.7,
+     -0.75,
      0.15,
      {
       "who": "jay",
       "keep": true,
-      "y": 0.24,
+      "y": -0.1,
       "legs": false,
       "pose": "stand",
       "mood": "happy"
@@ -104123,12 +104083,12 @@
     [
      "actor",
      0,
-     -0.66,
+     -0.7,
      0,
      {
       "who": "nia",
       "keep": true,
-      "y": 0.28,
+      "y": -0.1,
       "legs": false,
       "pose": "stand",
       "mood": "happy"
@@ -104137,30 +104097,20 @@
     [
      "actor",
      0.72,
-     -0.7,
+     -0.75,
      -0.15,
      {
       "who": "jay",
       "keep": true,
-      "y": 0.24,
+      "y": -0.1,
       "legs": false,
-      "pose": "stand",
-      "mood": "happy",
       "dress": {
        "top": "#e0508a",
        "hairC": "#d8a03a",
        "skin": "#f2c09a"
-      }
-     }
-    ],
-    [
-     "van_bench",
-     0,
-     -0.3,
-     0,
-     {
-      "y": -0.5,
-      "heads": false
+      },
+      "pose": "stand",
+      "mood": "happy"
      }
     ],
     [
@@ -104721,13 +104671,13 @@
     ],
     [
      "actor",
-     0.05,
-     -0.35,
+     0.0,
+     -0.2,
      -0.15,
      {
       "who": "mom",
       "keep": true,
-      "y": 0.16,
+      "y": -0.2,
       "legs": false,
       "seq": [
        {
@@ -104742,13 +104692,13 @@
     ],
     [
      "actor",
-     -0.74,
-     -1.0,
+     -0.75,
+     -0.95,
      0.4,
      {
       "who": "jay",
       "keep": true,
-      "y": 0.2,
+      "y": 0,
       "legs": false,
       "pose": "cheer",
       "mood": "happy"
@@ -104756,26 +104706,16 @@
     ],
     [
      "actor",
-     0.74,
-     -1.0,
+     0.75,
+     -0.95,
      -0.4,
      {
       "who": "nia",
       "keep": true,
-      "y": 0.24,
+      "y": 0,
       "legs": false,
       "pose": "cheer",
       "mood": "happy"
-     }
-    ],
-    [
-     "van_bench",
-     0,
-     -0.05,
-     0,
-     {
-      "y": -0.5,
-      "heads": false
      }
     ],
     [
@@ -104806,17 +104746,6 @@
    "name": "wbbag",
    "desc": "extreme close-up of a brown paper bag in his hands with KEVIN written on it with a marker and a heart",
    "props": [
-    [
-     "van_front",
-     0,
-     0,
-     0,
-     {
-      "front": false,
-      "run": true,
-      "rows": 0
-     }
-    ],
     [
      "paper_bag",
      0,
@@ -105037,8 +104966,74 @@
     ],
     [
      "actor",
-     -0.72,
-     -0.9,
+     -0.7,
+     -0.86,
+     0.1,
+     {
+      "who": "jay",
+      "keep": true,
+      "y": -0.02,
+      "legs": false,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "talk": true
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.86,
+     0,
+     {
+      "who": "nia",
+      "keep": true,
+      "y": -0.02,
+      "legs": false,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ],
+      "talk": true
+     }
+    ],
+    [
+     "actor",
+     0.7,
+     -0.86,
+     -0.1,
+     {
+      "who": "jay",
+      "keep": true,
+      "y": 0.0,
+      "legs": false,
+      "dress": {
+       "top": "#e0508a",
+       "hairC": "#d8a03a",
+       "skin": "#f2c09a",
+       "skirt": false
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "talk": true
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     -1.66,
      0.1,
      {
       "who": "brother",
@@ -105048,7 +105043,7 @@
        "top": "#e8a02a",
        "top2": "#b87a1a"
       },
-      "y": -0.04,
+      "y": 0.3,
       "legs": false,
       "talk": true,
       "seq": [
@@ -105062,81 +105057,16 @@
     ],
     [
      "actor",
-     0,
-     -0.78,
-     0,
+     0.42,
+     -1.62,
+     -0.05,
      {
       "who": "hero",
       "keep": true,
-      "y": 0.06,
+      "y": 0.34,
       "legs": false,
       "pose": "stand",
       "mood": "shock"
-     }
-    ],
-    [
-     "actor",
-     0.72,
-     -0.9,
-     -0.1,
-     {
-      "who": "jay",
-      "keep": true,
-      "y": 0.06,
-      "legs": false,
-      "talk": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "cheer",
-        "mood": "happy"
-       }
-      ],
-      "dress": {
-       "top": "#e0508a",
-       "hairC": "#d8a03a",
-       "skin": "#f2c09a"
-      }
-     }
-    ],
-    [
-     "actor",
-     -0.36,
-     -1.7,
-     0,
-     {
-      "who": "nia",
-      "keep": true,
-      "y": 0.62,
-      "legs": false,
-      "talk": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "cheer",
-        "mood": "happy"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     0.36,
-     -1.7,
-     0,
-     {
-      "who": "jay",
-      "keep": true,
-      "y": 0.56,
-      "legs": false,
-      "talk": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "cheer",
-        "mood": "happy"
-       }
-      ]
      }
     ],
     [
@@ -105268,63 +105198,18 @@
    ]
   },
   {
-   "indoor": false,
+   "indoor": true,
    "dress": false,
-   "life": false,
-   "ground": "#7cc95a",
-   "floor": "#7cc95a",
-   "sky": [
-    "#4fa8ee",
-    "#d8f2ff"
-   ],
-   "horizon": "#d8f2ff",
+   "wall": "#c8d8e6",
+   "floor": "#4a5262",
+   "windows": false,
    "name": "wbmirror",
    "desc": "extreme close-up of the rear-view mirror of the van: dad's eyes look at him, full of tears of joy",
    "props": [
     [
-     "tree",
-     -2.4,
-     -5.0,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     2.7,
-     -6.0,
-     0,
-     {}
-    ],
-    [
-     "panel",
-     0,
-     0.15,
-     0,
-     {
-      "y": 2.62,
-      "w": 5,
-      "h": 0.95,
-      "r": 0.02,
-      "bg": "#d8ccb8"
-     }
-    ],
-    [
-     "panel",
-     0,
-     0.15,
-     0,
-     {
-      "y": 0.3,
-      "w": 5,
-      "h": 0.62,
-      "r": 0.02,
-      "bg": "#4a5262"
-     }
-    ],
-    [
      "mirror_eyes",
      0,
-     0.25,
+     0,
      0,
      {
       "y": 1.4
@@ -105534,45 +105419,17 @@
    ]
   },
   {
-   "indoor": false,
+   "indoor": true,
    "dress": false,
-   "life": false,
-   "ground": "#5a6272",
-   "floor": "#5a6272",
-   "sky": [
-    "#ffb86a",
-    "#ffe8c8"
-   ],
-   "horizon": "#ffe8c8",
+   "wall": "#8a6a9a",
+   "floor": "#7a4a34",
+   "windows": true,
    "name": "wbcount",
    "desc": "the parking lot of the motel: mom points with her finger and counts, very focused, with a notebook",
    "props": [
     [
-     "panel",
-     0.62,
-     -2.4,
-     0,
-     {
-      "y": 2.45,
-      "w": 1.35,
-      "h": 0.62,
-      "r": 0.05,
-      "bg": "#1a1420",
-      "frame": "#ff7ab8",
-      "legs": true,
-      "lines": [
-       {
-        "t": "MOTEL",
-        "y": 0.53,
-        "s": 0.6,
-        "c": "#ff7ab8"
-       }
-      ]
-     }
-    ],
-    [
      "actor",
-     -0.1,
+     0,
      -0.1,
      0.1,
      {
@@ -105586,6 +105443,28 @@
        }
       ],
       "lead": 0.6
+     }
+    ],
+    [
+     "panel",
+     0.95,
+     -1.5,
+     0,
+     {
+      "y": 2.1,
+      "w": 1.0,
+      "h": 0.7,
+      "r": 0.05,
+      "bg": "#1a1420",
+      "frame": "#ff7ab8",
+      "lines": [
+       {
+        "t": "MOTEL",
+        "y": 0.53,
+        "s": 0.42,
+        "c": "#ff7ab8"
+       }
+      ]
      }
     ],
     [
@@ -105751,11 +105630,11 @@
      0,
      {
       "focus": true,
-      "y": 1.3,
+      "y": 1.25,
       "pitch": 0.04,
-      "d": 7.1,
+      "d": 6.0,
       "to": {
-       "d": 6.7
+       "d": 5.6
       },
       "T": 2.4,
       "lin": true
@@ -105764,45 +105643,17 @@
    ]
   },
   {
-   "indoor": false,
+   "indoor": true,
    "dress": false,
-   "life": false,
-   "ground": "#5a6272",
-   "floor": "#5a6272",
-   "sky": [
-    "#ffb86a",
-    "#ffe8c8"
-   ],
-   "horizon": "#ffe8c8",
+   "wall": "#8a6a9a",
+   "floor": "#7a4a34",
+   "windows": true,
    "name": "wbagain",
    "desc": "the parking lot of the motel: close-up of mom with one eye half closed, she starts to count again with her fingers",
    "props": [
     [
-     "panel",
-     0.3,
-     -2.4,
-     0,
-     {
-      "y": 2.45,
-      "w": 1.35,
-      "h": 0.62,
-      "r": 0.05,
-      "bg": "#1a1420",
-      "frame": "#ff7ab8",
-      "legs": true,
-      "lines": [
-       {
-        "t": "MOTEL",
-        "y": 0.53,
-        "s": 0.6,
-        "c": "#ff7ab8"
-       }
-      ]
-     }
-    ],
-    [
      "actor",
-     -0.08,
+     0,
      0,
      0.05,
      {
@@ -105946,7 +105797,7 @@
       "seq": [
        {
         "t": 0,
-        "pose": "hold_up",
+        "pose": "eat",
         "mood": "scared",
         "prop": "lollipop"
        }
@@ -105955,13 +105806,13 @@
     ],
     [
      "chest_sticker",
-     -0.13,
-     0.33,
-     -0.1,
+     0,
+     0.34,
+     0,
      {
-      "y": 1.03,
+      "y": 1.02,
       "text": "TYLER",
-      "s": 0.6
+      "s": 0.62
      }
     ],
     [
@@ -106006,11 +105857,11 @@
     ],
     [
      "panel",
-     -0.42,
-     -1.9,
+     -0.95,
+     -1.8,
      0,
      {
-      "y": 2.95,
+      "y": 2.75,
       "w": 1.25,
       "h": 0.66,
       "r": 0.04,
@@ -106334,7 +106185,7 @@
     ],
     [
      "family_van",
-     -0.12,
+     0.35,
      -0.5,
      0,
      {
@@ -106352,8 +106203,8 @@
     ],
     [
      "actor",
-     -1.1,
-     0.4,
+     -0.75,
+     0.5,
      1.2,
      {
       "who": "mocker",
@@ -106365,8 +106216,8 @@
         "mood": "bored",
         "prop": "smartphone",
         "to": [
-         -0.6,
-         0.35
+         -0.45,
+         0.45
         ],
         "T": 1.7
        }
@@ -107032,22 +106883,11 @@
     [
      "fluff_ball",
      -0.1,
-     -0.42,
+     0.05,
      0,
      {
-      "y": 0.86,
-      "r": 0.86,
-      "limbs": false
-     }
-    ],
-    [
-     "fluff_ball",
-     -0.1,
-     0.3,
-     0,
-     {
-      "y": 0.36,
-      "r": 0.53
+      "y": 1.05,
+      "r": 0.82
      }
     ],
     [
@@ -107312,20 +107152,19 @@
      0.1,
      0.3,
      {
-      "y": 1.02,
+      "y": 0.62,
       "c": "#d6262e"
      }
     ],
     [
      "actor",
      -0.55,
-     0.02,
+     0.12,
      0.3,
      {
       "who": "boss",
       "keep": true,
-      "y": 0.62,
-      "legs": false,
+      "y": 0.5,
       "hat": "captain",
       "seq": [
        {
@@ -107349,20 +107188,19 @@
      -0.2,
      -0.2,
      {
-      "y": 1.14,
+      "y": 0.72,
       "c": "#2f86d8"
      }
     ],
     [
      "actor",
      0.62,
-     -0.28,
+     -0.18,
      -0.2,
      {
       "who": "sister",
       "keep": true,
-      "y": 0.74,
-      "legs": false,
+      "y": 0.6,
       "hat": "captain",
       "seq": [
        {
@@ -107388,7 +107226,7 @@
      {
       "w": 7,
       "d": 1.6,
-      "h": 0.3,
+      "h": 0.42,
       "front": 2
      }
     ],
@@ -107399,11 +107237,11 @@
      0,
      {
       "focus": true,
-      "y": 1.85,
+      "y": 1.6,
       "pitch": 0.04,
-      "d": 6.4,
+      "d": 6.2,
       "to": {
-       "d": 5.9
+       "d": 5.7
       },
       "T": 1.3,
       "lin": true
@@ -107456,10 +107294,10 @@
         "mood": "shock",
         "rz": -1.4,
         "to": [
-         0.2,
+         0.55,
          0.1
         ],
-        "T": 1.1
+        "T": 0.9
        }
       ]
      }
@@ -107522,13 +107360,12 @@
     ],
     [
      "actor",
-     0.62,
-     -0.95,
-     -0.3,
+     0.85,
+     -0.75,
+     -0.4,
      {
       "who": "cashier",
       "keep": true,
-      "y": 0.35,
       "seq": [
        {
         "t": 0,
@@ -107685,9 +107522,7 @@
      0,
      0,
      0,
-     {
-      "text": "FORECAST: SLIPPERY"
-     }
+     {}
     ],
     [
      "foam_trail",
@@ -109105,16 +108940,16 @@
     ],
     [
      "plano",
-     -0.3,
+     0,
      0,
      0,
      {
       "focus": true,
-      "y": 1.8,
+      "y": 1.75,
       "pitch": 0.04,
-      "d": 4.7,
+      "d": 3.6,
       "to": {
-       "d": 4.42
+       "d": 3.2
       },
       "T": 1.3,
       "lin": true
@@ -109832,7 +109667,7 @@
      0.1,
      0,
      {
-      "y": 1.34,
+      "y": 0.95,
       "w": 1.3,
       "h": 0.66,
       "r": 0.04,
@@ -110153,8 +109988,8 @@
      0.75,
      0,
      {
-      "y": 1.0,
-      "w": 1.34,
+      "y": 0.78,
+      "w": 1.95,
       "text": "MAYOR: IT'S ALL FINE"
      }
     ],
@@ -110243,8 +110078,8 @@
      0.75,
      0,
      {
-      "y": 1.0,
-      "w": 1.3,
+      "y": 0.78,
+      "w": 1.95,
       "text": "WE LOST THE MAYOR"
      }
     ],
@@ -111118,26 +110953,28 @@
     ],
     [
      "actor",
-     -0.76,
+     -0.72,
      0.1,
-     0.5,
+     0.8,
      {
       "who": "hero",
       "keep": true,
       "seq": [
        {
         "t": 0,
-        "pose": "stand",
+        "pose": "hug",
         "mood": "love"
        }
-      ]
+      ],
+      "pair": 1,
+      "gap": 0.56
      }
     ],
     [
      "actor",
-     -0.18,
-     0.14,
-     -1.2,
+     -0.16,
+     0.1,
+     -0.8,
      {
       "who": "dad",
       "keep": true,
@@ -111149,14 +110986,14 @@
        }
       ],
       "pair": -1,
-      "gap": 0.58
+      "gap": 0.56
      }
     ],
     [
      "actor",
-     0.44,
-     -0.31,
-     1.2,
+     0.5,
+     -0.35,
+     0.8,
      {
       "who": "cop",
       "keep": true,
@@ -111168,24 +111005,26 @@
        }
       ],
       "pair": 1,
-      "gap": 0.58
+      "gap": 0.56
      }
     ],
     [
      "actor",
-     1.02,
+     1.05,
      -0.35,
-     -0.5,
+     -0.8,
      {
       "who": "grandma",
       "keep": true,
       "seq": [
        {
         "t": 0,
-        "pose": "stand",
+        "pose": "hug",
         "mood": "happy"
        }
-      ]
+      ],
+      "pair": -1,
+      "gap": 0.56
      }
     ],
     [
@@ -111287,8 +111126,7 @@
      0,
      {
       "y": 0.76,
-      "s": 0.62,
-      "steam": 0.35
+      "s": 0.62
      }
     ],
     [
@@ -111466,8 +111304,7 @@
      0,
      {
       "y": 0.76,
-      "s": 0.62,
-      "steam": 0.35
+      "s": 0.62
      }
     ],
     [
@@ -111711,7 +111548,8 @@
        {
         "t": 0,
         "pose": "cough",
-        "mood": "sad"
+        "mood": "sad",
+        "prop": "smartphone"
        }
       ]
      }
@@ -111972,11 +111810,19 @@
         "t": 0,
         "pose": "stand",
         "mood": "love",
-        "voice": "boss",
-        "prop": "soup_pot"
+        "voice": "boss"
        }
       ],
       "lead": 0.6
+     }
+    ],
+    [
+     "soup_pot",
+     0,
+     0.38,
+     0,
+     {
+      "y": 0.86
      }
     ],
     [
@@ -112130,9 +111976,9 @@
     ],
     [
      "actor",
-     -1.22,
-     -0.15,
-     0.12,
+     -1.05,
+     -0.1,
+     0.0,
      {
       "who": "jay",
       "keep": true,
@@ -112152,9 +111998,9 @@
     ],
     [
      "actor",
-     -0.74,
-     -0.15,
-     0.12,
+     -0.55,
+     -0.35,
+     0.0,
      {
       "who": "nia",
       "keep": true,
@@ -112170,9 +112016,9 @@
     ],
     [
      "actor",
-     -0.26,
-     -0.15,
-     0.12,
+     -0.05,
+     -0.1,
+     0.0,
      {
       "who": "jay",
       "keep": true,
@@ -112188,9 +112034,9 @@
     ],
     [
      "actor",
-     0.22,
-     -0.15,
-     0.12,
+     0.45,
+     -0.35,
+     0.0,
      {
       "who": "nia",
       "keep": true,
@@ -112210,9 +112056,9 @@
     ],
     [
      "actor",
-     0.7,
-     -0.15,
-     0.12,
+     0.95,
+     -0.1,
+     0.0,
      {
       "who": "jay",
       "keep": true,
@@ -112231,111 +112077,13 @@
      }
     ],
     [
-     "dune",
-     -0.2,
-     -1.35,
+     "actor",
+     0.0,
+     -1.15,
      0,
-     {
-      "s": 0.3
-     }
-    ],
-    [
-     "actor",
-     -0.98,
-     -0.95,
-     0.12,
-     {
-      "who": "nia",
-      "keep": true,
-      "y": 0.3,
-      "dress": {
-       "top": "#4ac0b0",
-       "skin": "#f2c09a",
-       "hairC": "#d8a03a"
-      },
-      "seq": [
-       {
-        "t": 0,
-        "pose": "salute",
-        "mood": "angry"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     -0.5,
-     -0.95,
-     0.12,
-     {
-      "who": "jay",
-      "keep": true,
-      "y": 0.3,
-      "dress": {
-       "top": "#ffd23a",
-       "skin": "#f2c09a",
-       "hairC": "#8a5a2e"
-      },
-      "seq": [
-       {
-        "t": 0,
-        "pose": "salute",
-        "mood": "angry"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     -0.02,
-     -0.95,
-     0.12,
-     {
-      "who": "jay",
-      "keep": true,
-      "y": 0.3,
-      "dress": {
-       "top": "#e0508a",
-       "skin": "#d89a6a",
-       "hairC": "#2a1c18"
-      },
-      "seq": [
-       {
-        "t": 0,
-        "pose": "salute",
-        "mood": "angry"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     0.46,
-     -0.95,
-     0.12,
-     {
-      "who": "nia",
-      "keep": true,
-      "y": 0.3,
-      "dress": {},
-      "seq": [
-       {
-        "t": 0,
-        "pose": "salute",
-        "mood": "angry"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     1.02,
-     0.35,
-     -0.75,
      {
       "who": "hero",
       "keep": true,
-      "hat": "sunglasses",
       "seq": [
        {
         "t": 0,
@@ -112348,14 +112096,14 @@
     ],
     [
      "sand_bucket",
-     -0.98,
-     0.32,
+     -0.8,
+     0.3,
      0,
      {}
     ],
     [
      "sand_bucket",
-     -0.5,
+     0.2,
      0.34,
      0,
      {
@@ -112364,20 +112112,11 @@
     ],
     [
      "sand_bucket",
-     -0.02,
-     0.32,
+     0.7,
+     0.28,
      0,
      {
       "c": "#ffd23a"
-     }
-    ],
-    [
-     "sand_bucket",
-     0.46,
-     0.34,
-     0,
-     {
-      "c": "#4ab05a"
      }
     ],
     [
@@ -112387,11 +112126,11 @@
      0,
      {
       "focus": true,
-      "y": 1.28,
-      "pitch": 0.1,
-      "d": 6.9,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 5.6,
       "to": {
-       "d": 6.4
+       "d": 5.1
       },
       "T": 1.4,
       "lin": true,
@@ -112568,8 +112307,8 @@
     ],
     [
      "sand_hospital",
-     0.35,
-     -2.3,
+     0.5,
+     -2.1,
      0,
      {
       "flag": true
@@ -112577,12 +112316,13 @@
     ],
     [
      "actor",
-     0.02,
-     -0.45,
-     0.5,
+     -0.2,
+     -0.55,
+     1.0,
      {
       "who": "grandma",
       "keep": true,
+      "hat": "sunhat",
       "seq": [
        {
         "t": 0,
@@ -112594,9 +112334,9 @@
     ],
     [
      "actor",
-     -0.58,
+     -0.72,
      -0.2,
-     0.5,
+     1.1,
      {
       "who": "mocker",
       "keep": true,
@@ -112612,9 +112352,9 @@
     ],
     [
      "actor",
-     -1.18,
-     0.05,
-     0.5,
+     -1.22,
+     0.2,
+     1.2,
      {
       "who": "dad",
       "keep": true,
@@ -112630,7 +112370,7 @@
       "seq": [
        {
         "t": 0,
-        "pose": "clench",
+        "pose": "sore",
         "mood": "cry"
        }
       ]
@@ -112638,9 +112378,9 @@
     ],
     [
      "actor",
-     1.02,
+     0.95,
      0.05,
-     -0.6,
+     -0.9,
      {
       "who": "hero",
       "keep": true,
@@ -112662,9 +112402,9 @@
       "focus": true,
       "y": 1.6,
       "pitch": 0.04,
-      "d": 7.9,
+      "d": 6.8,
       "to": {
-       "d": 7.3
+       "d": 6.3
       },
       "T": 1.7,
       "lin": true,
@@ -112734,11 +112474,10 @@
     [
      "nose_crab",
      0,
-     0.36,
+     0.34,
      0,
      {
-      "y": 1.24,
-      "s": 0.85
+      "y": 1.42
      }
     ],
     [
@@ -112748,11 +112487,11 @@
      0,
      {
       "focus": true,
-      "y": 1.36,
+      "y": 1.42,
       "pitch": 0.04,
-      "d": 3.4,
+      "d": 3.3,
       "to": {
-       "d": 2.9
+       "d": 2.8
       },
       "T": 1.3,
       "lin": true,
@@ -112784,18 +112523,17 @@
     ],
     [
      "actor",
-     0.1,
-     -0.45,
+     -0.1,
+     -0.35,
      0,
      {
       "who": "hero",
       "keep": true,
-      "y": 0.3,
       "hat": "surgeon",
       "seq": [
        {
         "t": 0,
-        "pose": "hold_up",
+        "pose": "use",
         "mood": "angry",
         "prop": "sand_shovel"
        }
@@ -112805,26 +112543,26 @@
     ],
     [
      "seagull",
-     0.92,
-     -0.75,
+     0.82,
+     -0.2,
      -0.4,
      {
-      "s": 1.3,
+      "s": 1.25,
       "cap": true,
-      "y": 0.5
+      "y": 0.35
      }
     ],
     [
      "actor",
-     0.74,
+     -0.05,
      0.3,
      0,
      {
       "who": "mocker",
       "keep": true,
       "rz": 1.5,
-      "py": 0.0,
-      "y": 0.92,
+      "py": 0.3,
+      "y": 0.62,
       "seq": [
        {
         "t": 0,
@@ -112836,12 +112574,12 @@
     ],
     [
      "nose_crab",
-     -0.6,
-     0.68,
+     -0.72,
+     0.62,
      0,
      {
-      "y": 1.0,
-      "s": 0.7
+      "y": 1.02,
+      "s": 0.8
      }
     ],
     [
@@ -112851,11 +112589,11 @@
      0,
      {
       "focus": true,
-      "y": 1.4,
+      "y": 1.25,
       "pitch": 0.04,
-      "d": 5.3,
+      "d": 4.9,
       "to": {
-       "d": 4.9
+       "d": 4.5
       },
       "T": 1.3,
       "lin": true
@@ -112900,11 +112638,11 @@
     ],
     [
      "crab",
-     0.02,
-     0.55,
-     -0.1,
+     0.45,
+     0.35,
+     -0.3,
      {
-      "s": 0.5
+      "s": 0.8
      }
     ],
     [
@@ -112997,7 +112735,7 @@
     ],
     [
      "actor",
-     -0.46,
+     -0.55,
      -0.05,
      0.4,
      {
@@ -113016,7 +112754,7 @@
     ],
     [
      "actor",
-     0.46,
+     0.42,
      -0.05,
      -0.3,
      {
@@ -113039,8 +112777,8 @@
      0.75,
      0,
      {
-      "y": 0.92,
-      "w": 1.34,
+      "y": 0.72,
+      "w": 1.72,
       "text": "DOCTOR OF THE YEAR"
      }
     ],
@@ -113053,9 +112791,9 @@
       "focus": true,
       "y": 1.35,
       "pitch": 0.04,
-      "d": 4.9,
+      "d": 4.5,
       "to": {
-       "d": 4.5
+       "d": 4.1
       },
       "T": 1.6,
       "lin": true,
@@ -113133,11 +112871,11 @@
     [
      "news_bar",
      0,
-     0.5,
+     0.55,
      0,
      {
-      "y": 0.74,
-      "w": 0.94,
+      "y": 0.62,
+      "w": 1.3,
       "text": "NO SHOES. NO DEGREE."
      }
     ],
@@ -113150,12 +112888,12 @@
       "focus": true,
       "y": 1.0,
       "pitch": 0.04,
-      "d": 3.4,
+      "d": 3.6,
       "to": {
-       "d": 3.0,
-       "y": 0.24
+       "d": 2.7,
+       "y": 0.36
       },
-      "T": 0.5,
+      "T": 1.0,
       "lin": true,
       "depth": 24
      }
@@ -113173,13 +112911,13 @@
    "props": [
     [
      "panel",
-     -0.52,
-     -1.1,
-     0.12,
+     -0.55,
+     -1.0,
+     0.2,
      {
-      "y": 1.84,
-      "w": 1.0,
-      "h": 0.74,
+      "y": 1.75,
+      "w": 1.35,
+      "h": 0.92,
       "r": 0.05,
       "bg": "#3fa8ee",
       "frame": "#1d1d22",
@@ -113201,7 +112939,7 @@
     ],
     [
      "actor",
-     0.44,
+     0.42,
      -0.05,
      -0.3,
      {
@@ -113212,10 +112950,18 @@
        {
         "t": 0,
         "pose": "stand",
-        "mood": "shock",
-        "prop": "soup_pot"
+        "mood": "shock"
        }
       ]
+     }
+    ],
+    [
+     "soup_pot",
+     0.36,
+     0.34,
+     -0.3,
+     {
+      "y": 0.86
      }
     ],
     [
@@ -113271,8 +113017,7 @@
          0.05,
          -0.1
         ],
-        "T": 1.3,
-        "prop": "soup_pot"
+        "T": 1.3
        }
       ]
      }
@@ -113332,19 +113077,19 @@
      {
       "who": "hero",
       "keep": true,
-      "y": -0.16,
+      "y": 0.42,
       "legs": false,
       "seq": [
        {
         "t": 0,
-        "y": 0.7,
+        "y": 1.0,
         "pose": "panic",
         "mood": "shock"
        },
        {
         "t": 0,
-        "y": -0.16,
-        "T": 0.22,
+        "y": 0.42,
+        "T": 0.2,
         "pose": "stand",
         "mood": "sad"
        }
@@ -113696,7 +113441,7 @@
      {
       "who": "hero",
       "keep": true,
-      "y": 0.1,
+      "y": 0.74,
       "legs": false,
       "seq": [
        {
@@ -113804,16 +113549,23 @@
        {
         "t": 0,
         "pose": "stand",
-        "mood": "angry",
-        "prop": "soup_pot"
+        "mood": "angry"
        },
        {
         "t": "m0",
         "pose": "stand",
-        "mood": "scared",
-        "prop": "soup_pot"
+        "mood": "scared"
        }
       ]
+     }
+    ],
+    [
+     "soup_pot",
+     0,
+     0.2,
+     0,
+     {
+      "y": 0.9
      }
     ],
     [
@@ -114192,7 +113944,7 @@
      -1.8,
      0,
      {
-      "y": 2.72,
+      "y": 2.45,
       "w": 1.3,
       "h": 0.6,
       "r": 0.03,
