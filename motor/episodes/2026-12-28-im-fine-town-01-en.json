@@ -282,7 +282,10 @@
       "on": "Dad's",
       "bg": "toon_ffdad",
       "insert": "plano",
-      "nudge": false
+      "nudge": false,
+      "marks": [
+       "1998"
+      ]
      },
      {
       "head": "",
@@ -316,9 +319,26 @@
    "hard_cut": true,
    "visual": {
     "kind": "info",
-    "bg": "toon_ffmayor",
+    "bg": "toon_ffstudio",
     "transition": "cut",
     "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The mayor",
+      "bg": "toon_ffstudio",
+      "insert": "plano",
+      "nudge": false
+     },
      {
       "head": "",
       "hi": "",
@@ -338,13 +358,14 @@
         "mood": "neutral"
        }
       ],
-      "on": "The mayor",
+      "on": "He",
       "bg": "toon_ffmayor",
       "insert": "plano",
       "nudge": false,
       "marks": [
        "fine"
-      ]
+      ],
+      "hit": true
      },
      {
       "head": "",
@@ -398,6 +419,23 @@
         "x": 0.5,
         "pose": "stand",
         "mood": "neutral"
+       }
+      ],
+      "on": "Now",
+      "bg": "toon_ffdinner",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
        },
        {
         "type": "mascot",
@@ -407,10 +445,11 @@
         "mood": "neutral"
        }
       ],
-      "on": "Now",
-      "bg": "toon_ffdinner",
+      "on": "you",
+      "bg": "toon_ffmomask",
       "insert": "plano",
-      "nudge": false
+      "nudge": false,
+      "hit": true
      },
      {
       "head": "",

@@ -85361,8 +85361,56 @@
    "desc": "his living room: a striped orange couch with a big price tag that says SOLD 300 dollars, he hugs the air next to it with his phone in his hand",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "2014"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.2,
+        1.02,
+        0.8,
+        0.02,
+        {
+         "of": "couch_xmas",
+         "t": "2016",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.02,
+        {
+         "of": "couch_nap",
+         "t": "2018",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "striped_couch",
-     0.2,
+     0.3,
      -0.62,
      0,
      {
@@ -85376,7 +85424,7 @@
     ],
     [
      "actor",
-     -0.62,
+     -0.5,
      0.25,
      0.35,
      {
@@ -85395,16 +85443,16 @@
     ],
     [
      "plano",
-     0.06,
+     0.04,
      -0.2,
      0,
      {
       "focus": true,
-      "y": 1.08,
+      "y": 1.1,
       "pitch": 0.04,
-      "d": 6.3,
+      "d": 6.4,
       "to": {
-       "d": 5.6
+       "d": 5.8
       },
       "T": 1.8,
       "lin": true
@@ -85419,7 +85467,7 @@
    "floor": "#a8704a",
    "windows": true,
    "name": "ocdeal",
-   "desc": "a phone screen with the ad of a used couch, like new, 300 dollars, smells familiar, he presses buy now",
+   "desc": "his living room: his hand holds a phone with the ad of a used couch, like new, 300 dollars, smells familiar, he presses buy now",
    "props": [
     [
      "panel",
@@ -85471,8 +85519,25 @@
        "y": 0.85,
        "h": 0.12,
        "w": 0.84,
-       "at": 0.5
+       "at": 0.55
       }
+     }
+    ],
+    [
+     "arm_in",
+     0.52,
+     0.42,
+     0,
+     {
+      "y": 0.22,
+      "a": 0.4,
+      "rx": -0.3,
+      "s": 1.0,
+      "len": 1.3,
+      "push": [
+       0.55
+      ],
+      "by": 0.12
      }
     ],
     [
@@ -85482,11 +85547,11 @@
      0,
      {
       "focus": true,
-      "y": 1.36,
+      "y": 1.38,
       "pitch": 0,
-      "d": 7.0,
+      "d": 6.1,
       "to": {
-       "d": 6.4
+       "d": 5.7
       },
       "T": 1.2,
       "lin": true
@@ -85503,6 +85568,54 @@
    "name": "ocsit",
    "desc": "his living room: he sinks into the striped couch and closes his eyes with pleasure",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "2014"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.2,
+        1.02,
+        0.8,
+        0.02,
+        {
+         "of": "couch_xmas",
+         "t": "2016",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.02,
+        {
+         "of": "couch_nap",
+         "t": "2018",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "striped_couch",
      0,
@@ -85560,7 +85673,7 @@
    "floor": "#a8704a",
    "windows": true,
    "name": "octail",
-   "desc": "the back of the couch: there is a perfectly round hole and his striped tail comes out and wags",
+   "desc": "his living room: the back of the couch: there is a perfectly round hole and his striped tail comes out and wags",
    "props": [
     [
      "couch_back",
@@ -85618,6 +85731,54 @@
    "name": "oclift",
    "desc": "his living room: he lifts the middle cushion of the couch and looks underneath",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "2014"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.2,
+        1.02,
+        0.8,
+        0.02,
+        {
+         "of": "couch_xmas",
+         "t": "2016",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.02,
+        {
+         "of": "couch_nap",
+         "t": "2018",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "striped_couch",
      0,
@@ -85680,6 +85841,54 @@
    "name": "ocremote",
    "desc": "his living room: he holds up a dusty TV remote, on the wall behind him there is a faded missing poster with that same remote",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "2014"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.2,
+        1.02,
+        0.8,
+        0.02,
+        {
+         "of": "couch_xmas",
+         "t": "2016",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.02,
+        {
+         "of": "couch_nap",
+         "t": "2018",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "panel",
      0.56,
@@ -85771,8 +85980,56 @@
    "floor": "#a8704a",
    "windows": true,
    "name": "ocyours",
-   "desc": "close to the front of the couch: a piece of old tape says ROCCO'S COUCH, he kneels next to it and reads it",
+   "desc": "his living room, close to the front of the couch: a piece of old tape says ROCCO'S COUCH, he kneels next to it and reads it",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "2014"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.2,
+        1.02,
+        0.8,
+        0.02,
+        {
+         "of": "couch_xmas",
+         "t": "2016",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.02,
+        {
+         "of": "couch_nap",
+         "t": "2018",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "striped_couch",
      0,
@@ -85953,18 +86210,64 @@
      }
     ],
     [
-     "falling",
+     "wall_art",
      0,
-     -0.1,
+     -3.02,
      0,
      {
-      "of": "crumb",
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "2014"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.2,
+        1.02,
+        0.8,
+        0.02,
+        {
+         "of": "couch_xmas",
+         "t": "2016",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.02,
+        {
+         "of": "couch_nap",
+         "t": "2018",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "stuff_fountain",
+     0,
+     -0.3,
+     0,
+     {
       "n": 16,
-      "w": 1.4,
-      "h": 2.4,
-      "d": 0.6,
-      "v": 2.2,
-      "s": 1.1
+      "w": 1.0,
+      "up": 1.35,
+      "y0": 0.55,
+      "s": 1.25
      }
     ],
     [
@@ -85974,11 +86277,11 @@
      0,
      {
       "focus": true,
-      "y": 1.0,
+      "y": 1.12,
       "pitch": 0.04,
-      "d": 5.2,
+      "d": 4.9,
       "to": {
-       "d": 4.8
+       "d": 4.4
       },
       "T": 1.2,
       "lin": true
@@ -85995,6 +86298,54 @@
    "name": "ocfork",
    "desc": "his living room: he comes out of the couch with a huge silver fork with a little life ring hanging from it",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "2014"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.2,
+        1.02,
+        0.8,
+        0.02,
+        {
+         "of": "couch_xmas",
+         "t": "2016",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.02,
+        {
+         "of": "couch_nap",
+         "t": "2018",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "striped_couch",
      0,
@@ -86064,6 +86415,54 @@
    "desc": "his living room: a whole pile of beach sand over the couch, he is buried up to his chest with a sun hat, a crab walks next to him",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "2014"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.2,
+        1.02,
+        0.8,
+        0.02,
+        {
+         "of": "couch_xmas",
+         "t": "2016",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.02,
+        {
+         "of": "couch_nap",
+         "t": "2018",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "striped_couch",
      0,
      -0.62,
@@ -86098,11 +86497,11 @@
     ],
     [
      "crab",
+     0.4,
      0.62,
-     0.5,
-     -0.3,
+     -0.2,
      {
-      "s": 0.62
+      "s": 0.56
      }
     ],
     [
@@ -86133,6 +86532,54 @@
    "name": "ocguy",
    "desc": "his living room: a guy with a baseball cap and a foam finger pops out of the hole between the cushions, he jumps back",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "2014"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.2,
+        1.02,
+        0.8,
+        0.02,
+        {
+         "of": "couch_xmas",
+         "t": "2016",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.02,
+        {
+         "of": "couch_nap",
+         "t": "2018",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "striped_couch",
      0,
@@ -86223,6 +86670,54 @@
    "desc": "his living room: the guy, still inside the couch, asks him something with his foam finger up and crumbs on his head",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "2014"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.2,
+        1.02,
+        0.8,
+        0.02,
+        {
+         "of": "couch_xmas",
+         "t": "2016",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.02,
+        {
+         "of": "couch_nap",
+         "t": "2018",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "striped_couch",
      0,
      -0.62,
@@ -86290,12 +86785,55 @@
   {
    "indoor": true,
    "dress": false,
-   "wall": "#7fb8ae",
-   "floor": "#a8704a",
-   "windows": true,
+   "wall": "#d8b48a",
+   "floor": "#8a5a3a",
+   "windows": false,
    "name": "ocmarch",
-   "desc": "the past, the month of March: the guy watches the game on the striped couch with his popcorn, leans back and the couch swallows him",
+   "desc": "the past, another living room, the month of March: the guy watches the game on the striped couch with his popcorn, leans back and the couch swallows him",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.35,
+        3.4,
+        0.62,
+        0,
+        {
+         "cs": [
+          "#3ad06a",
+          "#ffd23a",
+          "#ffffff"
+         ]
+        }
+       ],
+       [
+        "dart",
+        -1.05,
+        2.35,
+        0.8,
+        0.8
+       ],
+       [
+        "shelf",
+        1.1,
+        2.75,
+        1.2,
+        0.6,
+        0,
+        {
+         "s": "trophy,ball,cup"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "panel",
      0.62,
@@ -86414,59 +86952,110 @@
      0,
      0,
      0,
-     {}
+     {
+      "sx": 0.1,
+      "sz": -0.75
+     }
+    ],
+    [
+     "wall_art",
+     0,
+     -1.5,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.55,
+        4.6,
+        0.7
+       ],
+       [
+        "flags",
+        0,
+        3.0,
+        4.4,
+        0.7,
+        0,
+        {
+         "cs": [
+          "#ff8a1e",
+          "#ffffff",
+          "#12b3a0"
+         ]
+        }
+       ]
+      ]
+     }
     ],
     [
      "actor",
-     -1.35,
-     -0.55,
-     0.5,
+     -1.12,
+     -0.2,
+     0.4,
      {
       "who": "grandma",
       "keep": true,
-      "pose": "wave",
-      "mood": "happy"
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ]
      }
     ],
     [
      "actor",
-     1.45,
-     -0.6,
-     -0.4,
+     1.22,
+     -0.25,
+     -0.3,
      {
       "who": "dad",
       "keep": true,
-      "pose": "wave",
-      "mood": "happy"
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ]
      }
     ],
     [
      "actor",
-     0.55,
-     -1.6,
-     -0.2,
+     0.02,
+     0.42,
+     0,
      {
-      "who": "sister",
+      "who": "brother",
       "keep": true,
-      "pose": "walk",
-      "mood": "happy"
+      "s": 0.5,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "jump",
+        "mood": "happy"
+       }
+      ]
      }
     ],
     [
      "plano",
      0,
-     -1.6,
+     -0.9,
      0,
      {
       "focus": true,
-      "y": 2.55,
-      "pitch": 0.06,
-      "d": 12.4,
+      "y": 1.95,
+      "pitch": 0.05,
+      "d": 10.2,
       "to": {
-       "d": 10.4,
-       "y": 2.1
+       "d": 8.0,
+       "y": 1.7
       },
-      "T": 2,
+      "T": 1.7,
       "lin": true,
       "depth": 30
      }
@@ -86707,6 +87296,54 @@
    "desc": "his living room: he comes out of the couch with a handful of bills, money flies all over the place",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "2014"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.2,
+        1.02,
+        0.8,
+        0.02,
+        {
+         "of": "couch_xmas",
+         "t": "2016",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.02,
+        {
+         "of": "couch_nap",
+         "t": "2018",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "striped_couch",
      0,
      -0.62,
@@ -86717,7 +87354,7 @@
     ],
     [
      "actor",
-     0,
+     -0.22,
      -0.5,
      0,
      {
@@ -86739,14 +87376,19 @@
     ],
     [
      "actor",
-     0.86,
-     -0.15,
-     -0.5,
+     0.7,
+     -0.1,
+     -0.45,
      {
       "who": "mocker",
       "keep": true,
-      "pose": "clap",
-      "mood": "happy"
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ]
      }
     ],
     [
@@ -86766,16 +87408,16 @@
     ],
     [
      "plano",
-     0.1,
+     0.14,
      -0.2,
      0,
      {
       "focus": true,
       "y": 1.22,
       "pitch": 0.04,
-      "d": 5.0,
+      "d": 5.4,
       "to": {
-       "d": 4.5
+       "d": 5.0
       },
       "T": 1.6,
       "lin": true
@@ -86790,16 +87432,87 @@
    "floor": "#a8704a",
    "windows": true,
    "name": "ocmath",
-   "desc": "a whiteboard with his math: paid 300, found 300, so the couch is free",
+   "desc": "his living room: next to a whiteboard he explains his math like a professor: paid 300, found 300, so the couch is free",
    "props": [
     [
-     "panel",
+     "wall_art",
      0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "2014"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.2,
+        1.02,
+        0.8,
+        0.02,
+        {
+         "of": "couch_xmas",
+         "t": "2016",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.02,
+        {
+         "of": "couch_nap",
+         "t": "2018",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.84,
+     0.12,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "smug"
+       },
+       {
+        "t": 0.8,
+        "pose": "thumbs_up",
+        "mood": "smug"
+       }
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
+     "panel",
+     0.5,
      -0.2,
      0,
      {
-      "y": 1.46,
-      "w": 1.62,
+      "y": 1.5,
+      "w": 1.4,
       "h": 1.3,
       "r": 0.02,
       "bg": "#ffffff",
@@ -86834,16 +87547,16 @@
     ],
     [
      "plano",
-     0,
+     0.06,
      0,
      0,
      {
       "focus": true,
-      "y": 1.42,
+      "y": 1.34,
       "pitch": 0,
-      "d": 5.6,
+      "d": 6.5,
       "to": {
-       "d": 5.1
+       "d": 6.1
       },
       "T": 1.5,
       "lin": true
@@ -86932,6 +87645,54 @@
    "desc": "his living room: his girlfriend walks in and looks at the couch with her arms crossed, he smiles, the guy from the couch watches TV with his popcorn",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "2014"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.2,
+        1.02,
+        0.8,
+        0.02,
+        {
+         "of": "couch_xmas",
+         "t": "2016",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.02,
+        {
+         "of": "couch_nap",
+         "t": "2018",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "striped_couch",
      0.28,
      -0.62,
@@ -87015,17 +87776,65 @@
    "desc": "his living room: close-up of his girlfriend with her arms crossed, he stops smiling",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "2014"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.2,
+        1.02,
+        0.8,
+        0.02,
+        {
+         "of": "couch_xmas",
+         "t": "2016",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.02,
+        {
+         "of": "couch_nap",
+         "t": "2018",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "striped_couch",
-     0.3,
+     0.1,
      -0.62,
      0,
      {}
     ],
     [
      "actor",
-     -0.36,
+     -0.56,
      0.2,
-     0.32,
+     0.36,
      {
       "who": "girlfriend",
       "keep": true,
@@ -87042,9 +87851,9 @@
     ],
     [
      "actor",
-     0.5,
-     -0.05,
-     -0.45,
+     0.62,
+     0.0,
+     -0.5,
      {
       "who": "hero",
       "keep": true,
@@ -87064,30 +87873,35 @@
     ],
     [
      "actor",
-     1.02,
-     -0.42,
-     -0.3,
+     0.04,
+     -0.38,
+     0,
      {
       "who": "mocker",
       "keep": true,
-      "y": 0.05,
-      "pose": "sit",
-      "mood": "shock",
-      "prop": "popcorn"
+      "y": 0.12,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "shock",
+        "prop": "popcorn"
+       }
+      ]
      }
     ],
     [
      "plano",
-     0.06,
+     0.03,
      0,
      0,
      {
       "focus": true,
-      "y": 1.38,
+      "y": 1.3,
       "pitch": 0.04,
-      "d": 4.5,
+      "d": 5.1,
       "to": {
-       "d": 4.0
+       "d": 4.7
       },
       "T": 1.9,
       "lin": true
@@ -87198,45 +88012,147 @@
    "floor": "#a8704a",
    "windows": true,
    "name": "ocmorning",
-   "desc": "the next morning, his empty living room: only the mark of the couch is left on the floor, he sits on the floor with his phone and his face lights up",
+   "desc": "the next morning, his living room without the couch: he looks at his phone with hearts in his eyes, on the screen there is a used couch, like new, 400 dollars, smells like you",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "2014"
+        }
+       ],
+       [
+        "frame",
+        0,
+        3.2,
+        1.02,
+        0.8,
+        0.02,
+        {
+         "of": "couch_xmas",
+         "t": "2016",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.06,
+        1.02,
+        0.8,
+        -0.02,
+        {
+         "of": "couch_nap",
+         "t": "2018",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "actor",
-     0,
-     -0.35,
-     0,
+     -0.58,
+     -0.25,
+     0.5,
      {
       "who": "hero",
       "keep": true,
       "seq": [
        {
         "t": 0,
-        "pose": "kneel",
-        "mood": "bored",
-        "prop": "phone_shop"
+        "pose": "cheek",
+        "mood": "bored"
        },
        {
-        "t": 0.5,
-        "pose": "kneel",
-        "mood": "happy",
-        "prop": "phone_shop",
+        "t": 0.4,
+        "pose": "plead",
+        "mood": "love",
         "take": "heart_eyes"
        }
-      ]
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
+     "panel",
+     0.44,
+     0.0,
+     -0.1,
+     {
+      "y": 1.38,
+      "w": 0.98,
+      "h": 1.62,
+      "r": 0.07,
+      "frame": "#1d1d22",
+      "bg": "#f4f7fc",
+      "sway": 0.6,
+      "top": {
+       "t": "USED STUFF",
+       "h": 0.12,
+       "s": 0.062,
+       "bg": "#2f6fd0"
+      },
+      "art": [
+       {
+        "of": "couch",
+        "x": 0.5,
+        "y": 0.29,
+        "s": 0.76
+       }
+      ],
+      "lines": [
+       {
+        "t": "COUCH. LIKE NEW.",
+        "y": 0.51,
+        "s": 0.058
+       },
+       {
+        "t": "$400",
+        "y": 0.61,
+        "s": 0.11,
+        "c": "#1f8a3a"
+       },
+       {
+        "t": "SMELLS LIKE YOU.",
+        "y": 0.71,
+        "s": 0.052,
+        "c": "#6a7280"
+       }
+      ],
+      "btn": {
+       "t": "BUY NOW",
+       "y": 0.86,
+       "h": 0.13,
+       "w": 0.84,
+       "pulse": true
+      }
      }
     ],
     [
      "plano",
-     0,
-     -0.2,
+     -0.02,
+     -0.1,
      0,
      {
       "focus": true,
-      "y": 0.95,
+      "y": 1.2,
       "pitch": 0.04,
-      "d": 5.2,
+      "d": 5.7,
       "to": {
-       "d": 4.6
+       "d": 5.3
       },
       "T": 1.4,
       "lin": true
@@ -96416,6 +97332,53 @@
    "desc": "a restaurant table: five raccoons sit around a big pan with only one slice of pizza left that shines like gold, all of them look at it and nobody moves",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.78,
+        4.6,
+        0.62,
+        0,
+        {
+         "cs": [
+          "#3a9a4a",
+          "#ffffff",
+          "#d6262e"
+         ]
+        }
+       ],
+       [
+        "shelf",
+        -1.28,
+        2.72,
+        1.05,
+        0.52,
+        0,
+        {
+         "s": "bottle,jar,bottle,plant"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        2.78,
+        0.78,
+        0.66,
+        0.03,
+        {
+         "of": "slice"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "actor",
      -1.02,
      -0.31999999999999995,
@@ -96695,6 +97658,65 @@
    "desc": "the restaurant: close-up of him looking at the slice with hearts in his eyes and his tongue out",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.78,
+        4.6,
+        0.62,
+        0,
+        {
+         "cs": [
+          "#3a9a4a",
+          "#ffffff",
+          "#d6262e"
+         ]
+        }
+       ],
+       [
+        "shelf",
+        -1.28,
+        2.72,
+        1.05,
+        0.52,
+        0,
+        {
+         "s": "bottle,jar,bottle,plant"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        2.78,
+        0.78,
+        0.66,
+        0.03,
+        {
+         "of": "slice"
+        }
+       ],
+       [
+        "neon",
+        0,
+        3.06,
+        1.4,
+        0.56,
+        0,
+        {
+         "t": "PIZZA",
+         "c": "#ff6a3a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "actor",
      0,
      -0.42,
@@ -96767,6 +97789,65 @@
    "name": "lsanybody",
    "desc": "the restaurant: he points at the slice with a very innocent face and asks who wants it, the others look at him",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.78,
+        4.6,
+        0.62,
+        0,
+        {
+         "cs": [
+          "#3a9a4a",
+          "#ffffff",
+          "#d6262e"
+         ]
+        }
+       ],
+       [
+        "shelf",
+        -1.28,
+        2.72,
+        1.05,
+        0.52,
+        0,
+        {
+         "s": "bottle,jar,bottle,plant"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        2.78,
+        0.78,
+        0.66,
+        0.03,
+        {
+         "of": "slice"
+        }
+       ],
+       [
+        "neon",
+        0,
+        3.06,
+        1.4,
+        0.56,
+        0,
+        {
+         "t": "PIZZA",
+         "c": "#ff6a3a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      0,
@@ -96864,6 +97945,65 @@
    "name": "lsno",
    "desc": "the restaurant: everybody says no with both hands up and a fake smile, mom speaks",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.78,
+        4.6,
+        0.62,
+        0,
+        {
+         "cs": [
+          "#3a9a4a",
+          "#ffffff",
+          "#d6262e"
+         ]
+        }
+       ],
+       [
+        "shelf",
+        -1.28,
+        2.72,
+        1.05,
+        0.52,
+        0,
+        {
+         "s": "bottle,jar,bottle,plant"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        2.78,
+        0.78,
+        0.66,
+        0.03,
+        {
+         "of": "slice"
+        }
+       ],
+       [
+        "neon",
+        0,
+        3.06,
+        1.4,
+        0.56,
+        0,
+        {
+         "t": "PIZZA",
+         "c": "#ff6a3a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      -1.02,
@@ -97009,6 +98149,65 @@
    "name": "lsback",
    "desc": "the restaurant: he pushes the pan away with both hands and a polite smile, the pan slides from one side of the table to the other",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.78,
+        4.6,
+        0.62,
+        0,
+        {
+         "cs": [
+          "#3a9a4a",
+          "#ffffff",
+          "#d6262e"
+         ]
+        }
+       ],
+       [
+        "shelf",
+        -1.28,
+        2.72,
+        1.05,
+        0.52,
+        0,
+        {
+         "s": "bottle,jar,bottle,plant"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        2.78,
+        0.78,
+        0.66,
+        0.03,
+        {
+         "of": "slice"
+        }
+       ],
+       [
+        "neon",
+        0,
+        3.06,
+        1.4,
+        0.56,
+        0,
+        {
+         "t": "PIZZA",
+         "c": "#ff6a3a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      0,
@@ -97183,6 +98382,53 @@
      }
     ],
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "shelf",
+        -1.28,
+        2.72,
+        1.05,
+        0.52,
+        0,
+        {
+         "s": "bottle,jar,bottle,plant"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        2.78,
+        0.78,
+        0.66,
+        0.03,
+        {
+         "of": "slice"
+        }
+       ],
+       [
+        "flags",
+        0,
+        3.78,
+        4.6,
+        0.62,
+        0,
+        {
+         "cs": [
+          "#3a9a4a",
+          "#ffffff",
+          "#d6262e"
+         ]
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "actor",
      -1.02,
      -0.31999999999999995,
@@ -97342,30 +98588,80 @@
   {
    "indoor": true,
    "dress": false,
-   "wall": "#7a5a7a",
-   "floor": "#6a4a3a",
+   "wall": "#a8745a",
+   "floor": "#5a3228",
    "windows": false,
    "name": "lschairs",
    "desc": "the restaurant with the chairs on the tables: three of them sit on chairs on top of the table, up high, the waiter sweeps the floor below",
    "props": [
     [
-     "chairs_up",
-     0.0,
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "neon",
+        0,
+        3.2,
+        1.5,
+        0.52,
+        0,
+        {
+         "t": "CLOSED",
+         "c": "#6ab8ff"
+        }
+       ],
+       [
+        "shelf",
+        -1.28,
+        2.72,
+        1.05,
+        0.52,
+        0,
+        {
+         "s": "bottle,jar,bottle,plant"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        2.78,
+        0.78,
+        0.66,
+        0.03,
+        {
+         "of": "slice"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "chair_stack",
+     -0.3,
      -0.7,
      0,
      {
-      "n": 3
+      "xs": [
+       -0.72,
+       0,
+       0.72
+      ],
+      "w": 2.5,
+      "c": "#c8873a"
      }
     ],
     [
      "actor",
-     -0.82,
+     -1.02,
      -0.62,
      0,
      {
       "who": "mom",
       "keep": true,
-      "y": 0.86,
+      "y": 0.74,
       "seq": [
        {
         "t": 0,
@@ -97377,31 +98673,36 @@
     ],
     [
      "actor",
-     0,
+     -0.3,
      -0.62,
      0,
      {
       "who": "hero",
       "keep": true,
-      "y": 0.86,
+      "y": 0.74,
       "seq": [
        {
         "t": 0,
         "pose": "sit",
         "mood": "shock"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "confused"
        }
       ]
      }
     ],
     [
      "actor",
-     0.82,
+     0.42,
      -0.62,
      0,
      {
       "who": "dad",
       "keep": true,
-      "y": 0.86,
+      "y": 0.74,
       "seq": [
        {
         "t": 0,
@@ -97413,8 +98714,8 @@
     ],
     [
      "actor",
-     0.72,
-     0.55,
+     0.98,
+     0.3,
      -0.4,
      {
       "who": "boss",
@@ -97432,16 +98733,16 @@
     ],
     [
      "plano",
-     0,
+     -0.02,
      -0.3,
      0,
      {
       "focus": true,
-      "y": 1.62,
+      "y": 1.6,
       "pitch": 0.04,
-      "d": 6.8,
+      "d": 7.6,
       "to": {
-       "d": 6.2
+       "d": 7.0
       },
       "T": 2,
       "lin": true
@@ -97458,6 +98759,65 @@
    "name": "lsstomach",
    "desc": "the restaurant: close-up of his belly, big letters say GRRROOOAR, he covers it with his hands",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.78,
+        4.6,
+        0.62,
+        0,
+        {
+         "cs": [
+          "#3a9a4a",
+          "#ffffff",
+          "#d6262e"
+         ]
+        }
+       ],
+       [
+        "shelf",
+        -1.28,
+        2.72,
+        1.05,
+        0.52,
+        0,
+        {
+         "s": "bottle,jar,bottle,plant"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        2.78,
+        0.78,
+        0.66,
+        0.03,
+        {
+         "of": "slice"
+        }
+       ],
+       [
+        "neon",
+        0,
+        3.06,
+        1.4,
+        0.56,
+        0,
+        {
+         "t": "PIZZA",
+         "c": "#ff6a3a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      0,
@@ -97519,6 +98879,65 @@
    "name": "lstable",
    "desc": "the restaurant: he points at the table, the table has two offended eyes and frowns",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.78,
+        4.6,
+        0.62,
+        0,
+        {
+         "cs": [
+          "#3a9a4a",
+          "#ffffff",
+          "#d6262e"
+         ]
+        }
+       ],
+       [
+        "shelf",
+        -1.28,
+        2.72,
+        1.05,
+        0.52,
+        0,
+        {
+         "s": "bottle,jar,bottle,plant"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        2.78,
+        0.78,
+        0.66,
+        0.03,
+        {
+         "of": "slice"
+        }
+       ],
+       [
+        "neon",
+        0,
+        3.06,
+        1.4,
+        0.56,
+        0,
+        {
+         "t": "PIZZA",
+         "c": "#ff6a3a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      -0.42,
@@ -97683,6 +99102,65 @@
    "desc": "the restaurant: everybody celebrates with their arms up, very happy",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.78,
+        4.6,
+        0.62,
+        0,
+        {
+         "cs": [
+          "#3a9a4a",
+          "#ffffff",
+          "#d6262e"
+         ]
+        }
+       ],
+       [
+        "shelf",
+        -1.28,
+        2.72,
+        1.05,
+        0.52,
+        0,
+        {
+         "s": "bottle,jar,bottle,plant"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        2.78,
+        0.78,
+        0.66,
+        0.03,
+        {
+         "of": "slice"
+        }
+       ],
+       [
+        "neon",
+        0,
+        3.06,
+        1.4,
+        0.56,
+        0,
+        {
+         "t": "PIZZA",
+         "c": "#ff6a3a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "actor",
      -1.02,
      -0.31999999999999995,
@@ -97833,6 +99311,65 @@
    "name": "lshalf2",
    "desc": "the restaurant: half a slice shines in the pan, everybody looks at it in silence with their arms crossed",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.78,
+        4.6,
+        0.62,
+        0,
+        {
+         "cs": [
+          "#3a9a4a",
+          "#ffffff",
+          "#d6262e"
+         ]
+        }
+       ],
+       [
+        "shelf",
+        -1.28,
+        2.72,
+        1.05,
+        0.52,
+        0,
+        {
+         "s": "bottle,jar,bottle,plant"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        2.78,
+        0.78,
+        0.66,
+        0.03,
+        {
+         "of": "slice"
+        }
+       ],
+       [
+        "neon",
+        0,
+        3.06,
+        1.4,
+        0.56,
+        0,
+        {
+         "t": "PIZZA",
+         "c": "#ff6a3a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      -1.02,
@@ -98076,6 +99613,53 @@
      }
     ],
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "shelf",
+        -1.28,
+        2.72,
+        1.05,
+        0.52,
+        0,
+        {
+         "s": "bottle,jar,bottle,plant"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        2.78,
+        0.78,
+        0.66,
+        0.03,
+        {
+         "of": "slice"
+        }
+       ],
+       [
+        "flags",
+        0,
+        3.78,
+        4.6,
+        0.62,
+        0,
+        {
+         "cs": [
+          "#3a9a4a",
+          "#ffffff",
+          "#d6262e"
+         ]
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "actor",
      -1.02,
      -0.31999999999999995,
@@ -98218,9 +99802,211 @@
    "wall": "#f0b888",
    "floor": "#8a4a34",
    "windows": false,
+   "name": "lsolive2",
+   "desc": "close-up of the pan: in the middle of the huge empty pan there is one tiny olive that shines, he and his sister put their noses on the edge",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.78,
+        4.6,
+        0.62,
+        0,
+        {
+         "cs": [
+          "#3a9a4a",
+          "#ffffff",
+          "#d6262e"
+         ]
+        }
+       ],
+       [
+        "shelf",
+        -1.28,
+        2.72,
+        1.05,
+        0.52,
+        0,
+        {
+         "s": "bottle,jar,bottle,plant"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        2.78,
+        0.78,
+        0.66,
+        0.03,
+        {
+         "of": "slice"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -0.62,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "inspect",
+        "mood": "love",
+        "glance": "down"
+       }
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
+     "actor",
+     0.46,
+     -0.66,
+     -0.25,
+     {
+      "who": "sister",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "inspect",
+        "mood": "shock",
+        "glance": "down"
+       }
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
+     "table",
+     0,
+     0.1,
+     0,
+     {
+      "w": 3.2,
+      "d": 1.5,
+      "h": 0.74,
+      "c": "#d6362a"
+     }
+    ],
+    [
+     "pizza_pan",
+     0,
+     0.22,
+     0,
+     {
+      "y": 0.765,
+      "s": 1.3,
+      "a": [
+       [
+        0,
+        -1
+       ]
+      ],
+      "glory": true,
+      "or": 0.075
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.12,
+      "pitch": 0.24,
+      "d": 3.7,
+      "to": {
+       "d": 3.3
+      },
+      "T": 1,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0b888",
+   "floor": "#8a4a34",
+   "windows": false,
    "name": "lsscope",
    "desc": "the restaurant: on the table there is a blue microscope with the olive under it, he looks through it very concentrated",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.78,
+        4.6,
+        0.62,
+        0,
+        {
+         "cs": [
+          "#3a9a4a",
+          "#ffffff",
+          "#d6262e"
+         ]
+        }
+       ],
+       [
+        "shelf",
+        -1.28,
+        2.72,
+        1.05,
+        0.52,
+        0,
+        {
+         "s": "bottle,jar,bottle,plant"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        2.78,
+        0.78,
+        0.66,
+        0.03,
+        {
+         "of": "slice"
+        }
+       ],
+       [
+        "neon",
+        0,
+        3.06,
+        1.4,
+        0.56,
+        0,
+        {
+         "t": "PIZZA",
+         "c": "#ff6a3a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      -0.05,
@@ -98311,10 +100097,69 @@
    "desc": "close-up of him with a surgeon cap: he holds a tiny knife between two fingers and sweats",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.78,
+        4.6,
+        0.62,
+        0,
+        {
+         "cs": [
+          "#3a9a4a",
+          "#ffffff",
+          "#d6262e"
+         ]
+        }
+       ],
+       [
+        "shelf",
+        -1.28,
+        2.72,
+        1.05,
+        0.52,
+        0,
+        {
+         "s": "bottle,jar,bottle,plant"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        2.78,
+        0.78,
+        0.66,
+        0.03,
+        {
+         "of": "slice"
+        }
+       ],
+       [
+        "neon",
+        0,
+        3.06,
+        1.4,
+        0.56,
+        0,
+        {
+         "t": "PIZZA",
+         "c": "#ff6a3a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "actor",
-     -0.12,
-     -0.2,
-     0.1,
+     0.26,
+     -0.1,
+     -0.1,
      {
       "who": "hero",
       "keep": true,
@@ -98332,29 +100177,35 @@
     ],
     [
      "actor",
-     -0.78,
-     -0.85,
-     0.4,
+     -0.52,
+     -0.5,
+     0.35,
      {
       "who": "sister",
       "keep": true,
       "hat": "surgeon",
-      "pose": "think",
-      "mood": "scared"
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "scared"
+       }
+      ],
+      "lead": 0.6
      }
     ],
     [
      "plano",
-     0.05,
+     0.02,
      -0.1,
      0,
      {
       "focus": true,
-      "y": 1.3,
+      "y": 1.28,
       "pitch": 0.04,
-      "d": 3.9,
+      "d": 4.6,
       "to": {
-       "d": 3.4
+       "d": 4.1
       },
       "T": 1,
       "lin": true
@@ -98470,25 +100321,25 @@
    ],
    "horizon": "#ffe9c8",
    "name": "lshole",
-   "desc": "a smoking hole in the street where the restaurant was, the crooked sign says PIZZA, he and mom look at it from the edge, black with soot",
+   "desc": "a smoking hole in the street where the restaurant was, the crooked sign says PIZZA, behind the hole he, mom and dad look down at it, black with soot",
    "props": [
     [
      "boom_hole",
      0,
-     -0.35,
+     0.35,
      0,
      {
       "sign": "PIZZA",
-      "sx": -0.98,
+      "sx": -1.0,
       "rx": 1.25,
-      "rz": 0.95
+      "rz": 0.8
      }
     ],
     [
      "actor",
-     -0.8,
-     0.95,
-     2.5,
+     0,
+     -0.95,
+     0,
      {
       "who": "hero",
       "keep": true,
@@ -98497,16 +100348,25 @@
         "t": 0,
         "pose": "stand",
         "mood": "shock",
-        "take": "burnt"
+        "take": "burnt",
+        "glance": "down"
+       },
+       {
+        "t": "m0",
+        "pose": "point",
+        "mood": "confused",
+        "take": "burnt",
+        "glance": "down"
        }
-      ]
+      ],
+      "lead": 0.6
      }
     ],
     [
      "actor",
-     0.8,
-     0.95,
-     -2.5,
+     -0.78,
+     -1.05,
+     0.35,
      {
       "who": "mom",
       "keep": true,
@@ -98521,17 +100381,36 @@
      }
     ],
     [
+     "actor",
+     0.78,
+     -1.05,
+     -0.35,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "shock",
+        "take": "burnt",
+        "glance": "down"
+       }
+      ]
+     }
+    ],
+    [
      "plano",
      0,
-     -0.25,
+     -0.3,
      0,
      {
       "focus": true,
-      "y": 0.75,
-      "pitch": 0.42,
-      "d": 7.6,
+      "y": 0.98,
+      "pitch": 0.3,
+      "d": 6.9,
       "to": {
-       "d": 7.0
+       "d": 6.3
       },
       "T": 1.8,
       "lin": true
@@ -98685,9 +100564,9 @@
     ],
     [
      "actor",
-     0,
+     -0.5,
      -0.25,
-     0,
+     0.15,
      {
       "who": "boss",
       "keep": true,
@@ -98710,11 +100589,60 @@
        },
        {
         "t": "m0",
-        "pose": "give",
+        "pose": "point",
         "mood": "angry",
-        "prop": "receipt",
         "take": "burnt",
         "voice": "boss"
+       }
+      ]
+     }
+    ],
+    [
+     "panel",
+     0.46,
+     0.1,
+     -0.08,
+     {
+      "y": 1.36,
+      "w": 0.96,
+      "h": 1.42,
+      "r": 0.02,
+      "bg": "#fffdf4",
+      "sway": 0.6,
+      "pop": "m0",
+      "top": {
+       "t": "THE BILL",
+       "h": 0.15,
+       "s": 0.09,
+       "bg": "#1d1d22"
+      },
+      "lines": [
+       {
+        "t": "1 PIZZA    $14",
+        "y": 0.27,
+        "s": 0.07
+       },
+       {
+        "t": "1 MICROSCOPE  $900",
+        "y": 0.4,
+        "s": 0.06
+       },
+       {
+        "t": "1 RESTAURANT",
+        "y": 0.54,
+        "s": 0.075,
+        "c": "#d6262e"
+       },
+       {
+        "t": "$2,000,000",
+        "y": 0.65,
+        "s": 0.1,
+        "c": "#d6262e"
+       },
+       {
+        "t": "TIP: ______",
+        "y": 0.86,
+        "s": 0.08
        }
       ]
      }
@@ -98728,9 +100656,9 @@
       "focus": true,
       "y": 1.25,
       "pitch": 0.04,
-      "d": 5.2,
+      "d": 5.9,
       "to": {
-       "d": 4.4
+       "d": 5.2
       },
       "T": 2.4,
       "lin": true
@@ -99041,18 +100969,83 @@
      -1.2,
      0,
      {
-      "y": 2.75,
-      "w": 1.5,
-      "h": 0.62,
+      "y": 3.2,
+      "w": 1.7,
+      "h": 0.7,
       "r": 0.04,
       "bg": "#1a1420",
       "frame": "#5a3a2a",
       "lines": [
        {
+        "t": "0:01",
+        "y": 0.54,
+        "s": 0.7,
+        "c": "#ff4a3a",
+        "at": 0.075,
+        "until": 0.15
+       },
+       {
+        "t": "0:02",
+        "y": 0.54,
+        "s": 0.7,
+        "c": "#ff4a3a",
+        "at": 0.15,
+        "until": 0.225
+       },
+       {
+        "t": "0:03",
+        "y": 0.54,
+        "s": 0.7,
+        "c": "#ff4a3a",
+        "at": 0.225,
+        "until": 0.3
+       },
+       {
+        "t": "0:04",
+        "y": 0.54,
+        "s": 0.7,
+        "c": "#ff4a3a",
+        "at": 0.3,
+        "until": 0.375
+       },
+       {
+        "t": "0:05",
+        "y": 0.54,
+        "s": 0.7,
+        "c": "#ff4a3a",
+        "at": 0.375,
+        "until": 0.45
+       },
+       {
+        "t": "0:06",
+        "y": 0.54,
+        "s": 0.7,
+        "c": "#ff4a3a",
+        "at": 0.45,
+        "until": 0.525
+       },
+       {
+        "t": "0:07",
+        "y": 0.54,
+        "s": 0.7,
+        "c": "#ff4a3a",
+        "at": 0.525,
+        "until": 0.6
+       },
+       {
+        "t": "0:08",
+        "y": 0.54,
+        "s": 0.7,
+        "c": "#ff4a3a",
+        "at": 0.6,
+        "until": 0.675
+       },
+       {
         "t": "0:09",
         "y": 0.54,
         "s": 0.7,
-        "c": "#ff4a3a"
+        "c": "#ff4a3a",
+        "at": 0.675
        }
       ]
      }
@@ -99064,11 +101057,11 @@
      0,
      {
       "focus": true,
-      "y": 1.5,
+      "y": 1.62,
       "pitch": 0.04,
-      "d": 6.0,
+      "d": 6.7,
       "to": {
-       "d": 5.6
+       "d": 6.2
       },
       "T": 1,
       "lin": true
@@ -99248,8 +101241,41 @@
    "desc": "a coffee shop: his best friend, in a suit and tie, holds a rubber duck with a tie very proudly, he looks at him scratching his head with a thought cloud full of jobs",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "shelf",
+        -1.2,
+        2.55,
+        1.15,
+        0.56,
+        0,
+        {
+         "s": "mug,jar,duck,mug"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        2.6,
+        0.74,
+        0.62,
+        0.03,
+        {
+         "of": "duck",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "actor",
-     0.5,
+     0.46,
      -0.05,
      -0.2,
      {
@@ -99318,16 +101344,16 @@
     ],
     [
      "plano",
-     0.02,
+     0.1,
      -0.1,
      0,
      {
       "focus": true,
-      "y": 1.7,
+      "y": 1.68,
       "pitch": 0.04,
-      "d": 5.9,
+      "d": 6.4,
       "to": {
-       "d": 5.3
+       "d": 5.8
       },
       "T": 1.8,
       "lin": true
@@ -99341,73 +101367,57 @@
    "wall": "#c8d4dc",
    "floor": "#9a7a5a",
    "windows": false,
+   "walls": false,
    "name": "fbyears",
-   "desc": "a wall with three framed photos of the two friends together in 2014, 2018 and 2025, the rubber duck with a tie is in all of them",
+   "desc": "a wall where three framed photos of the two friends together pop up one by one: 2014, 2018 and 2025, the rubber duck with a tie is in all of them",
    "props": [
     [
-     "cork_board",
+     "wall_art",
      0,
      0,
      0,
      {
-      "photos": [
-       {
-        "cast": [
-         [
-          "hero",
-          -0.3,
-          "wave",
-          "happy"
-         ],
-         [
-          "brother",
-          0.32,
-          "wave",
-          "happy",
-          1,
-          null,
-          "job_duck"
-         ]
-        ]
-       },
-       {
-        "cast": [
-         [
-          "hero",
-          -0.3,
-          "cheer",
-          "happy"
-         ],
-         [
-          "brother",
-          0.32,
-          "cheer",
-          "happy",
-          1,
-          null,
-          "job_duck"
-         ]
-        ]
-       },
-       {
-        "cast": [
-         [
-          "hero",
-          -0.3,
-          "hug",
-          "happy"
-         ],
-         [
-          "brother",
-          0.32,
-          "thumbs_up",
-          "happy",
-          1,
-          null,
-          "job_duck"
-         ]
-        ]
-       }
+      "items": [
+       [
+        "frame",
+        -0.1,
+        2.36,
+        1.3,
+        0.94,
+        -0.05,
+        {
+         "of": "pals_a",
+         "t": "2014"
+        }
+       ],
+       [
+        "frame",
+        0.12,
+        1.4,
+        1.3,
+        0.94,
+        0.04,
+        {
+         "of": "pals_b",
+         "t": "2018",
+         "c": "#3a5a8a",
+         "at": 0.45
+        }
+       ],
+       [
+        "frame",
+        -0.08,
+        0.44,
+        1.3,
+        0.94,
+        -0.03,
+        {
+         "of": "pals_c",
+         "t": "2025",
+         "c": "#c8282e",
+         "at": 0.9
+        }
+       ]
       ]
      }
     ],
@@ -99418,13 +101428,13 @@
      0,
      {
       "focus": true,
-      "y": 1.4,
+      "y": 1.42,
       "pitch": 0,
-      "d": 5.4,
+      "d": 5.2,
       "to": {
        "d": 4.8
       },
-      "T": 1.4,
+      "T": 1.6,
       "lin": true
      }
     ]
@@ -99439,6 +101449,46 @@
    "name": "fblate",
    "desc": "a coffee shop: he lifts a finger to ask something, then he shuts his mouth and smiles with sweat on his face, his friend sips his coffee next to his duck",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.72,
+        4.4,
+        0.6
+       ],
+       [
+        "shelf",
+        -1.0,
+        2.72,
+        1.15,
+        0.56,
+        0,
+        {
+         "s": "mug,jar,duck,mug"
+        }
+       ],
+       [
+        "poster",
+        1.0,
+        2.72,
+        0.82,
+        1.0,
+        0.03,
+        {
+         "t": "COFFEE|FIRST|QUESTIONS|LATER",
+         "head": "#6a4420"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      0.62,
@@ -99464,7 +101514,7 @@
     ],
     [
      "actor",
-     -0.3,
+     -0.36,
      0.1,
      0.2,
      {
@@ -99487,16 +101537,16 @@
     ],
     [
      "plano",
-     0.05,
+     0.1,
      -0.1,
      0,
      {
       "focus": true,
       "y": 1.32,
       "pitch": 0.04,
-      "d": 4.4,
+      "d": 5.2,
       "to": {
-       "d": 3.9
+       "d": 4.8
       },
       "T": 1.3,
       "lin": true
@@ -99516,10 +101566,56 @@
     [
      "bar_back",
      0,
-     -2.4,
+     -1.95,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -2.6,
      0,
      {
-      "text": "THE USUAL"
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.78,
+        4.8,
+        0.5
+       ],
+       [
+        "neon",
+        0,
+        3.12,
+        1.7,
+        0.52,
+        0,
+        {
+         "t": "THE USUAL",
+         "c": "#ff6ab8"
+        }
+       ],
+       [
+        "dart",
+        -1.3,
+        3.05,
+        0.66,
+        0.66
+       ],
+       [
+        "frame",
+        1.28,
+        3.05,
+        0.74,
+        0.62,
+        0.03,
+        {
+         "of": "duck",
+         "c": "#5a3a24"
+        }
+       ]
+      ]
      }
     ],
     [
@@ -99564,12 +101660,12 @@
      }
     ],
     [
-     "table",
+     "bar_front",
      0,
      0.35,
      0,
      {
-      "w": 3.0,
+      "w": 3.6,
       "d": 0.55,
       "h": 0.8,
       "c": "#7a4a2a"
@@ -99617,10 +101713,56 @@
     [
      "bar_back",
      0,
-     -2.4,
+     -1.95,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -2.6,
      0,
      {
-      "text": "THE USUAL"
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.78,
+        4.8,
+        0.5
+       ],
+       [
+        "neon",
+        0,
+        3.12,
+        1.7,
+        0.52,
+        0,
+        {
+         "t": "THE USUAL",
+         "c": "#ff6ab8"
+        }
+       ],
+       [
+        "dart",
+        -1.3,
+        3.05,
+        0.66,
+        0.66
+       ],
+       [
+        "frame",
+        1.28,
+        3.05,
+        0.74,
+        0.62,
+        0.03,
+        {
+         "of": "duck",
+         "c": "#5a3a24"
+        }
+       ]
+      ]
      }
     ],
     [
@@ -99647,12 +101789,12 @@
      }
     ],
     [
-     "table",
+     "bar_front",
      0,
      0.3,
      0,
      {
-      "w": 3.0,
+      "w": 3.6,
       "d": 0.55,
       "h": 0.8,
       "c": "#7a4a2a"
@@ -99700,10 +101842,56 @@
     [
      "bar_back",
      0,
-     -2.4,
+     -1.95,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -2.6,
      0,
      {
-      "text": "THE USUAL"
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.78,
+        4.8,
+        0.5
+       ],
+       [
+        "neon",
+        0,
+        3.12,
+        1.7,
+        0.52,
+        0,
+        {
+         "t": "THE USUAL",
+         "c": "#ff6ab8"
+        }
+       ],
+       [
+        "dart",
+        -1.3,
+        3.05,
+        0.66,
+        0.66
+       ],
+       [
+        "frame",
+        1.28,
+        3.05,
+        0.74,
+        0.62,
+        0.03,
+        {
+         "of": "duck",
+         "c": "#5a3a24"
+        }
+       ]
+      ]
      }
     ],
     [
@@ -99730,12 +101918,12 @@
      }
     ],
     [
-     "table",
+     "bar_front",
      0,
      0.3,
      0,
      {
-      "w": 3.0,
+      "w": 3.6,
       "d": 0.55,
       "h": 0.8,
       "c": "#7a4a2a"
@@ -99743,12 +101931,12 @@
     ],
     [
      "suit_duck",
-     0.58,
+     0.46,
      0.34,
      -0.6,
      {
       "y": 0.8,
-      "s": 0.9,
+      "s": 0.85,
       "tie": true
      }
     ],
@@ -99777,6 +101965,7 @@
    "wall": "#5a2438",
    "floor": "#6a3040",
    "windows": false,
+   "walls": false,
    "name": "fbaward",
    "desc": "a stage with confetti: his friend lifts a golden trophy with the shape of a duck, a banner says EMPLOYEE OF THE YEAR",
    "props": [
@@ -99974,7 +102163,7 @@
     ],
     [
      "actor",
-     0.62,
+     0.5,
      -1.3,
      2.6,
      {
@@ -99993,9 +102182,9 @@
         "prop": "briefcase",
         "to": [
          0.95,
-         -2.0
+         -2.6
         ],
-        "T": 2,
+        "T": 2.4,
         "ry": 2.8
        }
       ]
@@ -100003,37 +102192,46 @@
     ],
     [
      "actor",
-     -0.45,
-     0.2,
-     0.5,
+     -0.42,
+     0.1,
+     0.0,
      {
       "who": "hero",
       "keep": true,
       "seq": [
        {
         "t": 0,
-        "pose": "hold_up",
+        "pose": "stand",
         "mood": "smug",
-        "prop": "newspaper"
+        "glance": "right"
        }
       ],
       "lead": 0.6
      }
     ],
     [
+     "spy_paper",
+     -0.4,
+     0.6,
+     0,
+     {
+      "y": 1.27
+     }
+    ],
+    [
      "plano",
-     0.05,
+     -0.04,
      -0.3,
      0,
      {
       "focus": true,
-      "y": 1.3,
+      "y": 1.26,
       "pitch": 0.04,
-      "d": 5.4,
+      "d": 5.5,
       "to": {
-       "d": 5.0
+       "d": 5.1
       },
-      "T": 1.4,
+      "T": 2.2,
       "lin": true
      }
     ]
@@ -100267,8 +102465,8 @@
       "pitch": -0.04,
       "d": 8.6,
       "to": {
-       "d": 9.6,
-       "y": 3.4
+       "d": 11.2,
+       "y": 3.0
       },
       "T": 1.2,
       "lin": true,
@@ -100520,6 +102718,7 @@
    "wall": "#5a2438",
    "floor": "#6a3040",
    "windows": false,
+   "walls": false,
    "name": "fbgala",
    "desc": "a gala with a red curtain and golden letters: EMPLOYEE OF THE YEAR, tables with candles, his friend waves from the stage",
    "props": [
@@ -100604,20 +102803,30 @@
    "wall": "#5a2438",
    "floor": "#6a3040",
    "windows": false,
+   "walls": false,
    "name": "fbbow",
    "desc": "close-up of the rubber duck on a velvet cushion with a black bow tie, under a spotlight, very elegant",
    "props": [
     [
      "gala_stage",
      0,
-     -2.4,
+     -0.9,
      0,
      {}
     ],
     [
+     "spot_cone",
+     0,
+     -0.7,
+     0,
+     {
+      "w": 2.3
+     }
+    ],
+    [
      "table",
      0,
-     0,
+     0.1,
      0,
      {
       "w": 1.3,
@@ -100629,14 +102838,22 @@
     [
      "suit_duck",
      0,
-     0,
+     0.1,
      0,
      {
       "y": 0.86,
       "s": 1.75,
       "bow": true,
-      "cushion": true,
-      "glow": true
+      "cushion": true
+     }
+    ],
+    [
+     "flashes",
+     0,
+     -0.4,
+     0,
+     {
+      "n": 7
      }
     ],
     [
@@ -100648,11 +102865,11 @@
       "focus": true,
       "y": 1.42,
       "pitch": 0.04,
-      "d": 3.9,
+      "d": 4.3,
       "to": {
-       "d": 3.3
+       "d": 3.6
       },
-      "T": 1.2,
+      "T": 1.4,
       "lin": true
      }
     ]
@@ -100664,6 +102881,7 @@
    "wall": "#5a2438",
    "floor": "#6a3040",
    "windows": false,
+   "walls": false,
    "name": "fbmic",
    "desc": "the gala: he stands behind the lectern with the microphone, in panic, sweating, a spotlight on him",
    "props": [
@@ -100719,6 +102937,7 @@
    "wall": "#5a2438",
    "floor": "#6a3040",
    "windows": false,
+   "walls": false,
    "name": "fbspeech",
    "desc": "the gala: he speaks at the microphone with one hand on his heart, inventing it word by word, behind him his friend holds the duck",
    "props": [
@@ -100757,7 +102976,7 @@
     ],
     [
      "actor",
-     -0.24,
+     -0.36,
      -1.35,
      0.12,
      {
@@ -100792,10 +103011,19 @@
       "pitch": 0.04,
       "d": 5.2,
       "to": {
-       "d": 4.4
+       "d": 4.8
       },
-      "T": 2.6,
-      "lin": true
+      "T": 1.8,
+      "lin": true,
+      "cuts": [
+       {
+        "t": "m0",
+        "x": -0.22,
+        "y": 1.6,
+        "z": -1.2,
+        "d": 3.5
+       }
+      ]
      }
     ]
    ]
@@ -100806,6 +103034,7 @@
    "wall": "#5a2438",
    "floor": "#6a3040",
    "windows": false,
+   "walls": false,
    "name": "fbcrazy",
    "desc": "the gala: the people at the tables jump up with their arms in the air, hats fly, everybody goes wild",
    "props": [
@@ -100902,6 +103131,38 @@
      }
     ],
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.62,
+        5.0,
+        0.7,
+        0,
+        {}
+       ]
+      ]
+     }
+    ],
+    [
+     "gala_stage",
+     0,
+     -2.3,
+     0,
+     {
+      "text": [
+       "EMPLOYEE",
+       "OF THE YEAR"
+      ],
+      "ty": 3.3
+     }
+    ],
+    [
      "plano",
      0,
      -0.1,
@@ -100910,9 +103171,9 @@
       "focus": true,
       "y": 1.35,
       "pitch": 0.04,
-      "d": 5.6,
+      "d": 6.2,
       "to": {
-       "d": 5.2
+       "d": 5.8
       },
       "T": 1,
       "lin": true
@@ -100926,6 +103187,7 @@
    "wall": "#5a2438",
    "floor": "#6a3040",
    "windows": false,
+   "walls": false,
    "name": "fbcry",
    "desc": "the gala: a policeman and two big men with mustaches cry rivers of tears next to each other",
    "props": [
@@ -101010,9 +103272,28 @@
      }
     ],
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.62,
+        5.0,
+        0.7,
+        0,
+        {}
+       ]
+      ]
+     }
+    ],
+    [
      "gala_table",
      1.35,
-     -1.2,
+     -1.5,
      0,
      {
       "r": 0.6
@@ -101021,7 +103302,7 @@
     [
      "gala_table",
      -1.4,
-     -1.4,
+     -1.6,
      0,
      {
       "r": 0.6
@@ -101036,9 +103317,9 @@
       "focus": true,
       "y": 1.3,
       "pitch": 0.04,
-      "d": 4.2,
+      "d": 5.2,
       "to": {
-       "d": 3.8
+       "d": 4.8
       },
       "T": 1.4,
       "lin": true
@@ -101052,6 +103333,7 @@
    "wall": "#5a2438",
    "floor": "#6a3040",
    "windows": false,
+   "walls": false,
    "name": "fbhug",
    "desc": "the gala: his friend hugs him very tight on the stage, he smiles relieved",
    "props": [
@@ -101133,9 +103415,17 @@
    "wall": "#5a2438",
    "floor": "#6a3040",
    "windows": false,
+   "walls": false,
    "name": "fbtruth",
    "desc": "the gala: close-up of the hug, his friend whispers in his ear with a scared face, his smile disappears",
    "props": [
+    [
+     "gala_stage",
+     0,
+     -2.0,
+     0,
+     {}
+    ],
     [
      "actor",
      -0.27,
@@ -101208,20 +103498,21 @@
    "wall": "#5a2438",
    "floor": "#6a3040",
    "windows": false,
+   "walls": false,
    "name": "fbduck",
    "desc": "close-up of the rubber duck with the bow tie on its cushion: it looks at the camera very seriously, the light goes red",
    "props": [
     [
      "gala_stage",
      0,
-     -2.4,
+     -0.9,
      0,
      {}
     ],
     [
      "table",
      0,
-     0,
+     0.1,
      0,
      {
       "w": 1.3,
@@ -101233,7 +103524,7 @@
     [
      "suit_duck",
      0,
-     0,
+     0.1,
      0,
      {
       "y": 0.86,
@@ -101251,7 +103542,7 @@
       "focus": true,
       "y": 1.42,
       "pitch": 0.04,
-      "d": 3.6,
+      "d": 3.8,
       "to": {
        "d": 2.4,
        "y": 1.55
@@ -101268,6 +103559,7 @@
    "wall": "#5a2438",
    "floor": "#6a3040",
    "windows": false,
+   "walls": false,
    "name": "fbboss",
    "desc": "the gala: the boss gets up from his table with a finger in the air and a confused face, everybody turns to look at him, the duck too",
    "props": [
@@ -101289,11 +103581,14 @@
       "seq": [
        {
         "t": 0,
-        "pose": "stand",
-        "mood": "angry"
+        "y": -0.42,
+        "pose": "cross_arms",
+        "mood": "confused"
        },
        {
-        "t": 0.35,
+        "t": 0.3,
+        "y": 0,
+        "T": 0.3,
         "pose": "raise_hand",
         "mood": "confused"
        },
@@ -101359,14 +103654,23 @@
      0,
      {
       "focus": true,
-      "y": 1.42,
+      "y": 1.46,
       "pitch": 0.04,
-      "d": 5.0,
+      "d": 5.9,
       "to": {
-       "d": 4.2
+       "d": 5.2
       },
-      "T": 2.4,
-      "lin": true
+      "T": 2.2,
+      "lin": true,
+      "cuts": [
+       {
+        "t": "m0+0.55",
+        "x": -0.18,
+        "y": 1.32,
+        "z": 0.2,
+        "d": 3.0
+       }
+      ]
      }
     ]
    ]
@@ -101401,9 +103705,9 @@
     ],
     [
      "actor",
-     -0.4,
+     -0.95,
      0.15,
-     0.6,
+     0.7,
      {
       "who": "hero",
       "keep": true,
@@ -101412,7 +103716,12 @@
         "t": 0,
         "pose": "sneak",
         "mood": "stoned",
-        "prop": "shoes"
+        "prop": "shoes",
+        "to": [
+         -0.05,
+         0.0
+        ],
+        "T": 3.2
        }
       ],
       "lead": 0.6
@@ -101420,7 +103729,7 @@
     ],
     [
      "plano",
-     0.05,
+     -0.02,
      -0.4,
      0,
      {
@@ -101431,7 +103740,7 @@
       "to": {
        "d": 5.8
       },
-      "T": 2.2,
+      "T": 2.4,
       "lin": true
      }
     ]
@@ -101443,16 +103752,51 @@
    "wall": "#4a5688",
    "floor": "#3a3a5a",
    "windows": false,
+   "mood": "dark",
    "name": "snproblem",
    "desc": "the hallway of the house at night: close-up of him with red eyes, a finger on his lips and one finger up",
    "props": [
     [
-     "peekers",
-     0.75,
-     -1.4,
+     "wall_art",
+     0,
+     -1.7,
      0,
      {
-      "y": 1.25,
+      "items": [
+       [
+        "balloons",
+        0,
+        3.42,
+        4.6,
+        1.15,
+        0,
+        {
+         "cs": [
+          "#3d497c",
+          "#4a568e",
+          "#333e6e"
+         ],
+         "ink": "#262e56",
+         "n": 8
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "plant",
+     0.74,
+     -1.0,
+     0,
+     {}
+    ],
+    [
+     "peekers",
+     0.72,
+     -1.25,
+     0,
+     {
+      "y": 1.12,
       "n": 1,
       "w": 0.3
      }
@@ -101500,9 +103844,37 @@
    "wall": "#4a5688",
    "floor": "#3a3a5a",
    "windows": false,
+   "mood": "dark",
    "name": "snasleep",
    "desc": "the hallway of the house at night: three closed doors, big ZZZ letters come out of each one and party hats stick out from behind a plant",
    "props": [
+    [
+     "wall_art",
+     0,
+     -1.7,
+     0,
+     {
+      "items": [
+       [
+        "balloons",
+        0,
+        3.42,
+        4.6,
+        1.15,
+        0,
+        {
+         "cs": [
+          "#3d497c",
+          "#4a568e",
+          "#333e6e"
+         ],
+         "ink": "#262e56",
+         "n": 8
+        }
+       ]
+      ]
+     }
+    ],
     [
      "door",
      -1.05,
@@ -101663,6 +104035,7 @@
    "wall": "#4a5688",
    "floor": "#3a3a5a",
    "windows": false,
+   "mood": "dark",
    "name": "snfoot",
    "desc": "the floor of the hallway at night: extreme close-up of his foot in the air, trembling, about to step on a rubber duck",
    "props": [
@@ -101893,9 +104266,37 @@
    "wall": "#4a5688",
    "floor": "#3a3a5a",
    "windows": true,
+   "mood": "dark",
    "name": "sndog",
    "desc": "the living room of the house at night: the family dog, with a party hat on, pretends to sleep and opens one eye",
    "props": [
+    [
+     "wall_art",
+     0,
+     -1.7,
+     0,
+     {
+      "items": [
+       [
+        "balloons",
+        0,
+        3.42,
+        4.6,
+        1.15,
+        0,
+        {
+         "cs": [
+          "#3d497c",
+          "#4a568e",
+          "#333e6e"
+         ],
+         "ink": "#262e56",
+         "n": 8
+        }
+       ]
+      ]
+     }
+    ],
     [
      "sofa",
      0.2,
@@ -101955,9 +104356,37 @@
    "wall": "#4a5688",
    "floor": "#3a3a5a",
    "windows": true,
+   "mood": "dark",
    "name": "snshh",
    "desc": "the living room of the house at night: he crouches next to the dog with a finger on his lips, the dog with the party hat looks at him sideways",
    "props": [
+    [
+     "wall_art",
+     0,
+     -1.7,
+     0,
+     {
+      "items": [
+       [
+        "balloons",
+        0,
+        3.42,
+        4.6,
+        1.15,
+        0,
+        {
+         "cs": [
+          "#3d497c",
+          "#4a568e",
+          "#333e6e"
+         ],
+         "ink": "#262e56",
+         "n": 8
+        }
+       ]
+      ]
+     }
+    ],
     [
      "sofa",
      0.2,
@@ -102035,9 +104464,37 @@
    "wall": "#4a5688",
    "floor": "#3a3a5a",
    "windows": true,
+   "mood": "dark",
    "name": "snwant",
    "desc": "the living room of the house at night: the dog raises a paw and thinks of a sandwich, very serious",
    "props": [
+    [
+     "wall_art",
+     0,
+     -1.7,
+     0,
+     {
+      "items": [
+       [
+        "balloons",
+        0,
+        3.42,
+        4.6,
+        1.15,
+        0,
+        {
+         "cs": [
+          "#3d497c",
+          "#4a568e",
+          "#333e6e"
+         ],
+         "ink": "#262e56",
+         "n": 8
+        }
+       ]
+      ]
+     }
+    ],
     [
      "sofa",
      0.2,
@@ -102094,9 +104551,37 @@
    "wall": "#4a5688",
    "floor": "#3a3a5a",
    "windows": true,
+   "mood": "dark",
    "name": "sngets",
    "desc": "the living room of the house at night: the dog chews a huge sandwich very satisfied, he leaves on tiptoe behind",
    "props": [
+    [
+     "wall_art",
+     0,
+     -1.7,
+     0,
+     {
+      "items": [
+       [
+        "balloons",
+        0,
+        3.42,
+        4.6,
+        1.15,
+        0,
+        {
+         "cs": [
+          "#3d497c",
+          "#4a568e",
+          "#333e6e"
+         ],
+         "ink": "#262e56",
+         "n": 8
+        }
+       ]
+      ]
+     }
+    ],
     [
      "sofa",
      -0.4,
@@ -102174,9 +104659,37 @@
    "wall": "#4a5688",
    "floor": "#3a3a5a",
    "windows": false,
+   "mood": "dark",
    "name": "snstair",
    "desc": "the stairs of the house at night: the first step has a face and screams with its mouth wide open, he jumps back, letters say AAAAH",
    "props": [
+    [
+     "wall_art",
+     0,
+     -1.7,
+     0,
+     {
+      "items": [
+       [
+        "balloons",
+        0,
+        3.42,
+        4.6,
+        1.15,
+        0,
+        {
+         "cs": [
+          "#3d497c",
+          "#4a568e",
+          "#333e6e"
+         ],
+         "ink": "#262e56",
+         "n": 8
+        }
+       ]
+      ]
+     }
+    ],
     [
      "scream_stair",
      0.1,
@@ -102207,13 +104720,13 @@
     [
      "wave_words",
      0.1,
-     -0.4,
+     0.1,
      0,
      {
-      "y": 1.45,
+      "y": 2.05,
       "text": "AAAAH!",
       "row": true,
-      "size": 0.36,
+      "size": 0.34,
       "at": 0.12,
       "dur": 1.8,
       "c": "#ff5a4a",
@@ -102245,6 +104758,7 @@
    "wall": "#4a5688",
    "floor": "#3a3a5a",
    "windows": false,
+   "mood": "dark",
    "name": "snpet",
    "desc": "the stairs of the house at night: close-up of the face of the first step, a hand pets it, the step calms down with a little tear",
    "props": [
@@ -102265,7 +104779,7 @@
      0.42,
      0,
      {
-      "y": 0.44,
+      "y": 0.62,
       "a": -2.05,
       "rx": -0.2,
       "s": 0.62,
@@ -102304,6 +104818,7 @@
    "wall": "#4a5688",
    "floor": "#3a3a5a",
    "windows": false,
+   "mood": "dark",
    "name": "snokay",
    "desc": "the stairs of the house at night: he kneels next to the first step and whispers to it, the step smiles, moved, with a tear",
    "props": [
@@ -102320,7 +104835,7 @@
     ],
     [
      "actor",
-     -0.55,
+     -0.5,
      -0.1,
      0.85,
      {
@@ -102338,16 +104853,16 @@
     ],
     [
      "plano",
-     0.0,
+     -0.1,
      -0.3,
      0,
      {
       "focus": true,
-      "y": 0.75,
+      "y": 0.86,
       "pitch": 0.04,
-      "d": 4.0,
+      "d": 4.8,
       "to": {
-       "d": 3.4
+       "d": 4.3
       },
       "T": 1.5,
       "lin": true
@@ -102361,6 +104876,7 @@
    "wall": "#4a5688",
    "floor": "#3a3a5a",
    "windows": false,
+   "mood": "dark",
    "name": "snwall",
    "desc": "the stairs of the house at night: he goes up along the wall like a spider with a red plunger in each hand, above the stairs",
    "props": [
@@ -102375,12 +104891,19 @@
      }
     ],
     [
+     "plant",
+     -1.0,
+     -1.5,
+     0,
+     {}
+    ],
+    [
      "peekers",
-     -0.95,
-     -1.9,
+     -1.0,
+     -1.75,
      0,
      {
-      "y": 0.62,
+      "y": 1.0,
       "n": 1,
       "w": 0.3
      }
@@ -102471,9 +104994,37 @@
    "wall": "#4a5688",
    "floor": "#3a3a5a",
    "windows": false,
+   "mood": "dark",
    "name": "snknock",
    "desc": "the wall of the hallway at night: a golden frame comes off its nail and falls spinning, he stretches his arms to catch it",
    "props": [
+    [
+     "wall_art",
+     0,
+     -1.7,
+     0,
+     {
+      "items": [
+       [
+        "balloons",
+        0,
+        3.42,
+        4.6,
+        1.15,
+        0,
+        {
+         "cs": [
+          "#3d497c",
+          "#4a568e",
+          "#333e6e"
+         ],
+         "ink": "#262e56",
+         "n": 8
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      0,
@@ -102485,27 +105036,35 @@
       "seq": [
        {
         "t": 0,
+        "pose": "look",
+        "mood": "scared",
+        "glance": "up"
+       },
+       {
+        "t": 0.45,
         "pose": "hands_up",
         "mood": "shock"
        }
-      ]
+      ],
+      "lead": 0.6
      }
     ],
     [
-     "tilt",
+     "fall_frame",
      0,
-     0.35,
+     -1.5,
      0,
      {
-      "of": "portrait_frame",
-      "with": {
-       "y": 0,
-       "w": 0.62,
-       "h": 0.76,
-       "bg": "#8a6ab0"
-      },
-      "y": 2.45,
-      "rz": 0.35
+      "y": 2.55,
+      "at": 0.3,
+      "T": 0.95,
+      "to": [
+       0,
+       -1.02,
+       1.86
+      ],
+      "w": 0.66,
+      "h": 0.78
      }
     ],
     [
@@ -102515,13 +105074,13 @@
      0,
      {
       "focus": true,
-      "y": 1.5,
+      "y": 1.6,
       "pitch": 0.04,
-      "d": 4.8,
+      "d": 5.2,
       "to": {
-       "d": 4.4
+       "d": 4.8
       },
-      "T": 1,
+      "T": 1.3,
       "lin": true
      }
     ]
@@ -102533,9 +105092,37 @@
    "wall": "#4a5688",
    "floor": "#3a3a5a",
    "windows": false,
+   "mood": "dark",
    "name": "snface",
    "desc": "the hallway of the house at night: he has the golden frame stuck to his face, it looks like his grandma's face on his body, with his arms open",
    "props": [
+    [
+     "wall_art",
+     0,
+     -1.7,
+     0,
+     {
+      "items": [
+       [
+        "balloons",
+        0,
+        3.42,
+        4.6,
+        1.15,
+        0,
+        {
+         "cs": [
+          "#3d497c",
+          "#4a568e",
+          "#333e6e"
+         ],
+         "ink": "#262e56",
+         "n": 8
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      0,
@@ -102601,6 +105188,7 @@
    "wall": "#4a5688",
    "floor": "#3a3a5a",
    "windows": false,
+   "mood": "dark",
    "name": "sngrandma",
    "desc": "close-up of the golden frame with the portrait of his grandma: first she smiles and then she crosses her arms and looks very disappointed",
    "props": [
@@ -102667,9 +105255,37 @@
    "wall": "#4a5688",
    "floor": "#3a3a5a",
    "windows": false,
+   "mood": "dark",
    "name": "snturn",
    "desc": "the hallway of the house at night: the golden frame is turned to the wall with a note that says SORRY GRANDMA, he backs away on tiptoe",
    "props": [
+    [
+     "wall_art",
+     0,
+     -1.7,
+     0,
+     {
+      "items": [
+       [
+        "balloons",
+        0,
+        3.42,
+        4.6,
+        1.15,
+        0,
+        {
+         "cs": [
+          "#3d497c",
+          "#4a568e",
+          "#333e6e"
+         ],
+         "ink": "#262e56",
+         "n": 8
+        }
+       ]
+      ]
+     }
+    ],
     [
      "portrait_frame",
      0.2,
@@ -102725,9 +105341,37 @@
    "wall": "#4a5688",
    "floor": "#3a3a5a",
    "windows": true,
+   "mood": "dark",
    "name": "snbed",
    "desc": "his bedroom at night: he lies on his bed with his arms open, under the blanket there are strange lumps with party hats",
    "props": [
+    [
+     "wall_art",
+     0,
+     -1.7,
+     0,
+     {
+      "items": [
+       [
+        "balloons",
+        0,
+        3.42,
+        4.6,
+        1.15,
+        0,
+        {
+         "cs": [
+          "#3d497c",
+          "#4a568e",
+          "#333e6e"
+         ],
+         "ink": "#262e56",
+         "n": 8
+        }
+       ]
+      ]
+     }
+    ],
     [
      "bed_front",
      0,
@@ -102790,9 +105434,37 @@
    "wall": "#4a5688",
    "floor": "#3a3a5a",
    "windows": true,
+   "mood": "dark",
    "name": "snninja",
    "desc": "his bedroom at night: he does a ninja pose on one leg with a black headband under the moonlight, very proud",
    "props": [
+    [
+     "wall_art",
+     0,
+     -1.7,
+     0,
+     {
+      "items": [
+       [
+        "balloons",
+        0,
+        3.42,
+        4.6,
+        1.15,
+        0,
+        {
+         "cs": [
+          "#3d497c",
+          "#4a568e",
+          "#333e6e"
+         ],
+         "ink": "#262e56",
+         "n": 8
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      0,
@@ -102813,26 +105485,21 @@
      }
     ],
     [
-     "peekers",
-     -0.9,
-     -1.2,
+     "plant",
+     0.86,
+     -1.1,
      0,
-     {
-      "y": 1.1,
-      "n": 2,
-      "w": 0.5
-     }
+     {}
     ],
     [
      "peekers",
-     0.95,
-     -1.2,
+     0.86,
+     -1.35,
      0,
      {
-      "y": 1.0,
-      "n": 2,
-      "w": 0.5,
-      "seed": 3
+      "y": 1.1,
+      "n": 1,
+      "w": 0.3
      }
     ],
     [
@@ -102863,6 +105530,27 @@
    "name": "snlight",
    "desc": "the bedroom full of light: the whole family with party hats and balloons jumps out and shouts surprise, he is frozen in his ninja pose with the headband",
    "props": [
+    [
+     "wall_art",
+     0,
+     -1.7,
+     0,
+     {
+      "items": [
+       [
+        "balloons",
+        0,
+        3.42,
+        4.6,
+        1.15,
+        0,
+        {
+         "n": 8
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      -0.98,
@@ -103018,10 +105706,19 @@
       "frame": "#ffffff",
       "lines": [
        {
+        "t": "4:00 AM",
+        "y": 0.54,
+        "s": 0.66,
+        "c": "#7a2a1a",
+        "at": 0,
+        "until": "m0"
+       },
+       {
         "t": "4:00 PM",
         "y": 0.54,
         "s": 0.66,
-        "c": "#7a2a1a"
+        "c": "#d6262e",
+        "at": "m0"
        }
       ]
      }
@@ -103054,6 +105751,27 @@
    "name": "sncake",
    "desc": "the bedroom full of light: mom holds a big pink cake with candles that says GRANDMA",
    "props": [
+    [
+     "wall_art",
+     0,
+     -1.7,
+     0,
+     {
+      "items": [
+       [
+        "balloons",
+        0,
+        3.42,
+        4.6,
+        1.15,
+        0,
+        {
+         "n": 8
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      0,
@@ -103147,6 +105865,73 @@
    "name": "snsixty",
    "desc": "a living room full of light packed with people with party hats from wall to wall, even the dog with his sandwich",
    "props": [
+    [
+     "wall_art",
+     0,
+     -2.6,
+     0,
+     {
+      "items": [
+       [
+        "party_crowd",
+        0,
+        2.3,
+        5.4,
+        1.75,
+        0,
+        {
+         "n": 8,
+         "r": 2,
+         "s": 3
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "wall_art",
+     0,
+     -1.9,
+     0,
+     {
+      "items": [
+       [
+        "party_crowd",
+        0,
+        1.75,
+        5.2,
+        1.6,
+        0,
+        {
+         "n": 7,
+         "r": 2,
+         "s": 8
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "wall_art",
+     0,
+     -1.7,
+     0,
+     {
+      "items": [
+       [
+        "balloons",
+        0,
+        3.55,
+        4.6,
+        1.0,
+        0,
+        {
+         "n": 8
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      -1.05,
@@ -103398,6 +106183,27 @@
    "desc": "the living room full of light: he bows with his hand on his heart in front of everybody, then a banner unrolls: HAPPY BIRTHDAY GRANDMA",
    "props": [
     [
+     "wall_art",
+     0,
+     -1.7,
+     0,
+     {
+      "items": [
+       [
+        "balloons",
+        0,
+        3.42,
+        4.6,
+        1.15,
+        0,
+        {
+         "n": 8
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "panel",
      0,
      -1.5,
@@ -103504,6 +106310,27 @@
    "desc": "the living room full of light: an empty armchair with a crown and a sash that says BIRTHDAY GIRL, everybody looks around",
    "props": [
     [
+     "wall_art",
+     0,
+     -1.7,
+     0,
+     {
+      "items": [
+       [
+        "balloons",
+        0,
+        3.42,
+        4.6,
+        1.15,
+        0,
+        {
+         "n": 8
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "recliner",
      0,
      -0.5,
@@ -103599,6 +106426,27 @@
    "desc": "the living room full of light: the window opens and grandma climbs in on tiptoe with red eyes and her pink shoes in her hand, everybody stares",
    "props": [
     [
+     "wall_art",
+     0,
+     -1.7,
+     0,
+     {
+      "items": [
+       [
+        "balloons",
+        0,
+        3.42,
+        4.6,
+        1.15,
+        0,
+        {
+         "n": 8
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "open_window",
      0,
      -1.2,
@@ -103689,6 +106537,27 @@
    "name": "snyou",
    "desc": "close-up of grandma with red eyes, her pink shoes in one hand and a finger on her lips",
    "props": [
+    [
+     "wall_art",
+     0,
+     -1.7,
+     0,
+     {
+      "items": [
+       [
+        "balloons",
+        0,
+        3.42,
+        4.6,
+        1.15,
+        0,
+        {
+         "n": 8
+        }
+       ]
+      ]
+     }
+    ],
     [
      "open_window",
      0,
@@ -106536,17 +109405,45 @@
    "dress": false,
    "wall": "#c4d6e6",
    "floor": "#9aa6b4",
-   "windows": true,
+   "windows": false,
    "name": "xgbeep",
    "desc": "the airport security: a guard holds up a giant shampoo bottle with a red light, one drop over the line, he puts his hands on his head",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "hang",
+        0,
+        3.62,
+        1.9,
+        0.72,
+        0,
+        {
+         "t": "SECURITY"
+        }
+       ],
+       [
+        "runway",
+        0,
+        2.62,
+        3.6,
+        1.1
+       ]
+      ]
+     }
+    ],
     [
      "shampoo_big",
      0.12,
      0.0,
      0,
      {
-      "y": 0.98,
+      "y": 0.96,
       "s": 0.62,
       "level": 0.82,
       "drop": true,
@@ -106554,15 +109451,19 @@
      }
     ],
     [
-     "table",
-     0.12,
+     "bar_front",
+     0,
      0.05,
      0,
      {
-      "w": 1.5,
+      "kind": "belt",
+      "w": 3.4,
       "d": 0.7,
       "h": 0.95,
-      "c": "#8a94a2"
+      "c": "#76808f",
+      "t": "NO LIQUIDS. NO FUN.",
+      "tx": 0.04,
+      "tw": 1.5
      }
     ],
     [
@@ -106625,7 +109526,45 @@
    "dress": false,
    "wall": "#c4d6e6",
    "floor": "#9aa6b4",
-   "windows": true,
+   "windows": false,
+   "name": "xgdrop",
+   "desc": "extreme close-up of the inside of the bottle: over the red line that says LIMIT there is one purple drop of shampoo with a face and a tiny red suitcase, it wants to fly too, and it freezes when they catch it",
+   "props": [
+    [
+     "drop_hero",
+     0,
+     0,
+     0,
+     {
+      "y": 1.3,
+      "at": "m0"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.32,
+      "pitch": 0,
+      "d": 4.0,
+      "to": {
+       "d": 3.4
+      },
+      "T": 1.5,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c4d6e6",
+   "floor": "#9aa6b4",
+   "windows": false,
    "name": "xgnofly",
    "desc": "the airport security: the guard, very serious, says no with the bottle in his hand",
    "props": [
@@ -106650,15 +109589,70 @@
      }
     ],
     [
-     "table",
+     "wall_art",
      0,
-     0.55,
+     -3.02,
      0,
      {
-      "w": 2.2,
-      "d": 0.6,
-      "h": 0.8,
-      "c": "#8a94a2"
+      "items": [
+       [
+        "hang",
+        0,
+        3.62,
+        1.9,
+        0.72,
+        0,
+        {
+         "t": "SECURITY"
+        }
+       ],
+       [
+        "runway",
+        -1.0,
+        2.62,
+        1.7,
+        1.08
+       ],
+       [
+        "flights",
+        0.9,
+        2.72,
+        1.14,
+        0.94,
+        0,
+        {
+         "rows": [
+          [
+           "MIAMI",
+           "ON TIME"
+          ],
+          [
+           "DALLAS",
+           "LATE",
+           "#ffd23a"
+          ],
+          [
+           "FLORIDA",
+           "SOAPY",
+           "#8ad8ff"
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     0.62,
+     0,
+     {
+      "kind": "belt",
+      "w": 3.4,
+      "d": 0.7,
+      "h": 0.78,
+      "c": "#76808f"
      }
     ],
     [
@@ -106699,6 +109693,60 @@
       "s": 0.88,
       "level": 0.82,
       "glory": true
+     }
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "hang",
+        0,
+        3.62,
+        1.9,
+        0.72,
+        0,
+        {
+         "t": "SECURITY"
+        }
+       ],
+       [
+        "runway",
+        -1.0,
+        2.62,
+        1.7,
+        1.08
+       ],
+       [
+        "flights",
+        0.9,
+        2.72,
+        1.14,
+        0.94,
+        0,
+        {
+         "rows": [
+          [
+           "MIAMI",
+           "ON TIME"
+          ],
+          [
+           "DALLAS",
+           "LATE",
+           "#ffd23a"
+          ],
+          [
+           "FLORIDA",
+           "SOAPY",
+           "#8ad8ff"
+          ]
+         ]
+        }
+       ]
+      ]
      }
     ],
     [
@@ -106744,10 +109792,64 @@
    "dress": false,
    "wall": "#c4d6e6",
    "floor": "#9aa6b4",
-   "windows": true,
+   "windows": false,
    "name": "xguse",
    "desc": "the airport security: he pours the whole bottle over his head, foam everywhere, the guard watches him with his mouth open",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "hang",
+        0,
+        3.62,
+        1.9,
+        0.72,
+        0,
+        {
+         "t": "SECURITY"
+        }
+       ],
+       [
+        "runway",
+        -1.0,
+        2.62,
+        1.7,
+        1.08
+       ],
+       [
+        "flights",
+        0.9,
+        2.72,
+        1.14,
+        0.94,
+        0,
+        {
+         "rows": [
+          [
+           "MIAMI",
+           "ON TIME"
+          ],
+          [
+           "DALLAS",
+           "LATE",
+           "#ffd23a"
+          ],
+          [
+           "FLORIDA",
+           "SOAPY",
+           "#8ad8ff"
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      -0.12,
@@ -106780,7 +109882,7 @@
     ],
     [
      "actor",
-     0.95,
+     0.92,
      -0.6,
      -0.5,
      {
@@ -106798,6 +109900,21 @@
      {}
     ],
     [
+     "foam_sea",
+     0,
+     0.1,
+     0,
+     {
+      "w": 7,
+      "d": 2.6,
+      "h": 0.6,
+      "front": 1,
+      "at": "m1",
+      "T": 0.8,
+      "from": -0.35
+     }
+    ],
+    [
      "plano",
      0.05,
      -0.1,
@@ -106806,9 +109923,9 @@
       "focus": true,
       "y": 1.3,
       "pitch": 0.04,
-      "d": 5.0,
+      "d": 5.2,
       "to": {
-       "d": 4.5
+       "d": 4.8
       },
       "T": 1.6,
       "lin": true
@@ -106821,20 +109938,75 @@
    "dress": false,
    "wall": "#c4d6e6",
    "floor": "#9aa6b4",
-   "windows": true,
+   "windows": false,
    "name": "xgbath",
    "desc": "the airport security: he takes a bath in a gray plastic bin full of foam, with a pink shower cap and a rubber duck, he scrubs his back with a brush",
    "props": [
     [
-     "table",
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "hang",
+        0,
+        3.62,
+        1.9,
+        0.72,
+        0,
+        {
+         "t": "SECURITY"
+        }
+       ],
+       [
+        "runway",
+        -1.0,
+        2.62,
+        1.7,
+        1.08
+       ],
+       [
+        "flights",
+        0.9,
+        2.72,
+        1.14,
+        0.94,
+        0,
+        {
+         "rows": [
+          [
+           "MIAMI",
+           "ON TIME"
+          ],
+          [
+           "DALLAS",
+           "LATE",
+           "#ffd23a"
+          ],
+          [
+           "FLORIDA",
+           "SOAPY",
+           "#8ad8ff"
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "bar_front",
      0,
      -0.35,
      0,
      {
-      "w": 2.6,
-      "d": 0.9,
-      "h": 0.55,
-      "c": "#5a6272"
+      "kind": "belt",
+      "w": 3.4,
+      "d": 0.95,
+      "h": 0.56,
+      "c": "#76808f"
      }
     ],
     [
@@ -106913,10 +110085,31 @@
    "dress": false,
    "wall": "#c4d6e6",
    "floor": "#9aa6b4",
-   "windows": true,
+   "windows": false,
    "name": "xgmachine",
    "desc": "the airport x-ray machine: he goes in through the gray tunnel in his bathtub bin, on the screen you can see his skeleton scrubbing its back with the duck",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "hang",
+        0,
+        3.62,
+        1.9,
+        0.72,
+        0,
+        {
+         "t": "SECURITY"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "xray_lane",
      0,
@@ -107001,10 +110194,64 @@
    "dress": false,
    "wall": "#c4d6e6",
    "floor": "#9aa6b4",
-   "windows": true,
+   "windows": false,
    "name": "xgfluffy",
    "desc": "the exit of the x-ray machine: he comes out turned into a huge gray ball of fluffy fur, only his face can be seen, the guard touches him with a finger",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "hang",
+        0,
+        3.62,
+        1.9,
+        0.72,
+        0,
+        {
+         "t": "SECURITY"
+        }
+       ],
+       [
+        "runway",
+        -1.0,
+        2.62,
+        1.7,
+        1.08
+       ],
+       [
+        "flights",
+        0.9,
+        2.72,
+        1.14,
+        0.94,
+        0,
+        {
+         "rows": [
+          [
+           "MIAMI",
+           "ON TIME"
+          ],
+          [
+           "DALLAS",
+           "LATE",
+           "#ffd23a"
+          ],
+          [
+           "FLORIDA",
+           "SOAPY",
+           "#8ad8ff"
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      -0.1,
@@ -107091,10 +110338,64 @@
    "dress": false,
    "wall": "#c4d6e6",
    "floor": "#9aa6b4",
-   "windows": true,
+   "windows": false,
    "name": "xgsoap",
    "desc": "the airport security: white foam starts to come out of the x-ray machine like a river, the guard steps back",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "hang",
+        0,
+        3.62,
+        1.9,
+        0.72,
+        0,
+        {
+         "t": "SECURITY"
+        }
+       ],
+       [
+        "runway",
+        -1.0,
+        2.62,
+        1.7,
+        1.08
+       ],
+       [
+        "flights",
+        0.9,
+        2.72,
+        1.14,
+        0.94,
+        0,
+        {
+         "rows": [
+          [
+           "MIAMI",
+           "ON TIME"
+          ],
+          [
+           "DALLAS",
+           "LATE",
+           "#ffd23a"
+          ],
+          [
+           "FLORIDA",
+           "SOAPY",
+           "#8ad8ff"
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    ],
     [
      "xray_lane",
      0,
@@ -107215,15 +110516,22 @@
     [
      "actor",
      -0.85,
-     -0.55,
+     -0.35,
      0.3,
      {
       "who": "mom",
       "keep": true,
-      "y": -0.1,
+      "y": -0.2,
       "seq": [
        {
         "t": 0,
+        "pose": "panic",
+        "mood": "shock"
+       },
+       {
+        "t": 0.35,
+        "y": 0.42,
+        "T": 1.2,
         "pose": "panic",
         "mood": "shock"
        }
@@ -107233,15 +110541,23 @@
     [
      "actor",
      0.8,
-     -0.6,
+     -0.4,
      -0.3,
      {
       "who": "dad",
       "keep": true,
-      "y": -0.1,
+      "y": -0.2,
       "seq": [
        {
         "t": 0,
+        "pose": "raise_hand",
+        "mood": "scared",
+        "prop": "suitcase"
+       },
+       {
+        "t": 0.35,
+        "y": 0.42,
+        "T": 1.2,
         "pose": "raise_hand",
         "mood": "scared",
         "prop": "suitcase"
@@ -107297,7 +110613,7 @@
     [
      "foam_sea",
      0,
-     -0.7,
+     -0.9,
      0,
      {
       "w": 7,
@@ -107307,22 +110623,92 @@
      }
     ],
     [
-     "suitcase_sled",
-     -0.55,
-     0.1,
-     0.3,
+     "foam_slope",
+     0,
+     -0.45,
+     0,
      {
-      "y": 1.02,
-      "c": "#d6262e"
+      "w": 3.6,
+      "h0": 2.0,
+      "h1": 0.45,
+      "d": 1.5
+     }
+    ],
+    [
+     "suitcase_sled",
+     -1.15,
+     0.05,
+     0,
+     {
+      "y": 1.72,
+      "c": "#d6262e",
+      "go": [
+       1.5,
+       -0.98,
+       0,
+       1.7,
+       -0.3
+      ]
      }
     ],
     [
      "actor",
-     -0.55,
-     0.02,
-     0.3,
+     -1.15,
+     -0.03,
+     0.25,
      {
       "who": "boss",
+      "keep": true,
+      "y": 1.32,
+      "legs": false,
+      "hat": "captain",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy",
+        "rz": -0.22
+       },
+       {
+        "t": -0.3,
+        "pose": "cheer",
+        "mood": "happy",
+        "rz": -0.22,
+        "to": [
+         0.35,
+         -0.03
+        ],
+        "y": 0.34,
+        "T": 1.7
+       }
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
+     "suitcase_sled",
+     -0.15,
+     0.3,
+     0,
+     {
+      "y": 1.02,
+      "c": "#2f86d8",
+      "go": [
+       1.35,
+       -0.82,
+       0,
+       1.7,
+       -0.3
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.15,
+     0.22,
+     0.25,
+     {
+      "who": "sister",
       "keep": true,
       "y": 0.62,
       "legs": false,
@@ -107331,59 +110717,29 @@
        {
         "t": 0,
         "pose": "cheer",
-        "mood": "happy",
-        "rz": -0.14
+        "mood": "love",
+        "rz": -0.22
        },
        {
-        "t": 0.6,
-        "pose": "cheer",
-        "mood": "happy",
-        "rz": 0.1
-       }
-      ]
-     }
-    ],
-    [
-     "suitcase_sled",
-     0.62,
-     -0.2,
-     -0.2,
-     {
-      "y": 1.14,
-      "c": "#2f86d8"
-     }
-    ],
-    [
-     "actor",
-     0.62,
-     -0.28,
-     -0.2,
-     {
-      "who": "sister",
-      "keep": true,
-      "y": 0.74,
-      "legs": false,
-      "hat": "captain",
-      "seq": [
-       {
-        "t": 0,
+        "t": -0.3,
         "pose": "cheer",
         "mood": "love",
-        "rz": 0.12
-       },
-       {
-        "t": 0.6,
-        "pose": "cheer",
-        "mood": "love",
-        "rz": -0.12
+        "rz": -0.22,
+        "to": [
+         1.2,
+         0.22
+        ],
+        "y": -0.2,
+        "T": 1.7
        }
-      ]
+      ],
+      "lead": 0.6
      }
     ],
     [
      "foam_sea",
      0,
-     1.2,
+     1.35,
      0,
      {
       "w": 7,
@@ -107399,11 +110755,11 @@
      0,
      {
       "focus": true,
-      "y": 1.85,
+      "y": 1.75,
       "pitch": 0.04,
-      "d": 6.4,
+      "d": 6.6,
       "to": {
-       "d": 5.9
+       "d": 6.2
       },
       "T": 1.3,
       "lin": true
@@ -107912,7 +111268,9 @@
      0,
      -3.8,
      0,
-     {}
+     {
+      "h": 3.9
+     }
     ],
     [
      "palm",
@@ -107931,26 +111289,26 @@
     [
      "foam_sea",
      0,
-     -1.4,
+     -1.6,
      0,
      {
       "w": 7,
       "d": 3,
-      "h": 1.5,
+      "h": 1.35,
       "front": 2,
       "from": 0.6,
-      "T": 1.6
+      "T": 1.3
      }
     ],
     [
      "actor",
-     -1.15,
-     -0.55,
+     -1.2,
+     -0.5,
      0.3,
      {
       "who": "grandma",
       "keep": true,
-      "y": 0.55,
+      "y": 0.62,
       "legs": false,
       "hat": "shower",
       "pose": "wave",
@@ -107959,13 +111317,13 @@
     ],
     [
      "actor",
-     -0.42,
-     -0.95,
+     -0.62,
+     -1.0,
      0.1,
      {
       "who": "brother",
       "keep": true,
-      "y": 0.8,
+      "y": 1.12,
       "legs": false,
       "pose": "cheer",
       "mood": "happy"
@@ -107973,13 +111331,13 @@
     ],
     [
      "actor",
-     0.5,
-     -0.95,
+     0.62,
+     -1.0,
      -0.1,
      {
       "who": "sister",
       "keep": true,
-      "y": 0.8,
+      "y": 1.12,
       "legs": false,
       "hat": "snorkel",
       "pose": "cheer",
@@ -107988,13 +111346,13 @@
     ],
     [
      "actor",
-     1.15,
-     -0.55,
+     1.2,
+     -0.5,
      -0.3,
      {
       "who": "dad",
       "keep": true,
-      "y": 0.5,
+      "y": 0.62,
       "legs": false,
       "hat": "sunglasses",
       "pose": "cheer",
@@ -108009,7 +111367,7 @@
      {
       "who": "hero",
       "keep": true,
-      "y": 0.35,
+      "y": 0.52,
       "legs": false,
       "seq": [
        {
@@ -108028,7 +111386,7 @@
      {
       "w": 7,
       "d": 1.4,
-      "h": 0.95,
+      "h": 0.72,
       "front": 2
      }
     ],
@@ -108046,11 +111404,11 @@
      0,
      {
       "focus": true,
-      "y": 1.9,
+      "y": 1.95,
       "pitch": 0.04,
-      "d": 8.0,
+      "d": 8.2,
       "to": {
-       "d": 7.2
+       "d": 7.6
       },
       "T": 1.8,
       "lin": true,
@@ -108170,7 +111528,7 @@
    "dress": false,
    "wall": "#c4d6e6",
    "floor": "#9aa6b4",
-   "windows": true,
+   "windows": false,
    "name": "xghome",
    "desc": "the airport security two weeks later: he arrives with a sun hat, sunburnt nose and a suitcase, very relaxed",
    "props": [
@@ -108199,15 +111557,70 @@
      }
     ],
     [
-     "table",
-     0.95,
-     -1.0,
+     "wall_art",
+     0,
+     -3.02,
      0,
      {
-      "w": 1.2,
-      "d": 0.6,
-      "h": 0.8,
-      "c": "#8a94a2"
+      "items": [
+       [
+        "hang",
+        0,
+        3.62,
+        1.9,
+        0.72,
+        0,
+        {
+         "t": "SECURITY"
+        }
+       ],
+       [
+        "runway",
+        -1.0,
+        2.62,
+        1.7,
+        1.08
+       ],
+       [
+        "flights",
+        0.9,
+        2.72,
+        1.14,
+        0.94,
+        0,
+        {
+         "rows": [
+          [
+           "MIAMI",
+           "ON TIME"
+          ],
+          [
+           "DALLAS",
+           "LATE",
+           "#ffd23a"
+          ],
+          [
+           "FLORIDA",
+           "SOAPY",
+           "#8ad8ff"
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     -1.1,
+     0,
+     {
+      "kind": "belt",
+      "w": 3.4,
+      "d": 0.7,
+      "h": 0.82,
+      "c": "#76808f"
      }
     ],
     [
@@ -108234,10 +111647,64 @@
    "dress": false,
    "wall": "#c4d6e6",
    "floor": "#9aa6b4",
-   "windows": true,
+   "windows": false,
    "name": "xghair",
    "desc": "the airport security: the same guard turns around in slow motion with a spectacular golden wavy mane that shines, he looks at it with his mouth open",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "hang",
+        0,
+        3.62,
+        1.9,
+        0.72,
+        0,
+        {
+         "t": "SECURITY"
+        }
+       ],
+       [
+        "runway",
+        -1.0,
+        2.62,
+        1.7,
+        1.08
+       ],
+       [
+        "flights",
+        0.9,
+        2.72,
+        1.14,
+        0.94,
+        0,
+        {
+         "rows": [
+          [
+           "MIAMI",
+           "ON TIME"
+          ],
+          [
+           "DALLAS",
+           "LATE",
+           "#ffd23a"
+          ],
+          [
+           "FLORIDA",
+           "SOAPY",
+           "#8ad8ff"
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      0.12,
@@ -108279,9 +111746,9 @@
     ],
     [
      "actor",
-     -0.95,
-     0.3,
-     0.8,
+     -0.8,
+     -0.1,
+     0.6,
      {
       "who": "hero",
       "keep": true,
@@ -108297,16 +111764,16 @@
     ],
     [
      "plano",
-     0.05,
+     -0.16,
      -0.1,
      0,
      {
       "focus": true,
-      "y": 1.36,
+      "y": 1.34,
       "pitch": 0.04,
-      "d": 4.8,
+      "d": 5.6,
       "to": {
-       "d": 4.1
+       "d": 5.0
       },
       "T": 1.8,
       "lin": true
@@ -108319,10 +111786,64 @@
    "dress": false,
    "wall": "#c4d6e6",
    "floor": "#9aa6b4",
-   "windows": true,
+   "windows": false,
    "name": "xgtook",
    "desc": "the airport security: he opens his suitcase, inside there is only a tiny bottle of shampoo from the hotel that shines",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "hang",
+        0,
+        3.62,
+        1.9,
+        0.72,
+        0,
+        {
+         "t": "SECURITY"
+        }
+       ],
+       [
+        "runway",
+        -1.0,
+        2.62,
+        1.7,
+        1.08
+       ],
+       [
+        "flights",
+        0.9,
+        2.72,
+        1.14,
+        0.94,
+        0,
+        {
+         "rows": [
+          [
+           "MIAMI",
+           "ON TIME"
+          ],
+          [
+           "DALLAS",
+           "LATE",
+           "#ffd23a"
+          ],
+          [
+           "FLORIDA",
+           "SOAPY",
+           "#8ad8ff"
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      -0.42,
@@ -108386,47 +111907,62 @@
    "floor": "#9aa6b4",
    "windows": false,
    "name": "xgtiny",
-   "desc": "extreme close-up of the tiny bottle of the hotel between two gray fingers, it has one drop over the line",
+   "desc": "extreme close-up: two gray fingers hold a ridiculously tiny hotel shampoo bottle, it has one drop over the line",
    "props": [
     [
-     "shampoo_big",
-     0.05,
-     0,
+     "arm_in",
+     0.62,
+     -0.05,
      0,
      {
-      "y": 0.62,
-      "s": 0.82,
+      "y": 1.0,
+      "a": 1.42,
+      "rx": 0,
+      "s": 1.6,
+      "len": 1.2,
+      "to": "flat",
+      "palm": [
+       0,
+       1,
+       0.25
+      ]
+     }
+    ],
+    [
+     "shampoo_big",
+     -0.1,
+     0.05,
+     0,
+     {
+      "y": 1.13,
+      "s": 0.27,
       "tiny": true,
       "level": 0.82,
       "drop": true
      }
     ],
     [
-     "arm_in",
-     0.98,
-     0.15,
+     "glints",
+     -0.4,
+     0.1,
      0,
      {
-      "y": 0.62,
-      "a": 0.95,
-      "rx": 0,
-      "s": 1.3,
-      "len": 1.2,
-      "to": "grip"
+      "y": 1.55,
+      "s": 0.07
      }
     ],
     [
      "plano",
-     0.05,
+     0.06,
      0,
      0,
      {
       "focus": true,
-      "y": 1.3,
+      "y": 1.32,
       "pitch": 0,
-      "d": 4.2,
+      "d": 3.6,
       "to": {
-       "d": 3.7
+       "d": 3.0
       },
       "T": 1.3,
       "lin": true
@@ -108439,10 +111975,64 @@
    "dress": false,
    "wall": "#c4d6e6",
    "floor": "#9aa6b4",
-   "windows": true,
+   "windows": false,
    "name": "xglight",
    "desc": "the airport security: the guard with the golden mane holds the tiny bottle up to the light and squints",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "hang",
+        0,
+        3.62,
+        1.9,
+        0.72,
+        0,
+        {
+         "t": "SECURITY"
+        }
+       ],
+       [
+        "runway",
+        -1.0,
+        2.62,
+        1.7,
+        1.08
+       ],
+       [
+        "flights",
+        0.9,
+        2.72,
+        1.14,
+        0.94,
+        0,
+        {
+         "rows": [
+          [
+           "MIAMI",
+           "ON TIME"
+          ],
+          [
+           "DALLAS",
+           "LATE",
+           "#ffd23a"
+          ],
+          [
+           "FLORIDA",
+           "SOAPY",
+           "#8ad8ff"
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      0.05,
@@ -108497,10 +112087,64 @@
    "dress": false,
    "wall": "#c4d6e6",
    "floor": "#9aa6b4",
-   "windows": true,
+   "windows": false,
    "name": "xglooks",
    "desc": "the airport security: the guard with the golden mane and him stare at each other over the tiny bottle, he starts to open it",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "hang",
+        0,
+        3.62,
+        1.9,
+        0.72,
+        0,
+        {
+         "t": "SECURITY"
+        }
+       ],
+       [
+        "runway",
+        -1.0,
+        2.62,
+        1.7,
+        1.08
+       ],
+       [
+        "flights",
+        0.9,
+        2.72,
+        1.14,
+        0.94,
+        0,
+        {
+         "rows": [
+          [
+           "MIAMI",
+           "ON TIME"
+          ],
+          [
+           "DALLAS",
+           "LATE",
+           "#ffd23a"
+          ],
+          [
+           "FLORIDA",
+           "SOAPY",
+           "#8ad8ff"
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      0.55,
@@ -108569,9 +112213,9 @@
       "focus": true,
       "y": 1.32,
       "pitch": 0.04,
-      "d": 5.0,
+      "d": 5.5,
       "to": {
-       "d": 4.6
+       "d": 5.1
       },
       "T": 1.8,
       "lin": true
@@ -108623,13 +112267,14 @@
     ],
     [
      "actor",
-     1.32,
+     1.26,
      -1.9,
      -0.2,
      {
       "who": "boss",
       "keep": true,
       "y": 2.55,
+      "s": 0.86,
       "seq": [
        {
         "t": 0,
@@ -108668,13 +112313,14 @@
     ],
     [
      "actor",
-     -1.3,
+     -1.2,
      -1.7,
      0.2,
      {
       "who": "grandma",
       "keep": true,
-      "y": 2.2,
+      "y": 2.35,
+      "s": 0.86,
       "seq": [
        {
         "t": 0,
@@ -109549,13 +113195,43 @@
      }
     ],
     [
-     "table",
+     "wall_art",
+     0,
+     -3.0,
+     0,
+     {
+      "items": [
+       [
+        "clock",
+        -1.32,
+        2.62,
+        0.62,
+        0.62
+       ],
+       [
+        "poster",
+        1.34,
+        2.55,
+        0.7,
+        0.86,
+        0.02,
+        {
+         "t": "DON'T|ASK",
+         "head": "#d6262e"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "bar_front",
      0,
      0.1,
      0,
      {
-      "w": 2.4,
-      "d": 0.9,
+      "kind": "desk",
+      "w": 2.7,
+      "d": 0.85,
       "h": 0.75,
       "c": "#b8865a"
      }
@@ -109808,6 +113484,23 @@
      }
     ],
     [
+     "bird_nest",
+     0.35,
+     -1.1,
+     0,
+     {
+      "y": 4.3,
+      "s": 1.25,
+      "go": [
+       0,
+       0.2,
+       0,
+       2.2,
+       0.1
+      ]
+     }
+    ],
+    [
      "balloon_ropes",
      0,
      -1.0,
@@ -109865,11 +113558,21 @@
       "pitch": 0.04,
       "d": 8.2,
       "to": {
-       "d": 7.6
+       "d": 7.8
       },
-      "T": 1.6,
+      "T": 1.3,
       "lin": true,
-      "depth": 24
+      "depth": 24,
+      "cuts": [
+       {
+        "t": "m0",
+        "x": 0.35,
+        "y": 4.05,
+        "z": -1.1,
+        "d": 3.6,
+        "pitch": 0
+       }
+      ]
      }
     ]
    ]
@@ -110086,8 +113789,128 @@
    "wall": "#3a4a7a",
    "floor": "#4a5262",
    "windows": false,
+   "name": "ffstudio",
+   "desc": "a live TV studio: a big camera with a red light points at the mayor behind his lectern, a sign says ON AIR, the mayor waves",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "hang",
+        1.0,
+        3.62,
+        1.3,
+        0.66,
+        0,
+        {
+         "t": "ON AIR",
+         "bg": "#d6262e"
+        }
+       ],
+       [
+        "clock",
+        -1.4,
+        3.3,
+        0.6,
+        0.6,
+        0,
+        {
+         "c": "#ffffff"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "panel",
+     0.25,
+     -1.6,
+     0,
+     {
+      "y": 2.0,
+      "w": 2.3,
+      "h": 1.5,
+      "r": 0.03,
+      "bg": "#2f4a9a",
+      "frame": "#ffd23a",
+      "lines": [
+       {
+        "t": "TOWN HALL",
+        "y": 0.2,
+        "s": 0.17,
+        "c": "#ffd23a"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.25,
+     -0.55,
+     -0.05,
+     {
+      "who": "boss",
+      "keep": true,
+      "y": 0.12,
+      "hat": "captain",
+      "seq": [
+       {
+        "t": 0,
+        "y": 0.12,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
+     "lectern",
+     0.25,
+     -0.05,
+     0,
+     {}
+    ],
+    [
+     "tv_camera",
+     -0.95,
+     1.0,
+     2.2,
+     {
+      "free": true
+     }
+    ],
+    [
+     "plano",
+     -0.02,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.04,
+      "d": 6.6,
+      "to": {
+       "d": 6.1
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3a4a7a",
+   "floor": "#4a5262",
+   "windows": false,
    "name": "ffmayor",
-   "desc": "live TV: the mayor, with a top hat and a red tie, speaks from a lectern, then he slowly goes up and out of the screen",
+   "desc": "live TV: the mayor, with a cap and a red tie, speaks from a lectern, then he slowly goes up and out of the screen",
    "props": [
     [
      "panel",
@@ -110277,6 +114100,52 @@
    "desc": "the family dinner at home: he sits at the table with a fake smile, mom leans over and asks him if he is okay, everybody has a plate",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.3,
+        0.9,
+        0.7,
+        -0.03,
+        {
+         "of": "pals_a",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.38,
+        1.3,
+        0.72,
+        0,
+        {
+         "t": "HOME|HONEST HOME",
+         "c": "#2f6fd0"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.3,
+        0.9,
+        0.7,
+        0.03,
+        {
+         "of": "couch_nap",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "actor",
      -0.8,
      -0.35,
@@ -110288,8 +114157,7 @@
        {
         "t": 0,
         "pose": "stand",
-        "mood": "confused",
-        "voice": "mom"
+        "mood": "confused"
        }
       ],
       "lead": 0.6
@@ -110378,9 +114246,133 @@
       "pitch": 0.04,
       "d": 5.2,
       "to": {
-       "d": 4.7
+       "d": 4.8
       },
-      "T": 1.8,
+      "T": 1.3,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0c89a",
+   "floor": "#8a5a3a",
+   "windows": true,
+   "name": "ffmomask",
+   "desc": "the family dinner at home: close-up of mom, she leans over the table with one eyebrow up and asks him if he is okay, he keeps his fake smile next to her",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.3,
+        0.9,
+        0.7,
+        -0.03,
+        {
+         "of": "pals_a",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.38,
+        1.3,
+        0.72,
+        0,
+        {
+         "t": "HOME|HONEST HOME",
+         "c": "#2f6fd0"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.3,
+        0.9,
+        0.7,
+        0.03,
+        {
+         "of": "couch_nap",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.22,
+     -0.1,
+     0.25,
+     {
+      "who": "mom",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheek",
+        "mood": "confused",
+        "voice": "mom"
+       }
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     -0.5,
+     -0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "glance": "left"
+       }
+      ]
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     0.55,
+     0,
+     {
+      "kind": "desk",
+      "w": 3,
+      "d": 0.7,
+      "h": 0.72,
+      "c": "#3a8ac0"
+     }
+    ],
+    [
+     "plano",
+     0.08,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.38,
+      "pitch": 0.04,
+      "d": 4.1,
+      "to": {
+       "d": 3.6
+      },
+      "T": 1.1,
       "lin": true
      }
     ]
@@ -110395,6 +114387,52 @@
    "name": "ffstare",
    "desc": "the family dinner: close-up of him sweating a lot while mom and dad stare at him from both sides very close",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.3,
+        0.9,
+        0.7,
+        -0.03,
+        {
+         "of": "pals_a",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.38,
+        1.3,
+        0.72,
+        0,
+        {
+         "t": "HOME|HONEST HOME",
+         "c": "#2f6fd0"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.3,
+        0.9,
+        0.7,
+        0.03,
+        {
+         "of": "couch_nap",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      -0.62,
@@ -110580,6 +114618,52 @@
    "desc": "the family dinner: he floats over the chair, holds on to the tablecloth and confesses it with tears in his eyes",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.3,
+        0.9,
+        0.7,
+        -0.03,
+        {
+         "of": "pals_a",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.38,
+        1.3,
+        0.72,
+        0,
+        {
+         "t": "HOME|HONEST HOME",
+         "c": "#2f6fd0"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.3,
+        0.9,
+        0.7,
+        0.03,
+        {
+         "of": "couch_nap",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "actor",
      -0.78,
      -0.35,
@@ -110680,17 +114764,72 @@
    "desc": "the TV: a commercial with a puppy sleeping inside a tire, letters say TIRES THAT CARE",
    "props": [
     [
-     "panel",
+     "wall_art",
      0,
-     0,
+     -3.02,
      0,
      {
-      "y": 1.45,
-      "w": 2.1,
-      "h": 1.5,
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.15,
+        0.9,
+        0.72,
+        -0.03,
+        {
+         "of": "pals_b",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.15,
+        0.9,
+        0.72,
+        0.03,
+        {
+         "of": "puppy",
+         "c": "#c8282e"
+        }
+       ],
+       [
+        "plant",
+        0,
+        3.4,
+        0.8,
+        1.0
+       ]
+      ]
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     -0.55,
+     0,
+     {
+      "kind": "desk",
+      "w": 2.9,
+      "d": 0.6,
+      "h": 0.52,
+      "c": "#7a4a2e"
+     }
+    ],
+    [
+     "panel",
+     0,
+     -0.5,
+     0,
+     {
+      "y": 1.34,
+      "w": 2.0,
+      "h": 1.42,
       "r": 0.05,
+      "fw": 0.2,
       "bg": "#bfe4f8",
-      "frame": "#1d1d22",
+      "frame": "#23252e",
       "art": [
        {
         "of": "puppy",
@@ -110710,17 +114849,24 @@
      }
     ],
     [
+     "plant",
+     -1.25,
+     -0.6,
+     0,
+     {}
+    ],
+    [
      "plano",
      0,
-     0,
+     -0.3,
      0,
      {
       "focus": true,
       "y": 1.42,
       "pitch": 0,
-      "d": 5.6,
+      "d": 6.2,
       "to": {
-       "d": 4.9
+       "d": 5.4
       },
       "T": 1.4,
       "lin": true
@@ -110737,6 +114883,52 @@
    "name": "ffland",
    "desc": "the family dinner: he falls on the floor with a huge thud, dust and plates jump up, he has a big smile of relief",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.3,
+        0.9,
+        0.7,
+        -0.03,
+        {
+         "of": "pals_a",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.38,
+        1.3,
+        0.72,
+        0,
+        {
+         "t": "HOME|HONEST HOME",
+         "c": "#2f6fd0"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.3,
+        0.9,
+        0.7,
+        0.03,
+        {
+         "of": "couch_nap",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      -0.88,
@@ -110824,6 +115016,52 @@
    "name": "ffpuppy",
    "desc": "the family dinner: close-up of mom with her hands on her chest, crying with emotion, she says that she cried too",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.22,
+        3.3,
+        0.9,
+        0.7,
+        -0.03,
+        {
+         "of": "pals_a",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "stitch",
+        0,
+        3.38,
+        1.3,
+        0.72,
+        0,
+        {
+         "t": "HOME|HONEST HOME",
+         "c": "#2f6fd0"
+        }
+       ],
+       [
+        "frame",
+        1.22,
+        3.3,
+        0.9,
+        0.7,
+        0.03,
+        {
+         "of": "couch_nap",
+         "c": "#3a5a8a"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      0,
@@ -111049,8 +115287,9 @@
       "seq": [
        {
         "t": 0,
-        "pose": "cheer",
-        "mood": "love"
+        "pose": "use",
+        "mood": "love",
+        "prop": "umbrella"
        }
       ]
      }
@@ -111217,6 +115456,54 @@
    "desc": "a restaurant: the waiter, with a notepad, asks the table something with a huge smile, he and mom look at each other in panic",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.72,
+        4.6,
+        0.6,
+        0,
+        {
+         "cs": [
+          "#d6262e",
+          "#ffffff",
+          "#3a9a4a"
+         ]
+        }
+       ],
+       [
+        "poster",
+        -1.2,
+        2.75,
+        0.8,
+        1.0,
+        -0.02,
+        {
+         "t": "SOUP|OF THE DAY:|DON'T ASK",
+         "head": "#d6262e"
+        }
+       ],
+       [
+        "shelf",
+        1.15,
+        2.72,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "bottle,jar,plant,bottle"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "actor",
      0.75,
      -0.45,
@@ -111369,6 +115656,54 @@
    "name": "ffgrab",
    "desc": "the restaurant: he, mom and dad hold on to the table with both hands and very tense smiles while their bodies start to float",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.72,
+        4.6,
+        0.6,
+        0,
+        {
+         "cs": [
+          "#d6262e",
+          "#ffffff",
+          "#3a9a4a"
+         ]
+        }
+       ],
+       [
+        "poster",
+        -1.2,
+        2.75,
+        0.8,
+        1.0,
+        -0.02,
+        {
+         "t": "SOUP|OF THE DAY:|DON'T ASK",
+         "head": "#d6262e"
+        }
+       ],
+       [
+        "shelf",
+        1.15,
+        2.72,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "bottle,jar,plant,bottle"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "actor",
      -0.92,
