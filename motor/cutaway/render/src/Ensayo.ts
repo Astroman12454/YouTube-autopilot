@@ -2,8 +2,10 @@
  *  objetivo, dónde cae cada cara en la pantalla y si alguna parte del cuerpo de alguien está metida en un mueble. Dibujar un vídeo son 20 minutos de máquina; ensayarlo, uno. Con eso los fallos de
  *  cámara y de «atraviesa la silla» salen antes de gastar el render, con su segundo y su sitio. Se enciende con REMOTION_ENSAYO=1 (tools/ensayo.mjs) y lo lee engine/ensayo.py; en un render normal no hace nada. */
 import * as THREE from "three";
-import { HOW } from "./Framing";
+import { flatSign, headOf, HOW } from "./Framing";
+import { SQUASHED } from "./Hd";
 import { howSeen, namedPieces, type Body, type Piece } from "./Named";
+import { between, FACE_PTS, solids, topOf } from "./Sight";
 
 export { ENSAYO } from "./EnsayoOn";
 export type Actor = { n: string; root: THREE.Object3D; pose: string; head: { u: number; v: number; r: number } | null };
@@ -83,6 +85,22 @@ export function framed(scene: THREE.Object3D, c: THREE.PerspectiveCamera): [stri
     if (near) out.push([String(o.userData.who ?? ""), ...[x0, x1, y0, y1].map((v) => n3((v + 1) / 2))] as [string, number, number, number, number]); };
   walk(scene); return out.length ? out : undefined;
 }
+/** ¿LE TAPA ALGO LA CARA? (27-12-2026, «Called in sick»: el rótulo del informativo, delante de la boca de los dos durante tres segundos.) De cada persona a la vista se miran seis puntos de la cara
+ *  (los ojos, la nariz y la boca) desde la cámara: si entre medias hay algo, se apunta qué es. Lo suyo (la mano, lo que lleva) va aparte: taparse la boca es un gesto. [quién, tamaño de la cara en px,
+ *  ojos tapados (0–1), boca tapada (0–1), con qué, ¿es suyo?, ¿es un letrero suelto?] */
+export type Veil = [string, number, number, number, string, boolean, boolean];
+const named4 = (o: THREE.Object3D) => { let out = ""; for (let q: THREE.Object3D | null = o; q; q = q.parent) { const n = String(q.userData.propName ?? q.userData.pieza ?? q.userData.kind ?? q.name ?? ""), a = q.userData.ancho as [string, number] | undefined; if (a?.[0] && !out) out = `«${a[0]}»`; if (n && n !== "undefined") { out = out ? `${out} ${n}` : n; if (q.userData.kind || q.userData.pieza) break; } } return out || (o as THREE.Mesh).geometry?.type || "?"; };
+export function veiled(scene: THREE.Object3D, c: THREE.PerspectiveCamera, who: { n: string; root: THREE.Object3D }[]): Veil[] | undefined {
+  const all = solids(scene), out: Veil[] = [], P = new THREE.Vector3(), R = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion), F = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion);
+  for (const a of who) { const h = headOf(a.root); if (!h || under(h, (o) => !o.visible)) continue; const s = h.getWorldScale(S.clone()).x, m = h.localToWorld(new THREE.Vector3(0, 0.26, 0)), v = m.clone().project(c), px = Math.abs(m.clone().addScaledVector(R, 0.47 * s).project(c).x - v.x) * 540;
+    if (v.z > 1 || Math.abs(v.x) > 0.95 || Math.abs(v.y) > 0.92 || px < 45) continue; const f = new THREE.Vector3(0, 0, 1).transformDirection(h.matrixWorld); if (f.dot(F) > 0.1) continue;   // de espaldas
+    let eyes = 0, mouth = 0, own = 0, sign = false; const names = new Map<string, number>();
+    FACE_PTS.forEach((l, i) => { if (i === 2) return; const hit = between(c, P.set(l[0], l[1], l[2]).applyMatrix4(h.matrixWorld), all, (o) => under(o, (q) => q === h), 0.03 * s); if (!hit) return; const mine = under(hit, (o) => o === a.root), w = named4(hit); own += mine ? 1 : -1; if (i < 2) eyes++; else mouth++; if (!mine && flatSign(topOf(hit, scene))) sign = true; names.set(w, (names.get(w) ?? 0) + 1); });
+    const e = eyes / 2, b = mouth / 3; if (e < 0.5 && b < 0.3) continue; out.push([a.n, Math.round(px), Math.round(e * 100) / 100, Math.round(b * 100) / 100, [...names].sort((x, y) => y[1] - x[1])[0]?.[0] ?? "?", own > 0, sign]); }
+  return out.length ? out : undefined;
+}
+/** Todos los que salen en el sitio y tienen cara (los actores de los planos puestos a mano, los sentados, la gente). */
+export const folkOf = (s: THREE.Object3D, but: { root: THREE.Object3D }[]) => s.children.flatMap((o) => (o.visible && !but.some((q) => q.root === o) && headOf(o) ? [{ n: String(o.userData.quien ?? o.userData.who ?? o.userData.kind ?? "?"), root: o }] : []));
 /** Un renglón por fotograma. `f`: fotograma del vídeo. */
 export function ensayar(f: number, id: string, scene: THREE.Object3D, c: THREE.PerspectiveCamera, cast: Actor[], extra: Record<string, unknown>) {
   scene.updateMatrixWorld(); c.updateMatrixWorld(); const hits: unknown[] = [];
@@ -92,5 +110,5 @@ export function ensayar(f: number, id: string, scene: THREE.Object3D, c: THREE.P
       for (const q of partsOf(a.root)) { if (!under(q.m, (o) => o === a.root) || under(q.m, (o) => !o.visible)) continue; for (const l of q.at) { p.copy(l).applyMatrix4(q.m.matrixWorld); if (p.y < 0.12) continue; for (const m of near) { const d = depthIn(m, p); if (d < DEEP) continue; const k = `${q.name}|${label(m)}`, had = worst.get(k); if (!had || d > had[0]) worst.set(k, [d, m.geometry.type.replace("Geometry", ""), p.toArray().map(n3)]); } } }
       worst.forEach((v, k) => hits.push([a.n, a.pose, ...k.split("|"), n3(v[0]), v[1], v[2]])); }
   }
-  console.log("[ensayo]" + JSON.stringify({ f, id, p: c.position.toArray().map(n3), q: c.quaternion.toArray().map(n3), v: n3(c.fov), e: [0, 5, 8, 9].map((i) => n3(c.projectionMatrix.elements[i])), who: cast.map((a) => [a.n, a.pose, a.head ? [n3(a.head.u), n3(a.head.v), n3(a.head.r)] : null]), hits, pop: pops(f, id, scene, cast, c), txt: f % BODY_EVERY ? undefined : cutTexts(scene, c), box: f % BODY_EVERY ? undefined : framed(scene, c), how: HOW.splice(0), ...extra }));
+  console.log("[ensayo]" + JSON.stringify({ f, id, p: c.position.toArray().map(n3), q: c.quaternion.toArray().map(n3), v: n3(c.fov), e: [0, 5, 8, 9].map((i) => n3(c.projectionMatrix.elements[i])), who: cast.map((a) => [a.n, a.pose, a.head ? [n3(a.head.u), n3(a.head.v), n3(a.head.r)] : null]), hits, pop: pops(f, id, scene, cast, c), txt: f % BODY_EVERY ? undefined : cutTexts(scene, c), box: f % BODY_EVERY ? undefined : framed(scene, c), how: HOW.splice(0), apl: SQUASHED.size ? [...SQUASHED] : undefined, ...extra })); SQUASHED.clear();
 }

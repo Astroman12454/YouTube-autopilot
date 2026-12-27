@@ -159,6 +159,71 @@ export function covered(a: { u: number; r: number; top: number }, b: { u: number
   const A = 540 * a.r * 0.9, B = 540 * b.r * 0.9, d = Math.hypot(540 * (a.u - b.u), a.top + A - b.top - B); if (d >= A + B) return 0; if (d <= Math.abs(A - B)) return Math.min(1, (B * B) / (A * A));
   const x = (d * d + A * A - B * B) / (2 * d), y = (d * d + B * B - A * A) / (2 * d); return (A * A * Math.acos(x / A) - x * Math.sqrt(A * A - x * x) + B * B * Math.acos(y / B) - y * Math.sqrt(B * B - y * y)) / (Math.PI * A * A);
 }
+/** CARAS ENTERAS TAMBIÉN CON LA CÁMARA PUESTA A MANO (27-12-2026, medido en 19 vídeos: 131 veces alguien, muchas el protagonista, salía con media cara fuera por el borde, porque en esos planos no lo miraba
+ *  nadie). El plano es de quien lo compuso y se respeta: se junta un poco a los que están de pie y sueltos, y se corre y se abre el cuadro lo justo; una sola vez, igual de principio a fin, y sin que nadie
+ *  que cupiera (ni un letrero) salga peor. Es todo cuenta: `M` son varios momentos del plano, con cada cara en pantalla (−1…1); `free(id)`: cuánto se puede mover a cada uno, en radios de su cabeza. */
+export type Face = { id: number; u: number; r: number; v: number; w?: number };
+export type Moment = { faces: Face[]; texts: [number, number][] };
+export type Reframe = { z: number; dx: number; dy: number; moves: [number, number][] };
+export const HAND_MOST = 1.18, HAND_SHIFT = 0.28, HAND_LIM = 0.96, HAND_CUT = 0.88;
+export function handFaces(M: Moment[], free: (id: number) => number = () => 0): Reframe | null {
+  type A = { id: number; L: Face[]; s: number; a0: number; a1: number; u: number; r: number; v: number; d: number }; const by = new Map<number, Face[]>(); M.forEach((m) => m.faces.forEach((f) => (by.get(f.id) ?? by.set(f.id, []).get(f.id)!).push(f)));
+  const mean = (L: number[]) => L.reduce((s, x) => s + x, 0) / L.length, all: A[] = [...by].map(([id, L]) => ({ id, L, s: mean(L.map(seenOf)), a0: Math.min(...L.map((f) => f.u - f.r)), a1: Math.max(...L.map((f) => f.u + f.r)), u: mean(L.map((f) => f.u)), r: mean(L.map((f) => f.r)), v: mean(L.map((f) => f.v)), d: 0 }));
+  const cut = all.filter((a) => a.L.length > 0.8 * M.length && a.s > 0.4 && a.s < HAND_CUT && Math.max(...a.L.map((f) => f.u)) - Math.min(...a.L.map((f) => f.u)) < 0.5).sort((a, b) => b.s - a.s); if (!cut.length) return null;
+  for (const a of cut) { const room = free(a.id), g = a.u < 0 ? 1 : -1; if (!room) continue; let d = Math.min(Math.max(0, g > 0 ? -HAND_LIM - a.a0 : a.a1 - HAND_LIM), room * a.r);   // hacia dentro, sin echarse encima de nadie
+    for (const b of all) { const gap = (b.u + b.d - a.u) * g; if (b !== a && gap > 0) d = Math.min(d, Math.max(0, gap - 0.72 * (a.r + b.r))); } a.d = g * d; }
+  const wide = (q: [number, number]): [number, number] => [Math.max(-HAND_LIM, q[0] - 0.04), Math.min(HAND_LIM, q[1] + 0.04)], base: [number, number][] = [...all.filter((a) => !cut.includes(a) && a.s > 0.25).map((a) => [Math.max(-1, a.a0), Math.min(1, a.a1)] as [number, number]), ...M.flatMap((m) => m.texts.map(wide))], after = (a: A, z: number, dx: number) => mean(a.L.map((f) => seenOf({ u: z * (f.u + a.d) + dx, r: f.r * z })));
+  let z = 1, dx = 0; for (let n = cut.length; n > 0; n--) { const E = [...base, ...cut.slice(0, n).map((a) => [a.a0 + a.d, a.a1 + a.d] as [number, number])], a0 = Math.min(...E.map((q) => q[0])), a1 = Math.max(...E.map((q) => q[1]));
+    const k = Math.min(1, (2 * HAND_LIM) / (a1 - a0), (HAND_LIM + HAND_SHIFT) / Math.max(0.01, -a0), (HAND_LIM + HAND_SHIFT) / Math.max(0.01, a1)), near = (w: number) => Math.max(-HAND_SHIFT, Math.min(HAND_SHIFT, w * a1 > HAND_LIM && w * a0 < -HAND_LIM ? (-w * (a0 + a1)) / 2 : w * a1 > HAND_LIM ? HAND_LIM - w * a1 : w * a0 < -HAND_LIM ? -HAND_LIM - w * a0 : 0));
+    if (k >= 1 / HAND_MOST) { z = k; dx = near(k); break; }
+    if (n === cut.length) { const w = 1 / HAND_MOST, x = near(w); if (all.every((a) => after(a, w, x) > a.s - 0.04) && M.every((m) => m.texts.map(wide).every((q) => w * q[0] + x > -0.985 && w * q[1] + x < 0.985))) { z = w; dx = x; break; } } }   // si no caben ni abriendo hasta el tope: hasta el tope, si todos salen ganando
+  if (all.some((a) => after(a, z, dx) < a.s - 0.05 && after(a, z, dx) < 0.95) || all.reduce((s, a) => s + after(a, z, dx) - a.s, 0) < 0.06 + 0.7 * (1 - z) + 0.35 * Math.abs(dx)) return null;   // y que se note: por enseñar un poco más de una cara no se le quita tamaño al protagonista
+  const feet = all.flatMap((a) => a.L.map((f) => f.w ?? -9)), v = Math.min(...feet) > -0.94 ? mean(feet) : mean(all.map((a) => a.v));   // al abrir, los pies se quedan donde estaban (o la cara, si no se les ven): no aparece más suelo vacío
+  return { z, dx, dy: (1 - z) * v, moves: cut.filter((a) => Math.abs(a.d) > 0.01).map((a) => [a.id, a.d]) };
+}
+export function reframe(c: THREE.PerspectiveCamera, q: Reframe | null | undefined): void { if (!q || q.z === 1 && !q.dx) return; const e = c.projectionMatrix.elements; e[0] *= q.z; e[5] *= q.z; e[8] = q.z * e[8] - q.dx; e[9] = q.z * e[9] - q.dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }
+/** Lo que se ve en un momento del plano: las caras, con el gesto que tengan entonces, y los letreros enteros. */
+export function momentOf(c: THREE.PerspectiveCamera, scene: THREE.Object3D, folk: THREE.Object3D[]): Moment {
+  const P = new THREE.Vector3(), faces = folk.flatMap((o) => { const h = headSpot(c, o); return h && Math.abs(h.v) < 0.95 && h.r * 540 > 55 && Math.abs(h.u) - h.r < 1.02 ? [{ id: o.id, u: h.u, r: h.r, v: h.v, w: P.setFromMatrixPosition(o.matrixWorld).project(c).y }] : []; }), texts: [number, number][] = [];
+  const walk = (o: THREE.Object3D) => { if (!o.visible) return; const a = o.userData.ancho as [string, number] | undefined; if (a?.[0] && a[1] > 0) { const x = [-0.5, 0.5].map((k) => P.set(k * a[1], 0, 0).applyMatrix4(o.matrixWorld).project(c).x), y = P.setFromMatrixPosition(o.matrixWorld).project(c), lo = Math.min(...x), hi = Math.max(...x); if (y.z < 1 && Math.abs(y.y) < 0.95 && lo >= -1 && hi <= 1 && hi - lo > 0.12) texts.push([lo, hi]); } o.children.forEach(walk); };
+  scene.children.forEach(walk); return { faces, texts };
+}
+/** Cuánto se puede correr de lado a un actor del sitio: nada si está sentado, tirando de algo o tocando a alguien; medio cuerpo tras un mostrador, un poco (KitSets.actor lo apunta en `suelto`). */
+export const looseOf = (scene: THREE.Object3D) => (id: number) => Number(scene.children.find((o) => o.id === id)?.userData.suelto ?? 0);
+/** Los que se juntan, en metros: con ellos va lo que llevan puesto aparte (unas chanclas, una pegatina en el pecho). `moves` va en pantalla; `c` es la cámara de ese momento, antes de abrir el cuadro. */
+export type Slide = { o: THREE.Object3D; x: number; z: number; dx: number; dz: number };
+export function slidesOf(scene: THREE.Object3D, c: THREE.PerspectiveCamera, moves: [number, number][]): Slide[] {
+  const R = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion).setY(0).normalize(), F = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion), P = new THREE.Vector3(), B = new THREE.Box3(), out: Slide[] = [];
+  for (const [id, d] of moves) { const g = scene.children.find((o) => o.id === id), h = g && headOf(g); if (!g || !h) continue; const m = (d * h.getWorldPosition(P).sub(c.position).dot(F)) / c.projectionMatrix.elements[0], put = (o: THREE.Object3D) => out.push({ o, x: o.position.x, z: o.position.z, dx: R.x * m, dz: R.z * m }); put(g);
+    for (const o of scene.children) { if (o === g || !o.userData.pieza || o.userData.pieza === "actor" || o.userData.plano || fused(o) || Math.hypot(o.position.x - g.position.x, o.position.z - g.position.z) > 0.3 || out.some((q) => q.o === o)) continue; B.setFromObject(o); if (!B.isEmpty() && B.max.x - B.min.x < 0.9 && B.max.z - B.min.z < 0.9) put(o); } }
+  return out;
+}
+export const slide = (S: Slide[] | undefined, on: boolean) => S?.forEach((q) => { q.o.position.x = q.x + (on ? q.dx : 0); q.o.position.z = q.z + (on ? q.dz : 0); q.o.updateMatrixWorld(true); });
+/** NINGÚN RÓTULO DELANTE DE UNA BOCA (27-12-2026, «Called in sick»: la barra del informativo le tapaba la boca a la reportera y a él durante tres segundos). Un letrero suelto y plano que quede entre la
+ *  cámara y una cara baja hasta la barbilla (la barba puede pisarla; la boca, no); si entonces no cabe encima del subtítulo, encoge. Se decide UNA vez por plano, mirando varios momentos (`times`; la cámara puede acercarse o bajar), y se
+ *  queda así todo él. `low`: hasta qué píxel puede llegar; `at(u)`: pone el plano como estará en ese segundo. Lo que tapa a propósito (más de 60 cm de diferencia) no se toca. */
+type Flat = { hi: number; lo: number; x0: number; x1: number };
+/** ¿Se ha fundido con el resto del sitio? Entonces no se puede mover: se quedaría atrás lo fundido. */
+const fused = (o: THREE.Object3D): boolean => { let away = false, own = false; o.traverse((m) => { away ||= !!m.userData.mergedAway; own ||= !!m.userData.merged; }); return away && !own; };
+const FLAT = new WeakMap<THREE.Object3D, Flat | null>(), CHIN_GAP = 12;
+export function flatSign(o: THREE.Object3D): Flat | null {
+  const had = FLAT.get(o); if (had !== undefined) return had; let words = false, out: Flat | null = null; if (o.userData.pieza) o.traverse((q) => { if (q.userData.ancho) words = true; });
+  if (words && !headOf(o) && !fused(o)) { const s = o.scale.clone(); o.scale.setScalar(1); o.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o), d = b.getSize(new THREE.Vector3()); o.scale.copy(s); o.updateMatrixWorld(true); if (d.z < 0.16 && d.x > 0.3 && d.y < 0.95 && b.min.y > 0.25) out = { hi: b.max.y - o.position.y, lo: b.min.y - o.position.y, x0: b.min.x - o.position.x, x1: b.max.x - o.position.x }; }
+  FLAT.set(o, out); return out;
+}
+export function chinsFree(scene: THREE.Object3D, c: THREE.PerspectiveCamera, folk: () => THREE.Object3D[], low: number, key: string, times: number[], at: (u: number) => void, back: () => void): void {
+  const L = scene.children.filter((o) => o.visible && !!flatSign(o)); if (!L.length) return; let H = scene.userData.rotulos as { k: string; m: Map<THREE.Object3D, [number, number]> } | undefined;
+  const base = () => { for (const o of L) { const w = o.userData.bajado as number[] | undefined; if (w && o.position.y === w[1]) o.position.y = w[0]; if (w && o.scale.x === w[3]) o.scale.multiplyScalar(w[2] / w[3]); o.userData.bajado = undefined; } }; base();
+  if (H?.k !== key) { H = scene.userData.rotulos = { k: key, m: new Map() }; const P = new THREE.Vector3(), F = new THREE.Vector3(), px = (x: number, y: number, z: number): [number, number, number] => { P.set(x, y, z); const d = P.clone().sub(c.position).dot(F); P.project(c); return [(1 + P.x) * 540, (1 - P.y) * 960, d]; }, seen = new Map<THREE.Object3D, [number, number, number, number][]>();
+    for (const u of times) { at(u); F.set(0, 0, -1).applyQuaternion(c.quaternion);
+      const faces = folk().flatMap((r) => { const h = headOf(r); if (!h) return []; h.updateWorldMatrix(true, false); const q = { p: h.localToWorld(new THREE.Vector3(0, 0.26, 0)), s: h.getWorldScale(new THREE.Vector3()).x }, nose = px(q.p.x, q.p.y - 0.06 * q.s, q.p.z), chin = px(q.p.x, q.p.y - 0.31 * q.s, q.p.z), m = Math.abs(px(q.p.x, q.p.y + 0.5, q.p.z)[1] - px(q.p.x, q.p.y - 0.5, q.p.z)[1]);
+        return nose[2] > 0.2 && nose[0] > 0 && nose[0] < 1080 && chin[1] > 0 && nose[1] < 1920 ? [{ x: nose[0], half: 0.3 * q.s * m, nose: nose[1], chin: chin[1], d: nose[2] }] : []; });
+      for (const o of L) { const f = flatSign(o)!, s = o.scale.y, X = o.position.x, Y = o.position.y, Z = o.position.z, a = px(X + f.x0 * s, Y + f.hi * s, Z), b = px(X + f.x1 * s, Y + f.lo * s, Z), m = Math.max(1, (b[1] - a[1]) / Math.max(0.01, (f.hi - f.lo) * s)); let down = 0; if (!(a[2] > 0.1)) continue;
+        for (const q of faces) if (q.d > a[2] + 0.08 && Math.min(b[0], q.x + q.half) - Math.max(a[0], q.x - q.half) > 0.5 * q.half && b[1] > q.nose && a[1] < q.chin + CHIN_GAP) down = Math.max(down, (q.chin + CHIN_GAP - a[1]) / m);
+        (seen.get(o) ?? seen.set(o, []).get(o)!).push([down, a[1], b[1], m]); } }
+    seen.forEach((R, o) => { const down = Math.max(...R.map((q) => q[0])); if (down <= 0 || down > 0.6) return; const k = Math.min(1, ...R.filter((q) => q[0] > 0).map(([, a, b, m]) => (low - a - down * m) / Math.max(1, b - a))); H!.m.set(o, [down, Math.max(0.7, k)]); }); back(); base(); }
+  for (const [o, [down, k]] of H!.m) { const f = flatSign(o)!, Y = o.position.y, s = o.scale.y, s0 = o.scale.x; o.position.y = Y + f.hi * s * (1 - k) - down; o.scale.multiplyScalar(k); o.userData.bajado = [Y, o.position.y, s0, o.scale.x]; o.updateMatrixWorld(true); how("rótulo bajo la barbilla", down); }
+}
 /** Dónde está la cara AHORA, con su gesto (−1…1, y la media anchura): el centro de las transiciones (HeroSpot.tsx). */
 export function headSpot(c: THREE.PerspectiveCamera, root: THREE.Object3D | null | undefined): { u: number; v: number; r: number } | null {
   const h = root?.visible ? headOf(root) : null; if (!h) return null; h.updateWorldMatrix(true, false); const s = h.getWorldScale(new THREE.Vector3()).x, p = h.localToWorld(new THREE.Vector3(0, 0.26, 0)), q = p.clone().project(c); if (!(q.z > -1 && q.z < 1)) return null;

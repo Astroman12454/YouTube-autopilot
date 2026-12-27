@@ -18,7 +18,7 @@ import { buildParticles, type Burst } from "./Particles";
 import { checkGl, dropGl, guardGl } from "./GlGuard";
 import { cartoonShoe } from "./Shoes";
 import { hourPanes } from "./WallLife";
-import { nightLamps, PAINT_GLSL, paintUniforms, setBeam, setNight, wallLight, type WallLight } from "./Paint"; import { ENSAYO, ensayar, namedSeen } from "./Ensayo";
+import { nightLamps, PAINT_GLSL, paintUniforms, setBeam, setNight, wallLight, type WallLight } from "./Paint"; import { ENSAYO, ensayar, folkOf, namedSeen, veiled } from "./Ensayo"; import { sights, worse } from "./Sight";
 import { cartoonEar, chinBeard, curvedPatch, farSide, sidesBack } from "./HeadBits";
 import { setPoseAlias } from "./Attitudes";
 import { BACK_S, buildSmears } from "./Smear";
@@ -60,7 +60,7 @@ import { hammerAt, hammerHits, hammerNail, nailX, hammerUp, carryOffset, FALL_AT
 import { cornField } from "./Pieces";
 import { heady } from "./Kin";
 import type { SkySpec } from "./Sky";
-import { covered, headOf, headSpot, holdHeads, holdSpots, spotOf, frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, textsFar, textsUp, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, setClean, clean as cleanShot, openFrame, under, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, zoomSeeing, keepReach, reachOf, rideFrame, STAGE_FEET, closeOnBox, fitBeside, wholeFaces, cutFaces, thingAndFace, seenPoints, centerHead, actorUp, actorFill, holdMain, freeMain, closeOnTwo, headAt, reactor, singleZoom, lieShot, bedShot, how } from "./Framing";
+import { chinsFree, covered, handFaces, looseOf, momentOf, reframe, slide as slideAll, slidesOf, type Reframe, type Slide, headOf, headSpot, holdHeads, holdSpots, spotOf, frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, textsFar, textsUp, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, setClean, clean as cleanShot, openFrame, under, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, zoomSeeing, keepReach, reachOf, rideFrame, STAGE_FEET, closeOnBox, fitBeside, wholeFaces, cutFaces, thingAndFace, seenPoints, centerHead, actorUp, actorFill, holdMain, freeMain, closeOnTwo, headAt, reactor, singleZoom, lieShot, bedShot, how } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { CAR_YAW, jiggle, hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, otherFaces, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
@@ -6120,6 +6120,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
     if (has("cel_look") && !insert && b.s.userData.shotKey !== shotKey) { b.s.userData.shotKey = shotKey; const pets = creatures(b.s); setAt(0); holdSpots(pets, false); setAt(Math.min(0.7, bd / 2)); holdSpots(pets, true); holdHeads(b.s.children.filter((o) => (o.userData.kind === "person" || o.userData.kind === "mascot") && !o.userData.going)); }   // dónde está cada uno para decidir el encuadre
     mine();   // en una transición se dibujan dos escenas a la vez y la segunda dejaba puesto lo suyo: la que salía cambiaba de encuadre siete fotogramas antes de irse (26-12-2026)
     if (has("clean_frame")) homeSigns(b.s);
+    { const H = b.s.userData.planoHold as { k: string; S: Slide[] } | undefined; if (H?.S.length && !H.k.startsWith(`${shotKey}|`)) { slideAll(H.S, false); b.s.userData.planoHold = undefined; } }   // los que se juntaron para otro plano vuelven a su sitio
     BEAT.bt = bt; b.ups.forEach((u) => u(t));   // el reloj del beat, antes de mover el sitio: en un plano de detalle sin protagonista las luces de la Tierra no se apagaban nunca (24-12-2026)
     e3.root.visible = !!person;
     let pivot: THREE.Vector3 | null = null;
@@ -6520,6 +6521,16 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
         const r = texts.length ? Math.max(...US.map((u) => { look(u, 1); return textsFar(span(), band); })) : 1, up = US.map((u) => { if (!texts.length) return 0; look(u, r); return -textsUp(span(), top(), band) / H * 2; });
         H1 = b.s.userData.detailHold = { k: shotKey, z, d8, d9, off, r, up }; setAt(bt); p.copy(live); }
       front(t, p, n, move ? btq : bt);
+      if (plano && drawn) {   // la cámara puesta a mano, con dos cuidados que se deciden una vez por plano (y por corte de `cuts`): nadie con media cara por el borde y ningún rótulo delante de una boca (27-12-2026)
+        type Hand = { k: string; q: Reframe | null; S: Slide[] }; const U = b.s.userData as { planoHold?: Hand }, live = VOICE.now, C = [0, ...((focusO.userData.cortes as (() => number[]) | undefined)?.() ?? []).filter((x) => x > 0 && x < bd).sort((x, y) => x - y), bd], piece = Math.max(0, C.findIndex((x, i) => i < C.length - 1 && bt < C[i + 1])), key = `${shotKey}|${piece}`;
+        const T = [0, 1, 2, 3, 4, 5, 6].map((i) => C[piece] + 0.004 + (i / 6) * Math.max(0.02, C[piece + 1] - C[piece] - 0.012)), held1 = () => { const H = U.planoHold; if (H?.k === key) { slideAll(H.S, true); reframe(c, H.q); } };
+        const at = (u: number) => { VOICE.now = live - bt + u; setAt(u); focusO.getWorldPosition(p); front(t - bt + u, p, n.set(0, 0, 1).applyQuaternion(focusO.getWorldQuaternion(new THREE.Quaternion())), move ? btq : u); held1(); }, back = () => at(bt);
+        if (U.planoHold?.k === key) held1();
+        else { slideAll(U.planoHold?.S, false); U.planoHold = undefined; const M = move ? [] : T.map((u) => { at(u); return momentOf(c, b.s, siteFolk(b.s)); }), loose = looseOf(b.s);
+          const go = (k: number): { q: Reframe | null; S: Slide[] } | null => { const q = M.length ? handFaces(M, (id) => k * loose(id)) : null; if (!q?.moves.length) return { q, S: [] }; at(T[3]); const S = slidesOf(b.s, c, q.moves), folk = siteFolk(b.s);   // sin tapar a nadie ni ningún cartel, ni quedar detrás de algo (Sight.ts)
+            return [T[1], T[3], T[5]].some((u) => { at(u); const v = sights(b.s, c, folk); slideAll(S, true); const bad = worse(v, sights(b.s, c, folk)); slideAll(S, false); return bad; }) ? null : { q, S }; };
+          const { q, S } = go(1) ?? go(0.5) ?? go(0)!; U.planoHold = { k: key, q, S }; if (q) how(`caras enteras: abre ${(1 / q.z).toFixed(2)}, corre ${q.dx.toFixed(2)}, junta ${S.length}`); back(); }
+        chinsFree(b.s, c, () => siteFolk(b.s), noCaptions() ? 1870 : CAPTION_BAND[0] - 10, key, T, at, back); VOICE.now = live; }
       if (H1 && !phoneSet && !plano) { const e = c.projectionMatrix.elements, q = Math.max(0, Math.min(3.999, (4 * bt) / Math.max(0.1, bd))), i = Math.floor(q), f = q - i; c.position.lerpVectors(p, c.position, H1.r); e[0] *= H1.z; e[5] *= H1.z; e[8] = H1.z * e[8] + H1.d8; e[9] = H1.z * e[9] + H1.d9 + H1.up[i] + (H1.up[i + 1] - H1.up[i]) * f * f * (3 - 2 * f);
         c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); c.updateMatrixWorld(); H1.off.forEach((o) => { if (o.visible) { o.visible = false; stOcc.push(o); } }); }
     } else if (move) {
@@ -6749,7 +6760,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
         platesOf(b.s).forEach((o) => add(rectOf(o, PRE_CAM), 14, 14)); if (b.focus) add(rectOf(b.focus, PRE_CAM), 10, 10); return R; }); }
     if (ENSAYO) {   // ensayo: se mide y no se dibuja (Ensayo.ts)
       const on: { n: string; root: THREE.Object3D; pose: string }[] = []; if (person && !insert && e3.root.visible) on.push({ n: NARRATOR, root: e3.root, pose: String(hero?.pose ?? person.pose) }); if (person2 && e2 && !insert && e2.root.visible) on.push({ n: String(who2 ?? "otro"), root: e2.root, pose: String(person2.pose) });
-      ensayar(Math.round(VOICE.now * 30), `${name}|${shot}`, b.s, c, on.map((q) => ({ ...q, head: headSpot(c, q.root) })), { bt: Math.round(bt * 1000) / 1000, m: move ?? null, k: b.focus?.userData.cut || undefined, i: !!insert, fx: fxKind ?? null, nom: Math.round(VOICE.now * 30) % 6 ? undefined : namedSeen(b.s, c, named ?? "", on.map((q) => q.root)), fore: Math.round(VOICE.now * 30) % 3 ? undefined : foreHits(b.s, c, [...on, ...b.s.children.filter((o) => o.visible && ["person", "mascot", "animal"].includes(String(o.userData.kind))).map((o) => ({ n: String(o.userData.kind), root: o }))]) });
+      if (insert === "plano") folkOf(b.s, on).forEach((q) => { const h = headSpot(c, q.root); if (h && h.r * 540 > 55 && Math.abs(h.u) < 1.25 && Math.abs(h.v) < 1.1) on.push({ ...q, n: `${q.n}#${b.s.children.indexOf(q.root)}`, pose: String(q.root.userData.pose ?? "") }); });   // con la cámara puesta a mano, los actores son piezas del sitio (27-12-2026: no se medía a ninguno)
+      ensayar(Math.round(VOICE.now * 30), `${name}|${shot}`, b.s, c, on.map((q) => ({ ...q, head: headSpot(c, q.root) })), { bt: Math.round(bt * 1000) / 1000, m: move ?? null, k: b.focus?.userData.cut || undefined, i: !!insert, fx: fxKind ?? null, nom: Math.round(VOICE.now * 30) % 6 ? undefined : namedSeen(b.s, c, named ?? "", on.map((q) => q.root)), cara: Math.round(VOICE.now * 30) % 6 ? undefined : veiled(b.s, c, [...on, ...folkOf(b.s, on)]), fore: Math.round(VOICE.now * 30) % 3 ? undefined : foreHits(b.s, c, [...on, ...b.s.children.filter((o) => o.visible && ["person", "mascot", "animal"].includes(String(o.userData.kind))).map((o) => ({ n: String(o.userData.kind), root: o }))]) });
       stOcc.forEach((o) => { o.visible = true; }); return; }
     smears?.draw(c);
     if (sid) { const q = insert ? null : (person ? headSpot(c, e3.root) : null) ?? (person2 && e2 ? headSpot(c, e2.root) : null); setHead(sid, q ? { cv: ref.current, ...q } : null); }   // 25-12-2026: el círculo, la estrella y los golpes, centrados en su cara

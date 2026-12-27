@@ -155,6 +155,29 @@ def faces(rows: list[dict]) -> list[tuple[int, int, str, str]]:
     return sorted(out)
 
 
+PEOPLE = {"actor", "person", "mascot", "seated", "crowd", "animal"}
+
+
+def veils(rows: list[dict], least: float = 0.6) -> list[tuple[int, int, str, str, bool]]:
+    """Lo que se queda delante de una boca: (desde, fotogramas, plano, qué, ¿la del protagonista?). Un letrero suelto, desde medio segundo y de quien sea; al protagonista en grande, cualquier cosa del
+    sitio desde un segundo (la vela de la tarta mientras el chiste era su sonrisa). Ni lo suyo ni la gente: taparse la boca es un gesto y en un grupo unos tapan a otros. (27-12-2026, «Called in sick».)"""
+    out, run = [], {}
+    for r in [q for q in rows if q["f"] % 6 == 0]:
+        for who, px, _, mouth, w, own, *sign in r.get("cara") or []:
+            flat, him, what = bool(sign and sign[0]), who in {"hero", "earl", "rocco"} and px >= 180, w.split("» ")[-1]
+            if px < 110 or mouth < least or own or not (flat or him and what.split(" ")[-1] not in PEOPLE and not what.endswith("Geometry")):
+                continue
+            k = (r["id"], what, him)
+            if k in run and r["f"] - run[k][1] <= 12:
+                run[k][1] = r["f"]
+            else:
+                if k in run:
+                    out.append((*run[k][:2], *k, run[k][2]))
+                run[k] = [r["f"], r["f"], flat]
+    out += [(*v[:2], *k, v[2]) for k, v in run.items()]
+    return sorted((a, z - a + 6, i, w, him) for a, z, i, w, him, flat in out if z - a >= (6 if flat else 24))
+
+
 def unseen(rows: list[dict], beats, least: float = 0.35) -> list[tuple[int, str, str, float, str]]:
     """Frases que nombran algo del sitio que no llega a verse en todo el plano (26-12-2026, «you pass a cow» con la vaca cortada por el borde): (fotograma, qué, frase, cuánto se vio, qué clase de cosa es)."""
     out = []
@@ -205,7 +228,7 @@ def load(path: Path) -> list[dict]:
 
 
 def report(props: dict, rows: list[dict]) -> dict:
-    B = beats_of(props); return {"camera": camera(rows, cuts_of(props)), "bodies": bodies(rows, B), "faces": faces(rows), "pops": pops(rows), "unseen": unseen(rows, B), "texts": texts(rows, B)}
+    B = beats_of(props); return {"camera": camera(rows, cuts_of(props)), "bodies": bodies(rows, B), "faces": faces(rows), "pops": pops(rows), "unseen": unseen(rows, B), "texts": texts(rows, B), "veils": veils(rows)}
 
 
 def warnings(props: dict, r: dict) -> list[str]:
@@ -216,6 +239,7 @@ def warnings(props: dict, r: dict) -> list[str]:
         f, d, _ = r["camera"]["rolls"][0]; out.append(f"ensayo: horizonte torcido {d}° en {f / FPS:.1f} s{say(f)}")
     out += [f"ensayo: {q['part']} de {q['who']} dentro de {q['piece']} ({q['cm']:.0f} cm) en {q['f'] / FPS:.1f} s{say(q['f'])}" for q in sorted(r["bodies"], key=lambda q: -q["cm"])[:4] if q["n"] > 1]
     out += [f"ensayo: {who}, con la cara {w} {n / FPS:.1f} s desde {f / FPS:.1f} s{say(f)}" for f, n, who, w in r["faces"][:3] if w == "cortada"]
+    out += [f"ensayo: «{w}» le tapa la boca {'al protagonista' if him else 'a alguien'} {n / FPS:.1f} s, desde {f / FPS:.1f} s{say(f)}" for f, n, _, w, him in sorted(r.get("veils", []), key=lambda q: -q[1])[:3]]
     out += [f"ensayo: algo {'entra' if q[0] == '+' else 'sale'} de golpe ({q[1:].split('@')[0]}) en {f / FPS:.1f} s{say(f)}" for f, q, _ in r["pops"][:4]]
     out += [f"ensayo: el letrero «{t}» se corta por el borde ({cut} %) en {f / FPS:.1f} s{say(f)}" for f, t, cut, _ in sorted(r["texts"], key=lambda q: -q[2])[:3]]
     out += [f"ensayo: dice «{t.lower()}» y {k} no se ve en {f / FPS:.1f} s" for f, k, t, _, cls in r["unseen"] if cls in {"animal", "car", "vehicle", "person", "mascot"}][:4]   # de un mueble que no sale, la frase suele hablar de otra cosa («the judge says» y su estrado)

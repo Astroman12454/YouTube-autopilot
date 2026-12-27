@@ -2,6 +2,7 @@
  *  en lienzos de 256 o 512 puntos y en pantalla ocupan el doble: al lado de la línea, que sí es nítida, las letras salían borrosas y a escalones («GAME DAY» en la pantalla del estadio). Con la pantalla
  *  limpia, cada lienzo tiene `HD` veces más puntos por lado y se sigue dibujando con las mismas cuentas de siempre. */
 import * as THREE from "three";
+import { ENSAYO } from "./EnsayoOn";
 import { has } from "./upgrades";
 
 export const HD = 2;
@@ -10,6 +11,17 @@ type Fine = HTMLCanvasElement & { hd?: number };
 export function fine<T extends HTMLCanvasElement>(cv: T, k = HD): T {
   if (!has("clean_frame") || !(cv.width > 0) || !(cv.height > 0)) return cv;
   cv.width = Math.round(cv.width * k); cv.height = Math.round(cv.height * k); (cv as Fine).hd = k; cv.getContext("2d")?.scale?.(k, k); return cv;
+}
+/** LETRAS SIN APLASTAR (27-12-2026, el rótulo de las noticias: «DOCTOR OF THE YEAR» metido en la mitad de su ancho). Cuando un texto no cabía, el pincel lo estrechaba hasta que cabía, y al lado de los
+ *  demás letreros se notaba chupado. Ahora lo que falta se reparte: la mitad estrechando la letra (nunca más de una cuarta parte) y lo demás haciéndola más pequeña, como quien pinta un cartel. */
+export const SQUASHED = new Map<string, number>(), leanOf = (r: number) => Math.max(0.74, Math.sqrt(r));
+if (typeof CanvasRenderingContext2D !== "undefined" && !(CanvasRenderingContext2D.prototype as { sinAplastar?: boolean }).sinAplastar) {
+  const P = CanvasRenderingContext2D.prototype as CanvasRenderingContext2D & { sinAplastar?: boolean }; P.sinAplastar = true;
+  for (const name of ["fillText", "strokeText"] as const) { const was = P[name];
+    P[name] = function (this: CanvasRenderingContext2D, t: string, x: number, y: number, max?: number) {
+      if (max === undefined) return was.call(this, t, x, y); const r = has("clean_frame") && max > 0 ? max / Math.max(1e-6, this.measureText(t).width) : 1, f = this.font, size = Number(/([\d.]+)px/.exec(f)?.[1] ?? 0); if (r > 0.93 || !size) return was.call(this, t, x, y, max);
+      if (ENSAYO) SQUASHED.set(t, Math.round(r * 100) / 100); const k = r / leanOf(r), l = this.lineWidth;
+      this.font = f.replace(/([\d.]+)px/, `${size * k}px`); this.lineWidth = l * k; was.call(this, t, x, this.textBaseline === "alphabetic" ? y - 0.36 * size * (1 - k) : y, max); this.font = f; this.lineWidth = l; }; }
 }
 /** Alto del lienzo en las cuentas de siempre (sin contar los puntos de más). */
 export const tall = (c: CanvasRenderingContext2D) => c.canvas.height / ((c.canvas as Fine).hd ?? 1);
