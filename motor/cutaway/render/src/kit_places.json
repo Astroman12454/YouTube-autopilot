@@ -103901,7 +103901,7 @@
    ],
    "horizon": "#ffe9c8",
    "name": "lshole",
-   "desc": "a smoking hole in the street where the restaurant was, the crooked sign says PIZZA, behind the hole he, mom and dad look down at it, black with soot",
+   "desc": "a smoking hole in the street where the restaurant was, the crooked sign says PIZZA, behind the hole he and dad look down at it, black with soot",
    "props": [
     [
      "boom_hole",
@@ -103917,7 +103917,7 @@
     ],
     [
      "actor",
-     0,
+     0.12,
      -0.95,
      0,
      {
@@ -103944,25 +103944,7 @@
     ],
     [
      "actor",
-     -0.78,
-     -1.05,
-     0.35,
-     {
-      "who": "mom",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "facepalm",
-        "mood": "shock",
-        "take": "burnt"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     0.78,
+     0.86,
      -1.05,
      -0.35,
      {
