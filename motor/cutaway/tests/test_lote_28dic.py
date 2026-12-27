@@ -103,5 +103,5 @@ def test_el_flujo_usa_todos_los_pasos():
     if wf is None:
         pytest.skip("sin flujos")
     s = wf.read_text(encoding="utf-8"); assert all(f"cutaway.engine.lote {c}" in s for c in ("espera", "voces pruebas", "guarda", "plan")) and s.index("lote voces pruebas") < s.index("lote guarda") < s.index("lote plan")
-    assert "GEMINI_API_KEY_PRUEBAS" in s and 'cron: "13 0 * * *"' in s and "relevo == 'si'" in s and "GITHUB_WORKFLOW_REF" in s
+    assert "GEMINI_API_KEY_PRUEBAS" in s and 'cron: "13 0 * * *"' in s and "relevo == 'si'" in s and "GITHUB_WORKFLOW_REF" in s and "if: failure()" in s.split("Aviso si el lote falla")[1]
     p = wf.with_name(wf.name.replace("lanzar-lote", "auto-produce")).read_text(encoding="utf-8"); assert 'run-name: "${{ inputs.episode }}' in p   # así se sabe de qué vídeo es cada ejecución

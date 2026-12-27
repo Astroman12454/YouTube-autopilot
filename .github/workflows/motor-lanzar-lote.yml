@@ -145,3 +145,13 @@ jobs:
             for k in 1 2 3; do gh api -X POST "repos/${{ github.repository }}/actions/workflows/${{ steps.plan.outputs.flujo }}/dispatches" --input /tmp/d.json && break; sleep 20; done
             jq -r ".[$i] | \"lanzado \(.episode) (\(.slot))\"" /tmp/todo.json
           done
+      - name: Aviso si el lote falla
+        if: failure()
+        env:
+          GH_TOKEN_AVISO: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |   # 28-12-2026: el 27 falló dos veces y nadie se enteró hasta media hora antes del primer vídeo
+          python3 publisher/auto_produce.py notify "El lote del día ha fallado" "No se han lanzado los vídeos que faltaban de hoy." \
+            --url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
