@@ -73,7 +73,7 @@ export function santaTrim(k: Tailor, torso: P, T: Trunk) {
 
 /** Gorra de plato: cinta, plato que se abre hacia arriba, cordón dorado, visera de charol y placa. `r` = radio de la cabeza a la altura `y`. */
 export function policeCap(k: Tailor, head: P, y: number, r: number, color: number, gold: THREE.Material, visor: (p: P) => void) {
-  const g = k.group(0, y, -0.01, head), q = r / 0.292; g.rotation.x = -0.1;
+  const g = k.group(0, y, -0.01, head), q = r / 0.292; g.rotation.x = -0.1; g.userData.ownHat = true;
   k.mesh(new THREE.LatheGeometry([[0.2, -0.02], [0.292, -0.02], [0.297, 0.07], [0.322, 0.105], [0.362, 0.145], [0.368, 0.168], [0.35, 0.192], [0.21, 0.214], [0, 0.22]].map(([x, h]) => new THREE.Vector2(x * q, h)), 36), color, 0, 0, 0, 0.026, g);
   k.mesh(new THREE.TorusGeometry(0.298 * q, 0.014, 8, 36), 0xf2c84a, 0, 0.012, 0, 0, g).rotation.x = Math.PI / 2;
   visor(g);

@@ -162,15 +162,15 @@ export function combHair(k: Maker, head: THREE.Object3D, style: string, color: n
   add(sized(hairGeo({ ...(CUTS[style] ?? CUTS.short), ...cut }), rx, ry, rz), 0, 0, 0);
   coils(add as never, style, R);
   if (style === "spiky") {   // púas gordas en dos filas, de punta redonda y echadas hacia un lado, como un tupé de dibujos
-    const T1 = sized(tuftGeo(0.66, 0.34, 0.5), rx, ry, rz), T2 = sized(tuftGeo(0.52, 0.32, 0.45), rx, ry, rz);
+    const T1 = sized(tuftGeo(0.66, 0.34, 0.5), rx, ry, rz), T2 = sized(tuftGeo(0.52, 0.32, 0.45), rx, ry, rz), add0 = add, spike = (...q: Parameters<typeof add0>) => { const m = add0(...q); m.userData.crownHair = [0, 0, 0]; return m; };   // con un gorro encima, debajo de él
     // de atrás adelante y todas peinadas hacia el mismo lado: en fila y abiertas en abanico parecían una corona
-    [[-0.5, 0.66, 0.42, 0.55, 0.85], [-0.16, 0.8, 0.5, 0.5, 1.05], [0.2, 0.82, 0.46, 0.42, 1.12], [0.52, 0.66, 0.36, 0.3, 0.86]].forEach(([x, y, z, fw, q]) => { const m = add(T1, x, y, z); m.rotation.set(fw, 0, -0.55 * x - 0.12); m.scale.setScalar(q); });
-    [[-0.58, 0.68, -0.06, 0.9], [-0.22, 0.9, -0.02, 1.05], [0.16, 0.92, -0.08, 1.1], [0.52, 0.76, -0.1, 0.95]].forEach(([x, y, z, q]) => { const m = add(T2, x, y, z); m.rotation.set(-0.05, 0, -0.6 * x - 0.16); m.scale.setScalar(q); });
-    [[-0.36, 0.62, -0.58, 0.9], [0.04, 0.72, -0.62, 1], [0.42, 0.6, -0.56, 0.9]].forEach(([x, y, z, q]) => { const m = add(T2, x, y, z); m.rotation.set(-0.8, 0, -0.5 * x - 0.1); m.scale.setScalar(q); });
+    [[-0.5, 0.66, 0.42, 0.55, 0.85], [-0.16, 0.8, 0.5, 0.5, 1.05], [0.2, 0.82, 0.46, 0.42, 1.12], [0.52, 0.66, 0.36, 0.3, 0.86]].forEach(([x, y, z, fw, q]) => { const m = spike(T1, x, y, z); m.rotation.set(fw, 0, -0.55 * x - 0.12); m.scale.setScalar(q); });
+    [[-0.58, 0.68, -0.06, 0.9], [-0.22, 0.9, -0.02, 1.05], [0.16, 0.92, -0.08, 1.1], [0.52, 0.76, -0.1, 0.95]].forEach(([x, y, z, q]) => { const m = spike(T2, x, y, z); m.rotation.set(-0.05, 0, -0.6 * x - 0.16); m.scale.setScalar(q); });
+    [[-0.36, 0.62, -0.58, 0.9], [0.04, 0.72, -0.62, 1], [0.42, 0.6, -0.56, 0.9]].forEach(([x, y, z, q]) => { const m = spike(T2, x, y, z); m.rotation.set(-0.8, 0, -0.5 * x - 0.1); m.scale.setScalar(q); });
   }
   if (style === "bun") {   // moño con su vuelta y su coletero
-    const b = add(sized(new THREE.SphereGeometry(0.42, 22, 16), rx, ry * 0.92, rz), 0, 1.36, -0.36); b.rotation.x = -0.2;
-    const t = add(sized(new THREE.TorusGeometry(0.27, 0.075, 10, 24), rx, rx, rx), 0, 1.13, -0.27); t.rotation.x = Math.PI / 2 - 0.25;
+    const b = add(sized(new THREE.SphereGeometry(0.42, 22, 16), rx, ry * 0.92, rz), 0, 1.36, -0.36); b.rotation.x = -0.2; b.userData.crownHair = [0, 0, 0];
+    const t = add(sized(new THREE.TorusGeometry(0.27, 0.075, 10, 24), rx, rx, rx), 0, 1.13, -0.27); t.rotation.x = Math.PI / 2 - 0.25; t.userData.crownHair = [0, 0, 0];
   }
   if (style === "ponytail") {   // coleta alta a un lado (24-12-2026): por detrás de la cabeza no se veía nunca de frente y la hermana y la cajera parecían ir con el pelo corto
     const g = new THREE.Group(); g.position.set(0.5 * rx, cy + 0.7 * ry, -0.56 * rz); g.userData.jig = "pony"; head.add(g); const o = { mesh: (q: THREE.BufferGeometry, c: number, z = 0) => k.mesh(q, c, 0, 0, z, line, g) };

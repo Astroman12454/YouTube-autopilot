@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { buildSeat, fitSeat } from "./Actions3D";
+import { has } from "./upgrades";
 
 /**
  * Multitud que hace lo que dice la frase (Luis, 22-12-2026: «se dice que toda la discoteca empezó a bailar y nadie empieza a bailar;
@@ -107,6 +108,9 @@ export const ROWS = { n: 6, z0: 1.5, dz: 0.8, dx: 0.62, half: 1.2, grow: 0.22 };
 export const SIDE_R0 = 0.86;
 const SHOULDER = 0.86;   // en la misma fila, una cabeza entera de separación: con menos se montaban las caras (24-12-2026)
 const PERSON_HALF = 0.34;   // medio ancho de alguien del reparto (la cabeza es lo más ancho)
+const HEAD_HALF = 0.46;   // con el pelo y las orejas: lo que tiene que caber para que nadie salga con la cara cortada (27-12-2026)
+/** La rueda de reconocimiento: a cuánto se ponen uno de otro. Juntos, tres caben enteros en el cuadro vertical (a 0,95 los de los lados salían partidos por el borde). */
+export const LINEUP_DX = 0.84;
 const ACT_POSE: Record<string, [string, string[]]> = {   // acto → pose y caras posibles (cada uno la suya)
   dance: ["dance", ["happy", "smug", "happy", "love", "happy"]], cheer: ["cheer", ["happy", "shock", "happy"]], chant: ["cheer", ["happy", "angry"]],
   stare: ["stand", ["shock", "confused", "disgust", "bored"]], laugh: ["laugh", ["happy"]], point: ["point", ["happy", "smug"]],
@@ -176,11 +180,13 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
     // asomando; a los de la izquierda los cortaba el borde y se quitaban). Las filas iban centradas en él, y él casi nunca está en el centro. Ahora
     // cada sitio se mira con la cámara del plano: dentro del cuadro, sin él ni su pareja delante y sin taparse unos a otros.
     const blk: { u: number; h: number }[] = [], span = (x: number, z: number, m: number) => { const u = view!.u(x, 1.3, z); return { u, h: Math.max(0.02, Math.abs(view!.u(x + m, 1.3, z) - u)) }; };
-    const seen = (pass: number, x: number, z: number) => { const q = span(x, z, PERSON_HALF); if (Math.abs(q.u) + 0.85 * q.h > 0.97) return null;
+    const tidy = has("clean_frame"), whole = (q: { u: number; h: number }) => Math.abs(q.u) + (HEAD_HALF / PERSON_HALF) * q.h <= 0.985;
+    const seen = (pass: number, x: number, z: number) => { const q = span(x, z, PERSON_HALF); if (tidy && pass < 3 ? !whole(q) : Math.abs(q.u) + 0.85 * q.h > 0.97) return null;
       const over = (b: { u: number; h: number }) => Math.max(0, Math.min(q.u + q.h, b.u + b.h) - Math.max(q.u - q.h, b.u - b.h)) / (2 * q.h);
-      return blk.some((b, i) => over(b) > (i <= avoid.length ? [0.22, 0.4, 0.55][pass] : [0.4, 0.78, 0.9][pass])) ? null : q; };   // tercera vuelta: medio tapados por los de delante, como en cualquier grupo
+      return blk.some((b, i) => over(b) > (i <= avoid.length ? [0.22, 0.4, 0.55, 0.55][pass] : [0.4, 0.78, 0.9, 0.9][pass])) ? null : q; };   // tercera vuelta: medio tapados por los de delante, como en cualquier grupo
     if (view) [{ x: X, z: Z }, ...avoid].forEach((a) => blk.push(span(a.x, a.z, 0.5)));
     if (act === "lift") {   // en volandas: debajo de él, en dos filas, pegados
+      if (tidy) { const L = Math.min(n, 7); for (let i = 0; i < L; i++) { const back = i >= 3; spots.push({ x: X + (back ? i - 4.5 : i - 1) * (back ? 0.66 : 0.72), z: Z + (back ? -0.52 : 0.2), ok: true }); } return; }   // va tumbado de lado a lo ancho del cuadro: tres delante y cuatro detrás, a los huecos, con las cabezas sin montarse (27-12-2026)
       for (let i = 0; i < n; i++) { const x = X + (i % 4 - 1.5) * 0.48, z = Z + (i < 4 ? -0.32 : 0.32) - 0.1; spots.push({ x, z, ok: true }); }
       return;
     }
@@ -188,12 +194,13 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
     if (act === "lineup") {   // en fila a los dos lados, a su altura, de frente
       for (const inside of view ? [true, false] : [false]) { if (spots.length) break; for (const dz of [-0.1, 0.35, 0.7, -0.6]) {   // la fila a su altura; si choca con el mostrador, un poco más hacia la cámara (nunca delante de él)
         const row: { x: number; z: number }[] = [];
-        for (let k = 1; row.length < n && k < 10; k++) for (const sd of [-1, 1]) { const x = X + sd * 0.95 * k, z = Z + dz; if (row.length < n && (!inside || Math.abs(view!.u(x, 1.3, z)) < 0.86) && free(x, z, 0.24, [...taken, ...row])) row.push({ x, z }); }
+        for (let k = 1; row.length < n && k < 10; k++) for (const sd of [-1, 1]) { const x = X + sd * (tidy ? LINEUP_DX : 0.95) * k, z = Z + dz; if (row.length < n && (!inside || Math.abs(view!.u(x, 1.3, z)) < 0.86 || tidy && k === 1 /* el cuadro se abre hasta los dos de al lado */) && free(x, z, 0.24, [...taken, ...row])) row.push({ x, z }); }
         if (row.length >= Math.min(n, inside ? 2 : 4)) { row.forEach((r) => { taken.push(r); spots.push({ ...r, ok: true }); }); break; }
       } }
       return;
     }
     if (act === "sit_around") { seats(X, Z, taken); const good = new Set(spots.filter((s) => { if (!view) return true; const q = seen(1, s.x, s.z); if (q) blk.push(q); return !!q; })), inView = () => good.size;
+      if (tidy && view) spots = spots.filter((s) => { const q = span(s.x, s.z, PERSON_HALF); return good.has(s) || whole(q) || Math.abs(q.u) > 1.35; });   // a quien el borde le parte la cara no se le sienta en ese plano (al que él tapa a medias, sí: «they're ALL at the table»)
       if (inView() >= Math.min(n, 3) || (view && [...good].filter((s) => Math.abs(view.u(s.x, 1.1, s.z)) < 0.85).length >= Math.min(n, 2))) return;   // sentados a su mesa (cena, reunión): cada uno en su sitio, el mismo en todos los planos
       // sillas del sitio fuera de cuadro (clase, 25-12-2026: de seis alumnos se veía a uno, de espaldas): los que falten se sientan en su propia silla detrás de él, donde se les ve
       if (view) { spots = spots.filter((s) => good.has(s) || Math.abs(view.u(s.x, 1.1, s.z)) < 0.97); for (const pass of [0, 1]) for (let row = 0; row < 4 && spots.length < n && inView() < Math.min(n, 5); row++) { const z = Z - 1.35 - row * 0.85;
@@ -202,7 +209,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
     // LA GENTE, DONDE SE VE (23-12-2026, vídeo real del apagón: «fifty angry neighbors» y en plano salían 3). El abanico de ±79° ponía a
     // casi todos a los lados, fuera del encuadre vertical (a su altura el plano mide ~2,5 m de ancho). Primero se llenan filas detrás
     // de él, del centro hacia fuera, dentro del pasillo que ve la cámara (se ensancha hacia el fondo); los que sobren van al abanico.
-    if (view && act !== "sit_around") for (const pass of [0, 1, 2]) for (let row = 0; row < ROWS.n + 2 && spots.length < n; row++) {
+    if (view && act !== "sit_around") for (const pass of tidy ? [0, 1, 2, 3] : [0, 1, 2]) if (pass < 3 || spots.length < Math.min(n, 3)) for (let row = 0; row < ROWS.n + 2 && spots.length < n; row++) {
       const z = Z - 1.3 - row * 0.62, cand = [...Array(53)].map((_, i) => ({ x: X + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.13, z }));   // de cerca de él hacia fuera
       for (const p of cand) { if (spots.length >= n) break; const q = seen(pass, p.x, p.z); if (!q || !pass && taken.some((o) => Math.abs(o.z - p.z) < 0.45 && Math.abs(o.x - p.x) < SHOULDER) || !free(p.x, p.z, 0.26, taken)) continue; taken.push(p); spots.push({ ...p, ok: true }); blk.push(q); }
     }
@@ -247,7 +254,9 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       rooms = boxes.all.filter((bx) => { bx.getSize(S); return S.x > 6 && S.z > 6 && X > bx.min.x && X < bx.max.x && Z > bx.min.z && Z < bx.max.z; });
       solids = boxes.own.filter((bx) => !rooms.includes(bx)); }
     const key = `${Math.round(X * 2)}|${Math.round(Z * 2)}|${view?.id ?? ""}`;
-    if (key !== anchorKey) { anchorKey = key; layout(X, Z, avoid, view); }
+    if (key !== anchorKey) { anchorKey = key; layout(X, Z, avoid, view);
+      if (view && has("clean_frame") && !flee && !["follow", "lift", "lineup"].includes(act)) {   // los que se pusieron «donde cupieran», solo si se les ve la cara entera (o si caen del todo fuera)
+        const fits = spots.filter((s) => { const u = view.u(s.x, 1.3, s.z), h = Math.abs(view.u(s.x + HEAD_HALF, 1.3, s.z) - u); return Math.abs(u) + h <= 0.99; }); if (fits.length >= Math.min(n, 2)) spots = fits; } }
     const appear = flee ? 1 : Math.min(1, bt / 0.35), ease = appear * appear * (3 - 2 * appear);
     // al que se nombra se le ve: si su sitio cae fuera del plano (o en el borde), se lo cambia al que está mejor puesto (25-12-2026: «and your brother», y el hermano, a la derecha de la pantalla, fuera)
     let turn = spots; if (mark >= 0 && view && act !== "follow" && spots[mark]) { const u = (s: { x: number; z: number }) => Math.abs(view.u(s.x, 1.3, s.z)); const me = spots[mark], hid = spots.some((s, j) => j !== mark && s.ok && s.z > me.z + 0.2 && Math.abs(view.u(s.x, 1.3, s.z) - view.u(me.x, 1.3, me.z)) < 0.36);   /* …o si lo tapa otro que está delante */ if (hid || u(me) > 0.78) { let to = -1, far = 9; spots.forEach((s, j) => { if (j === mark || !s.ok || !!s.seat !== !!me.seat) return; const q = u(s); if (q > 0.32 && q < 0.78 && Math.abs(q - 0.58) < far) { far = Math.abs(q - 0.58); to = j; } }); if (to >= 0) { turn = spots.slice(); [turn[mark], turn[to]] = [turn[to], turn[mark]]; } } }
@@ -269,7 +278,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       const pi = act === "dance" ? (i % 2 ? i - 1 : i + 1) : -1, pt = pi >= 0 ? spots[pi] : undefined;
       const lim = act === "dance" ? 0.85 : 1.2;   // bailando el tronco ya gira ±0,42: con más se veía la espalda
       const toHero = Math.atan2(X - x, Z - z), toMate = pt && Math.hypot(pt.x - x, pt.z - z) < 1.8 ? Math.atan2(pt.x - x, pt.z - z) : undefined;
-      const face = flee ? (x >= X ? 1 : -1) * 2.2 : act === "follow" || act0 === "sled" ? heading : act === "lineup" ? 0 : sf ?? Math.max(-lim, Math.min(lim, toMate !== undefined ? toMate : toHero));   // de pie, nunca de espaldas a cámara (los de su lado miraban hacia el fondo)
+      const face = flee ? (x >= X ? 1 : -1) * 2.2 : act === "follow" || act0 === "sled" ? heading : act === "lineup" ? 0 : act === "lift" && has("clean_frame") ? (Math.abs(x - X) < 0.2 ? 0 : 0.4 * Math.sign(X - x)) : sf ?? Math.max(-lim, Math.min(lim, toMate !== undefined ? toMate : toHero));   // de pie, nunca de espaldas a cámara (los de su lado miraban hacia el fondo)
       const ph = p.ph, sp = 0.9 + 0.25 * Math.sin(ph * 3);
       let y = 0, lean = 0, sway = 0, aL = 0.15, aR = 0.15, fL = 0, fR = 0, legA = 0, mouthO = 0.3;
       if (act === "dance") {
@@ -301,7 +310,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       if (p.cushion) p.cushion.visible = !!boost && ok && inSeat;
       const m = members[i];
       if (m) {   // personaje completo: su pose y su cara, cada uno con su ritmo
-        const [pz, moods] = ACT_POSE[act0] ?? ACT_POSE[act] ?? ["stand", ["neutral"]], seated = sit;
+        const [pz0, moods] = ACT_POSE[act0] ?? ACT_POSE[act] ?? ["stand", ["neutral"]], seated = sit, pz = act === "lift" && has("clean_frame") ? "hands_up" : pz0;   // lo llevan ellos: las dos manos arriba
         // el grupo se sobresalta con lo gordo que le pasa a él (caída, grito, golpe, lo que cae, un «take»): respingo y cara de susto,
         // cada uno con su retraso, y vuelve a lo suyo (22-12-2026: el mundo le acompaña)
         const jd = 0.08 + 0.05 * (i % 5), ju = jolt >= 0 ? (jolt - jd) / 1.3 : -1, jumpy = ju > 0 && ju < 1 && act !== "lift" && act !== "panic";
@@ -335,5 +344,5 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
     });
   };
   let mark = -1, markT = 9;
-  return { group, act: act0, lift: act === "lift" ? 1.85 : 0, update, members, /** quién se nombra en esta frase (−1, nadie) */ setMark: (i: number, at: number) => { mark = i; markT = at; } };
+  return { group, act: act0, lift: act === "lift" ? (has("clean_frame") ? 1.5 : 1.85) : 0, update, members, /** quién se nombra en esta frase (−1, nadie) */ setMark: (i: number, at: number) => { mark = i; markT = at; } };
 }

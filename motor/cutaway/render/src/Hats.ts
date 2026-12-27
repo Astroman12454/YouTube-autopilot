@@ -7,6 +7,7 @@ import { slab, softShape } from "./Cars";
 import { beardGeo, mustache } from "./Hair";
 import { drawn } from "./Props28";
 import { type Tailor } from "./Roles";
+import { has } from "./upgrades";
 
 type P = THREE.Object3D;
 type Rnd = [number, number, number?];
@@ -18,7 +19,7 @@ export function skullOf(head: P): Skull | null {
   head.traverse((o) => { const f = (o as THREE.Mesh).geometry?.userData?.face; if (f && !F) { F = f; M = o; } }); if (!F || !M) return null;
   const G = F as { eyes: number[][]; r: number; R: number }, loc = (x: number, y: number, z: number) => head.worldToLocal((M as unknown as P).localToWorld(new THREE.Vector3(x, y, z)));
   const c = loc(0, 0, 0), R = loc(G.R, 0, 0).distanceTo(c), eyes = G.eyes.map((e) => loc(e[0], e[1], e[2])); let f = 1.02, far = R; const v = new THREE.Vector3();
-  const skip = (o: P) => { for (let q: P | null = o; q && q !== head; q = q.parent) if (!q.visible || q.userData.addon || q.userData.jig === "hat") return true; return false; };
+  const skip = (o: P) => { for (let q: P | null = o; q && q !== head; q = q.parent) if (!q.visible || q.userData.addon || q.userData.jig === "hat" || q.userData.ownHat && has("clean_frame")) return true; return false; };
   head.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh || skip(m)) return; const p = m.geometry.attributes.position, n = Math.max(1, Math.floor(p.count / 400));
     for (let i = 0; i < p.count; i += n) { v.fromBufferAttribute(p, i); head.worldToLocal(m.localToWorld(v)).sub(c); far = Math.max(far, Math.min(v.length(), 1.7 * R)); const h = v.y / R; if (h > 0.4 && h < 0.72 && Math.abs(v.x) < 0.35 * R) f = Math.max(f, Math.abs(v.z) / (R * Math.sqrt(1 - h * h))); } });
   return { c, R, f: Math.min(1.24, f), far, eyes, er: G.r * (eyes[0].distanceTo(eyes[1]) / Math.hypot(G.eyes[0][0] - G.eyes[1][0], G.eyes[0][1] - G.eyes[1][1], G.eyes[0][2] - G.eyes[1][2])) };
@@ -40,7 +41,7 @@ const sm = (a: number, b: number, x: number) => { const u = Math.min(1, Math.max
 const glassy = (color: number, opacity: number) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, toneMapped: false });
 
 /** Cristal de burbuja: casi invisible de frente y blanco azulado en el borde, que es donde se ve una pecera. */
-const bubble = () => { const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: "varying float f; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.); f = 1. - abs(dot(normalize(normalMatrix * normal), normalize(-p.xyz))); gl_Position = projectionMatrix * p; }", fragmentShader: "varying float f; void main(){ gl_FragColor = vec4(mix(vec3(.72, .9, 1.), vec3(1.), f), .08 + .72 * pow(f, 3.2)); }" }); m.opacity = 0.5; return m; };
+const bubble = () => { const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: "varying float f; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.); f = 1. - abs(dot(normalize(normalMatrix * normal), normalize(-p.xyz))); gl_Position = projectionMatrix * p; }", fragmentShader: "varying float f; void main(){ gl_FragColor = " + (has("clean_frame") ? "vec4(mix(vec3(.72, .9, 1.), vec3(1.), step(.72, f)), .012 + .07 * smoothstep(.5, .53, f) + .68 * smoothstep(.735, .775, f))" /* limpio por dentro, un tono en el borde y su raya: el velo le apagaba la cara (27-12-2026) */ : "vec4(mix(vec3(.72, .9, 1.), vec3(1.), f), .08 + .72 * pow(f, 3.2))") + "; }" }); m.opacity = 0.5; return m; };
 
 /** Gorro de Papá Noel de radio `w`, con la punta caída a un lado. Lo llevan él (Roles) y quien se lo ponga. */
 export function floppyHat(k: Tailor, g: P, w: number, red = 0xd6262e, W = 0xf6f6f2) {
@@ -114,10 +115,10 @@ export function buildHats(k: Tailor, head: P, S: Skull): Record<string, P> {
   // casco de soldado, uno por bando
   for (const [n, c, d] of [["army", 0x55733a, 0x3f5a28], ["army2", 0xc8a464, 0x9a7c44]] as const) { const g = up(0.43); g.rotation.x = -0.07; k.mesh(lathe([[1.06, -0.2], [1.24, -0.23], [1.26, -0.17], [1.14, -0.08], [1.1, 0.1], [1.04, 0.3], [0.93, 0.5], [0.76, 0.69], [0.54, 0.83], [0.28, 0.91], [0, 0.93]], w, 46), c, 0, 0, 0, 0.02, g); k.mesh(new THREE.TorusGeometry(1.09 * w, 0.035 * w, 8, 44), d, 0, 0.08 * w, 0, 0.004, g).rotation.x = PI / 2; [-1, 1].forEach((s) => { const b = k.box(0.05 * w, 0.62 * w, 0.03 * w, 0x3a2a1a, s * 1.0 * w, -0.5 * w, 0.16 * w, 0.004, g); b.rotation.z = -s * 0.12; }); (out as Record<string, THREE.Object3D>)[n] = g; }
   { // chacó de banda de música, con visera, galón y penacho (27-12-2026)
-    const g = up(0.5); g.rotation.x = -0.08; k.mesh(lathe([[0.88, -0.06], [0.93, -0.02], [0.9, 0.2], [0.87, 0.6], [0.93, 1.0], [0.98, 1.06], [0.9, 1.1], [0, 1.08]], w, 48), 0xd6262e, 0, 0, 0, 0.018, g); [[0.93, 0.12], [0.955, 1.0]].forEach(([r, y]) => { k.mesh(new THREE.TorusGeometry(r * w, 0.045 * w, 8, 44), 0xf2c84a, 0, y * w, 0, 0.005, g).rotation.x = PI / 2; });
+    const g = up(has("clean_frame") ? 0.62 : 0.5); g.rotation.x = -0.12; k.mesh(lathe([[0.88, -0.06], [0.93, -0.02], [0.9, 0.2], [0.87, 0.6], [0.93, 1.0], [0.98, 1.06], [0.9, 1.1], [0, 1.08]], w, 48), 0xd6262e, 0, 0, 0, 0.018, g); [[0.93, 0.12], [0.955, 1.0]].forEach(([r, y]) => { k.mesh(new THREE.TorusGeometry(r * w, 0.045 * w, 8, 44), 0xf2c84a, 0, y * w, 0, 0.005, g).rotation.x = PI / 2; });
     const vs = k.mesh(new THREE.SphereGeometry(1.16 * w, 30, 8, 0, PI, PI * 0.42, PI * 0.1), 0x14161e, 0, -0.14 * w, 0.0, 0.012, g); vs.scale.set(0.84, 0.5, 1.22); vs.rotation.x = 0.16; (vs.material as THREE.Material).side = THREE.DoubleSide; ball(0.2 * w, 0xf2c84a, 0, 0.56 * w, 0.9 * w, g, 0.01).scale.set(1, 1.15, 0.35); ball(0.24 * w, 0xffffff, 0, 1.36 * w, 0.72 * w, g, 0.014).scale.set(0.75, 1.75, 0.75); out.shako = g; }
   { // cartero: plato azul, banda más oscura, visera negra y un sobre blanco en la chapa (25-12-2026)
-    const g = up(0.46); g.rotation.x = -0.05; k.mesh(lathe([[0.9, -0.02], [0.93, 0], [0.93, 0.22], [0.9, 0.24]], w, 48), 0x1b3a78, 0, 0, 0, 0.012, g); k.mesh(lathe([[0.9, 0.2], [1.02, 0.3], [1.16, 0.44], [1.17, 0.52], [1.05, 0.6], [0.6, 0.66], [0, 0.67]], w, 48), 0x2f6fd0, 0, 0, 0, 0.02, g);
+    const g = up(has("clean_frame") ? 0.6 : 0.46); g.rotation.x = has("clean_frame") ? -0.12 : -0.05; k.mesh(lathe([[0.9, -0.02], [0.93, 0], [0.93, 0.22], [0.9, 0.24]], w, 48), 0x1b3a78, 0, 0, 0, 0.012, g); k.mesh(lathe([[0.9, 0.2], [1.02, 0.3], [1.16, 0.44], [1.17, 0.52], [1.05, 0.6], [0.6, 0.66], [0, 0.67]], w, 48), 0x2f6fd0, 0, 0, 0, 0.02, g);
     const vs = k.mesh(new THREE.SphereGeometry(1.16 * w, 30, 8, 0, PI, PI * 0.42, PI * 0.1), 0x14161e, 0, -0.1 * w, 0.0, 0.012, g); vs.scale.set(0.84, 0.5, 1.22); vs.rotation.x = 0.16; (vs.material as THREE.Material).side = THREE.DoubleSide;
     const b = k.group(0, 0.33 * w, 1.05 * w, g); b.rotation.x = -0.25; k.box(0.52 * w, 0.36 * w, 0.05 * w, 0xffffff, 0, 0, 0, 0.008, b); [-1, 1].forEach((s) => { const l = k.box(0.31 * w, 0.03 * w, 0.02 * w, 0xd6262e, s * 0.125 * w, 0.075 * w, 0.032 * w, 0, b); l.rotation.z = s * 0.62; }); out.mail = g; }
   { // pamela de paja: ala ancha con ondas, copa baja, cinta y flor (26-12-2026)

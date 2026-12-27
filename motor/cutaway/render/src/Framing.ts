@@ -19,7 +19,7 @@ export const STAGE_FEET = 1392;
 /** Un límite de arriba pensado para que quepa el titular; sin titular, más arriba. */
 export const under = (px: number): number => (CLEAN ? px - CLEAN_UP : px);
 /** El encuadre de un plano limpio, cuando ya está decidido lo demás: si se ven los pies, crecen todos sobre ellos hasta que la coronilla llega a su sitio, sin que se salga ninguna cara ni lo que se
- *  enseña (`own`, trozos de −1 a 1); si no caben más grandes, el conjunto sube para no dejar el cielo vacío. De cerca (sin pies a la vista), solo sube. `loose`: anda o se mueve, y los lados no mandan.
+ *  enseña (`own`, trozos de −1 a 1); si no caben más grandes, el conjunto sube para no dejar el cielo vacío. De cerca (sin pies a la vista), solo sube. `loose`: anda o se mueve, y los lados no mandan (salvo lo que venga en `own`: él y aquello hacia lo que anda; 27-12-2026, Rocco entraba con la oreja fuera del cuadro).
  *  `ground`: a qué altura (px) quedan los pies en las acciones con mucha gente (boda, juicio, noticias; 26-12-2026): salían pequeños en la mitad de arriba, con media pantalla de suelo vacío debajo;
  *  ahora pisan justo encima del subtítulo y lo que se ve de más es el sitio. */
 export function openFrame(c: THREE.PerspectiveCamera, roots: THREE.Object3D[], cast: Mark[], own: [number, number][] = [], most = CLEAN_MOST, loose = false, screenH = 1920, ground = 0, tall = 0 /* andando: su altura (m), y no dónde tiene la cabeza en este fotograma: al llegar y pararse, el cuadro daba un salto de un 7 % (27-12-2026) */,
@@ -29,10 +29,10 @@ export function openFrame(c: THREE.PerspectiveCamera, roots: THREE.Object3D[], c
   let z = 1, dx = 0, dy = 0;
   if (feet > 1570 && roof === CLEAN_TOP) dy = (2 * Math.max(0, Math.min(CLEAN_UP + 40, top - CLEAN_CLOSE))) / screenH;
   else {
-    const all = [...F.map((h) => [h.u - 1.16 * h.r, h.u + 1.16 * h.r] as [number, number]), ...own], a0 = Math.min(...all.map((q) => q[0])), a1 = Math.max(...all.map((q) => q[1])), lim = 0.955;
+    const all = [...(loose && own.length ? [] : F.map((h) => [h.u - 1.16 * h.r, h.u + 1.16 * h.r] as [number, number])) /* andando, por su sitio y no por la cabeza, que se bambolea */, ...own], free = loose && !own.length, a0 = Math.min(...all.map((q) => q[0])), a1 = Math.max(...all.map((q) => q[1])), lim = 0.955;
     const base = ground || feet, high = lid ? ((1 - P.set(lid.X, lid.y, lid.Z).project(c).y) / 2) * screenH : 0;
-    z = Math.max(lid ? 0.55 : least, Math.min(most, (base - roof) / Math.max(80, feet - top), lid ? (base - 140) / Math.max(80, feet - high) : most, loose ? most : (2 * lim) / Math.max(0.2, a1 - a0)));
-    const up = ground ? feet - ground : Math.max(0, Math.min(150, 0.6 * (feet - z * (feet - top) - CLEAN_TOP))), mid = loose ? 0 : (a0 + a1) / 2; dx = (1 - z) * mid; if (!loose) dx += Math.min(0, lim - (z * a1 + dx)) + Math.max(0, -lim - (z * a0 + dx)); dy = (1 - z) * (1 - (2 * feet) / screenH) + (2 * up) / screenH;
+    z = Math.max(lid ? 0.55 : least, Math.min(most, (base - roof) / Math.max(80, feet - top), lid ? (base - 140) / Math.max(80, feet - high) : most, free ? most : (2 * lim) / Math.max(0.2, a1 - a0)));
+    const up = ground ? feet - ground : Math.max(0, Math.min(150, 0.6 * (feet - z * (feet - top) - CLEAN_TOP))), mid = free ? 0 : (a0 + a1) / 2; dx = (1 - z) * mid; if (!free) dx += Math.min(0, lim - (z * a1 + dx)) + Math.max(0, -lim - (z * a0 + dx)); dy = (1 - z) * (1 - (2 * feet) / screenH) + (2 * up) / screenH;
   }
   e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; how("openFrame", z); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return z;
 }
@@ -153,6 +153,11 @@ export function headAt(c: THREE.PerspectiveCamera, root: THREE.Object3D, screenH
   const held = HELD.get(root); if (held) { const at = held.p.clone().add(root.position), u = at.clone().project(c).x, right = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion); return { u, r: Math.abs(at.addScaledVector(right, 0.47 * held.s).project(c).x - u), top: (1 - held.top.clone().add(root.position).project(c).y) / 2 * screenH }; }
   const h = headOf(root); if (!h) return null; return atRest(rigIn(root), () => { h.updateWorldMatrix(true, true); const s = h.getWorldScale(new THREE.Vector3()).x, p = h.localToWorld(new THREE.Vector3(0, 0.26, 0)), u = p.clone().project(c).x, right = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion);
     return { u, r: Math.abs(p.addScaledVector(right, 0.47 * s).project(c).x - u), top: headTopPx(c, h, screenH) }; });
+}
+/** Cuánto de la cabeza `a` (0…1) tapa la cabeza `b` en pantalla, las dos como círculos. */
+export function covered(a: { u: number; r: number; top: number }, b: { u: number; r: number; top: number }): number {
+  const A = 540 * a.r * 0.9, B = 540 * b.r * 0.9, d = Math.hypot(540 * (a.u - b.u), a.top + A - b.top - B); if (d >= A + B) return 0; if (d <= Math.abs(A - B)) return Math.min(1, (B * B) / (A * A));
+  const x = (d * d + A * A - B * B) / (2 * d), y = (d * d + B * B - A * A) / (2 * d); return (A * A * Math.acos(x / A) - x * Math.sqrt(A * A - x * x) + B * B * Math.acos(y / B) - y * Math.sqrt(B * B - y * y)) / (Math.PI * A * A);
 }
 /** Dónde está la cara AHORA, con su gesto (−1…1, y la media anchura): el centro de las transiciones (HeroSpot.tsx). */
 export function headSpot(c: THREE.PerspectiveCamera, root: THREE.Object3D | null | undefined): { u: number; v: number; r: number } | null {

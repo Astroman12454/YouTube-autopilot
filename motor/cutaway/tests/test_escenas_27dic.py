@@ -139,3 +139,15 @@ def test_la_fiesta_apaga_el_sitio_y_no_a_la_gente():
     assert "rgb = mix(rgb, vec3(0.026, 0.014, 0.075), dusk * (id0 > 1.99 ? 0. : id0 > 1.49 ? 0.4 : 1.));" in c and c.index("dusk > 0.") < c.index("if (dep0 >= 1.) return rgb;")   # también el cielo y la pantalla del fondo
     assert "veil.visible = !!cam && !tidy" in p and "u.dusk.value = fiesta && !insert ? (room ? 0.56 : 0.32) : 0" in t
     assert 'pose: big || prop && has("clean_frame") ? "stand" : "recoil"' in src("StageCast.ts")   # el micro, no en el ojo
+
+
+@needs_node
+def test_anda_hacia_lo_que_se_nombra_y_caben_los_dos():
+    """Rocco entraba con la oreja fuera del cuadro: andando, el plano crecía un 20 % sin mirar los lados."""
+    d = _node(CLEAN + """const { FR } = MOD, cam = () => { const c = new THREE.PerspectiveCamera(30, 9 / 16, 0.1, 900); c.position.set(0, 1.54, 9.05); c.lookAt(0, 1.2, 0); c.updateMatrixWorld(); return c; }, k = new R.Kit(), e = R.buildEarl3D(k); FR.setClean(true);
+e.pose({ pose: "walk", mood: "happy", bt: 0.3, bd: 2, fx: 0.5, heading: 1.2, dist: 1 }, 0.3, 0, 0, 0); e.root.visible = true; e.root.updateMatrixWorld(true);
+const go = (own) => { const c = cam(), m = c.projectionMatrix.elements.slice(), z = FR.openFrame(c, [e.root], [{ X: 0, Z: 0 }], own, 1.2, true, 1920, 0, 1.72), q = c.projectionMatrix.elements, at = (u) => z * u + z * 0 - (q[8] - z * m[8]); return { z, l: at(-0.93), r: at(0.94) }; };
+const r = { free: go([]), both: go([[0.2, 0.94], [-0.93, -0.5]]), near: go([[-0.4, 0], [0.1, 0.4]]) }; FR.setClean(false); console.log(JSON.stringify(r));""", EXTRA + ' export * as FR from "./Framing";' if '"./Framing"' not in EXTRA else EXTRA)
+    assert d["free"]["z"] > 1.1 and d["near"]["z"] > 1.1 and 0.98 < d["both"]["z"] < 1.04, d
+    assert abs(d["both"]["l"]) < 0.96 and abs(d["both"]["r"]) < 0.96, d
+    t = src("Toon3D.tsx"); assert "if (trav) { const me: [number, number][] = [], shoves = " in t and "own.length = 0; own.push(...me);" in t

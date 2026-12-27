@@ -36,7 +36,7 @@ const rod = (k: O, g: O, a: P3, b: P3, r: number, c: number, line = 0.015) => { 
 /** Cristal: velo claro que deja ver lo de dentro (no escribe profundidad: la tinta de lo que hay detrás se queda) y dos reflejos en diagonal. */
 let GLASS: THREE.Material | null = null, GLINT: THREE.Material | null = null;
 function pane(k: O, g: O, w: number, h: number, x: number, y: number, z: number, glint = true) {
-  GLASS ??= new THREE.MeshBasicMaterial({ color: 0xbfe6ff, transparent: true, opacity: 0.16, depthWrite: false }); GLINT ??= new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, depthWrite: false });
+  GLASS ??= new THREE.MeshBasicMaterial({ color: 0xbfe6ff, transparent: true, opacity: has("clean_frame") ? 0.04 : 0.16, depthWrite: false }); GLINT ??= new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, depthWrite: false });
   const a = k.mesh(new THREE.PlaneGeometry(w, h), 0xffffff, x, y, z, 0, g) as THREE.Mesh; a.material = GLASS; a.castShadow = false; a.receiveShadow = false; a.renderOrder = 2;
   if (!glint) return; const q = Math.min(w, h) * 0.1;
   [[-0.2, 1.5], [0.02, 0.6]].forEach(([u, f]) => { const s = new THREE.Shape(); const b = u * w, t = h * 0.42, l = Math.min(h * 0.42, w * 0.3); s.moveTo(b - l / 2, -t); s.lineTo(b - l / 2 + q * f, -t); s.lineTo(b + l / 2 + q * f, t); s.lineTo(b + l / 2, t); s.closePath();

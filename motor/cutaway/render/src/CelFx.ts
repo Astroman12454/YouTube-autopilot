@@ -103,13 +103,13 @@ export function spirit(scene: THREE.Scene, root: THREE.Object3D) {
   const tail = new THREE.Mesh(tailGeo(), white); torso.add(tail); const halo = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.035, 10, 30), gold); halo.rotation.x = Math.PI / 2 - 0.35; (head >= 0 ? b[head] : cl).add(halo); halo.position.set(0, 0.86, 0);
   const wg = wingGeo(), wings = [-1, 1].map((s) => { const w = new THREE.Mesh(wg, flat(0xffffff)); w.position.set(s * 0.12, 0.5, -0.24); w.scale.set(s * 1.15, 1.15, 1); (w.material as THREE.Material).side = THREE.DoubleSide; torso.add(w); return w; });
   cl.visible = false; cl.userData.air = true; cl.userData.celActor = true; scene.add(cl); const Q = new THREE.Quaternion(), zero = new THREE.Vector3();
-  return { update(on: boolean, bt: number, t: number, side = 0) { cl.visible = on; if (!on) return; const u = Math.max(0, bt - 0.2), e = ease(u / 0.55), out = ease((u - 0.2) / 0.75);
+  return { update(on: boolean, bt: number, t: number, side = 0, up = 0.44) { cl.visible = on; if (!on) return; const u = Math.max(0, bt - 0.2), e = ease(u / 0.55), out = ease((u - 0.2) / 0.75);
     a.forEach((o, i) => { const c = b[i]; c.position.copy(o.position); c.quaternion.copy(o.quaternion); c.scale.copy(o.scale); c.visible = o.visible && !drop.has(i); }); cl.visible = true;
     // se despega y se endereza: el cuerpo puede estar tumbado, el alma acaba siempre de pie y de frente
     cl.quaternion.slerp(Q.identity(), e); if (body !== cl) { body.quaternion.slerp(Q.identity(), e); body.position.lerp(zero, e); } torso.quaternion.slerp(Q.identity(), e); torso.rotation.z += 0.1 * Math.sin(t * 2.1) * e; if (head >= 0) { b[head].quaternion.slerp(Q.identity(), e); b[head].rotation.z += 0.08 * Math.sin(t * 2.1 + 1); }
     arms.forEach((i) => { const s = a[i].userData.armSide as number; b[i].quaternion.slerp(Q.setFromAxisAngle(new THREE.Vector3(0, 0, 1), s * (0.7 + 0.16 * Math.sin(t * 2.6 + s))), e); });
     const from = root.position; // sale por arriba y se queda flotando A SU LADO (25-12-2026): subía recta hasta quedar con la cabeza detrás del titular
-    cl.position.set(from.x + side * out + 0.06 * Math.sin(t * 1.9) * e, from.y + 0.44 * e + 0.05 * Math.sin(t * 2.3) * e, from.z - 0.26 * e); cl.scale.multiplyScalar(0.78 * Math.min(1, 0.25 + u / 0.3));
+    cl.position.set(from.x + side * out + 0.06 * Math.sin(t * 1.9) * e, from.y + 0.44 * e + (up - 0.44) * out + 0.05 * Math.sin(t * 2.3) * e, from.z - 0.26 * e); cl.scale.multiplyScalar(0.78 * Math.min(1, 0.25 + u / 0.3));
     tail.rotation.z = 0.14 * Math.sin(t * 2.4 + 0.6); wings.forEach((w, i) => { w.rotation.z = (i ? 1 : -1) * (0.55 + 0.4 * Math.sin(t * 11)); }); } };
 }
 
