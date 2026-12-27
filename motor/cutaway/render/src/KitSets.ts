@@ -40,6 +40,11 @@ import * as PM14 from "./Pieces14";
 import * as PM15 from "./Pieces15";
 import * as PM16 from "./Pieces16";
 import * as PM17 from "./Pieces17";
+import * as PM18 from "./Pieces18";
+import * as PM19 from "./Pieces19";
+import * as PM20 from "./Pieces20";
+import * as PM21 from "./Pieces21";
+import * as PM22 from "./Pieces22";
 import { menuBoard, menuFor, menuSize } from "./Boards";
 import { streetLife } from "./StreetLife";
 import * as WT from "./Water";
@@ -589,11 +594,12 @@ function put(A: O, k: O, p: O, who: string, o: O, s = 1, x = 0, y = 0, z = 0, ry
 }
 /** LA ACTUACIÓN DE QUIEN HACE DE PIEZA (26-12-2026, recreaciones con planos de cuatro segundos en los que pasan varias cosas): `seq` = [{t, pose, mood, prop, take, hat, talk, to: [x, z], ry, y, T}…], en segundos desde
  *  que entra el plano. Cada paso sale del gesto anterior; con `to` va andando hasta ese punto (pisando de verdad: `dist`), y `y` lo sube o lo baja (una cama que bota, un agujero). */
-function play(k: O, g: O, q: O, e: { run: (t: number, a?: O) => void }, x: number, z: number, ry: number, o: O) {
+function play(k: O, g: O, q: O, e: { run: (t: number, a?: O) => void }, x: number, z: number, ry: number, o: O, R: O | null = null) {
   const S = o.seq as O[], sm = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); }, spot: number[][] = [[x, z, ry, o.y ?? 0]];
   S.forEach((s, i) => { const [a, b, r, h] = spot[i], to = s.to ?? [a, b], dx = to[0] - a, dz = to[1] - b, go = Math.hypot(dx, dz) > 0.05; spot.push([to[0], to[1], s.ry ?? (go && (s.pose === "walk" || s.pose === "run") ? Math.atan2(dx, dz) * 0.86 : r), s.y ?? h]); });
+  const lean: number[][] = [[o.rx ?? 0, o.rz ?? 0]]; S.forEach((s, i) => lean.push([s.rx ?? lean[i][0], s.rz ?? lean[i][1]]));
   g.userData.near = true; k.ups.push((t: number) => { const u = Math.max(0, BEAT.bt), at = S.map((s) => when(s.t)) /* `t`: segundos, o la palabra de `marks` («m1+0.2») */; let i = 0; while (i + 1 < S.length && u >= at[i + 1]) i++; const s = S[i], v = u - at[i], A = spot[i], B = spot[i + 1], T = Math.max(0.05, s.T ?? (at[i + 1] ?? at[i] + 1) - at[i]), w = Math.min(1, v / T), foot = s.pose === "walk" || s.pose === "run", e1 = foot ? w : sm(w), turn = sm(v / 0.22);
-    g.position.x = A[0] + (B[0] - A[0]) * e1; g.position.z = A[1] + (B[1] - A[1]) * e1; let d = B[2] - A[2]; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; g.rotation.y = A[2] + d * turn; q.position.y = A[3] + (B[3] - A[3]) * e1; const p = i ? S[i - 1] : null;
+    g.position.x = A[0] + (B[0] - A[0]) * e1; g.position.z = A[1] + (B[1] - A[1]) * e1; let d = B[2] - A[2]; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; g.rotation.y = A[2] + d * turn; q.position.y = A[3] + (B[3] - A[3]) * e1; const p = i ? S[i - 1] : null; if (R) { const la = lean[i], lb = lean[i + 1]; R.rotation.set(la[0] + (lb[0] - la[0]) * e1, 0, la[1] + (lb[1] - la[1]) * e1 + (s.spin ?? 0) * v); }
     e.run(t, { ...s, bt: v + (i ? 0 : o.lead ?? 0.3), ...(foot ? { dist: Math.hypot(B[0] - A[0], B[1] - A[1]) * w } : {}), ...(p ? { from: p.pose, fromBt: u - at[i - 1] } : {}) }); });
 }
 /** Los colores escritos en el sitio («#c8414a») pasan a número. */
@@ -2042,13 +2048,134 @@ export const PROPS: Record<string, PropFn> = {
   card_shield(A, k, x, z, ry, o) { PM17.cardShield(k, own(k, x, z, ry, o), nums(o)); void A; },
   closed_doors(A, k, x, z, ry, o) { PM17.closedDoors(k, own(k, x, z, ry, o), nums(o)); void A; },
   heart_monitor(A, k, x, z, ry, o) { PM17.heartMonitor(k, own(k, x, z, ry, o), nums(o)); void A; },
+  // los doce del 28-12-2026 (Pieces18.ts…)
+  panel(A, k, x, z, ry, o) { PM18.panel(k, own(k, x, z, ry, o), nums(o)); void A; },
+  falling(A, k, x, z, ry, o) { PM18.falling(k, own(k, x, z, ry, o), nums(o)); void A; },
+  striped_couch(A, k, x, z, ry, o) { PM18.stripedCouch(k, own(k, x, z, ry, o), nums(o)); void A; },
+  couch_back(A, k, x, z, ry, o) { PM18.couchBack(k, own(k, x, z, ry, o), nums(o)); void A; },
+  sand_mound(A, k, x, z, ry, o) { PM18.sandMound(k, own(k, x, z, ry, o), nums(o)); void A; },
+  couch_town(A, k, x, z, ry, o) { PM18.couchTown(k, own(k, x, z, ry, o), nums(o)); void A; },
+  pizza_pan(A, k, x, z, ry, o) { PM18.pizzaPan(k, own(k, x, z, ry, o), nums(o)); void A; },
+  chairs_up(A, k, x, z, ry, o) { PM18.chairsUp(k, own(k, x, z, ry, o), nums(o)); void A; },
+  moody_eyes(A, k, x, z, ry, o) { PM18.moodyEyes(k, own(k, x, z, ry, o), nums(o)); void A; },
+  microscope(A, k, x, z, ry, o) { PM18.microscope(k, own(k, x, z, ry, o), nums(o)); void A; },
+  scope_view(A, k, x, z, ry, o) { PM18.scopeView(k, own(k, x, z, ry, o), nums(o)); void A; },
+  pizza_boom(A, k, x, z, ry, o) { PM18.pizzaBoom(k, own(k, x, z, ry, o), nums(o)); void A; },
+  boom_hole(A, k, x, z, ry, o) { PM18.crater(k, own(k, x, z, ry, o), nums(o)); void A; },
+  shampoo_big(A, k, x, z, ry, o) { PM18.shampooBig(k, own(k, x, z, ry, o), nums(o)); void A; },
+  gray_bin(A, k, x, z, ry, o) { PM18.grayBin(k, own(k, x, z, ry, o), nums(o)); void A; },
+  bubbles(A, k, x, z, ry, o) { PM18.bubbles(k, own(k, x, z, ry, o), nums(o)); void A; },
+  foam_sea(A, k, x, z, ry, o) { PM18.foamSea(k, own(k, x, z, ry, o), nums(o)); void A; },
+  xray_lane(A, k, x, z, ry, o) { PM18.xrayLane(k, own(k, x, z, ry, o), nums(o)); void A; },
+  xray_screen(A, k, x, z, ry, o) { PM18.xrayScreen(k, own(k, x, z, ry, o), nums(o)); void A; },
+  fluff_ball(A, k, x, z, ry, o) { PM18.fluffBall(k, own(k, x, z, ry, o), nums(o)); void A; },
+  gate_hall(A, k, x, z, ry, o) { PM18.gateHall(k, own(k, x, z, ry, o), nums(o)); void A; },
+  hotel_front(A, k, x, z, ry, o) { PM18.hotelFront(k, own(k, x, z, ry, o), nums(o)); void A; },
+  glam_hair(A, k, x, z, ry, o) { PM18.glamHair(k, own(k, x, z, ry, o), nums(o)); void A; },
+  /** El toro mecánico con su jinete encima: `rider` = opciones de `actor` (el gesto, `seq`…); sin `rider`, vacío. */
+  mech_bull(A, k, x, z, ry, o) { const g = own(k, x, z, ry, o), S = PM20.mechBull(k, g, { ...nums(o), legs: !!o.rider && o.rider.who === undefined }); if (!o.rider || !A.setActor) return; const w = o.rider, seq = w.seq ?? [{ t: 0, pose: w.pose ?? "raise_hand", mood: w.mood ?? "happy", prop: w.prop ?? "beer_mug" }], q1 = k.group(0, w.y ?? -0.56, 0, S), q2 = k.group(0, 0, 0, q1), e = A.setActor(k, String(w.who ?? "hero"), { ...w, seq, fx: 0.5 }); if (!e) return; e.root.removeFromParent(); q2.add(e.root); e.root.userData.noLegs = true; play(k, q1, q2, e, 0, 0, 0, { ...w, y: 0, seq }); const y0 = w.y ?? -0.56; k.ups.push(() => { q1.position.y = y0; }); },
+  real_bull(A, k, x, z, ry, o) { PM20.realBull(k, own(k, x, z, ry, o), nums(o)); void A; },
+  car_wash(A, k, x, z, ry, o) { PM20.carWash(k, own(k, x, z, ry, o), nums(o)); void A; },
+  canyon(A, k, x, z, ry, o) { PM20.canyon(k, own(k, x, z, ry, o), nums(o)); void A; },
+  day_night(A, k, x, z, ry, o) { PM20.dayNight(k, own(k, x, z, ry, o), nums(o)); void A; },
+  bar_roof(A, k, x, z, ry, o) { PM20.barRoof(k, own(k, x, z, ry, o), nums(o)); void A; },
+  brick_wall(A, k, x, z, ry, o) { PM20.brickWall(k, own(k, x, z, ry, o), nums(o)); void A; },
+  beer_full(A, k, x, z, ry, o) { PM20.beerFull(k, own(k, x, z, ry, o), { look: A.heroLook(), ...nums(o) }); void A; },
+  flower_row(A, k, x, z, ry, o) { PM20.flowerRow(k, own(k, x, z, ry, o), nums(o)); void A; },
+  rodeo_rail(A, k, x, z, ry, o) { PM20.rodeoRail(k, own(k, x, z, ry, o), nums(o)); void A; },
+  wall_outlet(A, k, x, z, ry, o) { PM20.wallOutlet(k, own(k, x, z, ry, o), nums(o)); void A; },
+  ceiling_hole(A, k, x, z, ry, o) { PM20.ceilingHole(k, own(k, x, z, ry, o), nums(o)); void A; },
+  suitcase_sled(A, k, x, z, ry, o) { PM21.suitcaseSled(k, own(k, x, z, ry, o), nums(o)); void A; },
+  splash_ring(A, k, x, z, ry, o) { PM21.splashRing(k, own(k, x, z, ry, o), nums(o)); void A; },
+  thought_cloud(A, k, x, z, ry, o) { PM21.thoughtCloud(k, own(k, x, z, ry, o), nums(o)); void A; },
+  suit_duck(A, k, x, z, ry, o) { PM21.suitDuck(k, own(k, x, z, ry, o), nums(o)); void A; },
+  wet_drops(A, k, x, z, ry, o) { PM21.drops(k, own(k, x, z, ry, o), nums(o)); void A; },
+  blank_building(A, k, x, z, ry, o) { PM21.blankBuilding(k, own(k, x, z, ry, o), nums(o)); void A; },
+  gala_stage(A, k, x, z, ry, o) { PM21.galaStage(k, own(k, x, z, ry, o), nums(o)); void A; },
+  gala_table(A, k, x, z, ry, o) { PM21.galaTable(k, own(k, x, z, ry, o), nums(o)); void A; },
+  hide_bush(A, k, x, z, ry, o) { PM21.hideBush(k, own(k, x, z, ry, o), nums(o)); void A; },
+  sleepy_house(A, k, x, z, ry, o) { PM21.sleepyHouse(k, own(k, x, z, ry, o), nums(o)); void A; },
+  peekers(A, k, x, z, ry, o) { PM21.peekers(k, own(k, x, z, ry, o), nums(o)); void A; },
+  scream_stair(A, k, x, z, ry, o) { PM21.screamStair(k, own(k, x, z, ry, o), nums(o)); void A; },
+  portrait_frame(A, k, x, z, ry, o) { PM21.portraitFrame(k, own(k, x, z, ry, o), nums(o)); void A; },
+  grandma_cake(A, k, x, z, ry, o) { PM21.grandmaCake(k, own(k, x, z, ry, o), nums(o)); void A; },
+  sun_gap(A, k, x, z, ry, o) { PM21.sunGap(k, own(k, x, z, ry, o), nums(o)); void A; },
+  key_wreath(A, k, x, z, ry, o) { PM21.keyWreath(k, own(k, x, z, ry, o), nums(o)); void A; },
+  jingle(A, k, x, z, ry, o) { PM21.jingle(k, own(k, x, z, ry, o), nums(o)); void A; },
+  snowfall(A, k, x, z, ry, o) { PM21.snowfall(k, own(k, x, z, ry, o), nums(o)); void A; },
+  snack_cloud(A, k, x, z, ry, o) { PM21.snackCloud(k, own(k, x, z, ry, o), nums(o)); void A; },
+  grandma_face(A, k, x, z, ry, o) { PM21.grandmaFace(k, own(k, x, z, ry, o), nums(o)); void A; },
+  open_window(A, k, x, z, ry, o) { PM21.openWindow(k, own(k, x, z, ry, o), nums(o)); void A; },
+  van_bench(A, k, x, z, ry, o) { PM22.vanBench(k, own(k, x, z, ry, o), nums(o)); void A; },
+  kerb_road(A, k, x, z, ry, o) { PM22.curbStreet(k, own(k, x, z, ry, o), nums(o)); void A; },
+  paper_bag(A, k, x, z, ry, o) { PM22.paperBag(k, own(k, x, z, ry, o), nums(o)); void A; },
+  chest_sticker(A, k, x, z, ry, o) { PM22.chestSticker(k, own(k, x, z, ry, o), nums(o)); void A; },
+  bunk_big(A, k, x, z, ry, o) { PM22.bunkBig(k, own(k, x, z, ry, o), nums(o)); void A; },
+  lectern(A, k, x, z, ry, o) { PM22.lectern(k, own(k, x, z, ry, o), nums(o)); void A; },
+  hat_drop(A, k, x, z, ry, o) { PM22.hatDrop(k, own(k, x, z, ry, o), nums(o)); void A; },
+  land_dust(A, k, x, z, ry, o) { PM22.landDust(k, own(k, x, z, ry, o), nums(o)); void A; },
+  cooler_box(A, k, x, z, ry, o) { PM22.coolerBox(k, own(k, x, z, ry, o), nums(o)); void A; },
+  soup_pot(A, k, x, z, ry, o) { PM22.soupPot(k, own(k, x, z, ry, o), nums(o)); void A; },
+  sand_bucket(A, k, x, z, ry, o) { PM22.sandBucket(k, own(k, x, z, ry, o), nums(o)); void A; },
+  nose_crab(A, k, x, z, ry, o) { PM22.noseCrab(k, own(k, x, z, ry, o), nums(o)); void A; },
+  bandaid(A, k, x, z, ry, o) { PM22.bandAid(k, own(k, x, z, ry, o), nums(o)); void A; },
+  flip_flops(A, k, x, z, ry, o) { PM22.flipFlops(k, own(k, x, z, ry, o), nums(o)); void A; },
+  sand_arch(A, k, x, z, ry, o) { PM22.sandArch(k, own(k, x, z, ry, o), nums(o)); void A; },
+  sand_wall(A, k, x, z, ry, o) { PM22.sandWall(k, own(k, x, z, ry, o), nums(o)); void A; },
+  sick_desk(A, k, x, z, ry, o) { PM22.sickDesk(k, own(k, x, z, ry, o), nums(o)); void A; },
+  van_front(A, k, x, z, ry, o) { PM22.vanFront(k, own(k, x, z, ry, o), nums(o)); void A; },
+  family_van(A, k, x, z, ry, o) { PM22.familyVan(k, own(k, x, z, ry, o), nums(o)); void A; },
+  count_up(A, k, x, z, ry, o) { PM22.countUp(k, own(k, x, z, ry, o), nums(o)); void A; },
+  mirror_eyes(A, k, x, z, ry, o) { PM22.mirrorEyes(k, own(k, x, z, ry, o), nums(o)); void A; },
+  town_bus(A, k, x, z, ry, o) { PM22.townBus(k, own(k, x, z, ry, o), nums(o)); void A; },
+  balloon_ropes(A, k, x, z, ry, o) { PM22.balloonRopes(k, own(k, x, z, ry, o), nums(o)); void A; },
+  shoe_soup(A, k, x, z, ry, o) { PM22.shoeSoup(k, own(k, x, z, ry, o), nums(o)); void A; },
+  seagull(A, k, x, z, ry, o) { PM22.seagull(k, own(k, x, z, ry, o), nums(o)); void A; },
+  sand_hospital(A, k, x, z, ry, o) { PM22.sandHospital(k, own(k, x, z, ry, o), nums(o)); void A; },
+  tide(A, k, x, z, ry, o) { PM22.tide(k, own(k, x, z, ry, o), nums(o)); void A; },
+  surf_wave(A, k, x, z, ry, o) { PM22.surfWave(k, own(k, x, z, ry, o), nums(o)); void A; },
+  news_bar(A, k, x, z, ry, o) { PM22.newsBar(k, own(k, x, z, ry, o), nums(o)); void A; },
+  hover_foot(A, k, x, z, ry, o) { PM21.hoverFoot(k, own(k, x, z, ry, o), { look: A.heroLook(), ...nums(o) }); },
+  foam_trail(A, k, x, z, ry, o) { PM18.foamTrail(k, own(k, x, z, ry, o), nums(o)); void A; },
+  arm_in(A, k, x, z, ry, o) { PM19.armIn(k, own(k, x, z, ry, o), { look: A.heroLook(), ...nums(o) }); },
+  terms_page(A, k, x, z, ry, o) { PM19.termsPage(k, own(k, x, z, ry, o), nums(o)); void A; },
+  terms_roll(A, k, x, z, ry, o) { PM19.termsRoll(k, own(k, x, z, ry, o), nums(o)); void A; },
+  horse(A, k, x, z, ry, o) { PM19.horse(k, own(k, x, z, ry, o), nums(o)); void A; },
+  wave_sea(A, k, x, z, ry, o) { PM19.waveSea(k, own(k, x, z, ry, o), nums(o)); void A; },
+  cookie_ship(A, k, x, z, ry, o) { PM19.cookieShip(k, own(k, x, z, ry, o), nums(o)); void A; },
+  cookie_raft(A, k, x, z, ry, o) { PM19.cookieRaft(k, own(k, x, z, ry, o), nums(o)); void A; },
+  page_mountain(A, k, x, z, ry, o) { PM19.pageMountain(k, own(k, x, z, ry, o), nums(o)); void A; },
+  recliner(A, k, x, z, ry, o) { PM19.recliner(k, own(k, x, z, ry, o), nums(o)); void A; },
+  boat_tv(A, k, x, z, ry, o) { PM19.boatTv(k, own(k, x, z, ry, o), nums(o)); void A; },
+  boat_spot(A, k, x, z, ry, o) { PM19.boatSpot(k, own(k, x, z, ry, o), nums(o)); void A; },
+  hook_line(A, k, x, z, ry, o) { PM19.hookLine(k, own(k, x, z, ry, o), nums(o)); void A; },
+  wall_mark(A, k, x, z, ry, o) { PM19.wallMark(k, own(k, x, z, ry, o), nums(o)); void A; },
+  brain_cap(A, k, x, z, ry, o) { PM19.brainCap(k, own(k, x, z, ry, o), nums(o)); void A; },
+  webs(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); Object.assign(g.userData, { air: true, decor: true }); PM19.webs(k, g, (o.L ?? [[0, 1, 0, 0.3]]) as number[][]); void A; },
+  tv_remote_big(A, k, x, z, ry, o) { PM19.tvRemote(k, own(k, x, z, ry, o), nums(o)); void A; },
+  big_eye(A, k, x, z, ry, o) { PM19.bigEye(k, own(k, x, z, ry, o), nums(o)); void A; },
+  brain_scan(A, k, x, z, ry, o) { PM19.brainScan(k, own(k, x, z, ry, o), nums(o)); void A; },
+  pasta_plate(A, k, x, z, ry, o) { PM19.pastaPlate(k, own(k, x, z, ry, o), nums(o)); void A; },
+  food_barrow(A, k, x, z, ry, o) { PM19.foodBarrow(k, own(k, x, z, ry, o), nums(o)); void A; },
+  stuck_door(A, k, x, z, ry, o) { PM19.stuckDoor(k, own(k, x, z, ry, o), nums(o)); void A; },
+  gravy_drip(A, k, x, z, ry, o) { PM19.gravyDrip(k, own(k, x, z, ry, o), nums(o)); void A; },
+  truck_guest(A, k, x, z, ry, o) { PM19.truckGuest(k, own(k, x, z, ry, o), nums(o)); void A; },
+  dog_family(A, k, x, z, ry, o) { PM19.dogFamily(k, own(k, x, z, ry, o), nums(o)); void A; },
+  meatball_grid(A, k, x, z, ry, o) { PM19.meatballGrid(k, own(k, x, z, ry, o), nums(o)); void A; },
+  meat_hold(A, k, x, z, ry, o) { PM19.meatball(k, own(k, x, z, ry, o), 0, 0, 0, o.r ?? 0.11); void A; },
+  big_dog(A, k, x, z, ry, o) { PM19.bigDog(k, own(k, x, z, ry, o), nums(o)); void A; },
+  drop_fork(A, k, x, z, ry, o) { PM19.dropFork(k, own(k, x, z, ry, o), nums(o)); void A; },
+  rung_ladder(A, k, x, z, ry, o) { PM19.rungLadder(k, own(k, x, z, ry, o), nums(o)); void A; },
+  slice_cloud(A, k, x, z, ry, o) { PM19.sliceCloud(k, own(k, x, z, ry, o), nums(o)); void A; },
+  road_plate(A, k, x, z, ry, o) { PM19.roadPlate(k, own(k, x, z, ry, o), nums(o)); void A; },
+  twin_houses(A, k, x, z, ry, o) { PM19.twinHouses(k, own(k, x, z, ry, o), nums(o)); void A; },
   /** Una pieza del kit torcida o medio hundida: `of` = cuál, `rz`, `rx` = cuánto se inclina, `y` = cuánto sube o baja, `with` = sus opciones. */
   tilt(A, k, x, z, ry, o) { const n = k.s.children.length; PROPS[String(o.of)]?.(A, k, x, z, ry, o.with ?? {}); k.s.children.slice(n).forEach((c: O) => { c.rotation.order = "YXZ"; c.rotation.z = o.rz ?? 0; c.rotation.x = o.rx ?? 0; c.position.y += o.y ?? 0; c.userData.air = true; c.userData.near = true; if (o.story) c.userData.story = true; }); },
   /** LA CÁMARA DE ESTE PLANO, PUESTA A MANO (26-12-2026, recreación del viral de la fila: cenital de la ciudad, a ras de suelo, por encima del hombro…). Con `insert: "plano"` en el beat y el protagonista como pieza
    *  (`actor` con `who: "hero"`), la cámara mira a (x, `y`, z) desde `d` metros, girada `ry` y `pitch` (positivo = desde arriba). `to` = {x, y, z, ry, pitch, d}: adónde llega en `T` segundos; `cuts` = [{t, x, y, z, ry, pitch, d}…]: salta de un sitio a otro dentro del mismo plano (montaje rápido); `still`: clavada; `fov`. */
   plano(A, k, x, z, ry, o) { const f = k.group(x, o.y ?? 1.1, z); Object.assign(f.userData, { air: true, decor: true, near: true, plano: true, dist: o.d ?? 6, ...(o.fov ? { fov: o.fov } : {}), ...(o.depth ? { depth: o.depth } : {}), ...(o.still ? { still: true } : {}) }); k.focus = f; const a = [x, o.y ?? 1.1, z, ry, o.pitch ?? 0.08, o.d ?? 6], b = o.to ? [o.to.x ?? a[0], o.to.y ?? a[1], o.to.z ?? a[2], o.to.ry ?? a[3], o.to.pitch ?? a[4], o.to.d ?? a[5]] : a;
     const set = (q: number[]) => { f.position.set(q[0], q[1], q[2]); f.rotation.set(-q[4], q[3], 0, "YXZ"); f.userData.dist = q[5]; }, put = (w: number) => set(a.map((v, i) => v + (b[i] - v) * w)); put(0); if (o.cuts) { const L = (o.cuts as O[]).map((c) => [c.x ?? a[0], c.y ?? a[1], c.z ?? a[2], c.ry ?? a[3], c.pitch ?? a[4], c.d ?? a[5]]); k.ups.push(() => { let i = -1; (o.cuts as O[]).forEach((c, j) => { if (BEAT.bt >= c.t) i = j; }); set(i < 0 ? a : L[i]); }); } else if (o.to) k.ups.push(() => { const u = Math.min(1, Math.max(0, (BEAT.bt - (o.at ?? 0)) / (o.T ?? 1.2))); put(o.lin ? u : u * u * (3 - 2 * u)); }); void A; },
-  actor(A, k, x, z, ry, o) { const g = G(k, x, z, ry, o.who === "cat" || o.who === "dog" ? "animal" : o.y || (o.s ?? 1) > 1.24 || (o.s ?? 1) < 0.75 || LOOSE.has(String(o.pose)) || !!o.seq || !!o.hat || !!o.ghost || o.tail || KIDS.has(String(o.who)) ? "mascot" : "person");   /* más de 1,24 = grandullón de dibujos («two big guys»): sin el tope de estatura de la gente */ g.userData.air = true; if ((o.s ?? 1) > 1.24) g.userData.big = true; if (!o.y) g.userData.touch = { x: 0, y: 1.05 * (o.s ?? 1), z: 0 }; const q = k.group(0, o.y ?? 0, 0, g); if (o.s) q.scale.setScalar(o.s); nearHim(k, g, o, x, z); if (o.keep) g.userData.near = true; /* keep: es parte del gag aunque él pase por delante (la familia del sofá) */ if (o.focus) { const f = k.group(o.fx ?? 0, o.fy ?? 1.2, o.fw ? 0 : 0.3, g); if (o.fw) f.rotation.y = -ry; /* fw: la cámara no gira con él (de espaldas: se le ve la cola) */ f.userData.dist = o.fd ?? 3.6; k.focus = f; } if (o.go || o.gox) g.userData.going = true; if (o.go) { g.userData.near = true; k.ups.push(() => { g.position.z = z + o.go * BEAT.bt; }); } if (o.gox) { g.userData.near = true; k.ups.push(Object.assign(() => { g.position.x = (o.near !== undefined && BEAT.on ? BEAT.x + o.near * BEAT.close : x) + o.gox * BEAT.bt; }, { near: true })); } /* gox: se va andando de lado (con heading, hacia donde mira) */ if (!A.setActor || !k.s) return; const e = A.setActor(k, String(o.who ?? "dad"), { ...(o.pose === "point" && o.near && o.pair === undefined ? { pair: o.near < 0 ? 1 : -1, gap: Math.abs(o.near) } : {}) /* quien está a su lado le señala a él, no hacia fuera del plano (26-12-2026) */, ...o, fx: (((x * 7.3 + z * 3.1) % 1) + 1) % 1 }); if (!e) return; e.root.removeFromParent(); q.add(e.root); if (o.legs === false) e.root.userData.noLegs = true; if (o.load) PM16.bagLoad(k, q, o.load === true ? {} : o.load); /* cargado de bolsas de la compra (27-12-2026) */ if (o.ghost) { const f = k.group(0, 0, 0, q); f.add(e.root); PM14.ghostly(k, f, e.root, o.ghost === true ? {} : o.ghost); }   /* flota y acaba en cola (26-12-2026) */ if (o.hop) { const y0 = o.y ?? 0; k.ups.push(() => { let h = 0; for (const a of o.hop as unknown[]) { const u = (BEAT.bt - when(a)) / 0.34; if (u > 0 && u < 1) h = Math.max(h, 0.2 * Math.sin(u * Math.PI)); } g.position.y = h; void y0; }); } /* hop: da un bote en esos segundos (golpes en la pared) */ if (o.rock) k.ups.push((t: number) => { g.position.y = PM14.floatY(t); }); /* rock: va encima de la cama que flota */ if (o.seq) { play(k, g, q, e, x, z, ry, o); return; } const rate = o.rate ?? 1, digs = o.pose === "use" && o.prop === "spade"; e.run(0); k.ups.push((t: number) => e.run(o.still !== undefined ? o.still + 0.004 * Math.sin(t * 40) : digs ? BEAT.bt * rate + (o.ph ?? 0) * 1.25 : t * rate));   /* rate: más deprisa (cava como un loco). Quien cava va con el reloj del plano y con su `ph` (0–1), el mismo de su tierra y de su sonido */ /* still: congelado en ese instante (la manzana entera mirando al nuevo) */ if (o.lights && A.dressLights) k.ups.push((t: number) => A.dressLights(e.root, t));   /* luces de Navidad enrolladas (26-12-2026: «he plugs us in») */ if (o.tail) { const b = k.mesh(new A.THREE.TorusGeometry(0.262, 0.026, 8, 30), 0x8a5a30, 0, 0.8, 0, 0.01, q); b.rotation.x = Math.PI / 2; PX.coonTail(k, q, 0.3, 0.8, -0.12, 0.92, true); } },   // `tail`: cola postiza de mapache atada con un cinturón
+  actor(A, k, x, z, ry, o) { const g = G(k, x, z, ry, o.who === "cat" || o.who === "dog" ? "animal" : o.y || (o.s ?? 1) > 1.24 || (o.s ?? 1) < 0.75 || LOOSE.has(String(o.pose)) || !!o.seq || !!o.hat || !!o.ghost || o.tail || KIDS.has(String(o.who)) ? "mascot" : "person");   /* más de 1,24 = grandullón de dibujos («two big guys»): sin el tope de estatura de la gente */ g.userData.air = true; if ((o.s ?? 1) > 1.24) g.userData.big = true; if (!o.y) g.userData.touch = { x: 0, y: 1.05 * (o.s ?? 1), z: 0 }; const q = k.group(0, o.y ?? 0, 0, g); if (o.s) q.scale.setScalar(o.s); nearHim(k, g, o, x, z); if (o.keep) g.userData.near = true; /* keep: es parte del gag aunque él pase por delante (la familia del sofá) */ if (o.focus) { const f = k.group(o.fx ?? 0, o.fy ?? 1.2, o.fw ? 0 : 0.3, g); if (o.fw) f.rotation.y = -ry; /* fw: la cámara no gira con él (de espaldas: se le ve la cola) */ f.userData.dist = o.fd ?? 3.6; k.focus = f; } if (o.go || o.gox) g.userData.going = true; if (o.go) { g.userData.near = true; k.ups.push(() => { g.position.z = z + o.go * BEAT.bt; }); } if (o.gox) { g.userData.near = true; k.ups.push(Object.assign(() => { g.position.x = (o.near !== undefined && BEAT.on ? BEAT.x + o.near * BEAT.close : x) + o.gox * BEAT.bt; }, { near: true })); } /* gox: se va andando de lado (con heading, hacia donde mira) */ if (!A.setActor || !k.s) return; const e = A.setActor(k, String(o.who ?? "dad"), { ...(o.pose === "point" && o.near && o.pair === undefined ? { pair: o.near < 0 ? 1 : -1, gap: Math.abs(o.near) } : {}) /* quien está a su lado le señala a él, no hacia fuera del plano (26-12-2026) */, ...o, fx: (((x * 7.3 + z * 3.1) % 1) + 1) % 1 }); if (!e) return; e.root.removeFromParent(); const R = [o, ...((o.seq ?? []) as O[])].some((v) => v.rz !== undefined || v.rx !== undefined || v.spin) ? k.group(0, o.py ?? 0.85, 0, q) : null; if (R) { R.rotation.order = "YXZ"; k.group(0, -(o.py ?? 0.85), 0, R).add(e.root); if (!o.seq) k.ups.push(() => { R.rotation.set(o.rx ?? 0, 0, (o.rz ?? 0) + (o.spin ?? 0) * BEAT.bt); }); else R.rotation.set(o.rx ?? 0, 0, o.rz ?? 0); } else q.add(e.root); /* rz / rx / spin: el cuerpo entero inclinado o dando vueltas alrededor de la barriga (rodar, flotar, resbalar tumbado; 28-12-2026) */ if (o.legs === false) e.root.userData.noLegs = true; if (o.load) PM16.bagLoad(k, q, o.load === true ? {} : o.load); /* cargado de bolsas de la compra (27-12-2026) */ if (o.ghost) { const f = k.group(0, 0, 0, q); f.add(e.root); PM14.ghostly(k, f, e.root, o.ghost === true ? {} : o.ghost); }   /* flota y acaba en cola (26-12-2026) */ if (o.hop) { const y0 = o.y ?? 0; k.ups.push(() => { let h = 0; for (const a of o.hop as unknown[]) { const u = (BEAT.bt - when(a)) / 0.34; if (u > 0 && u < 1) h = Math.max(h, 0.2 * Math.sin(u * Math.PI)); } g.position.y = h; void y0; }); } /* hop: da un bote en esos segundos (golpes en la pared) */ if (o.rock) k.ups.push((t: number) => { g.position.y = PM14.floatY(t); }); /* rock: va encima de la cama que flota */ if (o.seq) { play(k, g, q, e, x, z, ry, o, R); return; } const rate = o.rate ?? 1, digs = o.pose === "use" && o.prop === "spade"; e.run(0); k.ups.push((t: number) => e.run(o.still !== undefined ? o.still + 0.004 * Math.sin(t * 40) : digs ? BEAT.bt * rate + (o.ph ?? 0) * 1.25 : t * rate));   /* rate: más deprisa (cava como un loco). Quien cava va con el reloj del plano y con su `ph` (0–1), el mismo de su tierra y de su sonido */ /* still: congelado en ese instante (la manzana entera mirando al nuevo) */ if (o.lights && A.dressLights) k.ups.push((t: number) => A.dressLights(e.root, t));   /* luces de Navidad enrolladas (26-12-2026: «he plugs us in») */ if (o.tail) { const b = k.mesh(new A.THREE.TorusGeometry(0.262, 0.026, 8, 30), 0x8a5a30, 0, 0.8, 0, 0.01, q); b.rotation.x = Math.PI / 2; PX.coonTail(k, q, 0.3, 0.8, -0.12, 0.92, true); } },   // `tail`: cola postiza de mapache atada con un cinturón
   santa_couch(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sofa"); g.userData.busy = !o.empty; const c = C(o, "c", 0x3a7a8a), d = A.shade(c, 0.86);   // Papá Noel dormido a pierna suelta (24-12-2026): el del reparto, tumbado, con la barriga que sube y baja y su burbuja
     k.box(2.7, 0.34, 0.95, d, 0, 0.21, 0, 0.09, g); [-0.62, 0.62].forEach((q) => k.box(1.2, 0.2, 0.86, c, q, 0.46, 0.03, 0.09, g)); k.box(2.7, 0.66, 0.24, c, 0, 0.72, -0.4, 0.1, g); [-1.32, 1.32].forEach((q) => { k.box(0.26, 0.66, 0.98, d, q, 0.36, 0, 0.1, g); }); [-1.2, 1.2].forEach((a) => [-0.36, 0.36].forEach((b) => k.cyl(0.035, 0.025, 0.08, 0x3a2414, a, 0.04, b, g, 8))); if (o.empty) return;
     const rl = k.group(0, 0, 0, g), m = k.group(0.62, 0.6, 0.06, rl), e = A.setActor?.(k, "santa", { pose: "lie", mood: "dead", fx: 0.3 }); if (!e) return; g.userData.touch = { x: -0.46, y: 0.84, z: 0.16, front: 0.56, feet: 1 }; g.userData.roll = rl; m.rotation.y = Math.PI / 2; e.root.removeFromParent(); m.add(e.root); e.run(0);

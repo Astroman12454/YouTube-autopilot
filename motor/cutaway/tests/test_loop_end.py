@@ -9,6 +9,7 @@ from cutaway.engine import experiments, run, sfx, stings
 def test_loop_tail_rule():
     assert experiments._loop_tail_ok("And that is exactly why")
     assert experiments._loop_tail_ok("Which brings me back to—")
+    assert experiments._loop_tail_ok("And the next morning,")
     assert not experiments._loop_tail_ok("And that is why I moved.")
     assert not experiments._loop_tail_ok("Would you do it?")
 

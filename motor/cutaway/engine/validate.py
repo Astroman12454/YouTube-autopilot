@@ -1143,7 +1143,7 @@ def _path_rules(ep: dict, errs: list[str]) -> None:
 LIGHTS = ("party", "off")   # off: sala a oscuras, solo la luna y lo que dé luz (25-12-2026)
 
 
-DOORS = ("slide", "swing", "enter")   # enter (23-12-2026): entra por la puerta del fondo y anda hacia la cámara
+DOORS = ("slide", "swing", "enter", "close")   # enter (23-12-2026): entra por la puerta del fondo y anda hacia la cámara
 
 
 def _door_rules(ep: dict, errs: list[str]) -> None:
@@ -1169,7 +1169,7 @@ POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "nod", "shake_head", "sore", "cover", "clap", "give", "grab", "write",
             "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
             "shove", "high_five", "handshake", "whisper", "pat", "shake",
-            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "cradle", "use", "crawl", "kick", "raise_hand", "touch", "loaded")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
+            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "cradle", "use", "crawl", "kick", "raise_hand", "touch", "loaded", "shush", "cheek", "hold_up", "cough")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
 PANTS = ("soiling", "soiled")
 FLY = ("up", "hover", "launch", "land", "sputter", "crash")   # = Flight.FLY (22-12-2026): vuela con los sopladores de la armadura casera   # pantalón manchado (21-12-2026): crece en el beat / ya está
 GAITS = ("waddle",)   # andar de pato con pose walk (21-12-2026)
@@ -1201,7 +1201,7 @@ GLANCES = ("left", "right", "up", "down", "cam")
 TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow", "fire_ears")
 FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones", "stink", "siren", "feetfire", "splash", "dust", "breach", "breached", "chirp")   # stink: peste con moscas (21-12-2026)   # fireworks/boom/zap + Cartoon.STREAMS
 LINES = ("speed", "focus")
-HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones", "quarter", "plu", "leaf", "shako")   # = Cartoon.HATS   # = Cartoon.TAKES
+HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones", "quarter", "plu", "leaf", "shako", "sailor", "surgeon", "shower", "fire", "hard", "ninja")   # = Cartoon.HATS   # = Cartoon.TAKES
 RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big", "clothes_belt", "clothes_car", "car",
          "push_cart", "push_mower", "push_stroller", "push_barrow", "push_dolly", "push_bin")   # = Cartoon.RIDES; push_*: lo lleva delante, por el asa (Push.ts, 26-12-2026)
 SMASHES = ("vase", "tv", "cake", "plate", "piggy", "lamp")   # = Cartoon.SMASHES
@@ -1711,7 +1711,8 @@ def _opening_errors(ep: dict) -> list[str]:
                  and (x.get("look") == "3d" or (x.get("who") in NARRATORS and x.get("look") != "2d"))), None)
     if not hero:
         errs.append("arranque: falta el protagonista (mascot con look 3d)")
-    elif not ({hero.get("pose")} if not byhand else set(_hero_poses(str(b.get("bg", v.get("bg")))))) & {"panic", "run", "point", "cheer", "shrug", "facepalm", "wave", "recoil", "plead", "jump", "fall", "shove", "pull", "scream", "open_door", "crawl", "use", "kick", "slap", "thumbs_up", "write", "eat", "raise_hand", "phone", "hide"}:   # darse en las rodillas («welp»), escribir, comer, fingir que hablas por teléfono y esconderse (27-12-2026); empujar, tirar, gritar y abrir también son acción (25-12-2026)
+    elif not ({hero.get("pose")} if not byhand else set(_hero_poses(str(b.get("bg", v.get("bg")))))) & {"panic", "run", "point", "cheer", "shrug", "facepalm", "wave", "recoil", "plead", "jump", "fall", "shove", "pull", "scream", "open_door", "crawl", "use", "kick", "slap", "thumbs_up", "write", "eat", "raise_hand", "phone", "hide", "sneak", "hold_up"}:   # de puntillas y enseñando algo en alto (28-12-2026)
+          # darse en las rodillas («welp»), escribir, comer, fingir que hablas por teléfono y esconderse (27-12-2026); empujar, tirar, gritar y abrir también son acción (25-12-2026)
         errs.append("arranque: empieza en plena acción (panic, run, point, cheer, shrug, facepalm, wave, recoil, plead, jump o fall)")
     return errs
 
@@ -1815,6 +1816,8 @@ def validate(ep: dict) -> list[str]:
         return errs
     if not ID_RE.match(ep["episode_id"]):
         errs.append("episode_id debe ser AAAA-MM-DD-slug-en (minúsculas y guiones)")
+    if ep.get("nets") is not None and not (isinstance(ep["nets"], list) and ep["nets"] and set(ep["nets"]) <= {"instagram", "tiktok", "youtube"}):
+        errs.append("nets: lista de redes en las que sale (instagram, tiktok, youtube); sin ella, todas las suyas")   # 28-12-2026
     # Norma de Luis (25-11-2026): un vídeo = 1 parte; como mucho 2 si la historia lo merece de verdad.
     if str(ep["episode_id"])[:10] >= "2026-11-26" and int(ep.get("parts") or 1) > 2:
         errs.append("parts: como mucho 2 partes por caso (norma de 25-11-2026)")

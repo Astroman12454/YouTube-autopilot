@@ -11,6 +11,9 @@ import * as P27 from "./Props27";
 import * as P28 from "./Props28";
 import * as P30 from "./Props30";
 import * as P31 from "./Props31";
+import * as P32 from "./Props32";
+import { wholePizza } from "./Pieces18";
+import { soupHand } from "./Pieces22";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -46,5 +49,10 @@ export const THINGS = {
   mac_tray: t(0.14, P28.macTray(0xe0402e)), mac_tray_blue: t(0.14, P28.macTray(0x2f86d8)), mac_tray_green: t(0.14, P28.macTray(0x2fa866)), hand_fan: t(0.09, P28.handFan), garden_hose: t(0.09, (k, o, sd) => P28.gardenHose(k, o, sd)), reunion_tee: t(0.12, P28.reunionTee),
   spade: t(0.09, P30.spade), quarter: t(0.09, P30.quarter, { s: 1.15 }),   // la moneda (Props30.ts, 26-12-2026)
   trumpet: t(0.09, P31.trumpet, { s: 1.7, flip: true }), cup_broccoli: t(0.09, P31.cupNamed("BROCCOLI")), lunch_broccoli: t(0.12, P31.lunchNamed("BROCCOLI"), { s: 1.15 }), bbq_fork: t(0.09, P31.bbqFork, { s: 1.2 }), safety_card: t(0.09, P31.safetyCard), glass_water: t(0.09, P31.glassWater, { flip: true }), black_book: t(0.08, (k, o) => HG.book(k, o, 0x26262e)),   // los del 27-12-2026 (Props31.ts)
+  cruise_fork: t(0.09, P32.cruiseFork, { s: 1.25 }), good_shampoo: t(0.09, P32.shampooOf(["GOOD", "STUFF"], 0x8a5ad8), { s: 1.15 }), hotel_shampoo: t(0.09, P32.shampooOf(["HOTEL"], 0x4ac0b0, 0.5)), job_duck: t(0.09, P32.jobDuck, { s: 1.15 }), duck_trophy: t(0.1, P32.duckTrophy, { s: 1.1 }),
+  key_ring: t(0.09, P32.keyRing, { s: 1.15 }), shoes: t(0.08, P32.shoePair(0xe0402e)), shoes_pink: t(0.08, P32.shoePair(0xf07ab0)), plug_end: t(0.09, P32.plugEnd), sand_shovel: t(0.09, P32.sandShovel, { s: 1.15 }), tiny_knife: t(0.09, P32.tinyKnife), lunch_kevin: t(0.12, P32.lunchKevin, { s: 1.15 }),
+  wife_page: t(0.09, P32.longPage("PAGE 60", ["THIS IS YOUR", "HUSBAND"]), { s: 1.15 }), last_page: t(0.09, P32.longPage("PAGE 4,812", ["AND THEY LIVED", "HAPPILY EVER", "AFTER"], "THE END"), { s: 1.15 }),
+  bath_brush: t(0.09, P32.bathBrush, { s: 1.2 }), whole_pizza: t(0.12, wholePizza), soup_pot: t(0.12, soupHand),
+  phone_cookies: t(0.09, P32.askPhone(["ACCEPT", "ALL", "COOKIES?"], "ACCEPT"), { s: 1.35 }), phone_terms: t(0.09, P32.askPhone(["WE'VE", "UPDATED", "OUR TERMS"], "I AGREE"), { s: 1.35 }),   // los del 28-12-2026 (Props32.ts)
 } satisfies Record<string, Thing>;
 export type ThingName = keyof typeof THINGS;

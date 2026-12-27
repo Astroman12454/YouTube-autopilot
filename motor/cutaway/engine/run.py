@@ -176,6 +176,20 @@ def saved_voice(ep: dict, ep_path: Path, dest: Path) -> tuple[Path, str] | None:
     return dest, m.get("engine", "")
 
 
+def better_voice(ep: dict, kept: tuple[Path, str] | None, out: Path, mode: str, log) -> tuple[Path, str] | None:
+    """La voz guardada la víspera con un modelo de reserva (sin cupo del bueno) vale para la vista previa, no para el vídeo si se puede evitar: en el render se vuelve a pedir al bueno y, si sigue
+    sin cupo, sale con la guardada. Así un vídeo nunca se pierde y nunca se queda con la voz peor por haberse adelantado (28-12-2026)."""
+    good = load_config()["voice"]["model"]
+    if not kept or mode not in ("auto", "gemini") or ep.get("format") != "humor" or kept[1] == good:
+        return kept
+    try:
+        wav, engine = synthesize(ep, out / "voice_good.wav", "gemini", log)
+    except Exception as err:  # noqa: BLE001 — sin cupo del bueno
+        log.log("voice_better_error", error=str(err)[:200]); return kept
+    log.log("voice_better", was=kept[1], now=engine)
+    return (wav, engine) if engine == good else kept
+
+
 def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, str]:
     from video_engine import voice
 
@@ -226,8 +240,9 @@ def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, s
         if len(engines) > 1 and all(e.startswith("gemini") for e in engines):
             # 14-12-2026: un modelo de voz de Gemini se quedó sin cupo a mitad del vídeo y Earl y Gary salieron de modelos distintos.
             # Se rehace el diálogo entero con el último modelo que respondió (mismas voces), en vez de perder el vídeo.
-            voice._EXHAUSTED.update(engines - {order[-1]})
-            log.log("voice_dialogue_redo", models=sorted(engines), keep=order[-1]); ep = {**ep, "_takes": {}}
+            keep = next((e for e in reversed(order) if e not in voice._EXHAUSTED), order[-1])   # uno al que le quede cupo (27-12-2026: se quedaba con el agotado y se perdía la voz)
+            voice._EXHAUSTED.update(engines - {keep})
+            log.log("voice_dialogue_redo", models=sorted(engines), keep=keep); ep = {**ep, "_takes": {}}
             parts, order = by_voice() or turns()
             engines = set(order)
         if len(engines) > 1:   # nunca mezclar Gemini con la voz de reserva: sonarían dos motores distintos
@@ -480,6 +495,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     log.log("episode_valid", episode=ep["episode_id"], scenes=len(ep["scenes"]), words=len(words(narration_text(ep))))
 
     kept = saved_voice(ep, ep_path, out / "voice_raw.wav")   # la misma narración ya se grabó bien: no se gasta otra petición (cupo de 10 al día)
+    kept = better_voice(ep, kept, out, voice_mode, log)
     voice_raw, engine = kept or synthesize(ep, out / "voice_raw.wav", voice_mode, log)
     log.log("voice_done", engine=engine, reused=bool(kept))
     voice_wav = (tighten(voice_raw, len(words(narration_text(ep))), out / "voice.wav", log, *((HUMOR_WPS, HUMOR_KEEP_PAUSE, HUMOR_MAX_TEMPO, HUMOR_MIN_TEMPO, True) if ep.get("format") == "humor" else ()))

@@ -55,14 +55,18 @@ def draw(a) -> int:
     out = Path(a.out) if a.out else ROOT / "out" / "animatica" / Path(a.episode).stem; props = json.loads((out / "props.json").read_text(encoding="utf-8")); total = sum(s["frames"] for s in props["scenes"])
     # el 3D, a la medida de la vista previa (`draft_3d`): los fotogramas sueltos siguen con props.json, a tamaño real
     draft = {**props, "upgrades": [*(props.get("upgrades") or []), "draft_3d"]}; (out / "props_video.json").write_text(json.dumps(draft), encoding="utf-8")
-    # en trozos a la vez: un navegador solo usa un núcleo y pico
+    # en trozos, para que cada navegador empiece con la memoria limpia
     N = max(1, a.procs); cut = [round(total * i / N) for i in range(N + 1)]; parts = [out / f"trozo_{i}.mp4" for i in range(N)]; jobs = []
     for i in range(N):
         cmd = ["npx", "remotion", "render", "src/index.ts", "Episode", str(parts[i].resolve()), f"--props={(out / 'props_video.json').resolve()}", f"--frames={cut[i]}-{cut[i + 1] - 1}", f"--scale={a.scale}", "--crf=19", "--muted", "--log=error", "--concurrency=1", "--gl=swangle", "--timeout=240000"]
         if os.environ.get("REMOTION_BROWSER_EXECUTABLE"):
             cmd.append(f"--browser-executable={os.environ['REMOTION_BROWSER_EXECUTABLE']}")
-        jobs.append((cmd, subprocess.Popen(cmd, cwd=run.RENDER)))
-    if any([j.wait() and subprocess.run(cmd, cwd=run.RENDER).returncode for cmd, j in jobs]):   # el que se cae se repite una vez, ya solo
+        jobs.append(cmd)
+    # cuatro trozos, de dos en dos (28-12-2026): con treinta sitios, dos trozos largos a la vez se quedaban sin memoria a mitad del vídeo
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        ko = [c for c, r in zip(jobs, pool.map(lambda c: subprocess.run(c, cwd=run.RENDER).returncode, jobs)) if r]
+    if any(subprocess.run(c, cwd=run.RENDER).returncode for c in ko):   # el que se cae se repite una vez, ya solo
         raise SystemExit("un trozo del vídeo no se ha podido dibujar")
     (out / "trozos.txt").write_text("".join(f"file '{p.resolve()}'\n" for p in parts), encoding="utf-8")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(out / "trozos.txt"), "-c", "copy", str(out / "mudo.mp4")], check=True)
@@ -71,7 +75,7 @@ def draw(a) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("episode"); ap.add_argument("--out"); ap.add_argument("--no-video", action="store_true"); ap.add_argument("--scale", default="0.5"); ap.add_argument("--procs", type=int, default=2); a = ap.parse_args()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("episode"); ap.add_argument("--out"); ap.add_argument("--no-video", action="store_true"); ap.add_argument("--scale", default="0.5"); ap.add_argument("--procs", type=int, default=4); a = ap.parse_args()
     if not a.no_video:   # el sonido, en otro proceso: así suelta su memoria (0,7 GB) antes de dibujar; con dos navegadores abiertos el sistema mataba uno a mitad del vídeo (27-12-2026)
         subprocess.run([sys.executable, str(Path(__file__).resolve()), a.episode, "--no-video", *(["--out", a.out] if a.out else [])], check=True); return draw(a)
     from kokoro_onnx import Kokoro

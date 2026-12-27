@@ -82,11 +82,7 @@ def record(path: Path, ep: dict | None = None, takes: dict | None = None) -> str
     kept = saved_voice(ep, d.parent / f"{i}.json", raw); times = d / f"{i}.words.json"
     if kept and times.exists():
         return f"{i}: ya estaba"
-    try:
-        wav, engine = kept or synthesize({**ep, "_takes": takes or {}}, raw, "gemini", log)
-    except Exception:
-        print("\n".join((tmp / "voz.log.jsonl").read_text(encoding="utf-8").splitlines()[-14:]), flush=True)
-        raise
+    wav, engine = kept or synthesize({**ep, "_takes": takes or {}}, raw, "gemini", log)
     if not str(engine).startswith("gemini"):
         raise RuntimeError(f"voz de respaldo ({engine}): no se guarda")
     timed, how = word_times(ep, wav, log)
@@ -95,9 +91,19 @@ def record(path: Path, ep: dict | None = None, takes: dict | None = None) -> str
     return f"{i}: {engine}, {timed[-1][1]:.1f} s, tiempos {how}"
 
 
+def only_the_good_one() -> None:
+    """Por adelantado, solo el modelo bueno: todos los vídeos publicados llevan `gemini-3.8-flash-tts`. El de reserva (lite) es para no perder un vídeo a última hora, no para guardarlo la víspera (27-12-2026)."""
+    from video_engine import voice
+
+    from .run import load_config
+    voice._CANDIDATES = [load_config()["voice"]["model"]]
+
+
 def main() -> int:
-    bad, eps = 0, []
-    for a in sys.argv[1:]:
+    bad, eps = 0, []; args = [a for a in sys.argv[1:] if a != "--reserva"]
+    if "--reserva" not in sys.argv:
+        only_the_good_one()
+    for a in args:
         try:
             eps.append((Path(a), load(Path(a))))
         except Exception as err:  # noqa: BLE001 — sin validar: se dice y se sigue con el siguiente

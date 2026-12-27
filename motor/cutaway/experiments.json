@@ -322,6 +322,9 @@
     "question": {
      "how": "Pregunta directa al espectador (termina en ?), sin «What if»."
     },
+    "everyone": {
+     "how": "Alguien que todo el mundo tiene, con every o your, sin pregunta: «Every Dad Asleep In Front Of The TV», «At Your Grandma's House, You're Never Full»."
+    },
     "number": {
      "how": "Lleva una cifra o un precio («I Paid $40 to Get Washed»)."
     }

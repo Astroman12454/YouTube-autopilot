@@ -73,3 +73,16 @@ def test_en_los_sitios_a_mano_quien_abre_esta_junto_al_pomo():
                 f = 1 if "shut" in d[4] else -1
                 kx, kz = d[1] + f * 0.56 - f * 0.56 - f * 0.42, d[2] + 0.1
                 assert math.hypot(q[1] - kx, q[2] - kz) < 1.0, (p["name"], "está lejos del pomo", round(math.hypot(q[1] - kx, q[2] - kz), 2))
+
+
+@needs_node
+def test_cerrar_la_puerta_y_martillear():
+    d = _node("""const C = MOD.CO, G = MOD.GE; const res = { door: [0, 0.3, 0.6, C.DOOR_SHUT, 2].map(C.doorClosing), hits: [0.1, 0.4, 0.9, 1.4].map(G.hammerHits), up: [0.4, 0.9].map((b) => { const h = G.hammerHits(b); return G.hammerUp(b - h.s + 0.01); }), head: [] };
+for (const who of ["buildEarl3D", "buildRocco3D"]) { const k = new R.Kit(), e = R[who](k), S = new THREE.Scene(); S.add(e.root); e.pose({ fx: 0.5, mood: "neutral", pose: "hammer", prop: "hammer", bt: 0.88 }, 20.88, 0, 0, 0); MOD.TT.uprightProps(e.root, 20.88); S.updateMatrixWorld(true); let h = null; e.root.traverse((o) => { if (o.userData.propName === "hammer" && o.visible) h = o; });
+  const q = h.children[0].localToWorld(new THREE.Vector3(0, -0.12, 0.33)); res.head.push([q.x - MOD.SM.BENCH.x, q.y - MOD.SM.BENCH.y, q.z - MOD.SM.BENCH.z]); }
+console.log(JSON.stringify(res));""", EXTRA + ' export * as GE from "./Gestures"; export * as SM from "./Smash"; export * as TT from "./Toon3D";')
+    assert d["door"][0] == d["door"][1] > 0.4 > d["door"][2] > 0 and d["door"][3] == d["door"][4] == 0, "entornada, la empuja y queda cerrada"
+    assert [h["n"] for h in d["hits"]] == [0, 1, 2, 3], "un golpe por martillazo"
+    assert max(d["up"]) < 0.01, "el clavo se hunde cuando el martillo está abajo"
+    for q in d["head"]:
+        assert abs(q[1]) < 0.16 and max(abs(q[0]), abs(q[2])) < 0.22, ("el martillo no cae en el clavo", d["head"])

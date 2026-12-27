@@ -83,3 +83,6 @@ export function nearestKnob(root: THREE.Object3D): THREE.Vector3 | null {
 }
 /** dónde se pone él para abrir la puerta de `door: "swing"`: del lado del pomo y pegado a la pared; la hoja viene hacia la cámara sin barrerle y se le ve la mano */
 export const DOOR_STAND = { x: 0.86, z: 0.42 }, DOOR_PULL = 0.42, DOOR_S = 1.1;
+/** cerrarla (`door: "close"`): empieza entornada hacia la cámara, la empuja con la mano en el pomo y da el portazo a los DOOR_SHUT s */
+export const DOOR_AJAR = 0.5, DOOR_SHUT = 0.78;
+export const doorClosing = (bt: number) => { const u = cl((bt - 0.36) / (DOOR_SHUT - 0.36), 0, 1); return DOOR_AJAR * (1 - u * u); };

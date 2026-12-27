@@ -28,7 +28,7 @@ import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { foreGround, surfaceOf } from "./Dressing";
 import { floorKind, groundGrid, groundKind, groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
-import { armsBack, armsPlain, floorSpot, thingsTrue } from "./TrueThings"; import { dripOff, LOW_TOOLS, toolBody, TOOLS, useTool } from "./Tools"; import * as HP from "./HandProps"; import * as FP from "./FoodProps"; import * as HG from "./HandGear"; import { fallingThing } from "./Falling"; import { buildSmashDrawn } from "./Smash"; import { phoneBeat, type PhoneSay } from "./PhoneHand"; import { tvSet } from "./TvSet";
+import { armsBack, armsPlain, floorSpot, thingsTrue } from "./TrueThings"; import { dripOff, LOW_TOOLS, toolBody, TOOLS, useTool } from "./Tools"; import * as HP from "./HandProps"; import * as FP from "./FoodProps"; import * as HG from "./HandGear"; import { fallingThing } from "./Falling"; import { buildBench, buildSmashDrawn } from "./Smash"; import { phoneBeat, type PhoneSay } from "./PhoneHand"; import { tvSet } from "./TvSet";
 import { VOICE, cueArms, cueMood, hash, headNod, listenNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
 import { buildAtmos, buildNightKey } from "./Atmos";
 import { buildParty } from "./Party";
@@ -40,7 +40,7 @@ import { feetOf, fineTurn, homeSigns, isProp, lowStripe, passBy, raiseScreens, s
 import { beardGeo, billGeo, combHair, mustache, tuftGeo } from "./Hair";
 import { clayFigure } from "./ClayFigures";
 import { openCoat, patch, pelvisGeo, profile, stick, trunkGeo, type Trunk } from "./Wear";
-import { bellyPass, type BellySpec } from "./Belly";
+import { bellyPass, restArms, type BellySpec } from "./Belly";
 import { apron, braces, collar, copShirt, hoodieBits, jacket, nameTag, necktie, pearls, policeCap, ribbon, santaBeard, santaHat, santaTrim, shirtPocket, stethoscope, stripes, swatGear } from "./Roles";
 import { coverage } from "./RayCoverage";
 import { sweep, SWEEP } from "./CutMotion";
@@ -55,7 +55,7 @@ import { dressStage, filmArm, readArms, STAGE_PROP, stageArms, stageDo, stageHan
 import { CAR_ACT, carSpec, dressCar } from "./CaricatureCast";
 import { celOutfits, chestText, floral } from "./Outfits";
 import { celRide, gripRide, RIM, type Ride } from "./Rides"; import { PUSH_TURN, PUSH_YAW } from "./Push";
-import { carryOffset, FALL_AT, FREE_HANDS, handTo, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, seatedAct, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS, LIE, LYING } from "./Gestures";
+import { hammerHits, hammerUp, carryOffset, FALL_AT, FREE_HANDS, handTo, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, seatedAct, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS, LIE, LYING } from "./Gestures";
 import { cornField } from "./Pieces";
 import { heady } from "./Kin";
 import type { SkySpec } from "./Sky";
@@ -68,7 +68,7 @@ import { SceneIdCtx, setHead } from "./HeroSpot";
 import { bigScrew } from "./Pieces4";
 import { installKitSets, kitPiece, ALARM, BEAT, CROWD, freshBeat, WEATHER, setSnowfall, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, detailCam, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
-import { initPhysics, physicsDrop, usePhysics } from "./rapier3d"; import { AIM_GAP, DOOR_PULL, DOOR_S, DOOR_STAND, FALL_FIXED, TUG_GAP, flutter, kickFly, kickHit, knockSlide, lastHit, SPILL_ON, spillGo, spillY, STRUCK_FROM } from "./Contact";
+import { initPhysics, physicsDrop, usePhysics } from "./rapier3d"; import { AIM_GAP, doorClosing, DOOR_SHUT, DOOR_PULL, DOOR_S, DOOR_STAND, FALL_FIXED, TUG_GAP, flutter, kickFly, kickHit, knockSlide, lastHit, SPILL_ON, spillGo, spillY, STRUCK_FROM } from "./Contact";
 export { initPhysics };
 import * as THREE from "three";
 import { SpeechCtx, SpeakerCtx, TurnCtx } from "./Speech";
@@ -3060,19 +3060,26 @@ function baseCam(name: string): THREE.PerspectiveCamera { const cam = new THREE.
 /** Un personaje del reparto (con su cuerpo, su cara y sus gestos) para ponerlo dentro de un sitio: pieza `actor` del kit (24-12-2026). `t` = tiempo
  *  del plano; hace su pose en bucle. */
 /** Un momento de la actuación de quien hace de pieza del sitio (`seq` de la pieza `actor`). */
-type Act = { t?: number; pose?: string; mood?: string; prop?: string; take?: string; hat?: string; talk?: boolean; turn?: number; pair?: number; gap?: number; voice?: string; bt?: number; from?: string; fromBt?: number; dist?: number; heading?: number };
-function setActor(k: Kit, who: string, o: { pose?: string; mood?: string; prop?: string; hat?: string; talk?: boolean; fx?: number; pair?: number; gap?: number; wrap?: number; turn?: number; sync?: boolean; heading?: number; outfit?: Outfit; tail?: boolean; tee?: boolean | string[]; mourn?: boolean; dress?: Record<string, unknown>; take?: string; voice?: string; seq?: Act[] }) {
+type Act = { t?: number; pose?: string; mood?: string; prop?: string; take?: string; hat?: string; talk?: boolean; turn?: number; pair?: number; gap?: number; voice?: string; bt?: number; from?: string; fromBt?: number; dist?: number; heading?: number; asleep?: boolean; belly?: BellySpec; glance?: string };
+/** Pelo, barba y patillas grises: el mismo, treinta años después (28-12-2026). Copia el material: el castaño es el de todos. */
+function grayHair(root: THREE.Object3D) { let head: THREE.Object3D | null = null; root.traverse((o) => { if (!head && o.userData.head) head = o; }); const M = new Map<THREE.Material, THREE.Material>(); (head as THREE.Object3D | null)?.traverse((o) => { const m = o as THREE.Mesh, a = m.material as THREE.MeshToonMaterial; if (!m.isMesh || Array.isArray(m.material) || !a.color) return; const c = a.color.getHex(), r = c >> 16, g = (c >> 8) & 255, b = c & 255; if (!(r > g * 1.25 && g > b * 1.15 && r < 0xb0)) return; if (!M.has(a)) { const n = a.clone(); n.color.set(0xcfd3da); M.set(a, n); } m.material = M.get(a)!; }); }
+/** Rojo como un tomate: toda la piel, menos los ojos. */
+function sunburnt(root: THREE.Object3D) { const M = new Map<THREE.Material, THREE.Material>(); root.traverse((o) => { const m = o as THREE.Mesh, a = m.material as THREE.MeshToonMaterial; if (!m.isMesh || Array.isArray(m.material) || !a.color) return; const c = a.color.getHex(), r = c >> 16, g = (c >> 8) & 255, b = c & 255; if (!(r > 0x60 && r > g + 0x18 && g > b + 0x0c && g > 0x3a && g < 0xd8 && g > r * 0.52 && g < r * 0.86)) return; if (!M.has(a)) { const n = a.clone(); n.color.setRGB(Math.min(1, (r * 1.0) / 255), (g * 0.52) / 255, (b * 0.5) / 255, THREE.SRGBColorSpace); M.set(a, n); } m.material = M.get(a)!; }); }
+function setActor(k: Kit, who: string, o: { pose?: string; mood?: string; prop?: string; hat?: string; talk?: boolean; fx?: number; pair?: number; gap?: number; wrap?: number; turn?: number; sync?: boolean; heading?: number; outfit?: Outfit; tail?: boolean; tee?: boolean | string[]; mourn?: boolean; dress?: Record<string, unknown>; take?: string; voice?: string; seq?: Act[]; asleep?: boolean; belly?: BellySpec; gray?: boolean; sunburn?: boolean }) {
   const wear = o.dress && Object.fromEntries(Object.entries(o.dress).map(([n, v]) => [n, typeof v === "string" && v[0] === "#" ? parseInt(v.slice(1), 16) : v]));   // `dress`: cambia lo que lleva puesto (colores de FamSpec o RaccoonVar): el camarero, el piloto (27-12-2026)
   const dressed = (f0: FamSpec): FamSpec => { const f = wear ? { ...f0, ...wear } as FamSpec : f0; return dress0(f); }, dress0 = (f: FamSpec): FamSpec => (o.tee ? teeOf(f, Array.isArray(o.tee) ? o.tee : undefined) : o.mourn ? mournOf(f) : f);   // con la camiseta de la reunión familiar, o de luto (26-12-2026)
   // `hero` = el protagonista del canal; en el de Rocco, la familia también es de mapaches (24-12-2026: ponía a la madre persona); Papá Noel, no
   const e = who === "hero" ? buildNarrator(k) : who === "gary" ? buildGary3D(k) /* el vecino perfecto, como pieza del sitio (26-12-2026: sentado en su silla) */ : who in NARRATORS ? NARRATORS[who as keyof typeof NARRATORS](k) : who === "possum" ? buildRocco3D(k, RACCOON_FAMILY.possum) : NARRATOR === "rocco" && who !== "santa" && who in RACCOON_FAMILY ? (wear ? buildRocco3D(k, { ...RACCOON_FAMILY[who], ...wear } as RaccoonVar) : buildCast2(k, who, o.hat === "veil")) : FAMILY[who] || CROWD_CAST[who] ? buildFamily3D(k, who, dressed(FAMILY[who] ? (o.hat === "veil" ? brideOf(FAMILY[who]) : FAMILY[who]) : CROWD_CAST[who])) : buildCast2(k, who); if (!e) return null;
+  if (o.gray) grayHair(e.root); if (o.sunburn) sunburnt(e.root);   // treinta años después; quemado del sol (28-12-2026)
   // `pair` (hacia dónde tiene al otro: 1 derecha, -1 izquierda) con `gap` (m) hace los gestos a dos de verdad: empujar, abrazar, dar (25-12-2026: los dos
   // que ayudaban a empujar salían de pie mirando a la puerta). `sync` = el gesto empieza con el plano, no en bucle.
   const p = { fx: o.fx ?? 0.4, mood: o.mood ?? "neutral", pose: o.pose ?? "stand", prop: o.prop, ...(o.pair ? { pair: o.pair, gap: o.gap ?? 0.95, wrap: o.wrap ?? 0 } : {}), ...(o.turn !== undefined ? { turn: o.turn } : {}), ...(o.heading !== undefined ? { heading: o.heading } : {}), ...(o.outfit ? { outfit: o.outfit } : {}), ...calmly(aliasOf(String(o.pose ?? "stand")), [...who].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, Math.round(97 * (o.fx ?? 0.4))), o.seq ? 0 : 0.8) } as unknown as Person3D;   // con su actuación escrita (`seq`), solo la suya
   (e.root as THREE.Object3D).visible = true; (e.root as THREE.Object3D).userData.celActor = true;
   // `q` = lo que hace en este momento (26-12-2026): con `seq` cambia de gesto, de cara y de objeto a mitad del plano, como el protagonista, y con `take` tiene sus reacciones exageradas
   let took = !!o.take; const run = (t: number, q?: Act) => { const P = { ...p, ...(q ?? {}), bt: q ? q.bt ?? 0 : o.sync ? BEAT.bt : t + 2 } as unknown as Person3D, says = q?.talk ?? o.talk, lips = q?.voice ?? o.voice /* con la voz de verdad: `main` o el nombre de quien habla (26-12-2026) */, take = q ? q.take : o.take, hat = q?.hat ?? o.hat;
-    (e as { pose: (p: Person3D, t: number, open: number, X: number, Z: number) => void }).pose(P, t, lips && P.pose !== "scream" ? (BEAT.who === lips ? BEAT.open : 0) : says && P.pose !== "scream" /* quien grita la abre con su gesto, no con las letras del narrador */ ? Math.max(0, Math.sin(t * 9) * Math.sin(t * 3.1)) : 0, 0, 0); if (has("cel_look")) cartoonPass(e.root, P, t, rigFor);   /* la mano con la forma de su gesto (25-12-2026: el jefe saludaba con el puño cerrado) */
+    const zz = q?.asleep ?? o.asleep; if (zz) setAsleep(q?.asleep === undefined ? 2 : true);   // dormido: los ojos cerrados, aunque hable (28-12-2026)
+    (e as { pose: (p: Person3D, t: number, open: number, X: number, Z: number) => void }).pose(P, t, lips && P.pose !== "scream" ? (BEAT.who === lips ? BEAT.open : 0) : says && P.pose !== "scream" /* quien grita la abre con su gesto, no con las letras del narrador */ ? Math.max(0, Math.sin(t * 9) * Math.sin(t * 3.1)) : zz ? 0.3 + 0.3 * Math.sin(t * 1.9) : 0, 0, 0); if (has("cel_look")) cartoonPass(e.root, P, t, rigFor);   /* la mano con la forma de su gesto (25-12-2026: el jefe saludaba con el puño cerrado) */ if (zz) setAsleep(false); const by = q?.belly ?? o.belly; if (by !== undefined) bellyPass(e.root, by, P.bt, t, String(P.pose)); if (zz && P.pose === "sit") restArms(e.root, t, typeof by === "number" ? by : 0);
+    if (e.root.userData.noLegs) (e.root.userData.legs as { hip: THREE.Object3D }[] | undefined)?.forEach((l) => { l.hip.visible = false; });   // `"legs": false` también en el protagonista: sentado en el coche, las botas salían por debajo del asiento (28-12-2026)
     if (take || took) { took = true; takePass(e.root, take, P.bt, t); } uprightProps(e.root, t); if (hat) hatPass(e.root, hat, 2); };
   // su pose no cambia: lo que no usa (los cincuenta objetos de mano, otros gorros) se quita, que contaba para el tamaño de la pieza y pesaba
   const off = (t: number, a?: Act) => { const keep = BEAT.bt; if (o.sync) BEAT.bt = t; run(t, a && { ...a, bt: t }); BEAT.bt = keep; const q = new Set<THREE.Object3D>(); const walk = (n: THREE.Object3D) => { if (!n.visible) { q.add(n); return; } n.children.forEach(walk); }; walk(e.root); return q; }, all = o.seq?.length ? o.seq.flatMap((a) => [off(0.05, a), off(0.7, a), off(2.6, a)]) : [off(0), off(o.sync ? 0.7 : 1.7), off(4.1)]; all[0].forEach((n) => { if (all.every((q) => q.has(n))) n.removeFromParent(); });
@@ -3091,13 +3098,13 @@ export const TOON_SETS = Object.keys(SETS);
 // (ojos, cejas y boca que habla con la voz).
 export type Outfit = { kind?: "jersey" | "tee" | "hero" | "hero_plus" | "armor" | "bowtie" | "necktie" | "pet_collar"; text?: string[]; c1?: string; c2?: string; num?: string; scarf?: boolean; /** quinceañero: sin barba, con granos y aparato */ teen?: boolean };
 const POLE_R = 1.9;   // radio de la vuelta a la farola: de los pies a la farola, con los brazos estirados
-export type Person3D = { tug?: boolean; gave?: number; /** le da un manotazo a lo que tiene en la mesita de ese lado (Gestures.punch) */ swat?: number; /** chuta algo que está en el suelo (Contact.ts) */ low?: boolean;  /** lo que dura el plano (solo con `take`) */ bd?: number; /** un gesto que se mueve: a otra manera de hacerlo en la palabra fuerte (Keys.swapKeys) */ swap?: boolean; swapFrom?: boolean; /** poses que se sostienen (Keys.ts): con cuánta boca se calculan, las del gesto anterior y desde cuándo */ hold?: number; holdFrom?: number; holdAt?: number; /** gente de alrededor: cambia de postura con su propio reloj, no con la voz (Keys.asideKeys); es su número */ aside?: number; /** metros que está por encima del suelo (encima de una pila, cogido por el cuello) */ up?: number; /** cuántas veces ha salido ya este gesto en el vídeo y por dónde empieza a variar (Attitudes.ts) */ nth?: number; vs?: number; fromNth?: number; /** ahora habla el otro */ mute?: boolean; /** lo que lleva en la mano sale ahora por primera vez (o la frase lo nombra) */ newProp?: boolean; fx: number; pose: string; mood: string; prop?: string; bt: number; fromBt?: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; pole?: boolean; holds?: boolean; face?: number; outfit?: Outfit;
+export type Person3D = { shut?: boolean; tug?: boolean; gave?: number; /** le da un manotazo a lo que tiene en la mesita de ese lado (Gestures.punch) */ swat?: number; /** chuta algo que está en el suelo (Contact.ts) */ low?: boolean;  /** lo que dura el plano (solo con `take`) */ bd?: number; /** un gesto que se mueve: a otra manera de hacerlo en la palabra fuerte (Keys.swapKeys) */ swap?: boolean; swapFrom?: boolean; /** poses que se sostienen (Keys.ts): con cuánta boca se calculan, las del gesto anterior y desde cuándo */ hold?: number; holdFrom?: number; holdAt?: number; /** gente de alrededor: cambia de postura con su propio reloj, no con la voz (Keys.asideKeys); es su número */ aside?: number; /** metros que está por encima del suelo (encima de una pila, cogido por el cuello) */ up?: number; /** cuántas veces ha salido ya este gesto en el vídeo y por dónde empieza a variar (Attitudes.ts) */ nth?: number; vs?: number; fromNth?: number; /** ahora habla el otro */ mute?: boolean; /** lo que lleva en la mano sale ahora por primera vez (o la frase lo nombra) */ newProp?: boolean; fx: number; pose: string; mood: string; prop?: string; bt: number; fromBt?: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; pole?: boolean; holds?: boolean; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; gaitK?: number; pair?: number; gap?: number; /** altura del hombro del otro (m) */ sh?: number; wrap?: number; dz?: number; dy?: number; knock?: number; don?: boolean; fixed?: boolean; turn?: number;
   dir?: number; from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; pauses?: number[]; hat?: string; think?: string; take?: string; belly?: BellySpec; ride?: string; poof?: number; sign?: string; mark?: boolean; pov?: boolean; sides?: { left: string; right: string; talk?: string }; pants?: string; gait?: string; fly?: string };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
   recoil: [71, 48, 85, 40, -17, 0], plead: [33, 86, 33, 86, 12, 0], look: [8, 10, 31, 75, -16, 0],
   clench: [14, 20, 14, 20, 6, 0],   // aguantarse (21-12-2026): las manos van atrás en actArms; piernas juntas en bigPose
-  stand: [8, 10, 8, 10, 0, 0], talk: [20, 60, -10, 5, 0, 0], point: [10, 15, 160, 10, -6, 0], think: [25, 120, 10, 20, -10, 0], shrug: [60, 110, 60, 110, 8, 0],
+  stand: [8, 10, 8, 10, 0, 0], talk: [20, 60, -10, 5, 0, 0], point: [10, 15, 160, 10, -6, 0], think: [25, 120, 10, 20, -10, 0], shush: [25, 120, 10, 20, 0, 0], cheek: [25, 120, 10, 20, 0, 0], hold_up: [10, 15, 120, 40, 0, 0], cough: [25, 120, 10, 20, 0, 0], shrug: [60, 110, 60, 110, 8, 0],
   jump: [165, 10, 165, 10, -8, 0], fall: [125, 40, 125, 40, 12, 0], dance: [135, 95, 40, 70, -10, 0],
   panic: [150, 30, 150, 30, 0, 6], cheer: [165, 10, 165, 10, -8, 0], facepalm: [10, 15, 120, 130, 14, 0], cross_arms: [60, 120, 60, 120, 0, 0], wave: [8, 10, 150, -40, 0, 0],
   ready: [8, 10, 8, 10, 0, 0],   // salida de velocista (24-12-2026): Gestures.WHOLE.ready
@@ -3325,7 +3332,7 @@ export const POSES_3D = ["stand", "talk", "point", "think", "shrug", "jump", "fa
   "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch", "hang", "hide",
   "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "nod", "shake_head", "sore", "cover", "clap", "give", "grab", "write", "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
   "shove", "high_five", "handshake", "whisper", "pat", "shake",   // a dos (24-12-2026): Gestures.DUO
-  "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "cradle", "use", "crawl", "kick", "raise_hand", "touch", "loaded"] as const;   // 25-12-2026: mirar por debajo, manos a la obra, martillazos, tirar con un dedo
+  "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "cradle", "use", "crawl", "kick", "raise_hand", "touch", "loaded", "shush", "cheek", "hold_up", "cough"] as const;   // 25-12-2026: mirar por debajo, manos a la obra, martillazos, tirar con un dedo
 /** Acciones de la vida diaria (19-12-2026, Luis: «que puedan estar sentados, que se levanten, abrir una puerta, beber agua…»).
  *  `sit` (sentado en una silla que aparece debajo: nunca flota), `stand_up` (se levanta de la silla en 0,7 s), `drink` (se lleva la
  *  botella o el vaso a la boca, echa la cabeza atrás y baja; en bucle de 2,2 s) y `open_door` (alarga el brazo y empuja la puerta del
@@ -3491,7 +3498,7 @@ export function pickBend(bt: number) { const b = Math.max(0, bt); return pickLow
 export function pickFloor(bt: number) { const b = Math.max(0, bt); return b < GRAB_AT ? 1 : 1 - sm01((b - GRAB_AT) / 0.12); }
 let pickHid = false; const backGrab = (p: { pose?: string; prop?: string; gap?: number }) => has("cel_look") && fromBack(aliasOf(String(p.pose)), p.prop, p.gap);   // lo saca de detrás de la espalda (Hold2.pullFromBack)
 let pickProp: string | undefined;   // objeto que lleva quien se está posando (lo necesita la postura de cuerpo entero)
-export const TWO_HANDS = new Set(["steering_wheel", "pizza_box", "pie", "toaster", "turkey", "sample_tray", "ham", "cookies", "bomb", "trophy", "gift", "parcel", "laptop", "controller", "moving_box", "moving_box_gary", "plate_tower", "foil_plate", "salad_bowl", "salad_plain", "salad_bears", "ice_bag", "ice_baby", "mac_tray", "mac_tray_blue", "mac_tray_green", "reunion_tee"]);
+export const TWO_HANDS = new Set(["steering_wheel", "pizza_box", "pie", "toaster", "turkey", "sample_tray", "ham", "cookies", "bomb", "trophy", "gift", "parcel", "laptop", "controller", "moving_box", "moving_box_gary", "plate_tower", "foil_plate", "salad_bowl", "salad_plain", "salad_bears", "ice_bag", "ice_baby", "mac_tray", "mac_tray_blue", "mac_tray_green", "reunion_tee", "whole_pizza", "soup_pot"]);
 export const CARRY_IDLE = new Set(["cradle", "stand", "talk", "think", "look", "shrug", "walk", "run", "plead", "recoil", "sit", "sneak"]);
 /** EN QUÉ MANO VA EL OBJETO (Luis, 23-12-2026: «pasa de mano a mano rapidísimo»). Se elegía en CADA fotograma el brazo que en ese
  *  instante estaba más alto; con los brazos moviéndose (hablar, bailar, celebrar) el objeto saltaba de una mano a otra varias veces por
@@ -3619,7 +3626,7 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
       UP_T.set(EAR_AT[0] * side, EAR_AT[1], EAR_AT[2]); head.localToWorld(UP_T); UP_W.lerp(UP_T, ek); o.position.copy(o.parent!.worldToLocal(UP_W));
       head.getWorldQuaternion(UP_Q).multiply(UP_H.setFromEuler(UP_E.set(0, side * 1.0 + Math.PI, side * 0.22, "YXZ"))); o.parent!.getWorldQuaternion(UP_P);
       o.quaternion.copy(o.userData.q0 as THREE.Quaternion).slerp(UP_P.invert().multiply(UP_Q), ek); }
-    else o.quaternion.copy(o.userData.q0 as THREE.Quaternion);
+    else { o.quaternion.copy(o.userData.q0 as THREE.Quaternion); const hu = o.userData.hammering as number | undefined; if (hu !== undefined && has("cel_look")) { HAM_Q.setFromAxisAngle(HAM_X, HAMMER_TILT * (1 - hu) - 0.25 * hu); o.quaternion.premultiply(HAM_Q); } }   // la muñeca tumba el martillo al caer (F-12): la cabeza va por delante, no hacia arriba
     if (k > 0 && head) {
       head.updateWorldMatrix(true, false);
       o.getWorldPosition(UP_W); UP_T.set(MOUTH_AT[0], MOUTH_AT[1] - (o.userData.sip ? SIP_LOW : 0), MOUTH_AT[2]); head.localToWorld(UP_T);
@@ -3706,6 +3713,8 @@ const bendFor = (root: THREE.Object3D, name: string): number => { let o: THREE.O
 /** Gestos que solo se entienden de cuerpo entero, también usar lo que llega al suelo (la escoba en un plano medio era un palo). */
 const fullBody = (q: { pose?: string; prop?: string }) => { const a = aliasOf(String(q.pose)); return FULL_FIGURE.has(a) || (a === "use" && LOW_TOOLS.has(q.prop ?? "")); };
 const spotKind = (p: { pose?: string; prop?: string; gap?: number }) => { const q = aliasOf(String(p.pose)); return !p.prop || (q === "grab" && p.gap !== undefined) ? null : q === "grab" ? "grab" as const : DROP_POSES.has(q) ? "drop" as const : null; };
+const HAM_Q = new THREE.Quaternion(), HAM_X = new THREE.Vector3(1, 0, 0), HAMMER_TILT = 1.05;
+const swings = (d: unknown) => d === "swing" || d === "close";
 const SPILL_W = new THREE.Vector3(), DOOR_TURN = -1.2;
 export const DROP_POSES = new Set(["fall", "lie", "faint"]), DROP_AT = 0.12;   // con estos gestos lo que lleva acaba en el suelo, a su lado
 export const HIT_BACK = new Set(["recoil", "fall", "cover", "panic", "scream", "faint"]);   // lo que hace quien recibe el golpe de algo que le lanzan
@@ -3717,7 +3726,7 @@ function bite(p: { pose?: string; bt: number; prop?: string; gap?: number }, pro
   for (const set of [props, other]) if (set) for (const n of ["fry", "kernel", "cookie", "drumstick", "chip", "kib", "spoon", "fork", "sticks"]) if (set[n]) set[n].userData.fed = false;
   { const g0 = p.prop ? props[p.prop] : undefined, ps0 = POSE_ALIAS[p.pose ?? ""] ?? p.pose;   // al coger, el objeto espera en el suelo y sube con la mano
     for (const q of Object.values(props)) if (q?.userData) { q.userData.floorK = 0; q.userData.jolt = 0; q.userData.earK = 0; q.userData.speakK = 0; q.userData.flipK = 0; q.userData.onTable = false; q.userData.behind = false; q.userData.using = false; }
-    if (g0) { g0.userData.pop = 1; g0.userData.behind = backGrab(p); g0.userData.using = ps0 === "use" && has("cel_look") && !!TOOLS[p.prop!]; g0.userData.raise = ps0 === "cheer" || ps0 === "hands_up" || ps0 === "jump"; g0.userData.spill = DROP_POSES.has(ps0 ?? "") && ps0 !== "lie" ? Math.max(0, p.bt) - DROP_AT : -1; g0.userData.floorK = ps0 === "grab" ? (p.gap !== undefined || g0.userData.behind ? 0 : pickFloor(p.bt)) : DROP_POSES.has(ps0 ?? "") ? sm01((Math.max(0, p.bt) - DROP_AT) / 0.22) : 0;   // al caerse o desmayarse, se le cae
+    if (g0) { g0.userData.pop = 1; g0.userData.behind = backGrab(p); g0.userData.using = ps0 === "use" && has("cel_look") && !!TOOLS[p.prop!]; g0.userData.raise = ps0 === "cheer" || ps0 === "hands_up" || ps0 === "jump"; g0.userData.hammering = ps0 === "hammer" ? hammerUp(p.bt) : undefined; g0.userData.spill = DROP_POSES.has(ps0 ?? "") && ps0 !== "lie" ? Math.max(0, p.bt) - DROP_AT : -1; g0.userData.floorK = ps0 === "grab" ? (p.gap !== undefined || g0.userData.behind ? 0 : pickFloor(p.bt)) : DROP_POSES.has(ps0 ?? "") ? sm01((Math.max(0, p.bt) - DROP_AT) / 0.22) : 0;   // al caerse o desmayarse, se le cae
       // LO QUE LLEVA REACCIONA (mejora 10 de las 20): con un susto, un grito, un salto o una caída, el objeto da un bote y se ladea; corriendo, se bambolea
       g0.userData.flipK = ps0 === "inspect" ? 0.66 * sm01((Math.max(0, p.bt) - 0.22) / 0.4) : ps0 === "sprinkle" ? 1.06 * sm01(Math.max(0, p.bt) / 0.22) : 0; g0.userData.pour = ps0 === "sprinkle" && p.bt > 0.2;   // mirar por debajo: le da la vuelta
       g0.userData.writing = ps0 === "write"; g0.userData.both = TWO_HANDS.has(p.prop!) && (CARRY_IDLE.has(ps0 ?? "") || ps0 === "give") ? (ps0 === "give" ? 2 : 1) : 0; g0.userData.onTable = ps0 === "grab" && p.gap === undefined && !g0.userData.behind;   // con alguien al lado no lo coge del suelo: se lo quita (Gestures.DUO.grab)
@@ -4065,7 +4074,8 @@ export const COMMON_PROPS = ["match", "hammer", "salt", "screw", "steering_wheel
   "note", "receipt", "letter", "ticket", "list", "champagne", "champagne_bottle", "sparkler", "party_horn", "parcel", "car_keys", "controller", "laptop", "flashlight", "plunger", "toilet_paper", "frying_pan", "spatula", "tongs", "bouquet", "teddy", "dumbbell", "wrench", "drill", "broom", "snow_shovel", "leaf_blower", "umbrella", "briefcase", "tumbler", "scissors", "tissues",
   "moving_box", "moving_box_gary", "foil_plate", "plate_tower", "salad_bowl", "salad_plain", "salad_bears", "ice_bag", "ice_baby", "mac_tray", "mac_tray_blue", "mac_tray_green", "hand_fan", "garden_hose", "reunion_tee",
   "spade", "quarter",   // la moneda (26-12-2026, Props30.ts)
-  "trumpet", "cup_broccoli", "lunch_broccoli", "bbq_fork", "safety_card", "glass_water", "black_book"] as const;   // los del 27-12-2026 (Props31.ts)
+  "trumpet", "cup_broccoli", "lunch_broccoli", "bbq_fork", "safety_card", "glass_water", "black_book",
+  "cruise_fork", "good_shampoo", "hotel_shampoo", "job_duck", "duck_trophy", "key_ring", "shoes", "shoes_pink", "plug_end", "sand_shovel", "tiny_knife", "lunch_kevin", "phone_cookies", "phone_terms", "wife_page", "last_page", "bath_brush", "whole_pizza", "soup_pot"] as const;   // los del 27 y el 28-12-2026 (Props31.ts, Props32.ts)
 /** Pala de pickleball (22-12-2026): mango y cara redonda con borde; cuelga de la mano y sigue al brazo. */
 function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) { const g = k.group(0, y, 0.08, parent); HG.paddle(k, g); return g;
 }
@@ -5523,7 +5533,7 @@ const ONE_OF = /^(hp_sign|tip_tablet|hoop|goalposts|judge_bench|podium|contest_t
 const siteFolk = (s: THREE.Object3D) => s.children.filter((o) => o.visible && (o.userData.kind === "person" || o.userData.kind === "mascot") && !o.userData.going && !o.userData.big && !!headOf(o));
 /** Los animales y las cosas con cara del sitio que cuentan como alguien. */
 const creatures = (s: THREE.Object3D) => { const had = s.userData.creatures as { n: number; L: THREE.Object3D[] } | undefined; let L = had?.L; if (!L || had!.n !== s.children.length) { L = s.children.filter((o) => { if (o.userData.big || headOf(o) || !(o.userData.kind === "animal" || o.userData.kind === "mascot")) return false; let face = false; o.traverse((q) => { if ((q as THREE.Mesh).geometry?.userData?.face) face = true; }); return face || o.userData.kind === "animal"; }); s.userData.creatures = { n: s.children.length, L }; } return L.filter((o) => o.visible); };
-const NEAR_FACE = new Set(["recoil", "scream", "think", "whisper", "facepalm", "cover", "ears", "phone", "eat", "drink", "hide", "yawn"]);   // gestos con la mano en la cara
+const NEAR_FACE = new Set(["recoil", "scream", "think", "shush", "cough", "whisper", "facepalm", "cover", "ears", "phone", "eat", "drink", "hide", "yawn"]);   // gestos con la mano en la cara
 const REACT_ZOOM = new Set(["eyes_pop", "jaw_drop", "heart_eyes", "money_eyes", "bighead", "steam"]);
 const NO_BIRDS = new Set(["toon_pixelworld", "toon_launch", "toon_liftoff", "toon_bosslair"]);
 const MOTE_SETS = new Set(["toon_mushroomwoods", "toon_bosslair", "toon_forest", "toon_attic", "toon_garage", "toon_cabin", "toon_clubhall", "toon_karaoke", "toon_stash"]);
@@ -5941,6 +5951,9 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
   const phoneKey = phone ? JSON.stringify(phone) : "";
   const phoneSet = useMemo(() => owned(b.s, () => { if (!phoneKey) return null; const k = new Kit(); k.s = b.s; const q = phoneBeat(k, JSON.parse(phoneKey) as PhoneSay, heroLook()), flat = new Set<THREE.Material>(OUTSET); q.g.traverse((o) => { if (o.userData.noInk) flat.add((o as THREE.Mesh).material as THREE.Material); }); q.g.userData.celSeen = true; if (has("cel_look")) castMaterials(q.g, flat); return q; }), [b, phoneKey]);   // el móvil vivo del beat (25-12-2026)
   const focusO = phoneSet?.focus ?? b.focus;
+  const hammers = person?.pose === "hammer" && has("cel_look");
+  const bench = useMemo(() => owned(b.s, () => { if (!hammers) return null; const k = new Kit(); k.s = b.s; return buildBench(k, b.s, hammerHits); }), [b, hammers]);
+  useLayoutEffect(() => () => drop_(bench), [bench]);
   const smashObj = useMemo(() => owned(b.s, () => { if (!smash) return null; if (!has("cel_look")) return buildSmash(b.s, smash); const k = new Kit(); k.s = b.s; return buildSmashDrawn(k, b.s, smash); }), [b, smash]);
   const rideAsk = person?.ride ?? person2?.ride, rideKind = rideAsk === "cart" && /\bpush(?:es|ed|ing)?\b/i.test(named ?? "") ? "push_cart" : rideAsk;   /* «you push the cart»: lo empuja, no va dentro (Push.ts, 26-12-2026) */ // también el acompañante (24-12-2026): el agente que se muda al cubo
   const crowd = useMemo(() => owned(b.s, () => crowdSpec ? buildCrowd(b.s, crowdSpec, [], crowdMaker(b.s, crowdKind(name, crowdSpec), crowdSpec.split(":")[0], crowdCast, crowdFolk(name, crowdKind(name, crowdSpec), 24)), () => buildSeat(T, seatKind(undefined, name, true))) : null), [b, crowdSpec, name, (crowdCast ?? []).join()]);   // gente que hace lo que dice la frase (22-12-2026)
@@ -6068,7 +6081,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
   const seat = useMemo(() => buildSeat(T, chairKind, chairW), [b, chairKind, chairW]);
   const seat2 = useMemo(() => buildSeat(T, chairKind, chairW), [b, chairKind, chairW]);   // silla del segundo personaje (22-12-2026)
   const doorHid = useRef<{ k: string; s: THREE.Object3D | null; o: THREE.Object3D[] }>({ k: "", s: null, o: [] });
-  const doorObj = useMemo(() => (door === "slide" || door === "swing" || door === "enter" ? buildDoor(T, (door === "enter" ? "swing" : door) as DoorKind, INDOOR.has(toonBase(b.name))) : null), [b, door]);
+  const doorObj = useMemo(() => (door === "slide" || door === "swing" || door === "enter" || door === "close" ? buildDoor(T, (door === "enter" || door === "close" ? "swing" : door) as DoorKind, INDOOR.has(toonBase(b.name))) : null), [b, door]);
   useLayoutEffect(() => { b.s.add(seat); b.s.add(seat2); if (doorObj) b.s.add(doorObj.g); return () => { seat.removeFromParent(); seat2.removeFromParent(); doorObj?.g.removeFromParent(); }; }, [b, seat, seat2, doorObj]);
   useLayoutEffect(() => () => { dropGl(rRef.current); rRef.current = null; setHead(sid, null); }, []);
   useLayoutEffect(() => {
@@ -6101,14 +6114,14 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
     // puerta del beat: delante del protagonista (en la pared del fondo dentro; a 4,5 m en la calle) y, si anda sin recorrido, va hacia ella
     let doorAt: { X: number; Z: number } | null = null;
     if (doorObj && person && !insert) {
-      if (door === "swing" && has("cel_look") && !person2) person = { ...person, fx: Math.max(person.fx, 0.68) };   // él a un lado y la puerta entera al otro
+      if (swings(door) && has("cel_look") && !person2) person = { ...person, fx: Math.max(person.fx, 0.68) };   // él a un lado y la puerta entera al otro
       const st = personWorld(b.name, person.fx, person.size ?? size, 0, shot);
-      const goes = person.pose === "walk" || person.pose === "run" || door !== "swing" || !has("cel_look");
-      doorAt = { X: Math.max(-3, Math.min(3, st.X - (door === "swing" && has("cel_look") ? DOOR_STAND.x : 0))), Z: roomT ? roomT.z0 + (door === "swing" && has("cel_look") ? 0.42 : 0.26) : goes ? st.Z - 4.5 : st.Z - DOOR_STAND.z };   // dentro: pegada a la pared (por delante). Con `open_door` sin andar, en la calle la puerta está a su lado: la mano se quedaba a cuatro metros del pomo (F-09)
+      const goes = person.pose === "walk" || person.pose === "run" || !swings(door) || !has("cel_look");
+      doorAt = { X: Math.max(-3, Math.min(3, st.X - (swings(door) && has("cel_look") ? DOOR_STAND.x : 0))), Z: roomT ? roomT.z0 + (swings(door) && has("cel_look") ? 0.42 : 0.26) : goes ? st.Z - 4.5 : st.Z - DOOR_STAND.z };   // dentro: pegada a la pared (por delante). Con `open_door` sin andar, en la calle la puerta está a su lado: la mano se quedaba a cuatro metros del pomo (F-09)
       if (!goes && w1 && person.pose === "open_door") w1 = { X: doorAt.X + DOOR_STAND.x, Z: doorAt.Z + DOOR_STAND.z };
       // «enter» (23-12-2026, Luis: «que se le vea entrar en casa»): la puerta del fondo se abre y él entra andando hacia la cámara
       if (door === "enter") { if (!person.path) person = { ...person, pose: person.pose === "run" ? "run" : "walk", path: [[person.fx, doorAt.Z - st.Z + 0.55], [person.fx, 0]] }; }
-      else if ((person.pose === "walk" || person.pose === "run") && !person.path) person = { ...person, path: [[person.fx, 0], [person.fx, doorAt.Z - st.Z + (door === "swing" && has("cel_look") ? DOOR_STAND.z : roomT ? 0.95 : 0.9)]] };
+      else if ((person.pose === "walk" || person.pose === "run") && !person.path) person = { ...person, path: [[person.fx, 0], [person.fx, doorAt.Z - st.Z + (swings(door) && has("cel_look") ? DOOR_STAND.z : roomT ? 0.95 : 0.9)]] };
     }
     const stOn = !!stObj && !!person && !!w1 && !insert;
     const stS = stOn && stage ? stageStep(stage.spec, stage.bt, stage.bd) : null;
@@ -6214,7 +6227,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
     // puerta: las automáticas se abren al acercarse; la de madera la abre él con la mano al llegar (o con pose open_door)
     if (doorObj) {
       // lo que haya delante de la puerta o donde se abre (la fuente de agua de la oficina, una silla) no está mientras se usa
-      { const dk = doorAt && door === "swing" && has("cel_look") ? `${doorAt.X.toFixed(2)}|${doorAt.Z.toFixed(2)}` : ""; if (doorHid.current.k !== dk || doorHid.current.s !== b.s) { doorHid.current.o.forEach((o) => { o.visible = true; }); doorHid.current = { k: dk, s: b.s, o: dk && doorAt ? inDoorway(b.s, doorAt.X, doorAt.Z) : [] }; } doorHid.current.o.forEach((o) => { o.visible = false; }); }
+      { const dk = doorAt && swings(door) && has("cel_look") ? `${doorAt.X.toFixed(2)}|${doorAt.Z.toFixed(2)}` : ""; if (doorHid.current.k !== dk || doorHid.current.s !== b.s) { doorHid.current.o.forEach((o) => { o.visible = true; }); doorHid.current = { k: dk, s: b.s, o: dk && doorAt ? inDoorway(b.s, doorAt.X, doorAt.Z) : [] }; } doorHid.current.o.forEach((o) => { o.visible = false; }); }
       doorObj.g.visible = !!doorAt;
       if (doorAt && hero && w1) {
         doorObj.g.position.set(doorAt.X, 0, doorAt.Z);
@@ -6223,8 +6236,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
         else {
           // alarga la mano medio segundo antes de llegar y la puerta empieza a abrirse justo al llegar
           const t0 = trav ? trav.tArrive - 0.45 : 0, bt0 = (person?.bt ?? 0) - t0, reach = trav ? bt0 >= 0 : hero.pose === "open_door";
-          if (trav && reach) hero = { ...hero, pose: "open_door", bt: bt0, turn: Math.PI }; const by = door === "swing" && has("cel_look"); if (by && reach) hero = { ...hero, turn: DOOR_TURN };
-          doorObj.update(reach ? (by ? (bt0 - DOOR_PULL) / DOOR_S : (bt0 - 0.35) / 0.6) : 0);
+          if (trav && reach) hero = { ...hero, pose: "open_door", bt: bt0, turn: Math.PI }; const by = swings(door) && has("cel_look"); if (by && reach) hero = { ...hero, turn: DOOR_TURN };
+          if (door === "close") { hero = { ...hero, turn: DOOR_TURN, shut: true }; const bk = (person?.bt ?? 0) - DOOR_SHUT; doorObj.update(doorClosing(person?.bt ?? 0)); if (bk > 0) doorObj.g.rotation.z = 0.004 * Math.exp(-bk * 14) * Math.cos(bk * 70); else doorObj.g.rotation.z = 0; } else doorObj.update(reach ? (by ? (bt0 - DOOR_PULL) / DOOR_S : (bt0 - 0.35) / 0.6) : 0);
         }
       }
     }
@@ -6312,6 +6325,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       speed?.update(!insert && (!ride || !!ride.push) && hero.pose === "run", w1.X, w1.Z, hero.heading ?? Math.PI / 2, hero.bt, t);
       const pu = hero.poof ?? (stS && stS.def === STAGES.powerup && stS.step.n === "transform" ? stS.sbt : -1);
       poof.update(!insert && pu >= 0, w1.X, w1.Z, pu);
+      bench?.update(!insert && hero.pose === "hammer" && !person2 && !stOn && hero.turn === undefined, w1.X, w1.Z, hero.bt);
       smashObj?.update(!insert, w1.X + (hero.fx > 0.5 ? -1 : 1) * (has("cel_look") ? 0.64 : 0.85), w1.Z - 0.1, bt);   // más cerca: la mesita salía cortada por el borde (F-06)
       if (tvObj) { tvObj.visible = !insert; const far = has("cel_look") ? 0.9 : 1.1; if (has("cel_look")) tvObj.scale.setScalar(0.94); tvObj.position.set(w1.X + (hero.fx > 0.5 ? -far : far) * (smashObj ? -1 : 1), 0, w1.Z - (has("cel_look") ? 0.72 : 0.4)); tvObj.rotation.y = (hero.fx > 0.5 ? 1 : -1) * (smashObj ? -0.35 : 0.35); }
       setTakeNear(!!person2);

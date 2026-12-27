@@ -28,6 +28,8 @@ function rigOf(root: THREE.Object3D): Rig | null {
   const arms: Rig["arms"] = []; torso.children.forEach((sh) => { if (!sh.userData.armSide) return; let el: THREE.Object3D | null = null; sh.traverse((o) => { if (!el && o !== sh && o.children.some((c) => c.userData.handRig)) el = o; }); if (el) arms.push({ sh, el, sd: sh.userData.armSide as number }); });
   const rig = { m, arms }; RIGS.set(root, rig); return rig;
 }
+/** DORMIDO EN EL SILLÓN (28-12-2026): las manos, cruzadas encima de la tripa, suben y bajan con el ronquido. */
+export function restArms(root: THREE.Object3D, t: number, k = 0) { const rig = rigOf(root); if (!rig) return; const br = 0.016 * Math.sin(t * 1.9), b = k > 0.03 ? bellyBall(k) : { r: 0.24, y: 0.16, z: 0.06 }; rig.arms.forEach((A) => handTo(A, new THREE.Vector3(A.sd * 0.085, b.y + 0.02 + (A.sd > 0 ? 0.03 : 0) + br, b.z + b.r * 0.98 + (A.sd > 0 ? 0.045 : 0)), A.sd, 1, new THREE.Vector3(1, -0.35, -0.1))); }
 export function bellyPass(root: THREE.Object3D, b: BellySpec | undefined, bt: number, t: number, pose = "stand") {
   if (b === undefined && !RIGS.has(root)) return; const rig = rigOf(root); if (!rig) return; const k = bellyAt(b, bt); rig.m.visible = k > 0.03; if (!rig.m.visible) return;
   const { r, y, z } = bellyBall(k), w = 0.028 * Math.sin(t * 7.1) + 0.012 * Math.sin(t * 11.7); rig.m.position.set(0, y + 0.3 * w * r, z); rig.m.scale.set(r * (1.04 + w), r * (0.98 - w), r * (1 + 0.6 * w));

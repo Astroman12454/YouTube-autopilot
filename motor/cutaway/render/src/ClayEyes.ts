@@ -93,15 +93,16 @@ export function saccade(bt: number, seed = 0): { x: number; y: number } {
   return { x, y };
 }
 /** Dormido (24-12-2026): con las zetas y tumbado, los ojos se quedaban abiertos de par en par. Lo pone Toon3D justo antes de su pose. */
-let ASLEEP = false;
-export const setAsleep = (v: boolean) => { ASLEEP = v; };
+let ASLEEP: boolean | number = false;
+/** `2` = ya estaba dormido al entrar el plano: los ojos, cerrados desde el primer fotograma (28-12-2026: el padre los abría en cada corte). */
+export const setAsleep = (v: boolean | number) => { ASLEEP = v; };
 export const isAsleep = () => ASLEEP;
 /** La cara se ha girado hacia el público `a` radianes menos de lo que mira el cuerpo (Cheat.ts): las pupilas se van a ese lado, que es donde está el otro. */
 let SIDE = 0;
 export const sideLook = (a: number) => { SIDE = a; };
 /** Los ojos se anticipan al brazo y vuelven al público. Sin estado entre fotogramas. */
 export function gaze({ pose, mood, bt, fx }: Cue, t: number) {
-  if (ASLEEP) return { x: 0, y: 2, aperture: 1 - ease((bt - 0.55) / 0.35), iris: 14, lift: 0 };
+  if (ASLEEP) return { x: 0, y: 2, aperture: ASLEEP === 2 ? 0 : 1 - ease((bt - 0.55) / 0.35), iris: 14, lift: 0 };
   const fear = mood === "scared" || mood === "shock";
   const point = pose === "point" || pose === "wave";
   const think = pose === "think";

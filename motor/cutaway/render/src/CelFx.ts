@@ -27,7 +27,8 @@ export function tintActor(root: THREE.Object3D, kind: Tint | null, k = 1) {
   if (!P) { const list: Paint[] = []; let skull: THREE.Color | null = null;
     root.traverse((o) => { if (!skull && o.userData.head) { const s = o.children.find((c) => (c as THREE.Mesh).isMesh) as THREE.Mesh | undefined; skull = ((s?.material as THREE.MeshToonMaterial | undefined)?.color ?? null) as THREE.Color | null; } });
     const inHead = (o: THREE.Object3D) => { for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q.userData.head) return true; return false; };
-    root.traverse((o) => { const m = o as THREE.Mesh, mt = m.material as THREE.MeshToonMaterial & { isMeshBasicMaterial?: boolean }; if (!m.isMesh || Array.isArray(mt) || !mt?.color || mt.isMeshBasicMaterial || mt.side === THREE.BackSide) return;
+    const fresh = (o: THREE.Object3D) => { for (let q: THREE.Object3D | null = o; q && q !== root; q = q.parent) if (q.userData.propName === "whole_pizza") return true; return false; };   // la pizza recién hecha no llega tiznada (28-12-2026)
+    root.traverse((o) => { const m = o as THREE.Mesh, mt = m.material as THREE.MeshToonMaterial & { isMeshBasicMaterial?: boolean }; if (!m.isMesh || Array.isArray(mt) || !mt?.color || mt.isMeshBasicMaterial || mt.side === THREE.BackSide || fresh(o)) return;
       list.push({ m, base: mt, skin: !!skull && !mt.map && mt.color.equals(skull) && inHead(m), v: {} }); });
     P = { list, now: null }; PAINTS.set(root, P); }
   if (!kind) { if (P.now) { P.list.forEach((p) => { p.m.material = p.base; }); P.now = null; } return; }

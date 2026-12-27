@@ -224,7 +224,7 @@ LOOP_LINKS = {"why", "how", "because", "when", "until", "so", "and", "that", "is
 def _loop_tail_ok(last: str) -> bool:
     """Final en bucle (18-12-2026): la última frase no se cierra; la primera del vídeo la completa al repetirse."""
     t = last.strip()
-    if t.endswith(("—", "-", "…", "...")):
+    if t.endswith(("—", "-", "…", "...", ",")):   # la coma también: «And the next morning,» lo termina la primera frase (28-12-2026)
         return True
     if t.endswith((".", "!", "?")):
         return False
@@ -322,8 +322,10 @@ def check(ep: dict) -> list[str]:
         errs.append(f"exp.length {x['length']}: {n} palabras; entre {lo} y {hi}")
     # quién narra
     pv = x["pov"]
-    if pv == "second" and not re.search(r"\byou('re|'ve|'d|'ll)?\b|\byour\b", f_low):
-        errs.append("exp.pov second: la primera frase le habla al espectador (you/your)")
+    # la situación puede ir antes que él («There's one slice left. Nobody takes it. You want it.»): vale si le habla en la primera frase o en la escena siguiente (28-12-2026)
+    second = f_low + " " + " ".join(str(c.get("narration", "")).lower() for c in (ep.get("scenes") or [])[1:2])
+    if pv == "second" and not re.search(r"\byou('re|'ve|'d|'ll)?\b|\byour\b", second):
+        errs.append("exp.pov second: le habla al espectador (you/your) en la primera frase o en la segunda escena")
     if pv == "third" and "earl" not in f_low and "rocco" not in f_low:
         errs.append("exp.pov third: el personaje se nombra en la primera frase («Earl…»)")
     if pv == "first" and not re.search(r"\b(i|i'm|i've|my|me)\b", f_low):
@@ -373,6 +375,8 @@ def check_release(ep: dict, rel: dict) -> list[str]:
         errs.append("exp.title number: el título lleva una cifra")
     if ts == "i_statement" and (t.endswith("?") or not re.search(r"\b(i|me|my|i'm)\b", t.lower())):
         errs.append("exp.title i_statement: frase en primera persona (I/Me/My), sin pregunta")
+    if ts == "everyone" and (t.endswith("?") or not re.search(r"\b(every|everyone|your|you're)\b", t.lower())):
+        errs.append("exp.title everyone: alguien que todo el mundo tiene (every, your), sin pregunta")
     return errs
 
 

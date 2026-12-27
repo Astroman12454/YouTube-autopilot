@@ -16,7 +16,7 @@ import { HANDS as LIMB_HANDS, pinHand, type Grip } from "./Limbs";
 import { has } from "./upgrades";
 
 type Arm = { sh?: THREE.Object3D; el: THREE.Object3D };
-export type GP = { /** los dos tiran a la vez */ tug?: boolean; /** ya ha soltado lo que daba: segundos desde entonces */ gave?: number; /** manotazo a lo que hay en la mesita de ese lado */ swat?: number; /** chuta algo que está en el suelo (Contact.ts) */ low?: boolean; pose: string; bt: number; fx?: number; from?: string; mood?: string; prop?: string; turn?: number; heading?: number; dur?: number; nib?: boolean; pair?: number; gap?: number; wrap?: number; dz?: number; dy?: number; knock?: number; pole?: boolean; don?: boolean; holds?: boolean; cues?: unknown[] };
+export type GP = { /** cierra la puerta en vez de abrirla */ shut?: boolean; /** los dos tiran a la vez */ tug?: boolean; /** ya ha soltado lo que daba: segundos desde entonces */ gave?: number; /** manotazo a lo que hay en la mesita de ese lado */ swat?: number; /** chuta algo que está en el suelo (Contact.ts) */ low?: boolean; pose: string; bt: number; fx?: number; from?: string; mood?: string; prop?: string; turn?: number; heading?: number; dur?: number; nib?: boolean; pair?: number; gap?: number; wrap?: number; dz?: number; dy?: number; knock?: number; pole?: boolean; don?: boolean; holds?: boolean; cues?: unknown[] };
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const sm = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); };
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -132,7 +132,7 @@ export const HANDS: Record<string, (h: H) => void> = {
   open_door: ({ q, bt, p }) => {   // LA MANO, EN EL POMO (27-12-2026, F-09): alarga el brazo que se ve, lo agarra, y va con la hoja echando el cuerpo atrás hasta que ya no llega
     const root = q.body.parent ?? q.body; if (p.holds || !has("cel_look") || !q.LA?.sh || !q.RA?.sh) return; root.updateWorldMatrix(true, true); const K = nearestKnob(root); if (!K) return;
     const w = (A: Arm) => A.sh!.getWorldPosition(V(0, 0, 0)), l = w(q.LA), r = w(q.RA), left = Math.abs(l.z - r.z) > 0.08 ? l.z > r.z : l.distanceTo(K) < r.distanceTo(K), A = left ? q.LA : q.RA, B = left ? q.RA : q.LA, sd = left ? -1 : 1;
-    const on = sm(bt / 0.3), far = (left ? l : r).distanceTo(K), hold = 1 - sm((far - 0.8) / 0.16), pull = hold * sm((bt - 0.42) / 0.4); q.torso.rotation.x += (0.12 * on * (1 - pull) - 0.14 * pull) * 1; q.torso.updateWorldMatrix(true, false);
+    const on = sm(bt / 0.3), far = (left ? l : r).distanceTo(K), hold = (1 - sm((far - 0.8) / 0.16)) * (p.shut ? 1 - sm((bt - 1.35) / 0.35) : 1), pull = p.shut ? 0 : hold * sm((bt - 0.42) / 0.4), lean = p.shut ? sm((bt - 0.35) / 0.35) * (1 - sm((bt - 1.0) / 0.4)) : 0; q.torso.rotation.x += 0.12 * on * (1 - pull) - 0.14 * pull + 0.12 * lean; q.torso.updateWorldMatrix(true, false);
     const S = A.sh!.getWorldPosition(V(0, 0, 0)), to = K.clone().addScaledVector(S.sub(K).normalize(), 0.055), rest = V(0.36 * sd, 0.02, 0.2); handTo(A, rest.clone().lerp(q.torso.worldToLocal(to), on * hold), sd, 1, V(0.7, -1, -0.1), 1, 1.4); grip(A, on * hold > 0.6 ? "fist" : "soft");
     handTo(B, V(-0.38 * sd, 0.0, 0.08), -sd, 1, V(0.8, -0.4, -0.3)); grip(B, "soft"); },
   loaded: ({ q, t, e }) => { const k = Math.min(1, e), w = 0.012 * Math.sin(t * 7); handTo(q.LA, V(-0.41, -0.06 + w, 0.1), -1, k, V(-1, 0.1, -0.4)); handTo(q.RA, V(0.41, -0.06 - w, 0.1), 1, k, V(1, 0.1, -0.4)); palmTo(q, q.LA, "fist", V(1, 0, 0)); palmTo(q, q.RA, "fist", V(-1, 0, 0)); q.torso.rotation.z += 0.02 * Math.sin(t * 2.3) * k; },   // CARGADO DE BOLSAS (27-12-2026): los dos brazos rectos por el peso
@@ -153,6 +153,10 @@ export const HANDS: Record<string, (h: H) => void> = {
     handTo(q.LA, at(q, -0.13, 0.29, 0.42), -1, Math.min(1, e), V(0.35, -1, 0.25)); handTo(q.RA, at(q, 0.13 + 0.17 * peek, 0.29 - 0.12 * peek, 0.42 - 0.05 * peek), 1, Math.min(1, e), V(0.35, -1, 0.25)); q.head.rotation.z += 0.1 * peek; },
   think: ({ p, q, bt, e }) => { if (p.prop) return;   // índice en la barbilla y la otra mano sujetando el codo
     handTo(q.RA, at(q, 0.07, 0.04 + 0.025 * Math.abs(Math.sin(bt * 4.2)), 0.38), 1, Math.min(1, e), V(0.6, -0.9, 0.3)); handTo(q.LA, V(0.14, 0.24, 0.27), -1, Math.min(1, e), V(0.9, -0.5, 0.1)); },
+  cheek: ({ q, bt, e }) => { const w = 0.012 * Math.sin(bt * 13), k = Math.min(1, e); handTo(q.RA, V(0.06 + w, 1.0 + 0.02 * Math.sin(bt * 6), 0.56), 1, k, V(0.8, -0.8, 0.1), 1.42); if (bt > 0.05) palmTo(q, q.RA, "grip", V(-0.4, -0.1, 0.9), 1); handTo(q.LA, V(-0.2, 0.2, 0.3), -1, k, V(-0.9, -0.6, 0.1)); q.torso.rotation.x += 0.04 * k; },   // PELLIZCO EN LA MEJILLA del que tiene delante (28-12-2026)
+  hold_up: ({ q, bt, e }) => { const k = Math.min(1, e); handTo(q.RA, V(0.66, 0.84 + 0.015 * Math.sin(bt * 3), 0.24).applyAxisAngle(V(0, 1, 0), -(q.body.rotation.y + q.torso.rotation.y)), 1, k, V(0.5, -1, 0.05), 1, 1.3);   /* al lado de la cara, esté como esté girado el cuerpo: por delante, el control de caras tapadas la bajaba al pecho */ handTo(q.LA, V(-0.3, 0.02, 0.1), -1, k, V(-1, 0.1, -0.3)); },   // ENSEÑA EN ALTO lo que lleva, con la otra mano en la cadera (28-12-2026)
+  cough: ({ q, bt, e }) => { const c = Math.max(0, bt - 0.1) % 1.05, h = Math.max(0, Math.sin(Math.min(1, c / 0.2) * Math.PI)) + 0.8 * Math.max(0, Math.sin(Math.min(1, Math.max(0, c - 0.28) / 0.2) * Math.PI)), k = Math.min(1, e); q.torso.rotation.x += 0.2 * h * k; q.head.rotation.x += 0.16 * h * k; handTo(q.RA, at(q, 0.06, 0.17, 0.47), 1, k, V(0.8, -0.8, 0.2), 1, 1.35); if (bt > 0.05) palmTo(q, q.RA, "fist", V(-1, 0.1, 0.1), 1); handTo(q.LA, V(0.02, 0.44, 0.31), -1, k, V(-0.9, -0.6, 0.1)); if (bt > 0.05) palmTo(q, q.LA, "flat", V(0.2, 0, -1)); },   // TOS: el puño en la boca y dos sacudidas cada segundo (28-12-2026)
+  shush: ({ p, q, bt, e }) => { const sd = p.prop ? -1 : 1, A = sd > 0 ? q.RA : q.LA; if (p.prop) carry(q.RA, 1); handTo(A, at(q, 0.035 * sd, 0.045 + 0.008 * Math.sin(bt * 5), 0.44), sd, Math.min(1, e), V(0.7, -0.9, 0.25)); if (bt > 0.05) palmTo(q, A, "one", V(-sd, 0, 0.35), 1); q.head.rotation.x += 0.05 * Math.min(1, e); },   // «shh»: el índice en los labios (28-12-2026)
   plead: ({ p, q, bt, e }) => { if (p.prop) return; const y = 0.5 + 0.05 * Math.sin(bt * 11) * sm(bt / 0.5), cel = has("cel_look"), x = cel ? 0.1 : 0.045;   // manos juntas, rogando
     handTo(q.LA, V(-x, y + (cel ? 0.05 : 0), 0.4), -1, Math.min(1, e), cel ? V(0.45, -1, 0) : V(1, -0.7, 0)); handTo(q.RA, V(x, y + (cel ? 0.05 : 0), 0.4), 1, Math.min(1, e), cel ? V(0.45, -1, 0) : V(1, -0.7, 0)); if (cel) palms(q); },
   clap: ({ p, q, bt, e }) => { if (p.prop) return; const cel = has("cel_look"), d = (cel ? 0.085 : 0.05) + 0.24 * Math.abs(Math.cos(bt * CLAP_W)), y = 0.46 + 0.05 * Math.sin(bt * 2.1);   // las palmas se juntan de verdad
@@ -201,9 +205,10 @@ export const HANDS: Record<string, (h: H) => void> = {
   work: ({ p, q, bt, e }) => {   // MANOS A LA OBRA: las dos manos se turnan sobre la mesa (envolver, amasar, montar, teclear)
     const k = Math.min(1, e), a = bt * WORK_W, one = (A: BodyParts["LA"], sd: number, f: number) => handTo(A, V(sd * (0.15 + 0.1 * Math.cos(a * 0.5 + f)), 0.2 + 0.11 * Math.max(0, Math.sin(a + f)), 0.45 + 0.05 * Math.sin(a * 0.5 + f)), sd, k, V(1, -0.5, -0.15));
     one(q.LA, -1, 0); if (!p.prop) one(q.RA, 1, Math.PI); q.head.rotation.x += 0.07 * k; },
-  hammer: ({ q, bt, e }) => {   // MARTILLAZOS: lo levanta despacio y lo deja caer; la otra mano sujeta
-    const k = Math.min(1, e), A = q.inLeft ? q.LA : q.RA, B = q.inLeft ? q.RA : q.LA, sd = q.inLeft ? -1 : 1, up = hammerUp(bt);
-    handTo(A, V(sd * mix(0.2, 0.42, up), mix(0.3, 1.02, up), mix(0.56, 0.2, up)), sd, k, V(1, -0.5, -0.4)); handTo(B, V(-sd * 0.1, 0.18, 0.5), -sd, k, V(1, -0.5, 0)); },
+  hammer: ({ q, bt, e }) => {   // MARTILLAZOS: lo levanta despacio y lo deja caer con todo el cuerpo; la otra mano sujeta el clavo. 27-12-2026 (F-12): el antebrazo baja del todo, que es lo que tumba el martillo; antes golpeaba el aire con la cabeza hacia arriba
+    const k = Math.min(1, e), A = q.inLeft ? q.LA : q.RA, B = q.inLeft ? q.RA : q.LA, sd = q.inLeft ? -1 : 1, up = hammerUp(bt); q.torso.rotation.x += (0.2 - 0.26 * up) * k; q.head.rotation.x += (0.1 + 0.06 * up) * k;
+    Object.assign(OFF, { sd: 1, gap: 9, dz: 0, dy: 0 }); const low = near(q, 0.38 * sd, 0.735, 0.17);   // en metros del mundo: con otro largo de brazo o la espalda más doblada pega a la misma altura, la del banco (Smash.BENCH)
+    handTo(A, low.lerp(V(sd * 0.42, 1.0, 0.16), up), sd, k, V(1, 0.1, -0.7)); handTo(B, V(-sd * 0.06, 0.02, 0.5), -sd, k, V(1, -0.3, -0.2)); },
   sprinkle: ({ q, bt, e }) => {   // ECHAR SAL: el salero boca abajo a la altura del pecho, a sacudidas, con la otra mano debajo
     const sd = q.inLeft ? -1 : 1, A = q.inLeft ? q.LA : q.RA, B = q.inLeft ? q.RA : q.LA, k = Math.min(1, e), w = 0.05 * Math.sin(bt * SALT_W); handTo(A, V(0.27 * sd, 0.72 + w, 0.5), sd, k, V(1, -0.6, -0.1)); handTo(B, V(0.02 * sd, 0.22, 0.46), -sd, k, V(1, -0.6, 0)); },
   cradle: ({ q, bt, e }) => {   // MECER (26-12-2026, «you hold it like a newborn»): el cuerpo se balancea de un pie a otro, la cabeza ladeada y la mirada en lo que lleva en brazos
@@ -215,6 +220,8 @@ export const ROCK_W = 2.6;   // rad/s del balanceo de mecer
 export const SALT_W = 19, WORK_W = 10.5, HAMMER_HZ = 2.1, PULL_AT = 0.35, PULL_S = 0.55;
 /** 1 = martillo arriba, 0 = en la mesa. Cae en HAMMER_HIT (foley.py pone ahí el golpe). */
 export const HAMMER_HIT = 0.72;
+/** martillazos dados y segundos desde el último */
+export const hammerHits = (bt: number) => { const c = Math.max(0, bt) * HAMMER_HZ - HAMMER_HIT, n = Math.floor(c) + 1; return { n: Math.max(0, n), s: n > 0 ? (c - Math.floor(c)) / HAMMER_HZ : -1 }; };
 export const hammerUp = (bt: number) => { const c = (Math.max(0, bt) * HAMMER_HZ) % 1; return c < 0.6 ? sm(c / 0.6) : c < HAMMER_HIT ? 1 - Math.pow((c - 0.6) / (HAMMER_HIT - 0.6), 2) : 0; };
 /** LO QUE LLEVA EN UNA MANO, CERCA Y A LA VISTA (24-12-2026, hoja con los 41 objetos): de pie, el café o el móvil colgaban junto a la rodilla y
  *  en los planos medios no se veían; hablando, el brazo del objeto se estiraba hacia un lado, y el micro y el megáfono no se acercaban a la
