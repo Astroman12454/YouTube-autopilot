@@ -1,0 +1,68 @@
+{
+ "episode_id": "2026-12-28-own-couch-01-en",
+ "title": "What If You Bought Your Own Couch Back?",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You bought a couch online. Great deal."
+  },
+  {
+   "id": "s2",
+   "narration": "You sit down. Wow. It even has a hole for your tail."
+  },
+  {
+   "id": "s3",
+   "narration": "You check under the cushion. There's your remote. You lost it in 2019."
+  },
+  {
+   "id": "s4",
+   "narration": "It's your couch. You sold it three years ago."
+  },
+  {
+   "id": "s5",
+   "narration": "So you keep digging. A fork from a cruise ship. Sand. A guy."
+  },
+  {
+   "id": "s6",
+   "narration": "He says, did we win? He leaned back in March.",
+   "says": [
+    {
+     "who": "mocker",
+     "text": "did we win?"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "There's a whole town in there. It's snowing crumbs. They say, please. Stop eating chips.",
+   "says": [
+    {
+     "who": "grandma",
+     "text": "please. Stop eating chips."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "Then you find three hundred dollars. That's what you paid for it. You're a genius."
+  },
+  {
+   "id": "s9",
+   "narration": "Your girlfriend looks at the couch. She says, didn't we get rid of that?",
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "didn't we get rid of that?"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "So you sell it. And the next morning,"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "episode_id": "2026-12-28-one-drop-over-01-en",
+ "title": "What If Your Shampoo Was One Drop Over?",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your shampoo is one drop over."
+  },
+  {
+   "id": "s2",
+   "narration": "The guard says, you can't fly with that. But it's the good shampoo.",
+   "says": [
+    {
+     "who": "cop",
+     "text": "you can't fly with that."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "So you use it. Right there. All of it. You take a bath in the gray bin."
+  },
+  {
+   "id": "s4",
+   "narration": "You go through the machine. You come out fluffy."
+  },
+  {
+   "id": "s5",
+   "narration": "But there's still soap. It fills the whole airport. The pilots are sledding."
+  },
+  {
+   "id": "s6",
+   "narration": "You slip. You slide past your gate. You slide past your plane. You wave."
+  },
+  {
+   "id": "s7",
+   "narration": "You slide all the way to Florida. You land in the hotel pool. First try."
+  },
+  {
+   "id": "s8",
+   "narration": "Now it's the biggest bubble bath in the world. They name it after you."
+  },
+  {
+   "id": "s9",
+   "narration": "Two weeks later, you fly home. Same guard. His hair looks amazing."
+  },
+  {
+   "id": "s10",
+   "narration": "You took one thing from the hotel. It's a tiny bottle."
+  },
+  {
+   "id": "s11",
+   "narration": "He holds it up to the light. He looks at you, and he goes,"
+  }
+ ]
+}

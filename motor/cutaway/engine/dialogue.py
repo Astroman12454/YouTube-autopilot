@@ -95,11 +95,11 @@ def takes(runs: list[tuple[str, list[dict]]]) -> dict[str, list[int]]:
     return out
 
 
-def one_take_per_voice(runs, dest: Path, say, align, words, log) -> tuple[list[Path], list[str]] | None:
+def one_take_per_voice(runs, dest: Path, say, align, words, log, always: bool = False) -> tuple[list[Path], list[str]] | None:
     """`say(who, frases, wav) -> (wav, motor)` hace la toma; `align(palabras, wav) -> (tiempos, acierto)`. Devuelve los turnos en su orden, o None."""
     from . import bleep          # «^palabra» = taco con pitido: la voz y la alineación leen el texto limpio
     T, parts, eng = takes(runs), [None] * len(runs), []
-    if len(T) == len(runs):
+    if len(T) == len(runs) and not always:
         return None          # cada voz habla una sola vez: no hay nada que ahorrar
     for who, idx in T.items():
         lines = [bleep.clean(" ".join(p["narration"].strip() for p in runs[i][1])) for i in idx]

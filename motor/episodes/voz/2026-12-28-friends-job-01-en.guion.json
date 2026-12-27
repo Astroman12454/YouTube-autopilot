@@ -1,0 +1,78 @@
+{
+ "episode_id": "2026-12-28-friends-job-01-en",
+ "title": "What If You Don't Know Your Best Friend's Job?",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You don't know what your best friend's job is."
+  },
+  {
+   "id": "s2",
+   "narration": "It's been eleven years. It's too late to ask."
+  },
+  {
+   "id": "s3",
+   "narration": "So you say, how's work? He says, busy. You say, I bet. It works.",
+   "says": [
+    {
+     "who": "brother",
+     "text": "busy."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "Until he wins an award. And he wants you to give the speech."
+  },
+  {
+   "id": "s5",
+   "narration": "So you follow him to work. He has a suit, a helmet, and a duck."
+  },
+  {
+   "id": "s6",
+   "narration": "He goes into a building. No windows. He comes out wet."
+  },
+  {
+   "id": "s7",
+   "narration": "You ask his wife. She whispers, I thought you knew.",
+   "says": [
+    {
+     "who": "sister",
+     "text": "I thought you knew."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "Now it's the big night. The duck has a bow tie. You take the microphone."
+  },
+  {
+   "id": "s9",
+   "narration": "You say, nobody does what he does. Like he does it. They go crazy. Grown men are crying."
+  },
+  {
+   "id": "s10",
+   "narration": "He hugs you. He whispers, I don't know what I do either. They just gave me the duck.",
+   "says": [
+    {
+     "who": "brother",
+     "text": "I don't know what I do either. They just gave me the duck."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "Then his boss stands up, and he goes, wait, so",
+   "says": [
+    {
+     "who": "boss",
+     "text": "wait, so"
+    }
+   ]
+  }
+ ]
+}

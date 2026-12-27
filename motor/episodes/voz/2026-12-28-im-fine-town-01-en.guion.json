@@ -1,0 +1,84 @@
+{
+ "episode_id": "2026-12-28-im-fine-town-01-en",
+ "title": "What If Saying I'm Fine Made You Float?",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "If you say you're fine, you float."
+  },
+  {
+   "id": "s2",
+   "narration": "Those are the rules in this town. So Mondays are very quiet."
+  },
+  {
+   "id": "s3",
+   "narration": "The bus driver says, how we doing? Everybody says, fine. There goes the bus.",
+   "says": [
+    {
+     "who": "dad",
+     "text": "how we doing?"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "At work, the boss asks how it's going. Now the meeting's on the ceiling."
+  },
+  {
+   "id": "s5",
+   "narration": "Dad's been fine since 1998. He's in the parade now."
+  },
+  {
+   "id": "s6",
+   "narration": "The mayor goes on live TV. He says, everything is fine. We need a new mayor.",
+   "says": [
+    {
+     "who": "boss",
+     "text": "everything is fine."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "Now you're at dinner. Your mom says, you okay, honey? Everybody stares. You sweat. Your feet are already off the floor.",
+   "says": [
+    {
+     "who": "mom",
+     "text": "you okay, honey?"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "You say, Mom, I cried at a commercial. For tires."
+  },
+  {
+   "id": "s9",
+   "narration": "Boom. You land. She says, the one with the puppy? Me, too.",
+   "says": [
+    {
+     "who": "mom",
+     "text": "the one with the puppy? Me, too."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "And then it starts raining dads. Everybody's hugging."
+  },
+  {
+   "id": "s11",
+   "narration": "Then the waiter says, how is everything? There's a shoe in your soup. Everybody grabs the table, because",
+   "says": [
+    {
+     "who": "cashier",
+     "text": "how is everything?"
+    }
+   ]
+  }
+ ]
+}

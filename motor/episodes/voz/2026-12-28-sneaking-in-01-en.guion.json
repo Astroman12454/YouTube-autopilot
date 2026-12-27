@@ -1,0 +1,64 @@
+{
+ "episode_id": "2026-12-28-sneaking-in-01-en",
+ "title": "POV: You're Sneaking In At 4 AM On Zaza",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "It's 4 AM, you're on zaza, and you're sneaking in."
+  },
+  {
+   "id": "s2",
+   "narration": "One problem. The whole house is asleep. One sound, and you're done."
+  },
+  {
+   "id": "s3",
+   "narration": "You get your keys. You have nine hundred keys. It sounds like Christmas."
+  },
+  {
+   "id": "s4",
+   "narration": "The dog opens one eye. You whisper, you didn't see me. He wants a sandwich. He gets a sandwich."
+  },
+  {
+   "id": "s5",
+   "narration": "The first stair screams. You pet it. You tell it it's gonna be okay."
+  },
+  {
+   "id": "s6",
+   "narration": "So you take the wall. You knock down one picture. You catch it. With your face."
+  },
+  {
+   "id": "s7",
+   "narration": "It's Grandma. She looks disappointed. You turn her around."
+  },
+  {
+   "id": "s8",
+   "narration": "You get to your bed. You did it. You're basically a ninja."
+  },
+  {
+   "id": "s9",
+   "narration": "Then the light goes on. Surprise! It's four PM. There's a cake. There's sixty people. They saw everything."
+  },
+  {
+   "id": "s10",
+   "narration": "And it's not your birthday. It's Grandma's. So where's Grandma?"
+  },
+  {
+   "id": "s11",
+   "narration": "The window opens. She has her shoes in her hand. She whispers, you didn't see me.",
+   "says": [
+    {
+     "who": "grandma",
+     "text": "you didn't see me."
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "So somebody turns off the light, and everybody hides, and"
+  }
+ ]
+}

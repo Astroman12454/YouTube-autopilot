@@ -1,0 +1,66 @@
+{
+ "episode_id": "2026-12-28-last-slice-01-en",
+ "title": "What If Nobody Takes The Last Slice?",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "There's one slice left. Nobody takes it."
+  },
+  {
+   "id": "s2",
+   "narration": "You want it. So you say, anybody want that? Everybody says, no, you have it.",
+   "says": [
+    {
+     "who": "mom",
+     "text": "no, you have it."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "You say, no, no. You have it. That was Friday."
+  },
+  {
+   "id": "s4",
+   "narration": "It's Monday. The waiter puts the chairs up. With you on them."
+  },
+  {
+   "id": "s5",
+   "narration": "Your stomach makes a noise. You say, that was the table."
+  },
+  {
+   "id": "s6",
+   "narration": "So somebody cuts it in half. Problem solved. Now there's half a slice. Nobody takes it."
+  },
+  {
+   "id": "s7",
+   "narration": "So they cut that in half. And that. By Wednesday, it's one olive."
+  },
+  {
+   "id": "s8",
+   "narration": "They bring a microscope. And a tiny knife. They cut it one more time. Boom."
+  },
+  {
+   "id": "s9",
+   "narration": "There's no more restaurant. There's a hole. Everybody's very polite about it."
+  },
+  {
+   "id": "s10",
+   "narration": "The waiter climbs out. He says, so, who's paying? Everybody looks at the sky.",
+   "says": [
+    {
+     "who": "boss",
+     "text": "so, who's paying?"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "Then he brings another pizza. Nine seconds. It's gone. Well, almost. Because"
+  }
+ ]
+}

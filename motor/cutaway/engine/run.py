@@ -206,6 +206,9 @@ def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, s
             calm = ep.get("_calm") or len(words(narration_text(ep))) > LONG_WORDS
 
             def say(who: str, lines: list[str], wav: Path) -> tuple[Path, str]:
+                import shutil
+                if who in (ep.get("_takes") or {}):          # ya grabado junto con las frases del mismo personaje en otros vídeos (voz.shared)
+                    src, eng = ep["_takes"][who]; shutil.copyfile(src, wav); return wav, eng
                 ov = other_voice(who) if who != "main" else {}
                 style = (ov.get("style") or HUMOR_STYLE) if who != "main" else delivery({**ep, "_calm": calm})
                 sub = {**ep, "scenes": [{"id": f"v{i}", "narration": x} for i, x in enumerate(lines)], "_text": "\n\n".join(lines),
@@ -213,7 +216,7 @@ def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, s
                 return synthesize(sub, wav, mode, log)
 
             try:
-                return dialogue.one_take_per_voice(runs, dest, say, force_align.align, words, log)
+                return dialogue.one_take_per_voice(runs, dest, say, force_align.align, words, log, always=bool(ep.get("_takes")))
             except Exception as err:  # noqa: BLE001 — sin alineador (torch) o sin cupo: turno a turno, como siempre
                 log.log("voice_by_voice_error", error=str(err)[:300])
                 return None
@@ -224,7 +227,7 @@ def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, s
             # 14-12-2026: un modelo de voz de Gemini se quedó sin cupo a mitad del vídeo y Earl y Gary salieron de modelos distintos.
             # Se rehace el diálogo entero con el último modelo que respondió (mismas voces), en vez de perder el vídeo.
             voice._EXHAUSTED.update(engines - {order[-1]})
-            log.log("voice_dialogue_redo", models=sorted(engines), keep=order[-1])
+            log.log("voice_dialogue_redo", models=sorted(engines), keep=order[-1]); ep = {**ep, "_takes": {}}
             parts, order = by_voice() or turns()
             engines = set(order)
         if len(engines) > 1:   # nunca mezclar Gemini con la voz de reserva: sonarían dos motores distintos
