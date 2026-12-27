@@ -28,7 +28,7 @@ import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { foreGround, surfaceOf } from "./Dressing";
 import { floorKind, groundGrid, groundKind, groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
-import { acted, buildStairs, buildTable, TABLE_AT } from "./Moves"; import { armsBack, armsPlain, floorSpot, thingsTrue } from "./TrueThings"; import { dripOff, LOW_TOOLS, toolBody, TOOLS, useTool } from "./Tools"; import * as HP from "./HandProps"; import * as FP from "./FoodProps"; import * as HG from "./HandGear"; import { fallingThing } from "./Falling"; import { buildBench, buildSmashDrawn } from "./Smash"; import { phoneBeat, type PhoneSay } from "./PhoneHand"; import { tvSet } from "./TvSet";
+import { clearArms } from "./Clear"; import { cinePass, cineStage, type CinePass } from "./Cine"; import { buildCineStreet, type CineSet } from "./CineStreet"; import { acted, buildStairs, buildTable, TABLE_AT } from "./Moves"; import { armsBack, armsPlain, floorSpot, thingsTrue } from "./TrueThings"; import { dripOff, LOW_TOOLS, toolBody, TOOLS, useTool } from "./Tools"; import * as HP from "./HandProps"; import * as FP from "./FoodProps"; import * as HG from "./HandGear"; import { fallingThing } from "./Falling"; import { buildBench, buildSmashDrawn } from "./Smash"; import { phoneBeat, type PhoneSay } from "./PhoneHand"; import { tvSet } from "./TvSet";
 import { VOICE, cueArms, cueMood, hash, headNod, listenNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
 import { buildAtmos, buildNightKey } from "./Atmos";
 import { buildParty } from "./Party";
@@ -3573,7 +3573,8 @@ type ArmQ = { sh?: THREE.Object3D; el: THREE.Object3D };
 const TOOL_OF = new WeakMap<THREE.Object3D, THREE.Object3D>();
 const steamUp = (o: THREE.Object3D) => { for (const ch of o.children) { const si = ch.userData.steam as number | undefined; if (si !== undefined) { const u = (upT * 0.55 + si / 3) % 1; ch.visible = true; ch.position.set(0.03 * Math.sin(si * 2.1 + upT * 2.2) * u, 0.1 + 0.2 * u, 0); ch.scale.setScalar((0.7 + 1.1 * u) * (1 - u * 0.85)); } else if (ch.userData.blob || ch.userData.crumb !== undefined || ch.userData.splash !== undefined) ch.visible = false; } };
 export function uprightProps(root: THREE.Object3D, t = 0) {
-  upT = t; dripOff(root); const arms0 = armsPlain(root);   // se coloca con los brazos a su largo; el tirón de dibujo se les devuelve al final (TrueThings.ts)
+  upT = t; dripOff(root); if (has("clean_frame")) clearArms(root);   // los brazos, por fuera del cuerpo (Clear.ts)
+  const arms0 = armsPlain(root);   // se coloca con los brazos a su largo; el tirón de dibujo se les devuelve al final (TrueThings.ts)
   const list: THREE.Object3D[] = [];
   root.traverse((o) => { if ((o.userData.upright || o.userData.propName) && o.parent) list.push(o); });
   for (const o of list) {
@@ -5407,7 +5408,7 @@ const buildSecondary = (k: Kit) => { const f = SECONDARIES[SECONDARY as keyof ty
 // ------------------------------------------------------------------ «cavity» (como el Workbench de Blender del taller de ChatGPT, 11-12-2026)
 // Pasada de normales + sombreador de curvatura: aclara los cantos convexos y oscurece los huecos, así cada forma se lee con volumen.
 export const CAVITY = LOOK === "clay";   // el acabado nuevo lleva cavity; el actual sigue igual hasta que Luis elija
-type Post = { lines?: ReturnType<typeof celLines>; studio?: ReturnType<typeof studioUniforms>; rtC: THREE.WebGLRenderTarget; rtN: THREE.WebGLRenderTarget; rtF: THREE.WebGLRenderTarget; steps: [THREE.ShaderMaterial, THREE.WebGLRenderTarget][]; fmat: THREE.ShaderMaterial; mat: THREE.ShaderMaterial; quad: THREE.Mesh; scene: THREE.Scene; cam: THREE.OrthographicCamera; nmat: THREE.MeshNormalMaterial };
+type Post = { cine?: CinePass; lines?: ReturnType<typeof celLines>; studio?: ReturnType<typeof studioUniforms>; rtC: THREE.WebGLRenderTarget; rtN: THREE.WebGLRenderTarget; rtF: THREE.WebGLRenderTarget; steps: [THREE.ShaderMaterial, THREE.WebGLRenderTarget][]; fmat: THREE.ShaderMaterial; mat: THREE.ShaderMaterial; quad: THREE.Mesh; scene: THREE.Scene; cam: THREE.OrthographicCamera; nmat: THREE.MeshNormalMaterial };
 /** Suavizado de bordes (FXAA 3.11, escrito aquí): donde hay un salto de luz sigue el borde a los dos lados hasta donde se quiebra y mueve la
  *  lectura una fracción de píxel, así una línea casi horizontal o casi vertical queda recta en vez de a escalones. Lo liso no se toca. */
 const EDGE_GLSL = `uniform sampler2D tF; uniform vec2 px; varying vec2 vUv;
@@ -5471,8 +5472,9 @@ function makePost(w: number, h: number): Post {
   // Las normales comparten la profundidad del color y solo pintan lo que se ve (24-12-2026): por la cara de dentro de una tela o del pelo asomaban las rayas de lo que hay detrás
   if (studio && has("cel_look")) rtN.depthTexture = studio.depthMap.value;
   const cel = !!studio && has("cel_look"), lines = cel ? celLines(w, h, rtC.texture, rtN.texture, studio!.depthMap.value) : undefined; if (cel) installCel();   // acabado de serie de dibujos (24-12-2026)
+  const cine = cel && has("cine_look") ? cinePass(w, h, rtC.texture, rtN.texture, studio!.depthMap.value, studio!.spots) : undefined; if (cine) bright.uniforms.tC.value = cine.rt.texture;   // acabado de cine, en prueba (Cine.ts)
   const mat = new THREE.ShaderMaterial({
-    uniforms: { ...studio, tG: { value: rtG.texture }, tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / rw, 1 / rh) }, pn: { value: new THREE.Vector2(1 / w, 1 / h) }, nk: { value: w / rw }, ...(lines ? { tL: { value: lines.tex }, ...paintUniforms() } : {}), ...lookUniforms() },
+    uniforms: { ...studio, tG: { value: rtG.texture }, tC: { value: cine ? cine.rt.texture : rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / rw, 1 / rh) }, pn: { value: new THREE.Vector2(1 / w, 1 / h) }, nk: { value: w / rw }, ...(lines ? { tL: { value: lines.tex }, ...paintUniforms() } : {}), ...lookUniforms() },
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
     fragmentShader: `uniform sampler2D tC; uniform sampler2D tN; uniform sampler2D tG; uniform vec2 px; uniform vec2 pn; uniform float nk; varying vec2 vUv;
       ${studio ? studioShader : ""}
@@ -5487,7 +5489,7 @@ function makePost(w: number, h: number): Post {
         return vec4(max(c.rgb + clamp(c.rgb - m, -0.09, 0.09) * 0.65, 0.), c.a); }
       vec3 glow(){ return texture2D(tG, vUv).rgb; }   // calculado antes, ya desenfocado (steps)
       ${cel ? CEL_INK_GLSL + PAINT_GLSL : ink ? INK_GLSL : ""}
-      ${cel ? `void main(){ here(); id0 = texture2D(tC, vUv).a; vec4 c = dof(C(vec2(0.))); c.rgb = gouache(c.rgb, id0); c.rgb = mix(vec3(dot(c.rgb, vec3(0.2126, 0.7152, 0.0722))), c.rgb, 1.12) + glow();
+      ${cine ? `void main(){ here(); vec4 c = C(vec2(0.)); c.rgb += glow() * 1.9; gl_FragColor = sRGBTransferOETF(vec4(max(c.rgb, 0.), 1.)); }` : cel ? `void main(){ here(); id0 = texture2D(tC, vUv).a; vec4 c = dof(C(vec2(0.))); c.rgb = gouache(c.rgb, id0); c.rgb = mix(vec3(dot(c.rgb, vec3(0.2126, 0.7152, 0.0722))), c.rgb, 1.12) + glow();
         gl_FragColor = sRGBTransferOETF(vec4(look(inked(studio(max(c.rgb, 0.))) + rayLight()), min(c.a * 2.5, 1.))); }` : `void main(){
         ${studio ? "here();" : ""}
         vec4 c = dof(crisp()); float k = floor(2. * nk + 0.5);
@@ -5508,7 +5510,7 @@ function makePost(w: number, h: number): Post {
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }", fragmentShader: EDGE_GLSL, depthTest: false, depthWrite: false, transparent: true });
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); const scene = new THREE.Scene(); scene.add(quad);
   if (ink && !cel) softExposure();
-  return { studio, rtC, rtN, rtF, steps, fmat, mat, quad, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), nmat: new THREE.MeshNormalMaterial(cel ? { side: THREE.DoubleSide, depthFunc: THREE.EqualDepth, depthWrite: false } : {}), lines };
+  return { studio, rtC, rtN, rtF, steps, fmat, mat, quad, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), nmat: new THREE.MeshNormalMaterial(cel ? { side: THREE.DoubleSide, depthFunc: THREE.EqualDepth, depthWrite: false } : {}), lines, cine };
 }
 // Acabado de cine (19-12-2026, Luis: «haz las 10»): desenfoque de fondo en los primeros planos, color según el momento, rayos de luz
 // entre los huecos del cielo y fotograma de impacto (blanco y negro con rayos) en golpes, caídas y gritos. Todo en el mismo pase final.
@@ -5684,14 +5686,19 @@ const ALIVE = new Set(["person", "seated", "animal", "mascot", "crowd"]);
 function extrasLook(s: THREE.Scene) { const copies = (s.userData.celCopies ??= new Map()) as Map<THREE.Material, THREE.Material>;
   for (const o of s.children) if (!o.userData.celSeen) { o.userData.celSeen = true; o.traverse((q) => { const m = (q as THREE.Mesh).material as THREE.Material | undefined; if (m && !Array.isArray(m) && m.blending === THREE.AdditiveBlending) noLine(m); });   // la luz sumada (focos, abanicos, neones) no dibuja línea
     if (has("clean_frame") && !o.userData.merged) selfShade(o); if (ALIVE.has(String(o.userData.kind)) || o.userData.celExtra || has("clean_frame") && isProp(o)) castMaterials(o, OUTSET, "CEL_EXTRA", copies); else { const inside: THREE.Object3D[] = []; o.traverse((q) => { if (q.userData.celActor) inside.push(q); }); inside.forEach((q) => castMaterials(q, OUTSET, "CEL_EXTRA", copies)); } } }
-function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera) {
+const mirror = (r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera, cine: CineSet) => p.cine!.reflect(r, s, c as THREE.PerspectiveCamera, cine, (v) => castLight(r, s, v));
+function film(r: THREE.WebGLRenderer, p: Post, c: THREE.Camera, cine: CineSet) { p.cine!.run(r, c as THREE.PerspectiveCamera, cine, VOICE.now); for (const [m, rt] of p.steps) { p.quad.material = m; r.setRenderTarget(rt); r.render(p.scene, p.cam); } p.quad.material = p.mat; }
+/** El acabado de cine, en prueba (`cine_look`): la calle de Cine en lugar del sitio de dibujos. */
+function inCine(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera) { const set = (s.userData.cineSet ??= buildCineStreet(s)) as CineSet; set.root.visible = true; set.update(VOICE.now); const back = cineStage(s); try { renderCavity(r, p, s, c, set); } finally { back(); set.root.visible = false; } }
+function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera, cine?: CineSet) {
+  if (p.cine && !cine) { inCine(r, p, s, c); return; }
   const heads = new Set<THREE.Object3D>(), faced: THREE.Object3D[] = []; let turned: Turned = [];
-  if (p.lines) { keepIds(r.getContext() as WebGL2RenderingContext); p.lines.camera(c as THREE.PerspectiveCamera); const faces: THREE.Mesh[] = []; s.traverse((o) => { if (o.userData.head) faced.push(o); if ((o.userData.ear === true || o.userData.tuft) && o.parent) heads.add(o.parent); if (!o.userData.celPaint && isFaceDecal(o)) faces.push(o as THREE.Mesh); }); faces.forEach(paintMask); if (has("clean_frame")) turned = faceAudience(faced, c); heads.forEach((h) => farSide(h, c)); extrasLook(s); castLight(r, s, c); }
+  if (p.lines) { keepIds(r.getContext() as WebGL2RenderingContext); p.lines.camera(c as THREE.PerspectiveCamera); const faces: THREE.Mesh[] = []; s.traverse((o) => { if (o.userData.head) faced.push(o); if ((o.userData.ear === true || o.userData.tuft) && o.parent) heads.add(o.parent); if (!o.userData.celPaint && isFaceDecal(o)) faces.push(o as THREE.Mesh); }); faces.forEach(paintMask); if (has("clean_frame")) turned = faceAudience(faced, c); heads.forEach((h) => farSide(h, c)); extrasLook(s); if (cine) mirror(r, p, s, c, cine); castLight(r, s, c); }
   r.setClearColor(0x000000, 0);
   // El color ya calcula las sombras. Repetir el mapa 2048² para las normales
   // no cambia un solo píxel (MeshNormalMaterial ignora las luces).
   r.setRenderTarget(p.rtC); r.render(s, c);
-  for (const [m, rt] of p.steps) { p.quad.material = m; r.setRenderTarget(rt); r.render(p.scene, p.cam); } p.quad.material = p.mat;
+  if (!cine) for (const [m, rt] of p.steps) { p.quad.material = m; r.setRenderTarget(rt); r.render(p.scene, p.cam); } p.quad.material = p.mat;
   // normales sin contornos, sin niebla y sin textos planos
   const hidden: THREE.Object3D[] = []; s.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (o.visible && m && (OUTSET.has(m) || (m.transparent && m.opacity < 0.9) || o.userData.noInk || isFaceDecal(o))) { o.visible = false; hidden.push(o); } });   // 21-12-2026: humo, vapor y cristales sin contorno de tinta (el humo de la parrilla salía como globos con borde)
   const fog = s.fog; s.fog = null; s.overrideMaterial = p.nmat;
@@ -5704,6 +5711,7 @@ function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.
     s.overrideMaterial = null; s.fog = fog; hidden.forEach((o) => (o.visible = true));
     r.setRenderTarget(null);
   }
+  if (cine) film(r, p, c, cine);
   heads.forEach(sidesBack); faceBack(turned);
   if (p.lines) { for (const [m, rt] of p.lines.steps) { p.quad.material = m; r.setRenderTarget(rt); r.render(p.scene, p.cam); } p.quad.material = p.mat; }
   r.setRenderTarget(p.rtF); r.render(p.scene, p.cam);

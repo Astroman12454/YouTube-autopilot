@@ -72,10 +72,21 @@ export function nudgeHand(A: Arm, to: THREE.Vector3) {
   if (!A.sh) return; const S = A.sh.position, h = armShot(A).hand.sub(S), g = to.clone().sub(S), l0 = h.length(), l1 = g.length(); if (l0 < 1e-3 || l1 < 1e-3 || h.distanceTo(g) < 1e-5) return;
   A.sh.quaternion.premultiply(Q1.setFromUnitVectors(h.divideScalar(l0), g.divideScalar(l1))); const b = baseOf(A); stretchArm(A, Math.min(1.45, Math.max(0.85, (b.s * l1) / l0)), b.f);
 }
+/** ALREDEDOR DEL CUERPO (27-12-2026): si la línea recta entre los dos sitios de la mano pasa por dentro del tronco, la mano va por fuera, girando en torno a él por su lado. */
+/** Cuánto pasa por dentro (0–1) la línea recta de `a` a `b`. Quien rodea tarda algo más: el camino es más largo. */
+export function through(a: THREE.Vector3, b: THREE.Vector3): number {
+  const dx = b.x - a.x, dz = b.z - a.z, l2 = dx * dx + dz * dz, u = l2 > 1e-6 ? Math.min(1, Math.max(0, -(a.x * dx + a.z * dz) / l2)) : 0, near = Math.hypot(a.x + dx * u, (a.z + dz * u) * 1.15), y = a.y + (b.y - a.y) * u, k = sm((0.38 - near) / 0.2) * sm((0.78 - y) / 0.24) * sm((Math.sqrt(l2) - 0.12) / 0.16); return k;
+}
+function roundBody(p: THREE.Vector3, a: THREE.Vector3, b: THREE.Vector3, w: number, sd: number, arc: number) {
+  const k = through(a, b); if (k <= 0) return;
+  const ang = (v: THREE.Vector3) => { const q = Math.atan2(v.x * sd, v.z); return q < -2.3 ? q + 2 * Math.PI : q; }, ra = Math.hypot(a.x, a.z), rb = Math.hypot(b.x, b.z), c = Math.min(1, Math.max(0, w)), t = mix(ang(a), ang(b), w), r = Math.max(mix(ra, rb, c), mix(ra, 0.34, sm(c / 0.3)) * (c < 0.5 ? 1 : 0), mix(rb, 0.34, sm((1 - c) / 0.3)) * (c >= 0.5 ? 1 : 0)) + 0.35 * arc;
+  p.x = mix(p.x, sd * r * Math.sin(t), k); p.z = mix(p.z, r * Math.cos(t), k);
+}
 /** El mismo viaje con la curva de fuera (Keys.swing, 27-12-2026): `w` = cuánto ha llegado la mano (antes de salir es negativo y al llegar se pasa de 1), `e` = cuánto lleva el codo, que tira de ella, y `fix` = cuánto manda ya
  *  la pose exacta cuando el hombro da media vuelta. `a`, `b` = de dónde sale y adónde va la mano ahora mismo (si es la cara, donde esté la cara). El giro de la muñeca va repartido por el camino. `round` (0–1): de un sitio de la cara a otro, por fuera y no por delante de los ojos. */
 export function swingArm(A: Arm, sd: number, from: ArmShot, to: ArmShot, a: THREE.Vector3, b: THREE.Vector3, w: number, e: number, fix: number, round = 0) {
-  if (!A.sh) return; const far = a.distanceTo(b), bow = Math.sin(Math.PI * Math.min(1, Math.max(0, w))), arc = 0.2 * far * bow + 0.3 * round * bow * Math.min(1, far / 0.3), p = a.clone().lerp(b, w), c = Math.min(1, Math.max(0, e)), s = mix(from.s, to.s, c), f = mix(from.f, to.f, c); p.x += sd * mix(0.55, 0.95, round) * arc; p.z += mix(0.8, 0.25, round) * arc;
+  if (!A.sh) return; const far = a.distanceTo(b), bow = Math.sin(Math.PI * Math.min(1, Math.max(0, w))), arc = 0.2 * far * bow + 0.3 * round * bow * Math.min(1, far / 0.3), p = a.clone().lerp(b, w), c = Math.min(1, Math.max(0, e)), s = mix(from.s, to.s, c), f = mix(from.f, to.f, c); p.x += sd * mix(0.55, 0.95, round) * arc; p.z += mix(0.8, 0.25, round) * arc; roundBody(p, a, b, w, sd, arc);   // de la espalda o la cadera al pecho, rodeando el cuerpo
+ 
   if (from.sh.angleTo(to.sh) < 1.8) { A.sh.quaternion.slerpQuaternions(from.sh, to.sh, c); A.el.quaternion.slerpQuaternions(from.el, to.el, c); stretchArm(A, s, f); }
   else { const pole = from.elbow.clone().lerp(to.elbow, c).sub(A.sh.position); pole.x *= sd; handTo(A, p, sd, 1, pole, Math.min(1.24, Math.max(1, s)), Math.max(ARM_STRETCH, s));
     const k0 = 1 - sm(w / 0.3); if (k0 > 0) { A.sh.quaternion.slerp(from.sh, k0); A.el.quaternion.slerp(from.el, k0); stretchArm(A, mix(baseOf(A).s, from.s, k0), mix(baseOf(A).f, from.f, k0)); }

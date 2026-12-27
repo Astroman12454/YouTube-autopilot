@@ -10,14 +10,15 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "pops-")), "s.mjs");
-await build({ stdin: { contents: 'export {__rigTest} from "./Toon3D"; export {setUpgrades, UPGRADES} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".json": "json" }, banner: { js: 'import {createRequire} from "node:module"; const require = createRequire(import.meta.url);' } });
-const { __rigTest: R, setUpgrades, UPGRADES, THREE } = await import(pathToFileURL(out).href);
+await build({ stdin: { contents: 'export {__rigTest} from "./Toon3D"; export {clearArms} from "./Clear"; export {setUpgrades, UPGRADES} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".json": "json" }, banner: { js: 'import {createRequire} from "node:module"; const require = createRequire(import.meta.url);' } });
+const { clearArms, __rigTest: R, setUpgrades, UPGRADES, THREE } = await import(pathToFileURL(out).href);
 setUpgrades(UPGRADES);
 const who = process.argv[2] ?? "earl", k = new R.Kit();
 const e = who === "earl" ? R.buildEarl3D(k) : who === "rocco" ? R.buildRocco3D(k) : who === "gary" ? R.buildGary3D(k) : R.buildFamily3D(k, who);
 const pts = []; e.root.traverse((o) => { if (o.userData.handRig) pts.push(["mano", o]); if (o.userData.head) pts.push(["cabeza", o]); if (o.userData.foot) pts.push(["pie", o.userData.foot === true ? o : o]); });
 const V = new THREE.Vector3(), HEAD = new THREE.Vector3(0, 0.35, 0);
-const snap = () => { e.root.updateMatrixWorld(true); return pts.map(([n, o]) => (n === "cabeza" ? o.localToWorld(HEAD.clone()) : o.getWorldPosition(new THREE.Vector3()))); };
+const RAW = process.argv.includes("--raw");   // --raw: sin sacar los brazos del cuerpo (Clear.ts)
+const snap = () => { if (!RAW) clearArms(e.root); e.root.updateMatrixWorld(true); return pts.map(([n, o]) => (n === "cabeza" ? o.localToWorld(HEAD.clone()) : o.getWorldPosition(new THREE.Vector3()))); };
 const POSES = R.POSES.filter((p) => !["walk", "run"].includes(p));
 const POP = 0.3, T0 = 20, rows = [];
 for (const from of POSES) for (const to of POSES) { if (from === to) continue;

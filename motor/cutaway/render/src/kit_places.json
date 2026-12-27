@@ -123271,6 +123271,7 @@
      }
     ]
    ]
-  }
+  },
+{"name": "neonstreet", "indoor": false, "dress": false, "life": false, "ground": "#4a4c56", "floor": "#4a4c56", "sky": ["#0a1030", "#2c3a6c"], "horizon": "#2c3a6c", "desc": "a narrow downtown street at night: a bar, a tattoo shop and a pizza place with neon signs, street lamps, a hydrant, a parked car, wet asphalt", "props": [["storefront", -4.4, -7.4, 0, {"text": "BAR", "c": "#a8442e", "awning": "#1d4a2a"}], ["storefront", 3.9, -7.4, 0, {"text": "PIZZA", "c": "#8a6a5a", "awning": "#d6262e"}], ["lamp", -2.7, -2.6, 0, {"on": true}], ["lamp", 3.3, -3.0, 0, {"on": true}], ["hydrant", 2.0, -2.7], ["trash_can", -1.7, -3.2], ["car", 9.6, -2.4, 1.5708, {"c": "#b83a2e"}], ["neon", -4.4, -5.2, 0, {"text": "BAR", "w": 1.6, "h": 0.55, "y": 3.95, "bg": "#1d1d3a", "fg": "#ff5ab4", "focus": false}], ["neon", 3.9, -5.2, 0, {"text": "OPEN LATE", "w": 2.0, "h": 0.5, "y": 3.95, "bg": "#12283a", "fg": "#3ae0ff", "focus": false}]]}
  ]
 }

@@ -13,7 +13,7 @@ import { braking, cycleOf, stepOf } from "./Gait"; import { pace, sway } from ".
 import { attitudeBody, attitudeHands, freeHand, freeKey, seatLife, seatTurn, variantOf } from "./Attitudes";
 import { ENTER, ANTIC, asideKeys, changesNear, takeBack, LEAD, lineOf, LIVE, MOVE, poseKeys, SPAN, SWAPS, swing, type Key } from "./Keys";
 import { chairMove, climbLegs } from "./Moves";
-import { CLAP_W, HANDS, WHOLE, armShot, blendArm, nudgeHand, offLap, swingArm, type ArmShot, chinUp, donHat, duo, enter, holdDoor, holdOne, laughFold, stretchArm, LIE, LYING, inBed, handTo } from "./Gestures";
+import { CLAP_W, HANDS, WHOLE, armShot, blendArm, nudgeHand, offLap, swingArm, through, type ArmShot, chinUp, donHat, duo, enter, holdDoor, holdOne, laughFold, stretchArm, LIE, LYING, inBed, handTo } from "./Gestures";
 const stretch = (A: ArmP, u: ArmShot, v: ArmShot, e: number) => stretchArm(A as never, u.s + (v.s - u.s) * e, u.f + (v.f - u.f) * e);
 
 type LegP = { hip: THREE.Object3D; knee: THREE.Object3D };
@@ -293,7 +293,7 @@ function heldPose<Q extends { bt: number; fx?: number; hold?: number; holdAt?: n
     q.head.updateMatrix(); const tied = !!p.prop && BOTH_HANDS.has(p.prop);
     arms.forEach((R, i) => { const u = A.a[i], v = B.a[i], sd = side(R), a0 = withHead(A.n[i], q.head, u.hand), b0 = withHead(B.n[i], q.head, v.hand), far = a0.distanceTo(b0);
       if (tied) { R.sh.quaternion.slerpQuaternions(u.sh, v.sh, eT); R.el.quaternion.slerpQuaternions(u.el, v.el, eT); stretch(R, u, v, eT); }   // lo que lleva entre las dos manos no se le abre ni se le cierra
-      else { const w = swing(x - 0.045, 0.05 * soft, 0.13 * soft, mv + 0.07 * Math.min(1, far) + 0.2 * Math.max(0, far - 0.6)); swingArm(R, sd, u, v, a0, b0, w, swing(x - 0.015, 0, 0, mv), go ? smooth((x - mv - 0.1) / 0.24) : 1, (A.n[i]?.k ?? 0) * (B.n[i]?.k ?? 0)); }
+      else { const w = swing(x - 0.045, 0.05 * soft, 0.13 * soft, mv + 0.07 * Math.min(1, far) + 0.2 * Math.max(0, far - 0.6) + 0.26 * through(a0, b0)); swingArm(R, sd, u, v, a0, b0, w, swing(x - 0.015, 0, 0, mv), go ? smooth((x - mv - 0.1) / 0.24) : 1, (A.n[i]?.k ?? 0) * (B.n[i]?.k ?? 0)); }
       if (live > 0) { R.sh.quaternion.slerp(own[i].sh, live); R.el.quaternion.slerp(own[i].el, live); } });
     if (root.userData.seated && go && x > -ANTIC && x < SPAN) arms.forEach((R) => { const h = offLap(q, armShot(R).hand); if (h) nudgeHand(R, h); });   // sentado: la mano pasa por encima de la pierna, no a través
     if ((p as { pose?: string }).pose === "point" && VOICE.list) poke(arms, p.bt);
@@ -322,7 +322,7 @@ export function blended<Q extends { pose: string; bt: number; prop?: string; fro
       const now1 = feet(); (root.userData.legs as LegP[] | undefined ?? []).forEach((g, i) => { if (shoe[i] !== undefined && Math.abs(shoe[i] - now1[i]) > 0.01) (g.knee.userData.flat as ((a: number) => void) | undefined)?.(shoe[i] + (now1[i] - shoe[i]) * smooth((p.bt + 1 / 60) / BLEND_S)); });   // y los zapatos, con ellas
       step.forEach((k, i) => { const g = i ? st!.R : st!.L; if (k > 0.01) { g.hip.rotateX(-0.42 * k); g.knee.rotateX(0.84 * k); } });   // un pasito, y no resbalar
       hd?.updateMatrix();
-      arms.forEach((A, i) => { const sd = A.sh!.position.x < 0 ? -1 : 1, h = hd as THREE.Object3D | null, a0 = withHead(near[i], h, hands[i].hand), b0 = withHead(far[i], h, to[i].hand), T = (off ? 0.15 : 0.2) + 0.14 * Math.min(1, a0.distanceTo(b0) / 1.1); swingArm(A as never, sd, hands[i], to[i], a0, b0, swing(at - (off ? 0 : 0.03), off ? 0 : 0.05, OWN_BODY.has(p.pose) || off ? 0.04 : 0.12, T), swing(at, 0, 0, T), smooth((at - T - 0.06) / 0.22), (near[i]?.k ?? 0) * (far[i]?.k ?? 0)); });
+      arms.forEach((A, i) => { const sd = A.sh!.position.x < 0 ? -1 : 1, h = hd as THREE.Object3D | null, a0 = withHead(near[i], h, hands[i].hand), b0 = withHead(far[i], h, to[i].hand), T = (off ? 0.15 : 0.2) + 0.14 * Math.min(1, a0.distanceTo(b0) / 1.1) + 0.26 * through(a0, b0); swingArm(A as never, sd, hands[i], to[i], a0, b0, swing(at - (off ? 0 : 0.03), off ? 0 : 0.05, OWN_BODY.has(p.pose) || off ? 0.04 : 0.12, T), swing(at, 0, 0, T), smooth((at - T - 0.06) / 0.22), (near[i]?.k ?? 0) * (far[i]?.k ?? 0)); });
       if (root.userData.regrip) { const keep = arms.map((A) => onHead(armShot(A).hand)); root.userData.regrip = () => { hd!.updateMatrix(); arms.forEach((A, i) => { if (keep[i]) nudgeHand(A as never, withHead(keep[i], hd, armShot(A as never).hand)); }); }; }
       return; }
     body.forEach((o, i) => { const b = was[i], w = smooth((p.bt + 1 / 60) / (BLEND_S + BLEND_FAR * smooth((b.q.angleTo(o.quaternion) - 0.9) / 1.3))); o.quaternion.copy(b.q.slerp(o.quaternion, w)); o.position.lerpVectors(b.p, o.position.clone(), w); o.scale.lerpVectors(b.s, o.scale.clone(), w); });
