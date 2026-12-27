@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-27-broccoli-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b30fdc43e18cd5004a7d7da",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b30fdd07b4f623d9266b13b",
+      "cover_s": 2.5
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798372799/mayday/episodes/2026-12-27-broccoli-01-en/34cb2c7918915f638007.mp4"
+}
