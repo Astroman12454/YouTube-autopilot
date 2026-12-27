@@ -1,11 +1,13 @@
-{"ts": "2026-12-27T15:13:23", "event": "voice_pauses", "before_s": 56.83, "after_s": 45.7, "removed_s": 11.13, "longest_gap_s": 0.46}
-{"ts": "2026-12-27T15:13:24", "event": "voice_paced", "raw_s": 56.83, "tight_s": 45.7, "tempo": 1.1, "wps": 2.79}
-voz grabada: 41.4 s
+{"ts": "2026-12-27T17:58:37", "event": "voice_pauses", "before_s": 64.12, "after_s": 45.05, "removed_s": 19.07, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T17:58:38", "event": "voice_paced", "raw_s": 64.12, "tight_s": 45.05, "tempo": 1.1, "wps": 2.83}
+voz grabada: 40.9 s
 /tmp/f/sheet.jpg
 Revisión: 0 fotogramas · 0 errores · 0 avisos (revisa sheet.jpg: imagen y frase deben cuadrar)
 /tmp/f/hoja.jpg (2304, 1365) 24 de 24 fotogramas
-CÁMARA · 1271 fotogramas · quieta el 5.5 % (lo más largo, 1.23 s en 28.3 s) · se mueve 1.53 px por fotograma
+CÁMARA · 1256 fotogramas · quieta el 1.9 % (lo más largo, 0.5 s en 29.1 s) · se mueve 1.52 px por fotograma
 CUERPOS · 0 contactos
 CARAS · 0
 SALE O ENTRA DE GOLPE · 0
 SE NOMBRA Y NO SE VE · 0
+LETREROS CORTADOS · 1
+  23.6 s (708) «MATCHES»: 52 % fuera, 0.4 s «There's»
