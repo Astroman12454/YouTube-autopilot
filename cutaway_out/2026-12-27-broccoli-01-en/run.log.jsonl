@@ -1,0 +1,19 @@
+{"ts": "2026-12-27T11:29:55", "event": "episode_valid", "episode": "2026-12-27-broccoli-01-en", "scenes": 10, "words": 124}
+{"ts": "2026-12-27T11:29:55", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-27T11:30:21", "event": "voice_take", "who": "main", "lines": 2, "match": 0.984, "ok": true}
+{"ts": "2026-12-27T11:30:23", "event": "voice_dialogue", "turns": 3, "voices": {"cashier": "Despina"}, "secondary_voice": null}
+{"ts": "2026-12-27T11:30:23", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-27T11:30:23", "event": "voice_pauses", "before_s": 65.8, "after_s": 49.9, "removed_s": 15.89, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T11:30:24", "event": "voice_paced", "raw_s": 65.8, "tight_s": 49.9, "tempo": 1.1, "wps": 2.73}
+{"ts": "2026-12-27T11:30:26", "event": "subtitles_forced", "match": 0.976, "words": 124}
+{"ts": "2026-12-27T11:30:26", "event": "voice_acted", "duration_s": 46.85}
+{"ts": "2026-12-27T11:30:26", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-27T11:30:27", "event": "timeline", "method": "forced", "duration_s": 48.7, "cuts": [4.67, 13.37, 20.13, 22.43, 26.4, 31.4, 34.23, 38.17, 42.3]}
+{"ts": "2026-12-27T11:30:27", "event": "mouth", "shapes": 14, "accents": 49}
+{"ts": "2026-12-27T11:30:28", "event": "comedy_music", "ok": true, "tunes": [[0.0, "tango"]], "stings": [[47.95, "boton"]]}
+{"ts": "2026-12-27T11:30:28", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-27T11:50:42", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 0.6}
+{"ts": "2026-12-27T11:52:49", "event": "rehearsal", "seconds": 127.7, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 10.2}
+{"ts": "2026-12-27T11:54:36", "event": "repair", "checked": 20, "fixed": [35.5], "seconds": 234.1}
+{"ts": "2026-12-27T11:54:46", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 122, "covered": 1, "worst_db": 5.6, "now_db": 7.0}, "far": [], "echo": ["hall", "small"]}
+{"ts": "2026-12-27T11:56:44", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 13 (objetivo <= 12)", "color: color 11 (bien: 12–99) de 16.0 a 18.0 s", "color: sombras grises de 41.0 a 42.5 s"], "motion": {"any_moving_pct": 88.9, "local_moving_pct": 86.0, "dead_pct": 11.1, "longest_dead_s": 0.37, "moving_area_pct": 11.9, "composition_change_s": 2.7, "hard_cuts": 13}, "color": {"claridad": 61.7, "contraste": 23.0, "negro %": 1.2, "quemado %": 0.9, "color": 18.4, "sombra": 9.1}, "duration_s": 48.7, "lufs": -14.0, "size_mb": 30.7, "flashes": [], "redrawn": [35.5]}

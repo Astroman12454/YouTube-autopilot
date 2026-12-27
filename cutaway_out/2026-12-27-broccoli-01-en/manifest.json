@@ -1,0 +1,106 @@
+{
+  "episode_id": "2026-12-27-broccoli-01-en",
+  "title": "The Barista Spelled My Name Broccoli",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.976,
+  "duration_s": 48.7,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.67
+    },
+    {
+      "id": "s2",
+      "start_s": 4.67,
+      "seconds": 8.7
+    },
+    {
+      "id": "s3",
+      "start_s": 13.37,
+      "seconds": 6.77
+    },
+    {
+      "id": "s4",
+      "start_s": 20.13,
+      "seconds": 2.3
+    },
+    {
+      "id": "s5",
+      "start_s": 22.43,
+      "seconds": 3.97
+    },
+    {
+      "id": "s6",
+      "start_s": 26.4,
+      "seconds": 5.0
+    },
+    {
+      "id": "s7",
+      "start_s": 31.4,
+      "seconds": 2.83
+    },
+    {
+      "id": "s8",
+      "start_s": 34.23,
+      "seconds": 3.93
+    },
+    {
+      "id": "s9",
+      "start_s": 38.17,
+      "seconds": 4.13
+    },
+    {
+      "id": "s10",
+      "start_s": 42.3,
+      "seconds": 6.4
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 13 (objetivo <= 12)",
+      "color: color 11 (bien: 12–99) de 16.0 a 18.0 s",
+      "color: sombras grises de 41.0 a 42.5 s"
+    ],
+    "motion": {
+      "any_moving_pct": 88.9,
+      "local_moving_pct": 86.0,
+      "dead_pct": 11.1,
+      "longest_dead_s": 0.37,
+      "moving_area_pct": 11.9,
+      "composition_change_s": 2.7,
+      "hard_cuts": 13
+    },
+    "color": {
+      "claridad": 61.7,
+      "contraste": 23.0,
+      "negro %": 1.2,
+      "quemado %": 0.9,
+      "color": 18.4,
+      "sombra": 9.1
+    },
+    "duration_s": 48.7,
+    "lufs": -14.0,
+    "size_mb": 30.7,
+    "flashes": [],
+    "redrawn": [
+      35.5
+    ]
+  },
+  "commit": "7ad1f05c1fca8a9778c9441d7ba0a172b7283761",
+  "audio_sync": {
+    "cuts": 9,
+    "on_beat_pct": 66.7,
+    "median_offset_ms": 58
+  }
+}
