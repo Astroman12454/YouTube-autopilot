@@ -1907,6 +1907,139 @@
         }
       },
       "note": "Producción automática (GitHub) 20:30. QA superado (55.57 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2026-12-27-broccoli-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52101707139,
+      "render": {
+        "qa": "passed",
+        "duration_s": 48.7,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 66.7
+      },
+      "scheduled_at": null,
+      "published": {
+        "mode": "now",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": null,
+        "publish_run": 52105141272
+      },
+      "note": "Producción automática (GitHub) 13:00. QA superado (48.7 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-27-still-watching-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52101718727,
+      "render": {
+        "qa": "passed",
+        "duration_s": 47.0,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 100.0
+      },
+      "scheduled_at": "2026-12-27T15:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-27T13:58:59.000Z",
+        "publish_run": 52105440329
+      },
+      "note": "Producción automática (GitHub) 15:00. QA superado (47.0 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-27-happy-birthday-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52101728967,
+      "render": {
+        "qa": "passed",
+        "duration_s": 45.2,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 90.0
+      },
+      "scheduled_at": "2026-12-27T17:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-27T15:59:06.000Z",
+        "publish_run": 52105327966
+      },
+      "note": "Producción automática (GitHub) 17:00. QA superado (45.2 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-27-fake-phone-call-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52101994281,
+      "render": {
+        "qa": "passed",
+        "duration_s": 46.73,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 90.9
+      },
+      "scheduled_at": "2026-12-27T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-27T16:58:41.000Z",
+        "publish_run": 52105515727
+      },
+      "note": "Producción automática (GitHub) 18:00. QA superado (46.73 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2026-12-27-why-am-i-in-the-kitchen-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52102010200,
+      "render": {
+        "qa": "passed",
+        "duration_s": 48.97,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 66.7
+      },
+      "scheduled_at": "2026-12-27T20:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-27T19:29:08.000Z",
+        "publish_run": 52105922077
+      },
+      "note": "Producción automática (GitHub) 20:30. QA superado (48.97 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
   ]
 }
