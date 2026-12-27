@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-27-you-too-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b310acabdeb193644b3d58b",
+      "cover_s": 2.45
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b310aca7b4f623d926c3cbc",
+      "cover_s": 2.45
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b310acbcd21efd2628dad16",
+      "cover_s": 2.45
+    }
+  },
+  "due_at": "2026-12-27T21:57:35.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798376136/mayday/episodes/2026-12-27-you-too-01-en/e31d7bdc1d67190e8fe9.mp4"
+}
