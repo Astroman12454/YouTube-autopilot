@@ -169,6 +169,9 @@ def empty_frames(video: Path, tl: dict, fps: int = 30) -> list[str]:
             sc = next((x for x in tl["scenes"] if x["id"] == sid), None)
             if not sc or not _toon(sc["visual"]):
                 continue
+            on = [b for b in sc["visual"].get("beats") or [] if float(b.get("at") or 0) <= (f - sc["start"]) / fps + 1e-6]
+            if on and on[-1].get("insert") not in (None, False, "actor"):   # de cerca, lo liso es la propia cosa: una hoja, un cartel, una pantalla (el sermón de «La barbacoa», 27-12-2026)
+                continue
             jpg = Path(tmp) / f"{f}.jpg"
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{f / fps:.3f}", "-i", str(video), "-frames:v", "1", str(jpg)], check=False)
             if jpg.exists() and (e := empty_area(Image.open(jpg))) >= EMPTY_BLOCK:

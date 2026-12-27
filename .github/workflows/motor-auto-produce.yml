@@ -55,6 +55,11 @@ jobs:
           python -m cutaway.engine.shotsheet "${{ inputs.episode }}" --check
       - name: Hora de salida válida
         run: python publisher/auto_produce.py slot "${{ inputs.slot }}"
+      - name: Ficha de publicación escrita y en regla
+        run: |   # 27-12-2026: once vídeos bien renderizados se quedaron sin publicar: la ficha no existía y solo se miraba al final
+          F="episodes/releases/$(basename "${{ inputs.episode }}" .json).json"
+          [ -f "$F" ] || { echo "::error::falta la ficha $F (título, textos y etiquetas): escríbela en el mismo commit que el guion"; exit 1; }
+          python -c "import sys; from cutaway.engine.release_rules import check_file; e = check_file('$F'); print(e or 'ficha en regla'); sys.exit(bool(e))"
 
   render:
     needs: check

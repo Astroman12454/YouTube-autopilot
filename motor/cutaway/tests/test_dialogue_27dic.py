@@ -55,3 +55,27 @@ def test_when_the_words_do_not_match_it_gives_up(tmp_path):
 
     assert D.one_take_per_voice(runs, tmp_path / "v.wav", say, lambda ws, wav: ([(0, 1, w) for w in ws], 0.4), str.split, Log()) is None
     assert D.one_take_per_voice(runs[:2], tmp_path / "v.wav", say, None, str.split, Log()) is None   # cada voz, un turno: nada que ahorrar
+
+
+def test_waits_what_google_asks_when_the_limit_is_per_minute(monkeypatch):
+    """27-12-2026: con 15 s de espera para un límite de un minuto, el modelo se daba por agotado y se repetían todas las voces con el otro: sin cupo."""
+    from video_engine import voice
+    minute = "interactions: Error code: 429 - Rate limit exceeded for model x (limit: 3 requests per minute on Free Tier). Please retry in 56s | generateContent: HTTP Error 429"
+    day = "Error code: 429 - Rate limit exceeded for model x (limit: 10 requests per day on Free Tier). Please retry in 19h53m28s"
+    waits = []; monkeypatch.setattr("time.sleep", waits.append); monkeypatch.setattr(voice, "_EXHAUSTED", set())
+    log = type("L", (), {"log": lambda *a, **k: None})()
+
+    def fails(n, msg):
+        left = [n]
+        def fn():
+            if left[0]:
+                left[0] -= 1; raise RuntimeError(msg)
+            return "ok"
+        return fn
+    assert voice._with_rate_retry(fails(2, minute), log, "x") == "ok" and waits == [59.0, 59.0] and not voice._EXHAUSTED
+    waits.clear(); assert voice._with_rate_retry(fails(1, day), log, "x") == "ok" and waits == [61.0]
+    waits.clear()
+    try:
+        voice._with_rate_retry(fails(99, day), log, "x"); raise AssertionError("debía rendirse")
+    except RuntimeError:
+        assert waits == [61.0] and voice._EXHAUSTED == {"x"}   # el cupo del día no vuelve esperando

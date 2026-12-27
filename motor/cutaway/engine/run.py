@@ -658,7 +658,8 @@ def finish(st: dict, out: Path, log: RunLogger, frames: str | None = None, do_re
         mix(silent, voice_wav, music_wav, final, dur_s, sfx_wav, lead_s=tl["lead_s"], music_lufs=music_level(ep), audio=audio)
         (out / "mix.wav").unlink(missing_ok=True)   # 10 MB que ya van dentro del vídeo: que no acaben en la rama `renders`
         silent.unlink(missing_ok=True)
-        report = qa.check(final, tl["duration_s"] if not frames else None, engine, method, "humor" if ep.get("format") == "humor" else ep.get("style", "cutaway"))
+        from cutaway.engine import motion_qa
+        report = qa.check(final, tl["duration_s"] if not frames else None, engine, method, "humor" if ep.get("format") == "humor" else ep.get("style", "cutaway"), still=motion_qa.still_windows(tl, FPS))
         report["warnings"] = [*report.get("warnings", []), *(rehearsal.result() if rehearsal else [])]
         if ep.get("format") == "humor" and not frames:   # 18-12-2026: media pantalla de pared lisa (avión de los reposabrazos) bloquea
             from cutaway.engine import review

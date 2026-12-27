@@ -64,7 +64,22 @@ def _struct_cuts(path: str, thr: float = 18.0, ratio: float = 5.0) -> list[int]:
     return out
 
 
-def measure(path: str) -> dict:
+STILL_KEYS = ("photo", "freeze", "tbc")   # lo que congela la imagen a propósito
+
+
+def still_windows(tl: dict, fps: int = 30) -> list[tuple[float, float]]:
+    """Segundos (inicio, fin) de los planos que son una imagen quieta a propósito: la foto que sale con destello, el congelado y el «TO BE CONTINUED».
+    27-12-2026: la foto de familia de «La barbacoa» se mira 1,03 s y el control (0,9 s) tiró el vídeo."""
+    out = []
+    for s in tl.get("scenes") or []:
+        beats = (s.get("visual") or {}).get("beats") or []; t0 = s["start"] / fps; end = t0 + s["frames"] / fps
+        for i, b in enumerate(beats):
+            if any(b.get(k) for k in STILL_KEYS):
+                out.append((round(t0 + float(b.get("at") or 0), 2), round(t0 + float(beats[i + 1].get("at") or 0) if i + 1 < len(beats) else end, 2)))
+    return out
+
+
+def measure(path: str, still: list | None = None) -> dict:
     import cv2
     W, H = 180, 320
     ys, xs = np.mgrid[4:H - 4:6, 4:W - 4:6]
@@ -95,7 +110,8 @@ def measure(path: str) -> dict:
         return {}
     dead = (cam <= 0.08) & (loc <= 0.01)
     runs, r = [0], 0
-    for x in dead:
+    for i, x in enumerate(dead):
+        x = x and not any(a <= (i + 1) / FPS <= b for a, b in still or [])
         r = r + 1 if x else 0; runs.append(r)
     # cambios de composición (cortes + fundidos + barridos) por histograma de color
     V = np.array([f for f in _frames(path, 36, 64, "rgb24", 3)], np.float32)

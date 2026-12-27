@@ -47,7 +47,12 @@ def is_tiled(g) -> bool:
     # destello, cielo) no es un fallo: el 20-12-2026 la transición «blink» (negro con el reloj arriba) tumbó un vídeo bueno de Earl dos veces.
     if min(float(g[i * h:(i + 1) * h].std()) for i in range(3)) < 4:
         return False
-    return float(np.abs(g[0:h] - g[h:2 * h]).mean()) < 4 and float(np.abs(g[h:2 * h] - g[2 * h:3 * h]).mean()) < 4
+    if not (float(np.abs(g[0:h] - g[h:2 * h]).mean()) < 4 and float(np.abs(g[h:2 * h] - g[2 * h:3 * h]).mean()) < 4):
+        return False
+    # La franja repetida lleva el MISMO dibujo en el mismo sitio. Un color plano con cuatro brillos sueltos (el chorreo de mostaza entre dos escenas, 27-12-2026)
+    # casi no difiere de una franja a otra, pero los brillos no coinciden: tumbó «La barbacoa», que estaba bien.
+    b = [g[i * h:(i + 1) * h].astype(float).ravel() for i in range(3)]; b = [x - x.mean() for x in b]
+    return min(float((p * q).sum() / max(1e-6, np.linalg.norm(p) * np.linalg.norm(q))) for p, q in ((b[0], b[1]), (b[1], b[2]))) > 0.5
 
 
 def broken_frames(path: Path) -> list[int]:
@@ -100,7 +105,8 @@ def second_opinion(path: Path, frames: list[int]) -> tuple[bool, str]:
 MIN_S_HUMOR = 11
 
 
-def check(path: Path, expected_s: float | None, voice_engine: str, alignment: str, style: str = "cutaway") -> dict:
+def check(path: Path, expected_s: float | None, voice_engine: str, alignment: str, style: str = "cutaway", still: list | None = None) -> dict:
+    """`still`: tramos (inicio, fin) en segundos quietos A PROPÓSITO, una foto o una imagen congelada (motion_qa.still_windows): no cuentan como fallo."""
     info = _probe(path)
     v = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
     a = next((s for s in info["streams"] if s["codec_type"] == "audio"), None)
@@ -140,7 +146,7 @@ def check(path: Path, expected_s: float | None, voice_engine: str, alignment: st
     motion = {}
     try:   # control de movimiento: el ritmo de planos BLOQUEA (Luis, 2-12-2026: «que no vuelva a pasar»); lo demás avisa
         from . import motion_qa
-        motion = motion_qa.measure(str(path))
+        motion = motion_qa.measure(str(path), still)
         for name, v, op, tgt, ok in motion_qa.verdict(motion, style):
             if not ok:
                 blocking = style != "infographic" and any(k in name for k in ("cambio de composición", "tramo quieto"))

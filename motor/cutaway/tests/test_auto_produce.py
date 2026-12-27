@@ -50,3 +50,12 @@ def test_confirm_failure_stops_checking(produced):
     sent, e = ap.confirm("e", {"youtube": {"status": "error", "error": {"message": "limit"}}})
     assert not sent and e["status"] == "publish_failed"
     assert ap.due_unconfirmed(datetime(2026, 12, 14, 19, 0, tzinfo=timezone.utc)) == []
+
+
+def test_the_release_sheet_is_checked_before_rendering():
+    """27-12-2026: once vídeos renderizados y sin publicar porque faltaba episodes/releases/<id>.json y solo se miraba al publicar."""
+    from pathlib import Path
+    wf = [p for p in (Path(__file__).resolve().parents[2] / ".github/workflows/auto-produce.yml", Path(__file__).resolve().parents[3] / ".github/workflows/motor-auto-produce.yml") if p.exists()]
+    for p in wf:
+        s = p.read_text(encoding="utf-8")
+        assert "falta la ficha" in s and s.index("falta la ficha") < s.index("  render:\n")

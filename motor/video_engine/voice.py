@@ -6,6 +6,7 @@ NO probado aún con la clave real.
 from __future__ import annotations
 
 import base64
+import re
 import shutil
 import subprocess
 import wave
@@ -218,24 +219,43 @@ def _is_quota(err: Exception) -> bool:
     return any(k in msg for k in ("429", "RESOURCE_EXHAUSTED", "quota", "sin respuesta en"))
 
 
+RATE_TRIES = 4   # esperas como mucho por petición
+
+
+def _rate_wait(err: Exception, tries: int) -> float | None:
+    """Segundos que conviene esperar antes de repetir; None = no merece la pena. Google lo dice en el propio error:
+    «limit: 3 requests per minute… retry in 56s» se arregla esperando; «10 requests per day… retry in 19h» no (se prueba una vez más al minuto: la
+    otra vía de la API lleva su propia cuenta). 27-12-2026: con 15 s de espera para un límite de un minuto se daba el modelo por agotado y se volvían a
+    pedir todas las voces al otro: dos vídeos a la vez gastaron el cupo del día y «Igualmente» se quedó sin voz."""
+    m = str(err)
+    if "per day" in m:
+        return 61.0 if tries == 0 else None
+    x = re.search(r"retry in (?:(\d+)m)?(\d+(?:\.\d+)?)s", m)
+    if x:
+        w = 60 * int(x.group(1) or 0) + float(x.group(2)) + 3
+        return w if w <= 95 and tries < RATE_TRIES else None
+    return 15.0 if tries == 0 else (61.0 if tries < 3 else None)
+
+
 def _with_rate_retry(fn, log, model: str):
-    """Un único reintento corto ante 429; si persiste, el modelo se marca agotado para toda la ejecución."""
+    """Repite ante un 429 esperando lo que pide Google; si no se arregla, el modelo se marca agotado para toda la ejecución."""
     import time
 
-    try:
-        return fn()
-    except Exception as err:  # noqa: BLE001
-        if not _is_quota(err):
-            raise
-        log.log("voice_rate_limited", model=model, wait_s=15, error=str(err)[:200])
-        time.sleep(15)
+    tries = 0
+    while True:
         try:
             return fn()
-        except Exception as err2:  # noqa: BLE001
-            if _is_quota(err2):
+        except Exception as err:  # noqa: BLE001
+            if not _is_quota(err):
+                raise
+            wait = _rate_wait(err, tries)
+            if wait is None:
                 _EXHAUSTED.add(model)
                 log.log("voice_model_exhausted", model=model)
-            raise
+                raise
+            tries += 1
+            log.log("voice_rate_limited", model=model, wait_s=round(wait), error=str(err)[:200])
+            time.sleep(wait)
 
 
 def synthesize(sb: dict, cfg: dict, dest: Path, allow_fallback: bool, log,

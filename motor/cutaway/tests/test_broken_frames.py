@@ -35,3 +35,13 @@ def test_second_opinion_only_frees_when_gemini_says_normal(monkeypatch):
     assert qa.second_opinion(Path("x.mp4"), [1, 2, 3, 4])[0] is True   # una racha: se rechaza sin preguntar
     monkeypatch.setattr(free_ai, "disponibles", lambda: [])
     assert qa.second_opinion(Path("x.mp4"), [644])[0] is True          # sin Gemini: como siempre
+
+
+def test_smooth_transition_with_a_few_shines_is_not_broken():
+    """27-12-2026: el chorreo de mostaza entre dos escenas (color plano y cuatro brillos sueltos) tumbó «La barbacoa», que estaba bien."""
+    g = np.full((192, 108), 180, dtype=np.uint8)
+    for x, y in ((20, 14), (34, 26), (52, 8), (74, 60), (16, 70), (90, 48), (40, 88), (66, 100), (84, 82)):
+        g[y:y + 16, x:x + 3] = 235
+    assert not is_tiled(g)
+    strip = np.random.default_rng(3).integers(60, 200, (38, 108)).astype(np.uint8)
+    assert is_tiled(np.vstack([strip, strip, strip, strip, strip, strip[:2]]))   # la franja repetida de verdad sigue saltando
