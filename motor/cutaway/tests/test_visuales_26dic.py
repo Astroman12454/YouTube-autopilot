@@ -49,7 +49,7 @@ const c = new THREE.PerspectiveCamera(30, 9 / 16, 0.1, 900); c.position.set(0, 1
     x0, y0, x1, y1 = d["rect"]
     assert x0 < 540 < x1 and y1 - y0 > 300
     t = src("Toon3D.tsx")
-    assert "placeFore(b.s, c, PRE_CAM, shotKey" in t and "standRect(w1.X, w1.Z, PRE_CAM" in t and t.index("PRE_CAM.copy(c, false)") < t.index("const boomShake") < t.index("placeFore(b.s, c, PRE_CAM")
+    assert "placeFore(b.s, c, PRE_CAM, stKey" in t and "const stKey = stS ? `${shotKey}|${stS.step.n}` : shotKey" in t and "standRect(w1.X, w1.Z, PRE_CAM" in t and t.index("PRE_CAM.copy(c, false)") < t.index("const boomShake") < t.index("placeFore(b.s, c, PRE_CAM")
 
 
 @needs_node

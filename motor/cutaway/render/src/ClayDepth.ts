@@ -22,7 +22,7 @@ const lights: Record<string, Light[]> = {
 export function studioUniforms(texture: THREE.DepthTexture) {
   return {
     depthMap: {value: texture}, toWorld: {value: new THREE.Matrix4()},
-    tidy: {value: 0}, spots: {value: Array.from({length: SPOTS_N}, () => new THREE.Vector4(0, 0, 0, 0))}, calm: {value: new THREE.Vector2(0, 0)}, focusD: {value: 8},
+    tidy: {value: 0}, spots: {value: Array.from({length: SPOTS_N}, () => new THREE.Vector4(0, 0, 0, 0))}, calm: {value: new THREE.Vector2(0, 0)}, focusD: {value: 8}, dusk: {value: 0},
     eye: {value: new THREE.Vector3()}, roomLimits: {value: new THREE.Vector4()}, haze: {value: new THREE.Color()},
     marks: {value: Array.from({length: 3}, () => new THREE.Vector2())},
     bulbs: {value: [new THREE.Vector4(), new THREE.Vector4()]},
@@ -57,7 +57,7 @@ uniform vec3 eye;
 uniform vec2 marks[3];
 uniform vec4 bulbs[2];
 uniform vec3 colors[2];
-uniform float tidy; uniform vec4 spots[${SPOTS_N}]; uniform vec2 calm; uniform float focusD;
+uniform float tidy; uniform vec4 spots[${SPOTS_N}]; uniform vec2 calm; uniform float focusD; uniform float dusk;
 float id0 = 0.;   // de quién es este punto (Cel.ts); lo pone main()
 
 // Este píxel, calculado una sola vez al empezar (24-12-2026) y usado por la tinta, el desenfoque y la luz de estudio:
@@ -95,6 +95,8 @@ vec3 spill(vec3 p, vec4 bulb, vec3 tint) {
   return tint * falloff * falloff;
 }
 vec3 studio(vec3 rgb) {
+  // fiesta o concierto: se apaga el sitio, no la gente (27-12-2026: era un velo morado delante de la camara y las caras salian marrones); las luces encendidas, tampoco
+  if (dusk > 0. && !(id0 > 0.5 && id0 < 1.)) rgb = mix(rgb, vec3(0.026, 0.014, 0.075), dusk * (id0 > 1.99 ? 0. : id0 > 1.49 ? 0.4 : 1.));
   if (dep0 >= 1.) return rgb;
   vec3 p = p0;
   vec3 lit = rgb;

@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { slab, softShape } from "./Cars";
 import { bedTuck } from "./Pieces8";
+import { has } from "./upgrades";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -68,7 +69,7 @@ export function dumbbellRack(k: O, g: O) {
 export function podium(A: O, k: O, g: O, c: number, text?: string, bg?: string) {
   cut(k, g, [[-0.33, 0.06, 0.02], [0.33, 0.06, 0.02], [0.36, 1.1, 0.02], [-0.36, 1.1, 0.02]], 0.46, c, 0, 0, 0, 0.02, 0.03); k.box(0.78, 0.09, 0.54, tint(c, 0.72), 0, 0.045, 0, 0.02, g); k.box(0.78, 0.055, 0.54, tint(c, 0.72), 0, 1.1, 0, 0.018, g);
   const top = k.box(0.82, 0.06, 0.52, tint(c, 1.18), 0, 1.185, -0.01, 0.018, g); top.rotation.x = 0.17; const pp = k.box(0.3, 0.008, 0.24, 0xffffff, 0, 1.225, -0.05, 0.003, g); pp.rotation.x = 0.17; k.box(0.8, 0.05, 0.035, tint(c, 0.72), 0, 1.165, 0.245, 0.012, g);
-  if (text) { k.box(0.64, 0.25, 0.02, GOLD, 0, 0.8, 0.236, 0.02, g); tag(A, k, g, [text], 0.58, 0.19, bg ?? "#1d3a6a", "#ffffff", 0, 0.8, 0.249); } else k.box(0.5, 0.36, 0.02, tint(c, 1.12), 0, 0.78, 0.236, 0.03, g); k.box(0.5, 0.3, 0.02, tint(c, 0.84), 0, 0.34, 0.236, 0.03, g); k.box(0.42, 0.22, 0.02, tint(c, 1.1), 0, 0.34, 0.243, 0.025, g);
+  if (text) { const q = has("clean_frame") ? k.group(0, 0, 0, g) : g; if (q !== g) q.userData.tag = true;   /* placa y marco, juntos: enteros o fuera («…ASS OF '26» cortado por el borde, 27-12-2026) */ k.box(0.64, 0.25, 0.02, GOLD, 0, 0.8, 0.236, 0.02, q); tag(A, k, q, [text], 0.58, 0.19, bg ?? "#1d3a6a", "#ffffff", 0, 0.8, 0.249); } else k.box(0.5, 0.36, 0.02, tint(c, 1.12), 0, 0.78, 0.236, 0.03, g); k.box(0.5, 0.3, 0.02, tint(c, 0.84), 0, 0.34, 0.236, 0.03, g); k.box(0.42, 0.22, 0.02, tint(c, 1.1), 0, 0.34, 0.243, 0.025, g);
   [-1, 1].forEach((s) => { pipe(k, g, [[s * 0.16, 1.2, -0.16], [s * 0.17, 1.33, -0.16], [s * 0.12, 1.45, -0.12], [s * 0.05, 1.5, -0.1]], 0.011, INK, 14, 0.008); const m = k.mesh(new THREE.CapsuleGeometry(0.027, 0.035, 6, 14), 0x3a3d48, s * 0.03, 1.51, -0.095, 0.012, g) as THREE.Mesh; m.rotation.z = PI / 2 - s * 0.2; });
 }
 /** Estrado del juez: frente con cuarterones, moldura, balanza dorada, placa con su nombre, taco del mazo y sillón de respaldo alto. */
@@ -125,8 +126,8 @@ export function flowerStand(k: O, g: O) {
   const C = [0xff7aa8, 0xffffff, 0xff3a6a, 0xffd0e4, 0xc88aff]; [[0, 0.86, 0.02, 0.1], [-0.13, 0.78, 0.07, 0.09], [0.13, 0.79, 0.06, 0.09], [-0.05, 0.73, 0.16, 0.09], [0.08, 0.71, 0.16, 0.085], [-0.17, 0.68, 0.1, 0.075], [0.18, 0.68, 0.11, 0.075], [-0.1, 0.82, -0.09, 0.085], [0.1, 0.83, -0.08, 0.085]].forEach(([x, y, z, s], i) => bloom(k, g, x, y, z, s, C[i % 5], 0.5 + z * 3.4, Math.atan2(x, z + 0.12)));
 }
 /** Ataúd: tapa de dos aguas, molduras, asas doradas, cojín y corona de flores encima, sobre dos caballetes con paño. */
-export function coffin(k: O, g: O) {
-  const W = 0x7a4422; [-0.62, 0.62].forEach((x) => { cut(k, g, [[-0.4, 0, 0.02], [0.4, 0, 0.02], [0.34, 0.58, 0.03], [-0.34, 0.58, 0.03]], 0.5, 0x2c2f3a, x, 0, 0, 0.03, 0.025); });
+export function coffin(k: O, g0: O) {   // 27-12-2026: 28 cm más bajo; el cura solo asomaba los ojos por encima de las flores
+  const LOW = 0.28, g = k.group(0, -LOW, 0, g0), W = 0x7a4422; [-0.62, 0.62].forEach((x) => { cut(k, g, [[-0.4, LOW, 0.02], [0.4, LOW, 0.02], [0.34, 0.58, 0.03], [-0.34, 0.58, 0.03]], 0.5, 0x2c2f3a, x, 0, 0, 0.03, 0.025); });
   cut(k, g, [[-0.96, 0.6, 0.05], [0.96, 0.6, 0.05], [1.05, 1.04, 0.05], [-1.05, 1.04, 0.05]], 0.7, W, 0, 0, 0, 0.04, 0.035); k.box(2.16, 0.055, 0.78, tint(W, 1.35), 0, 1.05, 0, 0.02, g); k.box(1.98, 0.05, 0.74, tint(W, 0.7), 0, 0.62, 0, 0.015, g); cut(k, g, [[-0.36, 0, 0.03], [0.36, 0, 0.03], [0.24, 0.13, 0.05], [-0.24, 0.13, 0.05]], 2.04, tint(W, 1.12), 0, 1.075, 0, 0.03, 0.03).rotation.y = PI / 2;
   [-0.68, 0, 0.68].forEach((x) => { [-0.13, 0.13].forEach((d) => k.ball(0.032, GOLD, x + d, 0.84, 0.375, g)); pipe(k, g, [[x - 0.13, 0.84, 0.38], [x - 0.1, 0.78, 0.42], [x + 0.1, 0.78, 0.42], [x + 0.13, 0.84, 0.38]], 0.018, GOLD, 16, 0.01); });
   const C = [0xffffff, 0xff7aa8, 0xffffff, 0xff3a6a, 0xffd0e4]; for (let i = 0; i < 12; i++) { const a = (i / 12) * PI * 2; bloom(k, g, Math.cos(a) * 0.36, 1.23 + 0.02 * (i % 2), Math.sin(a) * 0.16, 0.085, C[i % 5], 0.25, a); } for (let i = 0; i < 10; i++) { const a = (i / 10) * PI * 2 + 0.2, l = k.mesh(new THREE.SphereGeometry(1, 10, 8), 0x2e8b3a, Math.cos(a) * 0.46, 1.215, Math.sin(a) * 0.23, 0.01, g) as THREE.Mesh; l.scale.set(0.1, 0.02, 0.045); l.rotation.y = -a; }

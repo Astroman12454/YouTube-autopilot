@@ -94,6 +94,10 @@ export function saccade(bt: number, seed = 0): { x: number; y: number } {
 /** Dormido (24-12-2026): con las zetas y tumbado, los ojos se quedaban abiertos de par en par. Lo pone Toon3D justo antes de su pose. */
 let ASLEEP = false;
 export const setAsleep = (v: boolean) => { ASLEEP = v; };
+export const isAsleep = () => ASLEEP;
+/** La cara se ha girado hacia el público `a` radianes menos de lo que mira el cuerpo (Cheat.ts): las pupilas se van a ese lado, que es donde está el otro. */
+let SIDE = 0;
+export const sideLook = (a: number) => { SIDE = a; };
 /** Los ojos se anticipan al brazo y vuelven al público. Sin estado entre fotogramas. */
 export function gaze({ pose, mood, bt, fx }: Cue, t: number) {
   if (ASLEEP) return { x: 0, y: 2, aperture: 1 - ease((bt - 0.55) / 0.35), iris: 14, lift: 0 };
@@ -152,7 +156,7 @@ function browStroke(c: CanvasRenderingContext2D, eyes: Eyes, k = 1) {
 
 /** Textura sobre el relieve. El recorte del párpado conserva redondos iris y reflejos al cerrar. */
 export function drawEyes(c: CanvasRenderingContext2D, eyes: Eyes, p: Cue, t: number, speech: number) {
-  const { mood } = p, { x, y, aperture, iris, lift } = gaze(p, t);
+  const { mood } = p, { x: x0, y, aperture, iris, lift } = gaze(p, t), x = SIDE ? Math.max(-11, Math.min(11, x0 + 17 * SIDE)) : x0;
   const fear = mood === "scared" || mood === "shock";
   const pop = fear && has("cartoon_face") ? 1 + 0.14 * Math.max(0, Math.sin(t * 13)) : 1;
   const act = has("cel_look") && !ASLEEP ? ACT(p, t) : null, wide = act?.wide ?? 0;

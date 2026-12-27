@@ -93,6 +93,6 @@ def test_la_sorpresa_no_se_destripa():
 
 def test_la_mano_va_al_hombro_del_otro():
     t, g = (SRC / "Toon3D.tsx").read_text(encoding="utf-8"), (SRC / "Gestures.ts").read_text(encoding="utf-8")
-    assert t.count("shoulderOf(actor.root)") == 2 and "sh: e2?.root.userData.shY" in t and "sh + 0.05" in g
+    assert t.count("shoulderOf(actor.root)") == 2 and "sh: e2?.root.userData.shY" in t and 'sh + (has("clean_frame") ? -0.02 : 0.05)' in g
     assert '"sunhat"' in (SRC / "Cartoon.ts").read_text(encoding="utf-8").split("CROWNED = new Set(")[1][:240] and (SRC / "Hair.ts").read_text(encoding="utf-8").count("userData.crownHair =") == 2
 

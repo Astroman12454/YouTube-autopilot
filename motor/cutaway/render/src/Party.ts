@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { has } from "./upgrades";
 
 /** Luces de fiesta (19-12-2026, «gráficos al máximo» para los vídeos de fiesta, boda, discoteca, concierto…). Campo del beat:
  *  `"lights": "party"` → 4 focos de colores que barren la sala desde arriba con su charco de luz en el suelo, bola de espejos
@@ -56,6 +57,12 @@ export function buildParty() {
   const sparks = new THREE.Points(g, add(new THREE.PointsMaterial({ size: 0.11, map: poolTex, vertexColors: true, opacity: 0.9 })));
   sparks.frustumCulled = false; sparks.renderOrder = 5; root.add(sparks);
 
+  // en la calle no hay techo del que colgar una bola (27-12-2026: colgaba de un hilo que se perdía en el cielo): dos postes detrás de la gente y una guirnalda de bombillas de colores
+  const yard = new THREE.Group(), WIRE = 0x3a3e4a, HANG = [[-2.5, 3.25], [0, 2.95], [2.5, 3.25]] as const, bulbs: THREE.Mesh[] = []; yard.visible = false; root.add(yard);
+  { const toon = (c: number, e = 0) => new THREE.MeshToonMaterial({ color: c, emissive: c, emissiveIntensity: e }); [-2.5, 2.5].forEach((x) => { const q = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, 3.35, 14), toon(WIRE)); q.position.set(x, 1.675, 0); yard.add(q); });
+    for (const lane of [0, 1]) { const at = (u: number) => new THREE.Vector3(-2.5 + 5 * u, HANG[0][1] - lane * 0.02 - (0.42 + 0.2 * lane) * 4 * u * (1 - u), lane * 0.5), L = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 17 }, (_, i) => at(i / 16))), 48, 0.013, 6), toon(WIRE)); yard.add(L);
+      for (let i = 0; i < 11; i++) { const p = at((i + 0.5 + 0.25 * lane) / 11.5), b = new THREE.Mesh(new THREE.SphereGeometry(0.075, 18, 14), toon(COLORS[(i + lane * 2) % COLORS.length], 0.75)); b.position.copy(p).add(new THREE.Vector3(0, -0.095, 0)); b.scale.set(1, 1.2, 1); const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.036, 0.05, 12), toon(WIRE)); cap.position.copy(p).add(new THREE.Vector3(0, -0.02, 0)); yard.add(b, cap); bulbs.push(b); } } }
+
   /** cx, cz: dónde está el protagonista (los focos barren a su alrededor); top: altura del techo (o 7 m fuera). */
   const update = (s: THREE.Scene, on: boolean, t: number, cx: number, cz: number, top: number, roomR: number, cam?: THREE.Camera, indoor = true) => {
     if (!root.parent) s.add(root);
@@ -64,8 +71,8 @@ export function buildParty() {
     s.traverse((o) => {   // bajar y teñir la luz del sitio (Atmos la restaura en el siguiente fotograma)
       const l = o as THREE.Light;
       if (!l.isLight) return;
-      l.intensity *= (l as THREE.HemisphereLight).isHemisphereLight || (l as THREE.AmbientLight).isAmbientLight ? 0.42 : 0.45;
-      l.color.lerp(new THREE.Color(0x8a6cff), 0.35);
+      const T = has("clean_frame"); l.intensity *= T ? 0.72 : (l as THREE.HemisphereLight).isHemisphereLight || (l as THREE.AmbientLight).isAmbientLight ? 0.42 : 0.45;   // con el sitio ya apagado aparte, la luz de la gente baja menos
+      l.color.lerp(new THREE.Color(0x8a6cff), T ? 0.24 : 0.35);
     });
     const yTop = top - 0.25;
     beams.forEach(({ m, pool, lamp }, i) => {
@@ -81,10 +88,12 @@ export function buildParty() {
       (m.material as THREE.MeshBasicMaterial).opacity = 0.15 * pulse; (pool.material as THREE.MeshBasicMaterial).opacity = 0.55 * pulse;
     });
     if (cam) { cam.updateMatrixWorld(); veil.position.set(0, 0, -0.5).applyMatrix4(cam.matrixWorld); veil.quaternion.setFromRotationMatrix(cam.matrixWorld); }
-    veil.visible = !!cam; (veil.material as THREE.MeshBasicMaterial).opacity = indoor ? 0.45 : 0.25;
+    const tidy = has("clean_frame"); beams.forEach(({ m, pool }) => { if (tidy) { (m.material as THREE.MeshBasicMaterial).opacity *= indoor ? 1.7 : 1.3; (pool.material as THREE.MeshBasicMaterial).opacity *= indoor ? 1.6 : 1.25; } });   // el sitio se apaga en el último paso (ClayDepth.dusk), con los focos ya dibujados
+    veil.visible = !!cam && !tidy; (veil.material as THREE.MeshBasicMaterial).opacity = indoor ? 0.45 : 0.25;
     const by = Math.min(yTop - 0.6, 2.9);
     ball.position.set(cx + 1.6, by, cz - 3.4); ball.rotation.y = t * 0.9;
     cord.position.set(cx + 1.6, (by + yTop) / 2 + 0.17, cz - 3.4); cord.scale.set(1, Math.max(0.05, yTop - by - 0.34), 1);
+    const out = !indoor && has("clean_frame"); ball.visible = cord.visible = sparks.visible = !out; yard.visible = out; if (out) { yard.position.set(cx, 0, cz - 2.9); bulbs.forEach((q, i) => { (q.material as THREE.MeshToonMaterial).emissiveIntensity = 0.45 + 0.4 * Math.max(0, Math.sin(t * 4.2 + (i % 4) * (Math.PI / 2))); }); }
     sparks.position.copy(ball.position); sparks.rotation.y = t * 0.9; sparks.scale.setScalar(Math.min(5, roomR + 1));
     (sparks.material as THREE.PointsMaterial).opacity = 0.65 + 0.3 * Math.sin(t * 9.1);
   };

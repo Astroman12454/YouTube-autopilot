@@ -62,7 +62,7 @@ def test_la_raya_de_la_calzada_por_debajo_del_subtitulo():
     d = _node(CLEAN + """const { TI } = MOD, s = new THREE.Scene(), o = new THREE.Mesh(new THREE.PlaneGeometry(3, 0.17), new THREE.MeshBasicMaterial()); o.rotation.x = -Math.PI / 2; o.position.set(0, 0.02, 3.4); o.userData.stripe = true; s.add(o); o.updateMatrixWorld(true);
 const px = (c) => (1 - new THREE.Vector3(0, 0.02, o.position.z).project(c).y) / 2 * 1920, L = [6.6, 8.2].map((z) => { TI.homeSigns(s); const c = new THREE.PerspectiveCamera(30, 9 / 16, 0.1, 900); c.position.set(0, 1.7, z); c.lookAt(0, 1.0, 0); c.updateMatrixWorld(); const was = px(c); TI.lowStripe(s, c); return [was, px(c)]; }); TI.homeSigns(s); console.log(JSON.stringify({ L, home: o.position.z }));""", EXTRA)
     assert all(abs(b - 1735) < 12 for _, b in d["L"]) and d["home"] == 3.4, d
-    assert "if (top !== m && top.userData.stripe) return top;" in src("Toon3D.tsx") and "stripe: true" in src("Dressing.ts") and "stripe: true" in src("Pieces12.ts")
+    assert "if (top !== m && (top.userData.stripe || top.userData.loose)) return top;" in src("Toon3D.tsx") and "stripe: true" in src("Dressing.ts") and "stripe: true" in src("Pieces12.ts")
 
 
 @needs_node
@@ -86,7 +86,7 @@ const top = new THREE.Vector3(0, 0, -1).project(c), v = (y) => new THREE.Vector3
     assert d["free"] == {"x": 0.2, "y": 2.2, "k": 1, "on": True}
     assert d["hid"]["on"] and d["hid"]["x"] < 0.1 and d["v1"] > 1 and d["high"]["on"] and d["high"]["y"] < 3.95, d
     assert d["full"]["on"] is False and d["told"]["on"] is True, d
-    assert 'wholeSigns(b.s, PRE_CAM, shownPiece, named ?? "", heads, INDOOR.has(toonBase(name)))' in src("Toon3D.tsx")
+    assert 'wholeSigns(b.s, PRE_CAM, shownPiece, named ?? "", heads, INDOOR.has(toonBase(name)), ' in src("Toon3D.tsx")
 
 
 @needs_node
@@ -108,7 +108,7 @@ def test_la_llamada_no_lo_encoge():
 @needs_node
 def test_cada_sitio_con_lo_suyo_delante_2():
     d = _node(CLEAN + """const { FO } = MOD, f = (t, i = true) => FO.foreKinds(t, i); console.log(JSON.stringify({ hall: f("stadium concourse: food stands, fans lining up"), cell: f("a prison cell with bars and a bunk bed"), cops: f("police station: front desk, wanted board, holding cell bars"), arena: f("a basketball arena, packed"), kinds: ["cubo", "bandeja"].every((q) => FO.FORE_KINDS.includes(q)) }));""", EXTRA)
-    assert "publico" not in d["hall"] and d["cell"] == ["bandeja", "cubo"] and d["cops"] == ["donuts", "escritorio"] and d["arena"][0] == "publico" and d["kinds"]
+    assert "publico" not in d["hall"] and d["cell"] == ["bandeja", "cubo"] and d["cops"] == ["donuts", "escritorio"] and d["arena"][0] == "balones" and d["kinds"]
 
 
 @needs_node
@@ -116,7 +116,7 @@ def test_al_cuchichear_no_le_tapa_la_cara():
     """La mano de pantalla, junto a su propia boca: lejos de la cara del otro (que está a 84 cm y mide 33 de radio)."""
     d = _node(CLEAN + """const k = new R.Kit(), m = R.buildFamily3D(k, "dad"); m.pose({ pose: "whisper", mood: "neutral", bt: 1.4, bd: 3, fx: 0.7, pair: -1, gap: 0.84, wrap: 0.27 }, 4, 0.2, 0, 0); m.root.updateMatrixWorld(true); const P = [m.LA, m.RA].map((A) => A.el.localToWorld(new THREE.Vector3(0, -0.36, 0))); console.log(JSON.stringify(P.map((p) => [p.x, p.y, p.z])));""", EXTRA)
     up = max(d, key=lambda p: p[1]); assert up[1] > 1.0 and -0.45 < up[0] < 0.05, d
-    assert 'pose === "whisper" && has("clean_frame") ? 0.84' in src("Toon3D.tsx")
+    assert "{ whisper: 0.84, pat: 0.94 }" in src("Toon3D.tsx")
 
 
 @needs_node
@@ -143,7 +143,7 @@ setUpgrades(["cel_look", "clay_depth"]); const C = size(R.buildEarl3D(new R.Kit(
     assert d == {"A": 768, "B": 512, "C": 256, "bias": True, "kept": True, "off": True}, d
     assert "crisp(m); m.defines = { CEL_PAINT" in src("Cel.ts")   # y la máscara de lo pintado, igual de fina
     t = src("Toon3D.tsx"); g = t[t.index("function buildGary3D"):t.index("function buildGary3D") + 14000]
-    assert "drawEyes(c, eyes," in g and 'drawLips(c, "beard", open, mood)' in g and "drawFace(faceOf(p).mood, chew(p, open), t, p);" in g   # el vecino también: era el único con ojos de dos círculos
+    assert "drawEyes(c, eyes," in g and 'drawLips(c, "beard", open, mood)' in g and "const fm = faceOf(p).mood, fo = chew(p, open); drawFace(fm, fo, t, p);" in g   # el vecino también: era el único con ojos de dos círculos
 
 
 @needs_node

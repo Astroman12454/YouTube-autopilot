@@ -164,9 +164,9 @@ function lightDarkRoom(A: O, k: O, p: KitPlace, z0: number, hx: number) {
     const q = new THREE.Mesh(new THREE.PlaneGeometry(2 * hx, 3.4), new THREE.MeshBasicMaterial({ map: fan, color: c, transparent: true, opacity: 0.06 + 0.04 * dark, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
     q.position.set(0, y - 0.1 - 1.7, z0 + 0.155); q.userData.air = true; q.userData.decor = true; k.s.add(q); }
   for (const x of xs) {
-    const pl = new THREE.PointLight(0xffd9a0, 5 * dark, 10, 1.4); pl.position.set(x, y - 0.3, z0 + 1.6); k.s.add(pl);
+    const calm = has("clean_frame"), pl = new THREE.PointLight(0xffd9a0, (calm ? 4.4 : 5) * dark, 10, 1.4); pl.position.set(x, y - (calm ? 1.25 : 0.3), z0 + 1.6); k.s.add(pl);   // a treinta centímetros del techo, en un sitio oscuro el techo salía quemado (27-12-2026)
     if (has("cel_look") && HOME_CEIL.test(p.desc ?? "") && !NOT_HOME.test(p.desc ?? "")) continue;   // en una casa cuelga su plafón (homeCeiling), no tres lámparas de taller; la luz, igual
-    const g = k.group(x, y, z0 + 1.6); g.userData.air = true; g.name = "lámpara";
+    const g = k.group(x, y, z0 + 1.6); g.userData.air = true; g.userData.loose = true; g.name = "lámpara";
     k.cyl(0.012, 0.012, Math.max(0.05, ceil - y), 0x2a2a30, 0, (ceil - y) / 2, 0, g, 6);
     k.cyl(0.05, 0.26, 0.2, 0x2a2a30, 0, -0.05, 0, g, 16);
     const bulb = k.ball(0.07, 0xfff2c8, 0, -0.16, 0, g); bulb.material = A.T(0xfff2c8, 1.0);
@@ -674,7 +674,7 @@ export const PROPS: Record<string, PropFn> = {
   food_shelf(A, k, x, z, ry, o) { P9.foodShelf(k, G(k, x, z, ry, "shelf"), o.w ?? 2.6, o.seed ?? 0); void A; },
   cheese_table(A, k, x, z, ry, o) { const w = o.w ?? 2.2, g = G(k, x, z, ry, "table"); k.box(w, 0.06, 0.8, 0xd6262e, 0, 0.78, 0, 0.02, g); legs4(k, g, w - 0.1, 0.7, 0.76, 0x8a5a34, 0.06);
     const n = Math.floor(w / 0.42); for (let i = 0; i < n; i++) { const px = -w / 2 + 0.25 + i * ((w - 0.45) / Math.max(1, n - 1)); for (let j = 0; j < 1 + (i % 3 === 1 ? 1 : 0); j++) { k.cyl(0.17, 0.17, 0.13, 0xf2c84a, px, 0.875 + j * 0.135, 0, g, 16); k.ball(0.028, 0xd8a020, px + 0.06, 0.945 + j * 0.135, 0.08, g); } }
-    k.box(0.5, 0.3, 0.04, 0xf2f2ee, 0, 0.55, 0.42, 0.01, g); A.label(k, [o.text ?? "$1"], 0.44, 0.24, "#f2f2ee", "#1d1d22", x + Math.sin(ry) * 0.45, 0.55, z + Math.cos(ry) * 0.45, ry); },
+    const card = k.group(0, 0.55, 0.42, g), l = A.label(k, [o.text ?? "$1"], 0.44, 0.24, "#f2f2ee", "#1d1d22", x + Math.sin(ry) * 0.45, 0.55, z + Math.cos(ry) * 0.45, ry); card.userData.tag = true; k.box(0.5, 0.3, 0.04, 0xf2f2ee, 0, 0, 0, 0.01, card); if (has("clean_frame")) { l.removeFromParent(); l.position.set(0, 0, 0.03); l.rotation.y = 0; card.add(l); } },
   // ---- maleta perdida (Rocco, 15-12-2026): cinta con maletas que pasan, estanterías de maletas, maleta abierta y etiqueta de precio
   bag_belt(A, k, x, z, ry, o) { const w = o.w ?? 4.6, g = G(k, x, z, ry, "counter"); k.box(w, 0.6, 0.9, 0x8a8e96, 0, 0.3, 0, 0.04, g); k.box(w, 0.04, 0.8, 0x2a2c34, 0, 0.62, 0, 0.005, g);
     const n = 5, step = (w - 0.7) / n; for (let i = 0; i < n; i++) { const c = suitcase(k, g, 0.5, 0.36, 0.34, CASES[i % CASES.length]); const set = (t: number) => c.position.set(-(w - 0.7) / 2 + ((i * step + t * 0.45) % (w - 0.7)), 0.64, 0); set(0); k.ups.push(set); } void A; },
@@ -731,7 +731,7 @@ export const PROPS: Record<string, PropFn> = {
   // ---- sátira de EE. UU. (14-12-2026): conciertos, festivales, discotecas, parques, tiendas gigantes, Las Vegas, Hollywood…
   truss_lights(A, k, x, z, ry, o) { const w = o.w ?? 10, h = o.h ?? 6.5, cs = ((o.colors as string[] | undefined) ?? ["#ff3ad0", "#3ad0ff", "#ffd23a", "#7a3aff"]).map((c) => hex(c, 0xffffff));
     const g = G(k, x, z, ry, "pole"); [-1, 1].forEach((s) => k.box(0.35, h, 0.35, 0x3a3e46, s * w / 2, h / 2, 0, 0.02, g)); k.box(w + 0.35, 0.35, 0.35, 0x3a3e46, 0, h, 0, 0.02, g);
-    const n = Math.max(3, Math.round(w / 1.6)); const beams = k.group(x, 0, z); beams.userData.air = true; beams.rotation.y = ry;
+    const n = Math.max(3, Math.round(w / 1.6)); const beams = k.group(x, 0, z); beams.userData.air = beams.userData.beams = true; beams.rotation.y = ry;
     for (let i = 0; i < n; i++) { const bx = -w / 2 + 0.8 + i * (w - 1.6) / (n - 1); k.cyl(0.14, 0.18, 0.32, 0x1d1d22, bx, h - 0.35, 0, g, 10);
       const piv = k.group(bx, h - 0.5, 0, beams); const c = cs[i % cs.length]; piv.add(lightCone(c, h + 1.5, 0.12, 1.15));
       k.ups.push((t: number) => { piv.rotation.z = 0.5 * Math.sin(t * 1.3 + i * 1.7); piv.rotation.x = 0.35 + 0.25 * Math.sin(t * 0.9 + i); }); } },
@@ -914,7 +914,7 @@ export const PROPS: Record<string, PropFn> = {
         if (f === 0) { k.focus = l; } }
       return; }
     const g = G(k, x, z, ry, "pole"); const py = o.y ?? 6; [-1, 1].forEach((s) => k.box(0.4, py, 0.4, 0x6a6e76, s * w * 0.3, py / 2, 0, 0.03, g)); k.box(w + 0.4, h + 0.4, 0.4, 0x1d1d22, 0, py + h / 2, 0, 0.05, g);
-    k.focus = A.label(k, txt, w, h, o.bg ?? "#0a1a3a", o.fg ?? "#ffd23a", x + Math.sin(ry) * 0.22, py + h / 2, z + Math.cos(ry) * 0.22, ry, true); },
+    const l = k.focus = A.label(k, txt, w, h, o.bg ?? "#0a1a3a", o.fg ?? "#ffd23a", x + Math.sin(ry) * 0.22, py + h / 2, z + Math.cos(ry) * 0.22, ry, true); if (has("clean_frame")) { l.removeFromParent(); l.position.set(0, py + h / 2, 0.22); l.rotation.y = 0; g.add(l); g.userData.kind = "sign"; } },
 
   // ---- vídeo «proposal war» (14-12-2026): gente, tanque, maizal y cosas que vuelan (userData.air)
   figure(A, k, x, z, ry, o) { const g = G(k, x, z, ry, o.sit && !o.dress ? "seated" : "person");   // sentado: otra norma de altura
@@ -1069,7 +1069,7 @@ export const PROPS: Record<string, PropFn> = {
     const b = k.group(x + (o.dx ?? 0), o.y ?? 4.3, z - 0.5); b.userData.air = true; const cols = [0xff4a6a, 0xffd23a, 0x4ad6ff, 0x8aff6a];
     for (let i = 0; i < 28; i++) { const a = (i / 14) * Math.PI * 2, rr = i < 14 ? 1.2 : 0.65; k.ball(0.07, cols[i % 4], Math.cos(a) * rr, Math.sin(a) * rr, 0, b).material = A.T(cols[i % 4], 0.95); }
     k.ups.push((t: number) => { const p = (t * 0.7) % 1; b.scale.setScalar(0.35 + 0.75 * Math.min(1, p * 2.2)); b.visible = p < 0.92; }); void o; },
-  heart(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 3.2, z); g.userData.air = true; g.rotation.y = ry; const h = k.mesh(PC.heartGeo(), 0xff2f62, 0, 0, 0, 0.03, g); h.material = A.T(0xff2f62, 0.3); const s = k.ball(0.055, 0xffffff, -0.2, 0.17, 0.13, g); s.scale.set(1.3, 0.8, 0.5); s.rotation.z = 0.7;
+  heart(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 3.2, z); g.userData.air = true; g.userData.loose = true; g.rotation.y = ry; const h = k.mesh(PC.heartGeo(), 0xff2f62, 0, 0, 0, 0.03, g); h.material = A.T(0xff2f62, 0.3); const s = k.ball(0.055, 0xffffff, -0.2, 0.17, 0.13, g); s.scale.set(1.3, 0.8, 0.5); s.rotation.z = 0.7;
     k.ups.push((t: number) => { g.scale.setScalar((o.s ?? 1) * (1 + 0.12 * Math.sin(t * 6))); }); },
   // ---- muebles
   table(A, k, x, z, ry, o) { PM.table(k, G(k, x, z, ry, "table"), o.w ?? 1.4, o.d ?? 0.8, o.h ?? 0.75, C(o, "c", 0xc89a62)); void A; },
@@ -1196,12 +1196,13 @@ export const PROPS: Record<string, PropFn> = {
     c.fillStyle = "#fff3c4"; c.beginPath(); c.arc(cx, cy, W2 * 0.12, 0, Math.PI * 2); c.fill(); c.stroke(); c.restore(); c.lineWidth = 16; arch(); c.stroke();
     const tex = new A.THREE.CanvasTexture(cv); tex.colorSpace = A.THREE.SRGBColorSpace; const pane = new A.THREE.Mesh(new A.THREE.PlaneGeometry(w, h), new A.THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.4 })); pane.position.set(0, y0 + h / 2, 0.06); g.add(pane);
     k.box(w + 0.3, 0.14, 0.24, 0xd8cdb8, 0, y0 - 0.05, 0.08, 0.03, g); },
-  big_screen(A, k, x, z, ry, o) { const w = o.w ?? 6, h = o.h ?? 2.8; const g = G(k, x, z, ry, "screen"); k.box(w + 0.3, h + 0.3, 0.12, 0x1d1d22, 0, (o.y ?? 2.4), 0, 0.02, g); [-1, 1].forEach((s) => k.box(0.12, (o.y ?? 2.4) - h / 2 + 0.15, 0.12, 0x1d1d22, s * w / 2, ((o.y ?? 2.4) - h / 2 + 0.15) / 2, 0, 0.01, g));
+  big_screen(A, k, x, z, ry, o) { const w = o.w ?? 6, h = o.h ?? 2.8, top = G(k, x, z, ry, "screen"), parts = has("clean_frame"), g = parts ? k.group(0, 0, 0, top) : top, legs = parts ? k.group(0, 0, 0, top) : top; if (parts) { top.userData.parts = true; g.name = "pantalla"; legs.name = "patas"; }   // por partes: la sube Tidy.raiseScreens cuando las cabezas taparían lo que pone
+    k.box(w + 0.3, h + 0.3, 0.12, 0x1d1d22, 0, (o.y ?? 2.4), 0, 0.02, g); [-1, 1].forEach((s) => k.box(0.12, (o.y ?? 2.4) - h / 2 + 0.15, 0.12, 0x1d1d22, s * w / 2, ((o.y ?? 2.4) - h / 2 + 0.15) / 2, 0, 0.01, legs));
     const scr = glow(A, k.box(w, h, 0.02, C(o, "c", 0xdff0ff), 0, o.y ?? 2.4, 0.07, 0.005, g), C(o, "c", 0xdff0ff), 0.8);
     if (!o.movie && !o.text) onScreen(A, k, g, w, h, 0, o.y ?? 2.4, 0.085, (o.show as Show | undefined) ?? showFor(PLACE), Math.round(Math.abs(x) * 7));   // sin texto ya no es un rectángulo blanco (24-12-2026)
     if (o.movie) moviePicture(A, scr, w, h, o.seed ?? 0);   // 21-12-2026: la pantalla del autocine ya no está en blanco
     if (o.text && has("cel_look")) { const back = showBehind(PLACE); if (back === "movie") moviePicture(A, scr, w, h, o.seed ?? 0); else onScreen(A, k, g, w, h, 0, o.y ?? 2.4, 0.083, back, Math.round(Math.abs(x) * 7)); }   // detrás del texto también echa algo: con el titular encima se quedaba vacía (25-12-2026)
-    if (o.text) A.label(k, [o.text], w * 0.8, h * 0.4, o.bg ?? "#dff0ff", o.fg ?? "#1d3a6a", x, (o.y ?? 2.4) - (has("cel_look") ? 0.24 * h : 0), z + 0.09, ry, true); },   // en su tercio de abajo: en medio caía detrás del titular (25-12-2026)
+    if (o.text) { const l = A.label(k, [o.text], w * 0.8, h * 0.4, o.bg ?? "#dff0ff", o.fg ?? "#1d3a6a", x, (o.y ?? 2.4) - (has("cel_look") ? 0.24 * h : 0), z + 0.09, ry, true); if (parts) { l.removeFromParent(); l.position.set(0, (o.y ?? 2.4) - 0.24 * h, 0.09); l.rotation.y = 0; g.add(l); } } },   // en su tercio de abajo: en medio caía detrás del titular (25-12-2026)
   arcade(A, k, x, z, ry, o) { const c = C(o, "c", 0x8a2ad6); const g = G(k, x, z, ry, "machine"); k.box(0.7, 1.8, 0.7, c, 0, 0.9, 0, 0.04, g); k.box(0.7, 0.3, 0.3, A.shade(c, 1.2), 0, 1.05, 0.45, 0.04, g);
     glow(A, k.box(0.5, 0.42, 0.02, 0x3ad0ff, 0, 1.45, 0.36, 0.01, g), [0x3ad0ff, 0xff4ab4, 0x3ad06a][(o.i ?? 0) % 3], 0.9); onScreen(A, k, g, 0.5, 0.42, 0, 1.45, 0.375, "game", Math.round(Math.abs(x) * 3)); glow(A, k.box(0.66, 0.16, 0.02, 0xffd23a, 0, 1.72, 0.36, 0.01, g), 0xffd23a, 0.9); k.ball(0.04, 0xd6262e, -0.1, 1.22, 0.52, g); k.ball(0.03, 0xffd23a, 0.12, 1.22, 0.52, g); },
   slot_machine(A, k, x, z, ry, o) { PC.slotMachine(A, k, G(k, x, z, ry, "machine"), o, (g, w, h, px, py, pz) => { glow(A, k.box(w, h, 0.012, 0xfff2c0, px, py, pz - 0.012, 0.004, g), 0xfff2c0, 0.8); onScreen(A, k, g, w, h, px, py, pz, "slots", Math.round(Math.abs(x) * 3)); }); },
@@ -1357,7 +1358,7 @@ export const PROPS: Record<string, PropFn> = {
   booth(A, k, x, z, ry, o) { PM.booth(k, G(k, x, z, ry, "booth"), C(o, "c", 0xd6262e)); void A; },
   pizza_oven(A, k, x, z, ry, o) { PZ.pizzaOven(A, k, glows(G(k, x, z, ry, "oven"), 1.7, 1, 0.5), seedAt(x, z)); void o; },
   menu_board(A, k, x, z, ry, o) { const L = (o.text ? (Array.isArray(o.text) ? o.text : [o.text]) : menuFor(PLACE)) as string[], far = !ROOM || ROOM.z0 < -6, [w, h] = menuSize(L.length, far), my = o.y ?? 2.55, hung = !!ROOM && !ry && z - ROOM.z0 < 0.95 && my - h / 2 > 0.85;   // 25-12-2026 (Boards.ts): con marco, focos y el dibujo de cada plato; en la pared va colgada y se pone donde se lee
-    const g = G(k, x, hung ? ROOM!.z0 + 0.1 : z, ry, "board"); g.userData.wallSign = true; g.userData.signY = my; g.userData.signH = h / 2 + 0.08; if (hung) g.userData.air = true; void w;
+    const g = G(k, x, hung ? ROOM!.z0 + 0.19 /* la pared acaba en +0,15: a 0,1 el tablero quedaba DENTRO y de la carta solo se veían los tornillos y los focos (27-12-2026) */ : z, ry, "board"); g.userData.wallSign = true; g.userData.signY = my; g.userData.signH = h / 2 + 0.08; if (hung) g.userData.air = true; void w;
     menuBoard(A, k, g, my, L, o.bg ?? "#23262e", o.fg ?? "#ffd23a", hung, !o.bg, far); g.userData.carta = true; },
   nachos(A, k, x, z, ry, o) { const y = o.y ?? 1.06, g = k.group(x, y, z); g.userData.air = true; g.rotation.y = ry; // bandeja de nachos sobre un mostrador (14-12-2026)
     k.box(0.9, 0.12, 0.5, C(o, "c", 0xd6262e), 0, 0.06, 0, 0.03, g); for (let i = 0; i < 16; i++) { const cx = -0.34 + (i % 6) * 0.135, cz = -0.14 + (i % 3) * 0.13, h = 0.12 + (i % 4) * 0.04; const c = k.cyl(0, 0.11, h * 1.6, 0xffc93a, cx, 0.12 + h * 0.6, cz, g, 3); c.rotation.set((i % 3 - 1) * 0.35, i * 0.9, (i % 5 - 2) * 0.22); }
@@ -1475,7 +1476,7 @@ export const PROPS: Record<string, PropFn> = {
   bleachers(A, k, x, z, ry, o) { const w = o.w ?? 8, r = o.r ?? 5; const g = G(k, x, z, ry, "seats"); for (let j = 0; j < r; j++) { k.box(w, 0.08, 0.5, 0xb8bcc4, 0, 0.45 + j * 0.45, -j * 0.7, 0.01, g); k.box(w, 0.45 + j * 0.45, 0.06, 0x8a8e96, 0, (0.45 + j * 0.45) / 2, -j * 0.7 + 0.25, 0.01, g); }
     k.box(w, 0.45 * r + 0.1, 0.08, 0x8a8e96, 0, (0.45 * r + 0.1) / 2, -(r - 1) * 0.7 - 0.3, 0.01, g); if (o.crowd) { const cs = fanColors(o), fans: Fan[] = []; for (let j = 0, n = 0; j < r; j++) for (let px = -w / 2 + 0.35 + (j % 2) * 0.3; px <= w / 2 - 0.3; px += 0.62, n++) if (rnd1(n + 17) < (o.fill ?? 0.78)) fans.push(mkFan(n, px, 0.04 + j * 0.45, -j * 0.7, 0, true, cs)); crowdMesh(A, k, g, fans, o.anim ?? "cheer", !!o.phones, !!o.gear); } },   // la gente de verdad, no bolos de color (25-12-2026)
   scoreboard(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); [-1, 1].forEach((s) => k.box(0.25, 4.0, 0.25, 0x6a6e76, s * 1.6, 2.0, 0, 0.02, g)); k.box(4.4, 2.0, 0.3, 0x1d1d22, 0, 5.0, 0, 0.05, g);
-    A.label(k, o.text ?? ["HOME 0  AWAY 0"], 4.0, 1.4, "#1d1d22", "#ffd23a", x + Math.sin(ry) * 0.16, 5.0, z + Math.cos(ry) * 0.16, ry, true); },
+    const l = A.label(k, o.text ?? ["HOME 0  AWAY 0"], 4.0, 1.4, "#1d1d22", "#ffd23a", x + Math.sin(ry) * 0.16, 5.0, z + Math.cos(ry) * 0.16, ry, true); if (has("clean_frame")) { l.removeFromParent(); l.position.set(0, 5.0, 0.16); l.rotation.y = 0; g.add(l); g.userData.kind = "sign"; } },   // con su texto dentro, y como letrero: entero o fuera («OME 98  A», 27-12-2026)
   court_lines(A, k, x, z, ry, o) { const c = C(o, "c", 0xffffff); A.flat(k, c, o.w ?? 14, o.lw ?? 0.08, x, 0.02, z); if (o.d !== 0) A.flat(k, c, 0.08, o.d ?? 8, x, 0.02, z - (o.d ?? 8) / 2); if (o.circle === false) return; const ci = new A.THREE.Mesh(new A.THREE.RingGeometry(1.7, 1.78, 40), A.T(c)); ci.rotation.x = -Math.PI / 2; ci.position.set(x, 0.021, o.cz ?? z); ci.userData.plane = true; k.s.add(ci); void ry; },
   golf_flag(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); k.cyl(0.02, 0.02, 2.2, 0xf4f4f2, 0, 1.1, 0, g, 6); const f = k.box(0.6, 0.38, 0.01, C(o, "c", 0xd6262e), 0.3, 1.98, 0, 0.002, g); k.ups.push((t: number) => { f.rotation.y = 0.2 * Math.sin(t * 3); }); A.flat(k, 0x1d1d22, 0.12, 0.12, x, 0.015, z); },
   pool(A, k, x, z, ry, o) { WT.pool(k, G(k, x, z, ry, "pool"), o.w ?? 8, o.d ?? 4); void A; },
@@ -1508,7 +1509,8 @@ export const PROPS: Record<string, PropFn> = {
   hydrant(A, k, x, z, ry, o) { PZ.hydrant(k, G(k, x, z, ry, "prop"), C(o, "c", 0xd6262e)); void A; },
   mailbox(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); P5.mailbox(k, g, { ...o, c: C(o, "c", 0x2a4a8a) }); },
   meter(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); k.cyl(0.04, 0.04, 1.2, 0x6a6e76, 0, 0.6, 0, g, 8); k.box(0.22, 0.32, 0.16, 0x8a8e96, 0, 1.35, 0, 0.06, g); glow(A, k.box(0.12, 0.08, 0.02, 0x3ad06a, 0, 1.4, 0.085, 0.005, g), 0x3ad06a, 0.7); void o; },
-  sign_post(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); nearHim(k, g, o, x, z); if (o.s) g.scale.setScalar(o.s); k.cyl(0.05, 0.05, 2.72, 0x8a8e96, 0, 1.36, 0, g, 12); k.ball(0.075, 0xc9ced6, 0, 2.74, 0, g); k.box(1.52, 0.62, 0.05, 0xf6f6f2, 0, 2.38, 0.05, 0.03, g); k.box(1.42, 0.52, 0.06, C(o, "c", 0x2a8a4a), 0, 2.38, 0.056, 0.02, g); [-0.62, 0.62].forEach((q) => k.ball(0.022, 0xe4e8ee, q, 2.38, 0.09, g));
+  sign_post(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); nearHim(k, g, o, x, z); if (has("clean_frame") && o.near === undefined) g.userData.kind = "sign";   // un letrero con su poste: entero o fuera («SOMEDAY,» cortado por el borde, 27-12-2026)
+    if (o.s) g.scale.setScalar(o.s); k.cyl(0.05, 0.05, 2.72, 0x8a8e96, 0, 1.36, 0, g, 12); k.ball(0.075, 0xc9ced6, 0, 2.74, 0, g); k.box(1.52, 0.62, 0.05, 0xf6f6f2, 0, 2.38, 0.05, 0.03, g); k.box(1.42, 0.52, 0.06, C(o, "c", 0x2a8a4a), 0, 2.38, 0.056, 0.02, g); [-0.62, 0.62].forEach((q) => k.ball(0.022, 0xe4e8ee, q, 2.38, 0.09, g));
     if (o.text) { const l = A.label(k, [o.text], 1.14, 0.42, o.bg ?? "#2a8a4a", o.fg ?? "#ffffff", 0, 0, 0); l.removeFromParent(); l.position.set(0, 2.38, 0.09); g.add(l); g.userData.signPost = 0.78; } },   // `signPost`: Toon3D lo arrima si el borde de la pantalla lo corta
   gravestone(A, k, x, z, ry, o) { PC.gravestone(A, k, G(k, x, z, ry, "stone"), o, seedAt(x, z)); },
   car_lift(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "lift"); [-1, 1].forEach((s) => k.box(0.35, 3.0, 0.35, 0xd6262e, s * 1.6, 1.5, 0, 0.03, g)); [-1, 1].forEach((s) => k.box(0.15, 0.12, 2.4, 0xd6262e, s * 0.75, 1.5, 0, 0.02, g)); const car = k.car(C(o, "c", 0x2a6ad6), 0, 0, 0).g; car.removeFromParent(); car.userData.kind = undefined; car.position.set(0, 1.56, 0); g.add(car); },
@@ -1634,7 +1636,9 @@ export const PROPS: Record<string, PropFn> = {
     k.ups.push((t: number) => { st.rotation.y = t * 1.4; }); k.focus = l; },
   contract_table(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "table");   // mesita con el contrato y el boli
     k.cyl(0.42, 0.42, 0.05, 0x6a4a2a, 0, 0.95, 0, g, 20); k.cyl(0.05, 0.05, 0.92, 0x4a3a2a, 0, 0.47, 0, g, 10); k.cyl(0.28, 0.3, 0.04, 0x4a3a2a, 0, 0.02, 0, g, 16);
-    k.box(0.34, 0.012, 0.44, 0xffffff, 0, 0.985, 0, 0.004, g); for (let i = 0; i < 5; i++) k.box(0.26, 0.004, 0.02, 0x8a8e96, 0, 0.993, -0.14 + i * 0.06, 0.001, g);
+    if (has("clean_frame")) {   // de pie en su atril, hacia el público (27-12-2026: tumbado en la mesa, con la cámara a la altura de los ojos, era una raya blanca)
+      const b = k.group(0, 0.975, 0.02, g); b.rotation.x = -0.32; k.box(0.5, 0.62, 0.03, 0x7a4a26, 0, 0.33, 0, 0.02, b); const l = A.label(k, Array.isArray(o.text) ? o.text : ["CONTRACT", "SIGN HERE"], 0.42, 0.52, "#fbfaf4", "#23262f", 0, 0, 0, 0, true); l.removeFromParent(); l.position.set(0, 0.35, 0.021); b.add(l); k.box(0.16, 0.05, 0.04, 0xc9ced6, 0, 0.63, 0.012, 0.012, b);
+    } else { k.box(0.34, 0.012, 0.44, 0xffffff, 0, 0.985, 0, 0.004, g); for (let i = 0; i < 5; i++) k.box(0.26, 0.004, 0.02, 0x8a8e96, 0, 0.993, -0.14 + i * 0.06, 0.001, g); }
     const pen = k.cyl(0.012, 0.012, 0.2, 0x1d3a8a, 0.24, 0.99, 0.05, g, 8); pen.rotation.z = Math.PI / 2; pen.rotation.y = 0.5; void o; },
   duck(A, k, x, z, ry, o) { const g = o.afloat ? k.group(x, 0.03, z) : G(k, x, z, ry, "prop"); if (o.afloat) { g.rotation.y = ry; g.userData.air = true; k.ups.push((t: number) => { g.position.y = 0.03 + 0.02 * Math.sin(t * 2.4 + x * 5); g.rotation.z = 0.06 * Math.sin(t * 1.9 + x * 3); }); } const s = o.s ?? 1; const b = k.ball(0.26 * s, 0xffd23a, 0, 0.18 * s, 0, g); b.scale.set(1.25, 0.8, 1); k.ball(0.17 * s, 0xffd23a, 0.16 * s, 0.46 * s, 0, g); k.box(0.16 * s, 0.05 * s, 0.14 * s, 0xff7a1a, 0.34 * s, 0.43 * s, 0, 0.015, g); k.ball(0.028 * s, 0x1d1d22, 0.23 * s, 0.52 * s, 0.13 * s, g);
     k.ups.push((t: number) => { g.position.y = 0.03 * (1 + Math.sin(t * 2 + x)); }); },
@@ -2112,8 +2116,8 @@ export const PROPS: Record<string, PropFn> = {
   trace_screen(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "screen"); g.userData.air = true; const w = o.w ?? 4.2, h = o.h ?? 2.2, y = o.y ?? 2.0, red = !!o.house;   // pantalla de rastreo del 911: dianas, rejilla y TRACING CALL / INSIDE THE HOUSE
     k.box(w + 0.2, h + 0.2, 0.12, 0x15151a, 0, y, 0, 0.03, g); k.box(w, h, 0.02, red ? 0x3a0a10 : 0x0a2a3a, 0, y, 0.07, 0.005, g);
     for (let i = 1; i < 6; i++) { k.box(w, 0.01, 0.005, red ? 0x8a1a2a : 0x1a6a8a, 0, y - h / 2 + i * h / 6, 0.085, 0.001, g); k.box(0.01, h, 0.005, red ? 0x8a1a2a : 0x1a6a8a, -w / 2 + i * w / 6, y, 0.085, 0.001, g); }
-    const rings = [0.25, 0.5, 0.75].map((r) => { const m = k.mesh(new A.THREE.TorusGeometry(r, 0.015, 6, 40), red ? 0xff3b30 : 0x4ad8ff, red ? 0 : 0.6, red ? y + 0.05 : y - 0.1, 0.09, 0.001, g); if (red && r > 0.6) m.visible = false; return m; });
-    const lb = A.label(k, [red ? "INSIDE THE HOUSE" : "TRACING CALL... 97%"], red ? w * 0.94 : w * 0.4, red ? 0.26 : 0.32, red ? "#d6262e" : "#0a2a3a", red ? "#ffffff" : "#4ad8ff", x + Math.sin(ry) * 0.1, red ? y - h / 2 + 0.4 : y + h / 2 - 0.3, z + Math.cos(ry) * 0.1, ry); if (lb) lb.userData.air = true;
+    const rings = [0.25, 0.5, 0.75].map((r) => { const m = k.mesh(new A.THREE.TorusGeometry(r, 0.015, 6, 40), red ? 0xff3b30 : 0x4ad8ff, red ? 0 : 0.6, red ? y + 0.05 : y - (has("clean_frame") ? 0.42 : 0.1), 0.09, 0.001, g); if (red && r > 0.6) m.visible = false; return m; });
+    const lb = A.label(k, [red ? "INSIDE THE HOUSE" : "TRACING CALL... 97%"], red ? w * 0.94 : w * 0.4, red ? 0.26 : 0.32, red ? "#d6262e" : "#0a2a3a", red ? "#ffffff" : "#4ad8ff", x + Math.sin(ry) * 0.1, red ? y - h / 2 + 0.4 : y + h / 2 - (has("clean_frame") ? 0.62 : 0.3) /* con el cuadro más cerrado se salía por arriba (27-12-2026) */, z + Math.cos(ry) * 0.1, ry); if (lb) lb.userData.air = true;
     k.ups.push((t: number) => rings.forEach((m, i) => m.scale.setScalar(0.6 + ((t * 0.8 + i / 3) % 1) * 0.8)));
     if (red) { const hs = k.group(0, y + 0.05, 0.1, g); k.box(0.34, 0.26, 0.02, 0xffffff, 0, -0.05, 0, 0.01, hs); const rf = k.mesh(new A.THREE.CylinderGeometry(0.001, 0.3, 0.2, 3), 0xffffff, 0, 0.18, 0, 0.01, hs); rf.rotation.y = 0; rf.scale.z = 0.08; k.box(0.08, 0.14, 0.02, 0xd6262e, 0, -0.11, 0.012, 0.003, hs); k.ups.push((t: number) => { hs.scale.setScalar(1 + 0.12 * Math.sin(t * 9)); }); }   // la casa que parpadea en el centro de la diana
     if (o.focus) { const f = k.group(0, y + (red ? 0.25 : 0), 0.1, g); f.userData.dist = red ? 3.9 : 4.0; k.focus = f; } },

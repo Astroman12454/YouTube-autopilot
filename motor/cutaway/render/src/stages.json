@@ -1,5 +1,5 @@
 {
-  "_doc": "Acciones narradas en 3D (Luis, 19-12-2026: «si se casa, debería aparecer un cura, las dos personas y la acción de casarse; al detalle, con cambios de plano y de cámara»). Campo del beat `stage`: «boda» o «boda:paso». Coordenadas en metros RELATIVAS al protagonista (x a su derecha, z negativo = hacia el fondo; nada por delante de él). pieces = piezas del kit (KitSets PROPS) o propias de Stage3D; roles = personas con vestuario y objeto en la mano; partner = el hueco de la pareja (lo ocupa el acompañante si lo hay, o `stage_partner`). steps = pasos de la acción: plano (wide = todos, two = protagonista y pareja, detail = objeto de cerca), pose/cara/objeto del protagonista, gesto de cada papel, confeti y corazón. triggers = expresiones de la narración (inglés) que obligan a mostrar la acción (validate); alt = otras formas válidas de mostrarla. Si el escenario ya lo enseña todo (hecho a mano para esa historia), el beat puede llevar `\"shows\": \"<acción>\"` para declararlo.",
+  "_doc": "Acciones narradas en 3D (Luis, 19-12-2026: «si se casa, debería aparecer un cura, las dos personas y la acción de casarse; al detalle, con cambios de plano y de cámara»). Campo del beat `stage`: «boda» o «boda:paso». Coordenadas en metros RELATIVAS al protagonista (x a su derecha, z negativo = hacia el fondo; nada por delante de él). pieces = piezas del kit (KitSets PROPS) o propias de Stage3D; roles = personas con vestuario y objeto en la mano; partner = el hueco de la pareja (lo ocupa el acompañante si lo hay, o `stage_partner`). steps = pasos de la acción: plano (wide = todos, two = protagonista y pareja, detail = objeto de cerca), pose/cara/objeto del protagonista, gesto de cada papel, confeti y corazón. see = piezas que caben enteras en el cuadro ([pieza, medio ancho, alto] en metros; en la acción o en un paso); with = papeles que entran en el plano `two`, si no son la pareja o el primero. triggers = expresiones de la narración (inglés) que obligan a mostrar la acción (validate); alt = otras formas válidas de mostrarla. Si el escenario ya lo enseña todo (hecho a mano para esa historia), el beat puede llevar `\"shows\": \"<acción>\"` para declararlo.",
   "stages": {
     "wedding": {
       "desc": "boda: cura con su libro bajo el arco de flores, la novia (o la pareja) al lado, invitados; anillos de cerca y beso con confeti",
@@ -15,21 +15,21 @@
       "pieces": [
         [
           "wedding_arch",
-          0.5,
+          0.62,
           -1.9,
           0,
           {}
         ],
         [
           "flowers",
-          -0.9,
+          -0.85,
           -1.75,
           0,
           {}
         ],
         [
           "flowers",
-          1.9,
+          2.05,
           -1.75,
           0,
           {}
@@ -38,7 +38,7 @@
       "roles": {
         "priest": {
           "at": [
-            0.5,
+            0.62,
             -1.25,
             0
           ],
@@ -48,7 +48,7 @@
         },
         "partner": {
           "at": [
-            1.05,
+            1.26,
             -0.15,
             -1.15
           ],
@@ -57,7 +57,7 @@
         },
         "guest1": {
           "at": [
-            -1.25,
+            -0.92,
             -1.35,
             0.5
           ],
@@ -65,7 +65,7 @@
         },
         "guest2": {
           "at": [
-            2.15,
+            2.06,
             -1.45,
             -0.5
           ],
@@ -104,7 +104,7 @@
           "n": "kiss",
           "shot": "two",
           "hero": {
-            "pose": "cheer",
+            "pose": "kiss",
             "mood": "love"
           },
           "roles": {
@@ -114,7 +114,14 @@
             "guest2": "cheer"
           },
           "burst": "confetti",
-          "heart": true
+          "heart": true,
+          "at": {
+            "partner": [
+              0.74,
+              0.03,
+              -1.15
+            ]
+          }
         }
       ]
     },
@@ -154,7 +161,7 @@
         },
         "waiter": {
           "at": [
-            -1.35,
+            -1.1,
             -1.75,
             0.5
           ],
@@ -428,7 +435,7 @@
       "roles": {
         "priest": {
           "at": [
-            0.95,
+            0.6,
             -2.25,
             0
           ],
@@ -437,21 +444,27 @@
         },
         "mourner1": {
           "at": [
-            -1.3,
-            -0.85,
+            -0.95,
+            -0.95,
             0.6
           ],
           "costume": "mourner"
         },
         "mourner2": {
           "at": [
-            2.3,
-            -0.75,
+            1.5,
+            -2.2,
             -0.6
           ],
           "costume": "mourner_dress"
         }
       },
+      "see": [
+        [
+          0,
+          1.05
+        ]
+      ],
       "steps": [
         {
           "n": "mourn",
@@ -468,8 +481,7 @@
         },
         {
           "n": "coffin",
-          "shot": "detail",
-          "focus": "piece:0",
+          "shot": "two",
           "hero": {
             "pose": "facepalm",
             "mood": "cry"
@@ -478,7 +490,10 @@
             "priest": "read",
             "mourner1": "cry",
             "mourner2": "cry"
-          }
+          },
+          "with": [
+            "priest"
+          ]
         },
         {
           "n": "eulogy",
@@ -533,8 +548,8 @@
         },
         "nurse": {
           "at": [
-            -1.25,
-            -0.8,
+            -1.05,
+            -0.85,
             0.6
           ],
           "costume": "nurse",
@@ -601,7 +616,7 @@
         ],
         [
           "flag",
-          -1.7,
+          -1.55,
           -2.5,
           0,
           {
@@ -621,7 +636,7 @@
         },
         "grad1": {
           "at": [
-            -1.2,
+            -0.95,
             -1.0,
             0.5
           ],
@@ -629,13 +644,19 @@
         },
         "grad2": {
           "at": [
-            2.0,
-            -0.9,
+            1.75,
+            -1.1,
             -0.5
           ],
           "costume": "grad"
         }
       },
+      "see": [
+        [
+          0,
+          0.42
+        ]
+      ],
       "steps": [
         {
           "n": "name",
@@ -946,14 +967,20 @@
         },
         "waiter": {
           "at": [
-            -1.2,
-            -1.55,
+            -1.0,
+            -1.5,
             0.5
           ],
           "costume": "waiter",
           "hold": "tray"
         }
       },
+      "see": [
+        [
+          0,
+          0.5
+        ]
+      ],
       "steps": [
         {
           "n": "talk",
@@ -1049,6 +1076,12 @@
           "hold": "trophy"
         }
       },
+      "see": [
+        [
+          0,
+          0.42
+        ]
+      ],
       "steps": [
         {
           "n": "announce",
@@ -1101,8 +1134,8 @@
       "pieces": [
         [
           "tv_camera",
-          -1.45,
-          -0.55,
+          -1.2,
+          -0.6,
           0.9,
           {}
         ],
@@ -1126,13 +1159,19 @@
         },
         "crew": {
           "at": [
-            -1.9,
-            -1.05,
+            -1.6,
+            -1.1,
             0.8
           ],
           "costume": "crew"
         }
       },
+      "see": [
+        [
+          0,
+          0.5
+        ]
+      ],
       "steps": [
         {
           "n": "live",
@@ -1215,7 +1254,7 @@
       "roles": {
         "fan1": {
           "at": [
-            1.2,
+            1.42,
             -1.2,
             -0.4
           ],
@@ -1223,7 +1262,7 @@
         },
         "fan2": {
           "at": [
-            -1.7,
+            -1.35,
             -1.4,
             0.4
           ],
@@ -1231,14 +1270,20 @@
         },
         "aide": {
           "at": [
-            0.35,
-            -2.0,
+            0.8,
+            -1.95,
             0
           ],
           "costume": "suit",
           "hold": "notepad"
         }
       },
+      "see": [
+        [
+          0,
+          0.42
+        ]
+      ],
       "steps": [
         {
           "n": "speak",
@@ -1415,16 +1460,16 @@
       "roles": {
         "d1": {
           "at": [
-            -1.15,
-            -0.8,
+            -0.95,
+            -0.85,
             0.4
           ],
           "costume": "guest_dress"
         },
         "d2": {
           "at": [
-            1.25,
-            -1.0,
+            1.0,
+            -0.95,
             -0.4
           ],
           "costume": "guest"
@@ -1439,7 +1484,7 @@
         },
         "d4": {
           "at": [
-            1.9,
+            1.6,
             -2.1,
             -0.3
           ],
@@ -1583,7 +1628,7 @@
       "roles": {
         "n1": {
           "at": [
-            -1.25,
+            -0.95,
             -1.6,
             0.4
           ],
@@ -1592,7 +1637,7 @@
         },
         "n2": {
           "at": [
-            1.9,
+            1.75,
             -1.9,
             -0.4
           ],
@@ -1600,6 +1645,12 @@
           "hold": "cup"
         }
       },
+      "see": [
+        [
+          0,
+          0.75
+        ]
+      ],
       "steps": [
         {
           "n": "grill",
@@ -1616,8 +1667,7 @@
         },
         {
           "n": "food",
-          "shot": "detail",
-          "focus": "piece:0",
+          "shot": "two",
           "hero": {
             "pose": "point",
             "mood": "happy",
@@ -1626,7 +1676,8 @@
           "roles": {
             "n1": "drink",
             "n2": "drink"
-          }
+          },
+          "with": []
         },
         {
           "n": "cheer",
@@ -1677,7 +1728,7 @@
       "roles": {
         "s1": {
           "at": [
-            -1.3,
+            -1.15,
             -1.2,
             0
           ],
@@ -1701,7 +1752,7 @@
         },
         "s4": {
           "at": [
-            1.3,
+            1.15,
             -1.2,
             0
           ],
@@ -1787,7 +1838,7 @@
       "roles": {
         "defender": {
           "at": [
-            1.25,
+            1.1,
             -0.7,
             -0.7
           ],
@@ -1795,7 +1846,7 @@
         },
         "fan1": {
           "at": [
-            -1.4,
+            -1.05,
             -1.5,
             0.4
           ],
@@ -1804,8 +1855,8 @@
         },
         "fan2": {
           "at": [
-            2.0,
-            -1.9,
+            1.75,
+            -2.0,
             -0.4
           ],
           "costume": "guest_dress"
@@ -1828,8 +1879,7 @@
         },
         {
           "n": "dunk",
-          "shot": "detail",
-          "focus": "piece:0",
+          "shot": "two",
           "hero": {
             "pose": "jump",
             "mood": "evil",
@@ -1839,7 +1889,15 @@
             "defender": "block",
             "fan1": "cheer",
             "fan2": "cheer"
-          }
+          },
+          "with": [],
+          "see": [
+            [
+              0,
+              0.85,
+              3.55
+            ]
+          ]
         },
         {
           "n": "crowd",
@@ -1925,7 +1983,7 @@
             "prop": "football"
           },
           "roles": {
-            "ref": "raise",
+            "ref": "touchdown",
             "rival": "facepalm"
           }
         },
@@ -1989,8 +2047,8 @@
         },
         "bro": {
           "at": [
-            -1.4,
-            -0.8,
+            -1.2,
+            -0.9,
             0.5
           ],
           "costume": "athlete",
@@ -2197,7 +2255,7 @@
         },
         "p1": {
           "at": [
-            -1.25,
+            -0.95,
             -1.3,
             0
           ],
@@ -2206,7 +2264,7 @@
         },
         "p2": {
           "at": [
-            1.75,
+            1.6,
             -1.6,
             0
           ],
@@ -2359,8 +2417,8 @@
       "pieces": [
         [
           "giant_mushroom",
-          -1.6,
-          -2.2,
+          -1.75,
+          -3.0,
           0.3,
           {
             "s": 0.8
@@ -2386,8 +2444,8 @@
       "roles": {
         "squirrel_guy": {
           "at": [
-            1.7,
-            -1.8,
+            1.35,
+            -1.75,
             -0.5
           ],
           "costume": "guest",
@@ -2395,8 +2453,8 @@
         },
         "hiker": {
           "at": [
-            -2.2,
-            -2.4,
+            -0.95,
+            -1.75,
             0.5
           ],
           "costume": "guest_dress"
@@ -2405,8 +2463,7 @@
       "steps": [
         {
           "n": "eat",
-          "shot": "detail",
-          "focus": "piece:1",
+          "shot": "two",
           "hero": {
             "pose": "eat",
             "mood": "confused",
@@ -2415,7 +2472,14 @@
           "roles": {
             "squirrel_guy": "gasp",
             "hiker": "point"
-          }
+          },
+          "with": [],
+          "see": [
+            [
+              1,
+              0.45
+            ]
+          ]
         },
         {
           "n": "glow",
@@ -2461,8 +2525,8 @@
       "pieces": [
         [
           "hp_sign",
-          0.45,
-          -3.0,
+          0.55,
+          -5.0,
           0,
           {
             "text": "FINAL BOSS"
@@ -2614,7 +2678,7 @@
       "pieces": [
         [
           "tip_tablet",
-          1.2,
+          1.14,
           -0.1,
           -0.45,
           {}
@@ -2623,14 +2687,20 @@
       "roles": {
         "partner": {
           "at": [
-            2.05,
-            -0.75,
+            2.2,
+            -0.7,
             -0.6
           ],
           "costume": "barista",
           "hold": "cup"
         }
       },
+      "see": [
+        [
+          0,
+          0.6
+        ]
+      ],
       "steps": [
         {
           "n": "flip",
@@ -2705,6 +2775,12 @@
         ]
       ],
       "roles": {},
+      "see": [
+        [
+          0,
+          0.75
+        ]
+      ],
       "steps": [
         {
           "n": "sneak",
@@ -2760,6 +2836,12 @@
         ]
       ],
       "roles": {},
+      "see": [
+        [
+          0,
+          0.5
+        ]
+      ],
       "steps": [
         {
           "n": "heat",
@@ -2799,6 +2881,12 @@
         ]
       ],
       "roles": {},
+      "see": [
+        [
+          0,
+          0.75
+        ]
+      ],
       "steps": [
         {
           "n": "type",
@@ -2907,14 +2995,24 @@
       "roles": {
         "agent": {
           "at": [
-            1.75,
-            -0.8,
+            1.55,
+            -0.85,
             -0.7
           ],
           "costume": "suit",
           "hold": "folder"
         }
       },
+      "see": [
+        [
+          1,
+          0.45
+        ],
+        [
+          0,
+          0.4
+        ]
+      ],
       "steps": [
         {
           "n": "sign",

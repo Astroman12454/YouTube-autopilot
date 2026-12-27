@@ -16,7 +16,8 @@ await previewFolder(async (temp) => {
   // repetir planos sin tocar el motor no vuelve a empaquetar (10 s menos)
   const pack = (dir) => execFileSync(process.execPath, ["tools/bundleOnce.mjs", dir], { stdio: ["ignore", "ignore", "inherit"] });
   const cache = process.env.STILLS_CACHE; let serveUrl = temp;
-  if (cache) {
+  if (process.env.STILLS_BUNDLE) serveUrl = process.env.STILLS_BUNDLE;   // un motor ya empaquetado (el publicado, por ejemplo): para comparar antes y ahora sin tocar `src`
+  else if (cache) {
     const h = createHash("md5"), walk = (d) => readdirSync(d).sort().forEach((f) => { const q = path.join(d, f); if (statSync(q).isDirectory()) walk(q); else if (/\.(tsx?|json|css)$/.test(f)) { h.update(q); h.update(readFileSync(q)); } });
     walk("src"); mkdirSync(cache, { recursive: true }); serveUrl = path.join(cache, h.digest("hex").slice(0, 16));
     if (!existsSync(path.join(serveUrl, "ok"))) { const tmp = `${serveUrl}.${process.pid}`; pack(tmp); writeFileSync(path.join(tmp, "ok"), "1"); try { renameSync(tmp, serveUrl); } catch { rmSync(tmp, { recursive: true, force: true }); } }
