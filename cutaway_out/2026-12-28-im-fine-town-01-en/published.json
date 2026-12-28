@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-28-im-fine-town-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3224dd292e10551fc79cb2",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3224dd5e47106afe5842fb",
+      "cover_s": 2.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3224dedb0813d082bb555e",
+      "cover_s": 2.5
+    }
+  },
+  "due_at": "2026-12-28T21:58:05.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798448346/mayday/episodes/2026-12-28-im-fine-town-01-en/3b3894fd4c281eb0f986.mp4"
+}
