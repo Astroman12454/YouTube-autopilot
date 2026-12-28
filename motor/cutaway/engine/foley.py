@@ -11,6 +11,7 @@ import numpy as np
 
 from . import sfx as S
 
+PLOP_AT = 0.2                                          # = Spills.ts
 CUT_LEAD, OPEN_LEAD = 0.1, 0.4                      # = InfoScene.tsx
 JAB_HZ, SHOVE_AT, FIVE_AT = 2.3, 0.26, 0.42         # = Gestures.ts
 JAB_T0 = 0.12 + 0.16 / JAB_HZ
@@ -459,8 +460,8 @@ def events(pose: str, dur: float, *, pair: bool = False, prop: str | None = None
             rep(math.pi / 9.4, math.pi / 9.4, "thump", 0.06, 6)
     elif pose in ("write", "sign"):
         rep(0.2, 1.4, "scribble", 0.1, 2)
-    elif pose in ("dead", "faint", "lie") and first:
-        out.append((0.34, "thump", 0.26))
+    elif pose in ("dead", "faint", "lie") and first:   # se tira al suelo (Gestures.WHOLE.lie)
+        out.append((PLOP_AT, "thump", 0.26))
     elif pose == "use" and prop in TOOLS:
         turn, hits = TOOLS[prop]; last: dict[str, float] = {}
         for j in range(24):
@@ -548,7 +549,7 @@ def place(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[float, 
                 x = wheels(m["ride"], pose, z - a, 7300 + si * 53 + k * 7 + j, slow > 1, _scrolls().get(str(b.get("bg") or v.get("bg") or "").replace("toon_", "", 1), 0.0))
                 if x is not None:
                     S._place(buf, x, start + a, 1.0, pan); done += [(round(start + a + q, 2), WHEELS[m["ride"]][0]) for q in range(int(z - a) + 1)]
-            for n, (t, name, gain) in enumerate(acted(pose, (z - a) + lead, pair=len(who) > 1, prop=m.get("prop"), first=prev.get(j) != pose, mood=m.get("mood"), mute=bool(j), swaps=not m.get("ride"),
+            for n, (t, name, gain) in enumerate(acted(pose, (z - a) + lead, pair=len(who) > 1, prop=m.get("prop"), first=prev.get(j) != pose and (pose not in ("lie", "dead", "sleep") or prev.get(j) not in (None, "fall", "lie", "dead", "sleep")), mood=m.get("mood"), mute=bool(j), swaps=not m.get("ride"),
                                                           var=variant(pose, base + nth.get(id(m), 0), pair=len(who) > 1, prop=m.get("prop"), mood=m.get("mood")), start=start + a - lead)):
                 at = a + (t - lead) * slow
                 if at < a - 0.02 or at >= z - 0.02:

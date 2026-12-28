@@ -4,7 +4,7 @@ import shutil
 import numpy as np
 import pytest
 
-from cutaway.engine import sfx, sfx_lib
+from cutaway.engine import sfx, sfx_lib, spills
 
 pytestmark = pytest.mark.skipif(not shutil.which("ffmpeg"), reason="sin ffmpeg")
 
@@ -41,5 +41,7 @@ def test_walk_steps_fall_and_drop():
     assert all(n in ("step_grass", "step_gravel") for _, n in done)   # exterior
     done = sfx._toon_foley(buf, _scene({"type": "mascot", "who": "earl", "pose": "fall"}, drop="boxes"), 0, 30)
     names = [n for _, n in done]
-    assert names[:2] == ["skid", "fall_soft"] and names.count("box") == 4
+    assert names == ["box"] * 4                             # la caída suena aparte, con los segundos de su clase (engine/spills.py, 28-12-2026)
+    fell = [n for _, n in spills.place(buf, _scene({"type": "mascot", "who": "earl", "pose": "fall"}), 1, 30)]
+    assert fell[0] in ("skid", "step_gravel") and "skid" in fell and "fall_soft" in fell
     assert np.abs(buf).max() > 0

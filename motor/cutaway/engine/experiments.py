@@ -198,7 +198,7 @@ def _look_errors(ep: dict, x: dict) -> list[str]:
     return errs
 
 
-ACTION_POSES = {"panic", "recoil", "cheer", "point", "run", "facepalm", "shrug", "plead", "jump", "fall"}
+ACTION_POSES = {"panic", "recoil", "cheer", "point", "run", "facepalm", "shrug", "plead", "jump", "fall", "slip", "trip", "knocked", "splat", "tumble", "slide"}
 
 
 def _action_open_errors(sc: list) -> list[str]:

@@ -8,6 +8,7 @@
  *  Todo es función pura del tiempo. */
 import { nearestKnob, BENCH, HAMMER_HEAD } from "./Contact";
 import { voiceMeasured } from "./ClaySpeech";
+import { PLOP_AT, spill, spillMouth, spillPhase } from "./Spills";
 import * as THREE from "three";
 import { HAND_RIG } from "./ClayArms";
 import { hash, noise, onVoice } from "./Natural";
@@ -16,7 +17,7 @@ import { girth, HANDS as LIMB_HANDS, pinHand, type Grip } from "./Limbs";
 import { has } from "./upgrades";
 
 type Arm = { sh?: THREE.Object3D; el: THREE.Object3D };
-export type GP = { /** cierra la puerta en vez de abrirla */ shut?: boolean; /** los dos tiran a la vez */ tug?: boolean; /** ya ha soltado lo que daba: segundos desde entonces */ gave?: number; /** manotazo a lo que hay en la mesita de ese lado */ swat?: number; /** chuta algo que está en el suelo (Contact.ts) */ low?: boolean; pose: string; bt: number; fx?: number; from?: string; mood?: string; prop?: string; turn?: number; heading?: number; dur?: number; nib?: boolean; pair?: number; gap?: number; wrap?: number; dz?: number; dy?: number; knock?: number; pole?: boolean; don?: boolean; holds?: boolean; cues?: unknown[] };
+export type GP = { /** qué clase de caída es (Spills.ts), lo que dura el plano y si ya se está levantando */ spill?: string; bd?: number; rise?: number; /** cierra la puerta en vez de abrirla */ shut?: boolean; /** los dos tiran a la vez */ tug?: boolean; /** ya ha soltado lo que daba: segundos desde entonces */ gave?: number; /** manotazo a lo que hay en la mesita de ese lado */ swat?: number; /** chuta algo que está en el suelo (Contact.ts) */ low?: boolean; pose: string; bt: number; fx?: number; from?: string; mood?: string; prop?: string; turn?: number; heading?: number; dur?: number; nib?: boolean; pair?: number; gap?: number; wrap?: number; dz?: number; dy?: number; knock?: number; pole?: boolean; don?: boolean; holds?: boolean; cues?: unknown[] };
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const sm = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); };
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -423,7 +424,9 @@ const sitWay = (p: GP) => { const q = p as GP & { nth?: number; vs?: number }; r
 export const FALL_AT = 0.38;   // s: cuándo da con la espalda en el suelo (el golpe de sonido va ahí)
 export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: number, S: number) => void) => boolean> = {
   /** RESBALÓN: los pies se van, vuela tumbándose de lado (atravesado en pantalla, con la cara al público), rebota dos veces y patalea. */
-  fall: ({ p, q, t, bt }) => {
+  fall: (h) => {
+    if (has("clean_frame")) return spill(h);   // cada caída, la suya (Spills.ts, 28-12-2026)
+    const { p, q, t, bt } = h;
     const sd = p.heading !== undefined && Math.abs(Math.sin(p.heading)) > 0.3 ? Math.sign(Math.sin(p.heading)) : p.pair !== undefined ? (has("cel_look") ? Math.sign(p.pair) || 1 : -p.pair) : (p.fx ?? 0.5) > 0.5 ? 1 : -1;   // la cabeza cae hacia −sd: atrás si corría; con otro al lado, hacia fuera (hacia él, la cabeza le tapaba la cara en el aire: 25-12-2026)
     const u = Math.min(1, bt / FALL_AT), a = bt - FALL_AT, k = u * u * (1.6 - 0.6 * u), rot = 1.5 * k;
     const b1 = a > 0 && a < 0.26 ? Math.sin((a / 0.26) * Math.PI) : 0, b2 = a >= 0.26 && a < 0.42 ? Math.sin(((a - 0.26) / 0.16) * Math.PI) : 0;
@@ -439,12 +442,13 @@ export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: num
     if (LIE.bed) return inBed(h);
     if (!LIE.across) return false;   // en volandas, boca arriba (Toon3D.bigPose)
     const { p, q, t, bt, mood, who } = h;
-    const sd = LIE.side || (p.pair !== undefined ? Math.sign(p.pair) || 1 : (p.fx ?? 0.5) > 0.62 ? -1 : 1), was = p.from !== undefined && LYING.has(p.from), way = lieWay(p.pose, mood, LIE.asleep);   // la cabeza queda hacia −sd
-    const u = was ? 1 : Math.min(1, bt / 0.36), k = u * u * (3 - 2 * u), a = bt - 0.36, hop = was || a <= 0 ? 0 : 0.09 * bell(a, 0, 0.2) + 0.03 * bell(a, 0.2, 0.34), rest = was ? 1 : sm((bt - 0.42) / 0.4), slow = 0.5 + 0.5 * Math.sin(t * 2.1 + who);
+    const sd = LIE.side || (p.pair !== undefined ? Math.sign(p.pair) || 1 : (p.fx ?? 0.5) > 0.62 ? -1 : 1), // 28-12-2026: si la escena empieza con él tumbado («sigues en la cama», «te despiertas en Hawái»), YA está tumbado, no se cae al entrar el plano; y si se tumba a mitad, se tira: cae de una pieza, con su postura ya hecha, bota y se queda
+      clean = has("clean_frame"), was = p.from !== undefined && LYING.has(p.from) || clean && (p.from === "fall" || (p as { fromBt?: number }).fromBt === undefined), plop = clean && !was, way = lieWay(p.pose, mood, LIE.asleep);   // la cabeza queda hacia −sd
+    const u = was || plop ? 1 : Math.min(1, bt / 0.36), k = u * u * (3 - 2 * u), a = bt - (plop ? PLOP_AT : 0.36), hop = was ? 0 : plop && a < 0 ? 1.5 * (1 - (bt / PLOP_AT) ** 2) : a <= 0 ? 0 : 0.09 * bell(a, 0, 0.2) + 0.03 * bell(a, 0.2, 0.34), rest = was || plop ? 1 : sm((bt - 0.42) / 0.4), slow = 0.5 + 0.5 * Math.sin(t * 2.1 + who);
     const hi = sd > 0 ? q.RA : q.LA, lo = sd > 0 ? q.LA : q.RA, hs = sd > 0 ? 1 : -1, ls = -hs, HL = sd > 0 ? q.R : q.L, LL = sd > 0 ? q.L : q.R, air = 1 - k;
     /** pierna: `up` = cuánto sube el muslo (rad, en el plano de la pantalla), `bend` = cuánto se dobla la rodilla hacia el suelo, `x` = hacia la cámara */
     const leg = (l: typeof HL, up: number, bend: number, x = -0.08) => { l.hip.rotation.set(x * k, 0, sd * (up - 0.26) * k); l.knee.rotation.set(0.12 * k + 0.5 * air * u, 0, -sd * bend * k); };
-    q.body.rotation.set(0, sd * LIE.yaw * k, sd * 1.48 * k); q.body.position.set(sd * LIE.dx * k, 0.31 * k + hop + 0.12 * Math.sin(u * Math.PI) * (was ? 0 : 1), 0); Object.assign(OFF, { sd: 1, gap: 9, dz: 0, dy: 0 });
+    q.body.rotation.set(0, sd * LIE.yaw * k, sd * 1.48 * k); q.body.position.set(sd * LIE.dx * k, 0.31 * k + hop + 0.12 * Math.sin(u * Math.PI) * (was || plop ? 0 : 1), 0); if (q.body.parent) q.body.parent.userData.plop = plop ? sd * (LIE.dx - 0.9) : undefined; Object.assign(OFF, { sd: 1, gap: 9, dz: 0, dy: 0 });
     const spine = (tz: number, hz: number, hx = 0, hy = 0) => { q.torso.rotation.set(0.02 * slow, 0, -sd * tz * rest); q.head.rotation.set(hx * rest, hy * rest, -sd * hz * rest); };
     /** hacia el suelo, en medidas del tronco y con el signo que espera handTo */
     const down = (s: number, z = 0.25) => { q.torso.updateWorldMatrix(true, false); const d = V(0, -1, z).transformDirection(q.torso.matrixWorld.clone().invert()); return V(d.x * s, d.y, d.z); };
@@ -601,6 +605,7 @@ const BIG_MOUTH = new Set(["scream", "laugh", "stretch", "lie", "sleep"]);
 /** Cuánto abre la boca el gesto aunque no hable (0–1). Con voz manda lo que esté más abierto. */
 export function mouthFor(p: { pose?: string; bt: number; mood?: string }, open: number, pose = p.pose): number {
   const b = Math.max(0, p.bt), s = Math.abs(Math.sin(b * 8.5));
+  if (pose === "fall" && has("clean_frame")) { const sp = spillMouth(p); return sp === null || (open > 0.02 && spillPhase(p) === "dazed") ? open : sp; }   // el grito, los dientes apretados y el quejido; ya en el suelo, manda la voz (Spills.ts)
   if (open > 0 && voiceMeasured() && !BIG_MOUTH.has(pose ?? "") && !(pose === "fall" && b < 0.75)) return open;   // con la voz medida manda la voz: celebrando también cierra los labios en la «b» de «bike» (26-12-2026)
   switch (pose) {
     case "scream": return Math.max(open, 0.86 + 0.12 * Math.sin(b * 29));

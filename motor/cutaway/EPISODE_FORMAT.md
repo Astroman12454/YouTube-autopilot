@@ -472,6 +472,8 @@ Guías de supervivencia en broma al estilo de los Shorts de humor de personaje p
   state: drunk|stoned|hungover|sober (sale solo de la narración, NORMAS §41), x, y, scale, flip, prop: fish|phone|drink|hotdog}` · `shark` `{motion: swim|bite|circle|flee, x, y, scale, flip}` · `cross` (aspa roja
   «¡NO!») · `gull` `{hotdog?}` (gaviota que cruza).
 - Fondos: `pink_burst`, `yellow_burst` (rayos que giran), `red`, `green`, `purple`, `sea` (cielo + mar con olas), `beach`.
+- **Caídas** (28-12-2026; NORMAS §42): `"pose": "fall"` es la que cuente la frase (resbala, tropieza, se desmaya, sale despedido, cae de lo alto, rueda, se desliza…). A mano: slip, trip, faceplant, faint, knocked, splat, tumble, slide (con `path` cruza el plano), almost_fall.
+  Si la frase nombra con qué (plátano, jabón, charco, hielo, juguete, piedra, aspersor), sale en el suelo; a mano `"thing": "soap"`, o `""` para que no.
 - **Poses de los personajes 3D** (la lista que manda es `POSES_3D` en `engine/validate.py`): stand, talk, point, think, shrug, jump, fall, dance, panic,
   cheer, facepalm, cross_arms, wave, recoil, plead, look, walk, run, ready, sit, stand_up, drink, eat, open_door, kneel, flex, scream, salute, stretch,
   hang, hide, bow, sneak, spin, lie, shiver, phone, cover, clap, write, thumbs_up, throw, laugh, clench.

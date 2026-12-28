@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { cloudShape, puffScale } from "./FxShapes";
 import { FALL_AT } from "./Gestures";
+import { has } from "./upgrades";
 
 /** Mejora `impact_particles` (backlog n.º 7, 18-12-2026: «escenas más vivas»). Ráfagas cortas EN EL MUNDO 3D, pegadas al
  *  protagonista (así siguen a la cámara en barridos, giros y travellings; la primera versión en 2D se despegaba del personaje):
@@ -14,7 +15,7 @@ export type Burst = "confetti" | "dust" | "thud";
 export const BURST_S = 0.7 + FALL_AT;
 
 export const burstFor = (pose: string | undefined, shake: boolean): Burst | null =>
-  pose === "cheer" || pose === "dance" ? "confetti" : pose === "fall" ? "thud" : pose === "panic" || pose === "recoil" || shake ? "dust" : null;
+  pose === "cheer" || pose === "dance" ? "confetti" : pose === "fall" ? (has("clean_frame") ? null : "thud") /* el polvo de una caída lo levanta quien se cae, y cuando pega (SpillFx.ts) */ : pose === "panic" || pose === "recoil" || shake ? "dust" : null;
 
 const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const COLORS = [0xffd23a, 0xff4d6d, 0x3ad1ff, 0x7cff6b, 0xffffff, 0xff9a1a];

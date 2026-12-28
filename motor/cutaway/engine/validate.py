@@ -1169,7 +1169,8 @@ POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "nod", "shake_head", "sore", "cover", "clap", "give", "grab", "write",
             "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
             "shove", "high_five", "handshake", "whisper", "pat", "shake",
-            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "cradle", "use", "crawl", "kick", "raise_hand", "touch", "loaded", "shush", "cheek", "hold_up", "cough")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
+            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "cradle", "use", "crawl", "kick", "raise_hand", "touch", "loaded", "shush", "cheek", "hold_up", "cough",
+            "slip", "trip", "faceplant", "faint", "knocked", "splat", "tumble", "slide", "almost_fall")   # caídas (28-12-2026, engine/spills.py; `fall` = la que diga la frase)   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
 PANTS = ("soiling", "soiled")
 FLY = ("up", "hover", "launch", "land", "sputter", "crash")   # = Flight.FLY (22-12-2026): vuela con los sopladores de la armadura casera   # pantalón manchado (21-12-2026): crece en el beat / ya está
 GAITS = ("waddle",)   # andar de pato con pose walk (21-12-2026)
@@ -1711,7 +1712,7 @@ def _opening_errors(ep: dict) -> list[str]:
                  and (x.get("look") == "3d" or (x.get("who") in NARRATORS and x.get("look") != "2d"))), None)
     if not hero:
         errs.append("arranque: falta el protagonista (mascot con look 3d)")
-    elif not ({hero.get("pose")} if not byhand else set(_hero_poses(str(b.get("bg", v.get("bg")))))) & {"panic", "run", "point", "cheer", "shrug", "facepalm", "wave", "recoil", "plead", "jump", "fall", "shove", "pull", "scream", "open_door", "crawl", "use", "kick", "slap", "thumbs_up", "write", "eat", "raise_hand", "phone", "hide", "sneak", "hold_up"}:   # de puntillas y enseñando algo en alto (28-12-2026)
+    elif not ({hero.get("pose")} if not byhand else set(_hero_poses(str(b.get("bg", v.get("bg")))))) & {"panic", "run", "point", "cheer", "shrug", "facepalm", "wave", "recoil", "plead", "jump", "fall", "slip", "trip", "faint", "knocked", "splat", "tumble", "slide", "almost_fall", "shove", "pull", "scream", "open_door", "crawl", "use", "kick", "slap", "thumbs_up", "write", "eat", "raise_hand", "phone", "hide", "sneak", "hold_up"}:   # de puntillas y enseñando algo en alto (28-12-2026)
           # darse en las rodillas («welp»), escribir, comer, fingir que hablas por teléfono y esconderse (27-12-2026); empujar, tirar, gritar y abrir también son acción (25-12-2026)
         errs.append("arranque: empieza en plena acción (panic, run, point, cheer, shrug, facepalm, wave, recoil, plead, jump o fall)")
     return errs
@@ -2002,7 +2003,7 @@ def validate(ep: dict) -> list[str]:
 
 STILL_CAM_MAX = 0.60        # parte de los beats 3D que puede llevar `cam`; por encima, aviso (los virales contados: 50 % de planos quietos)
 _SELF_MOVING = ("stage", "drop", "smash", "fx", "slowmo", "freeze", "photo", "panels", "door")   # el beat ya se mueve solo: ahí sobra la cámara
-_MOVING_POSES = ("walk", "run", "jump", "fall", "dance", "panic", "spin", "throw", "punch", "sneak", "cheer")
+_MOVING_POSES = ("walk", "run", "jump", "fall", "slip", "trip", "faceplant", "faint", "knocked", "splat", "tumble", "slide", "almost_fall", "dance", "panic", "spin", "throw", "punch", "sneak", "cheer")
 
 
 def _mascots(b: dict) -> list[dict]:
@@ -2085,6 +2086,7 @@ def _spread_advice(ep: dict) -> list[str]:
 # gag o un campo del beat. `narrated_actions` (bloquea) cubre las acciones grandes del catálogo `stages`; esto avisa de las pequeñas.
 # (nombre, patrón en la narración, poses que la enseñan, campos del beat que la enseñan, campos de la mascota, stages, arreglo)
 _WHEELED = (r"(?:(?:shopping|grocery) )?carts?|strollers?|pram|baby carriages?|lawn ?mowers?|mowers?|wheel ?barrows?|dolly|hand ?trucks?|(?:(?:trash|garbage|recycling) )?(?:cans?|bins?)")   # lo que se empuja por el asa (26-12-2026)
+_SPILL_POSES = ("slip", "trip", "faceplant", "faint", "knocked", "splat", "tumble", "slide", "almost_fall")   # = spills.POSES (test)
 _SEEN = (
     ("empujar algo con ruedas", rf"\b(?:push(?:es|ed|ing)?|wheel(?:s|ed|ing)?|roll(?:s|ed|ing)?) (?:out |back )?(?:the|a|an|my|your|his|her|their|our) (?:\w+ )?(?:{_WHEELED})\b|\bmow(?:s|ed|ing)? (?:the|my|your|his|her|their|our|a) (?:\w+ )?(?:lawns?|grass|yard)\b",
      (), (), (), (), '"ride": "push_cart|push_mower|push_stroller|push_barrow|push_dolly|push_bin" en la mascota (lo lleva por el asa, y con `walk` o `run` anda con ello)'),
@@ -2095,7 +2097,7 @@ _SEEN = (
     ("salida de carrera", r"\b(?:olympic sprinter|starting (?:blocks?|line)|on your marks?|get set|sprinter'?s? stance)\b", ("ready", "run"), (), ("path",), (), '"pose": "ready" (agachado en la salida; el beat siguiente, "run")'),
     ("saltar", r"\b(?:jump(?:s|ed)?|leap(?:s|ed|t)?|hop(?:s|ped)?)\b", ("jump",), (), (), (), '"pose": "jump"'),
     ("caerse", r"\b(?:falls?|fell|slip(?:s|ped)?|trip(?:s|ped)?|face-?plant(?:s|ed)?|collaps(?:e|es|ed))\b(?! in love| asleep| for | behind| apart| short)",
-     ("fall", "lie", "dead", "faint"), (), (), (), '"pose": "fall"'),
+     ("fall", "lie", "dead", *_SPILL_POSES), (), (), (), '"pose": "fall" (resbala, tropieza o se desmaya según la frase; a mano: slip, trip, faceplant, faint, knocked, splat, tumble, slide)'),
     ("bailar", r"\b(?:danc(?:e|es|ed|ing)|twerk(?:s|ed|ing)?)\b", ("dance",), ("lights",), (), ("party", "concert", "wedding"), '"pose": "dance"'),
     ("gritar", r"\b(?:scream(?:s|ed|ing)?|yell(?:s|ed|ing)?|shriek(?:s|ed)?)\b", ("scream", "panic"), (), (), (), '"pose": "scream"'),
     ("esconderse", r"\b(?:hides?|hid|hiding|sneak(?:s|ed)?|snuck|tiptoe(?:s|d)?|creeps?|crept)\b", ("hide", "sneak"), (), (), (), '"pose": "hide" o "sneak"'),

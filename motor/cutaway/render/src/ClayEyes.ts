@@ -145,7 +145,7 @@ export const usLook = (p: Cue): number => (p.kn && p.kn % 2 === 1 && p.pair !== 
  *  frotárselos, dos arcos al reírse, cerrados al besar, un guiño con el pulgar— y aquí seguían abiertos como platos hicieran lo que hicieran las manos.
  *  `shut`: 0 abiertos · 1 apretados (> <) · 2 de risa o de gusto (^ ^) · 3 cerrados en calma. `only`: un solo ojo (guiño). `wide`: de par en par (1 = un tercio más).
  *  Qué hace cada gesto, y cada versión suya, está en Attitudes.ts (`POSE_EYES`). */
-export type EyeAct = { shut?: 0 | 1 | 2 | 3; only?: -1 | 1; wide?: number };
+export type EyeAct = { shut?: 0 | 1 | 2 | 3; only?: -1 | 1; wide?: number; /** en espiral, dando vueltas: el que acaba de darse el golpe (28-12-2026) */ swirl?: boolean };
 let ACT: (p: Cue, t: number) => EyeAct | null = () => null;
 export const setEyeAct = (f: typeof ACT) => { ACT = f; };
 
@@ -191,6 +191,9 @@ export function drawEyes(c: CanvasRenderingContext2D, eyes: Eyes, p: Cue, t: num
       c.restore(); continue; }
     if (shut === 1) {   // «IT'S LOUD»: ojos apretados, > <
       c.lineWidth = 10; c.strokeStyle = eyes.dark ? "#f7f3ea" : "#191722"; c.lineJoin = "round"; c.beginPath(); c.moveTo(side * rx * 0.72, -eyes.ry * 0.46); c.lineTo(-side * rx * 0.62, eyes.ry * 0.08); c.lineTo(side * rx * 0.72, eyes.ry * 0.56); c.stroke(); c.restore(); continue; }
+    if (act?.swirl) {   // ve las estrellas: la espiral de los dibujos de toda la vida, cada ojo hacia su lado
+      const R = Math.min(rx, eyes.ry) * 1.02; oval(0, 0, rx * 1.02, eyes.ry * 1.02, "#f7f3ea"); c.stroke(); c.save(); c.rotate(side * t * 7); c.lineWidth = 5.5; c.lineJoin = "round"; c.beginPath(); for (let i = 0; i <= 44; i++) { const u = i / 44, a = u * Math.PI * 4.4; c.lineTo(Math.cos(a) * R * 0.84 * u, Math.sin(a) * R * 0.84 * u); } c.stroke(); c.restore();
+      c.beginPath(); c.moveTo(-20, -eyes.ry - 9 + side * 5); c.quadraticCurveTo(0, -eyes.ry - 18, 20, -eyes.ry - 9 - side * 5); browStroke(c, eyes); c.restore(); continue; }
     if (took === "eyes_pop") { oval(0, 0, rx * 0.92, (eyes.ry + 4) * 0.92, "#3a2230"); c.stroke(); c.restore(); continue; }
     if (took === "money_eyes" || took === "heart_eyes") { oval(0, 0, rx, ry, "#f7f3ea"); c.stroke(); c.restore(); continue; }   // debajo del dólar o del corazón, solo el blanco del ojo
     if (bz) { tipsyEye(c, eyes, p, t, side, bz, [x, y - (LOOK_Y[mood] ?? 0)], browAccent(p, t, speech, side), (k) => browStroke(c, eyes, k), (r, y1) => lashFan(c, rx, r, side, y1)); c.restore(); continue; }   // fumado, borracho o de resaca (Tipsy.ts)

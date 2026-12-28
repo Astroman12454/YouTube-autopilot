@@ -15,7 +15,7 @@ import { HANDS as LIMB_HANDS, pinHand, type Grip } from "./Limbs";
 import { LIE, NOD_AT, SIT_DROP_G, WHOLE, at, chinUp, crossArms, handTo, legs, lieWay, nodClock, onLap, overLeg, palmTo, skirted, sorePain, tug, type H } from "./Gestures";
 import { has } from "./upgrades";
 import type { BodyParts } from "./Body";
-import { setEyeAct, type EyeAct } from "./ClayEyes";
+import { setEyeAct, type EyeAct } from "./ClayEyes"; import { spillEyes } from "./Spills";
 import { buzzOf, feelOf, type Buzz } from "./Tipsy";
 
 type Arm = BodyParts["LA"];
@@ -436,6 +436,7 @@ export const variantOf = (h: H, ps: string): Variant | null => (busy(h) ? null :
 const GLAD = new Set(["happy", "love", "neutral"]), BLUE = new Set(["sad", "cry", "scared"]), during = (bt: number, per: number, a: number, b: number) => { const c = bt % per; return c >= a && c < b; };
 /** `bt` = segundos de gesto; `md` = ánimo del momento. Nunca en los dos primeros fotogramas (portada y corte). */
 export const POSE_EYES: Record<string, (bt: number, p: H["p"], md: string) => EyeAct | null> = {
+  fall: (bt, p) => (has("clean_frame") ? spillEyes({ ...p, bt }) : null),   // como platos en el aire, apretados en el golpe y en espiral después (Spills.ts)
   laugh: (bt, _p, md) => (md !== "evil" && bt > 0.18 && bt % 3.0 < 2.35 ? { shut: 2 } : null),
   cheer: (bt, _p, md) => (GLAD.has(md) && during(bt, 3.2, 0.45, 1.4) ? { shut: 2 } : null),
   dance: (bt, _p, md) => (md !== "angry" && during(bt, 3.6, 1.1, 2.4) ? { shut: GLAD.has(md) ? 2 : 3 } : null),

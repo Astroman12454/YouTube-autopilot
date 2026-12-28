@@ -80,6 +80,8 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
     phone.in_hand(scenes, fps)   # y el que lleva en la mano enseña lo que dice la frase (26-12-2026)
     from . import roles
     roles.apply(ep, scenes, fps)   # el cartero, con su gorra (26-12-2026)
+    from . import spills
+    spills.apply(ep, scenes, fps)   # se resbala, tropieza, se desmaya, sale despedido…: la caída que cuenta la frase (28-12-2026)
     from . import gags
     gags.apply(ep, scenes, fps)   # gags de dibujos que pide la propia frase (19-12-2026)
     from . import moves

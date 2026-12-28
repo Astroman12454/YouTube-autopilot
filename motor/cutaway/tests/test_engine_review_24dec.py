@@ -66,7 +66,7 @@ def test_footsteps_and_falls_sound_when_they_are_seen():
     assert (walk, run) == (sfx.STEP_K["walk"], sfx.STEP_K["run"])
     assert float(re.search(r"export const FALL_AT = ([\d.]+)", ge).group(1)) == sfx.FALL_AT
     toon = read("Toon3D.tsx")
-    assert 'pose === "fall" ? bt - FALL_AT' in toon and 'if (pose === "fall") return bt - FALL_AT;' in read("Cartoon.ts")
+    assert 'pose === "fall" ? bt - hit' in toon and 'hit = FALL_AT' in toon and 'if (pose === "fall") return bt - hit;' in read("Cartoon.ts")   # cada caída, su golpe (28-12-2026: Spills.ts, test_caidas_28dic.py)
     ms = {k: float(v) for k, v in re.findall(r"(WALK|RUN)_MS = ([\d.]+)", toon)}
     assert ms["WALK"] == sfx.STEP_MS["walk"] and ms["RUN"] == sfx.STEP_MS["run"] and "const tRamp = 0.25" in toon and sfx.STEP_RAMP == 0.25
     w, r = sfx.step_times("walk", 3), sfx.step_times("run", 2)

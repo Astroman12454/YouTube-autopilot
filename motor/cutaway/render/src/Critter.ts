@@ -1,3 +1,4 @@
+import { has } from "./upgrades";
 import * as THREE from "three";
 import { noise } from "./Natural";
 import { feelOf } from "./Tipsy";
@@ -15,6 +16,7 @@ type Act = { /** fumado, borracho o de resaca (Tipsy.ts) */ state?: string; pose
 type Tail = { a0: number; a1: number; side: number; wag: number; speed: number; puff: number; shake: number };
 const CALM: Tail = { a0: -0.3, a1: 2, side: 1.32, wag: 0.2, speed: 2.4, puff: 1, shake: 0 };
 export function tailFor(pose: string, mood: string): Tail {
+  if (pose === "fall" && has("clean_frame")) return { a0: -0.5, a1: 0.3, side: 0.4, wag: 0.12, speed: 3, puff: mood === "shock" || mood === "scared" ? 1.4 : 1.1, shake: 0.02 };   // al caerse le vuela detrás y en el suelo queda tendida (28-12-2026)
   if (pose === "run" || pose === "slide") return { a0: 0.1, a1: 0.7, side: 0.6, wag: 0.35, speed: 9, puff: 1, shake: 0 };
   if (["panic", "scream", "recoil", "shiver"].includes(pose) || mood === "shock" || mood === "scared") return { a0: -0.1, a1: 1.5, side: 1.42, wag: 0.03, speed: 2, puff: 1.5, shake: 0.03 };
   if (pose === "sit" || pose === "sit_down" || pose === "stand_up") return { a0: 0.15, a1: 2, side: 1.45, wag: 0.14, speed: 2, puff: 1, shake: 0 };
@@ -36,12 +38,13 @@ export function bushyTail(material: THREE.Material, light: number, dark: number,
   // de pelo: fina al nacer, gorda hacia el final, con un poco de barriga en cada anillo, y acabada en redondo
   const radius = (s: number) => { const body = 0.5 + 0.5 * Math.sin(Math.PI * Math.min(1, 0.06 + s * 0.78)), tip = s > 0.86 ? Math.sqrt(Math.max(0, 1 - ((s - 0.86) / 0.14) ** 2)) : 1, tuft = 1 + 0.07 * Math.sin(Math.PI * ((s * RINGS) % 1)); return fat * body * tip * tuft; };
   const P = new THREE.Vector3(), D = new THREE.Vector3(), X = new THREE.Vector3(), Y = new THREE.Vector3();
-  const update = (act: Act, t: number, bounce = 0) => {
+  /** `floor`: de las medidas de la cola a las del personaje (con el suelo en y = 0): tumbado o sentado en el suelo, la cola se tiende encima en vez de meterse debajo. */
+  const update = (act: Act, t: number, bounce = 0, floor?: THREE.Matrix4) => { const F4 = floor?.elements, tall = F4 ? Math.hypot(F4[1], F4[5], F4[9]) : 1;
     const u = Math.min(1, Math.max(0, act.bt / 0.28)), now = tailFor(act.pose, act.mood), k = act.from && act.from !== act.pose && u < 1 ? between(tailFor(act.from, act.mood), now, u * u * (3 - 2 * u)) : now;
     P.set(0, 0, 0); const base = Math.max(-1.5, Math.min(1.5, (act.side ?? -1) * k.side + (act.turn ?? 0))), F = 5, S = (N / PER) * (PER - 1) * F, ds = len / S; let w = 0, done = 0, way = base * 0.25;
     for (let n = 0; n < N; n++) { const s = at[n];
       for (; done < Math.round(s * S); done++) { const v = (done + 0.5) / S, e = Math.pow(v, 1.7), el = k.a0 + (k.a1 - k.a0) * e + 0.25 * bounce * v + k.shake * Math.sin(t * 61 + v * 9), yaw = base * Math.min(1, 0.25 + v * 2.6) + k.wag * Math.pow(v, 1.1) * Math.sin(t * k.speed - v * 2.4) + 0.1 * v * noise(t * 0.7, 31) + k.shake * Math.cos(t * 53 + v * 7);
-        D.set(Math.sin(yaw) * Math.cos(el), Math.sin(el), -Math.cos(yaw) * Math.cos(el)); way = yaw; P.addScaledVector(D, ds); }
+        D.set(Math.sin(yaw) * Math.cos(el), Math.sin(el), -Math.cos(yaw) * Math.cos(el)); way = yaw; P.addScaledVector(D, ds); if (F4) { const y = F4[1] * P.x + F4[5] * P.y + F4[9] * P.z + F4[13], low = radius(v) * k.puff * tall + 0.01; if (y < low) { const u = (low - y) / (tall * tall); P.x += F4[1] * u; P.y += F4[5] * u; P.z += F4[9] * u; } } }
       const v = Math.min(0.999, Math.max(0.001, s)), h = 0.004, r = radius(s) * (1 + (k.puff - 1) * Math.min(1, s * 3)), slope = ((radius(Math.min(1, v + h)) - radius(v - h)) / (2 * h * len)) * k.puff;
       if (n === 0) D.set(Math.sin(way) * Math.cos(k.a0), Math.sin(k.a0), -Math.cos(way) * Math.cos(k.a0)); X.set(-Math.cos(way), 0, -Math.sin(way)); Y.crossVectors(D, X);   /* de lado, siempre hacia el mismo sitio: con la punta enroscada más allá de la vertical, el anillo se daba la vuelta */ const q0 = 1 / Math.hypot(1, slope);
       for (let j = 0; j <= M; j++, w += 3) { const f = (j / M) * Math.PI * 2, c = Math.cos(f), d = Math.sin(f), spike = k.puff > 1.05 ? 1 + (k.puff - 1) * 0.22 * (j % 2 ? 1 : -1) : 1, x = X.x * c + Y.x * d, y = X.y * c + Y.y * d, z = X.z * c + Y.z * d;

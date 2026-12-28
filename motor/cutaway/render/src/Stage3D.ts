@@ -16,7 +16,7 @@ import { has } from "./upgrades";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
-export type StageStep = { n: string; shot: "wide" | "two" | "detail"; focus?: string; hero?: { pose?: string; mood?: string; prop?: string };
+export type StageStep = { n: string; shot: "wide" | "two" | "detail"; focus?: string; hero?: { pose?: string; mood?: string; prop?: string; /** qué caída es (Spills.ts), si el guion no la dice */ spill?: string };
   roles?: Record<string, string>; burst?: string; heart?: boolean; lights?: string; with?: string[]; see?: StageSee;
   /** Quién cambia de sitio en este paso (la novia, pegada a él en el beso): [x, z, giro], como en `roles`. */ at?: Record<string, [number, number, number]> };
 /** Piezas de la acción que caben enteras en el cuadro: cuál, medio ancho y, si es más alta que la gente (una canasta), su alto (m). */

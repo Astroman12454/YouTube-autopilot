@@ -2,7 +2,7 @@ import { tipsyPass } from "./Tipsy";
 import { clothesBall, openCar } from "./Pieces4";
 import * as THREE from "three";
 import { castMaterials } from "./Cel";
-import { FALL_AT, donLift, DON_S, sorePain } from "./Gestures";
+import { FALL_AT, donLift, DON_S, sorePain } from "./Gestures"; import { capOff } from "./Spills"; import { spillFx } from "./SpillFx";
 import { cloudShape, dropGeo, flameGeo, puffScale, streakGeo } from "./FxShapes";
 import { HAND_RIG } from "./ClayArms";
 import { HANDS, type Grip } from "./Limbs";
@@ -116,7 +116,7 @@ export function cartoonPass(root: THREE.Object3D, p: P, t: number, rig: (q: P, t
       if (s === "thumb") r.thumb.scale.set(THUMB_UP[0], THUMB_UP[1], THUMB_UP[0]); else r.thumb.scale.set(.02, .017, .02);
     });
   }
-  painPass(c.arms[0]?.parent, p, t); if (has("clean_frame")) tipsyPass(root, p as never, t, overInk);   // fumado, borracho o de resaca (Tipsy.ts)
+  painPass(c.arms[0]?.parent, p, t); if (has("clean_frame")) spillFx(root, p, t, p.pose === "fall" ? headWorld(root) : null, (root.userData.spillYaw as number | undefined) ?? 0); if (has("clean_frame")) tipsyPass(root, p as never, t, overInk);   // fumado, borracho o de resaca (Tipsy.ts)
   // estirones en los gestos rápidos
   const dt = 1 / 15;
   if (c.arms.length) {
@@ -131,9 +131,9 @@ export function cartoonPass(root: THREE.Object3D, p: P, t: number, rig: (q: P, t
   if (c.jig.length) {
     const s = jiggle(p.kj === undefined && root.userData.kj !== undefined ? { ...p, kj: root.userData.kj as number } : p, t, airY);
     c.jig.forEach((o) => {
-      const base = memo(o, "jig", () => ({ rx: o.rotation.x, sx: o.scale.x, sy: o.scale.y, sz: o.scale.z }));
+      const base = memo(o, "jig", () => ({ rx: o.rotation.x, py: o.position.y, sx: o.scale.x, sy: o.scale.y, sz: o.scale.z }));
       if (o.userData.jig === "pony") { o.rotation.set(0.1 * Math.sin(t * 2.3 + 1), 0, 0.05 * Math.sin(t * 1.9) + 0.34 * s); return; }   // la coleta se queda atrás en cada arranque y se mece
-      if (o.userData.jig === "hat") o.rotation.x = base.rx - 0.16 * s;
+      if (o.userData.jig === "hat") { const off = p.pose === "fall" && has("clean_frame") ? capOff(p) : 0; o.rotation.x = base.rx - 0.16 * s - 0.34 * off; o.position.y = base.py + 0.17 * off; }   // al caerse se le despega de la cabeza y le vuelve a caer encima (Spills.ts)
       else { o.scale.set(base.sx * (1 - 0.03 * s), base.sy * (1 + 0.06 * s), base.sz * (1 - 0.03 * s)); }
     });
   }
@@ -470,7 +470,7 @@ export function buildDizzy(scene: THREE.Scene) {
 /** Tumbado a gusto (contento, chulo, aburrido, colocado) o durmiendo no se ven estrellas: son del que se ha dado un golpe (24-12-2026). */
 const COMFY = new Set(["happy", "smug", "bored", "love", "stoned", "neutral", "cry", "sad", "scared", "angry"]);   // ni en la rabieta ni en el ovillo (25-12-2026)
 export const dizzyOn = (pose: string, take: string | undefined, bt: number, mood = "", asleep = false) =>
-  (pose === "fall" && bt > 0.9) || (pose === "lie" && !asleep && !COMFY.has(mood)) || (take === "flat" && bt > 0.75 && bt < 2.5);
+  (pose === "fall" && bt > 0.9 && !has("clean_frame")) || (pose === "lie" && !asleep && !COMFY.has(mood)) || (take === "flat" && bt > 0.75 && bt < 2.5);
 
 /** Lo que se dibuja DESPUÉS de la tinta (24-12-2026): los signos y la estrella de golpe no dejan huella de profundidad, así que las líneas de tinta de
  *  lo que hay detrás (ladrillos, guirnaldas) les pasaban por encima. Van en su capa y se pintan al final, sobre la imagen terminada. */
@@ -558,9 +558,9 @@ export function buildCrack(scene: THREE.Scene, hide: Set<THREE.Material>) {
     m.visible = on && u >= 0; if (!m.visible) return; m.position.set(X, 0.012, Z); m.scale.setScalar(Math.min(1, 0.3 + u / 0.08));
   } };
 }
-export function crackAt(pose: string, take: string | undefined, bt: number): number {
+export function crackAt(pose: string, take: string | undefined, bt: number, hit = FALL_AT): number {
   if (take === "flat") return bt - 0.06;
-  if (pose === "fall") return bt - FALL_AT;
+  if (pose === "fall") return bt - hit;
   return -1;
 }
 

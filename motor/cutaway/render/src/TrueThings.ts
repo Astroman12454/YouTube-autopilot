@@ -25,9 +25,10 @@ export function thingsTrue(root: O) {
   }
 }
 /** Deja en `root.userData.floorAt` dónde descansa el objeto, o nada si ahora mismo no está en el suelo. `pose(dt)` coloca al personaje como estaba hace `dt` segundos (negativo: como estará). */
-export function floorSpot(root: O, kind: "grab" | "drop" | null, bt: number, pose: (dt: number) => void) {
-  armsPlain(root); root.userData.floorAt = undefined; if (!kind || (kind === "grab" ? bt > SPOT_AT.grab + 0.12 : bt < 0.12)) return;
-  pose(bt - SPOT_AT[kind]); let it: O | null = null; root.traverse((o) => { if (!it && o.visible && o.userData.propName && ((o.userData.floorK as number) ?? 0) > 0) it = o; });
+/** `at`: cuándo se le va de la mano, si no es al principio (el que resbala corre antes en el sitio: Spills.ts). */
+export function floorSpot(root: O, kind: "grab" | "drop" | null, bt: number, pose: (dt: number) => void, at?: number) {
+  armsPlain(root); root.userData.floorAt = undefined; if (!kind || (kind === "grab" ? bt > SPOT_AT.grab + 0.12 : bt < (at ?? 0.12))) return;
+  pose(bt - (kind === "drop" && at !== undefined ? at + 0.08 : SPOT_AT[kind])); let it: O | null = null; root.traverse((o) => { if (!it && o.visible && o.userData.propName && ((o.userData.floorK as number) ?? 0) > 0) it = o; });
   const o = it as O | null; if (!o?.parent) return; o.parent.updateWorldMatrix(true, false);
   root.userData.floorAt = o.parent.localToWorld(V.copy((o.userData.p0 as THREE.Vector3 | undefined) ?? o.position)).clone();
 }

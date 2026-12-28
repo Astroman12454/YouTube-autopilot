@@ -790,7 +790,6 @@ def _toon_foley(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[f
         if h and (scene.get("buzz") or h.get("state")):   # borracho pisa como un borracho (buzz.py)
             h = {**h, "mood": buzz.gait_mood(h, scene.get("buzz"))}
         pose = h.get("pose")
-        thud = "fall" if inside else "fall_soft"
         does = str(h.get("does") or "")
         if does == "sit_down":
             _hits(buf, done, [("flop", a + 0.55, 0.1)], seed, start)
@@ -822,10 +821,6 @@ def _toon_foley(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[f
             there = arrive_time("run", h, float(h.get("dur") or z - a), _both_go(b)) if pose == "run" and not h.get("ride") else None
             if there is not None and a + there < z:   # frena
                 _hits(buf, done, [("skid", a + there - 0.3, 0.15)], seed, start)
-            if pose == "fall":
-                _hits(buf, done, [("skid", stop, 0.22), (thud, min(stop + FALL_AT, z - 0.05), 0.34)], seed, start)
-        elif pose == "fall":
-            _hits(buf, done, [(nm, at, g) for nm, at, g in (("skid", a + 0.02, 0.2), (thud, a + FALL_AT, 0.34)) if at < z], seed, start)
         drop = DROP_SFX.get(str(b.get("drop") or ""))
         if drop:
             for j in range(4):
@@ -903,8 +898,9 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, c
         if v.get("kind") == "info" and v.get("beats"):
             taken += _toon_weather(buf, s, si, fps)
             taken += _toon_foley(buf, s, si, fps)
-            from . import foley
+            from . import foley, spills
             taken += foley.place(buf, s, si, fps)   # sonido de los gestos (24-12-2026)
+            taken += spills.place(buf, s, si, fps)   # las caídas: el patinazo, cada golpe y los pajaritos (28-12-2026)
             from . import piece_sounds
             taken += piece_sounds.place(buf, s, si, fps, piece_sounds.last_bg(scenes[si - 1]) if si else "") or []   # lo que pasa en el sitio y la gente (25-12-2026)
             taken += _toon_stage(buf, s, si, fps)

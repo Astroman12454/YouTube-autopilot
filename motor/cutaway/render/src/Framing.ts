@@ -37,6 +37,13 @@ export function openFrame(c: THREE.PerspectiveCamera, roots: THREE.Object3D[], c
   e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; how("openFrame", z); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return z;
 }
 
+/** DESPUÉS DEL GOLPE, MÁS CERCA (28-12-2026): el cuadro se abre para que quepa la caída entera y, una vez en el suelo, él ocupaba un rincón de abajo con media pantalla vacía encima. Cuando se incorpora, el plano se
+ *  cierra sobre él —crece el dibujo, sin que cambie la perspectiva— con los pies donde estaban. `box`: lo que ocupa (m, en el mundo), y `k`: cuánto va ya (0–1). */
+export function closeOnFallen(c: THREE.PerspectiveCamera, box: { x0: number; x1: number; top: number; Z: number }, k: number, most = 1.5): number {
+  if (k <= 0) return 1; c.updateMatrixWorld(); const at = (x: number, y: number) => new THREE.Vector3(x, y, box.Z).project(c), a = at(box.x0, 0), b = at(box.x1, 0), h = at((box.x0 + box.x1) / 2, box.top), K = Math.max(1, Math.min(most, 1.72 / Math.max(0.1, Math.abs(b.x - a.x)), 1.06 / Math.max(0.1, h.y - a.y))), z = 1 + (K - 1) * k, uc = (a.x + b.x) / 2, e = c.projectionMatrix.elements;
+  const dx = uc * (1 - k) - z * uc, dy = (1 - z) * a.y; e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; how("caido", z); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return z;
+}
+
 /** MONTADO Y EN MARCHA (26-12-2026, la moto de agua): el vehículo entero, quieto en el cuadro, con un poco más de sitio por delante (`dir`: hacia dónde va) que por detrás. Salía pegado al borde con la proa
  *  cortada. `hull`: su caja, en su sitio y sin girar (sin el chorro ni el humo). */
 export function rideFrame(c: THREE.PerspectiveCamera, hull: THREE.Box3, g: THREE.Object3D, dir: number): void {
