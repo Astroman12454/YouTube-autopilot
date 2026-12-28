@@ -1,0 +1,15 @@
+{"ts": "2026-12-28T08:24:51", "event": "episode_valid", "episode": "2026-12-28-im-fine-town-01-en", "scenes": 11, "words": 142}
+{"ts": "2026-12-28T08:24:51", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-28T08:24:51", "event": "voice_pauses", "before_s": 78.84, "after_s": 60.36, "removed_s": 18.48, "longest_gap_s": 0.46}
+{"ts": "2026-12-28T08:24:51", "event": "voice_paced", "raw_s": 78.84, "tight_s": 60.36, "tempo": 1.1, "wps": 2.59}
+{"ts": "2026-12-28T08:25:02", "event": "subtitles_forced", "match": 0.993, "words": 142}
+{"ts": "2026-12-28T08:25:02", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-28T08:25:02", "event": "timeline", "method": "forced", "duration_s": 55.8, "cuts": [3.23, 7.9, 13.57, 18.83, 23.2, 30.23, 38.0, 42.4, 46.2, 49.27]}
+{"ts": "2026-12-28T08:25:02", "event": "mouth", "shapes": 13, "accents": 55}
+{"ts": "2026-12-28T08:25:04", "event": "comedy_music", "ok": true, "tunes": [[0.0, "porche"], [18.83, "heroe"], [23.2, "porche"]], "stings": []}
+{"ts": "2026-12-28T08:25:04", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-28T08:48:49", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 0.9}
+{"ts": "2026-12-28T08:52:34", "event": "rehearsal", "seconds": 226.0, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 6.3}
+{"ts": "2026-12-28T08:54:26", "event": "repair", "checked": 20, "fixed": [], "seconds": 337.4}
+{"ts": "2026-12-28T08:54:57", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 142, "covered": 2, "worst_db": 6.9, "now_db": 7.0}, "far": [], "echo": ["small"]}
+{"ts": "2026-12-28T08:57:58", "event": "qa", "passed": true, "problems": [], "warnings": ["color: color 11 (bien: 12–99) de 18.0 a 19.0 s", "color: color 12 (bien: 12–99) de 46.0 a 47.0 s"], "motion": {"any_moving_pct": 97.3, "local_moving_pct": 95.8, "dead_pct": 2.7, "longest_dead_s": 0.43, "moving_area_pct": 17.4, "composition_change_s": 1.99, "hard_cuts": 12}, "color": {"claridad": 59.5, "contraste": 23.0, "negro %": 2.0, "quemado %": 1.7, "color": 17.7, "sombra": 11.1}, "duration_s": 55.8, "lufs": -14.0, "size_mb": 45.2, "flashes": [], "redrawn": []}
