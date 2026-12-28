@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-28",
+ "trends": [
+  "kate middleton",
+  "trump mexico",
+  "giga chikadze",
+  "madison hock",
+  "vancouver international airport",
+  "demar derozan",
+  "rose bowl",
+  "pop tart bowl",
+  "joe mixon seahawks debut",
+  "zac brown"
+ ],
+ "ideas": [
+  {
+   "title": "POV: You're a 'Body Language Expert' at the supermarket",
+   "premise": "Rocco convinces himself that every micro-expression from the grocery cashier is a sign of a deep existential crisis.",
+   "cold_open": "That blink? Total signs of overwhelm.",
+   "beats": [
+    "Rocco narrates the cashier's 'rigid' posture to a line of confused shoppers.",
+    "He claims the way a lady holds her kale suggests she's hiding a secret royal lineage.",
+    "To 'de-stress' the situation, he starts doing 'calming' interpretive dance in the frozen food aisle.",
+    "He accidentally starts a 'zaza' fueled meditation circle with three mannequins in the clothing section.",
+    "Ending: He is found an hour later trying to negotiate a peace treaty between a rotisserie chicken and a bottle of mustard."
+   ],
+   "trend": "kate middleton",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "POV: You treat your apartment like a high-complaint airport",
+   "premise": "Rocco decides to run his household using the customer service standards of a failing international travel hub.",
+   "cold_open": "This hallway is experiencing major delays!",
+   "beats": [
+    "He issues himself a 'travel voucher' for a $5 discount on his own rent because the microwave beeped too loud.",
+    "He sets up a security checkpoint at the kitchen and 'confiscates' his roommate's juice for being over 3 ounces.",
+    "He loses his own laundry and tells himself it's currently being rerouted through Montreal.",
+    "He organizes a formal protest against his cat for 'unauthorized tail movements' on the runway (the rug).",
+    "Ending: He ends up trying to 'de-ice' his bathtub with a flamethrower while wearing a pilot's uniform made of bubble wrap."
+   ],
+   "trend": "vancouver international airport",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "What if your life had a sugary snack sponsor?",
+   "premise": "Rocco attempts to live his entire day as a 'Bowl Game' to attract corporate sponsors for his mundane tasks.",
+   "cold_open": "Welcome to the Rocco Toothbrushing Bowl!",
+   "beats": [
+    "He glues sprinkles to his forehead to increase his 'marketability' while checking the mail.",
+    "He refuses to eat breakfast unless it’s presented by a mascot in a giant pastry suit.",
+    "He tries to 'draft' a faster neighbor to take out his trash for 'better stats'.",
+    "He dumps a bucket of blue Gatorade on himself after successfully parallel parking.",
+    "Ending: He gets chased down the street by a group of angry squirrels after trying to sell 'naming rights' to their favorite tree."
+   ],
+   "trend": "pop tart bowl",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "POV: You're having an 'Outfit Crisis' before a 30-second video call",
+   "premise": "Rocco becomes convinced that his choice of a slightly-too-bright polo shirt will cause a global fashion recession.",
+   "cold_open": "Is this collar too aggressive, guys?",
+   "beats": [
+    "He changes clothes 14 times in three minutes, eventually wearing a suit made entirely of post-it notes.",
+    "He hires a 'style consultant' who turns out to be a local delivery driver just trying to drop off a package.",
+    "He decides the only way to pull off the look is to accessorize with a 'zaza' scented candle and a strobe light.",
+    "He accidentally broadcasts the call to a billboard in Times Square instead of his boss.",
+    "Ending: He is last seen participating in an underground lawnmower race while wearing a tuxedo made of tinfoil."
+   ],
+   "trend": "madison hock",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  }
+ ]
+}
