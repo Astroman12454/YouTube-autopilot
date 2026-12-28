@@ -1,0 +1,15 @@
+{"ts": "2026-12-28T08:08:33", "event": "episode_valid", "episode": "2026-12-28-friends-job-01-en", "scenes": 11, "words": 142}
+{"ts": "2026-12-28T08:08:33", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-28T08:08:33", "event": "voice_pauses", "before_s": 67.72, "after_s": 50.72, "removed_s": 17.0, "longest_gap_s": 0.46}
+{"ts": "2026-12-28T08:08:33", "event": "voice_paced", "raw_s": 67.72, "tight_s": 50.72, "tempo": 1.018, "wps": 2.8}
+{"ts": "2026-12-28T08:08:40", "event": "subtitles_forced", "match": 1.0, "words": 142}
+{"ts": "2026-12-28T08:08:40", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-28T08:08:40", "event": "timeline", "method": "forced", "duration_s": 51.57, "cuts": [3.7, 7.2, 13.2, 18.33, 23.37, 27.1, 31.3, 35.63, 42.4, 47.07]}
+{"ts": "2026-12-28T08:08:41", "event": "mouth", "shapes": 14, "accents": 50}
+{"ts": "2026-12-28T08:08:42", "event": "comedy_music", "ok": true, "tunes": [[0.0, "patitas"], [13.2, "heroe"], [18.33, "patitas"]], "stings": [[11.317, "tada"]]}
+{"ts": "2026-12-28T08:08:42", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-28T08:26:26", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 0.6}
+{"ts": "2026-12-28T08:28:30", "event": "rehearsal", "seconds": 124.5, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 6.6}
+{"ts": "2026-12-28T08:29:55", "event": "repair", "checked": 20, "fixed": [], "seconds": 208.8}
+{"ts": "2026-12-28T08:30:19", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 142, "covered": 2, "worst_db": 6.2, "now_db": 6.9}, "far": [], "echo": ["hall", "small"]}
+{"ts": "2026-12-28T08:32:17", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 16 (objetivo <= 12)", "color: claridad 86 (bien: 20–84) de 16.0 a 18.5 s", "color: quemado % 82 (bien: 0–24) de 15.5 a 18.5 s", "color: color 3 (bien: 12–99) de 0.0 a 4.5 s", "color: color 11 (bien: 12–99) de 5.5 a 7.0 s", "color: color 7 (bien: 12–99) de 15.5 a 18.5 s", "color: color 11 (bien: 12–99) de 20.5 a 21.5 s", "color: color 7 (bien: 12–99) de 24.5 a 26.5 s"], "motion": {"any_moving_pct": 98.1, "local_moving_pct": 97.5, "dead_pct": 1.9, "longest_dead_s": 0.3, "moving_area_pct": 17.1, "composition_change_s": 1.98, "hard_cuts": 16}, "color": {"claridad": 64.0, "contraste": 21.7, "negro %": 1.8, "quemado %": 2.9, "color": 17.6, "sombra": 10.0}, "duration_s": 51.57, "lufs": -14.1, "size_mb": 33.8, "flashes": [], "redrawn": []}
