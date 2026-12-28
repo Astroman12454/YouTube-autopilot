@@ -26,3 +26,9 @@ def test_las_claves_del_guion_existen_en_la_casa():
 def test_lo_que_crece_suena():
     s = Path(piece_sounds.__file__).read_text(encoding="utf-8")
     assert 'kind == "card_home"' in s and 'kind == "flute_cut"' in s
+
+
+def test_la_rata_lee_las_marcas_y_se_lleva_la_almohada():
+    """28-12: el camino de la rata iba con «m1+.8» y se comparaba como texto: posición NaN, y «a rat takes the pillow» salía sin rata."""
+    src = (SRC / "Pieces25.ts").read_text(encoding="utf-8"); rat = src[src.index("export function rat("):src.index("LAS ONDAS") if "LAS ONDAS" in src else len(src)]
+    assert "[when(at), ...q]" in rat and "o.grab" in rat

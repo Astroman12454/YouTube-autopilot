@@ -4108,7 +4108,7 @@ export const COMMON_PROPS = ["match", "hammer", "salt", "screw", "steering_wheel
   "moving_box", "moving_box_gary", "foil_plate", "plate_tower", "salad_bowl", "salad_plain", "salad_bears", "ice_bag", "ice_baby", "mac_tray", "mac_tray_blue", "mac_tray_green", "hand_fan", "garden_hose", "reunion_tee",
   "spade", "quarter",   // la moneda (26-12-2026, Props30.ts)
   "trumpet", "cup_broccoli", "lunch_broccoli", "bbq_fork", "safety_card", "glass_water", "black_book",
-  "cruise_fork", "good_shampoo", "hotel_shampoo", "job_duck", "duck_trophy", "key_ring", "shoes", "shoes_pink", "plug_end", "sand_shovel", "tiny_knife", "lunch_kevin", "phone_cookies", "phone_terms", "wife_page", "last_page", "bath_brush", "whole_pizza", "soup_pot", "napkin_idea", "napkin_snot"] as const;   // los del 27 y el 28-12-2026 (Props31.ts, Props32.ts)
+  "cruise_fork", "good_shampoo", "hotel_shampoo", "job_duck", "duck_trophy", "key_ring", "shoes", "shoes_pink", "plug_end", "sand_shovel", "tiny_knife", "lunch_kevin", "phone_cookies", "phone_terms", "wife_page", "last_page", "bath_brush", "whole_pizza", "soup_pot", "napkin_idea", "napkin_snot", "walker_frame", "clippers", "push_bar"] as const;   // los del 27 y el 28-12-2026 (Props31.ts, Props32.ts)
 /** Pala de pickleball (22-12-2026): mango y cara redonda con borde; cuelga de la mano y sigue al brazo. */
 function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) { const g = k.group(0, y, 0.08, parent); HG.paddle(k, g); return g;
 }
@@ -4729,7 +4729,7 @@ function buildGary3D(k: Kit) {
 type FamSpec = { h: number; skin: number; top: number; top2?: number; bottom: number; skirt?: boolean; shoes: number; belly: number;
   hair: "bald" | "bun" | "spiky" | "ponytail" | "long" | "short" | "crop" | "curls" | "afro" | "braids" | "locs" | "puffs" | "fade" | "bob"; hairC: number; glasses?: boolean; stache?: number; lashes?: boolean; lips?: string;
   pearls?: boolean; hoodie?: boolean; suspenders?: number; earrings?: number; santa?: boolean 
-  hat?: "police" | "cap" | "cap_back" | "none"; hatC?: number; tank?: boolean; badge?: boolean; tie?: number; coat?: number; apron?: number; tag?: boolean; steth?: boolean; swat?: boolean; stripe?: number; long?: boolean; beard?: number; gown?: boolean; /** camisa o vestido de flores: color de la flor */ floral?: string; /** letras en el pecho (camiseta de la reunión familiar) */ tee?: string[] };
+  hat?: "police" | "cap" | "cap_back" | "none"; hatC?: number; tank?: boolean; /** pantalón corto de correr: la pierna al aire */ shorts?: boolean; badge?: boolean; tie?: number; coat?: number; apron?: number; tag?: boolean; steth?: boolean; swat?: boolean; stripe?: number; long?: boolean; beard?: number; gown?: boolean; /** camisa o vestido de flores: color de la flor */ floral?: string; /** letras en el pecho (camiseta de la reunión familiar) */ tee?: string[] };
 /** La misma persona con la camiseta de la reunión familiar (26-12-2026). */
 export const REUNION = { c: 0x6a2fb8, ink: "#ffd23a", text: ["JOHNSON", "FAMILY", "REUNION"] };
 export const teeOf = (f: FamSpec, text: string[] = REUNION.text): FamSpec => ({ ...f, top: REUNION.c, top2: undefined, coat: undefined, apron: undefined, hoodie: false, suspenders: undefined, stripe: undefined, floral: undefined, tie: undefined, tag: false, pearls: false, bottom: f.skirt ? 0xf4f1e8 : f.bottom === REUNION.c ? 0x2a3a5a : f.bottom, tee: text });
@@ -4810,7 +4810,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec, bare = false) {   //
   const root = k.group(0, 0, 0); root.userData.air = true;
   const body = k.group(0, 0, 0, root);
   const SK = sp.skin;
-  const leg = (x: number) => { const hip = k.group(x, 0.74, 0, body); if (has("cel_look")) return hoseLeg(k, hip, 0.36, 0.32, sp.gown ? 0xffffff : sp.skirt ? SK : sp.bottom, sp.skirt ? [0.064, 0.058, 0.05] : [0.11 * Math.min(1.16, Math.max(0.88, sp.belly)), 0.092 * Math.min(1.1, Math.max(0.96, sp.belly)), 0.084], !sp.skirt, (knee) => {
+  const leg = (x: number) => { const hip = k.group(x, 0.74, 0, body); if (sp.shorts) { k.cyl(0.128 * sp.belly, 0.142 * sp.belly, 0.25, sp.bottom, 0, -0.09, 0, hip); k.cyl(0.1435 * sp.belly, 0.1435 * sp.belly, 0.03, 0xffffff, 0, -0.195, 0, hip); } if (has("cel_look")) return hoseLeg(k, hip, 0.36, 0.32, sp.gown ? 0xffffff : sp.skirt || sp.shorts ? SK : sp.bottom, sp.skirt ? [0.064, 0.058, 0.05] : [0.11 * Math.min(1.16, Math.max(0.88, sp.belly)), 0.092 * Math.min(1.1, Math.max(0.96, sp.belly)), 0.084], !sp.skirt, (knee) => {
       cartoonShoe(k, knee, { w: sp.skirt ? 0.076 : 0.09, z0: -0.09, z1: sp.skirt ? 0.215 : 0.23, bottom: -0.3805, color: sp.shoes }); });
     const B2 = has("body_v2"), tk = B2 ? 1.25 : 1;   // body_v2: piernas con volumen (muslo más grueso arriba, gemelo)
     const th = sp.skirt ? k.cyl(0.05 * tk, 0.048 * tk, 0.36, SK, 0, -0.18, 0, hip) : k.cyl(B2 ? 0.108 : 0.085, B2 ? 0.088 : 0.078, 0.36, sp.bottom, 0, -0.18, 0, hip); th.castShadow = true;

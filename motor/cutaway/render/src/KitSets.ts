@@ -53,6 +53,7 @@ import * as PM23 from "./Pieces23";
 import * as PM24 from "./Pieces24";
 import * as PM25 from "./Pieces25";
 import * as PM26 from "./Pieces26";
+import * as PM27 from "./Pieces27";
 import { stunt } from "./Stunts";
 import { menuBoard, menuFor, menuSize } from "./Boards";
 import { streetLife } from "./StreetLife";
@@ -2179,6 +2180,19 @@ export const PROPS: Record<string, PropFn> = {
   gator_crate(A, k, x, z, ry, o) { PM24.gatorCrate(k, own(k, x, z, ry, o), o); void A; },
   mixer(A, k, x, z, ry, o) { PM24.mixer(k, own(k, x, z, ry, o), o); void A; },
   wake(A, k, x, z, ry, o) { PM24.wake(k, own(k, 0, 0, 0, {}), o); void A; void x; void z; void ry; },
+  run_world(A, k, x, z, ry, o) { PM27.runWorld(k, own(k, x, z, ry, o), o); void A; },
+  run_crowd(A, k, x, z, ry, o) { PM27.runCrowd(k, own(k, x, z, ry, o), o); void A; },
+  horde(A, k, x, z, ry, o) { PM27.horde(k, own(k, x, z, ry, o), o); void A; },
+  gallop(A, k, x, z, ry, o) { PM27.gallop(k, own(k, x, z, ry, o), o); void A; },
+  sloth(A, k, x, z, ry, o) { PM27.sloth(k, own(k, x, z, ry, o), o); void A; },
+  cake_run(A, k, x, z, ry, o) { PM27.cakeRun(k, own(k, x, z, ry, o), o); void A; },
+  tank_run(A, k, x, z, ry, o) { PM27.tankRun(k, own(k, x, z, ry, o), o); void A; },
+  speed_sign(A, k, x, z, ry, o) { PM27.speedSign(k, own(k, x, z, ry, o), o); void A; },
+  gym_front(A, k, x, z, ry, o) { PM27.gymFront(k, own(k, x, z, ry, o), o); void A; },
+  news_room(A, k, x, z, ry, o) { PM27.newsRoom(k, own(k, x, z, ry, o), o); void A; },
+  step_watch(A, k, x, z, ry, o) { PM27.stepWatch(k, own(k, x, z, ry, o), o); void A; },
+  globe_run(A, k, x, z, ry, o) { PM27.globeRun(k, own(k, x, z, ry, o), o); void A; },
+  milk_rings(A, k, x, z, ry, o) { PM27.milkRings(k, own(k, x, z, ry, o), o); void A; },
   napkin(A, k, x, z, ry, o) { PM26.napkin(k, own(k, x, z, ry, o), o); void A; },
   bank_front(A, k, x, z, ry, o) { PM26.bankFront(k, own(k, x, z, ry, o), o); void A; },
   bank_room(A, k, x, z, ry, o) { PM26.bankRoom(k, own(k, x, z, ry, o), o); void A; },

@@ -907,6 +907,34 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
     if kind == "flute_cut":
         k = lambda n: [(float(p[0]), float(q[0])) for p, q in zip(g(n), g(n)[1:]) if q[1] != p[1]] if isinstance(g(n), list) else []
         return [("scrape", max(0.0, a), 0.4, b) for a, b in k("turn") if b > 0.05] + [("sparkle", a, 0.45) for a, _ in k("gold")] + [x for a, b in k("load") for x in (("thud", b, 0.7), ("rattle", b + 0.04, 0.24, b + 0.4))]
+    if kind == "run_world":   # las zancadas de los que corren por la calle: dos por segundo y medio de cada uno, y se callan al parar
+        if g("v") is not None and float(g("v")) == 0:
+            return []
+        end = g("stop"); end = float(end) if end is not None else 9.0; return [("step_grass" if g("road") is False else "step_gravel", 0.05 + 0.155 * i, 0.2 + 0.06 * (i % 2)) for i in range(60) if 0.05 + 0.155 * i < end]
+    if kind == "run_crowd":
+        return [("screams", 0.0, 0.2, None)]
+    if kind == "horde":
+        return [("screams", 0.0, 0.14, None), ("quake", 0.0, 0.3)]
+    if kind == "gallop":   # los cascos, solo el que se oye de cerca
+        z = g("zk"); return [("step_grass", 0.04 + 0.19 * i, 0.3) for i in range(12)] if isinstance(z, list) else []
+    if kind == "sloth":
+        z = g("zk"); return [("whoosh", max(0.0, float(z[1][0]) - 0.15), 0.4)] if isinstance(z, list) and len(z) > 1 else []
+    if kind == "cake_run":
+        return [("roll_cart", 0.0, 0.22, None), ("clink", 0.7, 0.2), ("clink", 1.6, 0.2)]
+    if kind == "tank_run":
+        return [("diesel", 0.0, 0.2, None)]
+    if kind == "speed_sign":
+        return [("beep2", 0.25, 0.3), ("beep2", 0.6, 0.3)]
+    if kind == "gym_front":
+        return [("belt", 0.0, 0.2, None)]
+    if kind == "news_room":
+        return [("creak", max(0.0, float(g("spin"))), 0.4), ("whoosh", 0.05, 0.35), ("creak", 0.6, 0.3), ("creak", 1.2, 0.2)] if g("spin") is not None else [("jingle", 0.0, 0.25)]
+    if kind == "step_watch":
+        out = [("beep2", max(0.0, float(q[0])), 0.35) for q in (g("steps") or [])[1:]]; at = g("goal"); return out + ([("ding", float(at), 0.55), ("sparkle", float(at) + 0.12, 0.4), ("ding", float(at) + 0.3, 0.4)] if at is not None else [])
+    if kind == "globe_run":
+        r = g("spin"); return [("whoosh", max(0.0, float(p[0])), 0.4) for p in r[1:]] if isinstance(r, list) else []
+    if kind == "milk_rings":
+        at = float(g("shake") or 0.0); return [("thud", at + 0.62 * i, min(0.75, 0.4 + 0.1 * i)) for i in range(6)]
     if kind == "napkin":   # el boli en la servilleta: un garabato por trazo; y lo del estornudo, «chof»
         d = g("draw"); out = [("scribble", max(0.0, float(p[0])), 0.4) for p, q in zip(d, d[1:]) if q[1] > p[1]] if isinstance(d, list) else []
         return out + ([("splash", float(g("ew")), 0.3)] if g("ew") is not None and float(g("ew")) > 0 else [])
