@@ -2205,6 +2205,32 @@
         "publish_run": 52253642098
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (51.57 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2026-12-28-last-slice-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52253490390,
+      "render": {
+        "qa": "passed",
+        "duration_s": 52.3,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 60.0
+      },
+      "scheduled_at": "2026-12-28T15:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-28T13:57:47.000Z",
+        "publish_run": 52253490390
+      },
+      "note": "Producción automática (GitHub) 15:00. QA superado (52.3 s, -14.2 LUFS); redes: instagram ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ]
 }
