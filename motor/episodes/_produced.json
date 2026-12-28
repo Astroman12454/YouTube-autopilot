@@ -2231,6 +2231,32 @@
       "note": "Producción automática (GitHub) 15:00. QA superado (52.3 s, -14.2 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-28-sneaking-in-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52254865457,
+      "render": {
+        "qa": "passed",
+        "duration_s": 56.73,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 81.8
+      },
+      "scheduled_at": "2026-12-28T20:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-28T19:28:13.000Z",
+        "publish_run": 52254865457
+      },
+      "note": "Producción automática (GitHub) 20:30. QA superado (56.73 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
   ]
 }
