@@ -1,0 +1,28 @@
+{
+ "camera": {
+  "frames": 1256,
+  "still_pct": 1.9,
+  "longest_still_s": 0.5,
+  "longest_still_at": 874,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 1.44
+ },
+ "bodies": [],
+ "faces": [
+  [
+   868,
+   21,
+   "dad#13",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "warnings": [
+  "ensayo: dad#13, con la cara cortada 0.7 s desde 28.9 s «They»"
+ ]
+}

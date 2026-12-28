@@ -1,0 +1,111 @@
+{
+  "episode_id": "2026-12-28-own-couch-cine-01-en",
+  "title": "What If You Bought Your Own Couch Back?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.974,
+  "duration_s": 41.87,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.13
+    },
+    {
+      "id": "s2",
+      "start_s": 3.13,
+      "seconds": 3.63
+    },
+    {
+      "id": "s3",
+      "start_s": 6.77,
+      "seconds": 4.03
+    },
+    {
+      "id": "s4",
+      "start_s": 10.8,
+      "seconds": 3.23
+    },
+    {
+      "id": "s5",
+      "start_s": 14.03,
+      "seconds": 5.57
+    },
+    {
+      "id": "s6",
+      "start_s": 19.6,
+      "seconds": 4.0
+    },
+    {
+      "id": "s7",
+      "start_s": 23.6,
+      "seconds": 6.03
+    },
+    {
+      "id": "s8",
+      "start_s": 29.63,
+      "seconds": 5.27
+    },
+    {
+      "id": "s9",
+      "start_s": 34.9,
+      "seconds": 3.83
+    },
+    {
+      "id": "s10",
+      "start_s": 38.73,
+      "seconds": 3.13
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.75,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: quemado % 34 (bien: 0–24) de 2.0 a 3.0 s",
+      "color: quemado % 35 (bien: 0–24) de 31.5 a 33.5 s",
+      "color: sombras grises de 2.0 a 5.5 s",
+      "color: sombras grises de 8.5 a 12.5 s",
+      "color: sombras grises de 15.5 a 17.5 s",
+      "color: sombras grises de 20.0 a 22.5 s",
+      "color: sombras grises de 30.0 a 31.5 s",
+      "color: sombras grises de 33.5 a 38.5 s",
+      "color: sombras grises de 40.0 a 41.5 s",
+      "ensayo: dad#13, con la cara cortada 0.7 s desde 28.9 s «They»"
+    ],
+    "motion": {
+      "any_moving_pct": 99.9,
+      "local_moving_pct": 94.9,
+      "dead_pct": 0.1,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 14.8,
+      "composition_change_s": 1.82,
+      "hard_cuts": 11
+    },
+    "color": {
+      "claridad": 60.7,
+      "contraste": 19.7,
+      "negro %": 0.7,
+      "quemado %": 0.9,
+      "color": 26.2,
+      "sombra": 4.8
+    },
+    "duration_s": 41.87,
+    "lufs": -14.0,
+    "size_mb": 54.5,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "09369004533f154c1e554087e8ff490108863f2f",
+  "audio_sync": {
+    "cuts": 9,
+    "on_beat_pct": 77.8,
+    "median_offset_ms": 51
+  }
+}
