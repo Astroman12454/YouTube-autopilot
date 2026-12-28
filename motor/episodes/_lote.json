@@ -13,7 +13,8 @@
    "episode": "episodes/2026-12-28-last-slice-01-en.json",
    "slot": "15:00",
    "sha": "7d167511c93bccacfe4dd5f7d1aed4f426a50a0d",
-   "key": "pruebas"
+   "key": "pruebas",
+   "veces": 1
   },
   {
    "episode": "episodes/2026-12-28-one-drop-over-01-en.json",
@@ -26,19 +27,22 @@
    "episode": "episodes/2026-12-28-friends-job-01-en.json",
    "slot": "18:00",
    "sha": "7d167511c93bccacfe4dd5f7d1aed4f426a50a0d",
-   "key": "pruebas"
+   "key": "pruebas",
+   "veces": 1
   },
   {
    "episode": "episodes/2026-12-28-sneaking-in-01-en.json",
    "slot": "20:30",
    "sha": "7d167511c93bccacfe4dd5f7d1aed4f426a50a0d",
-   "key": ""
+   "key": "",
+   "veces": 1
   },
   {
    "episode": "episodes/2026-12-28-im-fine-town-01-en.json",
    "slot": "23:00",
    "sha": "7d167511c93bccacfe4dd5f7d1aed4f426a50a0d",
-   "key": ""
+   "key": "",
+   "veces": 1
   }
  ]
 }
