@@ -127515,6 +127515,12120 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbrent",
+   "desc": "a downtown sidewalk in front of closed shops: he holds a giant fridge box over his head, his landlord walks next to him pointing at a paper, then he drops the box on the sidewalk",
+   "props": [
+    [
+     "plano",
+     -2.3,
+     0.6,
+     0.12,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.05,
+      "d": 10.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 10.0
+        }
+       ],
+       [
+        "m1",
+        {
+         "x": -2.5,
+         "y": 0.9,
+         "z": 0.2,
+         "d": 9.0,
+         "ry": -0.05,
+         "pitch": 0.12
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "stand": [
+       [
+        "m0+.55",
+        1
+       ],
+       [
+        "m1",
+        0
+       ]
+      ],
+      "lift": [
+       [
+        "m0+.45",
+        1.86
+       ],
+       [
+        "m1",
+        0
+       ]
+      ],
+      "bz": [
+       [
+        "m0+.6",
+        1.3
+       ],
+       [
+        "m1",
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -2.94,
+     0.55,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "sad"
+       },
+       {
+        "t": "m1-.1",
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.45,
+     0.95,
+     -0.15,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry",
+        "prop": "notepad"
+       },
+       {
+        "t": "m0+.4",
+        "pose": "walk",
+        "mood": "smug",
+        "to": [
+         3.4,
+         1.3
+        ],
+        "T": 2.4,
+        "ry": 1.4
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbbed",
+   "desc": "close-up of the box lying on the sidewalk: his head pops out of the open end, very happy, with a striped pillow",
+   "props": [
+    [
+     "plano",
+     -3.7,
+     -0.4,
+     -0.75,
+     {
+      "focus": true,
+      "y": 0.55,
+      "pitch": 0.1,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        1.2,
+        {
+         "d": 4.6
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -3.15,
+     -0.7,
+     -1.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": -0.86,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbcold",
+   "desc": "the same box at night: his face sticks out, awake and shivering, white breath comes out of his mouth, a rat walks up and steals the pillow",
+   "props": [
+    [
+     "plano",
+     -3.7,
+     -0.4,
+     -0.75,
+     {
+      "focus": true,
+      "y": 0.55,
+      "pitch": 0.1,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 5.0,
+         "x": -3.9,
+         "y": 0.45
+        }
+       ],
+       [
+        "m1+.9",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pillow": [
+       [
+        "m1+.5",
+        1
+       ],
+       [
+        "m1+.52",
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -3.15,
+     -0.7,
+     -1.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": -0.86,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared"
+       },
+       {
+        "t": "m1+.4",
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "breath",
+     -3.95,
+     -0.6,
+     -1.2,
+     {
+      "y": 0.5
+     }
+    ],
+    [
+     "rat",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -6.6,
+        1.9
+       ],
+       [
+        "m1-.5",
+        -6.6,
+        1.9
+       ],
+       [
+        "m1+.35",
+        -3.75,
+        -0.55
+       ],
+       [
+        "m1+.6",
+        -3.75,
+        -0.55
+       ],
+       [
+        "m1+1.5",
+        -5.2,
+        1.0
+       ]
+      ],
+      "s": 1.0,
+      "grab": "m1+.5"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbpal",
+   "desc": "morning: the box jumps up and wooden pallets slide under it, sheets of cardboard go inside one after the other, a cardboard door closes",
+   "props": [
+    [
+     "plano",
+     -2.1,
+     -0.2,
+     -0.5,
+     {
+      "focus": true,
+      "y": 0.8,
+      "pitch": 0.14,
+      "d": 8.4,
+      "depth": 90,
+      "via": [
+       [
+        "m1",
+        {
+         "x": -2.3,
+         "d": 7.6
+        }
+       ],
+       [
+        "m2",
+        {
+         "x": -2.2,
+         "d": 7.4,
+         "ry": -0.4
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": [
+       [
+        "m0-.35",
+        0
+       ],
+       [
+        "m0+.05",
+        1
+       ]
+      ],
+      "lin": [
+       [
+        "m1-.2",
+        0
+       ],
+       [
+        "m1+.5",
+        1
+       ]
+      ],
+      "door": [
+       [
+        "m2-.15",
+        0
+       ],
+       [
+        "m2+.25",
+        1
+       ]
+      ],
+      "win": [
+       [
+        "m2+.1",
+        0
+       ],
+       [
+        "m2+.4",
+        1
+       ]
+      ],
+      "lift": [
+       [
+        "m0-.4",
+        0
+       ],
+       [
+        "m0-.2",
+        0.35
+       ],
+       [
+        "m0+.1",
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.35,
+     0.75,
+     -0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "work",
+        "mood": "angry"
+       },
+       {
+        "t": "m1",
+        "pose": "shove",
+        "mood": "happy",
+        "prop": "moving_box"
+       },
+       {
+        "t": "m2",
+        "pose": "thumbs_up",
+        "mood": "smug"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbcoat",
+   "desc": "close-up of the open end of the box: his head sticks out, warm and happy, and the rat sleeps next to him",
+   "props": [
+    [
+     "plano",
+     -3.6,
+     -0.35,
+     -0.72,
+     {
+      "focus": true,
+      "y": 0.6,
+      "pitch": 0.1,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        1.0,
+        {
+         "d": 4.4
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "pillow": 1
+     }
+    ],
+    [
+     "actor",
+     -3.15,
+     -0.7,
+     -1.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": -0.74,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "rat",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -3.72,
+        -0.28
+       ]
+      ],
+      "sleep": 1,
+      "s": 1.0,
+      "face": -1.2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbrain",
+   "desc": "it rains hard: the box gets dark and wet and sinks slowly in the middle, he sits next to it soaked",
+   "props": [
+    [
+     "plano",
+     -2.0,
+     -0.1,
+     -0.25,
+     {
+      "focus": true,
+      "y": 0.8,
+      "pitch": 0.12,
+      "d": 8.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.6
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 6.6,
+         "y": 0.65
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "mush": [
+       [
+        "m0+.2",
+        0
+       ],
+       [
+        "m1+.3",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     0.55,
+     -0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused"
+       },
+       {
+        "t": "m1-.3",
+        "pose": "facepalm",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "rat",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -3.9,
+        0.6
+       ],
+       [
+        "m0+.6",
+        -3.9,
+        0.6
+       ],
+       [
+        "m0+1.5",
+        -6.4,
+        1.3
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbtarp",
+   "desc": "in the rain: he throws a blue tarp over the box and it covers the roof, then a striped little awning on two sticks pops up over the door",
+   "props": [
+    [
+     "plano",
+     -2.0,
+     -0.1,
+     -0.25,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.12,
+      "d": 8.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.6
+        }
+       ],
+       [
+        "m1",
+        {
+         "x": -2.9,
+         "y": 0.8,
+         "d": 6.4,
+         "ry": -0.5
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "mush": [
+       [
+        "m0",
+        0.8
+       ],
+       [
+        "m0+.5",
+        0
+       ]
+      ],
+      "tarp": [
+       [
+        "m0-.1",
+        0.01
+       ],
+       [
+        "m0+.6",
+        1
+       ]
+      ],
+      "awn": [
+       [
+        "m1-.1",
+        0
+       ],
+       [
+        "m1+.3",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     0.6,
+     -0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "throw",
+        "mood": "angry"
+       },
+       {
+        "t": "m1-.6",
+        "pose": "work",
+        "mood": "happy",
+        "prop": "duct_tape",
+        "to": [
+         -3.0,
+         0.75
+        ],
+        "T": 0.5,
+        "ry": -0.4
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbawn",
+   "desc": "he poses next to his striped awning like a rich man with a cocktail, the rat sits under it",
+   "props": [
+    [
+     "plano",
+     -3.5,
+     0.2,
+     -0.5,
+     {
+      "focus": true,
+      "y": 0.95,
+      "pitch": 0.08,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "tarp": 1,
+      "awn": 1
+     }
+    ],
+    [
+     "cam_word",
+     0,
+     0,
+     0,
+     {
+      "text": "AWNING",
+      "at": "m0",
+      "dur": 1.5,
+      "s": 0.8
+     }
+    ],
+    [
+     "actor",
+     -2.75,
+     0.75,
+     -0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "smug"
+       },
+       {
+        "t": "m0-.3",
+        "pose": "drink",
+        "mood": "smug",
+        "prop": "cocktail"
+       }
+      ]
+     }
+    ],
+    [
+     "rat",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -4.05,
+        -0.3
+       ]
+      ],
+      "s": 1.05,
+      "face": 0.2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbstand",
+   "desc": "he bursts up through the roof of the box, his head and arms out, he does not fit",
+   "props": [
+    [
+     "plano",
+     -2.5,
+     -0.5,
+     -0.2,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.06,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        1.0,
+        {
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1
+     }
+    ],
+    [
+     "actor",
+     -2.4,
+     -0.75,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.2,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "angry"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbrooms",
+   "desc": "three tall boxes drop next to the first one, one by one, with the front open: a kitchen, a closet with shirts and boots and a living room with a couch and a TV",
+   "props": [
+    [
+     "plano",
+     -1.2,
+     -0.3,
+     -0.1,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.1,
+      "d": 9.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "x": -0.4,
+         "d": 7.8
+        }
+       ],
+       [
+        "m1",
+        {
+         "x": 0.95,
+         "d": 7.7
+        }
+       ],
+       [
+        "m2",
+        {
+         "x": 2.3,
+         "d": 8.0
+        }
+       ],
+       [
+        "m2+.8",
+        {
+         "x": -0.2,
+         "y": 1.2,
+         "d": 18,
+         "pitch": 0.12
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "tarp": 1,
+      "add": [
+       [
+        "m0-.4",
+        0
+       ],
+       [
+        "m0-.05",
+        1
+       ],
+       [
+        "m1-.4",
+        1
+       ],
+       [
+        "m1-.05",
+        2
+       ],
+       [
+        "m2-.4",
+        2
+       ],
+       [
+        "m2-.05",
+        3
+       ]
+      ],
+      "open": [
+       [
+        "m2+1.0",
+        1
+       ],
+       [
+        "m2+1.4",
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.7,
+     0.95,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "point",
+        "mood": "happy",
+        "ry": -0.9
+       },
+       {
+        "t": "m1",
+        "pose": "point",
+        "mood": "happy",
+        "to": [
+         1.98,
+         1.0
+        ],
+        "T": 0.5,
+        "ry": -0.6
+       },
+       {
+        "t": "m2",
+        "pose": "point",
+        "mood": "happy",
+        "to": [
+         3.35,
+         0.95
+        ],
+        "T": 0.5,
+        "ry": -0.7
+       },
+       {
+        "t": "m2+.9",
+        "pose": "flex",
+        "mood": "smug",
+        "ry": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbfold",
+   "desc": "two more boxes land on top for a second floor and the walls of the boxes below bend in the middle and fold down like a lawn chair, he looks at it with his hands on his head",
+   "props": [
+    [
+     "plano",
+     0,
+     -0.3,
+     0.1,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.1,
+      "d": 13.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 12.4
+        }
+       ],
+       [
+        "m0+.7",
+        {
+         "y": 1.1,
+         "d": 10.8,
+         "ry": 0.2
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "try2": [
+       [
+        0.05,
+        0
+       ],
+       [
+        "m0-.2",
+        1
+       ]
+      ],
+      "fold": [
+       [
+        "m0-.1",
+        0
+       ],
+       [
+        "m0+.55",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     3.35,
+     0.8,
+     -0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "t": "m0+.8",
+        "pose": "facepalm",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "rat",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -4.3,
+        0.6
+       ],
+       [
+        "m0+.2",
+        -4.3,
+        0.6
+       ],
+       [
+        "m0+1.2",
+        -6.8,
+        1.3
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbturn",
+   "desc": "close-up of a big sheet of cardboard with a hole torn in it: the little waves inside lie flat, he turns the sheet and now the waves stand up like columns and light up in gold",
+   "props": [
+    [
+     "plano",
+     0.7,
+     1.2,
+     0.1,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.03,
+      "d": 7.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.0,
+         "x": 0.65,
+         "y": 1.05
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 6.6
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "flute_cut",
+     0.0,
+     1.0,
+     0.1,
+     {
+      "turn": [
+       [
+        "m0-1.2",
+        0
+       ],
+       [
+        "m0-.6",
+        1
+       ]
+      ],
+      "gold": [
+       [
+        "m0",
+        0
+       ],
+       [
+        "m0+.3",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.5,
+     1.25,
+     -0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "work",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "point",
+        "mood": "smug",
+        "ry": -0.7
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbwash",
+   "desc": "a white washing machine drops on top of the cardboard sheet and it does not bend at all, he crosses his arms, proud",
+   "props": [
+    [
+     "plano",
+     0.6,
+     1.0,
+     0.12,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.02,
+      "d": 7.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 8.2,
+         "y": 1.6
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "flute_cut",
+     0.0,
+     1.0,
+     0.1,
+     {
+      "turn": 1,
+      "gold": 1,
+      "load": [
+       [
+        "m0-.35",
+        0.02
+       ],
+       [
+        "m0",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.6,
+     1.2,
+     -0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "smug"
+       },
+       {
+        "t": "m0+.1",
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbwind",
+   "desc": "strong wind: the boxes shake from side to side, then every new floor lands smaller than the one below, like a cake, and he ties a rope from the house to the tree",
+   "props": [
+    [
+     "plano",
+     1.9,
+     -0.3,
+     0.1,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.1,
+      "d": 15.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 17,
+         "y": 2.4,
+         "x": 1.7
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 20,
+         "y": 3.4,
+         "x": 1.5,
+         "ry": 0.2
+        }
+       ],
+       [
+        "m1+.7",
+        {
+         "d": 21,
+         "y": 3.6,
+         "ry": 0.28
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "sway": [
+       [
+        "m1+.3",
+        1
+       ],
+       [
+        "m1+.7",
+        0.05
+       ]
+      ],
+      "floors": [
+       [
+        "m0-.35",
+        0
+       ],
+       [
+        "m0+1.3",
+        4
+       ]
+      ],
+      "rope": [
+       [
+        "m1-.2",
+        0
+       ],
+       [
+        "m1+.3",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     3.6,
+     0.9,
+     -0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "panic",
+        "mood": "scared"
+       },
+       {
+        "t": "m0",
+        "pose": "point",
+        "mood": "angry",
+        "ry": -0.5
+       },
+       {
+        "t": "m1-.6",
+        "pose": "pull",
+        "mood": "angry",
+        "to": [
+         4.5,
+         0.7
+        ],
+        "T": 0.4,
+        "ry": -1.1
+       },
+       {
+        "t": "m1+.4",
+        "pose": "cheer",
+        "mood": "happy",
+        "ry": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xboven",
+   "desc": "the box tower under a hard yellow sun: he lies inside an open room on the second floor, melting and sweating",
+   "props": [
+    [
+     "plano",
+     0.3,
+     0,
+     0.1,
+     {
+      "focus": true,
+      "y": 2.7,
+      "pitch": 0.03,
+      "d": 8.6,
+      "depth": 90,
+      "via": [
+       [
+        1.0,
+        {
+         "d": 7.6
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "floors": 4,
+      "rope": 1,
+      "open": 1
+     }
+    ],
+    [
+     "actor",
+     -0.1,
+     -0.55,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 2.1,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "rat",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        1.4,
+        -0.5,
+        2.1
+       ]
+      ],
+      "sleep": 0,
+      "face": 0
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbchim",
+   "desc": "a tall skinny box lands on top of the tower, then all the fronts open and blue arrows go in through the door and red arrows go up and out of the tall box",
+   "props": [
+    [
+     "plano",
+     0.2,
+     0,
+     0.1,
+     {
+      "focus": true,
+      "y": 6.4,
+      "pitch": 0.0,
+      "d": 10.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 10.0
+        }
+       ],
+       [
+        "m1-.1",
+        {
+         "y": 4.1,
+         "d": 23,
+         "ry": 0,
+         "pitch": 0.04
+        }
+       ],
+       [
+        "m2",
+        {
+         "y": 3.9,
+         "d": 22,
+         "ry": -0.12
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "floors": 4,
+      "rope": 1,
+      "chim": [
+       [
+        "m0-.3",
+        0
+       ],
+       [
+        "m0+.1",
+        1
+       ]
+      ],
+      "open": [
+       [
+        "m1-.5",
+        0
+       ],
+       [
+        "m1-.1",
+        1
+       ]
+      ],
+      "air": [
+       [
+        "m1-.2",
+        0
+       ],
+       [
+        "m1+.2",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.0,
+     1.0,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "t": "m2",
+        "pose": "stretch",
+        "mood": "happy"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbtruck",
+   "desc": "a big green garbage truck rolls down the street towards the cardboard mansion, he sees it and jumps back",
+   "props": [
+    [
+     "plano",
+     1.2,
+     2.0,
+     0.35,
+     {
+      "focus": true,
+      "y": 2.6,
+      "pitch": 0.12,
+      "d": 19,
+      "depth": 90,
+      "via": [
+       [
+        "m0-.3",
+        {
+         "d": 23,
+         "x": 2.6
+        }
+       ],
+       [
+        "m0+.9",
+        {
+         "d": 21
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "floors": 4,
+      "rope": 1,
+      "chim": 1
+     }
+    ],
+    [
+     "garbage_truck",
+     5.2,
+     5.4,
+     -1.57,
+     {
+      "near": 0
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     1.5,
+     0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "drink",
+        "mood": "happy",
+        "prop": "coffee"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbtape",
+   "desc": "close-up: he smiles with a pair of scissors in front of a taped box",
+   "props": [
+    [
+     "plano",
+     0.6,
+     0.6,
+     0.3,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.03,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "floors": 4,
+      "chim": 1
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     0.85,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "evil",
+        "prop": "scissors"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbflat",
+   "desc": "the whole mansion folds down floor by floor until it is a flat stack of cardboard, then he drags it across the street with a rope",
+   "props": [
+    [
+     "plano",
+     0.3,
+     0,
+     0.15,
+     {
+      "focus": true,
+      "y": 3.4,
+      "pitch": 0.1,
+      "d": 20,
+      "depth": 90,
+      "via": [
+       [
+        "m0+.2",
+        {
+         "d": 19
+        }
+       ],
+       [
+        "m1",
+        {
+         "y": 0.8,
+         "z": 2.0,
+         "d": 13,
+         "ry": 0.5,
+         "pitch": 0.3
+        }
+       ],
+       [
+        "m1+1.0",
+        {
+         "z": 6.5,
+         "y": 0.5,
+         "d": 13.5,
+         "ry": 0.75,
+         "pitch": 0.34
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "floors": 4,
+      "chim": 1,
+      "flat": [
+       [
+        "m0-.3",
+        0
+       ],
+       [
+        "m0+.9",
+        1
+       ]
+      ],
+      "dz": [
+       [
+        "m1-.1",
+        0
+       ],
+       [
+        "m1+1.3",
+        9.0
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.2,
+     1.0,
+     -0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "work",
+        "mood": "angry",
+        "prop": "scissors"
+       },
+       {
+        "t": "m1-.15",
+        "pose": "pull",
+        "mood": "angry",
+        "to": [
+         1.0,
+         9.9
+        ],
+        "T": 1.45,
+        "ry": 3.0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbback",
+   "desc": "sunset: the cardboard mansion is back up, a clothesline with shirts goes across the front and a blue bucket with flowers pops up by the door",
+   "props": [
+    [
+     "plano",
+     0.2,
+     0,
+     -0.25,
+     {
+      "focus": true,
+      "y": 3.6,
+      "pitch": 0.08,
+      "d": 20,
+      "depth": 90,
+      "via": [
+       [
+        "m1",
+        {
+         "y": 3.0,
+         "d": 15
+        }
+       ],
+       [
+        "m2",
+        {
+         "x": -2.7,
+         "y": 1.2,
+         "d": 8.6,
+         "ry": -0.35
+        }
+       ],
+       [
+        "m2+.7",
+        {
+         "d": 8.0
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "floors": [
+       [
+        0,
+        0
+       ],
+       [
+        "m0+.3",
+        4
+       ]
+      ],
+      "chim": [
+       [
+        "m0+.2",
+        0
+       ],
+       [
+        "m0+.5",
+        1
+       ]
+      ],
+      "rope": 1,
+      "line": [
+       [
+        "m1-.2",
+        0
+       ],
+       [
+        "m1+.4",
+        1
+       ]
+      ],
+      "plant": [
+       [
+        "m2-.15",
+        0
+       ],
+       [
+        "m2+.2",
+        1
+       ]
+      ],
+      "lights": [
+       [
+        "m0+.4",
+        0
+       ],
+       [
+        "m0+.6",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.9,
+     1.0,
+     0.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "t": "m1-.1",
+        "pose": "walk",
+        "mood": "happy",
+        "to": [
+         -3.1,
+         0.95
+        ],
+        "T": 0.9,
+        "ry": -1.2
+       },
+       {
+        "t": "m2-.2",
+        "pose": "use",
+        "mood": "happy",
+        "prop": "watering_can",
+        "ry": 0.9
+       }
+      ]
+     }
+    ],
+    [
+     "rat",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -4.3,
+        0.8
+       ]
+      ],
+      "face": 0.5
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbmans",
+   "desc": "the whole mansion from the front at sunset with golden light, he stands in front of it with a crown, fireworks",
+   "props": [
+    [
+     "plano",
+     0.1,
+     0,
+     0.25,
+     {
+      "focus": true,
+      "y": 3.4,
+      "pitch": 0.06,
+      "d": 21,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 23,
+         "y": 3.7,
+         "ry": 0
+        }
+       ],
+       [
+        "m0+.9",
+        {
+         "d": 20
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "floors": 4,
+      "chim": 1,
+      "rope": 1,
+      "line": 1,
+      "plant": 1,
+      "lights": 1
+     }
+    ],
+    [
+     "cam_word",
+     0,
+     0,
+     0,
+     {
+      "text": "MANSION",
+      "at": "m0",
+      "dur": 1.3,
+      "up": 0.24
+     }
+    ],
+    [
+     "actor",
+     -0.2,
+     1.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "crown",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "bow",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbland",
+   "desc": "the landlord in a suit stands in front of the cardboard mansion with a notepad and dollar signs in his eyes, he looks at him in shock with the crown on",
+   "props": [
+    [
+     "plano",
+     0.2,
+     1.2,
+     0.15,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.4
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "floors": 4,
+      "chim": 1,
+      "rope": 1,
+      "line": 1,
+      "plant": 1,
+      "lights": 1
+     }
+    ],
+    [
+     "actor",
+     0.8,
+     1.2,
+     0.2,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "love",
+        "talk": true
+       },
+       {
+        "t": "m0-.1",
+        "pose": "write",
+        "mood": "evil",
+        "prop": "notepad",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     1.1,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "crown",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "smug"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbout",
+   "desc": "the landlord sits on a lawn chair in front of the mansion with a cocktail while he walks away with a fridge box over his head",
+   "props": [
+    [
+     "plano",
+     -1.7,
+     0.9,
+     0.1,
+     {
+      "focus": true,
+      "y": 1.9,
+      "pitch": 0.05,
+      "d": 11.0,
+      "depth": 90,
+      "via": [
+       [
+        1.2,
+        {
+         "d": 10.4
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "floors": 4,
+      "chim": 1,
+      "line": 1,
+      "plant": 1,
+      "lights": 1
+     }
+    ],
+    [
+     "card_home",
+     0,
+     2.0,
+     0,
+     {
+      "stand": 1,
+      "lift": 1.86,
+      "bz": 0,
+      "dx": 0
+     }
+    ],
+    [
+     "actor",
+     -2.94,
+     1.25,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     0.8,
+     0.1,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "drink",
+        "mood": "smug",
+        "prop": "cocktail"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3f6a4a",
+   "floor": "#6a4634",
+   "windows": false,
+   "name": "nkidea",
+   "desc": "a green bar at 3 in the morning: he is completely drunk at the counter with a beer, he and a random guy with a yellow cap scream with their arms up, empty mugs everywhere",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.5
+       ],
+       [
+        "clock",
+        1.36,
+        3.05,
+        0.62,
+        0.62
+       ],
+       [
+        "dart",
+        -1.32,
+        3.05,
+        0.66,
+        0.66
+       ]
+      ]
+     }
+    ],
+    [
+     "mugs",
+     -1.25,
+     0.36,
+     0.2,
+     {
+      "n": 2,
+      "y": 0.8
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     0.35,
+     0,
+     {
+      "w": 4.2,
+      "d": 0.62,
+      "h": 0.8,
+      "c": "#7a4a2a"
+     }
+    ],
+    [
+     "mugs",
+     1.3,
+     0.36,
+     -0.2,
+     {
+      "n": 3,
+      "y": 0.8,
+      "full": 1
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.25,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy",
+        "prop": "beer_mug"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "hug",
+        "mood": "love"
+       },
+       {
+        "t": "m1-.1",
+        "pose": "scream",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -0.25,
+     -0.3,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.5,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "t": "m1-.1",
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.03,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 6.4
+        }
+       ],
+       [
+        "m1+1.2",
+        {
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3f6a4a",
+   "floor": "#6a4634",
+   "windows": false,
+   "name": "nkdraw",
+   "desc": "close-up of the counter: he draws a square on a napkin with a pen, tongue out, the line appears on the paper, a beer ring next to it",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.5
+       ],
+       [
+        "clock",
+        1.36,
+        3.05,
+        0.62,
+        0.62
+       ],
+       [
+        "dart",
+        -1.32,
+        3.05,
+        0.66,
+        0.66
+       ]
+      ]
+     }
+    ],
+    [
+     "mugs",
+     -1.25,
+     0.36,
+     0.2,
+     {
+      "n": 2,
+      "y": 0.8
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     0.35,
+     0,
+     {
+      "w": 4.2,
+      "d": 0.62,
+      "h": 0.8,
+      "c": "#7a4a2a"
+     }
+    ],
+    [
+     "mugs",
+     1.3,
+     0.36,
+     -0.2,
+     {
+      "n": 3,
+      "y": 0.8,
+      "full": 1
+     }
+    ],
+    [
+     "napkin",
+     -0.05,
+     0.42,
+     0,
+     {
+      "s": 0.5,
+      "y": 0.815,
+      "lay": true,
+      "rz": 0.12,
+      "draw": [
+       [
+        0.2,
+        0
+       ],
+       [
+        1.7,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     -0.2,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "write",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     -0.3,
+     -0.5,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.5,
+      "state": "drunk",
+      "pose": "stare",
+      "mood": "love"
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0.3,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.45,
+      "d": 5.7,
+      "depth": 90,
+      "via": [
+       [
+        1.5,
+        {
+         "d": 4.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3f6a4a",
+   "floor": "#6a4634",
+   "windows": false,
+   "name": "nkthink",
+   "desc": "close-up of his face, very serious, thinking with a hand on his chin, swaying",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.5
+       ],
+       [
+        "clock",
+        1.36,
+        3.05,
+        0.62,
+        0.62
+       ],
+       [
+        "dart",
+        -1.32,
+        3.05,
+        0.66,
+        0.66
+       ]
+      ]
+     }
+    ],
+    [
+     "mugs",
+     -1.25,
+     0.36,
+     0.2,
+     {
+      "n": 2,
+      "y": 0.8
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     0.35,
+     0,
+     {
+      "w": 4.2,
+      "d": 0.62,
+      "h": 0.8,
+      "c": "#7a4a2a"
+     }
+    ],
+    [
+     "mugs",
+     1.3,
+     0.36,
+     -0.2,
+     {
+      "n": 3,
+      "y": 0.8,
+      "full": 1
+     }
+    ],
+    [
+     "napkin",
+     0.3,
+     0.42,
+     0,
+     {
+      "s": 0.36,
+      "y": 0.815,
+      "lay": true,
+      "rz": 0.12
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.25,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.02,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        1.4,
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3f6a4a",
+   "floor": "#6a4634",
+   "windows": false,
+   "name": "nkquit",
+   "desc": "he shouts into his phone at the bar, the random guy cheers next to him",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.5
+       ],
+       [
+        "clock",
+        1.36,
+        3.05,
+        0.62,
+        0.62
+       ],
+       [
+        "dart",
+        -1.32,
+        3.05,
+        0.66,
+        0.66
+       ]
+      ]
+     }
+    ],
+    [
+     "mugs",
+     -1.25,
+     0.36,
+     0.2,
+     {
+      "n": 2,
+      "y": 0.8
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     0.35,
+     0,
+     {
+      "w": 4.2,
+      "d": 0.62,
+      "h": 0.8,
+      "c": "#7a4a2a"
+     }
+    ],
+    [
+     "mugs",
+     1.3,
+     0.36,
+     -0.2,
+     {
+      "n": 3,
+      "y": 0.8,
+      "full": 1
+     }
+    ],
+    [
+     "napkin",
+     0.0,
+     0.42,
+     0,
+     {
+      "s": 0.36,
+      "y": 0.815,
+      "lay": true,
+      "rz": 0.12
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     -0.25,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "happy",
+        "prop": "smartphone"
+       },
+       {
+        "t": "m1-.1",
+        "pose": "scream",
+        "mood": "evil",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     -0.25,
+     -0.3,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.5,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.03,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#b9c3e0",
+   "floor": "#8a7a6a",
+   "windows": false,
+   "name": "nkbossb",
+   "desc": "his boss in bed with a nightcap at 3 in the morning, holding the phone, shocked",
+   "props": [
+    [
+     "bed_front",
+     0,
+     0,
+     0,
+     {
+      "c": "#d9553f",
+      "cast": [
+       [
+        "boss",
+        0,
+        "phone",
+        "shock",
+        "nightcap"
+       ]
+      ]
+     }
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "clock",
+        -0.95,
+        3.05,
+        0.6,
+        0.6
+       ],
+       [
+        "frame",
+        0.9,
+        3.05,
+        0.8,
+        0.66,
+        0,
+        {
+         "of": "boat"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.05,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        0.8,
+        {
+         "d": 4.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3f6a4a",
+   "floor": "#6a4634",
+   "windows": false,
+   "name": "nkask",
+   "desc": "the bartender dries a mug behind the bar and asks him something, very calm, rows of bottles behind her",
+   "props": [
+    [
+     "bar_back",
+     0,
+     -1.95,
+     0,
+     {}
+    ],
+    [
+     "bar_front",
+     0,
+     0.35,
+     0,
+     {
+      "w": 4.2,
+      "d": 0.62,
+      "h": 0.8,
+      "c": "#7a4a2a"
+     }
+    ],
+    [
+     "mugs",
+     0.75,
+     0.36,
+     0,
+     {
+      "n": 2,
+      "y": 0.8
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0.05,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.3,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "work",
+        "mood": "neutral",
+        "prop": "mug",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.03,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        1.2,
+        {
+         "d": 4.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3f6a4a",
+   "floor": "#6a4634",
+   "windows": false,
+   "name": "nkoh",
+   "desc": "close-up of his face, suddenly sober, eyes wide open, frozen",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.5
+       ],
+       [
+        "clock",
+        1.36,
+        3.05,
+        0.62,
+        0.62
+       ],
+       [
+        "dart",
+        -1.32,
+        3.05,
+        0.66,
+        0.66
+       ]
+      ]
+     }
+    ],
+    [
+     "mugs",
+     -1.25,
+     0.36,
+     0.2,
+     {
+      "n": 2,
+      "y": 0.8
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     0.35,
+     0,
+     {
+      "w": 4.2,
+      "d": 0.62,
+      "h": 0.8,
+      "c": "#7a4a2a"
+     }
+    ],
+    [
+     "mugs",
+     1.3,
+     0.36,
+     -0.2,
+     {
+      "n": 3,
+      "y": 0.8,
+      "full": 1
+     }
+    ],
+    [
+     "napkin",
+     0.3,
+     0.42,
+     0,
+     {
+      "s": 0.36,
+      "y": 0.815,
+      "lay": true,
+      "rz": 0.12
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.25,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.46,
+      "pitch": 0.01,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        0.8,
+        {
+         "d": 3.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3f6a4a",
+   "floor": "#6a4634",
+   "windows": false,
+   "name": "nklook1",
+   "desc": "he turns his head and looks at the random guy",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.5
+       ],
+       [
+        "clock",
+        1.36,
+        3.05,
+        0.62,
+        0.62
+       ],
+       [
+        "dart",
+        -1.32,
+        3.05,
+        0.66,
+        0.66
+       ]
+      ]
+     }
+    ],
+    [
+     "mugs",
+     -1.25,
+     0.36,
+     0.2,
+     {
+      "n": 2,
+      "y": 0.8
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     0.35,
+     0,
+     {
+      "w": 4.2,
+      "d": 0.62,
+      "h": 0.8,
+      "c": "#7a4a2a"
+     }
+    ],
+    [
+     "mugs",
+     1.3,
+     0.36,
+     -0.2,
+     {
+      "n": 3,
+      "y": 0.8,
+      "full": 1
+     }
+    ],
+    [
+     "napkin",
+     0,
+     0.42,
+     0,
+     {
+      "s": 0.36,
+      "y": 0.815,
+      "lay": true,
+      "rz": 0.12
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.25,
+     0.9,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -0.25,
+     0,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.5,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     0,
+     0.1,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.02,
+      "d": 4.8,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3f6a4a",
+   "floor": "#6a4634",
+   "windows": false,
+   "name": "nklook2",
+   "desc": "the random guy looks at him with the same empty face, then both look down at the napkin on the counter",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.5
+       ],
+       [
+        "clock",
+        1.36,
+        3.05,
+        0.62,
+        0.62
+       ],
+       [
+        "dart",
+        -1.32,
+        3.05,
+        0.66,
+        0.66
+       ]
+      ]
+     }
+    ],
+    [
+     "mugs",
+     -1.25,
+     0.36,
+     0.2,
+     {
+      "n": 2,
+      "y": 0.8
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     0.35,
+     0,
+     {
+      "w": 4.2,
+      "d": 0.62,
+      "h": 0.8,
+      "c": "#7a4a2a"
+     }
+    ],
+    [
+     "mugs",
+     1.3,
+     0.36,
+     -0.2,
+     {
+      "n": 3,
+      "y": 0.8,
+      "full": 1
+     }
+    ],
+    [
+     "napkin",
+     0,
+     0.42,
+     0,
+     {
+      "s": 0.36,
+      "y": 0.815,
+      "lay": true,
+      "rz": 0.12
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.25,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -0.25,
+     -0.9,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.5,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     -0.1,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.02,
+      "d": 4.8,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3f6a4a",
+   "floor": "#6a4634",
+   "windows": false,
+   "name": "nksquare",
+   "desc": "the napkin from above on the counter: a crooked blue square drawn with a pen and nothing else, and a round yellow beer stain",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.5
+       ],
+       [
+        "clock",
+        1.36,
+        3.05,
+        0.62,
+        0.62
+       ],
+       [
+        "dart",
+        -1.32,
+        3.05,
+        0.66,
+        0.66
+       ]
+      ]
+     }
+    ],
+    [
+     "mugs",
+     -1.25,
+     0.36,
+     0.2,
+     {
+      "n": 2,
+      "y": 0.8
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     0.35,
+     0,
+     {
+      "w": 4.2,
+      "d": 0.62,
+      "h": 0.8,
+      "c": "#7a4a2a"
+     }
+    ],
+    [
+     "mugs",
+     1.3,
+     0.36,
+     -0.2,
+     {
+      "n": 3,
+      "y": 0.8,
+      "full": 1
+     }
+    ],
+    [
+     "napkin",
+     0,
+     0.42,
+     0,
+     {
+      "s": 0.62,
+      "y": 0.815,
+      "lay": true,
+      "rz": 0.05
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.42,
+     0,
+     {
+      "focus": true,
+      "y": 0.82,
+      "pitch": 1.05,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.6
+        }
+       ],
+       [
+        "m1",
+        {
+         "x": 0.13,
+         "z": 0.5,
+         "d": 1.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3f6a4a",
+   "floor": "#6a4634",
+   "windows": false,
+   "name": "nknobody",
+   "desc": "he and the random guy scratch their chins over the napkin, completely lost",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.84,
+        5.0,
+        0.5
+       ],
+       [
+        "clock",
+        1.36,
+        3.05,
+        0.62,
+        0.62
+       ],
+       [
+        "dart",
+        -1.32,
+        3.05,
+        0.66,
+        0.66
+       ]
+      ]
+     }
+    ],
+    [
+     "mugs",
+     -1.25,
+     0.36,
+     0.2,
+     {
+      "n": 2,
+      "y": 0.8
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     0.35,
+     0,
+     {
+      "w": 4.2,
+      "d": 0.62,
+      "h": 0.8,
+      "c": "#7a4a2a"
+     }
+    ],
+    [
+     "mugs",
+     1.3,
+     0.36,
+     -0.2,
+     {
+      "n": 3,
+      "y": 0.8,
+      "full": 1
+     }
+    ],
+    [
+     "napkin",
+     0,
+     0.42,
+     0,
+     {
+      "s": 0.36,
+      "y": 0.815,
+      "lay": true,
+      "rz": 0.12
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.25,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.52,
+     -0.25,
+     -0.25,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.5,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.32,
+      "pitch": 0.05,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        1.1,
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#1c2450",
+    "#4a4a8a"
+   ],
+   "horizon": "#4a4a8a",
+   "walls": false,
+   "fore": false,
+   "name": "nktaxi",
+   "desc": "the front of a yellow taxi at night: grandma is driving with a happy face, he sits next to her very serious",
+   "props": [
+    [
+     "car_face",
+     0,
+     0,
+     0,
+     {
+      "c": "#f2c21a",
+      "plate": "TAXI",
+      "solo": true
+     }
+    ],
+    [
+     "roof_sign",
+     0,
+     -1.05,
+     0,
+     {
+      "y": 2.28
+     }
+    ],
+    [
+     "actor",
+     0.52,
+     -0.95,
+     -0.05,
+     {
+      "who": "grandma",
+      "keep": true,
+      "legs": false,
+      "y": 0.36,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "prop": "steering_wheel"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.52,
+     -1.0,
+     0.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "legs": false,
+      "y": 0.36,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "speed_road",
+     0,
+     0,
+     0,
+     {
+      "tray": false
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.03,
+      "d": 7.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#1c2450",
+    "#4a4a8a"
+   ],
+   "horizon": "#4a4a8a",
+   "walls": false,
+   "fore": false,
+   "name": "nkwhis",
+   "desc": "close-up inside the taxi: he puts a hand next to his mouth and whispers with one eyebrow up, grandma opens her eyes wide",
+   "props": [
+    [
+     "car_face",
+     0,
+     0,
+     0,
+     {
+      "c": "#f2c21a",
+      "plate": "TAXI",
+      "solo": true
+     }
+    ],
+    [
+     "roof_sign",
+     0,
+     -1.05,
+     0,
+     {
+      "y": 2.28
+     }
+    ],
+    [
+     "actor",
+     0.52,
+     -0.95,
+     -0.05,
+     {
+      "who": "grandma",
+      "keep": true,
+      "legs": false,
+      "y": 0.36,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "confused",
+        "prop": "steering_wheel"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "sit",
+        "mood": "shock",
+        "prop": "steering_wheel"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.52,
+     -1.0,
+     0.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "legs": false,
+      "y": 0.36,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "whisper",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "speed_road",
+     0,
+     0,
+     0,
+     {
+      "tray": false
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.01,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#1c2450",
+    "#4a4a8a"
+   ],
+   "horizon": "#4a4a8a",
+   "walls": false,
+   "fore": false,
+   "name": "nkbrake",
+   "desc": "the taxi stops hard, grandma holds a big jar full of money in front of him, he looks at it surprised",
+   "props": [
+    [
+     "car_face",
+     0,
+     0,
+     0,
+     {
+      "c": "#f2c21a",
+      "plate": "TAXI",
+      "solo": true
+     }
+    ],
+    [
+     "roof_sign",
+     0,
+     -1.05,
+     0,
+     {
+      "y": 2.28
+     }
+    ],
+    [
+     "actor",
+     0.52,
+     -0.95,
+     -0.05,
+     {
+      "who": "grandma",
+      "keep": true,
+      "legs": false,
+      "y": 0.36,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "scared"
+       },
+       {
+        "t": "m0",
+        "pose": "give",
+        "mood": "love",
+        "prop": "piggy_bank"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.52,
+     -1.0,
+     0.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "legs": false,
+      "y": 0.36,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "scared"
+       },
+       {
+        "t": "m0+.2",
+        "pose": "hold_up",
+        "mood": "happy",
+        "prop": "cash"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.02,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        0.25,
+        {
+         "d": 5.0
+        }
+       ],
+       [
+        "m0",
+        {
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#1c2450",
+    "#4a4a8a"
+   ],
+   "horizon": "#4a4a8a",
+   "walls": false,
+   "fore": false,
+   "name": "nkhuh",
+   "desc": "on the sidewalk at night, close-up: he hugs a piggy bank and slowly smiles, an evil idea",
+   "props": [
+    [
+     "storefront",
+     -3.6,
+     -6.2,
+     0,
+     {
+      "text": "LAUNDRY",
+      "w": 5,
+      "h": 4.4
+     }
+    ],
+    [
+     "storefront",
+     2.4,
+     -6.2,
+     0,
+     {
+      "text": "PIZZA",
+      "w": 5,
+      "h": 4.8
+     }
+    ],
+    [
+     "lamp",
+     2.2,
+     -3.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.1,
+     0,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cradle",
+        "mood": "confused",
+        "prop": "piggy_bank"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "cradle",
+        "mood": "evil",
+        "prop": "piggy_bank"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.1,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.02,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#1c2450",
+    "#4a4a8a"
+   ],
+   "horizon": "#4a4a8a",
+   "walls": false,
+   "fore": false,
+   "name": "nktaco",
+   "desc": "a taco truck at night: he eats a taco with his mouth closed and his eyes shut, very mysterious, a cop stares at him",
+   "props": [
+    [
+     "food_truck",
+     0,
+     -2.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.45,
+     0.3,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "smug",
+        "prop": "taco"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "shush",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     0.2,
+     -0.6,
+     {
+      "who": "cop",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#1c2450",
+    "#4a4a8a"
+   ],
+   "horizon": "#4a4a8a",
+   "walls": false,
+   "fore": false,
+   "name": "nkcop",
+   "desc": "the cop gives him the keys of his police car with tears in his eyes, the police car behind them",
+   "props": [
+    [
+     "police_car",
+     1.9,
+     -2.6,
+     -0.7,
+     {}
+    ],
+    [
+     "food_truck",
+     -3.6,
+     -3.0,
+     0.2,
+     {}
+    ],
+    [
+     "actor",
+     0.62,
+     0.25,
+     -0.8,
+     {
+      "who": "cop",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "love",
+        "prop": "car_keys"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     0.3,
+     0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0.05,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.03,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        1.0,
+        {
+         "d": 6.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#1c2450",
+    "#4a4a8a"
+   ],
+   "horizon": "#4a4a8a",
+   "walls": false,
+   "fore": false,
+   "name": "nkbride",
+   "desc": "a bride with a white veil gives him a big bag of money, happy tears, he does not say a word",
+   "props": [
+    [
+     "food_truck",
+     0,
+     -2.4,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.62,
+     0.25,
+     -0.8,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "hat": "veil",
+      "dress": {
+       "top": "#ffffff",
+       "bottom": "#ffffff"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "love",
+        "prop": "cash"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     0.3,
+     0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "smug"
+       },
+       {
+        "t": 0.8,
+        "pose": "nod",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.12,
+     -0.35,
+     0.4,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.5,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     0,
+     -0.05,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.03,
+      "d": 6.8,
+      "depth": 90,
+      "via": [
+       [
+        1.2,
+        {
+         "d": 6.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c9c4c0",
+   "floor": "#c9c4c0",
+   "sky": [
+    "#ff9f7a",
+    "#ffe6b0"
+   ],
+   "horizon": "#ffe6b0",
+   "walls": false,
+   "fore": false,
+   "name": "nkbank",
+   "desc": "a huge white marble bank with columns and a gold coin at sunrise, a police car parked in front, he and the random guy walk up to it, tiny",
+   "props": [
+    [
+     "bank_front",
+     0,
+     -4.5,
+     0,
+     {
+      "text": "THE BIGGEST BANK"
+     }
+    ],
+    [
+     "police_car",
+     -2.6,
+     2.2,
+     1.3,
+     {}
+    ],
+    [
+     "actor",
+     0.2,
+     2.4,
+     3.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "smug",
+        "to": [
+         0.1,
+         0.2
+        ],
+        "T": 2.4,
+        "ry": 3.1
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.2,
+     2.6,
+     3.0,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.5,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "happy",
+        "to": [
+         1.0,
+         0.4
+        ],
+        "T": 2.4,
+        "ry": 3.1
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.2,
+     {
+      "focus": true,
+      "y": 2.0,
+      "pitch": 0.0,
+      "d": 15,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 19,
+         "y": 3.8,
+         "ry": 0.08,
+         "pitch": -0.02
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2f5a46",
+   "floor": "#a81e30",
+   "windows": false,
+   "life": false,
+   "name": "nkone",
+   "desc": "a rich office at sunrise with red curtains and gold bars: the bank president in striped pajamas and a nightcap holds a giant check for one billion dollars",
+   "props": [
+    [
+     "bank_room",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.75,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "nightcap",
+      "lead": 0.3,
+      "dress": {
+       "hood": "#8fb4e8"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "big_check",
+     0,
+     -0.15,
+     0,
+     {
+      "y": 0.98,
+      "sums": [
+       [
+        0,
+        "$1,000,000,000"
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.12,
+      "pitch": 0.02,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        1.2,
+        {
+         "d": 5.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2f5a46",
+   "floor": "#a81e30",
+   "windows": false,
+   "life": false,
+   "name": "nksleep",
+   "desc": "he and the random guy sit in red armchairs in front of the desk: his eyes close, his head goes down, a snot bubble",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        0,
+        3.1,
+        1.0,
+        0.9,
+        0,
+        {
+         "of": "boat",
+         "c": "#c9962e"
+        }
+       ],
+       [
+        "frame",
+        -1.3,
+        3.0,
+        0.6,
+        0.7,
+        0,
+        {
+         "of": "duck",
+         "c": "#c9962e"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        3.0,
+        0.6,
+        0.7,
+        0,
+        {
+         "of": "duck",
+         "c": "#c9962e"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.3,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "asleep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -0.3,
+     -0.15,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.5,
+      "state": "sober",
+      "asleep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     0.55,
+     0,
+     {
+      "kind": "desk",
+      "w": 3.6,
+      "d": 0.7,
+      "h": 0.78,
+      "c": "#7a3a24"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.05,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2f5a46",
+   "floor": "#a81e30",
+   "windows": false,
+   "life": false,
+   "name": "nkten",
+   "desc": "the president sweats a lot and holds up the check: the one billion is crossed out and now it says ten billion",
+   "props": [
+    [
+     "bank_room",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.75,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "nightcap",
+      "lead": 0.3,
+      "dress": {
+       "hood": "#8fb4e8"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "scared",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "big_check",
+     0,
+     -0.15,
+     0,
+     {
+      "y": 0.98,
+      "sums": [
+       [
+        -1,
+        "$1,000,000,000"
+       ],
+       [
+        0.05,
+        "$10,000,000,000"
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.12,
+      "pitch": 0.02,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        0.8,
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2f5a46",
+   "floor": "#a81e30",
+   "windows": false,
+   "life": false,
+   "name": "nksnore",
+   "desc": "close-up: he snores with his mouth open, letters Z go up",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        0,
+        3.1,
+        1.0,
+        0.9,
+        0,
+        {
+         "of": "boat",
+         "c": "#c9962e"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "asleep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     0.55,
+     0,
+     {
+      "kind": "desk",
+      "w": 3.6,
+      "d": 0.7,
+      "h": 0.78,
+      "c": "#7a3a24"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        0.8,
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2f5a46",
+   "floor": "#a81e30",
+   "windows": false,
+   "life": false,
+   "name": "nkforty",
+   "desc": "the president screams, desperate, with the check: now it says forty billion",
+   "props": [
+    [
+     "bank_room",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.75,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "nightcap",
+      "lead": 0.3,
+      "dress": {
+       "hood": "#8fb4e8"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "scream",
+        "mood": "scared",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "big_check",
+     0,
+     -0.15,
+     0,
+     {
+      "y": 0.98,
+      "sums": [
+       [
+        -1,
+        "$10,000,000,000"
+       ],
+       [
+        0.05,
+        "$40,000,000,000"
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0.03,
+     {
+      "focus": true,
+      "y": 1.12,
+      "pitch": 0.02,
+      "d": 5.1,
+      "depth": 90,
+      "via": [
+       [
+        0.9,
+        {
+         "d": 4.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2f5a46",
+   "floor": "#a81e30",
+   "windows": false,
+   "life": false,
+   "name": "nkhead",
+   "desc": "his head falls and hits the desk with a bang, the president in pajamas jumps for joy with his arms up behind",
+   "props": [
+    [
+     "bank_room",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.75,
+     -1.2,
+     -0.2,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "nightcap",
+      "dress": {
+       "hood": "#8fb4e8"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "scared"
+       },
+       {
+        "t": "m1-.2",
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     -0.1,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       },
+       {
+        "t": "m0-.12",
+        "pose": "sit",
+        "mood": "bored",
+        "rx": 0.95,
+        "T": 0.15
+       }
+      ]
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     0.75,
+     0,
+     {
+      "kind": "desk",
+      "w": 3.6,
+      "d": 0.8,
+      "h": 0.78,
+      "c": "#7a3a24"
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.06,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9afba",
+   "floor": "#a9afba",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "nktower",
+   "desc": "a giant glass skyscraper seen from the street, the camera goes up and up until the roof: a giant napkin with the blue square is on top",
+   "props": [
+    [
+     "napkin_tower",
+     0,
+     -6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.3,
+     3.2,
+     3.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.9,
+     3.4,
+     3.1,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.5,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.12,
+     {
+      "focus": true,
+      "y": 4.0,
+      "pitch": -0.12,
+      "d": 15,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "y": 15,
+         "d": 30,
+         "pitch": -0.12
+        }
+       ],
+       [
+        "m1",
+        {
+         "y": 30.4,
+         "d": 24,
+         "z": -5,
+         "pitch": -0.05,
+         "ry": 0
+        }
+       ],
+       [
+        "m1+1.0",
+        {
+         "d": 19
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5a7aa8",
+   "floor": "#5a7aa8",
+   "sky": [
+    "#dfe6ee",
+    "#dfe6ee"
+   ],
+   "horizon": "#dfe6ee",
+   "walls": false,
+   "fore": false,
+   "name": "nkfarm",
+   "desc": "a giant office with endless rows of desks and hundreds of raccoons typing, a framed napkin on the far wall",
+   "props": [
+    [
+     "desk_farm",
+     0,
+     0,
+     0,
+     {
+      "rows": 8,
+      "cols": 7
+     }
+    ],
+    [
+     "plano",
+     0,
+     -3,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.9,
+      "pitch": 0.12,
+      "d": 9.6,
+      "depth": 90,
+      "via": [
+       [
+        2.4,
+        {
+         "y": 2.3,
+         "z": -6,
+         "d": 9.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5a7aa8",
+   "floor": "#5a7aa8",
+   "sky": [
+    "#dfe6ee",
+    "#dfe6ee"
+   ],
+   "horizon": "#dfe6ee",
+   "walls": false,
+   "fore": false,
+   "name": "nkwhat",
+   "desc": "close-up of a worker in a tie at his desk: he looks at his screen, then at the camera, very nervous, rows of desks behind him",
+   "props": [
+    [
+     "desk_farm",
+     0,
+     -1.6,
+     0,
+     {
+      "rows": 6,
+      "cols": 7
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -0.35,
+     0.15,
+     {
+      "who": "brother",
+      "keep": true,
+      "dress": {
+       "role": "boss"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "work",
+        "mood": "confused"
+       },
+       {
+        "t": 0.7,
+        "pose": "look_around",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     -0.45,
+     -0.2,
+     {
+      "who": "sister",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "work",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     0.45,
+     0,
+     {
+      "kind": "desk",
+      "w": 3.4,
+      "d": 0.6,
+      "h": 0.76,
+      "c": "#e6ebf2"
+     }
+    ],
+    [
+     "plano",
+     0.08,
+     0,
+     0.05,
+     {
+      "focus": true,
+      "y": 1.38,
+      "pitch": 0.04,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        1.0,
+        {
+         "d": 5.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5a7aa8",
+   "floor": "#5a7aa8",
+   "sky": [
+    "#dfe6ee",
+    "#dfe6ee"
+   ],
+   "horizon": "#dfe6ee",
+   "walls": false,
+   "fore": false,
+   "name": "nkscared",
+   "desc": "he walks between the desks like a boss with sunglasses and everybody hides behind their screens",
+   "props": [
+    [
+     "desk_farm",
+     0,
+     -1.6,
+     0,
+     {
+      "rows": 6,
+      "cols": 7
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "hat": "sunglasses",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "smug",
+        "to": [
+         0,
+         0.55
+        ],
+        "T": 1.8,
+        "ry": 0
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.0,
+     -0.7,
+     0.7,
+     {
+      "who": "brother",
+      "keep": true,
+      "dress": {
+       "role": "boss"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hide",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.0,
+     -0.7,
+     -0.7,
+     {
+      "who": "sister",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hide",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        1.6,
+        {
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9afba",
+   "floor": "#a9afba",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "nktruck",
+   "desc": "a black armored truck that says NAPKIN stops in front of the glass building with a red carpet",
+   "props": [
+    [
+     "napkin_tower",
+     3.5,
+     -7.5,
+     0,
+     {}
+    ],
+    [
+     "napkin_truck",
+     0,
+     -0.6,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -6.5
+       ],
+       [
+        1.1,
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     0,
+     -0.15,
+     {
+      "focus": true,
+      "y": 1.9,
+      "pitch": 0.04,
+      "d": 13.0,
+      "depth": 90,
+      "via": [
+       [
+        1.2,
+        {
+         "d": 12
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9afba",
+   "floor": "#a9afba",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "nkguards",
+   "desc": "two rows of bodyguards in black suits and sunglasses on a red carpet, in the middle the napkin rests on a red cushion with a gold stand",
+   "props": [
+    [
+     "carpet_red",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "napkin_stand",
+     0,
+     0.1,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.2,
+     0.5,
+     {
+      "who": "brother",
+      "keep": true,
+      "dress": {
+       "role": "boss",
+       "hood": "#1d1d22",
+       "cap": "#1d1d22"
+      },
+      "hat": "sunglasses",
+      "pose": "stand",
+      "mood": "angry"
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -0.2,
+     -0.5,
+     {
+      "who": "dad",
+      "keep": true,
+      "dress": {
+       "role": "boss",
+       "hood": "#1d1d22",
+       "cap": "#1d1d22"
+      },
+      "hat": "sunglasses",
+      "pose": "stand",
+      "mood": "angry"
+     }
+    ],
+    [
+     "actor",
+     -1.1099999999999999,
+     -1.25,
+     0.5,
+     {
+      "who": "dad",
+      "keep": true,
+      "dress": {
+       "role": "boss",
+       "hood": "#1d1d22",
+       "cap": "#1d1d22"
+      },
+      "hat": "sunglasses",
+      "pose": "cross_arms",
+      "mood": "angry"
+     }
+    ],
+    [
+     "actor",
+     1.1099999999999999,
+     -1.25,
+     -0.5,
+     {
+      "who": "brother",
+      "keep": true,
+      "dress": {
+       "role": "boss",
+       "hood": "#1d1d22",
+       "cap": "#1d1d22"
+      },
+      "hat": "sunglasses",
+      "pose": "cross_arms",
+      "mood": "angry"
+     }
+    ],
+    [
+     "actor",
+     -1.27,
+     -2.3000000000000003,
+     0.5,
+     {
+      "who": "brother",
+      "keep": true,
+      "dress": {
+       "role": "boss",
+       "hood": "#1d1d22",
+       "cap": "#1d1d22"
+      },
+      "hat": "sunglasses",
+      "pose": "stand",
+      "mood": "angry"
+     }
+    ],
+    [
+     "actor",
+     1.27,
+     -2.3000000000000003,
+     -0.5,
+     {
+      "who": "dad",
+      "keep": true,
+      "dress": {
+       "role": "boss",
+       "hood": "#1d1d22",
+       "cap": "#1d1d22"
+      },
+      "hat": "sunglasses",
+      "pose": "stand",
+      "mood": "angry"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.06,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        1.3,
+        {
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9afba",
+   "floor": "#a9afba",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "nksneeze",
+   "desc": "close-up of a bodyguard with sunglasses: he sneezes, then he blows his nose with the napkin",
+   "props": [
+    [
+     "carpet_red",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "napkin_stand",
+     0.0,
+     0.6,
+     0,
+     {
+      "y": -0.3,
+      "until": "m1-.1"
+     }
+    ],
+    [
+     "actor",
+     -0.98,
+     -1.5,
+     0.4,
+     {
+      "who": "dad",
+      "keep": true,
+      "dress": {
+       "role": "boss",
+       "hood": "#1d1d22",
+       "cap": "#1d1d22"
+      },
+      "hat": "sunglasses",
+      "pose": "stand",
+      "mood": "angry"
+     }
+    ],
+    [
+     "actor",
+     0.98,
+     -1.5,
+     -0.4,
+     {
+      "who": "dad",
+      "keep": true,
+      "dress": {
+       "role": "boss",
+       "hood": "#1d1d22",
+       "cap": "#1d1d22"
+      },
+      "hat": "sunglasses",
+      "pose": "stand",
+      "mood": "angry"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.15,
+     0,
+     {
+      "who": "brother",
+      "keep": true,
+      "dress": {
+       "role": "boss",
+       "hood": "#1d1d22",
+       "cap": "#1d1d22"
+      },
+      "hat": "sunglasses",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clench",
+        "mood": "disgust"
+       },
+       {
+        "t": "m0-.15",
+        "pose": "cough",
+        "mood": "shock"
+       },
+       {
+        "t": "m1-.1",
+        "pose": "cheek",
+        "mood": "happy",
+        "prop": "napkin_idea"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.03,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 4.4,
+         "y": 1.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#23284a",
+   "floor": "#23284a",
+   "sky": [
+    "#0e1226",
+    "#2a2f5a"
+   ],
+   "horizon": "#2a2f5a",
+   "walls": false,
+   "fore": false,
+   "name": "nknight",
+   "desc": "a giant stage at night seen from the crowd: a blue curtain, a huge screen full of question marks, colored lights, he and the random guy tiny in the middle",
+   "props": [
+    [
+     "idea_stage",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.5,
+     0.2,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     0.2,
+     -0.15,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.5,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "crowd_sea",
+     0,
+     4.6,
+     0,
+     {
+      "rows": 4,
+      "cols": 13,
+      "y": -1.0
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.0,
+     {
+      "focus": true,
+      "y": 3.0,
+      "pitch": 0.02,
+      "d": 17,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 14.5,
+         "y": 2.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#23284a",
+   "floor": "#23284a",
+   "sky": [
+    "#0e1226",
+    "#2a2f5a"
+   ],
+   "horizon": "#2a2f5a",
+   "walls": false,
+   "fore": false,
+   "name": "nkonly",
+   "desc": "on stage, close-up: he looks at the random guy, the random guy looks at him, both sweating under the question marks",
+   "props": [
+    [
+     "idea_stage",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.5,
+     0.2,
+     0.8,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     0.2,
+     -0.8,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.5,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.0,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        1.0,
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#23284a",
+   "floor": "#23284a",
+   "sky": [
+    "#0e1226",
+    "#2a2f5a"
+   ],
+   "horizon": "#2a2f5a",
+   "walls": false,
+   "fore": false,
+   "name": "nkdrunk",
+   "desc": "on stage: a table full of beer mugs, he and the random guy drink one beer after another, the bartender brings more",
+   "props": [
+    [
+     "idea_stage",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "bar_front",
+     0,
+     0.75,
+     0,
+     {
+      "w": 2.8,
+      "d": 0.55,
+      "h": 0.78,
+      "c": "#4a5a9a"
+     }
+    ],
+    [
+     "mugs",
+     -0.75,
+     0.75,
+     0,
+     {
+      "n": 5,
+      "y": 0.78,
+      "full": 3
+     }
+    ],
+    [
+     "mugs",
+     0.6,
+     0.78,
+     0,
+     {
+      "n": 5,
+      "y": 0.78,
+      "full": 2
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     0.1,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "drink",
+        "mood": "happy",
+        "prop": "beer_mug"
+       },
+       {
+        "t": "m1",
+        "pose": "cheer",
+        "mood": "happy",
+        "prop": "beer_mug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     0.1,
+     -0.2,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.5,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "drink",
+        "mood": "happy",
+        "prop": "beer_mug"
+       },
+       {
+        "t": "m1",
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.12,
+     -0.75,
+     0.5,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.3,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy",
+        "prop": "beer_mug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     0.2,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.03,
+      "d": 7.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.8
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 8,
+         "y": 1.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#23284a",
+   "floor": "#23284a",
+   "sky": [
+    "#0e1226",
+    "#2a2f5a"
+   ],
+   "horizon": "#2a2f5a",
+   "walls": false,
+   "fore": false,
+   "name": "nkback",
+   "desc": "close-up on stage: he is drunk again, his eyes open wide, a light bulb turns on over his head",
+   "props": [
+    [
+     "idea_stage",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "idea_bulb",
+     0,
+     0.2,
+     0,
+     {
+      "y": 2.35
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.2,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       },
+       {
+        "t": 0.7,
+        "pose": "point",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.0,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        0.8,
+        {
+         "d": 4.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#23284a",
+   "floor": "#23284a",
+   "sky": [
+    "#0e1226",
+    "#2a2f5a"
+   ],
+   "horizon": "#2a2f5a",
+   "walls": false,
+   "fore": false,
+   "name": "nkscream",
+   "desc": "he holds the napkin over his head and screams, the giant screen behind him shows the napkin with green snot on it, the random guy screams too, lights everywhere",
+   "props": [
+    [
+     "idea_stage",
+     0,
+     0,
+     0,
+     {
+      "show": 0.15,
+      "ew": 0
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     0.2,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "happy",
+        "prop": "napkin_snot"
+       },
+       {
+        "t": "m0+1.0",
+        "pose": "hold_up",
+        "mood": "love",
+        "prop": "napkin_snot"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.8,
+     0.1,
+     -0.2,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.5,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "scream",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 2.6,
+      "pitch": 0.0,
+      "d": 11.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.0,
+         "y": 1.9
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 9.6,
+         "y": 2.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#23284a",
+   "floor": "#23284a",
+   "sky": [
+    "#0e1226",
+    "#2a2f5a"
+   ],
+   "horizon": "#2a2f5a",
+   "walls": false,
+   "fore": false,
+   "name": "nkquiet",
+   "desc": "the whole audience from the stage: hundreds of raccoons stop at the same time and stare in silence",
+   "props": [
+    [
+     "crowd_sea",
+     0,
+     0,
+     0,
+     {
+      "face": true,
+      "rows": 8,
+      "cols": 11,
+      "quiet": 0.25
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.0,
+     {
+      "focus": true,
+      "y": 2.0,
+      "pitch": 0.08,
+      "d": 9.0,
+      "depth": 90,
+      "via": [
+       [
+        1.2,
+        {
+         "d": 7.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#23284a",
+   "floor": "#23284a",
+   "sky": [
+    "#0e1226",
+    "#2a2f5a"
+   ],
+   "horizon": "#2a2f5a",
+   "walls": false,
+   "fore": false,
+   "name": "nkfridge",
+   "desc": "on stage the bartender opens a mint fridge full of cold beers with light inside and takes out one, he looks at it frozen with the napkin in his hand",
+   "props": [
+    [
+     "idea_stage",
+     0,
+     0,
+     0,
+     {
+      "show": -1,
+      "ew": 0
+     }
+    ],
+    [
+     "beer_fridge",
+     0.55,
+     -0.45,
+     -0.1,
+     {
+      "open": [
+       [
+        "m0-.25",
+        0
+       ],
+       [
+        "m0+.25",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.55,
+     0.2,
+     -0.5,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.3,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "open_door",
+        "mood": "neutral"
+       },
+       {
+        "t": "m1-.1",
+        "pose": "hold_up",
+        "mood": "smug",
+        "prop": "beer"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.98,
+     0.5,
+     0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "confused",
+        "prop": "napkin_snot"
+       },
+       {
+        "t": "m0+.3",
+        "pose": "stare",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.3,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.03,
+      "d": 8.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 8.4
+        }
+       ],
+       [
+        "m1",
+        {
+         "x": 0.38,
+         "d": 7.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#23284a",
+   "floor": "#23284a",
+   "sky": [
+    "#0e1226",
+    "#2a2f5a"
+   ],
+   "horizon": "#2a2f5a",
+   "walls": false,
+   "fore": false,
+   "name": "nkcong",
+   "desc": "close-up of him on stage with the napkin in his hand, not blinking, the fridge open behind him",
+   "props": [
+    [
+     "idea_stage",
+     0,
+     0,
+     0,
+     {
+      "show": -1,
+      "ew": 0
+     }
+    ],
+    [
+     "beer_fridge",
+     1.55,
+     -0.9,
+     -0.35,
+     {
+      "open": 1
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     0.25,
+     0.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "shock",
+        "prop": "napkin_snot"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.02,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        1.6,
+        {
+         "d": 4.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#23284a",
+   "floor": "#23284a",
+   "sky": [
+    "#0e1226",
+    "#2a2f5a"
+   ],
+   "horizon": "#2a2f5a",
+   "walls": false,
+   "fore": false,
+   "name": "nkowe",
+   "desc": "in the first row of the stadium: the bank president in pajamas and nightcap, arms crossed, furious, the whole audience behind him",
+   "props": [
+    [
+     "crowd_sea",
+     0,
+     -1.2,
+     0,
+     {
+      "face": true,
+      "rows": 7,
+      "cols": 11,
+      "quiet": 0
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.3,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "nightcap",
+      "dress": {
+       "hood": "#8fb4e8"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.03,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        1.6,
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#23284a",
+   "floor": "#23284a",
+   "sky": [
+    "#0e1226",
+    "#2a2f5a"
+   ],
+   "horizon": "#2a2f5a",
+   "walls": false,
+   "fore": false,
+   "name": "nkinv",
+   "desc": "the whole stage: he and the random guy stand still next to the open fridge under the giant napkin on the screen",
+   "props": [
+    [
+     "idea_stage",
+     0,
+     0,
+     0,
+     {
+      "show": -1,
+      "ew": 0
+     }
+    ],
+    [
+     "beer_fridge",
+     0,
+     -0.6,
+     0,
+     {
+      "open": 1
+     }
+    ],
+    [
+     "actor",
+     -1.55,
+     0.35,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad"
+       },
+       {
+        "t": "m0",
+        "pose": "facepalm",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     0.2,
+     -0.4,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.5,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "drink",
+        "mood": "happy",
+        "prop": "beer"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 3.0,
+      "pitch": 0.0,
+      "d": 12.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 10.8,
+         "y": 2.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#23284a",
+   "floor": "#23284a",
+   "sky": [
+    "#0e1226",
+    "#2a2f5a"
+   ],
+   "horizon": "#2a2f5a",
+   "walls": false,
+   "fore": false,
+   "name": "nkeight",
+   "desc": "the bartender holds out a long receipt to him with a smile, he looks at it in shock",
+   "props": [
+    [
+     "idea_stage",
+     0,
+     0,
+     0,
+     {
+      "show": -1,
+      "ew": 0
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     0.25,
+     -0.35,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.3,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy",
+        "prop": "receipt",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     0.25,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.02,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        1.0,
+        {
+         "d": 4.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc05a",
+   "floor": "#7cc05a",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "erpass",
+   "desc": "wide shot of the purple house: a man with a red sweatband and red shorts runs across the sidewalk, he watches him from the porch with the bowl",
+   "props": [
+    [
+     "run_world",
+     0,
+     2.5,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0,
+      "bare": 1
+     }
+    ],
+    [
+     "porch_house",
+     0,
+     -4.3,
+     0,
+     {
+      "c": "#7a5ab8",
+      "roof": "#4a4a62",
+      "door": "#ffc83a",
+      "shut": "#d6303a",
+      "number": 27
+     }
+    ],
+    [
+     "porch_house",
+     6.3,
+     -4.6,
+     0,
+     {
+      "c": "#5fa8a0",
+      "door": "#e0503a",
+      "number": 29
+     }
+    ],
+    [
+     "porch_house",
+     -6.3,
+     -4.6,
+     0,
+     {
+      "c": "#e8b45a",
+      "door": "#2f7a6a",
+      "number": 25
+     }
+    ],
+    [
+     "actor",
+     0.1,
+     -1.75,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.42,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "stoned",
+        "prop": "cereal"
+       },
+       {
+        "t": "m0+.6",
+        "pose": "look",
+        "mood": "confused",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.12,
+     1.0,
+     1.35,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "sweatband",
+      "dress": {
+       "top": "#ffffff",
+       "top2": null,
+       "bottom": "#d6303a",
+       "shorts": true,
+       "tank": true,
+       "suspenders": null,
+       "glasses": false,
+       "hair": "short",
+       "hairC": "#5a3a1a",
+       "stache": "#5a3a1a",
+       "belly": 1.02,
+       "shoes": "#ffd23a"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "bored",
+        "to": [
+         6.6,
+         1.0
+        ],
+        "T": 2.4,
+        "ry": 1.35
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     -0.4,
+     0.08,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.05,
+      "d": 7.4,
+      "depth": 110,
+      "via": [
+       [
+        "m0",
+        {
+         "x": 0.2,
+         "d": 7.8
+        }
+       ],
+       [
+        "m1",
+        {
+         "x": 0.5,
+         "d": 7.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc05a",
+   "floor": "#7cc05a",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "erporch",
+   "desc": "close-up on the porch of a purple house: he waves half asleep with red eyes, a blue bowl of cereal in his hand, then eats a spoonful",
+   "props": [
+    [
+     "run_world",
+     0,
+     2.5,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0,
+      "bare": 1
+     }
+    ],
+    [
+     "porch_house",
+     0,
+     -4.3,
+     0,
+     {
+      "c": "#7a5ab8",
+      "roof": "#4a4a62",
+      "door": "#ffc83a",
+      "shut": "#d6303a",
+      "number": 27
+     }
+    ],
+    [
+     "porch_house",
+     6.3,
+     -4.6,
+     0,
+     {
+      "c": "#5fa8a0",
+      "door": "#e0503a",
+      "number": 29
+     }
+    ],
+    [
+     "porch_house",
+     -6.3,
+     -4.6,
+     0,
+     {
+      "c": "#e8b45a",
+      "door": "#2f7a6a",
+      "number": 25
+     }
+    ],
+    [
+     "actor",
+     0.15,
+     -1.75,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.42,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "stoned",
+        "prop": "cereal"
+       },
+       {
+        "t": 0.9,
+        "pose": "eat",
+        "mood": "stoned",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -1.7,
+     0.05,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.03,
+      "d": 5.6,
+      "depth": 110,
+      "via": [
+       [
+        1.6,
+        {
+         "d": 4.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc05a",
+   "floor": "#7cc05a",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "ersame",
+   "desc": "side view: he runs along the street behind the man with the sweatband, still holding the bowl of cereal, houses fly by",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 7
+     }
+    ],
+    [
+     "actor",
+     1.0,
+     0.5,
+     1.2,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "sweatband",
+      "dress": {
+       "top": "#ffffff",
+       "top2": null,
+       "bottom": "#d6303a",
+       "shorts": true,
+       "tank": true,
+       "suspenders": null,
+       "glasses": false,
+       "hair": "short",
+       "hairC": "#5a3a1a",
+       "stache": "#5a3a1a",
+       "belly": 1.02,
+       "shoes": "#ffd23a"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     0.45,
+     1.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0.2,
+     -0.12,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.04,
+      "d": 7.6,
+      "depth": 110,
+      "via": [
+       [
+        1.0,
+        {
+         "d": 7.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc05a",
+   "floor": "#7cc05a",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "ertwo",
+   "desc": "front view of both running down the middle of the street, he looks at the man, the man does not look at him",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "front",
+      "v": 6.5
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     0.3,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "sweatband",
+      "dress": {
+       "top": "#ffffff",
+       "top2": null,
+       "bottom": "#d6303a",
+       "shorts": true,
+       "tank": true,
+       "suspenders": null,
+       "glasses": false,
+       "hair": "short",
+       "hairC": "#5a3a1a",
+       "stache": "#5a3a1a",
+       "belly": 1.02,
+       "shoes": "#ffd23a"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     -0.1,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "confused",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.06,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 7.4,
+      "depth": 110,
+      "via": [
+       [
+        2.0,
+        {
+         "d": 6.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc05a",
+   "floor": "#7cc05a",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "erband",
+   "desc": "close-up of the running man: red sweatband with a white stripe, brown moustache, very calm face",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "front",
+      "v": 6.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.2,
+     0.12,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "sweatband",
+      "dress": {
+       "top": "#ffffff",
+       "top2": null,
+       "bottom": "#d6303a",
+       "shorts": true,
+       "tank": true,
+       "suspenders": null,
+       "glasses": false,
+       "hair": "short",
+       "hairC": "#5a3a1a",
+       "stache": "#5a3a1a",
+       "belly": 1.02,
+       "shoes": "#ffd23a"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     -1.7,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "shock",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.1,
+     {
+      "focus": true,
+      "y": 1.62,
+      "pitch": 0.0,
+      "d": 5.4,
+      "depth": 110,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.9
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc05a",
+   "floor": "#7cc05a",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "ergary",
+   "desc": "front yard: the perfect neighbor pushes a red lawn mower, he and the runner go past in front of him and he turns his head",
+   "props": [
+    [
+     "run_world",
+     0,
+     2.5,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0,
+      "bare": 1
+     }
+    ],
+    [
+     "porch_house",
+     0,
+     -4.3,
+     0,
+     {
+      "c": "#7a5ab8",
+      "roof": "#4a4a62",
+      "door": "#ffc83a",
+      "shut": "#d6303a",
+      "number": 27
+     }
+    ],
+    [
+     "porch_house",
+     6.3,
+     -4.6,
+     0,
+     {
+      "c": "#5fa8a0",
+      "door": "#e0503a",
+      "number": 29
+     }
+    ],
+    [
+     "porch_house",
+     -6.3,
+     -4.6,
+     0,
+     {
+      "c": "#e8b45a",
+      "door": "#2f7a6a",
+      "number": 25
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -0.45,
+     1.0,
+     {
+      "who": "gary",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "happy",
+        "prop": "push_bar"
+       },
+       {
+        "t": "m0+.5",
+        "pose": "walk",
+        "mood": "shock",
+        "prop": "push_bar"
+       }
+      ]
+     }
+    ],
+    [
+     "lawn_mower",
+     0.5,
+     0.0,
+     -0.57,
+     {}
+    ],
+    [
+     "actor",
+     -4.8,
+     1.7,
+     1.35,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "sweatband",
+      "dress": {
+       "top": "#ffffff",
+       "top2": null,
+       "bottom": "#d6303a",
+       "shorts": true,
+       "tank": true,
+       "suspenders": null,
+       "glasses": false,
+       "hair": "short",
+       "hairC": "#5a3a1a",
+       "stache": "#5a3a1a",
+       "belly": 1.02,
+       "shoes": "#ffd23a"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       },
+       {
+        "t": 0.35,
+        "pose": "run",
+        "mood": "bored",
+        "to": [
+         5.4,
+         1.7
+        ],
+        "T": 2.1,
+        "ry": 1.35
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.6,
+     1.6,
+     1.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared",
+        "prop": "cereal"
+       },
+       {
+        "t": 0.35,
+        "pose": "run",
+        "mood": "scared",
+        "prop": "cereal",
+        "to": [
+         4.2,
+         1.6
+        ],
+        "T": 2.3,
+        "ry": 1.3
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0,
+     0.08,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.05,
+      "d": 7.6,
+      "depth": 110,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc05a",
+   "floor": "#7cc05a",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "ermow",
+   "desc": "front view: the neighbor runs pushing the lawn mower at full speed, grass flying, he and the runner next to him",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "front",
+      "v": 6.5
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     -0.1,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared",
+        "prop": "push_bar"
+       }
+      ]
+     }
+    ],
+    [
+     "lawn_mower",
+     0,
+     0.84,
+     -1.5708,
+     {}
+    ],
+    [
+     "actor",
+     0.95,
+     -0.9,
+     -0.05,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "sweatband",
+      "dress": {
+       "top": "#ffffff",
+       "top2": null,
+       "bottom": "#d6303a",
+       "shorts": true,
+       "tank": true,
+       "suspenders": null,
+       "glasses": false,
+       "hair": "short",
+       "hairC": "#5a3a1a",
+       "stache": "#5a3a1a",
+       "belly": 1.02,
+       "shoes": "#ffd23a"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.8,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "shock",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.1,
+     -0.02,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.07,
+      "d": 7.4,
+      "depth": 110,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8d939e",
+   "floor": "#8d939e",
+   "sky": [
+    "#5fb2ee",
+    "#e6f3ff"
+   ],
+   "horizon": "#e6f3ff",
+   "walls": false,
+   "fore": false,
+   "name": "erbarb",
+   "desc": "town street: people run out of a barbershop, a man with a white cape and half his hair cut off runs, the barber behind him with clippers",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "town",
+      "dir": "side",
+      "v": 7,
+      "sign": "BARBER",
+      "signAt": 0,
+      "from": -2
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     0.6,
+     1.15,
+     {
+      "who": "brother",
+      "keep": true,
+      "hat": "halfcut",
+      "dress": {
+       "hair": "bald",
+       "top": "#f4f8ff",
+       "top2": null,
+       "hoodie": false,
+       "apron": "#dfe8f4"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     0.5,
+     1.15,
+     {
+      "who": "boss",
+      "keep": true,
+      "dress": {
+       "top": "#8fd0e8",
+       "top2": null,
+       "coat": null,
+       "tie": null,
+       "stache": "#6a6a72",
+       "bottom": "#2f3340"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "angry",
+        "prop": "clippers"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.9,
+     -0.3,
+     1.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "shock",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.2,
+     0.2,
+     -0.1,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 8.2,
+      "depth": 110,
+      "via": [
+       [
+        1.2,
+        {
+         "d": 7.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8d939e",
+   "floor": "#8d939e",
+   "sky": [
+    "#5fb2ee",
+    "#e6f3ff"
+   ],
+   "horizon": "#e6f3ff",
+   "walls": false,
+   "fore": false,
+   "name": "erhalf",
+   "desc": "close-up of the running man: one half of his head has big brown curls and the other half is bald",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "town",
+      "dir": "front",
+      "v": 6.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.2,
+     -0.1,
+     {
+      "who": "brother",
+      "keep": true,
+      "hat": "halfcut",
+      "dress": {
+       "hair": "bald",
+       "top": "#f4f8ff",
+       "top2": null,
+       "hoodie": false,
+       "apron": "#dfe8f4"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     -0.05,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 110,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8d939e",
+   "floor": "#8d939e",
+   "sky": [
+    "#5fb2ee",
+    "#e6f3ff"
+   ],
+   "horizon": "#e6f3ff",
+   "walls": false,
+   "fore": false,
+   "name": "ercut",
+   "desc": "front view: the barber runs right behind the man with the clippers against his head, still cutting",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "town",
+      "dir": "front",
+      "v": 6.5
+     }
+    ],
+    [
+     "actor",
+     0.36,
+     0.4,
+     -0.05,
+     {
+      "who": "brother",
+      "keep": true,
+      "hat": "halfcut",
+      "dress": {
+       "hair": "bald",
+       "top": "#f4f8ff",
+       "top2": null,
+       "hoodie": false,
+       "apron": "#dfe8f4"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.52,
+     -0.1,
+     0.3,
+     {
+      "who": "boss",
+      "keep": true,
+      "dress": {
+       "top": "#8fd0e8",
+       "top2": null,
+       "coat": null,
+       "tie": null,
+       "stache": "#6a6a72",
+       "bottom": "#2f3340"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "angry",
+        "prop": "clippers"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     0,
+     0.05,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.02,
+      "d": 5.6,
+      "depth": 110,
+      "via": [
+       [
+        1.0,
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8d939e",
+   "floor": "#8d939e",
+   "sky": [
+    "#5fb2ee",
+    "#e6f3ff"
+   ],
+   "horizon": "#e6f3ff",
+   "walls": false,
+   "fore": false,
+   "name": "erwed",
+   "desc": "side view: a bride with a veil runs, then the groom in a black suit, then a four-tier wedding cake on a cart pushed by a waiter",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "town",
+      "dir": "side",
+      "v": 7
+     }
+    ],
+    [
+     "actor",
+     2.6,
+     0.5,
+     1.15,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "hat": "veil",
+      "dress": {
+       "top": "#ffffff",
+       "bottom": "#ffffff"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.9,
+     0.4,
+     1.15,
+     {
+      "who": "marcus",
+      "keep": true,
+      "dress": {
+       "top": "#f4f4f2",
+       "top2": null,
+       "coat": "#23242c",
+       "tie": "#15151c",
+       "bottom": "#23242c",
+       "hoodie": false,
+       "tee": null
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "cake_run",
+     -1.3,
+     0.55,
+     1.35,
+     {}
+    ],
+    [
+     "actor",
+     -2.35,
+     0.4,
+     1.2,
+     {
+      "who": "jay",
+      "keep": true,
+      "dress": {
+       "top": "#f4f4f2",
+       "top2": null,
+       "apron": "#23242c",
+       "bottom": "#23242c",
+       "hoodie": false,
+       "tee": null
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared",
+        "prop": "push_bar"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -4.0,
+     0.2,
+     1.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "shock",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.6,
+     0.3,
+     -0.05,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 9.0,
+      "depth": 110,
+      "via": [
+       [
+        "m0-.55",
+        {
+         "x": 0.8,
+         "d": 8.6
+        }
+       ],
+       [
+        "m0-.1",
+        {
+         "x": 2.5,
+         "d": 5.4
+        }
+       ],
+       [
+        "m1-.35",
+        {
+         "x": 2.5,
+         "d": 5.2
+        }
+       ],
+       [
+        "m1",
+        {
+         "x": 1.0,
+         "d": 5.4
+        }
+       ],
+       [
+        "m2-.3",
+        {
+         "x": 1.0,
+         "d": 5.3
+        }
+       ],
+       [
+        "m2+.1",
+        {
+         "x": -1.55,
+         "d": 5.8,
+         "y": 1.05
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8d939e",
+   "floor": "#8d939e",
+   "sky": [
+    "#5fb2ee",
+    "#e6f3ff"
+   ],
+   "horizon": "#e6f3ff",
+   "walls": false,
+   "fore": false,
+   "name": "erradar",
+   "desc": "a cop stands by the road next to a radar sign that says YOUR SPEED 9, he runs past with the bowl",
+   "props": [
+    [
+     "run_world",
+     0,
+     -1.6,
+     0,
+     {
+      "kind": "town",
+      "dir": "side",
+      "v": 0
+     }
+    ],
+    [
+     "speed_sign",
+     1.05,
+     -0.85,
+     -0.1,
+     {
+      "n": 9
+     }
+    ],
+    [
+     "actor",
+     0.02,
+     -0.6,
+     -0.2,
+     {
+      "who": "cop",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "smug"
+       },
+       {
+        "t": "m1-.1",
+        "pose": "point",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -4.4,
+     0.7,
+     1.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "stoned",
+        "prop": "cereal",
+        "to": [
+         -0.92,
+         0.6
+        ],
+        "T": 1.4,
+        "ry": 1.0
+       },
+       {
+        "t": "m1",
+        "pose": "stand",
+        "mood": "shock",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     -0.2,
+     0.06,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 8.8,
+      "depth": 110,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 8.6
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 8.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8d939e",
+   "floor": "#8d939e",
+   "sky": [
+    "#5fb2ee",
+    "#e6f3ff"
+   ],
+   "horizon": "#e6f3ff",
+   "walls": false,
+   "fore": false,
+   "name": "ercop",
+   "desc": "front view: the cop runs next to him down the street and asks him, he shrugs with the bowl, the cop panics with his hands up",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "town",
+      "dir": "front",
+      "v": 6.5
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     0.2,
+     -0.35,
+     {
+      "who": "cop",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "confused",
+        "talk": true
+       },
+       {
+        "t": "m0-.05",
+        "pose": "run",
+        "mood": "confused"
+       },
+       {
+        "t": "m1-.1",
+        "pose": "run",
+        "mood": "scared",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     0.1,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "confused",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.25,
+     -3.4,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "sweatband",
+      "dress": {
+       "top": "#ffffff",
+       "top2": null,
+       "bottom": "#d6303a",
+       "shorts": true,
+       "tank": true,
+       "suspenders": null,
+       "glasses": false,
+       "hair": "short",
+       "hairC": "#5a3a1a",
+       "stache": "#5a3a1a",
+       "belly": 1.02,
+       "shoes": "#ffd23a"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.35,
+     -3.6,
+     0.1,
+     {
+      "who": "gary",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.05,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.03,
+      "d": 5.8,
+      "depth": 110,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.7,
+         "x": -0.2
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 5.7,
+         "x": 0.05
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2a3468",
+   "floor": "#2a3468",
+   "sky": [
+    "#141c44",
+    "#1c2f6a"
+   ],
+   "horizon": "#1c2f6a",
+   "walls": false,
+   "fore": false,
+   "name": "ernews",
+   "desc": "a TV studio with a map of the country with a giant arrow that says THAT WAY, the presenter in a red jacket smiles behind the desk",
+   "props": [
+    [
+     "news_room",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.55,
+     0,
+     {
+      "who": "sister",
+      "keep": true,
+      "y": 0.3,
+      "legs": false,
+      "dress": {
+       "top": "#f4f4f2",
+       "top2": null,
+       "coat": "#c8202a",
+       "hoodie": false,
+       "hair": "bob"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-.05",
+        "pose": "explain",
+        "mood": "happy",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.12,
+     {
+      "focus": true,
+      "y": 2.35,
+      "pitch": 0.05,
+      "d": 9.6,
+      "depth": 110,
+      "via": [
+       [
+        "m0-.2",
+        {
+         "d": 9.0,
+         "y": 2.25
+        }
+       ],
+       [
+        "m0+.5",
+        {
+         "d": 6.2,
+         "y": 1.8,
+         "ry": 0.04
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2a3468",
+   "floor": "#2a3468",
+   "sky": [
+    "#141c44",
+    "#1c2f6a"
+   ],
+   "horizon": "#1c2f6a",
+   "walls": false,
+   "fore": false,
+   "name": "erchair",
+   "desc": "the same studio: the presenter is gone, her chair spins by itself and papers fall over the desk",
+   "props": [
+    [
+     "news_room",
+     0,
+     0,
+     0,
+     {
+      "spin": -0.15
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.8,
+      "pitch": 0.04,
+      "d": 7.4,
+      "depth": 110,
+      "via": [
+       [
+        1.2,
+        {
+         "d": 6.4,
+         "y": 1.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8d939e",
+   "floor": "#8d939e",
+   "sky": [
+    "#5fb2ee",
+    "#e6f3ff"
+   ],
+   "horizon": "#e6f3ff",
+   "walls": false,
+   "fore": false,
+   "name": "ergym",
+   "desc": "the front of a gym with a big window: behind the glass a row of people run on treadmills, he and the others run past on the sidewalk",
+   "props": [
+    [
+     "gym_front",
+     0,
+     -2.6,
+     0,
+     {}
+    ],
+    [
+     "run_world",
+     0,
+     2.0,
+     0,
+     {
+      "kind": "town",
+      "dir": "side",
+      "v": 0,
+      "bare": 1
+     }
+    ],
+    [
+     "actor",
+     -3.4,
+     0.75,
+     1.35,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "sweatband",
+      "dress": {
+       "top": "#ffffff",
+       "top2": null,
+       "bottom": "#d6303a",
+       "shorts": true,
+       "tank": true,
+       "suspenders": null,
+       "glasses": false,
+       "hair": "short",
+       "hairC": "#5a3a1a",
+       "stache": "#5a3a1a",
+       "belly": 1.02,
+       "shoes": "#ffd23a"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "bored",
+        "to": [
+         9.0,
+         0.75
+        ],
+        "T": 3.4,
+        "ry": 1.35
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -5.0,
+     0.65,
+     1.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "stoned",
+        "prop": "cereal",
+        "to": [
+         7.4,
+         0.65
+        ],
+        "T": 3.6,
+        "ry": 1.3
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.3,
+     0.4,
+     1.3,
+     {
+      "who": "cop",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared",
+        "to": [
+         6.2,
+         0.4
+        ],
+        "T": 3.6,
+        "ry": 1.3
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -1.2,
+     0.05,
+     {
+      "focus": true,
+      "y": 2.0,
+      "pitch": 0.03,
+      "d": 11.0,
+      "depth": 110,
+      "via": [
+       [
+        1.6,
+        {
+         "d": 9.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8d939e",
+   "floor": "#8d939e",
+   "sky": [
+    "#5fb2ee",
+    "#e6f3ff"
+   ],
+   "horizon": "#e6f3ff",
+   "walls": false,
+   "fore": false,
+   "name": "ermill",
+   "desc": "close-up through the gym window: people run on the treadmills with scared faces and do not move forward",
+   "props": [
+    [
+     "gym_front",
+     0,
+     -2.6,
+     0,
+     {}
+    ],
+    [
+     "run_world",
+     0,
+     2.0,
+     0,
+     {
+      "kind": "town",
+      "dir": "side",
+      "v": 0,
+      "bare": 1
+     }
+    ],
+    [
+     "plano",
+     -0.8,
+     -3.2,
+     0.05,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.03,
+      "d": 8.6,
+      "depth": 110,
+      "via": [
+       [
+        "m0",
+        {
+         "x": 0.8,
+         "d": 8.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8d939e",
+   "floor": "#8d939e",
+   "sky": [
+    "#5fb2ee",
+    "#e6f3ff"
+   ],
+   "horizon": "#e6f3ff",
+   "walls": false,
+   "fore": false,
+   "name": "erpoor",
+   "desc": "he looks at the gym people through the glass, very sad, with a hand on his heart and the bowl in the other",
+   "props": [
+    [
+     "gym_front",
+     0,
+     -2.9,
+     0,
+     {}
+    ],
+    [
+     "run_world",
+     0,
+     2.0,
+     0,
+     {
+      "kind": "town",
+      "dir": "side",
+      "v": 0,
+      "bare": 1
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     0.5,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold",
+        "mood": "sad",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.2,
+     0.1,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.03,
+      "d": 4.6,
+      "depth": 110,
+      "via": [
+       [
+        1.2,
+        {
+         "d": 4.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8d939e",
+   "floor": "#8d939e",
+   "sky": [
+    "#5fb2ee",
+    "#e6f3ff"
+   ],
+   "horizon": "#e6f3ff",
+   "walls": false,
+   "fore": false,
+   "name": "ertank",
+   "desc": "sunset: three green tanks come down the street in a line toward the camera",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "town",
+      "dir": "front",
+      "v": 0
+     }
+    ],
+    [
+     "tank_run",
+     0,
+     0,
+     0,
+     {
+      "zk": [
+       [
+        0,
+        -15
+       ],
+       [
+        "m1+.6",
+        -3.2
+       ]
+      ],
+      "man": 1
+     }
+    ],
+    [
+     "tank_run",
+     -2.3,
+     -6.0,
+     0,
+     {
+      "zk": [
+       [
+        0,
+        -15
+       ],
+       [
+        "m1+.6",
+        -3.2
+       ]
+      ]
+     }
+    ],
+    [
+     "tank_run",
+     2.3,
+     -6.6,
+     0,
+     {
+      "zk": [
+       [
+        0,
+        -15
+       ],
+       [
+        "m1+.6",
+        -3.2
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -1.0,
+     0.16,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.03,
+      "d": 9.4,
+      "depth": 110,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 9.0,
+         "y": 1.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8d939e",
+   "floor": "#8d939e",
+   "sky": [
+    "#5fb2ee",
+    "#e6f3ff"
+   ],
+   "horizon": "#e6f3ff",
+   "walls": false,
+   "fore": false,
+   "name": "erask",
+   "desc": "a soldier leans out of a tank hatch and asks the neighbor, the neighbor screams with his hands on his head and the mower next to him",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "town",
+      "dir": "front",
+      "v": 0
+     }
+    ],
+    [
+     "tank_run",
+     1.0,
+     -1.6,
+     -0.35,
+     {}
+    ],
+    [
+     "actor",
+     0.8,
+     -1.75,
+     -0.35,
+     {
+      "who": "marcus",
+      "keep": true,
+      "legs": false,
+      "y": 1.32,
+      "hat": "army2",
+      "dress": {
+       "top": "#5b6f3e",
+       "top2": null,
+       "hoodie": false,
+       "tee": null
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       },
+       {
+        "t": "m0+.3",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     0.75,
+     0.3,
+     {
+      "who": "gary",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared"
+       },
+       {
+        "t": "m0-.15",
+        "pose": "scream",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "lawn_mower",
+     -1.75,
+     0.3,
+     -1.2,
+     {}
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0.05,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.03,
+      "d": 7.2,
+      "depth": 110,
+      "via": [
+       [
+        "m0-.1",
+        {
+         "d": 6.8
+        }
+       ],
+       [
+        "m0+.25",
+        {
+         "d": 5.2,
+         "x": -0.35,
+         "y": 1.55
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8d939e",
+   "floor": "#8d939e",
+   "sky": [
+    "#5fb2ee",
+    "#e6f3ff"
+   ],
+   "horizon": "#e6f3ff",
+   "walls": false,
+   "fore": false,
+   "name": "erturn",
+   "desc": "front view: everybody runs toward the camera and the three tanks go behind them in the same direction, he and the neighbor and the cop in front",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "town",
+      "dir": "front",
+      "v": 6.5
+     }
+    ],
+    [
+     "tank_run",
+     0,
+     -6.2,
+     0,
+     {
+      "roll": 3,
+      "man": 1
+     }
+    ],
+    [
+     "tank_run",
+     -2.6,
+     -7.8,
+     0,
+     {
+      "roll": 3
+     }
+    ],
+    [
+     "tank_run",
+     2.6,
+     -8.0,
+     0,
+     {
+      "roll": 3
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     0.3,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.8,
+     -0.3,
+     -0.05,
+     {
+      "who": "gary",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared",
+        "prop": "push_bar"
+       }
+      ]
+     }
+    ],
+    [
+     "lawn_mower",
+     0.8,
+     0.64,
+     -1.5708,
+     {}
+    ],
+    [
+     "actor",
+     1.75,
+     -1.6,
+     0,
+     {
+      "who": "cop",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.75,
+     -1.7,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "hat": "veil",
+      "dress": {
+       "top": "#ffffff",
+       "bottom": "#ffffff"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     -0.06,
+     {
+      "focus": true,
+      "y": 1.7,
+      "pitch": 0.05,
+      "d": 8.4,
+      "depth": 110,
+      "via": [
+       [
+        1.2,
+        {
+         "d": 9.2,
+         "y": 1.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#86c45a",
+   "floor": "#86c45a",
+   "sky": [
+    "#6ab8f0",
+    "#fff0d0"
+   ],
+   "horizon": "#fff0d0",
+   "walls": false,
+   "fore": false,
+   "name": "erzoo",
+   "desc": "a green field: a lion, a giraffe, a zebra and a cow gallop behind him, he runs in front with the bowl",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "field",
+      "dir": "front",
+      "v": 6.5,
+      "road": false
+     }
+    ],
+    [
+     "gallop",
+     -1.6,
+     -2.4,
+     0,
+     {
+      "kind": "lion",
+      "s": 1.1
+     }
+    ],
+    [
+     "gallop",
+     1.5,
+     -3.6,
+     0,
+     {
+      "kind": "giraffe",
+      "s": 1.15
+     }
+    ],
+    [
+     "gallop",
+     -2.6,
+     -5.0,
+     0,
+     {
+      "kind": "zebra",
+      "s": 1.1
+     }
+    ],
+    [
+     "gallop",
+     0.2,
+     -5.6,
+     0,
+     {
+      "kind": "cow",
+      "s": 1.1
+     }
+    ],
+    [
+     "gallop",
+     3.4,
+     -5.4,
+     0,
+     {
+      "kind": "lion",
+      "s": 1.0
+     }
+    ],
+    [
+     "actor",
+     -0.2,
+     0.6,
+     0.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "stoned",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.08,
+     {
+      "focus": true,
+      "y": 1.7,
+      "pitch": 0.04,
+      "d": 8.8,
+      "depth": 110,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 8.4,
+         "y": 1.9
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "cam_word",
+     0,
+     0,
+     0,
+     {
+      "text": "DAY 4",
+      "at": 0,
+      "dur": 1.2,
+      "up": 0.24
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#86c45a",
+   "floor": "#86c45a",
+   "sky": [
+    "#6ab8f0",
+    "#fff0d0"
+   ],
+   "horizon": "#fff0d0",
+   "walls": false,
+   "fore": false,
+   "name": "erlion",
+   "desc": "side view: he runs with the bowl and a lion gallops past him without looking, then a tall giraffe",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "field",
+      "dir": "side",
+      "v": 6,
+      "road": false
+     }
+    ],
+    [
+     "actor",
+     0.25,
+     -0.6,
+     1.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "shock",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "gallop",
+     0,
+     1.0,
+     1.5708,
+     {
+      "kind": "lion",
+      "s": 1.0,
+      "zk": [
+       [
+        0,
+        -3.0
+       ],
+       [
+        "m0",
+        -0.35
+       ],
+       [
+        "m1-.8",
+        1.0
+       ],
+       [
+        "m1-.1",
+        6.5
+       ]
+      ]
+     }
+    ],
+    [
+     "gallop",
+     0,
+     -1.9,
+     1.5708,
+     {
+      "kind": "giraffe",
+      "s": 1.2,
+      "zk": [
+       [
+        "m1-.95",
+        -6.0
+       ],
+       [
+        "m1-.25",
+        -0.9
+       ],
+       [
+        "m1+.9",
+        2.4
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.03,
+      "d": 7.4,
+      "depth": 110,
+      "via": [
+       [
+        "m1-.6",
+        {
+         "d": 7.4
+        }
+       ],
+       [
+        "m1-.1",
+        {
+         "d": 9.8,
+         "y": 2.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#86c45a",
+   "floor": "#86c45a",
+   "sky": [
+    "#6ab8f0",
+    "#fff0d0"
+   ],
+   "horizon": "#fff0d0",
+   "walls": false,
+   "fore": false,
+   "name": "ersloth",
+   "desc": "side view: a sloth runs on two legs faster than anybody, with its arms forward and a calm smile, and passes him",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "field",
+      "dir": "side",
+      "v": 7,
+      "road": false
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -0.35,
+     1.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "shock",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "sloth",
+     0,
+     0.8,
+     1.35,
+     {
+      "s": 0.74,
+      "zk": [
+       [
+        0,
+        -2.8
+       ],
+       [
+        "m0",
+        0.35
+       ],
+       [
+        "m0+1.3",
+        2.2
+       ]
+      ],
+      "turn": [
+       [
+        "m0-.2",
+        0
+       ],
+       [
+        "m0+.05",
+        -1.0
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0.2,
+     0.05,
+     {
+      "focus": true,
+      "y": 1.05,
+      "pitch": 0.04,
+      "d": 6.0,
+      "depth": 110,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2,
+         "x": 0.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#86c45a",
+   "floor": "#86c45a",
+   "sky": [
+    "#6ab8f0",
+    "#fff0d0"
+   ],
+   "horizon": "#fff0d0",
+   "walls": false,
+   "fore": false,
+   "name": "erknow",
+   "desc": "close-up of the running sloth: small dark eyes, the same calm smile, trees fly by behind it",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "field",
+      "dir": "front",
+      "v": 6.5,
+      "road": false
+     }
+    ],
+    [
+     "sloth",
+     0,
+     0.3,
+     0,
+     {
+      "s": 0.8
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.3,
+     0.05,
+     {
+      "focus": true,
+      "y": 0.8,
+      "pitch": 0.03,
+      "d": 3.9,
+      "depth": 110,
+      "via": [
+       [
+        1.4,
+        {
+         "d": 2.5,
+         "y": 0.98
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#86c45a",
+   "floor": "#86c45a",
+   "sky": [
+    "#6ab8f0",
+    "#fff0d0"
+   ],
+   "horizon": "#fff0d0",
+   "walls": false,
+   "fore": false,
+   "name": "ergran",
+   "desc": "grandma runs past him with her walker over her head, she looks happy",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "field",
+      "dir": "side",
+      "v": 7,
+      "road": false
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.25,
+     1.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "shock",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -3.6,
+     0.6,
+     1.15,
+     {
+      "who": "grandma",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "happy",
+        "to": [
+         0.75,
+         0.6
+        ],
+        "T": 0.9,
+        "ry": 1.0,
+        "prop": "walker_frame"
+       },
+       {
+        "t": 0.9,
+        "pose": "run",
+        "mood": "smug",
+        "prop": "walker_frame"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.1,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 7.0,
+      "depth": 110,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.4
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 4.9,
+         "x": 0.55,
+         "y": 1.35
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#e0a368",
+   "floor": "#e0a368",
+   "sky": [
+    "#ff9f6a",
+    "#ffe2b0"
+   ],
+   "horizon": "#ffe2b0",
+   "walls": false,
+   "fore": false,
+   "name": "erall",
+   "desc": "sunset in the desert: an endless crowd runs toward the camera on the road, people up to the horizon, the camera goes up",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "desert",
+      "dir": "front",
+      "v": 6.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.9,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "stoned",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "run_crowd",
+     0,
+     -1.0,
+     0,
+     {
+      "rows": 6,
+      "cols": 8,
+      "dx": 1.05,
+      "dz": 1.4
+     }
+    ],
+    [
+     "horde",
+     0,
+     -9.6,
+     0,
+     {
+      "n": 14,
+      "w": 30
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.05,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.03,
+      "d": 8.2,
+      "depth": 110,
+      "via": [
+       [
+        "m0-.2",
+        {
+         "d": 9.0,
+         "y": 1.8
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 15,
+         "y": 4.4,
+         "pitch": 0.22
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "cam_word",
+     0,
+     0,
+     0,
+     {
+      "text": "DAY 9",
+      "at": 0,
+      "dur": 1.2,
+      "up": 0.24
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#141a3a",
+   "floor": "#141a3a",
+   "sky": [
+    "#141a3a",
+    "#141a3a"
+   ],
+   "horizon": "#141a3a",
+   "walls": false,
+   "fore": false,
+   "name": "erglobe",
+   "desc": "the Earth in space with tiny people running all over it, it spins faster and faster and the sun and the moon go around it",
+   "props": [
+    [
+     "globe_run",
+     0,
+     1.2,
+     0,
+     {
+      "y": 9,
+      "spin": [
+       [
+        0,
+        0
+       ],
+       [
+        "m0",
+        0.22
+       ],
+       [
+        "m1",
+        1.0
+       ],
+       [
+        "m1+1.6",
+        3.2
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     1.2,
+     0,
+     {
+      "focus": true,
+      "y": 9,
+      "pitch": 0,
+      "d": 15.5,
+      "depth": 110,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 13.6
+        }
+       ],
+       [
+        "m1+1.5",
+        {
+         "d": 12.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#e0a368",
+   "floor": "#e0a368",
+   "sky": [
+    "#ff9f6a",
+    "#ffe2b0"
+   ],
+   "horizon": "#ffe2b0",
+   "walls": false,
+   "fore": false,
+   "name": "erfront",
+   "desc": "the empty desert road at sunset: the man with the sweatband runs alone in front, very far behind him a line of people fills the horizon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "desert",
+      "dir": "front",
+      "v": 6.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.4,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "sweatband",
+      "dress": {
+       "top": "#ffffff",
+       "top2": null,
+       "bottom": "#d6303a",
+       "shorts": true,
+       "tank": true,
+       "suspenders": null,
+       "glasses": false,
+       "hair": "short",
+       "hairC": "#5a3a1a",
+       "stache": "#5a3a1a",
+       "belly": 1.02,
+       "shoes": "#ffd23a"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "horde",
+     0,
+     -26,
+     0,
+     {
+      "n": 10,
+      "w": 44,
+      "rise": 0.3
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.1,
+     {
+      "focus": true,
+      "y": 1.9,
+      "pitch": 0.05,
+      "d": 12.0,
+      "depth": 110,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 9.0,
+         "y": 1.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#e0a368",
+   "floor": "#e0a368",
+   "sky": [
+    "#ff9f6a",
+    "#ffe2b0"
+   ],
+   "horizon": "#ffe2b0",
+   "walls": false,
+   "fore": false,
+   "name": "ercalm",
+   "desc": "close-up of the man with the sweatband running calmly, he looks at his watch and yawns",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "desert",
+      "dir": "front",
+      "v": 6.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.2,
+     -0.08,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "sweatband",
+      "dress": {
+       "top": "#ffffff",
+       "top2": null,
+       "bottom": "#d6303a",
+       "shorts": true,
+       "tank": true,
+       "suspenders": null,
+       "glasses": false,
+       "hair": "short",
+       "hairC": "#5a3a1a",
+       "stache": "#5a3a1a",
+       "belly": 1.02,
+       "shoes": "#ffd23a"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "horde",
+     0,
+     -26,
+     0,
+     {
+      "n": 8,
+      "w": 44,
+      "rise": 0.3
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     -0.05,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 4.6,
+      "depth": 110,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#e0a368",
+   "floor": "#e0a368",
+   "sky": [
+    "#ff9f6a",
+    "#ffe2b0"
+   ],
+   "horizon": "#ffe2b0",
+   "walls": false,
+   "fore": false,
+   "name": "ercatch",
+   "desc": "he catches up with the man from behind with his tongue out, still holding the bowl, some cereal left",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "desert",
+      "dir": "front",
+      "v": 6.5
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     0.3,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "sweatband",
+      "dress": {
+       "top": "#ffffff",
+       "top2": null,
+       "bottom": "#d6303a",
+       "shorts": true,
+       "tank": true,
+       "suspenders": null,
+       "glasses": false,
+       "hair": "short",
+       "hairC": "#5a3a1a",
+       "stache": "#5a3a1a",
+       "belly": 1.02,
+       "shoes": "#ffd23a"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.7,
+     -4.6,
+     0.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "cry",
+        "prop": "cereal",
+        "to": [
+         -0.65,
+         0.2
+        ],
+        "T": 1.1
+       },
+       {
+        "t": 1.1,
+        "pose": "run",
+        "mood": "cry",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "horde",
+     0,
+     -26,
+     0,
+     {
+      "n": 8,
+      "w": 44,
+      "rise": 0.3
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.08,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 7.0,
+      "depth": 110,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.0,
+         "x": -0.1,
+         "y": 1.45
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#e0a368",
+   "floor": "#e0a368",
+   "sky": [
+    "#ff9f6a",
+    "#ffe2b0"
+   ],
+   "horizon": "#ffe2b0",
+   "walls": false,
+   "fore": false,
+   "name": "erbro",
+   "desc": "both run side by side: he shouts at the man, the man looks at him very calm and answers, pointing at his watch",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "desert",
+      "dir": "front",
+      "v": 6.5
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     0.25,
+     -0.35,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "sweatband",
+      "dress": {
+       "top": "#ffffff",
+       "top2": null,
+       "bottom": "#d6303a",
+       "shorts": true,
+       "tank": true,
+       "suspenders": null,
+       "glasses": false,
+       "hair": "short",
+       "hairC": "#5a3a1a",
+       "stache": "#5a3a1a",
+       "belly": 1.02,
+       "shoes": "#ffd23a"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "bored"
+       },
+       {
+        "t": "m0-.05",
+        "pose": "run",
+        "mood": "confused",
+        "talk": true,
+        "ry": -0.5
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     0.2,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared",
+        "prop": "cereal"
+       }
+      ],
+      "talk": true
+     }
+    ],
+    [
+     "horde",
+     0,
+     -26,
+     0,
+     {
+      "n": 8,
+      "w": 44,
+      "rise": 0.3
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.03,
+      "d": 5.4,
+      "depth": 110,
+      "via": [
+       [
+        "m0-.1",
+        {
+         "d": 5.0
+        }
+       ],
+       [
+        "m0+.1",
+        {
+         "d": 4.9,
+         "x": 0.2,
+         "y": 1.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8d939e",
+   "floor": "#8d939e",
+   "sky": [
+    "#5fb2ee",
+    "#e6f3ff"
+   ],
+   "horizon": "#e6f3ff",
+   "walls": false,
+   "fore": false,
+   "name": "erwatch",
+   "desc": "extreme close-up of a smart watch on his wrist: the step counter goes up two steps and the screen turns green with GOAL and confetti",
+   "props": [
+    [
+     "step_watch",
+     0,
+     0.4,
+     0,
+     {
+      "y": 9,
+      "tilt": -0.14,
+      "steps": [
+       [
+        0,
+        "41,316,208"
+       ],
+       [
+        "m0-.05",
+        "41,316,209"
+       ],
+       [
+        "m1-.05",
+        "41,316,210"
+       ]
+      ],
+      "goal": "m2"
+     }
+    ],
+    [
+     "plano",
+     -0.35,
+     0.4,
+     0.0,
+     {
+      "focus": true,
+      "y": 9,
+      "pitch": 0.0,
+      "d": 13.5,
+      "depth": 110,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 12.4
+        }
+       ],
+       [
+        "m2",
+        {
+         "d": 8.6,
+         "x": -0.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#e0a368",
+   "floor": "#e0a368",
+   "sky": [
+    "#ff9f6a",
+    "#ffe2b0"
+   ],
+   "horizon": "#ffe2b0",
+   "walls": false,
+   "fore": false,
+   "name": "erstop",
+   "desc": "wide shot of the empty road: the man stops running and he stops next to him, total silence, a tumbleweed rolls by",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "desert",
+      "dir": "front",
+      "v": 6.5,
+      "stop": "m0"
+     }
+    ],
+    [
+     "actor",
+     0.65,
+     0.2,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "sweatband",
+      "dress": {
+       "top": "#ffffff",
+       "top2": null,
+       "bottom": "#d6303a",
+       "shorts": true,
+       "tank": true,
+       "suspenders": null,
+       "glasses": false,
+       "hair": "short",
+       "hairC": "#5a3a1a",
+       "stache": "#5a3a1a",
+       "belly": 1.02,
+       "shoes": "#ffd23a"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "bored"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.65,
+     0.2,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared",
+        "prop": "cereal"
+       },
+       {
+        "t": "m1",
+        "pose": "hold",
+        "mood": "confused",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.05,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 7.0,
+      "depth": 110,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 8.0
+        }
+       ],
+       [
+        "m2",
+        {
+         "d": 11.5,
+         "y": 2.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#e0a368",
+   "floor": "#e0a368",
+   "sky": [
+    "#ff9f6a",
+    "#ffe2b0"
+   ],
+   "horizon": "#ffe2b0",
+   "walls": false,
+   "fore": false,
+   "name": "ermilk",
+   "desc": "close-up of the bowl of cereal from above: rings appear in the milk with every thump and the cereal jumps",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "desert",
+      "dir": "front",
+      "v": 0,
+      "bare": 1
+     }
+    ],
+    [
+     "milk_rings",
+     0,
+     0.4,
+     0,
+     {
+      "y": 1.0,
+      "shake": 0.1
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.4,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.72,
+      "d": 7.4,
+      "depth": 110,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#e0a368",
+   "floor": "#e0a368",
+   "sky": [
+    "#ff9f6a",
+    "#ffe2b0"
+   ],
+   "horizon": "#ffe2b0",
+   "walls": false,
+   "fore": false,
+   "name": "erlook",
+   "desc": "close-up of the man with the sweatband: he turns his head slowly and his eyes get huge",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "desert",
+      "dir": "front",
+      "v": 0
+     }
+    ],
+    [
+     "actor",
+     0.25,
+     0.2,
+     0.1,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "sweatband",
+      "dress": {
+       "top": "#ffffff",
+       "top2": null,
+       "bottom": "#d6303a",
+       "shorts": true,
+       "tank": true,
+       "suspenders": null,
+       "glasses": false,
+       "hair": "short",
+       "hairC": "#5a3a1a",
+       "stache": "#5a3a1a",
+       "belly": 1.02,
+       "shoes": "#ffd23a"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": 0.25,
+        "pose": "look",
+        "mood": "confused",
+        "ry": -0.9
+       },
+       {
+        "t": 0.75,
+        "pose": "recoil",
+        "mood": "shock",
+        "ry": -0.6
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.3,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold",
+        "mood": "confused",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.02,
+      "d": 4.8,
+      "depth": 110,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 4.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#e0a368",
+   "floor": "#e0a368",
+   "sky": [
+    "#ff9f6a",
+    "#ffe2b0"
+   ],
+   "horizon": "#ffe2b0",
+   "walls": false,
+   "fore": false,
+   "name": "ercome",
+   "desc": "the whole crowd comes at the camera: endless people, tanks, a giraffe and the wedding cake on its cart",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "desert",
+      "dir": "front",
+      "v": 0
+     }
+    ],
+    [
+     "run_crowd",
+     0,
+     -6.4,
+     0,
+     {
+      "rows": 5,
+      "cols": 8,
+      "zk": [
+       [
+        0,
+        -9
+       ],
+       [
+        "m3+.6",
+        1.0
+       ]
+      ]
+     }
+    ],
+    [
+     "horde",
+     0,
+     -14.0,
+     0,
+     {
+      "n": 12,
+      "w": 34,
+      "zk": [
+       [
+        0,
+        -9
+       ],
+       [
+        "m3+.6",
+        1.0
+       ]
+      ],
+      "rise": 0.26
+     }
+    ],
+    [
+     "tank_run",
+     -1.75,
+     -2.6,
+     0,
+     {
+      "zk": [
+       [
+        0,
+        -9
+       ],
+       [
+        "m3+.6",
+        1.0
+       ]
+      ],
+      "man": 1
+     }
+    ],
+    [
+     "tank_run",
+     2.0,
+     -3.2,
+     0,
+     {
+      "zk": [
+       [
+        0,
+        -9
+       ],
+       [
+        "m3+.6",
+        1.0
+       ]
+      ]
+     }
+    ],
+    [
+     "gallop",
+     0.35,
+     -4.4,
+     0,
+     {
+      "kind": "giraffe",
+      "s": 1.25,
+      "zk": [
+       [
+        0,
+        -9
+       ],
+       [
+        "m3+.6",
+        1.0
+       ]
+      ]
+     }
+    ],
+    [
+     "cake_run",
+     0.1,
+     -2.2,
+     0,
+     {
+      "zk": [
+       [
+        0,
+        -9
+       ],
+       [
+        "m2",
+        0.4
+       ],
+       [
+        "m3+.6",
+        3.2
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -2,
+     0.0,
+     {
+      "focus": true,
+      "y": 2.3,
+      "pitch": 0.07,
+      "d": 12.0,
+      "depth": 110,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 11.0,
+         "y": 2.6
+        }
+       ],
+       [
+        "m2",
+        {
+         "d": 7.2,
+         "y": 1.5,
+         "z": -1.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#e0a368",
+   "floor": "#e0a368",
+   "sky": [
+    "#ff9f6a",
+    "#ffe2b0"
+   ],
+   "horizon": "#ffe2b0",
+   "walls": false,
+   "fore": false,
+   "name": "erhim",
+   "desc": "from behind the man with the sweatband: he is small in front of a wall of people, tanks and animals running at him",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "desert",
+      "dir": "front",
+      "v": 0
+     }
+    ],
+    [
+     "actor",
+     0,
+     1.6,
+     3.14,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "sweatband",
+      "dress": {
+       "top": "#ffffff",
+       "top2": null,
+       "bottom": "#d6303a",
+       "shorts": true,
+       "tank": true,
+       "suspenders": null,
+       "glasses": false,
+       "hair": "short",
+       "hairC": "#5a3a1a",
+       "stache": "#5a3a1a",
+       "belly": 1.02,
+       "shoes": "#ffd23a"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "run_crowd",
+     0,
+     -4.2,
+     0,
+     {
+      "rows": 5,
+      "cols": 8,
+      "zk": [
+       [
+        0,
+        -3
+       ],
+       [
+        1.8,
+        1.2
+       ]
+      ]
+     }
+    ],
+    [
+     "horde",
+     0,
+     -12,
+     0,
+     {
+      "n": 12,
+      "w": 34,
+      "zk": [
+       [
+        0,
+        -3
+       ],
+       [
+        1.8,
+        1.2
+       ]
+      ],
+      "rise": 0.26
+     }
+    ],
+    [
+     "gallop",
+     2.1,
+     -4.6,
+     0,
+     {
+      "kind": "giraffe",
+      "s": 1.2,
+      "zk": [
+       [
+        0,
+        -3
+       ],
+       [
+        1.8,
+        1.2
+       ]
+      ]
+     }
+    ],
+    [
+     "tank_run",
+     -1.9,
+     -2.4,
+     0,
+     {
+      "zk": [
+       [
+        0,
+        -3
+       ],
+       [
+        1.8,
+        1.2
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.6,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.7,
+      "pitch": 0.03,
+      "d": 8.0,
+      "depth": 110,
+      "via": [
+       [
+        1.4,
+        {
+         "d": 7.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#e0a368",
+   "floor": "#e0a368",
+   "sky": [
+    "#ff9f6a",
+    "#ffe2b0"
+   ],
+   "horizon": "#ffe2b0",
+   "walls": false,
+   "fore": false,
+   "name": "erscream",
+   "desc": "extreme close-up of the man screaming with his mouth wide open and his hands on his head",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "desert",
+      "dir": "front",
+      "v": 0
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.3,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "sweatband",
+      "dress": {
+       "top": "#ffffff",
+       "top2": null,
+       "bottom": "#d6303a",
+       "shorts": true,
+       "tank": true,
+       "suspenders": null,
+       "glasses": false,
+       "hair": "short",
+       "hairC": "#5a3a1a",
+       "stache": "#5a3a1a",
+       "belly": 1.02,
+       "shoes": "#ffd23a"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "scream",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.1,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 4.6,
+      "depth": 110,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 3.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#e0a368",
+   "floor": "#e0a368",
+   "sky": [
+    "#ff9f6a",
+    "#ffe2b0"
+   ],
+   "horizon": "#ffe2b0",
+   "walls": false,
+   "fore": false,
+   "name": "ergone",
+   "desc": "front view: the man runs at full speed with his arms in the air, the crowd, the tanks and the giraffe right behind him",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "desert",
+      "dir": "front",
+      "v": 11
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.9,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "sweatband",
+      "dress": {
+       "top": "#ffffff",
+       "top2": null,
+       "bottom": "#d6303a",
+       "shorts": true,
+       "tank": true,
+       "suspenders": null,
+       "glasses": false,
+       "hair": "short",
+       "hairC": "#5a3a1a",
+       "stache": "#5a3a1a",
+       "belly": 1.02,
+       "shoes": "#ffd23a"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "run_crowd",
+     0,
+     -1.2,
+     0,
+     {
+      "rows": 5,
+      "cols": 8,
+      "dx": 1.05,
+      "dz": 1.4,
+      "gap": 0
+     }
+    ],
+    [
+     "horde",
+     0,
+     -9,
+     0,
+     {
+      "n": 12,
+      "w": 34
+     }
+    ],
+    [
+     "gallop",
+     2.3,
+     -3.0,
+     0,
+     {
+      "kind": "giraffe",
+      "s": 1.2
+     }
+    ],
+    [
+     "tank_run",
+     -2.7,
+     -4.4,
+     0,
+     {
+      "roll": 5
+     }
+    ],
+    [
+     "sloth",
+     0.95,
+     0.5,
+     0,
+     {
+      "s": 0.74
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.04,
+      "d": 8.0,
+      "depth": 110,
+      "via": [
+       [
+        1.2,
+        {
+         "d": 7.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc05a",
+   "floor": "#7cc05a",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "erstreet",
+   "desc": "he stands alone in the street with the bowl, dust in the air, he looks left and right and sees his own purple house behind him",
+   "props": [
+    [
+     "run_world",
+     0,
+     2.5,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0,
+      "bare": 1
+     }
+    ],
+    [
+     "porch_house",
+     0,
+     -4.3,
+     0,
+     {
+      "c": "#7a5ab8",
+      "roof": "#4a4a62",
+      "door": "#ffc83a",
+      "shut": "#d6303a",
+      "number": 27
+     }
+    ],
+    [
+     "porch_house",
+     6.3,
+     -4.6,
+     0,
+     {
+      "c": "#5fa8a0",
+      "door": "#e0503a",
+      "number": 29
+     }
+    ],
+    [
+     "porch_house",
+     -6.3,
+     -4.6,
+     0,
+     {
+      "c": "#e8b45a",
+      "door": "#2f7a6a",
+      "number": 25
+     }
+    ],
+    [
+     "actor",
+     0,
+     1.2,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold",
+        "mood": "confused",
+        "prop": "cereal"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "look",
+        "mood": "confused",
+        "prop": "cereal"
+       },
+       {
+        "t": "m1-.2",
+        "pose": "point",
+        "mood": "shock",
+        "ry": 0.5
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.8,
+     0.05,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.03,
+      "d": 4.9,
+      "depth": 110,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.4
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 9.6,
+         "y": 1.8,
+         "z": -0.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#141a3a",
+   "floor": "#141a3a",
+   "sky": [
+    "#141a3a",
+    "#141a3a"
+   ],
+   "horizon": "#141a3a",
+   "walls": false,
+   "fore": false,
+   "name": "eraround",
+   "desc": "the Earth in space: a dotted red line goes all the way around it and tiny people run on it",
+   "props": [
+    [
+     "globe_run",
+     0,
+     1.2,
+     0,
+     {
+      "y": 9,
+      "line": 0.1,
+      "spin": [
+       [
+        0,
+        0
+       ],
+       [
+        2.4,
+        0.35
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     1.2,
+     0,
+     {
+      "focus": true,
+      "y": 9,
+      "pitch": 0,
+      "d": 14.6,
+      "depth": 110,
+      "via": [
+       [
+        1.4,
+        {
+         "d": 13.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc05a",
+   "floor": "#7cc05a",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "ersit",
+   "desc": "he sits on the steps of his purple porch and eats his cereal very calm at sunset",
+   "props": [
+    [
+     "run_world",
+     0,
+     2.5,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0,
+      "bare": 1
+     }
+    ],
+    [
+     "porch_house",
+     0,
+     -4.3,
+     0,
+     {
+      "c": "#7a5ab8",
+      "roof": "#4a4a62",
+      "door": "#ffc83a",
+      "shut": "#d6303a",
+      "number": 27
+     }
+    ],
+    [
+     "porch_house",
+     6.3,
+     -4.6,
+     0,
+     {
+      "c": "#5fa8a0",
+      "door": "#e0503a",
+      "number": 29
+     }
+    ],
+    [
+     "porch_house",
+     -6.3,
+     -4.6,
+     0,
+     {
+      "c": "#e8b45a",
+      "door": "#2f7a6a",
+      "number": 25
+     }
+    ],
+    [
+     "actor",
+     0.1,
+     -0.86,
+     0.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.0,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "stoned",
+        "prop": "cereal"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -1.0,
+     0.05,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.03,
+      "d": 6.6,
+      "depth": 110,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
   }
  ]
 }

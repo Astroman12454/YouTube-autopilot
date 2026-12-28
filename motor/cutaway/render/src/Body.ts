@@ -57,6 +57,9 @@ export function plant(q: BodyParts, dx: number, dy: number, tap = 0, flat?: (kne
 /** ANDAR Y CORRER CON CARÁCTER (24-12-2026): en «borracho a la carrera» corría 30 s con el mismo gesto en 14 planos. Las piernas son las de
  *  Gait.ts; aquí, brazos, tronco y cabeza según el ánimo. Con las manos ocupadas (bandeja, pavo…) los brazos no se tocan. */
 export const BOTH_HANDS = new Set(["steering_wheel", "pie", "toaster", "turkey", "sample_tray", "ham", "cookies", "bomb", "trophy", "gift", "parcel", "laptop", "controller", "pillow", "bowling_ball", "piggy_bank", "plant_pot", "fishbowl"]);   // = Toon3D.TWO_HANDS
+/** CORRER CON ALGO EN LA MANO (28-12-2026, «todo el mundo corre»: corría nueve días con el bol y el bol iba por detrás, colgando del brazo que bracea). La mano que lo lleva va quieta delante; con las dos, empuja o lo lleva en alto.
+ *  [brazo derecho: hombro x, z, codo x, codo z; ¿los dos?]. `push_bar` no se ve: es el asa del cortacésped o del carrito, que van aparte. */
+export const RUN_HOLD: Record<string, [number, number, number, number, boolean?]> = { cereal: [-0.62, 0.12, -1.2, -0.25], clippers: [-2.55, 0.5, -0.4, 0], walker_frame: [-2.85, 0.5, -0.25, 0, true], push_bar: [-0.98, -0.02, -0.32, 0, true] };
 export function stride(p: P, t: number, q: BodyParts, mood: string) {
   const run = p.pose === "run", c = cycleOf(p, t, run, stepOf(p)), s = Math.sin(c), up = Math.abs(Math.cos(c));   // up = 1 al pisar
   const { torso, head, LA, RA } = q, who = Math.round((p.fx ?? 0.5) * 97), n = noise(t * 0.9, who + 5);
@@ -91,6 +94,7 @@ export function stride(p: P, t: number, q: BodyParts, mood: string) {
     } else if (mood === "sad" || mood === "cry") {   // sin fuerzas: tronco vencido y brazos que cuelgan y se balancean
       lean(0.38, 0.35); arm(LA, -0.5 - 0.35 * Math.sin(c - 0.6), -0.1, -0.25); arm(RA, -0.5 + 0.35 * Math.sin(c - 0.6), 0.1, -0.25); head.rotation.z += 0.1 * Math.sin(c - 0.8);
     } else { pump(LA, s, -1); pump(RA, -s, 1); if (mood === "angry") lean(0.36 + 0.05 * up, 0.75); }
+    const H = RUN_HOLD[p.prop ?? ""]; if (H) { const b = 0.05 * Math.sin(2 * c), tx = torso.rotation.x; arm(RA, H[0] - tx + b, H[1], H[2] - b, H[3]); if (H[4]) arm(LA, H[0] - tx + b, -H[1], H[2] - b, -H[3]); }
     if (has("clean_frame")) { const z = torso.rotation.z, h = head.rotation.z; sway(p, t, q); torso.rotation.z += z; head.rotation.z = h + 0.5 * (head.rotation.z - h); head.rotation.x += 0.05 * Math.cos(2 * (c - 0.9)); }   // el cuerpo se aplasta al pisar y la cabeza llega tarde
     const b = has("clean_frame") ? braking(p) : 0; if (b) { const go = (a: THREE.Euler, k: "x" | "z", to: number, w = 1) => { a[k] += (to - a[k]) * b * w; }; go(torso.rotation, "x", -0.36); go(torso.rotation, "z", 0); go(head.rotation, "x", hx + 0.24); if (!busy) ([[LA, -1], [RA, 1]] as const).forEach(([A, sd]) => { if (A?.sh && A.sh.rotation.x > -2) { go(A.sh.rotation, "x", -0.95, 0.85); go(A.sh.rotation, "z", sd * 0.42, 0.85); go(A.el.rotation, "x", -0.5, 0.85); } }); }   // frena: el cuerpo se queda atrás y los brazos se le van hacia delante
     return;

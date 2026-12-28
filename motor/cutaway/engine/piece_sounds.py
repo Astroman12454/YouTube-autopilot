@@ -881,6 +881,75 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
         for a, b, _ in k("spikes"): out += [("pop", a + (b - a) * i / 6, 0.3) for i in range(6)]
         for a, b, _ in k("towers"): out += [c for i in range(4) for c in (("quake", a + (b - a) * i / 4, 0.3), ("thud", a + (b - a) * (i + 0.8) / 4, 0.5))]
         return [(n, max(0.0, t), *r) for n, t, *r in out] + [("sparkle", float(t), 0.35) for t in (g("hot") or {}).values()]
+    # la mansión de cartón (28-12-2026, Pieces25.ts)
+    if kind == "card_home":
+        k = lambda n: [(float(p[0]), float(q[0]), float(q[1]) - float(p[1])) for p, q in zip(g(n), g(n)[1:]) if q[1] != p[1]] if isinstance(g(n), list) else []
+        out = []
+        for a, b, d in k("stand"): out += [("thud", b, 0.62), ("clatter", b + 0.06, 0.16)] if d < 0 else []
+        for a, b, _ in k("pal"): out += [("wood_crash", b, 0.3), ("thud", b, 0.4)]
+        for a, b, _ in k("lin"): out += [("scrape", a + (b - a) * i / 3, 0.26, a + (b - a) * (i + 0.8) / 3) for i in range(3)]
+        for a, b, _ in k("door"): out += [("slam", b, 0.34)]
+        for a, b, d in k("mush"): out += [("slurp", a, 0.44, b)] if d > 0 else []
+        for a, b, _ in k("tarp"): out += [("scrape", a, 0.4, b), ("thud", b, 0.3)]
+        for a, b, _ in k("awn"): out += [("pop", a + 0.1, 0.4), ("hammer", b, 0.3)]
+        for a, b, d in k("add"): out += [("thud", b, 0.6), ("clatter", b + 0.05, 0.16)] if d > 0 else []
+        for a, b, _ in k("try2"): out += [("thud", a + (b - a) * f, 0.55) for f in (0.7, 1.0)]
+        for a, b, _ in k("fold"): out += [("creak", a, 0.5), ("wood_crash", b - 0.1, 0.4), ("thud", b, 0.5)]
+        for a, b, d in k("floors"): out += [("thud", a + (b - a) * (i + 1) / max(1, round(d)), 0.55) for i in range(max(0, round(d)))]
+        for a, b, d in k("chim"): out += [("thud", b, 0.45)] if d > 0 else []
+        for a, b, _ in k("rope"): out += [("creak", b - 0.1, 0.45)]
+        for a, b, _ in k("flat"): out += [("slam", a + (b - a) * (i + 1) / 6, 0.4) for i in range(6)]
+        for a, b, _ in k("dz"): out += [("scrape", a, 0.5, b)]
+        for a, b, _ in k("line"): out += [("creak", a, 0.2), ("pop", b, 0.3)]
+        for a, b, _ in k("plant"): out += [("pop", a + 0.1, 0.45)]
+        for a, b, _ in k("lights"): out += [("sparkle", b, 0.4)]
+        return [(n, max(0.0, t), *r) for n, t, *r in out]
+    if kind == "flute_cut":
+        k = lambda n: [(float(p[0]), float(q[0])) for p, q in zip(g(n), g(n)[1:]) if q[1] != p[1]] if isinstance(g(n), list) else []
+        return [("scrape", max(0.0, a), 0.4, b) for a, b in k("turn") if b > 0.05] + [("sparkle", a, 0.45) for a, _ in k("gold")] + [x for a, b in k("load") for x in (("thud", b, 0.7), ("rattle", b + 0.04, 0.24, b + 0.4))]
+    if kind == "run_world":   # las zancadas de los que corren por la calle: dos por segundo y medio de cada uno, y se callan al parar
+        if g("v") is not None and float(g("v")) == 0:
+            return []
+        end = g("stop"); end = float(end) if end is not None else 9.0; return [("step_grass" if g("road") is False else "step_gravel", 0.05 + 0.155 * i, 0.2 + 0.06 * (i % 2)) for i in range(60) if 0.05 + 0.155 * i < end]
+    if kind == "run_crowd":
+        return [("screams", 0.0, 0.2, None)]
+    if kind == "horde":
+        return [("screams", 0.0, 0.14, None), ("quake", 0.0, 0.3)]
+    if kind == "gallop":   # los cascos, solo el que se oye de cerca
+        z = g("zk"); return [("step_grass", 0.04 + 0.19 * i, 0.3) for i in range(12)] if isinstance(z, list) else []
+    if kind == "sloth":
+        z = g("zk"); return [("whoosh", max(0.0, float(z[1][0]) - 0.15), 0.4)] if isinstance(z, list) and len(z) > 1 else []
+    if kind == "cake_run":
+        return [("roll_cart", 0.0, 0.22, None), ("clink", 0.7, 0.2), ("clink", 1.6, 0.2)]
+    if kind == "tank_run":
+        return [("diesel", 0.0, 0.2, None)]
+    if kind == "speed_sign":
+        return [("beep2", 0.25, 0.3), ("beep2", 0.6, 0.3)]
+    if kind == "gym_front":
+        return [("belt", 0.0, 0.2, None)]
+    if kind == "news_room":
+        return [("creak", max(0.0, float(g("spin"))), 0.4), ("whoosh", 0.05, 0.35), ("creak", 0.6, 0.3), ("creak", 1.2, 0.2)] if g("spin") is not None else [("jingle", 0.0, 0.25)]
+    if kind == "step_watch":
+        out = [("beep2", max(0.0, float(q[0])), 0.35) for q in (g("steps") or [])[1:]]; at = g("goal"); return out + ([("ding", float(at), 0.55), ("sparkle", float(at) + 0.12, 0.4), ("ding", float(at) + 0.3, 0.4)] if at is not None else [])
+    if kind == "globe_run":
+        r = g("spin"); return [("whoosh", max(0.0, float(p[0])), 0.4) for p in r[1:]] if isinstance(r, list) else []
+    if kind == "milk_rings":
+        at = float(g("shake") or 0.0); return [("thud", at + 0.62 * i, min(0.75, 0.4 + 0.1 * i)) for i in range(6)]
+    if kind == "napkin":   # el boli en la servilleta: un garabato por trazo; y lo del estornudo, «chof»
+        d = g("draw"); out = [("scribble", max(0.0, float(p[0])), 0.4) for p, q in zip(d, d[1:]) if q[1] > p[1]] if isinstance(d, list) else []
+        return out + ([("splash", float(g("ew")), 0.3)] if g("ew") is not None and float(g("ew")) > 0 else [])
+    if kind == "big_check":
+        return [x for i, q in enumerate(g("sums") or [[0, ""]]) if float(q[0]) >= 0 for x in (("thud", float(q[0]), 0.5), ("cash", float(q[0]) + 0.08, 0.4 + 0.05 * i))]
+    if kind == "napkin_tower":
+        r = g("rise"); return [x for p, q in zip(r, r[1:]) if q[1] > p[1] for x in (("quake", max(0.0, float(p[0])), 0.4), ("thud", float(q[0]), 0.6))] if isinstance(r, list) else []
+    if kind == "napkin_truck":
+        r = g("path"); return [("diesel", max(0.0, float(r[0][0])), 0.3, float(r[-1][0])), ("creak", float(r[-1][0]), 0.3)] if isinstance(r, list) and len(r) > 1 else [("diesel", 0.0, 0.12, None)]
+    if kind == "idea_stage":
+        at = g("show"); return [("feedback", max(0.0, float(at) - 0.05), 0.12), ("tv_on", float(at), 0.4), ("sparkle", float(at) + 0.12, 0.4)] if at is not None and float(at) >= 0 else []
+    if kind == "crowd_sea":
+        q = g("quiet"); return [("cheer", 0.0, 0.3, None if q is None else float(q))] if q is None or float(q) > 0.12 else []
+    if kind == "beer_fridge":
+        r = g("open"); return [x for p, q in zip(r, r[1:]) if q[1] > p[1] for x in (("creak", max(0.0, float(p[0])), 0.35), ("clink", float(q[0]), 0.34), ("clink", float(q[0]) + 0.12, 0.24))] if isinstance(r, list) else []
     if kind == "gator_crate":
         at = float(g("at", 0.6)); return [("rattle", 0.0, 0.26, at), ("wood_crash", at, 0.6), ("splash", at + 0.35, 0.5), ("splash", at + 0.62, 0.5)]
     if kind == "row_boat":
