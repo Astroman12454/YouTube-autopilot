@@ -2132,7 +2132,7 @@
       "pillar": "comedy",
       "style": "infographic",
       "status": "scheduled",
-      "render_run": 52140655955,
+      "render_run": 52188947517,
       "render": {
         "qa": "passed",
         "duration_s": 41.87,
@@ -2147,8 +2147,8 @@
           "tiktok"
         ],
         "youtube_via": null,
-        "due_at": "2026-12-28T11:58:07.000Z",
-        "publish_run": 52140655955
+        "due_at": "2026-12-28T11:58:12.000Z",
+        "publish_run": 52188947517
       },
       "note": "Producción automática (GitHub) 13:00. QA superado (41.87 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
