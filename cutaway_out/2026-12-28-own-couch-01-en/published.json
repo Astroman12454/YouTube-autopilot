@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-28-own-couch-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b31a743cd21efd262cd7086",
+      "cover_s": 1.75
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b31a74465381f754b6f3c2f",
+      "cover_s": 1.75
+    }
+  },
+  "due_at": "2026-12-28T11:58:12.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798416193/mayday/episodes/2026-12-28-own-couch-01-en/2bdb38a05c270ff629c2.mp4"
+}
