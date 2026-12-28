@@ -2236,7 +2236,7 @@
       "id": "2026-12-28-last-slice-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52253490390,
       "render": {
         "qa": "passed",
@@ -2252,7 +2252,14 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-28T13:57:47.000Z",
-        "publish_run": 52253490390
+        "publish_run": 52253490390,
+        "status_check": {
+          "instagram": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhfqcwXoolV/"
+        }
       },
       "note": "Producción automática (GitHub) 15:00. QA superado (52.3 s, -14.2 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
