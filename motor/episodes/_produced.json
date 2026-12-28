@@ -2316,6 +2316,32 @@
         "publish_run": 52256110981
       },
       "note": "Producción automática (GitHub) 23:00. QA superado (55.8 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2026-12-29-napkin-idea-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52384000598,
+      "render": {
+        "qa": "passed",
+        "duration_s": 98.53,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 54.5
+      },
+      "scheduled_at": "2026-12-29T20:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-29T19:28:16.000Z",
+        "publish_run": 52384000598
+      },
+      "note": "Producción automática (GitHub) 20:30. QA superado (98.53 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
   ]
 }
