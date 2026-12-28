@@ -54,6 +54,10 @@ def test_record_and_confirm(produced):
     assert not sent and e["status"] == "scheduled"
     sent, e = ap.confirm("2026-12-14-x-01-en", {"youtube": {"status": "sent", "externalLink": "https://y"}, "tiktok": {"status": "sent"}})
     assert sent and e["status"] == "published" and e["published"]["links"]["youtube"] == "https://y"
+    # 28-12-2026: preguntar luego por una sola red no borra los enlaces de las otras, y si una falló y se resubió deja de constar como fallo
+    e["published"]["failed"] = {"tiktok": "error"}; ap._save({"episodes": [e]})
+    sent, e = ap.confirm("2026-12-14-x-01-en", {"tiktok": {"status": "sent", "externalLink": "https://t"}})
+    assert sent and e["published"]["links"] == {"youtube": "https://y", "tiktok": "https://t"} and "failed" not in e["published"]
 
 
 def test_confirm_failure_stops_checking(produced):

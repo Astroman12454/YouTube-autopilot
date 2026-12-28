@@ -127,10 +127,10 @@ def confirm(ep_id: str, statuses: dict[str, dict]) -> tuple[bool, dict]:
     need = e["published"].get("networks") or list(sc)   # todas las redes del episodio, no solo las que se preguntaron esta vez
     sent = bool(sc) and all(str(sc.get(n) or "").lower() in ("sent", "direct") for n in need)
     if links:
-        e["published"]["links"] = links
+        e["published"]["links"] = {**(e["published"].get("links") or {}), **links}   # 28-12-2026: al confirmar solo YouTube se perdían los enlaces de Instagram y TikTok
     failed = [n for n, s in statuses.items() if (s.get("status") or "").lower() in ("error", "failed") or s.get("query_error")]
     if sent and statuses:
-        e["status"] = "published"
+        e["status"] = "published"; e["published"].pop("failed", None)
     elif failed:
         e["status"] = "publish_failed"   # deja de comprobarse; el aviso lo da el flujo una sola vez
         e["published"]["failed"] = {n: (statuses[n].get("error") or {}).get("message") or statuses[n].get("query_error") for n in failed}

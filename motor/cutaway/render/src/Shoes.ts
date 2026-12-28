@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { painted } from "./FoodProps";
 
 /** ZAPATOS Y PATAS DE DIBUJO (24-12-2026, Luis: «los personajes, hasta el más mínimo detalle»).
  *
@@ -40,6 +41,18 @@ const lum = (c: number) => (0.3 * (c >> 16) + 0.59 * ((c >> 8) & 255) + 0.11 * (
 /** De qué color es la suela según el zapato: goma clara en una bota marrón, gris en una zapatilla blanca, y un punto más clara que el cuero en un zapato negro. */
 export const soleColor = (c: number) => (lum(c) > 0.75 ? 0xb9bcc4 : lum(c) < 0.2 ? 0x3c3a44 : 0xd2a867);
 
+/** Varias piezas planas en una sola malla. */
+function joined(L: THREE.BufferGeometry[]): THREE.BufferGeometry {
+  const pos: number[] = [], nor: number[] = [], idx: number[] = []; for (const g of L) { const n = pos.length / 3; pos.push(...(g.attributes.position.array as Float32Array)); nor.push(...(g.attributes.normal.array as Float32Array)); idx.push(...[...g.index!.array].map((i) => i + n)); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx); return g;
+}
+/** LA PLANTA DEL PIE (28-12-2026, el padre con los pies en alto: dos ladrillos amarillos). Con las piernas estiradas se ve la suela: la pisada y el tacón, más oscuros que el canto; y las patas del mapache, sus almohadillas. */
+function underfoot(k: Builder, knee: THREE.Object3D, o: ShoeSpec) {
+  const Z = o.z1 - o.z0, at = (a: number, b: number, w: number, x = 0) => { const g = slab(o.z0 + a * Z, o.z0 + b * Z, w * o.w, -0.004, 0.006); return x ? g.translate(x * o.w, 0, 0) : g; }, c = o.sole ?? soleColor(o.color), dark = (c >> 16) * 0.6 << 16 | ((c >> 8) & 255) * 0.58 << 8 | (c & 255) * 0.6;
+  const L = o.paw ? [at(0.2, 0.62, 0.66), at(0.7, 0.86, 0.27, -0.55), at(0.76, 0.93, 0.29), at(0.7, 0.86, 0.27, 0.55)] : [at(0.05, 0.33, 0.78), at(0.44, 0.95, 0.84)];
+  painted(k.mesh(joined(L), o.paw ? 0xd98f9a : dark, 0, o.bottom, 0, 0, knee));
+}
+
 export type ShoeSpec = { /** medio ancho */ w: number; /** de dónde a dónde, en z */ z0: number; z1: number; bottom: number; color: number; sole?: number; paw?: boolean };
 /** Zapato (o pata) colgado de la rodilla: empeine y suela. Devuelve el empeine. */
 export function cartoonShoe(k: Builder, knee: THREE.Object3D, o: ShoeSpec): THREE.Mesh {
@@ -50,8 +63,8 @@ export function cartoonShoe(k: Builder, knee: THREE.Object3D, o: ShoeSpec): THRE
   const up = k.mesh(loft(o.z0 + 0.006, o.z1 - 0.006, (t) => [o.w * 0.955 * footprint(t), h * through(high, t) * round(t, 0.12, 0.26), 0], o.paw ? 0.004 : 0.012), o.color, 0, top, 0, 0.03, knee);
   if (o.paw) {   // tres dedos en la puntera, que se cuentan
     for (const s of [-1, 0, 1]) { const toe = k.mesh(new THREE.SphereGeometry(0.4 * o.w, 14, 10), o.color, s * 0.6 * o.w, 0.3 * o.w, o.z1 - (s ? 0.3 : 0.16) * o.w - 0.02, 0.02, up); toe.scale.set(0.98, 0.86, 1.25); }
-    k.mesh(slab(o.z0, o.z1, o.w, 0, th), o.color, 0, o.bottom, 0, 0, knee); return up;
+    k.mesh(slab(o.z0, o.z1, o.w, 0, th), o.color, 0, o.bottom, 0, 0, knee); underfoot(k, knee, o); return up;
   }
-  const s = k.mesh(slab(o.z0 - 0.006, o.z1 + 0.008, o.w * 1.05, 0, th), o.sole ?? soleColor(o.color), 0, o.bottom, 0, 0.01, knee); s.castShadow = true;
+  const s = k.mesh(slab(o.z0 - 0.006, o.z1 + 0.008, o.w * 1.05, 0, th), o.sole ?? soleColor(o.color), 0, o.bottom, 0, 0.01, knee); s.castShadow = true; underfoot(k, knee, o);
   return up;
 }

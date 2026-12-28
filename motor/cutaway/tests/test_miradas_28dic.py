@@ -70,6 +70,23 @@ def test_cuando_el_otro_acaba_el_protagonista_mira_al_publico():
 
 
 @needs_node
+def test_a_quien_habla_se_le_ve_la_cara():
+    """La abuela decía «look at you boys» con la nuca hacia nosotros, pellizcando una mejilla."""
+    d = _node(BASE + """const cara = (voz, grados, t = 1) => { const Q = corro([["grandma", 0, { voice: voz }]]); Q[0].parent.rotation.y = grados * Math.PI / 180; NA.VOICE.turns = [{ at: 0, who: "main" }, { at: 0.5, who: "grandma" }]; NA.VOICE.now = t; S.updateMatrixWorld(true); const h = cabeza(Q[0]), T = CH.faceAudience([h], cam), v = Math.abs(yaw(h)); CH.faceBack(T); Q[0].parent.removeFromParent(); return +v.toFixed(1); };
+      console.log(JSON.stringify({ habla: [80, 100, 120, 140].map((g) => cara("grandma", g)), otra: [80, 100, 132, 145].map((g) => cara("dad", g)), nuca: cara("grandma", 196), barrido: Array.from({ length: 92 }, (_, i) => cara("grandma", 104 + i)) }));""", EXTRA)
+    assert all(v < 55 for v in d["habla"][:2]) and d["habla"][2] < 66 and d["habla"][3] < 86, d["habla"]   # la boca, a la vista
+    assert d["otra"][0] < 55 and 90 < d["otra"][2] and 110 < d["otra"][3], d["otra"]        # quien no habla y está de espaldas, igual que estaba
+    assert d["nuca"] > 172 and max(abs(b - a) for a, b in zip(d["barrido"], d["barrido"][1:])) < 7     # del todo de espaldas, tampoco; y sin saltos entre medias
+
+
+@needs_node
+def test_quien_empieza_tarde_se_vuelve_justo_antes_de_hablar():
+    d = _node(BASE + """NA.VOICE.turns = [{ at: 0, who: "main" }, { at: 2.0, who: "mom" }, { at: 3.0, who: "main" }, { at: 6, who: "dad" }]; const V = (w, t) => +EY.saying(w, t).toFixed(2); console.log(JSON.stringify({ mom: [1.0, 1.7, 2.1, 4].map((t) => V("mom", t)), dad: [5, 6.1].map((t) => V("dad", t)), main: V("main", 0), nadie: EY.saying(undefined, 1),
+      pronto: (NA.VOICE.start = 1.4, V("mom", 1.45)), pasado: (NA.VOICE.start = 3.5, V("mom", 4)) }));""", EXTRA)
+    assert d == {"mom": [0, 0, 1, 1], "dad": [0, 1], "main": 1, "nadie": 0, "pronto": 1, "pasado": 0}
+
+
+@needs_node
 def test_se_puede_escribir_a_quien_mira():
     d = _node(BASE + """const Q = corro([["mom", -0.9, { voice: "mom" }], ["hero", 0, {}], ["dad", 0.9, {}], ["teen", 1.7, { glance: "dad" }]]); NA.VOICE.turns = [{ at: 0, who: "mom" }]; const P = []; for (let f = 0; f < 90; f++) P.push(dibuja(Q, f / 30).giro[3]); console.log(JSON.stringify(P));""", EXTRA)
     assert max(d) < -8 and max(d) - min(d) < 0.01   # habla la madre, pero él mira al padre todo el rato, sin vistazos

@@ -9,7 +9,7 @@
 import * as THREE from "three";
 import { hash, VOICE } from "./Natural";
 
-export type Aim = { turn: number; side: number; tall: number; lid: number; /** cabeza abajo (asiente) o atrás */ nod: number; /** ladeada */ roll: number };
+export type Aim = { turn: number; side: number; tall: number; lid: number; /** cabeza abajo (asiente) o atrás */ nod: number; /** ladeada */ roll: number; /** cuánto está hablando él (0–1): la cara se le tiene que ver (Cheat.saysAt) */ says: number };
 /** Lo que apunta `setActor` en cada fotograma de quien actúa en el sitio. */
 export type Role = { hero: boolean; who: string; voice?: string; /** left, right, up, down, cam, o el nombre de a quién mira (otro actor del plano) */ glance?: string; pose: string; mood: string; busy: boolean; seed: number };
 export type Seen = { root: THREE.Object3D; h: THREE.Object3D; c: THREE.Vector3; s: number };
@@ -20,6 +20,12 @@ const ss = (x: number) => { const u = Math.max(0, Math.min(1, x)); return u * u 
 export type Turn = { who: string; at: number };
 /** Quién habla ahora y desde cuándo, y quién hablaba antes. */
 export function turnNow(t = VOICE.now): [Turn, Turn] { let q: Turn = { who: "main", at: -9 }, was = q; for (const x of VOICE.turns ?? []) { if (x.at > t + 1e-4) break; if (x.who !== q.who) { was = q; q = x; } } return [q, was]; }
+/** Cuánto le toca enseñar la cara a quien habla con la voz `voice`: se vuelve un poco antes de empezar (o entra ya vuelto, si empieza nada más entrar el plano) y así se queda. */
+export function saying(voice: string | undefined, t = VOICE.now): number {
+  const T = VOICE.turns ?? []; let k = 0; if (voice === undefined) return 0;
+  T.forEach((x, i) => { if (x.who !== voice || (T[i + 1]?.at ?? 1e9) <= VOICE.start + 0.05) return; const a = Math.max(x.at, VOICE.start); k = Math.max(k, a - VOICE.start < 1.2 ? 1 : ss((t - a + 0.24) / 0.28)); });
+  return k;
+}
 /** A ratos: `on` segundos sí y `off` no, cada uno a su compás. */
 export function spell(t: number, seed: number, on = 1.5, off = 0.9): number { const P = (on + off) * (0.85 + 0.4 * hash(seed, 5)), u = (((t / P + hash(seed, 6)) % 1) + 1) % 1, d = 0.13 / P, k = on / (on + off); return ss(u / d) * (1 - ss((u - k) / d)); }
 /** Palabras fuertes dichas desde `at`: tras una impar, quien habla mira al público. */
@@ -50,12 +56,12 @@ export function reacts(q: Played, R: Played[], t: number): [number, number, numb
   return out;
 }
 export function eyeLines(L: Seen[], eye: THREE.Vector3): Map<THREE.Object3D, Aim> {
-  const out = new Map<THREE.Object3D, Aim>(), R = L.flatMap((q) => { const r = q.root.userData.papel as Role | undefined; return r ? [{ ...q, r }] : []; }), F = new THREE.Vector3(), V = new THREE.Vector3(); if (R.length < 2) return out;
+  const out = new Map<THREE.Object3D, Aim>(), R = L.flatMap((q) => { const r = q.root.userData.papel as Role | undefined; return r ? [{ ...q, r }] : []; }), F = new THREE.Vector3(), V = new THREE.Vector3(); 
   const [now, was] = turnNow(), inside = now.at > VOICE.start + 0.02;   // si el plano empieza con él hablando, ya le miran
   for (const q of R) { F.set(0, 0, 1).transformDirection(q.h.matrixWorld); V.copy(eye).sub(q.c); const us = Math.atan2(V.x * F.z - V.z * F.x, V.x * F.x + V.z * F.z), lim = Math.max(FROM_US, Math.abs(us)), top = (x: number, m: number) => Math.max(-m, Math.min(m, x));
     // [cuánto gira la cabeza, cuánto más los ojos, arriba o abajo], ya con sus topes: así el giro dura lo mismo sea largo o corto
     const want = (turn: Turn, t: number): number[] => { const { to, k } = lookAt(q, R, t, turn); if (!to || k < 0.01) return [0, 0, 0]; V.copy(to.c).sub(q.c); const flat = Math.hypot(V.x, V.z), b = Math.atan2(V.x * F.z - V.z * F.x, V.x * F.x + V.z * F.z); if (flat < 0.25 || Math.abs(b) > 2) return [0, 0, 0]; const h = Math.max(us - lim, Math.min(us + lim, top(0.45 * b, TURN_MOST))); return [h * k, top(b - h, 0.62) * k, top(Math.atan2(V.y, flat), 0.5) * k]; };
     const at = (t: number): number[] => { const u = inside ? ss((t - now.at - 0.1 - 0.22 * hash(q.r.seed, 3)) / 0.2) : 1, B = u > 0 ? want(now, t) : [0, 0, 0], A = u < 1 ? want(was, t) : B; return A.map((a, i) => a + (B[i] - a) * u); };   // al cambiar quien habla, cada uno va hacia el nuevo con su retraso
-    const [turn0, side, tall] = at(VOICE.now), [nod, no, roll] = reacts(q, R, VOICE.now), turn = turn0 + no; if (Math.abs(turn) + Math.abs(side) + Math.abs(tall) + Math.abs(nod) + Math.abs(roll) < 0.01) continue; const b0 = at(VOICE.now - 1 / 30), a = Math.abs(turn0 + side), a0 = Math.abs(b0[0] + b0[1]); out.set(q.root, { turn, side, tall, nod, roll, lid: Math.max(0, Math.min(1, (a - a0 - 0.06) / 0.08)) }); }   // al volverse, parpadea
+    const says = saying(q.r.voice), [turn0, side, tall] = at(VOICE.now), [nod, no, roll] = reacts(q, R, VOICE.now), turn = turn0 + no; if (Math.abs(turn) + Math.abs(side) + Math.abs(tall) + Math.abs(nod) + Math.abs(roll) + says < 0.01) continue; const b0 = at(VOICE.now - 1 / 30), a = Math.abs(turn0 + side), a0 = Math.abs(b0[0] + b0[1]); out.set(q.root, { turn, side, tall, nod, roll, says, lid: Math.max(0, Math.min(1, (a - a0 - 0.06) / 0.08)) }); }   // al volverse, parpadea
   return out;
 }
