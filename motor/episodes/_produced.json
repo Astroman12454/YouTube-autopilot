@@ -2179,6 +2179,32 @@
       "note": "Producción automática (GitHub) 17:00. QA superado (45.77 s, -14.1 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-28-friends-job-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52253642098,
+      "render": {
+        "qa": "passed",
+        "duration_s": 51.57,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": "2026-12-28T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-28T16:58:13.000Z",
+        "publish_run": 52253642098
+      },
+      "note": "Producción automática (GitHub) 18:00. QA superado (51.57 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
   ]
 }
