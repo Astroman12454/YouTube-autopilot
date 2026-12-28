@@ -1,0 +1,90 @@
+{
+ "episode_id": "2026-12-29-napkin-idea-01-en",
+ "title": "What If You Quit Your Job Over A Napkin?",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're hammered. And you and some random guy just had the best business idea in history."
+  },
+  {
+   "id": "s2",
+   "narration": "You draw it on a napkin, so you can't lose it. You think for four seconds. Then at 3 AM, you call your boss and quit."
+  },
+  {
+   "id": "s3",
+   "narration": "So what's the idea? Oh, ^shit. You look at the random guy. The random guy looks at you. The napkin is just a square. And a beer stain.",
+   "says": [
+    {
+     "who": "cashier",
+     "text": "So what's the idea?"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "Nobody remembers. So you get a taxi. What do you do, honey? You whisper, I can't say. It's too big. She hits the brakes, and gives you her life savings.",
+   "says": [
+    {
+     "who": "grandma",
+     "text": "What do you do, honey?"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "Huh. The less you talk, the more they pay. So at the taco truck, you say nothing. A cop gives you his car. A bride gives you the wedding money."
+  },
+  {
+   "id": "s6",
+   "narration": "By sunrise you're in the biggest bank in America. I'll give you one billion! But you're so tired, you fall asleep. Ten billion! You snore. Forty billion! Final offer! Your head hits the desk. He thinks that's a yes.",
+   "says": [
+    {
+     "who": "dad",
+     "text": "I'll give you one billion!"
+    },
+    {
+     "who": "dad",
+     "text": "Ten billion!"
+    },
+    {
+     "who": "dad",
+     "text": "Forty billion! Final offer!"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "By lunch you have a skyscraper with a giant napkin on it. Three thousand people work there. Nobody knows on what. Everybody's too scared to ask."
+  },
+  {
+   "id": "s8",
+   "narration": "The napkin gets an armored truck. And twenty bodyguards. Then one of them sneezes. And grabs the closest tissue."
+  },
+  {
+   "id": "s9",
+   "narration": "Now it's the big night. The whole world is watching. There's only one way. Get exactly as drunk as last night. Live. On stage."
+  },
+  {
+   "id": "s10",
+   "narration": "And it all comes back. You hold up the napkin and scream, it's a box! That keeps your beer cold!"
+  },
+  {
+   "id": "s11",
+   "narration": "The stadium goes quiet. The bartender opens a fridge. And takes out a beer."
+  },
+  {
+   "id": "s12",
+   "narration": "Congratulations. You have no job, you owe the bank forty billion dollars, and you just invented the ^fucking fridge. Plus eighteen for the beers.",
+   "says": [
+    {
+     "who": "cashier",
+     "text": "Plus eighteen for the beers."
+    }
+   ]
+  }
+ ]
+}

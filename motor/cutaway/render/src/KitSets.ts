@@ -51,6 +51,8 @@ import * as PM21 from "./Pieces21";
 import * as PM22 from "./Pieces22";
 import * as PM23 from "./Pieces23";
 import * as PM24 from "./Pieces24";
+import * as PM25 from "./Pieces25";
+import * as PM26 from "./Pieces26";
 import { stunt } from "./Stunts";
 import { menuBoard, menuFor, menuSize } from "./Boards";
 import { streetLife } from "./StreetLife";
@@ -244,10 +246,10 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     if (k.s) k.s.userData.wallZ = z0;   // para `nearHim`
     if (!deep) {   // la pared nunca lisa: cuadros y un reloj donde no hay ventana ni mueble alto
       const lived = has("cel_look") && (!!roomKind(roomText(p)) || nowhere(`${p.name} ${p.desc ?? ""}`));   // la cuelga WallLife después de los muebles (25-12-2026)
-      const seen = wallView({ z0, stand: (A.CAMS[name] as { stand?: number } | undefined)?.stand ?? 0.8 }), pics = lived ? [] : near(has("cel_look") ? 0.67 * seen.half : 1.45).filter((x) => !(glazed && winX.some((q) => Math.sign(q) === Math.sign(x))));
+      const seen = wallView({ z0, stand: (A.CAMS[name] as { stand?: number } | undefined)?.stand ?? 0.8 }), pics = lived || (p as { life?: boolean }).life === false ? [] : near(has("cel_look") ? 0.67 * seen.half : 1.45).filter((x) => !(glazed && winX.some((q) => Math.sign(q) === Math.sign(x))));
       const art = ["#8ac0e0", "#f2c84a", "#e88a6a", "#9ad08a"];
       pics.forEach((x, i) => { const f = k.group(x, has("cel_look") ? seen.top - 0.385 : 1.8, z0 + 0.17); f.name = "cuadro"; f.userData.air = true; f.userData.wallSign = true; k.box(1.0, 0.75, 0.05, 0x5a3a24, 0, 0, 0, 0.01, f); const pc = A.label(k, [""], 0.86, 0.6, art[(i + p.name.length) % 4], "#000", 0, 0, 0); pc.removeFromParent(); pc.position.set(0, 0, 0.03); f.add(pc); if (has("clay_depth")) paintPlate(pc, art[(i + p.name.length) % 4], p.name.length * 3 + i, `${p.name} ${p.desc ?? ""}`); });
-      if (!lived && free(0) && !p.sign) { const ck = k.group(0, 2.35, z0 + 0.17); ck.name = "reloj"; ck.userData.air = true; ck.userData.wallSign = true; if (has("cel_look")) hangClock(k, ck, p.name.length); else { k.cyl(0.22, 0.22, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; k.box(0.02, 0.14, 0.01, 0x1d1d22, 0, 0.05, 0.03, 0.002, ck); k.box(0.1, 0.02, 0.01, 0x1d1d22, 0.04, 0, 0.03, 0.002, ck); } }
+      if (!lived && free(0) && !p.sign && (p as { life?: boolean }).life !== false) { const ck = k.group(0, 2.35, z0 + 0.17); ck.name = "reloj"; ck.userData.air = true; ck.userData.wallSign = true; if (has("cel_look")) hangClock(k, ck, p.name.length); else { k.cyl(0.22, 0.22, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; k.box(0.02, 0.14, 0.01, 0x1d1d22, 0, 0.05, 0.03, 0.002, ck); k.box(0.1, 0.02, 0.01, 0x1d1d22, 0.04, 0, 0.03, 0.002, ck); } }
     }
     if (p.sign) {
       const x = p.signX ?? 0, y = p.signY ?? (deep ? 3.1 : 2.55);
@@ -2177,6 +2179,24 @@ export const PROPS: Record<string, PropFn> = {
   gator_crate(A, k, x, z, ry, o) { PM24.gatorCrate(k, own(k, x, z, ry, o), o); void A; },
   mixer(A, k, x, z, ry, o) { PM24.mixer(k, own(k, x, z, ry, o), o); void A; },
   wake(A, k, x, z, ry, o) { PM24.wake(k, own(k, 0, 0, 0, {}), o); void A; void x; void z; void ry; },
+  napkin(A, k, x, z, ry, o) { PM26.napkin(k, own(k, x, z, ry, o), o); void A; },
+  bank_front(A, k, x, z, ry, o) { PM26.bankFront(k, own(k, x, z, ry, o), o); void A; },
+  bank_room(A, k, x, z, ry, o) { PM26.bankRoom(k, own(k, x, z, ry, o), o); void A; },
+  big_check(A, k, x, z, ry, o) { PM26.bigCheck(k, own(k, x, z, ry, o), o); void A; },
+  napkin_tower(A, k, x, z, ry, o) { PM26.napkinTower(k, own(k, x, z, ry, o), o); void A; },
+  desk_farm(A, k, x, z, ry, o) { PM26.deskFarm(k, own(k, x, z, ry, o), o); void A; },
+  napkin_truck(A, k, x, z, ry, o) { PM26.napkinTruck(k, own(k, x, z, ry, o), o); void A; },
+  idea_stage(A, k, x, z, ry, o) { PM26.ideaStage(k, own(k, x, z, ry, o), o); void A; },
+  crowd_sea(A, k, x, z, ry, o) { PM26.crowdSea(k, own(k, x, z, ry, o), o); void A; },
+  beer_fridge(A, k, x, z, ry, o) { PM26.beerFridge(k, own(k, x, z, ry, o), o); void A; },
+  napkin_stand(A, k, x, z, ry, o) { PM26.napkinStand(k, own(k, x, z, ry, o), o); void A; },
+  carpet_red(A, k, x, z, ry, o) { PM26.carpetRed(k, own(k, x, z, ry, o), o); void A; },
+  roof_sign(A, k, x, z, ry, o) { PM26.roofSign(k, own(k, x, z, ry, o), o); void A; },
+  mugs(A, k, x, z, ry, o) { PM26.mugs(k, own(k, x, z, ry, o), o); void A; },
+  card_home(A, k, x, z, ry, o) { PM25.cardHome(k, own(k, x, z, ry, o), o); void A; },
+  box_street(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.decor = true; g.userData.air = true; PM25.boxStreet(k, g, o); void A; },
+  rat(A, k, x, z, ry, o) { PM25.rat(k, own(k, x, z, ry, o), o); void A; },
+  flute_cut(A, k, x, z, ry, o) { PM25.fluteCut(k, own(k, x, z, ry, o), o); void A; },
   cam_word(A, k, x, z, ry, o) { PM24.camWord(k, own(k, 0, 0, 0, {}), o); void A; void x; void z; void ry; },
   news_bar(A, k, x, z, ry, o) { PM22.newsBar(k, own(k, x, z, ry, o), nums(o)); void A; },
   hover_foot(A, k, x, z, ry, o) { PM21.hoverFoot(k, own(k, x, z, ry, o), { look: A.heroLook(), ...nums(o) }); },
