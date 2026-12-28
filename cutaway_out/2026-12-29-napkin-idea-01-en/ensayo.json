@@ -1,0 +1,72 @@
+{
+ "camera": {
+  "frames": 2956,
+  "still_pct": 12.7,
+  "longest_still_s": 1.67,
+  "longest_still_at": 2308,
+  "jumps": [
+   [
+    2217,
+    135,
+    null
+   ]
+  ],
+  "rolls": [],
+  "lens": [],
+  "median_px": 1.38
+ },
+ "bodies": [],
+ "faces": [
+  [
+   1857,
+   10,
+   "brother#11",
+   "cortada"
+  ],
+  [
+   2052,
+   48,
+   "dad#12",
+   "cortada"
+  ],
+  [
+   2056,
+   44,
+   "dad#11",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   1236,
+   "THE BIGGEST BANK",
+   13,
+   0.6
+  ],
+  [
+   1884,
+   "NAPKIN INC.",
+   44,
+   1.8
+  ],
+  [
+   2220,
+   "?",
+   32,
+   0.6
+  ]
+ ],
+ "veils": [],
+ "arms": [],
+ "warnings": [
+  "ensayo: la cámara salta 135 px en 73.9 s «There's»",
+  "ensayo: brother#11, con la cara cortada 0.3 s desde 61.9 s «Everybody's»",
+  "ensayo: dad#12, con la cara cortada 1.6 s desde 68.4 s «Then one»",
+  "ensayo: dad#11, con la cara cortada 1.5 s desde 68.5 s «Then one»",
+  "ensayo: el letrero «NAPKIN INC.» se corta por el borde (44 %) en 62.8 s «The napkin»",
+  "ensayo: el letrero «?» se corta por el borde (32 %) en 74.0 s «There's»",
+  "ensayo: el letrero «THE BIGGEST BANK» se corta por el borde (13 %) en 41.2 s «By sunrise»"
+ ]
+}
