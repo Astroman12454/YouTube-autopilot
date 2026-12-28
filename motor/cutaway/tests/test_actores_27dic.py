@@ -11,7 +11,7 @@ MODS = EXTRA + ' export * as NA from "./Natural"; export * as BT from "./Beat"; 
 # `mira(quien, opciones, pasos)`: el actor en marcha con cuatro palabras fuertes; devuelve la cabeza y las manos de cada fotograma
 RUN = CLEAN + """const { NA, BT, KY } = MOD, V3 = (x, y, z) => new THREE.Vector3(x, y, z), VOZ = [[0.3, 0.9], [1.4, 0.8], [2.3, 0.9], [3.1, 0.7]];
 const mira = (who, o, q = {}, n = 100, L = VOZ) => { NA.VOICE.start = 0; NA.VOICE.list = L; const a = R.setActor(new R.Kit(), who, o), root = a.root, OUT = []; let H; root.traverse((x) => { if (!H && x.userData.head) H = x; });
-  for (let i = 0; i < n; i++) { const bt = i / 30; NA.VOICE.now = bt; BT.BEAT.bt = bt; a.run(10 + bt, o.seq ? { ...o.seq[0], bt: bt + 0.3, ...q } : undefined); root.updateMatrixWorld(true); OUT.push({ h: H.localToWorld(V3(0, 0.26, 0)), n: H.localToWorld(V3(0, 0.26, 0.27)), a: root.userData.arms.map((A) => A.el.localToWorld(V3(0, -0.3, 0))), e: root.userData.arms.map((A) => A.el.getWorldPosition(V3())), s: root.userData.arms.map((A) => A.sh.getWorldPosition(V3())) }); } return OUT; };
+  for (let i = 0; i < n; i++) { const bt = i / 30; NA.VOICE.now = bt; BT.BEAT.bt = bt; a.run(10 + bt, o.seq ? { ...o.seq[0], bt: bt + 0.3, ...q } : undefined); root.updateMatrixWorld(true); OUT.push({ h: H.localToWorld(V3(0, 0.26, 0)), n: H.localToWorld(V3(0, 0.26, 0.27)), a: root.userData.arms.map((A) => A.el.localToWorld(V3(0, -0.3, 0))), e: root.userData.arms.map((A) => A.el.getWorldPosition(V3())), s: root.userData.arms.map((A) => A.sh.getWorldPosition(V3())), g: root.userData.arms.map((A) => A.el.children.find((c) => c.userData.handRig)?.userData.pin?.to) }); } return OUT; };
 const viaje = (S, k, a = 20) => { let d = 0; for (let i = a + 1; i < S.length; i++) d += Math.max(...[].concat(S[i][k]).map((v, j) => v.distanceTo([].concat(S[i - 1][k])[j]))); return (d / (S.length - a)) * 30; };   // m/s
 const lejos = (S, a = 20) => Math.max(...S.slice(a).map((s) => s.h.distanceTo(S[a].h)));
 """
@@ -44,9 +44,9 @@ def test_el_protagonista_sin_actuacion_escrita_y_sentado_tambien_actua():
 @needs_node
 def test_el_dedo_se_queda_en_el_boton():
     """Señalar sostenido se quedaba con el brazo recogido y el dedo hacia el techo; y al cambiar de figura, la mano se iba con el cuerpo."""
-    d = _node(RUN + """const OUT = []; for (const mood of ["smug", "angry", "shock", "sad", "confused", "neutral"]) { const S = mira("hero", { seq: [{ t: 0, pose: "point", mood }] }), k = S[20].a[0].distanceTo(S[20].s[0]) > S[20].a[1].distanceTo(S[20].s[1]) ? 0 : 1; let slip = 0, turn = 0; const D = S.slice(20).map((s) => s.a[k].distanceTo(S[20].a[k])).sort((a, b) => a - b), puesto = D[Math.floor(D.length * 0.6)];
+    d = _node(RUN + """const OUT = []; for (const mood of ["smug", "angry", "shock", "sad", "confused", "neutral"]) { const S = mira("hero", { seq: [{ t: 0, pose: "point", mood }] }), k = S[20].g.indexOf("point"); let slip = 0, turn = 0; const D = S.slice(20).map((s) => s.a[k].distanceTo(S[20].a[k])).sort((a, b) => a - b), puesto = D[Math.floor(D.length * 0.6)];
       for (const s of S.slice(20)) { slip = Math.max(slip, s.a[k].distanceTo(S[20].a[k])); turn = Math.max(turn, s.a[k].clone().sub(s.e[k]).angleTo(S[20].a[k].clone().sub(S[20].e[k]))); } OUT.push([mood, +slip.toFixed(3), +turn.toFixed(2), +lejos(S).toFixed(3), +puesto.toFixed(3)]); } console.log(JSON.stringify(OUT));""", MODS)
-    for mood, slip, turn, head, held in d:
+    for mood, slip, turn, head, held in d:   # `k`: la mano que señala (28-12-2026: por la más estirada, a veces miraba la de la cadera)
         assert held < 0.025 and turn < 0.45 and head > 0.03, (mood, held, turn, head)   # donde se la puso quien compuso el plano
         assert 0.03 < slip < 0.095, (mood, slip)   # y en la palabra fuerte recoge unos centímetros y la vuelve a clavar
 

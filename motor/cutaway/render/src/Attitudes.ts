@@ -21,8 +21,10 @@ import { buzzOf, feelOf, type Buzz } from "./Tipsy";
 type Arm = BodyParts["LA"];
 type V3 = [number, number, number];
 /** Dónde va una mano: `to` (x hacia fuera), hacia dónde apunta el codo, forma de los dedos y cuánto se alarga el brazo para que el codo salga. */
-type Spot = { to: V3; el: V3; g?: Grip; min?: number };
+type Spot = { to: V3; el: V3; g?: Grip; min?: number; /** `to` medido desde la cabeza (boca 0,12 · ojos 0,3 · cara en z 0,38): la mano va con ella */ h?: boolean };
 const S = (to: V3, el: V3, g?: Grip, min = 1): Spot => ({ to, el, g, min });
+/** Rascarse, la nuca, las sienes: con la cabeza ladeada o vuelta hacia otro lado, la mano se quedaba rascando el aire (28-12-2026). */
+const SH = (to: V3, el: V3, g?: Grip, min = 1): Spot => ({ to, el, g, min, h: true });
 const sm = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); };
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 const bell = (x: number, a: number, b: number) => (x <= a || x >= b ? 0 : Math.sin(((x - a) / (b - a)) * Math.PI));
@@ -47,15 +49,15 @@ const STANCES: Record<string, Stance> = {
   nails: st(S([0.07, 0.68, 0.36], [0.8, -1, 0.2], "claw"), S([0.07, 0.68, 0.36], [0.8, -1, 0.2], "claw"), { lean: 0.06, go: (h) => { const y = 0.018 * Math.sin(h.t * 23); return { a: [0, y, 0], b: [0, -y, 0] }; } }),
   // frotándose las manos, tramando algo
   rub: st(S([0.03, 0.44, 0.34], [1, -0.55, -0.1], "flat"), S([0.03, 0.44, 0.34], [1, -0.55, -0.1], "flat"), { lean: 0.09, tilt: -0.07, yaw: 0.2, go: (h) => { const z = 0.055 * Math.sin(h.t * 9.5); return { a: [0.02, 0.4 * z, z], b: [0.02, -0.4 * z, -z] }; } }),
-  scratch: st(HIP, S([0.3, 1.16, -0.02], [1, 0.1, 0.1], "claw"), { hip: 0.9, tilt: 0.1, yaw: 0.15, go: (h) => ({ b: [0.03 * Math.sin(h.t * 17), 0.012 * Math.sin(h.t * 34), 0] }) }),
-  neck: st(HANG, S([0.2, 0.82, -0.2], [1, 0.25, 0.1], "flat"), { hip: 0.9, tilt: 0.09, yaw: 0.2, go: (h) => ({ b: [0.025 * Math.sin(h.t * 7), 0, 0] }) }),
+  scratch: st(HIP, SH([0.29, 0.5, 0.05], [1, 0.05, 0.1], "claw"), { hip: 0.9, tilt: 0.1, yaw: 0.15, go: (h) => ({ b: [0, 0.022 * Math.sin(h.t * 17), 0.025 * Math.cos(h.t * 17)] }) }),   // los dedos van y vienen POR la gorra: hacia fuera se despegaban de ella
+  neck: st(HANG, SH([0.18, 0.18, -0.24], [1, 0.25, 0.1], "flat"), { hip: 0.9, tilt: 0.09, yaw: 0.2, go: (h) => ({ b: [0.025 * Math.sin(h.t * 7), 0, 0] }) }),
   // FUMADO, BORRACHO Y DE RESACA (28-12-2026, Tipsy.ts). Se mira la mano, que nunca la había visto así; se frota la tripa, que tiene hambre
   whoa: st(HANG, S([0.52, 0.72, 0.44], [0.9, -0.9, 0.05], "open"), { hip: 0.7, tilt: 0.04, lean: -0.04, face: 0.42, go: (h) => ({ b: [0.05 * Math.sin(h.t * 1.5), 0.035 * Math.sin(h.t * 1.1 + 1), 0.03 * Math.sin(h.t * 1.9)] }) }),
   belly: st(S([0.05, 0.13, 0.3], [1, -0.2, -0.25], "flat"), S([0.02, 0.24, 0.32], [1, -0.4, -0.15], "flat"), { hip: 0.4, lean: -0.06, tilt: 0.06, go: (h) => { const a = h.t * 3.1; return { a: [0.045 * Math.cos(a), 0.035 * Math.sin(a), 0], b: [-0.045 * Math.cos(a), -0.035 * Math.sin(a), 0] }; } }),
   // el dedo en alto que no para quieto: «lemme tell you something»; los brazos, dos fideos
   wise: st(HIP, S([0.62, 0.9, 0.3], [0.9, -0.9, -0.1], "one"), { hip: 0.9, yaw: 0.1, tilt: 0.05, go: (h) => { const a = h.t * 2.6; return { b: [0.055 * Math.sin(a), 0.045 * Math.cos(a * 0.8) - 0.06 * Math.max(0, Math.sin(h.t * 0.9)), 0.03 * Math.sin(a * 1.3)] }; } }),
   noodle: st(LIMP, LIMP, { lean: 0.15, hip: 0.5, go: (h) => ({ a: [0.06 * Math.sin(h.t * 1.9), 0, 0.06 * Math.sin(h.t * 1.4)], b: [-0.06 * Math.sin(h.t * 1.9 - 0.5), 0, 0.06 * Math.sin(h.t * 1.4 + 0.7)] }) }),
-  temples: st(S([0.33, 0.94, 0.17], [1, 0.02, 0.05], "flat"), S([0.33, 0.94, 0.17], [1, 0.02, 0.05], "flat"), { lean: 0.1, hip: 0.2, go: (h) => { const y = 0.012 * Math.sin(h.t * 2.2); return { a: [0, y, y], b: [0, -y, -y] }; } }),
+  temples: st(SH([0.28, 0.31, 0.15], [1, 0.02, 0.05], "flat"), SH([0.28, 0.31, 0.15], [1, 0.02, 0.05], "flat"), { lean: 0.1, hip: 0.2, go: (h) => { const y = 0.012 * Math.sin(h.t * 2.2); return { a: [0, y, y], b: [0, -y, -y] }; } }),
 };
 /** Dónde quedan las manos con los brazos cruzados (= Gestures.crossArms), para entrar y salir de ellos sin saltos. */
 const CROSS = { a: S([-0.16, 0.437, 0.29], [0.9, -0.6, 0.3], "grip"), b: S([-0.16, 0.317, 0.36], [0.9, -0.6, 0.3], "grip") };
@@ -132,7 +134,8 @@ export function attitudeHands(h: H, ps: string): boolean {
   if (!has("cel_look") || busy(h)) return false; const { q, bt, p } = h, { seed, sd, now, was, u } = stanceNow(h), cue = cueArms(bt, p.cues as [number, string][] | undefined)?.e ?? 0, K = inK(h, 0.24) * (1 - Math.max(0, Math.min(1, cue)));
   const door = !!p.holds, inHand = door || (!!p.prop && q.inLeft !== undefined), propSd = !door && q.inLeft ? -1 : 1, armOf = (s: number): Arm => (s < 0 ? q.LA : q.RA);
   const { say, w, su } = sayNow(h, seed, ps === "talk" ? 1 : 3);
-  const rest = (s: Stance | "crossed", i: "a" | "b") => (s === "crossed" ? CROSS[i] : s[i]), base = (i: "a" | "b") => (was ? lerpSpot(rest(was, i), rest(now, i), u) : rest(now, i));
+  const onHead = (i: "a" | "b", r: Spot): Spot => { if (!r.h) return r; const s = i === "a" ? sd : -sd, A = armOf(s), w = A?.sh ? Math.abs(A.sh.position.x) / 0.31 : 1, p1 = at(q, s * r.to[0], r.to[1], r.to[2]), x = p1.x * s; return { ...r, h: false, to: [x > 0.12 * w ? x / w : x, p1.y, p1.z] }; };
+  const rest = (s: Stance | "crossed", i: "a" | "b") => (s === "crossed" ? CROSS[i] : onHead(i, s[i])), base = (i: "a" | "b") => (was ? lerpSpot(rest(was, i), rest(now, i), u) : rest(now, i));
   const mv = now === "crossed" ? {} : now.go?.(h, u) ?? {}, g = say?.go?.(su);
   if (now === "crossed" && !inHand && !was && !(say && w > 0)) { crossArms(q.LA, q.RA, K); return true; }
   (["a", "b"] as const).forEach((i) => { const s = i === "a" ? sd : -sd, A = armOf(s); if (inHand && s === propSd) return;
@@ -327,7 +330,7 @@ export const VARIANTS: Record<string, Variant[]> = {
   think: [
     // SE RASCA LA CABEZA
     { body: (h) => { const k = Math.min(1, h.e); if (alone(h)) h.q.body.rotation.y += 0.55 * k; h.q.head.rotation.z += 0.09 * k; return { dx: -0.06 * k, bend: 0.3 * k, side: 1 }; },   // el gesto de siempre lo gira −0,35
-      hands: (h) => { const k = Math.min(1, h.e), g = noise(h.bt * 0.8, 5) > -0.35 ? 1 : 0.15; handTo(h.q.RA, at(h.q, 0.34 + 0.02 * Math.sin(h.t * 19) * g, 0.5, 0.05), 1, k, V(1, -0.05, 0.1)); grip(h.q.RA, "claw"); put(h.q.LA, -1, HIP, k); grip(h.q.LA, "fist"); } },
+      hands: (h) => { const k = Math.min(1, h.e), g = noise(h.bt * 0.8, 5) > -0.35 ? 1 : 0.15; handTo(h.q.RA, at(h.q, 0.3, 0.5 + 0.02 * Math.sin(h.t * 19) * g, 0.05 + 0.025 * Math.cos(h.t * 19) * g), 1, k, V(1, -0.05, 0.1)); grip(h.q.RA, "claw"); put(h.q.LA, -1, HIP, k); grip(h.q.LA, "fist"); } },
   ],
   dance: [
     // DISCO: el dedo arriba a un lado y abajo al otro, con la mano en la cadera
@@ -383,7 +386,7 @@ export const VARIANTS: Record<string, Variant[]> = {
   cover: [
     // ENTRE LOS DEDOS: se tapa los ojos, abre las manos, mira y las vuelve a cerrar
     { body: (h) => { const { q } = h, k = Math.min(1, h.e), c = h.bt % 2.3, o = sm((c - 0.7) / 0.14) * (1 - sm((c - 1.65) / 0.14)); q.torso.rotation.x = 0.07 * k; q.torso.rotation.z = tremble(h.t, 0.008, 43); q.head.rotation.x += 0.05 * k * (1 - o); q.head.rotation.y += 0.1 * Math.sin(h.bt * 1.7) * k; return { dy: 0.045 * k, bend: 0.24 * k, side: 1 }; },
-      hands: (h) => { const k = Math.min(1, h.e), c = h.bt % 2.3, o = sm((c - 0.7) / 0.14) * (1 - sm((c - 1.65) / 0.14)); for (const s of [-1, 1]) { handTo(arm(h, s), at(h.q, s * mix(0.12, 0.29, o), mix(0.29, 0.24, o), mix(0.44, 0.38, o)), s, k, V(0.45, -1, 0.2)); palmTo(h.q, arm(h, s), "open", V(0, 0, -1)); } }, eyes: (bt) => (during(bt, 2.3, 0.72, 1.68) ? { wide: 0.5 } : bt > 0.14 ? { shut: 1 } : null) },
+      hands: (h) => { const k = Math.min(1, h.e), c = h.bt % 2.3, o = sm((c - 0.7) / 0.14) * (1 - sm((c - 1.65) / 0.14)); for (const s of [-1, 1]) { handTo(arm(h, s), at(h.q, s * mix(0.12, 0.25, o), mix(0.29, 0.21, o), mix(0.4, 0.26, o)), s, k, V(0.6, -1, 0.15)); palmTo(h.q, arm(h, s), "open", V(-0.5 * s * o, 0, -1)); } }, eyes: (bt) => (during(bt, 2.3, 0.72, 1.68) ? { wide: 0.5 } : bt > 0.14 ? { shut: 1 } : null) },
     // AGACHADO, con los brazos por encima de la cabeza; de vez en cuando mira hacia arriba
     { body: (h) => { const { q } = h, k = Math.min(1, h.e), u = bell(h.bt % 2.9, 1.3, 2.2); q.torso.rotation.x = (0.26 - 0.13 * u) * k; q.torso.rotation.z = tremble(h.t, 0.012, 45); q.head.rotation.x -= (0.06 + 0.13 * u) * k; return { dy: (0.17 - 0.05 * u) * k }; },
       hands: (h) => { const k = Math.min(1, h.e), r = tremble(h.t, 0.01, 41); for (const s of [-1, 1]) { handTo(arm(h, s), at(h.q, s * 0.2, 0.72 + r * s, s > 0 ? 0.16 : 0.08), s, k, V(1, 0.05, 0.4), 1, 1.5); grip(arm(h, s), "flat"); } }, eyes: (bt) => (bt > 0.14 && !during(bt, 2.9, 1.42, 2.12) ? { shut: 1 } : null) },

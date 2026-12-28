@@ -5,13 +5,15 @@ import * as THREE from "three";
 import { flatSign, headOf, HOW } from "./Framing";
 import { SQUASHED } from "./Hd";
 import { howSeen, namedPieces, type Body, type Piece } from "./Named";
-import { between, FACE_PTS, solids, topOf } from "./Sight";
+import { between, FACE_PTS, solids, topOf } from "./Sight"; import { armsIn } from "./Clear";
 
 import { ENSAYO_MANO } from "./EnsayoOn";
 export { ENSAYO } from "./EnsayoOn";
 export type Actor = { n: string; root: THREE.Object3D; pose: string; head: { u: number; v: number; r: number } | null };
 /** Cada cuántos fotogramas se miran los cuerpos contra los muebles (la cámara, en todos). */
 export const BODY_EVERY = 6;
+/** …y cada cuántos, los brazos de cada uno contra su propio cuerpo. */
+export const ARMS_EVERY = 3;
 const DEEP = 0.045;   // metros: el CENTRO de esa parte del cuerpo está dentro del mueble y no es un roce
 const Q = new THREE.Vector3(), S = new THREE.Vector3(), I = new THREE.Matrix4();
 
@@ -105,6 +107,11 @@ export function veiled(scene: THREE.Object3D, c: THREE.PerspectiveCamera, who: {
 }
 /** Todos los que salen en el sitio y tienen cara (los actores de los planos puestos a mano, los sentados, la gente). */
 export const folkOf = (s: THREE.Object3D, but: { root: THREE.Object3D }[]) => s.children.flatMap((o) => (o.visible && !but.some((q) => q.root === o) && headOf(o) ? [{ n: String(o.userData.quien ?? o.userData.who ?? o.userData.kind ?? "?"), root: o }] : []));
+/** BRAZOS METIDOS EN SU DUEÑO (28-12-2026): de todos los que salen, [quién, gesto, brazo, en qué parte, qué parte del brazo, metros]. */
+export function armsOf(scene: THREE.Object3D, cast: Actor[]): [string, string, string, string, string, number][] | undefined {
+  const out: [string, string, string, string, string, number][] = [], walk = (o: THREE.Object3D) => { if (!o.visible) return; if (o.userData.rig && o.userData.arms) { const a = cast.find((q) => q.root === o), n = a?.n ?? String(o.userData.quien ?? o.userData.who ?? o.userData.kind ?? "?"); for (const q of armsIn(o)) out.push([n, a?.pose ?? String(o.userData.pose ?? ""), q.side, q.en, q.que, q.m]); return; } o.children.forEach(walk); };
+  walk(scene); return out.length ? out : undefined;
+}
 /** Un renglón por fotograma. `f`: fotograma del vídeo. */
 export function ensayar(f: number, id: string, scene: THREE.Object3D, c: THREE.PerspectiveCamera, cast: Actor[], extra: Record<string, unknown>) {
   scene.updateMatrixWorld(); c.updateMatrixWorld(); const hits: unknown[] = [];
@@ -114,5 +121,5 @@ export function ensayar(f: number, id: string, scene: THREE.Object3D, c: THREE.P
       for (const q of partsOf(a.root)) { if (!under(q.m, (o) => o === a.root) || under(q.m, (o) => !o.visible)) continue; for (const l of q.at) { p.copy(l).applyMatrix4(q.m.matrixWorld); if (p.y < 0.12) continue; for (const m of near) { const d = depthIn(m, p); if (d < DEEP) continue; const k = `${q.name}|${label(m)}`, had = worst.get(k); if (!had || d > had[0]) worst.set(k, [d, m.geometry.type.replace("Geometry", ""), p.toArray().map(n3)]); } } }
       worst.forEach((v, k) => hits.push([a.n, a.pose, ...k.split("|"), n3(v[0]), v[1], v[2]])); }
   }
-  console.log("[ensayo]" + JSON.stringify({ f, id, p: c.position.toArray().map(n3), q: c.quaternion.toArray().map(n3), v: n3(c.fov), e: [0, 5, 8, 9].map((i) => n3(c.projectionMatrix.elements[i])), who: cast.map((a) => [a.n, a.pose, a.head ? [n3(a.head.u), n3(a.head.v), n3(a.head.r)] : null]), hits, pop: pops(f, id, scene, cast, c), txt: f % BODY_EVERY ? undefined : cutTexts(scene, c), box: f % BODY_EVERY ? undefined : framed(scene, c), how: HOW.splice(0), apl: SQUASHED.size ? [...SQUASHED] : undefined, ...extra })); SQUASHED.clear();
+  console.log("[ensayo]" + JSON.stringify({ f, id, p: c.position.toArray().map(n3), q: c.quaternion.toArray().map(n3), v: n3(c.fov), e: [0, 5, 8, 9].map((i) => n3(c.projectionMatrix.elements[i])), who: cast.map((a) => [a.n, a.pose, a.head ? [n3(a.head.u), n3(a.head.v), n3(a.head.r)] : null]), hits, pop: pops(f, id, scene, cast, c), txt: f % BODY_EVERY ? undefined : cutTexts(scene, c), box: f % BODY_EVERY ? undefined : framed(scene, c), arms: f % ARMS_EVERY ? undefined : armsOf(scene, cast), how: HOW.splice(0), apl: SQUASHED.size ? [...SQUASHED] : undefined, ...extra })); SQUASHED.clear();
 }

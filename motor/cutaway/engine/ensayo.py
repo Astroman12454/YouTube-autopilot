@@ -223,12 +223,25 @@ def rehearse(props: Path, out: Path) -> list[dict]:
     return load(out)
 
 
+INTO = {"cabeza": "la cabeza", "tronco": "el cuerpo", "piernas": "las piernas", "otro": "el cuerpo del de al lado"}
+
+
+def arms(rows: list[dict], least: float = 0.025) -> list[tuple[int, int, str, str, str, float]]:
+    """Brazos metidos en su dueño (28-12-2026, Luis: «los brazos siguen atravesando el personaje, eso es muy falso»): (desde, veces, quién, qué brazo, dónde, cm), lo peor delante. Con `Clear.ts` no debería salir ninguno."""
+    acc: dict[tuple, list] = {}
+    for r in rows:
+        for who, _, side, where, what, deep in r.get("arms") or []:
+            if deep >= least:
+                q = acc.setdefault((who, side, where), [r["f"], 0, 0.0]); q[1] += 1; q[2] = max(q[2], deep)
+    return sorted(((f, n, *k, round(100 * d, 1)) for k, (f, n, d) in acc.items()), key=lambda q: -q[5])
+
+
 def load(path: Path) -> list[dict]:
     return [json.loads(x) for x in Path(path).read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
 def report(props: dict, rows: list[dict]) -> dict:
-    B = beats_of(props); return {"camera": camera(rows, cuts_of(props)), "bodies": bodies(rows, B), "faces": faces(rows), "pops": pops(rows), "unseen": unseen(rows, B), "texts": texts(rows, B), "veils": veils(rows)}
+    B = beats_of(props); return {"camera": camera(rows, cuts_of(props)), "bodies": bodies(rows, B), "faces": faces(rows), "pops": pops(rows), "unseen": unseen(rows, B), "texts": texts(rows, B), "veils": veils(rows), "arms": arms(rows)}
 
 
 def warnings(props: dict, r: dict) -> list[str]:
@@ -238,6 +251,7 @@ def warnings(props: dict, r: dict) -> list[str]:
     if r["camera"]["rolls"]:
         f, d, _ = r["camera"]["rolls"][0]; out.append(f"ensayo: horizonte torcido {d}° en {f / FPS:.1f} s{say(f)}")
     out += [f"ensayo: {q['part']} de {q['who']} dentro de {q['piece']} ({q['cm']:.0f} cm) en {q['f'] / FPS:.1f} s{say(q['f'])}" for q in sorted(r["bodies"], key=lambda q: -q["cm"])[:4] if q["n"] > 1]
+    out += [f"ensayo: a {who} se le mete el brazo {side} en {INTO.get(where, where)} ({cm:.0f} cm) en {f / FPS:.1f} s{say(f)}" for f, n, who, side, where, cm in r.get("arms", [])[:3] if n > 1]
     out += [f"ensayo: {who}, con la cara {w} {n / FPS:.1f} s desde {f / FPS:.1f} s{say(f)}" for f, n, who, w in r["faces"][:3] if w == "cortada"]
     out += [f"ensayo: «{w}» le tapa la boca {'al protagonista' if him else 'a alguien'} {n / FPS:.1f} s, desde {f / FPS:.1f} s{say(f)}" for f, n, _, w, him in sorted(r.get("veils", []), key=lambda q: -q[1])[:3]]
     out += [f"ensayo: algo {'entra' if q[0] == '+' else 'sale'} de golpe ({q[1:].split('@')[0]}) en {f / FPS:.1f} s{say(f)}" for f, q, _ in r["pops"][:4]]

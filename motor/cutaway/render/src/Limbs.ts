@@ -23,6 +23,9 @@ export const JOINTS = new WeakMap<THREE.Object3D, { from: THREE.Object3D; mid: T
 export function girth(from: THREE.Object3D, u: number): number | undefined {
   for (const m of from.children) { const j = JOINTS.get(m); if (!j?.rings || j.from !== from) continue; const s = u * (j.L1 ?? 1), k = j.rings.findIndex((r) => r[0] >= s), [b, a] = [j.rings[Math.max(0, k)], j.rings[Math.max(0, k - 1)]], w = b[0] === a[0] ? 0 : (s - a[0]) / (b[0] - a[0]); return (a[1] + (b[1] - a[1]) * w) * ((m.userData.thick as number | undefined) ?? 1); } return undefined;
 }
+/** LA MANGA RODEA AL CUERPO (28-12-2026; lo pone Clear.ts, que es quien sabe dónde está el cuerpo). `wrap` recibe los centros de los anillos en el espacio del hombro y saca a la superficie los que caen dentro; `key`,
+ *  de qué depende. Solo los brazos. */
+export const TUBE: { wrap?: (sh: THREE.Object3D, c: Float32Array, s: ArrayLike<number>, r: ArrayLike<number>, n: number, l1: number) => boolean; key?: (sh: THREE.Object3D, into: Float64Array) => number } = {};
 /** Tubo de `parent` (hombro) a `tip` (mano) pasando por `child` (codo). `L1`, `L2`: largos con los que se dibujó el perfil. */
 export function limb(k: Builder, parent: THREE.Object3D, child: THREE.Object3D, tip: THREE.Object3D | null, L1: number, L2: number, color: number, rings: Ring[], o: { sides?: number; soft?: number } = {}): THREE.Mesh {
   const M = o.sides ?? 18, N = rings.length, pos = new Float32Array(N * (M + 1) * 3), nor = new Float32Array(N * (M + 1) * 3), uv = new Float32Array(N * (M + 1) * 2), idx: number[] = [];
@@ -31,12 +34,17 @@ export function limb(k: Builder, parent: THREE.Object3D, child: THREE.Object3D, 
   // la pendiente del perfil entra en la normal: el hombro es una bola y el puño de la manga tiene canto
   const lean = rings.map((_, i) => { const a = rings[Math.max(0, i - 1)], b = rings[Math.min(N - 1, i + 1)], ds = b[0] - a[0], dr = b[1] - a[1], l = Math.hypot(ds, dr) || 1; return [ds / l, -dr / l]; });
   const m = k.mesh(g, color, 0, 0, 0, 0, parent); m.frustumCulled = false; m.userData.limb = true; JOINTS.set(m, { from: parent, mid: child, end: tip, L2, L1, rings }); let last = "";
+  const arm = !!tip?.userData.handRig, cen = new Float32Array(N * 3), tan = new Float32Array(N * 3), arc = new Float32Array(N), fatR = new Float32Array(N), was = new Float32Array(N * 3), sig = [new Float64Array(64), new Float64Array(64)]; let seen = -1;
   const bend = () => {
-    const q = child.quaternion, l1 = -child.position.y, l2 = tip ? -tip.position.y : L2, fat = (m.userData.thick as number | undefined) ?? 1, key = `${fat}|${q.x.toFixed(4)},${q.y.toFixed(4)},${q.z.toFixed(4)},${q.w.toFixed(4)},${l1.toFixed(4)},${l2.toFixed(4)}`; if (key === last) return; last = key;
+    const q = child.quaternion, l1 = -child.position.y, l2 = tip ? -tip.position.y : L2, fat = (m.userData.thick as number | undefined) ?? 1, key = `${fat}|${q.x.toFixed(4)},${q.y.toFixed(4)},${q.z.toFixed(4)},${q.w.toFixed(4)},${l1.toFixed(4)},${l2.toFixed(4)}`; const n = arm && TUBE.key ? TUBE.key(parent, sig[0]) : 0; let same = key === last && n === seen; for (let i = 0; same && i < n; i++) if (Math.abs(sig[0][i] - sig[1][i]) > 1e-5) same = false; if (same) return; last = key; seen = n; sig.reverse();
     D2.set(0, -1, 0).applyQuaternion(q); E.set(0, -l1, 0); const b = (o.soft ?? 0.62) * Math.min(l1, l2); let w = 0;
-    for (let i = 0; i < N; i++) { const s = rings[i][0], r = rings[i][1] * fat, a = s < 0 ? s : s <= L1 ? (s * l1) / L1 : l1 + ((s - L1) * l2) / L2;
+    for (let i = 0; i < N; i++) { const s = rings[i][0], a = s < 0 ? s : s <= L1 ? (s * l1) / L1 : l1 + ((s - L1) * l2) / L2; arc[i] = a; fatR[i] = rings[i][1] * fat;
       if (a <= l1 - b) { C.set(0, -a, 0); T.copy(D1); } else if (a >= l1 + b) { C.copy(E).addScaledVector(D2, a - l1); T.copy(D2); }
       else { const u = (a - (l1 - b)) / (2 * b), v = 1 - u; C.set(0, -(l1 - b) * v * v, 0).addScaledVector(E, 2 * u * v + u * u).addScaledVector(D2, b * u * u); T.set(0, -v, 0).addScaledVector(D2, u).normalize(); }
+      cen[i * 3] = C.x; cen[i * 3 + 1] = C.y; cen[i * 3 + 2] = C.z; tan[i * 3] = T.x; tan[i * 3 + 1] = T.y; tan[i * 3 + 2] = T.z; }
+    if (n) { was.set(cen); if (TUBE.wrap!(parent, cen, arc, fatR, N, l1)) for (let i = 1; i < N; i++) { const p = i - 1, k = Math.min(N - 1, i + 1), far = Math.max(...[p, i, k].map((j) => Math.hypot(cen[j * 3] - was[j * 3], cen[j * 3 + 1] - was[j * 3 + 1], cen[j * 3 + 2] - was[j * 3 + 2]))); if (far < 1e-4 || arc[i] < 0) continue;   // y el tubo mira hacia donde va ahora
+      C.set(cen[k * 3] - cen[p * 3], cen[k * 3 + 1] - cen[p * 3 + 1], cen[k * 3 + 2] - cen[p * 3 + 2]); if (C.lengthSq() < 1e-8) continue; T.set(tan[i * 3], tan[i * 3 + 1], tan[i * 3 + 2]).lerp(C.normalize(), step3(far, 0, 0.012)).normalize(); tan[i * 3] = T.x; tan[i * 3 + 1] = T.y; tan[i * 3 + 2] = T.z; } }
+    for (let i = 0; i < N; i++) { const r = fatR[i]; C.set(cen[i * 3], cen[i * 3 + 1], cen[i * 3 + 2]); T.set(tan[i * 3], tan[i * 3 + 1], tan[i * 3 + 2]);
       Q.setFromUnitVectors(D1, T); X.set(1, 0, 0).applyQuaternion(Q); Z.set(0, 0, 1).applyQuaternion(Q); const [n0, n1] = lean[i];
       for (let j = 0; j <= M; j++) { const f = (j / M) * Math.PI * 2, c = Math.cos(f), d = Math.sin(f), x = X.x * c + Z.x * d, y = X.y * c + Z.y * d, z = X.z * c + Z.z * d;
         pos[w] = C.x + x * r; pos[w + 1] = C.y + y * r; pos[w + 2] = C.z + z * r; nor[w] = x * n0 + T.x * n1; nor[w + 1] = y * n0 + T.y * n1; nor[w + 2] = z * n0 + T.z * n1; w += 3; } }
@@ -80,8 +88,9 @@ const mixS = (a: Shape, b: Shape, u: number): Shape => ({ k: mix3(a.k, b.k, u), 
 const step3 = (x: number, a: number, b: number) => { const v = Math.min(1, Math.max(0, (x - a) / (b - a))); return v * v * (3 - 2 * v); };
 
 /** Lo que mueve la mano desde fuera (Cartoon.cartoonPass). `life`: los dedos nunca del todo quietos. */
-export type HandPose = { to: Grip; from?: Grip; u?: number; life?: number; /** la palma, hacia el cielo: lo que lleva va encima (un plato, una bandeja) */ up?: boolean; /** hacia dónde mira la palma, en el mundo (el costado de una caja) */ palm?: [number, number, number]; /** cuántas veces su tamaño (el pulgar arriba, hacia el público) */ big?: number; /** muñeca doblada hacia la palma (rad): la mano de visera, con el antebrazo de pie y los dedos tumbados */ flex?: number };
-export const HANDS = new WeakMap<THREE.Object3D, { pose(p: HandPose): void }>();
+export type HandPose = { to: Grip; from?: Grip; u?: number; life?: number; /** la palma, hacia el cielo: lo que lleva va encima (un plato, una bandeja) */ up?: boolean; /** hacia dónde mira la palma, en el mundo (el costado de una caja) */ palm?: [number, number, number]; /** cuántas veces su tamaño (el pulgar arriba, hacia el público) */ big?: number; /** muñeca doblada hacia la palma (rad): la mano de visera, con el antebrazo de pie y los dedos tumbados */ flex?: number; /** así puesta a propósito: aunque roce la cara, no se posa en ella (Clear.lay) */ stay?: boolean };
+/** `now`: la última forma que le ha dado el gesto. `lay`: esa misma, posada en lo que toca (Clear.ts), solo para este fotograma. */
+export const HANDS = new WeakMap<THREE.Object3D, { pose(p: HandPose): void; now?: HandPose; lay(p: HandPose): void }>();
 /** Mano FIJADA a algo (el costado de una caja, el manillar): manda sobre la forma del gesto (`Cartoon.cartoonPass`) hasta que el cuerpo vuelva a posar (`Body.perform`). */
 export function pinHand(h: THREE.Object3D, p: HandPose) { h.userData.pin = p; HANDS.get(h)!.pose(p); }
 
@@ -116,7 +125,7 @@ export function cartoonHand(k: Builder, el: THREE.Object3D, grip: number, color:
     if (face) { const a = (e[0] * face[0] + e[1] * face[1] + e[2] * face[2]) / l, b = (e[8] * face[0] + e[9] * face[1] + e[10] * face[2]) / l; if (Math.hypot(a, b) > 0.25) { m.rotation.y = Math.atan2(-a, -b); return; } }
     m.rotation.y = side * (Math.PI * step3(up, -0.6, 0.1) * (1 - 0.5 * step3(fwd, 0.45, 0.85)) + 0.5 * Math.PI * step3(fwd, 0.45, 0.85) * (1 - step3(up, -0.6, 0.1))); };
   onWorld(m, twist);
-  HANDS.set(m, { pose(p) { face = p.palm ?? (p.up ? [0, 1, 0] : undefined); const a = SHAPES[p.to], b = p.from && (p.u ?? 1) < 1 ? mixS(SHAPES[p.from], a, p.u ?? 1) : a, q = p.life ?? 0; shape(q || p.flex ? { ...b, flex: p.flex, k: b.k.map((v, i) => v + q * (1 - 0.25 * i)) as V3, c: b.c.map((v) => v + q * 0.8) as V3 } : b); } });
+  const lay = (p: HandPose) => { face = p.palm ?? (p.up ? [0, 1, 0] : undefined); const a = SHAPES[p.to], b = p.from && (p.u ?? 1) < 1 ? mixS(SHAPES[p.from], a, p.u ?? 1) : a, q = p.life ?? 0; shape(q || p.flex ? { ...b, flex: p.flex, k: b.k.map((v, i) => v + q * (1 - 0.25 * i)) as V3, c: b.c.map((v) => v + q * 0.8) as V3 } : b); }; const five = { now: undefined as HandPose | undefined, lay, pose(p: HandPose) { five.now = p; lay(p); } }; HANDS.set(m, five);
   return m;
 }
 

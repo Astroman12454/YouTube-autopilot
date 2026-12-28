@@ -29,7 +29,7 @@ import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { foreGround, surfaceOf } from "./Dressing";
 import { floorKind, groundGrid, groundKind, groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
-import { clearArms } from "./Clear"; import { cinePass, cineStage, type CinePass } from "./Cine"; import { plainSet } from "./CineSet"; import { buildCineStreet, CINE_DAY, CINE_TINT, type CineSet } from "./CineStreet"; import { buildCineKitchen } from "./CineKitchen"; import { acted, buildStairs, buildTable, TABLE_AT } from "./Moves"; import { armsBack, armsPlain, floorSpot, thingsTrue } from "./TrueThings"; import { dripOff, LOW_TOOLS, toolBody, TOOLS, useTool } from "./Tools"; import * as HP from "./HandProps"; import * as FP from "./FoodProps"; import * as HG from "./HandGear"; import { fallingThing } from "./Falling"; import { buildBench, buildSmashDrawn } from "./Smash"; import { phoneBeat, type PhoneSay } from "./PhoneHand"; import { tvSet } from "./TvSet";
+import { clearArms, lastArms } from "./Clear"; import { cinePass, cineStage, type CinePass } from "./Cine"; import { plainSet } from "./CineSet"; import { buildCineStreet, CINE_DAY, CINE_TINT, type CineSet } from "./CineStreet"; import { buildCineKitchen } from "./CineKitchen"; import { acted, buildStairs, buildTable, TABLE_AT } from "./Moves"; import { armsBack, armsPlain, floorSpot, thingsTrue } from "./TrueThings"; import { dripOff, LOW_TOOLS, toolBody, TOOLS, useTool } from "./Tools"; import * as HP from "./HandProps"; import * as FP from "./FoodProps"; import * as HG from "./HandGear"; import { fallingThing } from "./Falling"; import { buildBench, buildSmashDrawn } from "./Smash"; import { phoneBeat, type PhoneSay } from "./PhoneHand"; import { tvSet } from "./TvSet";
 import { VOICE, cueArms, cueMood, hash, headNod, listenNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
 import { buildAtmos, buildNightKey } from "./Atmos";
 import { buildParty } from "./Party";
@@ -5223,7 +5223,7 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: st
   /** Las dos manos en las teclas; `y`: a qué altura del mundo se apoya el portátil (la mesa o sus muslos). */
   const keys = (t: number, y?: number) => { const torso = LA.sh.parent; if (!laptop || !torso) return; m.root.updateWorldMatrix(true, true); const w = laptop.getWorldScale(new THREE.Vector3()).y || 1;
     if (y !== undefined) { laptop.position.y += (y + 0.012 - laptop.getWorldPosition(new THREE.Vector3()).y) / w; laptop.updateWorldMatrix(true, true); }
-    ([[LA, -1], [RA, 1]] as const).forEach(([A, sd]) => handTo(A, torso.worldToLocal(laptop!.localToWorld(new THREE.Vector3(sd * 0.1, 0.07 + 0.014 * Math.max(0, Math.sin(t * 13 + 1.7 * sd)), 0.06))), sd, 1, new THREE.Vector3(0.9, -0.6, -0.2))); };
+    ([[LA, -1], [RA, 1]] as const).forEach(([A, sd]) => { handTo(A, torso.worldToLocal(laptop!.localToWorld(new THREE.Vector3(sd * 0.1, 0.07 + 0.014 * Math.max(0, Math.sin(t * 13 + 1.7 * sd)), 0.06))), sd, 1, new THREE.Vector3(0.9, -0.6, -0.2)); A.el.userData.held = true; }); };
   return { root: m.root, pose, role, after: laptop ? (y: number | undefined, t0: number) => keys(t0 * spd + ph, y) : undefined };
 };
 
@@ -6797,6 +6797,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
         b.s.children.forEach((o) => { const u = o.userData, kind = String(u.kind ?? ""); if (!o.visible || u.passing || u.fore || u.upper) return; if (["person", "mascot", "animal", "seated"].includes(kind)) { const at = spotOf(o); if (at) stand(at.x, at.z, 1.94); return; }
           const it = String(u.pieza ?? (kind || (u.air && o.name !== "lámpara" && o.name !== "plafón" && o.position.y > 2.2 ? "colgado" : ""))); if (u.wallSign || o.name === "reloj" || o.name === "cuadro") add(rectOf(o, PRE_CAM), 8, 8); else if (it && !u.plane && !u.decor && o.position.z > room.z0 - 0.1 && !["room", "rug", "litter"].includes(it) && (!FILL.test(it) || deep(o.position.x, o.position.z) < mid + 0.9)) add(boxRect(solidBox(o), PRE_CAM), 6, 6); });
         platesOf(b.s).forEach((o) => add(rectOf(o, PRE_CAM), 14, 14)); if (b.focus) add(rectOf(b.focus, PRE_CAM), 10, 10); return R; }); }
+    if (has("clean_frame")) lastArms(b.s);   // con todo ya colocado, los brazos de cada uno por fuera de él (Clear.ts, 28-12-2026)
     if (ENSAYO) {   // ensayo: se mide y no se dibuja (Ensayo.ts)
       const on: { n: string; root: THREE.Object3D; pose: string }[] = []; if (person && !insert && e3.root.visible) on.push({ n: NARRATOR, root: e3.root, pose: String(hero?.pose ?? person.pose) }); if (person2 && e2 && !insert && e2.root.visible) on.push({ n: String(who2 ?? "otro"), root: e2.root, pose: String(person2.pose) });
       if (insert === "plano") folkOf(b.s, on).forEach((q) => { const h = headSpot(c, q.root); if (h && h.r * 540 > 55 && Math.abs(h.u) < 1.25 && Math.abs(h.v) < 1.1) on.push({ ...q, n: `${q.n}#${b.s.children.indexOf(q.root)}`, pose: String(q.root.userData.pose ?? "") }); });   // con la cámara puesta a mano, los actores son piezas del sitio (27-12-2026: no se medía a ninguno)

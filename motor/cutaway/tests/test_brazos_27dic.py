@@ -16,7 +16,7 @@ def test_ningun_gesto_mete_el_brazo_en_el_cuerpo(who):
     got = [int(n) for n in re.findall(r": (\d+) de \d+ con el brazo dentro", out.stdout)]
     assert len(got) == 2, out.stderr[-600:]
     assert got[0] == 0, out.stdout[:900]
-    assert got[1] <= 20, out.stdout[:1200]   # al pasar de un gesto a otro, algún fotograma roza (antes, 240 de 416)
+    assert got[1] <= 2, out.stdout[:1200]   # ni al pasar de un gesto a otro (antes del arreglo, 240 de 416; con el primero, 9)
 
 
 def test_se_aplica_a_todo_el_reparto():

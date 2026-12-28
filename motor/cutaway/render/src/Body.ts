@@ -117,7 +117,7 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
   q.body.position.z = 0; q.head.userData.sway = undefined;
   if (ps === "walk" || ps === "run") q.body.position.x = 0;
   const root = q.body.parent; if (root) { root.userData.steady = undefined; root.userData.bigDuo = false; root.userData.walks = ps === "walk" || ps === "run"; root.userData.seated = UPPER_ONLY.has(ps) && (p.firm || has("clean_frame")) ? q : undefined; }
-  for (const A of [q.LA, q.RA]) A?.el.children.forEach((c) => { if (c.userData.pin) c.userData.pin = undefined; });   // manos sueltas otra vez: quien las fije a algo (Hold2, Rides) lo hace después
+  for (const A of [q.LA, q.RA]) if (A) { A.el.userData.held = false; A.el.children.forEach((c) => { if (c.userData.pin) c.userData.pin = undefined; }); }   // manos sueltas otra vez: quien las fije a algo (Hold2, Rides) lo hace después
   stretchArm(q.LA, 1); stretchArm(q.RA, 1); if (root) { root.userData.arms = [q.LA, q.RA]; root.userData.legs = [q.L, q.R]; }
   if (root) { root.userData.regrip = undefined; root.userData.rig = q; }
   if (root && has("cel_look") && liftOf(ps) !== undefined) root.userData.steady = { q, lift: liftOf(ps)! };
@@ -254,10 +254,10 @@ const AT_EAR = new Set(["phone", "call"]);
 type Snap = { q: THREE.Quaternion; p: THREE.Vector3; s: THREE.Vector3 };
 /** Dónde pisa (medidas del personaje) una pierna guardada. */
 const footOf = (b: Snap, hip: Snap, knee: Snap) => new THREE.Vector3(0, knee.p.y, 0).applyQuaternion(knee.q).add(knee.p).applyQuaternion(hip.q).add(hip.p).applyQuaternion(b.q).add(b.p);
-const FACE = new THREE.Vector3(0, 0.26, 0.2), NEAR_FACE = 0.52;   // m de la cabeza: una mano más cerca que esto va con ella
+const FACE = new THREE.Vector3(0, 0.26, 0.2), SKULL = new THREE.Vector3(0, 0.3, 0), NEAR_FACE = 0.52;   // m de la cabeza: una mano más cerca que esto va con ella
 /** Una mano cerca de la cara: dónde está respecto a la cabeza y cuánto va con ella (`k`, 0–1). Con un sí o un no, al cruzar la raya la mano saltaba de un fotograma a otro. */
 type Near = { l: THREE.Vector3; k: number };
-const nearFace = (head: THREE.Object3D, h: THREE.Vector3, M: THREE.Matrix4): Near | null => { head.updateMatrix(); const l = h.clone().applyMatrix4(M.copy(head.matrix).invert()), k = smooth((NEAR_FACE - l.distanceTo(FACE)) / 0.16); return k > 0 ? { l, k } : null; };
+const nearFace = (head: THREE.Object3D, h: THREE.Vector3, M: THREE.Matrix4): Near | null => { head.updateMatrix(); const l = h.clone().applyMatrix4(M.copy(head.matrix).invert()), k = Math.max(smooth((NEAR_FACE - l.distanceTo(FACE)) / 0.16), has("clean_frame") ? smooth((0.23 - l.distanceTo(SKULL) + 0.31) / 0.12) : 0); return k > 0 ? { l, k } : null; };   // …y en la gorra, en la nuca o en las orejas (28-12-2026): iba con la cabeza solo a medias, y al ladearla la mano se rascaba el aire
 const withHead = (n: Near | null | undefined, head: THREE.Object3D | null, own: THREE.Vector3) => (n && head ? own.clone().lerp(n.l.clone().applyMatrix4(head.matrix), n.k) : own);
 /** EL DEDO INSISTE (27-12-2026): en cada palabra fuerte recoge la mano unos centímetros y la vuelve a clavar, justo en la palabra («You CLICKED»). `bt`: segundos del gesto. */
 function poke(arms: Required<ArmP>[], bt: number) {

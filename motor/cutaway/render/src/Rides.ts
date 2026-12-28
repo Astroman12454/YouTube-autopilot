@@ -122,6 +122,6 @@ export function rimPoint(g: THREE.Object3D, torso: THREE.Object3D, grab: Grab, s
 export function gripRide(root: THREE.Object3D, ride: { g: THREE.Object3D; hold?: THREE.Object3D; push?: boolean }, grab: Grab, pose: string, t: number, prop: "l" | "r" | undefined) {
   if (FREE.has(pose)) return; if (ride.push) leanIn(root); const arms = root.userData.arms as [Arm, Arm] | undefined, torso = arms?.[0]?.sh?.parent; if (!arms || !torso) return; root.updateMatrixWorld(true); ride.g.updateMatrixWorld(true);
   ([[0, "l", -1], [1, "r", 1]] as const).forEach(([i, sd, s]) => { if (prop === sd || (prop && ONE.has(pose)) || (ONE.has(pose) && sd === "r" && !prop)) return; const A = arms[i]; if (!A?.sh) return; A.sh.visible = true;
-    const p = (ride.hold ?? ride.g).localToWorld(grab.rim ? rimPoint(ride.hold ?? ride.g, torso, grab, s) : V(...grab[sd])); p.y += 0.006 * noise(t * 2.1, 3 + i); const to = torso.worldToLocal(p.clone()); handTo(A, to, s, 1, V(0.95, -0.35, -0.35));
+    const p = (ride.hold ?? ride.g).localToWorld(grab.rim ? rimPoint(ride.hold ?? ride.g, torso, grab, s) : V(...grab[sd])); p.y += 0.006 * noise(t * 2.1, 3 + i); const to = torso.worldToLocal(p.clone()); handTo(A, to, s, 1, V(0.95, -0.35, -0.35)); A.el.userData.held = true;   // agarrada: Clear.ts aparta el codo, no la mano
     const h = A.el.children.find((c) => HANDS.has(c)); if (h) pinHand(h, grab.how === "fist" ? { to: "fist", palm: [0, -1, 0] } : { to: "claw", palm: [0, -1, 0] }); });
 }

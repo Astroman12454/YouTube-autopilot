@@ -3,7 +3,7 @@
  *  fregar, cepillarse los dientes, teclear, jugar con el mando, cambiar de canal… Cada herramienta tiene su recorrido: por dónde va, hacia dónde apunta y qué mano la coge; los brazos llegan solos y el
  *  cuerpo acompaña. Función pura del tiempo. Los compases están repetidos en engine/foley.py (TOOLS), que pone el sonido en cada golpe. */
 import * as THREE from "three";
-import { reach, shellOf } from "./Clear";
+import { headRoom, reach, shellOf } from "./Clear";
 import { armShot, handTo } from "./Gestures";
 import { holdBoth, rigOf } from "./Hold2";
 import { pinHand } from "./Limbs";
@@ -63,9 +63,9 @@ export const dripOff = (root: O) => drip(root, V(), 0, 0, false);
 /** EL PALO Y LOS BRAZOS, POR DELANTE DEL CUERPO (28-12-2026, Luis: «al cavar los brazos le atraviesan»). `clearArms` pasa antes de coger la herramienta y aquí las manos volvían a meterse. Se mira por dónde va el palo y por
  *  dónde van los antebrazos, y si algo cae dentro de la ropa sale la herramienta entera, con las dos manos en ella. */
 function outside(W: THREE.Vector3, ends: THREE.Vector3[], grips: THREE.Vector3[], arms: Arm[], root: O, torso: O, on: number) {
-  const sh = shellOf(root, torso, arms as never), p = V(), push = V(), nm = new THREE.Matrix3(); torso.updateWorldMatrix(true, false); nm.setFromMatrix4(torso.matrixWorld);
-  for (let n = 0; n < 6; n++) { let worst = 0; const see = (q: THREE.Vector3, rad: number) => { const R = reach(sh, q.x, q.y, q.z); if (R < 0.03) return; const z = Math.max(q.z, 0.12), l = Math.hypot(q.x, z), d = R + rad - (q.z < 0 ? -1 : 1) * Math.hypot(q.x, q.z); if (d > worst) { worst = d; push.set(q.x / l, 0, z / l); } };
-    for (let e = 0; e < 2; e++) for (let i = 0; i <= 6; i++) see(torso.worldToLocal(p.lerpVectors(ends[e], ends[e + 1], i / 6).add(W)), 0.075);
+  const sh = shellOf(root, torso, arms as never), p = V(), push = V(), nm = new THREE.Matrix3(), skull = headRoom(root), D = V(); torso.updateWorldMatrix(true, false); nm.setFromMatrix4(torso.matrixWorld);
+  for (let n = 0; n < 6; n++) { let worst = 0; const see = (q: THREE.Vector3, rad: number) => { const R = reach(sh, q.x, q.y, q.z); if (R < 0.03) return; const z = Math.max(q.z, 0.12), l = Math.hypot(q.x, z), d = R + rad - (q.z < 0 ? -1 : 1) * Math.hypot(q.x, q.z); if (d > worst) { worst = d; push.set(q.x / l, 0, z / l); } }, face = (q: THREE.Vector3, rad: number) => { const d = skull?.(q, rad, D) ?? 0; if (d > worst) { worst = d; push.set(0.4 * D.x, 0, Math.max(0.6, D.z)).normalize(); } };   // …y por delante de la cara: el mango del pico y de la pala acababa dentro de la barba
+    for (let e = 0; e < 2; e++) for (let i = 0; i <= 6; i++) { see(torso.worldToLocal(p.lerpVectors(ends[e], ends[e + 1], i / 6).add(W)), 0.075); face(p, 0.06); }
     arms.forEach((A, i) => { handTo(A as never, torso.worldToLocal(W.clone().add(grips[i])), i ? -1 : 1, on, V(1, -0.2, 0.3)); const a = armShot(A as never); [0.35, 0.6, 0.85].forEach((f) => see(p.lerpVectors(a.elbow, a.hand, f), 0.062)); });
     if (worst < 0.006) break; W.add(push.multiplyScalar(Math.min(0.12, worst + 0.004)).applyMatrix3(nm)); }
   // y que las manos lleguen: si el mango queda más lejos que el brazo, la herramienta vuelve hasta la mano (nunca suelta en el aire)
@@ -92,5 +92,6 @@ export function useTool(o: O, arms: [Arm, Arm], head: O, root: O, t: number, bt:
   { const pole = q.g2 ? V(1, -0.2, 0.3) : V(0.9, -0.7, -0.25); handTo(RA, torso.worldToLocal(hand.clone()), 1, on, pole); if (q.g2) handTo(LA, torso.worldToLocal(W.clone().add(loc(q.g2))), -1, on, pole); else if (q.free) handTo(LA, torso.worldToLocal(spot(q.free(u))), -1, on, V(1, 0.1, -0.4)); }
   for (const A of q.g2 ? [RA, LA] : [RA]) { const h = rigOf(A); if (h && on > 0.5) pinHand(h, { to: "fist", palm: [f.x * 0.4, -0.2, f.z * 0.4] }); }
   o.parent!.updateWorldMatrix(true, false); o.position.copy(o.parent!.worldToLocal(W.clone())); o.quaternion.copy(o.parent!.getWorldQuaternion(new THREE.Quaternion()).invert()).multiply(Q);
+  if (q.g2) root.userData.joined = o;   // cogida con las dos manos: si una se aparta del cuerpo, van las dos y la herramienta (Clear.ts)
   if (q.drops) drip(root, W.clone().add(loc(q.drops)), P0.y, b, true);
 }
