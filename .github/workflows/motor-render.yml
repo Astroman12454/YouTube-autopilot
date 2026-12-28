@@ -37,6 +37,7 @@ on:
 
 permissions:
   contents: write
+  actions: read   # para saber cuántos vídeos hay en marcha y repartir las máquinas
 
 concurrency:   # 20-12-2026: uno por episodio (antes todos en fila: una producción esperó 10 min a otra; y una 3.ª cancelaba la 2.ª en espera)
   group: motor-render-${{ inputs.episode || github.run_id }}
@@ -44,7 +45,7 @@ concurrency:   # 20-12-2026: uno por episodio (antes todos en fila: una producci
 
 jobs:
   # RENDER REPARTIDO (26-12-2026). Dibujar un vídeo de 50 s cuesta de 38 a 80 min según la máquina que toque (1,4 o 2,8 s por fotograma) y ese día cinco
-  # se quedaron a medias al cumplirse la hora. Ahora: `prep` (voz, planos y sonido) → `part` (cuatro máquinas a la vez, un tramo de imagen cada una) →
+  # se quedaron a medias al cumplirse la hora. Ahora: `prep` (voz, planos y sonido) → `part` (varias máquinas a la vez, un tramo de imagen cada una) →
   # `render` (une los tramos sin recodificar, mezcla, controla y guarda). Si un tramo falla, `render` lo dibuja él: el vídeo sale igual, solo más tarde.
   prep:
     runs-on: ubuntu-24.04   # fijado (10-12-2026): ubuntu-latest pasó a 26.04 y ahí apt no encuentra ffmpeg
@@ -127,9 +128,11 @@ jobs:
       - name: Voz, planos y sonido
         id: prep
         env:
-          CUTAWAY_MACHINES: "4"
+          GH_TOKEN: ${{ github.token }}
         run: |
           D="/tmp/pub/${{ steps.pick.outputs.id }}"; mkdir -p "$D"
+          export CUTAWAY_MACHINES="$(python -m cutaway.engine.machines 2>/dev/null || echo 4)"   # 28-12-2026: un vídeo solo, hasta 16; varios a la vez se las reparten (GitHub da unas 20)
+          echo "máquinas para dibujar: $CUTAWAY_MACHINES" | tee -a "$GITHUB_STEP_SUMMARY"
           python -m cutaway.engine.run "${{ steps.pick.outputs.episode }}" --voice "${{ inputs.voice || 'auto' }}" --out "$D" --stage prep || echo "::warning::${{ steps.pick.outputs.id }}: no se pudo preparar (ver run.log.jsonl)"
           echo "parts=$(python -c "import json,os; p='$D/parts.json'; print(json.dumps(list(range(len(json.load(open(p))))) if os.path.exists(p) else []))")" >> "$GITHUB_OUTPUT"
 
@@ -147,7 +150,7 @@ jobs:
     defaults:
       run:
         working-directory: motor
-    timeout-minutes: 60
+    timeout-minutes: 120
     continue-on-error: true   # un tramo que falla no tumba el vídeo: lo dibuja `render`
     strategy:
       fail-fast: false

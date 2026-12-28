@@ -7,6 +7,7 @@
  * Todo objeto es un grupo apoyado en el suelo (y = 0) con su `kind` (control de choques); los conjuntos que se tocan por naturaleza
  * (mesa con sillas, escritorio con su silla) son UNA pieza.
  * ========================================================================================== */
+import { padPiece } from "./CineSet";
 import { BEAT, when } from "./Beat";
 import placesData from "./kit_places.json";
 import { withFaceLife, turnsTo } from "./FaceLife";
@@ -286,7 +287,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     const Z = kind === "neon" && p.indoor && !ry && z - z0 < 0.32 ? z0 + 0.3 : z;   // colgado de la pared, no dentro de ella (salía a rayas)
     const n0 = k.s?.children?.length ?? 0;
     withFaceLife(k, Math.round(x * 7 + z * 13), () => f(A, k, X, Z, ry ?? 0, o ?? {}), BEAT);
-    if (k.s?.children) { const objs = k.s.children.slice(n0); (objs as O[]).forEach((q) => { q.userData.pieza = kind; const po = pr[4] as O | undefined; if (kind === "actor" && po?.who) q.userData.quien = String(po.who); /* solo para el ensayo */ if (po?.near !== undefined) { q.userData.of = po.of; q.userData.who = po.who; }
+    if (k.s?.children) { const objs = k.s.children.slice(n0); (objs as O[]).forEach((q) => { q.userData.pieza = kind; if (has("cine_look")) padPiece(kind, q as never); const po = pr[4] as O | undefined; if (kind === "actor" && po?.who) q.userData.quien = String(po.who); /* solo para el ensayo */ if (po?.near !== undefined) { q.userData.of = po.of; q.userData.who = po.who; }
         if (byHand && kind !== "actor" && kind !== "plano" && !q.userData.loose) { const B = new A.THREE.Box3().setFromObject(q), w = B.isEmpty() ? 99 : B.max.x - B.min.x, d = B.max.z - B.min.z; if (w < 0.9 && d < 0.9 || d < 0.16 && w < 3 && B.max.y - B.min.y < 0.95) q.userData.loose = true; } });   /* `loose`: lo pequeño y los letreros planos se funden cada uno por su lado; con el resto del sitio, al bajar el rótulo de una boca se quedaba atrás el bloque rojo (Framing.chinsFree) */   /* con lo que es, para los cortes (Named.starsOf) */ made.push({ pr, x: X, objs }); }
   }
   if (sight) {   // nada delante de un cartel: si algo lo tapa, se monta otra vez con esa pieza a un lado

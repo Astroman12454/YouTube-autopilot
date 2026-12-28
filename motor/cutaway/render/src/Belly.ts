@@ -29,6 +29,8 @@ function rigOf(root: THREE.Object3D): Rig | null {
   const rig = { m, arms }; RIGS.set(root, rig); return rig;
 }
 /** DORMIDO EN EL SILLÓN (28-12-2026): las manos, cruzadas encima de la tripa, suben y bajan con el ronquido. */
+/** ENFADADO Y DORMIDO (28-12-2026, visto en el padre: le faltaba una mano). Al cruzar los brazos la mano de abajo se encoge porque queda tapada (Gestures.foldArms); si luego los brazos descansan en la barriga, vuelve a su tamaño. Va antes de `cartoonPass`. */
+export function bothHands(root: THREE.Object3D) { root.traverse((o) => { const p = o.userData.pin as { to: string; big?: number } | undefined; if (o.userData.handRig && p && (p.big ?? 1) < 0.6) o.userData.pin = { ...p, to: "flat", big: 0.94 }; }); }
 export function restArms(root: THREE.Object3D, t: number, k = 0) { const rig = rigOf(root); if (!rig) return; const br = 0.016 * Math.sin(t * 1.9), b = k > 0.03 ? bellyBall(k) : { r: 0.24, y: 0.16, z: 0.06 }; rig.arms.forEach((A) => handTo(A, new THREE.Vector3(A.sd * 0.085, b.y + 0.02 + (A.sd > 0 ? 0.03 : 0) + br, b.z + b.r * 0.98 + (A.sd > 0 ? 0.045 : 0)), A.sd, 1, new THREE.Vector3(1, -0.35, -0.1))); }
 export function bellyPass(root: THREE.Object3D, b: BellySpec | undefined, bt: number, t: number, pose = "stand") {
   if (b === undefined && !RIGS.has(root)) return; const rig = rigOf(root); if (!rig) return; const k = bellyAt(b, bt); rig.m.visible = k > 0.03; if (!rig.m.visible) return;

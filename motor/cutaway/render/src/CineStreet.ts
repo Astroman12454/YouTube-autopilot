@@ -3,8 +3,10 @@ import * as THREE from "three";
 /** LA CALLE DE CINE (27-12-2026, en prueba: `upgrades: ["cine_look"]`, sitio `toon_neonstreet`). Luis pidió probar geometría detallada, texturas PBR, reflejos planos, resplandor, niebla con
  *  volumen y etalonaje con lluvia. Aquí están la geometría y los materiales; el pase de imagen, en `Cine.ts`. Los personajes siguen siendo de dibujo: solo el sitio cambia. Medidas en metros. */
 export type CineLight = { p: THREE.Vector3; c: THREE.Color; k: number; cone?: number };
-export type CineSet = { root: THREE.Group; ground: THREE.Mesh; lights: CineLight[]; update: (t: number) => void };
+export type CineSet = { root: THREE.Group; ground: THREE.Mesh; lights: CineLight[]; update: (t: number, c?: THREE.Camera) => void; /** de día y a cubierto: sin lluvia ni charcos, con el sol entrando por la ventana (x0, x1, y0, y1 en la pared `z`) */ day?: { sun: THREE.Vector3; win: [number, number, number, number]; z: number }; back?: number; /** un sitio de los de siempre, sin rehacer (CineSet.ts) */ plain?: boolean; /** cuánto refleja el suelo (0–1) */ gloss?: number; /** color de la luz sobre los personajes */ tint?: THREE.Color };
 
+/** 0 = la calle de noche con lluvia; 1 = de día y a cubierto. Lo comparten el sitio, los personajes y el pase de imagen. */
+export const CINE_DAY = { value: 0 }; export const CINE_TINT = { value: new THREE.Color(1, 1, 1) };
 const NOISE = `
   float h12(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
   float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h12(i), h12(i + vec2(1., 0.)), f.x), mix(h12(i + vec2(0., 1.)), h12(i + vec2(1., 1.)), f.x), f.y); }
@@ -19,15 +21,21 @@ const SURF: Record<string, string> = {
   metal: `float g = fb(q * 14.), rust = smoothstep(.56, .72, fb(q * 3.1 + 11.)); H = .0009 * g + .0012 * rust; col = mix(col * (.8 + .3 * g), vec3(.26, .1, .045), rust * RUST); rough = mix(.3 + .25 * g, .9, rust * RUST);`,
   wood: `float g = fb(vec2(q.x * 60., q.y * 2.2)), k = fb(vec2(q.x * 9., q.y * .8)); H = .0022 * g; col *= .55 + .55 * g + .25 * k; rough = .4 + .35 * g;`,
   cloth: `float s = .5 + .5 * sin(q.x * 420.), u = .5 + .5 * sin(q.y * 420.); H = .0006 * max(s, u); col *= .78 + .3 * fb(q * 5.); rough = .85;`,
+  tile: `vec2 b = q / .105, id = floor(b), f = fract(b), e = min(f, 1. - f) * .105; float m = smoothstep(.0016, .005, min(e.x, e.y)), r = h12(id), g = fb(q * 40.); H = m * (.003 + .0012 * r) + .0007 * m * fb(q * 17. + r * 9.); col = mix(vec3(.62, .58, .52), col * (.9 + .16 * r), m) * (.94 + .1 * g); rough = mix(.9, .13 + .1 * r, m);`,
+  check: `vec2 b = q / .46, id = floor(b), f = fract(b), e = min(f, 1. - f) * .46; float m = smoothstep(.002, .006, min(e.x, e.y)), k = mod(id.x + id.y, 2.), r = h12(id), g = fb(q * 7. + r * 20.), s = fb(q * 38.); H = m * .0022 + .0003 * s; col = mix(vec3(.3, .25, .2), mix(vec3(.70, .62, .49), col * .8, k) * (.84 + .22 * g + .1 * r), m); rough = mix(.9, .24 + .22 * s, m);`,
+  paint: `float g = fb(q * 5.), s = fb(q * 60.); H = .00025 * s; col *= .93 + .13 * g; rough = .38 + .12 * s;`,
+  plaster: `float g = fb(q * 2.2), s = fb(q * 34.); H = .0007 * s; col *= .92 + .14 * g; rough = .88;`,
+  block: `vec2 b = vec2(q.x / .62, q.y / .055); float row = floor(b.y); b.x += h12(vec2(row, 3.)) * 5.; float r = h12(vec2(floor(b.x), row)), g = fb(vec2(q.x * 7. + r * 30., q.y * 120.)); H = .0006 * g; col *= (.7 + .42 * r) * (.72 + .52 * g); rough = .34 + .2 * g;`,
+  gingham: `vec2 f = step(.5, fract(q / .05)); float s = .5 + .5 * sin(q.x * 900.) * sin(q.y * 900.); H = .0004 * s; col = mix(vec3(.93, .9, .84), col, .5 * (f.x + f.y)) * (.86 + .2 * fb(q * 6.)); rough = .9;`,
   bag: `float g = fb(q * 13.), k = fb(q * 31. + 5.); H = .007 * abs(fb(q * 5.) - .47) + .002 * k; col *= .8 + .4 * g; rough = .26 + .2 * g;`,
 };
 let N = 0;
 /** Material físico: color, aspereza y relieve de `kind`, mojado por la lluvia y con un entorno sencillo (cielo de noche y los dos neones) para que el metal y el cristal tengan qué reflejar. */
 export function pbr(kind: string, color: number, o: { metal?: number; rust?: number; wet?: number; rough?: number } = {}): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({ color, roughness: 1, metalness: o.metal ?? 0 }); m.defines = { ...m.defines, CINE_PBR: "", CEL_SOFT: "" }; const id = `cine|${kind}|${o.rust ?? 0}|${o.wet ?? 0.6}|${o.rough ?? 1}`; m.name = `cine${N++}`;
-  m.onBeforeCompile = (sh) => {
+  m.onBeforeCompile = (sh) => { sh.uniforms.cineDay = CINE_DAY;
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 cW; varying vec3 cN;").replace("#include <project_vertex>", "#include <project_vertex>\n{ vec4 cw = vec4(transformed, 1.); vec3 cn = objectNormal;\n#ifdef USE_INSTANCING\ncw = instanceMatrix * cw; cn = mat3(instanceMatrix) * cn;\n#endif\ncW = (modelMatrix * cw).xyz; cN = normalize(mat3(modelMatrix) * cn); }");
-    sh.fragmentShader = sh.fragmentShader.replace("void main() {", `varying vec3 cW; varying vec3 cN; ${NOISE}\nvoid main() { float H = 0., rough = .6; `)
+    sh.fragmentShader = sh.fragmentShader.replace("void main() {", `uniform float cineDay; varying vec3 cW; varying vec3 cN; ${NOISE}\nvoid main() { float H = 0., rough = .6; `)
       .replace("#include <color_fragment>", `#include <color_fragment>
         { vec3 an = abs(cN), col = diffuseColor.rgb; vec2 q = an.y > .6 ? cW.xz : an.x > an.z ? cW.zy : cW.xy; ${SURF[kind].replace(/RUST/g, (o.rust ?? 0).toFixed(2))}
           float wet = ${(o.wet ?? 0.6).toFixed(2)} * (an.y > .6 ? 1. : smoothstep(.25, .75, fb(vec2(q.x * 5., q.y * .35 + 3.)) + .35 * smoothstep(1.2, 0., cW.y))); col *= mix(1., .55, wet); rough = mix(rough, .16, wet * .75); diffuseColor.rgb = col; }`)
@@ -38,13 +46,14 @@ export function pbr(kind: string, color: number, o: { metal?: number; rust?: num
         #ifdef CINE_PBR
         { vec3 wr = normalize(inverseTransformDirection(reflect(-geometryViewDir, normal), viewMatrix)); float a = material.roughness, sh = mix(26., 2., a); vec3 env = mix(vec3(.012, .016, .03), vec3(.05, .07, .15), smoothstep(-.1, .7, wr.y));
           env += vec3(1.5, .18, .75) * pow(max(dot(wr, normalize(vec3(-.6, .35, -.35))), 0.), sh) + vec3(.1, .85, 1.3) * pow(max(dot(wr, normalize(vec3(.65, .4, -.3))), 0.), sh) + vec3(1.3, .75, .3) * pow(max(dot(wr, normalize(vec3(-.1, .75, .5))), 0.), sh);
+          env = mix(env, mix(vec3(.2, .16, .12), vec3(.5, .52, .54), smoothstep(-.3, .6, wr.y)) + vec3(1.7, 1.75, 1.8) * smoothstep(.80, .93, dot(wr, normalize(vec3(-.12, .34, -.93)))) * smoothstep(.62, .2, a) + vec3(1.2, .95, .6) * pow(max(dot(wr, normalize(vec3(.25, .9, -.1))), 0.), sh), cineDay);
           float fr = pow(1. - max(dot(normal, geometryViewDir), 0.), 5.); reflectedLight.indirectSpecular += env * mix(1., .12, a) * (material.specularColor + (1. - material.specularColor) * fr * (1. - a)); }
         #endif`);
   };
   m.customProgramCacheKey = () => id; return m;
 }
 /** Lo que da luz: color por encima de 1, que es lo que recoge el resplandor. */
-const lit = (c: number, k: number) => { const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), toneMapped: false, fog: false }); m.defines = { CEL_SOFT: "" }; return m; };
+export const lit = (c: number, k: number) => { const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), toneMapped: false, fog: false }); m.defines = { CEL_SOFT: "" }; return m; };
 
 /** Letras de neón: tubo de cristal doblado. Cada trazo, en una caja de 1 × 1,5. */
 const STROKES: Record<string, number[][][]> = {

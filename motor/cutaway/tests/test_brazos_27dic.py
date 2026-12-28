@@ -22,3 +22,10 @@ def test_ningun_gesto_mete_el_brazo_en_el_cuerpo(who):
 def test_se_aplica_a_todo_el_reparto():
     toon = (RENDER / "src" / "Toon3D.tsx").read_text(encoding="utf-8")
     assert 'if (has("clean_frame")) clearArms(root);' in toon
+
+
+def test_dormido_y_enfadado_conserva_las_dos_manos():
+    """28-12-2026, el padre del sillón: al cruzar los brazos una mano se encoge porque queda tapada; al que duerme se le bajan luego a la barriga y se le veía un muñón."""
+    src = Path(__file__).resolve().parents[1] / "render" / "src"
+    t = (src / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert t.index("bothHands(e.root)") < t.index("cartoonPass(e.root, P, t, rigFor)") < t.index("restArms(e.root, t")

@@ -447,7 +447,7 @@
      "how": "Acabado de serie de dibujos (Luis, 24-12-2026: «mejorar los gráficos hasta que parezca una serie de dibujos animados»): cada color con dos tonos y el corte limpio, una sola línea de tinta sacada de la imagen (gorda en la silueta, fina por dentro, suave en el fondo), brazos y piernas que se curvan de una pieza, manos con tres dedos y pulgar que cambian con el gesto, y reacciones de dibujo (calambrazo con esqueleto, alma con cola, cara roja con vapor por las orejas, tizne y hielo de cuerpo entero). NORMA desde el 24-12-2026: el motor lo pone siempre en el humor 3D (validate.hook_upgrades). Mismo tiempo de render."
     },
     "cine_look": {
-     "ready": false,
+     "ready": true,
      "since": "2026-12-27",
      "how": "EN PRUEBA, no planificar (Luis, 27-12-2026: «quiero que apliques esto para probar»): materiales reales, reflejos, niebla, resplandor y lluvia en toon_neonstreet, con los personajes de tela, piel y pelo (Cine.ts, CineStreet.ts, CineCast.ts). Solo si Luis lo aprueba."
     },

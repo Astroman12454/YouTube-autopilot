@@ -1,3 +1,4 @@
+import { CINE_DAY, CINE_TINT } from "./CineStreet"; import { CINE_SET_GLSL, CINE_SET_HELP } from "./CineSet";
 import { CINE_CAST_GLSL, CINE_T, cineFragment, cineVertex, furOf, tagCast } from "./CineCast";
 import * as THREE from "three";
 import { crisp } from "./Hd";
@@ -178,10 +179,10 @@ ${f.slice(a, b + end.length)}
 #elif defined( CEL_CAST ) || defined( CEL_EXTRA )
 ${CINE_CAST_GLSL}
 #else
-${LIGHT_GLSL}
+${CINE_SET_GLSL}
 #endif
 ` : LIGHT_GLSL) + f.slice(b + end.length);   // CINE_PBR: los materiales físicos de la calle de cine llevan la luz de Three (CineStreet.ts)
-    if (a > 0) f = f.replace("void main() {", `${has("clean_frame") ? "#define CEL_TIDY\n" : ""}${HELP_GLSL}\nvoid main() {`);
+    if (a > 0) f = f.replace("void main() {", `${has("clean_frame") ? "#define CEL_TIDY\n" : ""}${HELP_GLSL}${has("cine_look") ? CINE_SET_HELP : ""}\nvoid main() {`);
     f = `#define CEL_BASE ${/uniform vec3 emissive/.test(f) ? "( max( emissive.r, max( emissive.g, emissive.b ) ) > 0.34 ? 0.52 : 1.02 )" : "1.02"}\n${f}`;
     f = f.replace("#include <dithering_fragment>", `#include <dithering_fragment>${ID_GLSL}`);
     l.fragmentShader = f; }
@@ -197,7 +198,7 @@ export function screenGlow(k: number) { GLOW = k; OWN.shade.value.set(0.56, 0.5,
 const wired = new WeakSet<THREE.Material>(), LIT = 9, OWN_SIZE = 1536;
 /** Engancha el mapa a un material del reparto (una vez): los valores son compartidos, cambian para todos a la vez. */
 function wireLight(m: THREE.Material) { if (wired.has(m)) return; wired.add(m); const before = m.onBeforeCompile, own = Object.prototype.hasOwnProperty.call(m, "customProgramCacheKey") ? m.customProgramCacheKey.bind(m) : null, text = before.toString();
-  m.onBeforeCompile = (sh, r) => { before.call(m, sh, r); sh.uniforms.celMap = OWN.map; sh.uniforms.celM = OWN.m; sh.uniforms.celKey = OWN.key; sh.uniforms.celSize = OWN.size; sh.uniforms.celShade = OWN.shade; sh.uniforms.celTint = OWN.tint; if (has("cine_look")) { sh.vertexShader = cineVertex(sh.vertexShader); sh.fragmentShader = cineFragment(sh.fragmentShader); sh.uniforms.cineT = CINE_T; } };
+  m.onBeforeCompile = (sh, r) => { before.call(m, sh, r); sh.uniforms.celMap = OWN.map; sh.uniforms.celM = OWN.m; sh.uniforms.celKey = OWN.key; sh.uniforms.celSize = OWN.size; sh.uniforms.celShade = OWN.shade; sh.uniforms.celTint = OWN.tint; if (has("cine_look")) { sh.vertexShader = cineVertex(sh.vertexShader); sh.fragmentShader = cineFragment(sh.fragmentShader); sh.uniforms.cineT = CINE_T; sh.uniforms.cineDay = CINE_DAY; sh.uniforms.cineTint = CINE_TINT; } };
   m.customProgramCacheKey = () => `cel|${own ? own() : text}`; m.needsUpdate = true; }
 
 const tiny = (m: THREE.Mesh) => { const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const r = g.boundingSphere?.radius ?? 1; return r > 0 && r * m.matrixWorld.getMaxScaleOnAxis() < 0.034; };
@@ -229,6 +230,7 @@ const thins = new WeakMap<object, Map<THREE.Material, THREE.Material>>(), thinOf
 /** Los materiales del reparto: copia propia con la luz y la línea de personaje. Los que no llevan luz (caras, calcomanías) solo se marcan. */
 export function castMaterials(root: THREE.Object3D, skip: Set<THREE.Material>, as: "CEL_CAST" | "CEL_EXTRA" = "CEL_CAST", copies = new Map<THREE.Material, THREE.Material>()) {
   root.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh || Array.isArray(m.material) || !m.material || skip.has(m.material)) return; const src = m.material as THREE.Material & { isMeshBasicMaterial?: boolean };
+    if (src.defines && "CINE_SOFA" in src.defines) return;   // lo tapizado, entero del mismo cuero (28-12-2026: el reposapiés que sale parecía de plástico)
     if (src.defines && ("CEL_CAST" in src.defines || "CEL_EXTRA" in src.defines || "CEL_PAINT" in src.defines)) return;
     if (src.isMeshBasicMaterial) { src.defines = { ...(src.defines ?? {}), [as]: "" }; return; }
     const L = m.userData.thin ? thinOf(copies) : copies; let c = L.get(src); if (!c) { c = src.clone(); c.onBeforeCompile = src.onBeforeCompile; c.defines = { ...(src.defines ?? {}), [as]: "", ...(m.userData.thin ? { CEL_THIN: "" } : {}) }; keepCel(c); L.set(src, c); follow(src, c); } m.material = c; });
