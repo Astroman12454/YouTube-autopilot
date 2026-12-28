@@ -2167,7 +2167,7 @@
       "id": "2026-12-28-one-drop-over-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52288147255,
       "render": {
         "qa": "passed",
@@ -2183,7 +2183,14 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-28T15:57:10.000Z",
-        "publish_run": 52291742122
+        "publish_run": 52291742122,
+        "status_check": {
+          "instagram": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dhf4LlmNmNS/"
+        }
       },
       "note": "Rehecho el 28-12 a petición de Luis con la voz buena (antes, la de reserva). QA superado (49.33 s, -14.1 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
