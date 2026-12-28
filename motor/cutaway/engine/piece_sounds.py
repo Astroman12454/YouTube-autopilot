@@ -865,6 +865,27 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
     # la novia del compañero de piso (26-12-2026, Pieces14.ts)
     if kind == "flat_house" and g("bang"):   # pared, suelo y techo, cada uno con su golpe; al final cae el cuadro
         w, f, c = (float(x) for x in o["bang"]); return [("thud", w, 0.8), ("rattle", w + 0.05, 0.22, w + 0.45), ("quake", f, 0.6), ("thud", f, 0.6), ("clatter", f + 0.12, 0.2), ("wood_crash", c, 0.62), ("slam", c + 0.42, 0.46), ("clatter", c + 0.7, 0.24)]
+    # la zanja contra la ex (28-12-2026, Pieces24.ts): cada cosa que crece suena mientras crece
+    if kind == "moat_home":
+        k = lambda n: [(float(p[0]), float(q[0]), float(q[1]) - float(p[1])) for p, q in zip(g(n) or [], (g(n) or [])[1:]) if q[1] != p[1]] if isinstance(g(n), list) else []
+        out = []
+        for a, b, _ in k("dig"): out += [("scrape", a, 0.4, b)] + [("thud", a + (b - a) * i / 5, 0.24) for i in range(5)]
+        for a, b, _ in k("fill"): out += [("water", a, 0.42, b)]
+        for a, b, d in k("lv"): out += [("water", a, 0.36, b)] if d > 0 else [("slurp", max(0.0, a), 0.5, b)]
+        for a, b, _ in k("conc"): out += [("scrape", a, 0.34, b), ("thud", b, 0.3)]
+        for a, b, _ in k("bridge"): out += [("hammer", a + (b - a) * i / 6, 0.42) for i in range(7)]
+        for a, b, _ in k("gate"): out += [("hammer", a, 0.45), ("hammer", a + 0.16, 0.45), ("thud", b, 0.4)]
+        for a, b, d in k("ang"): out += [("creak", a, 0.4)] + ([("slam", b, 0.6)] if d > 0 else [])
+        for a, b, _ in k("wall"): out += [("scrape", a, 0.3, b)] + [("thud", a + (b - a) * i / 8, 0.32) for i in range(9)]
+        for a, b, _ in k("spikes"): out += [("pop", a + (b - a) * i / 6, 0.3) for i in range(6)]
+        for a, b, _ in k("towers"): out += [c for i in range(4) for c in (("quake", a + (b - a) * i / 4, 0.3), ("thud", a + (b - a) * (i + 0.8) / 4, 0.5))]
+        return [(n, max(0.0, t), *r) for n, t, *r in out] + [("sparkle", float(t), 0.35) for t in (g("hot") or {}).values()]
+    if kind == "gator_crate":
+        at = float(g("at", 0.6)); return [("rattle", 0.0, 0.26, at), ("wood_crash", at, 0.6), ("splash", at + 0.35, 0.5), ("splash", at + 0.62, 0.5)]
+    if kind == "row_boat":
+        return [] if g("still") else [("water", 0.0, 0.16, None), ("creak", 0.3, 0.14), ("creak", 1.0, 0.14)]
+    if kind == "cam_word":
+        at = float(g("at", 0.0)); return [("pop", at, 0.45), ("thud", at + 0.03, 0.4)]
     if kind == "wave_words":
         if not g("jag"):
             return [("whoosh", max(0.0, float(g("at", 0.0))), 0.2)]

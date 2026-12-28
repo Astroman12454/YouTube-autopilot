@@ -123272,6 +123272,2830 @@
     ]
    ]
   },
-{"name": "neonstreet", "indoor": false, "dress": false, "life": false, "ground": "#4a4c56", "floor": "#4a4c56", "sky": ["#0a1030", "#2c3a6c"], "horizon": "#2c3a6c", "desc": "a narrow downtown street at night: a bar, a tattoo shop and a pizza place with neon signs, street lamps, a hydrant, a parked car, wet asphalt", "props": [["storefront", -4.4, -7.4, 0, {"text": "BAR", "c": "#a8442e", "awning": "#1d4a2a"}], ["storefront", 3.9, -7.4, 0, {"text": "PIZZA", "c": "#8a6a5a", "awning": "#d6262e"}], ["lamp", -2.7, -2.6, 0, {"on": true}], ["lamp", 3.3, -3.0, 0, {"on": true}], ["hydrant", 2.0, -2.7], ["trash_can", -1.7, -3.2], ["car", 9.6, -2.4, 1.5708, {"c": "#b83a2e"}], ["neon", -4.4, -5.2, 0, {"text": "BAR", "w": 1.6, "h": 0.55, "y": 3.95, "bg": "#1d1d3a", "fg": "#ff5ab4", "focus": false}], ["neon", 3.9, -5.2, 0, {"text": "OPEN LATE", "w": 2.0, "h": 0.5, "y": 3.95, "bg": "#12283a", "fg": "#3ae0ff", "focus": false}]]}
+  {
+   "name": "earlkitchen",
+   "indoor": true,
+   "windows": true,
+   "wall": "#f2e4c0",
+   "side": "#e8d8b0",
+   "floor": "#d8c8a8",
+   "floorTex": [
+    "check",
+    "#eadcc0",
+    "#b8704a"
+   ],
+   "desc": "Earl's kitchen on a sunny morning: sage green cabinets, a window over the sink, a fridge with drawings, shelves with mugs, a breakfast table",
+   "props": [
+    [
+     "kitchen_run",
+     -0.6,
+     -2.4,
+     0,
+     {
+      "w": 3.0
+     }
+    ],
+    [
+     "fridge",
+     1.9,
+     -2.5
+    ],
+    [
+     "table",
+     3.4,
+     -1.0,
+     0.2,
+     {
+      "w": 0.9
+     }
+    ],
+    [
+     "plant",
+     -3.9,
+     -2.5
+    ]
+   ]
+  },
+  {
+   "name": "neonstreet",
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4a4c56",
+   "floor": "#4a4c56",
+   "sky": [
+    "#0a1030",
+    "#2c3a6c"
+   ],
+   "horizon": "#2c3a6c",
+   "desc": "a narrow downtown street at night: a bar, a tattoo shop and a pizza place with neon signs, street lamps, a hydrant, a parked car, wet asphalt",
+   "props": [
+    [
+     "storefront",
+     -4.4,
+     -7.4,
+     0,
+     {
+      "text": "BAR",
+      "c": "#a8442e",
+      "awning": "#1d4a2a"
+     }
+    ],
+    [
+     "storefront",
+     3.9,
+     -7.4,
+     0,
+     {
+      "text": "PIZZA",
+      "c": "#8a6a5a",
+      "awning": "#d6262e"
+     }
+    ],
+    [
+     "lamp",
+     -2.7,
+     -2.6,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "lamp",
+     3.3,
+     -3.0,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "hydrant",
+     2.0,
+     -2.7
+    ],
+    [
+     "trash_can",
+     -1.7,
+     -3.2
+    ],
+    [
+     "car",
+     9.6,
+     -2.4,
+     1.5708,
+     {
+      "c": "#b83a2e"
+     }
+    ],
+    [
+     "neon",
+     -4.4,
+     -5.2,
+     0,
+     {
+      "text": "BAR",
+      "w": 1.6,
+      "h": 0.55,
+      "y": 3.95,
+      "bg": "#1d1d3a",
+      "fg": "#ff5ab4",
+      "focus": false
+     }
+    ],
+    [
+     "neon",
+     3.9,
+     -5.2,
+     0,
+     {
+      "text": "OPEN LATE",
+      "w": 2.0,
+      "h": 0.5,
+      "y": 3.95,
+      "bg": "#12283a",
+      "fg": "#3ae0ff",
+      "focus": false
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmdig",
+   "desc": "the front yard of a house in the neighborhood: he digs a ditch like crazy while his ex walks up the sidewalk, then the ditch goes all the way around the house, seen from the air",
+   "props": [
+    [
+     "plano",
+     0.5,
+     4.05,
+     0.9,
+     {
+      "focus": true,
+      "y": 0.85,
+      "pitch": 0.16,
+      "d": 10.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 9.8
+        }
+       ],
+       [
+        "m1",
+        {
+         "x": 0.5,
+         "y": 0.6,
+         "z": 3.8,
+         "d": 11.5,
+         "ry": 0.8,
+         "pitch": 0.26
+        }
+       ],
+       [
+        "m1+1.6",
+        {
+         "x": 0,
+         "y": 0.3,
+         "z": -0.3,
+         "d": 26,
+         "ry": 0.42,
+         "pitch": 0.62
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "dig": [
+       [
+        0,
+        0.1
+       ],
+       [
+        "m1-.1",
+        0.1
+       ],
+       [
+        "m1+1.45",
+        1
+       ]
+      ],
+      "conc": 0,
+      "lv": 0
+     }
+    ],
+    [
+     "actor",
+     1.5,
+     3.35,
+     0.95,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": -0.7,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "use",
+        "mood": "angry",
+        "prop": "spade"
+       }
+      ]
+     }
+    ],
+    [
+     "dirt_spray",
+     1.7,
+     3.35,
+     0.6,
+     {
+      "y": -0.2,
+      "v": [
+       0.9,
+       -0.5
+      ],
+      "h": 1.4
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     5.9,
+     1.5,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "smug",
+        "to": [
+         0.35,
+         5.3
+        ],
+        "T": 1.5
+       },
+       {
+        "t": 1.5,
+        "pose": "wave",
+        "mood": "happy",
+        "ry": 1.7
+       },
+       {
+        "t": "m0+.3",
+        "pose": "cross_arms",
+        "mood": "confused"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmwater",
+   "desc": "the house from the air: the water runs around the whole ditch until it closes the circle and his ex stops at the edge",
+   "props": [
+    [
+     "plano",
+     0.3,
+     0.6,
+     0.42,
+     {
+      "focus": true,
+      "y": 0.2,
+      "pitch": 0.6,
+      "d": 24,
+      "depth": 90,
+      "via": [
+       [
+        "m0+.2",
+        {
+         "ry": 0.7,
+         "d": 22,
+         "pitch": 0.52
+        }
+       ],
+       [
+        "m1",
+        {
+         "x": 0.35,
+         "y": 0.9,
+         "z": 3.1,
+         "d": 11.5,
+         "ry": 0.65,
+         "pitch": 0.26
+        }
+       ],
+       [
+        "m1+1.6",
+        {
+         "d": 10.6,
+         "ry": 0.55
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "fill": [
+       [
+        "m0-.4",
+        0
+       ],
+       [
+        "m0+.95",
+        1
+       ]
+      ],
+      "lv": 1,
+      "conc": 0
+     }
+    ],
+    [
+     "cam_word",
+     0,
+     0,
+     0,
+     {
+      "text": "MOAT",
+      "at": "m1",
+      "dur": 1.5
+     }
+    ],
+    [
+     "actor",
+     1.1,
+     1.75,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "use",
+        "mood": "happy",
+        "prop": "spade"
+       },
+       {
+        "t": "m0",
+        "pose": "point",
+        "mood": "happy"
+       },
+       {
+        "t": "m1-.2",
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     5.2,
+     2.0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       },
+       {
+        "t": "m0+.9",
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "t": "m1+.4",
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmmud",
+   "desc": "the front yard: the water goes down until there is only mud and puddles, and his ex walks through the ditch and comes out on his side",
+   "props": [
+    [
+     "plano",
+     0.6,
+     3.4,
+     0.8,
+     {
+      "focus": true,
+      "y": 0.3,
+      "pitch": 0.4,
+      "d": 10,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 9.6
+        }
+       ],
+       [
+        "m1",
+        {
+         "x": 0.8,
+         "y": 0.5,
+         "z": 3.0,
+         "d": 8.6,
+         "ry": 0.9,
+         "pitch": 0.3
+        }
+       ],
+       [
+        "m1+1.8",
+        {
+         "y": 0.9,
+         "z": 2.0,
+         "d": 6.8,
+         "ry": 0.75,
+         "pitch": 0.14
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 0,
+      "lv": [
+       [
+        0.25,
+        1
+       ],
+       [
+        "m0",
+        0
+       ]
+      ],
+      "mud": [
+       [
+        "m0-.7",
+        0
+       ],
+       [
+        "m0",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.0,
+     1.5,
+     0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "facepalm",
+        "mood": "sad"
+       },
+       {
+        "t": "m1+.7",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.1,
+     5.1,
+     2.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       },
+       {
+        "t": "m1-.5",
+        "pose": "walk",
+        "mood": "smug",
+        "to": [
+         1.1,
+         4.1
+        ],
+        "y": -1.4,
+        "T": 0.5,
+        "ry": 2.2
+       },
+       {
+        "t": "m1",
+        "pose": "walk",
+        "mood": "smug",
+        "to": [
+         1.0,
+         2.9
+        ],
+        "T": 0.7,
+        "ry": 2.2
+       },
+       {
+        "t": "m1+.7",
+        "pose": "walk",
+        "mood": "smug",
+        "to": [
+         0.85,
+         1.9
+        ],
+        "y": 0,
+        "T": 0.5,
+        "ry": 2.0
+       },
+       {
+        "t": "m1+1.2",
+        "pose": "wave",
+        "mood": "happy",
+        "ry": 0.5
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmconc",
+   "desc": "the house from the air: gray concrete covers the whole ditch, the water fills it again to the edge",
+   "props": [
+    [
+     "plano",
+     0.7,
+     2.6,
+     0.6,
+     {
+      "focus": true,
+      "y": 0.3,
+      "pitch": 0.36,
+      "d": 11,
+      "depth": 90,
+      "via": [
+       [
+        "m0+.3",
+        {
+         "x": 0.2,
+         "z": 0.4,
+         "d": 23,
+         "ry": 0.85,
+         "pitch": 0.55
+        }
+       ],
+       [
+        "m1",
+        {
+         "x": 0.5,
+         "y": 0.6,
+         "z": 3.2,
+         "d": 12.4,
+         "ry": 0.8,
+         "pitch": 0.32
+        }
+       ],
+       [
+        "m1+.8",
+        {
+         "d": 11.6,
+         "ry": 0.8
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": [
+       [
+        "m0-.3",
+        0
+       ],
+       [
+        "m0+.95",
+        1
+       ]
+      ],
+      "lv": [
+       [
+        "m1-.7",
+        0
+       ],
+       [
+        "m1+.35",
+        1
+       ]
+      ],
+      "mud": [
+       [
+        "m0",
+        1
+       ],
+       [
+        "m0+.6",
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.0,
+     1.5,
+     0.8,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry"
+       },
+       {
+        "t": "m1",
+        "pose": "thumbs_up",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     5.3,
+     2.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "bored"
+       },
+       {
+        "t": "m1",
+        "pose": "think",
+        "mood": "smug"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmswim",
+   "desc": "the moat: his ex swims across the water, very happy, he looks at her from the edge",
+   "props": [
+    [
+     "plano",
+     1.2,
+     3.0,
+     0.95,
+     {
+      "focus": true,
+      "y": 0.3,
+      "pitch": 0.24,
+      "d": 8.2,
+      "depth": 90,
+      "via": [
+       [
+        1.8,
+        {
+         "d": 6.8,
+         "z": 2.7,
+         "y": 0.45
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1
+     }
+    ],
+    [
+     "actor",
+     0.9,
+     1.6,
+     0.9,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": 0.5,
+        "pose": "cover",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.2,
+     4.1,
+     1.9,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "y": -1.3,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "climb",
+        "mood": "happy",
+        "to": [
+         1.3,
+         3.1
+        ],
+        "T": 2.2,
+        "ry": 1.9
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmgator",
+   "desc": "the edge of the moat: he tips over a wooden crate and two alligators jump into the water, his ex runs back out",
+   "props": [
+    [
+     "plano",
+     1.1,
+     3.0,
+     0.75,
+     {
+      "focus": true,
+      "y": 0.4,
+      "pitch": 0.28,
+      "d": 8.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.8
+        }
+       ],
+       [
+        "m1",
+        {
+         "x": 0.7,
+         "y": 0.4,
+         "z": 3.3,
+         "d": 11.4,
+         "ry": 0.6,
+         "pitch": 0.34
+        }
+       ],
+       [
+        "m1+.9",
+        {
+         "d": 11
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1
+     }
+    ],
+    [
+     "gator_crate",
+     1.7,
+     1.95,
+     0,
+     {
+      "at": "m0-.05"
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     1.6,
+     0.8,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "evil"
+       },
+       {
+        "t": "m0-.3",
+        "pose": "shove",
+        "mood": "evil"
+       },
+       {
+        "t": "m0+.5",
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        0.055,
+        -0.45
+       ],
+       [
+        "m0",
+        0.057,
+        -0.4
+       ],
+       [
+        "m0+.35",
+        0.06,
+        0.8
+       ],
+       [
+        "m1+2",
+        0.16,
+        1.0
+       ]
+      ],
+      "from": "m0-.02"
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        0.055,
+        -0.45
+       ],
+       [
+        "m0+.25",
+        0.055,
+        -0.4
+       ],
+       [
+        "m0+.6",
+        0.045,
+        0.9
+       ],
+       [
+        "m1+2",
+        -0.06,
+        1.0
+       ]
+      ],
+      "ph": 2,
+      "from": "m0+.23"
+     }
+    ],
+    [
+     "actor",
+     -0.2,
+     3.7,
+     1.6,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "y": -1.3,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "climb",
+        "mood": "happy"
+       },
+       {
+        "t": "m0+.2",
+        "pose": "scream",
+        "mood": "shock"
+       },
+       {
+        "t": "m0+.6",
+        "pose": "panic",
+        "mood": "scared",
+        "to": [
+         0.45,
+         5.0
+        ],
+        "y": 0,
+        "T": 0.5
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmstuck",
+   "desc": "the front door: he comes out, looks at the water and an alligator opens its mouth right in front of him",
+   "props": [
+    [
+     "plano",
+     0.1,
+     2.3,
+     0.4,
+     {
+      "focus": true,
+      "y": 0.8,
+      "pitch": 0.22,
+      "d": 7.4,
+      "depth": 90,
+      "via": [
+       [
+        1.6,
+        {
+         "d": 6.4
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     0.7,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "happy",
+        "to": [
+         0,
+         1.6
+        ],
+        "T": 0.5
+       },
+       {
+        "t": 0.5,
+        "pose": "recoil",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        0.0,
+        0.6
+       ],
+       [
+        3,
+        0.01,
+        0.6
+       ]
+      ],
+      "turn": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmpizza",
+   "desc": "the sidewalk: the pizza guy stands at the edge of the moat with a pizza, an alligator looks at him and he shakes his head",
+   "props": [
+    [
+     "plano",
+     0.35,
+     3.7,
+     0.8,
+     {
+      "focus": true,
+      "y": 0.8,
+      "pitch": 0.18,
+      "d": 8.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 8.4
+        }
+       ],
+       [
+        "m0+.9",
+        {
+         "d": 8.1
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1
+     }
+    ],
+    [
+     "actor",
+     0.2,
+     1.75,
+     0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     5.0,
+     1.3,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.6,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared",
+        "prop": "whole_pizza"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "shake_head",
+        "mood": "scared",
+        "prop": "whole_pizza"
+       }
+      ],
+      "dress": {
+       "hood": "#2f6fd0",
+       "cap": "#2f6fd0"
+      }
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        0.05,
+        1.2
+       ],
+       [
+        3,
+        0.02,
+        1.25
+       ]
+      ],
+      "turn": 2.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmbridge",
+   "desc": "the front of the house: a wooden bridge builds itself board by board over the moat",
+   "props": [
+    [
+     "plano",
+     0,
+     3.0,
+     0.65,
+     {
+      "focus": true,
+      "y": 0.5,
+      "pitch": 0.32,
+      "d": 10.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0+.8",
+        {
+         "d": 9.0,
+         "ry": 0.8
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1,
+      "bridge": [
+       [
+        "m0-.45",
+        0
+       ],
+       [
+        "m0+.65",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.3,
+     1.6,
+     0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy"
+       },
+       {
+        "t": "m0+.5",
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     5.3,
+     2.2,
+     {
+      "who": "brother",
+      "keep": true,
+      "pose": "stand",
+      "mood": "happy",
+      "prop": "whole_pizza",
+      "dress": {
+       "hood": "#2f6fd0",
+       "cap": "#2f6fd0"
+      }
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        0.1,
+        1
+       ],
+       [
+        3,
+        0.13,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -0.1,
+        1
+       ],
+       [
+        3,
+        -0.13,
+        1
+       ]
+      ],
+      "ph": 2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmcross",
+   "desc": "the bridge: the pizza guy crosses and gives him the pizza, his ex walks right behind him, very happy",
+   "props": [
+    [
+     "plano",
+     -0.1,
+     2.9,
+     0.85,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.18,
+      "d": 8.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 8.0
+        }
+       ],
+       [
+        "m1+.7",
+        {
+         "z": 2.4,
+         "d": 7.0
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1,
+      "bridge": 1
+     }
+    ],
+    [
+     "actor",
+     -0.3,
+     0.75,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "love"
+       },
+       {
+        "t": "m1",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     4.0,
+     2.4,
+     {
+      "who": "brother",
+      "keep": true,
+      "y": 0.18,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "happy",
+        "prop": "whole_pizza",
+        "to": [
+         -0.2,
+         1.75
+        ],
+        "T": 1.1,
+        "ry": 2.4
+       },
+       {
+        "t": 1.1,
+        "pose": "stand",
+        "mood": "happy",
+        "prop": "whole_pizza",
+        "y": 0,
+        "ry": 2.1
+       }
+      ],
+      "dress": {
+       "hood": "#2f6fd0",
+       "cap": "#2f6fd0"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.1,
+     5.8,
+     2.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "smug",
+        "to": [
+         0.1,
+         4.5
+        ],
+        "y": 0.18,
+        "T": 0.9,
+        "ry": 2.3
+       },
+       {
+        "t": 0.9,
+        "pose": "walk",
+        "mood": "smug",
+        "to": [
+         0.1,
+         3.0
+        ],
+        "T": 1.0,
+        "ry": 2.3
+       },
+       {
+        "t": 1.9,
+        "pose": "wave",
+        "mood": "happy",
+        "ry": 1.2
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmhinge",
+   "desc": "the bridge: a wooden frame with two ropes grows at his end, his ex walks up to it and he pulls, the bridge goes up in her face",
+   "props": [
+    [
+     "plano",
+     0.45,
+     3.6,
+     0.7,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.2,
+      "d": 12.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 12.2
+        }
+       ],
+       [
+        "m1",
+        {
+         "y": 1.3,
+         "d": 12.2,
+         "ry": 0.75
+        }
+       ],
+       [
+        "m2",
+        {
+         "y": 1.5,
+         "x": 0.55,
+         "z": 3.4,
+         "d": 13,
+         "ry": 0.7,
+         "pitch": 0.16
+        }
+       ],
+       [
+        "m2+1.4",
+        {
+         "d": 12.4
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1,
+      "bridge": 1,
+      "gate": [
+       [
+        "m0-.2",
+        0
+       ],
+       [
+        "m0+.35",
+        1
+       ]
+      ],
+      "ang": [
+       [
+        "m1+.05",
+        0
+       ],
+       [
+        "m1+.55",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "cam_word",
+     0,
+     0,
+     0,
+     {
+      "text": "DRAWBRIDGE",
+      "at": "m2",
+      "dur": 1.5
+     }
+    ],
+    [
+     "actor",
+     1.4,
+     1.55,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "evil"
+       },
+       {
+        "t": "m1-.2",
+        "pose": "pull",
+        "mood": "angry"
+       },
+       {
+        "t": "m2",
+        "pose": "laugh",
+        "mood": "evil"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     5.8,
+     2.3,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "smug"
+       },
+       {
+        "t": "m0",
+        "pose": "walk",
+        "mood": "smug",
+        "to": [
+         0.0,
+         5.2
+        ],
+        "T": 1.6,
+        "ry": 2.2
+       },
+       {
+        "t": "m1",
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "t": "m2",
+        "pose": "cross_arms",
+        "mood": "angry",
+        "ry": 1.2
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmboat",
+   "desc": "the moat: his ex rows an orange boat around the house, an alligator swims behind her, he looks from the lawn",
+   "props": [
+    [
+     "plano",
+     1.9,
+     2.9,
+     0.6,
+     {
+      "focus": true,
+      "y": 0.6,
+      "pitch": 0.3,
+      "d": 9.6,
+      "depth": 90,
+      "via": [
+       [
+        1.5,
+        {
+         "x": 1.4,
+         "d": 8.4
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1,
+      "bridge": 1,
+      "gate": 1,
+      "ang": 1
+     }
+    ],
+    [
+     "row_boat",
+     3.7,
+     3.45,
+     3.1416,
+     {
+      "y": -0.34,
+      "go": [
+       -2.3,
+       0,
+       0,
+       1.8,
+       0
+      ]
+     }
+    ],
+    [
+     "actor",
+     3.7,
+     3.45,
+     0.7,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "y": -0.3,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "smug",
+        "to": [
+         1.4,
+         3.45
+        ],
+        "T": 1.8,
+        "ry": 0.7
+       }
+      ]
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        0.18,
+        1.2
+       ],
+       [
+        2,
+        0.14,
+        1.1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.3,
+     1.55,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": 0.4,
+        "pose": "facepalm",
+        "mood": "angry"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmwall",
+   "desc": "the house from the air: a stone wall goes up around the house in a spiral, row by row, she looks up from the boat",
+   "props": [
+    [
+     "plano",
+     0,
+     0,
+     0.6,
+     {
+      "focus": true,
+      "y": 0.8,
+      "pitch": 0.52,
+      "d": 25,
+      "depth": 90,
+      "via": [
+       [
+        "m0+1.0",
+        {
+         "ry": 0.95,
+         "d": 24
+        }
+       ],
+       [
+        "m1+.9",
+        {
+         "x": 1.3,
+         "y": 1.3,
+         "z": 2.2,
+         "d": 12.5,
+         "ry": 0.6,
+         "pitch": 0.16
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1,
+      "bridge": 1,
+      "gate": 1,
+      "ang": 1,
+      "wall": [
+       [
+        "m0-.25",
+        0
+       ],
+       [
+        "m0+1.25",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "cam_word",
+     0,
+     0,
+     0,
+     {
+      "text": "WALL",
+      "at": "m1",
+      "dur": 1.5
+     }
+    ],
+    [
+     "row_boat",
+     1.7,
+     3.45,
+     3.1416,
+     {
+      "y": -0.34,
+      "still": true
+     }
+    ],
+    [
+     "actor",
+     1.7,
+     3.45,
+     0.7,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "y": -0.3,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "confused"
+       },
+       {
+        "t": "m1",
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -0.1,
+        1
+       ],
+       [
+        4,
+        -0.16,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        0.18,
+        1.1
+       ],
+       [
+        4,
+        0.2,
+        1
+       ]
+      ],
+      "ph": 2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmclimb",
+   "desc": "the stone wall: his ex climbs it and almost gets to the top, orange spikes pop out along the top and she lets go",
+   "props": [
+    [
+     "plano",
+     1.6,
+     2.8,
+     0.45,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.08,
+      "d": 8.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "y": 1.7,
+         "d": 7.6
+        }
+       ],
+       [
+        "m1",
+        {
+         "y": 1.8,
+         "d": 7.6
+        }
+       ],
+       [
+        "m1+.7",
+        {
+         "y": 1.0,
+         "d": 8.6,
+         "pitch": 0.2
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1,
+      "bridge": 1,
+      "gate": 1,
+      "ang": 1,
+      "wall": 1,
+      "spikes": [
+       [
+        "m0-.1",
+        0
+       ],
+       [
+        "m0+.6",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "row_boat",
+     3.0,
+     3.5,
+     3.0,
+     {
+      "y": -0.34,
+      "still": true
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        0.07,
+        1.3
+       ],
+       [
+        4,
+        0.055,
+        1.0
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.75,
+     2.55,
+     2.75,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "y": 0.1,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hang",
+        "mood": "angry",
+        "y": 0.75,
+        "T": 1.1
+       },
+       {
+        "t": "m0+.1",
+        "pose": "hang",
+        "mood": "shock"
+       },
+       {
+        "t": "m1",
+        "pose": "panic",
+        "mood": "shock",
+        "to": [
+         1.6,
+         3.5
+        ],
+        "y": -1.0,
+        "ry": 0.6,
+        "T": 0.5
+       }
+      ]
+     }
+    ],
+    [
+     "splash_ring",
+     1.6,
+     3.5,
+     0,
+     {
+      "y": -0.3,
+      "at": "m1+.42"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmfriend",
+   "desc": "the moat: his ex rides on the back of an alligator with sunglasses, like a queen, he looks over the wall with a hand on his face",
+   "props": [
+    [
+     "plano",
+     1.1,
+     3.0,
+     0.35,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.12,
+      "d": 10,
+      "depth": 90,
+      "via": [
+       [
+        "m0+1",
+        {
+         "d": 9.0,
+         "x": 0.8
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1,
+      "bridge": 1,
+      "gate": 1,
+      "ang": 1,
+      "wall": 1,
+      "spikes": 1
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        0.071,
+        0.95
+       ],
+       [
+        2.8,
+        0.008,
+        0.95
+       ]
+      ],
+      "s": 1.25
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        0.16,
+        0.95
+       ],
+       [
+        2.8,
+        0.095,
+        0.95
+       ]
+      ],
+      "ph": 2
+     }
+    ],
+    [
+     "actor",
+     2.08,
+     3.43,
+     0.5,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "y": -0.38,
+      "hat": "sunglasses",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "smug",
+        "to": [
+         0.24,
+         3.43
+        ],
+        "T": 2.8,
+        "ry": 0.5
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.45,
+     1.55,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 1.8,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "facepalm",
+        "mood": "shock"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmwait",
+   "desc": "the house: the moat, the drawbridge and the wall light up in gold one after the other",
+   "props": [
+    [
+     "plano",
+     0,
+     1.2,
+     0.5,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.34,
+      "d": 20,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 21,
+         "ry": 0.35
+        }
+       ],
+       [
+        "m1",
+        {
+         "ry": 0.1,
+         "d": 20
+        }
+       ],
+       [
+        "m2+.6",
+        {
+         "ry": -0.2,
+         "d": 22
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1,
+      "bridge": 1,
+      "gate": 1,
+      "ang": 1,
+      "wall": 1,
+      "spikes": 1,
+      "hot": {
+       "moat": "m0",
+       "bridge": "m1",
+       "wall": "m2"
+      }
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        0.1,
+        1
+       ],
+       [
+        4,
+        0.16,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -0.08,
+        1
+       ],
+       [
+        4,
+        -0.14,
+        1
+       ]
+      ],
+      "ph": 2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmcastle",
+   "desc": "the house from the front: four stone towers with blue roofs and flags come up at the corners, it is a castle",
+   "props": [
+    [
+     "plano",
+     0,
+     0,
+     -0.12,
+     {
+      "focus": true,
+      "y": 1.8,
+      "pitch": 0.26,
+      "d": 23,
+      "depth": 90,
+      "via": [
+       [
+        "m1",
+        {
+         "y": 2.2,
+         "d": 24,
+         "ry": 0.12
+        }
+       ],
+       [
+        "m1+1.5",
+        {
+         "d": 22,
+         "ry": 0.25
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1,
+      "bridge": 1,
+      "gate": 1,
+      "ang": 1,
+      "wall": 1,
+      "spikes": 1,
+      "towers": [
+       [
+        "m1-.4",
+        0
+       ],
+       [
+        "m1+.45",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "cam_word",
+     0,
+     0,
+     0,
+     {
+      "text": "CASTLE",
+      "at": "m1",
+      "dur": 2.2,
+      "up": 0.24
+     }
+    ],
+    [
+     "actor",
+     -1.42,
+     1.6,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 1.8,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "confused"
+       },
+       {
+        "t": "m1",
+        "pose": "cheer",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        0.1,
+        1
+       ],
+       [
+        4,
+        0.16,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -0.08,
+        1
+       ],
+       [
+        4,
+        -0.14,
+        1
+       ]
+      ],
+      "ph": 2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmend",
+   "desc": "the castle: he looks over the wall with his arms crossed, his ex waits outside with a sign that says I JUST WANT MY HOODIE",
+   "props": [
+    [
+     "plano",
+     0.15,
+     2.6,
+     0.45,
+     {
+      "focus": true,
+      "y": 1.8,
+      "pitch": 0.12,
+      "d": 13.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 12.4
+        }
+       ],
+       [
+        "m0+1.6",
+        {
+         "d": 11.6,
+         "ry": 0.5
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1,
+      "bridge": 1,
+      "gate": 1,
+      "ang": [
+       [
+        "m0",
+        1
+       ],
+       [
+        "m0+1.6",
+        0.6
+       ]
+      ],
+      "wall": 1,
+      "spikes": 1,
+      "towers": 1
+     }
+    ],
+    [
+     "actor",
+     1.4,
+     1.6,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 1.8,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "smug"
+       },
+       {
+        "t": "m0+.3",
+        "pose": "cross_arms",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.1,
+     5.3,
+     0.6,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "panel",
+     1.2,
+     5.1,
+     0.5,
+     {
+      "y": 0.95,
+      "w": 1.15,
+      "h": 0.72,
+      "r": 0.04,
+      "bg": "#fff8e4",
+      "frame": "#a8703c",
+      "legs": 0.65,
+      "lines": [
+       {
+        "t": "I JUST WANT",
+        "y": 0.32,
+        "s": 0.24,
+        "c": "#1d1d22"
+       },
+       {
+        "t": "MY HOODIE",
+        "y": 0.68,
+        "s": 0.28,
+        "c": "#d6262e"
+       }
+      ]
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        0.1,
+        1
+       ],
+       [
+        4,
+        0.13,
+        1
+       ]
+      ]
+     }
+    ]
+   ]
+  }
  ]
 }
