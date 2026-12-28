@@ -2159,11 +2159,11 @@
       "pillar": "comedy",
       "style": "infographic",
       "status": "scheduled",
-      "render_run": 52188949594,
+      "render_run": 52288147255,
       "render": {
         "qa": "passed",
-        "duration_s": 45.77,
-        "voice": "gemini-3.8-flash-lite-tts",
+        "duration_s": 49.33,
+        "voice": "gemini-3.8-flash-tts",
         "audio_sync_on_beat_pct": 80.0
       },
       "scheduled_at": "2026-12-28T17:00+0100",
@@ -2173,10 +2173,10 @@
           "instagram"
         ],
         "youtube_via": null,
-        "due_at": "2026-12-28T15:57:54.000Z",
-        "publish_run": 52188949594
+        "due_at": "2026-12-28T15:57:10.000Z",
+        "publish_run": 52291742122
       },
-      "note": "Producción automática (GitHub) 17:00. QA superado (45.77 s, -14.1 LUFS); redes: instagram ok (buffer)",
+      "note": "Rehecho el 28-12 a petición de Luis con la voz buena (antes, la de reserva). QA superado (49.33 s, -14.1 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
       "prueba": true
     },
