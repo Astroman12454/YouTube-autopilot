@@ -2,10 +2,12 @@ import * as THREE from "three";
 import { has } from "./upgrades";
 import { envelope, hits, seedOf } from "./Natural";
 import { TAKE_OUT, takeTimes } from "./Keys";
+import { buzzOf, puffyLids, tipsyEye } from "./Tipsy";
 
 type Eyes = {
   x: number; y: number; rx: number; ry: number;
   iris: string; brow: string; thickness: number; dark?: boolean;   // `dark`: antifaz oscuro (Rocco): las líneas van en claro
+  roof?: number; glass?: boolean;   // hasta dónde pueden subir las cejas, y si lleva gafas (Tipsy.ts)
   lashes?: boolean;   // pestañas que salen de la esquina de fuera del ojo y se mueven con el párpado (26-12-2026; antes, tres rayitas sueltas entre el ojo y la ceja)
 };
 type Cue = { pose: string; mood: string; bt: number; fx: number; glance?: string; pauses?: number[]; take?: string; /** lo que dura el plano: la reacción exagerada vuelve a su sitio (Cartoon.takeTimes) */ bd?: number; /** segundos desde que empezó a cambiar de pose (Body.heldPose) */ kx?: number; /** y cuándo cambia, los de alrededor de ahora (Keys.changesNear) */ kb?: number[]; /** en qué cambio de pose va, y si tiene a alguien al lado o solo escucha */ kn?: number; pair?: number; mute?: boolean };
@@ -164,7 +166,7 @@ function browStroke(c: CanvasRenderingContext2D, eyes: Eyes, k = 1) {
 
 /** Textura sobre el relieve. El recorte del párpado conserva redondos iris y reflejos al cerrar. */
 export function drawEyes(c: CanvasRenderingContext2D, eyes: Eyes, p: Cue, t: number, speech: number) {
-  const { mood } = p, { x: x0, y: y0, aperture: a0, iris, lift } = gaze(p, t), aperture = a0 * (1 - LID), y = TALL ? Math.max(-9, Math.min(8, y0 - 15 * TALL)) : y0, toUs = usLook(p), x = (SIDE ? Math.max(-11, Math.min(11, x0 + 17 * SIDE)) : x0) * toUs;
+  const { mood } = p, bz = ASLEEP ? undefined : buzzOf(p as never), { x: x0, y: y0, aperture: a0, iris, lift } = gaze(p, t), aperture = a0 * (1 - LID), y = TALL ? Math.max(-9, Math.min(8, y0 - 15 * TALL)) : y0, toUs = usLook(p), x = (SIDE ? Math.max(-11, Math.min(11, x0 + 17 * SIDE)) : x0) * toUs;
   const fear = mood === "scared" || mood === "shock";
   const pop = fear && has("cartoon_face") ? 1 + 0.14 * Math.max(0, Math.sin(t * 13)) : 1;
   const act = has("cel_look") && !ASLEEP ? ACT(p, t) : null, wide = act?.wide ?? 0;
@@ -182,6 +184,7 @@ export function drawEyes(c: CanvasRenderingContext2D, eyes: Eyes, p: Cue, t: num
     // Ojos saltones (Luis, 22-12-2026: «se separan los ojos del cuerpo, pero debajo sigue teniendo ojos y queda raro»): mientras los
     // ojos de `take: eyes_pop` están fuera, en la cara quedan las cuencas vacías, no un segundo par de ojos mirando.
     const shut = p.pose === "ears" && p.bt > 0.1 || tk?.shut ? 1 : took === "eyes_pop" || took === "money_eyes" || took === "heart_eyes" || act?.only && act.only !== side ? 0 : act?.shut ?? 0;
+    if (shut && bz) puffyLids(c, eyes, bz);
     if (shut >= 2) {   // de risa o de gusto, hacia arriba; en calma, hacia abajo
       const u = shut === 2 ? 1 : -1, y0 = eyes.ry * (u > 0 ? 0.3 : 0.02); c.lineWidth = 9; c.strokeStyle = eyes.dark ? "#f7f3ea" : "#191722"; c.beginPath(); c.moveTo(-rx * 0.86, y0); c.quadraticCurveTo(0, y0 - u * eyes.ry * (u > 0 ? 1.15 : 0.72), rx * 0.86, y0); c.stroke(); if (eyes.lashes) lashFan(c, rx * 0.9, 0, side, y0);
       c.beginPath(); if (mood === "sad" || mood === "cry" || mood === "scared") { c.moveTo(-20, -eyes.ry - 8 + side * 7); c.quadraticCurveTo(0, -eyes.ry - 16, 20, -eyes.ry - 8 - side * 7); } else { c.moveTo(-20, -eyes.ry - 11); c.quadraticCurveTo(0, -eyes.ry - 23, 20, -eyes.ry - 11); } browStroke(c, eyes);
@@ -190,6 +193,7 @@ export function drawEyes(c: CanvasRenderingContext2D, eyes: Eyes, p: Cue, t: num
       c.lineWidth = 10; c.strokeStyle = eyes.dark ? "#f7f3ea" : "#191722"; c.lineJoin = "round"; c.beginPath(); c.moveTo(side * rx * 0.72, -eyes.ry * 0.46); c.lineTo(-side * rx * 0.62, eyes.ry * 0.08); c.lineTo(side * rx * 0.72, eyes.ry * 0.56); c.stroke(); c.restore(); continue; }
     if (took === "eyes_pop") { oval(0, 0, rx * 0.92, (eyes.ry + 4) * 0.92, "#3a2230"); c.stroke(); c.restore(); continue; }
     if (took === "money_eyes" || took === "heart_eyes") { oval(0, 0, rx, ry, "#f7f3ea"); c.stroke(); c.restore(); continue; }   // debajo del dólar o del corazón, solo el blanco del ojo
+    if (bz) { tipsyEye(c, eyes, p, t, side, bz, [x, y - (LOOK_Y[mood] ?? 0)], browAccent(p, t, speech, side), (k) => browStroke(c, eyes, k), (r, y1) => lashFan(c, rx, r, side, y1)); c.restore(); continue; }   // fumado, borracho o de resaca (Tipsy.ts)
     const ryS = mood === "disgust" && side === 1 ? ry * 0.45 : ry;   // asco: un ojo entornado
     if (eyes.lashes) lashFan(c, rx, ryS, side);
     if (ryS > 3) {

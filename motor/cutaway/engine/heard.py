@@ -43,6 +43,7 @@ RULES: list[tuple] = [
     (r"\b(?P<k>doorbell)\b|\b(?:rings?|rang|ringing) (?:the|your|his|her|a|my) (?P<k2>bell)\b", "doorbell", 0.3, HIT),
     (r"\b(?P<k>sneez(?:e|es|ed|ing)|achoo)\b", "sneeze", 0.34, LAST),
     (r"\b(?P<k>cough(?:s|ed|ing)?)\b", "cough", 0.3, LAST),
+    (r"\b(?P<k>hiccup(?:s|ed|ing)?)\b", "hic", 0.34, LAST),
     (r"\b(?P<k>snor(?:e|es|ed|ing)|asleep|sleeping)\b", "snort", 0.34, LAST),
     (r"\b(?P<k>(?:burp|belch)(?:s|es|ed|ing)?)\b", "burp", 0.4, LAST),
     (r"\b(?P<k>applau(?:d|ds|ded|se)|standing ovation|round of applause)\b|\b" + WHO + r" (?P<k2>claps?|clapped|is clapping|are clapping)\b", "applause", 0.2, LAST, 1.8),

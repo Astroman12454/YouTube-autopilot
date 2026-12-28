@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { noise } from "./Natural";
+import { feelOf } from "./Tipsy";
 
 /** COLA Y OREJAS QUE ACTÚAN (24-12-2026, Luis: «que parezca una serie de dibujos… las acciones, los personajes, hasta el más mínimo detalle»).
  *
@@ -9,7 +10,7 @@ import { noise } from "./Natural";
  *    orejas  contento, arriba; triste, caídas; enfadado o asustado, pegadas atrás; sorprendido, tiesas. Y a ratos una da un respingo sola.
  *  Todo sale del reloj y de la pose: cualquier fotograma se puede dibujar suelto. */
 
-type Act = { pose: string; mood: string; bt: number; from?: string; /** por qué lado asoma la cola: −1, la izquierda de la pantalla */ side?: number; /** giro del cuerpo: la cola se ve igual aunque esté de medio lado */ turn?: number };
+type Act = { /** fumado, borracho o de resaca (Tipsy.ts) */ state?: string; pose: string; mood: string; bt: number; from?: string; /** por qué lado asoma la cola: −1, la izquierda de la pantalla */ side?: number; /** giro del cuerpo: la cola se ve igual aunque esté de medio lado */ turn?: number };
 /** a0, a1: hacia dónde mira la base y la punta (0 atrás, 1,57 arriba); side: cuánto asoma por un lado; wag, speed: meneo; puff: erizada; shake: temblor. */
 type Tail = { a0: number; a1: number; side: number; wag: number; speed: number; puff: number; shake: number };
 const CALM: Tail = { a0: -0.3, a1: 2, side: 1.32, wag: 0.2, speed: 2.4, puff: 1, shake: 0 };
@@ -65,7 +66,8 @@ export function earsFor(pose: string, mood: string): [number, number, number] {
 /** `ears`: grupos con `userData.ear` (−1, 1) y su giro de reposo en `userData.rest`. */
 export function actEars(ears: THREE.Object3D[], act: Act, t: number, bounce = 0) {
   const u = Math.min(1, Math.max(0, act.bt / 0.2)), k = u * u * (3 - 2 * u), a = earsFor(act.from ?? act.pose, act.mood), b = earsFor(act.pose, act.mood);
-  ears.forEach((ear) => { const s = ear.userData.ear as number, rest = (ear.userData.rest ??= ear.rotation.z) as number, m = b.map((v, i) => a[i] + (v - a[i]) * k), slot = Math.floor(t / 2.7), q = (t % 2.7) / 0.34, own = noise(slot, 17) > 0 ? 1 : -1;
+  const loll = act.state && ["soft", "glad", "sleepy", "puzzled"].includes(feelOf(act.mood)) ? act.state : "";   // fumado, las dos a media asta; borracho, una tiesa y la otra caída; de resaca, por los suelos
+  ears.forEach((ear) => { const s = ear.userData.ear as number, rest = (ear.userData.rest ??= ear.rotation.z) as number, m = loll === "stoned" ? [0.72 + 0.1 * Math.sin(t * 0.8 + s), 0.05, 0.97] : loll === "drunk" ? (s > 0 ? [1.3 + 0.08 * Math.sin(t * 1.9), 0.1, 0.96] : [0.12, 0, 1.02]) : loll ? [1.2, 0.15, 0.95] : b.map((v, i) => a[i] + (v - a[i]) * k), slot = Math.floor(t / 2.7), q = (t % 2.7) / 0.34, own = noise(slot, 17) > 0 ? 1 : -1;
     const flick = q < 1 && own === s ? 0.32 * Math.sin(q * Math.PI * 3) * (1 - q) : 0;   // un respingo de una sola oreja, cada pocos segundos
     ear.rotation.set(m[1] - 0.22 * bounce, 0, rest - s * (m[0] + 0.12 * bounce + flick)); ear.scale.set(1, m[2] * (1 + 0.1 * bounce), 1); });
 }

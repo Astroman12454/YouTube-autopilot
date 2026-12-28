@@ -37,7 +37,7 @@ WHAT = {   # lo que tiene que oírse (en inglés, para comparar con lo que conte
     "stretch": "rubber stretching", "rattle": "door rattling", "scrape": "heavy object scraping along the ground", "diesel": "bulldozer engine", "rotor": "helicopter", "fire": "fire burning", "sizzle": "sizzling pan",
     "slurp": "slurping through a straw", "water": "water hose", "birds": "birds chirping", "waves": "ocean waves", "belt": "conveyor belt", "jet": "jet engine", "alarm": "alarm", "static": "TV static", "vacuum": "vacuum cleaner",
     "purr": "cat purring", "siren": "siren", "paper": "paper crackling", "printer": "office printer", "gulls": "seagulls", "club_bass": "club music bass through a wall", "crickets": "crickets at night", "tick": "clock ticking",
-    "snore": "snoring", "cheer": "crowd cheering", "crowd_laugh": "crowd laughing", "screams": "crowd screaming", "sobs": "people sobbing", "meow": "cat meow", "crunch": "crunchy bite of a taco"}
+    "snore": "snoring", "cheer": "crowd cheering", "crowd_laugh": "crowd laughing", "screams": "crowd screaming", "sobs": "people sobbing", "meow": "cat meow", "crunch": "crunchy bite of a taco", "hic": "cartoon drunk hiccup"}
 
 
 def mp3(x: np.ndarray) -> bytes:

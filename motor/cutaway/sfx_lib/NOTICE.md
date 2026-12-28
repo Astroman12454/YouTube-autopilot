@@ -116,6 +116,7 @@ Las mezclas las monta un guion de trabajo (cortar, igualar volumen, bucle sin co
 | baby | 2 | 2-66637-A-20.wav · 4-185575-A-20.wav |
 | sneeze | 2 | 4-157297-A-21.wav · 5-221518-A-21.wav |
 | cough | 2 | 5-184871-A-24.wav · 2-87795-A-24.wav |
+| hic | 3 | 5-184871-A-24.wav (tres trozos de 0,2 s de la tos, algo más deprisa) |
 | flush | 2 | 3-112356-A-18.wav · 4-141365-A-18.wav |
 | typing | 3 | 5-223099-A-32.wav · 3-154781-A-32.wav · 4-181708-A-32.wav |
 | train | 2 | 3-136451-A-45.wav · 5-188945-A-45.wav |

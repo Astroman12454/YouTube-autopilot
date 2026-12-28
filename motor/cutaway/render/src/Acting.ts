@@ -1,4 +1,5 @@
 import { has } from "./upgrades";
+import { buzzOf, tipsyMarks } from "./Tipsy";
 /** La cadera no se desplaza. Recupera la altura máxima sin superarla en el rebote. */
 export function squash(bt: number, pose: string, mood: string) {
   if (bt < 0 || bt >= 0.6 || !["panic", "cheer", "recoil"].includes(pose) && !["shock", "scared"].includes(mood)) return 0;
@@ -16,7 +17,8 @@ function stream(c: CanvasRenderingContext2D, x: number, s: number, t: number) {
 }
 
 /** En la propia textura de la cara. Sigue el giro de la cabeza y no añade mallas. */
-export function expression(c: CanvasRenderingContext2D, mood: string, t: number, cap = false, earl = cap) {   // `cap`: algo le tapa la frente (visera, flequillo)
+export function expression(c: CanvasRenderingContext2D, mood: string, t: number, cap = false, earl = cap, p?: { bt: number; mood: string }, coon = false) {   // `cap`: algo le tapa la frente (visera, flequillo)
+  const bz = p && buzzOf(p as never); if (bz) tipsyMarks(c, { ...p!, mood } as never, t, bz, coon ? { x: 74, y: 160 } : earl ? { x: 70, y: 142 } : { x: 62, y: 148 });   // los colores de quien ha bebido (Tipsy.ts)
   c.save();
   c.lineWidth = 5;
   c.lineCap = "round";
@@ -33,7 +35,7 @@ export function expression(c: CanvasRenderingContext2D, mood: string, t: number,
     c.fillStyle = "#5cdfff"; c.strokeStyle = "#17589d"; c.lineWidth = 3;
     c.beginPath(); c.moveTo(0, -17); c.bezierCurveTo(29, 21, -25, 21, 0, -17); c.fill(); c.stroke();
     c.fillStyle = "white"; c.beginPath(); c.arc(3, 1, 3, 0, Math.PI * 2); c.fill();
-  } else if (mood === "happy" || mood === "smug" || mood === "love") {
+  } else if (!bz && (mood === "happy" || mood === "smug" || mood === "love")) {
     c.fillStyle = mood === "love" ? "rgba(255,70,110,0.85)" : "rgba(255,87,98,0.8)";
     const out = earl && has("clean_frame");   // en Earl, fuera del relieve de la boca (26-12-2026): en la mejilla lejana la mitad caía en la cara de atrás del bulto y se veía cortada en diagonal
     for (const x of out ? [57, 199] : [65, 191]) {
@@ -75,5 +77,5 @@ export function moodBody(mood: string, t: number, head: { rotation: { x: number;
   else if (mood === "evil") head.rotation.x = 0.1;
   else if (mood === "happy") head.rotation.x = -0.05;
   // Fumado (Luis, 22-12-2026: «ojos rojísimos y una cara de gilipollas»): cabeza ladeada que se balancea despacio, como flotando
-  else if (mood === "stoned") { head.rotation.z += 0.15 + 0.07 * Math.sin(t * 1.1); head.rotation.x = 0.05 + 0.04 * Math.sin(t * 0.7); head.rotation.y = 0.06 * Math.sin(t * 0.5); }
+  else if (mood === "stoned" && !has("clean_frame")) { head.rotation.z += 0.15 + 0.07 * Math.sin(t * 1.1); head.rotation.x = 0.05 + 0.04 * Math.sin(t * 0.7); head.rotation.y = 0.06 * Math.sin(t * 0.5); }
 }

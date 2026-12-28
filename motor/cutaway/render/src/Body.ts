@@ -13,6 +13,7 @@ import { braking, cycleOf, stepOf } from "./Gait"; import { pace, sway } from ".
 import { attitudeBody, attitudeHands, freeHand, freeKey, seatLife, seatTurn, variantOf } from "./Attitudes";
 import { ENTER, ANTIC, asideKeys, changesNear, takeBack, LEAD, lineOf, LIVE, MOVE, poseKeys, SPAN, SWAPS, swing, type Key } from "./Keys";
 import { chairMove, climbLegs } from "./Moves";
+import { buzzOf, gaitMood } from "./Tipsy";
 import { CLAP_W, HANDS, WHOLE, armShot, blendArm, nudgeHand, offLap, swingArm, through, type ArmShot, chinUp, donHat, duo, enter, holdDoor, holdOne, laughFold, stretchArm, LIE, LYING, inBed, handTo } from "./Gestures";
 const stretch = (A: ArmP, u: ArmShot, v: ArmShot, e: number) => stretchArm(A as never, u.s + (v.s - u.s) * e, u.f + (v.f - u.f) * e);
 
@@ -59,7 +60,7 @@ export const BOTH_HANDS = new Set(["steering_wheel", "pie", "toaster", "turkey",
 export function stride(p: P, t: number, q: BodyParts, mood: string) {
   const run = p.pose === "run", c = cycleOf(p, t, run, stepOf(p)), s = Math.sin(c), up = Math.abs(Math.cos(c));   // up = 1 al pisar
   const { torso, head, LA, RA } = q, who = Math.round((p.fx ?? 0.5) * 97), n = noise(t * 0.9, who + 5);
-  if (p.gait === "waddle") return;
+  if (p.gait === "waddle") return; mood = gaitMood(p as never, mood);   // borracho corre como un borracho, esté contento o no
   if (!run && has("clean_frame")) return pace(p, t, q, mood, BOTH_HANDS.has(p.prop ?? ""));   // por capas y con la figura de su ánimo (Pace.ts)
   const busy = BOTH_HANDS.has(p.prop ?? ""), arm = (A: ArmP | undefined, x: number, z: number, e: number, ez = 0) => { if (A?.sh && !busy) { A.sh.rotation.set(x, 0, z); A.el.rotation.set(e, 0, ez); } };
   const hx = head.rotation.x, lean = (x: number, look = 0.85) => { torso.rotation.x = x; head.rotation.x = hx - look * x; };   // la cabeza compensa: la visera tapaba los ojos en media carrera
@@ -75,6 +76,9 @@ export function stride(p: P, t: number, q: BodyParts, mood: string) {
     } else if (mood === "stoned") {   // los brazos hacia atrás, el tronco delante y la cabeza flotando
       lean(0.5 + 0.03 * up, 0.95); torso.rotation.y = 0.07 * s; torso.rotation.z = 0.07 * Math.sin(t * 2.1);
       arm(LA, 0.95 * w + 0.07 * s, -0.2, -0.12, 0); arm(RA, 0.95 * w - 0.07 * s, 0.2, -0.12, 0); head.rotation.z += 0.12 * Math.sin(t * 2.1 - 0.7);
+    } else if (mood === "drunk") {   // va cayéndose hacia delante y corre para no caerse: los brazos, dos aspas de molino
+      lean(0.44 + 0.03 * up + 0.07 * Math.sin(t * 1.9), 0.85); torso.rotation.y = 0.16 * s; torso.rotation.z = 0.13 * Math.sin(t * 2.6); head.rotation.z += 0.17 * Math.sin(t * 2.6 - 0.8); head.rotation.x += 0.06 * Math.sin(t * 5.1);
+      arm(LA, -(c * 0.5) * w - 0.6, -0.42, -0.22, 0); arm(RA, -(c * 0.5 + Math.PI) * w - 0.6, 0.42, -0.22, 0);
     } else if (mood === "evil" && has("clean_frame")) {   // se escapa encogido, frotándose las manos y mirando atrás
       lean(0.4 + 0.03 * up, 0.95); torso.rotation.y = 0.06 * s; const rub = 0.07 * Math.sin(t * 13); arm(LA, -0.62 + rub, 0.06, -1.5, 0.42); arm(RA, -0.62 - rub, -0.06, -1.5, -0.42);
       head.rotation.y -= 0.6 * smooth(Math.max(0, noise(t * 0.9, who + 17)) * 2.2) * Math.sign(q.body.rotation.y || 1);
@@ -153,7 +157,7 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
   if (p.from !== undefined && p.from !== p.pose) { const k = STRONG.has(ps) ? 1 : 0.5; dy += k * (0.085 * bell(bt, 0, 0.16) + 0.035 * bell(bt, 0.27, 0.5)); torso.position.y += 0.03 * k * bell(bt, 0.12, 0.32); }
 
   // 5) el ánimo se nota en el cuerpo, no solo en la cara
-  if (mood === "stoned") {   // flota: círculo lento de caderas, y tronco y cabeza que van llegando tarde
+  if (mood === "stoned" && !buzzOf(p as never)) {   // flota: círculo lento de caderas, y tronco y cabeza que van llegando tarde (con el acabado de serie, Tipsy.tipsyBody)
     dx += 0.055 * Math.sin(t * 1.25); torso.rotation.z += 0.075 * Math.sin(t * 1.25 - 0.55); head.rotation.z += 0.07 * Math.sin(t * 1.25 - 1.3); dy += 0.018 * (1 + Math.sin(t * 2.5)); }
   else if (mood === "happy" || mood === "love") dy += 0.03 * Math.abs(Math.sin(t * 4.6));
   else if (mood === "angry") { torso.rotation.x += 0.03 + 0.03 * Math.sin(t * 5.2); torso.scale.y *= 1 + 0.018 * Math.sin(t * 5.2); }   // resopla
@@ -264,7 +268,7 @@ function poke(arms: Required<ArmP>[], bt: number) {
 /** `"calm": true`: puesto el gesto, ni un cambio de figura. */
 const STATUE: [Key, Key] = (() => { const k: Key = { at: 0.55, s: 0.55, n: 0, v: 0 }; return [k, k]; })();
 /** Cada ánimo cambia de postura a su paso: el triste se arrastra, el colocado flota, el que se da importancia no tiene prisa (27-12-2026: todos saltaban de una a otra en los mismos seis fotogramas). */
-const PACE_OF: Record<string, number> = { sad: 1.45, cry: 1.35, stoned: 1.6, bored: 1.45, smug: 1.2, love: 1.15, scared: 0.92, shock: 0.92, angry: 0.92 };
+const PACE_OF: Record<string, number> = { sad: 1.45, cry: 1.35, stoned: 1.6, drunk: 1.3, hungover: 1.5, bored: 1.45, smug: 1.2, love: 1.15, scared: 0.92, shock: 0.92, angry: 0.92 };
 /** El gesto sostenido (Keys.ts): el mismo gesto calculado en dos instantes y, encima, un hilo del de ahora. `p.hold` = con cuánta boca se calculan esos instantes (sin él, el gesto de siempre).
  *  De una pose a otra (27-12-2026) cada parte va a su tiempo: se echa atrás, se hunde, tira la cadera, llega el pecho, la cabeza un fotograma después haciendo un arco, y las manos las últimas, por su propio camino. */
 function heldPose<Q extends { bt: number; fx?: number; hold?: number; holdAt?: number; mute?: boolean; aside?: number; prop?: string; kn?: number; kv?: number; kx?: number; kj?: number; stir?: number; kb?: number[]; take?: string; bd?: number; swap?: boolean; firm?: boolean; pin?: boolean; calm?: boolean; room?: number; at0?: THREE.Vector3; loose?: boolean }, A extends unknown[]>(root: THREE.Object3D, pose: (p: Q, ...a: A) => void) {
@@ -284,7 +288,7 @@ function heldPose<Q extends { bt: number; fx?: number; hold?: number; holdAt?: n
     const nods = go ? A?.b[6].q.angleTo(B?.b[6].q ?? A.b[6].q) ?? 0 : 0;
     pose({ ...p, kn: now.n, kv: vOf(now), kx: go && (k1.v !== k0.v || nods > 0.18) ? x : undefined, kj: go ? x : undefined, kb }, ...a); root.userData.kj = go ? x : undefined; const q = parts(); if (!A || !B || !q) return; const L = bones(q), arms = armsOf(q); if (B.a.length !== arms.length) return;
     const soft = p.aside !== undefined ? 0.5 : 1, big = go && k1.v !== k0.v, live = moves ? 0 : LIVE * (!go ? 1 : x < 0 ? 1 - smooth((x + ANTIC) / ANTIC) : smooth((x - MOVE - 0.1) / 0.25)), own = arms.map(armShot);   // de camino, ni un hilo del gesto de ahora: el de antes y el de después son otros
-    const mv = (moves ? 1 : PACE_OF[(p as { mood?: string }).mood ?? ""] ?? 1) * MOVE * (1 + 0.55 * smooth((A.b[0].q.angleTo(B.b[0].q) + A.b[5].q.angleTo(B.b[5].q) - 0.3) / 0.6)), eB = swing(x + 0.015, 0.04 * soft, 0.05 * soft, mv), glide = go && !moves ? smooth((x - 0.3) / 1.1) : 0, eT = swing(x, 0.1 * soft, 0.11 * soft, mv) + 0.05 * glide, eH = swing(x - 0.034, 0.12 * soft, 0.17 * soft, mv) + 0.07 * glide;   // darse media vuelta lleva algo más que ladear la cabeza. `glide`: y una vez puesto sigue cediendo un hilo hacia ese lado, que es lo que separa una pose sostenida de una foto
+    const mv = (moves ? 1 : PACE_OF[buzzOf(p as never) ?? (p as { mood?: string }).mood ?? ""] ?? 1) * MOVE * (1 + 0.55 * smooth((A.b[0].q.angleTo(B.b[0].q) + A.b[5].q.angleTo(B.b[5].q) - 0.3) / 0.6)), eB = swing(x + 0.015, 0.04 * soft, 0.05 * soft, mv), glide = go && !moves ? smooth((x - 0.3) / 1.1) : 0, eT = swing(x, 0.1 * soft, 0.11 * soft, mv) + 0.05 * glide, eH = swing(x - 0.034, 0.12 * soft, 0.17 * soft, mv) + 0.07 * glide;   // darse media vuelta lleva algo más que ladear la cabeza. `glide`: y una vez puesto sigue cediendo un hilo hacia ese lado, que es lo que separa una pose sostenida de una foto
     const gap = go ? [1, 3].map((i) => footOf(A.b[0], A.b[i], A.b[i + 1]).distanceTo(footOf(B.b[0], B.b[i], B.b[i + 1]))) : [0, 0], late = gap[0] >= gap[1] ? [0, 0.06] : [0.06, 0], eF = late.map((d) => swing(x + 0.02 - d, 0, 0, mv));   // UN PASITO: el pie que cambia de sitio se levanta (primero uno y luego el otro), no resbala
     L.forEach((o, i) => { const u = A.b[i], v = B.b[i], e = i === 0 ? eB : i < 5 ? eF[i < 3 ? 0 : 1] : i === 5 ? eT : eH; T.slerpQuaternions(u.q, v.q, e); o.quaternion.copy(T.slerp(o.quaternion, live)); u.p.lerp(v.p, e).lerp(o.position, live); o.position.copy(u.p); u.s.lerp(v.s, e).lerp(o.scale, live); o.scale.copy(u.s); });
     [1, 3].forEach((i, j) => { const k = smooth((gap[j] - 0.025) / 0.09) * bell(x + 0.02 - late[j], 0.01, mv - 0.01); if (k > 0) { L[i].rotateX(-0.42 * k); L[i + 1].rotateX(0.84 * k); } });

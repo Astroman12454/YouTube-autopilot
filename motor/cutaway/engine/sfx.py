@@ -567,10 +567,10 @@ FALL_AT = 0.38   # s: cuándo da con la espalda en el suelo (= Gestures.ts)
 
 
 # Cada ánimo, su paso (27-12-2026; = v y k de Gait.WALKS y Gait.RUNS): lo deprisa que va y lo cortos que son los pasos. El que no está, como el normal
-STEP_MOOD = {"walk": {"happy": (1.05, 0.94), "smug": (0.92, 0.86), "angry": (1.25, 1.02), "sad": (0.72, 1.12), "scared": (0.8, 1.55), "stoned": (0.8, 0.88), "evil": (0.8, 0.98)},
-             "run": {"happy": (1, 0.86), "scared": (1.08, 1.24), "angry": (1.05, 1.04), "sad": (0.78, 1.08), "smug": (0.8, 1.02), "stoned": (0.88, 0.9), "evil": (0.95, 1.25)}}
+STEP_MOOD = {"walk": {"happy": (1.05, 0.94), "smug": (0.92, 0.86), "angry": (1.25, 1.02), "sad": (0.72, 1.12), "scared": (0.8, 1.55), "stoned": (0.8, 0.88), "drunk": (0.85, 0.96), "hungover": (0.66, 1.15), "evil": (0.8, 0.98)},
+             "run": {"happy": (1, 0.86), "scared": (1.08, 1.24), "angry": (1.05, 1.04), "sad": (0.78, 1.08), "smug": (0.8, 1.02), "stoned": (0.88, 0.9), "drunk": (0.96, 0.94), "hungover": (0.75, 1.1), "evil": (0.95, 1.25)}}
 STEP_AS = {"love": "happy", "cry": "sad", "bored": "sad", "shock": "scared", "disgust": "angry"}
-STEP_LOUD = {"angry": 1.5, "scared": 0.5, "evil": 0.5, "sad": 0.8}   # a pisotones, de puntillas, a escondidas, arrastrando los pies
+STEP_LOUD = {"angry": 1.5, "scared": 0.5, "evil": 0.5, "sad": 0.8, "drunk": 1.2, "hungover": 0.75}   # a pisotones, de puntillas, a escondidas, arrastrando los pies
 
 
 def _both_go(b: dict) -> bool:
@@ -768,7 +768,7 @@ def _toon_stage(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[f
 def _toon_foley(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[float, str]]:
     """Pasos grabados al andar/correr (suelo según interior o exterior), resbalón y golpe al caer y caídas de objetos.
     Devuelve [(segundo, sonido)] para las pruebas. Sin grabaciones no añade nada (el vídeo queda como antes)."""
-    from . import sfx_lib
+    from . import buzz, sfx_lib
     from .validate import _toon_base, indoor_sets
     start = scene["start"] / fps
     total = scene["frames"] / fps
@@ -787,6 +787,8 @@ def _toon_foley(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[f
         inside = _toon_base(bg) in indoor
         seed = 9100 + si * 37 + k
         h = _hero(b)
+        if h and (scene.get("buzz") or h.get("state")):   # borracho pisa como un borracho (buzz.py)
+            h = {**h, "mood": buzz.gait_mood(h, scene.get("buzz"))}
         pose = h.get("pose")
         thud = "fall" if inside else "fall_soft"
         does = str(h.get("does") or "")

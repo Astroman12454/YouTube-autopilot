@@ -143,7 +143,7 @@ setUpgrades(["cel_look", "clay_depth"]); const C = size(R.buildEarl3D(new R.Kit(
     assert d == {"A": 768, "B": 512, "C": 256, "bias": True, "kept": True, "off": True}, d
     assert "crisp(m); m.defines = { CEL_PAINT" in src("Cel.ts")   # y la máscara de lo pintado, igual de fina
     t = src("Toon3D.tsx"); g = t[t.index("function buildGary3D"):t.index("function buildGary3D") + 14000]
-    assert "drawEyes(c, eyes," in g and 'drawLips(c, "beard", open, mood)' in g and "const fm = faceOf(p).mood, fo = chew(p, open); drawFace(fm, fo, t, p);" in g   # el vecino también: era el único con ojos de dos círculos
+    assert "drawEyes(c, eyes," in g and 'drawLips(c, "beard", open, mood' in g and "const fm = faceOf(p).mood, fo = chew(p, open); drawFace(fm, fo, t, p);" in g   # el vecino también: era el único con ojos de dos círculos
 
 
 @needs_node

@@ -7,6 +7,7 @@ import { cycleOf, stepOf, weigh } from "./Gait";
 import { at, handTo } from "./Gestures";
 import { HANDS, pinHand, type Grip } from "./Limbs";
 import { noise } from "./Natural";
+import { gaitMood } from "./Tipsy";
 import { CARRY, carryArm } from "./Carry";
 import type { BodyParts } from "./Body";
 
@@ -23,6 +24,7 @@ export const WAYS: Record<string, Partial<Way>> = {
   sad: { k: 0.2, open: 0.02, e0: 0.08, e1: 0.06, lag: 0.7, drag: 1.2, lean: 0.27, tw: 0.05, nod: 0.05, chin: 0.13, tilt: 0.05, back: -0.22 },
   bored: { k: 0.3, open: 0.04, e0: 0.08, e1: 0.1, lag: 0.7, drag: 1.2, lean: 0.12, tw: 0.08, nod: 0.05, chin: -0.02, tilt: 0.09, back: -0.08 },
   stoned: { k: 0.42, open: 0.18, e0: 0.12, e1: 0.3, lag: 0.7, drag: 1.4, lean: -0.1, tw: 0.18, nod: 0.05, chin: -0.02, tilt: 0.17 },
+  drunk: { k: 0.6, open: 0.46, e0: 0.35, e1: 0.5, lag: 0.95, drag: 1.6, lean: 0.12, tw: 0.28, nod: 0.085, chin: 0.02, tilt: 0.2, back: -0.05 }, hungover: { k: 0.16, open: 0.03, e0: 0.1, e1: 0.05, lag: 0.7, drag: 1.2, lean: 0.24, tw: 0.05, nod: 0.05, chin: 0.1, tilt: 0.07, back: -0.2 },
   scared: { lean: 0.17, tw: 0.04, nod: 0.02, chin: -0.08, tilt: 0 }, shock: { k: 0.12, open: 0.72, e0: 0.55, e1: 0.05, lean: -0.1, tw: 0.05, nod: 0.02, chin: 0.02, tilt: 0, grip: "open", back: -0.25 },
   evil: { lean: 0.3, tw: 0.08, nod: 0.03, chin: -0.16, tilt: 0.04 }, confused: { k: 0.35, lean: 0, tw: 0.1, nod: 0.03, tilt: 0.05 },
 };
@@ -38,7 +40,7 @@ export function sway(p: P, t: number, q: BodyParts, amp = 1) {
   const sq = (w - 0.5) * (run ? 0.05 * st.air : 0.95 * st.dip) * amp; torso.scale.y *= 1 - sq; torso.scale.x *= 1 + 0.55 * sq; torso.scale.z *= 1 + 0.55 * sq; return { st, c, ph, w, lat };
 }
 export function pace(p: P, t: number, q: BodyParts, mood: string, busy: boolean) {
-  const m0 = p.mood0 ?? p.mood ?? mood, m = LIKE[m0] ?? m0, W: Way = { ...EASY, ...(WAYS[m] ?? {}) }, who = Math.round((p.fx ?? 0.5) * 97), { torso, head, LA, RA } = q, hx = head.rotation.x, { st, c, ph } = sway(p, t, q), k0 = p.came ? 1 : ease(p.bt / 0.2), left = p.prop && q.inLeft ? -1 : 1;
+  const m0 = gaitMood(p as never, mood), m = LIKE[m0] ?? m0, W: Way = { ...EASY, ...(WAYS[m] ?? {}) }, who = Math.round((p.fx ?? 0.5) * 97), { torso, head, LA, RA } = q, hx = head.rotation.x, { st, c, ph } = sway(p, t, q), k0 = p.came ? 1 : ease(p.bt / 0.2), left = p.prop && q.inLeft ? -1 : 1;
   torso.rotation.x = W.lean + 0.02 * Math.cos(2 * Math.PI * (ph - 0.3)); head.rotation.x = hx - 0.8 * W.lean + W.chin + W.nod * Math.cos(2 * Math.PI * (ph - 0.42));
   const tw = W.tw * Math.sin(c - 0.2); torso.rotation.y = tw; head.rotation.y -= 0.8 * tw; head.rotation.z -= W.tilt * Math.cos(c - 0.5);
   const u = ph - Math.floor(ph); if (m === "angry") { const j = Math.exp(-u * 6) * Math.cos(u * 15); torso.rotation.x += 0.05 * j; head.rotation.x += 0.05 * Math.exp(-u * 5) * Math.cos(u * 15 - 0.9); }   // cada pisotón le sacude

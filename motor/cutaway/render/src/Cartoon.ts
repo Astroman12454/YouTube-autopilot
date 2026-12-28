@@ -1,3 +1,4 @@
+import { tipsyPass } from "./Tipsy";
 import { clothesBall, openCar } from "./Pieces4";
 import * as THREE from "three";
 import { castMaterials } from "./Cel";
@@ -115,7 +116,7 @@ export function cartoonPass(root: THREE.Object3D, p: P, t: number, rig: (q: P, t
       if (s === "thumb") r.thumb.scale.set(THUMB_UP[0], THUMB_UP[1], THUMB_UP[0]); else r.thumb.scale.set(.02, .017, .02);
     });
   }
-  painPass(c.arms[0]?.parent, p, t);
+  painPass(c.arms[0]?.parent, p, t); if (has("clean_frame")) tipsyPass(root, p as never, t, overInk);   // fumado, borracho o de resaca (Tipsy.ts)
   // estirones en los gestos rápidos
   const dt = 1 / 15;
   if (c.arms.length) {

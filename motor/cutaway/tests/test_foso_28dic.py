@@ -25,3 +25,19 @@ def test_la_palabra_va_despues_de_la_camara_y_el_jardin_pinta_su_suelo():
         if "moat_home" in kinds:
             assert p.get("fore") is False, f"{p['name']}: sin fore false, las losas flotan en el agua"
     assert seen >= 4
+
+
+def test_cada_accion_de_cuerpo_entero_existe_en_el_dibujo():
+    import re
+    names = set(re.findall(r'"(\w+)"', re.search(r"STUNTS = new Set\(\[(.*?)\]\)", (SRC / "Stunts.ts").read_text(encoding="utf-8")).group(1)))
+    assert {"swim", "wall", "row", "haul", "ride"} <= names
+    for p in PLACES:
+        for q in p["props"]:
+            o = q[-1] if isinstance(q[-1], dict) else {}
+            for s in [o, *(v for v in (o.get("seq") or []) if isinstance(v, dict))]:
+                assert s.get("do") is None or s["do"] in names, f"{p['name']}: {s.get('do')}"
+
+
+def test_la_herramienta_de_dos_manos_no_se_mete_en_el_cuerpo_ni_se_suelta():
+    src = (SRC / "Tools.ts").read_text(encoding="utf-8")
+    assert "if (q.g2) outside(" in src and "toolGap" in src

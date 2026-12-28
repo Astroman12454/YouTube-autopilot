@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from . import sfx as S
+from .buzz import gait_mood
 
 SR = S.SR
 PLACES_FILE = Path(__file__).resolve().parent.parent / "render" / "src" / "kit_places.json"
@@ -670,7 +671,7 @@ def _short(x: np.ndarray, dur: float, out: float = 0.6) -> np.ndarray:
 
 
 # lo que nombra la frase (heard.py): solo grabado; sin archivos, silencio
-NAMED = ("cow", "pig", "sheep", "rooster", "hen", "crow", "frog", "fly", "baby", "sneeze", "cough", "flush", "typing", "train", "chainsaw", "saw", "fireworks", "toothbrush", "church_bell", "ring_clock", "applause", "coins", "clink_cup", "heart", "whistle_up", "snort", "pen", "door_big", "pills")
+NAMED = ("cow", "pig", "sheep", "rooster", "hen", "crow", "frog", "fly", "baby", "sneeze", "cough", "hic", "flush", "typing", "train", "chainsaw", "saw", "fireworks", "toothbrush", "church_bell", "ring_clock", "applause", "coins", "clink_cup", "heart", "whistle_up", "snort", "pen", "door_big", "pills")
 for _n in NAMED:
     HIT_SYNTH[_n] = lambda s: np.zeros(int(0.1 * SR)); TAKES[_n] = ([(_n, 0, 1.0)], [])
 HIT = {n: (lambda f: lambda seed: _loud(f(seed)))(_tape_of(*[TAKES[n][0], fn, TAKES[n][1]]) if n in TAKES else fn) for n, fn in HIT_SYNTH.items()}
@@ -955,7 +956,7 @@ def _actors(props: list, dur: float, out: list[Cue]) -> list[Cue]:
     return got + ([("cash", min(money), 0.42)] if money else [])
 
 
-def _walks(props: list, inside: bool, dur: float) -> list[Cue]:
+def _walks(props: list, inside: bool, dur: float, state: str | None = None) -> list[Cue]:
     """LOS PASOS DE QUIEN ANDA CON LA ACTUACIÓN ESCRITA (27-12-2026: en los planos puestos a mano entraban y salían en silencio). Cada pisada, cuando el pie toca (sfx.stroll_times). Como mucho dos personas a la vez."""
     got: list[Cue] = []; people = 0
     for pr in props:
@@ -964,7 +965,7 @@ def _walks(props: list, inside: bool, dur: float) -> list[Cue]:
             to, at, end = q.get("to") or spot, float(q.get("t") or 0.0), float(seq[i + 1].get("t") or 0.0) if i + 1 < len(seq) else None; far = math.hypot(to[0] - spot[0], to[1] - spot[1])
             pose = str(q.get("pose")); goes = [str(seq[j].get("pose")) in ("walk", "run") if 0 <= j < len(seq) else None for j in (i - 1, i + 1)]
             if pose in ("walk", "run") and far > 0.05:
-                mood = str(q.get("mood") or "neutral"); span = max(0.05, float(q.get("T") or (end - at if end is not None else 1.0))); loud = S.STEP_LOUD.get(S.STEP_AS.get(mood, mood), 1.0) * (0.5 if float(to[1]) < -2.5 else 1.0)
+                who = pr[4].get("state") or (state if pr[4].get("who") == "hero" else None); mood = gait_mood({"mood": q.get("mood") or pr[4].get("mood") or "neutral", "state": q.get("state")}, who) if q.get("state") or who else str(q.get("mood") or "neutral"); span = max(0.05, float(q.get("T") or (end - at if end is not None else 1.0))); loud = S.STEP_LOUD.get(S.STEP_AS.get(mood, mood), 1.0) * (0.5 if float(to[1]) < -2.5 else 1.0)
                 mine += [(STEPS[inside][i % 2], round(at + t, 3), (0.10 if pose == "walk" else 0.13) * loud) for t in S.stroll_times(far, span, pose, mood, goes[0] is False, not goes[1]) if 0.0 <= at + t < min(dur - 0.04, (end if end is not None else dur) + 0.05)]
             spot = (float(to[0]), float(to[1]))
         if mine and people < 2:
@@ -972,7 +973,7 @@ def _walks(props: list, inside: bool, dur: float) -> list[Cue]:
     return got
 
 
-def beat_cues(b: dict, bg: str, dur: float, before: str = "") -> list[Cue]:
+def beat_cues(b: dict, bg: str, dur: float, before: str = "", state: str | None = None) -> list[Cue]:
     """Todo lo que suena en un beat: sus piezas, su gente, los gestos nuevos y lo que pida el guion (`snd`). `before` = sitio del plano anterior."""
     out: list[Cue] = []; was = kinds_in(before) if before else set()
     if not b.get("mute_set"):
@@ -988,7 +989,7 @@ def beat_cues(b: dict, bg: str, dur: float, before: str = "") -> list[Cue]:
         out += _actors(props, dur, out)
         if any(len(pr) > 4 and isinstance(pr[4], dict) and pr[4].get("seq") for pr in props):
             from .validate import _toon_base, indoor_sets
-            out += _walks(props, _toon_base(bg) in indoor_sets(), dur)
+            out += _walks(props, _toon_base(bg) in indoor_sets(), dur, state)
     act = str(b.get("crowd") or "").partition(":")[0]
     if act == "stare":
         out.append(("gasp", 0.04, 0.26))
@@ -1034,7 +1035,7 @@ def place(buf: np.ndarray, scene: dict, si: int, fps: int, before: str = "") -> 
     spans = []
     for k, b in enumerate(beats):
         a = float(b.get("at", 0.0)); z = float(beats[k + 1].get("at", 0.0)) if k + 1 < len(beats) else total; bg = str(b.get("bg") or v.get("bg") or "")
-        spans.append((a, z, beat_cues(b, bg, z - a, before) if bg.startswith("toon_") and z - a >= 0.2 else [])); before = bg
+        spans.append((a, z, beat_cues(b, bg, z - a, before, scene.get("buzz")) if bg.startswith("toon_") and z - a >= 0.2 else [])); before = bg
     for k, (a, z, cs) in enumerate(spans):
         prev = {c[0] for c in spans[k - 1][2] if len(c) > 3 and c[3] is None} if k else set(); nxt = {c[0] for c in spans[k + 1][2] if len(c) > 3 and c[3] is None} if k + 1 < len(spans) else set()
         for n, c in enumerate(cs):

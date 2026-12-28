@@ -2325,16 +2325,28 @@ def _place_people(bg: str) -> int:
 MOODS = ("neutral", "happy", "angry", "sad", "shock", "scared", "smug", "love", "evil", "cry", "disgust", "confused", "bored", "stoned")   # = Acting.MOODS
 
 
+def _buzz_states() -> tuple[str, ...]:
+    from .buzz import STATES
+    return STATES
+
+
 def _mood_rules(ep: dict, errs: list[str]) -> None:
     """Una cara que no existe («proud», «excited») salía neutra sin avisar (25-12-2026)."""
     if ep.get("format") != "humor" or str(ep.get("episode_id", ""))[:10] < "2026-12-25":
         return
+    if ep.get("hics") not in (None, True, False):
+        errs.append(f'"hics" es true o false (el hipo del borracho), no {ep["hics"]!r}')
     for sc in ep.get("scenes") or []:
+        for bg in dict.fromkeys(str(q.get("bg")) for q in [sc.get("visual") or {}, *((sc.get("visual") or {}).get("beats") or [])] if isinstance(q, dict) and q.get("bg")):
+            if odd := sorted({x for x in _set_poses(bg, "state") if x not in _buzz_states()}):
+                errs.append(f"escena {sc.get('id')}: en {bg} hay un actor con state {', '.join(odd)}, que no existe (hay: {', '.join(_buzz_states())})")
         for b in ((sc.get("visual") or {}).get("beats") or []):
             g = b.get("graphic") if isinstance(b, dict) else None
             for m in g if isinstance(g, list) else [g] if g else []:
                 if isinstance(m, dict) and m.get("type") == "mascot" and m.get("mood") is not None and m["mood"] not in MOODS:
-                    errs.append(f"escena {sc.get('id')}: mood «{m['mood']}» no existe (hay: {', '.join(MOODS)})")
+                    errs.append(f"escena {sc.get('id')}: mood «{m['mood']}» no existe (hay: {', '.join(MOODS)})" + (f'; es un estado, dura todo el vídeo: "state": "{m["mood"]}"' if m["mood"] in _buzz_states() else ""))
+                if isinstance(m, dict) and m.get("state") is not None and m["state"] not in _buzz_states():   # fumado, borracho, de resaca o sobrio (buzz.py)
+                    errs.append(f"escena {sc.get('id')}: state «{m['state']}» no existe (hay: {', '.join(_buzz_states())})")
                 bl = m.get("belly") if isinstance(m, dict) else None   # tripa que se hincha (25-12-2026): 0–2, o [de, a(, segundos)]
                 if bl is not None and not ((isinstance(bl, (int, float)) and 0 <= bl <= 2) or (isinstance(bl, list) and len(bl) in (2, 3) and all(isinstance(q, (int, float)) and 0 <= q <= 4 for q in bl) and max(bl[:2]) <= 2)):
                     errs.append(f"escena {sc.get('id')}: belly es un número de 0 a 2 o [de, a] (o [de, a, segundos]), no {bl!r}")

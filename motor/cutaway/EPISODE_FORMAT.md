@@ -469,7 +469,7 @@ Guías de supervivencia en broma al estilo de los Shorts de humor de personaje p
 **personaje propio** (nunca copiar el de otro canal): Mayday Mike, socorrista torpe con casco amarillo, chaleco naranja y bigote
 (`cutaway/render/src/Comedy.tsx`). Se hace con escenas `info` (estilo infografía): `tag` = «STEP 1…», un titular por chiste.
 - Gráficos: `mascot` `{pose: stand|panic|run|point|flex|dead|swim|punch|think|shrug|sit|wave, mood: happy|scared|smug|dead|angry|shock,
-  x, y, scale, flip, prop: fish|phone|drink|hotdog}` · `shark` `{motion: swim|bite|circle|flee, x, y, scale, flip}` · `cross` (aspa roja
+  state: drunk|stoned|hungover|sober (sale solo de la narración, NORMAS §41), x, y, scale, flip, prop: fish|phone|drink|hotdog}` · `shark` `{motion: swim|bite|circle|flee, x, y, scale, flip}` · `cross` (aspa roja
   «¡NO!») · `gull` `{hotdog?}` (gaviota que cruza).
 - Fondos: `pink_burst`, `yellow_burst` (rayos que giran), `red`, `green`, `purple`, `sea` (cielo + mar con olas), `beach`.
 - **Poses de los personajes 3D** (la lista que manda es `POSES_3D` en `engine/validate.py`): stand, talk, point, think, shrug, jump, fall, dance, panic,

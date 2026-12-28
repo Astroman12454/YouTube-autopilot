@@ -22,6 +22,10 @@ RIDE_IS = {"car": "conduce su descapotable (con un sitio que se mueva detrás: `
            "push_barrow": "empuja la carretilla con tierra, la pala y una flor", "push_dolly": "empuja la carretilla de mudanza con tres cajas", "push_bin": "saca el cubo de basura de ruedas (trash can to the curb)"}
 TAKE_IS = {"fire_ears": "orejas en llamas (algo picante)", "eyes_pop": "ojos que se salen", "jaw_drop": "mandíbula al suelo", "steam": "humo por las orejas", "heart_eyes": "ojos de corazón", "money_eyes": "ojos de dólar", "flat": "aplastado",
            "soul": "se le sale el alma", "bighead": "cabeza gigante", "frozen": "congelado", "burnt": "chamuscado", "float": "se lo llevan los globos", "angel": "ángel", "devil": "demonio", "tiny": "diminuto", "grow": "gigante"}
+# fumado, borracho y de resaca (buzz.py, Tipsy.ts; 28-12-2026)
+STATE_IS = (("drunk", "drunk_tipsy_hammered_wasted_plastered", "nariz y mofletes colorados, un ojo a media asta, se tambalea con los pies en el suelo, anda y corre torcido y le da el hipo en las pausas. Sale solo si la frase lo dice («you're so drunk»)"),
+            ("stoned", "stoned_high_zaza_edible_gummies", "ojos rojos y enormes que se le cierran, sonrisa de bobo con la lengua fuera; el susto le llega tarde. Sale solo con «on zaza», «high», «edibles»…"),
+            ("hungover", "hungover_hangover", "ojeras moradas, todo a media asta. Sale solo con «hangover» o si iba borracho y la frase dice «you wake up»"), ("sober", "sober", "se le ha pasado"))
 # palabras del guion que son esa cosa con otro nombre
 SAME = {"trash": "trashcan", "garbage": "trashcan", "dumpster": "trashcan", "bin": "trashcan", "pickup": "truck", "jet": "jetski", "sofa": "couch", "couch": "sofa", "present": "gift", "gift": "present", "beer": "can",
         "fridge": "refrigerator", "refrigerator": "fridge", "tv": "television", "television": "tv", "money": "cash", "cash": "money", "cop": "police", "police": "cop", "dollar": "cash", "bucks": "cash", "phone": "smartphone",
@@ -84,6 +88,7 @@ def entries() -> list[tuple[str, str, str]]:
     out += [("El móvil de cerca, vivo (`phone` en el beat)", n, f'"phone": {h}') for n, h in (
         ("phone_text_messages_chat", '{"screen": "chat", "text": "MOM", "msgs": ["WHERE ARE YOU", ">5 MIN AWAY"]} — uno a uno; los suyos con «>»'), ("phone_call", '{"screen": "call", "text": "BOSS"} — suena'),
         ("phone_screen_notification", '{"screen": "text", "text": "LOW BALANCE", "bg": "#e23b30"}'), ("phone_dead_battery", '{"screen": "dead"}'), ("phone_flashlight", '{"screen": "flash"}'))]
+    out += [("Cómo va (`state` en la mascota o en la pieza `actor`; dura hasta que la historia diga otra cosa)", n, f'"state": "{k}" — {w}') for k, n, w in STATE_IS]
     out += [("Metido o subido (`ride`)", r, f'"ride": "{r}" — {RIDE_IS.get(r, "")}') for r in V.RIDES]
     out += [("Reacciones de dibujos (`take`)", t, f'"take": "{t}" — {TAKE_IS.get(t, "")}') for t in V.TAKES]
     out += [("Sombreros (`hat`)", h, f'"hat": "{h}"') for h in V.HATS]

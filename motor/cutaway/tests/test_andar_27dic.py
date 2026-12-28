@@ -127,7 +127,7 @@ def test_el_paseo_escrito_a_mano_arranca_y_frena():
     steps = [q for q in P.beat_cues({}, "toon_qtwalk", 2.0) if q[0].startswith("step_")]
     assert len(steps) >= 2 and steps[0][0] in P.STEPS[False] and all(P.HIT[q[0]](3) is not None for q in steps)
     k = src("KitSets.ts")
-    assert "stroll(far, T, v, s, i > 0 && !isGo(S[i - 1])" in k and "...came)" not in k and "foot ? { dist: far * w } : came)" in k
+    assert "stroll(far, T, v, how(s), i > 0 && !isGo(S[i - 1])" in k and "...came)" not in k and "foot ? { dist: far * w } : came)" in k
 
 
 @needs_node

@@ -123439,35 +123439,35 @@
    "props": [
     [
      "plano",
-     0.5,
-     4.05,
+     0.8,
+     3.95,
      0.9,
      {
       "focus": true,
       "y": 0.85,
-      "pitch": 0.16,
-      "d": 10.2,
+      "pitch": 0.15,
+      "d": 9.4,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 9.8
+         "d": 8.8
         }
        ],
        [
         "m1",
         {
-         "x": 0.5,
+         "x": 0.55,
          "y": 0.6,
          "z": 3.8,
-         "d": 11.5,
+         "d": 11.0,
          "ry": 0.8,
          "pitch": 0.26
         }
        ],
        [
-        "m1+1.6",
+        "m1+1.5",
         {
          "x": 0,
          "y": 0.3,
@@ -123496,7 +123496,7 @@
         0.1
        ],
        [
-        "m1+1.45",
+        "m1+1.35",
         1
        ]
       ],
@@ -123506,13 +123506,14 @@
     ],
     [
      "actor",
-     1.5,
+     1.45,
      3.35,
-     0.95,
+     0.7,
      {
       "who": "hero",
       "keep": true,
-      "y": -0.7,
+      "y": -0.62,
+      "rate": 1.35,
       "seq": [
        {
         "t": 0,
@@ -123525,16 +123526,16 @@
     ],
     [
      "dirt_spray",
-     1.7,
-     3.35,
+     1.9,
+     3.3,
      0.6,
      {
-      "y": -0.2,
+      "y": 0.1,
       "v": [
-       0.9,
-       -0.5
+       1.0,
+       -0.2
       ],
-      "h": 1.4
+      "h": 1.3
      }
     ],
     [
@@ -123559,16 +123560,16 @@
          0.35,
          5.3
         ],
-        "T": 1.5
+        "T": 1.4
        },
        {
-        "t": 1.5,
+        "t": 1.4,
         "pose": "wave",
-        "mood": "happy",
+        "mood": "love",
         "ry": 1.7
        },
        {
-        "t": "m0+.3",
+        "t": "m0+.35",
         "pose": "cross_arms",
         "mood": "confused"
        }
@@ -123595,40 +123596,50 @@
    "props": [
     [
      "plano",
-     0.3,
-     0.6,
-     0.42,
+     0.75,
+     3.0,
+     0.7,
      {
       "focus": true,
-      "y": 0.2,
-      "pitch": 0.6,
-      "d": 24,
+      "y": 0.4,
+      "pitch": 0.34,
+      "d": 9.4,
       "depth": 90,
       "via": [
        [
-        "m0+.2",
+        "m0+.15",
+        {
+         "x": 0.3,
+         "y": 0.2,
+         "z": 0.4,
+         "ry": 0.75,
+         "d": 23,
+         "pitch": 0.55
+        }
+       ],
+       [
+        "m0+.95",
         {
          "ry": 0.7,
-         "d": 22,
-         "pitch": 0.52
+         "d": 21
         }
        ],
        [
         "m1",
         {
-         "x": 0.35,
-         "y": 0.9,
-         "z": 3.1,
-         "d": 11.5,
-         "ry": 0.65,
-         "pitch": 0.26
+         "x": 0.25,
+         "y": 0.95,
+         "z": 3.2,
+         "d": 10.8,
+         "ry": 0.68,
+         "pitch": 0.22
         }
        ],
        [
         "m1+1.6",
         {
-         "d": 10.6,
-         "ry": 0.55
+         "d": 10.0,
+         "ry": 0.64
         }
        ]
       ]
@@ -123642,11 +123653,11 @@
      {
       "fill": [
        [
-        "m0-.4",
+        0.1,
         0
        ],
        [
-        "m0+.95",
+        "m0+1.0",
         1
        ]
       ],
@@ -123676,13 +123687,12 @@
       "seq": [
        {
         "t": 0,
-        "pose": "use",
-        "mood": "happy",
-        "prop": "spade"
+        "pose": "point",
+        "mood": "evil"
        },
        {
-        "t": "m0",
-        "pose": "point",
+        "t": "m0+.3",
+        "pose": "cheer",
         "mood": "happy"
        },
        {
@@ -123695,8 +123705,8 @@
     ],
     [
      "actor",
-     0.3,
-     5.2,
+     0.85,
+     5.1,
      2.0,
      {
       "who": "girlfriend",
@@ -123713,12 +123723,29 @@
         "mood": "confused"
        },
        {
-        "t": "m0+.9",
+        "t": "m0+.6",
         "pose": "recoil",
         "mood": "shock"
        },
        {
         "t": "m1+.4",
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.2,
+     -2.9,
+     0.75,
+     {
+      "who": "gary",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
         "pose": "cross_arms",
         "mood": "angry"
        }
@@ -123750,36 +123777,36 @@
      0.8,
      {
       "focus": true,
-      "y": 0.3,
-      "pitch": 0.4,
-      "d": 10,
+      "y": 0.4,
+      "pitch": 0.38,
+      "d": 9.6,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 9.6
+         "d": 9.0
         }
        ],
        [
         "m1",
         {
-         "x": 0.8,
-         "y": 0.5,
-         "z": 3.0,
+         "x": 0.7,
+         "y": 0.1,
+         "z": 3.2,
          "d": 8.6,
          "ry": 0.9,
          "pitch": 0.3
         }
        ],
        [
-        "m1+1.8",
+        "m1+1.3",
         {
          "y": 0.9,
-         "z": 2.0,
-         "d": 6.8,
-         "ry": 0.75,
-         "pitch": 0.14
+         "z": 2.4,
+         "d": 7.4,
+         "ry": 0.8,
+         "pitch": 0.15
         }
        ]
       ]
@@ -123825,7 +123852,7 @@
       "seq": [
        {
         "t": 0,
-        "pose": "shrug",
+        "pose": "stare",
         "mood": "confused"
        },
        {
@@ -123894,12 +123921,114 @@
         "y": 0,
         "T": 0.5,
         "ry": 2.0
-       },
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.2,
+     -2.9,
+     0.75,
+     {
+      "who": "gary",
+      "keep": true,
+      "seq": [
        {
-        "t": "m1+1.2",
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmmiss",
+   "desc": "close-up of his ex, right next to him on the lawn, waving with a big smile while he jumps back",
+   "props": [
+    [
+     "plano",
+     -0.05,
+     1.8,
+     0.35,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.06,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        0.9,
+        {
+         "d": 4.7,
+         "y": 1.32
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 0,
+      "lv": 0,
+      "mud": 1
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     1.5,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     1.95,
+     -0.1,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "seq": [
+       {
+        "t": 0,
         "pose": "wave",
-        "mood": "happy",
-        "ry": 0.5
+        "mood": "love",
+        "talk": true
        }
       ]
      }
@@ -123920,24 +124049,31 @@
    "walls": false,
    "fore": false,
    "name": "xmconc",
-   "desc": "the house from the air: gray concrete covers the whole ditch, the water fills it again to the edge",
+   "desc": "the ditch: an orange concrete mixer pours gray concrete and it covers the whole ditch, then the water fills it again to the edge",
    "props": [
     [
      "plano",
-     0.7,
-     2.6,
-     0.6,
+     1.0,
+     3.1,
+     0.66,
      {
       "focus": true,
-      "y": 0.3,
-      "pitch": 0.36,
-      "d": 11,
+      "y": 0.55,
+      "pitch": 0.28,
+      "d": 9.8,
       "depth": 90,
       "via": [
        [
-        "m0+.3",
+        "m0+.1",
+        {
+         "d": 9.5
+        }
+       ],
+       [
+        "m0+.75",
         {
          "x": 0.2,
+         "y": 0.4,
          "z": 0.4,
          "d": 23,
          "ry": 0.85,
@@ -123948,18 +124084,18 @@
         "m1",
         {
          "x": 0.5,
-         "y": 0.6,
+         "y": 0.7,
          "z": 3.2,
-         "d": 12.4,
+         "d": 11,
          "ry": 0.8,
-         "pitch": 0.32
+         "pitch": 0.28
         }
        ],
        [
         "m1+.8",
         {
-         "d": 11.6,
-         "ry": 0.8
+         "d": 10,
+         "ry": 0.78
         }
        ]
       ]
@@ -123973,11 +124109,11 @@
      {
       "conc": [
        [
-        "m0-.3",
-        0
+        "m0-.35",
+        0.0
        ],
        [
-        "m0+.95",
+        "m0+1.1",
         1
        ]
       ],
@@ -124004,9 +124140,19 @@
      }
     ],
     [
+     "mixer",
+     1.85,
+     2.0,
+     1.4,
+     {
+      "at": 0,
+      "off": "m0+1.0"
+     }
+    ],
+    [
      "actor",
-     1.0,
-     1.5,
+     0.75,
+     1.6,
      0.8,
      {
       "who": "hero",
@@ -124015,7 +124161,7 @@
        {
         "t": 0,
         "pose": "point",
-        "mood": "angry"
+        "mood": "evil"
        },
        {
         "t": "m1",
@@ -124027,8 +124173,8 @@
     ],
     [
      "actor",
-     0.6,
-     5.3,
+     1.15,
+     5.2,
      2.2,
      {
       "who": "girlfriend",
@@ -124051,6 +124197,41 @@
        }
       ]
      }
+    ],
+    [
+     "actor",
+     -6.2,
+     -2.9,
+     0.75,
+     {
+      "who": "gary",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.5,
+     -1.9,
+     0.8,
+     {
+      "who": "grandma",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "prop": "popcorn"
+       }
+      ]
+     }
     ]
    ]
   },
@@ -124068,26 +124249,25 @@
    "walls": false,
    "fore": false,
    "name": "xmswim",
-   "desc": "the moat: his ex swims across the water, very happy, he looks at her from the edge",
+   "desc": "the moat: his ex swims across the water arm over arm, very happy, he looks at her from the edge",
    "props": [
     [
      "plano",
-     1.2,
-     3.0,
-     0.95,
+     0.35,
+     3.2,
+     0.5,
      {
       "focus": true,
-      "y": 0.3,
+      "y": 0.5,
       "pitch": 0.24,
-      "d": 8.2,
+      "d": 6.8,
       "depth": 90,
       "via": [
        [
         1.8,
         {
-         "d": 6.8,
-         "z": 2.7,
-         "y": 0.45
+         "d": 5.4,
+         "x": 0.9
         }
        ]
       ]
@@ -124105,9 +124285,9 @@
     ],
     [
      "actor",
-     0.9,
+     1.15,
      1.6,
-     0.9,
+     0.3,
      {
       "who": "hero",
       "keep": true,
@@ -124127,9 +124307,9 @@
     ],
     [
      "actor",
-     1.2,
-     4.1,
-     1.9,
+     -0.8,
+     3.5,
+     1.35,
      {
       "who": "girlfriend",
       "keep": true,
@@ -124138,18 +124318,77 @@
        "bottom": "#3a2f6a"
       },
       "lead": 0.6,
-      "y": -1.3,
+      "y": -1.0,
+      "rx": 1.2,
       "seq": [
        {
         "t": 0,
-        "pose": "climb",
+        "pose": "stand",
         "mood": "happy",
         "to": [
-         1.3,
-         3.1
+         1.2,
+         3.45
         ],
-        "T": 2.2,
-        "ry": 1.9
+        "T": 2.4,
+        "do": "swim",
+        "ry": 1.35
+       }
+      ]
+     }
+    ],
+    [
+     "wake",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -0.45,
+        3.5
+       ],
+       [
+        2.4,
+        1.5,
+        3.45
+       ]
+      ],
+      "foam": false,
+      "n": 7
+     }
+    ],
+    [
+     "actor",
+     -6.2,
+     -2.9,
+     0.75,
+     {
+      "who": "gary",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.5,
+     -1.9,
+     0.8,
+     {
+      "who": "grandma",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "prop": "popcorn"
        }
       ]
      }
@@ -124174,37 +124413,37 @@
    "props": [
     [
      "plano",
-     1.1,
-     3.0,
+     0.65,
+     3.1,
      0.75,
      {
       "focus": true,
-      "y": 0.4,
-      "pitch": 0.28,
-      "d": 8.4,
+      "y": 0.5,
+      "pitch": 0.26,
+      "d": 8.6,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 7.8
+         "d": 8.2
         }
        ],
        [
         "m1",
         {
          "x": 0.7,
-         "y": 0.4,
+         "y": 0.45,
          "z": 3.3,
-         "d": 11.4,
+         "d": 10.6,
          "ry": 0.6,
-         "pitch": 0.34
+         "pitch": 0.32
         }
        ],
        [
         "m1+.9",
         {
-         "d": 11
+         "d": 10
         }
        ]
       ]
@@ -124251,7 +124490,7 @@
        {
         "t": "m0+.5",
         "pose": "cheer",
-        "mood": "happy"
+        "mood": "evil"
        }
       ]
      }
@@ -124320,6 +124559,17 @@
      }
     ],
     [
+     "splash_ring",
+     1.75,
+     3.3,
+     0,
+     {
+      "y": -0.3,
+      "at": "m0+.3",
+      "s": 0.7
+     }
+    ],
+    [
      "actor",
      -0.2,
      3.7,
@@ -124336,7 +124586,7 @@
       "seq": [
        {
         "t": 0,
-        "pose": "climb",
+        "pose": "stare",
         "mood": "happy"
        },
        {
@@ -124349,11 +124599,68 @@
         "pose": "panic",
         "mood": "scared",
         "to": [
-         0.45,
-         5.0
+         0.4,
+         5.05
         ],
         "y": 0,
         "T": 0.5
+       }
+      ]
+     }
+    ],
+    [
+     "wake",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -0.2,
+        3.7
+       ],
+       [
+        "m0+.6",
+        -0.2,
+        3.7
+       ]
+      ],
+      "n": 8,
+      "until": "m0+.7"
+     }
+    ],
+    [
+     "actor",
+     -6.2,
+     -2.9,
+     0.75,
+     {
+      "who": "gary",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.5,
+     -1.9,
+     0.8,
+     {
+      "who": "grandma",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "prop": "popcorn"
        }
       ]
      }
@@ -124379,19 +124686,19 @@
     [
      "plano",
      0.1,
-     2.3,
+     2.4,
      0.4,
      {
       "focus": true,
-      "y": 0.8,
-      "pitch": 0.22,
-      "d": 7.4,
+      "y": 0.5,
+      "pitch": 0.18,
+      "d": 6.8,
       "depth": 90,
       "via": [
        [
         1.6,
         {
-         "d": 6.4
+         "d": 5.8
         }
        ]
       ]
@@ -124443,16 +124750,32 @@
       "path": [
        [
         0,
-        0.0,
+        0.05,
+        1.3
+       ],
+       [
+        0.45,
+        0.03,
         0.6
        ],
        [
         3,
-        0.01,
-        0.6
+        0.022,
+        0.55
        ]
       ],
-      "turn": 1.2
+      "turn": 1.45
+     }
+    ],
+    [
+     "splash_ring",
+     0.8,
+     3.1,
+     0,
+     {
+      "y": -0.3,
+      "at": 0.3,
+      "s": 0.5
      }
     ]
    ]
@@ -124480,21 +124803,21 @@
      0.8,
      {
       "focus": true,
-      "y": 0.8,
-      "pitch": 0.18,
-      "d": 8.6,
+      "y": 0.85,
+      "pitch": 0.17,
+      "d": 8.4,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 8.4
+         "d": 8.0
         }
        ],
        [
         "m0+.9",
         {
-         "d": 8.1
+         "d": 7.7
         }
        ]
       ]
@@ -124576,6 +124899,58 @@
       ],
       "turn": 2.6
      }
+    ],
+    [
+     "actor",
+     -6.2,
+     -2.9,
+     0.75,
+     {
+      "who": "gary",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.5,
+     -1.9,
+     0.8,
+     {
+      "who": "grandma",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "popcorn"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.0,
+     -4.0,
+     0.7,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "shock"
+       }
+      ]
+     }
     ]
    ]
   },
@@ -124597,21 +124972,21 @@
    "props": [
     [
      "plano",
-     0,
-     3.0,
+     -0.6,
+     3.2,
      0.65,
      {
       "focus": true,
-      "y": 0.5,
-      "pitch": 0.32,
-      "d": 10.4,
+      "y": 0.7,
+      "pitch": 0.28,
+      "d": 10.8,
       "depth": 90,
       "via": [
        [
         "m0+.8",
         {
-         "d": 9.0,
-         "ry": 0.8
+         "d": 9.4,
+         "ry": 0.75
         }
        ]
       ]
@@ -124648,8 +125023,9 @@
       "seq": [
        {
         "t": 0,
-        "pose": "point",
-        "mood": "happy"
+        "pose": "hammer",
+        "mood": "happy",
+        "prop": "hammer"
        },
        {
         "t": "m0+.5",
@@ -124716,6 +125092,58 @@
       ],
       "ph": 2
      }
+    ],
+    [
+     "actor",
+     -6.2,
+     -2.9,
+     0.75,
+     {
+      "who": "gary",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.5,
+     -1.9,
+     0.8,
+     {
+      "who": "grandma",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "popcorn"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.0,
+     -4.0,
+     0.7,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "shock"
+       }
+      ]
+     }
     ]
    ]
   },
@@ -124743,20 +125171,20 @@
      {
       "focus": true,
       "y": 1.0,
-      "pitch": 0.18,
-      "d": 8.6,
+      "pitch": 0.17,
+      "d": 8.2,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 8.0
+         "d": 7.8
         }
        ],
        [
         "m1+.7",
         {
-         "z": 2.4,
+         "z": 2.5,
          "d": 7.0
         }
        ]
@@ -124836,7 +125264,7 @@
     [
      "actor",
      0.1,
-     5.8,
+     5.4,
      2.2,
      {
       "who": "girlfriend",
@@ -124856,11 +125284,11 @@
          4.5
         ],
         "y": 0.18,
-        "T": 0.9,
+        "T": 0.8,
         "ry": 2.3
        },
        {
-        "t": 0.9,
+        "t": 0.8,
         "pose": "walk",
         "mood": "smug",
         "to": [
@@ -124871,10 +125299,176 @@
         "ry": 2.3
        },
        {
-        "t": 1.9,
-        "pose": "wave",
+        "t": 1.8,
+        "pose": "stand",
+        "mood": "love",
+        "ry": 1.4
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.2,
+     -2.9,
+     0.75,
+     {
+      "who": "gary",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.5,
+     -1.9,
+     0.8,
+     {
+      "who": "grandma",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
         "mood": "happy",
-        "ry": 1.2
+        "prop": "popcorn"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.0,
+     -4.0,
+     0.7,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "shock"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmpepp",
+   "desc": "close-up on the bridge: his ex grabs a slice of pizza, happy, between the pizza guy and him",
+   "props": [
+    [
+     "plano",
+     1.95,
+     1.6,
+     0.12,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.07,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        1.0,
+        {
+         "d": 5.1,
+         "x": 2.0
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1,
+      "bridge": 1
+     }
+    ],
+    [
+     "actor",
+     1.95,
+     1.35,
+     0.25,
+     {
+      "who": "brother",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused",
+        "prop": "whole_pizza"
+       }
+      ],
+      "dress": {
+       "hood": "#2f6fd0",
+       "cap": "#2f6fd0"
+      }
+     }
+    ],
+    [
+     "actor",
+     1.05,
+     1.4,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "facepalm",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     2.85,
+     1.6,
+     -0.3,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "love",
+        "prop": "pizza",
+        "talk": true
        }
       ]
      }
@@ -124895,49 +125489,32 @@
    "walls": false,
    "fore": false,
    "name": "xmhinge",
-   "desc": "the bridge: a wooden frame with two ropes grows at his end, his ex walks up to it and he pulls, the bridge goes up in her face",
+   "desc": "the bridge: a wooden frame with two ropes grows at his end, his ex walks up to it happily",
    "props": [
     [
      "plano",
-     0.45,
-     3.6,
+     0.7,
+     3.5,
      0.7,
      {
       "focus": true,
       "y": 1.2,
       "pitch": 0.2,
-      "d": 12.8,
+      "d": 12.4,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 12.2
+         "d": 11.6
         }
        ],
        [
-        "m1",
+        "m0+1.4",
         {
-         "y": 1.3,
-         "d": 12.2,
+         "y": 1.25,
+         "d": 10.8,
          "ry": 0.75
-        }
-       ],
-       [
-        "m2",
-        {
-         "y": 1.5,
-         "x": 0.55,
-         "z": 3.4,
-         "d": 13,
-         "ry": 0.7,
-         "pitch": 0.16
-        }
-       ],
-       [
-        "m2+1.4",
-        {
-         "d": 12.4
         }
        ]
       ]
@@ -124961,35 +125538,14 @@
         "m0+.35",
         1
        ]
-      ],
-      "ang": [
-       [
-        "m1+.05",
-        0
-       ],
-       [
-        "m1+.55",
-        1
-       ]
       ]
      }
     ],
     [
-     "cam_word",
-     0,
-     0,
-     0,
-     {
-      "text": "DRAWBRIDGE",
-      "at": "m2",
-      "dur": 1.5
-     }
-    ],
-    [
      "actor",
-     1.4,
-     1.55,
-     0.6,
+     1.37,
+     1.42,
+     0.0,
      {
       "who": "hero",
       "keep": true,
@@ -125000,13 +125556,8 @@
         "mood": "evil"
        },
        {
-        "t": "m1-.2",
-        "pose": "pull",
-        "mood": "angry"
-       },
-       {
-        "t": "m2",
-        "pose": "laugh",
+        "t": "m0+.5",
+        "pose": "stand",
         "mood": "evil"
        }
       ]
@@ -125037,21 +125588,363 @@
         "mood": "smug",
         "to": [
          0.0,
-         5.2
+         5.0
         ],
         "T": 1.6,
         "ry": 2.2
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.2,
+     -2.9,
+     0.75,
+     {
+      "who": "gary",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.5,
+     -1.9,
+     0.8,
+     {
+      "who": "grandma",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "popcorn"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.0,
+     -4.0,
+     0.7,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "shock"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmpull",
+   "desc": "he pulls hard on a rope hand over hand and the wooden bridge goes up right in front of his ex",
+   "props": [
+    [
+     "plano",
+     0.62,
+     3.1,
+     0.6,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.12,
+      "d": 10.0,
+      "depth": 90,
+      "via": [
+       [
+        0.8,
+        {
+         "y": 1.35,
+         "d": 10.4
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1,
+      "bridge": 1,
+      "gate": 1,
+      "ang": [
+       [
+        0.12,
+        0
+       ],
+       [
+        0.95,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.37,
+     1.42,
+     0.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pull",
+        "mood": "angry",
+        "do": "haul"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.25,
+     4.9,
+     2.4,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "smug",
+        "to": [
+         -0.25,
+         4.75
+        ],
+        "T": 0.3
        },
        {
-        "t": "m1",
+        "t": 0.3,
         "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmdraw",
+   "desc": "the drawbridge is up: he laughs with his arms up and his ex crosses her arms on the other side of the moat",
+   "props": [
+    [
+     "plano",
+     0.75,
+     3.4,
+     0.7,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.15,
+      "d": 10.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 11.0
+        }
+       ],
+       [
+        "m0+1.3",
+        {
+         "d": 10.0,
+         "ry": 0.62
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1,
+      "bridge": 1,
+      "gate": 1,
+      "ang": 1
+     }
+    ],
+    [
+     "cam_word",
+     0,
+     0,
+     0,
+     {
+      "text": "DRAWBRIDGE",
+      "at": "m0",
+      "dur": 1.5
+     }
+    ],
+    [
+     "actor",
+     1.5,
+     1.5,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "laugh",
+        "mood": "evil"
+       },
+       {
+        "t": "m0+.5",
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.1,
+     5.2,
+     1.6,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
         "mood": "shock"
        },
        {
-        "t": "m2",
+        "t": "m0",
         "pose": "cross_arms",
         "mood": "angry",
         "ry": 1.2
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.2,
+     -2.9,
+     0.75,
+     {
+      "who": "gary",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.5,
+     -1.9,
+     0.8,
+     {
+      "who": "grandma",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "popcorn"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.0,
+     -4.0,
+     0.7,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "laugh",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -7.2,
+     -2.6,
+     0.8,
+     {
+      "who": "sister",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
        }
       ]
      }
@@ -125076,21 +125969,21 @@
    "props": [
     [
      "plano",
-     1.9,
+     2.6,
      2.9,
-     0.6,
+     0.5,
      {
       "focus": true,
-      "y": 0.6,
-      "pitch": 0.3,
-      "d": 9.6,
+      "y": 0.75,
+      "pitch": 0.24,
+      "d": 8.6,
       "depth": 90,
       "via": [
        [
         1.5,
         {
-         "x": 1.4,
-         "d": 8.4
+         "x": 1.55,
+         "d": 7.6
         }
        ]
       ]
@@ -125102,6 +125995,7 @@
      0,
      0,
      {
+      "cord": false,
       "conc": 1,
       "lv": 1,
       "bridge": 1,
@@ -125122,14 +126016,15 @@
        0,
        1.8,
        0
-      ]
+      ],
+      "t": "S.S. EX"
      }
     ],
     [
      "actor",
-     3.7,
+     3.8,
      3.45,
-     0.7,
+     1.15,
      {
       "who": "girlfriend",
       "keep": true,
@@ -125145,11 +126040,12 @@
         "pose": "sit",
         "mood": "smug",
         "to": [
-         1.4,
+         1.5,
          3.45
         ],
         "T": 1.8,
-        "ry": 0.7
+        "ry": 1.15,
+        "do": "row"
        }
       ]
      }
@@ -125163,12 +126059,12 @@
       "path": [
        [
         0,
-        0.18,
+        0.2,
         1.2
        ],
        [
         2,
-        0.14,
+        0.16,
         1.1
        ]
       ]
@@ -125177,7 +126073,7 @@
     [
      "actor",
      1.3,
-     1.55,
+     1.6,
      0.6,
      {
       "who": "hero",
@@ -125192,6 +126088,75 @@
         "t": 0.4,
         "pose": "facepalm",
         "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.2,
+     -2.9,
+     0.75,
+     {
+      "who": "gary",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.5,
+     -1.9,
+     0.8,
+     {
+      "who": "grandma",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "popcorn"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -6.0,
+     -4.0,
+     0.7,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "laugh",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -7.2,
+     -2.6,
+     0.8,
+     {
+      "who": "sister",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
        }
       ]
      }
@@ -125222,26 +126187,32 @@
      {
       "focus": true,
       "y": 0.8,
-      "pitch": 0.52,
-      "d": 25,
+      "pitch": 0.5,
+      "d": 24,
       "depth": 90,
       "via": [
        [
         "m0+1.0",
         {
          "ry": 0.95,
-         "d": 24
+         "d": 23
         }
        ],
        [
-        "m1+.9",
+        "m1+.7",
         {
          "x": 1.3,
          "y": 1.3,
-         "z": 2.2,
-         "d": 12.5,
-         "ry": 0.6,
-         "pitch": 0.16
+         "z": 2.4,
+         "d": 11.5,
+         "ry": 0.55,
+         "pitch": 0.1
+        }
+       ],
+       [
+        "m1+1.6",
+        {
+         "d": 10.6
         }
        ]
       ]
@@ -125258,6 +126229,7 @@
       "bridge": 1,
       "gate": 1,
       "ang": 1,
+      "cord": false,
       "wall": [
        [
         "m0-.25",
@@ -125265,6 +126237,16 @@
        ],
        [
         "m0+1.25",
+        1
+       ]
+      ],
+      "flags": [
+       [
+        "m1",
+        0
+       ],
+       [
+        "m1+.3",
         1
        ]
       ]
@@ -125288,12 +126270,13 @@
      3.1416,
      {
       "y": -0.34,
-      "still": true
+      "still": true,
+      "t": "S.S. EX"
      }
     ],
     [
      "actor",
-     1.7,
+     1.8,
      3.45,
      0.7,
      {
@@ -125376,40 +126359,25 @@
    "walls": false,
    "fore": false,
    "name": "xmclimb",
-   "desc": "the stone wall: his ex climbs it and almost gets to the top, orange spikes pop out along the top and she lets go",
+   "desc": "the stone wall: his ex climbs it hand over hand, she is almost at the top",
    "props": [
     [
      "plano",
-     1.6,
+     1.75,
      2.8,
-     0.45,
+     0.4,
      {
       "focus": true,
-      "y": 1.2,
-      "pitch": 0.08,
-      "d": 8.6,
+      "y": 1.1,
+      "pitch": 0.0,
+      "d": 7.6,
       "depth": 90,
       "via": [
        [
-        "m0",
+        1.2,
         {
-         "y": 1.7,
-         "d": 7.6
-        }
-       ],
-       [
-        "m1",
-        {
-         "y": 1.8,
-         "d": 7.6
-        }
-       ],
-       [
-        "m1+.7",
-        {
-         "y": 1.0,
-         "d": 8.6,
-         "pitch": 0.2
+         "y": 1.75,
+         "d": 6.6
         }
        ]
       ]
@@ -125426,27 +126394,20 @@
       "bridge": 1,
       "gate": 1,
       "ang": 1,
+      "cord": false,
       "wall": 1,
-      "spikes": [
-       [
-        "m0-.1",
-        0
-       ],
-       [
-        "m0+.6",
-        1
-       ]
-      ]
+      "flags": 1
      }
     ],
     [
      "row_boat",
-     3.0,
-     3.5,
+     2.9,
+     3.55,
      3.0,
      {
       "y": -0.34,
-      "still": true
+      "still": true,
+      "t": "S.S. EX"
      }
     ],
     [
@@ -125458,12 +126419,12 @@
       "path": [
        [
         0,
-        0.07,
+        0.05,
         1.3
        ],
        [
         4,
-        0.055,
+        0.035,
         1.0
        ]
       ]
@@ -125471,9 +126432,9 @@
     ],
     [
      "actor",
-     1.75,
-     2.55,
-     2.75,
+     1.95,
+     2.68,
+     3.0,
      {
       "who": "girlfriend",
       "keep": true,
@@ -125482,43 +126443,307 @@
        "bottom": "#3a2f6a"
       },
       "lead": 0.6,
-      "y": 0.1,
+      "y": -0.05,
       "seq": [
        {
         "t": 0,
         "pose": "hang",
         "mood": "angry",
-        "y": 0.75,
-        "T": 1.1
-       },
+        "y": 0.95,
+        "T": 1.5,
+        "do": "wall"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmspikes",
+   "desc": "close-up at the top of the wall: orange spikes pop out one by one in front of her face and he looks over the top",
+   "props": [
+    [
+     "plano",
+     1.8,
+     2.6,
+     0.5,
+     {
+      "focus": true,
+      "y": 2.3,
+      "pitch": 0.02,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.9
+        }
+       ],
+       [
+        "m0+.5",
+        {
+         "d": 5.2
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1,
+      "bridge": 1,
+      "gate": 1,
+      "ang": 1,
+      "cord": false,
+      "wall": 1,
+      "flags": 1,
+      "spikes": [
+       [
+        "m0-.12",
+        0
+       ],
+       [
+        "m0+.45",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.95,
+     2.68,
+     2.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "y": 0.95,
+      "seq": [
        {
-        "t": "m0+.1",
+        "t": 0,
         "pose": "hang",
-        "mood": "shock"
+        "mood": "smug",
+        "do": "wall"
        },
        {
-        "t": "m1",
+        "t": "m0",
+        "pose": "hang",
+        "mood": "shock",
+        "do": "wall"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.6,
+     1.5,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 1.75,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "evil"
+       },
+       {
+        "t": "m0",
+        "pose": "laugh",
+        "mood": "evil"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmfall",
+   "desc": "the moat: his ex falls backwards off the wall with her arms up and makes a huge splash",
+   "props": [
+    [
+     "plano",
+     1.35,
+     3.0,
+     0.35,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.08,
+      "d": 8.4,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "y": 0.7,
+         "d": 7.6,
+         "pitch": 0.2
+        }
+       ],
+       [
+        1.1,
+        {
+         "d": 7.0
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1,
+      "bridge": 1,
+      "gate": 1,
+      "ang": 1,
+      "cord": false,
+      "wall": 1,
+      "flags": 1,
+      "spikes": 1
+     }
+    ],
+    [
+     "actor",
+     1.95,
+     2.95,
+     0.5,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "y": 1.0,
+      "seq": [
+       {
+        "t": 0,
         "pose": "panic",
         "mood": "shock",
         "to": [
-         1.6,
+         1.35,
          3.5
         ],
-        "y": -1.0,
-        "ry": 0.6,
-        "T": 0.5
+        "y": -1.2,
+        "T": 0.55
        }
       ]
      }
     ],
     [
      "splash_ring",
-     1.6,
+     1.35,
      3.5,
      0,
      {
       "y": -0.3,
-      "at": "m1+.42"
+      "at": 0.45
+     }
+    ],
+    [
+     "wake",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        1.35,
+        3.5
+       ],
+       [
+        3,
+        1.35,
+        3.5
+       ]
+      ],
+      "n": 22,
+      "from": 0.5
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        0.12,
+        1.0
+       ],
+       [
+        1.6,
+        0.075,
+        1.0
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -0.07,
+        1
+       ],
+       [
+        1.6,
+        -0.02,
+        1
+       ]
+      ],
+      "ph": 2
      }
     ]
    ]
@@ -125541,21 +126766,29 @@
    "props": [
     [
      "plano",
-     1.1,
+     1.3,
      3.0,
      0.35,
      {
       "focus": true,
       "y": 1.35,
       "pitch": 0.12,
-      "d": 10,
+      "d": 9.6,
       "depth": 90,
       "via": [
        [
-        "m0+1",
+        "m0",
         {
-         "d": 9.0,
-         "x": 0.8
+         "d": 8.8,
+         "x": 1.2
+        }
+       ],
+       [
+        "m0+1.2",
+        {
+         "d": 8.2,
+         "x": 1.05,
+         "y": 1.45
         }
        ]
       ]
@@ -125572,7 +126805,9 @@
       "bridge": 1,
       "gate": 1,
       "ang": 1,
+      "cord": false,
       "wall": 1,
+      "flags": 1,
       "spikes": 1
      }
     ],
@@ -125643,7 +126878,8 @@
          3.43
         ],
         "T": 2.8,
-        "ry": 0.5
+        "ry": 0.5,
+        "do": "ride"
        }
       ]
      }
@@ -125682,7 +126918,7 @@
    "walls": false,
    "fore": false,
    "name": "xmwait",
-   "desc": "the house: the moat, the drawbridge and the wall light up in gold one after the other",
+   "desc": "the house at sunset: the moat, the drawbridge and the wall light up in gold one after the other",
    "props": [
     [
      "plano",
@@ -125692,14 +126928,14 @@
      {
       "focus": true,
       "y": 1.0,
-      "pitch": 0.34,
-      "d": 20,
+      "pitch": 0.32,
+      "d": 19,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 21,
+         "d": 20,
          "ry": 0.35
         }
        ],
@@ -125707,14 +126943,14 @@
         "m1",
         {
          "ry": 0.1,
-         "d": 20
+         "d": 19
         }
        ],
        [
         "m2+.6",
         {
          "ry": -0.2,
-         "d": 22
+         "d": 20
         }
        ]
       ]
@@ -125731,7 +126967,9 @@
       "bridge": 1,
       "gate": 1,
       "ang": 1,
+      "cord": false,
       "wall": 1,
+      "flags": 1,
       "spikes": 1,
       "hot": {
        "moat": "m0",
@@ -125796,34 +127034,25 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "xmcastle",
-   "desc": "the house from the front: four stone towers with blue roofs and flags come up at the corners, it is a castle",
+   "name": "xmhuh",
+   "desc": "close-up of him looking over the wall at sunset, very confused, he looks to both sides",
    "props": [
     [
      "plano",
-     0,
-     0,
-     -0.12,
+     1.3,
+     1.9,
+     0.25,
      {
       "focus": true,
-      "y": 1.8,
-      "pitch": 0.26,
-      "d": 23,
+      "y": 2.75,
+      "pitch": 0.0,
+      "d": 5.6,
       "depth": 90,
       "via": [
        [
-        "m1",
+        1.3,
         {
-         "y": 2.2,
-         "d": 24,
-         "ry": 0.12
-        }
-       ],
-       [
-        "m1+1.5",
-        {
-         "d": 22,
-         "ry": 0.25
+         "d": 4.8
         }
        ]
       ]
@@ -125840,15 +127069,101 @@
       "bridge": 1,
       "gate": 1,
       "ang": 1,
+      "cord": false,
       "wall": 1,
+      "flags": 0,
+      "spikes": 0
+     }
+    ],
+    [
+     "actor",
+     1.35,
+     1.6,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 1.75,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look_around",
+        "mood": "confused"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmcastle",
+   "desc": "the house from the front at sunset: four stone towers with blue roofs and flags shoot up at the corners, it is a castle, fireworks behind it",
+   "props": [
+    [
+     "plano",
+     0,
+     0,
+     -0.12,
+     {
+      "focus": true,
+      "y": 1.9,
+      "pitch": 0.18,
+      "d": 19,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "y": 2.2,
+         "d": 23,
+         "ry": 0.05
+        }
+       ],
+       [
+        "m0+2.2",
+        {
+         "d": 20.5,
+         "ry": 0.25
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "hoodie": "flag",
+      "conc": 1,
+      "lv": 1,
+      "bridge": 1,
+      "gate": 1,
+      "ang": 1,
+      "cord": false,
+      "wall": 1,
+      "flags": 1,
       "spikes": 1,
       "towers": [
        [
-        "m1-.4",
+        "m0-.4",
         0
        ],
        [
-        "m1+.45",
+        "m0+.3",
         1
        ]
       ]
@@ -125861,8 +127176,8 @@
      0,
      {
       "text": "CASTLE",
-      "at": "m1",
-      "dur": 2.2,
+      "at": "m0",
+      "dur": 2.4,
       "up": 0.24
      }
     ],
@@ -125875,16 +127190,12 @@
       "who": "hero",
       "keep": true,
       "y": 1.8,
+      "hat": "crown",
       "seq": [
        {
         "t": 0,
-        "pose": "shrug",
-        "mood": "confused"
-       },
-       {
-        "t": "m1",
         "pose": "cheer",
-        "mood": "shock"
+        "mood": "happy"
        }
       ]
      }
@@ -125946,30 +127257,30 @@
    "walls": false,
    "fore": false,
    "name": "xmend",
-   "desc": "the castle: he looks over the wall with his arms crossed, his ex waits outside with a sign that says I JUST WANT MY HOODIE",
+   "desc": "the castle at sunset: he looks over the wall with a crown and his arms crossed, his ex waits outside, the drawbridge starts to go down",
    "props": [
     [
      "plano",
-     0.15,
+     0.3,
      2.6,
      0.45,
      {
       "focus": true,
-      "y": 1.8,
-      "pitch": 0.12,
-      "d": 13.4,
+      "y": 2.75,
+      "pitch": 0.08,
+      "d": 15.5,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 12.4
+         "d": 14.6
         }
        ],
        [
-        "m0+1.6",
+        "m0+1.0",
         {
-         "d": 11.6,
+         "d": 14.0,
          "ry": 0.5
         }
        ]
@@ -125982,21 +127293,15 @@
      0,
      0,
      {
+      "hoodie": "flag",
       "conc": 1,
       "lv": 1,
       "bridge": 1,
       "gate": 1,
-      "ang": [
-       [
-        "m0",
-        1
-       ],
-       [
-        "m0+1.6",
-        0.6
-       ]
-      ],
+      "ang": 1,
+      "cord": false,
       "wall": 1,
+      "flags": 1,
       "spikes": 1,
       "towers": 1
      }
@@ -126010,25 +127315,21 @@
       "who": "hero",
       "keep": true,
       "y": 1.8,
+      "hat": "crown",
       "seq": [
        {
         "t": 0,
         "pose": "cross_arms",
         "mood": "smug"
-       },
-       {
-        "t": "m0+.3",
-        "pose": "cross_arms",
-        "mood": "love"
        }
       ]
      }
     ],
     [
      "actor",
-     0.1,
-     5.3,
-     0.6,
+     0.3,
+     5.2,
+     1.2,
      {
       "who": "girlfriend",
       "keep": true,
@@ -126040,37 +127341,8 @@
       "seq": [
        {
         "t": 0,
-        "pose": "stand",
+        "pose": "stare",
         "mood": "bored"
-       }
-      ]
-     }
-    ],
-    [
-     "panel",
-     1.2,
-     5.1,
-     0.5,
-     {
-      "y": 0.95,
-      "w": 1.15,
-      "h": 0.72,
-      "r": 0.04,
-      "bg": "#fff8e4",
-      "frame": "#a8703c",
-      "legs": 0.65,
-      "lines": [
-       {
-        "t": "I JUST WANT",
-        "y": 0.32,
-        "s": 0.24,
-        "c": "#1d1d22"
-       },
-       {
-        "t": "MY HOODIE",
-        "y": 0.68,
-        "s": 0.28,
-        "c": "#d6262e"
        }
       ]
      }
@@ -126090,6 +127362,153 @@
        [
         4,
         0.13,
+        1
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "xmhood",
+   "desc": "close-up of his ex outside the castle, shouting at the top of the wall with her arms open, and he looks shocked with a crown and starts to lower the drawbridge",
+   "props": [
+    [
+     "plano",
+     0.8,
+     4.0,
+     0.36,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": -0.03,
+      "d": 9.4,
+      "depth": 90,
+      "via": [
+       [
+        1.4,
+        {
+         "d": 8.4,
+         "y": 1.75
+        }
+       ],
+       [
+        2.8,
+        {
+         "d": 9.4,
+         "y": 1.8
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "moat_home",
+     0,
+     0,
+     0,
+     {
+      "conc": 1,
+      "lv": 1,
+      "bridge": 1,
+      "gate": 1,
+      "ang": [
+       [
+        1.2,
+        1
+       ],
+       [
+        2.6,
+        0.62
+       ]
+      ],
+      "cord": false,
+      "wall": 1,
+      "flags": 1,
+      "spikes": 1,
+      "towers": 1,
+      "hoodie": "flag"
+     }
+    ],
+    [
+     "actor",
+     1.4,
+     1.6,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 1.8,
+      "hat": "crown",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": 0.9,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     5.2,
+     0.75,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#3a2f6a"
+      },
+      "lead": 0.6,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "scream",
+        "mood": "angry",
+        "talk": true
+       },
+       {
+        "t": 1.3,
+        "pose": "shrug",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "moat_gator",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        0.06,
+        1
+       ],
+       [
+        4,
+        0.09,
         1
        ]
       ]

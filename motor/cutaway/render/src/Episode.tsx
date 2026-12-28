@@ -9,6 +9,7 @@ import React from "react";
 import { CameraMotionBlur } from "@remotion/motion-blur";
 import { SpeechCtx, SpeakerCtx, TurnCtx, turnAt, mouthAt, visemeAt, NoTitlesCtx } from "./Speech";
 import { setViseme } from "./ClaySpeech";
+import { BUZZ, hushes } from "./Tipsy";
 import { VOICE } from "./Natural";
 import { AbsoluteFill, Freeze, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { noise2D } from "@remotion/noise";
@@ -330,6 +331,9 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
   // forma de la boca del sonido que suena: medida en la voz (26-12-2026, lips.track) o, en las vistas previas viejas, por la letra (19-12-2026)
   if (p.mouth) setViseme(p.mouth[frame] ?? ".", p.mouth[frame - 1] ?? "."); else setViseme(visemeAt(words, frame));
   VOICE.now = frame / p.fps; VOICE.list = p.accents ?? null; VOICE.turns = React.useMemo(() => p.scenes.flatMap((s) => ((s as { turns?: { from: number; who: string }[] }).turns ?? [{ from: s.start, who: "main" }]).map((x) => ({ at: x.from / p.fps, who: x.who }))), [p.scenes, p.fps]);
+  // cómo va el protagonista (fumado, borracho…), cuándo le da el hipo y cuánto lleva callada la voz (Tipsy.ts, 28-12-2026)
+  const hics = React.useMemo(() => p.scenes.flatMap((s) => (s as { hics?: number[] }).hics ?? []), [p.scenes]), hush = React.useMemo(() => hushes(p.mouth, words, p.fps), [p.mouth, words, p.fps]);
+  { const s = p.scenes.find((x) => frame >= x.start && frame < x.start + x.frames) as { buzz?: string } | undefined, q = hush.find(([a, b]) => frame >= a && frame < b); Object.assign(BUZZ, { state: s?.buzz ?? null, now: frame / p.fps, hics, quiet: q ? [(frame - q[0]) / p.fps, (q[1] - q[0]) / p.fps] : [-1, 0] }); }
   return (
     <SpeechCtx.Provider value={p.mouth ? p.voiceLevel?.[frame] ?? 0 : mouthAt(words, frame, p.voiceLevel?.[frame])}>
     <SpeakerCtx.Provider value={speakerAt(p.scenes, frame)}>

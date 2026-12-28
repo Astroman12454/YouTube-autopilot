@@ -16,6 +16,7 @@ import { LIE, NOD_AT, SIT_DROP_G, WHOLE, at, chinUp, crossArms, handTo, legs, li
 import { has } from "./upgrades";
 import type { BodyParts } from "./Body";
 import { setEyeAct, type EyeAct } from "./ClayEyes";
+import { buzzOf, feelOf, type Buzz } from "./Tipsy";
 
 type Arm = BodyParts["LA"];
 type V3 = [number, number, number];
@@ -34,7 +35,7 @@ export const HIP = S([0.345, 0.075, 0.06], [1, 0.12, -0.28], "fist", 1.16), HANG
 /** Para el mapache: el bolsillo de la sudadera, con las manos dentro. */
 const POUCH = S([0.2, 0.15, 0.24], [1, -0.35, -0.35], "fist");
 
-type Stance = { a: Spot; b: Spot; yaw?: number; lean?: number; tilt?: number; hip?: number; /** movimiento propio: devuelve cuánto se suma a cada mano */ go?: (h: H, u: number) => { a?: V3; b?: V3 } };
+type Stance = { a: Spot; b: Spot; yaw?: number; lean?: number; tilt?: number; hip?: number; /** la cara, hacia la mano que gesticula (rad) */ face?: number; /** movimiento propio: devuelve cuánto se suma a cada mano */ go?: (h: H, u: number) => { a?: V3; b?: V3 } };
 const st = (a: Spot, b: Spot, o: Partial<Stance> = {}): Stance => ({ a, b, ...o });
 const STANCES: Record<string, Stance> = {
   hip: st(HIP, HANG, { hip: 1, yaw: 0.24 }), hip2: st(HIP, BENT, { hip: 1, yaw: 0.24 }), hips: st(HIP, HIP, { hip: 0.6, yaw: 0.12, lean: -0.03 }), chest: st(HIP, HIP, { hip: 0.3, lean: -0.1 }),
@@ -48,6 +49,13 @@ const STANCES: Record<string, Stance> = {
   rub: st(S([0.03, 0.44, 0.34], [1, -0.55, -0.1], "flat"), S([0.03, 0.44, 0.34], [1, -0.55, -0.1], "flat"), { lean: 0.09, tilt: -0.07, yaw: 0.2, go: (h) => { const z = 0.055 * Math.sin(h.t * 9.5); return { a: [0.02, 0.4 * z, z], b: [0.02, -0.4 * z, -z] }; } }),
   scratch: st(HIP, S([0.3, 1.16, -0.02], [1, 0.1, 0.1], "claw"), { hip: 0.9, tilt: 0.1, yaw: 0.15, go: (h) => ({ b: [0.03 * Math.sin(h.t * 17), 0.012 * Math.sin(h.t * 34), 0] }) }),
   neck: st(HANG, S([0.2, 0.82, -0.2], [1, 0.25, 0.1], "flat"), { hip: 0.9, tilt: 0.09, yaw: 0.2, go: (h) => ({ b: [0.025 * Math.sin(h.t * 7), 0, 0] }) }),
+  // FUMADO, BORRACHO Y DE RESACA (28-12-2026, Tipsy.ts). Se mira la mano, que nunca la había visto así; se frota la tripa, que tiene hambre
+  whoa: st(HANG, S([0.52, 0.72, 0.44], [0.9, -0.9, 0.05], "open"), { hip: 0.7, tilt: 0.04, lean: -0.04, face: 0.42, go: (h) => ({ b: [0.05 * Math.sin(h.t * 1.5), 0.035 * Math.sin(h.t * 1.1 + 1), 0.03 * Math.sin(h.t * 1.9)] }) }),
+  belly: st(S([0.05, 0.13, 0.3], [1, -0.2, -0.25], "flat"), S([0.02, 0.24, 0.32], [1, -0.4, -0.15], "flat"), { hip: 0.4, lean: -0.06, tilt: 0.06, go: (h) => { const a = h.t * 3.1; return { a: [0.045 * Math.cos(a), 0.035 * Math.sin(a), 0], b: [-0.045 * Math.cos(a), -0.035 * Math.sin(a), 0] }; } }),
+  // el dedo en alto que no para quieto: «lemme tell you something»; los brazos, dos fideos
+  wise: st(HIP, S([0.62, 0.9, 0.3], [0.9, -0.9, -0.1], "one"), { hip: 0.9, yaw: 0.1, tilt: 0.05, go: (h) => { const a = h.t * 2.6; return { b: [0.055 * Math.sin(a), 0.045 * Math.cos(a * 0.8) - 0.06 * Math.max(0, Math.sin(h.t * 0.9)), 0.03 * Math.sin(a * 1.3)] }; } }),
+  noodle: st(LIMP, LIMP, { lean: 0.15, hip: 0.5, go: (h) => ({ a: [0.06 * Math.sin(h.t * 1.9), 0, 0.06 * Math.sin(h.t * 1.4)], b: [-0.06 * Math.sin(h.t * 1.9 - 0.5), 0, 0.06 * Math.sin(h.t * 1.4 + 0.7)] }) }),
+  temples: st(S([0.33, 0.94, 0.17], [1, 0.02, 0.05], "flat"), S([0.33, 0.94, 0.17], [1, 0.02, 0.05], "flat"), { lean: 0.1, hip: 0.2, go: (h) => { const y = 0.012 * Math.sin(h.t * 2.2); return { a: [0, y, y], b: [0, -y, -y] }; } }),
 };
 /** Dónde quedan las manos con los brazos cruzados (= Gestures.crossArms), para entrar y salir de ellos sin saltos. */
 const CROSS = { a: S([-0.16, 0.437, 0.29], [0.9, -0.6, 0.3], "grip"), b: S([-0.16, 0.317, 0.36], [0.9, -0.6, 0.3], "grip") };
@@ -57,6 +65,9 @@ export const MOOD_STANCES: Record<string, string[]> = {
   angry: ["fists", "hips", "crossed"], sad: ["limp", "elbow", "clasp"], cry: ["limp", "elbow"], bored: ["limp", "pockets", "hip"], scared: ["nails", "fidget"], shock: ["fidget", "nails", "elbow"],
   confused: ["scratch", "hip2", "neck"], disgust: ["hip", "elbow", "crossed"], evil: ["rub", "hips", "crossed"], stoned: ["limp", "pockets"],
 };
+/** …y a quien va fumado, borracho o de resaca, si no le pasa nada fuerte (asustado o furioso, la de ese ánimo). */
+export const BUZZ_STANCES: Record<Buzz, string[]> = { stoned: ["whoa", "limp", "belly", "pockets"], drunk: ["wise", "noodle", "belly", "hip2"], hungover: ["temples", "limp", "elbow"] };
+const EASY = new Set(["soft", "glad", "sleepy"]);
 export const STANCE_S = 3.1;   // s que dura una postura antes de pasar a la siguiente
 
 const put = (A: Arm, sd: number, p: Spot, k: number, d?: V3) => {
@@ -91,7 +102,7 @@ const tied = (p: H["p"] & Extra) => !!(p.ride || p.pole || p.sign || p.lights ||
 const alone = (h: H) => h.p.pair === undefined && Math.abs(h.p.turn ?? 0) < 0.05 && !h.p.heading;
 
 function pick(h: H, seed: number, win: number): Stance | "crossed" {
-  const L = MOOD_STANCES[h.mood] ?? MOOD_STANCES.neutral, n = L.length, k = L[(Math.floor(hash(seed, 11) * n) + win) % n]; if (k === "crossed") return "crossed"; const s = STANCES[k] ?? STANCES.hip2;
+  const bz = buzzOf(h.p as never), L = bz && EASY.has(feelOf(h.mood)) ? BUZZ_STANCES[bz] : MOOD_STANCES[h.mood] ?? MOOD_STANCES.neutral, n = L.length, k = L[(Math.floor(hash(seed, 11) * n) + win) % n]; if (k === "crossed") return "crossed"; const s = STANCES[k] ?? STANCES.hip2;
   if (extra(h).rocco && (k === "pockets" || k === "pocket" || k === "belt")) return { ...s, a: POUCH, b: s.b === HANG ? HANG : POUCH };   // la sudadera tiene bolsillo delante
   return s;
 }
@@ -104,8 +115,9 @@ function stanceNow(h: H) {
 }
 /** Cuerpo de la postura (antes de plantar los pies): cadera, giro y tronco. Devuelve cuánto se echa la cadera. */
 export function attitudeBody(h: H): { dx: number; dy: number; bend: number; side: number } | null {
-  if (!has("cel_look") || busy(h)) return null; const { sd, now, u, was } = stanceNow(h), a = now === "crossed" ? { hip: 0.7, yaw: 0.12, lean: -0.05, tilt: 0 } : now, b = was === null ? a : was === "crossed" ? { hip: 0.7, yaw: 0.12, lean: -0.05, tilt: 0 } : was, k = Math.min(1, h.e), f = (n: "hip" | "yaw" | "lean" | "tilt") => mix(b[n] ?? 0, a[n] ?? 0, u) * k;
+  if (!has("cel_look") || busy(h)) return null; const { sd, now, u, was } = stanceNow(h), a = now === "crossed" ? { hip: 0.7, yaw: 0.12, lean: -0.05, tilt: 0, face: 0 } : now, b = was === null ? a : was === "crossed" ? { hip: 0.7, yaw: 0.12, lean: -0.05, tilt: 0, face: 0 } : was, k = Math.min(1, h.e), f = (n: "hip" | "yaw" | "lean" | "tilt" | "face") => mix(b[n] ?? 0, a[n] ?? 0, u) * k;
   const { q } = h, shift = f("hip"); if (alone(h)) { const w = h.p.holds ? 0.4 : 1; q.body.rotation.y += -sd * w * f("yaw"); q.head.rotation.y += sd * 0.6 * w * f("yaw"); }
+  if (a.face || b.face) q.head.rotation.y -= sd * f("face");   // se mira la mano
   q.torso.rotation.x += f("lean"); q.head.rotation.x -= 0.7 * f("lean"); q.head.rotation.z += sd * f("tilt"); q.torso.rotation.z += sd * 0.055 * shift; q.head.rotation.z -= sd * 0.05 * shift;
   return { dx: -sd * -0.075 * shift, dy: 0.012 * shift, bend: 0.3 * k, side: sd };   // la mano que descansa va del lado que carga el peso; la otra rodilla, floja
 }

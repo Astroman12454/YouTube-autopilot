@@ -7,6 +7,7 @@
  *  Todo es función pura de la fase. */
 import * as THREE from "three";
 import { has } from "./upgrades";
+import { gaitMood } from "./Tipsy";
 
 export const WALK_K = 6.0, RUN_K = 3.5;   // radianes del ciclo por metro
 export const WALK_BETA = 0.56, RUN_BETA = 0.3;   // parte del ciclo que cada pie está en el suelo (corriendo, menos de la mitad: hay vuelo)
@@ -27,21 +28,23 @@ export const WALKS: Record<string, Partial<Step>> = {
   sad: { v: 0.72, k: 1.12, lift: 0.32, dip: 0.02, bend: 0.045, strike: -0.04, tip: 0, roll: 0.05 },   // arrastra los pies
   scared: { v: 0.8, k: 1.55, lift: 0.75, dip: 0.02, bend: 0.1, strike: 0.2, toes: 0.3, tip: 0, roll: 0.01, wide: -0.03 },   // de puntillas, pasitos cortos
   stoned: { v: 0.8, k: 0.88, lift: 1.3, dip: 0.05, bend: 0.02, strike: -0.4, tip: 0.5, roll: 0.09, wide: 0.02 },
+  drunk: { v: 0.85, k: 0.96, lift: 1.6, dip: 0.065, bend: 0.03, strike: -0.2, tip: 0.2, roll: 0.13, wide: 0.075 },   // con los pies abiertos, para no caerse, y el cuerpo que se va entero al pie que pisa
+  hungover: { v: 0.66, k: 1.15, lift: 0.3, dip: 0.02, bend: 0.06, strike: -0.03, tip: 0, roll: 0.05 },
   evil: { v: 0.8, k: 0.98, lift: 1.7, dip: 0.03, bend: 0.075, strike: 0.15, toes: 0.25, tip: 0.6, roll: 0.03 },   // acechando
 };
 export const RUNS: Record<string, Partial<Step>> = {
   neutral: {}, happy: { k: 0.86, lift: 1.05, air: 1.7, roll: 0.05 }, scared: { v: 1.08, k: 1.24, lift: 1.12, air: 0.8 }, angry: { v: 1.05, k: 1.04, lift: 1.05, air: 0.75, wide: 0.04 }, sad: { v: 0.78, k: 1.08, lift: 0.6, air: 0.6, roll: 0.05 },
-  smug: { v: 0.8, k: 1.02, lift: 0.72, air: 1.05, roll: 0.04 }, stoned: { v: 0.88, k: 0.9, lift: 0.95, air: 1.4, roll: 0.08 }, evil: { v: 0.95, k: 1.25, lift: 1.15, air: 0.6 },   // a pasitos rápidos, encogido, con lo que sea entre manos
+  smug: { v: 0.8, k: 1.02, lift: 0.72, air: 1.05, roll: 0.04 }, stoned: { v: 0.88, k: 0.9, lift: 0.95, air: 1.4, roll: 0.08 }, drunk: { v: 0.96, k: 0.94, lift: 1.12, air: 1.1, roll: 0.11, wide: 0.06 }, hungover: { v: 0.75, k: 1.1, lift: 0.55, air: 0.5, roll: 0.05 }, evil: { v: 0.95, k: 1.25, lift: 1.15, air: 0.6 },   // a pasitos rápidos, encogido, con lo que sea entre manos
 };
 const AS: Record<string, string> = { love: "happy", cry: "sad", bored: "sad", shock: "scared", disgust: "angry", confused: "neutral" };
 /** El paso de este ánimo (el del guion, no el de cada palabra: la zancada no cambia a mitad de camino). */
-export function stepOf(p: { pose?: string; mood?: string; mood0?: string; gait?: string; left?: number }): Step {
-  if (!has("clean_frame") || p.gait) return PLAIN; const m = p.mood0 ?? p.mood ?? "neutral", T = p.pose === "run" || p.pose === "fall" ? RUNS : WALKS, k = m in T ? m : AS[m] ?? "neutral", b = braking(p), s = { ...PLAIN, ...T[k] }; return b ? { ...s, brake: b, air: s.air * (1 - b), lift: s.lift * (1 - 0.6 * b) } : s;
+export function stepOf(p: { pose?: string; mood?: string; mood0?: string; gait?: string; left?: number; state?: string }): Step {
+  if (!has("clean_frame") || p.gait) return PLAIN; const m = gaitMood(p as never), T = p.pose === "run" || p.pose === "fall" ? RUNS : WALKS, k = m in T ? m : AS[m] ?? "neutral", b = braking(p), s = { ...PLAIN, ...T[k] }; return b ? { ...s, brake: b, air: s.air * (1 - b), lift: s.lift * (1 - 0.6 * b) } : s;
 }
 const FALL = 0.07, FALL_N = 4;   // la caída del cuerpo sobre el pie que pisa dura ± esto (en ciclos: dos fotogramas a paso normal)
 /** UN PASEO ESCRITO A MANO (`seq`, 27-12-2026): de un punto a otro en `T` segundos. Iba a velocidad constante, arrancaba y se clavaba en seco, y si había prisa daba el doble de pasos en vez de zancadas largas. `first`/`last`:
  *  antes o después está parado (arranca, frena). Devuelve por dónde va (0–1) y lo que necesita el andar (`dist`, `gaitK`, `left`). */
-export function stroll(D: number, T: number, v: number, p: { pose?: string; mood?: string }, first: boolean, last: boolean) {
+export function stroll(D: number, T: number, v: number, p: { pose?: string; mood?: string; state?: string }, first: boolean, last: boolean) {
   const run = p.pose === "run", st = stepOf(p), r0 = first ? Math.min(0.22, T * 0.25) : 0, r1 = last ? Math.min(run ? STOP_RUN : STOP_WALK, T * 0.3) : 0, top = D / Math.max(0.05, T - (r0 + r1) / 2), u = Math.min(T, Math.max(0, v));
   const s = u < r0 ? (top * u * u) / (2 * r0) : u > T - r1 ? D - (top * (T - u) ** 2) / (2 * r1) : top * (u - r0 / 2), gaitK = st.k * Math.min(run ? 1.9 : 1.5, Math.max(run ? 0.8 : 0.7, Math.sqrt(((run ? 3.4 : 1.3) * st.v) / Math.max(0.2, top))));
   return { w: D > 0 ? s / D : u / T, dist: s * gaitK, gaitK, left: last && run ? T - v : undefined };

@@ -39,6 +39,7 @@ def _strong(x: np.ndarray) -> float:
 
 
 LONG = 1.9   # s, lo más que dura el sonido de un gesto
+HIC_GAIN, BUBBLE_S = 0.34, 0.98   # el hipo, y lo que tarda en romperse la pompa que echa (= Tipsy.tipsyPass)
 
 
 def _real(name: str, seed: int, synth: np.ndarray) -> np.ndarray:
@@ -240,6 +241,14 @@ def voice_hits(dur: float, start: float, per: float, key: float) -> list[float]:
 def pop(seed: int) -> np.ndarray:
     from . import piece_sounds
     return piece_sounds.pop(seed)
+
+
+@recorded("hic")
+def hic(seed: int) -> np.ndarray:
+    """¡Hic!: una bocanada que se corta en seco (28-12-2026). Sin grabación, un pitido de garganta que sube."""
+    n = int(0.17 * S.SR); t = np.arange(n) / S.SR; f = 210 + 190 * (t / 0.17) ** 0.6; p = 2 * np.pi * np.cumsum(f) / S.SR
+    x = (np.sin(p) + 0.5 * np.sin(2 * p) + 0.3 * np.sin(5 * p) + 0.25 * np.random.default_rng(seed).normal(size=n)) * np.clip(t / 0.012, 0, 1) * np.clip((0.17 - t) / 0.008, 0, 1)
+    return 0.9 * x / np.max(np.abs(x))
 
 
 def drill(seed: int) -> np.ndarray:
@@ -556,4 +565,10 @@ def place(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[float, 
                     break
                 S._place(buf, snore(7900 + si * 11 + n), start + at, 0.17)
                 done.append((round(start + at, 2), "snore"))
+    for n, t in enumerate(scene.get("hics") or []):   # borracho: el hipo, en las pausas de la voz, y la pompa que se rompe (buzz.py, Tipsy.ts)
+        S._place(buf, hic(8300 + si * 7 + n), t, HIC_GAIN)
+        done.append((round(t, 2), "hic"))
+        if t + BUBBLE_S < start + total:
+            S._place(buf, pop(8400 + si * 7 + n), t + BUBBLE_S, 0.07)
+            done.append((round(t + BUBBLE_S, 2), "pop"))
     return done

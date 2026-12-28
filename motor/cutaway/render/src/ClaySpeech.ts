@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { buzzOf, hicNow, hicPop, lopsided, tipsyMouth } from "./Tipsy";
 
 /** La textura de la cara se curva también delante de la barba. Su radio
  * exterior al hablar es 306 mm + el desplazamiento del mentón (hasta 37 mm).
@@ -65,12 +66,15 @@ function lipPath(c: CanvasRenderingContext2D, w: number, top: number, bot: numbe
   c.beginPath(); if (round > 0.7) { c.ellipse(0, (bot - top) / 2, w, (top + bot) / 2, 0, 0, 2 * Math.PI); return; }
   const x = w * (0.94 - 0.3 * round); c.moveTo(-w, corner); c.bezierCurveTo(-x, -top * 1.34, x, -top * 1.34, w, corner); c.bezierCurveTo(x * 0.96, bot * 1.36, -x * 0.96, bot * 1.36, -w, corner); c.closePath();
 }
-export function drawLips(c: CanvasRenderingContext2D, profile: Mouth, amount: number, mood: string) {
+export function drawLips(c: CanvasRenderingContext2D, profile: Mouth, amount: number, mood: string, p?: { bt: number; fx?: number; mood: string }, t = 0) {
+  const bz = p && buzzOf(p as never);
   const wide = BY_GESTURE ? THREE.MathUtils.smoothstep(amount, 0.66, 0.96) : 0;   // un grito, una carcajada o un bostezo abren más que hablar
   const base = lipShape(profile, amount), beard = profile === "beard", lip = BY_GESTURE || !base.height ? null : lipNow(amount), shut = !base.height || (!BY_GESTURE && !lip);
   const W0 = beard ? 35 : 28, y = shut ? base.y : lip ? (beard ? 189 : 204) : base.y - 7 * wide, width = shut ? base.width : lip ? W0 * lip.w : base.width * (1 + 0.22 * wide), height = shut ? 0 : lip ? Math.max(4, TALL[profile] * lip.h * (0.64 + 0.36 * lip.force)) : Math.max(4, base.height * (1 + 0.42 * wide));
   const up = UPS.has(mood), down = DOWNS.has(mood), round = lip ? lip.round : 0.35, corner = (up ? -5 : down ? 6 : 0) * (1 - round), top = height * (0.7 + 0.3 * round), bot = height * (1.2 - 0.2 * round);
   c.save(); c.translate(128, y); c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = INKY; c.lineWidth = 6;
+  if (bz && (shut || (bz === "drunk" && hicPop(hicNow(p as never)) > 0.5))) { if (!beard) { c.beginPath(); c.moveTo(0, 168 - y); c.lineTo(0, -4); c.stroke(); } tipsyMouth(c, beard, { ...p!, mood } as never, t, bz); c.restore(); return; }   // fumado, borracho o de resaca
+  if (bz) c.rotate(lopsided(t, Math.round((p!.fx ?? 0.5) * 97), bz));   // y al hablar se le tuerce
   if (profile === "muzzle") { c.beginPath(); c.moveTo(0, 168 - y); c.lineTo(0, shut ? 0 : -top); c.stroke(); }
   if (shut) {
     if (VISEME === "m" && MEASURED && amount > 0 && amount < 0.004 && !BY_GESTURE) pressed(c, W0, mood); else closedMouth(c, mood, base.width, profile);

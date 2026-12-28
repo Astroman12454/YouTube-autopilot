@@ -1,3 +1,4 @@
+import { BUZZ } from "./Tipsy";
 import { useAs } from "./Tools";
 import { seatNamed } from "./Seats";
 import { carried, foodInMind } from "./FoodProps";
@@ -282,7 +283,7 @@ const person3d = (gr: Record<string, unknown>[], bt: number, grAll?: Record<stri
   const both = !grAll && gr.find((x) => x !== g0 && x.type === "mascot" && TOGETHER.has(String(x.pose))), g = both ? { ...g0, pose: both.pose } : g0;   // Earl en 3D por defecto en escenarios 3D (Luis, 11-12-2026)
   const mv = g.move as [number, number] | undefined, md = (g.move_s as number) ?? 1.6, k = Math.min(1, Math.max(0, bt / md));
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) : ((g.x as number) ?? 0.5);
-  return { nth: g._nth as number | undefined, vs: g._vs as number | undefined, fx, pose: useAs((g.pose as string) ?? "stand", g.prop as string | undefined), mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? (g._prop as string | undefined) ?? ({ drink: (g._mind as string | undefined) ?? "water", eat: tasteOf(grAll ?? gr, g), throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash", write: "notepad", hammer: "hammer" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
+  return { nth: g._nth as number | undefined, vs: g._vs as number | undefined, fx, pose: useAs((g.pose as string) ?? "stand", g.prop as string | undefined), mood: (g.mood as string) ?? "smug", state: (g.state as string | undefined) ?? (g._other ? undefined : BUZZ.state ?? undefined), hics: g._other ? undefined : true /* fumado o borracho (Tipsy.ts): lo dice la historia, o el guion a mano */, prop: (g.prop as string | undefined) ?? (g._prop as string | undefined) ?? ({ drink: (g._mind as string | undefined) ?? "water", eat: tasteOf(grAll ?? gr, g), throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash", write: "notepad", hammer: "hammer" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
     does: g.does as string | undefined, path: g.path as [number, number][] | undefined, dur: g.move_s as number | undefined, fixed: !!mv, evenly: (grAll ?? gr).filter((x) => x.type === "mascot" && (x.pose === "walk" || x.pose === "run")).length > 1 || undefined,
     take: g.take as string | undefined, belly: g.belly as number | [number, number] | undefined, hat: g.hat as string | undefined, think: g.think as string | undefined, ride: g.ride as string | undefined, scale: typeof g.scale === "number" ? g.scale : undefined, up: typeof g.up === "number" ? g.up : undefined, lights: !!g.lights, pole: !!g.pole, holds: !!g.holds, dir: typeof g.dir === "number" ? g.dir : undefined, sign: g.sign as string | undefined,
     pov: !!g.pov, sides: g.sides as { left: string; right: string; talk?: string } | undefined, glance: g.glance as string | undefined,
@@ -318,7 +319,7 @@ const person3d2 = (gr: Record<string, unknown>[], bt: number) => {
   // con una reacción extrema del protagonista (take) el acompañante reacciona a eso antes que a la pose (19-12-2026)
   const tk = hero?.take ? String(hero.take) : "";
   const r = tk ? (REACT_TAKE[tk] ?? ["recoil", "shock"]) : REACT[String(hero?.pose ?? "")];
-  return person3d(gr.filter((x) => isCast(x.who)).map((x) => ({ ...x, who: "earl", look: "3d", listen: hero?.cues,   // asiente en los golpes de la frase del protagonista
+  return person3d(gr.filter((x) => isCast(x.who)).map((x) => ({ ...x, who: "earl", look: "3d", _other: true, listen: hero?.cues,   // asiente en los golpes de la frase del protagonista
     ...(TOGETHER.has(String(hero?.pose)) ? { pose: hero!.pose, mood: x.mood ?? "happy" } : x.pose === undefined && r ? { pose: r[0], mood: x.mood ?? r[1] } : {}) })), TOGETHER.has(String(hero?.pose)) ? bt : x0(gr, bt), gr);
 };
 const REACT_TAKE: Record<string, [string, string]> = { heart_eyes: ["facepalm", "disgust"], money_eyes: ["shrug", "smug"], steam: ["recoil", "scared"], fire_ears: ["recoil", "shock"],
