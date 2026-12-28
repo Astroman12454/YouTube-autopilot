@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-28-sneaking-in-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b32219d566862e1b5b73bc0",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b32219d71989f398808b3b7",
+      "cover_s": 2.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b32219e71989f398808b510",
+      "cover_s": 2.5
+    }
+  },
+  "due_at": "2026-12-28T19:28:13.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798447514/mayday/episodes/2026-12-28-sneaking-in-01-en/6286af65478392662de7.mp4"
+}
