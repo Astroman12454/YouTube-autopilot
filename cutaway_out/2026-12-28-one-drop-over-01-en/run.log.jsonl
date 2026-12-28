@@ -1,0 +1,24 @@
+{"ts": "2026-12-27T23:36:40", "event": "episode_valid", "episode": "2026-12-28-one-drop-over-01-en", "scenes": 11, "words": 138}
+{"ts": "2026-12-27T23:36:40", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-27T23:36:41", "event": "voice_interactions_failed", "model": "gemini-3.8-flash-tts", "error": "Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 8h23m18s or upgrade your tier at https://aistudio.google.com/rate-limit.', 'code': 'too_many_requests'}}"}
+{"ts": "2026-12-27T23:36:41", "event": "voice_rate_limited", "model": "gemini-3.8-flash-tts", "wait_s": 61, "error": "interactions: Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 8h23m18s or upgrade your tier at ht"}
+{"ts": "2026-12-27T23:37:42", "event": "voice_interactions_failed", "model": "gemini-3.8-flash-tts", "error": "Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 8h22m17s or upgrade your tier at https://aistudio.google.com/rate-limit.', 'code': 'too_many_requests'}}"}
+{"ts": "2026-12-27T23:37:42", "event": "voice_model_exhausted", "model": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-27T23:37:42", "event": "voice_error", "model": "gemini-3.8-flash-tts", "error": "interactions: Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 8h22m17s or upgrade your tier at https://aistudio | generateContent: HTTP Error 429: Too Many Requests"}
+{"ts": "2026-12-27T23:38:01", "event": "voice_take", "who": "main", "lines": 2, "match": 1.0, "ok": true}
+{"ts": "2026-12-27T23:38:04", "event": "voice_dialogue", "turns": 3, "voices": {"cop": "Alnilam"}, "secondary_voice": null}
+{"ts": "2026-12-27T23:38:04", "event": "voice_better", "was": "gemini-3.8-flash-lite-tts", "now": "gemini-3.8-flash-lite-tts"}
+{"ts": "2026-12-27T23:38:04", "event": "voice_done", "engine": "gemini-3.8-flash-lite-tts", "reused": true}
+{"ts": "2026-12-27T23:38:04", "event": "voice_pauses", "before_s": 53.04, "after_s": 44.98, "removed_s": 8.06, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T23:38:04", "event": "voice_paced", "raw_s": 53.04, "tight_s": 44.98, "tempo": 1.0, "wps": 3.07}
+{"ts": "2026-12-27T23:38:10", "event": "subtitles_forced", "match": 1.0, "words": 138}
+{"ts": "2026-12-27T23:38:10", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-27T23:38:10", "event": "timeline", "method": "forced", "duration_s": 45.77, "cuts": [3.5, 7.7, 12.67, 15.83, 20.83, 26.03, 30.63, 34.3, 39.0, 41.9]}
+{"ts": "2026-12-27T23:38:11", "event": "mouth", "shapes": 14, "accents": 49}
+{"ts": "2026-12-27T23:38:12", "event": "comedy_music", "ok": true, "tunes": [[0.0, "ascensor"]], "stings": []}
+{"ts": "2026-12-27T23:38:13", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-27T23:58:17", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 0.7}
+{"ts": "2026-12-27T23:59:51", "event": "rehearsal", "seconds": 94.2, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 3.9}
+{"ts": "2026-12-28T00:01:09", "event": "repair", "checked": 20, "fixed": [], "seconds": 172.1}
+{"ts": "2026-12-28T00:01:27", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 137, "covered": 1, "worst_db": 4.1, "now_db": 6.9}, "far": [], "echo": ["hall"]}
+{"ts": "2026-12-28T00:02:44", "event": "qa", "passed": true, "problems": [], "warnings": ["color: quemado % 50 (bien: 0–24) de 1.5 a 3.5 s", "color: quemado % 43 (bien: 0–24) de 18.0 a 21.0 s", "color: quemado % 35 (bien: 0–24) de 31.5 a 33.0 s", "color: color 7 (bien: 12–99) de 14.0 a 16.0 s", "color: color 10 (bien: 12–99) de 18.0 a 19.0 s", "color: color 7 (bien: 12–99) de 19.5 a 22.5 s"], "motion": {"any_moving_pct": 98.8, "local_moving_pct": 96.9, "dead_pct": 1.2, "longest_dead_s": 0.17, "moving_area_pct": 15.9, "composition_change_s": 1.83, "hard_cuts": 12}, "color": {"claridad": 62.7, "contraste": 23.9, "negro %": 2.2, "quemado %": 4.1, "color": 19.9, "sombra": 17.5}, "duration_s": 45.77, "lufs": -14.1, "size_mb": 34.2, "flashes": [], "redrawn": []}

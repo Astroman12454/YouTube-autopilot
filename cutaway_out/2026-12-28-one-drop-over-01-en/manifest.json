@@ -1,0 +1,112 @@
+{
+  "episode_id": "2026-12-28-one-drop-over-01-en",
+  "title": "What If Your Shampoo Was One Drop Over?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-lite-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 45.77,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.5
+    },
+    {
+      "id": "s2",
+      "start_s": 3.5,
+      "seconds": 4.2
+    },
+    {
+      "id": "s3",
+      "start_s": 7.7,
+      "seconds": 4.97
+    },
+    {
+      "id": "s4",
+      "start_s": 12.67,
+      "seconds": 3.17
+    },
+    {
+      "id": "s5",
+      "start_s": 15.83,
+      "seconds": 5.0
+    },
+    {
+      "id": "s6",
+      "start_s": 20.83,
+      "seconds": 5.2
+    },
+    {
+      "id": "s7",
+      "start_s": 26.03,
+      "seconds": 4.6
+    },
+    {
+      "id": "s8",
+      "start_s": 30.63,
+      "seconds": 3.67
+    },
+    {
+      "id": "s9",
+      "start_s": 34.3,
+      "seconds": 4.7
+    },
+    {
+      "id": "s10",
+      "start_s": 39.0,
+      "seconds": 2.9
+    },
+    {
+      "id": "s11",
+      "start_s": 41.9,
+      "seconds": 3.87
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.45,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: quemado % 50 (bien: 0–24) de 1.5 a 3.5 s",
+      "color: quemado % 43 (bien: 0–24) de 18.0 a 21.0 s",
+      "color: quemado % 35 (bien: 0–24) de 31.5 a 33.0 s",
+      "color: color 7 (bien: 12–99) de 14.0 a 16.0 s",
+      "color: color 10 (bien: 12–99) de 18.0 a 19.0 s",
+      "color: color 7 (bien: 12–99) de 19.5 a 22.5 s"
+    ],
+    "motion": {
+      "any_moving_pct": 98.8,
+      "local_moving_pct": 96.9,
+      "dead_pct": 1.2,
+      "longest_dead_s": 0.17,
+      "moving_area_pct": 15.9,
+      "composition_change_s": 1.83,
+      "hard_cuts": 12
+    },
+    "color": {
+      "claridad": 62.7,
+      "contraste": 23.9,
+      "negro %": 2.2,
+      "quemado %": 4.1,
+      "color": 19.9,
+      "sombra": 17.5
+    },
+    "duration_s": 45.77,
+    "lufs": -14.1,
+    "size_mb": 34.2,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "11152b2b52b09d90e6aa3bc686cfa90b3837531c",
+  "audio_sync": {
+    "cuts": 10,
+    "on_beat_pct": 80.0,
+    "median_offset_ms": 62
+  }
+}
