@@ -1,0 +1,15 @@
+{"ts": "2026-12-28T08:07:57", "event": "episode_valid", "episode": "2026-12-28-last-slice-01-en", "scenes": 11, "words": 137}
+{"ts": "2026-12-28T08:07:57", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-28T08:07:57", "event": "voice_pauses", "before_s": 72.77, "after_s": 56.56, "removed_s": 16.21, "longest_gap_s": 0.46}
+{"ts": "2026-12-28T08:07:57", "event": "voice_paced", "raw_s": 72.77, "tight_s": 56.56, "tempo": 1.1, "wps": 2.66}
+{"ts": "2026-12-28T08:08:04", "event": "subtitles_forced", "match": 0.993, "words": 137}
+{"ts": "2026-12-28T08:08:04", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-28T08:08:04", "event": "timeline", "method": "forced", "duration_s": 52.3, "cuts": [3.5, 9.47, 13.5, 17.87, 21.17, 26.67, 31.57, 36.8, 41.2, 46.9]}
+{"ts": "2026-12-28T08:08:04", "event": "mouth", "shapes": 13, "accents": 48}
+{"ts": "2026-12-28T08:08:05", "event": "comedy_music", "ok": true, "tunes": [[0.0, "tango"]], "stings": []}
+{"ts": "2026-12-28T08:08:05", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-28T08:28:19", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 0.7}
+{"ts": "2026-12-28T08:30:50", "event": "rehearsal", "seconds": 151.5, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 6.8}
+{"ts": "2026-12-28T08:32:04", "event": "repair", "checked": 20, "fixed": [], "seconds": 225.2}
+{"ts": "2026-12-28T08:32:16", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 137, "covered": 8, "worst_db": 2.3, "now_db": 6.6}, "far": [], "echo": ["small"]}
+{"ts": "2026-12-28T08:34:26", "event": "qa", "passed": true, "problems": [], "warnings": ["color: claridad 94 (bien: 20–84) de 34.5 a 36.0 s", "color: quemado % 59 (bien: 0–24) de 12.5 a 13.5 s", "color: quemado % 37 (bien: 0–24) de 42.5 a 45.0 s", "color: quemado % 35 (bien: 0–24) de 48.0 a 49.5 s"], "motion": {"any_moving_pct": 98.0, "local_moving_pct": 94.3, "dead_pct": 2.0, "longest_dead_s": 0.17, "moving_area_pct": 15.9, "composition_change_s": 1.94, "hard_cuts": 12}, "color": {"claridad": 64.0, "contraste": 24.6, "negro %": 2.0, "quemado %": 1.7, "color": 21.8, "sombra": 9.5}, "duration_s": 52.3, "lufs": -14.2, "size_mb": 42.8, "flashes": [], "redrawn": []}

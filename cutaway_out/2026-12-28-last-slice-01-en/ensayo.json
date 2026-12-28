@@ -1,0 +1,18 @@
+{
+ "camera": {
+  "frames": 1569,
+  "still_pct": 6.8,
+  "longest_still_s": 1.33,
+  "longest_still_at": 1309,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 1.52
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "warnings": []
+}
