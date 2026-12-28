@@ -3,110 +3,115 @@
   "title": "What If Your Shampoo Was One Drop Over?",
   "part": 1,
   "brand": "ORYNAX",
-  "voice_engine": "gemini-3.8-flash-lite-tts",
+  "voice_engine": "gemini-3.8-flash-tts",
   "alignment": "forced",
   "alignment_match": 1.0,
-  "duration_s": 45.77,
+  "duration_s": 49.33,
   "scenes": [
     {
       "id": "s1",
       "start_s": 0.0,
-      "seconds": 3.5
+      "seconds": 4.47
     },
     {
       "id": "s2",
-      "start_s": 3.5,
-      "seconds": 4.2
+      "start_s": 4.47,
+      "seconds": 4.47
     },
     {
       "id": "s3",
-      "start_s": 7.7,
-      "seconds": 4.97
+      "start_s": 8.93,
+      "seconds": 5.97
     },
     {
       "id": "s4",
-      "start_s": 12.67,
-      "seconds": 3.17
+      "start_s": 14.9,
+      "seconds": 2.97
     },
     {
       "id": "s5",
-      "start_s": 15.83,
-      "seconds": 5.0
+      "start_s": 17.87,
+      "seconds": 5.43
     },
     {
       "id": "s6",
-      "start_s": 20.83,
-      "seconds": 5.2
+      "start_s": 23.3,
+      "seconds": 5.3
     },
     {
       "id": "s7",
-      "start_s": 26.03,
-      "seconds": 4.6
+      "start_s": 28.6,
+      "seconds": 4.8
     },
     {
       "id": "s8",
-      "start_s": 30.63,
-      "seconds": 3.67
+      "start_s": 33.4,
+      "seconds": 3.47
     },
     {
       "id": "s9",
-      "start_s": 34.3,
-      "seconds": 4.7
+      "start_s": 36.87,
+      "seconds": 4.9
     },
     {
       "id": "s10",
-      "start_s": 39.0,
-      "seconds": 2.9
+      "start_s": 41.77,
+      "seconds": 3.73
     },
     {
       "id": "s11",
-      "start_s": 41.9,
-      "seconds": 3.87
+      "start_s": 45.5,
+      "seconds": 3.83
     }
   ],
   "sources": [],
   "claims": [],
   "metadata": {},
   "synthetic_media": true,
-  "cover_s": 1.45,
+  "cover_s": 2.08,
   "qa": {
     "passed": true,
     "problems": [],
     "warnings": [
-      "color: quemado % 50 (bien: 0–24) de 1.5 a 3.5 s",
-      "color: quemado % 43 (bien: 0–24) de 18.0 a 21.0 s",
-      "color: quemado % 35 (bien: 0–24) de 31.5 a 33.0 s",
-      "color: color 7 (bien: 12–99) de 14.0 a 16.0 s",
-      "color: color 10 (bien: 12–99) de 18.0 a 19.0 s",
-      "color: color 7 (bien: 12–99) de 19.5 a 22.5 s"
+      "movimiento: cortes secos = 15 (objetivo <= 12)",
+      "color: negro % 41 (bien: 0–34) de 28.5 a 29.5 s",
+      "color: quemado % 50 (bien: 0–24) de 2.0 a 4.5 s",
+      "color: quemado % 51 (bien: 0–24) de 18.5 a 19.5 s",
+      "color: quemado % 44 (bien: 0–24) de 20.0 a 23.5 s",
+      "color: quemado % 32 (bien: 0–24) de 34.0 a 36.0 s",
+      "color: color 12 (bien: 12–99) de 14.0 a 15.0 s",
+      "color: color 7 (bien: 12–99) de 16.5 a 18.0 s",
+      "color: color 8 (bien: 12–99) de 18.5 a 19.5 s",
+      "color: color 10 (bien: 12–99) de 20.0 a 21.5 s",
+      "color: color 8 (bien: 12–99) de 22.0 a 25.0 s"
     ],
     "motion": {
-      "any_moving_pct": 98.8,
-      "local_moving_pct": 96.9,
-      "dead_pct": 1.2,
-      "longest_dead_s": 0.17,
-      "moving_area_pct": 15.9,
-      "composition_change_s": 1.83,
-      "hard_cuts": 12
+      "any_moving_pct": 97.4,
+      "local_moving_pct": 94.5,
+      "dead_pct": 2.6,
+      "longest_dead_s": 0.33,
+      "moving_area_pct": 15.3,
+      "composition_change_s": 1.97,
+      "hard_cuts": 15
     },
     "color": {
-      "claridad": 62.7,
-      "contraste": 23.9,
-      "negro %": 2.2,
+      "claridad": 61.8,
+      "contraste": 24.0,
+      "negro %": 2.4,
       "quemado %": 4.1,
-      "color": 19.9,
-      "sombra": 17.5
+      "color": 19.7,
+      "sombra": 18.1
     },
-    "duration_s": 45.77,
+    "duration_s": 49.33,
     "lufs": -14.1,
-    "size_mb": 34.2,
+    "size_mb": 36.1,
     "flashes": [],
     "redrawn": []
   },
-  "commit": "11152b2b52b09d90e6aa3bc686cfa90b3837531c",
+  "commit": "151376068cf43ea8a1781d869e460a2b0dd7574d",
   "audio_sync": {
     "cuts": 10,
-    "on_beat_pct": 80.0,
-    "median_offset_ms": 62
+    "on_beat_pct": 70.0,
+    "median_offset_ms": 69
   }
 }
