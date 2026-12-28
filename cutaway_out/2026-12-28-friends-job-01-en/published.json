@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-28-friends-job-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b321ecddb0813d082b96494",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b321ecec62895d0de5a1a4e",
+      "cover_s": 2.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b321ecf71989f3988078938",
+      "cover_s": 2.5
+    }
+  },
+  "due_at": "2026-12-28T16:58:13.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798446795/mayday/episodes/2026-12-28-friends-job-01-en/14db47ee5653d39fe6e7.mp4"
+}
