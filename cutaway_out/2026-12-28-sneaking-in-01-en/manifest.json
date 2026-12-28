@@ -1,0 +1,114 @@
+{
+  "episode_id": "2026-12-28-sneaking-in-01-en",
+  "title": "POV: You're Sneaking In At 4 AM On Zaza",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.994,
+  "duration_s": 56.73,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.17
+    },
+    {
+      "id": "s2",
+      "start_s": 4.17,
+      "seconds": 5.13
+    },
+    {
+      "id": "s3",
+      "start_s": 9.3,
+      "seconds": 5.0
+    },
+    {
+      "id": "s4",
+      "start_s": 14.3,
+      "seconds": 6.23
+    },
+    {
+      "id": "s5",
+      "start_s": 20.53,
+      "seconds": 4.2
+    },
+    {
+      "id": "s6",
+      "start_s": 24.73,
+      "seconds": 4.97
+    },
+    {
+      "id": "s7",
+      "start_s": 29.7,
+      "seconds": 3.6
+    },
+    {
+      "id": "s8",
+      "start_s": 33.3,
+      "seconds": 3.73
+    },
+    {
+      "id": "s9",
+      "start_s": 37.03,
+      "seconds": 7.67
+    },
+    {
+      "id": "s10",
+      "start_s": 44.7,
+      "seconds": 3.43
+    },
+    {
+      "id": "s11",
+      "start_s": 48.13,
+      "seconds": 5.0
+    },
+    {
+      "id": "s12",
+      "start_s": 53.13,
+      "seconds": 3.6
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 19 (objetivo <= 12)",
+      "color: claridad 17 (bien: 20–84) de 53.0 a 55.5 s",
+      "color: negro % 59 (bien: 0–34) de 53.0 a 56.5 s"
+    ],
+    "motion": {
+      "any_moving_pct": 95.3,
+      "local_moving_pct": 93.5,
+      "dead_pct": 4.7,
+      "longest_dead_s": 0.47,
+      "moving_area_pct": 15.0,
+      "composition_change_s": 1.72,
+      "hard_cuts": 19
+    },
+    "color": {
+      "claridad": 51.0,
+      "contraste": 20.8,
+      "negro %": 1.8,
+      "quemado %": 0.6,
+      "color": 31.9,
+      "sombra": 16.6
+    },
+    "duration_s": 56.73,
+    "lufs": -14.1,
+    "size_mb": 42.7,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "7d167511c93bccacfe4dd5f7d1aed4f426a50a0d",
+  "audio_sync": {
+    "cuts": 11,
+    "on_beat_pct": 81.8,
+    "median_offset_ms": 63
+  }
+}
