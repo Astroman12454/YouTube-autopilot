@@ -68,37 +68,36 @@
     "passed": true,
     "problems": [],
     "warnings": [
-      "movimiento: cortes secos = 14 (objetivo <= 12)",
-      "color: claridad 84 (bien: 20–84) de 31.5 a 32.5 s",
-      "color: quemado % 32 (bien: 0–24) de 2.0 a 3.0 s",
-      "color: quemado % 56 (bien: 0–24) de 31.5 a 33.5 s",
-      "color: color 7 (bien: 12–99) de 31.5 a 33.5 s",
-      "ensayo: el letrero «MATCHES» se corta por el borde (52 %) en 23.6 s «There's»"
+      "color: quemado % 39 (bien: 0–24) de 2.0 a 3.0 s",
+      "color: quemado % 35 (bien: 0–24) de 31.5 a 33.5 s",
+      "color: sombras grises de 29.5 a 31.5 s"
     ],
     "motion": {
-      "any_moving_pct": 97.8,
-      "local_moving_pct": 96.7,
-      "dead_pct": 2.2,
-      "longest_dead_s": 0.33,
-      "moving_area_pct": 12.8,
-      "composition_change_s": 1.82,
-      "hard_cuts": 14
+      "any_moving_pct": 99.9,
+      "local_moving_pct": 99.8,
+      "dead_pct": 0.1,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 17.2,
+      "composition_change_s": 1.99,
+      "hard_cuts": 10
     },
     "color": {
-      "claridad": 63.4,
-      "contraste": 19.9,
-      "negro %": 1.5,
-      "quemado %": 1.3,
-      "color": 33.7,
-      "sombra": 8.8
+      "claridad": 63.5,
+      "contraste": 21.1,
+      "negro %": 1.8,
+      "quemado %": 1.8,
+      "color": 33.3,
+      "sombra": 8.7
     },
     "duration_s": 41.87,
     "lufs": -14.0,
-    "size_mb": 30.8,
+    "size_mb": 36.1,
     "flashes": [],
-    "redrawn": []
+    "redrawn": [
+      21.77
+    ]
   },
-  "commit": "a79cd8096674923d838f60e0f0355a4489b46e62",
+  "commit": "11152b2b52b09d90e6aa3bc686cfa90b3837531c",
   "audio_sync": {
     "cuts": 9,
     "on_beat_pct": 77.8,

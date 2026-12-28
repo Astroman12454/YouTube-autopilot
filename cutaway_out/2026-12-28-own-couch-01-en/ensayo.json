@@ -7,21 +7,12 @@
   "jumps": [],
   "rolls": [],
   "lens": [],
-  "median_px": 1.52
+  "median_px": 1.44
  },
  "bodies": [],
  "faces": [],
  "pops": [],
  "unseen": [],
- "texts": [
-  [
-   708,
-   "MATCHES",
-   52,
-   0.4
-  ]
- ],
- "warnings": [
-  "ensayo: el letrero «MATCHES» se corta por el borde (52 %) en 23.6 s «There's»"
- ]
+ "texts": [],
+ "warnings": []
 }
