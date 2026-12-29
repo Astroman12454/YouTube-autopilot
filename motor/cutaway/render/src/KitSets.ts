@@ -56,6 +56,9 @@ import * as PM26 from "./Pieces26";
 import * as PM27 from "./Pieces27";
 import * as PM28 from "./Pieces28";
 import * as PM29 from "./Pieces29";
+import * as PM30 from "./Pieces30";
+import * as PM31 from "./Pieces31";
+import * as PM32 from "./Pieces32";
 import { buildSeat } from "./Seats";
 import { stunt } from "./Stunts";
 import { menuBoard, menuFor, menuSize } from "./Boards";
@@ -2212,6 +2215,39 @@ export const PROPS: Record<string, PropFn> = {
   cctv_wall(A, k, x, z, ry, o) { PM29.cctvWall(k, own(k, x, z, ry, o)); void A; },
   lake_dock(A, k, x, z, ry, o) { PM29.lakeDock(k, own(k, x, z, ry, o), o); void A; },
   fold_seat(A, k, x, z, ry, o) { PM29.foldSeat(k, own(k, x, z, ry, o), o); void A; },
+  hot_plate(A, k, x, z, ry, o) { const g = own(k, x, z, ry, o); PM30.hotPlate(k, g, o); void A; },
+  boil_glass(A, k, x, z, ry, o) { const g = own(k, x, z, ry, o); PM30.boilGlass(k, g, o); void A; },
+  air_table(A, k, x, z, ry, o) { const g = own(k, x, z, ry, o); PM30.airTable(k, g, o); void A; },
+  city_under(A, k, x, z, ry, o) { const g = own(k, x, z, ry, o); PM30.cityUnder(k, g, o); void A; },
+  sky_window(A, k, x, z, ry, o) { const g = own(k, x, z, ry, o); PM30.skyWindow(k, g, o); void A; },
+  boss_desk(A, k, x, z, ry, o) { const g = own(k, x, z, ry, o); PM30.bossDesk(k, g, o); void A; },
+  desk_phone(A, k, x, z, ry, o) { const g = own(k, x, z, ry, o); PM30.deskPhone(k, g, o); void A; },
+  desk_drawer(A, k, x, z, ry, o) { const g = own(k, x, z, ry, o); PM30.deskDrawer(k, g, o); void A; },
+  boat_trailer(A, k, x, z, ry, o) { const g = own(k, x, z, ry, o); PM30.boatTrailer(k, g, o); void A; },
+  stock_board(A, k, x, z, ry, o) { const g = own(k, x, z, ry, o); PM30.stockBoard(k, g, o); void A; },
+  boss_portrait(A, k, x, z, ry, o) { const g = own(k, x, z, ry, o); PM30.bossPortrait(k, g, o); void A; },
+  pillow_pile(A, k, x, z, ry, o) { PM31.pillowPile(k, own(k, x, z, ry, o), o); void A; },
+  truck_home(A, k, x, z, ry, o) { PM31.truckHome(k, own(k, x, z, ry, o), o); void A; },
+  one_drawer(A, k, x, z, ry, o) { PM31.oneDrawer(k, own(k, x, z, ry, o), o); void A; },
+  fancy_pool(A, k, x, z, ry, o) { PM31.fancyPool(k, own(k, x, z, ry, o), o); void A; },
+  truck_bed(A, k, x, z, ry, o) { PM31.truckBed(k, own(k, x, z, ry, o), o); void A; },
+  new_locks(A, k, x, z, ry, o) { PM31.newLocks(k, own(k, x, z, ry, o), o); void A; },
+  blister(A, k, x, z, ry, o) { PM31.blister(k, own(k, x, z, ry, o), o); void A; },
+  cal87(A, k, x, z, ry, o) { PM31.cal87(k, own(k, x, z, ry, o), o); void A; },
+  big_weights(A, k, x, z, ry, o) { PM31.bigWeights(k, own(k, x, z, ry, o), o); void A; },
+  casket_top(A, k, x, z, ry, o) { PM32.casketTop(k, own(k, x, z, ry, o), o); void A; },
+  casket_side(A, k, x, z, ry, o) { PM32.casketSide(k, own(k, x, z, ry, o), o); void A; },
+  funeral_app(A, k, x, z, ry, o) { PM32.funeralApp(k, own(k, x, z, ry, o), o); void A; },
+  gold_litter(A, k, x, z, ry, o) { PM32.goldLitter(k, own(k, x, z, ry, o), o); void A; },
+  big_pyramid(A, k, x, z, ry, o) { PM32.bigPyramid(k, own(k, x, z, ry, o), o); void A; },
+  tomb_wall(A, k, x, z, ry, o) { PM32.tombWall(k, own(k, x, z, ry, o), o); void A; },
+  stone_door(A, k, x, z, ry, o) { PM32.stoneDoor(k, own(k, x, z, ry, o), o); void A; },
+  dark_eyes(A, k, x, z, ry, o) { PM32.darkEyes(k, own(k, x, z, ry, o), o); void A; },
+  dm_phone(A, k, x, z, ry, o) { PM32.dmPhone(k, own(k, x, z, ry, o), o); void A; },
+  jewel_box(A, k, x, z, ry, o) { PM32.jewelBox(k, own(k, x, z, ry, o), o); void A; },
+  chapel_doors(A, k, x, z, ry, o) { PM32.chapelDoors(k, own(k, x, z, ry, o), o); void A; },
+  wrist_watch(A, k, x, z, ry, o) { PM32.wristWatch(k, own(k, x, z, ry, o)); void A; },
+  black_out(A, k, x, z, ry, o) { PM32.blackOut(k, own(k, x, z, ry, o), o); void A; },
   bowl_lanes(A, k, x, z, ry, o) { PM29.bowlLanes(k, own(k, x, z, ry, o), o); void A; },
   name_tag(A, k, x, z, ry, o) { PM29.nameTag(k, own(k, x, z, ry, o), o); void A; },
   chin_bits(A, k, x, z, ry, o) { PM29.chinBits(k, own(k, x, z, ry, o), o); void A; },

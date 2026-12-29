@@ -1022,6 +1022,87 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
         return [("roll_hard", f("roll", 0.0), 0.42, f("hit", 1.0)), ("strike", f("hit", 1.0), 0.6), ("clatter", f("hit", 1.0) + 0.02, 0.7), ("cheer", f("hit", 1.0) + 0.1, 0.3, None)] if g("hit") is not None else [("roll_hard", 0.2, 0.14, 1.2), ("clatter", 1.3, 0.16)]
     if kind == "rods_up":
         return [("horn", 0.12, 0.42), ("horn", 0.42, 0.42)]
+    # las seis réplicas del 29-12-2026 (Pieces30.ts, Pieces31.ts y Pieces32.ts)
+    grows = lambda n, d=None: [float(q[0]) for p, q in zip(g(n) or [], (g(n) or [])[1:]) if q[1] > p[1]] if isinstance(g(n), list) else ([] if d is None else d)
+    if kind == "hot_plate":
+        if g("steam") == 0:
+            return [("pop", max(0.0, float(g("go")[4])), 0.7), ("clang", max(0.0, float(g("go")[4])) + 0.35, 0.4)] if isinstance(g("go"), list) and len(g("go")) > 4 and not isinstance(g("go")[4], str) else []
+        out = [("sizzle", 0.0, 0.34 if g("glow") is None or g("glow") == 0 else 0.5, None)]; out += [("flame", max(0.0, t), 0.6) for t in grows("glow")[:1]]
+        return out + ([("fire", 0.0, 0.3, None)] if g("flame") is not None else [])
+    if kind == "boil_glass":
+        t = f("boil", 0.0); return [("clink", 0.05, 0.3), ("sizzle", max(0.0, t), 0.5, None), ("water", max(0.0, t), 0.4, None)]
+    if kind == "air_table":
+        return [("rotor", 0.0, 0.34, None)]
+    if kind == "city_under":
+        return []
+    if kind == "sky_window":
+        return []
+    if kind == "boss_desk":
+        return [("ring_clock", f("ring", 0.0) + 0.05, 0.6), ("rattle", f("ring", 0.0), 0.2, f("ring", 0.0) + 0.9)] if g("ring") is not None else []
+    if kind == "desk_phone":
+        return [("ring_clock", f("ring", 0.0) + 0.05, 0.6)] if g("ring") is not None else []
+    if kind == "desk_drawer":
+        return [("slide_open", 0.02, 0.6), ("bells", 0.36, 0.34), ("sparkle", 0.42, 0.45)]
+    if kind == "boat_trailer":
+        return [("diesel", 0.0, 0.3, 0.6), ("clunk", 0.45, 0.45), ("horn", 0.55, 0.3)] if isinstance(g("roll"), list) else [("gulls", 0.0, 0.14, None)]
+    if kind == "stock_board":
+        t = f("at", 0.0); return [("whistle_up", max(0.0, t), 0.5), ("cash", max(0.0, t) + 0.55, 0.5)]
+    if kind == "boss_portrait":
+        return [("sparkle", 0.15, 0.4)]
+    if kind == "pillow_pile":
+        n, T = int(f("n", 40)), f("T", 1.2); return [("flop", f("at", 0.0) + 0.24 + T * i / 9, 0.3 + 0.05 * (i % 3)) for i in range(10)] if g("at") is not None and n else []
+    if kind == "truck_home":
+        out = [("crash" if n == "slab" else "wood_crash" if n in ("walls", "up", "wl", "wr", "top") else "slam", max(0.0, t) + 0.12, 0.5) for n in ("slab", "walls", "roof", "up", "shoes", "balc", "wl", "wr", "top") for t in grows(n)]
+        return sorted(out, key=lambda c: c[1])[:8] + [("jingle", max(0.0, t), 0.3) for t in grows("lights")[:1]] + [("flop", max(0.0, t) + 0.1 * i, 0.4) for t in grows("pil") for i in range(4)]
+    if kind == "one_drawer":
+        return [("slide_open", max(0.0, t), 0.5) for t in grows("open", [0.05])[:1]]
+    if kind == "fancy_pool":
+        return [("water", 0.0, 0.5, None), ("splash", 0.1, 0.36)]
+    if kind == "truck_bed":
+        return [("crickets", 0.0, 0.3, None)]
+    if kind == "new_locks":
+        return [("clunk", f("at", 0.0) + 0.04 + 0.17 * i, 0.55) for i in range(4)]
+    if kind == "blister":
+        if g("zip"):
+            return [("wrong", 0.12, 0.3)]
+        return [("crumple", 0.05, 0.34)] + [("rip", max(0.0, t), 0.75) for t in grows("open")[:1]] + ([("clink", max(0.0, f("tooth", 0.0)), 0.6), ("boing", max(0.0, f("tooth", 0.0)) + 0.05, 0.4)] if g("tooth") is not None and f("tooth", 0.0) >= 0 else []) + ([("rattle", f("shake", 0.0), 0.34, f("shake", 0.0) + 0.9)] if g("shake") is not None else [])
+    if kind == "cal87":
+        return []
+    if kind == "big_weights":
+        return [("clang", 0.2, 0.24)]
+    if kind == "casket_top":
+        return []
+    if kind == "casket_side":
+        return [("creak", 0.05, 0.3)]
+    if kind == "funeral_app":
+        return [("beep2", f("press", 0.0), 0.4), ("cash", f("press", 0.0) + 0.12, 0.65)] if g("press") is not None else [("sparkle", 0.6, 0.2)]
+    if kind == "gold_litter":
+        return [("step_gravel", 0.16 + 0.33 * i, 0.26) for i in range(6)]
+    if kind == "big_pyramid":
+        out = [("boing", max(0.0, f("kick", 0.0)), 0.3), ("crash", max(0.0, f("kick", 0.0)) + 0.02, 0.75), ("quake", max(0.0, f("kick", 0.0)) + 0.3, 0.4)] if g("kick") is not None else []
+        shut = [(float(p[0]), float(q[0])) for p, q in zip(g("open"), g("open")[1:]) if q[1] < p[1]] if isinstance(g("open"), list) else []
+        return out + [x for a, b in shut for x in (("scrape", max(0.0, a), 0.6, b), ("thud", b, 0.75))]
+    if kind == "tomb_wall":
+        return [] if g("dark") else [("fire", 0.0, 0.16, None)]
+    if kind == "stone_door":
+        r = g("shut"); return [("scrape", max(0.0, float(r[0][0])), 0.6, float(r[-1][0])), ("door_big", float(r[-1][0]), 0.8), ("quake", float(r[-1][0]) + 0.02, 0.3)] if isinstance(r, list) else []
+    if kind == "chapel_doors":
+        r = grows("open"); return [x for t in r[:1] for x in (("door_big", max(0.0, t - 0.4), 0.7), ("creak", max(0.0, t - 0.4), 0.3), ("bells", max(0.0, t - 0.15), 0.34))]
+    if kind == "wrist_watch":
+        return [("tick", 0.3, 0.5, None)]
+    if kind == "dark_eyes":
+        return [("pop", x, 0.3) for x in (0.35, 0.95, 1.1)]
+    if kind == "black_out":
+        return []
+    if kind == "dm_phone":
+        out = []
+        for m in (g("msgs") or []):
+            t = m.get("t", 0)
+            if isinstance(t, (int, float)) and t >= 0:
+                out += [("pop", float(t), 0.4)] if m.get("me") else [("ding", float(t), 0.4)]
+        return out + ([("power_down", f("gone", 0.0), 0.5)] if g("gone") is not None else []) + ([("beep2", 0.1, 0.34)] if g("big") else [])
+    if kind == "jewel_box":
+        return [("lid", 0.05, 0.4), ("sparkle", 0.2, 0.6)]
     if kind == "gator_crate":
         at = float(g("at", 0.6)); return [("rattle", 0.0, 0.26, at), ("wood_crash", at, 0.6), ("splash", at + 0.35, 0.5), ("splash", at + 0.62, 0.5)]
     if kind == "row_boat":

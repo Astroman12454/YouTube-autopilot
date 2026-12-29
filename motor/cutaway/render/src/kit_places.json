@@ -144127,26 +144127,29 @@
     ],
     [
      "plano",
-     0,
-     0.6,
+     -0.1,
+     0.9,
      0,
      {
       "focus": true,
-      "y": 1.55,
-      "pitch": 0.05,
-      "d": 14.54,
+      "y": 1.5,
+      "pitch": 0.03,
+      "d": 7.27,
       "depth": 90,
       "via": [
        [
-        "m0",
+        "m0-.25",
         {
-         "d": 13.27
+         "d": 13.9,
+         "x": 0,
+         "y": 1.55,
+         "z": 0.6
         }
        ],
        [
         "m1",
         {
-         "d": 12.01
+         "d": 12.8
         }
        ]
       ]
@@ -159197,6 +159200,11388 @@
         "m0",
         {
          "d": 3.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hpserve",
+   "desc": "a Tex-Mex restaurant: the waitress puts down a sizzling iron plate of fajitas and points at it, he looks at it with love, fork in hand",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "poster",
+        -1.25,
+        2.5,
+        0.9,
+        1.12,
+        -0.02,
+        {
+         "t": "TACO|TUESDAY",
+         "head": "#d6303a"
+        }
+       ],
+       [
+        "poster",
+        1.25,
+        2.5,
+        0.9,
+        1.12,
+        0.02,
+        {
+         "t": "HOT|PLATES",
+         "head": "#2f8f5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "cactus",
+     -2.0,
+     -2.3,
+     0,
+     {}
+    ],
+    [
+     "cactus",
+     2.05,
+     -2.35,
+     0,
+     {}
+    ],
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75
+     }
+    ],
+    [
+     "actor",
+     1.02,
+     -0.42,
+     -0.5,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "neutral",
+        "talk": true
+       }
+      ],
+      "dress": {
+       "cap": "#d6303a",
+       "apron": "#d6303a"
+      }
+     }
+    ],
+    [
+     "actor",
+     -0.12,
+     -0.62,
+     0.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "love",
+        "prop": "big_fork"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.3,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.1,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        0.9,
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hptouch",
+   "desc": "close-up of the iron plate sizzling: his paw comes down slowly and lands flat on the hot iron",
+   "props": [
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75,
+      "glow": [
+       [
+        "m0",
+        0
+       ],
+       [
+        "m0+.3",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": "m0-.12",
+        "pose": "stand",
+        "mood": "smug",
+        "paw": [
+         0.33,
+         0.93,
+         0.16
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.3,
+      "d": 3.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0-.1",
+        {
+         "d": 2.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hpholy",
+   "desc": "close-up of his face: eyes wide open, mouth open, his paw is stuck to the red-hot plate",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "poster",
+        -1.25,
+        2.5,
+        0.9,
+        1.12,
+        -0.02,
+        {
+         "t": "TACO|TUESDAY",
+         "head": "#d6303a"
+        }
+       ],
+       [
+        "poster",
+        1.25,
+        2.5,
+        0.9,
+        1.12,
+        0.02,
+        {
+         "t": "HOT|PLATES",
+         "head": "#2f8f5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "cactus",
+     -2.0,
+     -2.3,
+     0,
+     {}
+    ],
+    [
+     "cactus",
+     2.05,
+     -2.35,
+     0,
+     {}
+    ],
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75,
+      "glow": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock",
+        "paw": [
+         0.33,
+         0.93,
+         0.16
+        ],
+        "take": "jaw_drop"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.1,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hplooking",
+   "desc": "the waitress stands next to the table with her arms crossed and looks at him, he smiles at her with his paw on the hot plate, sweating",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "poster",
+        -1.25,
+        2.5,
+        0.9,
+        1.12,
+        -0.02,
+        {
+         "t": "TACO|TUESDAY",
+         "head": "#d6303a"
+        }
+       ],
+       [
+        "poster",
+        1.25,
+        2.5,
+        0.9,
+        1.12,
+        0.02,
+        {
+         "t": "HOT|PLATES",
+         "head": "#2f8f5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "cactus",
+     -2.0,
+     -2.3,
+     0,
+     {}
+    ],
+    [
+     "cactus",
+     2.05,
+     -2.35,
+     0,
+     {}
+    ],
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75,
+      "glow": 1
+     }
+    ],
+    [
+     "actor",
+     0.98,
+     -0.45,
+     -0.6,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "neutral"
+       }
+      ],
+      "dress": {
+       "cap": "#d6303a",
+       "apron": "#d6303a"
+      }
+     }
+    ],
+    [
+     "actor",
+     -0.2,
+     -0.62,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared",
+        "paw": [
+         -0.33,
+         0.93,
+         0.16,
+         -1
+        ]
+       },
+       {
+        "t": 0.35,
+        "pose": "stand",
+        "mood": "happy",
+        "paw": [
+         -0.33,
+         0.93,
+         0.16,
+         -1
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.3,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.32,
+      "pitch": 0.08,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        0.8,
+        {
+         "d": 4.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hpcant",
+   "desc": "close-up of the paw on the glowing red iron, it trembles and smokes",
+   "props": [
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75,
+      "glow": 1,
+      "flame": [
+       [
+        "m0",
+        0
+       ],
+       [
+        "m0+.3",
+        0.3
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "paw": [
+         0.33,
+         0.93,
+         0.16
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.12,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.3,
+      "d": 3.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hpokay",
+   "desc": "the waitress leans over the table and looks at him very closely",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "poster",
+        -1.25,
+        2.5,
+        0.9,
+        1.12,
+        -0.02,
+        {
+         "t": "TACO|TUESDAY",
+         "head": "#d6303a"
+        }
+       ],
+       [
+        "poster",
+        1.25,
+        2.5,
+        0.9,
+        1.12,
+        0.02,
+        {
+         "t": "HOT|PLATES",
+         "head": "#2f8f5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "cactus",
+     -2.0,
+     -2.3,
+     0,
+     {}
+    ],
+    [
+     "cactus",
+     2.05,
+     -2.35,
+     0,
+     {}
+    ],
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75,
+      "glow": 1
+     }
+    ],
+    [
+     "actor",
+     0.72,
+     -0.5,
+     -0.55,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused",
+        "talk": true
+       }
+      ],
+      "dress": {
+       "cap": "#d6303a",
+       "apron": "#d6303a"
+      }
+     }
+    ],
+    [
+     "actor",
+     -0.38,
+     -0.62,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "paw": [
+         -0.4,
+         0.93,
+         0.16,
+         -1
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.16,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.06,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        0.8,
+        {
+         "d": 3.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hpnever",
+   "desc": "close-up: he salutes with a huge fake smile while his other paw smokes on the plate",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "poster",
+        -1.25,
+        2.5,
+        0.9,
+        1.12,
+        -0.02,
+        {
+         "t": "TACO|TUESDAY",
+         "head": "#d6303a"
+        }
+       ],
+       [
+        "poster",
+        1.25,
+        2.5,
+        0.9,
+        1.12,
+        0.02,
+        {
+         "t": "HOT|PLATES",
+         "head": "#2f8f5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "cactus",
+     -2.0,
+     -2.3,
+     0,
+     {}
+    ],
+    [
+     "cactus",
+     2.05,
+     -2.35,
+     0,
+     {}
+    ],
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75,
+      "glow": 1,
+      "flame": 0.75,
+      "fx": -0.27
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared",
+        "paw": [
+         -0.33,
+         0.93,
+         0.16,
+         -1
+        ]
+       },
+       {
+        "t": 0.2,
+        "pose": "salute",
+        "mood": "happy",
+        "paw": [
+         -0.33,
+         0.93,
+         0.16,
+         -1
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.08,
+      "d": 3.8,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hpeye",
+   "desc": "extreme close-up of his face: a frozen smile and one eye that twitches, sweat runs down",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "poster",
+        -1.25,
+        2.5,
+        0.9,
+        1.12,
+        -0.02,
+        {
+         "t": "TACO|TUESDAY",
+         "head": "#d6303a"
+        }
+       ],
+       [
+        "poster",
+        1.25,
+        2.5,
+        0.9,
+        1.12,
+        0.02,
+        {
+         "t": "HOT|PLATES",
+         "head": "#2f8f5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "cactus",
+     -2.0,
+     -2.3,
+     0,
+     {}
+    ],
+    [
+     "cactus",
+     2.05,
+     -2.35,
+     0,
+     {}
+    ],
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75,
+      "glow": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "paw": [
+         0.33,
+         0.93,
+         0.16
+        ]
+       },
+       {
+        "t": 0.35,
+        "pose": "stand",
+        "mood": "scared",
+        "paw": [
+         0.33,
+         0.93,
+         0.16
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.02,
+      "d": 3.1,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 2.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hppaw",
+   "desc": "close-up of the paw on the plate: little flames come out of it",
+   "props": [
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75,
+      "glow": 1,
+      "flame": [
+       [
+        0,
+        0.4
+       ],
+       [
+        0.6,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared",
+        "paw": [
+         0.33,
+         0.93,
+         0.16
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.02,
+      "pitch": 0.26,
+      "d": 2.9,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 2.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hpalarm",
+   "desc": "the smoke detector on the wall goes off with a red light, smoke rises in front of it",
+   "props": [
+    [
+     "smoke_alarm",
+     0,
+     -2.9,
+     0,
+     {
+      "y": 2.2,
+      "s": 1.5
+     }
+    ],
+    [
+     "plano",
+     0,
+     -2.5,
+     0,
+     {
+      "focus": true,
+      "y": 2.2,
+      "pitch": -0.05,
+      "d": 3.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hpbday",
+   "desc": "four waiters run to the table with party hats, a cake and confetti, he does not understand anything, his paw is on the plate",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "poster",
+        -1.25,
+        2.5,
+        0.9,
+        1.12,
+        -0.02,
+        {
+         "t": "TACO|TUESDAY",
+         "head": "#d6303a"
+        }
+       ],
+       [
+        "poster",
+        1.25,
+        2.5,
+        0.9,
+        1.12,
+        0.02,
+        {
+         "t": "HOT|PLATES",
+         "head": "#2f8f5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "cactus",
+     -2.0,
+     -2.3,
+     0,
+     {}
+    ],
+    [
+     "cactus",
+     2.05,
+     -2.35,
+     0,
+     {}
+    ],
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75,
+      "glow": 1,
+      "flame": 0.8
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock",
+        "paw": [
+         0.33,
+         0.93,
+         0.16
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.5,
+     0.4,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "dress": {
+       "cap": "#d6303a",
+       "apron": "#d6303a"
+      },
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.98,
+     -0.5,
+     -0.4,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     -1.35,
+     0.2,
+     {
+      "who": "sister",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.65,
+     -1.35,
+     -0.2,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "confetti_rain",
+     0,
+     -0.5,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.07,
+      "d": 7.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.76
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hphat",
+   "desc": "a party hat lands on his head, everybody sings around him, he smiles with fear",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "poster",
+        -1.25,
+        2.5,
+        0.9,
+        1.12,
+        -0.02,
+        {
+         "t": "TACO|TUESDAY",
+         "head": "#d6303a"
+        }
+       ],
+       [
+        "poster",
+        1.25,
+        2.5,
+        0.9,
+        1.12,
+        0.02,
+        {
+         "t": "HOT|PLATES",
+         "head": "#2f8f5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "cactus",
+     -2.0,
+     -2.3,
+     0,
+     {}
+    ],
+    [
+     "cactus",
+     2.05,
+     -2.35,
+     0,
+     {}
+    ],
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75,
+      "glow": 1,
+      "flame": 0.8
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared",
+        "paw": [
+         0.33,
+         0.93,
+         0.16
+        ]
+       },
+       {
+        "t": "m0-.1",
+        "pose": "stand",
+        "mood": "happy",
+        "paw": [
+         0.33,
+         0.93,
+         0.16
+        ],
+        "hat": "party"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.6,
+     0.4,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ],
+      "dress": {
+       "cap": "#d6303a",
+       "apron": "#d6303a"
+      },
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.98,
+     -0.6,
+     -0.4,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "scream",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.06,
+      "d": 5.83,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.33
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hpblow",
+   "desc": "close-up: with the party hat on he blows on his own burning paw like a birthday candle and the flame goes out",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "poster",
+        -1.25,
+        2.5,
+        0.9,
+        1.12,
+        -0.02,
+        {
+         "t": "TACO|TUESDAY",
+         "head": "#d6303a"
+        }
+       ],
+       [
+        "poster",
+        1.25,
+        2.5,
+        0.9,
+        1.12,
+        0.02,
+        {
+         "t": "HOT|PLATES",
+         "head": "#2f8f5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "cactus",
+     -2.0,
+     -2.3,
+     0,
+     {}
+    ],
+    [
+     "cactus",
+     2.05,
+     -2.35,
+     0,
+     {}
+    ],
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75,
+      "glow": 1,
+      "flame": [
+       [
+        0,
+        1
+       ],
+       [
+        "m0",
+        1
+       ],
+       [
+        "m0+.15",
+        0.0
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "paw": [
+         0.33,
+         0.93,
+         0.16
+        ]
+       },
+       {
+        "t": "m0-.4",
+        "pose": "kiss",
+        "mood": "neutral",
+        "paw": [
+         0.33,
+         0.93,
+         0.16
+        ]
+       },
+       {
+        "t": "m0+.3",
+        "pose": "stand",
+        "mood": "scared",
+        "paw": [
+         0.33,
+         0.93,
+         0.16
+        ]
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.14,
+      "d": 3.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hpwater",
+   "desc": "the waitress arrives with a glass of ice water, he looks at it with hope",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "poster",
+        -1.25,
+        2.5,
+        0.9,
+        1.12,
+        -0.02,
+        {
+         "t": "TACO|TUESDAY",
+         "head": "#d6303a"
+        }
+       ],
+       [
+        "poster",
+        1.25,
+        2.5,
+        0.9,
+        1.12,
+        0.02,
+        {
+         "t": "HOT|PLATES",
+         "head": "#2f8f5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "cactus",
+     -2.0,
+     -2.3,
+     0,
+     {}
+    ],
+    [
+     "cactus",
+     2.05,
+     -2.35,
+     0,
+     {}
+    ],
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75,
+      "glow": 1
+     }
+    ],
+    [
+     "actor",
+     0.98,
+     -0.45,
+     -0.5,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy",
+        "prop": "ice_water"
+       }
+      ],
+      "dress": {
+       "cap": "#d6303a",
+       "apron": "#d6303a"
+      }
+     }
+    ],
+    [
+     "actor",
+     -0.25,
+     -0.62,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "love",
+        "paw": [
+         -0.33,
+         0.93,
+         0.16,
+         -1
+        ]
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0.3,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.32,
+      "pitch": 0.07,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hpboil",
+   "desc": "close-up of the glass next to his paw: the ice melts at once and the water boils with big bubbles, he watches it, defeated",
+   "props": [
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "actor",
+     -0.3,
+     -0.62,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       },
+       {
+        "t": 0.5,
+        "pose": "stand",
+        "mood": "cry"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "boil_glass",
+     0.42,
+     0.3,
+     0,
+     {
+      "y": 0.75,
+      "boil": "m0-.15"
+     }
+    ],
+    [
+     "plano",
+     0.08,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.28,
+      "pitch": 0.08,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hpcrowd",
+   "desc": "the whole restaurant stands around his table and films him with their phones, his paw is still on the red plate",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "poster",
+        -1.25,
+        2.5,
+        0.9,
+        1.12,
+        -0.02,
+        {
+         "t": "TACO|TUESDAY",
+         "head": "#d6303a"
+        }
+       ],
+       [
+        "poster",
+        1.25,
+        2.5,
+        0.9,
+        1.12,
+        0.02,
+        {
+         "t": "HOT|PLATES",
+         "head": "#2f8f5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "cactus",
+     -2.0,
+     -2.3,
+     0,
+     {}
+    ],
+    [
+     "cactus",
+     2.05,
+     -2.35,
+     0,
+     {}
+    ],
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75,
+      "glow": 1,
+      "flame": 0.7
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "paw": [
+         0.33,
+         0.93,
+         0.16
+        ]
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     -1.05,
+     -0.55,
+     0.4,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "shock",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.05,
+     -0.55,
+     -0.4,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     -1.3,
+     0.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     -1.35,
+     -0.2,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.6,
+     -1.2,
+     0.4,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.07,
+      "d": 7.3,
+      "depth": 90,
+      "via": [
+       [
+        0.9,
+        {
+         "d": 6.61
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hpmarsh",
+   "desc": "next to him a guy calmly roasts a marshmallow on the flame of his paw",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "poster",
+        -1.25,
+        2.5,
+        0.9,
+        1.12,
+        -0.02,
+        {
+         "t": "TACO|TUESDAY",
+         "head": "#d6303a"
+        }
+       ],
+       [
+        "poster",
+        1.25,
+        2.5,
+        0.9,
+        1.12,
+        0.02,
+        {
+         "t": "HOT|PLATES",
+         "head": "#2f8f5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "cactus",
+     -2.0,
+     -2.3,
+     0,
+     {}
+    ],
+    [
+     "cactus",
+     2.05,
+     -2.35,
+     0,
+     {}
+    ],
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75,
+      "glow": 1,
+      "flame": 1
+     }
+    ],
+    [
+     "actor",
+     -0.3,
+     -0.62,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored",
+        "paw": [
+         0.33,
+         0.93,
+         0.16
+        ]
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     1.0,
+     -0.3,
+     -0.95,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy",
+        "prop": "marsh_stick"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.3,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.1,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hpfire",
+   "desc": "two firefighters come into the restaurant with their red helmets, very serious",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "poster",
+        -1.25,
+        2.5,
+        0.9,
+        1.12,
+        -0.02,
+        {
+         "t": "TACO|TUESDAY",
+         "head": "#d6303a"
+        }
+       ],
+       [
+        "poster",
+        1.25,
+        2.5,
+        0.9,
+        1.12,
+        0.02,
+        {
+         "t": "HOT|PLATES",
+         "head": "#2f8f5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "cactus",
+     -2.0,
+     -2.3,
+     0,
+     {}
+    ],
+    [
+     "cactus",
+     2.05,
+     -2.35,
+     0,
+     {}
+    ],
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75,
+      "glow": 1,
+      "flame": 0.6
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.62,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "paw": [
+         -0.33,
+         0.93,
+         0.16,
+         1
+        ]
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -0.5,
+     -0.3,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "fire"
+     }
+    ],
+    [
+     "actor",
+     1.25,
+     -1.0,
+     -0.4,
+     {
+      "who": "doctor",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "fire"
+     }
+    ],
+    [
+     "plano",
+     0.3,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.06,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        0.8,
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hpsir",
+   "desc": "the firefighter points at the plate and talks to him very slowly",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "poster",
+        -1.25,
+        2.5,
+        0.9,
+        1.12,
+        -0.02,
+        {
+         "t": "TACO|TUESDAY",
+         "head": "#d6303a"
+        }
+       ],
+       [
+        "poster",
+        1.25,
+        2.5,
+        0.9,
+        1.12,
+        0.02,
+        {
+         "t": "HOT|PLATES",
+         "head": "#2f8f5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "cactus",
+     -2.0,
+     -2.3,
+     0,
+     {}
+    ],
+    [
+     "cactus",
+     2.05,
+     -2.35,
+     0,
+     {}
+    ],
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75,
+      "glow": 1,
+      "flame": 0.6
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     -0.62,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "paw": [
+         -0.33,
+         0.93,
+         0.16,
+         1
+        ]
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -0.5,
+     -0.35,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "neutral",
+        "talk": true
+       }
+      ],
+      "hat": "fire"
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.05,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        0.8,
+        {
+         "d": 4.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hpwhat",
+   "desc": "close-up: he looks to the side and whistles, as if there was no plate, his paw is on fire",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "poster",
+        -1.25,
+        2.5,
+        0.9,
+        1.12,
+        -0.02,
+        {
+         "t": "TACO|TUESDAY",
+         "head": "#d6303a"
+        }
+       ],
+       [
+        "poster",
+        1.25,
+        2.5,
+        0.9,
+        1.12,
+        0.02,
+        {
+         "t": "HOT|PLATES",
+         "head": "#2f8f5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "cactus",
+     -2.0,
+     -2.3,
+     0,
+     {}
+    ],
+    [
+     "cactus",
+     2.05,
+     -2.35,
+     0,
+     {}
+    ],
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75,
+      "glow": 1,
+      "flame": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug",
+        "paw": [
+         0.33,
+         0.93,
+         0.16
+        ],
+        "glance": "left"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.32,
+      "pitch": 0.09,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        0.5,
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f4bd7c",
+   "floor": "#b8623a",
+   "windows": false,
+   "name": "hppull",
+   "desc": "two firefighters pull him by the waist with all their strength, the whole table moves with him, the plate stays on his paw",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "poster",
+        -1.25,
+        2.5,
+        0.9,
+        1.12,
+        -0.02,
+        {
+         "t": "TACO|TUESDAY",
+         "head": "#d6303a"
+        }
+       ],
+       [
+        "poster",
+        1.25,
+        2.5,
+        0.9,
+        1.12,
+        0.02,
+        {
+         "t": "HOT|PLATES",
+         "head": "#2f8f5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "cactus",
+     -2.0,
+     -2.3,
+     0,
+     {}
+    ],
+    [
+     "cactus",
+     2.05,
+     -2.35,
+     0,
+     {}
+    ],
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#d6483a",
+      "d": 1.0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75,
+      "glow": 1,
+      "flame": 0.5
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -0.62,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared",
+        "paw": [
+         0.1,
+         0.93,
+         0.16
+        ]
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     -0.72,
+     -1.1,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pull",
+        "mood": "angry"
+       }
+      ],
+      "hat": "fire"
+     }
+    ],
+    [
+     "actor",
+     1.35,
+     -0.85,
+     -1.1,
+     {
+      "who": "doctor",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pull",
+        "mood": "angry"
+       }
+      ],
+      "hat": "fire"
+     }
+    ],
+    [
+     "plano",
+     0.45,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.07,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#86c070",
+   "floor": "#86c070",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "hplift",
+   "desc": "a red rescue helicopter flies over the city, the whole restaurant table hangs from four cables and he sits at it with his paw on the plate",
+   "props": [
+    [
+     "city_under",
+     0,
+     -2,
+     0,
+     {}
+    ],
+    [
+     "cloud_run",
+     0,
+     0,
+     -1,
+     {
+      "y": 7.4,
+      "v": 3,
+      "lines": false
+     }
+    ],
+    [
+     "air_table",
+     0,
+     0,
+     0,
+     {
+      "y": 6
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.05,
+     0,
+     {
+      "y": 6.76,
+      "glow": 0.8
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.6,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "paw": [
+         0.33,
+         6.94,
+         0.05
+        ]
+       }
+      ],
+      "legs": false,
+      "y": 6,
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 8.0,
+      "pitch": 0.1,
+      "d": 10.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0-.1",
+        {
+         "d": 11.6,
+         "y": 8.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#86c070",
+   "floor": "#86c070",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "hpeat",
+   "desc": "in the air, under the helicopter, he eats the last piece of the fajitas very calmly, clouds pass by",
+   "props": [
+    [
+     "city_under",
+     0,
+     -2,
+     0,
+     {}
+    ],
+    [
+     "cloud_run",
+     0,
+     0,
+     -1,
+     {
+      "y": 6.8,
+      "v": 3,
+      "lines": false
+     }
+    ],
+    [
+     "air_table",
+     0,
+     0,
+     0,
+     {
+      "y": 6
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.05,
+     0,
+     {
+      "y": 6.76,
+      "glow": 0.6,
+      "food": [
+       [
+        0,
+        0.5
+       ],
+       [
+        "m0+.2",
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.6,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "big_fork",
+        "paw": [
+         -0.33,
+         6.94,
+         0.05,
+         -1
+        ]
+       }
+      ],
+      "legs": false,
+      "y": 6,
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 7.4,
+      "pitch": 0.12,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#86c070",
+   "floor": "#86c070",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "hptip",
+   "desc": "he puts some green bills on the hanging table, very polite, and the wind takes them away",
+   "props": [
+    [
+     "city_under",
+     0,
+     -2,
+     0,
+     {}
+    ],
+    [
+     "cloud_run",
+     0,
+     0,
+     -1,
+     {
+      "y": 6.8,
+      "v": 3,
+      "lines": false
+     }
+    ],
+    [
+     "air_table",
+     0,
+     0,
+     0,
+     {
+      "y": 6
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.05,
+     0,
+     {
+      "y": 6.76,
+      "glow": 0.6,
+      "food": 0
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.6,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "smug",
+        "prop": "cash",
+        "paw": [
+         -0.33,
+         6.94,
+         0.05,
+         -1
+        ]
+       }
+      ],
+      "legs": false,
+      "y": 6,
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 7.4,
+      "pitch": 0.12,
+      "d": 4.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe8ea",
+   "floor": "#9fb8bc",
+   "windows": false,
+   "name": "hphosp",
+   "desc": "a hospital room: a doctor pulls the plate with both hands, he lies on the bed with the party hat on, the plate comes off with a pop",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        1.2,
+        2.7,
+        0.9,
+        1.1,
+        0,
+        {
+         "t": "DO NOT|TOUCH",
+         "head": "#4fb8c4"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "heart_monitor",
+     -1.35,
+     -1.1,
+     0.2,
+     {}
+    ],
+    [
+     "seat",
+     -0.35,
+     -0.75,
+     0.1,
+     {
+      "kind": "armchair"
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -0.55,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -0.2,
+     -0.7,
+     {
+      "who": "doctor",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pull",
+        "mood": "angry"
+       },
+       {
+        "t": "m0-.05",
+        "pose": "hold_up",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "hot_plate",
+     0.3,
+     0.15,
+     0,
+     {
+      "y": 0.95,
+      "steam": 0,
+      "food": 0,
+      "go": [
+       0.5,
+       3.2,
+       0,
+       0.4,
+       "m0-.05"
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.2,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.05,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe8ea",
+   "floor": "#9fb8bc",
+   "windows": false,
+   "name": "hpnurse",
+   "desc": "the door opens and the nurse walks in: it is the same waitress, with a nurse cap, she does not look surprised",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "clock",
+        -1.2,
+        2.9,
+        0.6,
+        0.6
+       ],
+       [
+        "poster",
+        1.2,
+        2.6,
+        0.9,
+        1.1,
+        0,
+        {
+         "t": "DO NOT|TOUCH",
+         "head": "#4fb8c4"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "heart_monitor",
+     -1.35,
+     -1.6,
+     0.2,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "dress": {
+       "cap": "#4fb8c4",
+       "apron": "#4fb8c4"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.03,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.9,
+         "y": 1.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe8ea",
+   "floor": "#9fb8bc",
+   "windows": false,
+   "name": "hpjobs",
+   "desc": "he looks at her with his mouth open from the armchair, she shrugs",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "clock",
+        -1.2,
+        2.9,
+        0.6,
+        0.6
+       ]
+      ]
+     }
+    ],
+    [
+     "seat",
+     -0.5,
+     -0.75,
+     0.1,
+     {
+      "kind": "armchair"
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.55,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.65,
+     -0.3,
+     -0.3,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "smug"
+       }
+      ],
+      "dress": {
+       "cap": "#4fb8c4",
+       "apron": "#4fb8c4"
+      }
+     }
+    ],
+    [
+     "plano",
+     0.020000000000000004,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.05,
+      "d": 5.7,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 5.24
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe8ea",
+   "floor": "#9fb8bc",
+   "windows": false,
+   "name": "hpagain",
+   "desc": "she puts a new sizzling plate on the hospital table in front of him",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "clock",
+        -1.2,
+        2.9,
+        0.6,
+        0.6
+       ]
+      ]
+     }
+    ],
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 1.9,
+      "c": "#cfd8e0",
+      "bare": 1,
+      "drop": 0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75
+     }
+    ],
+    [
+     "seat",
+     -0.35,
+     -0.85,
+     0.05,
+     {
+      "kind": "armchair"
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -0.62,
+     0.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.85,
+     -0.45,
+     -0.5,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy"
+       },
+       {
+        "t": 0.8,
+        "pose": "point",
+        "mood": "neutral"
+       }
+      ],
+      "dress": {
+       "cap": "#4fb8c4",
+       "apron": "#4fb8c4"
+      }
+     }
+    ],
+    [
+     "plano",
+     0.2,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.09,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe8ea",
+   "floor": "#9fb8bc",
+   "windows": false,
+   "name": "hploop",
+   "desc": "close-up: he looks at the plate, looks at us, and his paw slowly goes down towards the hot iron",
+   "props": [
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 1.9,
+      "c": "#cfd8e0",
+      "bare": 1,
+      "drop": 0
+     }
+    ],
+    [
+     "hot_plate",
+     0,
+     0.16,
+     0,
+     {
+      "y": 0.75
+     }
+    ],
+    [
+     "seat",
+     0,
+     -0.85,
+     0,
+     {
+      "kind": "armchair"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral",
+        "glance": "down"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "smug",
+        "paw": [
+         0.33,
+         1.12,
+         0.16
+        ]
+       },
+       {
+        "t": "m0+.35",
+        "pose": "stand",
+        "mood": "love",
+        "paw": [
+         0.33,
+         0.97,
+         0.16
+        ]
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.13,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3,
+         "y": 1.15
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wccooked",
+   "desc": "a boss office with a big window over the city: he comes in with half-closed red eyes and a huge smile, his resume upside down",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "plant",
+     -2.35,
+     -2.3,
+     0,
+     {
+      "v": 1
+     }
+    ],
+    [
+     "plant",
+     2.35,
+     -2.3,
+     0,
+     {
+      "v": 2
+     }
+    ],
+    [
+     "seat",
+     0.95,
+     -2.2,
+     -0.2,
+     {
+      "kind": "throne",
+      "y": 0.1
+     }
+    ],
+    [
+     "boss_desk",
+     0.95,
+     -1.35,
+     -0.12,
+     {}
+    ],
+    [
+     "actor",
+     -0.6,
+     -0.05,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy",
+        "prop": "notepad"
+       }
+      ],
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     -0.01999999999999999,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.05,
+      "d": 6.38,
+      "depth": 90,
+      "via": [
+       [
+        1.5,
+        {
+         "d": 5.17,
+         "x": -0.24
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcwrong",
+   "desc": "he falls onto the big boss chair behind the desk with the sign THE BOSS, very comfortable, the small visitor chair is empty",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "plant",
+     -2.35,
+     -2.3,
+     0,
+     {
+      "v": 1
+     }
+    ],
+    [
+     "plant",
+     2.35,
+     -2.3,
+     0,
+     {
+      "v": 2
+     }
+    ],
+    [
+     "seat",
+     0,
+     -0.85,
+     0,
+     {
+      "kind": "throne",
+      "y": 0.2
+     }
+    ],
+    [
+     "boss_desk",
+     0,
+     0.25,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "stretch",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.2,
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.06,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcplate",
+   "desc": "close-up of the golden sign on the desk that says THE BOSS, behind it he smiles with closed eyes",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "seat",
+     0,
+     -0.85,
+     0,
+     {
+      "kind": "throne",
+      "y": 0.2
+     }
+    ],
+    [
+     "boss_desk",
+     0,
+     0.25,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.2,
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.08,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcwalks",
+   "desc": "the real boss stands at the door of his office with a coffee and does not understand what he sees",
+   "props": [
+    [
+     "door",
+     -1.1,
+     -2.95,
+     0,
+     {}
+    ],
+    [
+     "plant",
+     1.5,
+     -2.3,
+     0,
+     {
+      "v": 2
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0.1,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused",
+        "prop": "coffee"
+       },
+       {
+        "t": 0.6,
+        "pose": "stare",
+        "mood": "shock",
+        "prop": "coffee"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.02,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        0.8,
+        {
+         "d": 4.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wclooks",
+   "desc": "close-up of the boss, he looks to one side with one eyebrow up",
+   "props": [
+    [
+     "plant",
+     1.5,
+     -2.3,
+     0,
+     {
+      "v": 2
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0.2,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "angry",
+        "prop": "coffee"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.0,
+      "d": 3.0,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 2.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wclooks2",
+   "desc": "extreme close-up of him with red half-closed eyes and a frozen smile",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "seat",
+     0,
+     -0.85,
+     0,
+     {
+      "kind": "throne",
+      "y": 0.2
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.2,
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.0,
+      "d": 2.9,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 2.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcnobody",
+   "desc": "wide shot: he sits behind the big desk and the boss stands on the other side, they look at each other, nobody moves",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "clock",
+        0,
+        3.0,
+        0.9,
+        0.9
+       ]
+      ]
+     }
+    ],
+    [
+     "plant",
+     -2.35,
+     -2.3,
+     0,
+     {
+      "v": 1
+     }
+    ],
+    [
+     "plant",
+     2.35,
+     -2.3,
+     0,
+     {
+      "v": 2
+     }
+    ],
+    [
+     "seat",
+     -0.75,
+     -0.85,
+     0,
+     {
+      "kind": "throne",
+      "y": 0.2
+     }
+    ],
+    [
+     "boss_desk",
+     -0.75,
+     0.25,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.75,
+     -0.62,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared"
+       }
+      ],
+      "y": 0.2,
+      "state": "stoned"
+     }
+    ],
+    [
+     "actor",
+     1.25,
+     -0.2,
+     -0.6,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused",
+        "prop": "coffee"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.03,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.05,
+      "d": 7.13,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.48
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcpanic",
+   "desc": "close-up: he panics, sweat falls, his eyes look everywhere",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "seat",
+     0,
+     -0.85,
+     0,
+     {
+      "kind": "throne",
+      "y": 0.2
+     }
+    ],
+    [
+     "boss_desk",
+     0,
+     0.25,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       },
+       {
+        "t": 0.3,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ],
+      "y": 0.2,
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 3.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wctell",
+   "desc": "suddenly he puts his paws together on the desk like a very serious boss and points at the small chair",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "plant",
+     -2.35,
+     -2.3,
+     0,
+     {
+      "v": 1
+     }
+    ],
+    [
+     "plant",
+     2.35,
+     -2.3,
+     0,
+     {
+      "v": 2
+     }
+    ],
+    [
+     "seat",
+     0,
+     -0.85,
+     0,
+     {
+      "kind": "throne",
+      "y": 0.2
+     }
+    ],
+    [
+     "boss_desk",
+     0,
+     0.25,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "y": 0.2,
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.06,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcsits",
+   "desc": "the real boss sits down on the small visitor chair with his knees together, he sits behind the big desk",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "plant",
+     -2.35,
+     -2.3,
+     0,
+     {
+      "v": 1
+     }
+    ],
+    [
+     "plant",
+     2.35,
+     -2.3,
+     0,
+     {
+      "v": 2
+     }
+    ],
+    [
+     "seat",
+     -0.85,
+     -0.85,
+     0,
+     {
+      "kind": "throne",
+      "y": 0.2
+     }
+    ],
+    [
+     "boss_desk",
+     -0.85,
+     0.25,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.85,
+     -0.62,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "y": 0.2,
+      "state": "stoned"
+     }
+    ],
+    [
+     "seat",
+     1.15,
+     -0.35,
+     -0.5,
+     {
+      "kind": "office"
+     }
+    ],
+    [
+     "actor",
+     1.1,
+     -0.1,
+     -0.5,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.009999999999999981,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.05,
+      "d": 7.04,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 6.38
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcevery",
+   "desc": "the boss on the small chair talks and talks with his hands, very sad",
+   "props": [
+    [
+     "plant",
+     1.5,
+     -2.3,
+     0,
+     {
+      "v": 2
+     }
+    ],
+    [
+     "seat",
+     0,
+     -0.6,
+     0,
+     {
+      "kind": "office"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "sad",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcdivorce",
+   "desc": "a photo of the boss's wedding torn in two pieces",
+   "props": [
+    [
+     "torn_photo",
+     0,
+     -0.3,
+     0,
+     {
+      "y": 1.4
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.0,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        0.5,
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8a909a",
+   "floor": "#8a909a",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "wcboatpic",
+   "desc": "the memory of a sunny day: the boss stands next to his white boat with the name SHARON, very proud",
+   "props": [
+    [
+     "boat_trailer",
+     0.35,
+     -0.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -1.0,
+     0.35,
+     0.1,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "thumbs_up",
+        "mood": "happy"
+       }
+      ],
+      "hat": "captain"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.05,
+      "d": 6.8,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 6.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wchates",
+   "desc": "close-up of the boss on the small chair, he covers his face with his hands",
+   "props": [
+    [
+     "plant",
+     1.5,
+     -2.3,
+     0,
+     {
+      "v": 2
+     }
+    ],
+    [
+     "seat",
+     0,
+     -0.6,
+     0,
+     {
+      "kind": "office"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "cry",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcfive",
+   "desc": "he behind the desk with a yellow notepad, very professional, he writes nothing, only draws a circle",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "plant",
+     -2.35,
+     -2.3,
+     0,
+     {
+      "v": 1
+     }
+    ],
+    [
+     "plant",
+     2.35,
+     -2.3,
+     0,
+     {
+      "v": 2
+     }
+    ],
+    [
+     "seat",
+     0,
+     -0.85,
+     0,
+     {
+      "kind": "throne",
+      "y": 0.2
+     }
+    ],
+    [
+     "boss_desk",
+     0,
+     0.25,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "write",
+        "mood": "smug",
+        "prop": "notepad"
+       }
+      ],
+      "y": 0.2,
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.06,
+      "d": 4.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wccries",
+   "desc": "the boss cries on the small chair with two rivers of tears",
+   "props": [
+    [
+     "plant",
+     1.5,
+     -2.3,
+     0,
+     {
+      "v": 2
+     }
+    ],
+    [
+     "seat",
+     0,
+     -0.6,
+     0,
+     {
+      "kind": "office"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "sad"
+       },
+       {
+        "t": 0.3,
+        "pose": "sit",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wccries2",
+   "desc": "he cries too behind the desk, even more, looking down",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "seat",
+     0,
+     -0.85,
+     0,
+     {
+      "kind": "throne",
+      "y": 0.2
+     }
+    ],
+    [
+     "boss_desk",
+     0,
+     0.25,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "cry",
+        "glance": "down"
+       }
+      ],
+      "y": 0.2,
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.05,
+      "d": 3.8,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcsandwich",
+   "desc": "from above: the open drawer of the desk with a perfect sandwich inside that shines like a treasure",
+   "props": [
+    [
+     "desk_drawer",
+     0,
+     0,
+     0,
+     {
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        0.35,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.55,
+     0,
+     {
+      "focus": true,
+      "y": 0.75,
+      "pitch": 0.85,
+      "d": 3.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcring",
+   "desc": "the red phone on the desk rings and jumps, he looks at it with fear with the sandwich in his hand",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "seat",
+     0,
+     -0.85,
+     0,
+     {
+      "kind": "throne",
+      "y": 0.2
+     }
+    ],
+    [
+     "boss_desk",
+     0,
+     0.25,
+     0,
+     {
+      "ring": 0
+     }
+    ],
+    [
+     "actor",
+     0.1,
+     -0.62,
+     -0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock",
+        "prop": "sandwich"
+       }
+      ],
+      "y": 0.2,
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     -0.22,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.07,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 4.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcbuy",
+   "desc": "he talks on the phone with his mouth full, very sure, and nods",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "plant",
+     -2.35,
+     -2.3,
+     0,
+     {
+      "v": 1
+     }
+    ],
+    [
+     "plant",
+     2.35,
+     -2.3,
+     0,
+     {
+      "v": 2
+     }
+    ],
+    [
+     "seat",
+     0,
+     -0.85,
+     0,
+     {
+      "kind": "throne",
+      "y": 0.2
+     }
+    ],
+    [
+     "boss_desk",
+     0,
+     0.25,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "smug"
+       },
+       {
+        "t": "m0",
+        "pose": "thumbs_up",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.2,
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.06,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcdunno",
+   "desc": "close-up: he hangs up and looks at us, he has no idea",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "seat",
+     0,
+     -0.85,
+     0,
+     {
+      "kind": "throne",
+      "y": 0.2
+     }
+    ],
+    [
+     "boss_desk",
+     0,
+     0.25,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ],
+      "y": 0.2,
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.32,
+      "pitch": 0.04,
+      "d": 3.8,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8a909a",
+   "floor": "#8a909a",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "wcboat",
+   "desc": "a white boat on a trailer rolls into the parking lot, he opens his arms",
+   "props": [
+    [
+     "boat_trailer",
+     0,
+     -0.9,
+     0,
+     {
+      "roll": [
+       [
+        0,
+        5.0
+       ],
+       [
+        0.42,
+        0.3
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.0,
+     0.35,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       },
+       {
+        "t": 0.42,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.05,
+      "d": 7.0,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 6.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8a909a",
+   "floor": "#8a909a",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "wchisboat",
+   "desc": "close-up of the name on the boat, SHARON, and next to it the boss with a broken heart",
+   "props": [
+    [
+     "boat_trailer",
+     0.55,
+     -1.1,
+     0,
+     {
+      "s": 0.85
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     0.35,
+     0.15,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       },
+       {
+        "t": 0.5,
+        "pose": "hands_up",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        0.5,
+        {
+         "d": 5.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfdce8",
+   "floor": "#6f7f98",
+   "windows": false,
+   "name": "wcmeeting",
+   "desc": "a meeting room: five people in suits at a long table look at him, he sits at the head of the table",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "clock",
+        0,
+        3.2,
+        0.6,
+        0.6
+       ]
+      ]
+     }
+    ],
+    [
+     "dine_table",
+     0,
+     0.45,
+     0,
+     {
+      "w": 3.8,
+      "c": "#7a5236",
+      "bare": 1,
+      "drop": 0,
+      "d": 1.1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared"
+       }
+      ],
+      "y": 0.2,
+      "state": "stoned"
+     }
+    ],
+    [
+     "actor",
+     -1.0,
+     -0.45,
+     0.5,
+     {
+      "who": "doctor",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.0,
+     -0.45,
+     -0.5,
+     {
+      "who": "sister",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.6,
+     -0.3,
+     0.8,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.6,
+     -0.3,
+     -0.8,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.07,
+      "d": 9.94,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 8.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfdce8",
+   "floor": "#6f7f98",
+   "windows": false,
+   "name": "wcsnacks",
+   "desc": "close-up: he raises one finger and says one word with total confidence",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "clock",
+        0,
+        3.2,
+        0.6,
+        0.6
+       ]
+      ]
+     }
+    ],
+    [
+     "dine_table",
+     0,
+     0.45,
+     0,
+     {
+      "w": 3.8,
+      "c": "#7a5236",
+      "bare": 1,
+      "drop": 0,
+      "d": 1.1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "bored"
+       },
+       {
+        "t": "m0-.12",
+        "pose": "raise_hand",
+        "mood": "smug"
+       }
+      ],
+      "y": 0.2,
+      "state": "stoned"
+     }
+    ],
+    [
+     "cam_word",
+     0,
+     0,
+     0,
+     {
+      "text": "SNACKS",
+      "at": "m0",
+      "dur": 1.0,
+      "up": 0.3
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.05,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfdce8",
+   "floor": "#6f7f98",
+   "windows": false,
+   "name": "wcwrite",
+   "desc": "everybody at the table writes very fast in their notepads",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "clock",
+        0,
+        3.2,
+        0.6,
+        0.6
+       ]
+      ]
+     }
+    ],
+    [
+     "dine_table",
+     0,
+     0.45,
+     0,
+     {
+      "w": 3.8,
+      "c": "#7a5236",
+      "bare": 1,
+      "drop": 0,
+      "d": 1.1
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.45,
+     0.2,
+     {
+      "who": "doctor",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "write",
+        "mood": "happy",
+        "prop": "notepad"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "sister",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "write",
+        "mood": "happy",
+        "prop": "notepad"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -0.45,
+     -0.2,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "write",
+        "mood": "happy",
+        "prop": "notepad"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.07,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 5.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfdce8",
+   "floor": "#6f7f98",
+   "windows": false,
+   "name": "wcstock",
+   "desc": "a chart on a stand: the green line breaks the frame and goes up through the top, everybody celebrates",
+   "props": [
+    [
+     "stock_board",
+     0,
+     -0.8,
+     0,
+     {
+      "at": "m0-.15"
+     }
+    ],
+    [
+     "actor",
+     -1.3,
+     -0.4,
+     0.4,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.3,
+     -0.4,
+     -0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       },
+       {
+        "t": "m0+.1",
+        "pose": "shrug",
+        "mood": "happy"
+       }
+      ],
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.65,
+      "pitch": 0.03,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.4,
+         "y": 1.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8a909a",
+   "floor": "#8a909a",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "wcparking",
+   "desc": "a parking spot with his name on a sign, he stands on it with his arms crossed, he has no car, only a kid's scooter",
+   "props": [
+    [
+     "post_sign",
+     0.85,
+     -0.7,
+     -0.1,
+     {
+      "lines": [
+       "RESERVED",
+       "THE BOSS"
+      ],
+      "w": 1.3,
+      "h": 0.8,
+      "py": 1.6
+     }
+    ],
+    [
+     "cone",
+     -1.5,
+     -0.7,
+     0,
+     {}
+    ],
+    [
+     "shopping_cart",
+     -1.15,
+     -1.3,
+     0.4,
+     {}
+    ],
+    [
+     "actor",
+     -0.35,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     0.2,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.05,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 5.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcplaque",
+   "desc": "close-up of a new golden sign on the desk that says THE BOSS'S BOSS",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "seat",
+     0,
+     -0.85,
+     0,
+     {
+      "kind": "throne",
+      "y": 0.2
+     }
+    ],
+    [
+     "boss_desk",
+     0,
+     0.25,
+     0,
+     {
+      "plate": "BIG BOSS"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "thumbs_up",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.2,
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.1,
+      "d": 3.8,
+      "depth": 90,
+      "via": [
+       [
+        0.5,
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcface",
+   "desc": "on the wall there is a golden frame with his portrait in a suit, he looks at it with admiration",
+   "props": [
+    [
+     "boss_portrait",
+     0,
+     -2.9,
+     0,
+     {
+      "y": 2.35,
+      "s": 1
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     -1.2,
+     0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "salute",
+        "mood": "love"
+       }
+      ],
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     -1.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.0,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0,
+         "y": 1.85
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcshake",
+   "desc": "he shakes hands with the real boss, who has a cardboard box with his things on the floor",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "plant",
+     -2.35,
+     -2.3,
+     0,
+     {
+      "v": 1
+     }
+    ],
+    [
+     "plant",
+     2.35,
+     -2.3,
+     0,
+     {
+      "v": 2
+     }
+    ],
+    [
+     "actor",
+     -0.48,
+     -0.2,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "handshake",
+        "mood": "smug"
+       }
+      ],
+      "pair": 1,
+      "gap": 0.96,
+      "state": "stoned"
+     }
+    ],
+    [
+     "actor",
+     0.48,
+     -0.2,
+     -0.6,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "handshake",
+        "mood": "sad"
+       }
+      ],
+      "pair": -1,
+      "gap": 0.96
+     }
+    ],
+    [
+     "trash_can",
+     1.6,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wccall",
+   "desc": "close-up: he makes the phone sign with his hand and winks",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "smug"
+       },
+       {
+        "t": "m0",
+        "pose": "phone",
+        "mood": "smug"
+       }
+      ],
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.02,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcthanks",
+   "desc": "the boss bows, very grateful, with a tear, and hugs his hat",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "love",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.03,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcceo",
+   "desc": "he sits at the desk with a crown-like golden chair, a tie and sunglasses, two assistants fan him and give him snacks",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "plant",
+     -2.35,
+     -2.3,
+     0,
+     {
+      "v": 1
+     }
+    ],
+    [
+     "plant",
+     2.35,
+     -2.3,
+     0,
+     {
+      "v": 2
+     }
+    ],
+    [
+     "seat",
+     0,
+     -0.85,
+     0,
+     {
+      "kind": "throne",
+      "y": 0.2
+     }
+    ],
+    [
+     "boss_desk",
+     0,
+     0.25,
+     0,
+     {
+      "plate": "C.E.O."
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "y": 0.2,
+      "outfit": {
+       "kind": "necktie"
+      },
+      "hat": "sunglasses",
+      "state": "sober"
+     }
+    ],
+    [
+     "actor",
+     -1.15,
+     -0.6,
+     0.5,
+     {
+      "who": "sister",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy",
+        "prop": "popcorn"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.15,
+     -0.6,
+     -0.5,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy",
+        "prop": "sandwich"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.06,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcname",
+   "desc": "close-up of the sticker on his chest: HELLO MY NAME IS and a question mark",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0+.2",
+        "pose": "stand",
+        "mood": "confused"
+       }
+      ],
+      "outfit": {
+       "kind": "necktie"
+      },
+      "state": "sober"
+     }
+    ],
+    [
+     "name_tag",
+     0.13,
+     -0.07,
+     0,
+     {
+      "y": 1.02,
+      "t": "???",
+      "sub": "HELLO, I AM"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.02,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.4,
+         "y": 1.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcguy",
+   "desc": "another guy with a green hoodie and red half-closed eyes comes into the office waving, exactly like him on the first day",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "plant",
+     -2.35,
+     -2.3,
+     0,
+     {
+      "v": 1
+     }
+    ],
+    [
+     "plant",
+     2.35,
+     -2.3,
+     0,
+     {
+      "v": 2
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.02,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        1.0,
+        {
+         "d": 4.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wccooked2",
+   "desc": "extreme close-up of the new guy with very red eyes and a silly smile",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.0,
+      "d": 2.9,
+      "depth": 90,
+      "via": [
+       [
+        0.5,
+        {
+         "d": 2.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcyour",
+   "desc": "the new guy falls onto the big chair behind the desk, he stands at the door with a coffee and his mouth open",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "plant",
+     -2.35,
+     -2.3,
+     0,
+     {
+      "v": 1
+     }
+    ],
+    [
+     "plant",
+     2.35,
+     -2.3,
+     0,
+     {
+      "v": 2
+     }
+    ],
+    [
+     "seat",
+     -0.7,
+     -0.85,
+     0,
+     {
+      "kind": "throne",
+      "y": 0.2
+     }
+    ],
+    [
+     "boss_desk",
+     -0.7,
+     0.25,
+     0,
+     {
+      "plate": "C.E.O."
+     }
+    ],
+    [
+     "actor",
+     -0.7,
+     -0.62,
+     0.1,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "stretch",
+        "mood": "happy"
+       }
+      ],
+      "state": "stoned"
+     }
+    ],
+    [
+     "actor",
+     1.3,
+     -0.1,
+     -0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral",
+        "prop": "coffee"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "shock",
+        "prop": "coffee"
+       }
+      ],
+      "outfit": {
+       "kind": "necktie"
+      },
+      "state": "sober"
+     }
+    ],
+    [
+     "plano",
+     0.12000000000000001,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.05,
+      "d": 6.78,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.15
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcsame",
+   "desc": "the new guy points at the small chair from the big desk, he slowly sits down on the small chair",
+   "props": [
+    [
+     "sky_window",
+     0,
+     -3.0,
+     0,
+     {
+      "w": 3.3,
+      "h": 1.5,
+      "wy": 2.35
+     }
+    ],
+    [
+     "plant",
+     -2.35,
+     -2.3,
+     0,
+     {
+      "v": 1
+     }
+    ],
+    [
+     "plant",
+     2.35,
+     -2.3,
+     0,
+     {
+      "v": 2
+     }
+    ],
+    [
+     "seat",
+     -0.85,
+     -0.85,
+     0,
+     {
+      "kind": "throne",
+      "y": 0.2
+     }
+    ],
+    [
+     "boss_desk",
+     -0.85,
+     0.25,
+     0,
+     {
+      "plate": "C.E.O."
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     -0.62,
+     0.3,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "smug",
+        "talk": true
+       }
+      ],
+      "state": "stoned"
+     }
+    ],
+    [
+     "seat",
+     1.15,
+     -0.35,
+     -0.5,
+     {
+      "kind": "office"
+     }
+    ],
+    [
+     "actor",
+     1.1,
+     -0.1,
+     -0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       },
+       {
+        "t": 0.9,
+        "pose": "sit",
+        "mood": "scared"
+       }
+      ],
+      "outfit": {
+       "kind": "necktie"
+      },
+      "state": "sober"
+     }
+    ],
+    [
+     "plano",
+     0.06999999999999999,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.05,
+      "d": 7.43,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.73
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9dcc4",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "wcwell",
+   "desc": "close-up: he sits on the small chair with his knees together and a sad face, exactly like the old boss",
+   "props": [
+    [
+     "plant",
+     1.5,
+     -2.3,
+     0,
+     {
+      "v": 2
+     }
+    ],
+    [
+     "seat",
+     0,
+     -0.6,
+     0,
+     {
+      "kind": "office"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "sad"
+       }
+      ],
+      "outfit": {
+       "kind": "necktie"
+      },
+      "state": "sober"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a6a8a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "ddcouch",
+   "desc": "his living room at three in the morning: he is very drunk on the couch with a lamp shade on his head, his phone lights up in his hand",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#4f8f8a",
+      "w": 2.3
+     }
+    ],
+    [
+     "can_pyramid",
+     1.45,
+     -0.35,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.1,
+     0.05,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy",
+        "prop": "smartphone"
+       }
+      ],
+      "state": "drunk"
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.06,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        0.9,
+        {
+         "d": 4.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a6a8a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "walls": false,
+   "name": "ddclock",
+   "desc": "the clock on the wall of the dark living room, it is three o'clock, under it he is on the couch with his phone, the light of the screen on his face",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "clock",
+        0,
+        2.75,
+        1.0,
+        1.0,
+        0,
+        {
+         "at": [
+          3,
+          0
+         ]
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#4f8f8a",
+      "w": 2.3
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.55,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "prop": "smartphone"
+       }
+      ],
+      "state": "drunk"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.0,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a6a8a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "ddtext",
+   "desc": "close-up of the phone: BOSS, a message: can you work tomorrow?",
+   "props": [
+    [
+     "chat_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.6,
+      "title": "THE BOSS",
+      "msgs": [
+       {
+        "s": [
+         "CAN YOU WORK",
+         "TOMORROW?"
+        ],
+        "t": "m0-.1"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 4.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.1,
+         "y": 1.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a6a8a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "ddtype",
+   "desc": "the phone: he answers CAN'T, I'M DEAD, and the boss writes OH NO, WHEN IS THE FUNERAL?",
+   "props": [
+    [
+     "chat_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.6,
+      "title": "THE BOSS",
+      "msgs": [
+       {
+        "s": [
+         "CAN YOU WORK",
+         "TOMORROW?"
+        ],
+        "t": -3
+       },
+       {
+        "s": [
+         "CAN'T.",
+         "I'M DEAD."
+        ],
+        "me": 1,
+        "t": "m0"
+       },
+       {
+        "s": [
+         "OH NO. WHEN'S",
+         "THE FUNERAL?"
+        ],
+        "t": "m1"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.0,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 3.8,
+         "y": 1.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a6a8a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "ddneed",
+   "desc": "close-up of him on the couch: his smile disappears slowly, he looks at us",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#4f8f8a",
+      "w": 2.3
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.55,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       },
+       {
+        "t": 0.5,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ],
+      "state": "drunk"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a6a8a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "ddbook",
+   "desc": "close-up: he holds the phone very close to his face and closes one eye to see better",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#4f8f8a",
+      "w": 2.3
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.55,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "confused",
+        "prop": "smartphone"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "sit",
+        "mood": "confused",
+        "prop": "smartphone",
+        "take": null
+       }
+      ],
+      "state": "drunk"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a6a8a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "ddcheap",
+   "desc": "the phone screen: E-Z FUNERALS, a pine box for 600 dollars and under it a huge golden button that shines",
+   "props": [
+    [
+     "funeral_app",
+     0,
+     0,
+     0,
+     {
+      "y": 1.6
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.0,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.0,
+         "y": 1.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a6a8a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "ddpress",
+   "desc": "his finger presses the golden button, it shines and jumps",
+   "props": [
+    [
+     "funeral_app",
+     0,
+     0,
+     0,
+     {
+      "y": 1.6,
+      "press": 0.42
+     }
+    ],
+    [
+     "finger_press",
+     0.12,
+     0.1,
+     0,
+     {
+      "y": 1.12,
+      "at": 0.4
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.0,
+      "d": 3.4,
+      "depth": 90,
+      "via": [
+       [
+        0.4,
+        {
+         "d": 3.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#efe4d2",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "walls": false,
+   "name": "ddwake",
+   "desc": "seen from above: he opens his eyes inside a coffin with white pillows and flowers, still drunk, with a bow tie and his paws crossed on his chest",
+   "props": [
+    [
+     "casket_top",
+     0,
+     -0.15,
+     0,
+     {
+      "y": 1.2
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.15,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "bored"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "cross_arms",
+        "mood": "shock"
+       }
+      ],
+      "outfit": {
+       "kind": "bowtie"
+      },
+      "y": 1.2,
+      "state": "drunk"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 2.45,
+      "pitch": 0.0,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5,
+         "y": 2.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#efe4d2",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "walls": false,
+   "name": "dddrunk",
+   "desc": "extreme close-up from above: he smiles, hiccups and closes his eyes again",
+   "props": [
+    [
+     "casket_top",
+     0,
+     -0.15,
+     0,
+     {
+      "y": 1.2
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.15,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "happy"
+       }
+      ],
+      "outfit": {
+       "kind": "bowtie"
+      },
+      "y": 1.2,
+      "state": "drunk"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 2.7,
+      "pitch": 0.0,
+      "d": 3.2,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 2.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#efe4d2",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "walls": false,
+   "name": "ddall",
+   "desc": "the funeral home: the open coffin in the middle with flowers, his eyes peek over the edge, everybody from the office is there in black, crying",
+   "props": [
+    [
+     "stained_glass",
+     -1.35,
+     -2.95,
+     0,
+     {
+      "y": 1.35,
+      "h": 1.9,
+      "w": 0.95
+     }
+    ],
+    [
+     "stained_glass",
+     1.35,
+     -2.95,
+     0,
+     {
+      "y": 1.35,
+      "h": 1.9,
+      "w": 0.95
+     }
+    ],
+    [
+     "casket_side",
+     0,
+     -0.6,
+     0,
+     {
+      "flowers": 0,
+      "lid": 0.42
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared"
+       },
+       {
+        "t": 0.4,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "y": -0.22,
+      "legs": false,
+      "paw": [
+       [
+        -0.62,
+        1.08,
+        -0.2,
+        -1
+       ],
+       [
+        -0.08,
+        1.08,
+        -0.2,
+        1
+       ]
+      ],
+      "state": "drunk"
+     }
+    ],
+    [
+     "actor",
+     -1.35,
+     0.25,
+     0.5,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "cry"
+       }
+      ],
+      "mourn": true
+     }
+    ],
+    [
+     "actor",
+     1.35,
+     0.25,
+     -0.5,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cover",
+        "mood": "cry"
+       }
+      ],
+      "mourn": true
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     -1.75,
+     -0.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "cry"
+       }
+      ],
+      "mourn": true,
+      "y": 0.75
+     }
+    ],
+    [
+     "actor",
+     0,
+     -1.75,
+     0.1,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad"
+       }
+      ],
+      "mourn": true,
+      "y": 0.75
+     }
+    ],
+    [
+     "actor",
+     -0.8,
+     -1.75,
+     0.2,
+     {
+      "who": "sister",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cover",
+        "mood": "cry"
+       }
+      ],
+      "mourn": true,
+      "y": 0.75
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.07,
+      "d": 8.88,
+      "depth": 90,
+      "via": [
+       [
+        0.9,
+        {
+         "d": 8.28
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#efe4d2",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "walls": false,
+   "name": "ddboss",
+   "desc": "the boss stands behind a wooden lectern with a microphone and a wet handkerchief",
+   "props": [
+    [
+     "stained_glass",
+     -1.35,
+     -2.95,
+     0,
+     {
+      "y": 1.35,
+      "h": 1.9,
+      "w": 0.95
+     }
+    ],
+    [
+     "stained_glass",
+     1.35,
+     -2.95,
+     0,
+     {
+      "y": 1.35,
+      "h": 1.9,
+      "w": 0.95
+     }
+    ],
+    [
+     "lectern",
+     0,
+     -0.35,
+     0,
+     {
+      "text": "GOODBYE"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.95,
+     0,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad"
+       }
+      ],
+      "y": 0.12
+     }
+    ],
+    [
+     "candle_table",
+     1.55,
+     -1.6,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 4.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#efe4d2",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "walls": false,
+   "name": "ddbest",
+   "desc": "close-up of the boss at the microphone, two rivers of tears",
+   "props": [
+    [
+     "stained_glass",
+     -1.35,
+     -2.95,
+     0,
+     {
+      "y": 1.35,
+      "h": 1.9,
+      "w": 0.95
+     }
+    ],
+    [
+     "stained_glass",
+     1.35,
+     -2.95,
+     0,
+     {
+      "y": 1.35,
+      "h": 1.9,
+      "w": 0.95
+     }
+    ],
+    [
+     "lectern",
+     0,
+     -0.35,
+     0,
+     {
+      "text": "GOODBYE"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.95,
+     0,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "talk",
+        "mood": "cry",
+        "talk": true
+       }
+      ],
+      "y": 0.12
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.03,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        0.8,
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#efe4d2",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "walls": false,
+   "name": "ddlate",
+   "desc": "from above in the coffin: he opens one eye, very surprised, and thinks about it",
+   "props": [
+    [
+     "casket_top",
+     0,
+     -0.15,
+     0,
+     {
+      "y": 1.2
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.15,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "outfit": {
+       "kind": "bowtie"
+      },
+      "y": 1.2,
+      "state": "drunk"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 2.7,
+      "pitch": 0.0,
+      "d": 3.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#efe4d2",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "walls": false,
+   "name": "ddcry1",
+   "desc": "the boss cries on the lectern and hugs it",
+   "props": [
+    [
+     "stained_glass",
+     -1.35,
+     -2.95,
+     0,
+     {
+      "y": 1.35,
+      "h": 1.9,
+      "w": 0.95
+     }
+    ],
+    [
+     "stained_glass",
+     1.35,
+     -2.95,
+     0,
+     {
+      "y": 1.35,
+      "h": 1.9,
+      "w": 0.95
+     }
+    ],
+    [
+     "lectern",
+     0,
+     -0.35,
+     0,
+     {
+      "text": "GOODBYE"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.95,
+     0,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cover",
+        "mood": "cry"
+       }
+      ],
+      "y": 0.12
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.03,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#efe4d2",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "walls": false,
+   "name": "ddcry2",
+   "desc": "from above: he cries inside the coffin, very moved",
+   "props": [
+    [
+     "casket_top",
+     0,
+     -0.15,
+     0,
+     {
+      "y": 1.2
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.15,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "cry"
+       }
+      ],
+      "outfit": {
+       "kind": "bowtie"
+      },
+      "y": 1.2,
+      "state": "drunk"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 2.7,
+      "pitch": 0.0,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 3.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#efe4d2",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "walls": false,
+   "name": "ddshoes",
+   "desc": "his cousin dances in front of the coffin with his hoodie and his scarf on, very happy, he looks at him from inside the coffin with anger",
+   "props": [
+    [
+     "stained_glass",
+     -1.35,
+     -2.95,
+     0,
+     {
+      "y": 1.35,
+      "h": 1.9,
+      "w": 0.95
+     }
+    ],
+    [
+     "stained_glass",
+     1.35,
+     -2.95,
+     0,
+     {
+      "y": 1.35,
+      "h": 1.9,
+      "w": 0.95
+     }
+    ],
+    [
+     "casket_side",
+     0,
+     -0.6,
+     0,
+     {
+      "flowers": 0
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       },
+       {
+        "t": "m0-.3",
+        "pose": "stand",
+        "mood": "angry"
+       }
+      ],
+      "y": -0.22,
+      "legs": false,
+      "paw": [
+       [
+        -0.62,
+        1.08,
+        -0.2,
+        -1
+       ],
+       [
+        -0.08,
+        1.08,
+        -0.2,
+        1
+       ]
+      ],
+      "state": "drunk"
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     0.55,
+     -0.3,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ],
+      "dress": {
+       "hood": "#12a594",
+       "scarf": "#ff8a1a"
+      }
+     }
+    ],
+    [
+     "plano",
+     0.15,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.07,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#efe4d2",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "walls": false,
+   "name": "ddsit",
+   "desc": "he sits up in the coffin with one finger in the air, he wants to say something",
+   "props": [
+    [
+     "stained_glass",
+     -1.35,
+     -2.95,
+     0,
+     {
+      "y": 1.35,
+      "h": 1.9,
+      "w": 0.95
+     }
+    ],
+    [
+     "stained_glass",
+     1.35,
+     -2.95,
+     0,
+     {
+      "y": 1.35,
+      "h": 1.9,
+      "w": 0.95
+     }
+    ],
+    [
+     "casket_side",
+     0,
+     -0.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.35,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "t": 0.35,
+        "pose": "raise_hand",
+        "mood": "neutral"
+       }
+      ],
+      "y": -0.05,
+      "legs": false,
+      "paw": [
+       -0.62,
+       1.08,
+       -0.2,
+       -1
+      ],
+      "state": "drunk"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.06,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#efe4d2",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "walls": false,
+   "name": "dddoors",
+   "desc": "the big doors at the back open with a golden light: four guys with pharaoh hats and very serious faces come in",
+   "props": [
+    [
+     "chapel_doors",
+     0,
+     -2.95,
+     0,
+     {
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        "m0-.15",
+        0
+       ],
+       [
+        "m0+.3",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -3.7,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       },
+       {
+        "t": "m0",
+        "pose": "walk",
+        "mood": "angry",
+        "to": [
+         -0.55,
+         -0.6
+        ],
+        "T": 1.1,
+        "ry": 0
+       },
+       {
+        "t": "m0+1.1",
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "hat": "pharaoh"
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -3.7,
+     0,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       },
+       {
+        "t": "m0",
+        "pose": "walk",
+        "mood": "angry",
+        "to": [
+         0.55,
+         -0.6
+        ],
+        "T": 1.1,
+        "ry": 0
+       },
+       {
+        "t": "m0+1.1",
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "hat": "pharaoh"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -1.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0+.3",
+        {
+         "d": 5.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#efe4d2",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "walls": false,
+   "name": "ddgold",
+   "desc": "one of the pharaoh guys shows a golden scroll, he looks at it from the coffin with his mouth open",
+   "props": [
+    [
+     "stained_glass",
+     -1.35,
+     -2.95,
+     0,
+     {
+      "y": 1.35,
+      "h": 1.9,
+      "w": 0.95
+     }
+    ],
+    [
+     "stained_glass",
+     1.35,
+     -2.95,
+     0,
+     {
+      "y": 1.35,
+      "h": 1.9,
+      "w": 0.95
+     }
+    ],
+    [
+     "casket_side",
+     0,
+     -0.6,
+     0,
+     {
+      "flowers": 0
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -0.62,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "y": -0.2,
+      "legs": false,
+      "paw": [
+       [
+        -0.62,
+        1.08,
+        -0.2,
+        -1
+       ],
+       [
+        -0.08,
+        1.08,
+        -0.2,
+        1
+       ]
+      ],
+      "state": "drunk"
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     0.2,
+     -0.35,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "smug"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "hat": "pharaoh"
+     }
+    ],
+    [
+     "plano",
+     0.2,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.06,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#efe4d2",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "walls": false,
+   "name": "ddphar",
+   "desc": "extreme close-up of the pharaoh guy with his blue and gold headdress and a very serious face",
+   "props": [
+    [
+     "stained_glass",
+     -1.35,
+     -2.95,
+     0,
+     {
+      "y": 1.35,
+      "h": 1.9,
+      "w": 0.95
+     }
+    ],
+    [
+     "stained_glass",
+     1.35,
+     -2.95,
+     0,
+     {
+      "y": 1.35,
+      "h": 1.9,
+      "w": 0.95
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "salute",
+        "mood": "angry"
+       },
+       {
+        "t": "m0",
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "hat": "pharaoh"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.02,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#efe4d2",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "walls": false,
+   "name": "ddwrap",
+   "desc": "two pharaoh guys wrap him in bandages, he spins like a top, now he is a mummy with only his face free",
+   "props": [
+    [
+     "stained_glass",
+     -1.35,
+     -2.95,
+     0,
+     {
+      "y": 1.35,
+      "h": 1.9,
+      "w": 0.95
+     }
+    ],
+    [
+     "stained_glass",
+     1.35,
+     -2.95,
+     0,
+     {
+      "y": 1.35,
+      "h": 1.9,
+      "w": 0.95
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "spin",
+        "mood": "shock"
+       },
+       {
+        "t": 0.75,
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ],
+      "mummy": true,
+      "state": "drunk"
+     }
+    ],
+    [
+     "actor",
+     -1.1,
+     -0.3,
+     0.7,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pull",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "pharaoh"
+     }
+    ],
+    [
+     "actor",
+     1.1,
+     -0.3,
+     -0.7,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pull",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "pharaoh"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 7.68,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 7.08
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d8b878",
+   "floor": "#d8b878",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "ddbed",
+   "desc": "the four pharaoh guys carry him on a golden bed on their shoulders, he sits on it wrapped like a mummy and waves like a king",
+   "props": [
+    [
+     "cottage",
+     -5.2,
+     -8.0,
+     0.2,
+     {}
+    ],
+    [
+     "cottage",
+     5.2,
+     -8.4,
+     -0.2,
+     {
+      "c": "#8ab8d0"
+     }
+    ],
+    [
+     "gold_litter",
+     0,
+     -0.2,
+     0,
+     {
+      "y": 1.28
+     }
+    ],
+    [
+     "actor",
+     -1.35,
+     0.3,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "pharaoh"
+     }
+    ],
+    [
+     "actor",
+     1.35,
+     0.3,
+     0,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "pharaoh"
+     }
+    ],
+    [
+     "actor",
+     -1.35,
+     -0.95,
+     0,
+     {
+      "who": "doctor",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "pharaoh"
+     }
+    ],
+    [
+     "actor",
+     1.35,
+     -0.95,
+     0,
+     {
+      "who": "sister",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "pharaoh"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.25,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared"
+       }
+      ],
+      "y": 1.5,
+      "mummy": true,
+      "state": "drunk"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.95,
+      "pitch": 0.05,
+      "d": 9.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 8.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d8b878",
+   "floor": "#d8b878",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "ddparade",
+   "desc": "a parade in his street: the golden bed goes past with him saluting, the neighbors cheer behind",
+   "props": [
+    [
+     "cottage",
+     -5.2,
+     -8.0,
+     0.2,
+     {}
+    ],
+    [
+     "cottage",
+     5.2,
+     -8.4,
+     -0.2,
+     {
+      "c": "#8ab8d0"
+     }
+    ],
+    [
+     "confetti_rain",
+     0,
+     -0.6,
+     0,
+     {}
+    ],
+    [
+     "gold_litter",
+     0,
+     -0.2,
+     0,
+     {
+      "y": 1.28
+     }
+    ],
+    [
+     "actor",
+     -1.35,
+     0.3,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "pharaoh"
+     }
+    ],
+    [
+     "actor",
+     1.35,
+     0.3,
+     0,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "pharaoh"
+     }
+    ],
+    [
+     "actor",
+     -1.35,
+     -0.95,
+     0,
+     {
+      "who": "doctor",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "pharaoh"
+     }
+    ],
+    [
+     "actor",
+     1.35,
+     -0.95,
+     0,
+     {
+      "who": "sister",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "pharaoh"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.25,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "y": 1.5,
+      "mummy": true,
+      "state": "drunk"
+     }
+    ],
+    [
+     "actor",
+     -2.4,
+     -2.6,
+     0.3,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     2.3,
+     -2.6,
+     -0.3,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.95,
+      "pitch": 0.05,
+      "d": 9.63,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 10.3,
+         "y": 2.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d8b878",
+   "floor": "#d8b878",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "ddcamel",
+   "desc": "close-up of a camel that chews and looks at us, he looks at the camel from the golden bed",
+   "props": [
+    [
+     "cottage",
+     5.0,
+     -8.4,
+     -0.2,
+     {
+      "c": "#8ab8d0"
+     }
+    ],
+    [
+     "camel",
+     -0.25,
+     -1.0,
+     0.35,
+     {
+      "s": 0.85
+     }
+    ],
+    [
+     "actor",
+     1.45,
+     -0.5,
+     -0.3,
+     {
+      "who": "sister",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       },
+       {
+        "t": 0.5,
+        "pose": "pull",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "pharaoh"
+     }
+    ],
+    [
+     "plano",
+     0.35,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.04,
+      "d": 7.4,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 6.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d8b878",
+   "floor": "#d8b878",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "ddpyr",
+   "desc": "a giant golden pyramid with a stone door, the four pharaoh guys stand in front, very proud",
+   "props": [
+    [
+     "big_pyramid",
+     0,
+     -1.6,
+     0,
+     {
+      "open": 1
+     }
+    ],
+    [
+     "actor",
+     -1.35,
+     0.3,
+     0.1,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "hat": "pharaoh"
+     }
+    ],
+    [
+     "actor",
+     1.35,
+     0.3,
+     -0.1,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "hat": "pharaoh"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 2.0,
+      "pitch": 0.0,
+      "d": 8.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0-.1",
+        {
+         "d": 14.6,
+         "y": 3.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d8b878",
+   "floor": "#d8b878",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "ddwash",
+   "desc": "next to the pyramid there is a normal car wash with its brushes and a sign, a man looks at the pyramid with a sponge in his hand",
+   "props": [
+    [
+     "big_pyramid",
+     2.4,
+     -6.5,
+     -0.1,
+     {}
+    ],
+    [
+     "car_wash",
+     -1.6,
+     -3.4,
+     0.1,
+     {}
+    ],
+    [
+     "actor",
+     0.75,
+     0.1,
+     -0.2,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "shock"
+       },
+       {
+        "t": 0.8,
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     -1.0,
+     0,
+     {
+      "focus": true,
+      "y": 2.0,
+      "pitch": 0.0,
+      "d": 11.34,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 10.58
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c89848",
+   "floor": "#a87838",
+   "windows": false,
+   "life": false,
+   "walls": false,
+   "name": "ddstuff",
+   "desc": "inside the tomb with torches and Egyptian drawings: they bring his TV and he stands in the middle wrapped like a mummy",
+   "props": [
+    [
+     "tomb_wall",
+     0,
+     -2.95,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.7,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       }
+      ],
+      "mummy": true,
+      "state": "hungover"
+     }
+    ],
+    [
+     "actor",
+     -1.3,
+     -0.35,
+     0.3,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "pharaoh"
+     }
+    ],
+    [
+     "plano",
+     -0.12,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 7.08,
+      "depth": 90,
+      "via": [
+       [
+        0.8,
+        {
+         "d": 6.37
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c89848",
+   "floor": "#a87838",
+   "windows": false,
+   "life": false,
+   "walls": false,
+   "name": "ddtv",
+   "desc": "his TV stands on the sand floor of the tomb",
+   "props": [
+    [
+     "tomb_wall",
+     0,
+     -2.95,
+     0,
+     {}
+    ],
+    [
+     "flat_tv",
+     0,
+     -0.8,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.7,
+     0,
+     {
+      "focus": true,
+      "y": 0.75,
+      "pitch": 0.06,
+      "d": 3.8,
+      "depth": 90,
+      "via": [
+       [
+        0.5,
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c89848",
+   "floor": "#a87838",
+   "windows": false,
+   "life": false,
+   "walls": false,
+   "name": "ddcou",
+   "desc": "his couch falls into the tomb and raises dust",
+   "props": [
+    [
+     "tomb_wall",
+     0,
+     -2.95,
+     0,
+     {}
+    ],
+    [
+     "sofa",
+     0,
+     -0.9,
+     0,
+     {
+      "c": "#4f8f8a",
+      "w": 2.3
+     }
+    ],
+    [
+     "land_dust",
+     0,
+     -0.4,
+     0,
+     {
+      "at": 0.05
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.7,
+     0,
+     {
+      "focus": true,
+      "y": 0.9,
+      "pitch": 0.06,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        0.5,
+        {
+         "d": 4.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c89848",
+   "floor": "#a87838",
+   "windows": false,
+   "life": false,
+   "walls": false,
+   "name": "ddkevin",
+   "desc": "Kevin from work stands in the tomb with his office badge and a coffee, he does not understand why he is there",
+   "props": [
+    [
+     "tomb_wall",
+     0,
+     -2.95,
+     0,
+     {}
+    ],
+    [
+     "sofa",
+     -1.3,
+     -1.4,
+     0.2,
+     {
+      "c": "#4f8f8a",
+      "w": 2.0
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused",
+        "prop": "coffee"
+       },
+       {
+        "t": "m0",
+        "pose": "shrug",
+        "mood": "scared",
+        "prop": "coffee"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.03,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c89848",
+   "floor": "#a87838",
+   "windows": false,
+   "life": false,
+   "walls": false,
+   "name": "ddclose",
+   "desc": "from inside the tomb: the heavy stone door slides and closes, the daylight becomes a thin line",
+   "props": [
+    [
+     "stone_door",
+     0,
+     -1.6,
+     0,
+     {
+      "shut": [
+       [
+        0,
+        0.1
+       ],
+       [
+        "m0+.15",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.6,
+     2.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "mummy": true,
+      "state": "hungover"
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     -0.6,
+     -2.8,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -1.0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.03,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#1a1620",
+   "floor": "#14101a",
+   "windows": false,
+   "life": false,
+   "name": "dddark",
+   "desc": "total darkness: only two eyes that blink",
+   "props": [
+    [
+     "black_out",
+     0,
+     -1,
+     0,
+     {}
+    ],
+    [
+     "dark_eyes",
+     0,
+     -0.8,
+     0,
+     {
+      "y": 1.45
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.8,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.0,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        0.8,
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c89848",
+   "floor": "#a87838",
+   "windows": false,
+   "life": false,
+   "walls": false,
+   "name": "ddsober",
+   "desc": "a torch lights up: extreme close-up of him wrapped as a mummy, his eyes are wide open and very sober",
+   "props": [
+    [
+     "tomb_wall",
+     0,
+     -2.95,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "mummy": true,
+      "state": "sober"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.0,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d8b878",
+   "floor": "#d8b878",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "ddkick",
+   "desc": "the stone door of the pyramid flies out with dust and he comes out wrapped as a mummy with his arms up",
+   "props": [
+    [
+     "big_pyramid",
+     0,
+     -1.6,
+     0,
+     {
+      "kick": "m0-.1"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -2.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       },
+       {
+        "t": "m0-.15",
+        "pose": "kick",
+        "mood": "angry"
+       },
+       {
+        "t": "m0+.1",
+        "pose": "run",
+        "mood": "shock",
+        "to": [
+         0,
+         -0.75
+        ],
+        "T": 0.45,
+        "ry": 0
+       },
+       {
+        "t": "m0+.55",
+        "pose": "hands_up",
+        "mood": "scared"
+       }
+      ],
+      "mummy": true,
+      "state": "sober"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.03,
+      "d": 7.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d8b878",
+   "floor": "#d8b878",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "ddall2",
+   "desc": "close-up: the mummy with his face free in the sunlight, loose bandages, he waves with a shy smile",
+   "props": [
+    [
+     "big_pyramid",
+     0,
+     -1.6,
+     0,
+     {
+      "open": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.55,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "scared"
+       }
+      ],
+      "mummy": true,
+      "state": "sober"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.03,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 4.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d8b878",
+   "floor": "#d8b878",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "ddscream",
+   "desc": "all the people of the town see the mummy and scream with their arms up",
+   "props": [
+    [
+     "cottage",
+     -3.6,
+     -6.4,
+     0.2,
+     {}
+    ],
+    [
+     "cottage",
+     3.4,
+     -6.8,
+     -0.2,
+     {
+      "c": "#8ab8d0"
+     }
+    ],
+    [
+     "actor",
+     -1.2,
+     -0.1,
+     0.2,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "scream",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.05,
+     0,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "scream",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.2,
+     -0.1,
+     -0.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.65,
+     -1.1,
+     0.1,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.65,
+     -1.1,
+     -0.1,
+     {
+      "who": "sister",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "scream",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.05,
+      "d": 7.81,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 6.95
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d8b878",
+   "floor": "#d8b878",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "ddreligion",
+   "desc": "one guy is on his knees with his arms up and a triangle hat of paper, he has a sign that says HE IS BACK",
+   "props": [
+    [
+     "big_pyramid",
+     0,
+     -1.6,
+     0,
+     {
+      "open": 1
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     0.0,
+     0.6,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kneel",
+        "mood": "love"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "plead",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     -0.6,
+     -0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ],
+      "mummy": true,
+      "state": "sober"
+     }
+    ],
+    [
+     "post_sign",
+     -1.45,
+     -0.6,
+     0.1,
+     {
+      "lines": [
+       "HE'S",
+       "BACK"
+      ],
+      "w": 1.1,
+      "h": 0.72,
+      "py": 1.7,
+      "bg": "#fbf7ec"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d8b878",
+   "floor": "#d8b878",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "ddrun",
+   "desc": "everybody runs away screaming, the street is empty in one second",
+   "props": [
+    [
+     "cottage",
+     -3.6,
+     -6.4,
+     0.2,
+     {}
+    ],
+    [
+     "cottage",
+     3.4,
+     -6.8,
+     -0.2,
+     {
+      "c": "#8ab8d0"
+     }
+    ],
+    [
+     "actor",
+     -0.9,
+     -0.4,
+     -1.2,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared",
+        "to": [
+         -5,
+         0.3
+        ],
+        "T": 1.2
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     -0.2,
+     1.2,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared",
+        "to": [
+         5,
+         0.4
+        ],
+        "T": 1.3
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.1,
+     -0.9,
+     1.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared",
+        "to": [
+         5,
+         -1.2
+        ],
+        "T": 1.5
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.2,
+     0.3,
+     -1.2,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared",
+        "to": [
+         -5,
+         0.5
+        ],
+        "T": 1.5
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.05,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        0.8,
+        {
+         "d": 6.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d8b878",
+   "floor": "#d8b878",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "ddexcept",
+   "desc": "in the empty street only the boss stays, in his suit, with his arms crossed, not surprised at all",
+   "props": [
+    [
+     "cottage",
+     -3.6,
+     -6.4,
+     0.2,
+     {}
+    ],
+    [
+     "cottage",
+     3.4,
+     -6.8,
+     -0.2,
+     {
+      "c": "#8ab8d0"
+     }
+    ],
+    [
+     "tumbleweed",
+     1.6,
+     -1.4,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d8b878",
+   "floor": "#d8b878",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "ddwatch",
+   "desc": "close-up of the boss, he looks at the watch on his wrist",
+   "props": [
+    [
+     "cottage",
+     -3.6,
+     -6.4,
+     0.2,
+     {}
+    ],
+    [
+     "cottage",
+     3.4,
+     -6.8,
+     -0.2,
+     {
+      "c": "#8ab8d0"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       },
+       {
+        "t": 0.35,
+        "pose": "stand",
+        "mood": "neutral",
+        "glance": "down",
+        "paw": [
+         -0.14,
+         1.02,
+         0.14,
+         1
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "wrist_watch",
+     0.0,
+     0.22,
+     0,
+     {
+      "y": 1.03
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.03,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d8b878",
+   "floor": "#d8b878",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "ddgood",
+   "desc": "the boss smiles at the mummy and puts a mop in his hand",
+   "props": [
+    [
+     "big_pyramid",
+     0,
+     -1.6,
+     0,
+     {
+      "open": 1
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.1,
+     0.45,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy",
+        "prop": "broom",
+        "talk": true
+       },
+       {
+        "t": "m0",
+        "pose": "thumbs_up",
+        "mood": "happy",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.65,
+     -0.25,
+     -0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "mummy": true,
+      "state": "sober"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 6.14,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.43
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d8b878",
+   "floor": "#d8b878",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "ddturn",
+   "desc": "he turns around slowly and walks back to the open door of the pyramid, the boss waits",
+   "props": [
+    [
+     "big_pyramid",
+     0,
+     -1.6,
+     0,
+     {
+      "open": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       },
+       {
+        "t": "m0-.25",
+        "pose": "walk",
+        "mood": "bored",
+        "to": [
+         0,
+         -1.7
+        ],
+        "T": 1.5,
+        "ry": 3.14
+       }
+      ],
+      "mummy": true,
+      "state": "sober"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d8b878",
+   "floor": "#d8b878",
+   "sky": [
+    "#4fa8ee",
+    "#d6efff"
+   ],
+   "horizon": "#d6efff",
+   "walls": false,
+   "fore": false,
+   "name": "ddback",
+   "desc": "the stone door of the pyramid closes from inside with his paw waving goodbye",
+   "props": [
+    [
+     "big_pyramid",
+     0,
+     -1.6,
+     0,
+     {
+      "open": [
+       [
+        0,
+        1
+       ],
+       [
+        0.75,
+        1
+       ],
+       [
+        1.45,
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     3.14,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "bored",
+        "to": [
+         0,
+         -2.0
+        ],
+        "T": 0.75,
+        "ry": 3.14
+       }
+      ],
+      "mummy": true,
+      "state": "sober"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -1.0,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.02,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.8,
+         "y": 1.9
         }
        ]
       ]

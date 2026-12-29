@@ -1,0 +1,13 @@
+/** VENDADO DE PIES A CABEZA (29-12-2026, el paquete del faraón): `"mummy": true` en un actor. La ropa y el pelo del cuerpo pasan a ser venda, con sus vueltas dibujadas en cada pieza (mide la propia malla a cada altura, así vale para cualquiera
+ *  del reparto) y dos cabos sueltos. La cara queda a la vista: es él. */
+import * as THREE from "three";
+import { girth } from "./Limbs";
+void girth;
+const CLOTH = 0xf1e6c8, SEAM = 0xc9b07a;
+const slice = (m: THREE.Mesh, y: number, h: number) => { const p = m.geometry.getAttribute("position") as THREE.BufferAttribute; let x0 = 9, x1 = -9, z0 = 9, z1 = -9, n = 0; for (let i = 0; i < p.count; i++) { if (Math.abs(p.getY(i) - y) > h) continue; n++; x0 = Math.min(x0, p.getX(i)); x1 = Math.max(x1, p.getX(i)); z0 = Math.min(z0, p.getZ(i)); z1 = Math.max(z1, p.getZ(i)); } return n > 5 ? { x: (x0 + x1) / 2, z: (z0 + z1) / 2, a: (x1 - x0) / 2, b: (z1 - z0) / 2 } : null; };
+export function mummyWrap(root: THREE.Object3D, seam: (g: THREE.Object3D) => THREE.Material) {
+  let head: THREE.Object3D | null = null; root.traverse((o) => { if (!head && o.userData.head) head = o; }); const inHead = (o: THREE.Object3D) => { for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q === head) return true; return false; }, tail = (o: THREE.Object3D) => { for (let q: THREE.Object3D | null = o; q && q !== root; q = q.parent) if (q.userData.tail || q.userData.jig === "tail") return true; return false; };
+  const M = new Map<THREE.Material, THREE.Material>(), todo: THREE.Mesh[] = []; root.traverse((o) => { const m = o as THREE.Mesh, a = m.material as THREE.MeshToonMaterial; if (!m.isMesh || Array.isArray(m.material) || !a.color || inHead(o) || tail(o) || o.userData.noInk) return; if (!M.has(a)) { const n = a.clone(); n.color.set(CLOTH); if ("map" in n) n.map = null; M.set(a, n); } m.material = M.get(a)!; todo.push(m); });
+  const line = seam(root); todo.forEach((m) => { m.geometry.computeBoundingBox(); const B = m.geometry.boundingBox!, H = B.max.y - B.min.y, S = m.scale; if (H * S.y < 0.14 || (B.max.x - B.min.x) * S.x < 0.05) return; const n = Math.max(2, Math.round((H * S.y) / 0.085)); for (let i = 1; i < n; i++) { const y = B.min.y + (H * i) / n, s = slice(m, y, H * 0.07); if (!s || s.a < 0.015 / S.x || s.b < 0.015 / S.z) continue; const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.011 / Math.max(s.a, s.b), 6, 40), line); r.rotation.set(Math.PI / 2 + (i % 2 ? 0.16 : -0.12), (i % 3 - 1) * 0.14, 0); r.scale.set(s.a * 1.03, s.b * 1.03, Math.max(s.a, s.b)); r.position.set(s.x, y, s.z); r.userData.noInk = true; r.castShadow = false; m.add(r); } });
+}
+export const seamMat = () => { const m = new THREE.MeshBasicMaterial({ color: SEAM }); return m; };

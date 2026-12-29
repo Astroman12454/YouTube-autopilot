@@ -4,6 +4,7 @@
  *  libres descansan encima. Todo es función pura del tiempo. */
 import * as THREE from "three";
 import { handTo } from "./Gestures";
+import { HANDS as LIMBS, pinHand } from "./Limbs";
 
 export type BellySpec = number | [number, number] | [number, number, number];
 type Rig = { m: THREE.Mesh; arms: { sh: THREE.Object3D; el: THREE.Object3D; sd: number }[] };
@@ -31,6 +32,8 @@ function rigOf(root: THREE.Object3D): Rig | null {
 /** DORMIDO EN EL SILLÓN (28-12-2026): las manos, cruzadas encima de la tripa, suben y bajan con el ronquido. */
 /** ENFADADO Y DORMIDO (28-12-2026, visto en el padre: le faltaba una mano). Al cruzar los brazos la mano de abajo se encoge porque queda tapada (Gestures.foldArms); si luego los brazos descansan en la barriga, vuelve a su tamaño. Va antes de `cartoonPass`. */
 export function bothHands(root: THREE.Object3D) { root.traverse((o) => { const p = o.userData.pin as { to: string; big?: number } | undefined; if (o.userData.handRig && p && (p.big ?? 1) < 0.6) o.userData.pin = { ...p, to: "flat", big: 0.94 }; }); }
+/** LA MANO PUESTA EN UN SITIO (29-12-2026: la pata pegada al plato caliente, el timbre, el botón): lleva la palma a `at` (coordenadas del sitio, en metros) por encima del gesto que tenga. `sd`: 1 la derecha de la pantalla, −1 la izquierda. */
+export function pawPass(root: THREE.Object3D, at: number[], bt = 9) { const rig = rigOf(root), sd = at[3] ?? 1, A = rig?.arms.find((a) => a.sd === sd); if (!A?.sh?.parent) return; const k = Math.min(1, Math.max(0, bt) / 0.2), T = A.sh.parent; T.updateWorldMatrix(true, false); handTo(A, T.worldToLocal(new THREE.Vector3(at[0], at[1], at[2])), sd, k, new THREE.Vector3(1, -0.2, -0.5), 1, 1.6); A.el.traverse((h) => { if (h.userData.handRig && LIMBS.has(h)) pinHand(h, { to: "flat", palm: [0, -1, 0.05], big: 0.98 }); }); }
 export function restArms(root: THREE.Object3D, t: number, k = 0) { const rig = rigOf(root); if (!rig) return; const br = 0.016 * Math.sin(t * 1.9), b = k > 0.03 ? bellyBall(k) : { r: 0.24, y: 0.16, z: 0.06 }; rig.arms.forEach((A) => handTo(A, new THREE.Vector3(A.sd * 0.085, b.y + 0.02 + (A.sd > 0 ? 0.03 : 0) + br, b.z + b.r * 0.98 + (A.sd > 0 ? 0.045 : 0)), A.sd, 1, new THREE.Vector3(1, -0.35, -0.1))); }
 export function bellyPass(root: THREE.Object3D, b: BellySpec | undefined, bt: number, t: number, pose = "stand") {
   if (b === undefined && !RIGS.has(root)) return; const rig = rigOf(root); if (!rig) return; const k = bellyAt(b, bt); rig.m.visible = k > 0.03; if (!rig.m.visible) return;
