@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-30-hot-plate-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b33cf6a2a68e87cc6614dc2",
+      "cover_s": 39.4
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b33cf6a131484acae059d59",
+      "cover_s": 39.4
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b33cf6bee76f8b08e0019fd",
+      "cover_s": 39.4
+    }
+  },
+  "due_at": "2026-12-30T16:57:58.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798557541/mayday/episodes/2026-12-30-hot-plate-01-en/0ef7916ce72ab975b6aa.mp4"
+}
