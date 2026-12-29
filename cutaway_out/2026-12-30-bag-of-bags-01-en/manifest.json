@@ -1,0 +1,113 @@
+{
+  "episode_id": "2026-12-30-bag-of-bags-01-en",
+  "title": "Every Mom's Bag Of Bags",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.991,
+  "duration_s": 35.2,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.9
+    },
+    {
+      "id": "s2",
+      "start_s": 2.9,
+      "seconds": 2.67
+    },
+    {
+      "id": "s3",
+      "start_s": 5.57,
+      "seconds": 4.1
+    },
+    {
+      "id": "s4",
+      "start_s": 9.67,
+      "seconds": 5.67
+    },
+    {
+      "id": "s5",
+      "start_s": 15.33,
+      "seconds": 1.77
+    },
+    {
+      "id": "s6",
+      "start_s": 17.1,
+      "seconds": 2.63
+    },
+    {
+      "id": "s7",
+      "start_s": 19.73,
+      "seconds": 2.87
+    },
+    {
+      "id": "s8",
+      "start_s": 22.6,
+      "seconds": 3.8
+    },
+    {
+      "id": "s9",
+      "start_s": 26.4,
+      "seconds": 4.07
+    },
+    {
+      "id": "s10",
+      "start_s": 30.47,
+      "seconds": 2.8
+    },
+    {
+      "id": "s11",
+      "start_s": 33.27,
+      "seconds": 1.93
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: sombras grises de 15.5 a 17.0 s",
+      "color: sombras grises de 23.0 a 24.5 s",
+      "ensayo: mom#9, con la cara cortada 1.4 s desde 1.5 s «Your»",
+      "ensayo: hero#10, con la cara cortada 1.1 s desde 1.8 s «Your»",
+      "ensayo: el letrero «THANK YOU» se corta por el borde (59 %) en 19.8 s «He»",
+      "ensayo: el letrero «THANK YOU» se corta por el borde (56 %) en 17.2 s «There's»",
+      "ensayo: el letrero «THANK YOU» se corta por el borde (52 %) en 14.6 s «whoops»"
+    ],
+    "motion": {
+      "any_moving_pct": 89.9,
+      "local_moving_pct": 88.2,
+      "dead_pct": 10.1,
+      "longest_dead_s": 0.4,
+      "moving_area_pct": 9.2,
+      "composition_change_s": 3.52,
+      "hard_cuts": 5
+    },
+    "color": {
+      "claridad": 67.7,
+      "contraste": 22.1,
+      "negro %": 0.7,
+      "quemado %": 0.5,
+      "color": 27.2,
+      "sombra": 8.1
+    },
+    "duration_s": 35.2,
+    "lufs": -14.1,
+    "size_mb": 20.9,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "3e3b9d27907a2e399609cce5cf2249327f7edaf4",
+  "audio_sync": {
+    "cuts": 10,
+    "on_beat_pct": 60.0,
+    "median_offset_ms": 62
+  }
+}

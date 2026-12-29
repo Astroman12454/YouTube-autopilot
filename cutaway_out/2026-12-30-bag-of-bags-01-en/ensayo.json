@@ -1,0 +1,72 @@
+{
+ "camera": {
+  "frames": 1056,
+  "still_pct": 20.5,
+  "longest_still_s": 2.33,
+  "longest_still_at": 363,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.81
+ },
+ "bodies": [],
+ "faces": [
+  [
+   46,
+   41,
+   "mom#9",
+   "cortada"
+  ],
+  [
+   53,
+   34,
+   "hero#10",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   438,
+   "THANK YOU",
+   52,
+   0.8
+  ],
+  [
+   504,
+   "THANK YOU",
+   15,
+   0.4
+  ],
+  [
+   516,
+   "THANK YOU",
+   56,
+   0.8
+  ],
+  [
+   594,
+   "THANK YOU",
+   59,
+   2.4
+  ],
+  [
+   708,
+   "THANK YOU",
+   38,
+   5.0
+  ]
+ ],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "warnings": [
+  "ensayo: mom#9, con la cara cortada 1.4 s desde 1.5 s «Your»",
+  "ensayo: hero#10, con la cara cortada 1.1 s desde 1.8 s «Your»",
+  "ensayo: el letrero «THANK YOU» se corta por el borde (59 %) en 19.8 s «He»",
+  "ensayo: el letrero «THANK YOU» se corta por el borde (56 %) en 17.2 s «There's»",
+  "ensayo: el letrero «THANK YOU» se corta por el borde (52 %) en 14.6 s «whoops»"
+ ]
+}

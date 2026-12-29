@@ -1,0 +1,15 @@
+{"ts": "2026-12-29T18:25:09", "event": "episode_valid", "episode": "2026-12-30-bag-of-bags-01-en", "scenes": 11, "words": 112}
+{"ts": "2026-12-29T18:25:09", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-29T18:25:09", "event": "voice_pauses", "before_s": 42.71, "after_s": 34.33, "removed_s": 8.38, "longest_gap_s": 0.46}
+{"ts": "2026-12-29T18:25:10", "event": "voice_paced", "raw_s": 42.71, "tight_s": 34.33, "tempo": 1.0, "wps": 3.26}
+{"ts": "2026-12-29T18:25:19", "event": "subtitles_forced", "match": 0.991, "words": 112}
+{"ts": "2026-12-29T18:25:19", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-29T18:25:19", "event": "timeline", "method": "forced", "duration_s": 35.2, "cuts": [2.9, 5.57, 9.67, 15.33, 17.1, 19.73, 22.6, 26.4, 30.47, 33.27]}
+{"ts": "2026-12-29T18:25:19", "event": "mouth", "shapes": 14, "accents": 35}
+{"ts": "2026-12-29T18:25:20", "event": "comedy_music", "ok": true, "tunes": [[0.0, "porche"]], "stings": [[34.45, "boton"]]}
+{"ts": "2026-12-29T18:25:22", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-29T18:37:30", "event": "parts_joined", "parts": 5, "redone": [], "ok": true, "seconds": 1.0}
+{"ts": "2026-12-29T18:39:23", "event": "rehearsal", "seconds": 114.5, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 20.5}
+{"ts": "2026-12-29T18:42:24", "event": "repair", "checked": 20, "fixed": [], "seconds": 294.0}
+{"ts": "2026-12-29T18:42:34", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 112, "covered": 5, "worst_db": 2.0, "now_db": 6.8}, "far": [], "echo": ["small"]}
+{"ts": "2026-12-29T18:44:21", "event": "qa", "passed": true, "problems": [], "warnings": ["color: sombras grises de 15.5 a 17.0 s", "color: sombras grises de 23.0 a 24.5 s", "ensayo: mom#9, con la cara cortada 1.4 s desde 1.5 s «Your»", "ensayo: hero#10, con la cara cortada 1.1 s desde 1.8 s «Your»", "ensayo: el letrero «THANK YOU» se corta por el borde (59 %) en 19.8 s «He»", "ensayo: el letrero «THANK YOU» se corta por el borde (56 %) en 17.2 s «There's»", "ensayo: el letrero «THANK YOU» se corta por el borde (52 %) en 14.6 s «whoops»"], "motion": {"any_moving_pct": 89.9, "local_moving_pct": 88.2, "dead_pct": 10.1, "longest_dead_s": 0.4, "moving_area_pct": 9.2, "composition_change_s": 3.52, "hard_cuts": 5}, "color": {"claridad": 67.7, "contraste": 22.1, "negro %": 0.7, "quemado %": 0.5, "color": 27.2, "sombra": 8.1}, "duration_s": 35.2, "lufs": -14.1, "size_mb": 20.9, "flashes": [], "redrawn": []}
