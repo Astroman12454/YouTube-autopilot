@@ -1,0 +1,15 @@
+{"ts": "2026-12-29T15:20:51", "event": "episode_valid", "episode": "2026-12-31-im-dead-01-en", "scenes": 14, "words": 223}
+{"ts": "2026-12-29T15:20:51", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-29T15:20:51", "event": "voice_pauses", "before_s": 89.92, "after_s": 76.08, "removed_s": 13.85, "longest_gap_s": 0.46}
+{"ts": "2026-12-29T15:20:52", "event": "voice_paced", "raw_s": 89.92, "tight_s": 76.08, "tempo": 1.0, "wps": 2.93}
+{"ts": "2026-12-29T15:21:04", "event": "subtitles_forced", "match": 1.0, "words": 223}
+{"ts": "2026-12-29T15:21:04", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-29T15:21:04", "event": "timeline", "method": "forced", "duration_s": 78.0, "cuts": [5.9, 13.63, 19.93, 25.03, 30.83, 34.87, 41.97, 48.27, 51.4, 56.03, 60.3, 66.7, 73.57]}
+{"ts": "2026-12-29T15:21:04", "event": "mouth", "shapes": 14, "accents": 73}
+{"ts": "2026-12-29T15:21:06", "event": "comedy_music", "ok": true, "tunes": [[0.0, "golpe"], [5.9, "entierro"], [13.63, "heroe"], [19.93, "golpe"], [34.87, "heroe"], [48.27, "golpe"], [60.3, "duelo"]], "stings": [[77.25, "boton"]]}
+{"ts": "2026-12-29T15:21:10", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-29T15:34:33", "event": "parts_joined", "parts": 14, "redone": [], "ok": true, "seconds": 1.5}
+{"ts": "2026-12-29T15:38:01", "event": "rehearsal", "seconds": 209.4, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 4.6}
+{"ts": "2026-12-29T15:39:07", "event": "repair", "checked": 20, "fixed": [], "seconds": 273.6}
+{"ts": "2026-12-29T15:39:18", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 222, "covered": 9, "worst_db": 2.1, "now_db": 6.8}, "far": [], "echo": ["cave", "church", "small"]}
+{"ts": "2026-12-29T15:41:35", "event": "qa", "passed": false, "problems": ["movimiento: tramo quieto más largo s = 1.0 (objetivo <= 0.9)"], "warnings": ["movimiento: cortes secos = 24 (objetivo <= 12)", "color: negro % 36 (bien: 0–34) de 62.0 a 63.0 s", "color: negro % 41 (bien: 0–34) de 74.0 a 75.0 s", "color: quemado % 72 (bien: 0–24) de 3.0 a 6.0 s", "color: quemado % 58 (bien: 0–24) de 7.0 a 11.0 s", "color: quemado % 41 (bien: 0–24) de 16.5 a 18.0 s", "color: color 4 (bien: 12–99) de 3.0 a 6.0 s", "color: color 11 (bien: 12–99) de 22.5 a 23.5 s", "color: color 11 (bien: 12–99) de 29.5 a 31.0 s", "color: color 11 (bien: 12–99) de 32.0 a 33.0 s", "ensayo: mom#11, con la cara cortada 0.6 s desde 64.4 s «And the whole»"], "motion": {"any_moving_pct": 91.7, "local_moving_pct": 91.5, "dead_pct": 8.3, "longest_dead_s": 1.0, "moving_area_pct": 17.1, "composition_change_s": 1.59, "hard_cuts": 24}, "color": {"claridad": 62.8, "contraste": 23.8, "negro %": 1.4, "quemado %": 0.3, "color": 24.5, "sombra": 12.1}, "duration_s": 78.0, "lufs": -14.2, "size_mb": 50.2, "flashes": [], "redrawn": []}

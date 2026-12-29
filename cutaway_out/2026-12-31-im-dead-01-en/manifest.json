@@ -1,0 +1,134 @@
+{
+  "episode_id": "2026-12-31-im-dead-01-en",
+  "title": "What If You Told Your Boss You Were Dead?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 78.0,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 5.9
+    },
+    {
+      "id": "s2",
+      "start_s": 5.9,
+      "seconds": 7.73
+    },
+    {
+      "id": "s3",
+      "start_s": 13.63,
+      "seconds": 6.3
+    },
+    {
+      "id": "s4",
+      "start_s": 19.93,
+      "seconds": 5.1
+    },
+    {
+      "id": "s5",
+      "start_s": 25.03,
+      "seconds": 5.8
+    },
+    {
+      "id": "s6",
+      "start_s": 30.83,
+      "seconds": 4.03
+    },
+    {
+      "id": "s7",
+      "start_s": 34.87,
+      "seconds": 7.1
+    },
+    {
+      "id": "s8",
+      "start_s": 41.97,
+      "seconds": 6.3
+    },
+    {
+      "id": "s9",
+      "start_s": 48.27,
+      "seconds": 3.13
+    },
+    {
+      "id": "s10",
+      "start_s": 51.4,
+      "seconds": 4.63
+    },
+    {
+      "id": "s11",
+      "start_s": 56.03,
+      "seconds": 4.27
+    },
+    {
+      "id": "s12",
+      "start_s": 60.3,
+      "seconds": 6.4
+    },
+    {
+      "id": "s13",
+      "start_s": 66.7,
+      "seconds": 6.87
+    },
+    {
+      "id": "s14",
+      "start_s": 73.57,
+      "seconds": 4.43
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 0.85,
+  "qa": {
+    "passed": false,
+    "problems": [
+      "movimiento: tramo quieto más largo s = 1.0 (objetivo <= 0.9)"
+    ],
+    "warnings": [
+      "movimiento: cortes secos = 24 (objetivo <= 12)",
+      "color: negro % 36 (bien: 0–34) de 62.0 a 63.0 s",
+      "color: negro % 41 (bien: 0–34) de 74.0 a 75.0 s",
+      "color: quemado % 72 (bien: 0–24) de 3.0 a 6.0 s",
+      "color: quemado % 58 (bien: 0–24) de 7.0 a 11.0 s",
+      "color: quemado % 41 (bien: 0–24) de 16.5 a 18.0 s",
+      "color: color 4 (bien: 12–99) de 3.0 a 6.0 s",
+      "color: color 11 (bien: 12–99) de 22.5 a 23.5 s",
+      "color: color 11 (bien: 12–99) de 29.5 a 31.0 s",
+      "color: color 11 (bien: 12–99) de 32.0 a 33.0 s",
+      "ensayo: mom#11, con la cara cortada 0.6 s desde 64.4 s «And the whole»"
+    ],
+    "motion": {
+      "any_moving_pct": 91.7,
+      "local_moving_pct": 91.5,
+      "dead_pct": 8.3,
+      "longest_dead_s": 1.0,
+      "moving_area_pct": 17.1,
+      "composition_change_s": 1.59,
+      "hard_cuts": 24
+    },
+    "color": {
+      "claridad": 62.8,
+      "contraste": 23.8,
+      "negro %": 1.4,
+      "quemado %": 0.3,
+      "color": 24.5,
+      "sombra": 12.1
+    },
+    "duration_s": 78.0,
+    "lufs": -14.2,
+    "size_mb": 50.2,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "7965e2f44504fef35e25b8066b274d3df1975086",
+  "audio_sync": {
+    "cuts": 13,
+    "on_beat_pct": 76.9,
+    "median_offset_ms": 62
+  }
+}

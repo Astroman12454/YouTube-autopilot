@@ -1,0 +1,29 @@
+{
+ "camera": {
+  "frames": 2340,
+  "still_pct": 4.6,
+  "longest_still_s": 1.17,
+  "longest_still_at": 297,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.86
+ },
+ "bodies": [],
+ "faces": [
+  [
+   1931,
+   19,
+   "mom#11",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "warnings": [
+  "ensayo: mom#11, con la cara cortada 0.6 s desde 64.4 s «And the whole»"
+ ]
+}
