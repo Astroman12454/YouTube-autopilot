@@ -145440,7 +145440,8 @@
      0,
      {
       "y": 0.75,
-      "s": 0.4
+      "s": 0.4,
+      "cold": 1
      }
     ],
     [
@@ -145539,8 +145540,8 @@
         "prop": "big_fork"
        },
        {
-        "t": "m0-.15",
-        "pose": "touch",
+        "t": "m0-.3",
+        "pose": "give",
         "mood": "angry",
         "prop": "big_fork"
        },
@@ -145667,7 +145668,12 @@
        },
        {
         "t": "m0-.1",
-        "pose": "ready",
+        "pose": "cross_arms",
+        "mood": "evil"
+       },
+       {
+        "t": "m0+.35",
+        "pose": "flex",
         "mood": "evil"
        }
       ]
@@ -150809,13 +150815,36 @@
      }
     ],
     [
+     "actor",
+     -0.46,
+     -0.62,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "stand",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
      "pudding_big",
-     0,
-     0,
+     0.42,
+     0.1,
      0,
      {
       "y": 0.8,
-      "s": 1
+      "s": 0.5
      }
     ],
     [
@@ -150833,18 +150862,18 @@
      "plano",
      0,
      0,
-     0.05,
+     0,
      {
       "focus": true,
-      "y": 1.28,
-      "pitch": 0.1,
-      "d": 3.4,
+      "y": 1.32,
+      "pitch": 0.08,
+      "d": 4.3,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 2.6
+         "d": 3.8
         }
        ]
       ]
@@ -159123,7 +159152,7 @@
        },
        {
         "t": 0.75,
-        "pose": "touch",
+        "pose": "give",
         "mood": "neutral",
         "prop": "big_fork"
        },
