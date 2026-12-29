@@ -59,9 +59,78 @@
   ]
  ],
  "veils": [],
- "arms": [],
+ "arms": [
+  [
+   483,
+   3,
+   "mocker",
+   "izquierdo",
+   "mesa",
+   6.1
+  ],
+  [
+   480,
+   8,
+   "mocker",
+   "derecho",
+   "mesa",
+   4.1
+  ],
+  [
+   2277,
+   2,
+   "mocker",
+   "derecho",
+   "tronco",
+   2.8
+  ]
+ ],
+ "held": [
+  [
+   2061,
+   2,
+   "brother",
+   "napkin_idea",
+   "su cabeza",
+   12.3
+  ],
+  [
+   2337,
+   3,
+   "hero",
+   "beer_mug",
+   "la cabeza de mocker",
+   6.8
+  ],
+  [
+   2340,
+   1,
+   "hero",
+   "beer_mug",
+   "su cabeza",
+   4.4
+  ]
+ ],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    1072,
+    "Buffer",
+    "food_truck",
+    1
+   ]
+  ]
+ },
  "warnings": [
   "ensayo: la cámara salta 135 px en 73.9 s «There's»",
+  "ensayo: a mocker se le mete el brazo izquierdo en la mesa (6 cm) en 16.1 s «You look»",
+  "ensayo: a mocker se le mete el brazo derecho en la mesa (4 cm) en 16.0 s «You look»",
+  "ensayo: a mocker se le mete el brazo derecho en el cuerpo (3 cm) en 75.9 s «Get exactly»",
+  "ensayo: a brother, napkin_idea se le mete en su cabeza (12 cm) en 68.7 s «Then one»",
+  "ensayo: a hero, beer_mug se le mete en la cabeza de mocker (7 cm) en 77.9 s «Get exactly»",
   "ensayo: brother#11, con la cara cortada 0.3 s desde 61.9 s «Everybody's»",
   "ensayo: dad#12, con la cara cortada 1.6 s desde 68.4 s «Then one»",
   "ensayo: dad#11, con la cara cortada 1.5 s desde 68.5 s «Then one»",

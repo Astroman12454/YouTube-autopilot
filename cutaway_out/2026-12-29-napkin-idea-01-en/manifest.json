@@ -78,16 +78,20 @@
     "passed": true,
     "problems": [],
     "warnings": [
-      "movimiento: cortes secos = 29 (objetivo <= 12)",
+      "movimiento: cortes secos = 28 (objetivo <= 12)",
       "color: claridad 88 (bien: 20–84) de 57.0 a 58.0 s",
       "color: color 7 (bien: 12–99) de 41.0 a 43.5 s",
       "color: color 11 (bien: 12–99) de 57.0 a 58.0 s",
       "color: sombras grises de 0.0 a 4.0 s",
       "color: sombras grises de 4.5 a 6.5 s",
-      "color: sombras grises de 7.5 a 8.5 s",
       "color: sombras grises de 9.0 a 13.0 s",
       "color: sombras grises de 17.0 a 19.0 s",
       "ensayo: la cámara salta 135 px en 73.9 s «There's»",
+      "ensayo: a mocker se le mete el brazo izquierdo en la mesa (6 cm) en 16.1 s «You look»",
+      "ensayo: a mocker se le mete el brazo derecho en la mesa (4 cm) en 16.0 s «You look»",
+      "ensayo: a mocker se le mete el brazo derecho en el cuerpo (3 cm) en 75.9 s «Get exactly»",
+      "ensayo: a brother, napkin_idea se le mete en su cabeza (12 cm) en 68.7 s «Then one»",
+      "ensayo: a hero, beer_mug se le mete en la cabeza de mocker (7 cm) en 77.9 s «Get exactly»",
       "ensayo: brother#11, con la cara cortada 0.3 s desde 61.9 s «Everybody's»",
       "ensayo: dad#12, con la cara cortada 1.6 s desde 68.4 s «Then one»",
       "ensayo: dad#11, con la cara cortada 1.5 s desde 68.5 s «Then one»",
@@ -96,13 +100,13 @@
       "ensayo: el letrero «THE BIGGEST BANK» se corta por el borde (13 %) en 41.2 s «By sunrise»"
     ],
     "motion": {
-      "any_moving_pct": 97.1,
-      "local_moving_pct": 95.6,
-      "dead_pct": 2.9,
-      "longest_dead_s": 0.53,
+      "any_moving_pct": 97.0,
+      "local_moving_pct": 95.5,
+      "dead_pct": 3.0,
+      "longest_dead_s": 0.57,
       "moving_area_pct": 19.6,
       "composition_change_s": 2.35,
-      "hard_cuts": 29
+      "hard_cuts": 28
     },
     "color": {
       "claridad": 49.7,
@@ -114,11 +118,11 @@
     },
     "duration_s": 98.53,
     "lufs": -14.0,
-    "size_mb": 64.7,
+    "size_mb": 64.8,
     "flashes": [],
     "redrawn": []
   },
-  "commit": "feb347dc2515f4963b034fc38ac0316c96267431",
+  "commit": "d712680f2470d8e42da50734e03e5ce226ec07cc",
   "audio_sync": {
     "cuts": 11,
     "on_beat_pct": 54.5,
