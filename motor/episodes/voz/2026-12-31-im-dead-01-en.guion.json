@@ -1,0 +1,78 @@
+{
+ "episode_id": "2026-12-31-im-dead-01-en",
+ "title": "What If You Told Your Boss You Were Dead?",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're hammered. It's three in the morning. And your boss texts you. Can you work tomorrow?"
+  },
+  {
+   "id": "s2",
+   "narration": "So you type, can't. I'm dead. He says, oh no. When's the funeral? So now you need a funeral."
+  },
+  {
+   "id": "s3",
+   "narration": "You book one online. With one eye open. There's a cheap one. And there's a big gold button."
+  },
+  {
+   "id": "s4",
+   "narration": "You wake up in a coffin. Still drunk. And everybody from work is there."
+  },
+  {
+   "id": "s5",
+   "narration": "Your boss gets up. He was my best worker. You've been late every day since March.",
+   "says": [
+    {
+     "who": "boss",
+     "text": "He was my best worker."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "He's crying. You're crying. Your cousin's already wearing your hoodie."
+  },
+  {
+   "id": "s7",
+   "narration": "You're about to sit up. You really are. But then the doors open. And it's the gold package. It's the Pharaoh Package."
+  },
+  {
+   "id": "s8",
+   "narration": "They wrap you up. They put you on a gold bed. And they carry you through the whole town. There's a camel."
+  },
+  {
+   "id": "s9",
+   "narration": "They built you a pyramid. Behind the car wash."
+  },
+  {
+   "id": "s10",
+   "narration": "They put all your stuff in there. Your TV. Your couch. And your coworker, Kevin."
+  },
+  {
+   "id": "s11",
+   "narration": "Then they close the door. And it's real dark. And you get real sober."
+  },
+  {
+   "id": "s12",
+   "narration": "So you kick the door down. All wrapped up. And the whole town screams. One guy starts a religion."
+  },
+  {
+   "id": "s13",
+   "narration": "Everybody runs. Except one guy. Your boss. He looks at his watch. Oh, good. You can close tonight.",
+   "says": [
+    {
+     "who": "boss",
+     "text": "Oh, good. You can close tonight."
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "So you turn around. And you get back in the pyramid."
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "episode_id": "2026-12-30-hot-plate-01-en",
+ "title": "What If You Touched The Hot Plate?",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Careful, hon. The plate's hot. So you touch it.",
+   "says": [
+    {
+     "who": "cashier",
+     "text": "Careful, hon. The plate's hot."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "Holy ^shit. It's hot. But she's still looking at you. So now you can't let go."
+  },
+  {
+   "id": "s3",
+   "narration": "You okay, hon? Never better.",
+   "says": [
+    {
+     "who": "cashier",
+     "text": "You okay, hon?"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "Your eye's twitching. Your paw's smoking. The smoke alarm goes off."
+  },
+  {
+   "id": "s5",
+   "narration": "And the whole staff thinks it's your birthday. They bring the hat. They sing. You blow out your own hand."
+  },
+  {
+   "id": "s6",
+   "narration": "She brings you ice water. It boils."
+  },
+  {
+   "id": "s7",
+   "narration": "Now there's a crowd. Some guy's roasting a marshmallow."
+  },
+  {
+   "id": "s8",
+   "narration": "So the fire department shows up. Sir. Let go of the plate. What plate?",
+   "says": [
+    {
+     "who": "cop",
+     "text": "Sir. Let go of the plate."
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "They can't get you off it. So they airlift the whole table."
+  },
+  {
+   "id": "s10",
+   "narration": "You finish the fajitas. You still leave twenty percent."
+  },
+  {
+   "id": "s11",
+   "narration": "Day three. The hospital. They finally get it off. Then the nurse walks in. It's the waitress. She's got two jobs."
+  },
+  {
+   "id": "s12",
+   "narration": "She puts down a plate. You look at the plate."
+  }
+ ]
+}
