@@ -2200,7 +2200,7 @@
       "id": "2026-12-28-friends-job-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52253642098,
       "render": {
         "qa": "passed",
@@ -2222,12 +2222,13 @@
         "status_check": {
           "instagram": "sent",
           "tiktok": "sent",
-          "youtube": "scheduled"
+          "youtube": "sent"
         },
-        "confirm_tries": 1,
+        "confirm_tries": 2,
         "links": {
           "instagram": "https://www.instagram.com/reel/Dhf_ExDBUmi/",
-          "tiktok": "https://tiktok.com/@orynaxx/video/7724353959716080929"
+          "tiktok": "https://tiktok.com/@orynaxx/video/7724353959716080929",
+          "youtube": "https://www.youtube.com/shorts/RwBAkG5JapE"
         }
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (51.57 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
@@ -2269,7 +2270,7 @@
       "id": "2026-12-28-sneaking-in-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52254865457,
       "render": {
         "qa": "passed",
@@ -2287,7 +2288,18 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-28T19:28:13.000Z",
-        "publish_run": 52254865457
+        "publish_run": 52254865457,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhgQP_RMQ4d/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7724392620348280103",
+          "youtube": "https://www.youtube.com/shorts/cHVXZWL-T5U"
+        }
       },
       "note": "Producción automática (GitHub) 20:30. QA superado (56.73 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
@@ -2295,7 +2307,7 @@
       "id": "2026-12-28-im-fine-town-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52256110981,
       "render": {
         "qa": "passed",
@@ -2313,9 +2325,46 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-28T21:58:05.000Z",
-        "publish_run": 52256110981
+        "publish_run": 52256110981,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhghaGzNSyl/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7724431291382385959",
+          "youtube": "https://www.youtube.com/shorts/lipXasvTgx8"
+        }
       },
       "note": "Producción automática (GitHub) 23:00. QA superado (55.8 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2026-12-29-napkin-idea-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52384000598,
+      "render": {
+        "qa": "passed",
+        "duration_s": 98.53,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 54.5
+      },
+      "scheduled_at": "2026-12-29T20:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-29T19:28:16.000Z",
+        "publish_run": 52384000598
+      },
+      "note": "Producción automática (GitHub) 20:30. QA superado (98.53 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
   ]
 }
