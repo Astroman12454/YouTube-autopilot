@@ -1,8 +1,8 @@
 /tmp/f/sheet.jpg
 Revisión: 0 fotogramas · 0 errores · 0 avisos (revisa sheet.jpg: imagen y frase deben cuadrar)
 /tmp/f/hoja.jpg (2304, 910) 13 de 13 fotogramas
-CÁMARA · 1029 fotogramas · quieta el 22.3 % (lo más largo, 1.57 s en 11.6 s) · se mueve 1.36 px por fotograma
-CUERPOS · 13 contactos
+CÁMARA · 1029 fotogramas · quieta el 22.8 % (lo más largo, 1.73 s en 11.4 s) · se mueve 1.06 px por fotograma
+CUERPOS · 12 contactos
   0.0 s (78) hero#17 [] cuerpo dentro de sofa (Box) 21.0 cm ×19 en [-0.2862, 0.2501, -0.7701] «A»
   0.4 s (66) hero#17 [] brazo dentro de sofa (Box) 17.2 cm ×9 en [-0.2682, 0.2124, -0.5124] «A»
   7.2 s (222) hero#17 [] cuerpo dentro de sofa (Box) 20.1 cm ×3 en [-0.1357, 0.2408, -0.9068] «You»
@@ -14,10 +14,8 @@ CUERPOS · 13 contactos
   16.8 s (516) hero#17 [] brazo dentro de sofa (Box) 5.2 cm ×5 en [0.29, 0.5124, -0.7716] «They»
   22.4 s (762) hero#17 [] cuerpo dentro de sofa (Box) 20.1 cm ×16 en [0.1014, 0.2406, -1.0911] «firemen»
   22.4 s (726) hero#17 [] brazo dentro de sofa (Box) 14.4 cm ×16 en [-0.226, 0.3105, -0.7288] «firemen»
-  22.4 s (672) brother#20 [] cuerpo dentro de sofa (Cylinder) 7.7 cm ×9 en [1.2432, 0.6251, -0.6609] «firemen»
   24.8 s (744) cop#19 [] cuerpo dentro de sofa (Cylinder) 4.7 cm ×1 en [-1.0262, 0.6521, -0.6234] «firemen»
-CARAS · 1
-  23.8 s (715) brother#20 cortada 1.7 s «firemen»
+CARAS · 0
 SALE O ENTRA DE GOLPE · 0
 SE NOMBRA Y NO SE VE · 0
 LETREROS CORTADOS · 0
