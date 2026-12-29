@@ -1,0 +1,49 @@
+name: Motor - Mover la hora de lo programado (Buffer)
+
+# 29-12-2026 (Luis: «hay que cambiar los de mañana»). Solo a mano y con su permiso: cambia la hora de lo que sigue programado. El vídeo, el texto y la red no cambian.
+# Lo ya enviado y lo subido a YouTube por la API no se tocan.
+on:
+  workflow_dispatch:
+    inputs:
+      moves:
+        description: "ID|red=2027-01-01T18:00+01:00|red=hora;ID2|red=hora"
+        required: true
+      confirm:
+        description: "escribe MOVER para confirmar"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  move:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: motor
+    if: ${{ inputs.confirm == 'MOVER' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Traer lo programado
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MOVES: ${{ inputs.moves }}
+        run: |
+          mkdir -p /tmp/pub; echo "$MOVES" | tr ';' '\n' | cut -d'|' -f1 | tr -d ' ' | grep . | while read -r ID; do
+            gh api "repos/${{ github.repository }}/contents/cutaway_out/$ID/published.json?ref=renders" -H "Accept: application/vnd.github.raw" > "/tmp/pub/$ID.json"; [ -s "/tmp/pub/$ID.json" ]; done
+      - name: Mover la hora en Buffer
+        env:
+          PUBLISH_CONFIRM: "YES"
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          MOVES: ${{ inputs.moves }}
+        run: |
+          python3 publisher/mover_hora.py --moves "$MOVES" --published-dir /tmp/pub | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "${PIPESTATUS[0]}"
+      - name: Apuntarlo en la rama renders
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "motor-bot"; git config user.email "actions@users.noreply.github.com"
+          for F in /tmp/pub/*.json; do [ -s "$F" ] && bash scripts/dev/save_published.sh "$(basename "$F" .json)" "$F" "hora cambiada en lo programado: $(basename "$F" .json)"; done
