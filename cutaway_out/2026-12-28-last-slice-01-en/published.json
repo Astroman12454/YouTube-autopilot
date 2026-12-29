@@ -7,8 +7,28 @@
       "via": "buffer",
       "post_id": "6b321f68292e10551fc5a5f3",
       "cover_s": 1.98
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b344453f825697b227e1f12",
+      "cover_s": 1.98
     }
   },
-  "due_at": "2026-12-28T13:57:47.000Z",
-  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798446949/mayday/episodes/2026-12-28-last-slice-01-en/5aab448ee42d866ba2da.mp4"
+  "due_at": "2026-12-31T04:59:52.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798446949/mayday/episodes/2026-12-28-last-slice-01-en/5aab448ee42d866ba2da.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-12-28T13:57:47.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b321f68292e10551fc5a5f3",
+          "cover_s": 1.98
+        }
+      }
+    }
+  ]
 }
