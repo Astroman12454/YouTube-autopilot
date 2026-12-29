@@ -2344,7 +2344,7 @@
       "id": "2026-12-29-napkin-idea-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52384000598,
       "render": {
         "qa": "passed",
@@ -2362,7 +2362,18 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-29T19:28:16.000Z",
-        "publish_run": 52384000598
+        "publish_run": 52384000598,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dhi1JF6MOVh/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7724763790885014817",
+          "youtube": "https://www.youtube.com/shorts/lo3HVsehXRg"
+        }
       },
       "note": "Producción automática (GitHub) 20:30. QA superado (98.53 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
