@@ -1,0 +1,61 @@
+name: Motor - Cambiar el vídeo de lo programado (Buffer)
+
+# 29-12-2026 (Luis: «que se vuelvan a renderizar y vuelvas a programar con las nuevas mejoras»). Solo a mano y con su permiso: coge el render que haya en la rama renders,
+# lo sube y lo pone en las publicaciones que siguen programadas. El texto, la hora y la red no cambian. Lo ya enviado y lo subido a YouTube por la API no se tocan.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "id del episodio o episodes/<id>.json"
+        required: true
+      commit:
+        description: "commit del render nuevo (si el guardado es otro, no se cambia nada)"
+        required: true
+      networks:
+        description: "solo estas redes, separadas por comas (vacío: todas las programadas)"
+        required: false
+        default: ""
+      confirm:
+        description: "escribe CAMBIAR para confirmar"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  swap:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: motor
+    if: ${{ inputs.confirm == 'CAMBIAR' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Traer el render nuevo y lo programado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ID="$(basename "${{ inputs.episode }}" .json)"; mkdir -p /tmp/ep
+          raw() { gh api "repos/${{ github.repository }}/contents/cutaway_out/$ID/$1?ref=renders" -H "Accept: application/vnd.github.raw" > "/tmp/ep/$1"; }
+          for F in final.mp4 manifest.json published.json; do raw "$F" || { echo "::error::falta $F de $ID"; exit 1; }; [ -s "/tmp/ep/$F" ]; done
+      - name: Cambiar el vídeo en Buffer
+        env:
+          PUBLISH_CONFIRM: "YES"
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          ID="$(basename "${{ inputs.episode }}" .json)"
+          python3 publisher/cambiar_video.py --episode-id "$ID" --video /tmp/ep/final.mp4 --manifest /tmp/ep/manifest.json --published /tmp/ep/published.json \
+            --commit "${{ inputs.commit }}" --networks "${{ inputs.networks }}" --output /tmp/ep/nuevo.json | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "${PIPESTATUS[0]}"
+      - name: Apuntarlo en la rama renders
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ID="$(basename "${{ inputs.episode }}" .json)"; [ -f /tmp/ep/nuevo.json ] || exit 0
+          git config user.name "motor-bot"; git config user.email "actions@users.noreply.github.com"
+          bash scripts/dev/save_published.sh "$ID" /tmp/ep/nuevo.json "vídeo cambiado en lo programado: $ID"
