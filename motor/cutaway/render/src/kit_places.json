@@ -180384,29 +180384,6 @@
    "desc": "the whole family against a height chart like suspects: his mom, him, his brother and grandma; his dad walks in front",
    "props": [
     [
-     "wall_art",
-     0,
-     -3.02,
-     0,
-     {
-      "items": [
-       [
-        "flags",
-        0,
-        4.2,
-        0.01,
-        0.01,
-        0,
-        {
-         "cs": [
-          "#dfe3ea"
-         ]
-        }
-       ]
-      ]
-     }
-    ],
-    [
      "suspect_wall",
      0,
      -1.55,
