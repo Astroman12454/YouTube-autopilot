@@ -1,0 +1,16 @@
+{"ts": "2026-12-29T14:46:22", "event": "episode_valid", "episode": "2026-12-30-hot-plate-01-en", "scenes": 12, "words": 143}
+{"ts": "2026-12-29T14:46:22", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-29T14:46:22", "event": "voice_pauses", "before_s": 75.85, "after_s": 51.58, "removed_s": 24.27, "longest_gap_s": 0.46}
+{"ts": "2026-12-29T14:46:23", "event": "voice_paced", "raw_s": 75.85, "tight_s": 51.58, "tempo": 1.028, "wps": 2.85}
+{"ts": "2026-12-29T14:46:31", "event": "subtitles_forced", "match": 0.986, "words": 143}
+{"ts": "2026-12-29T14:46:31", "event": "bleeps", "n": 1}
+{"ts": "2026-12-29T14:46:31", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-29T14:46:31", "event": "timeline", "method": "forced", "duration_s": 52.03, "cuts": [3.6, 9.1, 11.23, 16.33, 23.63, 26.17, 29.33, 34.43, 37.5, 41.07, 48.33]}
+{"ts": "2026-12-29T14:46:31", "event": "mouth", "shapes": 14, "accents": 48}
+{"ts": "2026-12-29T14:46:32", "event": "comedy_music", "ok": true, "tunes": [[0.0, "golpe"]], "stings": [[51.28333333333333, "boton"]]}
+{"ts": "2026-12-29T14:46:34", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-29T14:59:03", "event": "parts_joined", "parts": 12, "redone": [], "ok": true, "seconds": 1.2}
+{"ts": "2026-12-29T15:01:16", "event": "rehearsal", "seconds": 134.5, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 3.8}
+{"ts": "2026-12-29T15:02:37", "event": "repair", "checked": 20, "fixed": [], "seconds": 214.0}
+{"ts": "2026-12-29T15:02:49", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 143, "covered": 5, "worst_db": -2.7, "now_db": 6.1}, "far": [], "echo": ["hall", "small"]}
+{"ts": "2026-12-29T15:04:31", "event": "qa", "passed": true, "problems": [], "warnings": ["color: color 10 (bien: 12–99) de 44.5 a 47.0 s", "ensayo: cashier#20, con la cara cortada 0.5 s desde 6.6 s «But she's»", "ensayo: dad#22, con la cara cortada 0.5 s desde 21.2 s «They bring»"], "motion": {"any_moving_pct": 95.9, "local_moving_pct": 94.4, "dead_pct": 4.1, "longest_dead_s": 0.57, "moving_area_pct": 20.6, "composition_change_s": 2.17, "hard_cuts": 5}, "color": {"claridad": 61.0, "contraste": 24.1, "negro %": 2.1, "quemado %": 4.9, "color": 31.2, "sombra": 10.4}, "duration_s": 52.03, "lufs": -14.1, "size_mb": 46.7, "flashes": [44.0], "redrawn": []}

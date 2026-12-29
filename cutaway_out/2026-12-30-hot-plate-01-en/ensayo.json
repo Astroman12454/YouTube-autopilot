@@ -1,0 +1,36 @@
+{
+ "camera": {
+  "frames": 1561,
+  "still_pct": 3.8,
+  "longest_still_s": 0.67,
+  "longest_still_at": 1312,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.61
+ },
+ "bodies": [],
+ "faces": [
+  [
+   199,
+   16,
+   "cashier#20",
+   "cortada"
+  ],
+  [
+   636,
+   15,
+   "dad#22",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "warnings": [
+  "ensayo: cashier#20, con la cara cortada 0.5 s desde 6.6 s «But she's»",
+  "ensayo: dad#22, con la cara cortada 0.5 s desde 21.2 s «They bring»"
+ ]
+}

@@ -1,0 +1,116 @@
+{
+  "episode_id": "2026-12-30-hot-plate-01-en",
+  "title": "What If You Touched The Hot Plate?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.986,
+  "duration_s": 52.03,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.6
+    },
+    {
+      "id": "s2",
+      "start_s": 3.6,
+      "seconds": 5.5
+    },
+    {
+      "id": "s3",
+      "start_s": 9.1,
+      "seconds": 2.13
+    },
+    {
+      "id": "s4",
+      "start_s": 11.23,
+      "seconds": 5.1
+    },
+    {
+      "id": "s5",
+      "start_s": 16.33,
+      "seconds": 7.3
+    },
+    {
+      "id": "s6",
+      "start_s": 23.63,
+      "seconds": 2.53
+    },
+    {
+      "id": "s7",
+      "start_s": 26.17,
+      "seconds": 3.17
+    },
+    {
+      "id": "s8",
+      "start_s": 29.33,
+      "seconds": 5.1
+    },
+    {
+      "id": "s9",
+      "start_s": 34.43,
+      "seconds": 3.07
+    },
+    {
+      "id": "s10",
+      "start_s": 37.5,
+      "seconds": 3.57
+    },
+    {
+      "id": "s11",
+      "start_s": 41.07,
+      "seconds": 7.27
+    },
+    {
+      "id": "s12",
+      "start_s": 48.33,
+      "seconds": 3.7
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 39.4,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: color 10 (bien: 12–99) de 44.5 a 47.0 s",
+      "ensayo: cashier#20, con la cara cortada 0.5 s desde 6.6 s «But she's»",
+      "ensayo: dad#22, con la cara cortada 0.5 s desde 21.2 s «They bring»"
+    ],
+    "motion": {
+      "any_moving_pct": 95.9,
+      "local_moving_pct": 94.4,
+      "dead_pct": 4.1,
+      "longest_dead_s": 0.57,
+      "moving_area_pct": 20.6,
+      "composition_change_s": 2.17,
+      "hard_cuts": 5
+    },
+    "color": {
+      "claridad": 61.0,
+      "contraste": 24.1,
+      "negro %": 2.1,
+      "quemado %": 4.9,
+      "color": 31.2,
+      "sombra": 10.4
+    },
+    "duration_s": 52.03,
+    "lufs": -14.1,
+    "size_mb": 46.7,
+    "flashes": [
+      44.0
+    ],
+    "redrawn": []
+  },
+  "commit": "333e05d42a98b6641db8c9948ad5032810976f10",
+  "audio_sync": {
+    "cuts": 11,
+    "on_beat_pct": 36.4,
+    "median_offset_ms": 95
+  }
+}
