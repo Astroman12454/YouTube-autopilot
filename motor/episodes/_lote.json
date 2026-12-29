@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-29",
-  "launched": null,
-  "items": [
-    {
-      "episode": "episodes/2026-12-30-exes-club-01-en.json",
-      "slot": "23:00",
-      "sha": "8fe0f686367a74fa27b4e7a4e256b6c7e5a9574f",
-      "key": ""
-    }
-  ]
+ "date": "2026-12-29",
+ "launched": null,
+ "items": [
+  {
+   "episode": "episodes/2026-12-30-exes-club-01-en.json",
+   "slot": "23:00",
+   "sha": "0e80bab21bd2f1577e65e902f074d5e3ddb826f2",
+   "key": ""
+  }
+ ]
 }
