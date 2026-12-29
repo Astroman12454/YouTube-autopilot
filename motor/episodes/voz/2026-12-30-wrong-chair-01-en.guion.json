@@ -1,0 +1,70 @@
+{
+ "episode_id": "2026-12-30-wrong-chair-01-en",
+ "title": "POV: You're Cooked On Zaza At A Job Interview",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're absolutely cooked on zaza at a job interview. And you sit in the wrong chair."
+  },
+  {
+   "id": "s2",
+   "narration": "It's the boss's chair. The boss walks in. He looks at you. You look at him. Nobody says anything for four minutes."
+  },
+  {
+   "id": "s3",
+   "narration": "So you panic. And you say, so, tell me about yourself."
+  },
+  {
+   "id": "s4",
+   "narration": "And he sits down. He tells you everything. His divorce. His boat. He hates it here."
+  },
+  {
+   "id": "s5",
+   "narration": "You say, where do you see yourself in five years? He starts crying. You start crying. You just found a sandwich in his drawer."
+  },
+  {
+   "id": "s6",
+   "narration": "The phone rings. You say, yeah, buy it. You don't know what you bought. It's a boat. It's his boat."
+  },
+  {
+   "id": "s7",
+   "narration": "Then there's a meeting. Everybody's looking at you. You say, snacks. They all write it down. The stock goes up."
+  },
+  {
+   "id": "s8",
+   "narration": "You get a parking spot. You get a plaque. Your face is on the wall."
+  },
+  {
+   "id": "s9",
+   "narration": "And the boss? You shake his hand. You say, we'll let you know. Thank you, sir.",
+   "says": [
+    {
+     "who": "boss",
+     "text": "Thank you, sir."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Month three. You're the CEO. And nobody's ever asked your name."
+  },
+  {
+   "id": "s11",
+   "narration": "Then a guy walks in for an interview. He's cooked. And he sits in your chair."
+  },
+  {
+   "id": "s12",
+   "narration": "So, tell me about yourself. Well. I've got a boat.",
+   "says": [
+    {
+     "who": "mocker",
+     "text": "So, tell me about yourself."
+    }
+   ]
+  }
+ ]
+}
