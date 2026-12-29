@@ -2443,6 +2443,32 @@
         "publish_run": 52477963753
       },
       "note": "Producción automática (GitHub) 23:00. QA superado (59.6 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2026-12-30-wrong-chair-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52550429585,
+      "render": {
+        "qa": "passed",
+        "duration_s": 70.9,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 72.7
+      },
+      "scheduled_at": "2026-12-30T20:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-30T19:28:23.000Z",
+        "publish_run": 52550429585
+      },
+      "note": "Producción automática (GitHub) 20:30. QA superado (70.9 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
   ]
 }
