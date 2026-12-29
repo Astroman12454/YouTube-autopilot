@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-30-wrong-chair-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b33cf43ee76f8b08e000538",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b33cf44ee76f8b08e00053a",
+      "cover_s": 2.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b33cf45929979eff74c0a35",
+      "cover_s": 2.5
+    }
+  },
+  "due_at": "2026-12-30T19:28:23.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798557505/mayday/episodes/2026-12-30-wrong-chair-01-en/e11866c41060f0286f5d.mp4"
+}
