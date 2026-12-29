@@ -1,0 +1,29 @@
+{
+ "camera": {
+  "frames": 1784,
+  "still_pct": 15.6,
+  "longest_still_s": 2.23,
+  "longest_still_at": 83,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.82
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   918,
+   1,
+   "hero",
+   "izquierdo",
+   "otro",
+   2.6
+  ]
+ ],
+ "warnings": []
+}
