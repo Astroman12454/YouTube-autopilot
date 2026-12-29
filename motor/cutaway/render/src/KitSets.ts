@@ -59,6 +59,7 @@ import * as PM29 from "./Pieces29";
 import * as PM30 from "./Pieces30";
 import * as PM31 from "./Pieces31";
 import * as PM32 from "./Pieces32";
+import * as PM33 from "./Pieces33";
 import { buildSeat } from "./Seats";
 import { stunt } from "./Stunts";
 import { menuBoard, menuFor, menuSize } from "./Boards";
@@ -2255,6 +2256,24 @@ export const PROPS: Record<string, PropFn> = {
   dog_phone(A, k, x, z, ry, o) { PM32.dogPhone(k, own(k, x, z, ry, o), o); void A; },
   bone_bit(A, k, x, z, ry, o) { PM32.boneBit(k, own(k, x, z, ry, o), o); void A; },
   black_out(A, k, x, z, ry, o) { PM32.blackOut(k, own(k, x, z, ry, o), o); void A; },
+  thermo_big(A, k, x, z, ry, o) { PM33.thermoBig(k, own(k, x, z, ry, o), o); void A; },
+  wall_prints(A, k, x, z, ry, o) { PM33.wallPrints(k, own(k, x, z, ry, o), o); void A; },
+  sweater_pile(A, k, x, z, ry, o) { PM33.sweaterPile(k, own(k, x, z, ry, o), o); void A; },
+  long_beard(A, k, x, z, ry, o) { PM33.longBeard(k, own(k, x, z, ry, o), o); void A; },
+  poll_phone(A, k, x, z, ry, o) { PM33.pollPhone(k, own(k, x, z, ry, o), o); void A; },
+  vote_hall(A, k, x, z, ry, o) { PM33.voteHall(k, own(k, x, z, ry, o), o); void A; },
+  pass_screen(A, k, x, z, ry, o) { PM33.passScreen(k, own(k, x, z, ry, o), o); void A; },
+  cat_loaf(A, k, x, z, ry, o) { PM33.catLoaf(k, own(k, x, z, ry, o), o); void A; },
+  room_fire(A, k, x, z, ry, o) { PM33.roomFire(k, own(k, x, z, ry, o), o); void A; },
+  bag_one(A, k, x, z, ry, o) { PM33.bagOne(k, own(k, x, z, ry, o), o); void A; },
+  bag_cabinet(A, k, x, z, ry, o) { PM33.bagCabinet(k, own(k, x, z, ry, o), o); void A; },
+  bag_chain(A, k, x, z, ry, o) { PM33.bagChain(k, own(k, x, z, ry, o), o); void A; },
+  bag_world(A, k, x, z, ry, o) { PM33.bagWorld(k, own(k, x, z, ry, o), o); void A; },
+  suspect_wall(A, k, x, z, ry, o) { PM33.heightWall(k, own(k, x, z, ry, o), o); void A; },
+  safe_big(A, k, x, z, ry, o) { PM33.safeBig(k, own(k, x, z, ry, o), o); void A; },
+  glow_door(A, k, x, z, ry, o) { PM33.glowDoor(k, own(k, x, z, ry, o), o); void A; },
+  pass_flip(A, k, x, z, ry, o) { PM33.passFlip(k, own(k, x, z, ry, o), o); void A; },
+  good_bag(A, k, x, z, ry, o) { PM33.goodBag(k, own(k, x, z, ry, o), o); void A; },
   bowl_lanes(A, k, x, z, ry, o) { PM29.bowlLanes(k, own(k, x, z, ry, o), o); void A; },
   name_tag(A, k, x, z, ry, o) { PM29.nameTag(k, own(k, x, z, ry, o), o); void A; },
   chin_bits(A, k, x, z, ry, o) { PM29.chinBits(k, own(k, x, z, ry, o), o); void A; },

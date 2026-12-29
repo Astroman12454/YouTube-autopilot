@@ -1100,6 +1100,43 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
         return [("pop", x, 0.3) for x in (0.35, 0.95, 1.1)]
     if kind == "black_out":
         return []
+    # las seis pruebas del 30-12-2026 (Pieces33.ts)
+    if kind == "thermo_big":
+        return [("beep2", f("at", 0.0), 0.7)] if g("at") is not None else []
+    if kind == "wall_prints":
+        return [("pop", f("at", 0.0) + 0.12 * i, 0.4) for i in range(5)]
+    if kind == "sweater_pile":
+        return [("flop", max(0.0, t) + 0.12 * i, 0.4) for t in grows("n")[:1] for i in range(8)]
+    if kind == "long_beard":
+        return [("stretch", max(0.0, t), 0.5) for t in grows("len")[:1]]
+    if kind == "poll_phone":
+        return [("pop", f("at", 0.0) + 0.12 * i, 0.5) for i in range(4)] + [("wrong", f("at", 0.0) + 0.7, 0.4)]
+    if kind == "vote_hall":
+        return [("ding", max(0.0, t), 0.3) for t in grows("n")] or ([("gavel", 0.25, 0.6)] if g("desk") is None else [])
+    if kind == "pass_screen":
+        out = [("typing", max(0.0, f("type", 0.0)), 0.5)] if f("type", 0.0) >= 0 else []; return out + ([("ding" if g("ok") else "wrong", f("at", 0.0), 0.65)] if g("at") is not None else [])
+    if kind == "pass_flip":
+        return [("typing", 0.0, 0.5), ("ding", f("at", 0.6), 0.65), ("wrong", f("at2", 1.2), 0.75)]
+    if kind == "cat_loaf":
+        return [("purr", 0.0, 0.3, None)] + [("meow", max(0.0, t) + 0.1, 0.5) for t in grows("up")[:1]]
+    if kind == "room_fire":
+        return [("flame", 0.05, 0.4), ("fire", 0.0, 0.35, None)] if float(g("w") or 2) > 1 else []
+    if kind == "bag_one":
+        return [("crumple", 0.1, 0.25)] if g("face") else []
+    if kind == "bag_cabinet":
+        return [("creak", max(0.0, t), 0.45) for t in grows("open")[:1]] + [("crumple", max(0.0, t), 0.4) for t in grows("bulge")]
+    if kind == "bag_chain":
+        return [("crumple", max(0.0, t), 0.5) for t in grows("n")] or [("crumple", 0.05, 0.4)]
+    if kind == "bag_world":
+        return [("paper", 0.0, 0.16, None)]
+    if kind == "good_bag":
+        return [("sparkle", 0.1, 0.45)]
+    if kind == "suspect_wall":
+        return []
+    if kind == "safe_big":
+        return [("clunk", max(0.0, float(q[0])), 0.6) for p, q in zip(g("shut") or [], (g("shut") or [])[1:]) if q[1] < p[1]] if isinstance(g("shut"), list) else []
+    if kind == "glow_door":
+        return [("sparkle", 0.1, 0.5), ("bells", 0.15, 0.3)]
     if kind == "dm_phone":
         out = []
         for m in (g("msgs") or []):
