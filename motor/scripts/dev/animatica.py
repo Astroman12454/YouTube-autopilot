@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 SR = 24000
 # quién habla → (voz de Kokoro, velocidad). Quien no esté usa la del narrador.
-VOICES = {"main": ("am_puck", 1.12), "secondary": ("am_eric", 1.08), "loretta": ("af_bella", 0.88), "margaret": ("bf_emma", 0.92), "roo": ("bm_fable", 1.06), "grandma": ("af_bella", 0.9), "mom": ("af_sarah", 1.0), "sister": ("af_nova", 1.05), "girlfriend": ("af_heart", 1.0),
+VOICES = {"main": ("am_puck", 1.12), "secondary": ("am_eric", 1.08), "loretta": ("af_bella", 0.88), "mei": ("bf_isabella", 0.92), "margaret": ("bf_emma", 0.92), "roo": ("bm_fable", 1.06), "grandma": ("af_bella", 0.9), "mom": ("af_sarah", 1.0), "sister": ("af_nova", 1.05), "girlfriend": ("af_heart", 1.0),
           "cashier": ("af_kore", 1.0), "doctor": ("af_sarah", 1.0), "dad": ("am_michael", 0.95), "brother": ("am_liam", 1.1), "boss": ("am_onyx", 0.95), "cop": ("am_fenrir", 1.0), "santa": ("am_santa", 0.95), "mocker": ("am_echo", 1.1)}
 SENTENCE = re.compile(r"[^.!?…]+(?:[.!?…]+[\"”’']*|$)")
 

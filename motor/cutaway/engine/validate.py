@@ -1038,7 +1038,7 @@ def _common(v: dict, where: str, errs: list[str]) -> None:
 FLAT_OBJECTS = {"fire_river", "rocket", "shark", "gull"}
 
 
-CAST_NEW = {"cop", "boss", "doctor", "cashier", "loretta", "grandma", "santa", "margaret"}   # reparto nuevo (19-12-2026): necesita humor.cast_approved
+CAST_NEW = {"cop", "boss", "doctor", "cashier", "loretta", "mei", "grandma", "santa", "margaret"}   # reparto nuevo (19-12-2026): necesita humor.cast_approved
 MOCKER = {"mocker"}   # personaje burlón (20-12-2026): necesita humor.mocker_approved
 FAMILY_PEOPLE = {"dad", "mom", "brother", "sister", "girlfriend"} | CAST_NEW | MOCKER   # familia de Toon3D.tsx (FAMILY; 18-12-2026)
 FAMILY_PETS = {"dog", "cat"}   # mascotas de Toon3D.tsx (PETS): salen pero no hablan
@@ -1557,7 +1557,7 @@ def _who_rules(ep: dict, errs: list[str]) -> None:
 
 SAYS_ROLE = {   # cómo llama la narración a cada personaje con voz (en inglés), para ver diálogo contado con la voz del narrador
     "cop": r"cop|officer|police(?:man|woman)?|sheriff|deputy|doug", "boss": r"boss|manager|supervisor|hargrove|ceo",
-    "doctor": r"doctor|doc|nurse|dr\.? reyes|reyes", "cashier": r"cashier|clerk|tasha|teller", "loretta": r"loretta", "grandma": r"grandma|granny|grandmother|june", "margaret": r"margaret|ghost",
+    "doctor": r"doctor|doc|nurse|dr\.? reyes|reyes", "cashier": r"cashier|clerk|tasha|teller", "loretta": r"loretta", "mei": r"\bmei\b", "grandma": r"grandma|granny|grandmother|june", "margaret": r"margaret|ghost",
     "mom": r"mom|mother|mama|linda", "dad": r"dad|father|pops", "brother": r"brother|danny", "sister": r"sister|kayla",
     "girlfriend": r"girlfriend|brittany|date", "mocker": r"brayden|dex", "santa": r"santa|saint nick|st\.? nick|ho,? ho", "secondary": r"gary|neighbou?r",
 }
@@ -2301,7 +2301,7 @@ def _seen_rules(ep: dict, errs: list[str]) -> None:
 # gente alrededor y detrás del protagonista haciendo el acto; «ride: truck|bar|table» le sube encima. Control: si la frase de una escena
 # 3D cuenta que un grupo hace algo, que se sube a algo o que hay una reunión/clase/fiesta, algún beat de esa escena lo tiene que enseñar.
 CROWD_CAST = {"n_dad", "n_mom", "n_brother", "n_sister", "soldier", "soldier2", "dave", "banker", "owner", "judge", "detective", "pj_dad", "pj_mom", "pj_guy", "pj_gal", "jk_a", "jk_b", "jk_c", "jk_d", "bernice", "odessa", "otis", "deejay", "tanya", "marcus", "denise", "nia", "jay"} | {
-    f"h_{w}" for w in ("dad", "mom", "brother", "sister", "girlfriend", "cop", "boss", "doctor", "cashier", "mocker", "santa", "grandma", "loretta")}   # = Toon3D.CROWD_CAST
+    f"h_{w}" for w in ("dad", "mom", "brother", "sister", "girlfriend", "cop", "boss", "doctor", "cashier", "mocker", "santa", "grandma", "loretta", "mei")}   # = Toon3D.CROWD_CAST
 CROWD_ACTS = ("dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee", "sing", "sled", "cry")   # = Crowd3D.CROWD_ACTS
 CROWD_FROM = "2026-12-22"
 _GROUP = (r"\b(?:every(?:body|one)|the (?:whole |entire )?(?:crowd|room|club|party|bar|office|stadium|lot|parking lot|team|class|town|audience|"

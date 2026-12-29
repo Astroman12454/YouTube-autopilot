@@ -188301,7 +188301,7 @@
    "windows": false,
    "walls": false,
    "name": "avstore",
-   "desc": "the supermarket: he stands with a basket in his pajamas with one red sock, behind him his ex, very elegant, picks fruit, in the supermarket",
+   "desc": "the supermarket: he stands with a basket in his pajamas with one red sock, behind him his ex, very elegant, picks fruit, in the grocery store",
    "props": [
     [
      "produce_stand",
@@ -188400,7 +188400,7 @@
    "windows": false,
    "walls": false,
    "name": "avsock",
-   "desc": "close-up of his feet: one red sock and one bare paw, he moves his toes, in the supermarket",
+   "desc": "close-up of his feet: one red sock and one bare paw, he moves his toes, in the grocery store",
    "props": [
     [
      "produce_stand",
@@ -188464,7 +188464,7 @@
    "windows": false,
    "walls": false,
    "name": "avpaste",
-   "desc": "close-up of his face with white toothpaste foam around his mouth, he looks at us, in the supermarket",
+   "desc": "close-up of his face with white toothpaste foam around his mouth, he looks at us, in the grocery store",
    "props": [
     [
      "produce_stand",
@@ -188537,7 +188537,7 @@
    "windows": false,
    "walls": false,
    "name": "avex",
-   "desc": "his ex turns around in slow motion next to the flowers, perfect, with pearls and a bouquet, sparkles around her, in the supermarket",
+   "desc": "his ex turns around in slow motion next to the flowers, perfect, with pearls and a bouquet, sparkles around her, in the grocery store",
    "props": [
     [
      "produce_stand",
@@ -188616,7 +188616,7 @@
    "windows": false,
    "walls": false,
    "name": "avlook",
-   "desc": "close-up of him with toothpaste on his face, his jaw falls to the floor, in the supermarket",
+   "desc": "close-up of him with toothpaste on his face, his jaw falls to the floor, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -188679,7 +188679,7 @@
    "windows": false,
    "walls": false,
    "name": "avhide",
-   "desc": "he dives head first into the mountain of avocados, only his legs come out, the avocados jump, in the supermarket",
+   "desc": "he dives head first into the mountain of avocados, only his legs come out, the avocados jump, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -188760,7 +188760,7 @@
    "windows": false,
    "walls": false,
    "name": "avin",
-   "desc": "the mountain of avocados: only his head comes out of it like one more avocado, he looks to the side, in the supermarket",
+   "desc": "the mountain of avocados: only his head comes out of it like one more avocado, he looks to the side, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -188847,7 +188847,7 @@
    "windows": false,
    "walls": false,
    "name": "avpick",
-   "desc": "his ex stands behind the mountain of avocados and puts her hand on his head, next to her he stays very still, in the supermarket",
+   "desc": "his ex stands behind the mountain of avocados and puts her hand on his head, next to her he stays very still, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -188953,7 +188953,7 @@
    "windows": false,
    "walls": false,
    "name": "avsqueeze",
-   "desc": "close-up: her hand squeezes his cheek, his eyes pop out, he does not breathe, in the supermarket",
+   "desc": "close-up: her hand squeezes his cheek, his eyes pop out, he does not breathe, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -189055,7 +189055,7 @@
    "windows": false,
    "walls": false,
    "name": "avripe",
-   "desc": "close-up of his ex, she shakes her head, not convinced, and lets go, in the supermarket",
+   "desc": "close-up of his ex, she shakes her head, not convinced, and lets go, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -189133,7 +189133,7 @@
    "windows": false,
    "walls": false,
    "name": "avfreeze",
-   "desc": "he tiptoes along the frozen food aisle and gets into a big chest freezer, in the supermarket",
+   "desc": "he tiptoes along the frozen food aisle and gets into a big chest freezer, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -189222,7 +189222,7 @@
    "windows": false,
    "walls": false,
    "name": "avpeas",
-   "desc": "the chest freezer full of bags of peas, his head comes out in the middle of the bags, cold fog around, in the supermarket",
+   "desc": "the chest freezer full of bags of peas, his head comes out in the middle of the bags, cold fog around, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -189303,7 +189303,7 @@
    "windows": false,
    "walls": false,
    "name": "avclock",
-   "desc": "the clock of the supermarket goes round very fast above the freezer, his head trembles among the bags, in the supermarket",
+   "desc": "the clock of the supermarket goes round very fast above the freezer, his head trembles among the bags, in the grocery store",
    "props": [
     [
      "wall_art",
@@ -189391,7 +189391,7 @@
    "windows": false,
    "walls": false,
    "name": "avstill",
-   "desc": "his ex, very calm, reads the label of a jar in front of the shelf without any hurry, in the supermarket",
+   "desc": "his ex, very calm, reads the label of a jar in front of the shelf without any hurry, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -189455,7 +189455,7 @@
    "windows": false,
    "walls": false,
    "name": "avfrost",
-   "desc": "extreme close-up of his face with snow on his eyebrows and an icicle on his nose, his teeth chatter, in the supermarket",
+   "desc": "extreme close-up of his face with snow on his eyebrows and an icicle on his nose, his teeth chatter, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -189541,7 +189541,7 @@
    "windows": false,
    "walls": false,
    "name": "avcart",
-   "desc": "the supermarket aisle: a grandma pushes her shopping cart and he is inside with frost on his eyebrows, in the supermarket",
+   "desc": "the grocery store aisle: a raccoon lady pushes her shopping cart and he is inside with frost on his eyebrows, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -189639,7 +189639,7 @@
    "windows": false,
    "walls": false,
    "name": "avroll",
-   "desc": "he rolls out of the freezer aisle on the floor like a ball and jumps up, in the supermarket",
+   "desc": "he rolls out of the freezer aisle on the floor like a ball and jumps up, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -189706,7 +189706,7 @@
    "windows": false,
    "walls": false,
    "name": "avstand",
-   "desc": "he stands in front of the cereal shelf like a statue with his arm up and a frozen smile, in the supermarket",
+   "desc": "he stands in front of the cereal shelf like a statue with his arm up and a frozen smile, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -189771,7 +189771,7 @@
    "windows": false,
    "walls": false,
    "name": "avcereal",
-   "desc": "a giant box of cereal called TRASH-O's: in the round hole of the box he smiles with his thumb up as if he were the drawing, in the supermarket",
+   "desc": "a giant box of cereal called TRASH-O's: in the round hole of the box he smiles with his thumb up as if he were the drawing, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -189847,7 +189847,7 @@
    "windows": false,
    "walls": false,
    "name": "avclose",
-   "desc": "an employee pulls down the shutter of the supermarket, he looks from behind the cereal, in the supermarket",
+   "desc": "an employee pulls down the shutter of the supermarket, he looks from behind the cereal, in the grocery store",
    "props": [
     [
      "shutter_door",
@@ -189933,7 +189933,7 @@
    "windows": false,
    "life": false,
    "name": "avdark",
-   "desc": "the supermarket with the lights off: he stands alone in the blue dark in his pajamas, tiny in front of the big shelf, in the supermarket at night",
+   "desc": "the supermarket with the lights off: he stands alone in the blue dark in his pajamas, tiny in front of the big shelf, in the grocery store at night",
    "props": [
     [
      "aisle_wall",
@@ -189995,7 +189995,7 @@
    "windows": false,
    "life": false,
    "name": "avlive",
-   "desc": "he sleeps on the floor of the aisle under a blanket of toilet paper with a bag of peas as a pillow, in the supermarket at night",
+   "desc": "he sleeps on the floor of the aisle under a blanket of toilet paper with a bag of peas as a pillow, in the grocery store at night",
    "props": [
     [
      "aisle_wall",
@@ -190076,7 +190076,7 @@
    "windows": false,
    "walls": false,
    "name": "avmop",
-   "desc": "day three: he mops the supermarket floor in his pajamas, whistling, next to a yellow bucket and a wet floor sign, in the supermarket",
+   "desc": "day three: he mops the supermarket floor in his pajamas, whistling, next to a yellow bucket and a wet floor sign, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -190154,7 +190154,7 @@
    "windows": false,
    "walls": false,
    "name": "avname",
-   "desc": "close-up: he puffs his chest out, very proud, with a badge on his pajamas, in the supermarket",
+   "desc": "close-up: he puffs his chest out, very proud, with a badge on his pajamas, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -190227,7 +190227,7 @@
    "windows": false,
    "walls": false,
    "name": "avtrainee",
-   "desc": "extreme close-up of the badge on his chest: HELLO, I'M A TRAINEE, in the supermarket",
+   "desc": "extreme close-up of the badge on his chest: HELLO, I'M A TRAINEE, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -190300,7 +190300,7 @@
    "windows": false,
    "walls": false,
    "name": "avhear",
-   "desc": "he stops with the mop in his hand and puts his hand to his ear, behind him the avocados tremble, in the supermarket",
+   "desc": "he stops with the mop in his hand and puts his hand to his ear, behind him the avocados tremble, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -190380,7 +190380,7 @@
    "windows": false,
    "walls": false,
    "name": "avshake",
-   "desc": "close-up of the mountain of avocados that shakes, something moves inside, in the supermarket",
+   "desc": "close-up of the mountain of avocados that shakes, something moves inside, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -190436,7 +190436,7 @@
    "windows": false,
    "walls": false,
    "name": "avher",
-   "desc": "the head of his ex comes out of the avocados with toothpaste around her mouth and her eyes wide open, in the supermarket",
+   "desc": "the head of his ex comes out of the avocados with toothpaste around her mouth and her eyes wide open, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -190523,7 +190523,7 @@
    "windows": false,
    "walls": false,
    "name": "avsame",
-   "desc": "his ex stands in pink pajamas with one yellow sock and toothpaste on her face, avocados on the floor, she covers herself with her arms, in the supermarket",
+   "desc": "his ex stands in pink pajamas with one yellow sock and toothpaste on her face, avocados on the floor, she covers herself with her arms, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -190599,7 +190599,7 @@
    "windows": false,
    "walls": false,
    "name": "avtuesday",
-   "desc": "the two of them look at each other in the aisle, both in pajamas with one sock, he with the mop, she with an avocado on her head, in the supermarket",
+   "desc": "the two of them look at each other in the aisle, both in pajamas with one sock, he with the mop, she with an avocado on her head, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -190696,7 +190696,7 @@
    "windows": false,
    "walls": false,
    "name": "avhey",
-   "desc": "close-up of his ex in pajamas, she smiles shyly and puts a tuft of hair behind her ear, in the supermarket",
+   "desc": "close-up of his ex in pajamas, she smiles shyly and puts a tuft of hair behind her ear, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -190774,7 +190774,7 @@
    "windows": false,
    "walls": false,
    "name": "avtoo",
-   "desc": "close-up of him with the mop, he smiles, blushing, with hearts around, in the supermarket",
+   "desc": "close-up of him with the mop, he smiles, blushing, with hearts around, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -190837,7 +190837,7 @@
    "windows": false,
    "walls": false,
    "name": "avdoor",
-   "desc": "the shutter of the store goes up, white light comes in and a very tall raccoon in a tuxedo with a rose appears, in the supermarket",
+   "desc": "the shutter of the store goes up, white light comes in and a very tall raccoon in a tuxedo with a rose appears, in the grocery store",
    "props": [
     [
      "glow_door",
@@ -190901,7 +190901,7 @@
    "windows": false,
    "walls": false,
    "name": "avboy",
-   "desc": "close-up of the new boyfriend in a tuxedo with a bouquet, a sparkle on his smile, in the supermarket",
+   "desc": "close-up of the new boyfriend in a tuxedo with a bouquet, a sparkle on his smile, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -190981,7 +190981,7 @@
    "windows": false,
    "walls": false,
    "name": "avboth",
-   "desc": "he and his ex look at each other in panic and dive together into the avocados, in the supermarket",
+   "desc": "he and his ex look at each other in panic and dive together into the avocados, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -191088,7 +191088,7 @@
    "windows": false,
    "walls": false,
    "name": "avend",
-   "desc": "the mountain of avocados with two heads together in the middle, his and hers, both with toothpaste, they look at each other and smile, in the supermarket",
+   "desc": "the mountain of avocados with two heads together in the middle, his and hers, both with toothpaste, they look at each other and smile, in the grocery store",
    "props": [
     [
      "aisle_wall",
@@ -204124,6 +204124,2438 @@
         "m0",
         {
          "d": 6.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9aeb8",
+   "floor": "#a9aeb8",
+   "sky": [
+    "#4fa8ee",
+    "#ffe9c8"
+   ],
+   "horizon": "#ffe9c8",
+   "walls": false,
+   "fore": false,
+   "name": "mjstreet",
+   "desc": "a street in Chinatown with red lanterns and little shops: he arrives with a box in his arms and waves, three grandmas at a folding table on the sidewalk look at him, in the city street",
+   "props": [
+    [
+     "lantern_street",
+     0,
+     -4.2,
+     0,
+     {}
+    ],
+    [
+     "mahjong_table",
+     0.55,
+     -0.75,
+     0,
+     {
+      "s": 0.62
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -1.3,
+     0,
+     {
+      "who": "mei",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": "m1",
+        "pose": "point",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.12,
+     -0.95,
+     -0.4,
+     {
+      "who": "lin",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.05,
+     -1.0,
+     0.3,
+     {
+      "who": "suyin",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.55,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "t": "m1-.1",
+        "pose": "stand",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 7.4,
+      "depth": 90,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 6.4,
+         "x": 0.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9aeb8",
+   "floor": "#a9aeb8",
+   "sky": [
+    "#4fa8ee",
+    "#ffe9c8"
+   ],
+   "horizon": "#ffe9c8",
+   "walls": false,
+   "fore": false,
+   "name": "mjonly",
+   "desc": "he stands in the middle of the street, the neighbors around him wave: the fish seller, the baker, the grandmas, in the city street",
+   "props": [
+    [
+     "lantern_street",
+     0,
+     -4.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -1.0,
+     -0.4,
+     0.3,
+     {
+      "who": "mr_chen",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.0,
+     -0.4,
+     -0.3,
+     {
+      "who": "yuna",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.2,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 6.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9aeb8",
+   "floor": "#a9aeb8",
+   "sky": [
+    "#4fa8ee",
+    "#ffe9c8"
+   ],
+   "horizon": "#ffe9c8",
+   "walls": false,
+   "fore": false,
+   "name": "mjthree",
+   "desc": "the three grandmas at the table on the sidewalk look at us and pull out an empty chair with a foot, in the city street",
+   "props": [
+    [
+     "lantern_street",
+     0,
+     -4.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.3,
+     0.35,
+     {
+      "who": "lin",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": "m0+.1",
+        "pose": "point",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "mei",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": "m0",
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "y": 0.1
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -0.3,
+     -0.35,
+     {
+      "who": "suyin",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": "m0+.16",
+        "pose": "point",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "mahjong_table",
+     0,
+     0.25,
+     0,
+     {
+      "empty": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.07,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8d8b8",
+   "floor": "#8a4a3a",
+   "windows": false,
+   "name": "mjtiles",
+   "desc": "close-up of the green table: rows of mahjong tiles, wrinkled hands push them around very fast, in the tea house",
+   "props": [
+    [
+     "tile_hand",
+     0,
+     0,
+     0,
+     {
+      "y": 1.35,
+      "mix": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.05,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8d8b8",
+   "floor": "#8a4a3a",
+   "windows": false,
+   "name": "mjhard",
+   "desc": "he sits down at the table with his hands behind his head, very relaxed, in the tea house",
+   "props": [
+    [
+     "lantern_row",
+     0,
+     -2.6,
+     0,
+     {
+      "y": 3.1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.42,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": "m0",
+        "pose": "shrug",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "mahjong_table",
+     0,
+     0.25,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.05,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8d8b8",
+   "floor": "#8a4a3a",
+   "windows": false,
+   "name": "mjsmile",
+   "desc": "the three grandmas look at each other and smile slowly, very sweet and very dangerous, in the tea house",
+   "props": [
+    [
+     "lantern_row",
+     0,
+     -2.6,
+     0,
+     {
+      "y": 3.1
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.3,
+     0.35,
+     {
+      "who": "lin",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": "m0+.1",
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "mei",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "y": 0.1
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -0.3,
+     -0.35,
+     {
+      "who": "suyin",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": "m0+.16",
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "mahjong_table",
+     0,
+     0.25,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.06,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8d8b8",
+   "floor": "#8a4a3a",
+   "windows": false,
+   "name": "mjmei",
+   "desc": "close-up of Grandma Mei, tiny, with a white bun, gold glasses and a red quilted vest, she cracks her knuckles, in the tea house",
+   "props": [
+    [
+     "lantern_row",
+     0,
+     -2.6,
+     0,
+     {
+      "y": 3.1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.42,
+     0,
+     {
+      "who": "mei",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0",
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "y": 0.12
+     }
+    ],
+    [
+     "mahjong_table",
+     0,
+     0.25,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.05,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8d8b8",
+   "floor": "#8a4a3a",
+   "windows": false,
+   "name": "mjmoney",
+   "desc": "she pulls a pile of bills across the table, he looks at his empty hands, in the tea house",
+   "props": [
+    [
+     "lantern_row",
+     0,
+     -2.6,
+     0,
+     {
+      "y": 3.1
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.55,
+     -0.3,
+     {
+      "who": "mei",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "smug",
+        "prop": "cash"
+       }
+      ],
+      "y": 0.12
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.42,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "mahjong_table",
+     0,
+     0.25,
+     0,
+     {
+      "money": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.05,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8d8b8",
+   "floor": "#8a4a3a",
+   "windows": false,
+   "name": "mjwatch",
+   "desc": "she looks at the time on his big watch on her arm, his arm is empty, she wins again, in the tea house",
+   "props": [
+    [
+     "lantern_row",
+     0,
+     -2.6,
+     0,
+     {
+      "y": 3.1
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.55,
+     -0.3,
+     {
+      "who": "mei",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.12
+     }
+    ],
+    [
+     "big_watch",
+     0.84,
+     -0.3,
+     0,
+     {
+      "y": 1.38
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.42,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "facepalm",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "mahjong_table",
+     0,
+     0.25,
+     0,
+     {
+      "money": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.05,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9aeb8",
+   "floor": "#a9aeb8",
+   "sky": [
+    "#4fa8ee",
+    "#ffe9c8"
+   ],
+   "horizon": "#ffe9c8",
+   "walls": false,
+   "fore": false,
+   "name": "mjtruck",
+   "desc": "the front of his green pickup truck in the street of Chinatown: Grandma Mei honks at the wheel, very happy, in the city street",
+   "props": [
+    [
+     "lantern_street",
+     0,
+     -7.2,
+     0,
+     {}
+    ],
+    [
+     "car_face",
+     0,
+     0,
+     0,
+     {
+      "c": "#3f7a4a",
+      "plate": "EARL 1",
+      "solo": true
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     -0.95,
+     0,
+     {
+      "who": "mei",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "prop": "steering_wheel"
+       }
+      ],
+      "legs": false,
+      "y": 0.42
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.03,
+      "d": 7.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9aeb8",
+   "floor": "#a9aeb8",
+   "sky": [
+    "#4fa8ee",
+    "#ffe9c8"
+   ],
+   "horizon": "#ffe9c8",
+   "walls": false,
+   "fore": false,
+   "name": "mjwheel",
+   "desc": "close-up of the windshield: only her white bun and her glasses are seen over the wheel, in the city street",
+   "props": [
+    [
+     "lantern_street",
+     0,
+     -7.2,
+     0,
+     {}
+    ],
+    [
+     "car_face",
+     0,
+     0,
+     0,
+     {
+      "c": "#3f7a4a",
+      "plate": "EARL 1",
+      "solo": true
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     -0.95,
+     0,
+     {
+      "who": "mei",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral",
+        "prop": "steering_wheel"
+       }
+      ],
+      "legs": false,
+      "y": 0.02
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.02,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe6ee",
+   "floor": "#b8c8d0",
+   "windows": false,
+   "name": "mjfish",
+   "desc": "the fish market: he and the fish seller play mahjong on a box full of ice and fish, both very concentrated, in the fish market",
+   "props": [
+    [
+     "fish_stand",
+     0,
+     0.25,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.6,
+     -0.5,
+     0.3,
+     {
+      "who": "mr_chen",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     -0.5,
+     -0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.06,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f6e2c0",
+   "floor": "#c08a5a",
+   "windows": false,
+   "name": "mjbakery",
+   "desc": "the bakery: the baker lady shows him a tile with a bun in the other hand, he writes everything down, in the bakery",
+   "props": [
+    [
+     "bun_shelf",
+     0,
+     -2.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.55,
+     -0.3,
+     -0.3,
+     {
+      "who": "yuna",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.3,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "write",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.03,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#1f2440",
+   "floor": "#2a2f4a",
+   "windows": false,
+   "life": false,
+   "name": "mjsleep",
+   "desc": "seen from above: he sleeps in his bed with mahjong tiles all over the blanket, he moves his hands as if he played, in the bedroom at night",
+   "props": [
+    [
+     "bed_top",
+     0,
+     -0.2,
+     0,
+     {
+      "y": 1.2
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "y": 1.2,
+      "asleep": 1
+     }
+    ],
+    [
+     "tile_scatter",
+     0,
+     0.3,
+     0,
+     {
+      "y": 1.75
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 2.35,
+      "pitch": 0.0,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9aeb8",
+   "floor": "#a9aeb8",
+   "sky": [
+    "#4fa8ee",
+    "#ffe9c8"
+   ],
+   "horizon": "#ffe9c8",
+   "walls": false,
+   "fore": false,
+   "name": "mjsunday",
+   "desc": "the whole street of Chinatown around the table: neighbors behind the grandmas, all of them look at him, he sits down like a champion, in the city street",
+   "props": [
+    [
+     "lantern_street",
+     0,
+     -4.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.75,
+     -1.25,
+     0.1,
+     {
+      "who": "mr_chen",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.72,
+     -1.25,
+     -0.1,
+     {
+      "who": "yuna",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.3,
+     0.35,
+     {
+      "who": "lin",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "mei",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "y": 0.1
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -0.3,
+     -0.35,
+     {
+      "who": "suyin",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "mahjong_table",
+     0,
+     0.25,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.06,
+      "d": 6.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9aeb8",
+   "floor": "#a9aeb8",
+   "sky": [
+    "#4fa8ee",
+    "#ffe9c8"
+   ],
+   "horizon": "#ffe9c8",
+   "walls": false,
+   "fore": false,
+   "name": "mjput",
+   "desc": "he slams his tiles on the table with both hands, the wind moves the lanterns, in the city street",
+   "props": [
+    [
+     "lantern_street",
+     0,
+     -4.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.42,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "angry"
+       },
+       {
+        "t": "m0",
+        "pose": "hands_up",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "mahjong_table",
+     0,
+     0.25,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.05,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9aeb8",
+   "floor": "#a9aeb8",
+   "sky": [
+    "#4fa8ee",
+    "#ffe9c8"
+   ],
+   "horizon": "#ffe9c8",
+   "walls": false,
+   "fore": false,
+   "name": "mjout",
+   "desc": "extreme close-up of him, he looks up slowly, very sure of himself, and says the word, in the city street",
+   "props": [
+    [
+     "lantern_street",
+     0,
+     -4.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.42,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.02,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9aeb8",
+   "floor": "#a9aeb8",
+   "sky": [
+    "#4fa8ee",
+    "#ffe9c8"
+   ],
+   "horizon": "#ffe9c8",
+   "walls": false,
+   "fore": false,
+   "name": "mjhoney",
+   "desc": "close-up of Grandma Mei, she looks at the table over her glasses, she looks at him with pity, in the city street",
+   "props": [
+    [
+     "lantern_street",
+     0,
+     -4.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.42,
+     0,
+     {
+      "who": "mei",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad",
+        "talk": true
+       }
+      ],
+      "y": 0.12
+     }
+    ],
+    [
+     "mahjong_table",
+     0,
+     0.25,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9aeb8",
+   "floor": "#a9aeb8",
+   "sky": [
+    "#4fa8ee",
+    "#ffe9c8"
+   ],
+   "horizon": "#ffe9c8",
+   "walls": false,
+   "fore": false,
+   "name": "mjdomino",
+   "desc": "close-up of his row of black dominoes with white dots, standing on the green table among the mahjong tiles, in the city street",
+   "props": [
+    [
+     "domino_row",
+     0,
+     0,
+     0,
+     {
+      "y": 1.35
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.05,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9aeb8",
+   "floor": "#a9aeb8",
+   "sky": [
+    "#4fa8ee",
+    "#ffe9c8"
+   ],
+   "horizon": "#ffe9c8",
+   "walls": false,
+   "fore": false,
+   "name": "mjshoes",
+   "desc": "Grandma Mei walks down the street with his huge brown shoes in her hand, very happy, he looks at his own socks behind her, in the city street",
+   "props": [
+    [
+     "lantern_street",
+     0,
+     -4.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.42,
+     0.35,
+     -0.1,
+     {
+      "who": "mei",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "smug",
+        "prop": "shoes_brown"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     -0.35,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad"
+       }
+      ],
+      "socks": "#ffffff"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.05,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9aeb8",
+   "floor": "#a9aeb8",
+   "sky": [
+    "#4fa8ee",
+    "#ffe9c8"
+   ],
+   "horizon": "#ffe9c8",
+   "walls": false,
+   "fore": false,
+   "name": "mjhome",
+   "desc": "at sunset he walks home alone down the street with his head down and his hands in front, the lanterns are on, in the city street",
+   "props": [
+    [
+     "lantern_street",
+     0,
+     -4.2,
+     0,
+     {
+      "lit": 1
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     0.2,
+     -0.9,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "sad",
+        "to": [
+         -0.5,
+         0.2
+        ],
+        "T": 2.0,
+        "ry": -0.9
+       }
+      ],
+      "socks": "#ffffff"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfd8e8",
+   "floor": "#b0855c",
+   "windows": false,
+   "name": "mjknock",
+   "desc": "at home he sits on the couch very sad, he hears a knock and looks at the door, in the apartment",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "sad"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "confused"
+       }
+      ],
+      "socks": "#ffffff"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfd8e8",
+   "floor": "#b0855c",
+   "windows": false,
+   "name": "mjsoup",
+   "desc": "the open door: the three grandmas stand there with a big pot of soup that smokes, very serious, in the apartment",
+   "props": [
+    [
+     "coat_rack",
+     1.4,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.72,
+     -0.55,
+     0.15,
+     {
+      "who": "lin",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.72,
+     -0.55,
+     -0.15,
+     {
+      "who": "suyin",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "mei",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral",
+        "prop": "soup_pot"
+       }
+      ]
+     }
+    ],
+    [
+     "plant",
+     -1.45,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.05,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfd8e8",
+   "floor": "#b0855c",
+   "windows": false,
+   "name": "mjeat",
+   "desc": "close-up of Grandma Mei with a spoon in her hand in front of his mouth, he opens his mouth, moved, in the apartment",
+   "props": [
+    [
+     "actor",
+     0.45,
+     -0.25,
+     -0.4,
+     {
+      "who": "mei",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored",
+        "talk": true
+       },
+       {
+        "t": "m0-.1",
+        "pose": "give",
+        "mood": "neutral",
+        "prop": "big_fork",
+        "talk": true
+       }
+      ],
+      "y": 0.1
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.3,
+     0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       },
+       {
+        "t": "m0",
+        "pose": "eat",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.03,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9aeb8",
+   "floor": "#a9aeb8",
+   "sky": [
+    "#4fa8ee",
+    "#ffe9c8"
+   ],
+   "horizon": "#ffe9c8",
+   "walls": false,
+   "fore": false,
+   "name": "mjback",
+   "desc": "his green pickup truck in front of the shops, shining clean, with a red bow on it, in the city street",
+   "props": [
+    [
+     "lantern_street",
+     0,
+     -7.2,
+     0,
+     {}
+    ],
+    [
+     "car_face",
+     0,
+     0,
+     0,
+     {
+      "c": "#3f7a4a",
+      "plate": "EARL 1",
+      "solo": true
+     }
+    ],
+    [
+     "glints",
+     -0.6,
+     0.4,
+     0,
+     {
+      "y": 1.1
+     }
+    ],
+    [
+     "glints",
+     0.7,
+     0.4,
+     0,
+     {
+      "y": 1.5
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.03,
+      "d": 7.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9aeb8",
+   "floor": "#a9aeb8",
+   "sky": [
+    "#4fa8ee",
+    "#ffe9c8"
+   ],
+   "horizon": "#ffe9c8",
+   "walls": false,
+   "fore": false,
+   "name": "mjcushion",
+   "desc": "close-up of the truck seat through the open door: a fat red cushion with gold tassels on it, in the city street",
+   "props": [
+    [
+     "truck_seat",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.05,
+      "pitch": 0.06,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9aeb8",
+   "floor": "#a9aeb8",
+   "sky": [
+    "#4fa8ee",
+    "#ffe9c8"
+   ],
+   "horizon": "#ffe9c8",
+   "walls": false,
+   "fore": false,
+   "name": "mjnew",
+   "desc": "a new guy with a blue hoodie arrives in the street with a box in his arms, the grandmas and he look at him from the table, in the city street",
+   "props": [
+    [
+     "lantern_street",
+     0,
+     -4.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0.2,
+     0,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "parcel",
+     -0.8,
+     0.3,
+     0.2,
+     {
+      "s": 1.3
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.03,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9aeb8",
+   "floor": "#a9aeb8",
+   "sky": [
+    "#4fa8ee",
+    "#ffe9c8"
+   ],
+   "horizon": "#ffe9c8",
+   "walls": false,
+   "fore": false,
+   "name": "mjhow",
+   "desc": "close-up of the new guy, very relaxed, he shrugs, in the city street",
+   "props": [
+    [
+     "lantern_street",
+     0,
+     -4.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0.0,
+     0,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.02,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#a9aeb8",
+   "floor": "#a9aeb8",
+   "sky": [
+    "#4fa8ee",
+    "#ffe9c8"
+   ],
+   "horizon": "#ffe9c8",
+   "walls": false,
+   "fore": false,
+   "name": "mjchair",
+   "desc": "at the table with the three grandmas he wears a red quilted vest like Mei's, he smiles slowly and pulls out a chair, in the city street",
+   "props": [
+    [
+     "lantern_street",
+     0,
+     -4.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -1.05,
+     -0.35,
+     0.35,
+     {
+      "who": "lin",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.36,
+     -0.62,
+     0.1,
+     {
+      "who": "mei",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "y": 0.12
+     }
+    ],
+    [
+     "actor",
+     0.36,
+     -0.62,
+     -0.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "pj": "knit:#c8343a"
+     }
+    ],
+    [
+     "actor",
+     1.08,
+     -0.35,
+     -0.35,
+     {
+      "who": "suyin",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "mahjong_table",
+     0,
+     0.25,
+     0,
+     {
+      "empty": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.06,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2
         }
        ]
       ]

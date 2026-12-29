@@ -292,7 +292,7 @@ const person3d = (gr: Record<string, unknown>[], bt: number, grAll?: Record<stri
     cues: g.cues as [number, string][] | undefined, listen: g.listen as [number, string][] | undefined, pauses: g.pauses as number[] | undefined };   // gestos que entienden la frase (gestures.py, 20-12-2026)
 };
 // personaje secundario (cast: secondary, 14-12-2026): gráfico mascota con who "secondary", siempre en 3D
-export const CAST2 = ["secondary", "dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "loretta", "grandma", "mocker", "santa", "margaret"];   // + reparto nuevo 19-12-2026, burlón 20-12-2026   // familia y mascotas: 18-12-2026
+export const CAST2 = ["secondary", "dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "loretta", "mei", "grandma", "mocker", "santa", "margaret"];   // + reparto nuevo 19-12-2026, burlón 20-12-2026   // familia y mascotas: 18-12-2026
 // 21-12-2026 (Luis: «aparecen dos personajes»): dos guiones escribieron `who: "gary"` en vez de `secondary`; al no estar en la lista salía
 // el muñeco plano 2D del canal antiguo al lado de Earl en plena escena 3D. El nombre propio es un alias del secundario.
 export const WHO_ALIAS: Record<string, string> = { gary: "secondary", neighbor: "secondary" };

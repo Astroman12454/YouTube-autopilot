@@ -13,3 +13,8 @@ export function pajamas(root: THREE.Object3D, col: string | number, sock?: strin
   for (let r = 0; r < 13; r++) for (let i = -4; i <= 4; i++) { const x = i * 0.105 + (r % 2 ? 0.052 : 0), y = 0.26 + r * 0.085; if (Math.abs(x) < 0.03 && y > 0.6) continue; put(x, y, 1, 0.0165, L); put(x, y, -1, 0.0165, L); }
   const B = new THREE.MeshBasicMaterial({ color: 0xffffff }); [0.76, 0.93, 1.1].forEach((y) => put(0, y, 1, 0.024, B));
 }
+/** EN CALCETINES (`"socks": "#ffffff"`): le han quitado los zapatos (31-12-2026, la partida de mahjong). */
+export function inSocks(root: THREE.Object3D, col: string) {
+  const C = new THREE.Color(col), M = new Map<string, THREE.Material>(), box = new THREE.Box3(), c = new THREE.Vector3(); root.updateMatrixWorld(true); const inv = root.matrixWorld.clone().invert();
+  root.traverse((o) => { const m = o as THREE.Mesh, a = m.material as THREE.MeshToonMaterial; if (!m.isMesh || Array.isArray(m.material) || !a.color || o.userData.noInk || up(o, (q) => !!(q.userData.head || q.userData.tail || q.userData.handRig || q.userData.propName))) return; m.geometry.computeBoundingBox(); box.copy(m.geometry.boundingBox!).applyMatrix4(m.matrixWorld).applyMatrix4(inv).getCenter(c); if (c.y > 0.19) return; if (!M.has(a.uuid)) { const n = a.clone(); n.color.copy(C); if ("map" in n) n.map = null; M.set(a.uuid, n); } m.material = M.get(a.uuid)!; });
+}

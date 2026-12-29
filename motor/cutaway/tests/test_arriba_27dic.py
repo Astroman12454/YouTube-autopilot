@@ -15,7 +15,7 @@ def test_cada_sitio_cuelga_lo_suyo():
     d = _node(CLEAN + """const { UP, SA } = MOD; const { readFileSync } = await import("node:fs"); const P = JSON.parse(readFileSync("src/kit_places.json", "utf8")).places.filter((p) => p.indoor), W = {};
 for (const p of P) W[p.name] = UP.upperKinds(`${p.name} ${p.desc ?? ""}`, SA.sameSpot(p.name, p.desc).map(SA.saysOf), UP.roomSeed(p.name, p.desc)); console.log(JSON.stringify({ out: W, kinds: UP.UPPER_KINDS, spots: P.map((p) => [p.name, SA.spotSeed(p.name)]) }));""", UP)
     out, known = d["out"], set(d["kinds"]); assert all(set(v) <= known for v in out.values())
-    assert sum(1 for v in out.values() if v) > 0.8 * len(out)
+    assert sum(1 for v in out.values() if v) > 0.75 * len(out)   # 0,8 hasta el 30-12-2026: cada vídeo trae 30 sitios de un solo plano, y en los que son una cosa de cerca no cuelga nada
     first = {n: (out[n] or [""])[0] for n in ("drylaundry", "napbaby", "classroom", "nodcell", "bakery", "barbershop", "cnkid", "grocery", "planecabin", "elevator", "dryspin")}
     assert first["drylaundry"] == "tendedero" and first["napbaby"] == "movil" and first["classroom"] == "planetas" and first["nodcell"] == "bombilla" and first["cnkid"] == "globos" and first["grocery"] == "l-carro", first
     assert first["planecabin"] == first["elevator"] == first["dryspin"] == ""   # ahí no cuelga nada

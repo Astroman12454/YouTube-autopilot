@@ -13,7 +13,7 @@ from __future__ import annotations
 import re
 
 STATES = ("stoned", "drunk", "hungover", "sober")
-CAST = ("dad", "mom", "brother", "sister", "girlfriend", "cop", "boss", "doctor", "cashier", "grandma", "santa", "loretta", "margaret")
+CAST = ("dad", "mom", "brother", "sister", "girlfriend", "cop", "boss", "doctor", "cashier", "grandma", "santa", "loretta", "mei", "margaret")
 _HOW = r"(?:so|too|really|absolutely|completely|totally|way too|very|still|super|pretty|a little|kinda|just|blackout|already|this)"
 STONED = re.compile(rf"\bzaza\b|\bstoned\b|\bedibles?\b|\bon (?:the |some |an? |two |too many )?(?:gumm(?:y|ies)|weed)\b|\b(?:high|baked) as (?:a kite|hell)\b"
                     rf"|\b(?:you|you're|you are|you were|you get|you got|i'm|he's|earl is|rocco is) (?:{_HOW} )*(?:high|baked)\b(?! (?:up|above|school|five|in the|on the|enough|bread|cookies|a|the|some))", re.I)
