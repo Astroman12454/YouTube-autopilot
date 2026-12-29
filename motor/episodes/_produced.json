@@ -2270,7 +2270,7 @@
       "id": "2026-12-28-sneaking-in-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52254865457,
       "render": {
         "qa": "passed",
@@ -2288,7 +2288,18 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-28T19:28:13.000Z",
-        "publish_run": 52254865457
+        "publish_run": 52254865457,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhgQP_RMQ4d/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7724392620348280103",
+          "youtube": "https://www.youtube.com/shorts/cHVXZWL-T5U"
+        }
       },
       "note": "Producción automática (GitHub) 20:30. QA superado (56.73 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
