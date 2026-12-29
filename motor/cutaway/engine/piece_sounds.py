@@ -950,6 +950,78 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
         q = g("quiet"); return [("cheer", 0.0, 0.3, None if q is None else float(q))] if q is None or float(q) > 0.12 else []
     if kind == "beer_fridge":
         r = g("open"); return [x for p, q in zip(r, r[1:]) if q[1] > p[1] for x in (("creak", max(0.0, float(p[0])), 0.35), ("clink", float(q[0]), 0.34), ("clink", float(q[0]) + 0.12, 0.24))] if isinstance(r, list) else []
+    # los seis guiones del 30-12-2026 (Pieces28.ts y Pieces29.ts)
+    f = lambda n, d: float(g(n)) if g(n) is not None else d
+    if kind == "trebuchet":
+        F = g("fire"); F = [] if F is None else F if isinstance(F, list) else [F]; b = g("build"); out = [x for t in F for x in (("creak", max(0.0, float(t) - 0.12), 0.34), ("slam", float(t) + 0.02, 0.62), ("whoosh", float(t) + 0.08, 0.6), ("rattle", float(t) + 0.2, 0.2, float(t) + 0.7))]
+        return out + ([("hammer", float(b[0][0]) + (float(b[-1][0]) - float(b[0][0])) * i / 4, 0.42) for i in range(5)] if isinstance(b, list) else [])
+    if kind == "fly_thing":
+        t, T = f("at", 0.0), f("T", 0.9)
+        if t < 0 or g("from") == g("to"):
+            return []
+        end = {"couch": ("wood_crash", 0.5), "fryer": ("clunk", 0.55), "fryer_empty": ("clunk", 0.55), "brush": ("pop", 0.6), "body": ("wood_crash", 0.45), "neck": ("clatter", 0.45), "strings": ("strike", 0.5), "rope": ("thud", 0.4)}.get(str(g("what")), ("flop", 0.65))
+        return [("fall_whistle" if g("what") == "couch" else "whoosh", max(0.0, t), 0.42)] + ([] if g("off") and g("what") != "brush" else [(end[0], t + T, end[1])])
+    if kind == "pilot_dog":
+        return [("bark", 0.35, 0.34), ("bark", 0.62, 0.3)] if g("fly") or (g("chute") and f("s", 1.0) > 1.2) else [("jingle", 0.2, 0.14)]
+    if kind == "cloud_run":
+        return [("whoosh", 0.0, 0.3), ("whoosh", 0.7, 0.2), ("whoosh", 1.5, 0.2)] if f("v", 6.0) > 3 else []
+    if kind == "pop_stand":
+        return [("pop", 0.1 + 0.21 * i, 0.2) for i in range(8)]
+    if kind == "kitchen_cart":
+        return [("roll_cart", 0.0, 0.34, None), ("clatter", 0.4, 0.22), ("clink", 0.9, 0.24), ("water", 0.0, 0.1, None)]
+    if kind == "push_cart":
+        return [("roll_cart", 0.0, 0.2, 1.0)]
+    if kind == "bare_lot":
+        return [("water", 0.0, 0.2, None)]
+    if kind == "bell_plate":
+        return [("ding", f("press", 0.4) + 0.05, 0.7), ("ding", f("press", 0.4) + 0.42, 0.55)]
+    if kind == "walk_dog":
+        return [("jingle", 0.1, 0.18), ("jingle", 0.6, 0.14)] if g("v") else [("bark", 0.5, 0.26)]
+    if kind == "casserole":
+        return [("flop", f("poke", 0.0) + 0.18, 0.5)] if g("poke") is not None else []
+    if kind == "puck_table":
+        t = f("shot", 99.0); return [("strike", t, 0.6), ("scrape", t, 0.4, t + 0.22), ("glass", t + 0.21, 0.66)] if t < 20 else []
+    if kind == "two_shakers":
+        return [("creak", 0.1, 0.3), ("salt", 0.5, 0.2)]
+    if kind == "kitchen_door":
+        out = []
+        if g("shut") is not None: out += [("slam", f("shut", 0) + 0.18, 0.5)]
+        if g("chop") is not None: out += [("strike", max(0.0, f("chop", 0)) + 0.13 * i, 0.34) for i in range(8)]
+        if g("notes") is not None and f("notes", 0) >= 0: out += [("club_bass", f("notes", 0), 0.26, None)]
+        if g("laugh") is not None: out += [("crowd_laugh", max(0.0, f("laugh", 0)), 0.5, None)]
+        return out
+    if kind == "lap_blanket":
+        return [("flop", f("at", 0.0) + 0.2, 0.5)] if g("at") is not None else []
+    if kind == "bingo_wall":
+        return [("cheer", max(0.0, f("win", 0.0)), 0.36, None), ("ding", max(0.0, f("win", 0.0)), 0.4)] if g("win") is not None else [("ding", 0.15, 0.24)]
+    if kind == "bingo_cage":
+        return [("rattle", 0.0, 0.3, None)]
+    if kind == "mob_scooter":
+        return [("ev", 0.0, 0.26, None), ("horn", 0.9, 0.22)] if g("v") else [("ev", 0.0, 0.1, None)]
+    if kind == "pudding_big":
+        return [("sparkle", 0.1, 0.45), ("boing", 0.45, 0.2)]
+    if kind == "lunch_fridge":
+        out = [("crumple", f("eaten", 0.0), 0.62), ("burp", f("eaten", 0.0) + 0.2, 0.34)] if g("eaten") is not None else []; return out + ([("scribble", f("fix", 0.0), 0.5)] if g("fix") is not None else [])
+    if kind == "chain_sandwich":
+        return [("rattle", 0.1, 0.3, 0.6), ("clunk", 0.6, 0.4)] if g("bite") is None else [("slurp", max(0.0, f("bite", 0.0) - 0.15), 0.4, f("bite", 0.0) + 0.2), ("pop", f("bite", 0.0), 0.4)]
+    if kind == "laser_net":
+        return [("zap", f("on", 0.0) + 0.09 * i, 0.3) for i in range(6)] if g("on") is not None else []
+    if kind == "lunch_bank":
+        r = g("rise"); return [("quake", max(0.0, float(r[0][0])), 0.5), ("thud", float(r[-1][0]), 0.7), ("cash", float(r[-1][0]) + 0.12, 0.45)] if isinstance(r, list) else []
+    if kind == "vault_room":
+        return [("creak", 0.1, 0.24), ("thud", f("note", 0.0), 0.4)] if g("note") is not None else []
+    if kind == "cctv_wall":
+        return [("static", 0.0, 0.12, None), ("beep2", 0.3, 0.2)]
+    if kind == "button_pop":
+        return [("pop", f("at", 0.0), 0.8), ("clink", f("at", 0.0) + 0.45, 0.4)]
+    if kind == "lake_dock":
+        return [("water", 0.0, 0.14, None), ("birds", 0.0, 0.1, None)]
+    if kind == "fold_seat":
+        return [("creak", 0.15, 0.4), ("creak", 0.8, 0.34), ("creak", 1.5, 0.3)] if g("cry") else []
+    if kind == "bowl_lanes":
+        return [("roll_hard", f("roll", 0.0), 0.42, f("hit", 1.0)), ("strike", f("hit", 1.0), 0.6), ("clatter", f("hit", 1.0) + 0.02, 0.7), ("cheer", f("hit", 1.0) + 0.1, 0.3, None)] if g("hit") is not None else [("roll_hard", 0.2, 0.14, 1.2), ("clatter", 1.3, 0.16)]
+    if kind == "rods_up":
+        return [("horn", 0.12, 0.42), ("horn", 0.42, 0.42)]
     if kind == "gator_crate":
         at = float(g("at", 0.6)); return [("rattle", 0.0, 0.26, at), ("wood_crash", at, 0.6), ("splash", at + 0.35, 0.5), ("splash", at + 0.62, 0.5)]
     if kind == "row_boat":

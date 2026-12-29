@@ -54,6 +54,9 @@ import * as PM24 from "./Pieces24";
 import * as PM25 from "./Pieces25";
 import * as PM26 from "./Pieces26";
 import * as PM27 from "./Pieces27";
+import * as PM28 from "./Pieces28";
+import * as PM29 from "./Pieces29";
+import { buildSeat } from "./Seats";
 import { stunt } from "./Stunts";
 import { menuBoard, menuFor, menuSize } from "./Boards";
 import { streetLife } from "./StreetLife";
@@ -2180,6 +2183,50 @@ export const PROPS: Record<string, PropFn> = {
   gator_crate(A, k, x, z, ry, o) { PM24.gatorCrate(k, own(k, x, z, ry, o), o); void A; },
   mixer(A, k, x, z, ry, o) { PM24.mixer(k, own(k, x, z, ry, o), o); void A; },
   wake(A, k, x, z, ry, o) { PM24.wake(k, own(k, 0, 0, 0, {}), o); void A; void x; void z; void ry; },
+  cottage(A, k, x, z, ry, o) { PM28.cottage(k, own(k, x, z, ry, o), o); void A; },
+  lots(A, k, x, z, ry, o) { PM28.lots(k, own(k, x, z, ry, o), o); void A; },
+  trebuchet(A, k, x, z, ry, o) { PM28.trebuchet(k, own(k, x, z, ry, o), o); void A; },
+  fly_thing(A, k, x, z, ry, o) { PM28.flyThing(k, own(k, x, z, ry, o), o); void A; },
+  pilot_dog(A, k, x, z, ry, o) { PM28.pilotDog(k, own(k, x, z, ry, o), o); void A; },
+  cloud_run(A, k, x, z, ry, o) { PM28.cloudRun(k, own(k, x, z, ry, o), o); void A; },
+  gate_deck(A, k, x, z, ry, o) { PM28.gateDeck(k, own(k, x, z, ry, o)); void A; },
+  seat(A, k, x, z, ry, o) { const s = buildSeat((c: number, e?: number) => A.T(c, e), o.kind ?? "chair", o.wide ?? 1); s.visible = true; own(k, x, z, ry, o).add(s); },   // un asiento suelto para un `actor` sentado (30-12-2026): lawn, throne, office, armchair…
+  push_cart(A, k, x, z, ry, o) { PM28.pushCart(k, own(k, x, z, ry, o)); void A; },
+  flat_tv(A, k, x, z, ry, o) { PM28.flatTv(k, own(k, x, z, ry, o)); void A; },
+  rug_flat(A, k, x, z, ry, o) { PM28.rugFlat(k, own(k, x, z, ry, o), o); void A; },
+  empty_marks(A, k, x, z, ry, o) { PM28.emptyMarks(k, own(k, x, z, ry, o)); void A; },
+  finger_press(A, k, x, z, ry, o) { PM28.fingerPress(k, own(k, x, z, ry, o), o); void A; },
+  walk_dog(A, k, x, z, ry, o) { PM28.walkDog(k, own(k, x, z, ry, o), o); void A; },
+  lap_blanket(A, k, x, z, ry, o) { const g = own(k, x, z, ry, o); g.userData.lap = true; PM29.lapBlanket(k, g, o); void A; },
+  bingo_wall(A, k, x, z, ry, o) { PM29.bingoWall(k, own(k, x, z, ry, o), o); void A; },
+  bingo_cage(A, k, x, z, ry, o) { PM29.bingoCage(k, own(k, x, z, ry, o)); void A; },
+  mob_scooter(A, k, x, z, ry, o) { PM29.mobScooter(k, own(k, x, z, ry, o), o); void A; },
+  hall_run(A, k, x, z, ry, o) { PM29.hallRun(k, own(k, x, z, ry, o), o); void A; },
+  pudding_big(A, k, x, z, ry, o) { PM29.puddingBig(k, own(k, x, z, ry, o), o); void A; },
+  lunch_fridge(A, k, x, z, ry, o) { PM29.lunchFridge(k, own(k, x, z, ry, o), o); void A; },
+  chain_sandwich(A, k, x, z, ry, o) { PM29.chainSandwich(k, own(k, x, z, ry, o), o); void A; },
+  lunch_case(A, k, x, z, ry, o) { PM29.lunchCase(k, own(k, x, z, ry, o), o); void A; },
+  laser_net(A, k, x, z, ry, o) { PM29.laserNet(k, own(k, x, z, ry, o), o); void A; },
+  lunch_bank(A, k, x, z, ry, o) { PM29.lunchBank(k, own(k, x, z, ry, o), o); void A; },
+  vault_room(A, k, x, z, ry, o) { PM29.vaultRoom(k, own(k, x, z, ry, o), o); void A; },
+  cctv_wall(A, k, x, z, ry, o) { PM29.cctvWall(k, own(k, x, z, ry, o)); void A; },
+  lake_dock(A, k, x, z, ry, o) { PM29.lakeDock(k, own(k, x, z, ry, o), o); void A; },
+  fold_seat(A, k, x, z, ry, o) { PM29.foldSeat(k, own(k, x, z, ry, o), o); void A; },
+  bowl_lanes(A, k, x, z, ry, o) { PM29.bowlLanes(k, own(k, x, z, ry, o), o); void A; },
+  name_tag(A, k, x, z, ry, o) { PM29.nameTag(k, own(k, x, z, ry, o), o); void A; },
+  chin_bits(A, k, x, z, ry, o) { PM29.chinBits(k, own(k, x, z, ry, o), o); void A; },
+  button_pop(A, k, x, z, ry, o) { PM29.buttonPop(k, own(k, x, z, ry, o), o); void A; },
+  rods_up(A, k, x, z, ry, o) { PM29.rodsUp(k, own(k, x, z, ry, o), o); void A; },
+  curb_stand(A, k, x, z, ry, o) { PM28.curbStand(k, own(k, x, z, ry, o), o); void A; },
+  pop_stand(A, k, x, z, ry, o) { PM28.popStand(k, own(k, x, z, ry, o), o); void A; },
+  room_window(A, k, x, z, ry, o) { PM28.roomWindow(k, own(k, x, z, ry, o), o); void A; },
+  kitchen_cart(A, k, x, z, ry, o) { PM28.kitchenCart(k, own(k, x, z, ry, o), o); void A; },
+  bare_lot(A, k, x, z, ry, o) { PM28.bareLot(k, own(k, x, z, ry, o), o); void A; },
+  bell_plate(A, k, x, z, ry, o) { PM28.bellPlate(k, own(k, x, z, ry, o), o); void A; },
+  casserole(A, k, x, z, ry, o) { PM28.casserole(k, own(k, x, z, ry, o), o); void A; },
+  puck_table(A, k, x, z, ry, o) { PM28.puckTable(k, own(k, x, z, ry, o), o); void A; },
+  two_shakers(A, k, x, z, ry, o) { PM28.twoShakers(k, own(k, x, z, ry, o)); void A; },
+  kitchen_door(A, k, x, z, ry, o) { PM28.kitchenDoor(k, own(k, x, z, ry, o), o); void A; },
   run_world(A, k, x, z, ry, o) { PM27.runWorld(k, own(k, x, z, ry, o), o); void A; },
   run_crowd(A, k, x, z, ry, o) { PM27.runCrowd(k, own(k, x, z, ry, o), o); void A; },
   horde(A, k, x, z, ry, o) { PM27.horde(k, own(k, x, z, ry, o), o); void A; },

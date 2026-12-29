@@ -19,7 +19,7 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
 
-MAX_BYTES = 80 * 1024 * 1024
+MAX_BYTES = 92 * 1000 * 1000   # Cloudinary admite 100 MB por vídeo; el control de calidad deja pasar hasta 90 (qa.MAX_FILE_MB). Con 80 MiB, un vídeo de 107 s aprobado no se podía subir (28-12-2026)
 
 def validate_episode(episode_id):
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{4,100}-en", episode_id):

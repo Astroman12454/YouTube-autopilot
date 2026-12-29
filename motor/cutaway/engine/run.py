@@ -495,6 +495,23 @@ def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: flo
                     "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-maxrate", MAX_VIDEO_RATE, "-bufsize", "20M", "-pix_fmt", "yuv420p",
                     *BT709,
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(dest)], check=True, timeout=1800)
+    if dest.stat().st_size / 1e6 > FIT_MB:
+        fit(video, dest, duration)
+
+
+# 28-12-2026 («todo el mundo corre»): un vídeo de 107 s salió a 95 MB, perfecto, y el control lo rechazó por el peso (GitHub no guarda más de 100). Bajar el tope de todos era quitar calidad a los cortos:
+# solo el que se pasa se vuelve a codificar, DESDE lo dibujado (no desde el ya comprimido), en dos pasadas y con el ajuste más lento, que reparte los mismos bits mejor. El sonido no se toca.
+FIT_MB = 89.0
+
+
+def fit(video: Path, dest: Path, duration: float, target_mb: float = 87.0) -> None:
+    rate = int((target_mb * 8e6 - 192_000 * duration) / duration); tmp = dest.with_suffix(".fit.mp4"); log = str(dest.with_suffix(".2pass"))
+    enc = ["-t", f"{duration:.3f}", "-vf", to709(video), "-c:v", "libx264", "-preset", "slower", "-b:v", str(rate), "-maxrate", "14M", "-bufsize", "28M", "-pix_fmt", "yuv420p", *BT709, "-passlogfile", log]
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-map", "0:v", *enc, "-pass", "1", "-an", "-f", "null", os.devnull], check=True, timeout=2400)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(dest), "-map", "0:v", "-map", "1:a", *enc, "-pass", "2", "-c:a", "copy", "-movflags", "+faststart", str(tmp)], check=True, timeout=2400)
+    os.replace(tmp, dest)
+    for f in dest.parent.glob(dest.with_suffix(".2pass").name + "*"):
+        f.unlink(missing_ok=True)
 
 
 def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool = True, frames: str | None = None, stage: str = "all") -> dict:

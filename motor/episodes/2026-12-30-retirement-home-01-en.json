@@ -1,0 +1,807 @@
+{
+ "episode_id": "2026-12-30-retirement-home-01-en",
+ "title": "What If A Retirement Home Thought You Lived There?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "barbacoa",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "el mecanismo de la barbacoa (una comunidad te adopta, día a día, y llega el siguiente) en la residencia de la abuela",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You visit grandma at the retirement home. You sit down for one second. Somebody puts a blanket on you. Comfy, sweetie?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rhvisit",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "A RETIREMENT HOME",
+      "hi": "THINKS YOU LIVE THERE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You visit",
+      "bg": "toon_rhvisit",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sit"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Somebody",
+      "bg": "toon_rhblanket",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "blanket"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Comfy",
+      "bg": "toon_rhcomfy",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cashier",
+     "text": "Comfy, sweetie?"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "Day two. They bring you pudding. You're not gonna fight pudding.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rhpudding",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Day two",
+      "bg": "toon_rhpudding",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "pudding"
+      ],
+      "tag": "DAY 2"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're not",
+      "bg": "toon_rhfight",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "fight"
+      ],
+      "hit": true,
+      "tag": "DAY 2"
+     }
+    ]
+   },
+   "figurative": [
+    "fight"
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "Day four. You've got a name tag, a room, and an enemy. Walter. Walter cheats at bingo.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rhname",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Day four",
+      "bg": "toon_rhname",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "enemy"
+      ],
+      "tag": "DAY 4"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Walter. ",
+      "bg": "toon_rhwalter",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "tag": "DAY 4"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Walter cheats",
+      "bg": "toon_rhcheat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bingo"
+      ],
+      "hit": true,
+      "tag": "DAY 4"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Day nine. You sit down, and you make the noise. Ahhh. That noise is free, and it never goes away.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rhnoise",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Day nine",
+      "bg": "toon_rhnoise",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Ahhh"
+      ],
+      "tag": "DAY 9"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "That noise",
+      "bg": "toon_rhnever",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "never"
+      ],
+      "hit": true,
+      "tag": "DAY 9"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Week three. Dinner's at four. You're there at three-thirty. You're mad it's not ready.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rhdinner",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Week three",
+      "bg": "toon_rhdinner",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "there"
+      ],
+      "tag": "WEEK 3"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're mad",
+      "bg": "toon_rhmad",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "tag": "WEEK 3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Week four. You win at bingo. They carry you on their shoulders. It takes forty minutes. Two of them stop for a nap.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rhwin",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Week four",
+      "bg": "toon_rhwin",
+      "insert": "plano",
+      "nudge": false,
+      "tag": "WEEK 4"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "They carry",
+      "bg": "toon_rhcarry",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "forty"
+      ],
+      "hit": true,
+      "tag": "WEEK 4"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Two of",
+      "bg": "toon_rhnap",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "tag": "WEEK 4",
+      "fx": "zzz"
+     }
+    ]
+   },
+   "figurative": [
+    "nap"
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "Week five. Midnight. The hallway. You versus Walter. Top speed, four miles an hour. You've never felt so alive.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rhhall",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Week five",
+      "bg": "toon_rhhall",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Walter"
+      ],
+      "tag": "WEEK 5"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Top speed",
+      "bg": "toon_rhrace",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "four"
+      ],
+      "hit": true,
+      "tag": "WEEK 5",
+      "lines": "focus"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You've never",
+      "bg": "toon_rhalive",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "tag": "WEEK 5"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Then your friends come to visit. Hi, Rocco! How are we feeling today? You're twenty-six.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rhfriends",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then your",
+      "bg": "toon_rhfriends",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "visit"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Hi, Rocco",
+      "bg": "toon_rhloud",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're",
+      "bg": "toon_rhtwenty",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mocker",
+     "text": "Hi, Rocco! How are we feeling today?"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "They came to break you out. But Dex's feet hurt. So he sits down. For one second.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rhbreak",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "They came",
+      "bg": "toon_rhbreak",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "feet"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So he",
+      "bg": "toon_rhsits",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "one"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "break you out"
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Comfy, sweetie? Day one.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rhagain",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Comfy",
+      "bg": "toon_rhagain",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Day"
+      ],
+      "tag": "DAY 1"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cashier",
+     "text": "Comfy, sweetie?"
+    }
+   ],
+   "pause_before": 0.5
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "El ruido al sentarse; ¿a qué edad empezaste a hacerlo tú?; Walter hace trampas con dos cartones",
+ "end_hold": 1.3
+}

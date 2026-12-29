@@ -1,0 +1,881 @@
+{
+ "episode_id": "2026-12-30-exes-club-01-en",
+ "title": "What If She Dumped You, But Her Family Didn't?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "barbacoa",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "tema de la ex (el que más tira ahora) sin guerra: su familia se queda contigo; una comunidad que crece",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "question",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your girlfriend dumps you. And on Sunday, her dad picks you up to go fishing.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xcdump",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SHE DUMPED YOU",
+      "hi": "HER FAMILY DIDN'T",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your",
+      "bg": "toon_xcdump",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "dumps"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And on",
+      "bg": "toon_xcpick",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "dad"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "to go",
+      "bg": "toon_xcfish",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "time_of_day": "sunset"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Sir, we broke up. You and her broke up. I didn't.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xcsir",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Sir",
+      "bg": "toon_xcsir",
+      "insert": "plano",
+      "nudge": false,
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You and her",
+      "bg": "toon_xcdidnt",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "I"
+      ],
+      "hit": true,
+      "time_of_day": "sunset"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "dad",
+     "text": "You and her broke up. I didn't."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "So you go to dinner. Her mom already made your plate. What is he doing here? Eating.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xcdinner",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_xcdinner",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "plate"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "What",
+      "bg": "toon_xcwhat",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Eating",
+      "bg": "toon_xceating",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "What is he doing here?"
+    },
+    {
+     "who": "mom",
+     "text": "Eating."
+    }
+   ],
+   "figurative": [
+    "dinner"
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "Week three. They give you a key. Week five. You're in the family picture. She's taking it.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xckey",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Week three",
+      "bg": "toon_xckey",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "key"
+      ],
+      "tag": "WEEK 3"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Week five",
+      "bg": "toon_xcphoto",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "family"
+      ],
+      "hit": true,
+      "tag": "WEEK 5"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She's taking",
+      "bg": "toon_xccamera",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "tag": "WEEK 5"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Then she brings home a new guy. He's tall. He's a doctor. He gets the folding chair.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xcnew",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then she",
+      "bg": "toon_xcnew",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "new"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He's a",
+      "bg": "toon_xcdoctor",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He gets",
+      "bg": "toon_xcfolding",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "folding"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": []
+  },
+  {
+   "id": "s6",
+   "narration": "Her dad gives him the tour. The whole wall is you. You fishing. You at Christmas. You, asleep on the couch. That's a good one.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xctour",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Her dad",
+      "bg": "toon_xctour",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "whole"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You fishing",
+      "bg": "toon_xcwall",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Christmas",
+       "asleep"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "That's",
+      "bg": "toon_xcgood",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "dad",
+     "text": "That's a good one."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "Two months later, she dumps the doctor. And that Sunday, somebody honks outside his house.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xcdumped",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Two",
+      "bg": "toon_xcdumped",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "dumps"
+      ],
+      "shows": "doctor"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And that",
+      "bg": "toon_xchonk",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "honks"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "By summer, there's five of you. You've got shirts. You've got a bowling team. Nobody can beat the Exes.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xcfive",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "By summer",
+      "bg": "toon_xcfive",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "five"
+      ],
+      "tag": "SUMMER",
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You've got shirts",
+      "bg": "toon_xcshirts",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "team"
+      ],
+      "hit": true,
+      "tag": "SUMMER"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Nobody",
+      "bg": "toon_xcstrike",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "beat"
+      ],
+      "hit": true,
+      "tag": "SUMMER"
+     }
+    ]
+   },
+   "figurative": [
+    "fishing"
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "Then one night she says, everybody, I'm getting married. The whole table goes quiet. Her dad puts down his fork. Can he bowl?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xcring",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then one",
+      "bg": "toon_xcring",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "everybody"
+      ],
+      "shows": "wedding"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The whole",
+      "bg": "toon_xcquiet",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Her dad puts",
+      "bg": "toon_xcbowl",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Can"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "everybody, I'm getting married."
+    },
+    {
+     "who": "dad",
+     "text": "Can he bowl?"
+    }
+   ],
+   "figurative": [
+    "married",
+    "getting married"
+   ]
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "«You and her broke up. I didn't.»; la pared de fotos; ¿a quién echa más de menos tu familia, a ti o a tu ex?",
+ "end_hold": 1.4
+}

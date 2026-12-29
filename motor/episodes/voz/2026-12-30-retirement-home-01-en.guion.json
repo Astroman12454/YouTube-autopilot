@@ -1,0 +1,68 @@
+{
+ "episode_id": "2026-12-30-retirement-home-01-en",
+ "title": "What If A Retirement Home Thought You Lived There?",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You visit your grandma at the retirement home. You sit down for one second. And somebody puts a blanket on you. Comfy, sweetie?",
+   "says": [
+    {
+     "who": "cashier",
+     "text": "Comfy, sweetie?"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "Day two. They bring you pudding. You're not gonna fight pudding."
+  },
+  {
+   "id": "s3",
+   "narration": "Day four. You've got a name tag, a room, and an enemy. Walter. Walter cheats at bingo."
+  },
+  {
+   "id": "s4",
+   "narration": "Day nine. You sit down, and you make the noise. Ahhh. That noise is free, and it never goes away."
+  },
+  {
+   "id": "s5",
+   "narration": "Week three. Dinner's at four. You're there at three-thirty. You're mad it's not ready."
+  },
+  {
+   "id": "s6",
+   "narration": "Week four. You win at bingo. They carry you on their shoulders. It takes forty minutes. Two of them stop for a nap."
+  },
+  {
+   "id": "s7",
+   "narration": "Week five. Midnight. The hallway. You versus Walter. Top speed, four miles an hour. You've never felt so alive."
+  },
+  {
+   "id": "s8",
+   "narration": "Then your friends come to visit. Hi, Rocco! How are we feeling today? You're twenty-six.",
+   "says": [
+    {
+     "who": "mocker",
+     "text": "Hi, Rocco! How are we feeling today?"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "They came to break you out. But Dex's feet hurt. So he sits down. For one second."
+  },
+  {
+   "id": "s10",
+   "narration": "Comfy, sweetie?",
+   "says": [
+    {
+     "who": "cashier",
+     "text": "Comfy, sweetie?"
+    }
+   ]
+  }
+ ]
+}

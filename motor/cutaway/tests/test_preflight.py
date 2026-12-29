@@ -25,6 +25,22 @@ def test_final_video_fits_github():
     import inspect
     assert "-maxrate" in inspect.getsource(run.mix)
     assert int(run.MAX_VIDEO_RATE.rstrip("M")) * 70 / 8 < qa.MAX_FILE_MB < 100   # 70 s al tope caben
+    assert run.FIT_MB < qa.MAX_FILE_MB   # el que se pasa se ajusta antes del control
+    root = Path(__file__).resolve().parents[2]; import re as _re
+    n = _re.search(r"^MAX_BYTES = (\d+) \* 1000 \* 1000", (root / "publisher" / "cloudinary_upload.py").read_text(encoding="utf-8"), _re.M); assert n and qa.MAX_FILE_MB < int(n.group(1)) < 100   # lo que pasa el control se puede subir
+
+
+def test_a_long_video_is_fitted_instead_of_rejected(tmp_path):
+    """28-12-2026: 107 s a 95 MB, rechazado con el render perfecto. Se vuelve a codificar desde lo dibujado; el sonido y la duración, iguales."""
+    import subprocess
+    from cutaway.engine import run
+    v, d = tmp_path / "v.mp4", tmp_path / "final.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=s=360x640:r=30:d=4", "-c:v", "libx264", "-crf", "8", "-pix_fmt", "yuv420p", str(v)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(v), "-f", "lavfi", "-i", "sine=d=4", "-c:v", "copy", "-c:a", "aac", "-shortest", str(d)], check=True)
+    before = d.stat().st_size; run.fit(v, d, 4.0, target_mb=before / 1e6 * 0.6)
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type:format=duration", "-of", "csv=p=0", str(d)], capture_output=True, text=True).stdout
+    assert d.stat().st_size < before * 0.75 and "video" in r and "audio" in r and 3.9 < float(r.strip().split()[-1]) < 4.2
+    assert not list(tmp_path.glob("*.2pass*")) and not list(tmp_path.glob("*.fit.mp4"))
 
 
 def test_preflight_keeps_safety_margin():

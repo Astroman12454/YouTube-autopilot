@@ -24,7 +24,7 @@ function thighUnder(l: LegG, c: THREE.Vector3, d: THREE.Vector3, s: number): num
 export const seatedHow = (pose: string, bt: number, from?: string) => (pose === "sit_down" || pose === "stand_up" ? seatedK(pose, bt) : pose === "sit" ? (!from || from === "sit" || from === "sit_down" ? 1 : ss(bt / 0.3)) : from === "sit" ? 1 - ss(bt / 0.25) : 0);
 /** Lo del sitio que para un rayo: ni la gente, ni los halos, ni lo transparente. */
 function things(scene: THREE.Object3D): THREE.Object3D[] {
-  const all: THREE.Object3D[] = [], walk = (o: THREE.Object3D) => { if (!o.visible || o.userData.celActor || o.userData.noInk) return; const m = o as THREE.Mesh; if (m.isMesh && m.geometry?.attributes?.position) { const q = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.Material; if (q.visible && !(q.transparent && q.opacity < 0.5)) all.push(m); } o.children.forEach(walk); };
+  const all: THREE.Object3D[] = [], walk = (o: THREE.Object3D) => { if (!o.visible || o.userData.celActor || o.userData.noInk || o.userData.lap /* la manta de las piernas no es el asiento (30-12-2026) */) return; const m = o as THREE.Mesh; if (m.isMesh && m.geometry?.attributes?.position) { const q = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.Material; if (q.visible && !(q.transparent && q.opacity < 0.5)) all.push(m); } o.children.forEach(walk); };
   walk(scene); return all;
 }
 /** Los que tienen piernas y salen en el sitio. */

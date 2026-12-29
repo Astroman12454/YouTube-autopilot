@@ -81,7 +81,7 @@ jobs:
     needs: check
     if: ${{ inputs.solo_publicar != 'si' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 55   # 28-12-2026: las pruebas pasaron de 19 a más de 30 min en una máquina lenta y tumbaron un vídeo ya hecho
     steps:
       - uses: actions/checkout@v4
         with:

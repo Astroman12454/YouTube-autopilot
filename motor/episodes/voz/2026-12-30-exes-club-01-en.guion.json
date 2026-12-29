@@ -1,0 +1,78 @@
+{
+ "episode_id": "2026-12-30-exes-club-01-en",
+ "title": "What If She Dumped You, But Her Family Didn't?",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your girlfriend dumps you. And on Sunday, her dad picks you up to go fishing."
+  },
+  {
+   "id": "s2",
+   "narration": "Sir, we broke up. You and her broke up. I didn't.",
+   "says": [
+    {
+     "who": "dad",
+     "text": "You and her broke up. I didn't."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "So you go to dinner. Her mom already made your plate. What is he doing here? Eating.",
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "What is he doing here?"
+    },
+    {
+     "who": "mom",
+     "text": "Eating."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "Week three. They give you a key. Week five. You're in the family picture. She's taking it."
+  },
+  {
+   "id": "s5",
+   "narration": "Then she brings home a new guy. He's tall. He's a doctor. He gets the folding chair."
+  },
+  {
+   "id": "s6",
+   "narration": "Her dad gives him the tour. The whole wall is you. You fishing. You at Christmas. You, asleep on the couch. That's a good one.",
+   "says": [
+    {
+     "who": "dad",
+     "text": "That's a good one."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "Two months later, she dumps the doctor. And that Sunday, somebody honks outside his house."
+  },
+  {
+   "id": "s8",
+   "narration": "By summer, there's five of you. You've got shirts. You've got a bowling team. Nobody can beat the Exes."
+  },
+  {
+   "id": "s9",
+   "narration": "Then one night she says, everybody, I'm getting married. The whole table goes quiet. Her dad puts down his fork. Can he bowl?",
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "everybody, I'm getting married."
+    },
+    {
+     "who": "dad",
+     "text": "Can he bowl?"
+    }
+   ]
+  }
+ ]
+}

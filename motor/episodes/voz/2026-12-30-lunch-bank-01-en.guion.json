@@ -1,0 +1,70 @@
+{
+ "episode_id": "2026-12-30-lunch-bank-01-en",
+ "title": "Someone At Work Keeps Eating Your Lunch",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Somebody at work keeps eating your lunch. So you put your name on it. They eat it anyway. And fix your spelling."
+  },
+  {
+   "id": "s2",
+   "narration": "So you put a lock on it. They eat around the lock."
+  },
+  {
+   "id": "s3",
+   "narration": "Fine. You get a safe. And a guard. This is Frank. Frank's a professional."
+  },
+  {
+   "id": "s4",
+   "narration": "Then you add lasers. Boom. Now your sandwich is the safest thing in the building."
+  },
+  {
+   "id": "s5",
+   "narration": "So Linda from accounting asks, can you watch my salad? Then the boss brings his soup. Then everybody wants in.",
+   "says": [
+    {
+     "who": "sister",
+     "text": "can you watch my salad?"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "Wait. A vault. A guard. Other people's lunch. You don't have a lunch box anymore. You have a bank."
+  },
+  {
+   "id": "s7",
+   "narration": "You pay interest. One pickle a month. You buy a suit."
+  },
+  {
+   "id": "s8",
+   "narration": "But then Linda gets hungry. And she wants her salad back. So now everybody wants their lunch back. All at once."
+  },
+  {
+   "id": "s9",
+   "narration": "So you open the vault. It's empty. There's just crumbs. And a note. Needed salt."
+  },
+  {
+   "id": "s10",
+   "narration": "The police come. They check the cameras. They check the fingerprints. Then everybody slowly turns around, and looks at the raccoon."
+  },
+  {
+   "id": "s11",
+   "narration": "Me? You ask Frank. Frank, tell them! Frank didn't see a thing."
+  },
+  {
+   "id": "s12",
+   "narration": "I didn't see a thing.",
+   "says": [
+    {
+     "who": "cop",
+     "text": "I didn't see a thing."
+    }
+   ]
+  }
+ ]
+}

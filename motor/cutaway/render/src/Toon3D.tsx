@@ -2,6 +2,7 @@
 // Three.js con sombreado «toon» (3 tonos planos), contorno negro por casco invertido y sombras arrojadas. El cielo es el SVG de
 // ComedySets (detrás) y Earl es SVG 2D (delante): este lienzo es transparente y va entre los dos.
 // Todo depende de `t` (determinista). Earl pisa en pantalla y ≈ 1500 px: la cámara está ajustada para que ahí caiga el césped (z ≈ 2).
+import { inked } from "./Props28";
 import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
 import { buildCrowd, LINEUP_DX, type CrowdView } from "./Crowd3D";
 import { hisDoing, howSeen, namedPieces, starFor, starsRead, starsTold, starsOf, type Body, type Piece } from "./Named";
@@ -3076,7 +3077,7 @@ function setActor(k: Kit, who: string, o: { pose?: string; mood?: string; prop?:
   const wear = o.dress && Object.fromEntries(Object.entries(o.dress).map(([n, v]) => [n, typeof v === "string" && v[0] === "#" ? parseInt(v.slice(1), 16) : v]));   // `dress`: cambia lo que lleva puesto (colores de FamSpec o RaccoonVar): el camarero, el piloto (27-12-2026)
   const dressed = (f0: FamSpec): FamSpec => { const f = wear ? { ...f0, ...wear } as FamSpec : f0; return dress0(f); }, dress0 = (f: FamSpec): FamSpec => (o.tee ? teeOf(f, Array.isArray(o.tee) ? o.tee : undefined) : o.mourn ? mournOf(f) : f);   // con la camiseta de la reunión familiar, o de luto (26-12-2026)
   // `hero` = el protagonista del canal; en el de Rocco, la familia también es de mapaches (24-12-2026: ponía a la madre persona); Papá Noel, no
-  const e = who === "hero" ? buildNarrator(k) : who === "gary" ? buildGary3D(k) /* el vecino perfecto, como pieza del sitio (26-12-2026: sentado en su silla) */ : who in NARRATORS ? NARRATORS[who as keyof typeof NARRATORS](k) : who === "possum" ? buildRocco3D(k, RACCOON_FAMILY.possum) : NARRATOR === "rocco" && who !== "santa" && who in RACCOON_FAMILY ? (wear ? buildRocco3D(k, { ...RACCOON_FAMILY[who], ...wear } as RaccoonVar) : buildCast2(k, who, o.hat === "veil")) : FAMILY[who] || CROWD_CAST[who] ? buildFamily3D(k, who, dressed(FAMILY[who] ? (o.hat === "veil" ? brideOf(FAMILY[who]) : FAMILY[who]) : CROWD_CAST[who])) : buildCast2(k, who); if (!e) return null;
+  const e = who === "hero" ? buildNarrator(k) : who === "gary" ? buildGary3D(k, wear || undefined) /* el vecino perfecto, como pieza del sitio (26-12-2026: sentado en su silla) */ : who in NARRATORS ? NARRATORS[who as keyof typeof NARRATORS](k) : who === "possum" ? buildRocco3D(k, RACCOON_FAMILY.possum) : NARRATOR === "rocco" && who !== "santa" && who in RACCOON_FAMILY ? (wear ? buildRocco3D(k, { ...RACCOON_FAMILY[who], ...wear } as RaccoonVar) : buildCast2(k, who, o.hat === "veil")) : FAMILY[who] || CROWD_CAST[who] ? buildFamily3D(k, who, dressed(FAMILY[who] ? (o.hat === "veil" ? brideOf(FAMILY[who]) : FAMILY[who]) : CROWD_CAST[who])) : buildCast2(k, who); if (!e) return null;
   if (o.gray) grayHair(e.root); if (o.sunburn) sunburnt(e.root);   // treinta años después; quemado del sol (28-12-2026)
   // `pair` (hacia dónde tiene al otro: 1 derecha, -1 izquierda) con `gap` (m) hace los gestos a dos de verdad: empujar, abrazar, dar (25-12-2026: los dos
   // que ayudaban a empujar salían de pie mirando a la puerta). `sync` = el gesto empieza con el plano, no en bucle.
@@ -3648,7 +3649,7 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
       o.parent!.getWorldQuaternion(UP_P);
       UP_Q.setFromEuler(UP_E.set(b[0] * (1 - fk) - (o.userData.sip ? SIP_TILT * k : 0) - 2.5 * ((o.userData.flipK as number) || 0), b[1], b[2] + JOLT_TILT * wob, "YXZ"));
       o.quaternion.copy(UP_P.invert()).multiply(UP_Q);   // derecho en el mundo, se mueva como se mueva el brazo
-      const lift = has("cel_look") ? (ON_PALM[String(o.userData.propName)] ?? 0) * (1 - fk) : 0; if (lift) o.position.add(UP_W.set(0, lift * o.scale.y, 0).applyQuaternion(UP_P));   // apoyado en la palma, no atravesado por ella
+      const lift = has("cel_look") ? ((ON_PALM[String(o.userData.propName)] ?? 0) - (root.userData.walks && o.userData.propName === "cereal" ? 0.075 : 0)) * (1 - fk) : 0; /* corriendo, la palma va tumbada y el bol ya sale por encima del puño: sumado lo de siempre, flotaba (28-12-2026) */ if (lift) o.position.add(UP_W.set(0, lift * o.scale.y, 0).applyQuaternion(UP_P));   // apoyado en la palma, no atravesado por ella
     } else if (fk > 0) { o.parent!.getWorldQuaternion(UP_P); UP_Q.identity(); o.quaternion.copy(UP_P.invert()).multiply(UP_Q).slerp(o.userData.q0 as THREE.Quaternion, 1 - fk); }   // en el suelo descansa derecho
     else if (root.userData.walks && has("clean_frame") && WALK_UP[String(o.userData.propName)] && !((o.userData.earK as number) > 0) && k === 0) { o.parent!.getWorldQuaternion(UP_P); o.quaternion.copy(UP_P.invert()).multiply(UP_Q.setFromEuler(UP_E.set(...WALK_UP[String(o.userData.propName)], "YXZ"))); }
     else if (((o.userData.earK as number) || 0) > 0 && head) {   // MÓVIL A LA OREJA (n.º 6): antes quedaba escondido detrás de la mano y la cabeza
@@ -4108,7 +4109,8 @@ export const COMMON_PROPS = ["match", "hammer", "salt", "screw", "steering_wheel
   "moving_box", "moving_box_gary", "foil_plate", "plate_tower", "salad_bowl", "salad_plain", "salad_bears", "ice_bag", "ice_baby", "mac_tray", "mac_tray_blue", "mac_tray_green", "hand_fan", "garden_hose", "reunion_tee",
   "spade", "quarter",   // la moneda (26-12-2026, Props30.ts)
   "trumpet", "cup_broccoli", "lunch_broccoli", "bbq_fork", "safety_card", "glass_water", "black_book",
-  "cruise_fork", "good_shampoo", "hotel_shampoo", "job_duck", "duck_trophy", "key_ring", "shoes", "shoes_pink", "plug_end", "sand_shovel", "tiny_knife", "lunch_kevin", "phone_cookies", "phone_terms", "wife_page", "last_page", "bath_brush", "whole_pizza", "soup_pot", "napkin_idea", "napkin_snot", "walker_frame", "clippers", "push_bar"] as const;   // los del 27 y el 28-12-2026 (Props31.ts, Props32.ts)
+  "cruise_fork", "good_shampoo", "hotel_shampoo", "job_duck", "duck_trophy", "key_ring", "shoes", "shoes_pink", "plug_end", "sand_shovel", "tiny_knife", "lunch_kevin", "phone_cookies", "phone_terms", "wife_page", "last_page", "bath_brush", "whole_pizza", "soup_pot", "napkin_idea", "napkin_snot", "walker_frame", "clippers", "push_bar",
+  "ex_hoodie", "sugar_cup", "burger_tray", "ladder_hand", "beige_dish", "bingo_card", "lunch_roco", "lunch_rocco", "lunch_linda", "lunch_boss", "lunch_bitten", "lunch_lock", "pickle", "photo_camera", "fold_chair_hand", "cane", "sunday_plate"] as const;   // los del 27 y el 28-12-2026 (Props31.ts, Props32.ts)
 /** Pala de pickleball (22-12-2026): mango y cara redonda con borde; cuelga de la mano y sigue al brazo. */
 function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) { const g = k.group(0, y, 0.08, parent); HG.paddle(k, g); return g;
 }
@@ -4604,10 +4606,10 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
 // El vecino perfecto que denuncia a Earl: lo contrario de Earl en silueta y color. Estrecho y recto, polo salmón metido por dentro, caquis con
 // cinturón, zapatillas blancas, raya al lado, gafas y su carpeta de denuncias (siempre en la mano salvo prop "none"). Mismas piezas, luz,
 // contorno, poses (RIG) y 1,8 m que Earl; habla con su propia voz (channel.json → humor.secondary.voice).
-function buildGary3D(k: Kit) {
+function buildGary3D(k: Kit, wear?: Record<string, any>) {   // `wear.robe`: en bata, con el nombre de su dueño en el pecho (30-12-2026)
   const root = k.group(0, 0, 0); root.userData.air = true;
   const body = k.group(0, 0, 0, root);
-  const SK = 0xf2c8a8, POLO = 0xf4a38c, COL = 0xf8c4b4, KH = 0xd8c08f, SH = 0xf6f6f2, HAIR = 0xc9b27a;
+  const RB = wear?.robe as number | undefined, SK = 0xf2c8a8, POLO = RB ?? 0xf4a38c, COL = RB ? 0xffffff : 0xf8c4b4, KH = RB ? SK : 0xd8c08f, SH = RB ? 0xd6303a : 0xf6f6f2, HAIR = 0xc9b27a;
   const HB = has("hero_body");   // propuesta 21-12-2026: torso con forma, piernas con volumen, zapatillas redondas, hombros y manos
   const leg = (x: number) => { const hip = k.group(x, 0.74, 0, body); if (has("cel_look")) return hoseLeg(k, hip, 0.36, 0.32, KH, [0.104, 0.09, 0.082], true, (knee) => { cartoonShoe(k, knee, { w: 0.088, z0: -0.09, z1: 0.225, bottom: -0.385, color: SH }); }); const th = k.cyl(HB ? 0.1 : 0.08, HB ? 0.084 : 0.075, 0.36, KH, 0, -0.18, 0, hip); th.castShadow = true;
     const knee = k.group(0, -0.36, 0, hip); k.ball(HB ? 0.088 : 0.079, KH, 0, 0, 0, knee);   /* rodilla redonda: doblada, los dos cilindros se veían partidos (24-12-2026) */ k.cyl(HB ? 0.084 : 0.075, HB ? 0.072 : 0.07, 0.32, KH, 0, -0.16, 0, knee);
@@ -4616,6 +4618,7 @@ function buildGary3D(k: Kit) {
     k.box(0.152, 0.02, 0.282, 0xbfbfbf, 0, -0.375, 0.06, 0.008, knee); return { hip, knee }; };   // suela gris de la zapatilla
   const L = leg(-0.09), R = leg(0.09);
   const torso = k.group(0, 0.74, 0, body);
+  if (RB) { const sk = k.mesh(new THREE.LatheGeometry([[0.2, 0.06], [0.225, -0.05], [0.262, -0.4], [0.25, -0.41]].map(([x, y]) => new THREE.Vector2(x, y)), 34), RB, 0, 0, 0, 0.016, torso); sk.scale.z = 0.86; k.mesh(new THREE.TorusGeometry(0.218, 0.024, 10, 34), 0xffffff, 0, 0.03, 0, 0.008, torso).rotation.x = Math.PI / 2; k.box(0.05, 0.2, 0.02, 0xffffff, 0.06, -0.08, 0.215, 0.01, torso); inked(torso, [String(wear?.name ?? "EARL")], 0.13, 0.055, 0.1, 0.36, 0.178, "#ffffff").rotation.x = -0.12; }
   const polo = HB ? new THREE.Mesh(torsoShape(false), T(POLO)) : new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.36, 6, 16), T(POLO));
   if (HB) { polo.position.y = -0.04; polo.scale.set(1.08, 1, 0.76); } else { polo.position.y = 0.34; polo.scale.set(1.0, 1, 0.72); } polo.castShadow = true;
   polo.add(new THREE.Mesh(polo.geometry, OUT(0.035))); torso.add(polo);

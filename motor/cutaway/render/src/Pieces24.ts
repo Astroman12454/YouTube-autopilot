@@ -9,6 +9,7 @@ import { paint } from "./Pieces18";
 import { rnd } from "./Pieces4";
 import { grip } from "./Stunts";
 import { cut, rod, tint } from "./Pieces7";
+import { thing } from "./Pieces28";
 import { inked } from "./Props28";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -146,7 +147,7 @@ export function moatHome(k: O, g: O, o: O) {
 }
 /** COCODRILO EN EL FOSO: `path` [[cuándo, vuelta 0–1, distancia]…] por el foso, o `at` [[cuándo, x, z, y]…] sueltos (cae de la caja). Va medio hundido y deja estela. `turn` hacia dónde mira si está quieto, `from` desde cuándo se ve (antes está en la caja), `s` tamaño. */
 export function moatGator(k: O, g: O, o: O) {
-  const q = k.group(0, 0, 0, g), b = k.group(0, 0, 0, q); b.scale.setScalar(o.s ?? 0.95); gator(k, b); const W = [...Array(7)].map((_, i) => { const m = new THREE.Mesh(new THREE.RingGeometry(0.86, 1, 30), flat(0xe6f7ff, 0.9)); m.renderOrder = 3; m.userData.noInk = true; m.rotation.x = -PI / 2; g.add(m); void i; return m; }), pt = (u: number) => { const s = key((o.path as any[]).map((v) => [v[0], v[1]]) as K, 0, u), f = key((o.path as any[]).map((v) => [v[0], v[2] ?? 0.95]) as K, 0.95, u); return ringAt(s, f); }; let seen = 0;
+  const q = k.group(0, 0, 0, g), b = k.group(0, 0, 0, q); b.scale.setScalar(o.s ?? 0.95); gator(k, b); if (o.hood) { const h = k.group(o.hx ?? 0.1, o.hy ?? 0.3, 0, b); h.rotation.set(-PI / 2, 0, PI / 2); thing(k, h, "hoodie_flat", { s: 1.15 }); } const W = [...Array(7)].map((_, i) => { const m = new THREE.Mesh(new THREE.RingGeometry(0.86, 1, 30), flat(0xe6f7ff, 0.9)); m.renderOrder = 3; m.userData.noInk = true; m.rotation.x = -PI / 2; g.add(m); void i; return m; }), pt = (u: number) => { const s = key((o.path as any[]).map((v) => [v[0], v[1]]) as K, 0, u), f = key((o.path as any[]).map((v) => [v[0], v[2] ?? 0.95]) as K, 0.95, u); return ringAt(s, f); }; let seen = 0;
   k.ups.push((t: number) => { const u = BEAT.bt, p = pt(u), r = pt(u + 0.08), l = pt(u - 0.08), mv = Math.hypot(r.x - l.x, r.z - l.z); if (mv > 0.004) seen = Math.atan2(r.x - l.x, r.z - l.z) - PI / 2; else if (o.ry !== undefined) seen = o.ry; else seen = pt(u).ry - PI / 2; q.position.set(p.x, ISLE.water - 0.2 + 0.03 * Math.sin(t * 2.2 + (o.ph ?? 0)), p.z); q.rotation.set(0, seen + 0.07 * Math.sin(t * 3.1), 0);
     g.visible = o.from === undefined || u >= when(o.from); W.forEach((m, i) => { const v = (t * 0.55 + i / 7) % 1, c = pt(u - 0.5 * v); m.position.set(c.x, ISLE.water + 0.014 + 0.001 * i, c.z); m.scale.set(0.35 + 0.6 * v, 0.3 + 0.5 * v, 1); (m.material as THREE.MeshBasicMaterial).opacity = 0.75 * (1 - v); m.visible = mv > 0.004 || i < 2; }); });
 }
