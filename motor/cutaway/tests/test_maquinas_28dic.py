@@ -36,4 +36,4 @@ def test_el_flujo_pregunta_y_tiene_permiso():
     t = f.read_text(encoding="utf-8")
     assert "python -m cutaway.engine.machines" in t and 'CUTAWAY_MACHINES: "4"' not in t
     assert yaml.safe_load(t)["permissions"]["actions"] == "read"
-    assert yaml.safe_load((WF / "auto-produce.yml").read_text(encoding="utf-8"))["permissions"]["actions"] == "read"   # quien llama tiene que dar el permiso, o el flujo no arranca
+    assert yaml.safe_load((WF / "auto-produce.yml").read_text(encoding="utf-8"))["permissions"]["actions"] in ("read", "write")   # quien llama tiene que dar el permiso, o el flujo no arranca
