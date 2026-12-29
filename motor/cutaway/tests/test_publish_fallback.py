@@ -15,6 +15,8 @@ REL = {"youtube": {"title": "My Phone Hit 1%. I Ran Through a Rodeo", "text": "E
 def _args(via="auto", mode="now"):
     return SimpleNamespace(youtube_via=via, mode=mode, video="/tmp/x.mp4")
 
+import pytest
+
 
 def test_youtube_falls_back_to_direct_upload_when_buffer_fails(monkeypatch):
     monkeypatch.setattr(mp, "video_post_query", lambda *a, **k: "q")
@@ -49,6 +51,14 @@ def test_later_is_not_capped_at_two_hours():
     """18-12-2026: el vídeo de la zaza, lanzado a las 13:50 para salir a las 20:15, quedó en Buffer a las 15:50 (tope de 120 min)."""
     from publisher.mayday_publish import later_minutes
     assert later_minutes(385) == 385 and later_minutes(3) == 10
+
+
+def test_later_is_never_cut_short():
+    """29-12-2026: las tijeras (31-12 21:30), programadas con 53 h de antelación, quedaron a las 16:30 (tope de 48 h)."""
+    from publisher.mayday_publish import later_minutes
+    assert later_minutes(3199) == 3199
+    with pytest.raises(SystemExit):
+        later_minutes(15 * 24 * 60)
 
 
 def test_buffer_youtube_one_per_day(tmp_path):

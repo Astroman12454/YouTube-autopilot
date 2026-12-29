@@ -173146,12 +173146,44 @@
    "indoor": true,
    "dress": false,
    "wall": "#8a86a8",
-   "floor": "#3f6a4a",
+   "floor": "#a06a44",
    "windows": false,
    "walls": false,
    "name": "tqburst",
    "desc": "the wall of the mansion breaks: the red truck comes out through a hole with bricks, dust and pillows flying, both scream with joy, in the living room",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.5,
+        2.75,
+        0.8,
+        0.64,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "frame",
+        1.5,
+        2.75,
+        0.8,
+        0.64,
+        0,
+        {
+         "of": "duck"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "wall_burst",
      0,
@@ -173633,34 +173665,61 @@
    ]
   },
   {
-   "indoor": false,
+   "indoor": true,
    "dress": false,
-   "life": false,
-   "ground": "#4f7a5a",
-   "floor": "#4f7a5a",
-   "sky": [
-    "#141a40",
-    "#3a3a78"
-   ],
-   "horizon": "#3a3a78",
+   "wall": "#8a86a8",
+   "floor": "#a06a44",
+   "windows": false,
    "walls": false,
-   "fore": false,
    "name": "tqlocks",
-   "desc": "close-up of the door: four new golden locks close one after the other, in the suburbs at night",
+   "desc": "inside the hall, close-up of the front door: four new golden locks close one after the other, in the living room",
    "props": [
     [
-     "new_locks",
+     "wall_art",
      0,
-     -0.6,
+     -3.02,
      0,
      {
-      "at": "m0-.3"
+      "items": [
+       [
+        "frame",
+        -1.35,
+        2.55,
+        0.72,
+        0.58,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "frame",
+        1.45,
+        2.3,
+        0.72,
+        0.58,
+        0,
+        {
+         "of": "duck"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "new_locks",
+     0.05,
+     -2.9,
+     0,
+     {
+      "at": "m0-.3",
+      "c": "#2f8a76"
      }
     ],
     [
      "actor",
      -0.95,
-     -0.1,
+     -2.3,
      0.6,
      {
       "who": "mom",
@@ -173686,7 +173745,7 @@
     [
      "plano",
      -0.05,
-     -0.4,
+     -2.7,
      0,
      {
       "focus": true,
@@ -176909,10 +176968,10 @@
       "depth": 90,
       "via": [
        [
-        "m1",
+        "m0",
         {
-         "d": 3.6,
-         "y": 1.75
+         "d": 3.7,
+         "y": 1.6
         }
        ]
       ]
@@ -177547,6 +177606,56 @@
    "desc": "a restaurant with a candle: he puts a blue jewelry box on the table with a smug smile, in the restaurant",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "frame",
+        -1.2,
+        2.4,
+        0.9,
+        0.72,
+        0,
+        {
+         "of": "slice"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        2.4,
+        0.9,
+        0.72,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "neon",
+        0,
+        2.72,
+        1.1,
+        0.5,
+        0,
+        {
+         "t": "BISTRO"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "dine_table",
      0,
      0.32,
@@ -177636,6 +177745,56 @@
    "desc": "close-up of the open box with the necklace with the red heart, behind it she screams with joy with her hands up, in the restaurant",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "frame",
+        -1.2,
+        2.4,
+        0.9,
+        0.72,
+        0,
+        {
+         "of": "slice"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        2.4,
+        0.9,
+        0.72,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "neon",
+        0,
+        2.72,
+        1.1,
+        0.5,
+        0,
+        {
+         "t": "BISTRO"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "dine_table",
      0,
      0.32,
@@ -177712,6 +177871,56 @@
    "desc": "close-up of her with one hand on her chest, very moved, she leans towards him, in the restaurant",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "frame",
+        -1.2,
+        2.4,
+        0.9,
+        0.72,
+        0,
+        {
+         "of": "slice"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        2.4,
+        0.9,
+        0.72,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "neon",
+        0,
+        2.72,
+        1.1,
+        0.5,
+        0,
+        {
+         "t": "BISTRO"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "dine_table",
      0,
      0.32,
@@ -177773,6 +177982,56 @@
    "name": "fqlucky",
    "desc": "close-up of him: he looks at us and winks with his phone hidden behind his back, in the restaurant",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "frame",
+        -1.2,
+        2.4,
+        0.9,
+        0.72,
+        0,
+        {
+         "of": "slice"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        2.4,
+        0.9,
+        0.72,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "neon",
+        0,
+        2.72,
+        1.1,
+        0.5,
+        0,
+        {
+         "t": "BISTRO"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "dine_table",
      0,
@@ -178128,6 +178387,56 @@
    "desc": "a romantic dinner for three: he, his girlfriend and in the middle a phone on a little stand with the picture of the dog, with its own candle, in the restaurant",
    "props": [
     [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "frame",
+        -1.2,
+        2.4,
+        0.9,
+        0.72,
+        0,
+        {
+         "of": "slice"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        2.4,
+        0.9,
+        0.72,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "neon",
+        0,
+        2.72,
+        1.1,
+        0.5,
+        0,
+        {
+         "t": "BISTRO"
+        }
+       ]
+      ]
+     }
+    ],
+    [
      "dine_table",
      0,
      0.32,
@@ -178221,6 +178530,56 @@
    "name": "fqtoast",
    "desc": "the camera passes over the three: he, she, and the phone with the dog that lights up, in the restaurant",
    "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "bulbs",
+        0,
+        3.35,
+        3.6,
+        0.5
+       ],
+       [
+        "frame",
+        -1.2,
+        2.4,
+        0.9,
+        0.72,
+        0,
+        {
+         "of": "slice"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        2.4,
+        0.9,
+        0.72,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "neon",
+        0,
+        2.72,
+        1.1,
+        0.5,
+        0,
+        {
+         "t": "BISTRO"
+        }
+       ]
+      ]
+     }
+    ],
     [
      "dine_table",
      0,

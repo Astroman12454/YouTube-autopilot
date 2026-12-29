@@ -234,8 +234,11 @@ def _now_iso():
 
 def later_minutes(m: int) -> int:
     """Minutos hasta la salida programada. Antes se recortaba a 120 (norma vieja de la parte 2) y un vídeo lanzado más de 2 h
-    antes de su hueco salía ANTES de tiempo (zaza, 18-12-2026: hueco 20:15, Buffer a las 15:50). Ahora: 10 min … 2 días."""
-    return max(10, min(int(m), 2 * 24 * 60))
+    antes de su hueco salía ANTES de tiempo (zaza, 18-12-2026: hueco 20:15, Buffer a las 15:50). Con el tope de 2 días volvió a pasar
+    (tijeras, 29-12-2026: hueco 31-12 21:30, Buffer a las 16:30). Ahora: 10 min … 14 días, y más lejos es un error, nunca un recorte."""
+    if int(m) > 14 * 24 * 60:
+        raise SystemExit(f"salida a {int(m)} minutos: más de 14 días de antelación, revisa la fecha del episodio")
+    return max(10, int(m))
 
 
 def main():

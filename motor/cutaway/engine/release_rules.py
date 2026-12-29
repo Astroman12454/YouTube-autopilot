@@ -86,6 +86,8 @@ def previous_set(rid: str, lane: str | None = None) -> str | None:
     (si el episodio está ahí) o, si no, por orden de id. Partes del mismo caso: se saltan."""
     order = _order()
     have = {f.stem: f for f in REL_DIR.glob("*.json")}
+    if rid in order and rid[:10] >= BATCH_FROM:
+        return None   # ya programado: su texto está en las redes. Al apuntarse de otro en otro, la alternancia de los que ya habían salido cambiaba y tumbaba tres vídeos ya hechos (29-12-2026)
     if rid in order:
         earlier = [o for o in order[:order.index(rid)] if o in have]
     else:
