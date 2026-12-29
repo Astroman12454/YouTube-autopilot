@@ -2365,6 +2365,32 @@
         "publish_run": 52384000598
       },
       "note": "Producción automática (GitHub) 20:30. QA superado (98.53 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2026-12-30-retirement-home-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52452560005,
+      "render": {
+        "qa": "passed",
+        "duration_s": 59.47,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 88.9
+      },
+      "scheduled_at": "2026-12-30T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-30T16:58:02.000Z",
+        "publish_run": 52452560005
+      },
+      "note": "Producción automática (GitHub) 18:00. QA superado (59.47 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
   ]
 }
