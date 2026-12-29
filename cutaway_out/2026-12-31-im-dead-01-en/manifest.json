@@ -85,12 +85,10 @@
   "synthetic_media": true,
   "cover_s": 0.85,
   "qa": {
-    "passed": false,
-    "problems": [
-      "movimiento: tramo quieto más largo s = 1.0 (objetivo <= 0.9)"
-    ],
+    "passed": true,
+    "problems": [],
     "warnings": [
-      "movimiento: cortes secos = 24 (objetivo <= 12)",
+      "movimiento: cortes secos = 26 (objetivo <= 12)",
       "color: negro % 36 (bien: 0–34) de 62.0 a 63.0 s",
       "color: negro % 41 (bien: 0–34) de 74.0 a 75.0 s",
       "color: quemado % 72 (bien: 0–24) de 3.0 a 6.0 s",
@@ -103,29 +101,29 @@
       "ensayo: mom#11, con la cara cortada 0.6 s desde 64.4 s «And the whole»"
     ],
     "motion": {
-      "any_moving_pct": 91.7,
-      "local_moving_pct": 91.5,
-      "dead_pct": 8.3,
-      "longest_dead_s": 1.0,
-      "moving_area_pct": 17.1,
-      "composition_change_s": 1.59,
-      "hard_cuts": 24
+      "any_moving_pct": 93.5,
+      "local_moving_pct": 93.4,
+      "dead_pct": 6.5,
+      "longest_dead_s": 0.43,
+      "moving_area_pct": 17.5,
+      "composition_change_s": 1.56,
+      "hard_cuts": 26
     },
     "color": {
       "claridad": 62.8,
       "contraste": 23.8,
-      "negro %": 1.4,
+      "negro %": 1.5,
       "quemado %": 0.3,
       "color": 24.5,
       "sombra": 12.1
     },
     "duration_s": 78.0,
     "lufs": -14.2,
-    "size_mb": 50.2,
+    "size_mb": 50.8,
     "flashes": [],
     "redrawn": []
   },
-  "commit": "7965e2f44504fef35e25b8066b274d3df1975086",
+  "commit": "a46b9df67b1215951cae82759f44eefb3a30b10b",
   "audio_sync": {
     "cuts": 13,
     "on_beat_pct": 76.9,
