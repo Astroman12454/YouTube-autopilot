@@ -1,0 +1,249 @@
+{
+ "camera": {
+  "frames": 1027,
+  "still_pct": 21.3,
+  "longest_still_s": 1.77,
+  "longest_still_at": 344,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 1.09
+ },
+ "bodies": [
+  {
+   "f": 0,
+   "who": "hero#17",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 21.0,
+   "n": 17,
+   "at": [
+    -0.2339,
+    0.25,
+    -0.8088
+   ],
+   "shape": "Box",
+   "beat": 0,
+   "worst": 78
+  },
+  {
+   "f": 0,
+   "who": "hero#17",
+   "pose": "",
+   "part": "brazo",
+   "piece": "sofa",
+   "cm": 19.2,
+   "n": 8,
+   "at": [
+    -0.2348,
+    0.2318,
+    -0.6565
+   ],
+   "shape": "Box",
+   "beat": 0,
+   "worst": 66
+  },
+  {
+   "f": 222,
+   "who": "hero#17",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 21.0,
+   "n": 3,
+   "at": [
+    0.0654,
+    0.2503,
+    -0.7801
+   ],
+   "shape": "Box",
+   "beat": 4,
+   "worst": 228
+  },
+  {
+   "f": 240,
+   "who": "hero#18",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 20.9,
+   "n": 27,
+   "at": [
+    0.3637,
+    0.2512,
+    -1.1228
+   ],
+   "shape": "Box",
+   "beat": 5,
+   "worst": 246
+  },
+  {
+   "f": 240,
+   "who": "hero#18",
+   "pose": "",
+   "part": "brazo",
+   "piece": "sofa",
+   "cm": 14.2,
+   "n": 27,
+   "at": [
+    0.1255,
+    0.3176,
+    -0.7916
+   ],
+   "shape": "Box",
+   "beat": 5,
+   "worst": 270
+  },
+  {
+   "f": 510,
+   "who": "hero#17",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 18.0,
+   "n": 16,
+   "at": [
+    0.1498,
+    0.238,
+    -0.7146
+   ],
+   "shape": "Box",
+   "beat": 7,
+   "worst": 594
+  },
+  {
+   "f": 510,
+   "who": "doctor#20",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 8.5,
+   "n": 15,
+   "at": [
+    0.8261,
+    0.3755,
+    -0.6255
+   ],
+   "shape": "Box",
+   "beat": 7,
+   "worst": 522
+  },
+  {
+   "f": 510,
+   "who": "boss#19",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 7.7,
+   "n": 15,
+   "at": [
+    -0.7475,
+    0.3828,
+    -0.6374
+   ],
+   "shape": "Box",
+   "beat": 7,
+   "worst": 576
+  },
+  {
+   "f": 510,
+   "who": "hero#17",
+   "pose": "",
+   "part": "brazo",
+   "piece": "sofa",
+   "cm": 5.8,
+   "n": 3,
+   "at": [
+    0.2745,
+    0.5177,
+    -0.6779
+   ],
+   "shape": "Box",
+   "beat": 7,
+   "worst": 516
+  },
+  {
+   "f": 660,
+   "who": "hero#17",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 18.3,
+   "n": 16,
+   "at": [
+    -0.4579,
+    0.223,
+    -1.0504
+   ],
+   "shape": "Box",
+   "beat": 9,
+   "worst": 660
+  },
+  {
+   "f": 660,
+   "who": "hero#17",
+   "pose": "",
+   "part": "brazo",
+   "piece": "sofa",
+   "cm": 14.7,
+   "n": 16,
+   "at": [
+    -0.2151,
+    0.2935,
+    -0.7322
+   ],
+   "shape": "Box",
+   "beat": 9,
+   "worst": 660
+  },
+  {
+   "f": 732,
+   "who": "cop#19",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 4.9,
+   "n": 1,
+   "at": [
+    -1.0463,
+    0.6542,
+    -0.6178
+   ],
+   "shape": "Cylinder",
+   "beat": 9,
+   "worst": 732
+  }
+ ],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [
+  [
+   510,
+   7,
+   "hero",
+   "sofa sofa",
+   44.6
+  ],
+  [
+   945,
+   2,
+   "hero",
+   "blanket blanket",
+   25.8
+  ]
+ ],
+ "warnings": [
+  "ensayo: cuerpo de hero#17 dentro de sofa (21 cm) en 0.0 s «A»",
+  "ensayo: cuerpo de hero#17 dentro de sofa (21 cm) en 7.4 s «You»",
+  "ensayo: cuerpo de hero#18 dentro de sofa (21 cm) en 8.0 s «pizza»",
+  "ensayo: brazo de hero#17 dentro de sofa (19 cm) en 0.0 s «A»",
+  "ensayo: a hero el asiento le corta por la cintura (45 cm) en 17.0 s «They»",
+  "ensayo: a hero el asiento le corta por la cintura (26 cm) en 31.5 s «gets»"
+ ]
+}

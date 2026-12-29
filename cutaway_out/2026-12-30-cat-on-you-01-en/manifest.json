@@ -1,0 +1,98 @@
+{
+  "episode_id": "2026-12-30-cat-on-you-01-en",
+  "title": "When Your Cat Falls Asleep On You",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 34.23,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.23
+    },
+    {
+      "id": "s2",
+      "start_s": 4.23,
+      "seconds": 3.03
+    },
+    {
+      "id": "s3",
+      "start_s": 7.27,
+      "seconds": 5.97
+    },
+    {
+      "id": "s4",
+      "start_s": 13.23,
+      "seconds": 3.67
+    },
+    {
+      "id": "s5",
+      "start_s": 16.9,
+      "seconds": 3.13
+    },
+    {
+      "id": "s6",
+      "start_s": 20.03,
+      "seconds": 5.0
+    },
+    {
+      "id": "s7",
+      "start_s": 25.03,
+      "seconds": 7.1
+    },
+    {
+      "id": "s8",
+      "start_s": 32.13,
+      "seconds": 2.1
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: color 4 (bien: 12–99) de 13.0 a 17.0 s",
+      "ensayo: cuerpo de hero#17 dentro de sofa (21 cm) en 0.0 s «A»",
+      "ensayo: cuerpo de hero#17 dentro de sofa (21 cm) en 7.4 s «You»",
+      "ensayo: cuerpo de hero#18 dentro de sofa (21 cm) en 8.0 s «pizza»",
+      "ensayo: brazo de hero#17 dentro de sofa (19 cm) en 0.0 s «A»",
+      "ensayo: a hero el asiento le corta por la cintura (45 cm) en 17.0 s «They»",
+      "ensayo: a hero el asiento le corta por la cintura (26 cm) en 31.5 s «gets»"
+    ],
+    "motion": {
+      "any_moving_pct": 87.6,
+      "local_moving_pct": 87.4,
+      "dead_pct": 12.4,
+      "longest_dead_s": 0.47,
+      "moving_area_pct": 11.8,
+      "composition_change_s": 3.11,
+      "hard_cuts": 8
+    },
+    "color": {
+      "claridad": 63.8,
+      "contraste": 20.3,
+      "negro %": 1.2,
+      "quemado %": 1.2,
+      "color": 32.2,
+      "sombra": 8.8
+    },
+    "duration_s": 34.23,
+    "lufs": -14.2,
+    "size_mb": 23.3,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "3e3b9d27907a2e399609cce5cf2249327f7edaf4",
+  "audio_sync": {
+    "cuts": 7,
+    "on_beat_pct": 85.7,
+    "median_offset_ms": 72
+  }
+}

@@ -1,0 +1,15 @@
+{"ts": "2026-12-29T18:25:23", "event": "episode_valid", "episode": "2026-12-30-cat-on-you-01-en", "scenes": 8, "words": 95}
+{"ts": "2026-12-29T18:25:23", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-29T18:25:23", "event": "voice_pauses", "before_s": 49.48, "after_s": 34.22, "removed_s": 15.26, "longest_gap_s": 0.46}
+{"ts": "2026-12-29T18:25:24", "event": "voice_paced", "raw_s": 49.48, "tight_s": 34.22, "tempo": 1.026, "wps": 2.85}
+{"ts": "2026-12-29T18:25:29", "event": "subtitles_forced", "match": 1.0, "words": 95}
+{"ts": "2026-12-29T18:25:29", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-29T18:25:29", "event": "timeline", "method": "forced", "duration_s": 34.23, "cuts": [4.23, 7.27, 13.23, 16.9, 20.03, 25.03, 32.13]}
+{"ts": "2026-12-29T18:25:29", "event": "mouth", "shapes": 14, "accents": 32}
+{"ts": "2026-12-29T18:25:31", "event": "comedy_music", "ok": true, "tunes": [[0.0, "patitas"], [20.03, "puntillas"], [25.03, "patitas"]], "stings": [[33.483333333333334, "boton"]]}
+{"ts": "2026-12-29T18:25:32", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-29T18:41:10", "event": "parts_joined", "parts": 5, "redone": [], "ok": true, "seconds": 0.7}
+{"ts": "2026-12-29T18:42:41", "event": "rehearsal", "seconds": 92.3, "jumps": 0, "bodies": 12, "pops": 0, "still_pct": 21.3}
+{"ts": "2026-12-29T18:44:32", "event": "repair", "checked": 20, "fixed": [], "seconds": 202.6}
+{"ts": "2026-12-29T18:44:38", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 95, "covered": 3, "worst_db": 6.1, "now_db": 7.0}, "far": [], "echo": ["small"]}
+{"ts": "2026-12-29T18:45:44", "event": "qa", "passed": true, "problems": [], "warnings": ["color: color 4 (bien: 12–99) de 13.0 a 17.0 s", "ensayo: cuerpo de hero#17 dentro de sofa (21 cm) en 0.0 s «A»", "ensayo: cuerpo de hero#17 dentro de sofa (21 cm) en 7.4 s «You»", "ensayo: cuerpo de hero#18 dentro de sofa (21 cm) en 8.0 s «pizza»", "ensayo: brazo de hero#17 dentro de sofa (19 cm) en 0.0 s «A»", "ensayo: a hero el asiento le corta por la cintura (45 cm) en 17.0 s «They»", "ensayo: a hero el asiento le corta por la cintura (26 cm) en 31.5 s «gets»"], "motion": {"any_moving_pct": 87.6, "local_moving_pct": 87.4, "dead_pct": 12.4, "longest_dead_s": 0.47, "moving_area_pct": 11.8, "composition_change_s": 3.11, "hard_cuts": 8}, "color": {"claridad": 63.8, "contraste": 20.3, "negro %": 1.2, "quemado %": 1.2, "color": 32.2, "sombra": 8.8}, "duration_s": 34.23, "lufs": -14.2, "size_mb": 23.3, "flashes": [], "redrawn": []}
