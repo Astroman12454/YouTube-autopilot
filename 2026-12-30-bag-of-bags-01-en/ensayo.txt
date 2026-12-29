@@ -1,0 +1,17 @@
+/tmp/f/sheet.jpg
+Revisión: 0 fotogramas · 0 errores · 0 avisos (revisa sheet.jpg: imagen y frase deben cuadrar)
+/tmp/f/hoja.jpg (2304, 910) 13 de 13 fotogramas
+CÁMARA · 1208 fotogramas · quieta el 25.9 % (lo más largo, 2.1 s en 12.8 s) · se mueve 0.6 px por fotograma
+CUERPOS · 0 contactos
+CARAS · 2
+  1.5 s (46) mom#9 cortada 1.8 s «Your»
+  1.9 s (57) hero#10 cortada 1.4 s «Your»
+SALE O ENTRA DE GOLPE · 0
+SE NOMBRA Y NO SE VE · 0
+LETREROS CORTADOS · 6
+  15.0 s (450) «THANK YOU»: 50 % fuera, 0.6 s «whoops»
+  15.8 s (474) «THANK YOU»: 53 % fuera, 1.2 s «There's»
+  17.4 s (522) «SCHOOL»: 14 % fuera, 0.6 s «There's»
+  18.0 s (540) «THANK YOU»: 57 % fuera, 0.8 s «There's»
+  21.6 s (648) «THANK YOU»: 58 % fuera, 2.2 s «He»
+  25.2 s (756) «THANK YOU»: 38 % fuera, 5.0 s «And»
