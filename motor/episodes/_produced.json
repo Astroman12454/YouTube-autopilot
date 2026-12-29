@@ -2307,7 +2307,7 @@
       "id": "2026-12-28-im-fine-town-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52256110981,
       "render": {
         "qa": "passed",
@@ -2325,7 +2325,18 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-28T21:58:05.000Z",
-        "publish_run": 52256110981
+        "publish_run": 52256110981,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhghaGzNSyl/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7724431291382385959",
+          "youtube": "https://www.youtube.com/shorts/lipXasvTgx8"
+        }
       },
       "note": "Producción automática (GitHub) 23:00. QA superado (55.8 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
