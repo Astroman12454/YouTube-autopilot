@@ -1,0 +1,104 @@
+{
+  "episode_id": "2026-12-30-exes-club-01-en",
+  "title": "What If She Dumped You, But Her Family Didn't?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.994,
+  "duration_s": 59.6,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 5.63
+    },
+    {
+      "id": "s2",
+      "start_s": 5.63,
+      "seconds": 3.83
+    },
+    {
+      "id": "s3",
+      "start_s": 9.47,
+      "seconds": 6.0
+    },
+    {
+      "id": "s4",
+      "start_s": 15.47,
+      "seconds": 6.37
+    },
+    {
+      "id": "s5",
+      "start_s": 21.83,
+      "seconds": 6.4
+    },
+    {
+      "id": "s6",
+      "start_s": 28.23,
+      "seconds": 8.43
+    },
+    {
+      "id": "s7",
+      "start_s": 36.67,
+      "seconds": 5.63
+    },
+    {
+      "id": "s8",
+      "start_s": 42.3,
+      "seconds": 7.07
+    },
+    {
+      "id": "s9",
+      "start_s": 49.37,
+      "seconds": 10.23
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.82,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 14 (objetivo <= 12)",
+      "ensayo: a hero se le mete el brazo derecho en el cuerpo del de al lado (7 cm) en 19.7 s «Week five»",
+      "ensayo: a hero se le mete el brazo derecho en las piernas (3 cm) en 4.3 s «to go»",
+      "ensayo: dad#11, con la cara cortada 0.9 s desde 19.7 s «Week five»",
+      "ensayo: hero#11, con la cara cortada 0.8 s desde 54.4 s «The whole»",
+      "ensayo: brother#12, con la cara cortada 0.5 s desde 54.4 s «The whole»"
+    ],
+    "motion": {
+      "any_moving_pct": 92.1,
+      "local_moving_pct": 91.9,
+      "dead_pct": 7.9,
+      "longest_dead_s": 0.77,
+      "moving_area_pct": 12.6,
+      "composition_change_s": 2.71,
+      "hard_cuts": 14
+    },
+    "color": {
+      "claridad": 64.0,
+      "contraste": 21.8,
+      "negro %": 1.5,
+      "quemado %": 2.5,
+      "color": 22.2,
+      "sombra": 9.9
+    },
+    "duration_s": 59.6,
+    "lufs": -14.0,
+    "size_mb": 41.1,
+    "flashes": [
+      8.3
+    ],
+    "redrawn": []
+  },
+  "commit": "0e80bab21bd2f1577e65e902f074d5e3ddb826f2",
+  "audio_sync": {
+    "cuts": 8,
+    "on_beat_pct": 62.5,
+    "median_offset_ms": 76
+  }
+}

@@ -1,0 +1,70 @@
+{
+ "camera": {
+  "frames": 1788,
+  "still_pct": 16.8,
+  "longest_still_s": 2.03,
+  "longest_still_at": 1727,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.62
+ },
+ "bodies": [],
+ "faces": [
+  [
+   591,
+   27,
+   "dad#11",
+   "cortada"
+  ],
+  [
+   1631,
+   23,
+   "hero#11",
+   "cortada"
+  ],
+  [
+   1633,
+   16,
+   "brother#12",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   591,
+   9,
+   "hero",
+   "derecho",
+   "otro",
+   7.1
+  ],
+  [
+   594,
+   1,
+   "hero",
+   "derecho",
+   "cabeza",
+   3.1
+  ],
+  [
+   129,
+   5,
+   "hero",
+   "derecho",
+   "piernas",
+   3.0
+  ]
+ ],
+ "warnings": [
+  "ensayo: a hero se le mete el brazo derecho en el cuerpo del de al lado (7 cm) en 19.7 s «Week five»",
+  "ensayo: a hero se le mete el brazo derecho en las piernas (3 cm) en 4.3 s «to go»",
+  "ensayo: dad#11, con la cara cortada 0.9 s desde 19.7 s «Week five»",
+  "ensayo: hero#11, con la cara cortada 0.8 s desde 54.4 s «The whole»",
+  "ensayo: brother#12, con la cara cortada 0.5 s desde 54.4 s «The whole»"
+ ]
+}
