@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-29",
+ "trends": [
+  "virginia vs clemson",
+  "nba trade ideas kyrie irving",
+  "bowl game schedule",
+  "rachael ray",
+  "harry potter series actor recast",
+  "blizzard warnings heavy snow gusts",
+  "social security office",
+  "ricky morton"
+ ],
+ "ideas": [
+  {
+   "title": "POV: You prepare for a blizzard in 50-degree weather",
+   "premise": "What if Rocco saw one weather alert and built an Arctic bunker in his suburban living room, only for it to become a lucrative indoor ski resort?",
+   "cold_open": "The eleven foot snowstorm is coming bro!",
+   "beats": [
+    "Rocco stockpiles 400 loaves of white bread and freezes his living room using five industrial AC units.",
+    "He cuts off his internet to avoid snow-radiation and hires local pigeons as emergency homing messengers.",
+    "Neighborhood kids start paying $50 each to ski down his main staircase onto his frozen rug.",
+    "The city code enforcement officer shuts down his house for operating an unlicensed alpine lodge.",
+    "Rocco accidentally gets locked inside a snowblower export crate and wakes up stranded on a tropical island."
+   ],
+   "trend": "blizzard warnings heavy snow gusts",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "POV: You try trading your roommate like an NBA superstar",
+   "premise": "What if Rocco decided his messy roommate had low trade value and tried to negotiate a three-way blockbuster deal with the guys down the hall?",
+   "cold_open": "Your trash etiquette lacks championship mindset!",
+   "beats": [
+    "Rocco posts a trade block flyer offering his roommate for two gaming chairs and a future draft pick of a cool friend.",
+    "The guys on the third floor demand Rocco throw in his air fryer to match luxury tax salary rules.",
+    "Rocco hires an online sports insider to leak fake trade rumors so his roommate gets nervous and cleans the kitchen.",
+    "The roommate counters by signing a long-term extension directly with Rocco's mom to steal his old bedroom.",
+    "Rocco gets traded out of his own lease entirely and ends up living inside a bowling alley shoe booth."
+   ],
+   "trend": "nba trade ideas kyrie irving",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "What if you tried retiring early at age 25?",
+   "premise": "What if Rocco misread a headline about government payout increases and tried convincing a clerk he was an 80-year-old retiree to get free cash?",
+   "cold_open": "I am here for my senior payout!",
+   "beats": [
+    "Rocco covers himself in baby powder hair and a cardigan to demand his government cost-of-living adjustment.",
+    "The bored clerk sees right through the disguise but gives him $20 from her own purse just to make him leave.",
+    "Rocco accidentally invests the $20 into a fake bingo lottery that wins controlling shares of a prune juice company.",
+    "He is forced to take over corporate operations, working 90-hour workweeks with zero afternoon nap privileges.",
+    "Rocco gets disqualified from a local synchronized swimming tournament after testing positive for high sugar."
+   ],
+   "trend": "social security office",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  }
+ ]
+}
