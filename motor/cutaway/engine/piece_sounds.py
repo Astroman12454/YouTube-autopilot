@@ -1087,7 +1087,7 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
     if kind == "big_pyramid":
         out = [("boing", max(0.0, f("kick", 0.0)), 0.3), ("crash", max(0.0, f("kick", 0.0)) + 0.02, 0.75), ("quake", max(0.0, f("kick", 0.0)) + 0.3, 0.4)] if g("kick") is not None else []
         shut = [(float(p[0]), float(q[0])) for p, q in zip(g("open"), g("open")[1:]) if q[1] < p[1]] if isinstance(g("open"), list) else []
-        return out + [x for a, b in shut for x in (("scrape", max(0.0, a), 0.6, b), ("thud", b, 0.75))]
+        return out + ([("clunk", f("hang", 0.0) + 0.05, 0.6)] if g("hang") is not None else []) + [x for a, b in shut for x in (("scrape", max(0.0, a), 0.6, b), ("thud", b, 0.75))]
     if kind == "tomb_wall":
         return [] if g("dark") else [("fire", 0.0, 0.16, None)]
     if kind == "stone_door":
