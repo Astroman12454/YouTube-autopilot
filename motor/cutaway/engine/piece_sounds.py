@@ -1178,6 +1178,12 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
         return [("clunk", max(0.0, f("press", 0.0)), 0.8), ("quake", max(0.0, f("press", 0.0)) + 0.05, 0.4)] if g("press") is not None else []
     if kind == "typing_screen":
         m = g("msg"); return [("ding", max(0.0, float(m.get("t", 0))), 0.6)] if m else [("typing", 0.2, 0.3)]
+    if kind == "big_binder":
+        return [("thud", max(0.0, f("drop", 0.0)), 0.9), ("clatter", max(0.0, f("drop", 0.0)) + 0.05, 0.4)] if g("drop") is not None else []
+    if kind == "dumb_chart":
+        return [("scribble", 0.05, 0.4)]
+    if kind == "sock_bag":
+        return [("crumple", 0.05, 0.4), ("fly", 0.3, 0.2)]
     if kind == "mop_bucket":
         return [("splash", 0.3, 0.3), ("splash", 1.1, 0.26)]
     if kind == "dm_phone":
