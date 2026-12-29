@@ -10,7 +10,14 @@
   "median_px": 1.02
  },
  "bodies": [],
- "faces": [],
+ "faces": [
+  [
+   45,
+   34,
+   "cop#11",
+   "cortada"
+  ]
+ ],
  "pops": [],
  "unseen": [],
  "texts": [],
@@ -25,5 +32,94 @@
    2.5
   ]
  ],
- "warnings": []
+ "held": [
+  [
+   1101,
+   17,
+   "hero",
+   "pickle",
+   "la mesa",
+   25.0
+  ],
+  [
+   63,
+   1,
+   "hero",
+   "lunch_bitten",
+   "su cuerpo",
+   5.8
+  ]
+ ],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    239,
+    "cuadro",
+    "cuadro",
+    2
+   ],
+   [
+    287,
+    "cuadro",
+    "cuadro",
+    1
+   ],
+   [
+    348,
+    "cuadro",
+    "cuadro",
+    1
+   ],
+   [
+    396,
+    "cuadro",
+    "cuadro",
+    1
+   ],
+   [
+    453,
+    "cuadro",
+    "cuadro",
+    2
+   ],
+   [
+    1607,
+    "cuadro",
+    "cuadro",
+    1
+   ],
+   [
+    1712,
+    "cuadro",
+    "cuadro",
+    4
+   ],
+   [
+    1839,
+    "cuadro",
+    "cuadro",
+    5
+   ],
+   [
+    1857,
+    "cuadro",
+    "cuadro",
+    2
+   ],
+   [
+    1987,
+    "cuadro",
+    "cuadro",
+    2
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: a hero, pickle se le mete en la mesa (25 cm) en 36.7 s «You pay»",
+  "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 8.0 s «So you put»",
+  "ensayo: cop#11, con la cara cortada 1.1 s desde 1.5 s «Somebody»"
+ ]
 }

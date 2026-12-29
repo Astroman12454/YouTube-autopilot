@@ -78,37 +78,40 @@
     "passed": true,
     "problems": [],
     "warnings": [
-      "movimiento: cortes secos = 18 (objetivo <= 12)",
+      "movimiento: cortes secos = 17 (objetivo <= 12)",
       "color: color 10 (bien: 12–99) de 4.5 a 5.5 s",
       "color: color 12 (bien: 12–99) de 21.5 a 24.0 s",
       "color: color 11 (bien: 12–99) de 25.5 a 27.5 s",
       "color: color 9 (bien: 12–99) de 31.5 a 35.0 s",
-      "color: color 3 (bien: 12–99) de 48.5 a 51.0 s"
+      "color: color 3 (bien: 12–99) de 48.5 a 51.0 s",
+      "ensayo: a hero, pickle se le mete en la mesa (25 cm) en 36.7 s «You pay»",
+      "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 8.0 s «So you put»",
+      "ensayo: cop#11, con la cara cortada 1.1 s desde 1.5 s «Somebody»"
     ],
     "motion": {
-      "any_moving_pct": 89.4,
-      "local_moving_pct": 87.9,
-      "dead_pct": 10.6,
+      "any_moving_pct": 89.5,
+      "local_moving_pct": 88.1,
+      "dead_pct": 10.5,
       "longest_dead_s": 0.83,
       "moving_area_pct": 13.4,
       "composition_change_s": 2.58,
-      "hard_cuts": 18
+      "hard_cuts": 17
     },
     "color": {
-      "claridad": 63.3,
-      "contraste": 22.8,
+      "claridad": 63.4,
+      "contraste": 23.0,
       "negro %": 1.6,
-      "quemado %": 0.7,
-      "color": 16.5,
+      "quemado %": 0.6,
+      "color": 16.3,
       "sombra": 17.3
     },
     "duration_s": 69.73,
     "lufs": -14.1,
-    "size_mb": 40.7,
+    "size_mb": 40.9,
     "flashes": [],
     "redrawn": []
   },
-  "commit": "fc123fdedbde5e343c088758725fe40ecb2237ba",
+  "commit": "d712680f2470d8e42da50734e03e5ce226ec07cc",
   "audio_sync": {
     "cuts": 11,
     "on_beat_pct": 72.7,
