@@ -1,13 +1,30 @@
 {
- "date": "2026-12-29",
- "launched": "2026-12-29T08:02:58+00:00",
+ "date": "2026-12-30",
+ "launched": null,
  "items": [
   {
-   "episode": "episodes/2026-12-30-exes-club-01-en.json",
-   "slot": "23:00",
-   "sha": "0e80bab21bd2f1577e65e902f074d5e3ddb826f2",
-   "key": "",
-   "veces": 1
+   "episode": "episodes/2026-12-30-not-dating-01-en.json",
+   "slot": "13:00",
+   "sha": "0177265eb8074cb9a171cbc0fa392fd61e1f01b8",
+   "key": "pruebas"
+  },
+  {
+   "episode": "episodes/2026-12-30-drunk-shopping-01-en.json",
+   "slot": "15:00",
+   "sha": "0177265eb8074cb9a171cbc0fa392fd61e1f01b8",
+   "key": "pruebas"
+  },
+  {
+   "episode": "episodes/2026-12-30-zaza-parents-01-en.json",
+   "slot": "17:00",
+   "sha": "0177265eb8074cb9a171cbc0fa392fd61e1f01b8",
+   "key": "pruebas"
+  },
+  {
+   "episode": "episodes/2026-12-30-ex-avocado-01-en.json",
+   "slot": "18:00",
+   "sha": "0177265eb8074cb9a171cbc0fa392fd61e1f01b8",
+   "key": ""
   }
  ]
 }
