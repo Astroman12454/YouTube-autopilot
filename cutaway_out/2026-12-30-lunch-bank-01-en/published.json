@@ -5,13 +5,13 @@
     "instagram": {
       "ok": true,
       "via": "buffer",
-      "post_id": "6b3340a42e0f5d2fa0560d42",
+      "post_id": "6b3397cf97e6bc50b045a5e6",
       "cover_s": 39.77
     },
     "tiktok": {
       "ok": true,
       "via": "buffer",
-      "post_id": "6b3340a413c76ae0621e010f",
+      "post_id": "6b3397d00b119a85eac49bc4",
       "cover_s": 39.77
     },
     "youtube": {
@@ -21,6 +21,32 @@
       "cover_s": 39.77
     }
   },
-  "due_at": "2026-12-30T19:27:52.000Z",
-  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798520993/mayday/episodes/2026-12-30-lunch-bank-01-en/84c9fb7bc947d5a6a535.mp4"
+  "due_at": "2026-12-29T21:59:48.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798520993/mayday/episodes/2026-12-30-lunch-bank-01-en/84c9fb7bc947d5a6a535.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-12-30T19:27:52.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b3340a42e0f5d2fa0560d42",
+          "cover_s": 39.77
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b3340a413c76ae0621e010f",
+          "cover_s": 39.77
+        },
+        "youtube": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b3340a513c76ae0621e0110",
+          "cover_s": 39.77
+        }
+      }
+    }
+  ]
 }
