@@ -145,7 +145,7 @@ def test_lo_que_cuelga_de_la_mano_no_se_mete_en_el_suelo():
       for (const [who, q] of [["earl", EARL()], ["rocco", ROCCO()]]) for (const prop of Object.keys(CA.CARRY)) for (const pose of ["walk", "run", "stand"]) for (const mood of ["neutral", "sad", "angry"]) { let lo = 9;
         for (let i = 0; i < 10; i++) { const t = 3 + i / 12; if (pose === "stand") q.e.pose({ pose, mood, prop, bt: t, fx: 0.5 }, 14 + t, 0, 0, 0); else anda(q, pose, mood, t, { prop }); MOD.uprightProps(q.e.root, 14 + t); lo = Math.min(lo, low(q.e)); }
         OUT.push([who, prop, pose, mood, +(lo * 100).toFixed(1)]); } console.log(JSON.stringify(OUT));""", MODS)
-    assert len(d) == 2 * 13 * 9
+    assert len(d) == 2 * 14 * 9   # con el bastón (29-12-2026)
     for r in d:
         assert r[4] > (-2.0 if r[2] == "stand" else 0.5), r
 

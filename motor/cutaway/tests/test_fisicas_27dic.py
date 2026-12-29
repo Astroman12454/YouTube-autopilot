@@ -45,7 +45,7 @@ def test_los_contactos_estan_enganchados_en_el_motor():
     src = Path(__file__).resolve().parents[1] / "render" / "src"
     toon, ges = (src / "Toon3D.tsx").read_text(encoding="utf-8"), (src / "Gestures.ts").read_text(encoding="utf-8")
     assert "STRUCK_FROM.has(" in toon and "knockSlide(hero.pose" in toon, "a quien le dan, le mueve"
-    assert "person: { X, Z }, fixed })" in toon and "solidNear(b.s" in toon, "lo que llueve choca con él y con los muebles"
+    assert "person: { X, Z }, others, fixed })" in toon and "solidNear(b.s" in toon, "lo que llueve choca con él, con el otro y con los muebles"
     assert "gave: hero.bt - GIVE_AT" in toon and "p.gave" in ges and "tug: true" in toon and "p.tug" in ges and "p.swat" in ges
 
 

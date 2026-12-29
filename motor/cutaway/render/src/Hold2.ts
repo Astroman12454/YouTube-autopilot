@@ -13,14 +13,14 @@ const WAY: Record<string, [Way, number]> = { gift: ["side", -0.5], toaster: ["si
   sample_tray: ["under", -1], steering_wheel: ["rim", 0.1], parcel: ["side", -0.35], laptop: ["under", -1], controller: ["side", -0.35],
   moving_box: ["under", -1], moving_box_gary: ["under", -1], plate_tower: ["under", -1], foil_plate: ["under", -1], salad_bowl: ["side", -0.3], salad_plain: ["side", -0.3], salad_bears: ["side", -0.3], ice_bag: ["side", -0.35], ice_baby: ["under", -1], mac_tray: ["side", -0.25], mac_tray_blue: ["side", -0.25], mac_tray_green: ["side", -0.25], reunion_tee: ["rim", 0.72] };
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0);
-type Box = { c: THREE.Vector3; h: THREE.Vector3 };
+type Box = { c: THREE.Vector3; h: THREE.Vector3; k?: unknown };
 const BOXES = new WeakMap<THREE.Object3D, Box>(), BELLY = new WeakMap<THREE.Object3D, number>(), RIGS = new WeakMap<THREE.Object3D, THREE.Object3D | null>();
 /** Centro y mitades del objeto en sus propias medidas (sin vapor, migas, sombra ni gotas). */
 export function boxOf(o: THREE.Object3D): Box {
-  const hit = BOXES.get(o); if (hit) return hit; o.updateWorldMatrix(true, true); const inv = o.matrixWorld.clone().invert(), M = new THREE.Matrix4(), all = new THREE.Box3(), one = new THREE.Box3();
+  const hit = BOXES.get(o); if (hit && hit.k === o.userData.fitKey) return hit; o.updateWorldMatrix(true, true); const inv = o.matrixWorld.clone().invert(), M = new THREE.Matrix4(), all = new THREE.Box3(), one = new THREE.Box3();
   o.traverse((m) => { const q = m as THREE.Mesh; if (!q.isMesh || q.userData.blob || ["steam", "crumb", "splash", "rest"].some((n) => { for (let a: THREE.Object3D | null = q; a && a !== o; a = a.parent) if (a.userData[n] !== undefined || a.name === "palo") return true; return false; })) return;
     if (!q.geometry.boundingBox) q.geometry.computeBoundingBox(); all.union(one.copy(q.geometry.boundingBox!).applyMatrix4(M.multiplyMatrices(inv, q.matrixWorld))); });
-  const b = all.isEmpty() ? { c: V(), h: V(0.1, 0.1, 0.1) } : { c: all.getCenter(V()), h: all.getSize(V()).multiplyScalar(0.5) }; BOXES.set(o, b); return b;
+  const b: Box = { ...(all.isEmpty() ? { c: V(), h: V(0.1, 0.1, 0.1) } : { c: all.getCenter(V()), h: all.getSize(V()).multiplyScalar(0.5) }), k: o.userData.fitKey }; BOXES.set(o, b); return b;
 }
 /** Hasta dónde sale la barriga por delante (medidas del tronco), a la altura de las manos. */
 export function bellyOf(torso: THREE.Object3D, arms: Arm[], y: number): number {

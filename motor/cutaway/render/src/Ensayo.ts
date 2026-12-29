@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { flatSign, headOf, HOW } from "./Framing";
 import { SQUASHED } from "./Hd";
 import { howSeen, namedPieces, type Body, type Piece } from "./Named";
-import { between, FACE_PTS, solids, topOf } from "./Sight"; import { armsIn } from "./Clear";
+import { between, FACE_PTS, solids, topOf } from "./Sight"; import { armsIn } from "./Clear"; import { thingsIn } from "./Things"; import { sunkIn } from "./SitFit";
 
 import { ENSAYO_MANO } from "./EnsayoOn";
 export { ENSAYO } from "./EnsayoOn";
@@ -14,6 +14,8 @@ export type Actor = { n: string; root: THREE.Object3D; pose: string; head: { u: 
 export const BODY_EVERY = 6;
 /** …y cada cuántos, los brazos de cada uno contra su propio cuerpo. */
 export const ARMS_EVERY = 3;
+/** y a los sentados, dos veces por segundo */
+export const SEAT_EVERY = 15;
 const DEEP = 0.045;   // metros: el CENTRO de esa parte del cuerpo está dentro del mueble y no es un roce
 const Q = new THREE.Vector3(), S = new THREE.Vector3(), I = new THREE.Matrix4();
 
@@ -112,14 +114,18 @@ export function armsOf(scene: THREE.Object3D, cast: Actor[]): [string, string, s
   const out: [string, string, string, string, string, number][] = [], walk = (o: THREE.Object3D) => { if (!o.visible) return; if (o.userData.rig && o.userData.arms) { const a = cast.find((q) => q.root === o), n = a?.n ?? String(o.userData.quien ?? o.userData.who ?? o.userData.kind ?? "?"); for (const q of armsIn(o)) out.push([n, a?.pose ?? String(o.userData.pose ?? ""), q.side, q.en, q.que, q.m]); return; } o.children.forEach(walk); };
   walk(scene); return out.length ? out : undefined;
 }
+/** CUERPOS METIDOS EN COSAS DEL SITIO: de cada uno, [quién, gesto, parte del cuerpo, en qué pieza, metros, forma, dónde]. `hand`: los planos puestos a mano. */
+export function bodiesIn(scene: THREE.Object3D, cast: Actor[], hand = false): unknown[] {
+  const hits: unknown[] = [], W = furniture(scene, cast.map((a) => a.root), hand), sph = new THREE.Sphere(), p = new THREE.Vector3(), all = new THREE.Box3();
+  for (const a of cast) { all.setFromObject(a.root); if (all.isEmpty()) continue; const near = W.filter((m) => { if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); sph.copy(m.geometry.boundingSphere!).applyMatrix4(m.matrixWorld); return all.intersectsSphere(sph); }); if (!near.length) continue; const worst = new Map<string, [number, string, number[]]>();
+    for (const q of partsOf(a.root)) { if (!under(q.m, (o) => o === a.root) || under(q.m, (o) => !o.visible)) continue; for (const l of q.at) { p.copy(l).applyMatrix4(q.m.matrixWorld); if (p.y < 0.12) continue; for (const m of near) { const d = depthIn(m, p); if (d < DEEP) continue; const k = `${q.name}|${label(m)}`, had = worst.get(k); if (!had || d > had[0]) worst.set(k, [d, m.geometry.type.replace("Geometry", ""), p.toArray().map(n3)]); } } }
+    worst.forEach((v, k) => hits.push([a.n, a.pose, ...k.split("|"), n3(v[0]), v[1], v[2]])); }
+  return hits;
+}
+/** LO QUE LLEVAN O LES CAE, metido en alguien, en la mesa o en el suelo (29-12-2026): [quién, qué, en qué, metros]. */
+const heldIn = (scene: THREE.Object3D) => { const L = thingsIn(scene, 0.03); return L.length ? L : undefined; };
 /** Un renglón por fotograma. `f`: fotograma del vídeo. */
 export function ensayar(f: number, id: string, scene: THREE.Object3D, c: THREE.PerspectiveCamera, cast: Actor[], extra: Record<string, unknown>) {
-  scene.updateMatrixWorld(); c.updateMatrixWorld(); const hits: unknown[] = [];
-  if (f % BODY_EVERY === 0 && cast.length) {
-    const W = furniture(scene, cast.map((a) => a.root), ENSAYO_MANO && cast.some((a) => a.n.includes("#"))), sph = new THREE.Sphere(), p = new THREE.Vector3(), all = new THREE.Box3();
-    for (const a of cast) { all.setFromObject(a.root); if (all.isEmpty()) continue; const near = W.filter((m) => { if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); sph.copy(m.geometry.boundingSphere!).applyMatrix4(m.matrixWorld); return all.intersectsSphere(sph); }); if (!near.length) continue; const worst = new Map<string, [number, string, number[]]>();
-      for (const q of partsOf(a.root)) { if (!under(q.m, (o) => o === a.root) || under(q.m, (o) => !o.visible)) continue; for (const l of q.at) { p.copy(l).applyMatrix4(q.m.matrixWorld); if (p.y < 0.12) continue; for (const m of near) { const d = depthIn(m, p); if (d < DEEP) continue; const k = `${q.name}|${label(m)}`, had = worst.get(k); if (!had || d > had[0]) worst.set(k, [d, m.geometry.type.replace("Geometry", ""), p.toArray().map(n3)]); } } }
-      worst.forEach((v, k) => hits.push([a.n, a.pose, ...k.split("|"), n3(v[0]), v[1], v[2]])); }
-  }
-  console.log("[ensayo]" + JSON.stringify({ f, id, p: c.position.toArray().map(n3), q: c.quaternion.toArray().map(n3), v: n3(c.fov), e: [0, 5, 8, 9].map((i) => n3(c.projectionMatrix.elements[i])), who: cast.map((a) => [a.n, a.pose, a.head ? [n3(a.head.u), n3(a.head.v), n3(a.head.r)] : null]), hits, pop: pops(f, id, scene, cast, c), txt: f % BODY_EVERY ? undefined : cutTexts(scene, c), box: f % BODY_EVERY ? undefined : framed(scene, c), arms: f % ARMS_EVERY ? undefined : armsOf(scene, cast), how: HOW.splice(0), apl: SQUASHED.size ? [...SQUASHED] : undefined, ...extra })); SQUASHED.clear();
+  scene.updateMatrixWorld(); c.updateMatrixWorld(); const hits = f % BODY_EVERY === 0 && cast.length ? bodiesIn(scene, cast, ENSAYO_MANO && cast.some((a) => a.n.includes("#"))) : [];
+  console.log("[ensayo]" + JSON.stringify({ f, id, p: c.position.toArray().map(n3), q: c.quaternion.toArray().map(n3), v: n3(c.fov), e: [0, 5, 8, 9].map((i) => n3(c.projectionMatrix.elements[i])), who: cast.map((a) => [a.n, a.pose, a.head ? [n3(a.head.u), n3(a.head.v), n3(a.head.r)] : null]), hits, pop: pops(f, id, scene, cast, c), txt: f % BODY_EVERY ? undefined : cutTexts(scene, c), box: f % BODY_EVERY ? undefined : framed(scene, c), arms: f % ARMS_EVERY ? undefined : armsOf(scene, cast), cosas: f % ARMS_EVERY ? undefined : heldIn(scene), hundidos: f % SEAT_EVERY ? undefined : ((L) => (L.length ? L : undefined))(sunkIn(scene)), how: HOW.splice(0), apl: SQUASHED.size ? [...SQUASHED] : undefined, ...extra })); SQUASHED.clear();
 }

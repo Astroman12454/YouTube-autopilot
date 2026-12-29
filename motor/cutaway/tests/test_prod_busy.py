@@ -14,6 +14,7 @@ def test_busy_only_today_and_real_productions(tmp_path):
     now = dt.datetime(2026, 12, 20, 20, 0)
     assert pb.busy(f, now) == ["2026-12-20-a-01-en"]
     assert pb.busy(tmp_path / "no.json", now) == []
+    f.write_text(json.dumps([{"id": "2026-12-22-e-01-en", "status": "rendering"}])); assert pb.busy(f, now) == ["2026-12-22-e-01-en"], "los que se hacen con dos días de adelanto también cuentan"
 
 
 

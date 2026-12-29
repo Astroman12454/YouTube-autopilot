@@ -12,6 +12,7 @@ import { flat, marker, quiet } from "./Pieces15";
 import { css } from "./Pieces16";
 import { tagArt } from "./Props32";
 import { drawn, inked } from "./Props28";
+import { has } from "./upgrades";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -45,7 +46,9 @@ export function panel(k: O, g: O, o: O) {
 /** Lo que cae del cielo sin parar: `of` crumb | cookie | cash | foam | leaf; `n`, `w` ancho, `h` alto, `d` fondo, `v` m/s, `s` tamaño, `c` color, `at`. */
 export function falling(k: O, g: O, o: O) {
   const n = o.n ?? 26, W = o.w ?? 4, H = o.h ?? 4, D = o.d ?? 1.6, v = o.v ?? 1.1, s = o.s ?? 1, of = String(o.of ?? "crumb"); const M = [...Array(n)].map((_, i) => { const q = k.group(0, 0, 0, g); if (of === "cookie") { const r = (0.15 + 0.05 * rnd(i)) * s; k.cyl(r, r, 0.05 * s, 0xd8984a, 0, 0, 0, q, 26); for (let j = 0; j < 5; j++) paint(k.ball(0.026 * s, 0x4a2a18, r * 0.6 * Math.cos(j * 1.3 + i), 0.026 * s, r * 0.6 * Math.sin(j * 1.3 + i), q)); } else if (of === "cash") { k.box(0.2 * s, 0.012, 0.1 * s, 0x8fd08a, 0, 0, 0, 0.004, q); inked(q, ["$"], 0.08 * s, 0.08 * s, 0, 0.0075, 0, "#1f6b33").rotation.x = -PI / 2; } else { const m = k.mesh(new THREE.DodecahedronGeometry((0.035 + 0.045 * rnd(i * 3)) * s, 0), o.c ?? (i % 3 ? 0xf2c04a : 0xe0a030), 0, 0, 0, 0.008, q); m.scale.set(1, 0.6, 0.8); } return q; });
-  k.ups.push(() => { const u = BEAT.bt - when(o.at, -9); M.forEach((q, i) => { const p = rnd(i * 7 + 1), y = H - ((p * H + v * (0.8 + 0.4 * rnd(i * 5)) * Math.max(0, u)) % H); q.visible = u > 0 && (o.at === undefined || u * v > p * H * 0.0 - 0.01); q.position.set((rnd(i * 11 + 3) - 0.5) * W + 0.08 * Math.sin(u * 2 + i), y, (rnd(i * 13 + 5) - 0.5) * D); q.rotation.set(u * (1 + rnd(i)) * 1.6 + i, i, u * (1 + rnd(i + 9)) * 1.3); }); });
+  // cada cosa cae, llega (al suelo o a lo que tenga debajo) y se queda ahí un rato antes de volver a empezar arriba. Con quién y con qué choca lo pone lo último antes de dibujar (Things.lastThings), cuando ya se sabe dónde está cada uno
+  const R = o.rest ?? 0.9; M.forEach((q, i) => { q.userData.drop = { r: (of === "cookie" ? 0.17 : of === "cash" ? 0.05 : 0.05) * s, h: (of === "cookie" ? 0.03 : of === "cash" ? 0.007 : 0.035) * s, top: H, thin: of !== "crumb" && of !== "foam", x: (rnd(i * 11 + 3) - 0.5) * W, z: (rnd(i * 13 + 5) - 0.5) * D }; });
+  k.ups.push(() => { const u = BEAT.bt - when(o.at, -9); M.forEach((q, i) => { const p = rnd(i * 7 + 1), vi = v * (0.8 + 0.4 * rnd(i * 5)), C = H + (has("clean_frame") ? R * vi : 0), f = (p * C + vi * Math.max(0, u)) % C, y = H - f; q.visible = u > 0; q.position.set((rnd(i * 11 + 3) - 0.5) * W + 0.08 * Math.sin(u * 2 + i), y, (rnd(i * 13 + 5) - 0.5) * D); q.rotation.set(u * (1 + rnd(i)) * 1.6 + i, i, u * (1 + rnd(i + 9)) * 1.3); const k1 = has("clean_frame") ? Math.min(1, (C - f) / (0.12 * vi)) : 1; if (k1 < 0.35) q.visible = false; q.scale.setScalar(Math.max(0.01, k1)); }); });
 }
 
 // ------------------------------------------------------------------------------------------------ 1 · el sofá

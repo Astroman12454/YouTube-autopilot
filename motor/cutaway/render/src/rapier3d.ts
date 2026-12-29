@@ -52,6 +52,8 @@ export type DropOpts = {
   fixed?: THREE.Object3D[];  // obstáculos quietos con los que chocan (paredes, mesas…), como cajas
   /** una persona de pie en ese punto: lo que le cae encima choca con su cabeza y sus hombros y sale rebotado (27-12-2026, F-04) */
   person?: { X: number; Z: number; head?: number; r?: number };
+  /** los demás que salen en el plano: también chocan con ellos (29-12-2026: las cajas rebotaban en el protagonista y cruzaban al que tenía al lado) */
+  others?: { X: number; Z: number; head?: number; r?: number }[];
 };
 /** segundos (desde `start`) en que algo le dio en la cabeza a la persona de `person`, en orden */
 export type Dropper = ((t: number) => void) & { hits: number[] };
@@ -101,8 +103,8 @@ function simulate(objs: THREE.Object3D[], seconds: number, gy: number, o: DropOp
     world.createCollider(RAPIER.ColliderDesc.cuboid(h.x, h.y, h.z).setTranslation(c.x, c.y, c.z));
   }
   const P = o.person, headY = gy + (P?.head ?? 1.5), headR = P?.r ?? 0.34;
-  if (P) { world.createCollider(RAPIER.ColliderDesc.ball(headR).setTranslation(P.X, headY, P.Z).setRestitution(0.5).setFriction(0.3));   // la cabeza
-    world.createCollider(RAPIER.ColliderDesc.capsule(0.42, 0.27).setTranslation(P.X, gy + 0.69, P.Z).setRestitution(0.3)); }   // el cuerpo
+  for (const q of [P, ...(o.others ?? [])]) if (q) { world.createCollider(RAPIER.ColliderDesc.ball(q.r ?? 0.34).setTranslation(q.X, gy + (q.head ?? 1.5), q.Z).setRestitution(0.5).setFriction(0.3));   // la cabeza
+    world.createCollider(RAPIER.ColliderDesc.capsule(0.42, 0.27).setTranslation(q.X, gy + 0.69, q.Z).setRestitution(0.3)); }   // el cuerpo
   const r = rng(o.seed ?? 7), push = o.push ?? [0, 0, 0], spin = o.spin ?? 0;
   const bodies = objs.map((m) => {
     const { half, center } = boxOf(m);

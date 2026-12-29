@@ -129,7 +129,7 @@ def test_manos_en_los_hombros_y_caras_a_la_vista():
 # ------------------------------------------------------------------ que se quede así
 def test_se_mira_justo_antes_de_dibujar():
     toon = (RENDER / "src/Toon3D.tsx").read_text(encoding="utf-8")
-    assert 'if (has("clean_frame")) lastArms(b.s);' in toon and toon.index("lastArms(b.s)") < toon.index("if (ENSAYO)", toon.index("lastArms(b.s)") - 400)
+    assert 'if (has("clean_frame")) { lastArms(b.s); lastThings(b.s); }' in toon and toon.index("lastArms(b.s)") < toon.index("if (ENSAYO)", toon.index("lastArms(b.s)") - 400)
     assert toon.index("lastArms(b.s)") > toon.index("restArms(e.root, t") and "arms: f % ARMS_EVERY ? undefined : armsOf(scene, cast)" in (RENDER / "src/Ensayo.ts").read_text(encoding="utf-8")
 
 
@@ -141,4 +141,4 @@ def test_el_ensayo_avisa_si_vuelve_a_pasar():
     assert ensayo.arms([{"f": 3, "arms": [["earl", "", "derecho", "tronco", "codo", 0.018]]}]) == []          # apoyarse no es meterse
     src = (RENDER.parent / "engine/ensayo.py").read_text(encoding="utf-8")
     assert re.search(r'"arms": arms\(rows\)', src) and 'f"ensayo: a {who} se le mete el brazo {side} en {INTO.get(where, where)}' in src
-    assert set(ensayo.INTO) == {"cabeza", "tronco", "piernas", "otro"} and json.dumps(ensayo.INTO)
+    assert set(ensayo.INTO) == {"cabeza", "tronco", "piernas", "otro", "mesa"} and json.dumps(ensayo.INTO)

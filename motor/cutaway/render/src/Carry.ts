@@ -7,7 +7,7 @@ import { handTo } from "./Gestures";
 import { restHeight } from "./Hold2";
 import type { BodyParts } from "./Body";
 
-export const CARRY: Record<string, "hang" | "up"> = { bag: "hang", trash_bag: "hang", purse: "hang", watering_can: "hang", suitcase: "hang", briefcase: "hang", bucket: "hang", golf_club: "hang", broom: "hang", snow_shovel: "hang", baseball_bat: "hang", fishing_rod: "hang", umbrella: "up" };
+export const CARRY: Record<string, "hang" | "up"> = { bag: "hang", trash_bag: "hang", purse: "hang", watering_can: "hang", suitcase: "hang", briefcase: "hang", bucket: "hang", golf_club: "hang", broom: "hang", snow_shovel: "hang", baseball_bat: "hang", fishing_rod: "hang", cane: "hang", umbrella: "up" };
 const HEAVY = new Set(["bag", "trash_bag", "suitcase", "bucket", "watering_can"]);
 type Arm = { sh?: THREE.Object3D; el: THREE.Object3D };
 const P = new THREE.Vector3(), D = new THREE.Vector3();

@@ -154,9 +154,11 @@ export function fishingRod(k: O, g0: O, sd = 1) {
   k.cyl(0.027, 0.03, 0.26, 0xe0b27a, 0, -0.04, 0, q, 14); k.cyl(0.031, 0.031, 0.022, 0x2a2f3a, 0, 0.095, 0, q, 14); k.cyl(0.032, 0.026, 0.03, 0x2a2f3a, 0, -0.18, 0, q, 14);
   const rl = k.cyl(0.046, 0.046, 0.036, 0xc3cad6, 0.052, 0.13, 0.02, q, 18); rl.rotation.x = PI / 2; const hub = k.cyl(0.02, 0.02, 0.05, 0xd6262e, 0.052, 0.13, 0.02, q, 12); hub.rotation.x = PI / 2; k.box(0.012, 0.055, 0.01, 0x2a2f3a, 0.075, 0.13, 0.05, 0.003, q); k.ball(0.013, 0x2a2f3a, 0.082, 0.155, 0.055, q);
   [0.34, 0.6, 0.82, 1].forEach((u) => { const p = P(u); k.mesh(new THREE.TorusGeometry(0.011, 0.0035, 6, 12), 0x8f97a6, p[0] + 0.014, p[1], 0, 0, q); });
-  // el sedal cae a plomo: fuera del grupo inclinado
-  const tip = new THREE.Vector3(...P(1)).applyAxisAngle(new THREE.Vector3(0, 0, 1), -0.4), L = 0.52; const ln = k.cyl(0.0022, 0.0022, L, 0xf4f7ff, tip.x + 0.012, tip.y - L / 2, 0, g, 5); ln.userData.noInk = true;
-  k.ball(0.036, 0xf6f7fb, tip.x + 0.012, tip.y - L, 0, g); const cap = k.mesh(new THREE.SphereGeometry(0.0372, 18, 10, 0, PI * 2, 0, PI / 2), 0xe0262e, tip.x + 0.012, tip.y - L, 0, 0, g); void cap; const hk = k.mesh(new THREE.TorusGeometry(0.018, 0.004, 6, 14, PI * 1.25), 0x8f97a6, tip.x + 0.012, tip.y - L - 0.07, 0, 0, g); hk.rotation.z = PI * 0.95;
+  // el sedal cae a plomo desde la punta, esté como esté la caña: fuera del grupo inclinado
+  const L = 0.52, l = k.group(0, 0, 0, g), ln = k.cyl(0.0022, 0.0022, L, 0xf4f7ff, 0.012, -L / 2, 0, l, 5); ln.userData.noInk = true;
+  k.ball(0.036, 0xf6f7fb, 0.012, -L, 0, l); k.mesh(new THREE.SphereGeometry(0.0372, 18, 10, 0, PI * 2, 0, PI / 2), 0xe0262e, 0.012, -L, 0, 0, l); const hk = k.mesh(new THREE.TorusGeometry(0.018, 0.004, 6, 14, PI * 1.25), 0x8f97a6, 0.012, -L - 0.07, 0, 0, l); hk.rotation.z = PI * 0.95;
+  // de pie, echada hacia fuera; sentado a la orilla, hacia el agua: echada de lado le cruzaba la cara, y luego el pecho, al que tuviera sentado al lado (29-12-2026)
+  const lay = (sat: boolean) => { q.rotation.set(sat ? 1.17 : 0, 0, sat ? 0.05 : -0.4); l.position.set(...P(1)).applyEuler(q.rotation); g0.userData.fitKey = sat ? "sentado" : ""; }; lay(false); g.userData.fit = (root: THREE.Object3D) => lay(!!root.userData.seated);
 }
 /** RED DE CAZAR (la de la perrera): mango corto, aro de tres cuartos y la bolsa de malla clara que cuelga por detrás. Se lleva a un lado, sin tapar la cara. */
 export function catchNet(k: O, g0: O, sd = 1) {
