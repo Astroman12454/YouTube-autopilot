@@ -1,0 +1,438 @@
+{
+ "episode_id": "2026-12-30-cat-on-you-01-en",
+ "title": "When The Cat Falls Asleep On You",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "patitas",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "norma §18: algo que comparte quien tiene gato",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿Cuánto has aguantado tú sin moverte?; el jefe tiene la foto de su gato en la pared",
+ "prueba": true,
+ "lane": "test",
+ "nets": [
+  "instagram",
+  "tiktok"
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "A cat falls asleep on you. You can't move now. It's the law.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ctxlap",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE CAT",
+      "hi": "FELL ASLEEP ON YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cat",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "A",
+      "bg": "toon_ctxlap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "can't"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "law",
+      "bg": "toon_ctxlaw",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "falls asleep"
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "Your foot falls asleep. Then your leg.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ctxfoot",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your",
+      "bg": "toon_ctxfoot",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_ctxleg",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "falls asleep"
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "You order a pizza. In a whisper. The pizza guy sees the cat. He takes off his shoes.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ctxorder",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_ctxorder",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "whisper"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "pizza",
+      "bg": "toon_ctxguy",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "takes"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Your boss calls. You say, cat. Say no more.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ctxboss",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your",
+      "bg": "toon_ctxboss",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cat",
+       "Say"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "boss",
+     "text": "Say no more."
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "They have the meeting at your place. Everybody whispers.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ctxmeet",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "They",
+      "bg": "toon_ctxmeet",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Then your house catches fire. The firemen see the cat. They put it out quietly.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ctxfire",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_ctxfire",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "firemen",
+      "bg": "toon_ctxmen",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "put"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Four days later, the cat opens one eye. She gets up. She moves six inches. She lies back down.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ctxeye",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Four",
+      "bg": "toon_ctxeye",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "opens"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "gets",
+      "bg": "toon_ctxmove",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "moves",
+       "lies"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "And now your nose itches.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ctxnose",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And",
+      "bg": "toon_ctxnose",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   }
+  }
+ ]
+}

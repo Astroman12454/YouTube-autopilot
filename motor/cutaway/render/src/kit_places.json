@@ -179119,6 +179119,9108 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7f9fc0",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "thmdont",
+   "desc": "his dad in his work clothes next to the thermostat points at him with one finger: don't touch it; he begs him, freezing, with a blanket of breath",
+   "props": [
+    [
+     "frost",
+     -1.5,
+     -2.9,
+     0,
+     {
+      "w": 2.0,
+      "y": 3.2,
+      "rime": [
+       2.2,
+       2.4,
+       1.2
+      ]
+     }
+    ],
+    [
+     "thermo_big",
+     0.72,
+     -2.9,
+     0,
+     {
+      "y": 2.75,
+      "a": 62
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     -0.9,
+     -0.35,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry",
+        "voice": "dad"
+       }
+      ],
+      "s": 1.06
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     -0.45,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "breath",
+     -0.62,
+     0.05,
+     0.2,
+     {
+      "y": 1.02,
+      "d": [
+       0.28,
+       0.08,
+       0.3
+      ],
+      "T": 1.3,
+      "r": 0.1
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "to": {
+       "d": 4.8
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7f9fc0",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "thmgoes",
+   "desc": "his dad leaves through the front door with his briefcase and looks back at the thermostat",
+   "props": [
+    [
+     "door",
+     1.0,
+     -2.95,
+     0,
+     {
+      "c": "#8a5a3a"
+     }
+    ],
+    [
+     "thermo_big",
+     -0.95,
+     -2.9,
+     0,
+     {
+      "y": 2.5,
+      "a": 62
+     }
+    ],
+    [
+     "actor",
+     0.2,
+     -1.0,
+     0.5,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "angry",
+        "to": [
+         0.95,
+         -2.2
+        ],
+        "T": 1.3,
+        "prop": "briefcase"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     -0.3,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.9,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 6.0,
+      "depth": 90,
+      "to": {
+       "d": 5.6
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7f9fc0",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "thmcold",
+   "desc": "his dad's living room in winter: he shivers on the couch with his breath in the air, the thermostat on the wall says 62",
+   "props": [
+    [
+     "frost",
+     0,
+     -2.9,
+     0,
+     {
+      "w": 4.2,
+      "y": 3.3,
+      "rime": [
+       4.4,
+       3.0,
+       1.75
+      ]
+     }
+    ],
+    [
+     "thermo_big",
+     0.72,
+     -2.9,
+     0,
+     {
+      "y": 2.6,
+      "a": 62
+     }
+    ],
+    [
+     "sofa",
+     -0.1,
+     -0.75,
+     0,
+     {
+      "c": "#c86a4a",
+      "w": 2.6
+     }
+    ],
+    [
+     "actor",
+     -0.1,
+     -0.5,
+     0.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shiver",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "breath",
+     0.0,
+     0.15,
+     0,
+     {
+      "y": 1.12,
+      "d": [
+       0.5,
+       0.02,
+       0.3
+      ],
+      "T": 1.3,
+      "r": 0.151
+     }
+    ],
+    [
+     "plano",
+     0.2,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.7,
+         "x": 0.0,
+         "y": 1.35
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7f9fc0",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "thmtouch",
+   "desc": "extreme close-up of the thermostat: his finger touches it and it goes from 62 to 63",
+   "props": [
+    [
+     "thermo_big",
+     0,
+     -0.6,
+     0,
+     {
+      "y": 1.5,
+      "a": 62,
+      "b": 63,
+      "at": "m0"
+     }
+    ],
+    [
+     "arm_in",
+     0.84,
+     0.0,
+     0,
+     {
+      "y": 1.56,
+      "a": 1.3,
+      "rx": -0.2,
+      "s": 0.8,
+      "len": 1.3,
+      "push": [
+       "m0-0.15"
+      ],
+      "by": 0.09
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 2.9,
+      "depth": 90,
+      "to": {
+       "d": 2.5
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8dce4",
+   "floor": "#9aa4b0",
+   "windows": false,
+   "name": "thmwork",
+   "desc": "a meeting at his dad's office, forty miles away: his dad sits between his boss and a coworker and suddenly opens his eyes wide",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.25,
+        3.0,
+        0.86,
+        1.06,
+        -0.02,
+        {
+         "t": "TEAM|WORK",
+         "head": "#3f7fd0"
+        }
+       ],
+       [
+        "clock",
+        0,
+        3.3,
+        0.66,
+        0.66
+       ],
+       [
+        "poster",
+        1.25,
+        3.0,
+        0.86,
+        1.06,
+        0.02,
+        {
+         "t": "SALES|UP|2%",
+         "head": "#d6303a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.05,
+     -1.0,
+     0.35,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "talk",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0+.1",
+        "pose": "stare",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.1,
+     -1.0,
+     -0.35,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       },
+       {
+        "t": "m0+.2",
+        "pose": "stare",
+        "mood": "shock"
+       }
+      ],
+      "dress": {
+       "cap": null,
+       "apron": null
+      }
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.85,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "dine_table",
+     0,
+     0.15,
+     0,
+     {
+      "w": 2.9,
+      "c": "#7a5a3a",
+      "bare": true,
+      "drop": 0
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 7.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6,
+         "y": 1.62
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8dce4",
+   "floor": "#9aa4b0",
+   "windows": false,
+   "name": "thmfeel",
+   "desc": "close-up of his dad at the office: he narrows his eyes and says that somebody touched it",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.25,
+        3.0,
+        0.86,
+        1.06,
+        -0.02,
+        {
+         "t": "TEAM|WORK",
+         "head": "#3f7fd0"
+        }
+       ],
+       [
+        "poster",
+        1.25,
+        3.0,
+        0.86,
+        1.06,
+        0.02,
+        {
+         "t": "SALES|UP|2%",
+         "head": "#d6303a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry",
+        "voice": "dad",
+        "prop": "mug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 3.0,
+      "depth": 90,
+      "to": {
+       "d": 2.5,
+       "y": 1.56
+      },
+      "T": 1.3,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8dce4",
+   "floor": "#9aa4b0",
+   "windows": false,
+   "name": "thmleave",
+   "desc": "the meeting: his dad runs out and everybody stares",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.25,
+        3.0,
+        0.86,
+        1.06,
+        -0.02,
+        {
+         "t": "TEAM|WORK",
+         "head": "#3f7fd0"
+        }
+       ],
+       [
+        "clock",
+        0,
+        3.3,
+        0.66,
+        0.66
+       ],
+       [
+        "poster",
+        1.25,
+        3.0,
+        0.86,
+        1.06,
+        0.02,
+        {
+         "t": "SALES|UP|2%",
+         "head": "#d6303a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.05,
+     -1.0,
+     0.35,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "talk",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0+.1",
+        "pose": "stare",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.1,
+     -1.0,
+     -0.35,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       },
+       {
+        "t": "m0+.2",
+        "pose": "stare",
+        "mood": "shock"
+       }
+      ],
+      "dress": {
+       "cap": null,
+       "apron": null
+      }
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.9,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       },
+       {
+        "t": 0.15,
+        "pose": "run",
+        "mood": "angry",
+        "to": [
+         2.8,
+         -0.9
+        ],
+        "T": 0.9,
+        "ry": 1.5
+       }
+      ]
+     }
+    ],
+    [
+     "dine_table",
+     0,
+     0.15,
+     0,
+     {
+      "w": 2.9,
+      "c": "#7a5a3a",
+      "bare": true,
+      "drop": 0
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 7.0,
+      "depth": 90,
+      "to": {
+       "d": 6.51
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "thmrun",
+   "desc": "his dad runs forty miles through the town in his work clothes",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "town",
+      "dir": "side",
+      "v": 7,
+      "sign": "GAS $$$",
+      "signAt": "m0-0.6",
+      "from": -2
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.3,
+     1.35,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "to": {
+       "d": 5.02
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7f9fc0",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "thmback",
+   "desc": "close-up of the thermostat: he puts it back from 63 to 62 in a hurry",
+   "props": [
+    [
+     "thermo_big",
+     0,
+     -0.6,
+     0,
+     {
+      "y": 1.5,
+      "a": 63,
+      "b": 62,
+      "at": "m0"
+     }
+    ],
+    [
+     "arm_in",
+     0.84,
+     0.0,
+     0,
+     {
+      "y": 1.34,
+      "a": 1.3,
+      "rx": -0.2,
+      "s": 0.8,
+      "len": 1.3,
+      "push": [
+       "m0-0.1"
+      ],
+      "by": 0.09
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 2.8,
+      "depth": 90,
+      "to": {
+       "d": 2.5
+      },
+      "T": 1,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7f9fc0",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "thmlate",
+   "desc": "he whistles next to the thermostat and his dad is right behind him",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        3.1,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_grad",
+         "t": "2012",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "thermo_big",
+     1.05,
+     -2.9,
+     0,
+     {
+      "y": 2.3,
+      "a": 62
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     -0.9,
+     -0.15,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "s": 1.08
+     }
+    ],
+    [
+     "actor",
+     -0.4,
+     -0.1,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": 0.35,
+        "pose": "stand",
+        "mood": "scared",
+        "glance": "right"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "to": {
+       "d": 4.2
+      },
+      "T": 1.1,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7f9fc0",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "thmlick",
+   "desc": "extreme close-up: his dad licks one finger",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        3.1,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_grad",
+         "t": "2012",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shush",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.58,
+      "pitch": 0.04,
+      "d": 2.7,
+      "depth": 90,
+      "to": {
+       "d": 2.4
+      },
+      "T": 1,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7f9fc0",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "thmwall",
+   "desc": "his dad puts his palm on the wall and says that somebody was warm in here, he sweats behind",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        3.1,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_grad",
+         "t": "2012",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.12,
+     -1.4,
+     0.0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "touch",
+        "mood": "angry",
+        "voice": "dad",
+        "paw": [
+         0.72,
+         1.45,
+         -0.95,
+         1
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.68,
+     -0.6,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hide",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.8,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.8,
+      "depth": 90,
+      "to": {
+       "d": 5.1
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7f9fc0",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "thmdust",
+   "desc": "fingerprints appear on the wall one after another and his dad looks at them with a magnifying glass",
+   "props": [
+    [
+     "wall_prints",
+     0.25,
+     -1.9,
+     0,
+     {
+      "y": 1.95,
+      "at": 0.1
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.7,
+     0.55,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "inspect",
+        "mood": "smug",
+        "prop": "magnifier"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -1.0,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "to": {
+       "d": 3.9
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#dfe3ea",
+   "floor": "#7a8494",
+   "windows": false,
+   "name": "thmline",
+   "desc": "the whole family against a height chart like suspects: his mom, him, his brother and grandma; his dad walks in front",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "flags",
+        0,
+        4.2,
+        0.01,
+        0.01,
+        0,
+        {
+         "cs": [
+          "#dfe3ea"
+         ]
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "suspect_wall",
+     0,
+     -1.55,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -1.35,
+     -0.95,
+     0,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     -0.95,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     -0.95,
+     0,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.35,
+     -0.95,
+     0,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.7,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 7.4,
+      "depth": 90,
+      "to": {
+       "d": 6.9
+      },
+      "T": 1.3,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#dfe3ea",
+   "floor": "#7a8494",
+   "windows": false,
+   "name": "thmgran",
+   "desc": "close-up: grandma cries and points at him",
+   "props": [
+    [
+     "suspect_wall",
+     0,
+     -1.55,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.45,
+     -0.8,
+     -1.0,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.8,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock",
+        "glance": "right"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.7,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "to": {
+       "d": 3.8
+      },
+      "T": 1,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a6478",
+   "floor": "#4a4e5a",
+   "windows": false,
+   "name": "thmsafe",
+   "desc": "the thermostat now lives inside an open safe, with red lasers in front",
+   "props": [
+    [
+     "safe_big",
+     0,
+     -1.0,
+     0,
+     {
+      "shut": [
+       [
+        0,
+        1
+       ],
+       [
+        "m0-.2",
+        1
+       ],
+       [
+        "m0+.3",
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     "laser_net",
+     0,
+     -0.1,
+     0,
+     {
+      "on": "m1-.2",
+      "n": 6
+     }
+    ],
+    [
+     "actor",
+     1.25,
+     -0.6,
+     -0.3,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.3,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 7.4,
+      "depth": 90,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 6.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7f9fc0",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "thmsay",
+   "desc": "close-up of his dad: he throws a sweater at him and says put on a sweater",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        3.1,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_grad",
+         "t": "2012",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "smug",
+        "voice": "dad",
+        "prop": "sweater"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.04,
+      "d": 3.5,
+      "depth": 90,
+      "to": {
+       "d": 3.0
+      },
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7f9fc0",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "thmnine",
+   "desc": "he wears nine sweaters one over the other, only his eyes come out",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        3.1,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_grad",
+         "t": "2012",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "sweater_pile",
+     0,
+     -0.5,
+     0,
+     {
+      "n": [
+       [
+        0,
+        1
+       ],
+       [
+        1.1,
+        9
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "to": {
+       "d": 3.9
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#33456a",
+   "floor": "#4a3a3a",
+   "windows": false,
+   "name": "thmnight",
+   "desc": "the hallway at night: his dad in a robe tiptoes and shivers",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        1.3,
+        3.1,
+        1.02,
+        0.8,
+        0.03,
+        {
+         "of": "dad_beach",
+         "t": "2004",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.9,
+     -0.5,
+     0.9,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sneak",
+        "mood": "scared",
+        "to": [
+         0.1,
+         -0.5
+        ],
+        "T": 1.6
+       },
+       {
+        "t": "m0",
+        "pose": "shiver",
+        "mood": "scared"
+       }
+      ],
+      "hat": "nightcap",
+      "dress": {
+       "hood": "#8fb4e8"
+      }
+     }
+    ],
+    [
+     "breath",
+     0.12,
+     0.15,
+     0,
+     {
+      "y": 1.4,
+      "d": [
+       0.6,
+       0.1,
+       0.3
+      ],
+      "T": 1.2,
+      "r": 0.1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#33456a",
+   "floor": "#4a3a3a",
+   "windows": false,
+   "name": "thmlook",
+   "desc": "close-up of his dad at night: he looks left, then right",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared",
+        "glance": "left"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "scared",
+        "glance": "right"
+       }
+      ],
+      "hat": "nightcap",
+      "dress": {
+       "hood": "#8fb4e8"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.04,
+      "d": 2.9,
+      "depth": 90,
+      "to": {
+       "d": 2.7
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#33456a",
+   "floor": "#4a3a3a",
+   "windows": false,
+   "name": "thmone",
+   "desc": "extreme close-up of the thermostat at night: his dad's finger puts it one degree up",
+   "props": [
+    [
+     "thermo_big",
+     0,
+     -0.6,
+     0,
+     {
+      "y": 1.5,
+      "a": 62,
+      "b": 63,
+      "at": 0.45
+     }
+    ],
+    [
+     "arm_in",
+     0.84,
+     0.0,
+     0,
+     {
+      "y": 1.56,
+      "a": 1.3,
+      "rx": -0.2,
+      "s": 0.8,
+      "len": 1.3,
+      "push": [
+       0.35
+      ],
+      "by": 0.09,
+      "look": {
+       "hand": "#f0b48c",
+       "sleeve": "#8fb4e8"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 2.6,
+      "depth": 90,
+      "to": {
+       "d": 2.3
+      },
+      "T": 1,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#f2dca0",
+   "floor": "#f2dca0",
+   "sky": [
+    "#ff9a5a",
+    "#ffe0a0"
+   ],
+   "horizon": "#ffe0a0",
+   "name": "thmbeach",
+   "desc": "a beach in Florida: an old man with white hair asleep in a chair opens his eyes wide",
+   "props": [
+    [
+     "wave_sea",
+     0,
+     -4.2,
+     0,
+     {
+      "y": 0.4,
+      "n": 3,
+      "dz": 0.7,
+      "c": "#3a9ad8",
+      "amp": 0.09
+     }
+    ],
+    [
+     "palm",
+     -1.7,
+     -2.2,
+     0,
+     {}
+    ],
+    [
+     "post_sign",
+     1.45,
+     -1.6,
+     -0.1,
+     {
+      "lines": [
+       "FLORIDA"
+      ],
+      "w": 1.3,
+      "h": 0.5,
+      "py": 1.5,
+      "bg": "#ffffff",
+      "fgs": "#d6262e"
+     }
+    ],
+    [
+     "recliner",
+     0,
+     -0.7,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.56,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored",
+        "glance": "down"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ],
+      "y": 0.06,
+      "dress": {
+       "top": "#e8502a",
+       "top2": "#ffd23a",
+       "hairC": "#ffffff",
+       "stache": "#ffffff",
+       "bottom": "#4a7ab0"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.0,
+         "y": 1.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8b8a0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "alrfive",
+   "desc": "he waits on the couch with his coat on; she leans out of the bathroom door with a hair dryer and says five minutes",
+   "props": [
+    [
+     "door",
+     1.15,
+     -2.95,
+     0,
+     {
+      "c": "#ffffff"
+     }
+    ],
+    [
+     "actor",
+     1.0,
+     -1.6,
+     -0.25,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy",
+        "voice": "girlfriend"
+       }
+      ]
+     }
+    ],
+    [
+     "sofa",
+     -0.55,
+     -0.55,
+     0,
+     {
+      "c": "#5a6a9a",
+      "w": 1.9
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.15,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.8,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 6.4,
+      "depth": 90,
+      "to": {
+       "d": 5.8
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8b8a0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "alrsit",
+   "desc": "he sits on the couch smiling, ready to go, and looks at his watch",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "US",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "poster",
+        1.3,
+        3.0,
+        0.86,
+        1.06,
+        0.03,
+        {
+         "t": "DATE|NIGHT|7 PM",
+         "head": "#d6303a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#5a6a9a",
+      "w": 2.4
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "to": {
+       "d": 3.9
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8b8a0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "alrclock",
+   "desc": "close-up of the wall clock: it says six",
+   "props": [
+    [
+     "wall_clock",
+     0,
+     -0.6,
+     0,
+     {
+      "y": 1.6,
+      "r": 0.72,
+      "from": 3,
+      "to": 6,
+      "at": 0,
+      "T": 0.9
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0,
+      "d": 4.0,
+      "depth": 90,
+      "to": {
+       "d": 3.6
+      },
+      "T": 1,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8b8a0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "alrmarch",
+   "desc": "close-up of a calendar on the same wall: it says March",
+   "props": [
+    [
+     "cal_page",
+     0,
+     -0.5,
+     0,
+     {
+      "y": 1.5,
+      "day": "MARCH",
+      "num": "14",
+      "next": "MARCH"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0,
+      "d": 4.0,
+      "depth": 90,
+      "to": {
+       "d": 3.5
+      },
+      "T": 1,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8b8a0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "alrbeard",
+   "desc": "close-up: a beard grows on him down to the floor while he waits on the couch",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "US",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "poster",
+        1.3,
+        3.0,
+        0.86,
+        1.06,
+        0.03,
+        {
+         "t": "DATE|NIGHT|7 PM",
+         "head": "#d6303a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#5a6a9a",
+      "w": 2.4
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "long_beard",
+     0,
+     -0.1,
+     0,
+     {
+      "y": 0.76,
+      "c": "#8a5a2e",
+      "len": [
+       [
+        0,
+        0.05
+       ],
+       [
+        1.0,
+        0.72
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "to": {
+       "d": 3.7
+      },
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8b8a0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "alrbird",
+   "desc": "a bird lives in a nest on top of his cap",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "US",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "poster",
+        1.3,
+        3.0,
+        0.86,
+        1.06,
+        0.03,
+        {
+         "t": "DATE|NIGHT|7 PM",
+         "head": "#d6303a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#5a6a9a",
+      "w": 2.4
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored",
+        "glance": "up"
+       }
+      ]
+     }
+    ],
+    [
+     "long_beard",
+     0,
+     -0.1,
+     0,
+     {
+      "y": 0.76,
+      "c": "#8a5a2e",
+      "len": 0.72
+     }
+    ],
+    [
+     "webs",
+     0,
+     0,
+     0,
+     {
+      "L": [
+       [
+        -0.9,
+        1.2,
+        -0.3,
+        0.3
+       ],
+       [
+        0.85,
+        1.15,
+        -0.3,
+        0.28
+       ]
+      ]
+     }
+    ],
+    [
+     "bird_nest",
+     0,
+     -0.5,
+     0,
+     {
+      "y": 1.35,
+      "s": 1.1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.8,
+      "depth": 90,
+      "to": {
+       "d": 3.3
+      },
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8a8e96",
+   "floor": "#8a8e96",
+   "sky": [
+    "#8fa0b8",
+    "#d8dce4"
+   ],
+   "horizon": "#d8dce4",
+   "name": "alrclosed",
+   "desc": "the restaurant: the doors closed with a chain, he holds the phone",
+   "props": [
+    [
+     "closed_doors",
+     0,
+     -1.4,
+     0,
+     {}
+    ],
+    [
+     "post_sign",
+     -1.2,
+     -0.2,
+     0,
+     {
+      "lines": [
+       "CLOSED",
+       "SINCE 2031"
+      ],
+      "w": 1.5,
+      "h": 0.9,
+      "py": 1.0,
+      "bg": "#ffffff",
+      "fgs": "#d6262e"
+     }
+    ],
+    [
+     "plano",
+     -1.2,
+     -0.7,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.04,
+      "d": 7.4,
+      "depth": 90,
+      "to": {
+       "d": 6.4
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8b8a0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "alrphone",
+   "desc": "close-up: a phone rings, the restaurant calls",
+   "props": [
+    [
+     "phone_hand",
+     0,
+     0,
+     0,
+     {
+      "y": 1.25,
+      "screen": "call",
+      "text": "RESTAURANT"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 3.0,
+      "depth": 90,
+      "to": {
+       "d": 2.7
+      },
+      "T": 1,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8b8a0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "alrfriends",
+   "desc": "his two friends stand by the couch with a baby and two kids",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "US",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "poster",
+        1.3,
+        3.0,
+        0.86,
+        1.06,
+        0.03,
+        {
+         "t": "DATE|NIGHT|7 PM",
+         "head": "#d6303a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "sofa",
+     -0.0,
+     -1.1,
+     0,
+     {
+      "c": "#5a6a9a",
+      "w": 2.4
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.85,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "long_beard",
+     0,
+     -0.45,
+     0,
+     {
+      "y": 0.76,
+      "c": "#a8886a",
+      "len": 0.72
+     }
+    ],
+    [
+     "actor",
+     -1.35,
+     -0.4,
+     0.35,
+     {
+      "who": "jay",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.35,
+     -0.4,
+     -0.35,
+     {
+      "who": "nia",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     0.25,
+     0.2,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "s": 0.52
+     }
+    ],
+    [
+     "actor",
+     0.72,
+     0.25,
+     -0.2,
+     {
+      "who": "sister",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "s": 0.52
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 7.2,
+      "depth": 90,
+      "to": {
+       "d": 6.4
+      },
+      "T": 1.5,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8b8a0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "alrdoor",
+   "desc": "close-up of the bathroom door: her hand and her voice say almost ready",
+   "props": [
+    [
+     "door",
+     0,
+     -1.0,
+     0,
+     {
+      "c": "#ffffff"
+     }
+    ],
+    [
+     "panel",
+     0,
+     0.0,
+     0,
+     {
+      "y": 1.72,
+      "w": 0.92,
+      "h": 0.42,
+      "bg": "#ffffff",
+      "frame": "#d6303a",
+      "lines": [
+       {
+        "t": "ALMOST",
+        "y": 0.3,
+        "s": 0.34,
+        "c": "#d6303a"
+       },
+       {
+        "t": "READY!",
+        "y": 0.68,
+        "s": 0.34,
+        "c": "#d6303a"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.8,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "to": {
+       "d": 3.8
+      },
+      "T": 1,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8b8a0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "alramaz",
+   "desc": "she comes out in a red dress, amazing, with light behind her",
+   "props": [
+    [
+     "glow_door",
+     0,
+     -1.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.7,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": "m0",
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ],
+      "dress": {
+       "top": "#d6303a",
+       "top2": null,
+       "hoodie": false
+      }
+     }
+    ],
+    [
+     "glints",
+     0,
+     -0.4,
+     0,
+     {
+      "y": 1.5
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "to": {
+       "d": 4.1
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8b8a0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "alrold",
+   "desc": "he is eighty-four: white hair, white beard down to the floor, a cane",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "US",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "poster",
+        1.3,
+        3.0,
+        0.86,
+        1.06,
+        0.03,
+        {
+         "t": "DATE|NIGHT|7 PM",
+         "head": "#d6303a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#5a6a9a",
+      "w": 2.4
+     }
+    ],
+    [
+     "webs",
+     0,
+     0,
+     0,
+     {
+      "L": [
+       [
+        -0.9,
+        1.2,
+        -0.3,
+        0.4
+       ],
+       [
+        0.85,
+        1.15,
+        -0.3,
+        0.38
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "love"
+       }
+      ],
+      "gray": true
+     }
+    ],
+    [
+     "long_beard",
+     0,
+     -0.1,
+     0,
+     {
+      "y": 0.76,
+      "c": "#f2f0ea",
+      "len": 0.74
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "to": {
+       "d": 3.5
+      },
+      "T": 1.3,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8b8a0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "alrup",
+   "desc": "he gets up from the couch slowly with a cane",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "US",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "poster",
+        1.3,
+        3.0,
+        0.86,
+        1.06,
+        0.03,
+        {
+         "t": "DATE|NIGHT|7 PM",
+         "head": "#d6303a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.95,
+     0,
+     {
+      "c": "#5a6a9a",
+      "w": 2.4
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.6,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand_up",
+        "mood": "sad"
+       },
+       {
+        "t": 1.0,
+        "pose": "stand",
+        "mood": "sad",
+        "prop": "cane"
+       }
+      ],
+      "gray": true
+     }
+    ],
+    [
+     "long_beard",
+     0.03,
+     -0.22,
+     0,
+     {
+      "y": 0.97,
+      "c": "#f2f0ea",
+      "len": 0.95
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "to": {
+       "d": 4.7
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8b8a0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "alrwear",
+   "desc": "close-up: she looks at him from head to toe and asks if he is wearing that",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "couch_young",
+         "t": "US",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "poster",
+        1.3,
+        3.0,
+        0.86,
+        1.06,
+        0.03,
+        {
+         "t": "DATE|NIGHT|7 PM",
+         "head": "#d6303a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.6,
+     -0.3,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "confused",
+        "voice": "girlfriend"
+       }
+      ],
+      "dress": {
+       "top": "#d6303a",
+       "top2": null,
+       "hoodie": false
+      }
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -0.5,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "gray": true
+     }
+    ],
+    [
+     "long_beard",
+     -0.32,
+     -0.13,
+     0.35,
+     {
+      "y": 0.97,
+      "c": "#f2f0ea",
+      "len": 0.95
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.6,
+      "depth": 90,
+      "to": {
+       "d": 5.0
+      },
+      "T": 1.3,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8b8a0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "alrend",
+   "desc": "he closes the bathroom door and says five minutes; she sits down on the couch with her coat on",
+   "props": [
+    [
+     "door",
+     1.15,
+     -2.95,
+     0,
+     {
+      "c": "#ffffff"
+     }
+    ],
+    [
+     "actor",
+     1.0,
+     -1.6,
+     -0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "smug",
+        "voice": "main"
+       }
+      ],
+      "gray": true
+     }
+    ],
+    [
+     "long_beard",
+     0.92,
+     -1.25,
+     -0.25,
+     {
+      "y": 0.97,
+      "c": "#f2f0ea",
+      "len": 0.95
+     }
+    ],
+    [
+     "sofa",
+     -0.55,
+     -0.55,
+     0,
+     {
+      "c": "#5a6a9a",
+      "w": 1.9
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.3,
+     0.1,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ],
+      "dress": {
+       "top": "#d6303a",
+       "top2": null,
+       "hoodie": false
+      }
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.8,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 6.4,
+      "depth": 90,
+      "to": {
+       "d": 5.8
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0c86a",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "dweask",
+   "desc": "him and four friends stand hungry with a hand on the belly, all looking at the camera",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.3,
+        3.0,
+        0.86,
+        1.06,
+        -0.03,
+        {
+         "t": "GAME|NIGHT",
+         "head": "#3f7fd0"
+        }
+       ],
+       [
+        "shelf",
+        1.25,
+        2.9,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "bottle,jar,plant,bottle"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.35,
+     -1.0,
+     0.162,
+     {
+      "who": "nia",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sore",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.7,
+     -0.88,
+     0.08399999999999999,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.72,
+     -1.0,
+     -0.08639999999999999,
+     {
+      "who": "jay",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sore",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.35,
+     -0.88,
+     -0.162,
+     {
+      "who": "sister",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sore",
+        "mood": "sad"
+       },
+       {
+        "t": "m0",
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 8.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0c86a",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "dwechat",
+   "desc": "a phone with the group chat: everybody answers I don't care, anything",
+   "props": [
+    [
+     "chat_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.45,
+      "title": "DINNER???",
+      "msgs": [
+       {
+        "s": [
+         "WHERE DO",
+         "WE EAT?"
+        ],
+        "t": -1,
+        "me": true
+       },
+       {
+        "s": "I DON'T CARE",
+        "t": "m0-0.05"
+       },
+       {
+        "s": "ANYTHING!",
+        "t": "m1-0.05"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "to": {
+       "d": 3.9
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0c86a",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "dwepizza",
+   "desc": "he raises a slice of pizza, happy",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.3,
+        3.0,
+        0.86,
+        1.06,
+        -0.03,
+        {
+         "t": "GAME|NIGHT",
+         "head": "#3f7fd0"
+        }
+       ],
+       [
+        "shelf",
+        1.25,
+        2.9,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "bottle,jar,plant,bottle"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "happy",
+        "prop": "pizza_slice"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "to": {
+       "d": 3.6
+      },
+      "T": 1,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0c86a",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "dweno",
+   "desc": "his four friends together say no: anything but pizza",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.3,
+        3.0,
+        0.86,
+        1.06,
+        -0.03,
+        {
+         "t": "GAME|NIGHT",
+         "head": "#3f7fd0"
+        }
+       ],
+       [
+        "shelf",
+        1.25,
+        2.9,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "bottle,jar,plant,bottle"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.35,
+     -0.95,
+     0.15,
+     {
+      "who": "nia",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "disgust"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.35,
+     -0.95,
+     -0.15,
+     {
+      "who": "sister",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cover",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.72,
+     -0.8,
+     -0.1,
+     {
+      "who": "jay",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "disgust"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -0.35,
+     0,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "explain",
+        "mood": "disgust",
+        "voice": "brother"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 7.8,
+      "depth": 90,
+      "to": {
+       "d": 7.0
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0c86a",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "dwetaco",
+   "desc": "he raises a taco, hopeful",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.3,
+        3.0,
+        0.86,
+        1.06,
+        -0.03,
+        {
+         "t": "GAME|NIGHT",
+         "head": "#3f7fd0"
+        }
+       ],
+       [
+        "shelf",
+        1.25,
+        2.9,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "bottle,jar,plant,bottle"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "happy",
+        "prop": "taco"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "to": {
+       "d": 3.5
+      },
+      "T": 0.9,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8a7a9a",
+   "floor": "#5a4a4a",
+   "windows": false,
+   "name": "dwekyle",
+   "desc": "2019: Kyle, sad, on a dark night, holds his belly next to a taco truck",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        0,
+        2.95,
+        0.86,
+        1.06,
+        0,
+        {
+         "t": "KYLE|2019",
+         "head": "#7a4ab0"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "seat",
+     0,
+     -0.85,
+     0,
+     {
+      "kind": "armchair"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "cry",
+        "prop": "taco"
+       }
+      ],
+      "tee": [
+       "KYLE"
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "to": {
+       "d": 4.2
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0c86a",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "dwepoll",
+   "desc": "a giant phone with the poll: pizza, tacos, sushi and I don't know, all with three votes",
+   "props": [
+    [
+     "poll_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.45,
+      "at": "m0-.1"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "to": {
+       "d": 3.9
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#24407a",
+   "floor": "#6a2a34",
+   "windows": false,
+   "name": "dwecong",
+   "desc": "Congress: columns, a tall desk with a fork and a knife on it and a board that says DINNER; him behind it with a gavel",
+   "props": [
+    [
+     "vote_hall",
+     0,
+     -1.6,
+     0,
+     {
+      "t": "DINNER",
+      "n": 0
+     }
+    ],
+    [
+     "actor",
+     0,
+     -1.35,
+     0,
+     {
+      "who": "judge",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "y": 0.32
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     0.1,
+     2.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "raise_hand",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -1.0,
+     0,
+     {
+      "focus": true,
+      "y": 1.95,
+      "pitch": 0.04,
+      "d": 8.4,
+      "depth": 90,
+      "to": {
+       "d": 7.4
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#24407a",
+   "floor": "#6a2a34",
+   "windows": false,
+   "name": "dweranch",
+   "desc": "close-up: a man in a suit speaks at a lectern with a ranch bottle; his beard grows",
+   "props": [
+    [
+     "vote_hall",
+     0,
+     -2.2,
+     0,
+     {
+      "board": 0,
+      "desk": 0
+     }
+    ],
+    [
+     "lectern",
+     0,
+     -0.1,
+     0,
+     {
+      "text": "RANCH"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.55,
+     0,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "explain",
+        "mood": "happy",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "wall_clock",
+     1.05,
+     -1.9,
+     0,
+     {
+      "y": 2.6,
+      "r": 0.36,
+      "from": 1,
+      "to": 8,
+      "at": 0,
+      "T": 1.6
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "to": {
+       "d": 4.4
+      },
+      "T": 1.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#24407a",
+   "floor": "#6a2a34",
+   "windows": false,
+   "name": "dwesleep",
+   "desc": "the friends asleep in their seats in Congress",
+   "props": [
+    [
+     "vote_hall",
+     0,
+     -2.4,
+     0,
+     {
+      "board": 0,
+      "desk": 0
+     }
+    ],
+    [
+     "actor",
+     -1.35,
+     -0.8,
+     0,
+     {
+      "who": "nia",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ],
+      "asleep": true
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     -0.8,
+     0,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ],
+      "asleep": true
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     -0.8,
+     0,
+     {
+      "who": "jay",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ],
+      "asleep": true
+     }
+    ],
+    [
+     "actor",
+     1.35,
+     -0.8,
+     0,
+     {
+      "who": "sister",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ],
+      "asleep": true
+     }
+    ],
+    [
+     "seat",
+     -1.35,
+     -1.0,
+     0,
+     {
+      "kind": "armchair"
+     }
+    ],
+    [
+     "seat",
+     -0.45,
+     -1.0,
+     0,
+     {
+      "kind": "armchair"
+     }
+    ],
+    [
+     "seat",
+     0.45,
+     -1.0,
+     0,
+     {
+      "kind": "armchair"
+     }
+    ],
+    [
+     "seat",
+     1.35,
+     -1.0,
+     0,
+     {
+      "kind": "armchair"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.7,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 7.4,
+      "depth": 90,
+      "to": {
+       "d": 6.6
+      },
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#24407a",
+   "floor": "#6a2a34",
+   "windows": false,
+   "name": "dwevote",
+   "desc": "the board counts the votes: six to six, and he puts his hands on his head",
+   "props": [
+    [
+     "vote_hall",
+     0,
+     -1.6,
+     0,
+     {
+      "t": "DINNER",
+      "n": [
+       [
+        0,
+        0
+       ],
+       [
+        0.2,
+        1
+       ],
+       [
+        0.35,
+        2
+       ],
+       [
+        0.5,
+        3
+       ],
+       [
+        0.65,
+        4
+       ],
+       [
+        0.8,
+        5
+       ],
+       [
+        0.95,
+        6
+       ]
+      ],
+      "desk": 0,
+      "by": 2.7
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "facepalm",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.8,
+     0,
+     {
+      "focus": true,
+      "y": 1.95,
+      "pitch": 0.04,
+      "d": 5.8,
+      "depth": 90,
+      "to": {
+       "d": 5.2
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0c86a",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "dweleft",
+   "desc": "the group chat: Kyle left the chat",
+   "props": [
+    [
+     "chat_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.45,
+      "title": "DINNER???",
+      "msgs": [
+       {
+        "s": "SIX TO SIX",
+        "t": -1
+       },
+       {
+        "s": [
+         "KYLE LEFT",
+         "THE CHAT"
+        ],
+        "t": 0.1
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "to": {
+       "d": 3.4
+      },
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f4a3a",
+   "floor": "#2f4a3a",
+   "sky": [
+    "#16224a",
+    "#3a4a7a"
+   ],
+   "horizon": "#3a4a7a",
+   "name": "dwesearch",
+   "desc": "at night in the woods: him with a flashlight, a policeman and a dog look for Kyle",
+   "props": [
+    [
+     "tree",
+     -2.0,
+     -3.0,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     1.9,
+     -3.4,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     0.1,
+     -4.6,
+     0,
+     {}
+    ],
+    [
+     "bush",
+     1.5,
+     -1.4,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.9,
+     -0.7,
+     -0.3,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look_around",
+        "mood": "scared",
+        "prop": "flashlight"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -0.3,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look_around",
+        "mood": "scared",
+        "prop": "flashlight"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.2,
+     0.0,
+     0.5,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 7.2,
+      "depth": 90,
+      "to": {
+       "d": 6.5
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0c86a",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "dwehome",
+   "desc": "Kyle at home on the couch eats pizza, happy, and the door opens",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.3,
+        3.0,
+        0.86,
+        1.06,
+        -0.03,
+        {
+         "t": "GAME|NIGHT",
+         "head": "#3f7fd0"
+        }
+       ],
+       [
+        "shelf",
+        1.25,
+        2.9,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "bottle,jar,plant,bottle"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#7a4ab0",
+      "w": 2.6
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.42,
+     0,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "pizza_slice"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock",
+        "prop": "pizza_slice"
+       }
+      ],
+      "tee": [
+       "KYLE"
+      ],
+      "legs": false,
+      "y": -0.4
+     }
+    ],
+    [
+     "dine_table",
+     0,
+     0.25,
+     0,
+     {
+      "w": 2.4,
+      "d": 0.6,
+      "h": 0.42,
+      "c": "#8a5a3a",
+      "bare": true,
+      "drop": 0
+     }
+    ],
+    [
+     "pizza_pan",
+     0.45,
+     0.25,
+     0,
+     {
+      "y": 0.44
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0c86a",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "dweall",
+   "desc": "everybody sits on the couch and eats pizza, happy",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.3,
+        3.0,
+        0.86,
+        1.06,
+        -0.03,
+        {
+         "t": "GAME|NIGHT",
+         "head": "#3f7fd0"
+        }
+       ],
+       [
+        "shelf",
+        1.25,
+        2.9,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "bottle,jar,plant,bottle"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.95,
+     0,
+     {
+      "c": "#7a4ab0",
+      "w": 3.4
+     }
+    ],
+    [
+     "actor",
+     -1.32,
+     -0.72,
+     0.10560000000000001,
+     {
+      "who": "nia",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.66,
+     -0.62,
+     0.05280000000000001,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "love",
+        "prop": "pizza_slice"
+       }
+      ],
+      "legs": false,
+      "y": -0.4
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.62,
+     0.0,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "pizza_slice"
+       }
+      ],
+      "legs": false,
+      "y": -0.4,
+      "tee": [
+       "KYLE"
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.66,
+     -0.62,
+     -0.05280000000000001,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "love",
+        "prop": "pizza_slice"
+       }
+      ],
+      "legs": false,
+      "y": -0.4
+     }
+    ],
+    [
+     "actor",
+     1.32,
+     -0.72,
+     -0.10560000000000001,
+     {
+      "who": "sister",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "dine_table",
+     0,
+     0.2,
+     0,
+     {
+      "w": 3.6,
+      "d": 0.6,
+      "h": 0.42,
+      "c": "#8a5a3a",
+      "bare": true,
+      "drop": 0
+     }
+    ],
+    [
+     "pizza_pan",
+     0,
+     0.2,
+     0,
+     {
+      "y": 0.44
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 8.0,
+      "depth": 90,
+      "to": {
+       "d": 7.3
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0c86a",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "dweend",
+   "desc": "close-up of his brother on the couch: he asks where they go for dessert; he freezes with the slice in his hand",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.3,
+        3.0,
+        0.86,
+        1.06,
+        -0.03,
+        {
+         "t": "GAME|NIGHT",
+         "head": "#3f7fd0"
+        }
+       ],
+       [
+        "shelf",
+        1.25,
+        2.9,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "bottle,jar,plant,bottle"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.95,
+     0,
+     {
+      "c": "#7a4ab0",
+      "w": 3.0
+     }
+    ],
+    [
+     "actor",
+     0.46,
+     -0.7,
+     -0.15,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "voice": "brother"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.46,
+     -0.62,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "love",
+        "prop": "pizza_slice"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock",
+        "prop": "pizza_slice"
+       }
+      ],
+      "legs": false,
+      "y": -0.4
+     }
+    ],
+    [
+     "dine_table",
+     0,
+     0.2,
+     0,
+     {
+      "w": 2.8,
+      "d": 0.6,
+      "h": 0.42,
+      "c": "#8a5a3a",
+      "bare": true,
+      "drop": 0
+     }
+    ],
+    [
+     "pizza_pan",
+     0.1,
+     0.2,
+     0,
+     {
+      "y": 0.44
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0+.05",
+        {
+         "d": 5.2
+        }
+       ],
+       [
+        "m0+.45",
+        {
+         "d": 3.6,
+         "x": -0.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a86b8",
+   "floor": "#7a5a44",
+   "windows": false,
+   "name": "pwxtype",
+   "desc": "he types very sure of himself at the computer",
+   "props": [
+    [
+     "pass_screen",
+     0.42,
+     -1.5,
+     -0.1,
+     {
+      "y": 1.62,
+      "s": 0.92,
+      "type": 0,
+      "dots": 8,
+      "at": "m0"
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     -0.4,
+     0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "work",
+        "mood": "smug"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "bar_front",
+     -0.3,
+     0.25,
+     0,
+     {
+      "kind": "desk",
+      "w": 2.6,
+      "d": 0.6,
+      "h": 0.62,
+      "c": "#7a4a2e"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     -0.8,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.04,
+      "d": 7.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a86b8",
+   "floor": "#7a5a44",
+   "windows": false,
+   "name": "pwxagain",
+   "desc": "close-up of his angry face: he types again, hitting the keys",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "work",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     0.25,
+     0,
+     {
+      "kind": "desk",
+      "w": 2.6,
+      "d": 0.6,
+      "h": 0.62,
+      "c": "#7a4a2e"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 3.6,
+      "depth": 90,
+      "to": {
+       "d": 3.0
+      },
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a86b8",
+   "floor": "#7a5a44",
+   "windows": false,
+   "name": "pwxwrong",
+   "desc": "the screen fills the frame: wrong",
+   "props": [
+    [
+     "pass_screen",
+     0,
+     -0.4,
+     0,
+     {
+      "y": 1.55,
+      "type": -1,
+      "dots": 11,
+      "at": 0.05
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0,
+      "d": 4.9,
+      "depth": 90,
+      "to": {
+       "d": 4.4
+      },
+      "T": 0.9,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a86b8",
+   "floor": "#7a5a44",
+   "windows": false,
+   "name": "pwxold",
+   "desc": "the screen: new password, and a red sign says it can't be your old password",
+   "props": [
+    [
+     "pass_screen",
+     0,
+     -0.4,
+     0,
+     {
+      "y": 1.55,
+      "t": "NEW PASSWORD",
+      "type": 0,
+      "dots": 8,
+      "at": "m0",
+      "err": "CAN'T BE YOUR OLD ONE"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0,
+      "d": 4.9,
+      "depth": 90,
+      "to": {
+       "d": 4.4
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a86b8",
+   "floor": "#7a5a44",
+   "windows": false,
+   "name": "pwxknow",
+   "desc": "close-up: he stares at the camera, he has understood something",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "point",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 3.3,
+      "depth": 90,
+      "to": {
+       "d": 2.7
+      },
+      "T": 1.3,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0e4c8",
+   "floor": "#9a5a44",
+   "windows": false,
+   "name": "pwxbank",
+   "desc": "the bank: the teller behind her window asks him to prove he is himself",
+   "props": [
+    [
+     "bank_room",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.45,
+     -1.0,
+     -0.2,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "explain",
+        "mood": "bored",
+        "voice": "cashier"
+       }
+      ],
+      "dress": {
+       "cap": "#2f6f8a",
+       "apron": "#2f6f8a"
+      }
+     }
+    ],
+    [
+     "bar_front",
+     0.3,
+     -0.45,
+     0,
+     {
+      "kind": "desk",
+      "w": 3.6,
+      "d": 0.6,
+      "h": 0.8,
+      "c": "#7a3a24"
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     0.25,
+     2.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 6.0,
+      "depth": 90,
+      "to": {
+       "d": 5.2
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0e4c8",
+   "floor": "#9a5a44",
+   "windows": false,
+   "name": "pwxface",
+   "desc": "he points at his own face with both hands, big smile",
+   "props": [
+    [
+     "bank_room",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheek",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 3.4,
+      "depth": 90,
+      "to": {
+       "d": 2.8
+      },
+      "T": 1.1,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0e4c8",
+   "floor": "#9a5a44",
+   "windows": false,
+   "name": "pwxany",
+   "desc": "close-up of the teller: anybody can have a face",
+   "props": [
+    [
+     "bank_room",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "bored",
+        "voice": "cashier"
+       }
+      ],
+      "dress": {
+       "cap": "#2f6f8a",
+       "apron": "#2f6f8a"
+      }
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     0.1,
+     0,
+     {
+      "kind": "desk",
+      "w": 3.6,
+      "d": 0.6,
+      "h": 0.8,
+      "c": "#7a3a24"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.04,
+      "d": 3.5,
+      "depth": 90,
+      "to": {
+       "d": 3.0
+      },
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0e4c8",
+   "floor": "#9a5a44",
+   "windows": false,
+   "name": "pwxmom",
+   "desc": "the bank brings in his mom: she looks at him very close with a magnifying glass",
+   "props": [
+    [
+     "bank_room",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.3,
+     0.55,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "inspect",
+        "mood": "confused",
+        "prop": "magnifier",
+        "voice": "mom"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.35,
+     -0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared",
+        "glance": "left"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.9,
+      "depth": 90,
+      "to": {
+       "d": 4.2
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0e4c8",
+   "floor": "#9a5a44",
+   "windows": false,
+   "name": "pwxother",
+   "desc": "another raccoon identical to him walks in with a suit and a briefcase, very sure",
+   "props": [
+    [
+     "bank_room",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.7,
+     -0.3,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock",
+        "glance": "right"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     2.4,
+     -0.5,
+     -1.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "smug",
+        "to": [
+         0.65,
+         -0.4
+        ],
+        "T": 0.9,
+        "ry": -0.2
+       },
+       {
+        "t": 0.95,
+        "pose": "salute",
+        "mood": "smug"
+       }
+      ],
+      "hat": "fedora"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "to": {
+       "d": 4.7
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a86b8",
+   "floor": "#7a5a44",
+   "windows": false,
+   "name": "pwxknows",
+   "desc": "the other one types and the screen goes green: correct",
+   "props": [
+    [
+     "pass_screen",
+     0.42,
+     -1.5,
+     -0.1,
+     {
+      "y": 1.62,
+      "s": 0.92,
+      "type": -1,
+      "dots": 8,
+      "at": "m0",
+      "ok": true,
+      "err": "WELCOME, ROCCO"
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     -0.4,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "thumbs_up",
+        "mood": "smug"
+       }
+      ],
+      "hat": "fedora"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.8,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 7.2,
+      "depth": 90,
+      "to": {
+       "d": 6.6
+      },
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8a888",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "pwxhome",
+   "desc": "the other one hugs his mom at her house, a photo of both on the wall, he watches through the window",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.0,
+        3.0,
+        1.02,
+        0.8,
+        -0.02,
+        {
+         "of": "pals_a",
+         "t": "MOM + SON",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        1.0,
+        3.0,
+        1.02,
+        0.8,
+        0.02,
+        {
+         "of": "couch_party",
+         "t": "SUNDAY",
+         "c": "#c8a23a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.5,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "smug"
+       }
+      ],
+      "hat": "fedora",
+      "pair": 1,
+      "gap": 0.72
+     }
+    ],
+    [
+     "actor",
+     0.25,
+     -0.5,
+     -0.6,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "love"
+       }
+      ],
+      "pair": 1,
+      "gap": 0.72
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "to": {
+       "d": 4.8
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8a888",
+   "floor": "#8a5a3a",
+   "windows": false,
+   "name": "pwxcalls",
+   "desc": "close-up of his mom, very happy: he calls every Sunday",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.2,
+        3.0,
+        1.02,
+        0.8,
+        0,
+        {
+         "of": "dad_wedding",
+         "t": "1989",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "frame",
+        1.2,
+        3.0,
+        1.02,
+        0.8,
+        0,
+        {
+         "of": "coon_fish",
+         "t": "SUNDAY",
+         "c": "#c8a23a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "love",
+        "voice": "mom"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.04,
+      "d": 3.6,
+      "depth": 90,
+      "to": {
+       "d": 3.1
+      },
+      "T": 1.3,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2f3f6a",
+   "floor": "#3a3440",
+   "windows": false,
+   "name": "pwxnight",
+   "desc": "three in the morning: he sits up in bed with his eyes wide open",
+   "props": [
+    [
+     "wall_clock",
+     1.2,
+     -2.9,
+     0,
+     {
+      "y": 2.9,
+      "r": 0.36,
+      "from": 2.99,
+      "to": 3,
+      "at": 0,
+      "T": 0.1
+     }
+    ],
+    [
+     "bed_front",
+     0,
+     -0.6,
+     0,
+     {
+      "c": "#4a6ab0",
+      "w": 2.2,
+      "cast": [
+       [
+        "hero",
+        0,
+        "cheer",
+        "shock"
+       ]
+      ],
+      "sy": 0.12
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "to": {
+       "d": 4.4
+      },
+      "T": 1,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2f3f6a",
+   "floor": "#3a3440",
+   "windows": false,
+   "name": "pwxexp",
+   "desc": "the screen at night: correct in green… and then your password has expired in red",
+   "props": [
+    [
+     "pass_flip",
+     0,
+     -0.4,
+     0,
+     {
+      "y": 1.55,
+      "at": "m0",
+      "at2": "m1"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0,
+      "d": 4.9,
+      "depth": 90,
+      "to": {
+       "d": 4.3
+      },
+      "T": 2.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8fc0b0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "ctxlap",
+   "desc": "he sits on the couch and a big orange cat sleeps on his lap; he raises his hands so as not to touch it",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "coon_fish",
+         "t": "2019",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "shelf",
+        1.25,
+        2.95,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "plant,jar,bottle,plant"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#e0a03a",
+      "w": 2.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "shock",
+        "glance": "down",
+        "prop": "popcorn"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ],
+      "legs": false,
+      "y": -0.4
+     }
+    ],
+    [
+     "cat_loaf",
+     0,
+     0.02,
+     0,
+     {
+      "y": 0.44,
+      "s": 1.0
+     }
+    ],
+    [
+     "blanket",
+     0,
+     -0.22,
+     0,
+     {
+      "y": 0.1,
+      "c": "#4f79b8",
+      "w": 0.56,
+      "h": 0.42,
+      "d": 0.44
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8fc0b0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "ctxlaw",
+   "desc": "a policeman next to the couch salutes and shows a sign: do not move the cat",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "coon_fish",
+         "t": "2019",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "shelf",
+        1.25,
+        2.95,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "plant,jar,bottle,plant"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "sofa",
+     -0.35,
+     -0.75,
+     0,
+     {
+      "c": "#e0a03a",
+      "w": 2.5
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared",
+        "glance": "right"
+       }
+      ]
+     }
+    ],
+    [
+     "cat_loaf",
+     -0.35,
+     0.02,
+     0,
+     {
+      "y": 0.44,
+      "s": 1.0
+     }
+    ],
+    [
+     "actor",
+     1.0,
+     -0.55,
+     -0.3,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "post_sign",
+     1.5,
+     -1.6,
+     -0.1,
+     {
+      "lines": [
+       "CAT LAW",
+       "DON'T MOVE"
+      ],
+      "w": 1.2,
+      "h": 0.8,
+      "py": 1.9,
+      "bg": "#ffffff",
+      "fgs": "#d6262e"
+     }
+    ],
+    [
+     "blanket",
+     -0.35,
+     -0.22,
+     0,
+     {
+      "y": 0.1,
+      "c": "#4f79b8",
+      "w": 0.56,
+      "h": 0.42,
+      "d": 0.44
+     }
+    ],
+    [
+     "plano",
+     0.2,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 6.0,
+      "depth": 90,
+      "to": {
+       "d": 5.3
+      },
+      "T": 1.3,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8fc0b0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "ctxfoot",
+   "desc": "close-up of his feet: his foot has fallen asleep and snores",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#e0a03a",
+      "w": 2.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "cat_loaf",
+     0,
+     0.02,
+     0,
+     {
+      "y": 0.44,
+      "s": 1.0
+     }
+    ],
+    [
+     "wave_words",
+     0.3,
+     0.3,
+     0,
+     {
+      "y": 0.08,
+      "text": "ZZZ",
+      "size": 0.2,
+      "loop": 1.6,
+      "step": 0.3,
+      "dur": 1.4,
+      "amp": 0.05,
+      "at": -1.2,
+      "to": [
+       0.4,
+       0.5
+      ],
+      "from": [
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 0.45,
+      "pitch": 0.04,
+      "d": 3.0,
+      "depth": 90,
+      "to": {
+       "d": 2.7
+      },
+      "T": 1.1,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8fc0b0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "ctxleg",
+   "desc": "he looks at his leg, asleep too; the letters go up to his belly",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "coon_fish",
+         "t": "2019",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "shelf",
+        1.25,
+        2.95,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "plant,jar,bottle,plant"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#e0a03a",
+      "w": 2.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared",
+        "glance": "down"
+       }
+      ]
+     }
+    ],
+    [
+     "cat_loaf",
+     0,
+     0.02,
+     0,
+     {
+      "y": 0.44,
+      "s": 1.0
+     }
+    ],
+    [
+     "wave_words",
+     0.45,
+     0.1,
+     0,
+     {
+      "y": 0.7,
+      "text": "ZZZZ",
+      "size": 0.26,
+      "loop": 1.6,
+      "step": 0.3,
+      "dur": 1.4,
+      "amp": 0.05,
+      "at": -1.2,
+      "to": [
+       0.45,
+       0.7
+      ],
+      "from": [
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.05,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "to": {
+       "d": 3.5
+      },
+      "T": 1.1,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8fc0b0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "ctxorder",
+   "desc": "close-up: he whispers into the phone with his other hand over his mouth",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "coon_fish",
+         "t": "2019",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "shelf",
+        1.25,
+        2.95,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "plant,jar,bottle,plant"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#e0a03a",
+      "w": 2.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "scared"
+       }
+      ],
+      "legs": false,
+      "y": -0.4
+     }
+    ],
+    [
+     "cat_loaf",
+     0,
+     0.02,
+     0,
+     {
+      "y": 0.44,
+      "s": 1.0
+     }
+    ],
+    [
+     "blanket",
+     0,
+     -0.22,
+     0,
+     {
+      "y": 0.1,
+      "c": "#4f79b8",
+      "w": 0.56,
+      "h": 0.42,
+      "d": 0.44
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 3.4,
+      "depth": 90,
+      "to": {
+       "d": 2.9
+      },
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8fc0b0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "ctxguy",
+   "desc": "the pizza guy at the door with a box sees the cat and freezes, then takes off his shoes and tiptoes",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "coon_fish",
+         "t": "2019",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "shelf",
+        1.25,
+        2.95,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "plant,jar,bottle,plant"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "door",
+     -1.25,
+     -2.95,
+     0,
+     {
+      "c": "#8a5a3a"
+     }
+    ],
+    [
+     "sofa",
+     0.5,
+     -1.05,
+     0,
+     {
+      "c": "#e0a03a",
+      "w": 2.5
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.8,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shush",
+        "mood": "scared"
+       }
+      ],
+      "legs": false,
+      "y": -0.4
+     }
+    ],
+    [
+     "cat_loaf",
+     0.5,
+     -0.28,
+     0,
+     {
+      "y": 0.44,
+      "s": 1.0
+     }
+    ],
+    [
+     "actor",
+     -1.0,
+     -0.3,
+     0.5,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock",
+        "prop": "pizza_box"
+       },
+       {
+        "t": "m0",
+        "pose": "sneak",
+        "mood": "scared",
+        "prop": "pizza_box",
+        "to": [
+         -0.35,
+         -0.1
+        ],
+        "T": 1.2
+       }
+      ],
+      "dress": {
+       "hood": "#d6262e",
+       "cap": "#d6262e"
+      }
+     }
+    ],
+    [
+     "flip_flops",
+     -1.35,
+     0.1,
+     0,
+     {}
+    ],
+    [
+     "blanket",
+     0.5,
+     -0.52,
+     0,
+     {
+      "y": 0.1,
+      "c": "#4f79b8",
+      "w": 0.56,
+      "h": 0.42,
+      "d": 0.44
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8dce4",
+   "floor": "#7a5a44",
+   "windows": false,
+   "name": "ctxboss",
+   "desc": "close-up of his boss at his desk with the phone: he takes his glasses off, very serious: cat? say no more",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.25,
+        3.0,
+        0.86,
+        1.06,
+        -0.02,
+        {
+         "t": "BE ON|TIME",
+         "head": "#d6303a"
+        }
+       ],
+       [
+        "frame",
+        1.25,
+        3.05,
+        1.02,
+        0.8,
+        0.02,
+        {
+         "of": "cat",
+         "t": "BOSS CAT",
+         "c": "#c8a23a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.6,
+     0,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "angry"
+       },
+       {
+        "t": "m0",
+        "pose": "phone",
+        "mood": "shock"
+       },
+       {
+        "t": "m1-.1",
+        "pose": "phone",
+        "mood": "sad",
+        "voice": "boss"
+       }
+      ]
+     }
+    ],
+    [
+     "bar_front",
+     0,
+     0.1,
+     0,
+     {
+      "kind": "desk",
+      "w": 2.8,
+      "d": 0.7,
+      "h": 0.72,
+      "c": "#7a4326"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 3.2,
+         "y": 1.55
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8fc0b0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "ctxmeet",
+   "desc": "the whole meeting around his couch, everyone whispers; the boss points at a chart",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.25,
+        3.0,
+        0.86,
+        1.06,
+        -0.02,
+        {
+         "t": "SALES|(SHH)",
+         "head": "#3f7fd0"
+        }
+       ],
+       [
+        "poster",
+        1.25,
+        3.0,
+        0.86,
+        1.06,
+        0.02,
+        {
+         "t": "Q4|SHHH",
+         "head": "#d6303a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.95,
+     0,
+     {
+      "c": "#e0a03a",
+      "w": 2.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.7,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "cat_loaf",
+     0,
+     -0.18,
+     0,
+     {
+      "y": 0.44,
+      "s": 1.0
+     }
+    ],
+    [
+     "actor",
+     -1.2,
+     -0.55,
+     0.4,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "whisper",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.98,
+     -0.55,
+     -0.4,
+     {
+      "who": "doctor",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "whisper",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.55,
+     -1.0,
+     -0.5,
+     {
+      "who": "sister",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "write",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "blanket",
+     0,
+     -0.42,
+     0,
+     {
+      "y": 0.1,
+      "c": "#4f79b8",
+      "w": 0.56,
+      "h": 0.42,
+      "d": 0.44
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 8.2,
+      "depth": 90,
+      "to": {
+       "d": 7.6
+      },
+      "T": 1.7,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8fc0b0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "ctxfire",
+   "desc": "the living room is on fire behind the couch, he doesn't move; the cat sleeps",
+   "props": [
+    [
+     "room_fire",
+     0,
+     -1.7,
+     0,
+     {
+      "y": 0.35,
+      "h": 1.35,
+      "w": 4.4,
+      "on": [
+       [
+        0,
+        0.2
+       ],
+       [
+        0.5,
+        1.25
+       ]
+      ]
+     }
+    ],
+    [
+     "room_fire",
+     -1.45,
+     -0.2,
+     0,
+     {
+      "w": 0.5,
+      "h": 0.7
+     }
+    ],
+    [
+     "room_fire",
+     1.45,
+     -0.2,
+     0,
+     {
+      "w": 0.5,
+      "h": 0.7
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#e0a03a",
+      "w": 2.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       },
+       {
+        "t": 0.5,
+        "pose": "sit",
+        "mood": "scared",
+        "glance": "down"
+       }
+      ]
+     }
+    ],
+    [
+     "cat_loaf",
+     0,
+     0.02,
+     0,
+     {
+      "y": 0.44,
+      "s": 1.0
+     }
+    ],
+    [
+     "blanket",
+     0,
+     -0.22,
+     0,
+     {
+      "y": 0.1,
+      "c": "#4f79b8",
+      "w": 0.56,
+      "h": 0.42,
+      "d": 0.44
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 6.4,
+      "depth": 90,
+      "to": {
+       "d": 5.4
+      },
+      "T": 1.3,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8fc0b0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "ctxmen",
+   "desc": "the firemen tiptoe past the couch and put the fire out with a small extinguisher, one with a finger on his lips",
+   "props": [
+    [
+     "room_fire",
+     -0.2,
+     -1.8,
+     0,
+     {
+      "y": 0.35,
+      "h": 1.2,
+      "w": 3.8,
+      "on": [
+       [
+        0,
+        1
+       ],
+       [
+        1.6,
+        0.25
+       ]
+      ]
+     }
+    ],
+    [
+     "sofa",
+     0.1,
+     -1.0,
+     0,
+     {
+      "c": "#e0a03a",
+      "w": 2.5
+     }
+    ],
+    [
+     "actor",
+     0.1,
+     -0.75,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shush",
+        "mood": "scared"
+       }
+      ],
+      "legs": false,
+      "y": -0.4
+     }
+    ],
+    [
+     "cat_loaf",
+     0.1,
+     -0.23,
+     0,
+     {
+      "y": 0.44,
+      "s": 1.0
+     }
+    ],
+    [
+     "actor",
+     -1.3,
+     -0.35,
+     0.45,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sneak",
+        "mood": "scared",
+        "prop": "fire_extinguisher",
+        "to": [
+         -1.0,
+         -0.35
+        ],
+        "T": 1.4
+       }
+      ],
+      "hat": "fire",
+      "dress": {
+       "top": "#f2c030",
+       "top2": null,
+       "coat": "#c08f3e",
+       "bottom": "#a87a32"
+      }
+     }
+    ],
+    [
+     "actor",
+     1.15,
+     -0.35,
+     -0.45,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shush",
+        "mood": "scared"
+       }
+      ],
+      "hat": "fire",
+      "dress": {
+       "top": "#f2c030",
+       "top2": null,
+       "coat": "#c08f3e",
+       "bottom": "#a87a32"
+      }
+     }
+    ],
+    [
+     "blanket",
+     0.1,
+     -0.47,
+     0,
+     {
+      "y": 0.1,
+      "c": "#4f79b8",
+      "w": 0.56,
+      "h": 0.42,
+      "d": 0.44
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 7.4,
+      "depth": 90,
+      "to": {
+       "d": 6.8
+      },
+      "T": 1.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8fc0b0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "ctxeye",
+   "desc": "extreme close-up: the cat opens one eye",
+   "props": [
+    [
+     "cat_loaf",
+     0,
+     0,
+     0,
+     {
+      "y": 0.9,
+      "s": 1.9,
+      "eye": [
+       [
+        0,
+        0
+       ],
+       [
+        "m0-.1",
+        0
+       ],
+       [
+        "m0+.15",
+        1
+       ]
+      ],
+      "one": 1
+     }
+    ],
+    [
+     "blanket",
+     0,
+     -0.15,
+     0,
+     {
+      "y": 0.5,
+      "c": "#5a7ab0",
+      "w": 1.5,
+      "h": 0.42,
+      "d": 0.8
+     }
+    ],
+    [
+     "plano",
+     -0.2,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 2.7,
+      "depth": 90,
+      "to": {
+       "d": 2.3
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8fc0b0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "ctxmove",
+   "desc": "the cat stands up, moves six inches to the side and lies down again; he looks with hope and then loses it",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "coon_fish",
+         "t": "2019",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "shelf",
+        1.25,
+        2.95,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "plant,jar,bottle,plant"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#e0a03a",
+      "w": 2.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       },
+       {
+        "t": "m1",
+        "pose": "sit",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "cat_loaf",
+     0,
+     0.02,
+     0,
+     {
+      "y": 0.44,
+      "s": 1.0,
+      "eye": [
+       [
+        0,
+        1
+       ],
+       [
+        "m1",
+        1
+       ],
+       [
+        "m1+.2",
+        0
+       ]
+      ],
+      "up": [
+       [
+        0,
+        0
+       ],
+       [
+        0.35,
+        1
+       ],
+       [
+        "m1-.15",
+        1
+       ],
+       [
+        "m1+.2",
+        0
+       ]
+      ],
+      "go": [
+       0.16,
+       0,
+       0,
+       0.5,
+       "m0"
+      ]
+     }
+    ],
+    [
+     "blanket",
+     0,
+     -0.22,
+     0,
+     {
+      "y": 0.1,
+      "c": "#4f79b8",
+      "w": 0.56,
+      "h": 0.42,
+      "d": 0.44
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 3.3,
+         "y": 1.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8fc0b0",
+   "floor": "#9a6a4a",
+   "windows": false,
+   "name": "ctxnose",
+   "desc": "extreme close-up of his face: his nose itches, he goes cross-eyed and sweats",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -1.3,
+        3.1,
+        1.02,
+        0.8,
+        -0.03,
+        {
+         "of": "coon_fish",
+         "t": "2019",
+         "c": "#c8a23a"
+        }
+       ],
+       [
+        "shelf",
+        1.25,
+        2.95,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "plant,jar,bottle,plant"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#e0a03a",
+      "w": 2.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared"
+       },
+       {
+        "t": 0.5,
+        "pose": "sit",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "cat_loaf",
+     0,
+     0.02,
+     0,
+     {
+      "y": 0.44,
+      "s": 1.0
+     }
+    ],
+    [
+     "blanket",
+     0,
+     -0.22,
+     0,
+     {
+      "y": 0.1,
+      "c": "#4f79b8",
+      "w": 0.56,
+      "h": 0.42,
+      "d": 0.44
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 3.0,
+      "depth": 90,
+      "to": {
+       "d": 2.3,
+       "y": 1.22
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2d49a",
+   "floor": "#b0704a",
+   "windows": false,
+   "name": "bbxneed",
+   "desc": "his mom in the kitchen points under the sink, he goes to the cupboard full of bags",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "shelf",
+        -1.25,
+        3.0,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "jar,plant,bottle,jar"
+        }
+       ],
+       [
+        "poster",
+        1.3,
+        3.05,
+        0.86,
+        1.06,
+        0.03,
+        {
+         "t": "HOME|SWEET|HOME",
+         "head": "#3f9a5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "bag_cabinet",
+     0.15,
+     -1.6,
+     0,
+     {
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        "m0-.2",
+        0
+       ],
+       [
+        "m0+.3",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.05,
+     -0.5,
+     0.5,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.12,
+     -0.5,
+     -0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.7,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 8.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2d49a",
+   "floor": "#b0704a",
+   "windows": false,
+   "name": "bbxbag",
+   "desc": "close-up of the cupboard under the sink: the bag of bags, swollen",
+   "props": [
+    [
+     "bag_cabinet",
+     0,
+     -0.8,
+     0,
+     {
+      "open": 1,
+      "bulge": [
+       [
+        0,
+        0
+       ],
+       [
+        0.3,
+        1
+       ],
+       [
+        0.8,
+        0.2
+       ],
+       [
+        1.2,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 0.75,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "to": {
+       "d": 3.2
+      },
+      "T": 1.5,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2d49a",
+   "floor": "#b0704a",
+   "windows": false,
+   "name": "bbxchain",
+   "desc": "he pulls a bag and another one comes out of it, and another out of that one",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "shelf",
+        -1.25,
+        3.0,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "jar,plant,bottle,jar"
+        }
+       ],
+       [
+        "poster",
+        1.3,
+        3.05,
+        0.86,
+        1.06,
+        0.03,
+        {
+         "t": "HOME|SWEET|HOME",
+         "head": "#3f9a5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.4,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "bag_chain",
+     0.28,
+     -0.1,
+     0,
+     {
+      "y": 0.75,
+      "to": [
+       0.25,
+       1.75
+      ],
+      "max": 6,
+      "n": [
+       [
+        0,
+        1
+       ],
+       [
+        "m0-.1",
+        1
+       ],
+       [
+        "m0+.15",
+        2
+       ],
+       [
+        "m1-.1",
+        2
+       ],
+       [
+        "m1+.7",
+        6
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 6.6,
+         "y": 1.75
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2d49a",
+   "floor": "#b0704a",
+   "windows": false,
+   "name": "bbxarm",
+   "desc": "he has his arm inside the bag up to the shoulder and makes an effort",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "shelf",
+        -1.25,
+        3.0,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "jar,plant,bottle,jar"
+        }
+       ],
+       [
+        "poster",
+        1.3,
+        3.05,
+        0.86,
+        1.06,
+        0.03,
+        {
+         "t": "HOME|SWEET|HOME",
+         "head": "#3f9a5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "bag_cabinet",
+     0.35,
+     -1.15,
+     0,
+     {
+      "open": 1
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -0.45,
+     0.9,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "grab",
+        "mood": "neutral",
+        "paw": [
+         0.2,
+         0.62,
+         -0.75,
+         1
+        ]
+       },
+       {
+        "t": "m0",
+        "pose": "pull",
+        "mood": "scared",
+        "paw": [
+         0.3,
+         0.5,
+         -1.0,
+         1
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.05,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#ffe9c0",
+   "floor": "#ffe9c0",
+   "sky": [
+    "#ffe9c0",
+    "#fff6e0"
+   ],
+   "horizon": "#ffe9c0",
+   "name": "bbxfall",
+   "desc": "he falls inside a world made of plastic bags",
+   "props": [
+    [
+     "bag_world",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "shock"
+       }
+      ],
+      "y": 0.0
+     }
+    ],
+    [
+     "bag_one",
+     -1.2,
+     0.1,
+     0.2,
+     {
+      "y": 1.7,
+      "s": 1,
+      "ph": 1
+     }
+    ],
+    [
+     "bag_one",
+     1.15,
+     -0.1,
+     -0.2,
+     {
+      "y": 2.1,
+      "s": 0.9,
+      "c": "#ffe08a",
+      "ph": 2
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 6.0,
+      "depth": 90,
+      "to": {
+       "d": 5.0
+      },
+      "T": 1.1,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#ffe9c0",
+   "floor": "#ffe9c0",
+   "sky": [
+    "#ffe9c0",
+    "#fff6e0"
+   ],
+   "horizon": "#ffe9c0",
+   "name": "bbxtown",
+   "desc": "a town made of bags: a bank, a bagel shop and a school, bags with a face walk and wave",
+   "props": [
+    [
+     "bag_world",
+     0,
+     0,
+     0,
+     {
+      "town": true
+     }
+    ],
+    [
+     "actor",
+     -1.05,
+     -0.1,
+     0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "bag_one",
+     0.35,
+     -0.3,
+     -0.1,
+     {
+      "s": 1.5,
+      "c": "#a8e0b0",
+      "face": 1,
+      "wave": 1,
+      "t": 0,
+      "go": [
+       0.5,
+       0,
+       0,
+       2.4,
+       0
+      ]
+     }
+    ],
+    [
+     "bag_one",
+     1.25,
+     0.1,
+     -0.2,
+     {
+      "s": 1.1,
+      "c": "#f7b0c8",
+      "face": 1,
+      "wave": 1,
+      "t": 0,
+      "ph": 2
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.8,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 7.4,
+      "depth": 90,
+      "to": {
+       "d": 6.6
+      },
+      "T": 1.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#ffe9c0",
+   "floor": "#ffe9c0",
+   "sky": [
+    "#ffe9c0",
+    "#fff6e0"
+   ],
+   "horizon": "#ffe9c0",
+   "name": "bbxuncle",
+   "desc": "his uncle with a long beard waves from an armchair made of bags; a sign says here since 1998",
+   "props": [
+    [
+     "bag_world",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.6,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "dress": {
+       "top": "#c8a23a",
+       "top2": "#8a6a1a"
+      }
+     }
+    ],
+    [
+     "long_beard",
+     0,
+     -0.22,
+     0,
+     {
+      "y": 0.98,
+      "c": "#b8b0a4",
+      "len": 0.72
+     }
+    ],
+    [
+     "post_sign",
+     0.95,
+     -1.2,
+     -0.1,
+     {
+      "lines": [
+       "HERE SINCE",
+       "1998"
+      ],
+      "w": 1.15,
+      "h": 0.72,
+      "py": 1.35,
+      "bg": "#ffffff",
+      "fgs": "#d6262e"
+     }
+    ],
+    [
+     "plano",
+     0.2,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 6.0,
+      "depth": 90,
+      "to": {
+       "d": 5.4
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#ffe9c0",
+   "floor": "#ffe9c0",
+   "sky": [
+    "#ffe9c0",
+    "#fff6e0"
+   ],
+   "horizon": "#ffe9c0",
+   "name": "bbxwife",
+   "desc": "his uncle hugs his wife: she is a bag with a face",
+   "props": [
+    [
+     "bag_world",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.45,
+     -0.6,
+     0.2,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "love",
+        "glance": "right"
+       }
+      ],
+      "dress": {
+       "top": "#c8a23a",
+       "top2": "#8a6a1a"
+      }
+     }
+    ],
+    [
+     "long_beard",
+     -0.39,
+     -0.22,
+     0.2,
+     {
+      "y": 0.98,
+      "c": "#b8b0a4",
+      "len": 0.72
+     }
+    ],
+    [
+     "bag_one",
+     0.6,
+     -0.4,
+     -0.1,
+     {
+      "s": 2.5,
+      "c": "#f7b0c8",
+      "face": 1,
+      "wave": 1,
+      "t": 0
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 5.8,
+      "depth": 90,
+      "to": {
+       "d": 5.2
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#ffe9c0",
+   "floor": "#ffe9c0",
+   "sky": [
+    "#ffe9c0",
+    "#fff6e0"
+   ],
+   "horizon": "#ffe9c0",
+   "name": "bbxgood",
+   "desc": "the good bag, with handles, shines on top of a pedestal of bags",
+   "props": [
+    [
+     "bag_world",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "good_bag",
+     0.2,
+     -0.5,
+     0,
+     {
+      "y": 0.75,
+      "s": 1.7
+     }
+    ],
+    [
+     "bar_front",
+     0.2,
+     -0.5,
+     0,
+     {
+      "kind": "desk",
+      "w": 1.2,
+      "d": 0.7,
+      "h": 0.72,
+      "c": "#e8c04a"
+     }
+    ],
+    [
+     "actor",
+     -0.78,
+     -0.25,
+     0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.15,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 6.2,
+      "depth": 90,
+      "to": {
+       "d": 5.5
+      },
+      "T": 1.5,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2d49a",
+   "floor": "#b0704a",
+   "windows": false,
+   "name": "bbxgive",
+   "desc": "he comes out of the cupboard happy and gives the good bag to his mom, who screams",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "shelf",
+        -1.25,
+        3.0,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "jar,plant,bottle,jar"
+        }
+       ],
+       [
+        "poster",
+        1.3,
+        3.05,
+        0.86,
+        1.06,
+        0.03,
+        {
+         "t": "HOME|SWEET|HOME",
+         "head": "#3f9a5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.65,
+     -0.4,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "good_bag",
+     -0.02,
+     -0.1,
+     0,
+     {
+      "y": 0.78,
+      "s": 0.9
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     -0.45,
+     -0.5,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "to": {
+       "d": 4.6
+      },
+      "T": 1.3,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2d49a",
+   "floor": "#b0704a",
+   "windows": false,
+   "name": "bbxnot",
+   "desc": "close-up of his mom hugging the good bag: not the good bag",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "shelf",
+        -1.25,
+        3.0,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "jar,plant,bottle,jar"
+        }
+       ],
+       [
+        "poster",
+        1.3,
+        3.05,
+        0.86,
+        1.06,
+        0.03,
+        {
+         "t": "HOME|SWEET|HOME",
+         "head": "#3f9a5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cradle",
+        "mood": "angry",
+        "voice": "mom"
+       }
+      ]
+     }
+    ],
+    [
+     "good_bag",
+     0,
+     -0.08,
+     0,
+     {
+      "y": 0.42,
+      "s": 0.72
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "to": {
+       "d": 3.0
+      },
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2d49a",
+   "floor": "#b0704a",
+   "windows": false,
+   "name": "bbxback",
+   "desc": "she puts the good bag back in the cupboard with great care and closes the doors",
+   "props": [
+    [
+     "bag_cabinet",
+     0,
+     -1.1,
+     0,
+     {
+      "open": [
+       [
+        0,
+        1
+       ],
+       [
+        "m0+.1",
+        1
+       ],
+       [
+        "m0+.6",
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     "good_bag",
+     0.42,
+     -0.95,
+     0,
+     {
+      "y": 0.2,
+      "s": 0.85
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     -0.5,
+     0.8,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pat",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.7,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 5.8,
+      "depth": 90,
+      "to": {
+       "d": 5.2
+      },
+      "T": 1.5,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2d49a",
+   "floor": "#b0704a",
+   "windows": false,
+   "name": "bbxagain",
+   "desc": "his mom smiles and points under the sink again; he, with plastic bags on his head and ears, is afraid",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "shelf",
+        -1.25,
+        3.0,
+        1.1,
+        0.56,
+        0,
+        {
+         "s": "jar,plant,bottle,jar"
+        }
+       ],
+       [
+        "poster",
+        1.3,
+        3.05,
+        0.86,
+        1.06,
+        0.03,
+        {
+         "t": "HOME|SWEET|HOME",
+         "head": "#3f9a5a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     -0.5,
+     0.4,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy",
+        "voice": "mom"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     -0.45,
+     -0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0",
+        "pose": "hide",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "bag_one",
+     1.25,
+     -0.7,
+     0,
+     {
+      "s": 0.9,
+      "c": "#ffe08a"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.7,
+         "x": 0.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
   }
  ]
 }
