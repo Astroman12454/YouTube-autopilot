@@ -2391,6 +2391,32 @@
         "publish_run": 52452560005
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (59.47 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2026-12-30-lunch-bank-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52454111433,
+      "render": {
+        "qa": "passed",
+        "duration_s": 69.73,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 72.7
+      },
+      "scheduled_at": "2026-12-30T20:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-30T19:27:52.000Z",
+        "publish_run": 52454111433
+      },
+      "note": "Producción automática (GitHub) 20:30. QA superado (69.73 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
   ]
 }
