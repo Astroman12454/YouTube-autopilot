@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-30-cat-on-you-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3400c4f825697b22617f76",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3400c583506ddadddf2ed8",
+      "cover_s": 2.5
+    }
+  },
+  "due_at": "2026-12-30T13:57:37.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798570178/mayday/episodes/2026-12-30-cat-on-you-01-en/9bb230a64d643b51960b.mp4"
+}
