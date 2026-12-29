@@ -5,13 +5,13 @@
     "instagram": {
       "ok": true,
       "via": "buffer",
-      "post_id": "6b333dde13c76ae0621ccc9a",
+      "post_id": "6b3397693dd7e557e414d4f8",
       "cover_s": 2.5
     },
     "tiktok": {
       "ok": true,
       "via": "buffer",
-      "post_id": "6b333ddf7ea0379e2216f55b",
+      "post_id": "6b33976a3dd7e557e414d519",
       "cover_s": 2.5
     },
     "youtube": {
@@ -21,6 +21,32 @@
       "cover_s": 2.5
     }
   },
-  "due_at": "2026-12-30T16:58:02.000Z",
-  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798520284/mayday/episodes/2026-12-30-retirement-home-01-en/8ba4fb5bdcf7e40809aa.mp4"
+  "due_at": "2026-12-29T16:59:05.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798520284/mayday/episodes/2026-12-30-retirement-home-01-en/8ba4fb5bdcf7e40809aa.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-12-30T16:58:02.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b333dde13c76ae0621ccc9a",
+          "cover_s": 2.5
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b333ddf7ea0379e2216f55b",
+          "cover_s": 2.5
+        },
+        "youtube": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b333de028d8733306e3ac29",
+          "cover_s": 2.5
+        }
+      }
+    }
+  ]
 }
