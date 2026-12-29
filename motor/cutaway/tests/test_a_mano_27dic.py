@@ -30,7 +30,7 @@ def test_there_are_places_with_the_camera_by_hand():
 def test_each_hand_camera_is_sane(name):
     """Una sola cámara por sitio, a una distancia que se puede dibujar, y sus saltos en orden."""
     cams = [q for q in KIT[name]["props"] if q[0] == "plano"]; assert len(cams) == 1
-    o = cams[0][4]; assert 1.2 <= o.get("d", 6) <= 25
+    o = cams[0][4]; assert 1.2 <= o.get("d", 6) <= 45   # de lado, las dos aceras de la calle caben a 33 (la catapulta, 30-12-2026)
     if o.get("cuts"):
         t = [c["t"] for c in o["cuts"]]
         if all(isinstance(x, (int, float)) for x in t):   # a segundos fijos: salta desde el principio y no se mueve

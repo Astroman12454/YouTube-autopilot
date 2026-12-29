@@ -7,7 +7,7 @@ from cutaway.engine import piece_sounds as P
 SRC = Path(__file__).resolve().parents[1] / "render" / "src"
 KIT = ("trebuchet", "fly_thing", "pilot_dog", "cloud_run", "pop_stand", "kitchen_cart", "push_cart", "bare_lot", "bell_plate", "walk_dog", "casserole", "puck_table", "two_shakers", "kitchen_door", "lap_blanket",
        "bingo_wall", "bingo_cage", "mob_scooter", "pudding_big", "lunch_fridge", "chain_sandwich", "laser_net", "lunch_bank", "vault_room", "cctv_wall", "button_pop", "lake_dock", "fold_seat", "bowl_lanes", "rods_up")
-HAND = ("ex_hoodie", "sugar_cup", "burger_tray", "ladder_hand", "beige_dish", "bingo_card", "lunch_roco", "lunch_rocco", "lunch_linda", "lunch_boss", "lunch_bitten", "lunch_lock", "pickle", "photo_camera", "fold_chair_hand", "cane", "sunday_plate")
+HAND = ("ex_hoodie", "big_fork", "sugar_cup", "burger_tray", "ladder_hand", "beige_dish", "bingo_card", "lunch_roco", "lunch_rocco", "lunch_linda", "lunch_boss", "lunch_bitten", "lunch_lock", "pickle", "photo_camera", "fold_chair_hand", "cane", "sunday_plate")
 
 
 def test_las_piezas_estan_dadas_de_alta_y_suenan():

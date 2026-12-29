@@ -4110,7 +4110,7 @@ export const COMMON_PROPS = ["match", "hammer", "salt", "screw", "steering_wheel
   "spade", "quarter",   // la moneda (26-12-2026, Props30.ts)
   "trumpet", "cup_broccoli", "lunch_broccoli", "bbq_fork", "safety_card", "glass_water", "black_book",
   "cruise_fork", "good_shampoo", "hotel_shampoo", "job_duck", "duck_trophy", "key_ring", "shoes", "shoes_pink", "plug_end", "sand_shovel", "tiny_knife", "lunch_kevin", "phone_cookies", "phone_terms", "wife_page", "last_page", "bath_brush", "whole_pizza", "soup_pot", "napkin_idea", "napkin_snot", "walker_frame", "clippers", "push_bar",
-  "ex_hoodie", "sugar_cup", "burger_tray", "ladder_hand", "beige_dish", "bingo_card", "lunch_roco", "lunch_rocco", "lunch_linda", "lunch_boss", "lunch_bitten", "lunch_lock", "pickle", "photo_camera", "fold_chair_hand", "cane", "sunday_plate"] as const;   // los del 27 y el 28-12-2026 (Props31.ts, Props32.ts)
+  "ex_hoodie", "big_fork", "sugar_cup", "burger_tray", "ladder_hand", "beige_dish", "bingo_card", "lunch_roco", "lunch_rocco", "lunch_linda", "lunch_boss", "lunch_bitten", "lunch_lock", "pickle", "photo_camera", "fold_chair_hand", "cane", "sunday_plate"] as const;   // los del 27 y el 28-12-2026 (Props31.ts, Props32.ts)
 /** Pala de pickleball (22-12-2026): mango y cara redonda con borde; cuelga de la mano y sigue al brazo. */
 function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) { const g = k.group(0, y, 0.08, parent); HG.paddle(k, g); return g;
 }
