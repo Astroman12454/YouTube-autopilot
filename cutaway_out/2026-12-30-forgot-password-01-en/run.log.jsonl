@@ -1,0 +1,15 @@
+{"ts": "2026-12-29T18:25:19", "event": "episode_valid", "episode": "2026-12-30-forgot-password-01-en", "scenes": 9, "words": 93}
+{"ts": "2026-12-29T18:25:19", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-29T18:25:19", "event": "voice_pauses", "before_s": 47.43, "after_s": 34.25, "removed_s": 13.18, "longest_gap_s": 0.46}
+{"ts": "2026-12-29T18:25:20", "event": "voice_paced", "raw_s": 47.43, "tight_s": 34.25, "tempo": 1.049, "wps": 2.85}
+{"ts": "2026-12-29T18:25:26", "event": "subtitles_forced", "match": 0.989, "words": 93}
+{"ts": "2026-12-29T18:25:26", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-29T18:25:27", "event": "timeline", "method": "forced", "duration_s": 33.53, "cuts": [2.13, 5.13, 10.33, 15.2, 18.77, 22.5, 25.93, 29.3]}
+{"ts": "2026-12-29T18:25:27", "event": "mouth", "shapes": 13, "accents": 34}
+{"ts": "2026-12-29T18:25:29", "event": "comedy_music", "ok": true, "tunes": [[0.0, "golpe"]], "stings": [[32.78333333333333, "boton"]]}
+{"ts": "2026-12-29T18:25:30", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-29T18:41:35", "event": "parts_joined", "parts": 5, "redone": [], "ok": true, "seconds": 0.7}
+{"ts": "2026-12-29T18:43:41", "event": "rehearsal", "seconds": 126.9, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 16.9}
+{"ts": "2026-12-29T18:46:44", "event": "repair", "checked": 20, "fixed": [23.67], "seconds": 309.8}
+{"ts": "2026-12-29T18:46:54", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 91, "covered": 3, "worst_db": 5.0, "now_db": 6.8}, "far": [], "echo": ["hall"]}
+{"ts": "2026-12-29T18:48:38", "event": "qa", "passed": true, "problems": [], "warnings": ["color: claridad 91 (bien: 20–84) de 5.0 a 7.5 s", "color: claridad 91 (bien: 20–84) de 29.5 a 30.5 s", "color: quemado % 34 (bien: 0–24) de 0.0 a 2.0 s", "color: quemado % 90 (bien: 0–24) de 4.5 a 9.0 s", "color: quemado % 90 (bien: 0–24) de 29.5 a 33.5 s", "color: color 3 (bien: 12–99) de 5.0 a 7.5 s", "color: color 3 (bien: 12–99) de 29.5 a 30.5 s"], "motion": {"any_moving_pct": 88.6, "local_moving_pct": 88.0, "dead_pct": 11.4, "longest_dead_s": 0.8, "moving_area_pct": 13.7, "composition_change_s": 2.09, "hard_cuts": 6}, "color": {"claridad": 60.1, "contraste": 21.1, "negro %": 1.7, "quemado %": 1.6, "color": 22.2, "sombra": 9.8}, "duration_s": 33.53, "lufs": -14.1, "size_mb": 17.4, "flashes": [], "redrawn": [23.67]}

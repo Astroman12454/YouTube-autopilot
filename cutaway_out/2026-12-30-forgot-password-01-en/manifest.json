@@ -1,0 +1,105 @@
+{
+  "episode_id": "2026-12-30-forgot-password-01-en",
+  "title": "When You Forget Your Password",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.989,
+  "duration_s": 33.53,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.13
+    },
+    {
+      "id": "s2",
+      "start_s": 2.13,
+      "seconds": 3.0
+    },
+    {
+      "id": "s3",
+      "start_s": 5.13,
+      "seconds": 5.2
+    },
+    {
+      "id": "s4",
+      "start_s": 10.33,
+      "seconds": 4.87
+    },
+    {
+      "id": "s5",
+      "start_s": 15.2,
+      "seconds": 3.57
+    },
+    {
+      "id": "s6",
+      "start_s": 18.77,
+      "seconds": 3.73
+    },
+    {
+      "id": "s7",
+      "start_s": 22.5,
+      "seconds": 3.43
+    },
+    {
+      "id": "s8",
+      "start_s": 25.93,
+      "seconds": 3.37
+    },
+    {
+      "id": "s9",
+      "start_s": 29.3,
+      "seconds": 4.23
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.98,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: claridad 91 (bien: 20–84) de 5.0 a 7.5 s",
+      "color: claridad 91 (bien: 20–84) de 29.5 a 30.5 s",
+      "color: quemado % 34 (bien: 0–24) de 0.0 a 2.0 s",
+      "color: quemado % 90 (bien: 0–24) de 4.5 a 9.0 s",
+      "color: quemado % 90 (bien: 0–24) de 29.5 a 33.5 s",
+      "color: color 3 (bien: 12–99) de 5.0 a 7.5 s",
+      "color: color 3 (bien: 12–99) de 29.5 a 30.5 s"
+    ],
+    "motion": {
+      "any_moving_pct": 88.6,
+      "local_moving_pct": 88.0,
+      "dead_pct": 11.4,
+      "longest_dead_s": 0.8,
+      "moving_area_pct": 13.7,
+      "composition_change_s": 2.09,
+      "hard_cuts": 6
+    },
+    "color": {
+      "claridad": 60.1,
+      "contraste": 21.1,
+      "negro %": 1.7,
+      "quemado %": 1.6,
+      "color": 22.2,
+      "sombra": 9.8
+    },
+    "duration_s": 33.53,
+    "lufs": -14.1,
+    "size_mb": 17.4,
+    "flashes": [],
+    "redrawn": [
+      23.67
+    ]
+  },
+  "commit": "3e3b9d27907a2e399609cce5cf2249327f7edaf4",
+  "audio_sync": {
+    "cuts": 8,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 70
+  }
+}
