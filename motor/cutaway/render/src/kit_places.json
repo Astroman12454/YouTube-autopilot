@@ -166819,6 +166819,68 @@
    "wall": "#5a6a8a",
    "floor": "#6a4a3a",
    "windows": false,
+   "name": "ddtyping",
+   "desc": "close-up: he types on his phone on the couch with his tongue out, very concentrated, he presses one letter at a time, in the living room",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#4f8f8a",
+      "w": 2.3
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.55,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "evil",
+        "prop": "smartphone"
+       }
+      ],
+      "state": "drunk"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 3.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a6a8a",
+   "floor": "#6a4a3a",
+   "windows": false,
    "name": "ddtype",
    "desc": "the phone: he answers CAN'T, I'M DEAD, and the boss writes OH NO, WHEN IS THE FUNERAL?, in the living room",
    "props": [
@@ -170312,7 +170374,8 @@
      0.22,
      0,
      {
-      "y": 1.03
+      "y": 1.03,
+      "at": 0.56
      }
     ],
     [

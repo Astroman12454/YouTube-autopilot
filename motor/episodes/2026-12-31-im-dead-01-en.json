@@ -120,7 +120,7 @@
    "hard_cut": true,
    "visual": {
     "kind": "info",
-    "bg": "toon_ddtype",
+    "bg": "toon_ddtyping",
     "transition": "cut",
     "beats": [
      {
@@ -136,6 +136,23 @@
        }
       ],
       "on": "So you type",
+      "bg": "toon_ddtyping",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "can't",
       "bg": "toon_ddtype",
       "insert": "plano",
       "nudge": false,

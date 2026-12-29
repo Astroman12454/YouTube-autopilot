@@ -2249,7 +2249,7 @@ export const PROPS: Record<string, PropFn> = {
   dm_phone(A, k, x, z, ry, o) { PM32.dmPhone(k, own(k, x, z, ry, o), o); void A; },
   jewel_box(A, k, x, z, ry, o) { PM32.jewelBox(k, own(k, x, z, ry, o), o); void A; },
   chapel_doors(A, k, x, z, ry, o) { PM32.chapelDoors(k, own(k, x, z, ry, o), o); void A; },
-  wrist_watch(A, k, x, z, ry, o) { PM32.wristWatch(k, own(k, x, z, ry, o)); void A; },
+  wrist_watch(A, k, x, z, ry, o) { PM32.wristWatch(k, own(k, x, z, ry, o), o); void A; },
   bed_top(A, k, x, z, ry, o) { PM32.bedTop(k, own(k, x, z, ry, o), o); void A; },
   phone_guest(A, k, x, z, ry, o) { PM32.phoneGuest(k, own(k, x, z, ry, o), o); void A; },
   dog_phone(A, k, x, z, ry, o) { PM32.dogPhone(k, own(k, x, z, ry, o), o); void A; },
