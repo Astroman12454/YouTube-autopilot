@@ -1,0 +1,894 @@
+{
+ "episode_id": "2026-12-30-not-dating-01-en",
+ "title": "When You're Not Dating, But You Have Her Key",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "porche",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "rollete casual (Luis: «también puede ser con novia o con rollete casual»): no estamos saliendo, pero tenemos perro",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "everyone",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "You two aren't dating. She said it. You said it. It's casual.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ndcasual",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU'RE NOT DATING.",
+      "hi": "YOU HAVE HER KEY.",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You two",
+      "bg": "toon_ndcasual",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "dating"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She said",
+      "bg": "toon_ndshe",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You said",
+      "bg": "toon_ndhe",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's casual",
+      "bg": "toon_ndfist",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s02",
+   "narration": "It's so casual, you've got a key. And a drawer. And her grandma knits you a sweater. It matches hers.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ndkey",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's so",
+      "bg": "toon_ndkey",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "key"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And a",
+      "bg": "toon_nddrawer",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "drawer"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And her grandma",
+      "bg": "toon_ndknit",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sweater"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It matches",
+      "bg": "toon_ndmatch",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s03",
+   "narration": "So, what are you two? Nothing! We're just hanging out.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ndask",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So",
+      "bg": "toon_ndask",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "what"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Nothing",
+      "bg": "toon_ndnothing",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hanging"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "grandma",
+     "text": "So, what are you two?"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Month four. You buy a couch. Casually. Then you get a dog. He's got both your last names.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ndcouch",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Month",
+      "bg": "toon_ndcouch",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "couch"
+      ],
+      "tag": "MONTH 4"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Casually",
+      "bg": "toon_ndcas",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "tag": "MONTH 4"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_nddog",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "dog"
+      ],
+      "hit": true,
+      "tag": "MONTH 4"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He's got",
+      "bg": "toon_ndtag",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "tag": "MONTH 4"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "narration": "Month nine. You're at the bank. You're buying a house. And how do you two know each other? From around.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ndbank",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Month",
+      "bg": "toon_ndbank",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bank"
+      ],
+      "tag": "MONTH 9"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're buying",
+      "bg": "toon_ndhouse",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "house"
+      ],
+      "hit": true,
+      "tag": "MONTH 9"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And how",
+      "bg": "toon_ndhow",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "each"
+      ],
+      "hit": true,
+      "tag": "MONTH 9"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "From around",
+      "bg": "toon_ndaround",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "around"
+      ],
+      "hit": true,
+      "tag": "MONTH 9"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "boss",
+     "text": "And how do you two know each other?"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Then there's a cake. And a priest. And two hundred people. You look at her. You say, so, are we, like, a thing?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ndcake",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_ndcake",
+      "insert": "plano",
+      "nudge": false,
+      "shows": "wedding"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And a",
+      "bg": "toon_ndpriest",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "shows": "wedding"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And two",
+      "bg": "toon_nd200",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "people"
+      ],
+      "hit": true,
+      "shows": "wedding"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You look",
+      "bg": "toon_ndaltar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "her"
+      ],
+      "shows": "wedding"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say",
+      "bg": "toon_ndthing",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "thing"
+      ],
+      "hit": true,
+      "shows": "wedding"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s07",
+   "narration": "Let's not rush it.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ndrush",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Let's",
+      "bg": "toon_ndrush",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "rush"
+      ],
+      "shows": "wedding"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "Let's not rush it."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Fifty years later. Two rocking chairs. And your grandkid says, grandma, who's that guy?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ndrock",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Fifty",
+      "bg": "toon_ndrock",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "chairs"
+      ],
+      "tag": "50 YEARS LATER",
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And your",
+      "bg": "toon_ndkid",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "who's"
+      ],
+      "hit": true,
+      "tag": "50 YEARS LATER",
+      "time_of_day": "sunset"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "narration": "Him? Just a guy I'm seeing.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ndhim",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Him",
+      "bg": "toon_ndhim",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "guy"
+      ],
+      "tag": "50 YEARS LATER",
+      "time_of_day": "sunset"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "Him? Just a guy I'm seeing."
+    }
+   ]
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "«How do you two know each other?» «From around.»; ¿cuánto lleváis «sin estar saliendo»?; mándaselo",
+ "end_hold": 1.4,
+ "prueba": true,
+ "lane": "test",
+ "nets": [
+  "instagram"
+ ]
+}

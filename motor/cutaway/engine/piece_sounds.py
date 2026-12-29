@@ -328,6 +328,14 @@ def bark(seed):
     return _norm(x)
 
 
+def squeak(seed):
+    """Patito de goma: aprietas (sube) y sueltas (baja), con aire (30-12-2026)."""
+    r = np.random.default_rng(seed); k = r.uniform(0.85, 1.25); x = np.zeros(int(0.3 * SR))
+    for a, d, f0, f1, v in ((0.0, 0.1, 900, 1500, 1.0), (0.13, 0.12, 1350, 820, 0.7)):
+        t = _t(d); f = k * (f0 + (f1 - f0) * t / d); ph = 2 * np.pi * np.cumsum(f) / SR; _add(x, (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.25 * np.sin(3 * ph)) * np.sin(np.pi * t / d) ** 0.6 * v, a)
+    return _norm(x)
+
+
 def boing(seed):
     from .sfx2 import boing as b
     return _norm(b(seed))
@@ -664,7 +672,7 @@ def meow(seed):
     return _norm(_voice(f, [(900 + 500, 400, 1.0), (2600, 600, 0.5)], 12, 0.1, seed) * np.sin(np.pi * u) ** 0.6)
 
 
-HIT_SYNTH["meow"] = meow; TAKES["meow"] = ([("meow", 0, 1.0)], [])
+HIT_SYNTH["squeak"] = squeak; HIT_SYNTH["meow"] = meow; TAKES["meow"] = ([("meow", 0, 1.0)], [])
 HIT_SYNTH["knock"] = lambda s: _norm(np.concatenate([S.knock(s), np.zeros(int(0.05 * SR)), S.knock(s + 1)]))
 def _short(x: np.ndarray, dur: float, out: float = 0.6) -> np.ndarray:
     n = int(dur * SR); m = int(out * SR); y = x[:n].copy(); y[-m:] *= np.linspace(1, 0, min(m, len(y))) if len(x) > n else 1.0; return y
@@ -1137,6 +1145,41 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
         return [("clunk", max(0.0, float(q[0])), 0.6) for p, q in zip(g("shut") or [], (g("shut") or [])[1:]) if q[1] < p[1]] if isinstance(g("shut"), list) else []
     if kind == "glow_door":
         return [("sparkle", 0.1, 0.5), ("bells", 0.15, 0.3)]
+    # vídeos de ex, borracho y fumado (30-12-2026, Pieces34.ts)
+    if kind == "avo_bin":
+        t0 = max(0.0, f("shake", 0.0)); return [] if g("shake") is None else [("flop", t0 + 0.13 * i, 0.42) for i in range(min(14, 3 + int(f("T", 1.0) / 0.13)))]
+    if kind == "pea_freezer":
+        return [("static", 0.0, 0.05, None)]
+    if kind == "grocery_cart":
+        return [("roll_cart", 0.0, 0.3, None)]
+    if kind == "cereal_box":
+        return [("pop", 0.05, 0.45), ("sparkle", 0.2, 0.4)]
+    if kind == "dog_tag":
+        return [("ding", 0.05, 0.3), ("clink", 0.12, 0.3)]
+    if kind == "wedding_cake":
+        return [("bells", 0.05, 0.3)]
+    if kind == "rocker":
+        return [("creak", 0.4, 0.14), ("creak", 1.5, 0.12)]
+    if kind == "shop_app":
+        return [x for t in (g("press") or []) if isinstance(t, (int, float)) and t >= 0 for x in (("pop", float(t), 0.5), ("cash", float(t) + 0.08, 0.42))]
+    if kind == "duck_sea":
+        return [("squeak", max(0.0, t) + 0.13 * i, 0.36) for t in grows("rise")[:1] for i in range(9)] or [("squeak", 0.3, 0.3), ("squeak", 1.0, 0.24)]
+    if kind == "couch_horse":
+        return [("typing", 0.1, 0.35)] + ([("hic", 0.7, 0.55), ("snort", 1.6, 0.4)] if g("drunk") else [])
+    if kind == "photo_post":
+        return [("pop", max(0.0, f("like", 0.0)), 0.6), ("ding", max(0.0, f("like", 0.0)) + 0.06, 0.45)] if f("like", -9.0) > -1 else []
+    if kind == "truck_feed":
+        return [("rattle", max(0.0, f("run", 0.0)), 0.4, f("run", 0.0) + f("T", 1.6)), ("ding", f("run", 0.0) + f("T", 1.6), 0.4)] if f("run", 0.0) > -1 else []
+    if kind == "white_board":
+        return [("scribble", max(0.0, float(t)), 0.4) for t in (g("t") or []) if isinstance(t, (int, float)) and 0 <= t < 60]
+    if kind == "thumb_xray":
+        return ([("zap", f("on", 0.0), 0.3)] if -1 < f("on", -9.0) < 60 else []) + ([("thud", f("label", 99.0), 0.6)] if f("label", 99.0) < 60 else [])
+    if kind == "heart_button":
+        return [("clunk", max(0.0, f("press", 0.0)), 0.8), ("quake", max(0.0, f("press", 0.0)) + 0.05, 0.4)] if g("press") is not None else []
+    if kind == "typing_screen":
+        m = g("msg"); return [("ding", max(0.0, float(m.get("t", 0))), 0.6)] if m else [("typing", 0.2, 0.3)]
+    if kind == "mop_bucket":
+        return [("splash", 0.3, 0.3), ("splash", 1.1, 0.26)]
     if kind == "dm_phone":
         out = []
         for m in (g("msgs") or []):

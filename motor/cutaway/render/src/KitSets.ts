@@ -60,6 +60,7 @@ import * as PM30 from "./Pieces30";
 import * as PM31 from "./Pieces31";
 import * as PM32 from "./Pieces32";
 import * as PM33 from "./Pieces33";
+import * as PM34 from "./Pieces34";
 import { buildSeat } from "./Seats";
 import { stunt } from "./Stunts";
 import { menuBoard, menuFor, menuSize } from "./Boards";
@@ -2256,6 +2257,27 @@ export const PROPS: Record<string, PropFn> = {
   dog_phone(A, k, x, z, ry, o) { PM32.dogPhone(k, own(k, x, z, ry, o), o); void A; },
   bone_bit(A, k, x, z, ry, o) { PM32.boneBit(k, own(k, x, z, ry, o), o); void A; },
   black_out(A, k, x, z, ry, o) { PM32.blackOut(k, own(k, x, z, ry, o), o); void A; },
+  grocery_cart(A, k, x, z, ry, o) { PM34.groceryCart(k, own(k, x, z, ry, o), o); void A; },
+  facade4(A, k, x, z, ry, o) { PM34.facade4(k, own(k, x, z, ry, o), o); void A; },
+  drunk_note(A, k, x, z, ry, o) { PM34.drunkNote(k, own(k, x, z, ry, o), o); void A; },
+  big_photo(A, k, x, z, ry, o) { PM34.bigPhoto(k, own(k, x, z, ry, o), o); void A; },
+  avo_bin(A, k, x, z, ry, o) { PM34.avoBin(k, own(k, x, z, ry, o), o); void A; },
+  pea_freezer(A, k, x, z, ry, o) { PM34.peaFreezer(k, own(k, x, z, ry, o), o); void A; },
+  cereal_box(A, k, x, z, ry, o) { PM34.cerealBox(k, own(k, x, z, ry, o), o); void A; },
+  mop_bucket(A, k, x, z, ry, o) { PM34.mopBucket(k, own(k, x, z, ry, o), o); void A; },
+  dog_tag(A, k, x, z, ry, o) { PM34.dogTag(k, own(k, x, z, ry, o), o); void A; },
+  wedding_cake(A, k, x, z, ry, o) { PM34.weddingCake(k, own(k, x, z, ry, o), o); void A; },
+  rocker(A, k, x, z, ry, o) { PM34.rocker(k, own(k, x, z, ry, o), o); void A; },
+  shop_app(A, k, x, z, ry, o) { PM34.shopApp(k, own(k, x, z, ry, o), o); void A; },
+  kayak(A, k, x, z, ry, o) { PM34.kayak(k, own(k, x, z, ry, o), o); void A; },
+  duck_sea(A, k, x, z, ry, o) { PM34.duckSea(k, own(k, x, z, ry, o), o); void A; },
+  couch_horse(A, k, x, z, ry, o) { PM34.couchHorse(k, own(k, x, z, ry, o), o); void A; },
+  photo_post(A, k, x, z, ry, o) { PM34.photoPost(k, own(k, x, z, ry, o), o); void A; },
+  truck_feed(A, k, x, z, ry, o) { PM34.truckFeed(k, own(k, x, z, ry, o), o); void A; },
+  white_board(A, k, x, z, ry, o) { PM34.whiteBoard(k, own(k, x, z, ry, o), o); void A; },
+  thumb_xray(A, k, x, z, ry, o) { PM34.thumbXray(k, own(k, x, z, ry, o), o); void A; },
+  heart_button(A, k, x, z, ry, o) { PM34.heartButton(k, own(k, x, z, ry, o), o); void A; },
+  typing_screen(A, k, x, z, ry, o) { PM34.typingScreen(k, own(k, x, z, ry, o), o); void A; },
   thermo_big(A, k, x, z, ry, o) { PM33.thermoBig(k, own(k, x, z, ry, o), o); void A; },
   wall_prints(A, k, x, z, ry, o) { PM33.wallPrints(k, own(k, x, z, ry, o), o); void A; },
   sweater_pile(A, k, x, z, ry, o) { PM33.sweaterPile(k, own(k, x, z, ry, o), o); void A; },

@@ -1,0 +1,814 @@
+{
+ "episode_id": "2026-12-30-drunk-shopping-01-en",
+ "title": "When Your Drunk Self Goes Online Shopping",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "puntillas",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "tema borracho (el que más se ve) con algo que le ha pasado a todo el mundo: comprar por internet de madrugada",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "everyone",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "You're hammered. It's two in the morning. And you open the shopping app. With one eye.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dscouch",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU SHOP",
+      "hi": "WHILE HAMMERED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're hammered",
+      "bg": "toon_dscouch",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hammered"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's two",
+      "bg": "toon_dsclock",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you open",
+      "bg": "toon_dsapp",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "app"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "With",
+      "bg": "toon_dseye",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "seen": {
+    "shopping": "shop_app",
+    "hammered": "can_pyramid"
+   }
+  },
+  {
+   "id": "s02",
+   "narration": "You wake up. You don't remember a thing. And the doorbell rings.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dswake",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You wake",
+      "bg": "toon_dswake",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wake"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You don't",
+      "bg": "toon_dsblank",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And the",
+      "bg": "toon_dsring",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "rings"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s03",
+   "narration": "Day one. A kayak. You live on the fourth floor.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dskayak",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Day",
+      "bg": "toon_dskayak",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "kayak"
+      ],
+      "tag": "DAY 1"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You live",
+      "bg": "toon_dsfourth",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "fourth"
+      ],
+      "hit": true,
+      "tag": "DAY 1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "narration": "Day two. Four hundred rubber ducks. You don't have a tub.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dsducks",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Day",
+      "bg": "toon_dsducks",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "ducks"
+      ],
+      "tag": "DAY 2"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You don't",
+      "bg": "toon_dstub",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "tub"
+      ],
+      "hit": true,
+      "tag": "DAY 2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "narration": "Day three. A suit of armor. It fits. You measured.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dsarmor",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Day",
+      "bg": "toon_dsarmor",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "armor"
+      ],
+      "tag": "DAY 3"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It fits",
+      "bg": "toon_dsfits",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "tag": "DAY 3"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You measured",
+      "bg": "toon_dsmeasure",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "measured"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s06",
+   "narration": "There's a note in the box. It's from you. It says, you're gonna love Thursday.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dsnote",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There's",
+      "bg": "toon_dsnote",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "note"
+      ],
+      "tag": "DAY 3"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's from",
+      "bg": "toon_dsfrom",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "love"
+      ],
+      "hit": true,
+      "tag": "DAY 3"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Thursday",
+      "bg": "toon_dsfear",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "tag": "DAY 3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s07",
+   "narration": "Thursday. It's a horse. His name's Dennis. No returns.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dshorse",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Thursday",
+      "bg": "toon_dshorse",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "horse"
+      ],
+      "tag": "THURSDAY"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "His",
+      "bg": "toon_dsdennis",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Dennis"
+      ],
+      "hit": true,
+      "tag": "THURSDAY"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "No",
+      "bg": "toon_dsreturns",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "stamp": "NO RETURNS",
+      "tag": "THURSDAY"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "narration": "So that's it. You quit drinking. You delete the app. You put your phone in the freezer.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dsquit",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So that's",
+      "bg": "toon_dsquit",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "quit"
+      ],
+      "tag": "THURSDAY"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You delete",
+      "bg": "toon_dsdelete",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "app"
+      ],
+      "hit": true,
+      "tag": "THURSDAY"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You put",
+      "bg": "toon_dsfreezer",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "freezer"
+      ],
+      "hit": true,
+      "tag": "THURSDAY"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "narration": "Day nine. The doorbell rings. But you didn't order anything. You swear.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dsnine",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Day",
+      "bg": "toon_dsnine",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "rings"
+      ],
+      "tag": "DAY 9"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But",
+      "bg": "toon_dsnot",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "order"
+      ],
+      "hit": true,
+      "tag": "DAY 9"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You swear",
+      "bg": "toon_dsswear",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "tag": "DAY 9"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "So you look at the couch. Dennis has your phone. And Dennis is hammered.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dslook",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_dslook",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "couch"
+      ],
+      "tag": "DAY 9",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Dennis has",
+      "bg": "toon_dsphone",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "phone"
+      ],
+      "hit": true,
+      "tag": "DAY 9",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And Dennis",
+      "bg": "toon_dshammered",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hammered"
+      ],
+      "hit": true,
+      "tag": "DAY 9",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿qué es lo más raro que has comprado borracho?; la nota que se dejó a sí mismo; «No returns.»",
+ "end_hold": 1.4,
+ "prueba": true,
+ "lane": "test"
+}
