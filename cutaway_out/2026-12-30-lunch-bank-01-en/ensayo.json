@@ -1,0 +1,29 @@
+{
+ "camera": {
+  "frames": 2092,
+  "still_pct": 21.0,
+  "longest_still_s": 1.9,
+  "longest_still_at": 1542,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 1.02
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   1326,
+   1,
+   "boss",
+   "derecho",
+   "otro",
+   2.5
+  ]
+ ],
+ "warnings": []
+}

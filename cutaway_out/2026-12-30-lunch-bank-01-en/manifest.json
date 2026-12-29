@@ -1,0 +1,117 @@
+{
+  "episode_id": "2026-12-30-lunch-bank-01-en",
+  "title": "Someone At Work Keeps Eating Your Lunch",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 69.73,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 7.7
+    },
+    {
+      "id": "s2",
+      "start_s": 7.7,
+      "seconds": 3.63
+    },
+    {
+      "id": "s3",
+      "start_s": 11.33,
+      "seconds": 4.83
+    },
+    {
+      "id": "s4",
+      "start_s": 16.17,
+      "seconds": 5.37
+    },
+    {
+      "id": "s5",
+      "start_s": 21.53,
+      "seconds": 7.67
+    },
+    {
+      "id": "s6",
+      "start_s": 29.2,
+      "seconds": 7.47
+    },
+    {
+      "id": "s7",
+      "start_s": 36.67,
+      "seconds": 3.73
+    },
+    {
+      "id": "s8",
+      "start_s": 40.4,
+      "seconds": 7.13
+    },
+    {
+      "id": "s9",
+      "start_s": 47.53,
+      "seconds": 5.77
+    },
+    {
+      "id": "s10",
+      "start_s": 53.3,
+      "seconds": 7.73
+    },
+    {
+      "id": "s11",
+      "start_s": 61.03,
+      "seconds": 4.93
+    },
+    {
+      "id": "s12",
+      "start_s": 65.97,
+      "seconds": 3.77
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 39.77,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 18 (objetivo <= 12)",
+      "color: color 10 (bien: 12–99) de 4.5 a 5.5 s",
+      "color: color 12 (bien: 12–99) de 21.5 a 24.0 s",
+      "color: color 11 (bien: 12–99) de 25.5 a 27.5 s",
+      "color: color 9 (bien: 12–99) de 31.5 a 35.0 s",
+      "color: color 3 (bien: 12–99) de 48.5 a 51.0 s"
+    ],
+    "motion": {
+      "any_moving_pct": 89.4,
+      "local_moving_pct": 87.9,
+      "dead_pct": 10.6,
+      "longest_dead_s": 0.83,
+      "moving_area_pct": 13.4,
+      "composition_change_s": 2.58,
+      "hard_cuts": 18
+    },
+    "color": {
+      "claridad": 63.3,
+      "contraste": 22.8,
+      "negro %": 1.6,
+      "quemado %": 0.7,
+      "color": 16.5,
+      "sombra": 17.3
+    },
+    "duration_s": 69.73,
+    "lufs": -14.1,
+    "size_mb": 40.7,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "fc123fdedbde5e343c088758725fe40ecb2237ba",
+  "audio_sync": {
+    "cuts": 11,
+    "on_beat_pct": 72.7,
+    "median_offset_ms": 38
+  }
+}

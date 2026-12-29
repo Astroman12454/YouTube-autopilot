@@ -1,0 +1,16 @@
+{"ts": "2026-12-29T04:37:13", "event": "episode_valid", "episode": "2026-12-30-lunch-bank-01-en", "scenes": 12, "words": 187}
+{"ts": "2026-12-29T04:37:13", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-29T04:37:13", "event": "voice_pauses", "before_s": 91.2, "after_s": 73.63, "removed_s": 17.57, "longest_gap_s": 0.46}
+{"ts": "2026-12-29T04:37:13", "event": "voice_paced", "raw_s": 91.2, "tight_s": 73.63, "tempo": 1.1, "wps": 2.79}
+{"ts": "2026-12-29T04:37:24", "event": "subtitles_forced", "match": 1.0, "words": 187}
+{"ts": "2026-12-29T04:37:24", "event": "voice_acted", "duration_s": 67.37}
+{"ts": "2026-12-29T04:37:24", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-29T04:37:24", "event": "timeline", "method": "forced", "duration_s": 69.73, "cuts": [7.7, 11.33, 16.17, 21.53, 29.2, 36.67, 40.4, 47.53, 53.3, 61.03, 65.97]}
+{"ts": "2026-12-29T04:37:24", "event": "mouth", "shapes": 14, "accents": 68}
+{"ts": "2026-12-29T04:37:25", "event": "comedy_music", "ok": true, "tunes": [[0.0, "golpe"]], "stings": [[68.98333333333333, "boton"]]}
+{"ts": "2026-12-29T04:37:27", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-29T04:58:18", "event": "parts_joined", "parts": 8, "redone": [], "ok": true, "seconds": 1.4}
+{"ts": "2026-12-29T05:02:42", "event": "rehearsal", "seconds": 264.5, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 21.0}
+{"ts": "2026-12-29T05:04:29", "event": "repair", "checked": 20, "fixed": [], "seconds": 370.1}
+{"ts": "2026-12-29T05:04:46", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 185, "covered": 2, "worst_db": 5.6, "now_db": 7.0}, "far": [], "echo": ["hall", "small"]}
+{"ts": "2026-12-29T05:08:03", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 18 (objetivo <= 12)", "color: color 10 (bien: 12–99) de 4.5 a 5.5 s", "color: color 12 (bien: 12–99) de 21.5 a 24.0 s", "color: color 11 (bien: 12–99) de 25.5 a 27.5 s", "color: color 9 (bien: 12–99) de 31.5 a 35.0 s", "color: color 3 (bien: 12–99) de 48.5 a 51.0 s"], "motion": {"any_moving_pct": 89.4, "local_moving_pct": 87.9, "dead_pct": 10.6, "longest_dead_s": 0.83, "moving_area_pct": 13.4, "composition_change_s": 2.58, "hard_cuts": 18}, "color": {"claridad": 63.3, "contraste": 22.8, "negro %": 1.6, "quemado %": 0.7, "color": 16.5, "sombra": 17.3}, "duration_s": 69.73, "lufs": -14.1, "size_mb": 40.7, "flashes": [], "redrawn": []}
