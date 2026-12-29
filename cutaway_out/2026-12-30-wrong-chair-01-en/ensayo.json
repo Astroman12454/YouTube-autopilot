@@ -1,0 +1,44 @@
+{
+ "camera": {
+  "frames": 2127,
+  "still_pct": 8.6,
+  "longest_still_s": 2.53,
+  "longest_still_at": 73,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.62
+ },
+ "bodies": [],
+ "faces": [
+  [
+   1270,
+   27,
+   "sister#11",
+   "cortada"
+  ],
+  [
+   2015,
+   15,
+   "hero#14",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   438,
+   "THE BOSS",
+   7,
+   1.2
+  ]
+ ],
+ "veils": [],
+ "arms": [],
+ "warnings": [
+  "ensayo: sister#11, con la cara cortada 0.9 s desde 42.3 s «Then»",
+  "ensayo: hero#14, con la cara cortada 0.5 s desde 67.2 s «So»",
+  "ensayo: el letrero «THE BOSS» se corta por el borde (7 %) en 14.6 s «Nobody»"
+ ]
+}

@@ -1,0 +1,15 @@
+{"ts": "2026-12-29T14:48:04", "event": "episode_valid", "episode": "2026-12-30-wrong-chair-01-en", "scenes": 12, "words": 197}
+{"ts": "2026-12-29T14:48:04", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-29T14:48:04", "event": "voice_pauses", "before_s": 90.8, "after_s": 71.79, "removed_s": 19.02, "longest_gap_s": 0.46}
+{"ts": "2026-12-29T14:48:05", "event": "voice_paced", "raw_s": 90.8, "tight_s": 71.79, "tempo": 1.039, "wps": 2.85}
+{"ts": "2026-12-29T14:48:19", "event": "subtitles_forced", "match": 0.99, "words": 197}
+{"ts": "2026-12-29T14:48:19", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-29T14:48:20", "event": "timeline", "method": "forced", "duration_s": 70.9, "cuts": [7.13, 15.73, 20.07, 26.73, 34.9, 40.67, 47.3, 51.03, 56.57, 60.67, 66.07]}
+{"ts": "2026-12-29T14:48:20", "event": "mouth", "shapes": 14, "accents": 64}
+{"ts": "2026-12-29T14:48:21", "event": "comedy_music", "ok": true, "tunes": [[0.0, "golpe"]], "stings": [[70.15, "boton"]]}
+{"ts": "2026-12-29T14:48:26", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-29T15:04:40", "event": "parts_joined", "parts": 8, "redone": [], "ok": true, "seconds": 1.0}
+{"ts": "2026-12-29T15:08:05", "event": "rehearsal", "seconds": 205.9, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 8.6}
+{"ts": "2026-12-29T15:09:13", "event": "repair", "checked": 20, "fixed": [], "seconds": 272.9}
+{"ts": "2026-12-29T15:09:43", "event": "mixdown", "master_lufs": -14.2, "clear": {"words": 197, "covered": 5, "worst_db": 4.4, "now_db": 7.0}, "far": [], "echo": ["hall", "small"]}
+{"ts": "2026-12-29T15:12:12", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 20 (objetivo <= 12)", "color: color 10 (bien: 12–99) de 43.0 a 44.0 s", "color: color 8 (bien: 12–99) de 46.0 a 47.5 s", "ensayo: sister#11, con la cara cortada 0.9 s desde 42.3 s «Then»", "ensayo: hero#14, con la cara cortada 0.5 s desde 67.2 s «So»", "ensayo: el letrero «THE BOSS» se corta por el borde (7 %) en 14.6 s «Nobody»"], "motion": {"any_moving_pct": 88.8, "local_moving_pct": 87.8, "dead_pct": 11.2, "longest_dead_s": 0.5, "moving_area_pct": 11.8, "composition_change_s": 2.29, "hard_cuts": 20}, "color": {"claridad": 62.3, "contraste": 22.6, "negro %": 1.6, "quemado %": 0.3, "color": 20.8, "sombra": 9.5}, "duration_s": 70.9, "lufs": -14.2, "size_mb": 38.5, "flashes": [], "redrawn": []}

@@ -1,0 +1,117 @@
+{
+  "episode_id": "2026-12-30-wrong-chair-01-en",
+  "title": "POV: You're Cooked On Zaza At A Job Interview",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.99,
+  "duration_s": 70.9,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 7.13
+    },
+    {
+      "id": "s2",
+      "start_s": 7.13,
+      "seconds": 8.6
+    },
+    {
+      "id": "s3",
+      "start_s": 15.73,
+      "seconds": 4.33
+    },
+    {
+      "id": "s4",
+      "start_s": 20.07,
+      "seconds": 6.67
+    },
+    {
+      "id": "s5",
+      "start_s": 26.73,
+      "seconds": 8.17
+    },
+    {
+      "id": "s6",
+      "start_s": 34.9,
+      "seconds": 5.77
+    },
+    {
+      "id": "s7",
+      "start_s": 40.67,
+      "seconds": 6.63
+    },
+    {
+      "id": "s8",
+      "start_s": 47.3,
+      "seconds": 3.73
+    },
+    {
+      "id": "s9",
+      "start_s": 51.03,
+      "seconds": 5.53
+    },
+    {
+      "id": "s10",
+      "start_s": 56.57,
+      "seconds": 4.1
+    },
+    {
+      "id": "s11",
+      "start_s": 60.67,
+      "seconds": 5.4
+    },
+    {
+      "id": "s12",
+      "start_s": 66.07,
+      "seconds": 4.83
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 20 (objetivo <= 12)",
+      "color: color 10 (bien: 12–99) de 43.0 a 44.0 s",
+      "color: color 8 (bien: 12–99) de 46.0 a 47.5 s",
+      "ensayo: sister#11, con la cara cortada 0.9 s desde 42.3 s «Then»",
+      "ensayo: hero#14, con la cara cortada 0.5 s desde 67.2 s «So»",
+      "ensayo: el letrero «THE BOSS» se corta por el borde (7 %) en 14.6 s «Nobody»"
+    ],
+    "motion": {
+      "any_moving_pct": 88.8,
+      "local_moving_pct": 87.8,
+      "dead_pct": 11.2,
+      "longest_dead_s": 0.5,
+      "moving_area_pct": 11.8,
+      "composition_change_s": 2.29,
+      "hard_cuts": 20
+    },
+    "color": {
+      "claridad": 62.3,
+      "contraste": 22.6,
+      "negro %": 1.6,
+      "quemado %": 0.3,
+      "color": 20.8,
+      "sombra": 9.5
+    },
+    "duration_s": 70.9,
+    "lufs": -14.2,
+    "size_mb": 38.5,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "3f8975446b98ba7a073478c5488f434cf16f3b08",
+  "audio_sync": {
+    "cuts": 11,
+    "on_beat_pct": 72.7,
+    "median_offset_ms": 53
+  }
+}
