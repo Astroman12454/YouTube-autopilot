@@ -40,3 +40,14 @@ def test_la_lista_de_cambios():
     for bad in ("a", "a|facebook=2027-01-01T18:00+01:00", "a|tiktok=2027-01-01T18:00"):
         with pytest.raises(ValueError):
             M.parse(bad)
+
+
+def test_lo_viejo_se_mueve_solo_cuando_el_nuevo_ya_esta_programado():
+    """Ficha «mueve» (29-12-2026): el paso va al final del apunte, después de comprobar que la publicación salió bien, y con permiso para lanzar el flujo."""
+    from pathlib import Path
+    root = next(p for p in Path(__file__).resolve().parents if (p / ".github" / "workflows").exists())
+    f = next(x for x in (root / ".github/workflows/auto-produce.yml", root / ".github/workflows/motor-auto-produce.yml") if x.exists()); w = f.read_text(encoding="utf-8")
+    name = "motor-mover-hora.yml" if f.name.startswith("motor-") else "mover-hora.yml"
+    assert "actions: write" in w and f"gh workflow run {name} " in w and (f.parent / name).exists()
+    assert w.index("FALLÓ la programación") < w.index("auto_produce.py record") < w.index("mueve // ") and w.rstrip().endswith('"$GITHUB_STEP_SUMMARY"')
+

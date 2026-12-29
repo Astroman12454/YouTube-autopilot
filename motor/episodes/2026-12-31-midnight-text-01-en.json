@@ -1,0 +1,918 @@
+{
+ "episode_id": "2026-12-31-midnight-text-01-en",
+ "title": "What If You Text Your Ex At Midnight?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "golpe",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "tema de la ex + Nochevieja: el mensaje de medianoche; golpe para recuperar el móvil y giro con la dentista",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "question",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "You do it every New Year's. At midnight, you text your ex. So your friends take your phone.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mtparty",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "MIDNIGHT. YOU TEXT",
+      "hi": "YOUR EX",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You do",
+      "bg": "toon_mtparty",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "New"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "At midnight",
+      "bg": "toon_mtevery",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "ex"
+      ],
+      "hit": true,
+      "fx": "hearts",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So your",
+      "bg": "toon_mttake",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "take"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "figurative": [
+    "text your"
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "They put it in a safe. They put the safe in a bigger safe. And Ricky eats the key.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mtsafe",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "They put it",
+      "bg": "toon_mtsafe",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "safe"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "They put the",
+      "bg": "toon_mtbigger",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bigger"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And Ricky",
+      "bg": "toon_mtkey",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "eats"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s03",
+   "narration": "Eleven fifty. You're fine. You're so fine.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mteleven",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Eleven",
+      "bg": "toon_mteleven",
+      "insert": "plano",
+      "nudge": false,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're fine",
+      "bg": "toon_mtfine",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "fine"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're so",
+      "bg": "toon_mtsofine",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "fine"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "narration": "Eleven fifty-five. You're in the vents.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mtempty",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Eleven",
+      "bg": "toon_mtempty",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "fifty-five"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're in",
+      "bg": "toon_mtvent",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "vents"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "narration": "There's a laser. There's another laser. And there's one guard. It's your mom. Go to bed.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mtlaser",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There's a",
+      "bg": "toon_mtlaser",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "laser"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There's another",
+      "bg": "toon_mtlaser2",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "laser"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And there's one",
+      "bg": "toon_mtguard",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "guard"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's your",
+      "bg": "toon_mtmom",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mom"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Go",
+      "bg": "toon_mtbed",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bed"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mom",
+     "text": "Go to bed."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Eleven fifty-nine. You've got it. Ten. Nine. You're typing. Three. Two. One.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mtgot",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Eleven",
+      "bg": "toon_mtgot",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "got"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Ten",
+      "bg": "toon_mtball",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Nine"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're typing",
+      "bg": "toon_mttype",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "typing"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Three",
+      "bg": "toon_mtthree",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "One"
+      ],
+      "hit": true,
+      "fx": "fireworks",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s07",
+   "narration": "Happy new year, beautiful. Sent.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mtsent",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Happy",
+      "bg": "toon_mtsent",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "beautiful"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Sent",
+      "bg": "toon_mtkiss",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "fx": "fireworks"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "narration": "Three dots. Your heart stops. Who's this?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mtdots",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Three",
+      "bg": "toon_mtdots",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Who's"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Who's",
+      "bg": "toon_mtwho",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "narration": "You say, it's Rocco. And your phone rings. Rocco, it's your dentist. You've been texting your dentist. For four years.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mtrocco",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say",
+      "bg": "toon_mtrocco",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Rocco"
+      ],
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And your",
+      "bg": "toon_mtrings",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "rings"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Rocco",
+      "bg": "toon_mtdentist",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "dentist"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You've been",
+      "bg": "toon_mtface",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "four"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "doctor",
+     "text": "Rocco, it's your dentist."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "She's got them all framed.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mtframes",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She's got",
+      "bg": "toon_mtframes",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "framed"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Same time next year?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mtsame",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Same",
+      "bg": "toon_mtsame",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "year"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "doctor",
+     "text": "Same time next year?"
+    }
+   ]
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿a quién le escribes tú a medianoche?; la madre de guardia; «Same time next year?»",
+ "end_hold": 1.4
+}

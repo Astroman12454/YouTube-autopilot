@@ -189011,10 +189011,10 @@
       "seq": [
        {
         "t": 0,
-        "pose": "cheek",
+        "pose": "pat",
         "mood": "confused",
         "pair": -1,
-        "gap": 0.75
+        "gap": 0.8
        }
       ],
       "dress": {
@@ -189315,7 +189315,7 @@
        [
         "clock",
         0,
-        3.0,
+        3.25,
         1.1,
         1.1,
         0,
@@ -189324,6 +189324,15 @@
         }
        ]
       ]
+     }
+    ],
+    [
+     "aisle_wall",
+     0,
+     -2.4,
+     0,
+     {
+      "seed": 5
      }
     ],
     [
@@ -189367,15 +189376,15 @@
      0,
      {
       "focus": true,
-      "y": 2.0,
+      "y": 1.85,
       "pitch": -0.02,
-      "d": 5.6,
+      "d": 5.8,
       "depth": 90,
       "via": [
        [
         0.9,
         {
-         "d": 5.0
+         "d": 5.2
         }
        ]
       ]
@@ -190250,7 +190259,7 @@
       "seq": [
        {
         "t": 0,
-        "pose": "stand",
+        "pose": "salute",
         "mood": "smug"
        }
       ],
@@ -190798,8 +190807,12 @@
        {
         "t": 0,
         "pose": "stand",
-        "mood": "love",
-        "prop": "mop"
+        "mood": "love"
+       },
+       {
+        "t": 0.5,
+        "pose": "wave",
+        "mood": "love"
        }
       ],
       "pj": "#7fc4f2",
@@ -192899,15 +192912,15 @@
      0,
      {
       "focus": true,
-      "y": 1.25,
+      "y": 1.55,
       "pitch": 0.05,
-      "d": 4.8,
+      "d": 5.4,
       "depth": 90,
       "via": [
        [
         0.8,
         {
-         "d": 4.2
+         "d": 4.8
         }
        ]
       ]
@@ -194923,7 +194936,7 @@
      0,
      0,
      {
-      "y": 1.6
+      "y": 1.86
      }
     ],
     [
@@ -194933,15 +194946,15 @@
      0,
      {
       "focus": true,
-      "y": 1.55,
+      "y": 1.6,
       "pitch": 0.0,
-      "d": 4.2,
+      "d": 5.0,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 3.6
+         "d": 4.5
         }
        ]
       ]
@@ -195314,7 +195327,7 @@
        },
        {
         "t": "m0-.1",
-        "pose": "touch",
+        "pose": "hold_up",
         "mood": "angry",
         "prop": "smartphone"
        }
@@ -195973,7 +195986,7 @@
      0,
      {
       "w": 3.0,
-      "c": "#7a4a6a",
+      "c": "#e0404a",
       "bare": 1
      }
     ],
@@ -196082,7 +196095,7 @@
      0,
      {
       "w": 3.0,
-      "c": "#7a4a6a",
+      "c": "#e0404a",
       "bare": 1
      }
     ],
@@ -196209,7 +196222,7 @@
      0,
      {
       "w": 3.0,
-      "c": "#7a4a6a",
+      "c": "#e0404a",
       "bare": 1
      }
     ],
@@ -196319,7 +196332,7 @@
      0,
      {
       "w": 3.0,
-      "c": "#7a4a6a",
+      "c": "#e0404a",
       "bare": 1
      }
     ],
@@ -196438,7 +196451,7 @@
      0,
      {
       "w": 3.0,
-      "c": "#7a4a6a",
+      "c": "#e0404a",
       "bare": 1
      }
     ],
@@ -196551,7 +196564,7 @@
      0,
      {
       "w": 3.0,
-      "c": "#7a4a6a",
+      "c": "#e0404a",
       "bare": 1
      }
     ],
@@ -196664,7 +196677,7 @@
      0,
      {
       "w": 3.0,
-      "c": "#7a4a6a",
+      "c": "#e0404a",
       "bare": 1
      }
     ],
@@ -196811,7 +196824,7 @@
      0,
      {
       "w": 3.0,
-      "c": "#7a4a6a",
+      "c": "#e0404a",
       "bare": 1
      }
     ],
@@ -196924,7 +196937,7 @@
      0,
      {
       "w": 3.0,
-      "c": "#7a4a6a",
+      "c": "#e0404a",
       "bare": 1
      }
     ],
@@ -197066,7 +197079,7 @@
      0,
      {
       "w": 3.0,
-      "c": "#7a4a6a",
+      "c": "#e0404a",
       "bare": 1
      }
     ],
@@ -197176,7 +197189,7 @@
      0,
      {
       "w": 3.0,
-      "c": "#7a4a6a",
+      "c": "#e0404a",
       "bare": 1
      }
     ],
@@ -197326,7 +197339,7 @@
      0,
      {
       "w": 3.0,
-      "c": "#7a4a6a",
+      "c": "#e0404a",
       "bare": 1
      }
     ],
@@ -197451,7 +197464,7 @@
      0,
      {
       "w": 3.0,
-      "c": "#7a4a6a",
+      "c": "#e0404a",
       "bare": 1
      }
     ],
@@ -197705,7 +197718,7 @@
      0,
      {
       "w": 3.0,
-      "c": "#7a4a6a",
+      "c": "#e0404a",
       "bare": 1
      }
     ],
@@ -197875,7 +197888,7 @@
      0,
      {
       "w": 3.0,
-      "c": "#7a4a6a",
+      "c": "#e0404a",
       "bare": 1
      }
     ],
@@ -198102,7 +198115,7 @@
      0,
      {
       "w": 3.0,
-      "c": "#7a4a6a",
+      "c": "#e0404a",
       "bare": 1
      }
     ],
@@ -198308,7 +198321,7 @@
      0,
      {
       "w": 3.0,
-      "c": "#7a4a6a",
+      "c": "#e0404a",
       "bare": 1
      }
     ],
@@ -199204,7 +199217,7 @@
      0,
      {
       "y": 1.86,
-      "like": -9,
+      "like": 99,
       "date": "JULY 2014"
      }
     ],
@@ -199685,7 +199698,7 @@
    "props": [
     [
      "white_board",
-     0,
+     0.2,
      -1.75,
      0,
      {
@@ -199702,7 +199715,7 @@
     ],
     [
      "actor",
-     -0.95,
+     -1.02,
      -0.35,
      0.45,
      {
@@ -199721,20 +199734,20 @@
     ],
     [
      "plano",
-     -0.02,
+     0.02,
      -1.0,
      0,
      {
       "focus": true,
       "y": 1.6,
       "pitch": 0.02,
-      "d": 6.9,
+      "d": 7.2,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 6.4
+         "d": 6.8
         }
        ]
       ]
@@ -200814,16 +200827,16 @@
     ],
     [
      "heart_button",
-     0,
-     0.2,
+     0.42,
+     0.1,
      0,
      {}
     ],
     [
      "actor",
-     0,
-     -0.62,
-     0,
+     -0.48,
+     -0.05,
+     0.75,
      {
       "who": "hero",
       "keep": true,
@@ -200831,11 +200844,16 @@
       "seq": [
        {
         "t": 0,
-        "pose": "touch",
+        "pose": "give",
+        "mood": "scared"
+       },
+       {
+        "t": 0.6,
+        "pose": "point",
         "mood": "scared"
        }
       ],
-      "y": 0.42,
+      "y": 0.0,
       "pj": "#6ab0f0"
      }
     ],
@@ -201239,7 +201257,7 @@
       "seq": [
        {
         "t": 0,
-        "pose": "touch",
+        "pose": "stand",
         "mood": "confused",
         "prop": "smartphone",
         "talk": true
@@ -201577,6 +201595,19 @@
         "m0",
         {
          "d": 4.0
+        }
+       ],
+       [
+        "m0+1.3",
+        {
+         "d": 3.8
+        }
+       ],
+       [
+        "m0+3.4",
+        {
+         "d": 3.45,
+         "y": 1.86
         }
        ]
       ]
@@ -202182,7 +202213,7 @@
      0,
      0,
      {
-      "y": 1.55
+      "y": 1.85
      }
     ],
     [
@@ -202194,13 +202225,13 @@
       "focus": true,
       "y": 1.55,
       "pitch": 0.0,
-      "d": 3.9,
+      "d": 4.8,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 3.3
+         "d": 4.2
         }
        ]
       ]
@@ -203353,7 +203384,7 @@
      0.05,
      0,
      {
-      "y": 1.5,
+      "y": 1.55,
       "n": "6",
       "at": "m0"
      }
@@ -203375,7 +203406,7 @@
      0.05,
      0,
      {
-      "y": 1.5,
+      "y": 1.55,
       "n": "7",
       "at": "m2"
      }
@@ -204125,6 +204156,18 @@
         {
          "d": 6.6
         }
+       ],
+       [
+        "m0+1.2",
+        {
+         "d": 6.1
+        }
+       ],
+       [
+        "m0+3.2",
+        {
+         "d": 5.7
+        }
        ]
       ]
      }
@@ -204435,8 +204478,7 @@
         "pose": "point",
         "mood": "smug"
        }
-      ],
-      "y": 0.1
+      ]
      }
     ],
     [
@@ -204668,8 +204710,7 @@
         "pose": "cross_arms",
         "mood": "smug"
        }
-      ],
-      "y": 0.1
+      ]
      }
     ],
     [
@@ -204763,8 +204804,7 @@
         "pose": "cross_arms",
         "mood": "smug"
        }
-      ],
-      "y": 0.12
+      ]
      }
     ],
     [
@@ -204831,8 +204871,7 @@
         "mood": "smug",
         "prop": "cash"
        }
-      ],
-      "y": 0.12
+      ]
      }
     ],
     [
@@ -204918,17 +204957,16 @@
         "pose": "hold_up",
         "mood": "happy"
        }
-      ],
-      "y": 0.12
+      ]
      }
     ],
     [
      "big_watch",
-     0.84,
-     -0.3,
+     0.74,
+     -0.2,
      0,
      {
-      "y": 1.38
+      "y": 1.2
      }
     ],
     [
@@ -205450,8 +205488,7 @@
         "pose": "stand",
         "mood": "neutral"
        }
-      ],
-      "y": 0.1
+      ]
      }
     ],
     [
@@ -205488,13 +205525,13 @@
       "focus": true,
       "y": 1.35,
       "pitch": 0.06,
-      "d": 6.4,
+      "d": 7.0,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 5.9
+         "d": 6.5
         }
        ]
       ]
@@ -205686,8 +205723,7 @@
         "mood": "sad",
         "talk": true
        }
-      ],
-      "y": 0.12
+      ]
      }
     ],
     [
@@ -206121,8 +206157,7 @@
         "prop": "big_fork",
         "talk": true
        }
-      ],
-      "y": 0.1
+      ]
      }
     ],
     [
@@ -206485,8 +206520,7 @@
         "pose": "cross_arms",
         "mood": "smug"
        }
-      ],
-      "y": 0.12
+      ]
      }
     ],
     [
@@ -206550,6 +206584,4161 @@
       "y": 1.35,
       "pitch": 0.06,
       "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "ifask",
+   "desc": "the living room: he bends down to his girlfriend, who sits on the couch with her arms crossed looking at the wall, in the living room",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.42,
+     -0.45,
+     0.25,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.1,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "scared"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "iffine",
+   "desc": "extreme close-up of her: a perfect smile, her eyes do not smile, in the living room",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "angry",
+        "talk": true
+       },
+       {
+        "t": 0.45,
+        "pose": "sit",
+        "mood": "smug",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.02,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 3.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "ifnot",
+   "desc": "close-up of him, his smile falls, a drop of sweat goes down, in the living room",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.02,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "ifplant",
+   "desc": "three plants next to the couch dry up at the same time, their leaves fall, in the living room",
+   "props": [
+    [
+     "dead_plant",
+     -0.72,
+     0,
+     0,
+     {
+      "s": 1.0,
+      "at": 0.15
+     }
+    ],
+    [
+     "dead_plant",
+     0,
+     -0.2,
+     0,
+     {
+      "s": 1.25,
+      "at": 0.3
+     }
+    ],
+    [
+     "dead_plant",
+     0.72,
+     0,
+     0,
+     {
+      "s": 1.0,
+      "at": 0.45
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 0.85,
+      "pitch": 0.06,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "ifdog",
+   "desc": "the big dog puts a bone in an open blue suitcase and looks at us with worry, in the living room",
+   "props": [
+    [
+     "big_dog",
+     -0.38,
+     -0.1,
+     0.2,
+     {
+      "fat": 0.5,
+      "s": 0.95,
+      "sad": 1
+     }
+    ],
+    [
+     "dog_case",
+     0.55,
+     0.1,
+     -0.15,
+     {}
+    ],
+    [
+     "plano",
+     0.12,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 0.8,
+      "pitch": 0.08,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe4d8",
+   "floor": "#d8c8a8",
+   "windows": false,
+   "name": "ifcall",
+   "desc": "he whispers on the phone hidden behind the fridge door in the kitchen, in the kitchen",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "scared",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "trash_can",
+     0.85,
+     -0.4,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.03,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "ifdad",
+   "desc": "close-up of his dad on the phone in his armchair, he stands up slowly, white with fear, his coffee falls, in the living room",
+   "props": [
+    [
+     "seat",
+     0,
+     -0.7,
+     0,
+     {
+      "kind": "throne"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "shock",
+        "prop": "smartphone",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.02,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#26343c",
+   "floor": "#3a4450",
+   "windows": false,
+   "life": false,
+   "name": "ifexpert",
+   "desc": "a dark sound studio: an expert with headphones sits in front of a big screen with a sound wave, he stands behind her, in the sound studio",
+   "props": [
+    [
+     "wave_screen",
+     0.1,
+     -2.3,
+     0,
+     {
+      "y": 2.3
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -0.5,
+     0.2,
+     {
+      "who": "doctor",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "use",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "headphones",
+      "dress": {
+       "role": null,
+       "hood": "#3a4a6a"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.7,
+     -0.2,
+     -0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     -1.0,
+     0,
+     {
+      "focus": true,
+      "y": 1.65,
+      "pitch": 0.02,
+      "d": 6.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#26343c",
+   "floor": "#3a4450",
+   "windows": false,
+   "life": false,
+   "name": "ifplay",
+   "desc": "the screen: the sound wave of I'M FINE goes from green to red, in the sound studio",
+   "props": [
+    [
+     "wave_screen",
+     0,
+     0,
+     0,
+     {
+      "y": 1.7,
+      "at": "m0"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.62,
+      "pitch": 0.0,
+      "d": 7.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#26343c",
+   "floor": "#3a4450",
+   "windows": false,
+   "life": false,
+   "name": "ifoff",
+   "desc": "close-up of the expert, she takes her headphones off slowly and looks at him over her glasses, in the sound studio",
+   "props": [
+    [
+     "wave_screen",
+     0.5,
+     -2.3,
+     0,
+     {
+      "y": 2.3
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     0,
+     {
+      "who": "doctor",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "ears",
+        "mood": "sad"
+       }
+      ],
+      "hat": "headphones",
+      "dress": {
+       "role": null,
+       "hood": "#3a4a6a"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.02,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#26343c",
+   "floor": "#3a4450",
+   "windows": false,
+   "life": false,
+   "name": "ifwhich",
+   "desc": "close-up of him and the expert face to face, she makes the sound with her hands, he covers his mouth, in the sound studio",
+   "props": [
+    [
+     "actor",
+     -0.45,
+     -0.2,
+     0.45,
+     {
+      "who": "doctor",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0",
+        "pose": "hands_up",
+        "mood": "evil"
+       }
+      ],
+      "hat": "headphones",
+      "dress": {
+       "role": null,
+       "hood": "#3a4a6a"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.15,
+     -0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "cover",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.02,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8a93a2",
+   "floor": "#8a93a2",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ifclear",
+   "desc": "the street: the neighbors run out of a brick building with their things, a cop stops the traffic, in the city street",
+   "props": [
+    [
+     "facade4",
+     0,
+     -2.4,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.8,
+     0.1,
+     0.3,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.8,
+     0.2,
+     -0.3,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.05,
+      "d": 7.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8a93a2",
+   "floor": "#8a93a2",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ifbomb",
+   "desc": "a bomb squad agent with a thick green suit and a glass helmet walks slowly to the front door behind yellow tape, in the city street",
+   "props": [
+    [
+     "facade4",
+     0,
+     -2.4,
+     0,
+     {}
+    ],
+    [
+     "fine_tape",
+     0,
+     0.75,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.85,
+     -0.3,
+     0.2,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.2,
+     -0.35,
+     0,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "scared",
+        "to": [
+         0.2,
+         -0.2
+        ],
+        "T": 1.5,
+        "ry": 0
+       }
+      ],
+      "hat": "helmet",
+      "dress": {
+       "hood": "#5a6a3a",
+       "h": 1.12,
+       "cap": null
+      },
+      "pj": "knit:#5a6a3a"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.05,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8a93a2",
+   "floor": "#8a93a2",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ifflowers",
+   "desc": "close-up of the bomb squad agent with his glass helmet, he holds a bouquet of flowers with a robot-like arm very far away, in the city street",
+   "props": [
+    [
+     "facade4",
+     0,
+     -2.4,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "scared",
+        "prop": "bouquet"
+       }
+      ],
+      "hat": "helmet",
+      "dress": {
+       "hood": "#5a6a3a",
+       "h": 1.12,
+       "cap": null
+      },
+      "pj": "knit:#5a6a3a"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.02,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8a93a2",
+   "floor": "#8a93a2",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ifhear",
+   "desc": "everybody outside looks up at the fourth floor window in silence, in the city street",
+   "props": [
+    [
+     "facade4",
+     0,
+     -2.4,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.6,
+     0.3,
+     2.8,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.35,
+     0.3,
+     2.9,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -2.0,
+     0,
+     {
+      "focus": true,
+      "y": 3.0,
+      "pitch": -0.03,
+      "d": 8.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 8.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8a93a2",
+   "floor": "#8a93a2",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ifwhatever",
+   "desc": "the open window of the fourth floor: she looks out with her arms crossed, big letters WHATEVER, in the city street",
+   "props": [
+    [
+     "facade4",
+     0,
+     -2.4,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.05,
+     -2.85,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "bored"
+       }
+      ],
+      "y": 3.32,
+      "legs": false
+     }
+    ],
+    [
+     "plano",
+     0,
+     -2.0,
+     0,
+     {
+      "focus": true,
+      "y": 4.2,
+      "pitch": -0.02,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "cam_word",
+     0,
+     0,
+     0,
+     {
+      "text": "WHATEVER.",
+      "at": 0.05,
+      "dur": 1.6,
+      "up": 0.2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8a93a2",
+   "floor": "#8a93a2",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "iffloor",
+   "desc": "the cop, his neighbor and he throw themselves to the ground with their hands on their heads, in the city street",
+   "props": [
+    [
+     "facade4",
+     0,
+     -2.4,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.75,
+     0.1,
+     0.1,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "faceplant",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.4,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "faceplant",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     0.1,
+     -0.1,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "faceplant",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.07,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "ifthink",
+   "desc": "he thinks in front of a wall of dates with red thread, he bites his nails, in the living room",
+   "props": [
+    [
+     "cork_board",
+     0,
+     -2.0,
+     0,
+     {
+      "y": 1.7,
+      "photos": [
+       {
+        "cast": [
+         [
+          "girlfriend",
+          0,
+          "cross_arms",
+          "angry",
+          1.25
+         ]
+        ]
+       },
+       {
+        "cast": [
+         [
+          "hero",
+          0,
+          "shrug",
+          "scared",
+          1.25
+         ]
+        ]
+       },
+       {
+        "cast": [
+         [
+          "girlfriend",
+          0,
+          "stand",
+          "bored",
+          1.25
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     -0.1,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -1.0,
+     0,
+     {
+      "focus": true,
+      "y": 1.65,
+      "pitch": 0.0,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "iftues",
+   "desc": "close-up of him counting with his fingers, sweating, a calendar behind him, in the living room",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "facepalm",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.02,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "ifhair",
+   "desc": "two photos of her side by side: BEFORE and AFTER, exactly the same, in the living room",
+   "props": [
+    [
+     "before_after",
+     0,
+     0,
+     0,
+     {
+      "y": 1.72
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.0,
+      "d": 7.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "ifeureka",
+   "desc": "he jumps with his arms up, he got it, light around him, in the living room",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "glints",
+     0,
+     0.2,
+     0,
+     {
+      "y": 1.4
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.02,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        0.5,
+        {
+         "d": 4.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "ifrun",
+   "desc": "he runs into the living room and slides on his knees in front of her with his arms open, in the living room",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -1.0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.5,
+     -0.85,
+     -0.15,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "bored"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     -1.3,
+     0.4,
+     1.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "love",
+        "to": [
+         -0.45,
+         0.1
+        ],
+        "T": 0.5,
+        "ry": 0.4
+       },
+       {
+        "t": 0.55,
+        "pose": "kneel",
+        "mood": "love"
+       },
+       {
+        "t": "m0",
+        "pose": "plead",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.05,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "ifweeks",
+   "desc": "close-up of her on the couch, she raises one eyebrow very slowly, in the living room",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "sit",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.02,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "ifwhat",
+   "desc": "he falls on his knees in front of the couch with his hands together, desperate, in the living room",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -1.0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0.0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "ifcheat",
+   "desc": "close-up of her on the couch, with wet eyes, she points at him, in the living room",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "sad",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.02,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8c8f0",
+   "floor": "#b8a8d8",
+   "windows": false,
+   "life": false,
+   "name": "ifdream",
+   "desc": "inside a pink dream with clouds: he walks arm in arm with a possum in a wedding veil, both very happy, in a dream",
+   "props": [
+    [
+     "actor",
+     -0.42,
+     -0.1,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "love"
+       }
+      ],
+      "outfit": {
+       "kind": "bowtie"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     -0.1,
+     -0.2,
+     {
+      "who": "possum",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "love",
+        "prop": "bouquet"
+       }
+      ],
+      "hat": "veil"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.02,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "ifsorry",
+   "desc": "close-up of him: he opens his mouth to complain, he thinks about it, he lowers his head, in the living room",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -1.0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "bow",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.03,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "ifcourse",
+   "desc": "the big dog next to him nods and gives him the paw, in the living room",
+   "props": [
+    [
+     "big_dog",
+     0.45,
+     -0.1,
+     -0.3,
+     {
+      "fat": 0.5,
+      "s": 0.95,
+      "paw": 0.1
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.1,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.05,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 4.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "ifsoup",
+   "desc": "he brings a big pot of soup to the couch with a chef hat, she is wrapped in a blanket, in the living room",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.5,
+     -0.72,
+     -0.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     0.0,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "prop": "soup_pot"
+       }
+      ],
+      "hat": "chef"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "ifcarry",
+   "desc": "he carries her in his arms around the living room, sweating a lot, she looks at her phone, in the living room",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -1.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.02,
+     -0.02,
+     0.0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "smug",
+        "prop": "smartphone"
+       }
+      ],
+      "y": 0.62
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "scared",
+        "to": [
+         0,
+         0.1
+        ],
+        "T": 2,
+        "ry": 0
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.04,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "ifagain",
+   "desc": "close-up of her on the couch with the bowl of soup, the same perfect smile as at the beginning, in the living room",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "angry",
+        "talk": true
+       },
+       {
+        "t": 0.4,
+        "pose": "sit",
+        "mood": "smug",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.02,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c0",
+   "floor": "#a86a4a",
+   "windows": false,
+   "name": "ifend",
+   "desc": "the big dog walks towards the door with his blue suitcase closed next to him, he looks at us, he wears a hat, in the living room",
+   "props": [
+    [
+     "suitcase",
+     0.72,
+     -0.9,
+     -0.2,
+     {
+      "c": "#2f86d8"
+     }
+    ],
+    [
+     "big_dog",
+     -0.22,
+     0.15,
+     0.2,
+     {
+      "fat": 0.5,
+      "s": 0.95,
+      "sad": 1
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 0.85,
+      "pitch": 0.07,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a5a8e",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "mtparty",
+   "desc": "a New Year's Eve party with golden balloons: he holds his phone up, his three friends in party hats look at him, very serious, at the party in the living room",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.05,
+     0.35,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "love",
+        "prop": "smartphone"
+       },
+       {
+        "t": "m0",
+        "pose": "hold_up",
+        "mood": "evil",
+        "prop": "smartphone"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.35,
+     0.4,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     -0.75,
+     -0.1,
+     {
+      "who": "sister",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "bored"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     1.02,
+     -0.3,
+     -0.4,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.03,
+      "d": 6.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a5a8e",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "mtevery",
+   "desc": "close-up of him with a party hat and a dreamy smile, he types on his phone with hearts around, at the party in the living room",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "love",
+        "prop": "smartphone"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.02,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a5a8e",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "mttake",
+   "desc": "his friend takes the phone from his hand, another one holds him by the arms, at the party in the living room",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     -0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "shock"
+       },
+       {
+        "t": "m0",
+        "pose": "panic",
+        "mood": "shock"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.85,
+     -0.05,
+     -0.4,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "grab",
+        "mood": "evil"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "hold_up",
+        "mood": "evil",
+        "prop": "smartphone"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     -0.8,
+     -0.35,
+     0.4,
+     {
+      "who": "sister",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.03,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2a3350",
+   "floor": "#2a2f3a",
+   "windows": false,
+   "life": false,
+   "name": "mtsafe",
+   "desc": "a small blue safe: his friend closes its door and turns the golden wheel, in the vault room",
+   "props": [
+    [
+     "safe_nest",
+     0,
+     -0.3,
+     0,
+     {
+      "shut": 1
+     }
+    ],
+    [
+     "actor",
+     1.05,
+     0.35,
+     -0.8,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "use",
+        "mood": "evil"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.05,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2a3350",
+   "floor": "#2a2f3a",
+   "windows": false,
+   "life": false,
+   "name": "mtbigger",
+   "desc": "the small blue safe is inside a much bigger grey safe, the huge door closes, in the vault room",
+   "props": [
+    [
+     "safe_nest",
+     0,
+     -0.3,
+     0,
+     {
+      "shut": [
+       [
+        0,
+        1
+       ],
+       [
+        "m0-.35",
+        1
+       ],
+       [
+        "m0+.15",
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.05,
+      "pitch": 0.06,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2a3350",
+   "floor": "#2a2f3a",
+   "windows": false,
+   "life": false,
+   "name": "mtkey",
+   "desc": "close-up of Ricky with a golden key: he puts it in his mouth and swallows it with a glass of champagne, in the vault room",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "evil",
+        "prop": "store_key"
+       },
+       {
+        "t": "m0-.05",
+        "pose": "eat",
+        "mood": "evil",
+        "prop": "store_key"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.02,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a5a8e",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "mteleven",
+   "desc": "a big red digital clock on the wall: 11:50, at the party in the living room",
+   "props": [
+    [
+     "big_digits",
+     0,
+     -0.2,
+     0,
+     {
+      "y": 1.85,
+      "t": "11:50"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.72,
+      "pitch": 0.0,
+      "d": 7.0,
+      "depth": 90,
+      "via": [
+       [
+        0.8,
+        {
+         "d": 6.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a5a8e",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "mtfine",
+   "desc": "he sits on the couch with a drink and a huge fake smile, his leg shakes, his eye trembles, at the party in the living room",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "prop": "champagne"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.03,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a5a8e",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "mtsofine",
+   "desc": "extreme close-up of him with the fake smile, sweating a lot, at the party in the living room",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared"
+       },
+       {
+        "t": 0.35,
+        "pose": "sit",
+        "mood": "evil"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.02,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a5a8e",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "mtempty",
+   "desc": "the couch is empty, he is gone, the clock says 11:55, at the party in the living room",
+   "props": [
+    [
+     "big_digits",
+     0,
+     -2.8,
+     0,
+     {
+      "y": 2.6,
+      "t": "11:55",
+      "w": 1.7
+     }
+    ],
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.03,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2a3040",
+   "floor": "#1a2230",
+   "windows": false,
+   "life": false,
+   "name": "mtvent",
+   "desc": "inside a metal air vent he crawls towards us on his elbows with a flashlight, very focused, in the air vent",
+   "props": [
+    [
+     "vent_tunnel",
+     0,
+     0,
+     0,
+     {
+      "y": 0.07
+     }
+    ],
+    [
+     "actor",
+     0,
+     -1.0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "crawl",
+        "mood": "evil",
+        "to": [
+         0,
+         0.1
+        ],
+        "T": 1.9
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.4,
+     0,
+     {
+      "focus": true,
+      "y": 0.85,
+      "pitch": 0.03,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#26304a",
+   "floor": "#1e2536",
+   "windows": false,
+   "life": false,
+   "name": "mtlaser",
+   "desc": "a dark hallway full of red lasers, he passes between them with one leg in the air, in the hallway at night",
+   "props": [
+    [
+     "laser_net",
+     0,
+     -0.2,
+     0,
+     {
+      "n": 5
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.7,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sneak",
+        "mood": "scared"
+       },
+       {
+        "t": "m0",
+        "pose": "stretch",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.03,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#26304a",
+   "floor": "#1e2536",
+   "windows": false,
+   "life": false,
+   "name": "mtlaser2",
+   "desc": "more red lasers, he bends over backwards like in a limbo, his tail almost touches one, in the hallway at night",
+   "props": [
+    [
+     "laser_net",
+     0,
+     0.1,
+     0,
+     {
+      "n": 8
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.6,
+     -0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.03,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#26304a",
+   "floor": "#1e2536",
+   "windows": false,
+   "life": false,
+   "name": "mtguard",
+   "desc": "the silhouette of a guard with a cap and a flashlight turns around at the end of the hallway, in the hallway at night",
+   "props": [
+    [
+     "glow_door",
+     0,
+     -3.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -1.4,
+     2.9,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral",
+        "prop": "flashlight",
+        "ry": 2.9
+       },
+       {
+        "t": "m0-.1",
+        "pose": "stand",
+        "mood": "neutral",
+        "prop": "flashlight",
+        "ry": 0
+       }
+      ],
+      "hat": "captain"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -1.0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.02,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#26304a",
+   "floor": "#1e2536",
+   "windows": false,
+   "life": false,
+   "name": "mtmom",
+   "desc": "close-up of his mom with a guard uniform and a cap under her face, arms crossed, in the hallway at night",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.2,
+     0,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "hat": "captain"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.02,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#26304a",
+   "floor": "#1e2536",
+   "windows": false,
+   "life": false,
+   "name": "mtbed",
+   "desc": "his mom points at the end of the hallway with her finger, he shrinks with his head down, in the hallway at night",
+   "props": [
+    [
+     "actor",
+     -0.45,
+     -0.2,
+     0.4,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry",
+        "talk": true
+       }
+      ],
+      "hat": "captain"
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     -0.1,
+     -0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.03,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2a3350",
+   "floor": "#2a2f3a",
+   "windows": false,
+   "life": false,
+   "name": "mtgot",
+   "desc": "he comes out of the safe with the phone in his hands like a treasure, golden light on his face, the red clock says 11:59, in the vault room",
+   "props": [
+    [
+     "big_digits",
+     0,
+     -2.8,
+     0,
+     {
+      "y": 2.75,
+      "t": "11:59",
+      "w": 1.7
+     }
+    ],
+    [
+     "safe_nest",
+     0,
+     -1.5,
+     0,
+     {
+      "shut": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "love"
+       },
+       {
+        "t": "m0",
+        "pose": "hold_up",
+        "mood": "love",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.02,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3a2f6a",
+   "floor": "#4a3a5a",
+   "windows": false,
+   "life": false,
+   "name": "mtball",
+   "desc": "the big digital clock counts down: 10, 9, everybody at the party counts with their arms up, at the party",
+   "props": [
+    [
+     "big_digits",
+     0,
+     -2.7,
+     0,
+     {
+      "y": 2.7,
+      "t": "10",
+      "t2": "9",
+      "at": "m0-.05",
+      "w": 1.6
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     -0.2,
+     0.2,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "sister",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.85,
+     -0.2,
+     -0.2,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.65,
+      "pitch": 0.02,
+      "d": 6.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2a3350",
+   "floor": "#2a2f3a",
+   "windows": false,
+   "life": false,
+   "name": "mttype",
+   "desc": "extreme close-up of him typing with both thumbs at full speed, his face lit by the phone, in the vault room",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "evil",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.03,
+      "d": 3.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3a2f6a",
+   "floor": "#4a3a5a",
+   "windows": false,
+   "life": false,
+   "name": "mtthree",
+   "desc": "the big digital clock: 3, 2, 1, fireworks behind the window, at the party",
+   "props": [
+    [
+     "big_digits",
+     0,
+     0,
+     0,
+     {
+      "y": 1.85,
+      "t": "2",
+      "t2": "1",
+      "at": "m0",
+      "w": 1.5
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.0,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2a3350",
+   "floor": "#2a2f3a",
+   "windows": false,
+   "life": false,
+   "name": "mtsent",
+   "desc": "the phone screen: he sends HAPPY NEW YEAR, BEAUTIFUL and a heart, in the vault room",
+   "props": [
+    [
+     "chat_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.62,
+      "title": "MY EX ♥",
+      "msgs": [
+       {
+        "s": [
+         "HAPPY NEW YEAR,",
+         "BEAUTIFUL"
+        ],
+        "t": "m0-.4",
+        "me": 1
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.0,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2a3350",
+   "floor": "#2a2f3a",
+   "windows": false,
+   "life": false,
+   "name": "mtkiss",
+   "desc": "he kisses his phone with his eyes closed and confetti falls on him, in the vault room",
+   "props": [
+    [
+     "confetti_rain",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kiss",
+        "mood": "love",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.02,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        0.5,
+        {
+         "d": 4.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2a3350",
+   "floor": "#2a2f3a",
+   "windows": false,
+   "life": false,
+   "name": "mtdots",
+   "desc": "the phone screen: his message and three dots that move, in the vault room",
+   "props": [
+    [
+     "chat_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.62,
+      "title": "MY EX ♥",
+      "msgs": [
+       {
+        "s": [
+         "HAPPY NEW YEAR,",
+         "BEAUTIFUL"
+        ],
+        "t": -3,
+        "me": 1
+       },
+       {
+        "s": [
+         "WHO'S THIS?"
+        ],
+        "t": "m0"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.0,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.8,
+         "y": 1.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2a3350",
+   "floor": "#2a2f3a",
+   "windows": false,
+   "life": false,
+   "name": "mtwho",
+   "desc": "close-up of him, his smile falls in slow motion, the party hat falls to one side, in the vault room",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "love",
+        "prop": "smartphone"
+       },
+       {
+        "t": 0.35,
+        "pose": "stand",
+        "mood": "shock",
+        "prop": "smartphone"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.02,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2a3350",
+   "floor": "#2a2f3a",
+   "windows": false,
+   "life": false,
+   "name": "mtrocco",
+   "desc": "close-up of the phone: he writes IT'S ROCCO and a dentist's photo appears, incoming call, in the vault room",
+   "props": [
+    [
+     "chat_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.62,
+      "title": "MY EX ♥",
+      "msgs": [
+       {
+        "s": [
+         "WHO'S THIS?"
+        ],
+        "t": -3
+       },
+       {
+        "s": [
+         "IT'S ROCCO"
+        ],
+        "t": "m0-.1",
+        "me": 1
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2a3350",
+   "floor": "#2a2f3a",
+   "windows": false,
+   "life": false,
+   "name": "mtrings",
+   "desc": "the phone rings in his hand and he answers it, trembling, in the vault room",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared",
+        "prop": "smartphone"
+       },
+       {
+        "t": "m0",
+        "pose": "phone",
+        "mood": "scared",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.02,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfeaf0",
+   "floor": "#dfe8ee",
+   "windows": false,
+   "name": "mtdentist",
+   "desc": "the dentist's office: a dentist in a white coat and a party hat talks on the phone next to the dentist chair, very sweet, in the dentist's office",
+   "props": [
+    [
+     "dentist_chair",
+     0.95,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.1,
+     -0.2,
+     0,
+     {
+      "who": "doctor",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "happy",
+        "prop": "smartphone",
+        "talk": true
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.03,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2a3350",
+   "floor": "#2a2f3a",
+   "windows": false,
+   "life": false,
+   "name": "mtface",
+   "desc": "extreme close-up of him with the phone on his ear, his soul leaves his body, in the vault room",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "shock",
+        "prop": "smartphone",
+        "take": "soul"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.02,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfeaf0",
+   "floor": "#dfe8ee",
+   "windows": false,
+   "name": "mtframes",
+   "desc": "the wall of the dentist's office: four golden frames with his four texts, from 2023 to 2026: HAPPY NEW YEAR, BEAUTIFUL, in the dentist's office",
+   "props": [
+    [
+     "framed_texts",
+     0,
+     0,
+     0,
+     {
+      "y": 1.85
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 8.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfeaf0",
+   "floor": "#dfe8ee",
+   "windows": false,
+   "name": "mtsame",
+   "desc": "close-up of the dentist with a party hat, she winks and raises a glass of champagne in front of the four frames, in the dentist's office",
+   "props": [
+    [
+     "framed_texts",
+     0,
+     -2.6,
+     0,
+     {
+      "y": 2.35
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "doctor",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "smug",
+        "prop": "champagne",
+        "talk": true
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.01,
+      "d": 5.8,
       "depth": 90,
       "via": [
        [

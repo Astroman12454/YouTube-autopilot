@@ -38,7 +38,7 @@ defaults:
 permissions:
   contents: write
   issues: write
-  actions: read   # lo pide el render para repartir las máquinas
+  actions: write   # el render reparte las máquinas; y, ya programado este, se lanza el flujo que mueve a otro día lo que ocupaba su hueco (ficha «mueve», 29-12-2026)
 
 jobs:
   check:
@@ -253,3 +253,12 @@ jobs:
             "${{ needs.gate.outputs.msg }}. Si no quieres que salga, dilo antes de esa hora (o lanza buffer-delete-posts.yml)." \
             --url "https://github.com/$R/blob/renders/cutaway_out/$ID/final.mp4"
           echo "- $TITLE · sale a las ${{ inputs.slot }} · [vídeo](https://github.com/$R/blob/renders/cutaway_out/$ID/final.mp4)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Mover a otro día lo que ocupaba su hueco (ficha «mueve»)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |   # 29-12-2026 (Luis: «hay que cambiar los de mañana»): lo viejo solo se mueve cuando el nuevo YA está programado; así no hay huecos ni dos vídeos a la misma hora
+          ID="$(basename "${{ inputs.episode }}" .json)"; git fetch -q --depth 1 origin "${{ inputs.sha }}"
+          M="$(git show "FETCH_HEAD:./episodes/releases/$ID.json" | jq -r '.mueve // ""')"
+          [ -z "$M" ] && { echo "No ocupa el hueco de nadie"; exit 0; }
+          gh workflow run motor-mover-hora.yml -R "${{ github.repository }}" --ref main -f confirm=MOVER -f moves="$M"
+          echo "Se mueve: $M" | tee -a "$GITHUB_STEP_SUMMARY"
