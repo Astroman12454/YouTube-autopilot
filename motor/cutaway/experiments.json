@@ -451,6 +451,11 @@
      "since": "2026-12-27",
      "how": "EN PRUEBA, no planificar (Luis, 27-12-2026: «quiero que apliques esto para probar»): materiales reales, reflejos, niebla, resplandor y lluvia en toon_neonstreet, con los personajes de tela, piel y pelo (Cine.ts, CineStreet.ts, CineCast.ts). Solo si Luis lo aprueba."
     },
+    "grip_fit": {
+     "ready": false,
+     "since": "2026-12-29",
+     "how": "NORMA desde el 29-12-2026 (Luis: «mete todas»; validate.hook_upgrades lo pone siempre en el humor 3D). Lo que se lleva derecho en una mano entra en el puño, la muñeca se dobla para ponerse a lo largo y cada dedo se cierra hasta tocarlo (Clasp.ts). No se escribe en el episodio."
+    },
     "clean_frame": {
      "ready": false,
      "since": "2026-12-26",

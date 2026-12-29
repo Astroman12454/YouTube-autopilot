@@ -63,7 +63,7 @@ export const ballTop = (r: number, sq = 1): Ring[] => [1.57, 1.25, 0.95, 0.65, 0
 export type Grip = "soft" | "open" | "flat" | "fist" | "point" | "thumb" | "grip" | "claw" | "one" | "two" | "three";
 /** Por dedo (índice, medio, anular): giro en el nudillo y curva hasta la punta, en dos articulaciones. Pulgar: por dónde pasa y dónde acaba, en metros
  *  desde el centro de la palma (x hacia el lado del pulgar, y hacia la muñeca, z hacia el dorso). */
-type V3 = [number, number, number];
+export type V3 = [number, number, number];
 type Shape = { k: V3; c: V3; fan: number; mid: V3; tip: V3; fat: number; flex?: number };
 const OVER = { mid: [0.074, -0.022, -0.066] as V3, tip: [0.004, -0.03, -0.088] as V3 };   // pulgar cruzado por delante de los dedos cerrados
 const SHAPES: Record<Grip, Shape> = {
@@ -88,12 +88,20 @@ const mixS = (a: Shape, b: Shape, u: number): Shape => ({ k: mix3(a.k, b.k, u), 
 const step3 = (x: number, a: number, b: number) => { const v = Math.min(1, Math.max(0, (x - a) / (b - a))); return v * v * (3 - 2 * v); };
 
 /** Lo que mueve la mano desde fuera (Cartoon.cartoonPass). `life`: los dedos nunca del todo quietos. */
-export type HandPose = { to: Grip; from?: Grip; u?: number; life?: number; /** la palma, hacia el cielo: lo que lleva va encima (un plato, una bandeja) */ up?: boolean; /** hacia dónde mira la palma, en el mundo (el costado de una caja) */ palm?: [number, number, number]; /** cuántas veces su tamaño (el pulgar arriba, hacia el público) */ big?: number; /** muñeca doblada hacia la palma (rad): la mano de visera, con el antebrazo de pie y los dedos tumbados */ flex?: number; /** así puesta a propósito: aunque roce la cara, no se posa en ella (Clear.lay) */ stay?: boolean };
+export type HandPose = { to: Grip; from?: Grip; u?: number; life?: number; /** la palma, hacia el cielo: lo que lleva va encima (un plato, una bandeja) */ up?: boolean; /** hacia dónde mira la palma, en el mundo (el costado de una caja) */ palm?: [number, number, number]; /** cuántas veces su tamaño (el pulgar arriba, hacia el público) */ big?: number; /** muñeca doblada hacia la palma (rad): la mano de visera, con el antebrazo de pie y los dedos tumbados */ flex?: number; /** así puesta a propósito: aunque roce la cara, no se posa en ella (Clear.lay) */ stay?: boolean;};
 /** `now`: la última forma que le ha dado el gesto. `lay`: esa misma, posada en lo que toca (Clear.ts), solo para este fotograma. */
-export const HANDS = new WeakMap<THREE.Object3D, { pose(p: HandPose): void; now?: HandPose; lay(p: HandPose): void }>();
+export const HANDS = new WeakMap<THREE.Object3D, { pose(p: HandPose): void; now?: HandPose; lay(p: HandPose): void; /** la palma, otra vez hacia donde le toque: lo que puso el fotograma anterior no cuenta */ free(): void }>();
 /** Mano FIJADA a algo (el costado de una caja, el manillar): manda sobre la forma del gesto (`Cartoon.cartoonPass`) hasta que el cuerpo vuelva a posar (`Body.perform`). */
 export function pinHand(h: THREE.Object3D, p: HandPose) { h.userData.pin = p; HANDS.get(h)!.pose(p); }
 
+/** `hand.userData.fit`: cerrada sobre lo que lleva en este fotograma (Clasp.ts): cada dedo hasta donde lo toca, y el pulgar; `u`, cuánto. */
+export type Fit = { k: V3; c: V3; mid: V3; tip: V3; u: number };
+/** Por dónde va cada dedo (= `finger` de cartoonHand): sirve para saber si toca. `x`: el lado del pulgar; `u`: del nudillo (0) a la yema (1). */
+export const FINGERS = {
+  r: (u: number) => FINGER.r + (FINGER.tip - FINGER.r) * u,
+  at(out: THREE.Vector3, x: number, i: number, a0: number, bend: number, u: number) { const go = (FINGER.len[i] + 0.012) * (1 + 0.4 * step3(bend, 1.5, 2.8)) / 9, n = Math.round(u * 9); out.set(x * FINGER.x * (1 - i), -0.034 + 0.004 * Math.abs(1 - i), 0);
+    for (let j = 0; j < n; j++) { const v = j / 9, a = a0 + bend * (0.56 * step3(v, 0.2, 0.5) + 0.44 * step3(v, 0.56, 0.84)); out.y -= Math.cos(a) * go; out.z -= Math.sin(a) * go; } return out; },
+};
 /** Mano de dibujo colgada del codo a `grip` metros. `side`: −1 el brazo de la izquierda de la pantalla, 1 el de la derecha. */
 export function cartoonHand(k: Builder, el: THREE.Object3D, grip: number, color: number, side: number): THREE.Mesh {
   const FR = 12, FM = 12, PR = PALM.length - 1, PM = 22, nV = (PR + 1) * (PM + 1) + 4 * (FR + 1) * (FM + 1), pos = new Float32Array(nV * 3), nor = new Float32Array(nV * 3), idx: number[] = [], thumbX = -side;
@@ -124,8 +132,9 @@ export function cartoonHand(k: Builder, el: THREE.Object3D, grip: number, color:
   let face: [number, number, number] | undefined; const twist = () => { const e = el.matrixWorld.elements, l = Math.hypot(e[4], e[5], e[6]) || 1, up = -e[5] / l, fwd = -e[6] / l;
     if (face) { const a = (e[0] * face[0] + e[1] * face[1] + e[2] * face[2]) / l, b = (e[8] * face[0] + e[9] * face[1] + e[10] * face[2]) / l; if (Math.hypot(a, b) > 0.25) { m.rotation.y = Math.atan2(-a, -b); return; } }
     m.rotation.y = side * (Math.PI * step3(up, -0.6, 0.1) * (1 - 0.5 * step3(fwd, 0.45, 0.85)) + 0.5 * Math.PI * step3(fwd, 0.45, 0.85) * (1 - step3(up, -0.6, 0.1))); };
-  onWorld(m, twist);
-  const lay = (p: HandPose) => { face = p.palm ?? (p.up ? [0, 1, 0] : undefined); const a = SHAPES[p.to], b = p.from && (p.u ?? 1) < 1 ? mixS(SHAPES[p.from], a, p.u ?? 1) : a, q = p.life ?? 0; shape(q || p.flex ? { ...b, flex: p.flex, k: b.k.map((v, i) => v + q * (1 - 0.25 * i)) as V3, c: b.c.map((v) => v + q * 0.8) as V3 } : b); }; const five = { now: undefined as HandPose | undefined, lay, pose(p: HandPose) { five.now = p; lay(p); } }; HANDS.set(m, five);
+  /** `tilt`: la muñeca se dobla para poner el puño a lo largo de lo que lleva (Clasp.ts). */
+  onWorld(m, () => { m.rotation.x = m.rotation.z = 0; twist(); const q = m.userData.tilt as THREE.Quaternion | undefined; if (q) m.quaternion.premultiply(q); });
+  const lay = (p: HandPose) => { face = p.palm ?? (p.up ? [0, 1, 0] : undefined); const F = p.to === "grip" ? m.userData.fit as Fit | undefined : undefined, a = F ? mixS(SHAPES.grip, { ...SHAPES.grip, ...F, fan: 0.02 }, F.u) : SHAPES[p.to], b = p.from && (p.u ?? 1) < 1 ? mixS(SHAPES[p.from], a, p.u ?? 1) : a, q = p.life ?? 0; shape(q || p.flex ? { ...b, flex: p.flex, k: b.k.map((v, i) => v + q * (1 - 0.25 * i)) as V3, c: b.c.map((v) => v + q * 0.8) as V3 } : b); }; const five = { now: undefined as HandPose | undefined, lay, free: () => { face = undefined; }, pose(p: HandPose) { five.now = p; lay(p); } }; HANDS.set(m, five);
   return m;
 }
 

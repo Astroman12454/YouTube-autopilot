@@ -295,11 +295,11 @@ FROM_FLOOR = {
 
 
 # Cuántas maneras hay de hacer cada gesto, contando la de siempre (= Attitudes.ts VARIANTS), y cuáles solo valen si está solo.
-VARIANTS = {"cheer": 6, "recoil": 6, "facepalm": 3, "laugh": 3, "scream": 4, "shiver": 3, "clap": 3, "look": 4}
-SOLO_VARIANTS = {("facepalm", 1), ("cheer", 5), ("recoil", 5)}
+VARIANTS = {"cheer": 6, "recoil": 6, "facepalm": 3, "laugh": 4, "scream": 4, "shiver": 3, "clap": 3, "look": 4}
+SOLO_VARIANTS = {("facepalm", 1), ("cheer", 5), ("recoil", 5), ("laugh", 3)}
 # …y las que solo valen con un ánimo (= `only` y `not` de Attitudes.ts)
 ONLY_MOODS = {("clap", 1): {"smug", "bored", "angry", "neutral", "disgust", "evil", "confused", "stoned"}, ("clap", 2): {"happy", "love", "shock"}}
-NOT_MOODS = {("scream", 1): {"angry"}}
+NOT_MOODS = {("scream", 1): {"angry"}, ("laugh", 3): {"evil"}}
 POSE_MOOD = {"cheer": "happy", "clap": "happy", "laugh": "happy", "scream": "scared", "recoil": "shock", "shiver": "scared", "facepalm": "sad", "look": "confused"}   # = Toon3D.POSE_MOOD
 # compases de esas versiones (= Attitudes.ts)
 STRUM_W, HEEL_S, STOMP_W, SLOW_CLAP_S, RUB_S, RUB_W = 13.2, 1.45, 11, 0.78, 3.6, 17
@@ -369,7 +369,7 @@ def swap_times(dur: float, start: float, mute: bool = False) -> list[float]:
 def swapped(pose: str, var: int, kv: int, *, pair: bool = False, mood: str | None = None) -> int:
     """Qué versión toca tras `kv` cambios si el plano empezó con `var` (= Attitudes.versionOf)."""
     c = CYCLE.get(pose)
-    if not c or not kv:
+    if not c or not kv or (pose, var) == ("laugh", 3):              # la carcajada grabada ocupa todo el cuerpo: no se cambia a mitad
         return var
     m = POSE_MOOD.get(pose, "neutral") if mood == "neutral" else mood or "smug"
     i0 = c.index(var) if var in c else -1

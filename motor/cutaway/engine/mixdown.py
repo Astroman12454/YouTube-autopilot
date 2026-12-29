@@ -146,6 +146,43 @@ def protect(V: np.ndarray, rest: np.ndarray, scenes: list[dict], fps: int) -> tu
     return follow(g, 0.02, 0.12), {"words": len(had), "covered": fixed, "worst_db": round(float(min(had)), 1) if had else None}
 
 
+THIRDS = [250 * 2 ** (i / 3) for i in range(17)]   # de 250 Hz a 10 kHz: lo que suena en un móvil
+HEARD, LIFT = 3.0, 6.0   # dB que cada efecto saca a lo demás en su mejor banda, y lo más que se le sube para llegar
+
+
+def effects(S: np.ndarray) -> list[tuple[float, float]]:
+    """Dónde empieza y acaba cada golpe de la pista de efectos (s): donde sube de golpe."""
+    q = level(band(S, 250, 10000), 0.01, 0.03); top = float(q.max()) if len(q) else 0.0; out: list[tuple[float, float]] = []
+    if top <= 1e-6: return out
+    i = 0
+    while i < len(q):
+        was = float(q[max(0, i - 8):i].min()) if i else 0.0
+        if q[i] < 0.06 * top or q[i] < 2.2 * was: i += 1; continue
+        k = i + int(np.argmax(q[i:i + 12])); z = k + 1
+        while z < len(q) and z - i < 60 and q[z] > 0.3 * q[k]: z += 1
+        out.append((i * 0.01, z * 0.01)); i = z + 2
+    return out
+
+
+def over(x: np.ndarray, bed: np.ndarray) -> float:
+    """Cuánto se le oye por encima de lo demás (dB), en su mejor tercio de octava y en su mejor décima. Medida de Emp021/cabron-shorts (`plan/sound_check.py`, MIT)."""
+    w, h = int(0.06 * SR), int(0.02 * SR); f = np.fft.rfftfreq(w, 1 / SR); win = np.hanning(w); x, bed = x.mean(axis=1), bed.mean(axis=1); m = max(1, 1 + (len(x) - w) // h)
+    def E(y):
+        y = np.pad(y, (0, max(0, w - len(y)))); P = np.abs(np.fft.rfft(np.stack([y[i * h:i * h + w] for i in range(m)]) * win, axis=1)) ** 2
+        return np.stack([P[:, (f >= a) & (f < b)].sum(axis=1) for a, b in zip(THIRDS, THIRDS[1:])], axis=1) + 1e-9
+    a, b = E(x), E(bed); r = np.where(a > a.max() * 0.01, 10 * np.log10(a / b), -99).max(axis=1)
+    return float(np.convolve(r, [0.5, 0.5], "valid").max() if len(r) > 1 else r[0])
+
+
+def audible(S: np.ndarray, bed: np.ndarray, spots: list[tuple[float, float]]) -> tuple[np.ndarray, list[float]]:
+    """CADA EFECTO SE OYE EN EL MÓVIL (29-12-2026): el que queda tapado por la voz y la música sube lo justo. Devuelve la ganancia y cuánto saca cada uno antes de tocarlo."""
+    g = np.ones(max(1, int(np.ceil(len(S) / SR / 0.01)))); had = []
+    for a, z in spots:
+        i, j = int(a * SR), max(int(z * SR), int((a + 0.06) * SR)); d = over(S[i:j], bed[i:j]); had.append(d)
+        if d < HEARD: q = g[max(0, int(a * 100) - 2):int(z * 100) + 3]; np.maximum(q, 10 ** (min(LIFT, HEARD - d) / 20), out=q)
+    return follow(g, 0.04, 0.02), had
+
+
 def build(voice_wav: Path, music_wav: Path, sfx_wav: Path | None, dur: float, lead: float, scenes: list[dict], fps: int, music_lufs: float, dest: Path, *, ambient: bool = True, stems: dict | None = None) -> dict:
     n = int(dur * SR); fit = lambda x: np.vstack([x[:n], np.zeros((max(0, n - len(x)), 2))]); V = voice(voice_wav, lead, n, scenes, fps); env = level(V); talk = env > max(2e-4, 0.18 * np.percentile(env, 90)); said = talk.any()   # sin voz (vista previa con `--voice silence`), cada cosa a su volumen y ya
     M = fit(read(music_wav)); M *= 10 ** ((music_lufs - lufs(M)) / 20); q = level(M, 0.05, 1.2); on = q > max(1e-6, 0.15 * np.percentile(q, 90))
@@ -164,6 +201,7 @@ def build(voice_wav: Path, music_wav: Path, sfx_wav: Path | None, dur: float, le
         g = np.where(talk, 1.0, 10 ** (3 / 20)); t = np.arange(len(g)) * 0.01
         for a, z in quiet(scenes, fps, dur): g[(t >= a) & (t < z)] = 10 ** (9 / 20)   # «SILENCE.»: se oye el sitio
         A = fit(ambience.build(scenes, fps, dur)) * stretch(follow(g, 0.12, 0.3), n)   # en las pausas el sitio se asoma
+    spots = effects(S); up, had = audible(S, V + M + A, spots); S = S * stretch(up, n)
     safe, clear = protect(V, M + S + A, scenes, fps); M, S, A = (q * stretch(safe, n) for q in (M, S, A))
     X = V + M + S + A; k = 10 ** ((MASTER - lufs(X)) / 20); dest.parent.mkdir(parents=True, exist_ok=True)
     for _ in range(3):   # el tope baja un pelo el conjunto: se mide y se repone
@@ -171,5 +209,6 @@ def build(voice_wav: Path, music_wav: Path, sfx_wav: Path | None, dur: float, le
         got = lufs(read(dest))
         if abs(MASTER - got) < 0.2: break
         k *= 10 ** (min(1.0, MASTER - got) / 20)
+    lost = [round(a, 2) for a, z in spots if over(S[int(a * SR):int(max(z, a + 0.06) * SR)], (V + M + A)[int(a * SR):int(max(z, a + 0.06) * SR)]) < 0]   # los que ni así
     if stems is not None: stems.update(voice=V, music=M, sfx=S, amb=A)
-    return {"master_lufs": round(got, 1), "clear": {**clear, "now_db": protect(V, M + S + A, scenes, fps)[1]["worst_db"]}, "far": [(round(a, 1), round(z, 1), k) for a, z, k in far_voices(scenes, fps)], "echo": sorted(places(scenes, fps))}
+    return {"master_lufs": round(got, 1), "clear": {**clear, "now_db": protect(V, M + S + A, scenes, fps)[1]["worst_db"]}, "far": [(round(a, 1), round(z, 1), k) for a, z, k in far_voices(scenes, fps)], "echo": sorted(places(scenes, fps)), "effects": {"n": len(spots), "buried": sum(d < 0 for d in had), "lost": lost}}

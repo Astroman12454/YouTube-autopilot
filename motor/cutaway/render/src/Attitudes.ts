@@ -16,6 +16,7 @@ import { LIE, NOD_AT, SIT_DROP_G, WHOLE, at, chinUp, crossArms, handTo, legs, li
 import { has } from "./upgrades";
 import type { BodyParts } from "./Body";
 import { setEyeAct, type EyeAct } from "./ClayEyes"; import { spillEyes } from "./Spills";
+import { DANCES, reel } from "./Reels";
 import { buzzOf, feelOf, type Buzz } from "./Tipsy";
 
 type Arm = BodyParts["LA"];
@@ -343,6 +344,11 @@ export const VARIANTS: Record<string, Variant[]> = {
     // TWIST: las caderas a un lado y los hombros al otro, bajando y subiendo
     { whole: (h) => { const { q, t } = h, a = t * 8.4, s = Math.sin(a), low = 0.5 - 0.5 * Math.cos(t * 1.7), d = 0.05 + 0.1 * low; still(q); q.body.position.x = 0; q.body.position.y = 0; q.body.rotation.set(0, (h.p.turn ?? 0) + 0.5 * s, 0); const an = Math.acos(1 - d / 0.7); legs(q, [-an, -0.1, 2 * an], [-an, 0.1, 2 * an]); q.body.position.y = -d; q.torso.rotation.set(0.1 + 0.08 * low, -0.95 * s, 0); q.head.rotation.y += 0.42 * s; if (h.p.prop) return;
       for (const e of [-1, 1]) { put(arm(h, e), e, S([0.42 + 0.06 * s * e, 0.36 + 0.1 * s * e, 0.3 - 0.1 * s * e], [1, -0.4, -0.5], "fist"), 1); grip(arm(h, e), "fist"); } } },
+    // GRABADOS DE PERSONAS (29-12-2026, Reels.ts): en cuclillas y a patadas, moviendo la olla, el baile del pollo y el charlestón
+    { solo: true, whole: (h) => { reel("rusa", h); } },
+    { solo: true, whole: (h) => { reel("repollo", h); for (const A of [h.q.LA, h.q.RA]) grip(A, "fist"); } },
+    { solo: true, whole: (h) => { reel("pollo", h); } },
+    { solo: true, whole: (h) => { reel("charleston", h); } },
   ],
   look: [
     // SE FROTA LOS OJOS y vuelve a mirar, inclinado hacia delante y con los ojos como platos: no se lo cree (eran unos prismáticos con las manos y parecía justo esto, a medias)
@@ -414,6 +420,8 @@ export const VARIANTS: Record<string, Variant[]> = {
     // SE SECA UNA LÁGRIMA de la risa, sin poder parar
     { body: (h) => { const { q } = h, ha = Math.abs(Math.sin(h.bt * 8)) * (0.5 + 0.5 * Math.sin(h.bt * 1.9)); q.torso.rotation.x = 0.1 + 0.08 * ha; q.head.rotation.x = -0.1 - 0.06 * ha; q.head.rotation.z += 0.07; return { dy: 0.04 + 0.03 * ha, bend: 0.2, side: 1 }; },
       hands: (h) => { const k = Math.min(1, h.e), w = 0.03 * Math.sin(h.bt * 6); handTo(h.q.RA, at(h.q, 0.24 + w, 0.24, 0.42), 1, k, V(0.6, -1, 0.1)); grip(h.q.RA, "one"); put(h.q.LA, -1, S([-0.04, 0.2, 0.3], [1, -0.2, 0.1], "flat"), k); grip(h.q.LA, "flat"); } },
+    // SE DOBLA DE LA RISA: grabada de una persona a la que le da un ataque de verdad (Reels.ts)
+    { solo: true, not: ["evil"], whole: (h) => { reel("risa", h); } },
   ],
 };
 /** EN EL MISMO PLANO, OTRA MANERA DE HACERLO (27-12-2026, Luis: «sigue mejorando animaciones»). El susto, la mano en la cara o los brazos cruzados eran una foto de dos segundos: ahora, en la palabra fuerte pasa a otra
@@ -433,7 +441,7 @@ function firstOf(p: H["p"] & Extra, ps: string, now: string, t: number): Variant
   for (let i = 0; i < n; i++) { const v = (start + i) % n; if (v === 0) return null; const q = L[v - 1]; if (q.solo && p.pair !== undefined || q.only && !q.only.includes(md) || q.not?.includes(md)) continue; return q; }
   return null;
 }
-export const variantOf = (h: H, ps: string): Variant | null => (busy(h) ? null : versionOf(extra(h), ps, h.mood, h.t));
+export const variantOf = (h: H, ps: string): Variant | null => (busy(h) ? null : ps === "dance" && h.p.dance && has("clean_frame") && DANCES[h.p.dance] !== undefined ? VARIANTS.dance[DANCES[h.p.dance] - 1] ?? null : versionOf(extra(h), ps, h.mood, h.t));
 
 // ------------------------------------------------------------------ los ojos de cada gesto (ClayEyes.ts los dibuja)
 const GLAD = new Set(["happy", "love", "neutral"]), BLUE = new Set(["sad", "cry", "scared"]), during = (bt: number, per: number, a: number, b: number) => { const c = bt % per; return c >= a && c < b; };

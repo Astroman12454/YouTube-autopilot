@@ -2,6 +2,7 @@
  *  objetivo, dónde cae cada cara en la pantalla y si alguna parte del cuerpo de alguien está metida en un mueble. Dibujar un vídeo son 20 minutos de máquina; ensayarlo, uno. Con eso los fallos de
  *  cámara y de «atraviesa la silla» salen antes de gastar el render, con su segundo y su sitio. Se enciende con REMOTION_ENSAYO=1 (tools/ensayo.mjs) y lo lee engine/ensayo.py; en un render normal no hace nada. */
 import * as THREE from "three";
+import { flicker, floating, unheld } from "./EnsayoAir";
 import { flatSign, headOf, HOW } from "./Framing";
 import { SQUASHED } from "./Hd";
 import { howSeen, namedPieces, type Body, type Piece } from "./Named";
@@ -128,4 +129,11 @@ const heldIn = (scene: THREE.Object3D) => { const L = thingsIn(scene, 0.03); ret
 export function ensayar(f: number, id: string, scene: THREE.Object3D, c: THREE.PerspectiveCamera, cast: Actor[], extra: Record<string, unknown>) {
   scene.updateMatrixWorld(); c.updateMatrixWorld(); const hits = f % BODY_EVERY === 0 && cast.length ? bodiesIn(scene, cast, ENSAYO_MANO && cast.some((a) => a.n.includes("#"))) : [];
   console.log("[ensayo]" + JSON.stringify({ f, id, p: c.position.toArray().map(n3), q: c.quaternion.toArray().map(n3), v: n3(c.fov), e: [0, 5, 8, 9].map((i) => n3(c.projectionMatrix.elements[i])), who: cast.map((a) => [a.n, a.pose, a.head ? [n3(a.head.u), n3(a.head.v), n3(a.head.r)] : null]), hits, pop: pops(f, id, scene, cast, c), txt: f % BODY_EVERY ? undefined : cutTexts(scene, c), box: f % BODY_EVERY ? undefined : framed(scene, c), arms: f % ARMS_EVERY ? undefined : armsOf(scene, cast), cosas: f % ARMS_EVERY ? undefined : heldIn(scene), hundidos: f % SEAT_EVERY ? undefined : ((L) => (L.length ? L : undefined))(sunkIn(scene)), how: HOW.splice(0), apl: SQUASHED.size ? [...SQUASHED] : undefined, ...extra })); SQUASHED.clear();
+}
+/** Lo que flota, lo que no llega a la mano y lo que parpadea (EnsayoAir.ts). El parpadeo, una vez por plano y con la cámara ya puesta. */
+const AIR_EVERY = 12;   // cada cuántos fotogramas (= engine/ensayo.AIR_EVERY)
+let FLICK = { id: "", f0: 0, done: false };
+export function airOf(f: number, id: string, scene: THREE.Object3D, c: THREE.PerspectiveCamera, cast: { n: string; pose: string; root: THREE.Object3D }[], folk: { n: string; root: THREE.Object3D }[]) {
+  if (FLICK.id !== id) FLICK = { id, f0: f, done: false }; const look = !FLICK.done && f - FLICK.f0 >= 8, on = f % AIR_EVERY === 0; if (!look && !on) return {}; scene.updateMatrixWorld(); c.updateMatrixWorld(); if (look) FLICK.done = true;
+  const all = [...cast, ...folk], roots = all.map((q) => q.root); return { air: on ? floating(scene, all, roots, c) : undefined, hold: on ? unheld(all) : undefined, flick: look ? flicker(scene, c, roots) : undefined };
 }

@@ -487,6 +487,8 @@ def hook_upgrades(ep: dict) -> list:
         ups.append("cel_look")
     if clay_on(ep) and "clean_frame" not in ups:   # pantalla limpia y fondo de serie: norma desde el 26-12-2026 (Luis, 17:59: «que se vean tan limpias… que parezca que está hecho por un estudio»)
         ups.append("clean_frame")
+    if clay_on(ep) and "grip_fit" not in ups:   # la mano se cierra sobre lo que lleva (Clasp.ts): norma desde el 29-12-2026 (Luis: «mete todas»)
+        ups.append("grip_fit")
     return ups
 
 
@@ -1118,6 +1120,17 @@ def windowed_sets() -> set[str]:
 def _toon_base(bg: str) -> str:
     parts = bg.split("_")
     return "_".join(parts[:2])
+
+
+def _dance_rules(ep: dict, errs: list[str]) -> None:
+    """`dance` de la mascota: qué baile (29-12-2026, engine/dances.py), con `pose: dance`."""
+    from .dances import NAMES
+    for s in ep.get("scenes") or []:
+        for b in ((s.get("visual") or {}).get("beats") or []):
+            gs = b.get("graphic")
+            for g in gs if isinstance(gs, list) else [gs] if gs else []:
+                if isinstance(g, dict) and "dance" in g and g.get("type") == "mascot" and (g["dance"] not in NAMES or g.get("pose") != "dance"):
+                    errs.append(f"escena {s.get('id')}: dance = {', '.join(NAMES)}, y con pose: dance")
 
 
 def _path_rules(ep: dict, errs: list[str]) -> None:
@@ -1857,6 +1870,7 @@ def validate(ep: dict) -> list[str]:
     _look_rules(ep, errs)
     errs.extend(narrated_actions(ep))
     _path_rules(ep, errs)
+    _dance_rules(ep, errs)
     _humor_rules(ep, errs)
     _viral_ref_rules(ep, errs)
     errs.extend(_exp.check(ep))
