@@ -2521,6 +2521,33 @@
         "publish_run": 52557746450
       },
       "note": "Producción automática (GitHub) 23:00. QA superado (78.0 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2026-12-30-cat-on-you-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52585067904,
+      "render": {
+        "qa": "passed",
+        "duration_s": 34.23,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 85.7
+      },
+      "scheduled_at": "2026-12-30T15:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-30T13:57:37.000Z",
+        "publish_run": 52585067904
+      },
+      "note": "Producción automática (GitHub) 15:00. QA superado (34.23 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ]
 }
