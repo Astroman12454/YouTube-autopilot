@@ -1066,6 +1066,12 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
         if g("zip"):
             return [("wrong", 0.12, 0.3)]
         return [("crumple", 0.05, 0.34)] + [("rip", max(0.0, t), 0.75) for t in grows("open")[:1]] + ([("clink", max(0.0, f("tooth", 0.0)), 0.6), ("boing", max(0.0, f("tooth", 0.0)) + 0.05, 0.4)] if g("tooth") is not None and f("tooth", 0.0) >= 0 else []) + ([("rattle", f("shake", 0.0), 0.34, f("shake", 0.0) + 0.9)] if g("shake") is not None else [])
+    if kind == "car_up":
+        return [("creak", 0.2, 0.3)] if g("bob") else []
+    if kind == "star_sky":
+        return [("sparkle", f("shoot", 0.0), 0.34)] if g("shoot") is not None else []
+    if kind == "wheel_roll":
+        return ([("diesel", 0.0, 0.34, 1.0), ("crunch", 0.3, 0.45)] if isinstance(g("roll"), list) else []) + ([("pop", f("flat", 0.0), 0.8), ("power_down", f("flat", 0.0) + 0.05, 0.34), ("flop", f("flat", 0.0) + 0.3, 0.4)] if g("flat") is not None else [])
     if kind == "cal87":
         return []
     if kind == "big_weights":
@@ -1101,6 +1107,14 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
             if isinstance(t, (int, float)) and t >= 0:
                 out += [("pop", float(t), 0.4)] if m.get("me") else [("ding", float(t), 0.4)]
         return out + ([("power_down", f("gone", 0.0), 0.5)] if g("gone") is not None else []) + ([("beep2", 0.1, 0.34)] if g("big") else [])
+    if kind == "dog_phone":
+        return [("typing", 0.15, 0.5)]
+    if kind == "bone_bit":
+        return [("crunch", 0.05 + 0.24 * i, 0.4) for i in range(max(1, int((f("stop", 0.9) - 0.05) / 0.24)))] if g("chew") else []
+    if kind == "bed_top":
+        return []
+    if kind == "phone_guest":
+        return [("beep2", 0.3, 0.3)]
     if kind == "jewel_box":
         return [("lid", 0.05, 0.4), ("sparkle", 0.2, 0.6)]
     if kind == "gator_crate":

@@ -167119,12 +167119,18 @@
    ]
   },
   {
-   "indoor": true,
+   "indoor": false,
    "dress": false,
-   "wall": "#efe4d2",
-   "floor": "#8a5a3c",
-   "windows": false,
+   "life": false,
+   "ground": "#5a1420",
+   "floor": "#5a1420",
+   "sky": [
+    "#9a1f33",
+    "#9a1f33"
+   ],
+   "horizon": "#9a1f33",
    "walls": false,
+   "fore": false,
    "name": "ddwake",
    "desc": "seen from above: he opens his eyes inside a coffin with white pillows and flowers, still drunk, with a bow tie and his paws crossed on his chest",
    "props": [
@@ -167190,12 +167196,18 @@
    ]
   },
   {
-   "indoor": true,
+   "indoor": false,
    "dress": false,
-   "wall": "#efe4d2",
-   "floor": "#8a5a3c",
-   "windows": false,
+   "life": false,
+   "ground": "#5a1420",
+   "floor": "#5a1420",
+   "sky": [
+    "#9a1f33",
+    "#9a1f33"
+   ],
+   "horizon": "#9a1f33",
    "walls": false,
+   "fore": false,
    "name": "dddrunk",
    "desc": "extreme close-up from above: he smiles, hiccups and closes his eyes again",
    "props": [
@@ -167632,12 +167644,18 @@
    ]
   },
   {
-   "indoor": true,
+   "indoor": false,
    "dress": false,
-   "wall": "#efe4d2",
-   "floor": "#8a5a3c",
-   "windows": false,
+   "life": false,
+   "ground": "#5a1420",
+   "floor": "#5a1420",
+   "sky": [
+    "#9a1f33",
+    "#9a1f33"
+   ],
+   "horizon": "#9a1f33",
    "walls": false,
+   "fore": false,
    "name": "ddlate",
    "desc": "from above in the coffin: he opens one eye, very surprised, and thinks about it",
    "props": [
@@ -167785,12 +167803,18 @@
    ]
   },
   {
-   "indoor": true,
+   "indoor": false,
    "dress": false,
-   "wall": "#efe4d2",
-   "floor": "#8a5a3c",
-   "windows": false,
+   "life": false,
+   "ground": "#5a1420",
+   "floor": "#5a1420",
+   "sky": [
+    "#9a1f33",
+    "#9a1f33"
+   ],
+   "horizon": "#9a1f33",
    "walls": false,
+   "fore": false,
    "name": "ddcry2",
    "desc": "from above: he cries inside the coffin, very moved",
    "props": [
@@ -170582,6 +170606,8100 @@
         {
          "d": 6.8,
          "y": 1.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "tqpitch",
+   "desc": "a green lot: he shows his red pickup truck with string lights to his girlfriend like a luxury apartment, she has her arms crossed and a suitcase",
+   "props": [
+    [
+     "car_up",
+     0,
+     -2.3,
+     0,
+     {
+      "style": "pickup",
+      "c": "#d6303a",
+      "y": 0
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     0.0,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "t": 0.9,
+        "pose": "point",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     0.0,
+     -0.3,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "bored"
+       },
+       {
+        "t": 0.9,
+        "pose": "shake_head",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.05,
+      "d": 7.52,
+      "depth": 90,
+      "via": [
+       [
+        1.0,
+        {
+         "d": 6.61
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "tqbuild",
+   "desc": "he hammers with a yellow helmet, the first walls of a house grow around the truck",
+   "props": [
+    [
+     "truck_home",
+     0,
+     0,
+     0,
+     {
+      "slab": [
+       [
+        "m0-.5",
+        0
+       ],
+       [
+        "m0-.1",
+        1
+       ]
+      ],
+      "walls": [
+       [
+        "m0",
+        0
+       ],
+       [
+        "m0+.35",
+        0.45
+       ]
+      ],
+      "roof": 0
+     }
+    ],
+    [
+     "car_up",
+     0,
+     -0.35,
+     0,
+     {
+      "style": "pickup",
+      "c": "#d6303a",
+      "y": 0.17
+     }
+    ],
+    [
+     "actor",
+     1.7,
+     2.9,
+     -0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hammer",
+        "mood": "happy",
+        "prop": "hammer"
+       }
+      ],
+      "hat": "hard"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.6,
+     0,
+     {
+      "focus": true,
+      "y": 2.0,
+      "pitch": 0.06,
+      "d": 15.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 14.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "tqgrow",
+   "desc": "the camera does not move: the concrete slab, the walls and then the roof fall into place around the truck, one by one, with dust",
+   "props": [
+    [
+     "truck_home",
+     0,
+     0,
+     0,
+     {
+      "slab": [
+       [
+        "m0-.12",
+        0
+       ],
+       [
+        "m0+.14",
+        1
+       ]
+      ],
+      "walls": [
+       [
+        "m1-.12",
+        0
+       ],
+       [
+        "m1+.16",
+        1
+       ]
+      ],
+      "roof": [
+       [
+        "m2-.2",
+        0
+       ],
+       [
+        "m2+.12",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "car_up",
+     0,
+     -0.35,
+     0,
+     {
+      "style": "pickup",
+      "c": "#d6303a",
+      "y": 0.17
+     }
+    ],
+    [
+     "land_dust",
+     0,
+     2.3,
+     0,
+     {
+      "at": "m2+.05"
+     }
+    ],
+    [
+     "actor",
+     1.6,
+     3.1,
+     -0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hammer",
+        "mood": "happy",
+        "prop": "hammer"
+       },
+       {
+        "t": "m2",
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "hard"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.3,
+     0,
+     {
+      "focus": true,
+      "y": 2.2,
+      "pitch": 0.05,
+      "d": 15.6,
+      "depth": 90,
+      "via": [
+       [
+        "m2",
+        {
+         "d": 14.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "tqliving",
+   "desc": "inside the finished living room, open at the front: the red truck stands in the middle between a sofa and a lamp, he shows it with open arms",
+   "props": [
+    [
+     "truck_home",
+     0,
+     0,
+     0,
+     {
+      "slab": 1,
+      "walls": 1,
+      "roof": 1,
+      "fit": 1
+     }
+    ],
+    [
+     "car_up",
+     0,
+     -0.35,
+     0,
+     {
+      "style": "pickup",
+      "c": "#d6303a",
+      "y": 0.17
+     }
+    ],
+    [
+     "actor",
+     -1.45,
+     1.5,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.2,
+     0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.05,
+      "d": 11.63,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 10.26
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "tqpiece",
+   "desc": "he puts a little museum sign next to the truck in the living room: STATEMENT PIECE, his girlfriend looks at the sign with one eyebrow up",
+   "props": [
+    [
+     "truck_home",
+     0,
+     0,
+     0,
+     {
+      "slab": 1,
+      "walls": 1,
+      "roof": 1,
+      "fit": 1
+     }
+    ],
+    [
+     "car_up",
+     0,
+     -0.35,
+     0,
+     {
+      "style": "pickup",
+      "c": "#d6303a",
+      "y": 0.17
+     }
+    ],
+    [
+     "post_sign",
+     0,
+     2.05,
+     0,
+     {
+      "lines": [
+       "STATEMENT",
+       "PIECE"
+      ],
+      "w": 0.95,
+      "h": 0.5,
+      "py": 0.85,
+      "bg": "#fbf7ec"
+     }
+    ],
+    [
+     "actor",
+     -0.98,
+     1.75,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "smug"
+       },
+       {
+        "t": 0.9,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.98,
+     1.75,
+     -0.35,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       },
+       {
+        "t": 0.9,
+        "pose": "stare",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     1.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.05,
+      "d": 8.14,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.48
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "tqmoves",
+   "desc": "his girlfriend walks into the house with one small suitcase, he carries it for her, happy",
+   "props": [
+    [
+     "truck_home",
+     0,
+     0,
+     0,
+     {
+      "slab": 1,
+      "walls": 1,
+      "roof": 1,
+      "fit": 1
+     }
+    ],
+    [
+     "car_up",
+     0,
+     -0.35,
+     0,
+     {
+      "style": "pickup",
+      "c": "#d6303a",
+      "y": 0.17
+     }
+    ],
+    [
+     "actor",
+     0.7,
+     2.3,
+     -0.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "suitcase",
+     0,
+     2.35,
+     0,
+     {
+      "c": "#ff6fb0",
+      "s": 0.62
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     2.2,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "thumbs_up",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     1.9,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 6.94,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.38
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#bfe0d8",
+   "floor": "#c89058",
+   "windows": false,
+   "walls": false,
+   "name": "tqpillows",
+   "desc": "ninety-one pillows of all colors rain on the living room and cover everything up to his chest, he does not move",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.55,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       },
+       {
+        "t": 0.9,
+        "pose": "stand",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "pillow_pile",
+     0,
+     0.1,
+     0,
+     {
+      "n": 72,
+      "w": 3.6,
+      "h": 1.15,
+      "d": 0.9,
+      "at": 0.05,
+      "T": 1.0
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.07,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#bfe0d8",
+   "floor": "#c89058",
+   "windows": false,
+   "walls": false,
+   "name": "tqfind",
+   "desc": "he looks for her with a megaphone in front of a mountain of pillows, only one hand of hers waves out of the top",
+   "props": [
+    [
+     "pillow_pile",
+     0.35,
+     -0.9,
+     0,
+     {
+      "n": 91,
+      "w": 3.6,
+      "h": 2.0,
+      "d": 1.3
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -1.0,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "raise_hand",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.62
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     0.15,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused",
+        "prop": "megaphone"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.05,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "tqsecond",
+   "desc": "a second floor full of pillows grows on top of the house, the roof jumps up",
+   "props": [
+    [
+     "truck_home",
+     0,
+     0,
+     0,
+     {
+      "slab": 1,
+      "walls": 1,
+      "roof": [
+       [
+        0,
+        1
+       ],
+       [
+        "m0-.15",
+        1
+       ],
+       [
+        "m0-.05",
+        0
+       ]
+      ],
+      "fit": 1,
+      "pil": 1,
+      "up": [
+       [
+        "m0-.15",
+        0
+       ],
+       [
+        "m0+.25",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "car_up",
+     0,
+     -0.35,
+     0,
+     {
+      "style": "pickup",
+      "c": "#d6303a",
+      "y": 0.17
+     }
+    ],
+    [
+     "actor",
+     2.1,
+     3.1,
+     -0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hammer",
+        "mood": "neutral",
+        "prop": "hammer"
+       },
+       {
+        "t": "m0",
+        "pose": "hands_up",
+        "mood": "shock"
+       }
+      ],
+      "hat": "hard"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.3,
+     0,
+     {
+      "focus": true,
+      "y": 2.9,
+      "pitch": 0.04,
+      "d": 16.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 17.4,
+         "y": 3.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "tqjust",
+   "desc": "close-up of the second floor: a room full of pillows up to the ceiling, his girlfriend jumps in the middle, very happy",
+   "props": [
+    [
+     "truck_home",
+     0,
+     0,
+     0,
+     {
+      "slab": 1,
+      "walls": 1,
+      "roof": 0,
+      "fit": 1,
+      "pil": 1,
+      "up": 1
+     }
+    ],
+    [
+     "car_up",
+     0,
+     -0.35,
+     0,
+     {
+      "style": "pickup",
+      "c": "#d6303a",
+      "y": 0.17
+     }
+    ],
+    [
+     "actor",
+     0,
+     1.75,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "y": 3.15
+     }
+    ],
+    [
+     "plano",
+     0,
+     1.2,
+     0,
+     {
+      "focus": true,
+      "y": 4.5,
+      "pitch": 0.03,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "tqshoes",
+   "desc": "a new room grows on the left side of the second floor on thin columns, full of shelves with shoes",
+   "props": [
+    [
+     "truck_home",
+     0,
+     0,
+     0,
+     {
+      "slab": 1,
+      "walls": 1,
+      "roof": 0,
+      "fit": 1,
+      "pil": 1,
+      "up": 1,
+      "shoes": [
+       [
+        "m0-.15",
+        0
+       ],
+       [
+        "m0+.2",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "car_up",
+     0,
+     -0.35,
+     0,
+     {
+      "style": "pickup",
+      "c": "#d6303a",
+      "y": 0.17
+     }
+    ],
+    [
+     "actor",
+     1.4,
+     3.1,
+     -0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hammer",
+        "mood": "sad",
+        "prop": "hammer"
+       }
+      ],
+      "hat": "hard"
+     }
+    ],
+    [
+     "plano",
+     -1.6,
+     0.3,
+     0,
+     {
+      "focus": true,
+      "y": 3.2,
+      "pitch": 0.03,
+      "d": 22.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 21.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "tqbalcony",
+   "desc": "close-up of the shoe room: a balcony comes out in front with four pairs of shoes that enjoy the view",
+   "props": [
+    [
+     "truck_home",
+     0,
+     0,
+     0,
+     {
+      "slab": 1,
+      "walls": 1,
+      "roof": 0,
+      "fit": 1,
+      "pil": 1,
+      "up": 1,
+      "shoes": 1,
+      "balc": [
+       [
+        "m0-.12",
+        0
+       ],
+       [
+        "m0+.12",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "car_up",
+     0,
+     -0.35,
+     0,
+     {
+      "style": "pickup",
+      "c": "#d6303a",
+      "y": 0.17
+     }
+    ],
+    [
+     "plano",
+     -4.1,
+     1.6,
+     0,
+     {
+      "focus": true,
+      "y": 3.9,
+      "pitch": 0.05,
+      "d": 7.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#ffe0ec",
+   "floor": "#c89058",
+   "windows": false,
+   "walls": false,
+   "name": "tqspace",
+   "desc": "a huge white dresser with eleven pink drawers that say HERS, he stands in front with hope",
+   "props": [
+    [
+     "one_drawer",
+     0,
+     -1.9,
+     0,
+     {
+      "open": 0
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     -0.35,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.9,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.03,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#ffe0ec",
+   "floor": "#c89058",
+   "windows": false,
+   "walls": false,
+   "name": "tqdrawer",
+   "desc": "close-up of the corner of the dresser: the only small blue drawer that says YOU",
+   "props": [
+    [
+     "one_drawer",
+     0,
+     -1.9,
+     0,
+     {
+      "open": 0
+     }
+    ],
+    [
+     "plano",
+     0.95,
+     -1.8,
+     0,
+     {
+      "focus": true,
+      "y": 0.62,
+      "pitch": 0.08,
+      "d": 2.9,
+      "depth": 90,
+      "via": [
+       [
+        0.5,
+        {
+         "d": 2.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#ffe0ec",
+   "floor": "#c89058",
+   "windows": false,
+   "walls": false,
+   "name": "tqpil",
+   "desc": "the small drawer opens and there is a pink pillow inside, his face from behind looks at it",
+   "props": [
+    [
+     "one_drawer",
+     0,
+     -1.9,
+     0,
+     {
+      "open": [
+       [
+        "m0-.25",
+        0
+       ],
+       [
+        "m0+.05",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.95,
+     -1.7,
+     0,
+     {
+      "focus": true,
+      "y": 0.72,
+      "pitch": 0.3,
+      "d": 2.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "tqmom",
+   "desc": "her mom arrives at the door with five suitcases and open arms, he smiles with fear",
+   "props": [
+    [
+     "truck_home",
+     0,
+     0,
+     0,
+     {
+      "slab": 1,
+      "walls": 1,
+      "roof": 0,
+      "fit": 1,
+      "pil": 1,
+      "up": 1,
+      "shoes": 1,
+      "balc": 1
+     }
+    ],
+    [
+     "car_up",
+     0,
+     -0.35,
+     0,
+     {
+      "style": "pickup",
+      "c": "#d6303a",
+      "y": 0.17
+     }
+    ],
+    [
+     "suitcase_pile",
+     1.55,
+     1.5,
+     0,
+     {
+      "n": 8
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     2.4,
+     -0.25,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "dress": {
+       "top": "#7a4ac0"
+      }
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     2.3,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     1.9,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 7.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#bfe0d8",
+   "floor": "#c89058",
+   "windows": false,
+   "walls": false,
+   "name": "tqmarch",
+   "desc": "her mom sleeps on the sofa of the living room under all the blankets, the calendar on the wall says OCTOBER",
+   "props": [
+    [
+     "cal87",
+     -0.85,
+     -2.95,
+     0,
+     {
+      "y": 2.55,
+      "t": "OCT"
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.95,
+     0,
+     {
+      "c": "#e0603a",
+      "w": 2.6
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.75,
+     0,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "prop": "popcorn"
+       }
+      ],
+      "dress": {
+       "top": "#7a4ac0"
+      }
+     }
+    ],
+    [
+     "actor",
+     1.2,
+     -0.35,
+     -0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.15000000000000002,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 6.96,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.38
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "tqwing",
+   "desc": "an entire two-story building grows next to the house with a red sign: MOM'S WING",
+   "props": [
+    [
+     "truck_home",
+     0,
+     0,
+     0,
+     {
+      "slab": 1,
+      "walls": 1,
+      "roof": 0,
+      "fit": 1,
+      "pil": 1,
+      "up": 1,
+      "shoes": 1,
+      "balc": 1,
+      "wl": [
+       [
+        "m0-.3",
+        0
+       ],
+       [
+        "m0+.05",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "car_up",
+     0,
+     -0.35,
+     0,
+     {
+      "style": "pickup",
+      "c": "#d6303a",
+      "y": 0.17
+     }
+    ],
+    [
+     "actor",
+     -4.4,
+     3.4,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hammer",
+        "mood": "cry",
+        "prop": "hammer"
+       }
+      ],
+      "hat": "hard"
+     }
+    ],
+    [
+     "plano",
+     -5.6,
+     0.3,
+     0,
+     {
+      "focus": true,
+      "y": 3.3,
+      "pitch": 0.02,
+      "d": 24.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 22.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "tqneighbor",
+   "desc": "the neighbor Gary floats in his new pool with sunglasses, he looks over the fence with half-closed eyes",
+   "props": [
+    [
+     "pool",
+     0.6,
+     -1.2,
+     0,
+     {
+      "w": 5,
+      "d": 2.6
+     }
+    ],
+    [
+     "actor",
+     0.7,
+     -0.7,
+     -0.1,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "hat": "sunglasses",
+      "y": -0.55
+     }
+    ],
+    [
+     "fence",
+     -5.5,
+     1.15,
+     0,
+     {
+      "w": 11
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     1.75,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.08,
+      "d": 7.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "tqpool",
+   "desc": "a bigger pool with rocks appears in his garden, his girlfriend claps",
+   "props": [
+    [
+     "fancy_pool",
+     0,
+     -1.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -1.3,
+     1.0,
+     0.3,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.3,
+     1.0,
+     -0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.7,
+      "pitch": 0.08,
+      "d": 10.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 9.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "tqfall",
+   "desc": "close-up of the waterfall over the rocks of the pool",
+   "props": [
+    [
+     "fancy_pool",
+     0,
+     -1.6,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     -1.7,
+     -2.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.08,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        0.5,
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "tqslide",
+   "desc": "he comes down the yellow slide with his arms up from the bedroom window and falls into the water with a big splash",
+   "props": [
+    [
+     "fancy_pool",
+     0,
+     -1.6,
+     0,
+     {}
+    ],
+    [
+     "cottage",
+     2.9,
+     -7.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     2.45,
+     -4.1,
+     -0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-0.45",
+        "pose": "cheer",
+        "mood": "happy",
+        "to": [
+         2.6,
+         -2.85
+        ],
+        "T": 0.17,
+        "y": 4.05
+       },
+       {
+        "t": "m0-0.29",
+        "pose": "cheer",
+        "mood": "happy",
+        "to": [
+         2.95,
+         -2.0
+        ],
+        "T": 0.17,
+        "y": 3.2
+       },
+       {
+        "t": "m0-0.13",
+        "pose": "cheer",
+        "mood": "happy",
+        "to": [
+         2.8,
+         -1.6
+        ],
+        "T": 0.17,
+        "y": 2.2
+       },
+       {
+        "t": "m0+0.03",
+        "pose": "cheer",
+        "mood": "happy",
+        "to": [
+         2.1,
+         -1.45
+        ],
+        "T": 0.17,
+        "y": 1.45
+       },
+       {
+        "t": "m0+0.19",
+        "pose": "cheer",
+        "mood": "happy",
+        "to": [
+         1.2,
+         -1.1
+        ],
+        "T": 0.17,
+        "y": 0.9
+       },
+       {
+        "t": "m0+0.35",
+        "pose": "cheer",
+        "mood": "happy",
+        "to": [
+         0.3,
+         -1.0
+        ],
+        "T": 0.17,
+        "y": -0.6
+       }
+      ],
+      "y": 4.5
+     }
+    ],
+    [
+     "plano",
+     1.0,
+     -1.4,
+     0,
+     {
+      "focus": true,
+      "y": 2.5,
+      "pitch": 0.03,
+      "d": 11.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 11.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4f7a5a",
+   "floor": "#4f7a5a",
+   "sky": [
+    "#141a40",
+    "#3a3a78"
+   ],
+   "horizon": "#3a3a78",
+   "walls": false,
+   "fore": false,
+   "name": "tqmansion",
+   "desc": "at night, with snow: the enormous mansion with four wings, colored lights on all the roofs, and in the middle the little truck",
+   "props": [
+    [
+     "star_sky",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "truck_home",
+     0,
+     0,
+     0,
+     {
+      "slab": 1,
+      "walls": 1,
+      "roof": 0,
+      "fit": 0,
+      "pil": 1,
+      "up": 1,
+      "shoes": 1,
+      "balc": 1,
+      "wl": 1,
+      "wr": 1,
+      "top": 1,
+      "lights": 1
+     }
+    ],
+    [
+     "car_up",
+     0,
+     -0.35,
+     0,
+     {
+      "style": "pickup",
+      "c": "#d6303a",
+      "y": 0.17
+     }
+    ],
+    [
+     "xmas_tree",
+     3.2,
+     3.6,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     -1.2,
+     0.3,
+     0,
+     {
+      "focus": true,
+      "y": 5.0,
+      "pitch": 0.0,
+      "d": 24.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 39.0,
+         "y": 5.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4f7a5a",
+   "floor": "#4f7a5a",
+   "sky": [
+    "#141a40",
+    "#3a3a78"
+   ],
+   "horizon": "#3a3a78",
+   "walls": false,
+   "fore": false,
+   "name": "tqtour",
+   "desc": "the mansion from the other side with the sign MOM'S WING and lights in every window",
+   "props": [
+    [
+     "star_sky",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "truck_home",
+     0,
+     0,
+     0,
+     {
+      "slab": 1,
+      "walls": 1,
+      "roof": 0,
+      "fit": 0,
+      "pil": 1,
+      "up": 1,
+      "shoes": 1,
+      "balc": 1,
+      "wl": 1,
+      "wr": 1,
+      "top": 1,
+      "lights": 1
+     }
+    ],
+    [
+     "car_up",
+     0,
+     -0.35,
+     0,
+     {
+      "style": "pickup",
+      "c": "#d6303a",
+      "y": 0.17
+     }
+    ],
+    [
+     "plano",
+     -6.2,
+     1.0,
+     0.12,
+     {
+      "focus": true,
+      "y": 3.4,
+      "pitch": 0.0,
+      "d": 13.0,
+      "depth": 90,
+      "via": [
+       [
+        1.6,
+        {
+         "x": 3.6,
+         "ry": -0.1,
+         "d": 13.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4f7a5a",
+   "floor": "#4f7a5a",
+   "sky": [
+    "#141a40",
+    "#3a3a78"
+   ],
+   "horizon": "#3a3a78",
+   "walls": false,
+   "fore": false,
+   "name": "tqsleep",
+   "desc": "close-up of the front of the truck: he sleeps inside with a nightcap, with a tiny blanket",
+   "props": [
+    [
+     "star_sky",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "car_face",
+     0,
+     0,
+     0,
+     {
+      "c": "#d6303a",
+      "plate": "HOME",
+      "solo": true
+     }
+    ],
+    [
+     "actor",
+     -0.02,
+     -0.98,
+     0.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral"
+       }
+      ],
+      "legs": false,
+      "y": 0.36,
+      "asleep": true,
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.03,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4f7a5a",
+   "floor": "#4f7a5a",
+   "sky": [
+    "#141a40",
+    "#3a3a78"
+   ],
+   "horizon": "#3a3a78",
+   "walls": false,
+   "fore": false,
+   "name": "tqknock",
+   "desc": "at night, his girlfriend stands next to the truck in pajamas and knocks on the window, he wakes up",
+   "props": [
+    [
+     "star_sky",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "car_face",
+     0,
+     0,
+     0,
+     {
+      "c": "#d6303a",
+      "plate": "HOME",
+      "solo": true
+     }
+    ],
+    [
+     "actor",
+     0.1,
+     -0.98,
+     0.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0+.2",
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ],
+      "legs": false,
+      "y": 0.36,
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "actor",
+     -1.32,
+     0.35,
+     0.7,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.45,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 7.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4f7a5a",
+   "floor": "#4f7a5a",
+   "sky": [
+    "#141a40",
+    "#3a3a78"
+   ],
+   "horizon": "#3a3a78",
+   "walls": false,
+   "fore": false,
+   "name": "tqcan",
+   "desc": "close-up of her at the window, with a pillow in her arms and sad eyes",
+   "props": [
+    [
+     "star_sky",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad",
+        "prop": "pillow",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.02,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4f7a5a",
+   "floor": "#4f7a5a",
+   "sky": [
+    "#141a40",
+    "#3a3a78"
+   ],
+   "horizon": "#3a3a78",
+   "walls": false,
+   "fore": false,
+   "name": "tqstart",
+   "desc": "both are inside the truck, he turns the wheel, the headlights turn on, they look at each other",
+   "props": [
+    [
+     "star_sky",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "car_face",
+     0,
+     0,
+     0,
+     {
+      "c": "#d6303a",
+      "plate": "HOME",
+      "solo": true,
+      "night": true
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.98,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "smug",
+        "prop": "steering_wheel"
+       }
+      ],
+      "legs": false,
+      "y": 0.36
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.98,
+     0.15,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "legs": false,
+      "y": 0.36
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.03,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8a86a8",
+   "floor": "#3f6a4a",
+   "windows": false,
+   "walls": false,
+   "name": "tqburst",
+   "desc": "the wall of the mansion breaks: the red truck comes out through a hole with bricks, dust and pillows flying, both scream with joy",
+   "props": [
+    [
+     "wall_burst",
+     0,
+     -2.85,
+     0,
+     {
+      "at": "m0-.35"
+     }
+    ],
+    [
+     "car_face",
+     0,
+     -4.6,
+     0,
+     {
+      "c": "#d6303a",
+      "plate": "HOME",
+      "solo": true,
+      "night": true,
+      "go": [
+       0,
+       0,
+       4.7,
+       0.55,
+       "m0-.35"
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -5.58,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "prop": "steering_wheel"
+       },
+       {
+        "t": "m0-.35",
+        "pose": "sit",
+        "mood": "happy",
+        "prop": "steering_wheel",
+        "to": [
+         0.5,
+         -0.88
+        ],
+        "T": 0.55,
+        "ry": -0.1
+       }
+      ],
+      "legs": false,
+      "y": 0.36
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -5.58,
+     0.15,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-.35",
+        "pose": "sit",
+        "mood": "happy",
+        "to": [
+         -0.5,
+         -0.88
+        ],
+        "T": 0.55,
+        "ry": 0.15
+       }
+      ],
+      "legs": false,
+      "y": 0.36
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 7.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4f7a5a",
+   "floor": "#4f7a5a",
+   "sky": [
+    "#141a40",
+    "#3a3a78"
+   ],
+   "horizon": "#3a3a78",
+   "walls": false,
+   "fore": false,
+   "name": "tqstars",
+   "desc": "the back of the truck on a hill at night: the two of them sit on the open tailgate with their feet hanging, a sky full of stars",
+   "props": [
+    [
+     "star_sky",
+     0,
+     0,
+     0,
+     {
+      "shoot": 1.1
+     }
+    ],
+    [
+     "truck_bed",
+     0,
+     -0.4,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.42,
+     -0.2,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.36
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     -0.2,
+     -0.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.36
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.02,
+      "d": 7.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4f7a5a",
+   "floor": "#4f7a5a",
+   "sky": [
+    "#141a40",
+    "#3a3a78"
+   ],
+   "horizon": "#3a3a78",
+   "walls": false,
+   "fore": false,
+   "name": "tqpillow",
+   "desc": "close-up of the two on the tailgate, they share one pink pillow between their heads",
+   "props": [
+    [
+     "star_sky",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "truck_bed",
+     0,
+     -0.4,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.36,
+     -0.2,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "love"
+       }
+      ],
+      "y": 0.36
+     }
+    ],
+    [
+     "actor",
+     0.36,
+     -0.2,
+     -0.25,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "love"
+       }
+      ],
+      "y": 0.36
+     }
+    ],
+    [
+     "pillow_pile",
+     0,
+     0.12,
+     0,
+     {
+      "n": 1,
+      "w": 0.01,
+      "h": 0.1,
+      "y": 0.84
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4f7a5a",
+   "floor": "#4f7a5a",
+   "sky": [
+    "#141a40",
+    "#3a3a78"
+   ],
+   "horizon": "#3a3a78",
+   "walls": false,
+   "fore": false,
+   "name": "tqsky",
+   "desc": "the camera goes up to the sky: thousands of stars and one shooting star over the little truck",
+   "props": [
+    [
+     "star_sky",
+     0,
+     0,
+     0,
+     {
+      "shoot": "m0-.1"
+     }
+    ],
+    [
+     "truck_bed",
+     0,
+     -0.4,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.42,
+     -0.2,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.36
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     -0.2,
+     -0.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "love"
+       }
+      ],
+      "y": 0.36
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 2.2,
+      "pitch": -0.04,
+      "d": 8.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 11.5,
+         "y": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4f7a5a",
+   "floor": "#4f7a5a",
+   "sky": [
+    "#141a40",
+    "#3a3a78"
+   ],
+   "horizon": "#3a3a78",
+   "walls": false,
+   "fore": false,
+   "name": "tqher",
+   "desc": "her mom at the door of the mansion with the hole in the wall behind, in a robe with a glass of wine",
+   "props": [
+    [
+     "cottage",
+     0,
+     -4.4,
+     0,
+     {
+      "c": "#fbf3e4",
+      "lit": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     0,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       },
+       {
+        "t": 0.45,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "dress": {
+       "top": "#7a4ac0"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.03,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4f7a5a",
+   "floor": "#4f7a5a",
+   "sky": [
+    "#141a40",
+    "#3a3a78"
+   ],
+   "horizon": "#3a3a78",
+   "walls": false,
+   "fore": false,
+   "name": "tqlocks",
+   "desc": "close-up of the door: four new golden locks close one after the other",
+   "props": [
+    [
+     "new_locks",
+     0,
+     -0.6,
+     0,
+     {
+      "at": "m0-.3"
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.1,
+     0.6,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": "m0",
+        "pose": "wave",
+        "mood": "evil"
+       }
+      ],
+      "dress": {
+       "top": "#7a4ac0"
+      }
+     }
+    ],
+    [
+     "plano",
+     -0.05,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.65,
+      "pitch": 0.0,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2dfb8",
+   "floor": "#b8784a",
+   "windows": false,
+   "name": "pqbuy",
+   "desc": "his kitchen: he shows a new pair of orange scissors in a plastic package that says EASY OPEN, very happy",
+   "props": [
+    [
+     "plant",
+     1.75,
+     -2.3,
+     0,
+     {
+      "v": 2
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy",
+        "paw": [
+         -0.29,
+         0.7,
+         0.12,
+         -1
+        ]
+       },
+       {
+        "t": 0.6,
+        "pose": "stand",
+        "mood": "love",
+        "paw": [
+         [
+          -0.29,
+          0.7,
+          0.12,
+          -1
+         ],
+         [
+          0.29,
+          0.7,
+          0.12,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "blister",
+     0,
+     0.17,
+     0,
+     {
+      "y": 0.68,
+      "what": "scissors",
+      "w": 0.52,
+      "h": 0.66
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        0.5,
+        {
+         "d": 4.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2dfb8",
+   "floor": "#b8784a",
+   "windows": false,
+   "name": "pqplastic",
+   "desc": "close-up of the package: orange scissors under hard clear plastic, he pulls from both sides and nothing happens",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral",
+        "paw": [
+         [
+          -0.29,
+          0.7,
+          0.12,
+          -1
+         ],
+         [
+          0.29,
+          0.7,
+          0.12,
+          1
+         ]
+        ]
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "angry",
+        "paw": [
+         [
+          -0.29,
+          0.7,
+          0.12,
+          -1
+         ],
+         [
+          0.29,
+          0.7,
+          0.12,
+          1
+         ]
+        ],
+        "take": "steam"
+       }
+      ]
+     }
+    ],
+    [
+     "blister",
+     0,
+     0.17,
+     0,
+     {
+      "y": 0.68,
+      "what": "scissors",
+      "shake": "m0",
+      "w": 0.52,
+      "h": 0.66
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.03,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2dfb8",
+   "floor": "#b8784a",
+   "windows": false,
+   "name": "pqneed",
+   "desc": "he looks at the scissors inside the package, then at us: he needs scissors to get the scissors",
+   "props": [
+    [
+     "actor",
+     -0.62,
+     -0.4,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "facepalm",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "blister",
+     0.5,
+     -0.2,
+     -0.15,
+     {
+      "y": 1.25,
+      "what": "scissors",
+      "w": 0.93,
+      "h": 1.35,
+      "deep": 0.2
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.03,
+      "d": 6.05,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2dfb8",
+   "floor": "#b8784a",
+   "windows": false,
+   "name": "pqteeth",
+   "desc": "extreme close-up: he bites the corner of the plastic package with all his strength, red face",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry",
+        "paw": [
+         [
+          -0.33,
+          0.86,
+          0.16,
+          -1
+         ],
+         [
+          0.33,
+          0.86,
+          0.16,
+          1
+         ]
+        ],
+        "take": "steam"
+       }
+      ]
+     }
+    ],
+    [
+     "blister",
+     0,
+     0.2,
+     0,
+     {
+      "y": 0.78,
+      "what": "scissors",
+      "w": 0.62,
+      "h": 0.9,
+      "rz": -0.6,
+      "shake": 0.1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.02,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2dfb8",
+   "floor": "#b8784a",
+   "windows": false,
+   "name": "pqtooth",
+   "desc": "close-up of the package: not opened, a big white tooth is stuck in the corner of the plastic, behind he covers his mouth",
+   "props": [
+    [
+     "actor",
+     -0.45,
+     -0.5,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheek",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "blister",
+     0.52,
+     0.1,
+     -0.1,
+     {
+      "y": 1.05,
+      "what": "scissors",
+      "w": 0.8,
+      "h": 1.1,
+      "tooth": "m0-.2"
+     }
+    ],
+    [
+     "plano",
+     0.12,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.02,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7a808c",
+   "floor": "#7a808c",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "pqrun",
+   "desc": "the road: a red truck rolls over the package that is lying on the asphalt, the big front wheel goes over it with a jump",
+   "props": [
+    [
+     "wheel_roll",
+     0,
+     0,
+     0,
+     {
+      "roll": [
+       [
+        0,
+        -3.6
+       ],
+       [
+        "m0+.3",
+        0.35
+       ],
+       [
+        "m0+.7",
+        0.9
+       ]
+      ],
+      "hop": 1
+     }
+    ],
+    [
+     "blister",
+     0,
+     0.12,
+     0,
+     {
+      "y": 0.05,
+      "w": 0.62,
+      "h": 0.86,
+      "rx": -1.5
+     }
+    ],
+    [
+     "actor",
+     1.55,
+     -1.6,
+     -0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "evil"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.16,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7a808c",
+   "floor": "#7a808c",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "pqflat",
+   "desc": "close-up of the wheel: it hisses and goes completely flat, the truck leans",
+   "props": [
+    [
+     "wheel_roll",
+     0,
+     0,
+     0,
+     {
+      "flat": 0.05
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 0.95,
+      "pitch": 0.05,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 4.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7a808c",
+   "floor": "#7a808c",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "pqscratch",
+   "desc": "close-up of the package on the road, perfect and shining like new, he looks at it on his knees with hate",
+   "props": [
+    [
+     "blister",
+     0.5,
+     0.2,
+     -0.1,
+     {
+      "y": 0.72,
+      "what": "scissors",
+      "w": 0.72,
+      "h": 1.0
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.3,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kneel",
+        "mood": "shock"
+       },
+       {
+        "t": "m0",
+        "pose": "kneel",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "cone",
+     1.6,
+     -1.6,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.05,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a8aa8",
+   "floor": "#4a5262",
+   "windows": false,
+   "walls": false,
+   "name": "pqgym",
+   "desc": "a gym with big weights: he comes in with the package in his hand and looks up",
+   "props": [
+    [
+     "squat_rack",
+     -1.5,
+     -2.0,
+     0.2,
+     {}
+    ],
+    [
+     "big_weights",
+     1.4,
+     -2.2,
+     -0.1,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral",
+        "paw": [
+         [
+          -0.29,
+          0.7,
+          0.12,
+          -1
+         ],
+         [
+          0.29,
+          0.7,
+          0.12,
+          1
+         ]
+        ]
+       },
+       {
+        "t": 0.7,
+        "pose": "stand",
+        "mood": "shock",
+        "paw": [
+         [
+          -0.29,
+          0.7,
+          0.12,
+          -1
+         ],
+         [
+          0.29,
+          0.7,
+          0.12,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "blister",
+     0,
+     0.17,
+     0,
+     {
+      "y": 0.68,
+      "what": "scissors",
+      "w": 0.52,
+      "h": 0.66
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a8aa8",
+   "floor": "#4a5262",
+   "windows": false,
+   "walls": false,
+   "name": "pqdave",
+   "desc": "Big Dave: an enormous man, two heads taller than him, flexes his muscles, his shirt says BIG DAVE",
+   "props": [
+    [
+     "squat_rack",
+     -1.7,
+     -2.4,
+     0.2,
+     {}
+    ],
+    [
+     "big_weights",
+     1.7,
+     -2.4,
+     -0.1,
+     {}
+    ],
+    [
+     "actor",
+     0.35,
+     -0.6,
+     -0.1,
+     {
+      "who": "marcus",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ],
+      "s": 1.32,
+      "tee": [
+       "BIG",
+       "DAVE"
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     0.0,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.65,
+      "pitch": 0.0,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a8aa8",
+   "floor": "#4a5262",
+   "windows": false,
+   "walls": false,
+   "name": "pqcar",
+   "desc": "Big Dave lifts a small car over his head with both hands without effort",
+   "props": [
+    [
+     "squat_rack",
+     -1.9,
+     -2.4,
+     0.2,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.8,
+     0,
+     {
+      "who": "marcus",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "happy"
+       }
+      ],
+      "s": 1.32,
+      "tee": [
+       "BIG",
+       "DAVE"
+      ]
+     }
+    ],
+    [
+     "car_up",
+     0,
+     -0.8,
+     0,
+     {
+      "y": 2.52,
+      "style": "compact",
+      "c": "#ffd23a",
+      "bob": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 2.1,
+      "pitch": 0.0,
+      "d": 10.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 9.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a8aa8",
+   "floor": "#4a5262",
+   "windows": false,
+   "walls": false,
+   "name": "pqminute",
+   "desc": "Big Dave sits on the floor with the package on his knees and cries, he pats him on the back",
+   "props": [
+    [
+     "squat_rack",
+     -1.7,
+     -2.4,
+     0.2,
+     {}
+    ],
+    [
+     "big_weights",
+     1.7,
+     -2.4,
+     -0.1,
+     {}
+    ],
+    [
+     "seat",
+     0.25,
+     -0.75,
+     0,
+     {
+      "kind": "office"
+     }
+    ],
+    [
+     "actor",
+     0.25,
+     -0.5,
+     0,
+     {
+      "who": "marcus",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "sad"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "cry"
+       }
+      ],
+      "s": 1.32,
+      "tee": [
+       "BIG",
+       "DAVE"
+      ]
+     }
+    ],
+    [
+     "blister",
+     0.25,
+     0.2,
+     0,
+     {
+      "y": 0.78,
+      "what": "scissors",
+      "w": 0.56,
+      "h": 0.62
+     }
+    ],
+    [
+     "actor",
+     -0.8,
+     -0.35,
+     0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "pat",
+        "mood": "sad"
+       }
+      ],
+      "pair": 1,
+      "gap": 0.9
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.05,
+      "d": 6.38,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8cdd6",
+   "floor": "#8a8f9a",
+   "windows": false,
+   "walls": false,
+   "name": "pqfire",
+   "desc": "a fire station with a red fire truck: two firefighters look at the package with their helmets on, very serious",
+   "props": [
+    [
+     "fire_truck",
+     0,
+     -3.4,
+     0,
+     {
+      "hose": false
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.2,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.4,
+     -0.2,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "fire"
+     }
+    ],
+    [
+     "actor",
+     1.15,
+     -1.0,
+     -0.3,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "fire"
+     }
+    ],
+    [
+     "blister",
+     -0.3,
+     0.15,
+     0,
+     {
+      "y": 0.85,
+      "what": "scissors",
+      "w": 0.5,
+      "h": 0.7
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8cdd6",
+   "floor": "#8a8f9a",
+   "windows": false,
+   "walls": false,
+   "name": "pqjaws",
+   "desc": "the firefighter goes to a big red box with a lightning and opens it, golden light comes out",
+   "props": [
+    [
+     "fire_truck",
+     0,
+     -3.6,
+     0,
+     {
+      "hose": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "smug"
+       },
+       {
+        "t": "m0",
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ],
+      "hat": "fire"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8cdd6",
+   "floor": "#8a8f9a",
+   "windows": false,
+   "walls": false,
+   "name": "pqjawsblister",
+   "desc": "the giant rescue tool comes in the same plastic package, bigger than a person, both look up at it with their mouths open",
+   "props": [
+    [
+     "blister",
+     0.35,
+     -0.9,
+     0,
+     {
+      "y": 1.55,
+      "what": "jaws",
+      "t": "JAWS OF LIFE",
+      "w": 1.75,
+      "h": 2.6,
+      "deep": 0.45,
+      "c": "#ffb21a"
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.1,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.25,
+     0.0,
+     -0.6,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "facepalm",
+        "mood": "bored"
+       }
+      ],
+      "hat": "fire"
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 7.52,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.84
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c8",
+   "floor": "#a8784a",
+   "windows": false,
+   "name": "pqdad",
+   "desc": "his dad's kitchen: he shows the package to his dad, who holds a cup of coffee",
+   "props": [
+    [
+     "actor",
+     -0.62,
+     -0.5,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad",
+        "paw": [
+         [
+          -0.86,
+          0.72,
+          -0.05,
+          -1
+         ],
+         [
+          -0.3,
+          0.72,
+          0.05,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "blister",
+     -0.55,
+     0.08,
+     0.15,
+     {
+      "y": 0.7,
+      "what": "scissors",
+      "w": 0.5,
+      "h": 0.66
+     }
+    ],
+    [
+     "actor",
+     0.7,
+     -0.5,
+     -0.35,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "drink",
+        "mood": "happy",
+        "prop": "coffee"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.05,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c8",
+   "floor": "#a8784a",
+   "windows": false,
+   "name": "pqquiet",
+   "desc": "extreme close-up of his dad: he stops smiling, his eyes look at nothing, the past comes back",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       },
+       {
+        "t": 0.5,
+        "pose": "stand",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.0,
+      "d": 3.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8a878",
+   "floor": "#8a8078",
+   "windows": false,
+   "walls": false,
+   "name": "pqgarage",
+   "desc": "a dark garage full of spider webs, old tools and boxes, his dad pulls the string of a light bulb",
+   "props": [
+    [
+     "tool_wall",
+     0,
+     -2.9,
+     0,
+     {}
+    ],
+    [
+     "webs",
+     0,
+     -2.4,
+     0,
+     {
+      "L": [
+       [
+        -1.6,
+        2.9,
+        0,
+        0.5
+       ],
+       [
+        1.5,
+        3.0,
+        0,
+        0.55
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.5,
+     0.2,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     -0.35,
+     -0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.03,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8a878",
+   "floor": "#8a8078",
+   "windows": false,
+   "walls": false,
+   "name": "pq1987",
+   "desc": "on the workbench: a yellow old plastic package from 1987 with a radio inside, covered with webs, a calendar of 1987 on the wall, a broken saw and an old hammer next to it, his dad caresses it",
+   "props": [
+    [
+     "cal87",
+     -0.8,
+     -2.95,
+     0,
+     {
+      "y": 2.6
+     }
+    ],
+    [
+     "webs",
+     0,
+     -1.0,
+     0,
+     {
+      "L": [
+       [
+        0.95,
+        1.9,
+        0,
+        0.34
+       ],
+       [
+        -0.2,
+        1.0,
+        0.4,
+        0.2
+       ]
+      ]
+     }
+    ],
+    [
+     "dine_table",
+     0,
+     -0.1,
+     0,
+     {
+      "w": 2.7,
+      "c": "#7a5a3a",
+      "bare": 1,
+      "drop": 0
+     }
+    ],
+    [
+     "blister",
+     0.45,
+     -0.1,
+     -0.1,
+     {
+      "y": 1.3,
+      "what": "radio",
+      "t": "1987",
+      "w": 0.82,
+      "h": 1.1,
+      "c": "#b08a4a"
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     -0.75,
+     0.4,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "cry",
+        "paw": [
+         0.02,
+         1.35,
+         -0.1,
+         1
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.05,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe0ea",
+   "floor": "#8a94a4",
+   "windows": false,
+   "walls": false,
+   "name": "pqmad",
+   "desc": "he walks into the office of the company very angry, with the package in his hand, a sign says SNIPPO",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        0,
+        2.75,
+        2.0,
+        0.8,
+        0,
+        {
+         "t": "SNIPPO",
+         "head": "#e0303a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "angry",
+        "to": [
+         0,
+         0.0
+        ],
+        "T": 0.8,
+        "ry": 0
+       },
+       {
+        "t": 0.8,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.03,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe0ea",
+   "floor": "#8a94a4",
+   "windows": false,
+   "walls": false,
+   "name": "pqinside",
+   "desc": "the inventor: a man in a suit inside a giant plastic package with a cardboard back, he waves with a sad smile",
+   "props": [
+    [
+     "blister",
+     0,
+     -0.75,
+     0,
+     {
+      "y": 1.35,
+      "what": "none",
+      "t": "THE INVENTOR",
+      "w": 1.7,
+      "h": 2.9,
+      "deep": 0.95,
+      "c": "#2f7fd0"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.32,
+     0,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       },
+       {
+        "t": 0.9,
+        "pose": "stand",
+        "mood": "sad",
+        "paw": [
+         [
+          -0.3,
+          1.3,
+          0.22,
+          -1
+         ],
+         [
+          0.3,
+          1.3,
+          0.22,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.02,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe0ea",
+   "floor": "#8a94a4",
+   "windows": false,
+   "walls": false,
+   "name": "pqcant",
+   "desc": "the inventor pushes the plastic from inside with both hands and his face, nothing moves, he looks at him from outside",
+   "props": [
+    [
+     "blister",
+     0.3,
+     -0.75,
+     0,
+     {
+      "y": 1.35,
+      "what": "none",
+      "t": "THE INVENTOR",
+      "w": 1.7,
+      "h": 2.9,
+      "deep": 0.95,
+      "c": "#2f7fd0",
+      "shake": 0.1
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     -0.32,
+     -0.1,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared",
+        "paw": [
+         [
+          0.0,
+          1.35,
+          0.22,
+          -1
+         ],
+         [
+          0.6,
+          1.35,
+          0.22,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.15,
+     0.25,
+     0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.05,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.03,
+      "d": 7.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe0ea",
+   "floor": "#8a94a4",
+   "windows": false,
+   "walls": false,
+   "name": "pqtuesday",
+   "desc": "close-up of the inventor inside the plastic: a beard of five days, a sandwich and a phone without battery, he scratches a line on the plastic",
+   "props": [
+    [
+     "blister",
+     0,
+     -0.75,
+     0,
+     {
+      "y": 1.35,
+      "what": "none",
+      "t": "THE INVENTOR",
+      "w": 1.7,
+      "h": 2.9,
+      "deep": 0.95,
+      "c": "#2f7fd0"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.32,
+     0,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored",
+        "prop": "sandwich"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "cry",
+        "prop": "sandwich"
+       }
+      ],
+      "hat": null
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c8",
+   "floor": "#a8784a",
+   "windows": false,
+   "name": "pqgrandma",
+   "desc": "his grandma takes the package from his hands and puts on her glasses",
+   "props": [
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#a8703c",
+      "bare": 1,
+      "drop": 0,
+      "d": 0.95
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -0.5,
+     -0.3,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral",
+        "paw": [
+         [
+          0.2,
+          1.08,
+          0.05,
+          -1
+         ],
+         [
+          0.78,
+          1.08,
+          0.05,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "blister",
+     0.48,
+     0.12,
+     0,
+     {
+      "y": 1.1,
+      "what": "scissors",
+      "w": 0.52,
+      "h": 0.74,
+      "tab": 1
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     -0.5,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "cry"
+       },
+       {
+        "t": 0.6,
+        "pose": "stand",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.05,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.15
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c8",
+   "floor": "#a8784a",
+   "windows": false,
+   "name": "pqpull",
+   "desc": "close-up of the corner of the package: a small green tab that says PULL HERE, her finger points at it",
+   "props": [
+    [
+     "blister",
+     0,
+     0,
+     0,
+     {
+      "y": 1.3,
+      "what": "scissors",
+      "w": 1.25,
+      "h": 1.75,
+      "deep": 0.24,
+      "tab": 1
+     }
+    ],
+    [
+     "finger_press",
+     0.42,
+     0.35,
+     0,
+     {
+      "y": 0.42,
+      "at": 0.5
+     }
+    ],
+    [
+     "plano",
+     0.16,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.05,
+      "pitch": 0.02,
+      "d": 3.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.9,
+         "y": 0.85,
+         "x": 0.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c8",
+   "floor": "#a8784a",
+   "windows": false,
+   "name": "pqpop",
+   "desc": "the plastic opens by itself like a door with a pop, he looks at grandma with his mouth open, she shrugs",
+   "props": [
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#a8703c",
+      "bare": 1,
+      "drop": 0,
+      "d": 0.95
+     }
+    ],
+    [
+     "actor",
+     0.72,
+     -0.5,
+     -0.35,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": 0.3,
+        "pose": "shrug",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "blister",
+     0,
+     0.1,
+     0,
+     {
+      "y": 1.1,
+      "what": "scissors",
+      "w": 0.62,
+      "h": 0.88,
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        0.22,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.78,
+     -0.5,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock",
+        "take": "jaw_drop"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.05,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 4.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c8",
+   "floor": "#a8784a",
+   "windows": false,
+   "name": "pqthere",
+   "desc": "the open package shines, he falls on his knees with love",
+   "props": [
+    [
+     "blister",
+     0.45,
+     -0.1,
+     -0.1,
+     {
+      "y": 1.2,
+      "what": "scissors",
+      "w": 0.85,
+      "h": 1.2,
+      "open": 1,
+      "zip": 1
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     -0.2,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.03,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c8",
+   "floor": "#a8784a",
+   "windows": false,
+   "name": "pqshine",
+   "desc": "close-up of the orange scissors on the cardboard, without plastic",
+   "props": [
+    [
+     "blister",
+     0,
+     0,
+     0,
+     {
+      "y": 1.2,
+      "what": "scissors",
+      "w": 0.95,
+      "h": 1.35,
+      "zip": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.12,
+      "pitch": 0.0,
+      "d": 3.0,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 2.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c8",
+   "floor": "#a8784a",
+   "windows": false,
+   "name": "pqzip",
+   "desc": "extreme close-up: two thick black zip ties hold the scissors to the cardboard",
+   "props": [
+    [
+     "blister",
+     0,
+     0,
+     0,
+     {
+      "y": 1.2,
+      "what": "scissors",
+      "w": 0.95,
+      "h": 1.35,
+      "zip": 1
+     }
+    ],
+    [
+     "plano",
+     0.03,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.12,
+      "pitch": 0.0,
+      "d": 2.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 1.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0d8c8",
+   "floor": "#a8784a",
+   "windows": false,
+   "name": "pqloop",
+   "desc": "he looks at the zip ties, looks at grandma, then at us, with an empty face",
+   "props": [
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.6,
+      "c": "#a8703c",
+      "bare": 1,
+      "drop": 0,
+      "d": 0.95
+     }
+    ],
+    [
+     "actor",
+     0.85,
+     -0.55,
+     -0.35,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": "m0",
+        "pose": "drink",
+        "mood": "smug",
+        "prop": "coffee"
+       }
+      ]
+     }
+    ],
+    [
+     "blister",
+     0,
+     0.1,
+     0,
+     {
+      "y": 1.16,
+      "what": "scissors",
+      "w": 0.62,
+      "h": 0.88,
+      "zip": 1
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     -0.5,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "stand",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.05,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5f8f9a",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "fqcouch",
+   "desc": "the living room at night: he sits on one end of the couch and looks at his phone with a jump, his girlfriend sits on the other end with her phone in front of her face, the dog with sunglasses sits in the middle",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#e0a03a",
+      "w": 3.3
+     }
+    ],
+    [
+     "actor",
+     -1.0,
+     -0.1,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.05,
+     -0.5,
+     -0.12,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "evil",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.42
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.05,
+      "d": 8.06,
+      "depth": 90,
+      "via": [
+       [
+        1.0,
+        {
+         "d": 7.39
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5f8f9a",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "fqknow",
+   "desc": "close-up: he looks at the phone, then slowly at his girlfriend, with one eyebrow up",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#e0a03a",
+      "w": 3.3
+     }
+    ],
+    [
+     "actor",
+     -0.3,
+     -0.5,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "confused",
+        "prop": "smartphone"
+       },
+       {
+        "t": 0.6,
+        "pose": "sit",
+        "mood": "smug",
+        "prop": "smartphone",
+        "glance": "right"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.2,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a5a9a",
+   "floor": "#4a3f6a",
+   "windows": false,
+   "life": false,
+   "walls": false,
+   "name": "fqpic",
+   "desc": "close-up of the phone: the profile of the account @HOT_STRANGER, the big profile picture is his dog with sunglasses",
+   "props": [
+    [
+     "dm_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.6,
+      "name": "@HOT_STRANGER",
+      "of": "dog",
+      "msgs": [],
+      "big": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.4,
+         "y": 1.85
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a5a9a",
+   "floor": "#4a3f6a",
+   "windows": false,
+   "life": false,
+   "walls": false,
+   "name": "fqhey",
+   "desc": "the chat: the account with the dog picture writes HEY STRANGER with a heart",
+   "props": [
+    [
+     "dm_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.6,
+      "name": "@HOT_STRANGER",
+      "of": "dog",
+      "msgs": [
+       {
+        "s": [
+         "HEY STRANGER"
+        ],
+        "t": "m0"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6,
+         "y": 2.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5f8f9a",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "fqsame",
+   "desc": "wide shot of the couch: she types very fast with a giggle one meter away from him, he looks at her, the dog looks at both",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#e0a03a",
+      "w": 3.3
+     }
+    ],
+    [
+     "actor",
+     -1.05,
+     -0.5,
+     0.12,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral",
+        "prop": "smartphone"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "bored",
+        "prop": "smartphone",
+        "glance": "right"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.05,
+     -0.5,
+     -0.12,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "evil",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.42
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.05,
+      "d": 7.84,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.17
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a5a9a",
+   "floor": "#4a3f6a",
+   "windows": false,
+   "life": false,
+   "walls": false,
+   "name": "fqgot",
+   "desc": "the chat: YOU GOT A GIRLFRIEND?",
+   "props": [
+    [
+     "dm_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.6,
+      "name": "@HOT_STRANGER",
+      "of": "dog",
+      "msgs": [
+       {
+        "s": [
+         "HEY STRANGER"
+        ],
+        "t": -3
+       },
+       {
+        "s": [
+         "YOU GOT A",
+         "GIRLFRIEND?"
+        ],
+        "t": "m0-.05"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6,
+         "y": 1.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5f8f9a",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "fqquiet",
+   "desc": "the whole couch freezes: he with one finger over the phone, she with wide eyes without breathing, the dog with a bone in its mouth",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#e0a03a",
+      "w": 3.3
+     }
+    ],
+    [
+     "actor",
+     -1.05,
+     -0.5,
+     0.12,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.05,
+     -0.5,
+     -0.12,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock",
+        "prop": "smartphone",
+        "calm": true
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral",
+        "calm": true
+       }
+      ],
+      "y": 0.42
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.05,
+      "d": 7.66,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.96
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5f8f9a",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "fqdog",
+   "desc": "close-up of the dog: it stops chewing its bone and looks to one side without moving the head",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#e0a03a",
+      "w": 3.3
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral",
+        "calm": true
+       }
+      ],
+      "y": 0.42
+     }
+    ],
+    [
+     "bone_bit",
+     -0.24,
+     -0.02,
+     0,
+     {
+      "y": 0.8,
+      "chew": 1,
+      "stop": 0.55
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 0.95,
+      "pitch": 0.03,
+      "d": 3.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a5a9a",
+   "floor": "#4a3f6a",
+   "windows": false,
+   "life": false,
+   "walls": false,
+   "name": "fqyeah",
+   "desc": "the chat: he writes YEAH and then SHE'S PERFECT",
+   "props": [
+    [
+     "dm_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.6,
+      "name": "@HOT_STRANGER",
+      "of": "dog",
+      "msgs": [
+       {
+        "s": [
+         "HEY STRANGER"
+        ],
+        "t": -3
+       },
+       {
+        "s": [
+         "YOU GOT A",
+         "GIRLFRIEND?"
+        ],
+        "t": -3
+       },
+       {
+        "s": [
+         "YEAH."
+        ],
+        "t": "m0",
+        "me": 1
+       },
+       {
+        "s": [
+         "SHE'S PERFECT."
+        ],
+        "t": "m1",
+        "me": 1
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 3.6,
+         "y": 1.55
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5f8f9a",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "fqgoes",
+   "desc": "she stands up from the couch, very serious, and walks out as if nothing happened, he looks at her leave",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#e0a03a",
+      "w": 3.3
+     }
+    ],
+    [
+     "actor",
+     -1.05,
+     -0.5,
+     0.12,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "smug",
+        "prop": "smartphone",
+        "glance": "right"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.42
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     0.25,
+     0.6,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "t": 0.25,
+        "pose": "walk",
+        "mood": "neutral",
+        "to": [
+         2.9,
+         0.6
+        ],
+        "T": 1.2,
+        "ry": 1.4
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.05,
+      "d": 6.8,
+      "depth": 90,
+      "via": [
+       [
+        0.8,
+        {
+         "d": 6.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f6dca8",
+   "floor": "#c08050",
+   "windows": false,
+   "name": "fqdance",
+   "desc": "alone in the kitchen, she dances like crazy with her arms up, hearts around her",
+   "props": [
+    [
+     "fridge",
+     -1.25,
+     -2.2,
+     0.1,
+     {}
+    ],
+    [
+     "kitchen_run",
+     1.3,
+     -2.6,
+     0,
+     {
+      "w": 2.4
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5f8f9a",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "fqhits",
+   "desc": "close-up: a light bulb turns on over his head, his eyes get big",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#e0a03a",
+      "w": 3.3
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral",
+        "prop": "smartphone"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "shock",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.03,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f6dca8",
+   "floor": "#c08050",
+   "windows": false,
+   "name": "fqbday",
+   "desc": "the calendar on the fridge: Friday with a big red circle, next to it a drawing of a cake",
+   "props": [
+    [
+     "cal87",
+     0,
+     -2.6,
+     0,
+     {
+      "y": 1.7,
+      "t": "FRIDAY"
+     }
+    ],
+    [
+     "fridge",
+     -1.35,
+     -2.2,
+     0.1,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -2.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.65,
+      "pitch": 0.0,
+      "d": 3.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f6dca8",
+   "floor": "#c08050",
+   "windows": false,
+   "name": "fqnothing",
+   "desc": "she shakes her head with her arms crossed and a very suspicious smile, he shows her a list of gifts",
+   "props": [
+    [
+     "kitchen_run",
+     0,
+     -2.6,
+     0,
+     {
+      "w": 3.6
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.3,
+     -0.25,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shake_head",
+        "mood": "smug"
+       },
+       {
+        "t": "m0",
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     -0.3,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "write",
+        "mood": "confused",
+        "prop": "notepad"
+       },
+       {
+        "t": "m0",
+        "pose": "write",
+        "mood": "scared",
+        "prop": "notepad"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5f8f9a",
+   "floor": "#8a5a3c",
+   "windows": false,
+   "name": "fqask",
+   "desc": "he types on the couch with an evil smile while she, on the other end, watches TV",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.75,
+     0,
+     {
+      "c": "#e0a03a",
+      "w": 3.3
+     }
+    ],
+    [
+     "actor",
+     -1.05,
+     -0.5,
+     0.12,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "evil",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.05,
+     -0.5,
+     -0.12,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.42
+     }
+    ],
+    [
+     "plano",
+     -0.25,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.05,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 5.8,
+         "x": -0.35
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a5a9a",
+   "floor": "#4a3f6a",
+   "windows": false,
+   "life": false,
+   "walls": false,
+   "name": "fqwhat",
+   "desc": "the chat: he writes WHAT DO YOU THINK SHE'D WANT? and the three dots appear, then NO IDEA. NEVER MET HER.",
+   "props": [
+    [
+     "dm_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.6,
+      "name": "@HOT_STRANGER",
+      "of": "dog",
+      "msgs": [
+       {
+        "s": [
+         "WHAT DO YOU",
+         "THINK SHE'D",
+         "WANT?"
+        ],
+        "t": 0.1,
+        "me": 1
+       },
+       {
+        "s": [
+         "NO IDEA.",
+         "NEVER MET HER."
+        ],
+        "t": "m0"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.7,
+         "y": 1.85
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a5a9a",
+   "floor": "#4a3f6a",
+   "windows": false,
+   "life": false,
+   "walls": false,
+   "name": "fqlink",
+   "desc": "the chat: a photo of a golden necklace with a red heart, then SIZE 16 INCHES, then CODE BABE20",
+   "props": [
+    [
+     "dm_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.6,
+      "name": "@HOT_STRANGER",
+      "of": "dog",
+      "msgs": [
+       {
+        "s": "",
+        "neck": 1,
+        "t": "m0"
+       },
+       {
+        "s": [
+         "SIZE: 16 IN"
+        ],
+        "t": "m1"
+       },
+       {
+        "s": [
+         "CODE: BABE20"
+        ],
+        "t": "m2"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6,
+         "y": 1.85
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 3.8,
+         "y": 1.65
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8a4a5a",
+   "floor": "#5a3a34",
+   "windows": false,
+   "walls": false,
+   "name": "fqbuy",
+   "desc": "a restaurant with a candle: he puts a blue jewelry box on the table with a smug smile",
+   "props": [
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.7,
+      "c": "#c8384a"
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     -0.5,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.72,
+     -0.5,
+     -0.3,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "jewel_box",
+     0.05,
+     0.3,
+     -0.0,
+     {
+      "y": 0.76,
+      "s": 0.62
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.06,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        0.6,
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8a4a5a",
+   "floor": "#5a3a34",
+   "windows": false,
+   "walls": false,
+   "name": "fqscream",
+   "desc": "close-up of the open box with the necklace with the red heart, behind it she screams with joy with her hands up",
+   "props": [
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.7,
+      "c": "#c8384a"
+     }
+    ],
+    [
+     "actor",
+     -0.28,
+     -0.62,
+     0.1,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       },
+       {
+        "t": "m0",
+        "pose": "scream",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "jewel_box",
+     0.55,
+     0.25,
+     -0.25,
+     {
+      "y": 0.76,
+      "s": 0.6
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.06,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8a4a5a",
+   "floor": "#5a3a34",
+   "windows": false,
+   "walls": false,
+   "name": "fqhow",
+   "desc": "close-up of her with one hand on her chest, very moved, she leans towards him",
+   "props": [
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.7,
+      "c": "#c8384a"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     -0.1,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "talk",
+        "mood": "love",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.03,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8a4a5a",
+   "floor": "#5a3a34",
+   "windows": false,
+   "walls": false,
+   "name": "fqlucky",
+   "desc": "close-up of him: he looks at us and winks with his phone hidden behind his back",
+   "props": [
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.7,
+      "c": "#c8384a"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.03,
+      "d": 3.8,
+      "depth": 90,
+      "via": [
+       [
+        0.5,
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f6dca8",
+   "floor": "#c08050",
+   "windows": false,
+   "name": "fqevery",
+   "desc": "he hides behind the open door of the fridge and types to the fake account, she washes a cup very angry at the other side",
+   "props": [
+    [
+     "fridge",
+     1.45,
+     -2.0,
+     -0.1,
+     {}
+    ],
+    [
+     "kitchen_run",
+     -0.9,
+     -2.6,
+     0,
+     {
+      "w": 2.6
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     -1.0,
+     -0.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     -0.1,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sneak",
+        "mood": "scared",
+        "prop": "smartphone"
+       },
+       {
+        "t": 0.5,
+        "pose": "stand",
+        "mood": "scared",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        0.8,
+        {
+         "d": 5.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a5a9a",
+   "floor": "#4a3f6a",
+   "windows": false,
+   "life": false,
+   "walls": false,
+   "name": "fqmad",
+   "desc": "the chat goes very fast: IS SHE MAD?, SHE'S NOT MAD., WHY'S SHE MAD?, and three dots",
+   "props": [
+    [
+     "dm_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.6,
+      "name": "@HOT_STRANGER",
+      "of": "dog",
+      "msgs": [
+       {
+        "s": [
+         "IS SHE MAD?"
+        ],
+        "t": 0.05,
+        "me": 1
+       },
+       {
+        "s": [
+         "SHE'S NOT MAD."
+        ],
+        "t": "m0"
+       },
+       {
+        "s": [
+         "WHY'S SHE MAD?"
+        ],
+        "t": "m1",
+        "me": 1
+       }
+      ],
+      "typing": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 3.7,
+         "y": 1.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a5a9a",
+   "floor": "#4a3f6a",
+   "windows": false,
+   "life": false,
+   "walls": false,
+   "name": "fqsaid",
+   "desc": "the chat: IT'S WHAT YOU SAID.",
+   "props": [
+    [
+     "dm_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.6,
+      "name": "@HOT_STRANGER",
+      "of": "dog",
+      "msgs": [
+       {
+        "s": [
+         "SHE'S NOT MAD."
+        ],
+        "t": -3
+       },
+       {
+        "s": [
+         "WHY'S SHE MAD?"
+        ],
+        "t": -3,
+        "me": 1
+       },
+       {
+        "s": [
+         "IT'S WHAT",
+         "YOU SAID."
+        ],
+        "t": 0.1
+       }
+      ],
+      "typing": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        0.5,
+        {
+         "d": 3.4,
+         "y": 1.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f6dca8",
+   "floor": "#c08050",
+   "windows": false,
+   "name": "fqtuesday",
+   "desc": "extreme close-up of her: she stares at him with half-closed eyes and her arms crossed, behind her the calendar says TUESDAY",
+   "props": [
+    [
+     "cal87",
+     -0.62,
+     -2.9,
+     0,
+     {
+      "y": 2.35,
+      "t": "TUESDAY"
+     }
+    ],
+    [
+     "actor",
+     0.1,
+     -0.4,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stare",
+        "mood": "angry"
+       },
+       {
+        "t": 0.3,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        0.5,
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8a4a5a",
+   "floor": "#5a3a34",
+   "windows": false,
+   "walls": false,
+   "name": "fqbest",
+   "desc": "a romantic dinner for three: he, his girlfriend and in the middle a phone on a little stand with the picture of the dog, with its own candle",
+   "props": [
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.7,
+      "c": "#c8384a"
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     -0.5,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "love"
+       },
+       {
+        "t": 0.9,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.85,
+     -0.5,
+     -0.3,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "phone_guest",
+     0,
+     0.25,
+     0,
+     {
+      "y": 1.22,
+      "s": 0.36
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.05,
+      "d": 7.08,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.34
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8a4a5a",
+   "floor": "#5a3a34",
+   "windows": false,
+   "walls": false,
+   "name": "fqtoast",
+   "desc": "the camera passes over the three: he, she, and the phone with the dog that lights up",
+   "props": [
+    [
+     "dine_table",
+     0,
+     0.32,
+     0,
+     {
+      "w": 2.7,
+      "c": "#c8384a"
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     -0.5,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.85,
+     -0.5,
+     -0.3,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "phone_guest",
+     0,
+     0.25,
+     0,
+     {
+      "y": 1.22,
+      "s": 0.36
+     }
+    ],
+    [
+     "plano",
+     -0.85,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.03,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "x": 0.85
+        }
+       ],
+       [
+        "m1",
+        {
+         "x": 0,
+         "y": 1.25,
+         "d": 2.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2a2030",
+   "floor": "#2a2030",
+   "sky": [
+    "#2a2440",
+    "#2a2440"
+   ],
+   "horizon": "#2a2440",
+   "walls": false,
+   "fore": false,
+   "name": "fqnight",
+   "desc": "from above: the bed at night, he and his girlfriend sleep, his phone lights up his face and he opens one eye",
+   "props": [
+    [
+     "bed_top",
+     0,
+     -0.2,
+     0,
+     {
+      "y": 1.2
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.2,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "y": 1.2,
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.2,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral",
+        "asleep": true
+       }
+      ],
+      "y": 1.2,
+      "asleep": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 2.45,
+      "pitch": 0.0,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8,
+         "y": 2.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a5a9a",
+   "floor": "#4a3f6a",
+   "windows": false,
+   "life": false,
+   "walls": false,
+   "name": "fqhandsome",
+   "desc": "the phone: a new account, @SWEET_GIRL, writes HEY HANDSOME",
+   "props": [
+    [
+     "dm_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.6,
+      "name": "@SWEET_GIRL",
+      "of": "girl",
+      "msgs": [
+       {
+        "s": [
+         "HEY HANDSOME"
+        ],
+        "t": 0.05
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        0.5,
+        {
+         "d": 3.6,
+         "y": 2.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2a2030",
+   "floor": "#2a2030",
+   "sky": [
+    "#2a2440",
+    "#2a2440"
+   ],
+   "horizon": "#2a2440",
+   "walls": false,
+   "fore": false,
+   "name": "fqasleep",
+   "desc": "close-up from above of his girlfriend: she sleeps with her mouth open next to him, without a phone",
+   "props": [
+    [
+     "bed_top",
+     0,
+     -0.2,
+     0,
+     {
+      "y": 1.2
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.2,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock",
+        "glance": "right"
+       }
+      ],
+      "y": 1.2,
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.2,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral",
+        "asleep": true
+       }
+      ],
+      "y": 1.2,
+      "asleep": true
+     }
+    ],
+    [
+     "plano",
+     0.2,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 2.65,
+      "pitch": 0.0,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a5a9a",
+   "floor": "#4a3f6a",
+   "windows": false,
+   "life": false,
+   "walls": false,
+   "name": "fqherpic",
+   "desc": "close-up of the new account: the big profile picture is his girlfriend",
+   "props": [
+    [
+     "dm_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.6,
+      "name": "@SWEET_GIRL",
+      "of": "girl",
+      "msgs": [],
+      "big": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.2,
+         "y": 1.85
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2a2030",
+   "floor": "#2a2030",
+   "sky": [
+    "#2a2440",
+    "#2a2440"
+   ],
+   "horizon": "#2a2440",
+   "walls": false,
+   "fore": false,
+   "name": "fqlook",
+   "desc": "from above: he slowly turns his eyes down to the foot of the bed",
+   "props": [
+    [
+     "bed_top",
+     0,
+     -0.2,
+     0,
+     {
+      "y": 1.2
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.2,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       },
+       {
+        "t": 0.35,
+        "pose": "stand",
+        "mood": "scared",
+        "glance": "down"
+       }
+      ],
+      "y": 1.2,
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.2,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral",
+        "asleep": true
+       }
+      ],
+      "y": 1.2,
+      "asleep": true
+     }
+    ],
+    [
+     "plano",
+     -0.3,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 2.6,
+      "pitch": 0.0,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        0.4,
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3a4468",
+   "floor": "#4a3a3a",
+   "windows": false,
+   "life": false,
+   "walls": false,
+   "name": "fqend",
+   "desc": "in the dark, at the foot of the bed: the dog with sunglasses in front of a phone that lights its face, it looks at us and stops typing",
+   "props": [
+    [
+     "rug_flat",
+     0,
+     -0.2,
+     0,
+     {
+      "c": "#b84a4a"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       },
+       {
+        "t": 1.1,
+        "pose": "sit",
+        "mood": "neutral",
+        "calm": true
+       }
+      ]
+     }
+    ],
+    [
+     "dog_phone",
+     0,
+     0.12,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 0.75,
+      "pitch": 0.05,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 3.2
         }
        ]
       ]
