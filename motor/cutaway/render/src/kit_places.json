@@ -159214,7 +159214,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hpserve",
-   "desc": "a Tex-Mex restaurant: the waitress puts down a sizzling iron plate of fajitas and points at it, he looks at it with love, fork in hand",
+   "desc": "a Tex-Mex restaurant: the waitress puts down a sizzling iron plate of fajitas and points at it, he looks at it with love, fork in hand, in the restaurant",
    "props": [
     [
      "wall_art",
@@ -159339,7 +159339,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hptouch",
-   "desc": "close-up of the iron plate sizzling: his paw comes down slowly and lands flat on the hot iron",
+   "desc": "close-up of the iron plate sizzling: his paw comes down slowly and lands flat on the hot iron, in the restaurant",
    "props": [
     [
      "dine_table",
@@ -159429,7 +159429,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hpholy",
-   "desc": "close-up of his face: eyes wide open, mouth open, his paw is stuck to the red-hot plate",
+   "desc": "close-up of his face: eyes wide open, mouth open, his paw is stuck to the red-hot plate, in the restaurant",
    "props": [
     [
      "wall_art",
@@ -159561,7 +159561,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hplooking",
-   "desc": "the waitress stands next to the table with her arms crossed and looks at him, he smiles at her with his paw on the hot plate, sweating",
+   "desc": "the waitress stands next to the table with her arms crossed and looks at him, he smiles at her with his paw on the hot plate, sweating, in the restaurant",
    "props": [
     [
      "wall_art",
@@ -159726,7 +159726,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hpcant",
-   "desc": "close-up of the paw on the glowing red iron, it trembles and smokes",
+   "desc": "close-up of the paw on the glowing red iron, it trembles and smokes, in the restaurant",
    "props": [
     [
      "dine_table",
@@ -159812,7 +159812,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hpokay",
-   "desc": "the waitress leans over the table and looks at him very closely",
+   "desc": "the waitress leans over the table and looks at him very closely, in the restaurant",
    "props": [
     [
      "wall_art",
@@ -159967,7 +159967,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hpnever",
-   "desc": "close-up: he salutes with a huge fake smile while his other paw smokes on the plate",
+   "desc": "close-up: he salutes with a huge fake smile while his other paw smokes on the plate, in the restaurant",
    "props": [
     [
      "wall_art",
@@ -160112,7 +160112,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hpeye",
-   "desc": "extreme close-up of his face: a frozen smile and one eye that twitches, sweat runs down",
+   "desc": "extreme close-up of his face: a frozen smile and one eye that twitches, sweat runs down, in the restaurant",
    "props": [
     [
      "wall_art",
@@ -160253,7 +160253,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hppaw",
-   "desc": "close-up of the paw on the plate: little flames come out of it",
+   "desc": "close-up of the paw on the plate: little flames come out of it, in the restaurant",
    "props": [
     [
      "dine_table",
@@ -160339,7 +160339,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hpalarm",
-   "desc": "the smoke detector on the wall goes off with a red light, smoke rises in front of it",
+   "desc": "the smoke detector on the wall goes off with a red light, smoke rises in front of it, in the restaurant",
    "props": [
     [
      "smoke_alarm",
@@ -160381,7 +160381,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hpbday",
-   "desc": "four waiters run to the table with party hats, a cake and confetti, he does not understand anything, his paw is on the plate",
+   "desc": "four waiters run to the table with party hats, a cake and confetti, he does not understand anything, his paw is on the plate, in the restaurant",
    "props": [
     [
      "wall_art",
@@ -160600,7 +160600,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hphat",
-   "desc": "a party hat lands on his head, everybody sings around him, he smiles with fear",
+   "desc": "a party hat lands on his head, everybody sings around him, he smiles with fear, in the restaurant",
    "props": [
     [
      "wall_art",
@@ -160785,7 +160785,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hpblow",
-   "desc": "close-up: with the party hat on he blows on his own burning paw like a birthday candle and the flame goes out",
+   "desc": "close-up: with the party hat on he blows on his own burning paw like a birthday candle and the flame goes out, in the restaurant",
    "props": [
     [
      "wall_art",
@@ -160951,7 +160951,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hpwater",
-   "desc": "the waitress arrives with a glass of ice water, he looks at it with hope",
+   "desc": "the waitress arrives with a glass of ice water, he looks at it with hope, in the restaurant",
    "props": [
     [
      "wall_art",
@@ -161107,7 +161107,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hpboil",
-   "desc": "close-up of the glass next to his paw: the ice melts at once and the water boils with big bubbles, he watches it, defeated",
+   "desc": "close-up of the glass next to his paw: the ice melts at once and the water boils with big bubbles, he watches it, defeated, in the restaurant",
    "props": [
     [
      "dine_table",
@@ -161184,7 +161184,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hpcrowd",
-   "desc": "the whole restaurant stands around his table and films him with their phones, his paw is still on the red plate",
+   "desc": "the whole restaurant stands around his table and films him with their phones, his paw is still on the red plate, in the restaurant",
    "props": [
     [
      "wall_art",
@@ -161408,7 +161408,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hpmarsh",
-   "desc": "next to him a guy calmly roasts a marshmallow on the flame of his paw",
+   "desc": "next to him a guy calmly roasts a marshmallow on the flame of his paw, in the restaurant",
    "props": [
     [
      "wall_art",
@@ -161560,7 +161560,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hpfire",
-   "desc": "two firefighters come into the restaurant with their red helmets, very serious",
+   "desc": "two firefighters come into the restaurant with their red helmets, very serious, in the restaurant",
    "props": [
     [
      "wall_art",
@@ -161732,7 +161732,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hpsir",
-   "desc": "the firefighter points at the plate and talks to him very slowly",
+   "desc": "the firefighter points at the plate and talks to him very slowly, in the restaurant",
    "props": [
     [
      "wall_art",
@@ -161886,7 +161886,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hpwhat",
-   "desc": "close-up: he looks to the side and whistles, as if there was no plate, his paw is on fire",
+   "desc": "close-up: he looks to the side and whistles, as if there was no plate, his paw is on fire, in the restaurant",
    "props": [
     [
      "wall_art",
@@ -162020,7 +162020,7 @@
    "floor": "#b8623a",
    "windows": false,
    "name": "hppull",
-   "desc": "two firefighters pull him by the waist with all their strength, the whole table moves with him, the plate stays on his paw",
+   "desc": "two firefighters pull him by the waist with all their strength, the whole table moves with him, the plate stays on his paw, in the restaurant",
    "props": [
     [
      "wall_art",
@@ -162198,7 +162198,7 @@
    "walls": false,
    "fore": false,
    "name": "hplift",
-   "desc": "a red rescue helicopter flies over the city, the whole restaurant table hangs from four cables and he sits at it with his paw on the plate",
+   "desc": "a red rescue helicopter flies over the city, the whole restaurant table hangs from four cables and he sits at it with his paw on the plate, over the city",
    "props": [
     [
      "city_under",
@@ -162301,7 +162301,7 @@
    "walls": false,
    "fore": false,
    "name": "hpeat",
-   "desc": "in the air, under the helicopter, he eats the last piece of the fajitas very calmly, clouds pass by",
+   "desc": "in the air, under the helicopter, he eats the last piece of the fajitas very calmly, clouds pass by, over the city",
    "props": [
     [
      "city_under",
@@ -162415,7 +162415,7 @@
    "walls": false,
    "fore": false,
    "name": "hptip",
-   "desc": "he puts some green bills on the hanging table, very polite, and the wind takes them away",
+   "desc": "he puts some green bills on the hanging table, very polite, and the wind takes them away, over the city",
    "props": [
     [
      "city_under",
@@ -162513,7 +162513,7 @@
    "floor": "#9fb8bc",
    "windows": false,
    "name": "hphosp",
-   "desc": "a hospital room: a doctor pulls the plate with both hands, he lies on the bed with the party hat on, the plate comes off with a pop",
+   "desc": "a hospital room: a doctor pulls the plate with both hands, he lies on the bed with the party hat on, the plate comes off with a pop, in the hospital",
    "props": [
     [
      "wall_art",
@@ -162660,7 +162660,7 @@
    "floor": "#9fb8bc",
    "windows": false,
    "name": "hpnurse",
-   "desc": "the door opens and the nurse walks in: it is the same waitress, with a nurse cap, she does not look surprised",
+   "desc": "the door opens and the nurse walks in: it is the same waitress, with a nurse cap, she does not look surprised, in the hospital",
    "props": [
     [
      "wall_art",
@@ -162756,7 +162756,7 @@
    "floor": "#9fb8bc",
    "windows": false,
    "name": "hpjobs",
-   "desc": "he looks at her with his mouth open from the armchair, she shrugs",
+   "desc": "he looks at her with his mouth open from the armchair, she shrugs, in the hospital",
    "props": [
     [
      "wall_art",
@@ -162855,7 +162855,7 @@
    "floor": "#9fb8bc",
    "windows": false,
    "name": "hpagain",
-   "desc": "she puts a new sizzling plate on the hospital table in front of him",
+   "desc": "she puts a new sizzling plate on the hospital table in front of him, in the hospital",
    "props": [
     [
      "wall_art",
@@ -162980,7 +162980,7 @@
    "floor": "#9fb8bc",
    "windows": false,
    "name": "hploop",
-   "desc": "close-up: he looks at the plate, looks at us, and his paw slowly goes down towards the hot iron",
+   "desc": "close-up: he looks at the plate, looks at us, and his paw slowly goes down towards the hot iron, in the hospital",
    "props": [
     [
      "dine_table",
@@ -163083,7 +163083,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wccooked",
-   "desc": "a boss office with a big window over the city: he comes in with half-closed red eyes and a huge smile, his resume upside down",
+   "desc": "a boss office with a big window over the city: he comes in with half-closed red eyes and a huge smile, his resume upside down, in the office",
    "props": [
     [
      "sky_window",
@@ -163182,7 +163182,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcwrong",
-   "desc": "he falls onto the big boss chair behind the desk with the sign THE BOSS, very comfortable, the small visitor chair is empty",
+   "desc": "he falls onto the big boss chair behind the desk with the sign THE BOSS, very comfortable, the small visitor chair is empty, in the office",
    "props": [
     [
      "sky_window",
@@ -163285,7 +163285,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcplate",
-   "desc": "close-up of the golden sign on the desk that says THE BOSS, behind it he smiles with closed eyes",
+   "desc": "close-up of the golden sign on the desk that says THE BOSS, behind it he smiles with closed eyes, in the office",
    "props": [
     [
      "sky_window",
@@ -163365,7 +163365,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcwalks",
-   "desc": "the real boss stands at the door of his office with a coffee and does not understand what he sees",
+   "desc": "the real boss stands at the door of his office with a warm cup and does not understand what he sees, in the office",
    "props": [
     [
      "door",
@@ -163438,7 +163438,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wclooks",
-   "desc": "close-up of the boss, he looks to one side with one eyebrow up",
+   "desc": "close-up of the boss, he looks to one side with one eyebrow up, in the office",
    "props": [
     [
      "plant",
@@ -163498,7 +163498,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wclooks2",
-   "desc": "extreme close-up of him with red half-closed eyes and a frozen smile",
+   "desc": "extreme close-up of him with red half-closed eyes and a frozen smile, in the office",
    "props": [
     [
      "sky_window",
@@ -163571,7 +163571,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcnobody",
-   "desc": "wide shot: he sits behind the big desk and the boss stands on the other side, they look at each other, nobody moves",
+   "desc": "wide shot: he sits behind the big desk and the boss stands on the other side, they look at each other, nobody moves, in the office",
    "props": [
     [
      "wall_art",
@@ -163694,7 +163694,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcpanic",
-   "desc": "close-up: he panics, sweat falls, his eyes look everywhere",
+   "desc": "close-up: he panics, sweat falls, his eyes look everywhere, in the office",
    "props": [
     [
      "sky_window",
@@ -163779,7 +163779,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wctell",
-   "desc": "suddenly he puts his paws together on the desk like a very serious boss and points at the small chair",
+   "desc": "suddenly he puts his paws together on the desk like a very serious boss and points at the small chair, in the office",
    "props": [
     [
      "sky_window",
@@ -163882,7 +163882,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcsits",
-   "desc": "the real boss sits down on the small visitor chair with his knees together, he sits behind the big desk",
+   "desc": "the real boss sits down on the small visitor chair with his knees together, he sits behind the big desk, in the office",
    "props": [
     [
      "sky_window",
@@ -164007,7 +164007,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcevery",
-   "desc": "the boss on the small chair talks and talks with his hands, very sad",
+   "desc": "the boss on the small chair talks and talks with his hands, very sad, in the office",
    "props": [
     [
      "plant",
@@ -164076,7 +164076,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcdivorce",
-   "desc": "a photo of the boss's wedding torn in two pieces",
+   "desc": "a photo of the boss's wedding torn in two pieces, in the office",
    "props": [
     [
      "torn_photo",
@@ -164125,7 +164125,7 @@
    "walls": false,
    "fore": false,
    "name": "wcboatpic",
-   "desc": "the memory of a sunny day: the boss stands next to his white boat with the name SHARON, very proud",
+   "desc": "the memory of a sunny day: the boss stands next to his white boat with the name SHARON, very proud, in the parking lot",
    "props": [
     [
      "boat_trailer",
@@ -164183,7 +164183,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wchates",
-   "desc": "close-up of the boss on the small chair, he covers his face with his hands",
+   "desc": "close-up of the boss on the small chair, he covers his face with his hands, in the office",
    "props": [
     [
      "plant",
@@ -164252,7 +164252,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcfive",
-   "desc": "he behind the desk with a yellow notepad, very professional, he writes nothing, only draws a circle",
+   "desc": "he behind the desk with a yellow notepad, very professional, he writes nothing, only draws a circle, in the office",
    "props": [
     [
      "sky_window",
@@ -164351,7 +164351,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wccries",
-   "desc": "the boss cries on the small chair with two rivers of tears",
+   "desc": "the boss cries on the small chair with two rivers of tears, in the office",
    "props": [
     [
      "plant",
@@ -164424,7 +164424,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wccries2",
-   "desc": "he cries too behind the desk, even more, looking down",
+   "desc": "he cries too behind the desk, even more, looking down, in the office",
    "props": [
     [
      "sky_window",
@@ -164505,7 +164505,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcsandwich",
-   "desc": "from above: the open drawer of the desk with a perfect sandwich inside that shines like a treasure",
+   "desc": "from above: the open drawer of the desk with a perfect sandwich inside that shines like a treasure, in the office",
    "props": [
     [
      "desk_drawer",
@@ -164555,7 +164555,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcring",
-   "desc": "the red phone on the desk rings and jumps, he looks at it with fear with the sandwich in his hand",
+   "desc": "the red phone on the desk rings and jumps, he looks at it with fear with the sandwich in his hand, in the office",
    "props": [
     [
      "sky_window",
@@ -164638,7 +164638,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcbuy",
-   "desc": "he talks on the phone with his mouth full, very sure, and nods",
+   "desc": "he talks on the phone with his mouth full, very sure, and nods, in the office",
    "props": [
     [
      "sky_window",
@@ -164741,7 +164741,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcdunno",
-   "desc": "close-up: he hangs up and looks at us, he has no idea",
+   "desc": "close-up: he hangs up and looks at us, he has no idea, in the office",
    "props": [
     [
      "sky_window",
@@ -164828,7 +164828,7 @@
    "walls": false,
    "fore": false,
    "name": "wcboat",
-   "desc": "a white boat on a trailer rolls into the parking lot, he opens his arms",
+   "desc": "a white boat on a trailer rolls into the parking lot, he opens his arms, in the parking lot",
    "props": [
     [
      "boat_trailer",
@@ -164909,7 +164909,7 @@
    "walls": false,
    "fore": false,
    "name": "wchisboat",
-   "desc": "close-up of the name on the boat, SHARON, and next to it the boss with a broken heart",
+   "desc": "close-up of the name on the boat, SHARON, and next to it the boss with a broken heart, in the parking lot",
    "props": [
     [
      "boat_trailer",
@@ -164973,7 +164973,7 @@
    "floor": "#6f7f98",
    "windows": false,
    "name": "wcmeeting",
-   "desc": "a meeting room: five people in suits at a long table look at him, he sits at the head of the table",
+   "desc": "a meeting room: five people in suits at a long table look at him, he sits at the head of the table, in the office meeting",
    "props": [
     [
      "wall_art",
@@ -165129,7 +165129,7 @@
    "floor": "#6f7f98",
    "windows": false,
    "name": "wcsnacks",
-   "desc": "close-up: he raises one finger and says one word with total confidence",
+   "desc": "close-up: he raises one finger and says one word with total confidence, in the office meeting",
    "props": [
     [
      "wall_art",
@@ -165216,7 +165216,7 @@
    "floor": "#6f7f98",
    "windows": false,
    "name": "wcwrite",
-   "desc": "everybody at the table writes very fast in their notepads",
+   "desc": "everybody at the table writes very fast in their notepads, in the office meeting",
    "props": [
     [
      "wall_art",
@@ -165335,7 +165335,7 @@
    "floor": "#6f7f98",
    "windows": false,
    "name": "wcstock",
-   "desc": "a chart on a stand: the green line breaks the frame and goes up through the top, everybody celebrates",
+   "desc": "a chart on a stand: the green line breaks the frame and goes up through the top, everybody celebrates, in the office meeting",
    "props": [
     [
      "stock_board",
@@ -165431,7 +165431,7 @@
    "walls": false,
    "fore": false,
    "name": "wcparking",
-   "desc": "a parking spot with his name on a sign, he stands on it with his arms crossed, he has no car, only a kid's scooter",
+   "desc": "a parking spot with his name on a sign, he stands on it with his arms crossed, he has no car, only a kid's scooter, in the parking lot",
    "props": [
     [
      "post_sign",
@@ -165511,7 +165511,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcplaque",
-   "desc": "close-up of a new golden sign on the desk that says THE BOSS'S BOSS",
+   "desc": "close-up of a new golden sign on the desk that says THE BOSS'S BOSS, in the office",
    "props": [
     [
      "sky_window",
@@ -165593,7 +165593,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcface",
-   "desc": "on the wall there is a golden frame with his portrait in a suit, he looks at it with admiration",
+   "desc": "on the wall there is a golden frame with his portrait in a suit, he looks at it with admiration, in the office",
    "props": [
     [
      "boss_portrait",
@@ -165655,7 +165655,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcshake",
-   "desc": "he shakes hands with the real boss, who has a cardboard box with his things on the floor",
+   "desc": "he shakes hands with the real boss, who has a cardboard box with his things on the floor, in the office",
    "props": [
     [
      "sky_window",
@@ -165776,7 +165776,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wccall",
-   "desc": "close-up: he makes the phone sign with his hand and winks",
+   "desc": "close-up: he makes the phone sign with his hand and winks, in the office",
    "props": [
     [
      "sky_window",
@@ -165843,7 +165843,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcthanks",
-   "desc": "the boss bows, very grateful, with a tear, and hugs his hat",
+   "desc": "the boss bows, very grateful, with a tear, and hugs his hat, in the office",
    "props": [
     [
      "sky_window",
@@ -165905,7 +165905,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcceo",
-   "desc": "he sits at the desk with a crown-like golden chair, a tie and sunglasses, two assistants fan him and give him snacks",
+   "desc": "he sits at the desk with a crown-like golden chair, a tie and sunglasses, two assistants fan him and give him snacks, in the office",
    "props": [
     [
      "sky_window",
@@ -166047,7 +166047,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcname",
-   "desc": "close-up of the sticker on his chest: HELLO MY NAME IS and a question mark",
+   "desc": "close-up of the sticker on his chest: HELLO MY NAME IS and a question mark, in the office",
    "props": [
     [
      "sky_window",
@@ -166129,7 +166129,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcguy",
-   "desc": "another guy with a green hoodie and red half-closed eyes comes into the office waving, exactly like him on the first day",
+   "desc": "another guy with a green hoodie and red half-closed eyes comes into the office waving, exactly like him on the first day, in the office",
    "props": [
     [
      "sky_window",
@@ -166209,7 +166209,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wccooked2",
-   "desc": "extreme close-up of the new guy with very red eyes and a silly smile",
+   "desc": "extreme close-up of the new guy with very red eyes and a silly smile, in the office",
    "props": [
     [
      "sky_window",
@@ -166271,7 +166271,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcyour",
-   "desc": "the new guy falls onto the big chair behind the desk, he stands at the door with a coffee and his mouth open",
+   "desc": "the new guy falls onto the big chair behind the desk, he stands at the door with a warm cup and his mouth open, in the office",
    "props": [
     [
      "sky_window",
@@ -166404,7 +166404,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcsame",
-   "desc": "the new guy points at the small chair from the big desk, he slowly sits down on the small chair",
+   "desc": "the new guy points at the small chair from the big desk, he slowly sits down on the small chair, in the office",
    "props": [
     [
      "sky_window",
@@ -166540,7 +166540,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "wcwell",
-   "desc": "close-up: he sits on the small chair with his knees together and a sad face, exactly like the old boss",
+   "desc": "close-up: he sits on the small chair with his knees together and a sad face, exactly like the old boss, in the office",
    "props": [
     [
      "plant",
@@ -166612,7 +166612,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "ddcouch",
-   "desc": "his living room at three in the morning: he is very drunk on the couch with a lamp shade on his head, his phone lights up in his hand",
+   "desc": "his living room at three in the morning: he is very drunk on the couch with a lamp shade on his head, his phone lights up in his hand, in the living room",
    "props": [
     [
      "sofa",
@@ -166682,7 +166682,7 @@
    "windows": false,
    "walls": false,
    "name": "ddclock",
-   "desc": "the clock on the wall of the dark living room, it is three o'clock, under it he is on the couch with his phone, the light of the screen on his face",
+   "desc": "the clock on the wall of the dark living room, it is three o'clock, under it he is on the couch with his phone, the light of the screen on his face, in the living room",
    "props": [
     [
      "wall_art",
@@ -166768,7 +166768,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "ddtext",
-   "desc": "close-up of the phone: BOSS, a message: can you work tomorrow?",
+   "desc": "close-up of the phone: BOSS, a message: can you work tomorrow?, in the living room",
    "props": [
     [
      "chat_phone",
@@ -166820,7 +166820,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "ddtype",
-   "desc": "the phone: he answers CAN'T, I'M DEAD, and the boss writes OH NO, WHEN IS THE FUNERAL?",
+   "desc": "the phone: he answers CAN'T, I'M DEAD, and the boss writes OH NO, WHEN IS THE FUNERAL?, in the living room",
    "props": [
     [
      "chat_phone",
@@ -166887,7 +166887,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "ddneed",
-   "desc": "close-up of him on the couch: his smile disappears slowly, he looks at us",
+   "desc": "close-up of him on the couch: his smile disappears slowly, he looks at us, in the living room",
    "props": [
     [
      "sofa",
@@ -166953,7 +166953,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "ddbook",
-   "desc": "close-up: he holds the phone very close to his face and closes one eye to see better",
+   "desc": "close-up: he holds the phone very close to his face and closes one eye to see better, in the living room",
    "props": [
     [
      "sofa",
@@ -167022,7 +167022,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "ddcheap",
-   "desc": "the phone screen: E-Z FUNERALS, a pine box for 600 dollars and under it a huge golden button that shines",
+   "desc": "the phone screen: E-Z FUNERALS, a pine box for 600 dollars and under it a huge golden button that shines, in the living room",
    "props": [
     [
      "funeral_app",
@@ -167064,7 +167064,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "ddpress",
-   "desc": "his finger presses the golden button, it shines and jumps",
+   "desc": "his finger presses the golden button, it shines and jumps, in the living room",
    "props": [
     [
      "funeral_app",
@@ -167123,7 +167123,7 @@
    "walls": false,
    "fore": false,
    "name": "ddwake",
-   "desc": "seen from above: he opens his eyes inside a coffin with white pillows and flowers, still drunk, with a bow tie and his paws crossed on his chest",
+   "desc": "seen from above: he opens his eyes inside a coffin with white pillows and flowers, still drunk, with a bow tie and his paws crossed on his chest, in the church",
    "props": [
     [
      "casket_top",
@@ -167200,7 +167200,7 @@
    "walls": false,
    "fore": false,
    "name": "dddrunk",
-   "desc": "extreme close-up from above: he smiles, hiccups and closes his eyes again",
+   "desc": "extreme close-up from above: he smiles, hiccups and closes his eyes again, in the church",
    "props": [
     [
      "casket_top",
@@ -167265,7 +167265,7 @@
    "windows": false,
    "walls": false,
    "name": "ddall",
-   "desc": "the funeral home: the open coffin in the middle with flowers, his eyes peek over the edge, everybody from the office is there in black, crying",
+   "desc": "the funeral home: the open coffin in the middle with flowers, his eyes peek over the edge, everybody from the office is there in black, crying, in the church",
    "props": [
     [
      "stained_glass",
@@ -167468,7 +167468,7 @@
    "windows": false,
    "walls": false,
    "name": "ddboss",
-   "desc": "the boss stands behind a wooden lectern with a microphone and a wet handkerchief",
+   "desc": "the boss stands behind a wooden lectern with a microphone and a wet handkerchief, in the church",
    "props": [
     [
      "stained_glass",
@@ -167558,7 +167558,7 @@
    "windows": false,
    "walls": false,
    "name": "ddbest",
-   "desc": "close-up of the boss at the microphone, two rivers of tears",
+   "desc": "close-up of the boss at the microphone, two rivers of tears, in the church",
    "props": [
     [
      "stained_glass",
@@ -167648,7 +167648,7 @@
    "walls": false,
    "fore": false,
    "name": "ddlate",
-   "desc": "from above in the coffin: he opens one eye, very surprised, and thinks about it",
+   "desc": "from above in the coffin: he opens one eye, very surprised, and thinks about it, in the church",
    "props": [
     [
      "casket_top",
@@ -167718,7 +167718,7 @@
    "windows": false,
    "walls": false,
    "name": "ddcry1",
-   "desc": "the boss cries on the lectern and hugs it",
+   "desc": "the boss cries on the lectern and hugs it, in the church",
    "props": [
     [
      "stained_glass",
@@ -167807,7 +167807,7 @@
    "walls": false,
    "fore": false,
    "name": "ddcry2",
-   "desc": "from above: he cries inside the coffin, very moved",
+   "desc": "from above: he cries inside the coffin, very moved, in the church",
    "props": [
     [
      "casket_top",
@@ -167872,7 +167872,7 @@
    "windows": false,
    "walls": false,
    "name": "ddshoes",
-   "desc": "his cousin dances in front of the coffin with his hoodie and his scarf on, very happy, he looks at him from inside the coffin with anger",
+   "desc": "his cousin dances in front of the coffin with his hoodie and his scarf on, very happy, he looks at him from inside the coffin with anger, in the church",
    "props": [
     [
      "stained_glass",
@@ -167998,7 +167998,7 @@
    "windows": false,
    "walls": false,
    "name": "ddsit",
-   "desc": "he sits up in the coffin with one finger in the air, he wants to say something",
+   "desc": "he sits up in the coffin with one finger in the air, he wants to say something, in the church",
    "props": [
     [
      "stained_glass",
@@ -168092,7 +168092,7 @@
    "windows": false,
    "walls": false,
    "name": "dddoors",
-   "desc": "the big doors at the back open with a golden light: four guys with pharaoh hats and very serious faces come in",
+   "desc": "the big doors at the back open with a golden light: four guys with pharaoh hats and very serious faces come in, in the church",
    "props": [
     [
      "chapel_doors",
@@ -168217,7 +168217,7 @@
    "windows": false,
    "walls": false,
    "name": "ddgold",
-   "desc": "one of the pharaoh guys shows a golden scroll, he looks at it from the coffin with his mouth open",
+   "desc": "one of the pharaoh guys shows a golden scroll, he looks at it from the coffin with his mouth open, in the church",
    "props": [
     [
      "stained_glass",
@@ -168340,7 +168340,7 @@
    "windows": false,
    "walls": false,
    "name": "ddphar",
-   "desc": "extreme close-up of the pharaoh guy with his blue and gold headdress and a very serious face",
+   "desc": "extreme close-up of the pharaoh guy with his blue and gold headdress and a very serious face, in the church",
    "props": [
     [
      "stained_glass",
@@ -168419,7 +168419,7 @@
    "windows": false,
    "walls": false,
    "name": "ddwrap",
-   "desc": "two pharaoh guys wrap him in bandages, he spins like a top, now he is a mummy with only his face free",
+   "desc": "two pharaoh guys wrap him in bandages, he spins like a top, now he is a mummy with only his face free, in the church",
    "props": [
     [
      "stained_glass",
@@ -168543,7 +168543,7 @@
    "walls": false,
    "fore": false,
    "name": "ddbed",
-   "desc": "the four pharaoh guys carry him on a golden bed on their shoulders, he sits on it wrapped like a mummy and waves like a king",
+   "desc": "the four pharaoh guys carry him on a golden bed on their shoulders, he sits on it wrapped like a mummy and waves like a king, in the desert street",
    "props": [
     [
      "cottage",
@@ -168704,7 +168704,7 @@
    "walls": false,
    "fore": false,
    "name": "ddparade",
-   "desc": "a parade in his street: the golden bed goes past with him saluting, the neighbors cheer behind",
+   "desc": "a parade in his street: the golden bed goes past with him saluting, the neighbors cheer behind, in the desert street",
    "props": [
     [
      "cottage",
@@ -168909,7 +168909,7 @@
    "walls": false,
    "fore": false,
    "name": "ddcamel",
-   "desc": "close-up of a camel that chews and looks at us, he looks at the camel from the golden bed",
+   "desc": "close-up of a camel that chews and looks at us, he looks at the camel from the golden bed, in the desert street",
    "props": [
     [
      "cottage",
@@ -168990,7 +168990,7 @@
    "walls": false,
    "fore": false,
    "name": "ddpyr",
-   "desc": "a giant golden pyramid with a stone door, the four pharaoh guys stand in front, very proud",
+   "desc": "a giant golden pyramid with a stone door, the four pharaoh guys stand in front, very proud, in the desert street",
    "props": [
     [
      "big_pyramid",
@@ -169077,7 +169077,7 @@
    "walls": false,
    "fore": false,
    "name": "ddwash",
-   "desc": "next to the pyramid there is a normal car wash with its brushes and a sign, a man looks at the pyramid with a sponge in his hand",
+   "desc": "next to the pyramid there is a normal car wash with its brushes and a sign, a man looks at the pyramid with a sponge in his hand, in the desert street",
    "props": [
     [
      "big_pyramid",
@@ -169148,7 +169148,7 @@
    "life": false,
    "walls": false,
    "name": "ddstuff",
-   "desc": "inside the tomb with torches and Egyptian drawings: they bring his TV and he stands in the middle wrapped like a mummy",
+   "desc": "inside the tomb with torches and Egyptian drawings: they bring his TV and he stands in the middle wrapped like a mummy, in the cave tomb",
    "props": [
     [
      "tomb_wall",
@@ -169228,7 +169228,7 @@
    "life": false,
    "walls": false,
    "name": "ddtv",
-   "desc": "his TV stands on the sand floor of the tomb",
+   "desc": "his TV stands on the sand floor of the tomb, in the cave tomb",
    "props": [
     [
      "tomb_wall",
@@ -169276,7 +169276,7 @@
    "life": false,
    "walls": false,
    "name": "ddcou",
-   "desc": "his couch falls into the tomb and raises dust",
+   "desc": "his couch falls into the tomb and raises dust, in the cave tomb",
    "props": [
     [
      "tomb_wall",
@@ -169336,7 +169336,7 @@
    "life": false,
    "walls": false,
    "name": "ddkevin",
-   "desc": "Kevin from work stands in the tomb with his office badge and a coffee, he does not understand why he is there",
+   "desc": "Kevin from work stands in the tomb with his office badge and a warm cup, he does not understand why he is there, in the cave tomb",
    "props": [
     [
      "tomb_wall",
@@ -169412,7 +169412,7 @@
    "life": false,
    "walls": false,
    "name": "ddclose",
-   "desc": "from inside the tomb: the heavy stone door slides and closes, the daylight becomes a thin line",
+   "desc": "from inside the tomb: the heavy stone door slides and closes, the daylight becomes a thin line, in the cave tomb",
    "props": [
     [
      "stone_door",
@@ -169501,7 +169501,7 @@
    "windows": false,
    "life": false,
    "name": "dddark",
-   "desc": "total darkness: only two eyes that blink",
+   "desc": "total darkness: only two eyes that blink, in the cave tomb",
    "props": [
     [
      "black_out",
@@ -169551,7 +169551,7 @@
    "life": false,
    "walls": false,
    "name": "ddsober",
-   "desc": "a torch lights up: extreme close-up of him wrapped as a mummy, his eyes are wide open and very sober",
+   "desc": "a torch lights up: extreme close-up of him wrapped as a mummy, his eyes are wide open and very sober, in the cave tomb",
    "props": [
     [
      "tomb_wall",
@@ -169622,7 +169622,7 @@
    "walls": false,
    "fore": false,
    "name": "ddkick",
-   "desc": "the stone door of the pyramid flies out with dust and he comes out wrapped as a mummy with his arms up",
+   "desc": "the stone door of the pyramid flies out with dust and he comes out wrapped as a mummy with his arms up, in the desert street",
    "props": [
     [
      "big_pyramid",
@@ -169711,7 +169711,7 @@
    "walls": false,
    "fore": false,
    "name": "ddall2",
-   "desc": "close-up: the mummy with his face free in the sunlight, loose bandages, he waves with a shy smile",
+   "desc": "close-up: the mummy with his face free in the sunlight, loose bandages, he waves with a shy smile, in the desert street",
    "props": [
     [
      "big_pyramid",
@@ -169779,7 +169779,7 @@
    "walls": false,
    "fore": false,
    "name": "ddscream",
-   "desc": "all the people of the town see the mummy and scream with their arms up",
+   "desc": "all the people of the town see the mummy and scream with their arms up, in the desert street",
    "props": [
     [
      "cottage",
@@ -169924,7 +169924,7 @@
    "walls": false,
    "fore": false,
    "name": "ddreligion",
-   "desc": "one guy is on his knees with his arms up and a triangle hat of paper, he has a sign that says HE IS BACK",
+   "desc": "one guy is on his knees with his arms up and a triangle hat of paper, he has a sign that says HE IS BACK, in the desert street",
    "props": [
     [
      "big_pyramid",
@@ -170031,7 +170031,7 @@
    "walls": false,
    "fore": false,
    "name": "ddrun",
-   "desc": "everybody runs away screaming, the street is empty in one second",
+   "desc": "everybody runs away screaming, the street is empty in one second, in the desert street",
    "props": [
     [
      "cottage",
@@ -170178,7 +170178,7 @@
    "walls": false,
    "fore": false,
    "name": "ddexcept",
-   "desc": "in the empty street only the boss stays, in his suit, with his arms crossed, not surprised at all",
+   "desc": "in the empty street only the boss stays, in his suit, with his arms crossed, not surprised at all, in the desert street",
    "props": [
     [
      "cottage",
@@ -170258,7 +170258,7 @@
    "walls": false,
    "fore": false,
    "name": "ddwatch",
-   "desc": "close-up of the boss, he looks at the watch on his wrist",
+   "desc": "close-up of the boss, he looks at the watch on his wrist, in the desert street",
    "props": [
     [
      "cottage",
@@ -170352,7 +170352,7 @@
    "walls": false,
    "fore": false,
    "name": "ddgood",
-   "desc": "the boss smiles at the mummy and puts a mop in his hand",
+   "desc": "the boss smiles at the mummy and puts a mop in his hand, in the desert street",
    "props": [
     [
      "big_pyramid",
@@ -170452,7 +170452,7 @@
    "walls": false,
    "fore": false,
    "name": "ddturn",
-   "desc": "he turns around slowly and walks back to the open door of the pyramid, the boss waits",
+   "desc": "he turns around slowly and walks back to the open door of the pyramid, the boss waits, in the desert street",
    "props": [
     [
      "big_pyramid",
@@ -170531,7 +170531,7 @@
    "walls": false,
    "fore": false,
    "name": "ddback",
-   "desc": "the stone door of the pyramid closes from inside with his paw waving goodbye",
+   "desc": "the stone door of the pyramid closes from inside with his paw waving goodbye, in the desert street",
    "props": [
     [
      "big_pyramid",
@@ -170620,7 +170620,7 @@
    "walls": false,
    "fore": false,
    "name": "tqpitch",
-   "desc": "a green lot: he shows his red pickup truck with string lights to his girlfriend like a luxury apartment, she has her arms crossed and a suitcase",
+   "desc": "a green lot: he shows his red pickup truck with string lights to his girlfriend like a luxury apartment, she has her arms crossed and a suitcase, in the suburbs",
    "props": [
     [
      "car_up",
@@ -170716,7 +170716,7 @@
    "walls": false,
    "fore": false,
    "name": "tqbuild",
-   "desc": "he hammers with a yellow helmet, the first walls of a house grow around the truck",
+   "desc": "he hammers with a yellow helmet, the first walls of a house grow around the truck, in the suburbs",
    "props": [
     [
      "truck_home",
@@ -170815,7 +170815,7 @@
    "walls": false,
    "fore": false,
    "name": "tqgrow",
-   "desc": "the camera does not move: the concrete slab, the walls and then the roof fall into place around the truck, one by one, with dust",
+   "desc": "the camera does not move: the concrete slab, the walls and then the roof fall into place around the truck, one by one, with dust, in the suburbs",
    "props": [
     [
      "truck_home",
@@ -170937,7 +170937,7 @@
    "walls": false,
    "fore": false,
    "name": "tqliving",
-   "desc": "inside the finished living room, open at the front: the red truck stands in the middle between a sofa and a lamp, he shows it with open arms",
+   "desc": "inside the finished living room, open at the front: the red truck stands in the middle between a sofa and a lamp, he shows it with open arms, in the suburbs",
    "props": [
     [
      "truck_home",
@@ -171017,7 +171017,7 @@
    "walls": false,
    "fore": false,
    "name": "tqpiece",
-   "desc": "he puts a little museum sign next to the truck in the living room: STATEMENT PIECE, his girlfriend looks at the sign with one eyebrow up",
+   "desc": "he puts a little museum sign next to the truck in the living room: STATEMENT PIECE, his girlfriend looks at the sign with one eyebrow up, in the suburbs",
    "props": [
     [
      "truck_home",
@@ -171141,7 +171141,7 @@
    "walls": false,
    "fore": false,
    "name": "tqmoves",
-   "desc": "his girlfriend walks into the house with one small suitcase, he carries it for her, happy",
+   "desc": "his girlfriend walks into the house with one small suitcase, he carries it for her, happy, in the suburbs",
    "props": [
     [
      "truck_home",
@@ -171243,7 +171243,7 @@
    "windows": false,
    "walls": false,
    "name": "tqpillows",
-   "desc": "ninety-one pillows of all colors rain on the living room and cover everything up to his chest, he does not move",
+   "desc": "ninety-one pillows of all colors rain on the living room and cover everything up to his chest, he does not move, in the living room",
    "props": [
     [
      "actor",
@@ -171313,7 +171313,7 @@
    "windows": false,
    "walls": false,
    "name": "tqfind",
-   "desc": "he looks for her with a megaphone in front of a mountain of pillows, only one hand of hers waves out of the top",
+   "desc": "he looks for her with a megaphone in front of a mountain of pillows, only one hand of hers waves out of the top, in the living room",
    "props": [
     [
      "pillow_pile",
@@ -171402,7 +171402,7 @@
    "walls": false,
    "fore": false,
    "name": "tqsecond",
-   "desc": "a second floor full of pillows grows on top of the house, the roof jumps up",
+   "desc": "a second floor full of pillows grows on top of the house, the roof jumps up, in the suburbs",
    "props": [
     [
      "truck_home",
@@ -171514,7 +171514,7 @@
    "walls": false,
    "fore": false,
    "name": "tqjust",
-   "desc": "close-up of the second floor: a room full of pillows up to the ceiling, his girlfriend jumps in the middle, very happy",
+   "desc": "close-up of the second floor: a room full of pillows up to the ceiling, his girlfriend jumps in the middle, very happy, in the suburbs",
    "props": [
     [
      "truck_home",
@@ -171597,7 +171597,7 @@
    "walls": false,
    "fore": false,
    "name": "tqshoes",
-   "desc": "a new room grows on the left side of the second floor on thin columns, full of shelves with shoes",
+   "desc": "a new room grows on the left side of the second floor on thin columns, full of shelves with shoes, in the suburbs",
    "props": [
     [
      "truck_home",
@@ -171691,7 +171691,7 @@
    "walls": false,
    "fore": false,
    "name": "tqbalcony",
-   "desc": "close-up of the shoe room: a balcony comes out in front with four pairs of shoes that enjoy the view",
+   "desc": "close-up of the shoe room: a balcony comes out in front with four pairs of shoes that enjoy the view, in the suburbs",
    "props": [
     [
      "truck_home",
@@ -171760,7 +171760,7 @@
    "windows": false,
    "walls": false,
    "name": "tqspace",
-   "desc": "a huge white dresser with eleven pink drawers that say HERS, he stands in front with hope",
+   "desc": "a huge white dresser with eleven pink drawers that say HERS, he stands in front with hope, in the bedroom",
    "props": [
     [
      "one_drawer",
@@ -171820,7 +171820,7 @@
    "windows": false,
    "walls": false,
    "name": "tqdrawer",
-   "desc": "close-up of the corner of the dresser: the only small blue drawer that says YOU",
+   "desc": "close-up of the corner of the dresser: the only small blue drawer that says YOU, in the bedroom",
    "props": [
     [
      "one_drawer",
@@ -171862,7 +171862,7 @@
    "windows": false,
    "walls": false,
    "name": "tqpil",
-   "desc": "the small drawer opens and there is a pink pillow inside, his face from behind looks at it",
+   "desc": "the small drawer opens and there is a pink pillow inside, his face from behind looks at it, in the bedroom",
    "props": [
     [
      "one_drawer",
@@ -171919,7 +171919,7 @@
    "walls": false,
    "fore": false,
    "name": "tqmom",
-   "desc": "her mom arrives at the door with five suitcases and open arms, he smiles with fear",
+   "desc": "her mom arrives at the door with five suitcases and open arms, he smiles with fear, in the suburbs",
    "props": [
     [
      "truck_home",
@@ -172027,7 +172027,7 @@
    "windows": false,
    "walls": false,
    "name": "tqmarch",
-   "desc": "her mom sleeps on the sofa of the living room under all the blankets, the calendar on the wall says OCTOBER",
+   "desc": "her mom sleeps on the sofa of the living room under all the blankets, the calendar on the wall says OCTOBER, in the living room",
    "props": [
     [
      "cal87",
@@ -172126,7 +172126,7 @@
    "walls": false,
    "fore": false,
    "name": "tqwing",
-   "desc": "an entire two-story building grows next to the house with a red sign: MOM'S WING",
+   "desc": "an entire two-story building grows next to the house with a red sign: MOM'S WING, in the suburbs",
    "props": [
     [
      "truck_home",
@@ -172222,7 +172222,7 @@
    "walls": false,
    "fore": false,
    "name": "tqneighbor",
-   "desc": "the neighbor Gary floats in his new pool with sunglasses, he looks over the fence with half-closed eyes",
+   "desc": "the neighbor Gary floats in his new pool with sunglasses, he looks over the fence with half-closed eyes, in the suburbs",
    "props": [
     [
      "pool",
@@ -172318,7 +172318,7 @@
    "walls": false,
    "fore": false,
    "name": "tqpool",
-   "desc": "a bigger pool with rocks appears in his garden, his girlfriend claps",
+   "desc": "a bigger pool with rocks appears in his garden, his girlfriend claps, in the suburbs",
    "props": [
     [
      "fancy_pool",
@@ -172400,7 +172400,7 @@
    "walls": false,
    "fore": false,
    "name": "tqfall",
-   "desc": "close-up of the waterfall over the rocks of the pool",
+   "desc": "close-up of the waterfall over the rocks of the pool, in the suburbs",
    "props": [
     [
      "fancy_pool",
@@ -172446,7 +172446,7 @@
    "walls": false,
    "fore": false,
    "name": "tqslide",
-   "desc": "he comes down the yellow slide with his arms up from the bedroom window and falls into the water with a big splash",
+   "desc": "he comes down the yellow slide with his arms up from the bedroom window and falls into the water with a big splash, in the suburbs",
    "props": [
     [
      "fancy_pool",
@@ -172584,7 +172584,7 @@
    "walls": false,
    "fore": false,
    "name": "tqmansion",
-   "desc": "at night, with snow: the enormous mansion with four wings, colored lights on all the roofs, and in the middle the little truck",
+   "desc": "at night, with snow: the enormous mansion with four wings, colored lights on all the roofs, and in the middle the little truck, in the suburbs at night",
    "props": [
     [
      "star_sky",
@@ -172669,7 +172669,7 @@
    "walls": false,
    "fore": false,
    "name": "tqtour",
-   "desc": "the mansion from the other side with the sign MOM'S WING and lights in every window",
+   "desc": "the mansion from the other side with the sign MOM'S WING and lights in every window, in the suburbs at night",
    "props": [
     [
      "star_sky",
@@ -172748,7 +172748,7 @@
    "walls": false,
    "fore": false,
    "name": "tqsleep",
-   "desc": "close-up of the front of the truck: he sleeps inside with a nightcap, with a tiny blanket",
+   "desc": "close-up of the front of the truck: he sleeps inside with a nightcap, with a tiny blanket, in the suburbs at night",
    "props": [
     [
      "star_sky",
@@ -172827,7 +172827,7 @@
    "walls": false,
    "fore": false,
    "name": "tqknock",
-   "desc": "at night, his girlfriend stands next to the truck in pajamas and knocks on the window, he wakes up",
+   "desc": "at night, his girlfriend stands next to the truck in pajamas and knocks on the window, he wakes up, in the suburbs at night",
    "props": [
     [
      "star_sky",
@@ -172928,7 +172928,7 @@
    "walls": false,
    "fore": false,
    "name": "tqcan",
-   "desc": "close-up of her at the window, with a pillow in her arms and sad eyes",
+   "desc": "close-up of her at the window, with a pillow in her arms and sad eyes, in the suburbs at night",
    "props": [
     [
      "star_sky",
@@ -172994,7 +172994,7 @@
    "walls": false,
    "fore": false,
    "name": "tqstart",
-   "desc": "both are inside the truck, he turns the wheel, the headlights turn on, they look at each other",
+   "desc": "both are inside the truck, he turns the wheel, the headlights turn on, they look at each other, in the suburbs at night",
    "props": [
     [
      "star_sky",
@@ -173087,7 +173087,7 @@
    "windows": false,
    "walls": false,
    "name": "tqburst",
-   "desc": "the wall of the mansion breaks: the red truck comes out through a hole with bricks, dust and pillows flying, both scream with joy",
+   "desc": "the wall of the mansion breaks: the red truck comes out through a hole with bricks, dust and pillows flying, both scream with joy, in the living room",
    "props": [
     [
      "wall_burst",
@@ -173218,7 +173218,7 @@
    "walls": false,
    "fore": false,
    "name": "tqstars",
-   "desc": "the back of the truck on a hill at night: the two of them sit on the open tailgate with their feet hanging, a sky full of stars",
+   "desc": "the back of the truck on a hill at night: the two of them sit on the open back door with their feet hanging, a sky full of stars, in the suburbs at night",
    "props": [
     [
      "star_sky",
@@ -173311,7 +173311,7 @@
    "walls": false,
    "fore": false,
    "name": "tqpillow",
-   "desc": "close-up of the two on the tailgate, they share one pink pillow between their heads",
+   "desc": "close-up of the two on the back door, they share one pink pillow between their heads, in the suburbs at night",
    "props": [
     [
      "star_sky",
@@ -173414,7 +173414,7 @@
    "walls": false,
    "fore": false,
    "name": "tqsky",
-   "desc": "the camera goes up to the sky: thousands of stars and one shooting star over the little truck",
+   "desc": "the camera goes up to the sky: thousands of stars and one shooting star over the little truck, in the suburbs at night",
    "props": [
     [
      "star_sky",
@@ -173508,7 +173508,7 @@
    "walls": false,
    "fore": false,
    "name": "tqher",
-   "desc": "her mom at the door of the mansion with the hole in the wall behind, in a robe with a glass of wine",
+   "desc": "her mom at the door of the mansion with the hole in the wall behind, in a robe with a glass of wine, in the suburbs at night",
    "props": [
     [
      "cottage",
@@ -173583,7 +173583,7 @@
    "walls": false,
    "fore": false,
    "name": "tqlocks",
-   "desc": "close-up of the door: four new golden locks close one after the other",
+   "desc": "close-up of the door: four new golden locks close one after the other, in the suburbs at night",
    "props": [
     [
      "new_locks",
@@ -173650,7 +173650,7 @@
    "floor": "#b8784a",
    "windows": false,
    "name": "pqbuy",
-   "desc": "his kitchen: he shows a new pair of orange scissors in a plastic package that says EASY OPEN, very happy",
+   "desc": "his kitchen: he shows a new pair of orange scissors in a plastic package that says EASY OPEN, very happy, in the kitchen",
    "props": [
     [
      "plant",
@@ -173746,7 +173746,7 @@
    "floor": "#b8784a",
    "windows": false,
    "name": "pqplastic",
-   "desc": "close-up of the package: orange scissors under hard clear plastic, he pulls from both sides and nothing happens",
+   "desc": "close-up of the package: orange scissors under hard clear plastic, he pulls from both sides and nothing happens, in the kitchen",
    "props": [
     [
      "actor",
@@ -173843,7 +173843,7 @@
    "floor": "#b8784a",
    "windows": false,
    "name": "pqneed",
-   "desc": "he looks at the scissors inside the package, then at us: he needs scissors to get the scissors",
+   "desc": "he looks at the scissors inside the package, then at us: he needs scissors to get the scissors, in the kitchen",
    "props": [
     [
      "actor",
@@ -173911,7 +173911,7 @@
    "floor": "#b8784a",
    "windows": false,
    "name": "pqteeth",
-   "desc": "extreme close-up: he bites the corner of the plastic package with all his strength, red face",
+   "desc": "extreme close-up: he bites the corner of the plastic package with all his strength, red face, in the kitchen",
    "props": [
     [
      "actor",
@@ -173990,7 +173990,7 @@
    "floor": "#b8784a",
    "windows": false,
    "name": "pqtooth",
-   "desc": "close-up of the package: not opened, a big white tooth is stuck in the corner of the plastic, behind he covers his mouth",
+   "desc": "close-up of the package: not opened, a big white tooth is stuck in the corner of the plastic, behind he covers his mouth, in the kitchen",
    "props": [
     [
      "actor",
@@ -174060,7 +174060,7 @@
    "walls": false,
    "fore": false,
    "name": "pqrun",
-   "desc": "the road: a red truck rolls over the package that is lying on the asphalt, the big front wheel goes over it with a jump",
+   "desc": "the road: a red truck rolls over the package that is lying on the asphalt, the big front wheel goes over it with a jump, on the road",
    "props": [
     [
      "wheel_roll",
@@ -174152,7 +174152,7 @@
    "walls": false,
    "fore": false,
    "name": "pqflat",
-   "desc": "close-up of the wheel: it hisses and goes completely flat, the truck leans",
+   "desc": "close-up of the wheel: it hisses and goes completely flat, the truck leans, on the road",
    "props": [
     [
      "wheel_roll",
@@ -174200,7 +174200,7 @@
    "walls": false,
    "fore": false,
    "name": "pqscratch",
-   "desc": "close-up of the package on the road, perfect and shining like new, he looks at it on his knees with hate",
+   "desc": "close-up of the package on the road, perfect and shining like new, he looks at it on his knees with hate, on the road",
    "props": [
     [
      "blister",
@@ -174211,7 +174211,8 @@
       "y": 0.72,
       "what": "scissors",
       "w": 0.72,
-      "h": 1.0
+      "h": 1.0,
+      "tooth": -1
      }
     ],
     [
@@ -174275,7 +174276,7 @@
    "windows": false,
    "walls": false,
    "name": "pqgym",
-   "desc": "a gym with big weights: he comes in with the package in his hand and looks up",
+   "desc": "a gym with big weights: he comes in with the package in his hand and looks up, in the gym",
    "props": [
     [
      "squat_rack",
@@ -174350,6 +174351,7 @@
      {
       "y": 0.68,
       "what": "scissors",
+      "tooth": -1,
       "w": 0.52,
       "h": 0.66
      }
@@ -174385,7 +174387,7 @@
    "windows": false,
    "walls": false,
    "name": "pqdave",
-   "desc": "Big Dave: an enormous man, two heads taller than him, flexes his muscles, his shirt says BIG DAVE",
+   "desc": "Big Dave: an enormous man, two heads taller than him, flexes his muscles, his shirt says BIG DAVE, in the gym",
    "props": [
     [
      "squat_rack",
@@ -174473,7 +174475,7 @@
    "windows": false,
    "walls": false,
    "name": "pqcar",
-   "desc": "Big Dave lifts a small car over his head with both hands without effort",
+   "desc": "Big Dave lifts a small car over his head with both hands without effort, in the gym",
    "props": [
     [
      "squat_rack",
@@ -174548,7 +174550,7 @@
    "windows": false,
    "walls": false,
    "name": "pqminute",
-   "desc": "Big Dave sits on the floor with the package on his knees and cries, he pats him on the back",
+   "desc": "Big Dave sits on the floor with the package on his knees and cries, he pats him on the back, in the gym",
    "props": [
     [
      "squat_rack",
@@ -174610,7 +174612,8 @@
       "y": 0.78,
       "what": "scissors",
       "w": 0.56,
-      "h": 0.62
+      "h": 0.62,
+      "tooth": -1
      }
     ],
     [
@@ -174669,7 +174672,7 @@
    "windows": false,
    "walls": false,
    "name": "pqfire",
-   "desc": "a fire station with a red fire truck: two firefighters look at the package with their helmets on, very serious",
+   "desc": "a fire station with a red fire truck: two firefighters look at the package with their helmets on, very serious, in the garage of the fire station",
    "props": [
     [
      "fire_truck",
@@ -174745,7 +174748,8 @@
       "y": 0.85,
       "what": "scissors",
       "w": 0.5,
-      "h": 0.7
+      "h": 0.7,
+      "tooth": -1
      }
     ],
     [
@@ -174779,7 +174783,7 @@
    "windows": false,
    "walls": false,
    "name": "pqjaws",
-   "desc": "the firefighter goes to a big red box with a lightning and opens it, golden light comes out",
+   "desc": "the firefighter goes to a big red box with a lightning and opens it, golden light comes out, in the garage of the fire station",
    "props": [
     [
      "fire_truck",
@@ -174845,7 +174849,7 @@
    "windows": false,
    "walls": false,
    "name": "pqjawsblister",
-   "desc": "the giant rescue tool comes in the same plastic package, bigger than a person, both look up at it with their mouths open",
+   "desc": "the giant rescue tool comes in the same plastic package, bigger than a person, both look up at it with their mouths open, in the garage of the fire station",
    "props": [
     [
      "blister",
@@ -174929,7 +174933,7 @@
    "floor": "#a8784a",
    "windows": false,
    "name": "pqdad",
-   "desc": "his dad's kitchen: he shows the package to his dad, who holds a cup of coffee",
+   "desc": "his dad's kitchen: he shows the package to his dad, who holds a warm cup, in the dining room",
    "props": [
     [
      "actor",
@@ -174972,7 +174976,8 @@
       "y": 0.7,
       "what": "scissors",
       "w": 0.5,
-      "h": 0.66
+      "h": 0.66,
+      "tooth": -1
      }
     ],
     [
@@ -175024,7 +175029,7 @@
    "floor": "#a8784a",
    "windows": false,
    "name": "pqquiet",
-   "desc": "extreme close-up of his dad: he stops smiling, his eyes look at nothing, the past comes back",
+   "desc": "extreme close-up of his dad: he stops smiling, his eyes look at nothing, the past comes back, in the dining room",
    "props": [
     [
      "actor",
@@ -175080,7 +175085,7 @@
    "windows": false,
    "walls": false,
    "name": "pqgarage",
-   "desc": "a dark garage full of spider webs, old tools and boxes, his dad pulls the string of a light bulb",
+   "desc": "a dark garage full of spider webs, old tools and boxes, his dad pulls the string of a light bulb, in the garage",
    "props": [
     [
      "tool_wall",
@@ -175178,7 +175183,7 @@
    "windows": false,
    "walls": false,
    "name": "pq1987",
-   "desc": "on the workbench: a yellow old plastic package from 1987 with a radio inside, covered with webs, a calendar of 1987 on the wall, a broken saw and an old hammer next to it, his dad caresses it",
+   "desc": "on the workbench: a yellow old plastic package from 1987 with a radio inside, covered with webs, a calendar of 1987 on the wall, a broken saw and an old hammer next to it, his dad caresses it, in the garage",
    "props": [
     [
      "cal87",
@@ -175297,7 +175302,7 @@
    "windows": false,
    "walls": false,
    "name": "pqmad",
-   "desc": "he walks into the office of the company very angry, with the package in his hand, a sign says SNIPPO",
+   "desc": "he walks into the office of the company very angry, with the package in his hand, a sign says SNIPPO, in the office",
    "props": [
     [
      "wall_art",
@@ -175381,7 +175386,7 @@
    "windows": false,
    "walls": false,
    "name": "pqinside",
-   "desc": "the inventor: a man in a suit inside a giant plastic package with a cardboard back, he waves with a sad smile",
+   "desc": "the inventor: a man in a suit inside a giant plastic package with a cardboard back, he waves with a sad smile, in the office",
    "props": [
     [
      "blister",
@@ -175466,7 +175471,7 @@
    "windows": false,
    "walls": false,
    "name": "pqcant",
-   "desc": "the inventor pushes the plastic from inside with both hands and his face, nothing moves, he looks at him from outside",
+   "desc": "the inventor pushes the plastic from inside with both hands and his face, nothing moves, he looks at him from outside, in the office",
    "props": [
     [
      "blister",
@@ -175565,7 +175570,7 @@
    "windows": false,
    "walls": false,
    "name": "pqtuesday",
-   "desc": "close-up of the inventor inside the plastic: a beard of five days, a sandwich and a phone without battery, he scratches a line on the plastic",
+   "desc": "close-up of the inventor inside the plastic: a beard of five days, a sandwich and a phone without battery, he scratches a line on the plastic, in the office",
    "props": [
     [
      "blister",
@@ -175638,7 +175643,7 @@
    "floor": "#a8784a",
    "windows": false,
    "name": "pqgrandma",
-   "desc": "his grandma takes the package from his hands and puts on her glasses",
+   "desc": "his grandma takes the package from his hands and puts on her glasses, in the dining room",
    "props": [
     [
      "dine_table",
@@ -175695,7 +175700,8 @@
       "what": "scissors",
       "w": 0.52,
       "h": 0.74,
-      "tab": 1
+      "tab": 1,
+      "tooth": -1
      }
     ],
     [
@@ -175751,7 +175757,7 @@
    "floor": "#a8784a",
    "windows": false,
    "name": "pqpull",
-   "desc": "close-up of the corner of the package: a small green tab that says PULL HERE, her finger points at it",
+   "desc": "close-up of the corner of the package: a small green tab that says PULL HERE, her finger points at it, in the dining room",
    "props": [
     [
      "blister",
@@ -175764,7 +175770,8 @@
       "w": 1.25,
       "h": 1.75,
       "deep": 0.24,
-      "tab": 1
+      "tab": 1,
+      "tooth": -1
      }
     ],
     [
@@ -175809,7 +175816,7 @@
    "floor": "#a8784a",
    "windows": false,
    "name": "pqpop",
-   "desc": "the plastic opens by itself like a door with a pop, he looks at grandma with his mouth open, she shrugs",
+   "desc": "the plastic opens by itself like a door with a pop, he looks at grandma with his mouth open, she shrugs, in the dining room",
    "props": [
     [
      "dine_table",
@@ -175857,6 +175864,7 @@
       "what": "scissors",
       "w": 0.62,
       "h": 0.88,
+      "tooth": -1,
       "open": [
        [
         0,
@@ -175918,7 +175926,7 @@
    "floor": "#a8784a",
    "windows": false,
    "name": "pqthere",
-   "desc": "the open package shines, he falls on his knees with love",
+   "desc": "the open package shines, he falls on his knees with love, in the dining room",
    "props": [
     [
      "blister",
@@ -175982,7 +175990,7 @@
    "floor": "#a8784a",
    "windows": false,
    "name": "pqshine",
-   "desc": "close-up of the orange scissors on the cardboard, without plastic",
+   "desc": "close-up of the orange scissors on the cardboard, without plastic, in the dining room",
    "props": [
     [
      "blister",
@@ -176027,7 +176035,7 @@
    "floor": "#a8784a",
    "windows": false,
    "name": "pqzip",
-   "desc": "extreme close-up: two thick black zip ties hold the scissors to the cardboard",
+   "desc": "extreme close-up: two thick black zip ties hold the scissors to the cardboard, in the dining room",
    "props": [
     [
      "blister",
@@ -176072,7 +176080,7 @@
    "floor": "#a8784a",
    "windows": false,
    "name": "pqloop",
-   "desc": "he looks at the zip ties, looks at grandma, then at us, with an empty face",
+   "desc": "he looks at the zip ties, looks at grandma, then at us, with an empty face, in the dining room",
    "props": [
     [
      "dine_table",
@@ -176177,7 +176185,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "fqcouch",
-   "desc": "the living room at night: he sits on one end of the couch and looks at his phone with a jump, his girlfriend sits on the other end with her phone in front of her face, the dog with sunglasses sits in the middle",
+   "desc": "the living room at night: he sits on one end of the couch and looks at his phone with a jump, his girlfriend sits on the other end with her phone in front of her face, the dog with sunglasses sits in the middle, in the living room",
    "props": [
     [
      "sofa",
@@ -176276,7 +176284,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "fqknow",
-   "desc": "close-up: he looks at the phone, then slowly at his girlfriend, with one eyebrow up",
+   "desc": "close-up: he looks at the phone, then slowly at his girlfriend, with one eyebrow up, in the living room",
    "props": [
     [
      "sofa",
@@ -176346,7 +176354,7 @@
    "life": false,
    "walls": false,
    "name": "fqpic",
-   "desc": "close-up of the phone: the profile of the account @HOT_STRANGER, the big profile picture is his dog with sunglasses",
+   "desc": "close-up of the phone: the profile of the account @HOT_STRANGER, the big profile picture is his dog with sunglasses, in the living room",
    "props": [
     [
      "dm_phone",
@@ -176394,7 +176402,7 @@
    "life": false,
    "walls": false,
    "name": "fqhey",
-   "desc": "the chat: the account with the dog picture writes HEY STRANGER with a heart",
+   "desc": "the chat: the account with the dog picture writes HEY STRANGER with a heart, in the living room",
    "props": [
     [
      "dm_phone",
@@ -176446,7 +176454,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "fqsame",
-   "desc": "wide shot of the couch: she types very fast with a giggle one meter away from him, he looks at her, the dog looks at both",
+   "desc": "wide shot of the couch: she types very fast with a giggle one meter away from him, he looks at her, the dog looks at both, in the living room",
    "props": [
     [
      "sofa",
@@ -176554,7 +176562,7 @@
    "life": false,
    "walls": false,
    "name": "fqgot",
-   "desc": "the chat: YOU GOT A GIRLFRIEND?",
+   "desc": "the chat: YOU GOT A GIRLFRIEND?, in the living room",
    "props": [
     [
      "dm_phone",
@@ -176613,7 +176621,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "fqquiet",
-   "desc": "the whole couch freezes: he with one finger over the phone, she with wide eyes without breathing, the dog with a bone in its mouth",
+   "desc": "the whole couch freezes: he with one finger over the phone, she with wide eyes without breathing, the dog with a bone in its mouth, in the living room",
    "props": [
     [
      "sofa",
@@ -176714,7 +176722,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "fqdog",
-   "desc": "close-up of the dog: it stops chewing its bone and looks to one side without moving the head",
+   "desc": "close-up of the dog: it stops chewing its bone and looks to one side without moving the head, in the living room",
    "props": [
     [
      "sofa",
@@ -176789,7 +176797,7 @@
    "life": false,
    "walls": false,
    "name": "fqyeah",
-   "desc": "the chat: he writes YEAH and then SHE'S PERFECT",
+   "desc": "the chat: he writes YEAH and then SHE'S PERFECT, in the living room",
    "props": [
     [
      "dm_phone",
@@ -176862,7 +176870,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "fqgoes",
-   "desc": "she stands up from the couch, very serious, and walks out as if nothing happened, he looks at her leave",
+   "desc": "she stands up from the couch, very serious, and walks out as if nothing happened, he looks at her leave, in the living room",
    "props": [
     [
      "sofa",
@@ -176972,7 +176980,7 @@
    "floor": "#c08050",
    "windows": false,
    "name": "fqdance",
-   "desc": "alone in the kitchen, she dances like crazy with her arms up, hearts around her",
+   "desc": "alone in the kitchen, she dances like crazy with her arms up, hearts around her, in the kitchen",
    "props": [
     [
      "fridge",
@@ -177038,7 +177046,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "fqhits",
-   "desc": "close-up: a light bulb turns on over his head, his eyes get big",
+   "desc": "close-up: a light bulb turns on over his head, his eyes get big, in the living room",
    "props": [
     [
      "sofa",
@@ -177105,7 +177113,7 @@
    "floor": "#c08050",
    "windows": false,
    "name": "fqbday",
-   "desc": "the calendar on the fridge: Friday with a big red circle, next to it a drawing of a cake",
+   "desc": "the calendar on the fridge: Friday with a big red circle, next to it a drawing of a cake, in the kitchen",
    "props": [
     [
      "cal87",
@@ -177154,7 +177162,7 @@
    "floor": "#c08050",
    "windows": false,
    "name": "fqnothing",
-   "desc": "she shakes her head with her arms crossed and a very suspicious smile, he shows her a list of gifts",
+   "desc": "she shakes her head with her arms crossed and a very suspicious smile, he shows her a list of gifts, in the kitchen",
    "props": [
     [
      "kitchen_run",
@@ -177243,7 +177251,7 @@
    "floor": "#8a5a3c",
    "windows": false,
    "name": "fqask",
-   "desc": "he types on the couch with an evil smile while she, on the other end, watches TV",
+   "desc": "he types on the couch with an evil smile while she, on the other end, watches TV, in the living room",
    "props": [
     [
      "sofa",
@@ -177344,7 +177352,7 @@
    "life": false,
    "walls": false,
    "name": "fqwhat",
-   "desc": "the chat: he writes WHAT DO YOU THINK SHE'D WANT? and the three dots appear, then NO IDEA. NEVER MET HER.",
+   "desc": "the chat: he writes WHAT DO YOU THINK SHE'D WANT? and the three dots appear, then NO IDEA. NEVER MET HER., in the living room",
    "props": [
     [
      "dm_phone",
@@ -177408,7 +177416,7 @@
    "life": false,
    "walls": false,
    "name": "fqlink",
-   "desc": "the chat: a photo of a golden necklace with a red heart, then SIZE 16 INCHES, then CODE BABE20",
+   "desc": "the chat: a photo of a golden necklace with a red heart, then SIZE 16 INCHES, then CODE BABE20, in the living room",
    "props": [
     [
      "dm_phone",
@@ -177479,7 +177487,7 @@
    "windows": false,
    "walls": false,
    "name": "fqbuy",
-   "desc": "a restaurant with a candle: he puts a blue jewelry box on the table with a smug smile",
+   "desc": "a restaurant with a candle: he puts a blue jewelry box on the table with a smug smile, in the restaurant",
    "props": [
     [
      "dine_table",
@@ -177568,7 +177576,7 @@
    "windows": false,
    "walls": false,
    "name": "fqscream",
-   "desc": "close-up of the open box with the necklace with the red heart, behind it she screams with joy with her hands up",
+   "desc": "close-up of the open box with the necklace with the red heart, behind it she screams with joy with her hands up, in the restaurant",
    "props": [
     [
      "dine_table",
@@ -177644,7 +177652,7 @@
    "windows": false,
    "walls": false,
    "name": "fqhow",
-   "desc": "close-up of her with one hand on her chest, very moved, she leans towards him",
+   "desc": "close-up of her with one hand on her chest, very moved, she leans towards him, in the restaurant",
    "props": [
     [
      "dine_table",
@@ -177706,7 +177714,7 @@
    "windows": false,
    "walls": false,
    "name": "fqlucky",
-   "desc": "close-up of him: he looks at us and winks with his phone hidden behind his back",
+   "desc": "close-up of him: he looks at us and winks with his phone hidden behind his back, in the restaurant",
    "props": [
     [
      "dine_table",
@@ -177766,7 +177774,7 @@
    "floor": "#c08050",
    "windows": false,
    "name": "fqevery",
-   "desc": "he hides behind the open door of the fridge and types to the fake account, she washes a cup very angry at the other side",
+   "desc": "he hides behind the open door of the fridge and types to the fake account, she washes a cup very angry at the other side, in the kitchen",
    "props": [
     [
      "fridge",
@@ -177859,7 +177867,7 @@
    "life": false,
    "walls": false,
    "name": "fqmad",
-   "desc": "the chat goes very fast: IS SHE MAD?, SHE'S NOT MAD., WHY'S SHE MAD?, and three dots",
+   "desc": "the chat goes very fast: IS SHE MAD?, SHE'S NOT MAD., WHY'S SHE MAD?, and three dots, in the living room",
    "props": [
     [
      "dm_phone",
@@ -177928,7 +177936,7 @@
    "life": false,
    "walls": false,
    "name": "fqsaid",
-   "desc": "the chat: IT'S WHAT YOU SAID.",
+   "desc": "the chat: IT'S WHAT YOU SAID., in the living room",
    "props": [
     [
      "dm_phone",
@@ -177995,7 +178003,7 @@
    "floor": "#c08050",
    "windows": false,
    "name": "fqtuesday",
-   "desc": "extreme close-up of her: she stares at him with half-closed eyes and her arms crossed, behind her the calendar says TUESDAY",
+   "desc": "extreme close-up of her: she stares at him with half-closed eyes and her arms crossed, behind her the calendar says TUESDAY, in the kitchen",
    "props": [
     [
      "cal87",
@@ -178061,7 +178069,7 @@
    "windows": false,
    "walls": false,
    "name": "fqbest",
-   "desc": "a romantic dinner for three: he, his girlfriend and in the middle a phone on a little stand with the picture of the dog, with its own candle",
+   "desc": "a romantic dinner for three: he, his girlfriend and in the middle a phone on a little stand with the picture of the dog, with its own candle, in the restaurant",
    "props": [
     [
      "dine_table",
@@ -178155,7 +178163,7 @@
    "windows": false,
    "walls": false,
    "name": "fqtoast",
-   "desc": "the camera passes over the three: he, she, and the phone with the dog that lights up",
+   "desc": "the camera passes over the three: he, she, and the phone with the dog that lights up, in the restaurant",
    "props": [
     [
      "dine_table",
@@ -178258,7 +178266,7 @@
    "walls": false,
    "fore": false,
    "name": "fqnight",
-   "desc": "from above: the bed at night, he and his girlfriend sleep, his phone lights up his face and he opens one eye",
+   "desc": "from above: the bed at night, he and his girlfriend sleep, his phone lights up his face and he opens one eye, in the bedroom at night",
    "props": [
     [
      "bed_top",
@@ -178307,8 +178315,7 @@
        {
         "t": 0,
         "pose": "stand",
-        "mood": "neutral",
-        "asleep": true
+        "mood": "neutral"
        }
       ],
       "y": 1.2,
@@ -178348,7 +178355,7 @@
    "life": false,
    "walls": false,
    "name": "fqhandsome",
-   "desc": "the phone: a new account, @SWEET_GIRL, writes HEY HANDSOME",
+   "desc": "the phone: a new account, @SWEET_GIRL, writes HEY HANDSOME, in the living room",
    "props": [
     [
      "dm_phone",
@@ -178407,7 +178414,7 @@
    "walls": false,
    "fore": false,
    "name": "fqasleep",
-   "desc": "close-up from above of his girlfriend: she sleeps with her mouth open next to him, without a phone",
+   "desc": "close-up from above of his girlfriend: she sleeps with her mouth open next to him, without a phone, in the bedroom at night",
    "props": [
     [
      "bed_top",
@@ -178452,8 +178459,7 @@
        {
         "t": 0,
         "pose": "stand",
-        "mood": "neutral",
-        "asleep": true
+        "mood": "neutral"
        }
       ],
       "y": 1.2,
@@ -178492,7 +178498,7 @@
    "life": false,
    "walls": false,
    "name": "fqherpic",
-   "desc": "close-up of the new account: the big profile picture is his girlfriend",
+   "desc": "close-up of the new account: the big profile picture is his girlfriend, in the living room",
    "props": [
     [
      "dm_phone",
@@ -178545,7 +178551,7 @@
    "walls": false,
    "fore": false,
    "name": "fqlook",
-   "desc": "from above: he slowly turns his eyes down to the foot of the bed",
+   "desc": "from above: he slowly turns his eyes down to the foot of the bed, in the bedroom at night",
    "props": [
     [
      "bed_top",
@@ -178595,8 +178601,7 @@
        {
         "t": 0,
         "pose": "stand",
-        "mood": "neutral",
-        "asleep": true
+        "mood": "neutral"
        }
       ],
       "y": 1.2,
@@ -178635,7 +178640,7 @@
    "life": false,
    "walls": false,
    "name": "fqend",
-   "desc": "in the dark, at the foot of the bed: the dog with sunglasses in front of a phone that lights its face, it looks at us and stops typing",
+   "desc": "in the dark, at the foot of the bed: the dog with sunglasses in front of a phone that lights its face, it looks at us and stops typing, in the bedroom",
    "props": [
     [
      "rug_flat",
