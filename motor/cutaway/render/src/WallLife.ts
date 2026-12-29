@@ -29,11 +29,12 @@ const lines = (c: C2, x: number, y: number, w: number, n: number, gap: number, c
 const pin = (c: C2, x: number, y: number, col = "#e23a3a") => oval(c, x, y, 8, 8, col, 3);
 
 // ------------------------------------------------------------------ lo que se cuelga
+let HOUR = 0;   // en Nochevieja el reloj de la pared marca casi las doce
 const clock: Hang = { w: 0.52, h: 0.52, make(k, g, s) {
   const rim = k.cyl(0.255, 0.255, 0.07, pick([0xd8342e, 0x2a6ad6, 0x3a3640, 0x2f8f5a, 0xe8a03a], s), 0, 0, 0.03, g, 36); rim.rotation.x = Math.PI / 2;
   board(g, new THREE.CircleGeometry(0.212, 40), paper("reloj", 256, 256, (c) => { c.fillStyle = "#fffaf0"; c.fillRect(0, 0, 256, 256); oval(c, 128, 128, 125, 125, "#fffaf0", 5); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, r = i % 3 ? 100 : 92; stroke(c, [[128 + Math.sin(a) * r, 128 - Math.cos(a) * r], [128 + Math.sin(a) * 112, 128 - Math.cos(a) * 112]], INK, i % 3 ? 6 : 12); } }), 0, 0, 0.067);
   const hand = (len: number, w: number, c: number, z: number) => { const p = k.group(0, 0, z, g); k.box(w, len + 0.03, 0.01, c, 0, len / 2 - 0.015, 0, 0.003, p); return p as THREE.Group; };
-  const h0 = 0.4 + rnd(s) * 5.4, hh = hand(0.105, 0.028, 0x1c1726, 0.074), mm = hand(0.155, 0.02, 0x1c1726, 0.081), ss = hand(0.17, 0.009, 0xd8342e, 0.088);
+  const h0 = HOUR || 0.4 + rnd(s) * 5.4, hh = hand(0.105, 0.028, 0x1c1726, 0.074), mm = hand(0.155, 0.02, 0x1c1726, 0.081), ss = hand(0.17, 0.009, 0xd8342e, 0.088);
   k.ball(0.018, 0xd8342e, 0, 0, 0.092, g);
   k.ups.push((t: number) => { const n = Math.floor(t), f = Math.min(1, (t - n) / 0.16), tick = f < 1 ? f * (1 + 0.5 * Math.sin(f * Math.PI)) : 1; ss.rotation.z = -(n - 1 + tick) * Math.PI / 30; mm.rotation.z = -(h0 * Math.PI * 2 + t * Math.PI / 1800); hh.rotation.z = -(h0 * Math.PI / 6 + t * Math.PI / 21600); });   // el segundero salta de golpe y rebota
 } };
@@ -154,7 +155,7 @@ export function wallView(b: { z0: number; stand: number }) { const k = 348 * 11.
 /** Cuelga hasta `most` cosas en lo que se VE libre de la pared del fondo. Devuelve cuántas ha colgado. `same`: habitación (pared y suelo) para que
  *  el mismo salón lleve lo mismo en todos los sitios de una historia. */
 export function wallLife(k: O, b: Bounds, text: string, same: number, most = 3): number {
-  const kind = roomKind(text); if (!kind || !k.s) return 0;
+  const kind = roomKind(text); if (!kind || !k.s) return 0; HOUR = /new year's|midnight/i.test(text) ? 11.86 : 0;
   const L = KINDS[kind], wallZ = b.z0 + 0.155, eye = new THREE.Vector3(0, 2.6, b.stand + 7.7), { top, half } = wallView(b); if (top < 1.55) return 0;   // sala muy honda: la pared del fondo queda entera detrás del titular
   k.s.updateMatrixWorld(true);
   const onWall: THREE.Box3[] = [], front: THREE.Box3[] = [], own = new Set<string>(); let have = 0;

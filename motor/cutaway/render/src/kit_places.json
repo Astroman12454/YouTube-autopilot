@@ -205655,7 +205655,7 @@
        },
        {
         "t": "m0-.1",
-        "pose": "flex",
+        "pose": "hands_up",
         "mood": "smug"
        }
       ]
@@ -205668,15 +205668,15 @@
      0,
      {
       "focus": true,
-      "y": 1.55,
+      "y": 1.5,
       "pitch": 0.02,
-      "d": 3.9,
+      "d": 4.6,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 3.2
+         "d": 3.9
         }
        ]
       ]
@@ -208847,7 +208847,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "mtparty",
-   "desc": "a New Year's Eve party with golden balloons: he holds his phone up, his three friends in party hats look at him, very serious, at the party in the living room",
+   "desc": "a New Year's Eve party with golden balloons: he holds his phone up, his three friends in party hats look at him, very serious, at the New Year's party in the living room",
    "props": [
     [
      "party_wall",
@@ -208969,7 +208969,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "mtevery",
-   "desc": "close-up of him with a party hat and a dreamy smile, he types on his phone with hearts around, at the party in the living room",
+   "desc": "close-up of him with a party hat and a dreamy smile, he types on his phone with hearts around, at the New Year's party in the living room",
    "props": [
     [
      "party_wall",
@@ -209030,7 +209030,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "mttake",
-   "desc": "his friend takes the phone from his hand, another one holds him by the arms, at the party in the living room",
+   "desc": "his friend takes the phone from his hand, another one holds him by the arms, at the New Year's party in the living room",
    "props": [
     [
      "party_wall",
@@ -209314,7 +209314,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "mteleven",
-   "desc": "a big red digital clock on the wall: 11:50, at the party in the living room",
+   "desc": "a big red digital clock on the wall: 11:50, at the New Year's party in the living room",
    "props": [
     [
      "big_digits",
@@ -209356,7 +209356,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "mtfine",
-   "desc": "he sits on the couch with a drink and a huge fake smile, his leg shakes, his eye trembles, at the party in the living room",
+   "desc": "he sits on the couch with a drink and a huge fake smile, his leg shakes, his eye trembles, at the New Year's party in the living room",
    "props": [
     [
      "party_wall",
@@ -209424,7 +209424,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "mtsofine",
-   "desc": "extreme close-up of him with the fake smile, sweating a lot, at the party in the living room",
+   "desc": "extreme close-up of him with the fake smile, sweating a lot, at the New Year's party in the living room",
    "props": [
     [
      "striped_couch",
@@ -209487,7 +209487,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "mtempty",
-   "desc": "the couch is empty, he is gone, the clock says 11:55, at the party in the living room",
+   "desc": "the couch is empty, he is gone, the clock says 11:55, at the New Year's party in the living room",
    "props": [
     [
      "big_digits",
@@ -209730,13 +209730,6 @@
    "name": "mtguard",
    "desc": "the silhouette of a guard with a cap and a flashlight turns around at the end of the hallway, in the hallway at night",
    "props": [
-    [
-     "glow_door",
-     0,
-     -3.2,
-     0,
-     {}
-    ],
     [
      "actor",
      0,
@@ -210160,9 +210153,11 @@
      0,
      {
       "y": 1.85,
-      "t": "2",
-      "t2": "1",
-      "at": "m0",
+      "t": "3",
+      "t2": "2",
+      "t3": "1",
+      "at": "m0-.05",
+      "at2": "m1-.05",
       "w": 1.5
      }
     ],
@@ -210369,7 +210364,7 @@
    "windows": false,
    "life": false,
    "name": "mtwho",
-   "desc": "close-up of him, his smile falls in slow motion, the party hat falls to one side, in the vault room",
+   "desc": "close-up of him, his smile falls little by little, in the vault room",
    "props": [
     [
      "actor",
@@ -210393,8 +210388,7 @@
         "mood": "shock",
         "prop": "smartphone"
        }
-      ],
-      "hat": "party"
+      ]
      }
     ],
     [
@@ -210745,6 +210739,12 @@
         "m0",
         {
          "d": 5.2
+        }
+       ],
+       [
+        "m0+1.6",
+        {
+         "d": 4.5
         }
        ]
       ]
