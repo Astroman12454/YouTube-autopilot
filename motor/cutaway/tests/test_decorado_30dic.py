@@ -158,11 +158,16 @@ const two = F({ heads: [H(-0.5, 0.24, 0.2), H(0.55, 0.24, 0.24)], bodies: [[-1.0
 const S = [-0.6, 0.5, 0.6, 0.7], c = Ri.riseOf(F({ heads: [H(0, 0.24, 0.2)], bodies: [[-0.4, -0.9, 0.4, 0.2]], words: [S] })); out.sign = c ? put(c, S) : S;
 out.high = Ri.riseOf(F({ heads: [H(0, 0.24, 0.55)], bodies: [[-0.4, -0.9, 0.4, 0.55]] })); out.tiny = Ri.riseOf(F({ heads: [H(0, 0.05, 0)], bodies: [[-0.1, -0.5, 0.1, 0]] }));
 const N = [-0.5, 0.7, 0.5, 0.9], d = Ri.riseOf(F({ heads: [H(0, 0.24, 0.1)], bodies: [[-0.4, -1, 0.4, 0.1]], notes: [N] })), n = put(d ?? { z: 1, dx: 0, dy: 0 }, N), vis = Math.max(0, Math.min(1, n[3]) - n[1]) / (n[3] - n[1]); out.note = vis;
+const side = Ri.riseOf(F({ heads: [H(-0.5, 0.24, 0.2)], bodies: [[-0.85, -0.9, -0.15, 0.2]] })); out.side = side;
+const T = [0.4, -0.75, 1.5, 0.8], e = Ri.riseOf(F({ heads: [H(0, 0.24, 0.1)], bodies: [[-0.4, -0.9, 0.4, 0.1]], things: [T] })); out.tall = e ? put(e, T) : T;
+{ const g = new THREE.Group(), a1 = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial()), a2 = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 30), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.2 })); g.add(a1, a2); const q = Ri.hardBox(g); out.beam = q.max.z - q.min.z; }
 const p = { z: 0.9, dx: 0.1, dy: 0.05, moves: [[3, 0.2]] }, o = Ri.over(p, a), u = 0.37; out.over = [o.z * u + o.dx, a.z * (p.z * u + p.dx) + a.dx, o.moves.length];""")
     assert r["one"]["z"] > 1.15 and r["one"]["head"] > 0.5 and r["one"]["body"][0] > -0.99 and r["one"]["body"][2] < 0.99, r["one"]
     assert r["two"]["z"] < 1.06 and 0.1 < r["two"]["dy"] and r["two"]["feet"] <= -0.67, r["two"]            # a los lados no hay sitio: solo suben, y los pies no se despegan de abajo
     assert r["sign"][3] <= 0.81, r["sign"]                                                                  # el letrero, por debajo de la barra de las apps
     assert r["high"] is None and r["tiny"] is None, r
+    assert r["side"]["z"] < 1.01 and r["side"]["dy"] > 0.1, r["side"]                                        # a un lado, para que se vea la puerta: sube, pero no se cierra sobre él
+    assert r["tall"][3] <= 1.001 and abs(r["beam"] - 1) < 1e-6, r                                           # los focos del camión siguen a la vista, y su haz no cuenta
     assert r["note"] > 0.9 or r["note"] < 0.07, r                                                           # un cuadro con letras, entero o fuera
     assert abs(r["over"][0] - r["over"][1]) < 1e-9 and r["over"][2] == 1
 

@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { BEAT } from "./Beat";
-import { written } from "./Rise";
+import { PLACE, hardBox, seenArea, span, written, type Rect as Seen } from "./Rise";
 import { VIEW, axisX, seen } from "./View";
 import { hourPanes, roomKind, roomText, SPOTS, streetView, type View } from "./WallLife";
 
@@ -25,6 +25,9 @@ export function bigWindow(k: O, g: O, o: O) {
   const W = o.w ?? 1.5, H = o.h ?? 1.35, y = o.y ?? 1.82, c = 0xf6f1e6, f = k.group(0, y, 0, g), cl = o.cloth ?? CLOTHS[0], dk = new THREE.Color(cl).multiplyScalar(0.84).getHex(); f.name = "ventana";
   const t = streetView((o.hour ?? "day") as View, !!o.snow).clone(); t.needsUpdate = true; t.repeat.set(1, Math.min(1, H / W)); t.offset.set(0, 0.06); const m = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: t, toneMapped: false })); m.position.z = 0.012; m.userData.plane = true; f.add(m); hourPanes(W, H, !!o.snow).forEach((q) => { q.position.z += 0.014; f.add(q); });   // de noche, al atardecer o lloviendo, lo que toque en ese plano
   for (const s of [-1, 1]) { k.box(0.09, H + 0.18, 0.08, c, s * (W / 2 + 0.035), 0, 0.03, 0.012, f); k.box(W + 0.16, 0.09, 0.08, c, 0, s * (H / 2 + 0.035), 0.03, 0.012, f); } k.box(0.05, H, 0.045, c, 0, 0, 0.03, 0.008, f); k.box(W, 0.045, 0.045, c, 0, H * 0.1, 0.03, 0.008, f); k.box(W + 0.36, 0.07, 0.22, c, 0, -H / 2 - 0.1, 0.09, 0.018, f);
+  if (o.blind) {   // comisaría, clase, gimnasio: persiana a medio bajar, sin cortinas de casa
+    const n = Math.max(4, Math.round((H * 0.42) / 0.085)), y1 = H / 2 - 0.02; k.box(W + 0.02, 0.09, 0.09, 0xdfe3e6, 0, y1 + 0.02, 0.09, 0.015, f); for (let i = 0; i < n; i++) k.box(W - 0.05, 0.05, 0.035, i % 2 ? 0xe9ecee : 0xdde2e6, 0, y1 - 0.07 - i * 0.085, 0.085, 0.008, f); k.box(W - 0.03, 0.045, 0.05, 0xcfd6db, 0, y1 - 0.07 - n * 0.085, 0.085, 0.012, f);
+    [-1, 1].forEach((s) => k.cyl(0.007, 0.007, n * 0.085, 0xb8c0c6, s * W * 0.32, y1 - 0.06 - n * 0.0425, 0.11, f, 6)); k.cyl(0.008, 0.008, H * 0.7, 0xb8c0c6, W / 2 - 0.12, y1 - H * 0.37, 0.115, f, 6); k.ball(0.028, 0xcfd6db, W / 2 - 0.12, y1 - H * 0.73, 0.115, f); return; }
   const top = H / 2 + 0.2, L = H + 0.42; k.cyl(0.024, 0.024, W + 0.86, 0x8a5a34, 0, top, 0.15, f, 12).rotation.z = Math.PI / 2; for (const s of [-1, 1]) k.ball(0.05, 0x8a5a34, s * (W / 2 + 0.45), top, 0.15, f);
   // cada cortina, de una pieza: cae recta por fuera y se recoge en el abrazador, como un telón de dibujo
   for (const s of [-1, 1]) { const S = new THREE.Shape(), x0 = W / 2 + 0.36, x1 = W / 2 - 0.2, n = L * 0.6; S.moveTo(s * x0, top); S.lineTo(s * x1, top); S.bezierCurveTo(s * x1, top - n * 0.55, s * (x0 - 0.2), top - n * 0.7, s * (x0 - 0.13), top - n); S.lineTo(s * (x0 - 0.16), top - L); S.lineTo(s * x0, top - L); S.closePath();
@@ -95,11 +98,11 @@ const SETS: Record<string, Item[][]> = {
   store: [[["store_shelf", -0.66, -2.9, 0, { w: 1.6 }], ["store_shelf", 0.66, -2.9, 0, { w: 1.6 }]], [["store_shelf", 0.66, -2.9, 0, { w: 1.6 }], ["display_case", -0.66, -2.7, 0, { w: 1.4 }]]],
   garage: [[["tool_wall", 0.5, -2.95], ["tire_stack", 0.8, -2.5], ["paint_cans", -0.76, -2.5]], [["workbench", -0.6, -2.75], ["tire_stack", 0.8, -2.4]]],
   hotel: [[["big_window", 0.5, WALL], ["ficus", -0.8, -2.5], ["lamp", 0.88, -2.45]], [["big_window", -0.5, WALL], ["ficus", 0.8, -2.5], ["lamp", -0.88, -2.45]]],
-  school: [[["big_window", 0.55, WALL, 0, { w: 1.7 }], ["bookshelf", -0.72, -2.86, 0, { w: 1.2 }]], [["big_window", -0.55, WALL, 0, { w: 1.7 }], ["bookshelf", 0.72, -2.86, 0, { w: 1.2 }]]],
+  school: [[["big_window", 0.55, WALL, 0, { w: 1.7, blind: true }], ["bookshelf", -0.72, -2.86, 0, { w: 1.2 }]], [["big_window", -0.55, WALL, 0, { w: 1.7, blind: true }], ["bookshelf", 0.72, -2.86, 0, { w: 1.2 }]]],
   clinic: [[["sky_window", 0.46, -3.0, 0, { w: 1.7, h: 1.3, wy: 2.05 }], ["ficus", -0.8, -2.5], ["water_cooler", 0.86, -2.6]], [["sky_window", -0.46, -3.0, 0, { w: 1.7, h: 1.3, wy: 2.05 }], ["ficus", 0.8, -2.5]]],
-  police: [[["big_window", 0.56, WALL, 0, { w: 1.3 }], ["water_cooler", -0.8, -2.6], ["ficus", 0.9, -2.5]], [["big_window", -0.56, WALL, 0, { w: 1.3 }], ["bookshelf", 0.72, -2.86, 0, { w: 1.1 }], ["ficus", -0.9, -2.5]]],
+  police: [[["big_window", 0.56, WALL, 0, { w: 1.3, blind: true }], ["water_cooler", -0.8, -2.6], ["ficus", 0.9, -2.5]], [["big_window", -0.56, WALL, 0, { w: 1.3, blind: true }], ["bookshelf", 0.72, -2.86, 0, { w: 1.1 }], ["ficus", -0.9, -2.5]]],
   airport: [[["sky_window", 0.3, -3.0, 0, { w: 2.8, h: 1.7, wy: 2.0 }], ["ficus", -0.84, -2.5], ["trash_can", 0.86, -2.4]], [["sky_window", -0.3, -3.0, 0, { w: 2.8, h: 1.7, wy: 2.0 }], ["ficus", 0.84, -2.5]]],
-  gym: [[["big_window", 0.56, WALL, 0, { w: 1.7 }], ["water_cooler", -0.8, -2.6], ["ficus", 0.9, -2.5]]],
+  gym: [[["big_window", 0.56, WALL, 0, { w: 1.7, blind: true }], ["water_cooler", -0.8, -2.6], ["ficus", 0.9, -2.5]]],
 };
 /** Lo que ya trae el guion y no se repite: una casa, si ya hay casa. */
 const LIKE: Record<string, RegExp> = { porch_house: /house|cottage|_home|barn|cabin|porch|facade|store|motel|hotel|moat|^tower|napkin_tower|apartment|street$/, cottage: /house|cottage|_home|barn|cabin|porch|facade|store|motel|hotel|moat|^tower|napkin_tower|apartment|street$/, twin_houses: /house|cottage|_home|barn|cabin|porch|facade|store|motel|hotel|moat|^tower|napkin_tower|apartment|street$/, camper: /house|cottage|_home|barn|cabin|porch|facade|store|motel|hotel|moat|^tower|napkin_tower|apartment|street$/, big_window: /window|glass|kitchen/, sky_window: /window|glass|kitchen/, bookshelf: /shelf|shelves|bookshelf/, fireplace: /fire/, console: /tv|console/, bed: /bed/, grill: /grill|smoker/, fridge: /fridge|kitchen/, stove: /stove|oven|kitchen/, storefront: /storefront|front$|facade|street$|_row$|market|shop/, hotel_front: /front$|facade|hotel/, bunting: /papel_row|bunting|lantern/, lamp: /^lamp$/, bottle_shelf: /bar_back/, store_shelf: /shelf|aisle/, dresser: /dresser|desk/, wardrobe: /wardrobe|closet/, park_car: /car|truck|van|taxi/, dine_table: /table|booth/ };
@@ -177,9 +180,12 @@ export function turnCamera(k: O, p: O, made: { pr: unknown; objs: O[] }[]): numb
   // ¿se corta por un lado un letrero que se leía entero?
   const words = written(k.s).map((w) => new THREE.Box3().setFromObject(w)).filter((b) => !b.isEmpty());
   const sides = (b: THREE.Box3, ry: number) => { let m = 0; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) m = Math.max(m, Math.abs(seen({ ...cam, ry }, x, y, z).u)); return m; }, whole = words.map((b) => [b, sides(b, 0)] as const).filter((w) => w[1] <= 1), clips = (ry: number) => whole.some(([b, m]) => sides(b, ry) > Math.max(0.88, m + 0.02));
+  // ¿deja fuera algo de lo que cuenta la historia (la lata que arde, el foco)?
+  const flat = (b: THREE.Box3, ry: number) => { const r: Seen = [9, 9, -9, -9]; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { const w = seen({ ...cam, ry }, x, y, z); if (w.far < 0.3) return null; r[0] = Math.min(r[0], w.u); r[1] = Math.min(r[1], w.v); r[2] = Math.max(r[2], w.u); r[3] = Math.max(r[3], w.v); } return r; };
+  const props = made.filter((m) => !["plano", "actor"].includes(String((m.pr as O[])[0])) && !PLACE.test(String((m.pr as O[])[0]))).flatMap((m) => m.objs).flatMap((w: O) => { const b = hardBox(w); if (b.isEmpty() || b.max.x - b.min.x > 4) return []; const r = flat(b, 0), a = r ? seenArea(r) : 0; return r && span(r) < 1.4 && a > 0.01 ? [[b, a] as const] : []; }), drops = (ry: number) => props.some(([b, a]) => { const r = flat(b, ry); return !r || seenArea(r) < 0.8 * a; });
   // ¿se ve dónde se acaba un decorado grande?
   const edges = (ry: number) => { const v = { ...cam, ry }, G = new Float32Array(CELLS).fill(1e6); solid.forEach((w) => { if (w.wide) w.L.forEach((c) => mark(G, c.P, 0, 0, v)); }); return G; }, G0 = edges(0), bare = (ry: number) => { const G = edges(ry); let n = 0; for (let j = Math.floor(NV * 0.4); j < NV; j++) for (const i of [0, 1, NU - 2, NU - 1]) if (G0[j * NU + i] < 1e5 && G[j * NU + i] > 1e5) n++; return n; };
-  let best = 0, top = -1e9; for (const s of [side, -side]) for (const m of [1, 0.62]) { const ry = s * size * m, w = look(ry); if (still.length > 1 && w.gap < Math.min(1.02, was.gap * 0.97)) continue; if (w.out > Math.max(0.74, was.out + 0.03) || covered(ry) > cover0 || clips(ry) || !p.indoor && bare(ry) > 3) continue; const v = 2 * w.sum + (s === side ? 0.35 : 0) + m; if (v > top) { top = v; best = ry; } }
+  let best = 0, top = -1e9; for (const s of [side, -side]) for (const m of [1, 0.62]) { const ry = s * size * m, w = look(ry); if (still.length > 1 && w.gap < Math.min(1.02, was.gap * 0.97)) continue; if (still.length === 1 && Math.abs(was.S[0].u) > 0.28 && Math.abs(w.S[0].u - was.S[0].u) > 0.12) continue; /* solo y a un lado: el otro lado es de lo que mira (la farola, la puerta) */ if (w.out > Math.max(0.74, was.out + 0.03) || covered(ry) > cover0 || clips(ry) || drops(ry) || !p.indoor && bare(ry) > 3) continue; const v = 2 * w.sum + (s === side ? 0.35 : 0) + m; if (v > top) { top = v; best = ry; } }
   if (best) { f.userData.turn(best); VIEW.at.forEach((v) => { v.ry = best; }); STAGED.turn = best; } return best;
 }
 /** Lo que se lee. */
