@@ -2664,6 +2664,32 @@
       "note": "Producción automática (GitHub) 15:00. QA superado (49.3 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-30-zaza-parents-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52708757437,
+      "render": {
+        "qa": "passed",
+        "duration_s": 51.03,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 50.0
+      },
+      "scheduled_at": "2026-12-30T17:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-30T15:57:38.000Z",
+        "publish_run": 52708757437
+      },
+      "note": "Producción automática (GitHub) 17:00. QA superado (51.03 s, -14.2 LUFS); redes: instagram ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ]
 }
