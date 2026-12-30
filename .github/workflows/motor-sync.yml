@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # para lanzar motor-pruebas.yml al acabar: lo que sube este flujo no la enciende solo
 
 concurrency:
   group: motor-sync
@@ -54,7 +55,7 @@ jobs:
       - name: Tests del motor con los episodios de este canal
         if: steps.busy.outputs.skip != '1'
         working-directory: motor
-        run: python -m pytest cutaway/tests -q
+        run: pip install -q pytest-xdist && python -m pytest cutaway/tests -q -n 4 -p no:cacheprovider
       - name: Integrar en main
         if: steps.busy.outputs.skip != '1'
         run: |
@@ -67,3 +68,9 @@ jobs:
           git commit -qm "Motor: actualizado a $(cat motor/MOTOR_VERSION)"
           # las pruebas y las cifras escriben en main a la vez (15-12-2026: dos sincronizaciones perdidas por un push cruzado)
           bash motor/scripts/dev/git_save.sh "no se pudo integrar el motor en main"   # mezcla los estados JSON por estructura y sale de un rebase atascado
+      - name: Pruebas completas de esta versión (una vez; los vídeos ya no las repiten)
+        if: steps.busy.outputs.skip != '1'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run motor-pruebas.yml --ref main

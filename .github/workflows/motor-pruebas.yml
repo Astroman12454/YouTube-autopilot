@@ -1,0 +1,85 @@
+name: Motor - Pruebas (una vez por versión)
+
+# 29-12-2026 (Luis: «que el sistema sea más fácil»). Cada vídeo pasaba las pruebas enteras del motor (25 minutos y una máquina), aunque el anterior ya las hubiera pasado con el mismo motor.
+# Ahora se pasan una vez, al subir un cambio, y queda la marca «verdes-<huella del motor>»; auto-produce.yml la busca y, si está, no las repite. Cambia una línea del motor → otra huella → se pasan otra vez.
+on:
+  push:
+    branches: [main]
+    paths: ["motor/cutaway/**", "motor/publisher/**", "motor/scripts/**", "motor/channel.json"]
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: motor
+
+permissions:
+  contents: read
+
+concurrency:
+  group: motor-pruebas
+  cancel-in-progress: true   # si llega otro cambio, solo interesa el último
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: ¿Ya pasaron con este mismo motor?
+        id: verdes
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/verdes
+          key: verdes-${{ hashFiles('motor/cutaway/**', 'motor/publisher/**', 'motor/scripts/**', 'motor/channel.json') }}
+      - uses: actions/setup-python@v5
+        if: steps.verdes.outputs.cache-hit != 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            motor/cutaway/requirements.txt
+            motor/cutaway/requirements-align.txt
+      - name: FFmpeg guardado   # aquí se guarda para todas las demás máquinas: lo de main lo ven todas las ramas
+        if: steps.verdes.outputs.cache-hit != 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/ff
+          key: ffmpeg-noble-v1
+      - name: FFmpeg
+        if: steps.verdes.outputs.cache-hit != 'true'
+        run: bash scripts/dev/ffmpeg.sh pide
+      - name: Caché de paquetes Python instalados
+        if: steps.verdes.outputs.cache-hit != 'true'
+        id: pycache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.pythonLocation }}
+          key: pyenv-${{ runner.os }}-${{ env.pythonLocation }}-${{ hashFiles('motor/cutaway/requirements.txt', 'motor/cutaway/requirements-align.txt') }}
+      - name: Dependencias Python
+        if: steps.verdes.outputs.cache-hit != 'true' && steps.pycache.outputs.cache-hit != 'true'
+        run: |
+          pip install -r cutaway/requirements.txt
+          pip install -r cutaway/requirements-align.txt || echo "::warning::sin alineación forzada"
+      - uses: actions/setup-node@v4
+        if: steps.verdes.outputs.cache-hit != 'true'
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: motor/cutaway/render/package-lock.json
+      - name: Dependencias del render
+        if: steps.verdes.outputs.cache-hit != 'true'
+        working-directory: motor/cutaway/render
+        run: npm ci --no-audit --no-fund
+      - name: Pruebas del motor
+        if: steps.verdes.outputs.cache-hit != 'true'
+        run: |
+          bash scripts/dev/ffmpeg.sh espera
+          pip install -q pytest-xdist && python -m pytest cutaway/tests -q -n 4 -p no:cacheprovider
+      - name: Apuntar que con este motor pasan
+        if: steps.verdes.outputs.cache-hit != 'true'
+        run: mkdir -p /tmp/verdes && date -u > /tmp/verdes/ok
+      - uses: actions/cache/save@v4
+        if: steps.verdes.outputs.cache-hit != 'true'
+        with:
+          path: /tmp/verdes
+          key: ${{ steps.verdes.outputs.cache-primary-key }}

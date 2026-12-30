@@ -319,13 +319,18 @@ export function celLines(w: number, h: number, color: THREE.Texture, normals: TH
       gl_FragColor = vec4(t * ${k.toFixed(4)} / 8., ink, 0., 1.);
     }`, { tC: { value: color }, tN: { value: normals }, tD: { value: depth }, px, zk, up });
   const R = Math.max(2, Math.ceil(LINE.out * k)), taps = [...Array(2 * R + 1)].map((_, i) => i - R);
-  const acrossX = pass(`uniform sampler2D tE; uniform vec2 px; varying vec2 vUv; void main(){ vec4 best = vec4(-99., 0., 1., 1.); vec4 e; float t, v;
+  // DÓNDE HAY LÍNEA CERCA (29-12-2026): un cuadradito de 8 × 8 a cero no tiene ningún borde a menos de R; ahí engordar la línea eran 22 lecturas por punto para nada (ocho de cada diez puntos de la imagen)
+  const cell = (cw: number, ch: number) => new THREE.WebGLRenderTarget(cw, ch, { ...near, type: THREE.UnsignedByteType }), mw = Math.ceil(w / 8), mh = Math.ceil(h / 8), rtA = cell(mw, h), rtM = cell(mw, mh), reach = [...Array(8 + 2 * R)].map((_, i) => i - R);
+  const most = (t: THREE.Texture, axis: "x" | "y") => pass(`uniform sampler2D t; void main(){ ivec2 p = ivec2(gl_FragCoord.xy), top = textureSize(t, 0) - 1; float m = 0.; ${axis === "x" ? "p.x *= 8;" : "p.y *= 8;"}
+      ${reach.map((i) => `m = max(m, texelFetch(t, clamp(p + ivec2(${axis === "x" ? `${i}, 0` : `0, ${i}`}), ivec2(0), top), 0).r);`).join(" ")} gl_FragColor = vec4(m > 0. ? 1. : 0., 0., 0., 1.); }`, { t: { value: t } });
+  const none = "if (texelFetch(tM, ivec2(gl_FragCoord.xy) / 8, 0).r == 0.) { gl_FragColor = vec4(-99., 0., 1., 1.); return; }";
+  const acrossX = pass(`uniform sampler2D tE; uniform sampler2D tM; uniform vec2 px; varying vec2 vUv; void main(){ ${none} vec4 best = vec4(-99., 0., 1., 1.); vec4 e; float t, v;
       ${taps.map((i) => `e = texture2D(tE, vUv + vec2(${i.toFixed(1)} * px.x, 0.)); t = e.r * 8.; if (t > 0.) { v = t * t - ${(i * i).toFixed(1)}; if (v > best.x) best = vec4(v, e.g, t, 1.); }`).join("\n      ")}
-      gl_FragColor = best; }`, { tE: { value: rtE.texture }, px });
-  const acrossY = pass(`uniform sampler2D tE; uniform vec2 px; varying vec2 vUv; void main(){ vec4 best = vec4(-99., 0., 1., 1.); vec4 e; float v;
+      gl_FragColor = best; }`, { tE: { value: rtE.texture }, tM: { value: rtM.texture }, px });
+  const acrossY = pass(`uniform sampler2D tE; uniform sampler2D tM; uniform vec2 px; varying vec2 vUv; void main(){ ${none} vec4 best = vec4(-99., 0., 1., 1.); vec4 e; float v;
       ${taps.map((i) => `e = texture2D(tE, vUv + vec2(0., ${i.toFixed(1)} * px.y)); v = e.x - ${(i * i).toFixed(1)}; if (v > best.x) best = vec4(v, e.y, e.z, 1.);`).join("\n      ")}
-      gl_FragColor = best; }`, { tE: { value: rtH.texture }, px });
-  return { tex: rtL.texture, steps: [[find, rtE], [acrossX, rtH], [acrossY, rtL]] as [THREE.ShaderMaterial, THREE.WebGLRenderTarget][],
+      gl_FragColor = best; }`, { tE: { value: rtH.texture }, tM: { value: rtM.texture }, px });
+  return { tex: rtL.texture, steps: [[find, rtE], [most(rtE.texture, "x"), rtA], [most(rtA.texture, "y"), rtM], [acrossX, rtH], [acrossY, rtL]] as [THREE.ShaderMaterial, THREE.WebGLRenderTarget][],
     /** 1/z = a + b · profundidad, con los planos de recorte de la cámara de este fotograma. */
     camera(c: THREE.PerspectiveCamera) { zk.value.set(1 / c.near, 1 / c.far - 1 / c.near); up.value.set(0, 1, 0).transformDirection(c.matrixWorldInverse); } };
 }

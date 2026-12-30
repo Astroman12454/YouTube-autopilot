@@ -8,6 +8,8 @@ Responde a Luis en español. Proyecto: Shorts verticales de HUMOR en 3D con Rocc
 - De ORYNAX son solo `motor/channel.json` (marca, cuentas, hashtags, `humor.narrator`, `humor.voice`) y `motor/episodes/`.
 - Flujos: `motor-render.yml` (render), `motor-publish.yml` (Buffer de ORYNAX), `motor-sync.yml` (actualizar motor). Lanzar renders
   desde `motor/` con `bash scripts/dev/launch_render.sh episodes/<id>.json` (tests + hoja de planos + preflight).
+- **Retocar un vídeo ya hecho** (29-12-2026, Luis: «no tener que volver a renderizar un vídeo entero solo por 5 segundos»; `NORMAS.md` §49 en el repo del motor): desde `motor/`, `python -m cutaway.engine.retouch <trozo del nombre>`
+  (qué ha cambiado y sus fotos), `--lanza` (dibuja solo eso y une el resto), `--ver` (cómo va; al acabar, vídeo y antes/ahora). Nunca un render entero por un cambio pequeño. `--cambiar` lo pone en lo programado: solo con el sí de Luis.
 - El motor antiguo (`video_engine/` de la raíz) queda como estaba; los vídeos nuevos de humor van por `motor/`.
 - **Confirmar que cada vídeo salió (13-12-2026):** después de la hora de salida, `motor-buffer-status.yml` (input `episode`, solo lectura)
   da por red `status` (`sent`) y `externalLink`; las producciones lo lanzan con una comprobación `send_later` unos minutos después de la hora,

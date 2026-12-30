@@ -18,6 +18,12 @@ on:
       confirm:
         description: "escribe CAMBIAR para confirmar"
         required: true
+  workflow_call:   # lo llama cutaway-render.yml con `programado: cambiar`
+    inputs:
+      episode: {type: string, required: true}
+      commit: {type: string, required: true}
+      networks: {type: string, default: ""}
+      confirm: {type: string, required: true}
 
 permissions:
   contents: write

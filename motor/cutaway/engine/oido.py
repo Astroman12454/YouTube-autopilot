@@ -194,8 +194,19 @@ def ab_fx(files: list[str], ask=None) -> None:
     print("NOTAS", {k: (round(sum(v) / len(v), 2), v) for k, v in tally.items() if v}, flush=True)
 
 
+def seams(files: list[str], ask=None) -> None:
+    """¿Se nota dónde se ha metido una frase grabada aparte (patch_voice.py)? A ciegas, y con una narración sin tocar como control (29-12-2026)."""
+    from .free_ai import preguntar
+    ask = ask or (lambda q, a: preguntar(q, audios=a, solo=["gemini"])[0])
+    for f in files:
+        r = ask("A voice-over for a funny animated short. It may be one single recording, or some sentences may have been re-recorded at another moment and edited in: you are not told which. As a strict dialogue editor, listen for sudden changes of voice, "
+                "distance to the microphone, pitch, energy, pace, loudness, or pauses that sound like an edit. The narrator also does voices of characters: that is acting, not an edit. "
+                'Answer ONLY one line of JSON: {"edited": true|false, "sure": 1-10, "where": [seconds of each edited sentence], "why": "max 20 words", "natural": score 1-10 of how natural the whole thing flows}', [Path(f).read_bytes()])
+        print(f"== {Path(f).stem}\n{r}\n", flush=True)
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(); ap.add_argument("--bank", action="store_true"); ap.add_argument("--only", default=""); ap.add_argument("--episode", nargs="*", default=[]); ap.add_argument("--file"); ap.add_argument("--places", nargs="*", default=None); ap.add_argument("--stings", action="store_true"); ap.add_argument("--loose", default=""); ap.add_argument("--blind", action="store_true", help="--bank solo a ciegas, sin nota: la mitad de preguntas"); ap.add_argument("--ab", nargs="*", default=[]); ap.add_argument("--ab-fx", nargs="*", default=[]); ap.add_argument("--music", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--seams", nargs="*", default=[], help="mp3 de voces: ¿se nota lo que se grabó aparte?"); ap.add_argument("--bank", action="store_true"); ap.add_argument("--only", default=""); ap.add_argument("--episode", nargs="*", default=[]); ap.add_argument("--file"); ap.add_argument("--places", nargs="*", default=None); ap.add_argument("--stings", action="store_true"); ap.add_argument("--loose", default=""); ap.add_argument("--blind", action="store_true", help="--bank solo a ciegas, sin nota: la mitad de preguntas"); ap.add_argument("--ab", nargs="*", default=[]); ap.add_argument("--ab-fx", nargs="*", default=[]); ap.add_argument("--music", action="store_true"); a = ap.parse_args()
     if a.music:
         music()
     if a.places is not None:
@@ -208,6 +219,8 @@ def main() -> None:
         ab(a.ab)
     if a.ab_fx:
         ab_fx(a.ab_fx)
+    if a.seams:
+        seams(a.seams)
     if a.bank or a.only:
         bank([n for n in a.only.split(",") if n] or [*P.HIT, *P.LOOP], blind_only=a.blind)
     for e in a.episode:

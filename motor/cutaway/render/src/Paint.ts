@@ -73,7 +73,7 @@ export const PAINT_GLSL = `uniform sampler2D tP; uniform mat3 camR; uniform vec4
   vec3 gouache(vec3 c, float id){
     c = nightRoom(c, id); if (id > 1.5 || id < 0.3 || d0 > 60.) return c;
     bool room = roomLimits.w > 0., back = room && p0.z < roomLimits.x + 0.03;
-    if (d0 > 14. || abs(p0.y) < 0.04 || back || room && (abs(p0.x) > roomLimits.z - 0.03 || p0.y > roomLimits.w - 0.05 || p0.z > roomLimits.y - 0.03)) {
+    if (tidy < 0.5 && (d0 > 14. || abs(p0.y) < 0.04 || back || room && (abs(p0.x) > roomLimits.z - 0.03 || p0.y > roomLimits.w - 0.05 || p0.z > roomLimits.y - 0.03))) {   // en pantalla limpia no hay manchas de pintura: ni se leen (29-12-2026)
       vec3 a = abs(camR * (texture2D(tN, vUv).xyz * 2. - 1.)); vec2 q = a.y > 0.62 ? p0.xz : a.x > a.z ? p0.zy : p0.xy;
       float l = dot(c, vec3(0.2126, 0.7152, 0.0722)), fine = texture2D(tP, q * 0.3125).r - 0.502, wide = texture2D(tP, q.yx * 0.067 + 0.37).r - 0.502;
       // en lo claro, menos: sobre crema o blanco parecían manchas

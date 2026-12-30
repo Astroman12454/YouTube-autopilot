@@ -214,9 +214,9 @@ def texts(rows: list[dict], beats, least: float = 0.04) -> list[tuple[int, str, 
     return sorted(out)
 
 
-def rehearse(props: Path, out: Path) -> list[dict]:
-    env = {**os.environ}
-    p = subprocess.run(["node", "tools/ensayo.mjs", str(props), str(out)], cwd=RENDER, env=env, capture_output=True, text=True, timeout=420)
+def rehearse(props: Path, out: Path, spans: list | None = None) -> list[dict]:
+    """El vídeo entero o, si solo se han vuelto a dibujar unos planos, esos (`spans`: [primer fotograma, último], planos enteros; 29-12-2026)."""
+    p = subprocess.run(["node", "tools/ensayo.mjs", str(props), str(out), *([",".join(f"{a}-{b + 1}" for a, b in spans)] if spans else [])], cwd=RENDER, env={**os.environ}, capture_output=True, text=True, timeout=600)
     if p.returncode != 0 or not out.exists():
         why = next((m.group(0) for m in re.finditer(r"^.*(?:Error|error)\b.*$", p.stderr, re.M)), "")   # el motivo va al principio y la pila de llamadas lo empujaba fuera (27-12-2026)
         raise RuntimeError(f"{why}\n{p.stderr[:1500]}")
@@ -301,12 +301,12 @@ def warnings(props: dict, r: dict) -> list[str]:
     return out
 
 
-def check(props_path: Path, dest: Path, log=None) -> list[str]:
+def check(props_path: Path, dest: Path, log=None, spans: list | None = None) -> list[str]:
     """Para la producción: ensaya, guarda el resumen y devuelve los avisos. Pase lo que pase, el vídeo sigue."""
     import time
     t0 = time.time(); raw = Path(dest).with_suffix(".jsonl")
     try:
-        props = json.loads(Path(props_path).read_text(encoding="utf-8")); r = report(props, rehearse(Path(props_path).resolve(), raw.resolve())); w = warnings(props, r)
+        props = json.loads(Path(props_path).read_text(encoding="utf-8")); r = report(props, rehearse(Path(props_path).resolve(), raw.resolve(), *([spans] if spans is not None else []))); w = warnings(props, r)
         Path(dest).write_text(json.dumps({**r, "warnings": w}, ensure_ascii=False, indent=1), encoding="utf-8")
         if log:
             log.log("rehearsal", seconds=round(time.time() - t0, 1), jumps=len(r["camera"]["jumps"]), bodies=len(r["bodies"]), pops=len(r["pops"]), still_pct=r["camera"]["still_pct"])
