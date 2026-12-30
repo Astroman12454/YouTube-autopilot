@@ -1,0 +1,113 @@
+{
+  "episode_id": "2026-12-30-zaza-parents-01-en",
+  "title": "POV: You're Cooked On Zaza At Her Parents' House",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.978,
+  "duration_s": 51.03,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 6.93
+    },
+    {
+      "id": "s02",
+      "start_s": 6.93,
+      "seconds": 3.77
+    },
+    {
+      "id": "s03",
+      "start_s": 10.7,
+      "seconds": 2.43
+    },
+    {
+      "id": "s04",
+      "start_s": 13.13,
+      "seconds": 6.87
+    },
+    {
+      "id": "s05",
+      "start_s": 20.0,
+      "seconds": 7.53
+    },
+    {
+      "id": "s06",
+      "start_s": 27.53,
+      "seconds": 2.53
+    },
+    {
+      "id": "s07",
+      "start_s": 30.07,
+      "seconds": 2.7
+    },
+    {
+      "id": "s08",
+      "start_s": 32.77,
+      "seconds": 5.9
+    },
+    {
+      "id": "s09",
+      "start_s": 38.67,
+      "seconds": 5.1
+    },
+    {
+      "id": "s10",
+      "start_s": 43.77,
+      "seconds": 2.33
+    },
+    {
+      "id": "s11",
+      "start_s": 46.1,
+      "seconds": 4.93
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "ensayo: la cámara salta 81 px en 25.5 s «It's nobody's»",
+      "ensayo: a mom se le mete el brazo derecho en la mesa (5 cm) en 2.4 s «You're absolutely»",
+      "ensayo: a dad se le mete el brazo izquierdo en la mesa (4 cm) en 1.9 s «You're absolutely»",
+      "ensayo: a dad se le mete el brazo derecho en la mesa (4 cm) en 5.7 s «your»",
+      "ensayo: a hero, drumstick se le mete en la mesa (23 cm) en 3.5 s «And you're having»",
+      "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 42.3 s «He's been»",
+      "ensayo: dad#8, con la cara cortada 0.5 s desde 20.6 s «Now they»"
+    ],
+    "motion": {
+      "any_moving_pct": 98.5,
+      "local_moving_pct": 97.4,
+      "dead_pct": 1.5,
+      "longest_dead_s": 0.13,
+      "moving_area_pct": 17.9,
+      "composition_change_s": 1.82,
+      "hard_cuts": 7
+    },
+    "color": {
+      "claridad": 62.9,
+      "contraste": 19.4,
+      "negro %": 1.3,
+      "quemado %": 0.4,
+      "color": 23.0,
+      "sombra": 8.8
+    },
+    "duration_s": 51.03,
+    "lufs": -14.2,
+    "size_mb": 36.8,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "9cfbd3ad8ec2551cf0d9cb5330c742f07eb1c094",
+  "audio_sync": {
+    "cuts": 10,
+    "on_beat_pct": 50.0,
+    "median_offset_ms": 88
+  }
+}

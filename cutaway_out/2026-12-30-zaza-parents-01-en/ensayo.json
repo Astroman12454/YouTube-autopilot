@@ -1,0 +1,97 @@
+{
+ "camera": {
+  "frames": 1531,
+  "still_pct": 4.5,
+  "longest_still_s": 1.03,
+  "longest_still_at": 74,
+  "jumps": [
+   [
+    766,
+    81,
+    null
+   ]
+  ],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.66
+ },
+ "bodies": [],
+ "faces": [
+  [
+   619,
+   14,
+   "dad#8",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   72,
+   2,
+   "mom",
+   "derecho",
+   "mesa",
+   5.2
+  ],
+  [
+   57,
+   7,
+   "dad",
+   "izquierdo",
+   "mesa",
+   4.3
+  ],
+  [
+   171,
+   12,
+   "dad",
+   "derecho",
+   "mesa",
+   3.7
+  ],
+  [
+   174,
+   1,
+   "mom",
+   "izquierdo",
+   "mesa",
+   3.4
+  ]
+ ],
+ "held": [
+  [
+   105,
+   22,
+   "hero",
+   "drumstick",
+   "la mesa",
+   23.2
+  ]
+ ],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    1269,
+    "cuadro",
+    "cuadro",
+    2
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: la cámara salta 81 px en 25.5 s «It's nobody's»",
+  "ensayo: a mom se le mete el brazo derecho en la mesa (5 cm) en 2.4 s «You're absolutely»",
+  "ensayo: a dad se le mete el brazo izquierdo en la mesa (4 cm) en 1.9 s «You're absolutely»",
+  "ensayo: a dad se le mete el brazo derecho en la mesa (4 cm) en 5.7 s «your»",
+  "ensayo: a hero, drumstick se le mete en la mesa (23 cm) en 3.5 s «And you're having»",
+  "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 42.3 s «He's been»",
+  "ensayo: dad#8, con la cara cortada 0.5 s desde 20.6 s «Now they»"
+ ]
+}
