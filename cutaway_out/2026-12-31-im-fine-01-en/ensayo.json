@@ -1,0 +1,103 @@
+{
+ "camera": {
+  "frames": 1628,
+  "still_pct": 7.8,
+  "longest_still_s": 1.6,
+  "longest_still_at": 593,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.61
+ },
+ "bodies": [],
+ "faces": [
+  [
+   570,
+   32,
+   "doctor#15",
+   "cortada"
+  ],
+  [
+   875,
+   10,
+   "hero#11",
+   "cortada"
+  ],
+  [
+   1374,
+   12,
+   "hero#8",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   1482,
+   1,
+   "girlfriend",
+   "derecho",
+   "cabeza",
+   2.5
+  ]
+ ],
+ "held": [
+  [
+   1476,
+   2,
+   "girlfriend",
+   "smartphone",
+   "la cabeza de hero",
+   7.3
+  ]
+ ],
+ "sunk": [],
+ "loose": {
+  "air": [
+   [
+    888,
+    "sign",
+    "cross_arms",
+    1.576
+   ],
+   [
+    1440,
+    "girlfriend",
+    "sit",
+    0.593
+   ]
+  ],
+  "hold": [],
+  "flick": [
+   [
+    278,
+    "cuadro",
+    "cuadro",
+    1
+   ],
+   [
+    1255,
+    "Buffer",
+    "Buffer",
+    1
+   ],
+   [
+    1317,
+    "Buffer",
+    "Buffer",
+    1
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: a girlfriend, smartphone se le mete en la cabeza de hero (7 cm) en 49.2 s «You carry»",
+  "ensayo: sign flota a 158 cm del suelo en 29.6 s «So you»",
+  "ensayo: girlfriend flota a 59 cm del suelo en 48.0 s «You carry»",
+  "ensayo: doctor#15, con la cara cortada 1.1 s desde 19.0 s «He says»",
+  "ensayo: hero#11, con la cara cortada 0.3 s desde 29.2 s «Everybody»",
+  "ensayo: hero#8, con la cara cortada 0.4 s desde 45.8 s «Of course»"
+ ]
+}

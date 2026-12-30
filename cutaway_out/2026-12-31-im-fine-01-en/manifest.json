@@ -1,0 +1,125 @@
+{
+  "episode_id": "2026-12-31-im-fine-01-en",
+  "title": "What If She Says 'I'm Fine'?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.973,
+  "duration_s": 54.27,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 4.63
+    },
+    {
+      "id": "s02",
+      "start_s": 4.63,
+      "seconds": 4.37
+    },
+    {
+      "id": "s03",
+      "start_s": 9.0,
+      "seconds": 2.63
+    },
+    {
+      "id": "s04",
+      "start_s": 11.63,
+      "seconds": 9.73
+    },
+    {
+      "id": "s05",
+      "start_s": 21.37,
+      "seconds": 4.17
+    },
+    {
+      "id": "s06",
+      "start_s": 25.53,
+      "seconds": 3.97
+    },
+    {
+      "id": "s07",
+      "start_s": 29.5,
+      "seconds": 6.8
+    },
+    {
+      "id": "s08",
+      "start_s": 36.3,
+      "seconds": 4.67
+    },
+    {
+      "id": "s09",
+      "start_s": 40.97,
+      "seconds": 2.67
+    },
+    {
+      "id": "s10",
+      "start_s": 43.63,
+      "seconds": 5.87
+    },
+    {
+      "id": "s11",
+      "start_s": 49.5,
+      "seconds": 1.4
+    },
+    {
+      "id": "s12",
+      "start_s": 50.9,
+      "seconds": 3.37
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 28.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: claridad 16 (bien: 20–84) de 13.0 a 14.5 s",
+      "color: quemado % 29 (bien: 0–24) de 34.0 a 35.0 s",
+      "color: color 11 (bien: 12–99) de 20.0 a 21.5 s",
+      "ensayo: a girlfriend, smartphone se le mete en la cabeza de hero (7 cm) en 49.2 s «You carry»",
+      "ensayo: sign flota a 158 cm del suelo en 29.6 s «So you»",
+      "ensayo: girlfriend flota a 59 cm del suelo en 48.0 s «You carry»",
+      "ensayo: doctor#15, con la cara cortada 1.1 s desde 19.0 s «He says»",
+      "ensayo: hero#11, con la cara cortada 0.3 s desde 29.2 s «Everybody»",
+      "ensayo: hero#8, con la cara cortada 0.4 s desde 45.8 s «Of course»"
+    ],
+    "motion": {
+      "any_moving_pct": 90.5,
+      "local_moving_pct": 88.0,
+      "dead_pct": 9.5,
+      "longest_dead_s": 0.6,
+      "moving_area_pct": 13.2,
+      "composition_change_s": 1.94,
+      "hard_cuts": 12
+    },
+    "color": {
+      "claridad": 64.8,
+      "contraste": 20.7,
+      "negro %": 1.2,
+      "quemado %": 0.6,
+      "color": 20.4,
+      "sombra": 9.2
+    },
+    "duration_s": 54.27,
+    "lufs": -14.1,
+    "size_mb": 40.6,
+    "flashes": [],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 63,
+    "draw_s": 54.3,
+    "keep_s": 0.0
+  },
+  "commit": "14934d604733d766d70ef0573b368f91630a909b",
+  "audio_sync": {
+    "cuts": 11,
+    "on_beat_pct": 45.5,
+    "median_offset_ms": 81
+  }
+}
