@@ -1,0 +1,104 @@
+{
+  "episode_id": "2026-12-30-drunk-shopping-01-en",
+  "title": "When Your Drunk Self Goes Online Shopping",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 49.3,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 7.17
+    },
+    {
+      "id": "s02",
+      "start_s": 7.17,
+      "seconds": 4.33
+    },
+    {
+      "id": "s03",
+      "start_s": 11.5,
+      "seconds": 3.53
+    },
+    {
+      "id": "s04",
+      "start_s": 15.03,
+      "seconds": 4.5
+    },
+    {
+      "id": "s05",
+      "start_s": 19.53,
+      "seconds": 4.2
+    },
+    {
+      "id": "s06",
+      "start_s": 23.73,
+      "seconds": 5.17
+    },
+    {
+      "id": "s07",
+      "start_s": 28.9,
+      "seconds": 4.6
+    },
+    {
+      "id": "s08",
+      "start_s": 33.5,
+      "seconds": 5.13
+    },
+    {
+      "id": "s09",
+      "start_s": 38.63,
+      "seconds": 4.73
+    },
+    {
+      "id": "s10",
+      "start_s": 43.37,
+      "seconds": 5.93
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.25,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: color 11 (bien: 12–99) de 42.5 a 43.5 s",
+      "ensayo: can_pyramid y can_pyramid están en el mismo sitio y pueden parpadear en 22.9 s «You measured»",
+      "ensayo: el letrero «PEAS» se corta por el borde (56 %) en 36.8 s «You put»"
+    ],
+    "motion": {
+      "any_moving_pct": 98.3,
+      "local_moving_pct": 98.1,
+      "dead_pct": 1.7,
+      "longest_dead_s": 0.27,
+      "moving_area_pct": 19.2,
+      "composition_change_s": 2.05,
+      "hard_cuts": 10
+    },
+    "color": {
+      "claridad": 65.4,
+      "contraste": 20.0,
+      "negro %": 1.1,
+      "quemado %": 0.5,
+      "color": 24.9,
+      "sombra": 11.0
+    },
+    "duration_s": 49.3,
+    "lufs": -14.2,
+    "size_mb": 38.4,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "9cfbd3ad8ec2551cf0d9cb5330c742f07eb1c094",
+  "audio_sync": {
+    "cuts": 9,
+    "on_beat_pct": 77.8,
+    "median_offset_ms": 63
+  }
+}

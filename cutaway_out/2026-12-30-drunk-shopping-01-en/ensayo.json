@@ -1,0 +1,68 @@
+{
+ "camera": {
+  "frames": 1479,
+  "still_pct": 3.0,
+  "longest_still_s": 0.9,
+  "longest_still_at": 1452,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.61
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   1104,
+   "PEAS",
+   56,
+   5.6
+  ]
+ ],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    223,
+    "can_pyramid",
+    "can_pyramid",
+    1
+   ],
+   [
+    686,
+    "can_pyramid",
+    "can_pyramid",
+    2
+   ],
+   [
+    1013,
+    "cuadro",
+    "cuadro",
+    1
+   ],
+   [
+    1073,
+    "cuadro",
+    "cuadro",
+    1
+   ],
+   [
+    1117,
+    "cuadro",
+    "cuadro",
+    1
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: can_pyramid y can_pyramid están en el mismo sitio y pueden parpadear en 22.9 s «You measured»",
+  "ensayo: el letrero «PEAS» se corta por el borde (56 %) en 36.8 s «You put»"
+ ]
+}
