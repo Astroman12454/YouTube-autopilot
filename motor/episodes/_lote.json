@@ -1,34 +1,36 @@
 {
- "date": "2026-12-30",
- "launched": "2026-12-30T08:05:04+00:00",
+ "date": "2026-12-31",
+ "launched": null,
  "items": [
   {
-   "episode": "episodes/2026-12-30-not-dating-01-en.json",
+   "episode": "episodes/2026-12-31-quiet-01-en.json",
    "slot": "13:00",
-   "sha": "9cfbd3ad8ec2551cf0d9cb5330c742f07eb1c094",
-   "key": "pruebas",
-   "veces": 1
+   "sha": "6d2bc9cb1b33c62c72aba3456dec49f6578ca06c",
+   "key": "pruebas"
   },
   {
-   "episode": "episodes/2026-12-30-drunk-shopping-01-en.json",
+   "episode": "episodes/2026-12-31-one-hoodie-01-en.json",
    "slot": "15:00",
-   "sha": "9cfbd3ad8ec2551cf0d9cb5330c742f07eb1c094",
-   "key": "pruebas",
-   "veces": 1
+   "sha": "6d2bc9cb1b33c62c72aba3456dec49f6578ca06c",
+   "key": "pruebas"
   },
   {
-   "episode": "episodes/2026-12-30-zaza-parents-01-en.json",
+   "episode": "episodes/2026-12-31-doorbell-01-en.json",
    "slot": "17:00",
-   "sha": "9cfbd3ad8ec2551cf0d9cb5330c742f07eb1c094",
-   "key": "pruebas",
-   "veces": 1
+   "sha": "6d2bc9cb1b33c62c72aba3456dec49f6578ca06c",
+   "key": "pruebas"
   },
   {
-   "episode": "episodes/2026-12-30-ex-avocado-01-en.json",
+   "episode": "episodes/2026-12-31-im-fine-01-en.json",
    "slot": "18:00",
-   "sha": "9cfbd3ad8ec2551cf0d9cb5330c742f07eb1c094",
-   "key": "",
-   "veces": 1
+   "sha": "6d2bc9cb1b33c62c72aba3456dec49f6578ca06c",
+   "key": ""
+  },
+  {
+   "episode": "episodes/2026-12-31-midnight-text-01-en.json",
+   "slot": "20:30",
+   "sha": "6d2bc9cb1b33c62c72aba3456dec49f6578ca06c",
+   "key": ""
   }
  ]
 }
