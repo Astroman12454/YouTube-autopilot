@@ -2537,7 +2537,7 @@
       "id": "2026-12-30-cat-on-you-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52585067904,
       "render": {
         "qa": "passed",
@@ -2554,7 +2554,16 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-30T13:57:37.000Z",
-        "publish_run": 52585067904
+        "publish_run": 52585067904,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhjiERihkKK/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7724911221941570855"
+        }
       },
       "note": "Producción automática (GitHub) 15:00. QA superado (34.23 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
