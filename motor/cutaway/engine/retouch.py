@@ -102,7 +102,7 @@ def tell(s: dict) -> str:
 
 def launch(ep: Path, only: str, swap: bool) -> dict:
     """Guarda este commit en la rama prod/<id> y lanza el render con él. Nada sin subir."""
-    dirty = [q for q in _run(["git", "status", "--porcelain", "--", str(ROOT / "cutaway"), str(ep), str(ep.parent / "voz")]).splitlines() if q.strip()]
+    dirty = [q for q in _run(["git", "status", "--porcelain", "--", str(ROOT / "cutaway"), str(ep), str(ep.parent / "voz")]).splitlines() if q.strip() and "node_modules" not in q]
     if dirty:
         raise SystemExit("hay cambios sin guardar (commit) y el render no los vería:\n" + "\n".join(dirty[:8]))
     ref = f"prod/{ep.stem}"; _run(["git", "push", "-q", "-f", "origin", f"HEAD:refs/heads/{ref}"], timeout=600)

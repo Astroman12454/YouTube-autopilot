@@ -46,7 +46,7 @@ def test_no_se_lanza_a_medias_ni_se_cambia_lo_programado_sin_pedirlo(tmp_path, m
     monkeypatch.setattr(R, "OUT", tmp_path / "out"); monkeypatch.setattr(R, "repo", lambda: "a/b"); monkeypatch.setattr(R, "_run", lambda c, **k: seen.append(c) or (dirty[0] if c[1] == "status" else "https://github.com/a/b/actions/runs/77\n" if c[:2] == ["gh", "workflow"] else "abc\n"))
     with pytest.raises(SystemExit, match="sin guardar"):
         R.launch(ep, "", False)
-    dirty[0] = ""; i = R.launch(ep, "s7", False); run = [c for c in seen if c[:2] == ["gh", "workflow"]][-1]; assert i["run"] == "77" and "solo=s7" in run and not any("programado" in x for x in run) and "prod/2026-12-29-x-01-en" in run and any(c[:2] == ["git", "push"] and c[-1].endswith("prod/2026-12-29-x-01-en") for c in seen)
+    dirty[0] = "?? cutaway/render/node_modules"; i = R.launch(ep, "s7", False); run = [c for c in seen if c[:2] == ["gh", "workflow"]][-1]; assert i["run"] == "77" and "solo=s7" in run and not any("programado" in x for x in run) and "prod/2026-12-29-x-01-en" in run and any(c[:2] == ["git", "push"] and c[-1].endswith("prod/2026-12-29-x-01-en") for c in seen)
     R.launch(ep, "", True); assert "programado=cambiar" in [c for c in seen if c[:2] == ["gh", "workflow"]][-1]
     with pytest.raises(SystemExit, match="Luis"):
         R.main([str(ep), "--cambiar"])

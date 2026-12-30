@@ -43,6 +43,7 @@ def test_lo_enviado_y_lo_que_esta_a_punto_de_salir_no_se_toca():
 def test_sin_portada_si_buffer_la_rechaza_y_avisa_si_se_mueve_algo_mas():
     b = Buffer(); b.no_cover = True
     r = C.swap("instagram", "p1", "https://res.cloudinary.com/x/video/upload/n.mp4", "k", 1.0, ask=b, now=NOW); assert r["ok"] and r["cover_s"] is None
+    b = Buffer(metadata={"yt_title": "POV"}); b.move = {"metadata": {"yt_title": None}}; r = C.swap("youtube", "p1", "https://res.cloudinary.com/x/video/upload/n.mp4", "k", ask=b, now=NOW); assert r["changed"] and not r["ok"] and "título" in r["why"]
     b = Buffer(); b.move = {"dueAt": "2026-12-29T23:30:00.000Z"}
     r = C.swap("instagram", "p1", "https://res.cloudinary.com/x/video/upload/n.mp4", "k", ask=b, now=NOW); assert r["changed"] and not r["ok"] and "hora" in r["why"]
 
@@ -56,3 +57,12 @@ def test_no_cambia_nada_si_el_render_no_vale(tmp_path, monkeypatch):
         with pytest.raises(SystemExit):
             C.main(["--episode-id", "e", "--video", "v", "--manifest", str(m), "--published", str(pub), "--output", str(tmp_path / "o.json"), "--commit", "abc"])
     assert not sube and not (tmp_path / "o.json").exists()
+
+
+def test_si_buffer_cambia_los_nombres_de_la_ficha_el_video_se_cambia_igual():
+    b = Buffer()
+    def ask(q, key):
+        if "PostMetadata" in q:
+            raise RuntimeError("Cannot query field")
+        return b(q, key)
+    r = C.swap("tiktok", "p1", "https://res.cloudinary.com/x/video/upload/n.mp4", "k", ask=ask, now=NOW); assert r["ok"] and r["changed"]

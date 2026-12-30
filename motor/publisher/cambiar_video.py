@@ -24,6 +24,17 @@ from buffer_preview import video_asset  # noqa: E402
 
 MARGEN = 8   # minutos antes de la salida en los que ya no se toca nada
 Q = 'query P { post(input: { id: %s }) { id status dueAt text assets { source } } }'
+# lo propio de cada red (el título de YouTube, que sea un reel…): tampoco puede cambiar. Cada campo con su alias: los de una red y otra se llaman igual y no son del mismo tipo
+FICHA = ("metadata { __typename ... on YoutubePostMetadata { yt_title: title yt_type: type yt_privacy: privacy yt_kids: madeForKids yt_ai: isAiGenerated } "
+         "... on InstagramPostMetadata { ig_type: type ig_feed: shouldShareToFeed ig_ai: isAiGenerated } ... on TiktokPostMetadata { tt_ai: isAiGenerated } }")
+
+
+def read(post_id, key, ask=graphql):
+    """La publicación con su ficha; si Buffer cambia los nombres de la ficha, sin ella."""
+    try:
+        return ask(Q.replace("assets { source }", "assets { source } " + FICHA) % json.dumps(post_id), key).get("post")
+    except RuntimeError:
+        return ask(Q % json.dumps(post_id), key).get("post")
 
 
 def when(iso):
@@ -48,7 +59,7 @@ def edit_query(net, post_id, url, cover_s=None):
 
 def swap(net, post_id, url, key, cover_s=None, ask=graphql, now=None):
     """Una red. Devuelve {"ok", "changed", "why"…}. Después de cambiar, vuelve a leer la publicación y comprueba que lo demás sigue igual."""
-    before = ask(Q % json.dumps(post_id), key).get("post")
+    before = read(post_id, key, ask)
     no = why_not(before, now)
     if no:
         return {"ok": False, "changed": False, "why": no}
@@ -61,8 +72,8 @@ def swap(net, post_id, url, key, cover_s=None, ask=graphql, now=None):
         last = r.get("message") or "Buffer no aceptó el cambio"
     else:
         return {"ok": False, "changed": False, "why": last}
-    after = ask(Q % json.dumps(post_id), key).get("post") or {}
-    bad = [w for w, a, b in (("estado", after.get("status"), "scheduled"), ("texto", after.get("text"), before.get("text"))) if a != b]
+    after = read(post_id, key, ask) or {}
+    bad = [w for w, a, b in (("estado", after.get("status"), "scheduled"), ("texto", after.get("text"), before.get("text")), ("título o ajustes de la red", after.get("metadata"), before.get("metadata"))) if a != b]
     if abs((when(after.get("dueAt") or before["dueAt"]) - when(before["dueAt"])).total_seconds()) > 1:
         bad.append("hora")
     n = len(after.get("assets") or [])
