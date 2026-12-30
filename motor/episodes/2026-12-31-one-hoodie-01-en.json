@@ -1,0 +1,1053 @@
+{
+ "episode_id": "2026-12-31-one-hoodie-01-en",
+ "title": "What If Your Girlfriend Borrowed One Hoodie?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "barbacoa",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "tema novia: la sudadera que presta y no vuelve; el padre lleva buscando la suya desde 1994",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Your girlfriend's cold. So you give her your hoodie. Just for tonight.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hzcold",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU LEND HER",
+      "hi": "ONE HOODIE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your girlfriend's",
+      "bg": "toon_hzcold",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "give"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Just for",
+      "bg": "toon_hzwear",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "tonight"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s02",
+   "narration": "That was in October.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hzoct",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "That was",
+      "bg": "toon_hzoct",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "October"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s03",
+   "narration": "Then it's the gray one. Then the blue one. Then the one you're wearing.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hzgray",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then it's",
+      "bg": "toon_hzgray",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "gray"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then the blue",
+      "bg": "toon_hzblue",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "blue"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then the one",
+      "bg": "toon_hzpull",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wearing"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "narration": "You open your closet. There's one hanger. It's shivering.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hzcloset",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You open",
+      "bg": "toon_hzcloset",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "closet"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There's one",
+      "bg": "toon_hzhanger",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hanger"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's shivering",
+      "bg": "toon_hzshiver",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "narration": "So you go to work in the curtains. And your boss says, nice dress.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hzwork",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you go",
+      "bg": "toon_hzwork",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "curtains"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And your",
+      "bg": "toon_hznice",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "nice"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "boss",
+     "text": "nice dress."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "So that night, you sneak into her closet. You just want one back.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hzsneak",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So that",
+      "bg": "toon_hzsneak",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "closet"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You just",
+      "bg": "toon_hzone",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "one"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s07",
+   "narration": "But it's not a closet. It's a warehouse. There's a forklift.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hznot",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But it's",
+      "bg": "toon_hznot",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "closet"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's a",
+      "bg": "toon_hzware",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "warehouse"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There's a",
+      "bg": "toon_hzfork",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "forklift"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "narration": "There's a section for every guy. Her brother. Her cousin. The mailman.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hzsect",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There's a section",
+      "bg": "toon_hzsect",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "guy"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Her brother",
+      "bg": "toon_hzbro",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Her cousin",
+      "bg": "toon_hzcous",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The mailman",
+      "bg": "toon_hzmail",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mailman"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "narration": "And there's an old man in there. With a flashlight. It's her dad.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hzold",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And there's",
+      "bg": "toon_hzold",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "man"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "With a",
+      "bg": "toon_hzlight",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's her",
+      "bg": "toon_hzdad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "dad"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "I'm looking for mine. Since nineteen ninety-four.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hzmine",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "I'm looking",
+      "bg": "toon_hzmine",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mine"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Since",
+      "bg": "toon_hznine",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "ninety-four"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "dad",
+     "text": "I'm looking for mine. Since nineteen ninety-four."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "He finds it. He hugs it. He's crying. And the lights turn on.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hzfind",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He finds",
+      "bg": "toon_hzfind",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "finds"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He hugs",
+      "bg": "toon_hzhug",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "crying"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And the",
+      "bg": "toon_hzlights",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "on"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "It's her mom. Honey. I'm cold.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hzmom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's her mom",
+      "bg": "toon_hzmom",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mom"
+      ],
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Honey",
+      "bg": "toon_hzhoney",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cold"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mom",
+     "text": "Honey. I'm cold."
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "So now there's two of you. At the bus stop. In the curtains.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hztwo",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So now",
+      "bg": "toon_hztwo",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "two"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "At the",
+      "bg": "toon_hzbus",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bus"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "In the",
+      "bg": "toon_hzend",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "curtains"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿cuántas sudaderas te ha quitado?; el padre desde 1994; los dos con las cortinas",
+ "end_hold": 1.4,
+ "prueba": true,
+ "lane": "test",
+ "nets": [
+  "instagram"
+ ]
+}

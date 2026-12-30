@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import math
 
 from .validate import NARRATORS, _norm, beat_word_indices, words
 
@@ -35,13 +36,14 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
     for i in range(1, len(bounds) - 1):
         bounds[i] = max(bounds[i], bounds[i - 1] + MIN_SCENE_S)
     bounds[-1] = max(bounds[-1], bounds[-2] + MIN_SCENE_S)
-    frames = [round(b * fps) for b in bounds]
+    frame = lambda t: math.floor(t * fps + 0.51)   # los tiempos van de centésima en centésima y muchos caen justo a medio fotograma: siempre hacia el mismo lado, para que al cambiar una frase las demás no bailen
+    frames = [frame(b) for b in bounds]
     extra_whips = whip_budget(ep)
     scenes, idx = [], 0
     for i, (s, c) in enumerate(zip(ep["scenes"], counts)):
         ws = []
         for (a, b, _w), raw in zip(timed[idx:idx + c], words(s["narration"])):
-            ws.append({"w": raw, "s": round((a + lead) * fps), "e": max(round((b + lead) * fps), round((a + lead) * fps) + 2)})
+            ws.append({"w": raw, "s": frame(a + lead), "e": max(frame(b + lead), frame(a + lead) + 2)})
         idx += c
         vis = resolve_beats(s, ws, frames[i], fps, lead_on(ep))
         if ep.get("format") == "humor":

@@ -318,6 +318,7 @@ def tighten(voice_wav: Path, n_words: int, dest: Path, log: RunLogger, target_wp
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tight), "-af", f"atempo={tempo:.3f}", str(dest)], check=True)
     else:
         shutil.copyfile(tight, dest)
+    tighten.tempo = tempo if abs(tempo - 1) > 0.02 else 1.0
     log.log("voice_paced", raw_s=round(audio_duration(voice_wav), 2), tight_s=round(dur, 2), tempo=round(tempo, 3),
             wps=round(n_words / max(audio_duration(dest), 0.1), 2))
     return dest
@@ -471,7 +472,9 @@ def _commit() -> str:
         return ""
 
 
-def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: float, sfx_wav: Path | None = None, *, lead_s: float = timeline.LEAD_S, music_lufs: float = MUSIC_LUFS, audio: Path | None = None) -> None:
+def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: float, sfx_wav: Path | None = None, *, lead_s: float = timeline.LEAD_S, music_lufs: float = MUSIC_LUFS, audio: Path | None = None, copy: bool = False) -> None:
+    """`copy`: la imagen ya viene como va en el final (unión de tomas, takes.py): se junta con el sonido sin tocarla."""
+    from . import takes
     lead = round(lead_s * 1000)
     voice = (f"[1:a]adelay={lead}|{lead},aformat=channel_layouts=stereo,"
              f"acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=2,loudnorm=I={VOICE_LUFS}:TP=-2:LRA=6,aresample=48000,apad=whole_dur={duration + 0.5:.3f}[v]")
@@ -491,9 +494,8 @@ def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: flo
                  f"[v1][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-2:LRA=9[a]")
         inputs = ["-i", str(video), "-i", str(voice_wav), "-i", str(music_wav)]
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs,
-                    "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-t", f"{duration:.3f}", "-vf", to709(video),
-                    "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-maxrate", MAX_VIDEO_RATE, "-bufsize", "20M", "-pix_fmt", "yuv420p",
-                    *BT709,
+                    "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-t", f"{takes.frames_in(video) / FPS if copy else duration:.4f}",
+                    *(["-c:v", "copy"] if copy else ["-vf", to709(video), "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-maxrate", MAX_VIDEO_RATE, "-bufsize", "20M", "-pix_fmt", "yuv420p", *BT709]),
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(dest)], check=True, timeout=1800)
     if dest.stat().st_size / 1e6 > FIT_MB:
         fit(video, dest, duration)
@@ -514,6 +516,57 @@ def fit(video: Path, dest: Path, duration: float, target_mb: float = 87.0) -> No
         f.unlink(missing_ok=True)
 
 
+def polish(ep: dict, voice_raw: Path, engine: str, out: Path, mode: str, log: RunLogger, tempo: float | None = None) -> tuple[Path, list, str, float]:
+    """De la toma a la voz del vídeo: pausas y ritmo, tiempo de cada palabra, actuación y pitidos. `tempo`: el de otra toma, para que una frase suelta vaya a su mismo paso (patch_voice.py)."""
+    humor, silent = ep.get("format") == "humor", engine == "silence"; tighten.tempo = 1.0
+    if silent:
+        voice_wav = voice_raw
+    else:
+        pace = (HUMOR_WPS, HUMOR_KEEP_PAUSE, HUMOR_MAX_TEMPO, HUMOR_MIN_TEMPO, True) if humor else ()
+        if tempo is not None:
+            pace = (HUMOR_WPS if humor else TARGET_WPS, HUMOR_KEEP_PAUSE if humor else 0.3, tempo, tempo, humor)
+        voice_wav = tighten(voice_raw, len(words(narration_text(ep))), out / "voice.wav", log, *pace)
+    used = tighten.tempo
+    if humor and not silent and tempo is None:
+        voice_wav = calm_down(ep, voice_wav, engine, out, mode, log)
+    timed, method = word_times(ep, voice_wav, log)
+    from . import acting, bleep   # pausas antes de revelaciones y ritmo por escena, sobre la voz ya alineada
+    if not silent and acting.needed(ep):
+        voice_wav, timed = acting.perform(ep, voice_wav, timed, out / "voice_acted.wav")
+        log.log("voice_acted", duration_s=round(timed[-1][1], 2))
+    if not silent and bleep.flagged(ep):
+        voice_wav, timed = bleep.apply(ep, voice_wav, timed, out / "voice_bleeped.wav")
+        log.log("bleeps", n=len(bleep.flagged(ep)))
+    return voice_wav, timed, method, used
+
+
+def takes_props(ep_id: str) -> dict | None:
+    """Los planos del último render guardado de este vídeo."""
+    from . import takes
+    raw = takes._raw(os.environ.get("GITHUB_REPOSITORY", ""), f"contents/cutaway_out/{ep_id}/props.json?ref=renders", os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or "") if os.environ.get("GITHUB_REPOSITORY") else None
+    return json.loads(raw) if raw else None
+
+
+def mended(ep: dict, out: Path, mode: str, log: RunLogger) -> dict | None:
+    """La voz del último render con solo las frases nuevas grabadas (patch_voice.py), o `None` si hay que grabarla entera."""
+    from . import patch_voice
+    try:
+        was = patch_voice.previous(ep["episode_id"], out / "voz_antes.wav")
+        if not was or not patch_voice.same_voice(str(was.get("engine") or ""), mode, load_config()["voice"]["model"]):
+            return None
+        def record(sub: dict, tempo: float | None):
+            d = out / "remiendo"; d.mkdir(exist_ok=True); raw, engine = synthesize(sub, d / "voice_raw.wav", mode, log); wav, timed, method, _ = polish(sub, raw, engine, d, mode, log, tempo or 1.0)
+            if method not in ("forced", "whisper"):
+                raise RuntimeError(f"sin el tiempo de cada palabra ({method})")
+            return wav, timed, engine
+        fix = patch_voice.mend(ep, was, out / "voz_antes.wav", out, record, log)
+        if fix:
+            word_times.match = was.get("match")
+        return fix and {**fix, "engine": was["engine"], "method": was.get("method") or "forced", "tempo": was.get("tempo") or 1.0}
+    except Exception as exc:   # noqa: BLE001 — si no encaja, la toma entera, como siempre
+        log.log("voice_mend_failed", error=f"{type(exc).__name__}: {exc}"[:300]); return None
+
+
 def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool = True, frames: str | None = None, stage: str = "all") -> dict:
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -521,23 +574,16 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     ep = load_and_validate(ep_path)
     log.log("episode_valid", episode=ep["episode_id"], scenes=len(ep["scenes"]), words=len(words(narration_text(ep))))
 
+    from . import patch_voice
     kept = saved_voice(ep, ep_path, out / "voice_raw.wav")   # la misma narración ya se grabó bien: no se gasta otra petición (cupo de 10 al día)
-    kept = better_voice(ep, kept, out, voice_mode, log)
-    voice_raw, engine = kept or synthesize(ep, out / "voice_raw.wav", voice_mode, log)
-    log.log("voice_done", engine=engine, reused=bool(kept))
-    voice_wav = (tighten(voice_raw, len(words(narration_text(ep))), out / "voice.wav", log, *((HUMOR_WPS, HUMOR_KEEP_PAUSE, HUMOR_MAX_TEMPO, HUMOR_MIN_TEMPO, True) if ep.get("format") == "humor" else ()))
-                 if engine != "silence" else voice_raw)
-    if ep.get("format") == "humor" and engine != "silence":
-        voice_wav = calm_down(ep, voice_wav, engine, out, voice_mode, log)
-    timed, method = word_times(ep, voice_wav, log)
-    from . import acting   # pausas antes de revelaciones y ritmo por escena, sobre la voz ya alineada
-    if engine != "silence" and acting.needed(ep):
-        voice_wav, timed = acting.perform(ep, voice_wav, timed, out / "voice_acted.wav")
-        log.log("voice_acted", duration_s=round(timed[-1][1], 2))
-    from . import bleep
-    if engine != "silence" and bleep.flagged(ep):
-        voice_wav, timed = bleep.apply(ep, voice_wav, timed, out / "voice_bleeped.wav")
-        log.log("bleeps", n=len(bleep.flagged(ep)))
+    fix = None if kept or voice_mode == "silence" else mended(ep, out, voice_mode, log)   # solo cambian unas frases: se graban esas y se encajan en la voz del último render (29-12-2026)
+    if fix:
+        voice_wav, timed, engine, method, tempo = fix["wav"], fix["timed"], fix["engine"], fix["method"], fix["tempo"]
+    else:
+        kept = better_voice(ep, kept, out, voice_mode, log)
+        voice_raw, engine = kept or synthesize(ep, out / "voice_raw.wav", voice_mode, log)
+        log.log("voice_done", engine=engine, reused=bool(kept))
+        voice_wav, timed, method, tempo = polish(ep, voice_raw, engine, out, voice_mode, log)
     from . import photos   # fotos reales (dominio público / CC) que pida el episodio
     got = photos.fetch(ep, log); need = sum(1 for _ in photos._graphics(ep))
     log.log("photos", available=got, requested=need)
@@ -546,6 +592,8 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     ep.setdefault("_id", ep_path.stem)
     tl = timeline.build(ep, timed, FPS)
     log.log("timeline", method=method, duration_s=round(tl["duration_s"], 2), cuts=[round(c, 2) for c in tl["cuts_s"]])
+    if engine != "silence":
+        patch_voice.keep(ep, voice_wav, timed, tl["lead_s"], engine, tempo, out, method, getattr(word_times, "match", None))
 
     ch = channel()
     props = {"fps": FPS, "width": 1080, "height": 1920, "total_frames": tl["total_frames"],
@@ -560,7 +608,10 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
         props["voiceLevel"] = envelope(voice_wav, FPS, tl["total_frames"], tl["lead_s"])
         try:   # la boca por sonidos y los golpes de la voz (26-12-2026); si algo falla, la boca de siempre por letras
             m = track([w for s in tl["scenes"] for w in s.get("words") or []], tl["total_frames"], FPS, tl["lead_s"], voice_wav, props["voiceLevel"], headline_words(tl["scenes"]))
-            props.update(mouth=m["mouth"], voiceLevel=m["level"], accents=m["accents"]); foley.VOICE = m["accents"]; log.log("mouth", shapes=len(set(m["mouth"])), accents=len(m["accents"]))
+            props.update(mouth=m["mouth"], voiceLevel=m["level"], accents=m["accents"])
+            if fix and (was := takes_props(ep["episode_id"])):
+                patch_voice.restore(props, was, fix["kept"])
+            foley.VOICE = props["accents"]; log.log("mouth", shapes=len(set(m["mouth"])), accents=len(m["accents"]))
         except Exception as exc:   # noqa: BLE001
             log.log("mouth_failed", error=f"{type(exc).__name__}: {exc}"[:300])
     from .shots import check_props   # norma de ritmo (Luis, 2-12-2026): nunca renderizar un 3D con planos de más de 2,2 s
@@ -603,35 +654,23 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
                 "scenes": [{"id": s["id"], "start_s": round(s["start"] / FPS, 2), "seconds": round(s["frames"] / FPS, 2)} for s in tl["scenes"]],
                 "sources": ep["sources"], "claims": ep["claims"], "metadata": ep.get("metadata", {}), "synthetic_media": True}
     st = {"ep": ep, "tl": tl, "manifest": manifest, "engine": engine, "method": method, "voice": Path(voice_wav), "music": Path(music_wav), "sfx": Path(sfx_wav) if sfx_wav else None}
-    if stage == "prep":   # render repartido (26-12-2026): esta máquina deja todo listo; otras dibujan los tramos y la última lo monta
+    if stage == "prep":   # render repartido (26-12-2026): esta máquina deja todo listo y decide qué planos hay que dibujar (takes.py, 29-12-2026); otras los dibujan y la última lo monta
         import pickle
-        (out / "state.pkl").write_bytes(pickle.dumps(st)); (out / "parts.json").write_text(json.dumps(cut_parts(props, int(os.environ.get("CUTAWAY_MACHINES", 4)))), encoding="utf-8")
+        from . import takes
+        (out / "state.pkl").write_bytes(pickle.dumps(st)); takes.prepare(ep, props, out, log, os.environ.get("CUTAWAY_SOLO", ""), int(os.environ.get("CUTAWAY_MACHINES", 4)))
         return manifest
     return finish(st, out, log, frames, do_render)
 
 
-def cut_parts(props: dict, n: int) -> list[list[int]]:
-    """Tramos [primer fotograma, último] para dibujar el vídeo en `n` máquinas a la vez: parecidos de largo y cortados siempre donde empieza una
-    escena (ahí la transición tapa el cambio y nada de lo que se recuerda de un fotograma a otro pasa de un tramo al siguiente)."""
-    total, starts = int(props["total_frames"]), sorted({int(s["start"]) for s in props["scenes"]})
-    cuts = [0]
-    for i in range(1, n):
-        ideal = total * i / n; near = [f for f in starts if cuts[-1] + 45 < f < total - 45]
-        if near:
-            cuts.append(min(near, key=lambda f: abs(f - ideal)))
-    cuts = sorted(set(cuts)) + [total]
-    return [[x, y - 1] for x, y in zip(cuts, cuts[1:])]
-
-
 def render_part(out: Path, i: int) -> int:
-    """Dibuja el tramo `i` de lo que dejó `--stage prep` (una máquina por tramo) → parts/p<i>.mp4."""
+    """Dibuja las tomas que le tocan a esta máquina (`parts.json`: una lista por máquina) → parts/<toma>.mp4."""
+    from . import takes
     out = Path(out).resolve(); parts = json.loads((out / "parts.json").read_text(encoding="utf-8"))
     if i >= len(parts):
-        print(f"tramo {i}: no hace falta ({len(parts)} tramos)"); return 0
-    d = out / "parts"; d.mkdir(exist_ok=True); log = RunLogger(d); t0 = time.time(); a, b = parts[i]
-    _photos_here(out, log)
-    render(out / "props.json", d / f"p{i}.mp4", log, f"{a}-{b}")
-    log.log("part_done", part=i, frames=b - a + 1, seconds=round(time.time() - t0, 1))
+        print(f"máquina {i}: no hace falta ({len(parts)})"); return 0
+    d = out / "parts"; d.mkdir(exist_ok=True); log = RunLogger(d); t0 = time.time()
+    _photos_here(out, log); takes.work(out, parts[i], log)
+    log.log("part_done", part=i, pieces=len(parts[i]), seconds=round(time.time() - t0, 1))
     return 0
 
 
@@ -644,45 +683,36 @@ def _photos_here(out: Path, log: RunLogger) -> None:
         photos.fetch(ep, log)
 
 
-def join_parts(out: Path, dest: Path, log: RunLogger) -> bool:
-    """Une los tramos dibujados en otras máquinas (sin recodificar). El que falte o llegue corto se dibuja aquí: el vídeo sale igual, solo tarda más."""
-    f, d = out / "parts.json", out / "parts"
-    if not f.exists():
-        return False
-    d.mkdir(exist_ok=True); parts, redone, t0 = json.loads(f.read_text(encoding="utf-8")), [], time.time()
-    _photos_here(out, log)
-    for i, (a, b) in enumerate(parts):
-        p = d / f"p{i}.mp4"
-        if not p.exists() or n_frames(p) != b - a + 1:
-            redone.append(i); render(out / "props.json", p, log, f"{a}-{b}")
-    lst = d / "list.txt"; lst.write_text("".join(f"file '{d / f'p{i}.mp4'}'\n" for i in range(len(parts))), encoding="utf-8")
-    ok = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(dest)]).returncode == 0
-    ok = ok and n_frames(dest) == int(json.loads((out / "props.json").read_text(encoding="utf-8"))["total_frames"])
-    log.log("parts_joined", parts=len(parts), redone=redone, ok=ok, seconds=round(time.time() - t0, 1))
-    return ok
-
-
-def n_frames(video: Path) -> int:
-    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", str(video)], capture_output=True, text=True)
-    return int(r.stdout.strip().strip(",") or 0) if r.returncode == 0 else 0
-
-
 def finish(st: dict, out: Path, log: RunLogger, frames: str | None = None, do_render: bool = True) -> dict:
     """La imagen (dibujada aquí o en varias máquinas), la mezcla, el control y la ficha del vídeo."""
     ep, tl, manifest, engine, method, voice_wav, music_wav, sfx_wav = (st[k] for k in ("ep", "tl", "manifest", "engine", "method", "voice", "music", "sfx"))
     props_path = out / "props.json"
     if do_render:
-        silent, rehearsal = out / "silent.mp4", None
-        if ep.get("format") == "humor" and not frames and os.environ.get("CUTAWAY_ENSAYO", "1") != "0":   # C-75 y C-76 (26-12-2026): el vídeo entero medido sin dibujarlo (un minuto); solo avisa
+        from . import takes
+        silent, rehearsal, made = out / "silent.mp4", None, None
+        if not frames and not (out / "plan.json").exists():   # todo en esta máquina
+            takes.prepare(ep, json.loads(props_path.read_text(encoding="utf-8")), out, log, os.environ.get("CUTAWAY_SOLO", ""), 1)
+        if not frames:
+            takes.settle(out)
+        spans = takes.fresh(out) if not frames else None   # solo los planos nuevos; None = el vídeo entero
+        if ep.get("format") == "humor" and not frames and spans != [] and os.environ.get("CUTAWAY_ENSAYO", "1") != "0":   # C-75 y C-76 (26-12-2026): el vídeo entero medido sin dibujarlo (un minuto); solo avisa
             from concurrent.futures import ThreadPoolExecutor
             from cutaway.engine import ensayo
-            rehearsal = ThreadPoolExecutor(1).submit(ensayo.check, props_path, out / "ensayo.json", log)
-            if not (out / "parts.json").exists():   # dibujándolo aquí mismo, primero el ensayo; con los tramos ya hechos en otras máquinas, mientras se une y se mezcla
+            rehearsal = ThreadPoolExecutor(1).submit(ensayo.check, props_path, out / "ensayo.json", log, *([spans] if spans is not None else []))
+            if not (out / "parts").exists():   # dibujándolo aquí mismo, primero el ensayo; con las tomas ya hechas en otras máquinas, mientras se une y se mezcla
                 rehearsal.result()
-        if frames or not join_parts(out, silent, log):
+        if not frames:
+            try:
+                _photos_here(out, log); made = takes.join(out, silent, log)
+                if os.environ.get("GITHUB_RUN_ID"):
+                    from .pool import Pool
+                    Pool().clear()
+            except Exception as exc:   # noqa: BLE001 — si las tomas fallan, el vídeo se dibuja entero como siempre: tarda más, pero sale
+                log.log("takes_failed", error=f"{type(exc).__name__}: {exc}"[:500])
+        if made is None:
             render(props_path, silent, log, frames)
-        redone: list[float] = []
-        if ep.get("format") == "humor" and not frames and os.environ.get("CUTAWAY_REPAIR", "1") != "0":   # un fotograma suelto con el suelo o la pared mal puestos (26-12-2026): se vuelve a dibujar y se cambia
+        redone: list[float] = made["redrawn"] if made else []
+        if made is None and ep.get("format") == "humor" and not frames and os.environ.get("CUTAWAY_REPAIR", "1") != "0":   # un fotograma suelto con el suelo o la pared mal puestos (26-12-2026): se vuelve a dibujar y se cambia (con tomas, ya lo ha hecho cada máquina)
             from cutaway.engine import repair
             redone = repair.apply(silent, props_path, log)
         if ep.get("look", "clean") == "ink":   # acabado de tinta y papel, aplicado con ffmpeg (barato) tras Remotion
@@ -701,7 +731,7 @@ def finish(st: dict, out: Path, log: RunLogger, frames: str | None = None, do_re
                 audio = out / "mix.wav"; log.log("mixdown", **info)
             except Exception as exc:   # noqa: BLE001 — si la mezcla nueva falla, sale con la de siempre: el vídeo no se queda sin hacer
                 log.log("mixdown_failed", error=f"{type(exc).__name__}: {exc}"[:300])
-        mix(silent, voice_wav, music_wav, final, dur_s, sfx_wav, lead_s=tl["lead_s"], music_lufs=music_level(ep), audio=audio)
+        mix(silent, voice_wav, music_wav, final, dur_s, sfx_wav, lead_s=tl["lead_s"], music_lufs=music_level(ep), audio=audio, copy=bool(made) and ep.get("look", "clean") != "ink")
         (out / "mix.wav").unlink(missing_ok=True)   # 10 MB que ya van dentro del vídeo: que no acaben en la rama `renders`
         silent.unlink(missing_ok=True)
         from cutaway.engine import motion_qa
@@ -727,6 +757,8 @@ def finish(st: dict, out: Path, log: RunLogger, frames: str | None = None, do_re
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{cover_at:.2f}", "-i", str(final), "-frames:v", "1", "-q:v", "2", str(out / "cover.jpg")], check=False)
         manifest["cover_s"] = cover_at
         manifest["qa"] = report
+        if made:
+            manifest["takes"] = {k: made["tally"][k] for k in ("pieces", "draw_s", "keep_s")}; (out / "takes.json").write_text(json.dumps({**made["takes"], "commit": _commit()}, ensure_ascii=False), encoding="utf-8")
         manifest["commit"] = _commit()   # 25-12-2026: con esto se puede programar más tarde ESTE render sin repetirlo (lanzar-lote.yml)
         try:   # librosa (beats.py): % de cortes que caen en un golpe de la voz; informativo, nunca para el render
             from cutaway.engine import beats
@@ -767,11 +799,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--voice", default="auto", choices=["auto", "gemini", "kokoro", "silence"])
     ap.add_argument("--no-render", action="store_true")
     ap.add_argument("--frames", default=None)
-    ap.add_argument("--stage", default="all", choices=["all", "prep", "part", "finish"], help="render repartido en varias máquinas: prep (voz, planos, sonido) → part (un tramo de imagen) → finish (unir, mezclar, controlar)")
+    ap.add_argument("--stage", default="all", choices=["all", "prep", "part", "finish"], help="render repartido en varias máquinas: prep (voz, planos, sonido) → part (mirar y dibujar unas tomas) → finish (unir, mezclar, controlar)")
+    ap.add_argument("--solo", default=None, help="volver a dibujar solo eso: s7, s7.2 o 41-46 (segundos); todo = el vídeo entero")
     ap.add_argument("--part", type=int, default=0)
     a = ap.parse_args(argv)
     ep_path = Path(a.episode)
     out = Path(a.out) if a.out else ROOT / "out" / ep_path.stem
+    if a.solo is not None:
+        os.environ["CUTAWAY_SOLO"] = a.solo
     if a.stage == "part":
         return render_part(out, a.part)
     if shutil.which("npx") is None and not a.no_render:

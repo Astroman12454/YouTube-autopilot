@@ -1,0 +1,875 @@
+{
+ "episode_id": "2026-12-31-doorbell-01-en",
+ "title": "What If You're Cooked On Zaza And The Doorbell Rings?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "golpe",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "tema fumado: suena el timbre y es la pizza que pidió él",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "You're cooked on zaza. You order a pizza. And the doorbell rings.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pzcouch",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "COOKED ON ZAZA",
+      "hi": "DING DONG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're cooked",
+      "bg": "toon_pzcouch",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "zaza"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You order",
+      "bg": "toon_pzorder",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "pizza"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And the doorbell",
+      "bg": "toon_pzring",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "rings"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "seen": {
+    "zaza": "actor"
+   }
+  },
+  {
+   "id": "s02",
+   "narration": "Who is that? Who even knows you live here?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pzwho",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Who is",
+      "bg": "toon_pzwho",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "that"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Who even",
+      "bg": "toon_pzknows",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "here"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s03",
+   "narration": "You look through the little hole. There's an eye.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pzpeep",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You look",
+      "bg": "toon_pzpeep",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hole"
+      ],
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There's an",
+      "bg": "toon_pzeye",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "eye"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "narration": "So you lie down on the floor. You don't move. You're a rug now.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pzlie",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you lie",
+      "bg": "toon_pzlie",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "floor"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You don't",
+      "bg": "toon_pzstill",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "move"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're a rug",
+      "bg": "toon_pzrug",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "rug"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "narration": "Pizza! That's exactly what they'd say.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pzman",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Pizza",
+      "bg": "toon_pzman",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "That's",
+      "bg": "toon_pzsay",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "they'd"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mocker",
+     "text": "Pizza!"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "So you block the door. The couch. The fridge. The piano. You don't have a piano.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pzblock",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you block",
+      "bg": "toon_pzblock",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "door",
+       "couch",
+       "fridge",
+       "piano"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You don't have",
+      "bg": "toon_pzpiano",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "piano"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s07",
+   "narration": "You slide a note under the door. Who sent you? And a note comes back. You did.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pzslide",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You slide",
+      "bg": "toon_pzslide",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "slide"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Who sent",
+      "bg": "toon_pznote1",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "you"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And a note",
+      "bg": "toon_pzback",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "back"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You did",
+      "bg": "toon_pznote2",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "did"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "narration": "You look in the mirror. It was you. The whole time.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pzmirror",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You look",
+      "bg": "toon_pzmirror",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mirror"
+      ],
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It was",
+      "bg": "toon_pzyou",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "whole"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "narration": "So you open the door. One inch. And there's a guy on the floor. He's a rug too.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pzopen",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you open",
+      "bg": "toon_pzopen",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "inch"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And there's",
+      "bg": "toon_pzguy",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "floor"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He's a rug",
+      "bg": "toon_pzrug2",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "too"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "Is it safe in there, man?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pzsafe",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Is it",
+      "bg": "toon_pzsafe",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "there"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mocker",
+     "text": "Is it safe in there, man?"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "Two hours later, he lives here. You're both on the couch. You're eating the pizza.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pzlives",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Two hours",
+      "bg": "toon_pzlives",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "lives"
+      ],
+      "tag": "2 HOURS LATER"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're both",
+      "bg": "toon_pzboth",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "couch"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're eating",
+      "bg": "toon_pzeat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "pizza"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "And the doorbell rings.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pzagain",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And the",
+      "bg": "toon_pzagain",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "rings"
+      ],
+      "music": "stop"
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿tú abres la puerta?; «You did.»; el repartidor también es una alfombra",
+ "end_hold": 1.4,
+ "prueba": true,
+ "lane": "test",
+ "nets": [
+  "instagram"
+ ]
+}

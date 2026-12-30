@@ -16,6 +16,15 @@ on:
       key:
         description: "pruebas = voz con la clave de Gemini de las pruebas (otra cuota)"
         default: ""
+      solo:
+        description: "vacío = solo los planos que hayan cambiado · s7, s7.2 o 41-46 (segundos) = solo eso · todo = el vídeo entero"
+        default: ""
+      programado:
+        description: "cambiar = al acabar, si pasa el control, pone el vídeo nuevo en lo que siga programado en Buffer (misma hora y texto)"
+        default: ""
+      ref:
+        description: "commit o rama con el que hacerlo (vacío = el de la rama desde la que se lanza)"
+        default: ""
   # 14-12-2026: también lo llama auto-produce.yml (producción automática tras el guion): el MISMO render, sin copias
   workflow_call:
     inputs:
@@ -29,6 +38,12 @@ on:
         type: string
         default: ""
       key:   # "pruebas": voz con la clave de Gemini de las pruebas (otra cuota): las pruebas nunca gastan la voz de los vídeos de verdad
+        type: string
+        default: ""
+      solo:   # qué volver a dibujar (takes.py, 29-12-2026); vacío = lo que haya cambiado desde la última vez
+        type: string
+        default: ""
+      programado:
         type: string
         default: ""
       tests:   # 20-12-2026: auto-produce pasa false y corre las MISMAS pruebas en otra máquina a la vez (antes 2,5–5 min antes del render)
@@ -47,6 +62,8 @@ jobs:
   # RENDER REPARTIDO (26-12-2026). Dibujar un vídeo de 50 s cuesta de 38 a 80 min según la máquina que toque (1,4 o 2,8 s por fotograma) y ese día cinco
   # se quedaron a medias al cumplirse la hora. Ahora: `prep` (voz, planos y sonido) → `part` (varias máquinas a la vez, un tramo de imagen cada una) →
   # `render` (une los tramos sin recodificar, mezcla, controla y guarda). Si un tramo falla, `render` lo dibuja él: el vídeo sale igual, solo más tarde.
+  # SOLO LO QUE CAMBIA (29-12-2026, Luis: «no tener que volver a renderizar un vídeo entero solo por 5 segundos»; engine/takes.py): cada plano queda guardado ya dibujado.
+  # Al rehacer un vídeo, `prep` compara con la vez anterior; en `part` cada máquina mira en pequeño los suyos que estén en duda (si ha cambiado el motor) y dibuja solo los que se ven distintos; `render` los une con los de antes.
   prep:
     runs-on: ubuntu-24.04   # fijado (10-12-2026): ubuntu-latest pasó a 26.04 y ahí apt no encuentra ffmpeg
     defaults:
@@ -57,6 +74,7 @@ jobs:
       episode: ${{ steps.pick.outputs.episode }}
       id: ${{ steps.pick.outputs.id }}
       parts: ${{ steps.prep.outputs.parts }}
+      old_run: ${{ steps.prep.outputs.old_run }}
     env:
       GEMINI_API_KEY: ${{ inputs.key == 'pruebas' && secrets.GEMINI_API_KEY_PRUEBAS || (inputs.key != 'pruebas' && secrets.GEMINI_API_KEY || '') }}   # una prueba nunca cae en la clave de verdad
       PYTHONUNBUFFERED: "1"
@@ -74,10 +92,14 @@ jobs:
             motor/cutaway/requirements.txt
             motor/cutaway/requirements-align.txt
 
-      - name: FFmpeg
+      - name: FFmpeg guardado
+        uses: actions/cache@v4
+        with:
+          path: ~/ff
+          key: ffmpeg-noble-v1
+      - name: FFmpeg (el guardado o, si no hay, se instala mientras se prepara lo demás; scripts/dev/ffmpeg.sh)
         run: |
-          sudo rm -f /var/lib/man-db/auto-update
-          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+          if [ -f scripts/dev/ffmpeg.sh ]; then bash scripts/dev/ffmpeg.sh pide; else sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg; fi
 
       - name: Caché de paquetes Python instalados (11-12-2026, la instalación tardaba ~47 s en cada render)
         id: pycache
@@ -116,7 +138,9 @@ jobs:
 
       - name: Pruebas del motor
         if: inputs.tests != false
-        run: python -m pytest cutaway/tests -q
+        run: |
+          [ ! -f scripts/dev/ffmpeg.sh ] || bash scripts/dev/ffmpeg.sh espera
+          pip install -q pytest-xdist && { python -m pytest cutaway/tests -q -n 4 || { echo "::warning::las que han fallado se repiten solas, de una en una"; python -m pytest cutaway/tests -q --lf; }; }   # a la vez, alguna falla sola muy de vez en cuando: un vídeo no se queda sin salir por eso; si falla de verdad, vuelve a fallar
 
       - name: Episodio a renderizar
         id: pick
@@ -129,12 +153,19 @@ jobs:
         id: prep
         env:
           GH_TOKEN: ${{ github.token }}
+          CUTAWAY_SOLO: ${{ inputs.solo }}
         run: |
+          [ ! -f scripts/dev/ffmpeg.sh ] || bash scripts/dev/ffmpeg.sh espera
           D="/tmp/pub/${{ steps.pick.outputs.id }}"; mkdir -p "$D"
           export CUTAWAY_MACHINES="$(python -m cutaway.engine.machines 2>/dev/null || echo 4)"   # 28-12-2026: un vídeo solo, hasta 16; varios a la vez se las reparten (GitHub da unas 20)
           echo "máquinas para dibujar: $CUTAWAY_MACHINES" | tee -a "$GITHUB_STEP_SUMMARY"
           python -m cutaway.engine.run "${{ steps.pick.outputs.episode }}" --voice "${{ inputs.voice || 'auto' }}" --out "$D" --stage prep || echo "::warning::${{ steps.pick.outputs.id }}: no se pudo preparar (ver run.log.jsonl)"
-          echo "parts=$(python -c "import json,os; p='$D/parts.json'; print(json.dumps(list(range(len(json.load(open(p))))) if os.path.exists(p) else []))")" >> "$GITHUB_OUTPUT"
+          if [ -f cutaway/engine/takes.py ]; then
+            python -m cutaway.engine.takes --salidas "$D" >> "$GITHUB_OUTPUT"
+            python -m cutaway.engine.takes --resumen "$D" >> "$GITHUB_STEP_SUMMARY"
+          else   # un vídeo aprobado con un commit de antes del 29-12-2026: se dibuja como entonces, por tramos y entero
+            echo "parts=$(python -c "import json; print(list(range(len(json.load(open('$D/parts.json'))))))" 2>/dev/null || echo '[]')" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
@@ -150,7 +181,7 @@ jobs:
     defaults:
       run:
         working-directory: motor
-    timeout-minutes: 120
+    timeout-minutes: 300   # solo corta uno colgado: un vídeo de tres minutos con seis más a la vez toca a tres máquinas
     continue-on-error: true   # un tramo que falla no tumba el vídeo: lo dibuja `render`
     strategy:
       fail-fast: false
@@ -171,6 +202,15 @@ jobs:
           cache-dependency-path: |
             motor/cutaway/requirements.txt
             motor/cutaway/requirements-align.txt
+
+      - name: FFmpeg guardado
+        uses: actions/cache@v4
+        with:
+          path: ~/ff
+          key: ffmpeg-noble-v1
+      - name: FFmpeg (el guardado o, si no hay, se instala mientras se prepara lo demás; scripts/dev/ffmpeg.sh)
+        run: |
+          if [ -f scripts/dev/ffmpeg.sh ]; then bash scripts/dev/ffmpeg.sh pide; else sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg; fi
 
       - name: Caché de paquetes Python instalados (11-12-2026, la instalación tardaba ~47 s en cada render)
         id: pycache
@@ -202,16 +242,20 @@ jobs:
           name: prep-${{ needs.prep.outputs.id }}
           path: /tmp/pub
 
-      - name: Dibujar el tramo
+      - name: Mirar los que estén en duda y dibujar los que cambian
         env:
           CUTAWAY_CONCURRENCY: "1"   # una pestaña por Chrome (varias pestañas rompen el WebGL por software)
-          CUTAWAY_PROCS: "1"         # 11-12-2026: repartir en 4 Chrome de la misma máquina fue MÁS lento (1073 s frente a 744 s): se reparte en máquinas
-        run: python -m cutaway.engine.run "${{ needs.prep.outputs.episode }}" --out "/tmp/pub/${{ needs.prep.outputs.id }}" --stage part --part ${{ matrix.part }}
+          CUTAWAY_PROCS: "1"         # un Chrome por máquina: el WebGL por software ya usa los cuatro núcleos (medido el 20-12 y el 29-12-2026: con 1, 2, 3 o 4 tarda lo mismo)
+        run: |
+          [ ! -f scripts/dev/ffmpeg.sh ] || bash scripts/dev/ffmpeg.sh espera
+          python -m cutaway.engine.run "${{ needs.prep.outputs.episode }}" --out "/tmp/pub/${{ needs.prep.outputs.id }}" --stage part --part ${{ matrix.part }}
 
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ needs.prep.outputs.id }}-${{ matrix.part }}
-          path: /tmp/pub/${{ needs.prep.outputs.id }}/parts/p${{ matrix.part }}.mp4
+          path: |
+            /tmp/pub/${{ needs.prep.outputs.id }}/parts/*.mp4
+            /tmp/pub/${{ needs.prep.outputs.id }}/parts/*.json
           retention-days: 3
           compression-level: 0
 
@@ -222,7 +266,9 @@ jobs:
     defaults:
       run:
         working-directory: motor
-    timeout-minutes: 150   # el límite solo corta uno colgado: si faltan tramos, los dibuja aquí
+    timeout-minutes: 340   # el límite solo corta uno colgado: si faltan tramos, los dibuja aquí
+    outputs:
+      ok: ${{ steps.fin.outputs.ok }}
     env:
       PYTHONUNBUFFERED: "1"
     steps:
@@ -239,10 +285,14 @@ jobs:
             motor/cutaway/requirements.txt
             motor/cutaway/requirements-align.txt
 
-      - name: FFmpeg
+      - name: FFmpeg guardado
+        uses: actions/cache@v4
+        with:
+          path: ~/ff
+          key: ffmpeg-noble-v1
+      - name: FFmpeg (el guardado o, si no hay, se instala mientras se prepara lo demás; scripts/dev/ffmpeg.sh)
         run: |
-          sudo rm -f /var/lib/man-db/auto-update
-          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+          if [ -f scripts/dev/ffmpeg.sh ]; then bash scripts/dev/ffmpeg.sh pide; else sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg; fi
 
       - name: Caché de paquetes Python instalados (11-12-2026, la instalación tardaba ~47 s en cada render)
         id: pycache
@@ -282,6 +332,16 @@ jobs:
           name: prep-${{ needs.prep.outputs.id }}
           path: /tmp/pub
 
+      - name: Los planos de la vez anterior
+        if: ${{ needs.prep.outputs.old_run != '' }}
+        continue-on-error: true   # si no llegan, se dibujan aquí
+        uses: actions/download-artifact@v4
+        with:
+          name: tomas-${{ needs.prep.outputs.id }}
+          run-id: ${{ needs.prep.outputs.old_run }}
+          github-token: ${{ github.token }}
+          path: /tmp/pub/${{ needs.prep.outputs.id }}/antes
+
       - uses: actions/download-artifact@v4
         if: ${{ needs.prep.outputs.parts != '[]' }}
         continue-on-error: true
@@ -291,15 +351,30 @@ jobs:
           merge-multiple: true
 
       - name: Unir, mezclar y controlar
+        id: fin
         env:
           CUTAWAY_CONCURRENCY: "1"   # una pestaña por Chrome (varias pestañas rompen el WebGL por software)
           CUTAWAY_PROCS: "1"         # 11-12-2026: repartir en 4 Chrome de la misma máquina fue MÁS lento (1073 s frente a 744 s): se reparte en máquinas
         run: |
+          [ ! -f scripts/dev/ffmpeg.sh ] || bash scripts/dev/ffmpeg.sh espera
           D="/tmp/pub/${{ needs.prep.outputs.id }}"
           if [ -f "$D/state.pkl" ]; then
             python -m cutaway.engine.run "${{ needs.prep.outputs.episode }}" --out "$D" --stage finish || echo "::warning::${{ needs.prep.outputs.id }} no pasó el control técnico (ver manifest.json)"
           fi
-          rm -rf "$D/parts" "$D/parts.json" "$D/state.pkl" "$D/voice.wav" "$D/music.wav" "$D/voice_acted.wav"
+          [ -d "$D/tomas" ] && mv "$D/tomas" /tmp/tomas || true
+          rm -rf "$D/parts" "$D/antes" "$D/fotos" "$D/paquete" "$D/parts.json" "$D/plan.json" "$D/antes.json" "$D/state.pkl" "$D/voice.wav" "$D/music.wav" "$D/voice_acted.wav" "$D/voz_antes.wav" "$D/voice_mended.wav" "$D/remiendo"
+          echo "ok=$(python -c "import json; print('si' if json.load(open('$D/manifest.json'))['qa']['passed'] else 'no')" 2>/dev/null || echo no)" >> "$GITHUB_OUTPUT"
+
+      - name: Guardar cada plano para la próxima vez
+        if: ${{ steps.fin.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: tomas-${{ needs.prep.outputs.id }}
+          path: /tmp/tomas
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: ignore
 
       - name: Guardar en la rama renders
         run: |
@@ -309,3 +384,13 @@ jobs:
           for D in /tmp/pub/*; do ID=$(basename "$D")
             echo "- [$ID](https://github.com/${{ github.repository }}/blob/renders/cutaway_out/$ID/final.mp4) · [hoja de contacto](https://github.com/${{ github.repository }}/blob/renders/cutaway_out/$ID/contact.jpg)" >> "$GITHUB_STEP_SUMMARY"
           done
+
+  cambiar:   # solo si se pide (con permiso de Luis): el vídeo nuevo, en lo que siga programado; ni el texto ni la hora cambian
+    needs: render
+    if: ${{ inputs.programado == 'cambiar' && needs.render.outputs.ok == 'si' }}
+    uses: ./.github/workflows/motor-cambiar-video.yml
+    with:
+      episode: ${{ inputs.episode }}
+      commit: ${{ inputs.ref || github.sha }}
+      confirm: CAMBIAR
+    secrets: inherit

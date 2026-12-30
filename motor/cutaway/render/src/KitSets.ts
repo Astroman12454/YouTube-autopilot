@@ -61,6 +61,7 @@ import * as PM31 from "./Pieces31";
 import * as PM32 from "./Pieces32";
 import * as PM33 from "./Pieces33";
 import * as PM34 from "./Pieces34";
+import * as PM35 from "./Pieces35";
 import { buildSeat } from "./Seats";
 import { stunt } from "./Stunts";
 import { menuBoard, menuFor, menuSize } from "./Boards";
@@ -2266,6 +2267,27 @@ export const PROPS: Record<string, PropFn> = {
   dumb_chart(A, k, x, z, ry, o) { PM34.dumbChart(k, own(k, x, z, ry, o), o); void A; },
   binder_page(A, k, x, z, ry, o) { PM34.binderPage(k, own(k, x, z, ry, o), o); void A; },
   tiny_report(A, k, x, z, ry, o) { PM34.tinyReport(k, own(k, x, z, ry, o), o); void A; },
+  hoodie_hall(A, k, x, z, ry, o) { PM35.hoodieHall(k, own(k, x, z, ry, o), o); void A; },
+  one_hoodie(A, k, x, z, ry, o) { PM35.oneHoodie(k, own(k, x, z, ry, o), o); void A; },
+  peep_hole(A, k, x, z, ry, o) { PM35.peepHole(k, own(k, x, z, ry, o), o); void A; },
+  street_sign(A, k, x, z, ry, o) { PM35.streetSign(k, own(k, x, z, ry, o), o); void A; },
+  pup_arms(A, k, x, z, ry, o) { PM35.pupArms(k, own(k, x, z, ry, o), o); void A; },
+  hoodie_rack(A, k, x, z, ry, o) { PM35.hoodieRack(k, own(k, x, z, ry, o), o); void A; },
+  lone_hanger(A, k, x, z, ry, o) { PM35.loneHanger(k, own(k, x, z, ry, o), o); void A; },
+  forklift(A, k, x, z, ry, o) { PM35.forklift(k, own(k, x, z, ry, o), o); void A; },
+  door_in(A, k, x, z, ry, o) { PM35.doorIn(k, own(k, x, z, ry, o), o); void A; },
+  barricade(A, k, x, z, ry, o) { PM35.barricade(k, own(k, x, z, ry, o), o); void A; },
+  rug_man(A, k, x, z, ry, o) { PM35.rugFlat(k, own(k, x, z, ry, o), o); void A; },
+  mirror_frame(A, k, x, z, ry, o) { PM35.mirrorFrame(k, own(k, x, z, ry, o), o); void A; },
+  papel_row(A, k, x, z, ry, o) { PM35.papelRow(k, own(k, x, z, ry, o), o); void A; },
+  plate_tower(A, k, x, z, ry, o) { PM35.plateTower(k, own(k, x, z, ry, o), o); void A; },
+  guitar_held(A, k, x, z, ry, o) { PM35.guitarHeld(k, own(k, x, z, ry, o), o); void A; },
+  ice_tub(A, k, x, z, ry, o) { PM35.iceTub(k, own(k, x, z, ry, o), o); void A; },
+  curtain_wrap(A, k, x, z, ry, o) { PM35.curtainWrap(k, own(k, x, z, ry, o), o); void A; },
+  squeaky_toy(A, k, x, z, ry, o) { PM35.squeakyToy(k, own(k, x, z, ry, o), o); void A; },
+  pan_fall(A, k, x, z, ry, o) { PM35.panFall(k, own(k, x, z, ry, o), o); void A; },
+  pie_dish(A, k, x, z, ry, o) { PM35.pieDish(k, own(k, x, z, ry, o), o); void A; },
+  god_paper(A, k, x, z, ry, o) { PM35.godPaper(k, own(k, x, z, ry, o), o); void A; },
   mahjong_table(A, k, x, z, ry, o) { PM34.mahjongTable(k, own(k, x, z, ry, o), o); void A; },
   tile_hand(A, k, x, z, ry, o) { PM34.tileHand(k, own(k, x, z, ry, o), o); void A; },
   tile_scatter(A, k, x, z, ry, o) { PM34.tileScatter(k, own(k, x, z, ry, o), o); void A; },

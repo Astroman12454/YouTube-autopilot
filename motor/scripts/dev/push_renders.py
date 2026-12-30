@@ -107,7 +107,7 @@ def _commit(eps: list[Path], blobs: dict[str, str]) -> tuple[str, int]:
                               call("POST", "/git/blobs", {"content": base64.b64encode(f.read_bytes()).decode(), "encoding": "base64"})["sha"])
             entries.append({"path": rel, "mode": "100644", "type": "blob", "sha": blobs[rel]})
         entries += [{"path": t["path"], "mode": "100644", "type": "blob", "sha": None}
-                    for t in old if t["type"] == "blob" and t["path"].startswith(prefix) and t["path"] not in new]
+                    for t in old if t["type"] == "blob" and t["path"].startswith(prefix) and t["path"] not in new and not t["path"].endswith("/published.json")]   # lo publicado no es del render: al volver a dibujar un vídeo ya programado se perdían sus ids de Buffer (29-12-2026)
     tree = call("POST", "/git/trees", {**({"base_tree": base} if base else {}), "tree": entries})["sha"]
     commit = call("POST", "/git/commits", {"message": "render: " + " ".join(d.name for d in eps), "tree": tree,
                                            "parents": [parent] if parent else []})["sha"]

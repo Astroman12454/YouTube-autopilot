@@ -1145,6 +1145,22 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
         return [("clunk", max(0.0, float(q[0])), 0.6) for p, q in zip(g("shut") or [], (g("shut") or [])[1:]) if q[1] < p[1]] if isinstance(g("shut"), list) else []
     if kind == "glow_door":
         return [("sparkle", 0.1, 0.5), ("bells", 0.15, 0.3)]
+    # las seis pruebas del 31-12-2026 (Pieces35.ts)
+    if kind == "door_in":
+        ks = [max(0.0, float(t)) for t in (g("knock") or []) if isinstance(t, (int, float)) and -0.2 < t < 60]; op = grows("open")
+        return [("knock", t, 0.6) for t in ks] + [("creak", max(0.0, t), 0.3) for t in op[:1]] + [("whoosh", max(0.0, t), 0.3) for t in grows("note")[:1]]
+    if kind == "barricade":
+        return [("thud", max(0.0, float(t)), 0.8) for t in (g("at") or []) if isinstance(t, (int, float)) and -0.2 < t < 60]
+    if kind == "pan_fall":
+        t0 = max(0.0, f("at", 0.0)); return [("clatter", t0 + 0.6 + 0.16 * i, 0.55) for i in range(min(9, int(f("n", 9))))]
+    if kind == "squeaky_toy":
+        return [("squeak", max(0.0, f("at", 0.0)), 0.8)]
+    if kind == "lone_hanger":
+        return [("rattle", 0.05, 0.25, None)]
+    if kind == "forklift":
+        return [("beep2", 0.1, 0.34), ("beep2", 0.75, 0.3)]
+    if kind == "god_paper":
+        return [("scribble", 0.1, 0.4)]
     # vídeos de ex, borracho y fumado (30-12-2026, Pieces34.ts)
     if kind == "avo_bin":
         t0 = max(0.0, f("shake", 0.0)); return [] if g("shake") is None else [("flop", t0 + 0.13 * i, 0.42) for i in range(min(14, 3 + int(f("T", 1.0) / 0.13)))]
