@@ -78,37 +78,48 @@
     "passed": true,
     "problems": [],
     "warnings": [
-      "movimiento: cortes secos = 20 (objetivo <= 12)",
-      "color: color 10 (bien: 12–99) de 43.0 a 44.0 s",
+      "movimiento: cortes secos = 21 (objetivo <= 12)",
       "color: color 8 (bien: 12–99) de 46.0 a 47.5 s",
-      "ensayo: sister#11, con la cara cortada 0.9 s desde 42.3 s «Then»",
+      "ensayo: a hero se le mete el brazo izquierdo en la mesa (4 cm) en 6.0 s «And you»",
+      "ensayo: a sister, popcorn se le mete en la mesa (10 cm) en 56.6 s «Month»",
+      "ensayo: a dad, sandwich se le mete en la mesa (7 cm) en 56.8 s «Month»",
+      "ensayo: a hero, sandwich se le mete en la mesa (7 cm) en 34.9 s «The phone»",
+      "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 10.7 s «He looks»",
+      "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 13.0 s «Nobody»",
+      "ensayo: sister#12, con la cara cortada 0.9 s desde 42.3 s «Then»",
       "ensayo: hero#14, con la cara cortada 0.5 s desde 67.2 s «So»",
-      "ensayo: el letrero «THE BOSS» se corta por el borde (7 %) en 14.6 s «Nobody»"
+      "ensayo: el letrero «THE BOSS» se corta por el borde (7 %) en 14.6 s «Nobody»",
+      "ensayo: el letrero «THE BOSS» se corta por el borde (7 %) en 20.8 s «And he»"
     ],
     "motion": {
-      "any_moving_pct": 88.8,
-      "local_moving_pct": 87.8,
-      "dead_pct": 11.2,
+      "any_moving_pct": 84.7,
+      "local_moving_pct": 83.0,
+      "dead_pct": 15.3,
       "longest_dead_s": 0.5,
-      "moving_area_pct": 11.8,
+      "moving_area_pct": 11.0,
       "composition_change_s": 2.29,
-      "hard_cuts": 20
+      "hard_cuts": 21
     },
     "color": {
-      "claridad": 62.3,
-      "contraste": 22.6,
-      "negro %": 1.6,
-      "quemado %": 0.3,
-      "color": 20.8,
-      "sombra": 9.5
+      "claridad": 62.2,
+      "contraste": 22.3,
+      "negro %": 1.5,
+      "quemado %": 0.4,
+      "color": 20.3,
+      "sombra": 9.4
     },
     "duration_s": 70.9,
     "lufs": -14.2,
-    "size_mb": 38.5,
+    "size_mb": 44.8,
     "flashes": [],
     "redrawn": []
   },
-  "commit": "3f8975446b98ba7a073478c5488f434cf16f3b08",
+  "takes": {
+    "pieces": 76,
+    "draw_s": 70.9,
+    "keep_s": 0.0
+  },
+  "commit": "51924b229010ab85c15f33a7b68f1502b1735e34",
   "audio_sync": {
     "cuts": 11,
     "on_beat_pct": 72.7,

@@ -14,7 +14,7 @@
   [
    1270,
    27,
-   "sister#11",
+   "sister#12",
    "cortada"
   ],
   [
@@ -32,13 +32,148 @@
    "THE BOSS",
    7,
    1.2
+  ],
+  [
+   624,
+   "THE BOSS",
+   7,
+   0.4
   ]
  ],
  "veils": [],
- "arms": [],
+ "arms": [
+  [
+   180,
+   2,
+   "hero",
+   "izquierdo",
+   "mesa",
+   3.6
+  ],
+  [
+   237,
+   1,
+   "hero",
+   "derecho",
+   "mesa",
+   2.9
+  ]
+ ],
+ "held": [
+  [
+   1698,
+   21,
+   "sister",
+   "popcorn",
+   "la mesa",
+   9.6
+  ],
+  [
+   1704,
+   16,
+   "dad",
+   "sandwich",
+   "la mesa",
+   7.4
+  ],
+  [
+   1047,
+   10,
+   "hero",
+   "sandwich",
+   "la mesa",
+   6.6
+  ]
+ ],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    322,
+    "cuadro",
+    "cuadro",
+    5
+   ],
+   [
+    389,
+    "cuadro",
+    "cuadro",
+    2
+   ],
+   [
+    643,
+    "cuadro",
+    "cuadro",
+    5
+   ],
+   [
+    689,
+    "cuadro",
+    "cuadro",
+    4
+   ],
+   [
+    761,
+    "cuadro",
+    "cuadro",
+    5
+   ],
+   [
+    902,
+    "cuadro",
+    "cuadro",
+    5
+   ],
+   [
+    1228,
+    "cuadro",
+    "cuadro",
+    1
+   ],
+   [
+    1305,
+    "cuadro",
+    "cuadro",
+    5
+   ],
+   [
+    1348,
+    "cuadro",
+    "cuadro",
+    1
+   ],
+   [
+    1386,
+    "cuadro",
+    "cuadro",
+    1
+   ],
+   [
+    1485,
+    "cuadro",
+    "cuadro",
+    1
+   ],
+   [
+    2038,
+    "cuadro",
+    "cuadro",
+    5
+   ]
+  ]
+ },
  "warnings": [
-  "ensayo: sister#11, con la cara cortada 0.9 s desde 42.3 s «Then»",
+  "ensayo: a hero se le mete el brazo izquierdo en la mesa (4 cm) en 6.0 s «And you»",
+  "ensayo: a sister, popcorn se le mete en la mesa (10 cm) en 56.6 s «Month»",
+  "ensayo: a dad, sandwich se le mete en la mesa (7 cm) en 56.8 s «Month»",
+  "ensayo: a hero, sandwich se le mete en la mesa (7 cm) en 34.9 s «The phone»",
+  "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 10.7 s «He looks»",
+  "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 13.0 s «Nobody»",
+  "ensayo: sister#12, con la cara cortada 0.9 s desde 42.3 s «Then»",
   "ensayo: hero#14, con la cara cortada 0.5 s desde 67.2 s «So»",
-  "ensayo: el letrero «THE BOSS» se corta por el borde (7 %) en 14.6 s «Nobody»"
+  "ensayo: el letrero «THE BOSS» se corta por el borde (7 %) en 14.6 s «Nobody»",
+  "ensayo: el letrero «THE BOSS» se corta por el borde (7 %) en 20.8 s «And he»"
  ]
 }
