@@ -2769,6 +2769,32 @@
       "note": "Producción automática (GitHub) 15:00. QA superado (51.77 s, -14.1 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-31-im-fine-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52731187861,
+      "render": {
+        "qa": "passed",
+        "duration_s": 54.27,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 45.5
+      },
+      "scheduled_at": "2026-12-31T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-31T16:57:48.000Z",
+        "publish_run": 52731187861
+      },
+      "note": "Producción automática (GitHub) 18:00. QA superado (54.27 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
   ]
 }
