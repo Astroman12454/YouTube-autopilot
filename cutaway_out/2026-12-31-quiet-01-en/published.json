@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-31-quiet-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b34e070f4fbbd13cc426303",
+      "cover_s": 2.22
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b34e070131484acae74df92",
+      "cover_s": 2.22
+    }
+  },
+  "due_at": "2026-12-31T11:57:57.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798627438/mayday/episodes/2026-12-31-quiet-01-en/1e1198c44c1f13444a54.mp4"
+}
