@@ -1,0 +1,123 @@
+{
+  "episode_id": "2026-12-31-midnight-text-01-en",
+  "title": "What If You Text Your Ex At Midnight?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 48.23,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 6.2
+    },
+    {
+      "id": "s02",
+      "start_s": 6.2,
+      "seconds": 5.6
+    },
+    {
+      "id": "s03",
+      "start_s": 11.8,
+      "seconds": 2.97
+    },
+    {
+      "id": "s04",
+      "start_s": 14.77,
+      "seconds": 2.23
+    },
+    {
+      "id": "s05",
+      "start_s": 17.0,
+      "seconds": 6.57
+    },
+    {
+      "id": "s06",
+      "start_s": 23.57,
+      "seconds": 6.93
+    },
+    {
+      "id": "s07",
+      "start_s": 30.5,
+      "seconds": 2.07
+    },
+    {
+      "id": "s08",
+      "start_s": 32.57,
+      "seconds": 3.0
+    },
+    {
+      "id": "s09",
+      "start_s": 35.57,
+      "seconds": 8.5
+    },
+    {
+      "id": "s10",
+      "start_s": 44.07,
+      "seconds": 1.4
+    },
+    {
+      "id": "s11",
+      "start_s": 45.47,
+      "seconds": 2.77
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.37,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 19 (objetivo <= 12)",
+      "color: claridad 16 (bien: 20–84) de 28.0 a 30.5 s",
+      "color: negro % 73 (bien: 0–34) de 28.0 a 30.5 s",
+      "color: quemado % 58 (bien: 0–24) de 30.5 a 32.0 s",
+      "color: quemado % 72 (bien: 0–24) de 32.5 a 34.5 s",
+      "color: quemado % 63 (bien: 0–24) de 35.5 a 37.5 s",
+      "color: color 11 (bien: 12–99) de 16.0 a 17.0 s",
+      "color: color 8 (bien: 12–99) de 33.5 a 34.5 s",
+      "color: color 5 (bien: 12–99) de 35.5 a 36.5 s",
+      "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 20.0 s «And there's one»",
+      "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 22.1 s «It's your»",
+      "ensayo: brother#14, con la cara cortada 1.1 s desde 0.8 s «You do»"
+    ],
+    "motion": {
+      "any_moving_pct": 92.5,
+      "local_moving_pct": 91.8,
+      "dead_pct": 7.5,
+      "longest_dead_s": 0.6,
+      "moving_area_pct": 14.3,
+      "composition_change_s": 1.55,
+      "hard_cuts": 19
+    },
+    "color": {
+      "claridad": 46.2,
+      "contraste": 20.8,
+      "negro %": 2.0,
+      "quemado %": 1.0,
+      "color": 29.3,
+      "sombra": 16.7
+    },
+    "duration_s": 48.23,
+    "lufs": -14.2,
+    "size_mb": 32.8,
+    "flashes": [],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 55,
+    "draw_s": 48.2,
+    "keep_s": 0.0
+  },
+  "commit": "14934d604733d766d70ef0573b368f91630a909b",
+  "audio_sync": {
+    "cuts": 10,
+    "on_beat_pct": 70.0,
+    "median_offset_ms": 62
+  }
+}

@@ -1,0 +1,57 @@
+{
+ "camera": {
+  "frames": 1447,
+  "still_pct": 6.0,
+  "longest_still_s": 1.4,
+  "longest_still_at": 1280,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.81
+ },
+ "bodies": [],
+ "faces": [
+  [
+   23,
+   33,
+   "brother#14",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    599,
+    "cuadro",
+    "cuadro",
+    2
+   ],
+   [
+    664,
+    "cuadro",
+    "cuadro",
+    2
+   ],
+   [
+    686,
+    "cuadro",
+    "cuadro",
+    2
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 20.0 s «And there's one»",
+  "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 22.1 s «It's your»",
+  "ensayo: brother#14, con la cara cortada 1.1 s desde 0.8 s «You do»"
+ ]
+}
