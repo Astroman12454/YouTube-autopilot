@@ -1,0 +1,121 @@
+{
+  "episode_id": "2026-12-30-ex-avocado-01-en",
+  "title": "What If You Ran Into Your Ex Looking Like This?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.98,
+  "duration_s": 59.23,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 7.67
+    },
+    {
+      "id": "s02",
+      "start_s": 7.67,
+      "seconds": 4.63
+    },
+    {
+      "id": "s03",
+      "start_s": 12.3,
+      "seconds": 3.6
+    },
+    {
+      "id": "s04",
+      "start_s": 15.9,
+      "seconds": 3.4
+    },
+    {
+      "id": "s05",
+      "start_s": 19.3,
+      "seconds": 7.23
+    },
+    {
+      "id": "s06",
+      "start_s": 26.53,
+      "seconds": 5.17
+    },
+    {
+      "id": "s07",
+      "start_s": 31.7,
+      "seconds": 4.23
+    },
+    {
+      "id": "s08",
+      "start_s": 35.93,
+      "seconds": 4.43
+    },
+    {
+      "id": "s09",
+      "start_s": 40.37,
+      "seconds": 7.2
+    },
+    {
+      "id": "s10",
+      "start_s": 47.57,
+      "seconds": 2.27
+    },
+    {
+      "id": "s11",
+      "start_s": 49.83,
+      "seconds": 5.13
+    },
+    {
+      "id": "s12",
+      "start_s": 54.97,
+      "seconds": 4.27
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 49.33,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: quemado % 29 (bien: 0–24) de 16.0 a 17.0 s",
+      "color: sombras grises de 9.5 a 11.5 s",
+      "color: sombras grises de 40.5 a 41.5 s",
+      "color: sombras grises de 42.5 a 43.5 s",
+      "ensayo: girlfriend#8, con la cara cortada 0.3 s desde 2.4 s «You go»",
+      "ensayo: hero#9, con la cara cortada 0.4 s desde 15.9 s «So you go»",
+      "ensayo: hero#8, con la cara cortada 0.7 s desde 27.6 s «So you roll»",
+      "ensayo: el letrero «PEAS» se corta por el borde (56 %) en 18.2 s «You're peas»",
+      "ensayo: el letrero «AVOCADOS» se corta por el borde (49 %) en 40.4 s «Then you»",
+      "ensayo: el letrero «AVOCADOS» se corta por el borde (49 %) en 55.0 s «So you both»"
+    ],
+    "motion": {
+      "any_moving_pct": 90.4,
+      "local_moving_pct": 88.3,
+      "dead_pct": 9.6,
+      "longest_dead_s": 0.5,
+      "moving_area_pct": 13.8,
+      "composition_change_s": 1.79,
+      "hard_cuts": 8
+    },
+    "color": {
+      "claridad": 64.4,
+      "contraste": 23.9,
+      "negro %": 1.4,
+      "quemado %": 8.0,
+      "color": 21.6,
+      "sombra": 10.4
+    },
+    "duration_s": 59.23,
+    "lufs": -14.1,
+    "size_mb": 48.5,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "9cfbd3ad8ec2551cf0d9cb5330c742f07eb1c094",
+  "audio_sync": {
+    "cuts": 11,
+    "on_beat_pct": 72.7,
+    "median_offset_ms": 65
+  }
+}

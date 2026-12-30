@@ -1,0 +1,15 @@
+{"ts": "2026-12-30T08:16:57", "event": "episode_valid", "episode": "2026-12-30-ex-avocado-01-en", "scenes": 12, "words": 149}
+{"ts": "2026-12-30T08:16:57", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-30T08:16:57", "event": "voice_pauses", "before_s": 80.09, "after_s": 62.59, "removed_s": 17.5, "longest_gap_s": 0.46}
+{"ts": "2026-12-30T08:16:57", "event": "voice_paced", "raw_s": 80.09, "tight_s": 62.59, "tempo": 1.1, "wps": 2.62}
+{"ts": "2026-12-30T08:17:04", "event": "subtitles_forced", "match": 0.98, "words": 149}
+{"ts": "2026-12-30T08:17:04", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-30T08:17:04", "event": "timeline", "method": "forced", "duration_s": 59.23, "cuts": [7.67, 12.3, 15.9, 19.3, 26.53, 31.7, 35.93, 40.37, 47.57, 49.83, 54.97]}
+{"ts": "2026-12-30T08:17:04", "event": "mouth", "shapes": 14, "accents": 55}
+{"ts": "2026-12-30T08:17:05", "event": "comedy_music", "ok": true, "tunes": [[0.0, "puntillas"]], "stings": [[58.483333333333334, "boton"]]}
+{"ts": "2026-12-30T08:17:08", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-30T08:40:46", "event": "parts_joined", "parts": 3, "redone": [], "ok": true, "seconds": 0.6}
+{"ts": "2026-12-30T08:44:09", "event": "rehearsal", "seconds": 204.2, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 4.1}
+{"ts": "2026-12-30T08:46:10", "event": "repair", "checked": 20, "fixed": [], "seconds": 324.4}
+{"ts": "2026-12-30T08:46:35", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 149, "covered": 16, "worst_db": -0.1, "now_db": 6.9}, "far": [], "echo": ["hall"], "effects": {"n": 62, "buried": 1, "lost": []}}
+{"ts": "2026-12-30T08:49:43", "event": "qa", "passed": true, "problems": [], "warnings": ["color: quemado % 29 (bien: 0–24) de 16.0 a 17.0 s", "color: sombras grises de 9.5 a 11.5 s", "color: sombras grises de 40.5 a 41.5 s", "color: sombras grises de 42.5 a 43.5 s", "ensayo: girlfriend#8, con la cara cortada 0.3 s desde 2.4 s «You go»", "ensayo: hero#9, con la cara cortada 0.4 s desde 15.9 s «So you go»", "ensayo: hero#8, con la cara cortada 0.7 s desde 27.6 s «So you roll»", "ensayo: el letrero «PEAS» se corta por el borde (56 %) en 18.2 s «You're peas»", "ensayo: el letrero «AVOCADOS» se corta por el borde (49 %) en 40.4 s «Then you»", "ensayo: el letrero «AVOCADOS» se corta por el borde (49 %) en 55.0 s «So you both»"], "motion": {"any_moving_pct": 90.4, "local_moving_pct": 88.3, "dead_pct": 9.6, "longest_dead_s": 0.5, "moving_area_pct": 13.8, "composition_change_s": 1.79, "hard_cuts": 8}, "color": {"claridad": 64.4, "contraste": 23.9, "negro %": 1.4, "quemado %": 8.0, "color": 21.6, "sombra": 10.4}, "duration_s": 59.23, "lufs": -14.1, "size_mb": 48.5, "flashes": [], "redrawn": []}

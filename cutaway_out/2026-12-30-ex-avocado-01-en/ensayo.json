@@ -1,0 +1,115 @@
+{
+ "camera": {
+  "frames": 1777,
+  "still_pct": 4.1,
+  "longest_still_s": 1.3,
+  "longest_still_at": 1610,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.61
+ },
+ "bodies": [],
+ "faces": [
+  [
+   71,
+   10,
+   "girlfriend#8",
+   "cortada"
+  ],
+  [
+   477,
+   12,
+   "hero#9",
+   "cortada"
+  ],
+  [
+   829,
+   20,
+   "hero#8",
+   "cortada"
+  ],
+  [
+   1170,
+   41,
+   "hero#8",
+   "cortada"
+  ],
+  [
+   1230,
+   15,
+   "hero#9",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   546,
+   "PEAS",
+   56,
+   2.2
+  ],
+  [
+   678,
+   "PEAS",
+   47,
+   5.0
+  ],
+  [
+   1092,
+   "WET FLOOR",
+   40,
+   1.6
+  ],
+  [
+   1212,
+   "99¢",
+   47,
+   0.4
+  ],
+  [
+   1212,
+   "AVOCADOS",
+   49,
+   0.4
+  ],
+  [
+   1650,
+   "99¢",
+   47,
+   0.4
+  ],
+  [
+   1650,
+   "AVOCADOS",
+   49,
+   0.4
+  ]
+ ],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    1219,
+    "Buffer",
+    "Buffer",
+    1
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: girlfriend#8, con la cara cortada 0.3 s desde 2.4 s «You go»",
+  "ensayo: hero#9, con la cara cortada 0.4 s desde 15.9 s «So you go»",
+  "ensayo: hero#8, con la cara cortada 0.7 s desde 27.6 s «So you roll»",
+  "ensayo: el letrero «PEAS» se corta por el borde (56 %) en 18.2 s «You're peas»",
+  "ensayo: el letrero «AVOCADOS» se corta por el borde (49 %) en 40.4 s «Then you»",
+  "ensayo: el letrero «AVOCADOS» se corta por el borde (49 %) en 55.0 s «So you both»"
+ ]
+}
