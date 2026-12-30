@@ -2821,6 +2821,32 @@
         "publish_run": 52732488995
       },
       "note": "Producción automática (GitHub) 20:30. QA superado (48.23 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2026-12-31-doorbell-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52741801062,
+      "render": {
+        "qa": "passed",
+        "duration_s": 48.93,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 36.4
+      },
+      "scheduled_at": "2026-12-31T17:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-31T15:57:23.000Z",
+        "publish_run": 52741801062
+      },
+      "note": "Producción automática (GitHub) 17:00. QA superado (48.93 s, -14.1 LUFS); redes: instagram ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ]
 }
