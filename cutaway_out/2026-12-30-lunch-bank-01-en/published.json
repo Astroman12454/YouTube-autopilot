@@ -17,7 +17,8 @@
     "youtube": {
       "ok": true,
       "via": "buffer",
-      "post_id": "6b3340a513c76ae0621e0110"
+      "post_id": "6b3340a513c76ae0621e0110",
+      "due_at": "2027-01-01T19:40:00.000Z"
     }
   }
 }
