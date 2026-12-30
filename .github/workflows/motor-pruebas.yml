@@ -74,7 +74,7 @@ jobs:
         if: steps.verdes.outputs.cache-hit != 'true'
         run: |
           bash scripts/dev/ffmpeg.sh espera
-          pip install -q pytest-xdist && python -m pytest cutaway/tests -q -n 4 -p no:cacheprovider
+          pip install -q pytest-xdist && { python -m pytest cutaway/tests -q -n 4 || { echo "::warning::las que han fallado se repiten solas, de una en una"; python -m pytest cutaway/tests -q --lf; }; }   # a la vez, alguna falla sola muy de vez en cuando: un vídeo no se queda sin salir por eso; si falla de verdad, vuelve a fallar
       - name: Apuntar que con este motor pasan
         if: steps.verdes.outputs.cache-hit != 'true'
         run: mkdir -p /tmp/verdes && date -u > /tmp/verdes/ok

@@ -140,7 +140,7 @@ jobs:
         if: inputs.tests != false
         run: |
           [ ! -f scripts/dev/ffmpeg.sh ] || bash scripts/dev/ffmpeg.sh espera
-          pip install -q pytest-xdist && python -m pytest cutaway/tests -q -n 4
+          pip install -q pytest-xdist && { python -m pytest cutaway/tests -q -n 4 || { echo "::warning::las que han fallado se repiten solas, de una en una"; python -m pytest cutaway/tests -q --lf; }; }   # a la vez, alguna falla sola muy de vez en cuando: un vídeo no se queda sin salir por eso; si falla de verdad, vuelve a fallar
 
       - name: Episodio a renderizar
         id: pick

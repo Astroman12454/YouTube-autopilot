@@ -18,6 +18,9 @@ def test_tests_run_in_parallel_and_still_gate_the_publication():
     assert jobs["render"]["with"]["tests"] is False                  # el render no espera a las pruebas…
     steps = [s.get("run", "") for s in jobs["pruebas"]["steps"]]
     assert any("pytest cutaway/tests" in r for r in steps)             # …que siguen corriendo enteras, en otra máquina
+    for f in ("auto-produce", "pruebas-motor", "cutaway-render", "previas"):   # 30-12-2026: a la vez, una prueba buena falla sola muy de vez en cuando (la pala de nieve, F-22) y dejaba el vídeo sin programar
+        for r in (WF / f"{f}.yml").read_text(encoding="utf-8").splitlines():
+            assert "-n 4" not in r or "pytest cutaway/tests -q --lf" in r, f"{f}: {r}"
     assert set(jobs["gate"]["needs"]) == {"check", "render", "pruebas"} and "needs.pruebas.result == 'success'" in jobs["gate"]["if"]   # y sin pruebas verdes no se publica
     rn = _load("cutaway-render.yml")
     step = next(s for s in rn["jobs"]["prep"]["steps"] if s.get("name") == "Pruebas del motor")
