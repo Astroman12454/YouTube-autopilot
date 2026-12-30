@@ -110,10 +110,14 @@ const LIKE: Record<string, RegExp> = { porch_house: /house|cottage|_home|barn|ca
 /** De qué sitio es: primero lo que dice el final de la frase («…, in the backyard in the evening»), que es donde lo pone siempre el guion; si no, la frase entera. */
 /** Colores de casa: cada calle, los suyos. */
 const HOMES = [{ c: "#f0d8a8", roof: "#a8584a", door: "#3a7a8a", shut: "#3a7a8a" }, { c: "#9cc8e0", roof: "#4f5f80", door: "#d8583a", shut: "#f4ecdc" }, { c: "#e8b4a0", roof: "#7a5560", door: "#3f8a5a", shut: "#6a4a58" }, { c: "#bcd8a4", roof: "#6a6a52", door: "#c8583a", shut: "#4a6a48" }, { c: "#f6ecd0", roof: "#58789a", door: "#d8483a", shut: "#58789a" }, { c: "#f2c46a", roof: "#8a4a3a", door: "#2f6a9a", shut: "#8a4a3a" }];
+/** El ambiente que el guion le ha puesto al sitio (`amb`) también dice dónde es; "" = un sitio que no se amuebla solo (un coche, un juicio, una celda, un barco). */
+const BY_AMB: Record<string, string> = { car: "", plane: "", court: "", jail: "", ship: "", cave: "", lake: "", subway: "", studio: "", stadium: "", highway: "", kitchen: "kitchen", eatery: "food", diner: "food", cafe: "food", office: "office", hospital: "clinic", waiting: "hall", airport: "airport", store: "store", bar: "bar", school: "school", gym: "gym", police: "police", park: "park" };
+const HOME = new Set(["living", "bedroom", "kitchen", "hall"]), NOT_A_ROOM = /warehouse|vault|cave|tunnel|bunker|basement|cell\b|elevator|\bcar\b|truck|van\b|plane|(?:back|front) seat|at the wheel|cockpit|court\b|courtroom|jury|\bjail|prison|\bempty (?:apartment|house|room|living)|bare walls/i;
 export function themeOf(p: O): string {
-  const all = String(p.desc ?? ""), tail = /(?:,|^)\s*((?:in|on|at|outside|inside|by|behind|under|next to|in front of)\b[^,:]*)$/i.exec(all)?.[1] ?? "";
-  if (p.indoor) return p.deep || p.huge || /warehouse|vault|cave|tunnel|bunker|basement|cell\b|elevator|\bcar\b|truck|van\b|plane/i.test(tail) ? "" : roomKind(tail) || (tail && /room|office|house|\bbar\b|hall/i.test(tail) ? "" : roomKind(roomText(p)));
-  for (const t of tail ? [tail, all] : [all]) for (const [re, k] of OUTDOORS) if (re.test(t)) return k; return "";
+  const all = String(p.desc ?? ""), tail = /(?:,|^)\s*((?:in|on|at|outside|inside|by|behind|under|next to|in front of)\b[^,:]*)$/i.exec(all)?.[1] ?? "", head = /^([^:]{3,60}):/.exec(all)?.[1] ?? "" /* «the hallway: three cops with donuts…» */, amb = BY_AMB[String(p.amb ?? "")];
+  if (amb !== undefined) return amb;
+  if (p.indoor) { if (p.deep || p.huge || NOT_A_ROOM.test(`${head} · ${tail}`) || /(?:back|front) seat|at the wheel|\bempty (?:apartment|house|room|living)/i.test(all)) return ""; if (p.amb === "home" || p.amb === "room") { const k = [tail, head, all].map((t) => t && roomKind(t)).find((k) => k && HOME.has(k)); return k || "living"; } return roomKind(tail) || roomKind(head) || (tail && /room|office|house|\bbar\b|hall/i.test(tail) ? "" : roomKind(roomText(p))); }
+  for (const t of [tail, head, all]) if (t) for (const [re, k] of OUTDOORS) if (re.test(t)) return k; return "";
 }
 const NIGHT = /\bnight|midnight|\b[1-5] ?a\.?m|three in the morning|dark\b|moonlit|after dark|11 ?p\.?m|10 ?p\.?m/i, LATE = new Map<string, boolean>();
 /** ¿Es una historia de noche? Si lo dice más de la mitad de sus sitios, los que no dicen nada también (30-12-2026: a las tres de la mañana, en la cama de al lado, por la ventana hacía sol). */
@@ -195,7 +199,7 @@ export function stage(A: O, k: O, PROPS: Record<string, Put>, p: O, made: { pr: 
   STAGED.site = String(p.name); STAGED.theme = ""; STAGED.put = []; STAGED.no = [];
   if (p.stage === false || !VIEW.on || !k.s?.children || VIEW.at.some((v) => Math.abs(v.pitch) > 0.42) || VIEW.at[0].d < 2.6) return 0;
   const kinds = made.map((m) => String((m.pr as O[])[0])), cast = castOf(made);
-  if (!cast.length) return 0;   // un plano de detalle sin nadie no es un sitio
+  if (!cast.length || kinds.some((w) => /^(run_world|undersea|far_sea|water)$|_bay$/.test(w))) return 0;   // un plano de detalle sin nadie no es un sitio; y en el agua, o con el mundo pasando al lado del coche, una farola quieta no pinta nada
   const theme = themeOf(p), sets = SETS[theme]; STAGED.theme = theme || "—"; if (!sets) return 0;
   const cam = VIEW.at[0], roads: THREE.Box3[] = []; k.s.updateMatrixWorld(true); k.s.traverse((q: O) => { if (q.userData.road) roads.push(new THREE.Box3().setFromObject(q)); });
   const pre = `${p.name}`.slice(0, 2), seed = hash(`${pre}|${theme}|${p.indoor ? `${p.wall}|${p.floor}` : ""}`), flip = rnd(seed % 997) < 0.5 ? -1 : 1, set = sets[Math.floor(rnd((seed >> 3) % 991) * sets.length)], hour = hourOf(p), air = new THREE.Color(p.indoor ? p.wall ?? "#d8ccb8" : p.horizon ?? p.sky?.[1] ?? "#cfe6f5"), front = Math.max(...cast.map((c) => c.z));

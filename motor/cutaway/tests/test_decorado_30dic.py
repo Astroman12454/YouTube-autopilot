@@ -178,3 +178,10 @@ def test_whoever_is_inside_a_piece_counts_for_the_frame():
         pytest.skip("ese sitio ya no está")
     r = rig("""const { b } = site("qhlight"); b.ups.forEach((u) => u(0.4)); b.s.updateMatrixWorld(true); out.n = Ri.everyone(b.s).length; out.top = b.s.children.filter((o) => o.userData.kind === "mascot" || o.userData.kind === "person").length;""")
     assert r["n"] == 2 and r["n"] > r["top"] - 1, r
+
+
+def test_the_place_is_the_one_the_script_says():
+    """Con el ambiente del sitio (`amb`) o el principio de la frase basta: una ventana con cortinas en un juicio o en el asiento de atrás de un coche no pinta nada, ni en un piso que la historia dice que está vacío."""
+    r = rig("""const T = (o) => St.themeOf({ name: "xx1", indoor: true, ...o }); out.t = [T({ desc: "the courtroom seen from the bench: he stands in the aisle", amb: "court" }), T({ desc: "close on the grandma in the back seat: his jaw falls", amb: "car" }), T({ desc: "the back seat: a police dog looks at him" }), T({ desc: "an empty apartment with marks of the furniture on the wall", amb: "home" }),
+  T({ desc: "the hospital: he sits up in bed with a gasp", amb: "hospital" }), T({ desc: "the hallway: three cops with donuts and coffee turn around", amb: "waiting" }), T({ desc: "his living room: the real dad on the couch with a pizza", amb: "home" }), T({ desc: "he sits up, in the bedroom at night" }), St.themeOf({ name: "xx2", indoor: false, desc: "they hug, in the backyard at sunset" })];""")
+    assert r["t"] == ["", "", "", "", "clinic", "hall", "living", "bedroom", "yard"], r
