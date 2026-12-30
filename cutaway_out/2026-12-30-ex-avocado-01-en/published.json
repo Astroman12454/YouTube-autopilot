@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-30-ex-avocado-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b34c602816c717eb78dadd7",
+      "cover_s": 49.33
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b34c602ee76f8b08e62f464",
+      "cover_s": 49.33
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b34c603131484acae696340",
+      "cover_s": 49.33
+    }
+  },
+  "due_at": "2026-12-30T16:58:11.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798620672/mayday/episodes/2026-12-30-ex-avocado-01-en/d6e69631dbf6f36bc3c3.mp4"
+}
