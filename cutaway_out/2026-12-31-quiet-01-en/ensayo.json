@@ -1,0 +1,100 @@
+{
+ "camera": {
+  "frames": 1407,
+  "still_pct": 3.8,
+  "longest_still_s": 1.17,
+  "longest_still_at": 1372,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 1.08
+ },
+ "bodies": [],
+ "faces": [
+  [
+   1247,
+   13,
+   "bed#7",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "held": [
+  [
+   54,
+   1,
+   "hero",
+   "key_ring",
+   "el suelo",
+   7.3
+  ]
+ ],
+ "sunk": [],
+ "loose": {
+  "air": [
+   [
+    1104,
+    "bed",
+    "stand",
+    0.109
+   ],
+   [
+    1104,
+    "girlfriend",
+    "cross_arms",
+    0.106
+   ],
+   [
+    1212,
+    "bed",
+    "stand",
+    0.094
+   ],
+   [
+    1212,
+    "girlfriend",
+    "cross_arms",
+    0.098
+   ],
+   [
+    1212,
+    "grandma",
+    "cross_arms",
+    0.1
+   ],
+   [
+    1260,
+    "bed",
+    "stand",
+    0.102
+   ]
+  ],
+  "hold": [],
+  "flick": [
+   [
+    8,
+    "can_pyramid",
+    "can_pyramid",
+    2
+   ],
+   [
+    471,
+    "Buffer",
+    "Buffer",
+    4
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: bed flota a 11 cm del suelo en 36.8 s «Then the»",
+  "ensayo: girlfriend flota a 11 cm del suelo en 36.8 s «Then the»",
+  "ensayo: bed flota a 9 cm del suelo en 40.4 s «Linda's»",
+  "ensayo: can_pyramid y can_pyramid están en el mismo sitio y pueden parpadear en 0.3 s «You come»",
+  "ensayo: Buffer y Buffer están en el mismo sitio y pueden parpadear en 15.7 s «You tiptoe»",
+  "ensayo: bed#7, con la cara cortada 0.4 s desde 41.6 s «Linda's»"
+ ]
+}

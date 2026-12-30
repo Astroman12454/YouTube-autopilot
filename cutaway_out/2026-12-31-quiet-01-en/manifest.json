@@ -1,0 +1,112 @@
+{
+  "episode_id": "2026-12-31-quiet-01-en",
+  "title": "Every Drunk Guy Trying To Be Quiet At 3 AM",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.976,
+  "duration_s": 46.9,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 6.0
+    },
+    {
+      "id": "s02",
+      "start_s": 6.0,
+      "seconds": 5.1
+    },
+    {
+      "id": "s03",
+      "start_s": 11.1,
+      "seconds": 4.33
+    },
+    {
+      "id": "s04",
+      "start_s": 15.43,
+      "seconds": 4.07
+    },
+    {
+      "id": "s05",
+      "start_s": 19.5,
+      "seconds": 3.87
+    },
+    {
+      "id": "s06",
+      "start_s": 23.37,
+      "seconds": 3.43
+    },
+    {
+      "id": "s07",
+      "start_s": 26.8,
+      "seconds": 4.4
+    },
+    {
+      "id": "s08",
+      "start_s": 31.2,
+      "seconds": 5.43
+    },
+    {
+      "id": "s09",
+      "start_s": 36.63,
+      "seconds": 5.37
+    },
+    {
+      "id": "s10",
+      "start_s": 42.0,
+      "seconds": 4.9
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.22,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "ensayo: bed flota a 11 cm del suelo en 36.8 s «Then the»",
+      "ensayo: girlfriend flota a 11 cm del suelo en 36.8 s «Then the»",
+      "ensayo: bed flota a 9 cm del suelo en 40.4 s «Linda's»",
+      "ensayo: can_pyramid y can_pyramid están en el mismo sitio y pueden parpadear en 0.3 s «You come»",
+      "ensayo: Buffer y Buffer están en el mismo sitio y pueden parpadear en 15.7 s «You tiptoe»",
+      "ensayo: bed#7, con la cara cortada 0.4 s desde 41.6 s «Linda's»"
+    ],
+    "motion": {
+      "any_moving_pct": 97.2,
+      "local_moving_pct": 97.1,
+      "dead_pct": 2.8,
+      "longest_dead_s": 0.53,
+      "moving_area_pct": 18.7,
+      "composition_change_s": 2.04,
+      "hard_cuts": 9
+    },
+    "color": {
+      "claridad": 58.1,
+      "contraste": 22.4,
+      "negro %": 0.9,
+      "quemado %": 0.2,
+      "color": 25.1,
+      "sombra": 9.7
+    },
+    "duration_s": 46.9,
+    "lufs": -14.1,
+    "size_mb": 42.8,
+    "flashes": [],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 50,
+    "draw_s": 46.9,
+    "keep_s": 0.0
+  },
+  "commit": "14934d604733d766d70ef0573b368f91630a909b",
+  "audio_sync": {
+    "cuts": 9,
+    "on_beat_pct": 66.7,
+    "median_offset_ms": 51
+  }
+}
