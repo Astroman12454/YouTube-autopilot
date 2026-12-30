@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-31-midnight-text-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b34ea61066df54c8273f14e",
+      "cover_s": 2.37
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b34ea610ddb17bb3ed10cd9",
+      "cover_s": 2.37
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b34ea621ce30ac4b7da4099",
+      "cover_s": 2.37
+    }
+  },
+  "due_at": "2026-12-31T19:28:21.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798629983/mayday/episodes/2026-12-31-midnight-text-01-en/b0862cc783fbb7b6ba99.mp4"
+}
