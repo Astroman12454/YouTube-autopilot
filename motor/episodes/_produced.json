@@ -2795,6 +2795,32 @@
         "publish_run": 52731187861
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (54.27 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2026-12-31-midnight-text-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52732488995,
+      "render": {
+        "qa": "passed",
+        "duration_s": 48.23,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 70.0
+      },
+      "scheduled_at": "2026-12-31T20:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-31T19:28:21.000Z",
+        "publish_run": 52732488995
+      },
+      "note": "Producción automática (GitHub) 20:30. QA superado (48.23 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
   ]
 }
