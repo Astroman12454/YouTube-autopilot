@@ -155,7 +155,7 @@ export function wallView(b: { z0: number; stand: number }) { const k = 348 * 11.
 /** Cuelga hasta `most` cosas en lo que se VE libre de la pared del fondo. Devuelve cuántas ha colgado. `same`: habitación (pared y suelo) para que
  *  el mismo salón lleve lo mismo en todos los sitios de una historia. */
 export function wallLife(k: O, b: Bounds, text: string, same: number, most = 3): number {
-  const kind = roomKind(text); if (!kind || !k.s) return 0; HOUR = /new year's|midnight/i.test(text) ? 11.86 : 0;
+  const kind = roomKind(text); if (!kind || !k.s) return 0; HOUR = /new year's|midnight/i.test(text) ? 11.86 : /three in the morning/i.test(text) ? 3.05 : 0;
   const L = KINDS[kind], wallZ = b.z0 + 0.155, eye = new THREE.Vector3(0, 2.6, b.stand + 7.7), { top, half } = wallView(b); if (top < 1.55) return 0;   // sala muy honda: la pared del fondo queda entera detrás del titular
   k.s.updateMatrixWorld(true);
   const onWall: THREE.Box3[] = [], front: THREE.Box3[] = [], own = new Set<string>(); let have = 0;

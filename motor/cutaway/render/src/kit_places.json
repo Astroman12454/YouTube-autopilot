@@ -209277,6 +209277,20 @@
    "desc": "close-up of Ricky with a golden key: he puts it in his mouth and swallows it with a glass of champagne, in the vault room",
    "props": [
     [
+     "lockers",
+     -1.35,
+     -2.6,
+     0,
+     {}
+    ],
+    [
+     "lockers",
+     1.45,
+     -2.6,
+     0,
+     {}
+    ],
+    [
      "actor",
      0,
      -0.1,
@@ -210113,6 +210127,20 @@
    "desc": "extreme close-up of him typing with both thumbs at full speed, his face lit by the phone, in the vault room",
    "props": [
     [
+     "lockers",
+     -1.35,
+     -2.6,
+     0,
+     {}
+    ],
+    [
+     "lockers",
+     1.45,
+     -2.6,
+     0,
+     {}
+    ],
+    [
      "actor",
      0,
      -0.1,
@@ -210266,6 +210294,20 @@
    "desc": "he kisses his phone with his eyes closed and confetti falls on him, in the vault room",
    "props": [
     [
+     "lockers",
+     -1.35,
+     -2.6,
+     0,
+     {}
+    ],
+    [
+     "lockers",
+     1.45,
+     -2.6,
+     0,
+     {}
+    ],
+    [
      "confetti_rain",
      0,
      0,
@@ -210385,6 +210427,20 @@
    "desc": "close-up of him, his smile falls little by little, in the vault room",
    "props": [
     [
+     "lockers",
+     -1.35,
+     -2.6,
+     0,
+     {}
+    ],
+    [
+     "lockers",
+     1.45,
+     -2.6,
+     0,
+     {}
+    ],
+    [
      "actor",
      0,
      -0.1,
@@ -210500,6 +210556,20 @@
    "name": "mtrings",
    "desc": "the phone rings in his hand and he answers it, trembling, in the vault room",
    "props": [
+    [
+     "lockers",
+     -1.35,
+     -2.6,
+     0,
+     {}
+    ],
+    [
+     "lockers",
+     1.45,
+     -2.6,
+     0,
+     {}
+    ],
     [
      "actor",
      0,
@@ -210619,6 +210689,20 @@
    "desc": "extreme close-up of him with the phone on his ear, his soul leaves his body, in the vault room",
    "props": [
     [
+     "lockers",
+     -1.35,
+     -2.6,
+     0,
+     {}
+    ],
+    [
+     "lockers",
+     1.45,
+     -2.6,
+     0,
+     {}
+    ],
+    [
      "actor",
      0,
      -0.1,
@@ -210736,6 +210820,12 @@
         "mood": "smug",
         "prop": "champagne",
         "talk": true
+       },
+       {
+        "t": "m0+1.15",
+        "pose": "drink",
+        "mood": "happy",
+        "prop": "champagne"
        }
       ],
       "hat": "party"
@@ -211078,15 +211168,11 @@
       "open": [
        [
         0,
-        0
+        -1.2
        ],
        [
-        "m0-.3",
-        0
-       ],
-       [
-        "m0",
-        -1.75
+        0.35,
+        -1.8
        ]
       ]
      }
@@ -211176,7 +211262,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "qhin",
-   "desc": "his living room: he closes the door behind him with his back, very happy, he made it, in the living room at night",
+   "desc": "his living room: he closes the door behind him with his back, very happy, he made it, in the living room at three in the morning",
    "props": [
     [
      "door_in",
@@ -211241,7 +211327,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "qhshoes",
-   "desc": "close-up of him holding his two shoes in the air with two fingers, like a treasure, in the living room at night",
+   "desc": "close-up of him holding his two shoes in the air with two fingers, like a treasure, in the living room at three in the morning",
    "props": [
     [
      "striped_couch",
@@ -211299,7 +211385,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "qhgently",
-   "desc": "he throws the shoes over his shoulder and a shelf of pans falls down behind him, he doesn't notice, in the living room at night",
+   "desc": "he throws the shoes over his shoulder and a shelf of pans falls down behind him, he doesn't notice, in the living room at three in the morning",
    "props": [
     [
      "striped_couch",
@@ -211385,7 +211471,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "qhtip",
-   "desc": "he crosses the living room on tiptoe with his arms open, like a thief in a cartoon, in the living room at night",
+   "desc": "he crosses the living room on tiptoe with his arms open, like a thief in a cartoon, in the living room at three in the morning",
    "props": [
     [
      "striped_couch",
@@ -211448,7 +211534,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "qhtoy",
-   "desc": "close-up of the floor: his foot squashes the dog's rubber hamburger and the word SQUEAK comes out, in the living room at night",
+   "desc": "close-up of the floor: his foot squashes the dog's rubber hamburger and the word SQUEAK comes out, in the living room at three in the morning",
    "props": [
     [
      "rug_man",
@@ -211526,7 +211612,7 @@
    "floor": "#6a4a3a",
    "windows": false,
    "name": "qhfloor",
-   "desc": "he bends down to the rubber hamburger with his finger on his lips, very angry with it, in the living room at night",
+   "desc": "he bends down to the rubber hamburger with his finger on his lips, very angry with it, in the living room at three in the morning",
    "props": [
     [
      "striped_couch",
@@ -211599,7 +211685,7 @@
    "floor": "#8a7a62",
    "windows": false,
    "name": "qhhungry",
-   "desc": "the kitchen: he looks at the open fridge with love, its light on his face, in the kitchen at night",
+   "desc": "the kitchen: he looks at the open fridge with love, its light on his face, in the kitchen at three in the morning",
    "props": [
     [
      "kitchen_run",
@@ -211658,7 +211744,7 @@
    "floor": "#8a7a62",
    "windows": false,
    "name": "qhsand",
-   "desc": "close-up of him with one tiny sandwich in his hand, proud, in the kitchen at night",
+   "desc": "close-up of him with one tiny sandwich in his hand, proud, in the kitchen at three in the morning",
    "props": [
     [
      "kitchen_run",
@@ -211718,7 +211804,7 @@
    "floor": "#8a7a62",
    "windows": false,
    "name": "qhquiet",
-   "desc": "every pan of the kitchen falls on the floor around him, one after another, he covers his ears with his eyes closed, in the kitchen at night",
+   "desc": "every pan of the kitchen falls on the floor around him, one after another, he covers his ears with his eyes closed, in the kitchen at three in the morning",
    "props": [
     [
      "kitchen_run",
@@ -211788,7 +211874,7 @@
    "floor": "#8a7a62",
    "windows": false,
    "name": "qhalarm",
-   "desc": "the smoke alarm on the ceiling flashes red and screams, in the kitchen at night",
+   "desc": "the smoke alarm on the ceiling flashes red and screams, in the kitchen at three in the morning",
    "props": [
     [
      "smoke_alarm",
@@ -211830,7 +211916,7 @@
    "floor": "#8a7a62",
    "windows": false,
    "name": "qhhug",
-   "desc": "he hugs the smoke alarm against his chest like a baby and rocks it, with tears in his eyes, in the kitchen at night",
+   "desc": "he hugs the smoke alarm against his chest like a baby and rocks it, with tears in his eyes, in the kitchen at three in the morning",
    "props": [
     [
      "kitchen_run",
@@ -212437,7 +212523,12 @@
       "seq": [
        {
         "t": 0,
-        "pose": "ready",
+        "pose": "punch",
+        "mood": "angry"
+       },
+       {
+        "t": "m0",
+        "pose": "kick",
         "mood": "angry"
        }
       ],
@@ -212453,13 +212544,13 @@
       "focus": true,
       "y": 1.3,
       "pitch": 0.03,
-      "d": 5.62,
+      "d": 5.82,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 5.08
+         "d": 5.26
         }
        ]
       ]
@@ -216128,11 +216219,11 @@
         1
        ],
        [
-        "m0",
+        "m0+.55",
         1
        ],
        [
-        "m0+.35",
+        "m0+1.0",
         0
        ]
       ]
@@ -216159,20 +216250,21 @@
     ],
     [
      "plano",
-     0.30000000000000004,
+     0.22,
      -0.1,
      0,
      {
       "focus": true,
-      "y": 0.75,
-      "pitch": 0.06,
-      "d": 4.41,
+      "y": 0.62,
+      "pitch": 0.14,
+      "d": 4.2,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 3.99
+         "d": 3.46,
+         "y": 0.5
         }
        ]
       ]
@@ -216279,20 +216371,21 @@
     ],
     [
      "plano",
-     0.30000000000000004,
+     0.22,
      -0.1,
      0,
      {
       "focus": true,
-      "y": 0.75,
-      "pitch": 0.06,
-      "d": 4.54,
+      "y": 0.6,
+      "pitch": 0.14,
+      "d": 4.1,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 4.0
+         "d": 3.46,
+         "y": 0.48
         }
        ]
       ]
@@ -219367,7 +219460,8 @@
        {
         "t": 0,
         "pose": "write",
-        "mood": "confused"
+        "mood": "confused",
+        "prop": "notepad"
        }
       ]
      }
@@ -224529,7 +224623,7 @@
         "mood": "happy"
        }
       ],
-      "pj": "plain:#f2c23a"
+      "pj": "plain:#f2c23a:0.86"
      }
     ],
     [
@@ -225684,7 +225778,7 @@
         "ry": -0.6
        }
       ],
-      "pj": "plain:#f2c23a"
+      "pj": "plain:#f2c23a:0.86"
      }
     ],
     [
@@ -225783,7 +225877,7 @@
         "mood": "neutral"
        }
       ],
-      "pj": "plain:#f2c23a"
+      "pj": "plain:#f2c23a:0.86"
      }
     ],
     [
@@ -225895,7 +225989,7 @@
         "mood": "love"
        }
       ],
-      "pj": "plain:#f2c23a"
+      "pj": "plain:#f2c23a:0.86"
      }
     ],
     [
