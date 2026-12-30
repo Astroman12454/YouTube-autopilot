@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-30-drunk-shopping-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b34c1d9ee76f8b08e617ee4",
+      "cover_s": 1.25
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b34c1d9f825697b22abb3fc",
+      "cover_s": 1.25
+    }
+  },
+  "due_at": "2026-12-30T13:57:26.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798619607/mayday/episodes/2026-12-30-drunk-shopping-01-en/738fd388db61bc95a462.mp4"
+}
