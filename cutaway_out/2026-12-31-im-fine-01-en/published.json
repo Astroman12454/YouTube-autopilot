@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-31-im-fine-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b34e591efeef029caff2633",
+      "cover_s": 28.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b34e592897ea2906673205e",
+      "cover_s": 28.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b34e5936fcef7f14ceacfcb",
+      "cover_s": 28.5
+    }
+  },
+  "due_at": "2026-12-31T16:57:48.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798628750/mayday/episodes/2026-12-31-im-fine-01-en/aeeb82d70ffdc3da0e8d.mp4"
+}
