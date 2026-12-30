@@ -1,0 +1,15 @@
+{"ts": "2026-12-30T08:07:10", "event": "episode_valid", "episode": "2026-12-30-not-dating-01-en", "scenes": 9, "words": 127}
+{"ts": "2026-12-30T08:07:10", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-30T08:07:10", "event": "voice_pauses", "before_s": 62.78, "after_s": 48.21, "removed_s": 14.57, "longest_gap_s": 0.46}
+{"ts": "2026-12-30T08:07:10", "event": "voice_paced", "raw_s": 62.78, "tight_s": 48.21, "tempo": 1.082, "wps": 2.85}
+{"ts": "2026-12-30T08:07:20", "event": "subtitles_forced", "match": 0.984, "words": 127}
+{"ts": "2026-12-30T08:07:20", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-30T08:07:20", "event": "timeline", "method": "forced", "duration_s": 46.87, "cuts": [4.47, 11.63, 15.57, 21.57, 28.6, 35.73, 37.13, 42.73]}
+{"ts": "2026-12-30T08:07:20", "event": "mouth", "shapes": 13, "accents": 45}
+{"ts": "2026-12-30T08:07:21", "event": "comedy_music", "ok": true, "tunes": [[0.0, "porche"]], "stings": [[46.11666666666667, "boton"]]}
+{"ts": "2026-12-30T08:07:24", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-30T08:16:56", "event": "parts_joined", "parts": 8, "redone": [], "ok": true, "seconds": 1.1}
+{"ts": "2026-12-30T08:19:25", "event": "rehearsal", "seconds": 150.1, "jumps": 1, "bodies": 0, "pops": 0, "still_pct": 6.7}
+{"ts": "2026-12-30T08:21:03", "event": "repair", "checked": 20, "fixed": [], "seconds": 247.5}
+{"ts": "2026-12-30T08:21:28", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 127, "covered": 4, "worst_db": -3.4, "now_db": 5.3}, "far": [], "echo": ["church", "hall"], "effects": {"n": 30, "buried": 2, "lost": []}}
+{"ts": "2026-12-30T08:23:26", "event": "qa", "passed": true, "problems": [], "warnings": ["color: color 11 (bien: 12–99) de 28.5 a 30.0 s", "color: color 10 (bien: 12–99) de 33.5 a 37.0 s", "ensayo: la cámara salta 142 px en 35.2 s «You say»", "ensayo: doctor#8, con la cara cortada 1.1 s desde 34.1 s «You say»", "ensayo: hero#13, con la cara cortada 0.7 s desde 43.6 s «Him»", "ensayo: el letrero «WELCOME» se corta por el borde (19 %) en 43.4 s «Him»"], "motion": {"any_moving_pct": 96.9, "local_moving_pct": 96.2, "dead_pct": 3.1, "longest_dead_s": 0.27, "moving_area_pct": 17.4, "composition_change_s": 1.95, "hard_cuts": 9}, "color": {"claridad": 62.7, "contraste": 22.5, "negro %": 1.1, "quemado %": 1.1, "color": 23.1, "sombra": 9.6}, "duration_s": 46.87, "lufs": -14.1, "size_mb": 36.0, "flashes": [], "redrawn": []}

@@ -1,0 +1,77 @@
+{
+ "camera": {
+  "frames": 1406,
+  "still_pct": 6.7,
+  "longest_still_s": 1.7,
+  "longest_still_at": 1355,
+  "jumps": [
+   [
+    1055,
+    142,
+    null
+   ]
+  ],
+  "rolls": [],
+  "lens": [],
+  "median_px": 1.12
+ },
+ "bodies": [],
+ "faces": [
+  [
+   1022,
+   33,
+   "doctor#8",
+   "cortada"
+  ],
+  [
+   1308,
+   21,
+   "hero#13",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   1302,
+   "WELCOME",
+   19,
+   3.6
+  ]
+ ],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    8,
+    "Buffer",
+    "Buffer",
+    1
+   ],
+   [
+    110,
+    "Buffer",
+    "Buffer",
+    1
+   ],
+   [
+    535,
+    "Buffer",
+    "Buffer",
+    1
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: la cámara salta 142 px en 35.2 s «You say»",
+  "ensayo: doctor#8, con la cara cortada 1.1 s desde 34.1 s «You say»",
+  "ensayo: hero#13, con la cara cortada 0.7 s desde 43.6 s «Him»",
+  "ensayo: el letrero «WELCOME» se corta por el borde (19 %) en 43.4 s «Him»"
+ ]
+}

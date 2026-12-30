@@ -1,0 +1,102 @@
+{
+  "episode_id": "2026-12-30-not-dating-01-en",
+  "title": "When You're Not Dating, But You Have Her Key",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.984,
+  "duration_s": 46.87,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 4.47
+    },
+    {
+      "id": "s02",
+      "start_s": 4.47,
+      "seconds": 7.17
+    },
+    {
+      "id": "s03",
+      "start_s": 11.63,
+      "seconds": 3.93
+    },
+    {
+      "id": "s04",
+      "start_s": 15.57,
+      "seconds": 6.0
+    },
+    {
+      "id": "s05",
+      "start_s": 21.57,
+      "seconds": 7.03
+    },
+    {
+      "id": "s06",
+      "start_s": 28.6,
+      "seconds": 7.13
+    },
+    {
+      "id": "s07",
+      "start_s": 35.73,
+      "seconds": 1.4
+    },
+    {
+      "id": "s08",
+      "start_s": 37.13,
+      "seconds": 5.6
+    },
+    {
+      "id": "s09",
+      "start_s": 42.73,
+      "seconds": 4.13
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.58,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: color 11 (bien: 12–99) de 28.5 a 30.0 s",
+      "color: color 10 (bien: 12–99) de 33.5 a 37.0 s",
+      "ensayo: la cámara salta 142 px en 35.2 s «You say»",
+      "ensayo: doctor#8, con la cara cortada 1.1 s desde 34.1 s «You say»",
+      "ensayo: hero#13, con la cara cortada 0.7 s desde 43.6 s «Him»",
+      "ensayo: el letrero «WELCOME» se corta por el borde (19 %) en 43.4 s «Him»"
+    ],
+    "motion": {
+      "any_moving_pct": 96.9,
+      "local_moving_pct": 96.2,
+      "dead_pct": 3.1,
+      "longest_dead_s": 0.27,
+      "moving_area_pct": 17.4,
+      "composition_change_s": 1.95,
+      "hard_cuts": 9
+    },
+    "color": {
+      "claridad": 62.7,
+      "contraste": 22.5,
+      "negro %": 1.1,
+      "quemado %": 1.1,
+      "color": 23.1,
+      "sombra": 9.6
+    },
+    "duration_s": 46.87,
+    "lufs": -14.1,
+    "size_mb": 36.0,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "9cfbd3ad8ec2551cf0d9cb5330c742f07eb1c094",
+  "audio_sync": {
+    "cuts": 8,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 74
+  }
+}
