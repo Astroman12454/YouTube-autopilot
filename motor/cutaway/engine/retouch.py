@@ -66,20 +66,22 @@ def _then(commit: str, path: Path):
 
 
 def compare(now: dict, then: dict, places_now: list[dict] | None = None, places_then: list[dict] | None = None) -> dict:
-    """{escena: por qué} de lo que ha cambiado en el guion o en sus sitios, y `video`: lo que ha cambiado de todo el vídeo."""
-    was = {s["id"]: s for s in then["scenes"]}; out: dict[str, str] = {}
-    a, b = (takes.sites({"scenes": E["scenes"]}, P) if P else {} for E, P in ((now, places_now), (then, places_then)))
+    """{escena: por qué} de lo que ha cambiado en el guion o en sus sitios; `video`: lo que ha cambiado de todo el vídeo; `near`: las que solo comparten cosas con un sitio que ha cambiado (la misma casa), que se miran por si acaso."""
+    was = {s["id"]: s for s in then["scenes"]}; out: dict[str, str] = {}; near: list[str] = []
+    a, b = (takes.sites({"scenes": E["scenes"]}, P) if P else {} for E, P in ((now, places_now), (then, places_then))); A, B = ({f"toon_{q['name']}": q for q in P or []} for P in (places_now, places_then))
     for s in now["scenes"]:
         o = was.get(s["id"])
         if o is None:
             out[s["id"]] = "nueva"; continue
         why = [w for w, k in (("la voz", ("narration", "turns", "speaker", "text")), ("lo que se ve", None)) if (any(s.get(q) != o.get(q) for q in k) if k else {x: v for x, v in s.items() if x not in ("narration", "turns", "speaker", "text")} != {x: v for x, v in o.items() if x not in ("narration", "turns", "speaker", "text")})]
-        moved = sorted(q[5:] for q in takes._bgs(s) if a and b and a.get(q) != b.get(q) and q in b)
+        differ = [q for q in takes._bgs(s) if a and b and a.get(q) != b.get(q) and q in b]; moved = sorted(q[5:] for q in differ if A.get(q) != B.get(q))
         why += [f"el sitio {', '.join(moved)}"] if moved else []
         if why:
             out[s["id"]] = " y ".join(why)
+        elif differ:
+            near.append(s["id"])
     free = {"scenes", "experiment", "exp", "comment_hook", "sources", "claims", "title", "titles", "nets", "lane", "written_by", "variety_exception", "review", "publish", "descriptions", "replica_of"}   # fichas y textos de publicar: no se dibujan
-    return {"scenes": out, "video": sorted(k for k in {*now, *then} - free if now.get(k) != then.get(k)), "gone": [k for k in was if k not in {s["id"] for s in now["scenes"]}]}
+    return {"scenes": out, "near": near, "video": sorted(k for k in {*now, *then} - free if now.get(k) != then.get(k)), "gone": [k for k in was if k not in {s["id"] for s in now["scenes"]}]}
 
 
 def state(ep: Path) -> dict:
@@ -87,12 +89,12 @@ def state(ep: Path) -> dict:
     if not m:
         raise SystemExit(f"{ep.stem} no se ha hecho nunca: la primera vez va entero")
     t = _old(ep.stem, "takes.json") or {}; now = json.loads(ep.read_text(encoding="utf-8")); then = _then(m["commit"], ep) if m.get("commit") else None; old = _then(m["commit"], takes.PLACES) if m.get("commit") else None
-    d = compare(now, then, json.loads(takes.PLACES.read_text(encoding="utf-8"))["places"], (old or {}).get("places")) if then else {"scenes": {}, "video": ["no se encuentra la versión anterior"], "gone": []}
+    d = compare(now, then, json.loads(takes.PLACES.read_text(encoding="utf-8"))["places"], (old or {}).get("places")) if then else {"scenes": {}, "near": [], "video": ["no se encuentra la versión anterior"], "gone": []}
     return {**d, "commit": m.get("commit"), "takes": bool(t), "engine": t.get("engine") == takes.engine_key(), "form": t.get("form") == takes.FORM}
 
 
 def tell(s: dict) -> str:
-    L = [f"  {k}: ha cambiado {v}" for k, v in s["scenes"].items()] + ([f"  escenas que ya no están: {', '.join(s['gone'])}"] if s["gone"] else []) + ([f"  de todo el vídeo: {', '.join(s['video'])}"] if s["video"] else [])
+    L = [f"  {k}: ha cambiado {v}" for k, v in s["scenes"].items()] + ([f"  y se miran, porque comparten cosas con esos sitios: {', '.join(s['near'])}"] if s.get("near") else []) + ([f"  escenas que ya no están: {', '.join(s['gone'])}"] if s["gone"] else []) + ([f"  de todo el vídeo: {', '.join(s['video'])}"] if s["video"] else [])
     how = ("no hay planos guardados de la vez anterior (o se guardaron de otra forma): esta vez se dibuja entero y la próxima ya no" if not (s["takes"] and s["form"]) else "se dibujan esas escenas y se aprovecha el resto" if s["engine"] else
            "el motor ha cambiado desde entonces: se mira plano a plano cuáles se ven distintos y se dibujan esos (unos minutos más); con --solo, únicamente lo que digas")
     return "\n".join(["cambios desde el último render:", *(L or ["  ninguno en el guion ni en sus sitios"]), how])

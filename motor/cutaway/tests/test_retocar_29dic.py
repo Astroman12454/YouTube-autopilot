@@ -17,11 +17,18 @@ PLACES = [{"name": f"q{i}", "wall": f"w{i}", "props": [["sofa", 0, 0]]} for i in
 
 
 def test_dice_que_escenas_han_cambiado_y_por_que():
-    a, b = episode(), episode(); assert R.compare(a, b, PLACES, PLACES) == {"scenes": {}, "video": [], "gone": []}
+    a, b = episode(), episode(); assert R.compare(a, b, PLACES, PLACES) == {"scenes": {}, "near": [], "video": [], "gone": []}
     a["scenes"][0]["narration"] = "otra"; a["scenes"][1]["visual"]["beats"][0]["pose"] = "sit"; a["title"] = "otro"; M = copy.deepcopy(PLACES); M[2]["props"][0][1] = 2; d = R.compare(a, b, M, PLACES)
     assert d["scenes"] == {"s1": "la voz", "s2": "lo que se ve", "s3": "el sitio q3"} and d["video"] == []   # el título no se dibuja
     a["music"] = "club"; a["scenes"].pop(); a["scenes"].append({"id": "s9", "visual": {}}); d = R.compare(a, b, M, PLACES); assert d["video"] == ["music"] and d["gone"] == ["s3"] and d["scenes"]["s9"] == "nueva"
     s = {**d, "takes": True, "form": True, "engine": True}; assert "s1: ha cambiado la voz" in R.tell(s) and "se aprovecha el resto" in R.tell(s) and "se mira plano a plano" in R.tell({**s, "engine": False}) and "se dibuja entero" in R.tell({**s, "takes": False})
+
+
+def test_de_la_misma_casa_solo_nombra_el_sitio_que_ha_cambiado():
+    """30-12-2026: una silla nueva en un sitio de «The wrong chair» y decía que habían cambiado los treinta y cinco; los demás solo se miran."""
+    P = [{"name": n, "wall": "w", "props": [["sofa", 0, 0]]} for n in ("wcone", "wctwo")]; e = {"scenes": [{"id": f"s{k}", "visual": {"bg": f"toon_{q['name']}"}} for k, q in enumerate(P, 1)]}; M = copy.deepcopy(P); M[1]["props"].append(["chair", 1, 0])
+    d = R.compare(e, e, M, P); assert d["scenes"] == {"s2": "el sitio wctwo"} and d["near"] == ["s1"]
+    assert "s2: ha cambiado el sitio wctwo" in R.tell({**d, "takes": True, "form": True, "engine": True}) and "comparten cosas con esos sitios: s1" in R.tell({**d, "takes": True, "form": True, "engine": True})
 
 
 def test_se_llama_por_su_nombre(tmp_path):
