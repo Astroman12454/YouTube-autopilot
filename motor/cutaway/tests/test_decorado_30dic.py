@@ -21,12 +21,12 @@ const require = createRequire(process.cwd() + "/package.json"), { build } = requ
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : k === "getImageData" ? (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const file = path.join(mkdtempSync(path.join(os.tmpdir(), "rig-")), "r.mjs");
-await build({ stdin: { contents: 'export {__rigTest as R, initPhysics, soot} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as St from "./Stage"; export * as Vw from "./View"; export { between2, handFaces, HAND_MOST, HAND_SHIFT } from "./Framing"; export * as Ri from "./Rise"; export {setNarrator} from "./Toon3D"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error",
+await build({ stdin: { contents: 'export {__rigTest as R, initPhysics, soot} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as St from "./Stage"; export * as Vw from "./View"; export { between2, handFaces, HAND_MOST, HAND_SHIFT } from "./Framing"; export * as Ri from "./Rise"; export {setNarrator} from "./Toon3D"; export * as Cl from "./Clutch"; export { nobodyHolds, BEAT } from "./KitSets"; export { VOICE } from "./Natural"; export { armShot } from "./Gestures"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
-const { R, initPhysics, setUpgrades, St, Vw, THREE, soot, between2, handFaces, HAND_MOST, HAND_SHIFT, Ri } = await import(pathToFileURL(file).href);
+const { R, initPhysics, setUpgrades, St, Vw, THREE, soot, between2, handFaces, HAND_MOST, HAND_SHIFT, Ri, Cl, nobodyHolds, BEAT, VOICE, armShot } = await import(pathToFileURL(file).href);
 await initPhysics(); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look", "clean_frame"]);
 const out = {}, site = (n) => { const b = R.SETS["toon_" + n](); b.s.updateMatrixWorld(true); return { b, put: [...St.STAGED.put], theme: St.STAGED.theme, turn: St.STAGED.turn }; };
-const kin = (b, kind) => b.s.children.filter((o) => o.userData.pieza === kind), box = (o) => new THREE.Box3().setFromObject(o); void [soot, Vw, kin, box];
+const kin = (b, kind) => b.s.children.filter((o) => o.userData.pieza === kind), box = (o) => new THREE.Box3().setFromObject(o); void [soot, Vw, kin, box, Cl, nobodyHolds, BEAT, VOICE, armShot];
 """ + code + "\nconsole.log(JSON.stringify(out));"], cwd=RENDER, capture_output=True, text=True)
     assert p.returncode == 0, p.stderr[-2500:]
     return json.loads(p.stdout.strip().splitlines()[-1])

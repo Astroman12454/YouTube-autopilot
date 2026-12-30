@@ -92,7 +92,7 @@ export function ideaStage(k: O, g: O, o: O) {
 }
 /** LA GENTE DEL GENTÍO, DIBUJADA COMO EL REPARTO (30-12-2026: los «cuarenta y siete primos» eran bolas con dos ojos y un cajón por cuerpo, detrás de Earl). Solo se monta a quien se le ve en el plano; los `FULL` primeros,
  *  de delante atrás, son personas enteras (`folk:N`), cada una con lo suyo —saluda, aplaude, se ríe, canta— y a su ritmo; al callarse (`quiet`) se quedan mirando. Los de más atrás, que apenas asoman, siguen siendo sencillos. */
-const FULL = 26, CHEERS = [["wave", "happy"], ["cheer", "happy"], ["clap", "happy"], ["laugh", "happy"], ["stand", "happy"], ["cheer", "love"], ["wave", "smug"], ["clap", "love"]];
+const FULL = 26, CHEERS = [["wave", "happy"], ["cheer", "happy"], ["clap", "happy"], ["laugh", "happy"], ["stand", "happy"], ["cheer", "neutral"], ["wave", "smug"], ["clap", "neutral"]];   // sin corazones en los ojos: a uno de cada cuatro le salían, y en una despedida no pintan nada (30-12-2026)
 function person(A: O, k: O, g: O, n: number, x: number, y: number, z: number, o: O): O | null {
   const [pose, mood] = CHEERS[Math.floor(rnd(n + 3) * CHEERS.length)], hush = o.quiet !== undefined ? [{ t: 0, pose, mood }, { t: o.quiet, pose: "stand", mood: String(o.hush ?? "shock") }] : undefined, q = k.group(x, y, z, g); q.rotation.y = (o.face ? 0 : PI) + 0.5 * (rnd(n + 11) - 0.5);
   const e = A.setActor(k, `folk:${n}`, { pose, mood, fx: 0.1 + 0.8 * rnd(n + 5), rate: 0.86 + 0.3 * rnd(n + 7), seq: hush, ...(o.tan ? { dress: { tan: true } } : {}) }); if (!e) { (g as any).remove(q); return null; }

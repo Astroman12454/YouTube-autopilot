@@ -85,7 +85,7 @@ import { heap } from "./Heaps";
 import { heldPaper, paperMesh, PAPERS, type Paper } from "./Papers";
 import { phoneInHand } from "./PhoneHand";
 import { still } from "./Beast";
-import { lowerSeats, seatedSteps, SEAT_ACTS } from "./SitFit";
+import { lowerSeats, seatedSteps, SEAT_ACTS } from "./SitFit"; import { already, clutch, looseIn, unheldIn } from "./Clutch";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -311,7 +311,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     const Z = kind === "neon" && p.indoor && !ry && z - z0 < 0.32 ? z0 + 0.3 : z;   // colgado de la pared, no dentro de ella (salía a rayas)
     const n0 = k.s?.children?.length ?? 0;
     withFaceLife(k, Math.round(x * 7 + z * 13), () => f(A, k, X, Z, ry ?? 0, o ?? {}), BEAT);
-    if (k.s?.children) { const objs = k.s.children.slice(n0); (objs as O[]).forEach((q) => { q.userData.pieza = kind; if (has("cine_look")) padPiece(kind, q as never); const po = pr[4] as O | undefined; if (kind === "actor" && po?.who) q.userData.quien = String(po.who); /* solo para el ensayo */ if (po?.near !== undefined) { q.userData.of = po.of; q.userData.who = po.who; }
+    if (k.s?.children) { const objs = k.s.children.slice(n0); (objs as O[]).forEach((q) => { q.userData.pieza = kind; if (has("cine_look")) padPiece(kind, q as never); const po = pr[4] as O | undefined; if (kind === "actor" && po?.who) q.userData.quien = String(po.who); /* solo para el ensayo */ if (po?.free) q.userData.free = true; /* flota porque sí (Clutch.ts) */ if (po?.near !== undefined) { q.userData.of = po.of; q.userData.who = po.who; }
         if (byHand && kind !== "actor" && kind !== "plano" && !q.userData.loose) { const B = new A.THREE.Box3().setFromObject(q), w = B.isEmpty() ? 99 : B.max.x - B.min.x, d = B.max.z - B.min.z; if (w < 0.9 && d < 0.9 || d < 0.16 && w < 3 && B.max.y - B.min.y < 0.95) q.userData.loose = true; } });   /* `loose`: lo pequeño y los letreros planos se funden cada uno por su lado; con el resto del sitio, al bajar el rótulo de una boca se quedaba atrás el bloque rojo (Framing.chinsFree) */   /* con lo que es, para los cortes (Named.starsOf) */ made.push({ pr, x: X, objs }); }
   }
   if (sight) {   // nada delante de un cartel: si algo lo tapa, se monta otra vez con esa pieza a un lado
@@ -331,6 +331,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   if (!p.indoor && k.s && has("cel_look")) { const text = `${p.name} ${p.desc ?? ""}`; k.s.userData.vida = streetLife(A, k, p as unknown as { name: string; desc?: string; life?: boolean }, text, surfaceOf(text, false, hex(p.ground, 0x7cc95a), p.floor ? hex(p.floor, 0x9a9a9e) : undefined), spotSeed(p.name) % 9973, { pos: cam?.pos, stand: cam?.stand ?? 0.8 }, A.baseCam ? A.baseCam(name) : undefined); }   // coches al fondo, mariposas, ardilla, luciérnagas y globo (25-12-2026)
   if (SNOWY && k.s) snowCaps(k);   // coches, bancos, vallas, letreros y árboles también con nieve
   if (byHand && has("clean_frame") && k.s) { const keep = { ...BEAT }, say = { ...VOICE }; lowerSeats(k.s, (u) => { Object.assign(BEAT, { bt: u, on: false, marks: [], open: 0 }); Object.assign(VOICE, { now: u, start: 0, list: null, turns: null }) /* sin voz: el mismo mueble lo monte la máquina que lo monte */; k.ups.forEach((f: (t: number) => void) => f(u)); }); Object.assign(BEAT, keep); Object.assign(VOICE, say); }   // el sofá, a la altura de quien se sienta (SitFit.ts)
+  if (byHand && has("clean_frame") && k.s) inHands(k);   // lo que alguien tiene delante, en sus manos (Clutch.ts)
   if (k.s?.children) listPieces(A, k);
   if (k.s) k.s.userData.desc = p.desc ?? "";   // para lo que asoma por delante (Fore.ts)
   return A.camera(k, name);
@@ -629,6 +630,19 @@ const LOOSE = new Set(["lie", "faint", "fall", "dead", "sleep", "jump", "hang", 
 function put(A: O, k: O, p: O, who: string, o: O, s = 1, x = 0, y = 0, z = 0, ry = 0): { q: O; e: { root: O; run: (t: number) => void } } | null {
   if (!A.setActor || !k.s) return null; const q = k.group(x, y, z, p); q.rotation.y = ry; q.scale.setScalar(s); const e = A.setActor(k, who, o); if (!e) return null; e.root.removeFromParent(); q.add(e.root); e.run(0); k.ups.push((t: number) => e.run(t)); return { q, e };
 }
+/** LO QUE TIENE DELANTE, EN SUS MANOS (30-12-2026): después de los gestos, las manos van a lo que está suelto en el aire en brazos de alguien (Clutch.ts). */
+function inHands(k: O): void {
+  const cast: O[] = []; (k.s.children as O[]).forEach((g) => { if (g.userData.pieza === "actor") g.traverse((q: O) => { if (q.userData.celActor && q.userData.arms) cast.push(q); }); }); if (!cast.length) return;
+  const ups = [...k.ups] as ((t: number) => void)[], loose: ReturnType<typeof looseIn> = []; let has = new Set<string>();
+  asAt((at) => { const go = (u: number) => { at(u); ups.forEach((f) => f(u)); }; for (const u of [0.3, 1.4, 2.8]) { go(u); for (const q of looseIn(k.s)) if (!loose.some((v) => v.g === q.g)) loose.push(q); } if (loose.length) has = already(k.s, cast, loose, go); });   // en tres momentos: lo que llega volando también cuenta
+  if (!loose.length) return; k.s.userData.inHands = { cast, loose }; k.ups.push((t: number) => clutch(cast, loose, t, has)); }
+/** Monta un momento del plano sin voz ni palabras marcadas (igual en todas las máquinas) y lo deja todo como estaba. */
+function asAt<T>(f: (at: (u: number) => void) => T): T { const keep = { ...BEAT }, say = { ...VOICE }; try { return f((u) => { Object.assign(BEAT, { bt: u, on: false, marks: [], open: 0 }); Object.assign(VOICE, { now: u, start: 0, list: null, turns: null }); }); } finally { Object.assign(BEAT, keep); Object.assign(VOICE, say); } }
+/** Control de los sitios (check_sets): lo que flota pegado a alguien sin que nadie lo toque, a los 0,9 y a los 2,4 s. */
+export function nobodyHolds(b: O): string {
+  const h = b.s?.userData?.inHands, ups = b.ups as ((t: number) => void)[] | undefined; if (!h || !ups) return ""; let bad: [string, string, number][] | null = null;
+  asAt((at) => { for (const u of [0.9, 2.4]) { at(u); ups.forEach((f) => f(u)); const now = unheldIn(b.s, h.cast, h.loose); bad = bad === null ? now : (bad as [string, string, number][]).filter(([w]) => now.some(([v]) => v === w)); } });
+  return ((bad ?? []) as [string, string, number][]).map(([what, who, d]) => `«${what}» flota al lado de «${who}» y nadie lo coge (la mano más cercana, a ${Math.round(d * 100)} cm): acércaselo, dale el gesto \`hug\`, \`cradle\` o \`give\`, pon \`paw\` en el actor, apóyalo en algo o, si tiene que flotar, "free": true en la pieza`).join("; "); }
 const isGo = (s?: O | null) => s?.pose === "walk" || s?.pose === "run", isFall = (s?: O | null) => !!spillKind(asSpill((s ?? {}) as { pose?: string; spill?: string }));
 /** LA ACTUACIÓN DE QUIEN HACE DE PIEZA (26-12-2026, recreaciones con planos de cuatro segundos en los que pasan varias cosas): `seq` = [{t, pose, mood, prop, take, hat, talk, to: [x, z], ry, y, T}…], en segundos desde
  *  que entra el plano. Cada paso sale del gesto anterior; con `to` va andando hasta ese punto (pisando de verdad: `dist`), y `y` lo sube o lo baja (una cama que bota, un agujero). */
