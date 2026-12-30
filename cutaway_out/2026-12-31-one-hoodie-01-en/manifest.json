@@ -1,0 +1,124 @@
+{
+  "episode_id": "2026-12-31-one-hoodie-01-en",
+  "title": "What If Your Girlfriend Borrowed One Hoodie?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 51.77,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 4.1
+    },
+    {
+      "id": "s02",
+      "start_s": 4.1,
+      "seconds": 1.73
+    },
+    {
+      "id": "s03",
+      "start_s": 5.83,
+      "seconds": 3.47
+    },
+    {
+      "id": "s04",
+      "start_s": 9.3,
+      "seconds": 4.13
+    },
+    {
+      "id": "s05",
+      "start_s": 13.43,
+      "seconds": 4.73
+    },
+    {
+      "id": "s06",
+      "start_s": 18.17,
+      "seconds": 4.87
+    },
+    {
+      "id": "s07",
+      "start_s": 23.03,
+      "seconds": 4.6
+    },
+    {
+      "id": "s08",
+      "start_s": 27.63,
+      "seconds": 4.67
+    },
+    {
+      "id": "s09",
+      "start_s": 32.3,
+      "seconds": 3.3
+    },
+    {
+      "id": "s10",
+      "start_s": 35.6,
+      "seconds": 3.63
+    },
+    {
+      "id": "s11",
+      "start_s": 39.23,
+      "seconds": 4.53
+    },
+    {
+      "id": "s12",
+      "start_s": 43.77,
+      "seconds": 2.2
+    },
+    {
+      "id": "s13",
+      "start_s": 45.97,
+      "seconds": 5.8
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: quemado % 67 (bien: 0–24) de 4.0 a 6.0 s",
+      "color: color 8 (bien: 12–99) de 16.0 a 18.0 s",
+      "ensayo: hero#17, con la cara cortada 0.6 s desde 36.7 s «I'm looking»"
+    ],
+    "motion": {
+      "any_moving_pct": 94.6,
+      "local_moving_pct": 92.1,
+      "dead_pct": 5.4,
+      "longest_dead_s": 0.43,
+      "moving_area_pct": 15.4,
+      "composition_change_s": 2.16,
+      "hard_cuts": 8
+    },
+    "color": {
+      "claridad": 52.8,
+      "contraste": 20.1,
+      "negro %": 2.6,
+      "quemado %": 0.4,
+      "color": 26.9,
+      "sombra": 12.0
+    },
+    "duration_s": 51.77,
+    "lufs": -14.1,
+    "size_mb": 41.5,
+    "flashes": [],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 58,
+    "draw_s": 51.8,
+    "keep_s": 0.0
+  },
+  "commit": "14934d604733d766d70ef0573b368f91630a909b",
+  "audio_sync": {
+    "cuts": 12,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 57
+  }
+}

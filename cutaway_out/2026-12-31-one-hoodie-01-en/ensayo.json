@@ -1,0 +1,43 @@
+{
+ "camera": {
+  "frames": 1553,
+  "still_pct": 3.4,
+  "longest_still_s": 0.53,
+  "longest_still_at": 1537,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.72
+ },
+ "bodies": [],
+ "faces": [
+  [
+   1101,
+   17,
+   "hero#17",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    183,
+    "Buffer",
+    "Buffer",
+    1
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: hero#17, con la cara cortada 0.6 s desde 36.7 s «I'm looking»"
+ ]
+}
