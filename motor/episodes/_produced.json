@@ -2435,7 +2435,17 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-30T19:27:52.000Z",
-        "publish_run": 52454111433
+        "publish_run": 52454111433,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "scheduled"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhjGiZPutlG/",
+          "tiktok": "https://www.tiktok.com/@roccotheraccon/video/7724802842061458727?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
+        }
       },
       "note": "Producción automática (GitHub) 20:30. QA superado (69.73 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
