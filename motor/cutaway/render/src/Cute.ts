@@ -1,0 +1,98 @@
+/** CUATRO PIEZAS QUE SE VEÍAN TOSCAS, REHECHAS (30-12-2026, repaso a tamaño real de los vídeos del 31-12): la cama vista desde arriba (las almohadas eran dos cristales azules y quedaban por encima de las cabezas), la manta de
+ *  las piernas (dos cajones a cuadros uno al lado del otro para «la misma manta»), el bebé (bolas con ojos) y los cachorros en brazos. Telas de verdad, con su caída y sus pliegues, y bebé y perros con el esqueleto del reparto:
+ *  parpadean, miran y se mueven. Metros; de frente es +z. */
+import * as THREE from "three";
+import { BEAT, when } from "./Beat";
+import { VIEW } from "./View";
+import { paint } from "./Pieces18";
+import { pipe, tint, turn } from "./Pieces7";
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type O = Record<string, any>;
+const PI = Math.PI, cl = (v: number) => Math.min(1, Math.max(0, v)), sm = (v: number) => { const u = cl(v); return u * u * (3 - 2 * u); };
+const num = (c: any, d: number) => (c === undefined ? d : typeof c === "string" ? parseInt(c.replace("#", ""), 16) : c), hex = (c: number) => `#${c.toString(16).padStart(6, "0")}`;
+
+/** Tela con su dibujo: el material de siempre (sombra de dibujo, línea) con una textura encima. */
+export function woven(A: O, color: number, draw?: (c: CanvasRenderingContext2D, w: number, h: number) => void, size: [number, number] = [512, 512]): THREE.Material {
+  const a = A.T(draw ? 0xffffff : color, 0) as THREE.MeshStandardMaterial, m = a.clone(); m.onBeforeCompile = a.onBeforeCompile; m.customProgramCacheKey = a.customProgramCacheKey; m.defines = { ...(a.defines ?? {}) }; m.userData = { ...a.userData }; m.side = THREE.DoubleSide;
+  if (draw) { const cv = document.createElement("canvas"); cv.width = size[0]; cv.height = size[1]; draw(cv.getContext("2d")!, size[0], size[1]); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; m.map = t; } return m;
+}
+/** Una sábana de puntos: `f(u, v)` da dónde cae cada uno (u de lado a lado, v de arriba abajo). */
+export function sheet(nx: number, ny: number, f: (u: number, v: number) => [number, number, number]): THREE.BufferGeometry {
+  const P: number[] = [], U: number[] = [], I: number[] = []; for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const u = i / nx, v = j / ny; P.push(...f(u, v)); U.push(u, 1 - v); if (i < nx && j < ny) { const a = j * (nx + 1) + i; I.push(a, a + nx + 1, a + 1, a + 1, a + nx + 1, a + nx + 2); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals(); return g;
+}
+/** Una arruga: trazo fino de punta a punta, del color de la tela y sin línea de tinta. */
+const crease = (L: number, c: number) => { const S = new THREE.Shape(); S.moveTo(-L / 2, 0); S.quadraticCurveTo(0, 0.034, L / 2, 0); S.quadraticCurveTo(0, 0.014, -L / 2, 0); const m = new THREE.Mesh(new THREE.ShapeGeometry(S, 10), new THREE.MeshBasicMaterial({ color: c, toneMapped: false })); m.userData.noInk = true; m.userData.plane = true; return m; };
+/** ALMOHADA: gorda por el centro, con las cuatro puntas y los lados metidos. */
+export function pillow(k: O, g: O, w: number, h: number, d: number, c: number, x: number, y: number, z: number) {
+  const f = (s: number) => (u: number, v: number): [number, number, number] => { const a = 2 * u - 1, b = 1 - 2 * v, X = (w / 2) * a * (1 - 0.07 * (1 - b * b)), Y = (h / 2) * b * (1 - 0.1 * (1 - a * a)), T = d * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(a), 3.4)), 0.55) * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(b), 3.4)), 0.55); return [s * X, Y, s * T]; };
+  const m = k.mesh(sheet(30, 20, f(1)), c, x, y, z, 0.012, g) as THREE.Mesh; m.castShadow = true; [[-0.36, 0.3, 0.62], [0.36, -0.28, -0.6], [0.36, 0.3, -0.62], [-0.36, -0.28, 0.6]].forEach(([a, b, r]) => { const q = crease(w * 0.17, tint(c, 0.8)); q.position.set(x + a * w, y + b * h, z + d * 0.72); q.rotation.z = r; (g as any).add(q); }); return m;
+}
+const GAUSS = (v: number, s: number) => Math.exp(-(v * v) / (2 * s * s));
+/** CAMA VISTA DESDE ARRIBA: cabecero de madera, colchón, una almohada debajo de cada cabeza, el embozo y la colcha de retales, con el bulto de quien duerme dentro. `c` color de la colcha; `floor`. */
+export function bedTop(A: O, k: O, g: O, o: O) {
+  const C = num(o.c, 0x3f6fc0), F = num(o.floor, 0x8a6a4a), WOOD = num(o.wood, 0x8a5530), S = (VIEW.cast.length ? VIEW.cast : [[0, 0]]).map(([x]) => x - (g.position?.x ?? 0)).filter((x) => Math.abs(x) < 1.1), who = S.length ? S : [0];
+  // pared y rodapié por encima del cabecero, suelo a los lados y alfombra
+  k.box(9, 9, 0.05, F, 0, -1.6, -0.66, 0, g); for (let i = 0; i < 12; i++) paint(k.box(9, 0.02, 0.006, tint(F, 0.84), 0, -5.4 + i * 0.7, -0.632, 0, g)); k.box(3.3, 3.2, 0.04, 0xb84a4a, 0, -0.7, -0.625, 0.04, g); k.box(3.05, 2.95, 0.045, 0xe8c890, 0, -0.7, -0.624, 0.04, g);
+  k.box(9, 4, 0.08, num(o.wall, 0x7f8fc4), 0, 4.62, -0.62, 0, g); k.box(9, 0.13, 0.12, 0xf4ecdc, 0, 2.66, -0.58, 0.02, g);
+  // cabecero de barrotes con remates
+  k.box(2.7, 0.2, 0.34, WOOD, 0, 2.28, -0.3, 0.07, g); k.box(2.5, 0.1, 0.24, tint(WOOD, 1.16), 0, 2.15, -0.32, 0.04, g); [-1.32, 1.32].forEach((x) => { k.cyl(0.13, 0.13, 0.5, WOOD, x, 2.26, -0.26, g, 26); k.ball(0.14, tint(WOOD, 1.2), x, 2.52, -0.24, g).scale.y = 0.8; });
+  k.box(2.44, 3.3, 0.32, 0xfaf6ee, 0, 0.5, -0.44, 0.12, g); paint(k.box(2.3, 0.02, 0.006, 0xd9d2c4, 0, 1.94, -0.275, 0, g));
+  const pw = who.length > 1 ? 1.02 : 1.36; who.forEach((x, i) => { const X = who.length > 1 ? Math.sign(x || (i ? 1 : -1)) * 0.56 : x * 0.6; pillow(k, g, pw + 0.05, 0.86, 0.15, tint(C, 1.5), X, 1.5, -0.25, ); pillow(k, g, pw, 0.8, 0.17, 0xffffff, X, 1.47, -0.18); });
+  // la colcha: el bulto del cuerpo, las piernas y las arrugas; embozo blanco doblado por arriba
+  const lump = (x: number, y: number) => Math.max(...who.map((a) => 0.36 * GAUSS(x - a, 0.33) * sm((1.0 - y) / 0.26) * (0.62 + 0.38 * sm((y + 1.5) / 1.2)))), fold = (x: number, y: number) => 0.016 * Math.sin(x * 9 + y * 3.1) * Math.sin(y * 5.3 - x * 2) + 0.012 * Math.sin(x * 17 - y * 7);
+  const W = 2.62, y0 = 0.86, y1 = -2.3, top = (x: number) => y0 + 0.02 * Math.sin(x * 6 + 0.7) + Math.max(...who.map((a) => 0.05 * GAUSS(x - a, 0.3))), Z = 0.17;
+  const zAt = (x: number, y: number) => Z + lump(x, y) + fold(x, y) - 0.42 * Math.pow(cl((Math.abs(x) - 1.12) / 0.19), 2);
+  const N = 6, draw = (c: CanvasRenderingContext2D, w: number, h: number) => { const q = w / N, rows = Math.round(h / q), T = [C, tint(C, 1.22), tint(C, 0.84), 0xf2e2b8, tint(C, 1.08), 0xe88a6a]; for (let j = 0; j < rows; j++) for (let i = 0; i < N; i++) { const n = (i * 2 + j * 3) % 6; c.fillStyle = hex(T[n]); c.fillRect(i * q, j * q, q + 1, q + 1); c.save(); c.translate((i + 0.5) * q, (j + 0.5) * q); c.fillStyle = hex(T[(n + 1) % 6]); if ((i + j) % 2) { c.rotate(PI / 4); c.fillRect(-q * 0.2, -q * 0.2, q * 0.4, q * 0.4); } else { c.beginPath(); for (let a = 0; a < 10; a++) { const r = a % 2 ? q * 0.13 : q * 0.29, b = (a * PI) / 5 - PI / 2; c.lineTo(r * Math.cos(b), r * Math.sin(b)); } c.fill(); } c.restore(); }
+    c.strokeStyle = "rgba(255,255,255,.6)"; c.lineWidth = Math.max(2, w * 0.004); c.setLineDash([w * 0.018, w * 0.014]); for (let i = 1; i < N; i++) { c.beginPath(); c.moveTo(i * q + q * 0.06, 0); c.lineTo(i * q + q * 0.06, h); c.stroke(); } for (let j = 1; j < rows; j++) { c.beginPath(); c.moveTo(0, j * q + q * 0.06); c.lineTo(w, j * q + q * 0.06); c.stroke(); } };
+  const put = (m: THREE.Mesh) => { m.castShadow = true; m.receiveShadow = true; (g as any).add(m); return m; }; put(new THREE.Mesh(sheet(64, 72, (u, v) => { const x = (u - 0.5) * W, t = top(x) - 0.14, y = t + (y1 - t) * v; return [x, y, zAt(x, y)]; }), woven(A, C, draw, [768, 896])));
+  put(new THREE.Mesh(sheet(64, 14, (u, v) => { const x = (u - 0.5) * (W + 0.01), t = top(x), y = t + 0.03 - 0.34 * v + (v > 0.9 ? 0.012 * Math.sin(x * 21) : 0), r = Math.sin(Math.min(1, v * 2.4) * PI * 0.5); return [x, y - 0.02 * Math.sin(x * 4), zAt(x, y) + 0.012 + 0.05 * r * (1 - 0.45 * v)]; }), woven(A, 0xffffff)));
+}
+/** Quién comparte la misma manta: las del mismo color, pegadas y sin hora distinta, son UNA. */
+const share = (x: number, z: number, o: O) => { const L = (VIEW.props as [string, number, number, number?, O?][]).filter((q) => q[0] === "lap_blanket" && String(q[4]?.c) === String(o.c) && q[4]?.at === o.at && Math.abs(q[2] - z) < 0.2).map((q) => q[1]).sort((a, b) => a - b); let G = [x]; for (let i = 0; i < 6; i++) G = [...new Set([...G, ...L.filter((v) => G.some((w) => Math.abs(w - v) < 1.05))])]; return G.sort((a, b) => a - b); };
+/** LA MANTA DE CUADROS SOBRE LAS PIERNAS: cae por las rodillas con sus pliegues y sus flecos; entre dos que se sientan juntos con la misma, una sola. `at`: se la echan encima en ese momento. `c` color. */
+export function lapBlanket(A: O, k: O, g: O, x: number, z: number, o: O) {
+  const G = share(x, z, o); if (G.length > 1 && x !== G[0]) return; const C = num(o.c, 0xc84a4a), mid = (G[0] + G[G.length - 1]) / 2 - x, W = G[G.length - 1] - G[0] + 0.92, L = G.map((v) => v - x - mid), q = k.group(mid, 0, 0, g);
+  const plaid = (c: CanvasRenderingContext2D, w: number, h: number) => { c.fillStyle = hex(C); c.fillRect(0, 0, w, h); const s = h / 5; for (let i = -1; i < w / s + 1; i++) { c.fillStyle = "rgba(20,30,80,.42)"; c.fillRect(i * s, 0, s * 0.42, h); c.fillStyle = "rgba(255,240,200,.75)"; c.fillRect(i * s + s * 0.68, 0, s * 0.075, h); } for (let j = -1; j < 6; j++) { c.fillStyle = "rgba(20,30,80,.42)"; c.fillRect(0, j * s, w, s * 0.42); c.fillStyle = "rgba(255,240,200,.75)"; c.fillRect(0, j * s + s * 0.68, w, s * 0.075); } };
+  // de perfil: de la barriga a la rodilla casi llana, dobla en la rodilla y cae; más abajo, más pliegues
+  const knee = (X: number) => Math.max(...L.map((a) => Math.max(GAUSS(X - a - 0.12, 0.085), GAUSS(X - a + 0.12, 0.085)))), side = (X: number) => sm((Math.abs(X) - (W / 2 - 0.13)) / 0.13), hem = (X: number) => 0.205 + 0.018 * Math.sin(X * 11 + 1) + 0.05 * side(X), wave = (X: number) => Math.sin(X * 15.5 + 0.6) * 0.6 + Math.sin(X * 27) * 0.25;
+  const at = (u: number, v: number): [number, number, number] => { const X = (u - 0.5) * W, K = knee(X), s0 = side(X), flat = 0.46, yT = 0.7 + 0.045 * K - 0.12 * s0, zK = 0.6 + 0.03 * K - 0.04 * s0; if (v < flat) { const w = v / flat; return [X * (1 - 0.03 * w), yT + 0.025 * Math.sin(X * 8 + w * 5) * (1 - K) - 0.02 * w, -0.06 + (zK + 0.06) * w]; }
+    const w = (v - flat) / (1 - flat), b = sm(w / 0.24), y = yT - 0.02 - (yT - 0.02 - hem(X)) * (0.1 * b + 0.9 * w); return [X * (0.97 + 0.05 * w), y, zK + 0.035 * b + (0.012 + 0.05 * w) * wave(X) - 0.03 * w]; };
+  const m = new THREE.Mesh(sheet(Math.round(56 * W), 34, at), woven(A, C, plaid, [Math.round(512 * W), 640])); m.castShadow = m.receiveShadow = true; (q as any).add(m);
+  const n = Math.round(W * 17); for (let i = 0; i <= n; i++) { const [X, y, Z] = at(0.01 + 0.98 * (i / n), 1); const f = k.cyl(0.011, 0.007, 0.075, 0xfff0d0, X, y - 0.032, Z, q, 8); f.rotation.z = 0.16 * Math.sin(i * 2.3); }
+  k.ups.push(() => { const u = o.at === undefined ? 1 : cl((BEAT.bt - when(o.at)) / 0.28), a = 0.55 * (1 - sm(u)); q.visible = u > 0; q.position.y = 0.01 + a; q.rotation.x = 0.5 * (1 - sm(u)); q.scale.set(1 + 0.1 * Math.sin(u * PI), 1 - 0.12 * Math.sin(cl((u - 0.6) / 0.4) * PI), 1); });
+}
+const flatMat = (c: number) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
+/** OJOS GRANDES Y BRILLANTES, de cría: blanco (o no), iris, pupila y dos brillos, con párpado y parpadeo. Devuelve cómo moverlos. */
+function brightEyes(k: O, h: O, r: number, x: number, y: number, z: number, iris: number, white: boolean, seed: number) {
+  const E = [-1, 1].map((s) => { const e = k.group(s * x, y, z, h); e.rotation.y = s * 0.3; e.userData.ojo = true; if (white) k.ball(r, 0xffffff, 0, 0, 0, e).scale.set(0.92, 1.1, 0.42); const q = k.group(0, 0, 0, e); const ir = paint(k.ball(r * (white ? 0.68 : 1), iris, 0, 0, white ? r * 0.24 : 0, q)); ir.scale.set(0.95, 1.1, 0.42); if (white) paint(k.ball(r * 0.42, 0x16141a, 0, 0, r * 0.42, q)).scale.set(0.95, 1.1, 0.4);
+    [[-0.26, 0.34, 0.24], [0.24, -0.26, 0.12]].forEach(([a, b, c]) => { const m = new THREE.Mesh(new THREE.CircleGeometry(r * c, 16), flatMat(0xffffff)); m.position.set(a * r, b * r, r * (white ? 0.66 : 0.47)); m.userData.noInk = true; (q as any).add(m); }); return { e, q }; });
+  return (t: number, look = 0) => { const n = Math.floor((t + seed) / 2.6), u = (t + seed) / 2.6 - n, b = u > 0.94 && n % 4 !== 1 ? 0.12 : 1; E.forEach(({ e, q }) => { e.scale.y = b; q.position.x = look * r * 0.3; }); };
+}
+/** EL BEBÉ, sentado con las piernas estiradas: cabezón, mofletes, un rizo, pijama enterizo con botones; se ríe, manotea y parpadea. `skin`, `suit`. */
+export function babySit(k: O, g: O, y: number, o: O) {
+  const b = k.group(0, y, 0, g), S = num(o.skin, 0xc98f66), U = num(o.suit, 0xffe08a), D = tint(U, 0.86), blush = 0xf08a7a;
+  turn(k, b, [[0, 0], [0.115, 0.005], [0.15, 0.06], [0.145, 0.13], [0.105, 0.22], [0.07, 0.27], [0, 0.28]], U, 0, 0, 0, 30); [0.09, 0.15, 0.205].forEach((v, i) => k.ball(0.013, 0xffffff, 0, v, 0.147 - 0.016 * i * i, b));
+  [-1, 1].forEach((s) => { pipe(k, b, [[s * 0.07, 0.06, 0.04], [s * 0.115, 0.07, 0.15], [s * 0.13, 0.06, 0.22]], 0.056, U, 14, 0.012); const f = k.ball(0.066, U, s * 0.135, 0.075, 0.255, b); f.scale.set(0.9, 1.15, 0.72); const p = paint(k.ball(0.03, D, s * 0.135, 0.07, 0.297, b)); p.scale.set(1, 1.25, 0.3); [-0.022, 0, 0.022].forEach((q) => paint(k.ball(0.011, D, s * 0.135 + q, 0.118, 0.294, b)).scale.z = 0.4); });
+  const arms = [-1, 1].map((s) => { const a = k.group(s * 0.1, 0.215, 0.02, b); pipe(k, a, [[0, 0, 0], [s * 0.06, -0.045, 0.05], [s * 0.075, -0.07, 0.12]], 0.038, U, 12, 0.012); k.ball(0.041, S, s * 0.077, -0.073, 0.145, a); k.ball(0.016, S, s * 0.05, -0.05, 0.16, a); return a; });
+  const h = k.group(0, 0.255, 0.01, b); k.ball(0.175, S, 0, 0.16, 0, h).scale.set(1.08, 0.98, 0.98); [-1, 1].forEach((s) => { k.ball(0.036, S, s * 0.185, 0.14, -0.005, h).scale.set(0.6, 1, 0.8); paint(k.ball(0.062, S, s * 0.092, 0.095, 0.105, h)); const r = new THREE.Mesh(new THREE.CircleGeometry(0.026, 24), flatMat(blush)); r.position.set(s * 0.123, 0.098, 0.158); r.rotation.y = s * 0.55; r.userData.noInk = true; (h as any).add(r); const w = paint(k.box(0.05, 0.011, 0.012, 0x3a2418, s * 0.066, 0.243, 0.142, 0.005, h)); w.rotation.set(-0.35, s * 0.4, -s * 0.16); });
+  k.ball(0.022, tint(S, 0.94), 0, 0.128, 0.178, h); pipe(k, h, [[0, 0.325, 0.03], [0.018, 0.372, 0.045], [0.052, 0.375, 0.05], [0.055, 0.345, 0.055], [0.034, 0.342, 0.058]], 0.0125, 0x2a1c16, 22, 0.004);
+  const eyes = brightEyes(k, h, 0.044, 0.067, 0.172, 0.146, 0x5a3420, true, 0.4), M = k.group(0, 0.075, 0.166, h), sh = new THREE.Shape(); sh.moveTo(-0.044, 0.012); sh.quadraticCurveTo(0, 0.022, 0.044, 0.012); sh.quadraticCurveTo(0.036, -0.04, 0, -0.042); sh.quadraticCurveTo(-0.036, -0.04, -0.044, 0.012); const mm = new THREE.Mesh(new THREE.ShapeGeometry(sh, 14), flatMat(0x7a2026)); mm.userData.noInk = true; (M as any).add(mm); const tg = new THREE.Mesh(new THREE.CircleGeometry(0.02, 18), flatMat(0xf07a84)); tg.position.set(0, -0.026, 0.002); tg.scale.set(1.15, 0.7, 1); tg.userData.noInk = true; (M as any).add(tg);
+  k.ups.push((t: number) => { const gig = Math.max(0, Math.sin(t * 0.9 + 0.6)); eyes(t, Math.sin(t * 0.7) > 0.3 ? 0.8 : Math.sin(t * 0.7) < -0.5 ? -0.8 : 0); h.rotation.z = 0.1 * Math.sin(t * 2.1); h.rotation.x = -0.06 * gig * Math.abs(Math.sin(t * 9)); M.scale.set(1, 0.8 + 0.35 * gig * Math.abs(Math.sin(t * 9)), 1); b.position.y = y + 0.01 * gig * Math.abs(Math.sin(t * 9)); arms.forEach((a, i) => { a.rotation.x = -0.35 * gig * (0.5 + 0.5 * Math.sin(t * 11 + i * 1.6)) - 0.1; a.rotation.z = (i ? -1 : 1) * -0.25 * gig; }); });
+}
+/** UNO O DOS CACHORROS EN BRAZOS: orejas caídas, ojazos, lengua fuera, las patas de delante por encima del brazo y el rabo a toda marcha. `n`; `c` colores; `asleep` dormidos. */
+export function pupsInArms(k: O, g: O, o: O) {
+  const n = o.n ?? 1, Y = VIEW.props.some((w) => (w as O)[0] === "lap_blanket") ? 0.93 - (o.y ?? 1) : -0.17 /* en brazos; en el sofá, sentado encima de la manta */, C = ((o.c ?? ["#efbf72", "#8a5a3a", "#f6f1e6"]) as unknown[]).map((c) => num(c, 0xefbf72)), CREAM = 0xfff4e0;
+  for (let i = 0; i < n; i++) {
+    const s0 = i % 2 ? 1 : -1, q = k.group((i - (n - 1) / 2) * 0.42, Y, 0, g), c = C[i % C.length], E = tint(c, 0.7); const SZ = (Y === -0.17 ? 0.96 : 0.8) * (o.s ?? 1); q.scale.setScalar(SZ); q.rotation.y = n > 1 ? -0.16 * s0 : 0.12;
+    turn(k, q, [[0, -0.2], [0.1, -0.195], [0.15, -0.12], [0.152, -0.02], [0.125, 0.09], [0.09, 0.17], [0, 0.18]], c, 0, 0, 0, 28).scale.z = 0.9; const bib = paint(k.ball(0.105, CREAM, 0, -0.03, 0.062, q)); bib.scale.set(0.92, 1.3, 0.75);
+    [-1, 1].forEach((d) => { const a = k.group(d * 0.088, 0.045, 0.08, q); pipe(k, a, [[0, 0, 0], [d * 0.012, -0.03, 0.07], [d * 0.014, -0.09, 0.1]], 0.036, c, 12, 0.01); k.ball(0.046, CREAM, d * 0.014, -0.108, 0.108, a).scale.set(1, 0.86, 1.1); const f = k.ball(0.055, CREAM, d * 0.098, -0.2, 0.1, q); f.scale.set(0.95, 0.8, 1.25); k.ball(0.075, c, d * 0.1, -0.16, 0.035, q); });
+    const col = k.mesh(new THREE.TorusGeometry(0.098, 0.019, 10, 30), i % 2 ? 0xf2b83a : 0x3a7fd0, 0, 0.13, 0.008, 0.01, q); col.rotation.x = PI / 2 - 0.12; k.ball(0.024, 0xffd23a, 0, 0.1, 0.112, q);
+    const tail = k.group(s0 * 0.11, -0.15, -0.05, q); pipe(k, tail, [[0, 0, 0], [s0 * 0.07, 0.03, 0], [s0 * 0.11, 0.1, 0]], 0.024, c, 12, 0.008); k.ball(0.027, CREAM, s0 * 0.112, 0.112, 0, tail);
+    const h = k.group(0, 0.2, 0.03, q); k.ball(0.172, c, 0, 0.09, 0, h).scale.set(1.08, 0.96, 0.95); const bl = paint(k.ball(0.07, CREAM, 0, 0.17, 0.085, h)); bl.scale.set(0.5, 1.15, 0.9); const sn = k.group(0, 0.03, 0.135, h); [-1, 1].forEach((d) => k.ball(0.062, CREAM, d * 0.034, 0, 0, sn).scale.set(1.05, 0.88, 0.95)); k.ball(0.034, 0x1d1b22, 0, 0.034, 0.052, sn).scale.set(1.25, 0.85, 0.8); const gl = new THREE.Mesh(new THREE.CircleGeometry(0.008, 12), flatMat(0xffffff)); gl.position.set(-0.012, 0.045, 0.081); gl.userData.noInk = true; (sn as any).add(gl);
+    const L = k.group(0, -0.035, 0.04, sn), t1 = k.ball(0.032, 0xf2788c, 0, -0.02, 0, L); t1.scale.set(0.95, 1.5, 0.42); const ears = [-1, 1].map((d) => { const e = k.group(d * 0.145, 0.185, 0.0, h), m = k.ball(0.074, E, d * 0.028, -0.085, 0.012, e); m.scale.set(0.5, 1.5, 0.92); return e; }), eyes = brightEyes(k, h, 0.036, 0.076, 0.108, 0.146, 0x1a171e, false, i * 1.1);
+    const shut = [-1, 1].map((d) => { const m = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.006, 6, 18, PI), flatMat(0x1d1b22)); m.position.set(d * 0.076, 0.112, 0.162); m.rotation.set(0, d * 0.35, PI); m.userData.noInk = true; m.visible = !!o.asleep; (h as any).add(m); return m; }); void shut; if (o.asleep) { L.visible = false; h.rotation.z = 0.4 * s0; }
+    k.ups.push((t: number) => { if (o.asleep) { eyes(0); (h.children as O[]).forEach((v) => { if (v.userData.ojo) v.visible = false; }); q.scale.y = SZ * (1 + 0.02 * Math.sin(t * 2.2)); return; } const T = t + i * 0.9, w = Math.floor(T / 1.4), u = sm((T / 1.4 - w) / 0.14), A = (j: number) => [0.16, -0.14, 0.05, -0.2, 0.1][((j % 5) + 5) % 5], tl = A(w - 1) * (1 - u) + A(w) * u; h.rotation.z = tl; h.rotation.y = -tl * 1.2; h.rotation.x = 0.03 * Math.sin(T * 12); L.scale.y = 1 + 0.16 * Math.sin(T * 12); eyes(T); ears.forEach((e, j) => { e.rotation.z = (j ? 1 : -1) * 0.12 - tl * 0.8 + 0.03 * Math.sin(T * 12); }); tail.rotation.z = 0.55 * Math.sin(T * 17); q.position.y = Y + 0.006 * Math.abs(Math.sin(T * 12)); });
+  }
+}

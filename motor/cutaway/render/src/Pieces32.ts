@@ -98,11 +98,6 @@ export function blackOut(k: O, g: O, o: O) {   // no es negro liso: la pared de 
     for (let j = 0; j < 12; j++) { const v = new THREE.Mesh(new THREE.PlaneGeometry(0.022, 0.44), flat(0x282245)); v.position.set(-4.6 + j * 0.8 + (i % 2) * 0.4, y + 0.22, 0.004); v.userData.noInk = true; g.add(v); if ((i * 5 + j * 3) % 7 === 0) { const b = new THREE.Mesh(new THREE.PlaneGeometry(0.76, 0.4), flat(0x413969)); b.position.set(-4.2 + j * 0.8 + (i % 2) * 0.4, y + 0.22, 0.002); b.userData.noInk = true; g.add(b); } } }
   void k; void o; void turn; void STEEL;
 }
-/** CAMA DE DOS VISTA DESDE ARRIBA: va de pie detrás de los actores (de frente, con las cabezas en las almohadas) y la colcha les tapa hasta el pecho. Se pone con `y: 1.2` para que no se vea el suelo; los actores, a la misma altura, en x ±0,48. */
-export function bedTop(k: O, g: O, o: O) {
-  const C = num(o.c, 0x3a5f9a), F = num(o.floor, 0x8a6a4a); k.box(9, 9, 0.05, F, 0, 1.2, -0.62, 0, g); for (let i = 0; i < 12; i++) paint(k.box(9, 0.02, 0.006, tint(F, 0.84), 0, -2.6 + i * 0.7, -0.592, 0, g)); k.box(3.2, 3.6, 0.04, 0xb84a4a, 0, 0.3, -0.585, 0.04, g); k.box(2.5, 0.22, 0.6, 0x7a4a2a, 0, 2.42, -0.3, 0.05, g); k.box(2.35, 3.0, 0.3, WHITE, 0, 0.88, -0.42, 0.1, g); [-0.52, 0.52].forEach((x) => { k.box(0.92, 0.56, 0.2, 0xf4f8ff, x, 1.82, -0.2, 0.1, g); });
-  k.box(2.5, 1.85, 0.16, C, 0, -0.14, 0.36, 0.08, g); k.box(2.52, 0.28, 0.18, tint(C, 1.5), 0, 0.74, 0.37, 0.07, g); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const m = paint(k.box(0.2, 0.2, 0.006, tint(C, 1.22), -0.8 + i * 0.8, 0.36 - j * 0.55, 0.445, 0, g)); m.rotation.z = PI / 4; }
-}
 /** MÓVIL EN MINIATURA con la foto del perro, de pie en su atril (la cuenta falsa, invitada a cenar). */
 export function phoneGuest(k: O, g: O, o: O) { const q = k.group(0, 0, 0, g); q.scale.setScalar(o.s ?? 0.36); dmPhone(k, q, { big: 1, name: "@HOT_STRANGER", of: "dog" }); }
 /** MÓVIL APOYADO EN EL SUELO delante del perro: se ve por detrás, con la luz de la pantalla subiéndole a la cara. */

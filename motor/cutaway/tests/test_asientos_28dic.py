@@ -92,5 +92,5 @@ def test_el_ensayo_ve_las_piernas_dentro_de_un_mueble_puesto_a_mano():
 
 
 def test_se_ajusta_una_vez_por_plano_y_antes_de_encuadrar():
-    t = src("Toon3D.tsx"); assert "seatThem(b.s, T, at); const M = move" in t and "sitPass(e.root, sf, w)" in t
+    t = src("Toon3D.tsx"); assert "seatThem(b.s, T, at); const D: number[] = [], all = move" in t and "sitPass(e.root, sf, w)" in t
     k = src("KitSets.ts"); assert k.index("lowerSeats(k.s,") < k.index("if (k.s?.children) listPieces(A, k);") and "Object.assign(BEAT, keep)" in k

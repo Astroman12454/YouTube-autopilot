@@ -7,6 +7,8 @@ import { key } from "./Pieces24";
 import { rnd } from "./Pieces4";
 import { rod, tint } from "./Pieces7";
 import { inked } from "./Props28";
+import { has } from "./upgrades";
+import { inView } from "./View";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -63,9 +65,11 @@ export function runWorld(k: O, g: O, o: O) {
   if (kind === "desert" && o.far === undefined) [[-26, 9, 0xc4704a], [-9, 6, 0xd08058], [13, 8, 0xc06a46], [31, 11, 0xcc7a52]].forEach(([x, h, c]) => { const m = k.cyl(5.4, 7.4, h, c, x, h / 2 - 0.2, front ? -84 : -44, g); void m; paint(k.cyl(5.75, 6.0, h * 0.16, tint(c, 1.18), x, h * 0.72, front ? -84 : -44, g)); });
   const head = front ? 9 : 30; k.ups.push((t: number) => { void t; const e = o.stop === undefined ? BEAT.bt : (() => { const s = when(o.stop); return BEAT.bt < s ? BEAT.bt : s + 0.3 * (1 - Math.exp(-(BEAT.bt - s) / 0.3)); })(), s = V * e + (o.from ?? 0); mov.forEach(({ q, u }) => { const p = head - ((((u + s) % LEN) + LEN) % LEN); if (front) q.position.z = p; else q.position.x = p; if (o.far !== undefined) q.visible = p > -o.far; }); });
 }
+/** Uno de los que corren, dibujado como el reparto (30-12-2026): los veinte primeros que se ven; a dos fotogramas por postura, como en los dibujos. */
+const folkRun = (A: O | undefined, k: O, g: O, n: number, x: number, z: number, o: O): O | null => { if (!A?.setActor || !has("clean_frame")) return null; const e = A.setActor(k, `folk:${n}`, { pose: "run", mood: ["scared", "shock", "happy", "angry"][Math.floor(rnd(n + 9) * 4)], heading: 0, fx: 0.1 + 0.8 * rnd(n + 5) }); if (!e) return null; const q = k.group(x, 0, z, g); q.rotation.y = (o.back ? PI : 0) + 0.16 * (rnd(n + 11) - 0.5); q.scale.setScalar((o.s ?? 1.05) / 1.05); e.root.removeFromParent(); (q as any).add(e.root); e.run(0); let was = -1; k.ups.push((t: number) => { const w = Math.floor((t + (n % 2) / 30) * 15) / 15; if (w === was) return; was = w; e.run(w * (0.94 + 0.14 * rnd(n + 7)) + n * 0.37); }); return q; };
 /** GENTE A LA CARRERA: `rows` × `cols`, separadas `dx`, `dz`; `face`: hacia dónde miran (0 = a la cámara). `zk`, `xk`: claves de avance del grupo entero. `quietAt` (marca): cuándo se paran. */
-export function runCrowd(k: O, g: O, o: O) {
-  const R = o.rows ?? 4, C = o.cols ?? 5, dx = o.dx ?? 1.0, dz = o.dz ?? 1.25, all = k.group(0, 0, 0, g), P: O[] = []; for (let r = 0; r < R; r++) for (let i = 0; i < C; i++) { const n = r * 13 + i * 7 + (o.seed ?? 0), x = (i - (C - 1) / 2) * dx + (r % 2 ? dx * 0.45 : 0) + 0.25 * (rnd(n) - 0.5), z = -r * dz + 0.4 * (rnd(n + 5) - 0.5); if ((o.gap ?? 0) && r < (o.gapRows ?? 99) && Math.abs(x - (o.gx ?? 0)) < o.gap) continue; P.push(sprinter(k, all, n, x, z, { s: o.s ?? 1.05, back: o.back })); }
+export function runCrowd(k: O, g: O, o: O, A?: O) {
+  const moves = !!(o.zk || o.xk); let full = 0; const R = o.rows ?? 4, C = o.cols ?? 5, dx = o.dx ?? 1.0, dz = o.dz ?? 1.25, all = k.group(0, 0, 0, g), P: O[] = []; for (let r = 0; r < R; r++) for (let i = 0; i < C; i++) { const n = r * 13 + i * 7 + (o.seed ?? 0), x = (i - (C - 1) / 2) * dx + (r % 2 ? dx * 0.45 : 0) + 0.25 * (rnd(n) - 0.5), z = -r * dz + 0.4 * (rnd(n + 5) - 0.5); if ((o.gap ?? 0) && r < (o.gapRows ?? 99) && Math.abs(x - (o.gx ?? 0)) < o.gap) continue; const at = g.position as THREE.Vector3, who = P.length < 60 && full < 20 && (moves || inView(at.x + x, 1.2, at.z + z)) ? folkRun(A, k, all, n, x, z, o) : null; if (who) { full++; continue; } P.push(sprinter(k, all, n, x, z, { s: o.s ?? 1.05, back: o.back })); }
   g.rotation.y += o.face ?? 0; k.ups.push((t: number) => { all.position.z = key(o.zk, 0); all.position.x = key(o.xk, 0); P.forEach((p) => p.step(t)); });
 }
 /** EL GENTÍO HASTA EL HORIZONTE: tandas de cabezas dibujadas, una detrás de otra y más altas, que botan cada una a su aire, con polvo. `zk`: avance. */

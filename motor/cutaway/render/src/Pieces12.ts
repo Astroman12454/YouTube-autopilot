@@ -8,6 +8,7 @@ import { painted } from "./FoodProps";
 import { puff } from "./FxShapes";
 import { cartoonHand, HANDS } from "./Limbs";
 import { cl, disc, focus, ring, rnd, sm, tag } from "./Pieces4";
+import { nightPane } from "./Pieces2";
 import { cut, pipe, rod, tint, turn } from "./Pieces7";
 import { cubes, drawn, foil, inked, mac, movingBox, salad } from "./Props28";
 
@@ -33,7 +34,7 @@ export function porchHouse(A: O, k: O, g: O, o: O) {
   k.box(W + 0.14, Y, D + 0.1, 0xa8a098, 0, Y / 2, 0, 0.02, g); cut(k, g, [[-W / 2, Y], [W / 2, Y], [W / 2, H], [0, AP], [-W / 2, H]], D, c, 0, 0, 0, 0.012); for (let y = Y + 0.3; y < AP - 0.3; y += 0.27) { const w = y < H ? W - 0.1 : 2 * ((AP - y) / sl) - 0.14; if (w > 0.3) flat(painted(k.box(w, 0.024, 0.012, tint(c, 0.86), 0, y, F + 0.004, 0.002, g))); }
   [-1, 1].forEach((s) => k.box(0.17, H - Y, 0.12, CREAM, s * (W / 2 - 0.06), (H + Y) / 2, F - 0.02, 0.012, g)); const ex = W / 2 + 0.32, ey = H - 0.32 * sl, chev = (t: number, dy = 0, q = 0): [number, number][] => [[-ex - q, ey + dy - q * sl], [0, AP + dy], [ex + q, ey + dy - q * sl], [ex + q, ey + dy + t - q * sl], [0, AP + dy + t], [-ex - q, ey + dy + t - q * sl]];
   cut(k, g, chev(0.18), D + 0.5, roof, 0, 0, 0, 0.015); cut(k, g, chev(0.14, -0.08, -0.03), 0.07, CREAM, 0, 0, F + 0.26, 0.01, 0.012);
-  const lit = (x: number, y: number, w: number, h: number, z = F) => { k.box(w + 0.2, h + 0.2, 0.07, CREAM, x, y, z + 0.02, 0.015, g); const q = k.box(w, h, 0.05, 0x86c4e6, x, y, z + 0.05, 0.006, g); q.material = A.T(0x9ad2f0, 0.12); [-1, 1].forEach((s) => flat(cut(k, g, [[s * (w / 2 - 0.01), h / 2 - 0.01], [s * w * 0.12, h / 2 - 0.01], [s * w * 0.27, 0], [s * (w / 2 - 0.05), -h / 2 + 0.01], [s * (w / 2 - 0.01), -h / 2 + 0.01]], 0.012, 0xfff1d2, x, y, z + 0.085, 0.002, 0))); k.box(0.035, h, 0.03, CREAM, x, y, z + 0.1, 0.004, g); k.box(w, 0.035, 0.03, CREAM, x, y, z + 0.1, 0.004, g); };
+  const lit = (x: number, y: number, w: number, h: number, z = F) => { k.box(w + 0.2, h + 0.2, 0.07, CREAM, x, y, z + 0.02, 0.015, g); const q = k.box(w, h, 0.05, 0x86c4e6, x, y, z + 0.05, 0.006, g); q.material = A.T(0x9ad2f0, 0.12); nightPane(q); [-1, 1].forEach((s) => flat(cut(k, g, [[s * (w / 2 - 0.01), h / 2 - 0.01], [s * w * 0.12, h / 2 - 0.01], [s * w * 0.27, 0], [s * (w / 2 - 0.05), -h / 2 + 0.01], [s * (w / 2 - 0.01), -h / 2 + 0.01]], 0.012, 0xfff1d2, x, y, z + 0.085, 0.002, 0))); k.box(0.035, h, 0.03, CREAM, x, y, z + 0.1, 0.004, g); k.box(w, 0.035, 0.03, CREAM, x, y, z + 0.1, 0.004, g); };
   const FL = [0xff5a8a, 0xffd23a, 0xffffff, 0xff8a3a, 0xc07af0]; const bloom = (x: number, y: number, z: number, n: number, r: number) => { for (let i = 0; i < n; i++) { const u = (i - (n - 1) / 2) / Math.max(1, n - 1); k.ball(r * 0.62, i % 2 ? 0x4aa04a : 0x3a8a44, x + u * r * n * 0.62, y, z, g); flat(k.ball(r * 0.36, FL[(i + seed) % 5], x + u * r * n * 0.62, y + r * 0.52, z + r * 0.36, g)); } };
   [-W * 0.29, W * 0.29].forEach((x) => { lit(x, 4.05, 0.86, 1.14); [-1, 1].forEach((s) => k.box(0.24, 1.26, 0.06, shut, x + s * 0.68, 4.05, F + 0.03, 0.012, g)); k.box(1.04, 0.18, 0.24, 0x9a6236, x, 3.32, F + 0.13, 0.015, g); bloom(x, 3.47, F + 0.16, 6, 0.17); }); lit(0, 5.6, 0.6, 0.62);
   // porche

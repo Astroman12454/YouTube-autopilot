@@ -12,6 +12,8 @@ import { pathToFileURL, fileURLToPath } from "node:url";
 // --only toon_a,toon_b: solo esos escenarios (para iterar rápido con sitios nuevos)
 // --part 0/2: la primera mitad (24-12-2026: con 550 sitios de uno en uno son diez minutos; las pruebas lanzan las dos mitades a la vez)
 let all = process.argv.slice(2); const pi = all.indexOf("--part"), part = pi >= 0 ? all[pi + 1].split("/").map(Number) : undefined; if (pi >= 0) all = all.filter((_, i) => i !== pi && i !== pi + 1);
+// --skip toon_a,toon_b: todos menos esos (30-12-2026)
+const ki = all.indexOf("--skip"), skip = new Set(ki >= 0 ? all[ki + 1].split(",") : []); if (ki >= 0) all = all.filter((_, i) => i !== ki && i !== ki + 1);
 const oi = all.indexOf("--only"), only = oi >= 0 ? all[oi + 1].split(",") : undefined;
 const args = oi >= 0 ? all.filter((_, i) => i !== oi && i !== oi + 1) : all;
 if (args.length && !(args.length === 1 && args[0] === "--base") && !(args.length === 2 && args[0] === "--upgrade" && args[1] === "clay_depth")) {
@@ -25,7 +27,7 @@ await build({ stdin: { contents: 'export {checkAllSets, initPhysics, TOON_SETS} 
 const { checkAllSets, initPhysics, setUpgrades, TOON_SETS } = await import(pathToFileURL(out).href);
 await initPhysics();   // Rapier (rapier3d.ts): los escenarios con escombros lo necesitan
 setUpgrades(args[0] === "--base" ? [] : ["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look", "clean_frame"]);   // tight_frame: norma desde el 20-12-2026
-const res = checkAllSets(part ? (only ?? TOON_SETS).filter((_, i) => i % part[1] === part[0]) : only);
+const list = (only ?? TOON_SETS).filter((n) => !skip.has(n)), res = checkAllSets(part ? list.filter((_, i) => i % part[1] === part[0]) : only || skip.size ? list : undefined);
 const bad = res.filter((r) => r.error);
 for (const r of res) console.log(`${r.error ? "FALLA" : "ok   "} ${r.name}${r.error ? " — " + r.error : ""}`);
 process.exit(bad.length ? 1 : 0);

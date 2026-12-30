@@ -72,7 +72,7 @@ def test_earl_is_3d_on_3d_sets():
     assert "function buildEarl3D" in t and "SpeechCtx" in t   # el 3D lo dibuja y habla con la voz
 
 
-def _some_sets() -> list[str]:
+def _some_sets(every: int = 12) -> list[str]:
     import datetime
     import json
     import subprocess
@@ -81,7 +81,21 @@ def _some_sets() -> list[str]:
     old = subprocess.run(["git", "show", f"origin/main:{f}"], cwd=SRC, capture_output=True, text=True).stdout
     was = {p["name"]: p for p in json.loads(old)["places"]} if old else now
     names = list(now)
-    return ["toon_" + n for n in dict.fromkeys([n for n in names if now[n] != was.get(n)] + names[datetime.date.today().toordinal() % 12::12])]
+    return ["toon_" + n for n in dict.fromkeys([n for n in names if now[n] != was.get(n)] + names[datetime.date.today().toordinal() % every::every])]
+
+
+RECENT = 600
+
+
+def _old_sets() -> list[str]:
+    """Los sitios de los vídeos ya publicados no se vuelven a usar (cada vídeo, los suyos), y cada día entran unos doscientos más: el 30-12-2026 eran 2.597 y la prueba rozaba sus 25 minutos.
+    De los puestos a mano se miran siempre los últimos 600 y los que hayan cambiado; de los demás, cada día un cuarto."""
+    import datetime
+    import json
+    P = [p for p in json.loads((SRC / "kit_places.json").read_text(encoding="utf-8"))["places"] if any(q[0] == "plano" for q in p.get("props") or [])]
+    old, turn = [p["name"] for p in P[:-RECENT]], datetime.date.today().toordinal() % 4
+    changed = {n[5:] for n in _some_sets(1000)}
+    return ["toon_" + n for i, n in enumerate(old) if i % 4 != turn and n not in changed]
 
 
 def test_every_toon_set_passes_the_common_rules_without_a_browser():
@@ -96,7 +110,7 @@ def test_every_toon_set_passes_the_common_rules_without_a_browser():
         pytest.skip("sin node/esbuild")
     # las dos mitades a la vez: con 550 sitios, de uno en uno eran diez minutos y rozaba el límite (24-12-2026)
     # `PRUEBAS=rapidas` (scripts/dev/pruebas.sh, entre mejora y mejora): los sitios que han cambiado y uno de cada doce, cada día otros; al cerrar la tanda, todos
-    some = ["--only", ",".join(_some_sets())] if os.environ.get("PRUEBAS") == "rapidas" else []
+    some = ["--only", ",".join(_some_sets())] if os.environ.get("PRUEBAS") == "rapidas" else ["--skip", ",".join(_old_sets()) or "-"]
     halves = [subprocess.Popen(["node", "tools/check_sets.mjs", "--part", f"{i}/2", *some], cwd=render, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for i in range(2)]
     for p in halves:
         out, _ = p.communicate(timeout=1500)

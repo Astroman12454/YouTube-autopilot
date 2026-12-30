@@ -132,7 +132,7 @@ export function roomKind(text: string): RoomKind { const t = plainWords(text); i
 /** DE QUÉ HABITACIÓN ES UN SITIO QUE NO LO DICE («the shelves fly by, the cart goes left»): la de otro sitio de su misma historia con la misma pared y el mismo suelo. Sin esto, en el supermercado colgaban
  *  bodegones y un cactus al atardecer (26-12-2026). Devuelve el texto con el que se elige lo que cuelga. */
 type Spot = { name: string; desc?: string; indoor?: boolean; wall?: string; floor?: string };
-const SPOTS = (placesData as unknown as { places: Spot[] }).places, SIBLING = new Map<string, string>();
+export const SPOTS = (placesData as unknown as { places: Spot[] }).places, SIBLING = new Map<string, string>();
 export function roomText(p: Spot): string {
   const own = `${p.name} ${p.desc ?? ""}`; if (!p.indoor || roomKind(own) || nowhere(own)) return own; const had = SIBLING.get(p.name); if (had !== undefined) return had || own;
   const i = SPOTS.findIndex((q) => q.name === p.name), pre = p.name.slice(0, 2); let t = "";
@@ -175,8 +175,9 @@ export function wallLife(k: O, b: Bounds, text: string, same: number, most = 3):
   }
   return n;
 }
-type View = "night" | "sunset" | "gray" | "murky";
+export type View = "day" | "night" | "sunset" | "gray" | "murky";
 const VIEW: Record<View, { sky: [string, string, string]; at: [number, number]; ink: string; land: string; snow: string; walls: [string, string]; roof: string; firs: [string, string, string]; pane: string }> = {
+  day: { sky: ["#74c4f2", "#98d6f7", "#c9ebfb"], at: [96, 176], ink: "#3a4a5e", land: "#86c86a", snow: "#f4f9ff", walls: ["#f0d9b0", "#e8b9a0"], roof: "#a86a58", firs: ["#4f9a66", "#5caa72", "#6ab87e"], pane: "#bfe6f6" },
   night: { sky: ["#16224f", "#1f3068", "#2c4280"], at: [120, 186], ink: INK, land: "#1b4a3c", snow: "#dbe8fb", walls: ["#6a4a7a", "#7a4a4a"], roof: "#3a2a4a", firs: ["#17503f", "#1d6049", "#237055"], pane: "#ffd86a" },
   sunset: { sky: ["#8d62b4", "#e2748c", "#ffa564"], at: [74, 146], ink: "#4a2f5e", land: "#7a5a72", snow: "#f3cfd6", walls: ["#a8607c", "#b56a66"], roof: "#5a3a66", firs: ["#5e4470", "#6b4c78", "#785680"], pane: "#ffd86a" },
   murky: { sky: ["#1a2546", "#24325c", "#30416f"], at: [70, 150], ink: INK, land: "#1c4440", snow: "#c3d2ea", walls: ["#5c4a72", "#6a4a56"], roof: "#332c4a", firs: ["#1a4a44", "#20584e", "#286658"], pane: "#ffd86a" },
@@ -188,6 +189,7 @@ export function streetView(kind: View, snow = false): THREE.Texture {
   return paper(`calle-${kind}${snow ? 1 : 0}`, 320, 320, (c) => {
     c.fillStyle = v.sky[0]; c.fillRect(0, 0, 320, 320); c.fillStyle = v.sky[1]; c.fillRect(0, v.at[0], 320, 320); c.fillStyle = v.sky[2]; c.fillRect(0, v.at[1], 320, 320);
     if (kind === "sunset") { oval(c, 150, 206, 82, 82, "#ffc27a", 0); oval(c, 150, 206, 62, 62, out, 0); oval(c, 150, 206, 58, 58, "#ffe58a", 0); [[40, 60, 1], [236, 96, 1.2], [96, 128, 0.7]].forEach(([x, y, q]) => { for (const [dx, dy, r] of [[-26, 4, 15], [0, -4, 21], [26, 4, 15]]) oval(c, x + dx * q, y + dy * q, r * q, r * q * 0.8, "#f7b3b4", 0); }); }
+    else if (kind === "day") { [[70, 66, 1.25], [232, 108, 1]].forEach(([x, y, q]) => { for (const [dx, dy, r] of [[-34, 8, 20], [0, -4, 29], [34, 8, 20]]) oval(c, x + dx * q, y + dy * q, r * q, r * q * 0.82, "#ffffff", 0); c.fillStyle = "#ffffff"; c.fillRect(x - 40 * q, y + 8 * q, 80 * q, 15 * q); }); }
     else if (kind !== "night") (kind === "gray" ? [["#6c7d90", 0, 40], ["#7a8b9d", 30, 24]] : [["#131c38", 0, 40], ["#1a2648", 30, 24]]).forEach(([col, dx, y]) => { for (let i = -1; i < 7; i++) oval(c, i * 58 + (dx as number), y as number, 40, 30, col as string, 0); c.fillStyle = col as string; c.fillRect(0, 0, 320, y as number); });   // techo de nubes
     else { oval(c, 86, 74, 46, 46, "#34498c", 0); oval(c, 86, 74, 33, 33, "#fff3c4", 4); oval(c, 76, 66, 7, 6, "#e6d49a", 0); oval(c, 96, 84, 9, 7, "#e6d49a", 0);
       [[168, 40], [212, 82], [262, 34], [292, 104], [150, 108], [30, 140], [238, 132]].forEach(([x, y], i) => { const r = i % 2 ? 5 : 8; stroke(c, [[x - r, y], [x + r, y]], "#fff3c4", 3); stroke(c, [[x, y - r], [x, y + r]], "#fff3c4", 3); }); }

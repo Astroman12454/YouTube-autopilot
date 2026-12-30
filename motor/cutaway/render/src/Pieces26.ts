@@ -8,6 +8,8 @@ import { key } from "./Pieces24";
 import { rnd } from "./Pieces4";
 import { cut, rod, tint } from "./Pieces7";
 import { inked } from "./Props28";
+import { has } from "./upgrades";
+import { inView } from "./View";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -88,9 +90,18 @@ export function ideaStage(k: O, g: O, o: O) {
   const beams = [-4.2, -1.6, 1.6, 4.2].map((x, i) => { const p = k.group(x, 7.6, -1.6, g), m = new THREE.Mesh(new THREE.ConeGeometry(0.9, 7.6, 20, 1, true), new THREE.MeshBasicMaterial({ color: [0xff6fd8, 0x7fe0ff, 0xffe27a, 0x9d8aff][i], transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide })); m.position.y = -3.8; m.userData.noInk = true; (p as any).add(m); k.box(0.4, 0.4, 0.4, INK, 0, 0, 0, 0.05, p); return p; }); rod(k, g, [-5.6, 7.75, -1.6], [5.6, 7.75, -1.6], 0.07, 0x8f98ab);
   k.ups.push((t: number) => { const on = o.show !== undefined && BEAT.bt >= when(o.show); Q.visible = !on; N.visible = on; if (on) N.scale.setScalar(1 + 0.12 * Math.sin(cl((BEAT.bt - when(o.show)) / 0.25) * PI)); qs.forEach((q, i) => { q.rotation.z = 0.14 * Math.sin(t * 3 + i); q.position.y += 0; }); beams.forEach((b, i) => { b.rotation.z = 0.34 * Math.sin(t * 0.9 + i * 1.6); b.rotation.x = 0.16; }); });
 }
+/** LA GENTE DEL GENTÍO, DIBUJADA COMO EL REPARTO (30-12-2026: los «cuarenta y siete primos» eran bolas con dos ojos y un cajón por cuerpo, detrás de Earl). Solo se monta a quien se le ve en el plano; los `FULL` primeros,
+ *  de delante atrás, son personas enteras (`folk:N`), cada una con lo suyo —saluda, aplaude, se ríe, canta— y a su ritmo; al callarse (`quiet`) se quedan mirando. Los de más atrás, que apenas asoman, siguen siendo sencillos. */
+const FULL = 26, CHEERS = [["wave", "happy"], ["cheer", "happy"], ["clap", "happy"], ["laugh", "happy"], ["stand", "happy"], ["cheer", "love"], ["wave", "smug"], ["clap", "love"]];
+function person(A: O, k: O, g: O, n: number, x: number, y: number, z: number, o: O): O | null {
+  const [pose, mood] = CHEERS[Math.floor(rnd(n + 3) * CHEERS.length)], hush = o.quiet !== undefined ? [{ t: 0, pose, mood }, { t: o.quiet, pose: "stand", mood: String(o.hush ?? "shock") }] : undefined, q = k.group(x, y, z, g); q.rotation.y = (o.face ? 0 : PI) + 0.5 * (rnd(n + 11) - 0.5);
+  const e = A.setActor(k, `folk:${n}`, { pose, mood, fx: 0.1 + 0.8 * rnd(n + 5), rate: 0.86 + 0.3 * rnd(n + 7), seq: hush, ...(o.tan ? { dress: { tan: true } } : {}) }); if (!e) { (g as any).remove(q); return null; }
+  e.root.removeFromParent(); (q as any).add(e.root); e.run(0); let was = -1; k.ups.push((t: number) => { const w = Math.floor((t + (n % 3) / 30) * 10) / 10; if (w === was) return; was = w; e.run(w * (0.86 + 0.3 * rnd(n + 7)) + n * 0.37); }); return q;   // la gente de fondo se mueve «a treses», como en los dibujos: una postura cada tres fotogramas (y cuesta un tercio)
+}
 /** EL PÚBLICO: filas de cabezas. `face`: de cara (visto desde el escenario) con el estadio detrás; si no, de espaldas en primer término. `quiet` (clave): cuándo dejan de botar. */
-export function crowdSea(k: O, g: O, o: O) {
-  const R = o.rows ?? 7, C = o.cols ?? 11, D: { q: O; y: number; n: number }[] = []; for (let r = 0; r < R; r++) for (let i = 0; i < C; i++) { const n = r * 11 + i * 7, x = (i - (C - 1) / 2) * 0.86 + (r % 2 ? 0.36 : -0.08) + 0.14 * (rnd(n) - 0.5), y = 1.15 + (o.face ? r * 0.27 : 0), q = o.folk ? (o.face ? folkFace(k, g, n, x, y, -r * 0.95, !!o.tan) : folkBack(k, g, n, x, y, r * 0.9)) : dot(k, g, n, x, y, o.face ? -r * 0.95 : r * 0.9, 1, !o.face); D.push({ q, y, n }); }
+export function crowdSea(k: O, g: O, o: O, A?: O) {
+  const cast = !!A?.setActor && has("clean_frame"); let full = 0;
+  const R = o.rows ?? 7, C = o.cols ?? 11, D: { q: O; y: number; n: number }[] = []; for (let r = 0; r < R; r++) for (let i = 0; i < C; i++) { const n = r * 11 + i * 7, x = (i - (C - 1) / 2) * 0.86 + (r % 2 ? 0.36 : -0.08) + 0.14 * (rnd(n) - 0.5), y = 1.15 + (o.face ? r * 0.27 : 0), at = g.position as THREE.Vector3; if (cast && !inView(at.x + x, at.y + y, at.z + (o.face ? -r * 0.95 : r * 0.9))) continue; const who = cast && full < FULL ? person(A!, k, g, n, x, y - 1.15, o.face ? -r * 0.95 : r * 0.9, o) : null; if (who) { full++; continue; } const q = o.folk ? (o.face ? folkFace(k, g, n, x, y, -r * 0.95, !!o.tan) : folkBack(k, g, n, x, y, r * 0.9)) : dot(k, g, n, x, y, o.face ? -r * 0.95 : r * 0.9, 1, !o.face); D.push({ q, y, n }); }
   if (o.face && !o.open) { const z = -R * 0.95 - 3; for (let r = 0; r < 6; r++) { k.box(26, 1.1, 1.2, r % 2 ? 0x9a5a7a : 0x7e4866, 0, 3.0 + r * 1.1, z - r * 1.1, 0.02, g); for (let i = 0; i < 40; i++) paint(k.ball(0.17, HUES[(i + r) % 5], -12.6 + i * 0.65 + 0.2 * rnd(i * 3 + r), 3.72 + r * 1.1, z + 0.4 - r * 1.1, g)); } }
   k.ups.push((t: number) => { const j = 1 - cl((BEAT.bt - when(o.quiet ?? 99)) / 0.2); D.forEach(({ q, y, n }) => { q.position.y = y + j * 0.13 * Math.abs(Math.sin(t * 5.5 + n * 0.9)); }); });
 }

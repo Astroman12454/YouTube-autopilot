@@ -17,12 +17,6 @@ const cl = (v: number) => Math.min(1, Math.max(0, v)), sm = (v: number) => { con
 const num = (c: any, d: number) => (c === undefined ? d : typeof c === "string" ? parseInt(c.replace("#", ""), 16) : c);
 
 // ------------------------------------------------------------------------------------------------ la residencia
-/** MANTA DE CUADROS sobre las piernas de quien está sentado en (0, 0): cae hasta media espinilla. `at` (marca): cuándo se la echan. */
-export function lapBlanket(k: O, g: O, o: O) {
-  const q = k.group(0, 0, 0, g), C = num(o.c, 0xc84a4a), plaid = (c: CanvasRenderingContext2D, w: number, h: number) => { c.fillStyle = "#" + C.toString(16).padStart(6, "0"); c.fillRect(0, 0, w, h); for (let i = 0; i < 6; i++) { c.fillStyle = "rgba(255,240,200,.55)"; c.fillRect((i + 0.5) * w / 6 - w * 0.02, 0, w * 0.04, h); c.fillRect(0, (i + 0.5) * h / 6 - h * 0.02, w, h * 0.04); c.fillStyle = "rgba(20,30,70,.45)"; c.fillRect((i + 0.18) * w / 6, 0, w * 0.045, h); c.fillRect(0, (i + 0.18) * h / 6, w, h * 0.045); } };
-  k.box(0.8, 0.09, 0.66, C, 0, 0.63, 0.25, 0.04, q); drawn(q, 0.76, 0.62, 0, 0.678, 0.25, plaid).rotation.x = -PI / 2; const f = k.box(0.82, 0.42, 0.07, C, 0, 0.45, 0.57, 0.03, q); f.rotation.x = -0.06; const d = drawn(q, 0.8, 0.4, 0, 0.45, 0.609, plaid); d.rotation.x = -0.06; for (let i = 0; i < 12; i++) k.box(0.022, 0.07, 0.018, 0xfff0d0, -0.37 + i * 0.0675, 0.215, 0.585, 0.006, q);
-  k.ups.push(() => { const u = o.at === undefined ? 1 : cl((BEAT.bt - when(o.at)) / 0.28); q.visible = u > 0; q.position.y = 0.035 + 0.55 * (1 - sm(u)); q.position.z = 0.03; q.rotation.x = 0.5 * (1 - sm(u)); q.scale.set(1 + 0.12 * Math.sin(u * PI), 1, 1); });
-}
 /** TABLERO DE BINGO en la pared: `n` número que se canta, `lit` números encendidos; bombillas que corren. `win` (marca): todo parpadea. */
 export function bingoWall(k: O, g: O, o: O) {
   k.box(2.9, 1.75, 0.1, 0x2a4a8a, 0, 0, 0, 0.05, g); k.box(2.7, 0.42, 0.06, 0xd6303a, 0, 0.6, 0.05, 0.05, g); inked(g, ["BINGO"], 1.7, 0.36, -0.35, 0.6, 0.085, "#fff4c0"); k.box(0.62, 0.36, 0.05, WHITE, 0.98, 0.6, 0.07, 0.04, g); inked(g, [String(o.n ?? "B-9")], 0.56, 0.28, 0.98, 0.6, 0.1, "#d6303a"); const L = new Set((o.lit as number[] | undefined) ?? [2, 7, 11, 18, 23, 31, 36, 42]);

@@ -3,7 +3,7 @@
  *  Pieces4.ts: de frente es +z, medidas reales, `focus` = plano de detalle y todo lo que se mueve es función pura del tiempo o del beat (`BEAT.bt`). */
 import * as THREE from "three";
 import { LOBES, oneCloud } from "./Props26";
-import { BEAT } from "./Beat";
+import { BEAT, when } from "./Beat";
 import { puff } from "./FxShapes";
 import { cl, disc, eyes, focus, lit, ring, rnd, see, sm, tag, wheel } from "./Pieces4";
 import { drape } from "./Pieces6";
@@ -154,7 +154,7 @@ export function safeBox(A: O, k: O, g: O, o: O) {
   const b = k.group(0, 0.22, -0.05, q); turn(k, b, [[0, 0], [0.26, 0.01], [0.32, 0.16], [0.28, 0.36], [0.12, 0.5], [0.05, 0.55], [0.12, 0.66], [0, 0.62]], 0x2c3040, 0, 0, 0, 20);
   const d = k.group(-0.46, 0.68, 0.44, q); const D = k.group(0.46, 0, 0, d); k.box(0.9, 1.0, 0.13, tint(c, 1.15), 0, 0, 0, 0.05, D); k.box(0.7, 0.8, 0.03, tint(c, 0.92), 0, 0, 0.065, 0.04, D); const wh = k.group(-0.1, 0.12, 0.1, D); disc(k, wh, 0.17, 0.06, CHROME, 0, 0, 0); disc(k, wh, 0.06, 0.1, INK, 0, 0, 0.01, 18, 0); for (let i = 0; i < 12; i++) { const m = k.box(0.014, 0.045, 0.01, INK, 0.135 * Math.sin((i / 12) * PI * 2), 0.135 * Math.cos((i / 12) * PI * 2), 0.034, 0, wh); m.rotation.z = -(i / 12) * PI * 2; }
   const hn = k.group(0.26, 0.0, 0.1, D); disc(k, hn, 0.05, 0.08, GOLD, 0, 0, 0, 16); k.box(0.055, 0.32, 0.05, GOLD, 0, -0.1, 0.04, 0.02, hn); tag(A, k, D, ["NO", "RACCOONS"], 0.5, 0.2, "#ffd23a", "#1d1d22", -0.06, -0.29, 0.085);
-  k.ups.push((t: number) => { const u = o.open ? sm((BEAT.bt - (o.at ?? 0.5)) / 0.4) : 0; d.rotation.y = -2.0 * u; wh.rotation.z = o.open ? -9 * sm(BEAT.bt / (o.at ?? 0.5)) : 0.0; hn.rotation.z = o.open ? -1.2 * cl(BEAT.bt / (o.at ?? 0.5)) : 0; void t; }); focus(k, g, o, 0.7 * s, 3.4 * s);
+  k.ups.push((t: number) => { const at = Math.max(0.05, when(o.at, 0.5)) /* también «m0+.3»: con la marca de la palabra la caja fuerte se quedaba sin sitio y no salía (30-12-2026) */, u = o.open ? sm((BEAT.bt - at) / 0.4) : 0; d.rotation.y = -2.0 * u; wh.rotation.z = o.open ? -9 * sm(BEAT.bt / at) : 0.0; hn.rotation.z = o.open ? -1.2 * cl(BEAT.bt / at) : 0; void t; }); focus(k, g, o, 0.7 * s, 3.4 * s);
 }
 /** El haz de la linterna que el perro guardián lleva en la boca. Va pegado al hocico del perro del sitio. */
 export function flashBeam(A: O, k: O, g: O, o: O) {

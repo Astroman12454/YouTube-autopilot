@@ -66,6 +66,7 @@ function save(s: THREE.Scene): Saved {
     if (o.userData.deTiempo) sv.falls.push({ o, m: (o as THREE.Mesh).material as THREE.MeshBasicMaterial });
     if (o.userData.ground !== undefined) { const m = (o as THREE.Mesh).material as THREE.MeshToonMaterial; if (m?.color) sv.grounds.push({ m, c: m.color.clone() }); }
   });
+  s.traverse((o) => { if (o.userData.deHora && o.parent !== s) sv.hours.push(o); });   // y lo que va dentro de una pieza (el cristal encendido de las casas de detrás, 30-12-2026)
   if (has("cel_look")) { const L: THREE.Object3D[] = []; s.traverse((o) => { if (o.userData.farola) L.push(o); }); L.forEach((o) => sv.dusk.push(...lampCone(o))); }
   s.traverse((o) => { if (o.userData.glass) { const m = (o as THREE.Mesh).material as THREE.MeshBasicMaterial; if (m?.color && !sv.glass.some((g) => g.m === m)) sv.glass.push({ m, c: m.color.clone(), o: m.opacity }); } });
   s.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
@@ -140,13 +141,16 @@ export function buildAtmos(onMat?: (m: THREE.Material) => void) {
     // 1) volver al estado original del escenario
     sv.lights.forEach(({ l, i, c, g, p }) => { l.intensity = i; l.color.copy(c); if (g) (l as THREE.HemisphereLight).groundColor.copy(g); if (p) l.position.copy(p); });
     sv.clouds.forEach((o) => (o.visible = true)); sv.land.forEach((o) => landTint(o, o.userData.noche ? "night" : "day")); sv.day.forEach(({ o, m, c, k }) => { const moon = CEL && dark, dusk = CEL && tod === "sunset"; o.visible = moon || !(tod === "night" || weather === "rain" || weather === "storm" || weather === "snow"); m.color.copy(c); m.opacity = k; if (moon) { m.color.setHex(0x8fb2ff); m.opacity = 0.3; } else if (dusk) { m.color.setHex(0xff9450); m.opacity = k * 1.5; } });   // a oscuras entra la luna; al atardecer, el sol naranja
-    const wi = indoor && CEL && weather && weather !== "wind" ? weather : undefined, view = wi ? `${tod === "night" ? "murky" : "gray"}${wi === "snow" ? "_snow" : ""}` : tod, bolt = wi === "storm" ? flash(t) : 0;   // el tiempo que hace fuera, por la ventana
-    sv.hours.forEach((o) => { o.visible = o.userData.deHora === view; if (o.visible) ((o as THREE.Mesh).material as THREE.MeshBasicMaterial).color.setScalar((tod === "night" && wi ? 0.8 : 1) * (1 + 1.6 * bolt)); });
+    const wi = indoor && CEL && weather && weather !== "wind" ? weather : undefined, view = wi ? `${tod === "night" ? "murky" : "gray"}${wi === "snow" ? "_snow" : ""}` : tod, bolt = wi === "storm" ? flash(t) : 0, ownNight = CEL && !indoor && !tod && sky2?.own === "night";   // el tiempo que hace fuera, por la ventana; `ownNight`: el sitio ya es de noche sin que lo diga el beat
+    sv.hours.forEach((o) => { o.visible = o.userData.deHora === (ownNight ? "night" : view); if (o.visible) ((o as THREE.Mesh).material as THREE.MeshBasicMaterial).color.setScalar((tod === "night" && wi ? 0.8 : 1) * (1 + 1.6 * bolt)); });
     sv.falls.forEach(({ o, m }) => { o.visible = !!wi && o.userData.deTiempo === (wi === "snow" ? "snow" : "rain"); if (o.visible && m.map) { if (wi === "snow") m.map.offset.set(0.05 * Math.sin(t * 0.9), (t * 0.34) % 1); else m.map.offset.set((t * 0.42) % 1, (t * 2.1) % 1); } });
     sv.dusk.forEach((o) => (o.visible = CEL && !indoor && (tod === "night" || sky2?.own === "night" && !tod)));
+    /** Ventanas encendidas. */
+    const homeLights = () => { sv.glass.forEach(({ m }) => { m.color.setHex(0xffcf6e); m.opacity = 0.85; }); sv.lit.forEach(({ m }) => { const how = m.userData.nightLit as true | "own" | number; if (how === "own") { m.emissive.copy(m.color).multiply(SHOP); m.emissiveIntensity = 0.62; } else if (typeof how === "number") { m.emissive.setHex(how); m.emissiveIntensity = 0.7; } else { m.emissive.setHex(0xffc25a); m.emissiveIntensity = 1.1; } }); };
     sv.grounds.forEach(({ m, c }) => m.color.copy(c));
     sv.glass.forEach(({ m, c, o }) => { m.color.copy(c); m.opacity = o; });
     sv.lit.forEach(({ m, e, k }) => { m.emissive.copy(e); m.emissiveIntensity = k; });
+    if (ownNight) homeLights();   // las casas del barrio, con luz dentro (30-12-2026: la fiesta de noche tenía detrás una casa con las ventanas de día)
     if (s.fog && sv.fog) (s.fog as THREE.Fog).color.copy(sv.fog);
     if (!stars.parent) s.add(stars);
     if (!dome.parent) s.add(dome);
@@ -185,7 +189,7 @@ export function buildAtmos(onMat?: (m: THREE.Material) => void) {
     if (tod === "night" && indoor && CEL) { tint(dark ? 0xc4ccff : 0xfff3e2, dark ? 0x5a5f9a : 0x8f8794, dark ? 0xd4dcff : 0xffe9c8, NIGHT_CEL.sun, NIGHT_CEL.hemi); sky = "night"; fog = 0x27376c; }
     else if (tod === "night") { tint(indoor ? 0xffe2b8 : 0x8296dc, indoor ? 0x1c2030 : 0x2e3757, indoor ? 0xffd9a0 : 0xb4c6ff, indoor ? NIGHT_IN.sun : NIGHT_OUT.sun, indoor ? NIGHT_IN.hemi : NIGHT_OUT.hemi);
       sky = "night"; fog = 0x27376c;
-      if (!indoor) { sv.glass.forEach(({ m }) => { m.color.setHex(0xffcf6e); m.opacity = 0.85; }); sv.lit.forEach(({ m }) => { const how = m.userData.nightLit as true | "own" | number; if (how === "own") { m.emissive.copy(m.color).multiply(SHOP); m.emissiveIntensity = 0.62; } else if (typeof how === "number") { m.emissive.setHex(how); m.emissiveIntensity = 0.7; } else { m.emissive.setHex(0xffc25a); m.emissiveIntensity = 1.1; } }); }   // ventanas encendidas
+      if (!indoor) homeLights();
       stars.visible = !indoor && w !== "storm" && w !== "rain"; }
     if (w === "storm") { const f = flash(t); if (f > 0) scale(1 + 1.6 * f); }
     if (drawn) { stars.visible = false; const lt = tod === "night" ? "night" : sky as "rain" | undefined; if (lt) sv.land.forEach((o) => landTint(o, o.userData.noche ? "night" : lt)); }

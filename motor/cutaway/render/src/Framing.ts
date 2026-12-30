@@ -173,6 +173,8 @@ export type Face = { id: number; u: number; r: number; v: number; w?: number };
 export type Moment = { faces: Face[]; texts: [number, number][] };
 export type Reframe = { z: number; dx: number; dy: number; moves: [number, number][] };
 export const HAND_MOST = 1.18, HAND_SHIFT = 0.28, HAND_LIM = 0.96, HAND_CUT = 0.88;
+/** El encuadre a medio camino entre el de lejos (`a`) y el de cerca (`b`), mientras la cámara se acerca. */
+export const between2 = (a: Reframe | null, b: Reframe | null, w: number): Reframe | null => { if (!a && !b) return null; const A = a ?? { z: 1, dx: 0, dy: 0, moves: [] }, B = b ?? { z: 1, dx: 0, dy: 0, moves: [] }, k = Math.min(1, Math.max(0, w)); return { z: A.z + (B.z - A.z) * k, dx: A.dx + (B.dx - A.dx) * k, dy: A.dy + (B.dy - A.dy) * k, moves: [] }; };
 export function handFaces(M: Moment[], free: (id: number) => number = () => 0): Reframe | null {
   type A = { id: number; L: Face[]; s: number; a0: number; a1: number; u: number; r: number; v: number; d: number }; const by = new Map<number, Face[]>(); M.forEach((m) => m.faces.forEach((f) => (by.get(f.id) ?? by.set(f.id, []).get(f.id)!).push(f)));
   const mean = (L: number[]) => L.reduce((s, x) => s + x, 0) / L.length, all: A[] = [...by].map(([id, L]) => ({ id, L, s: mean(L.map(seenOf)), a0: Math.min(...L.map((f) => f.u - f.r)), a1: Math.max(...L.map((f) => f.u + f.r)), u: mean(L.map((f) => f.u)), r: mean(L.map((f) => f.r)), v: mean(L.map((f) => f.v)), d: 0 }));

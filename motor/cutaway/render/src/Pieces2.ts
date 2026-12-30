@@ -44,6 +44,9 @@ function awning(k: O, g: O, x: number, y: number, z: number, w: number, d: numbe
 }
 
 // ------------------------------------------------------------------------------------------------ fachadas
+const PANES = new WeakMap<THREE.Material, THREE.Material>();
+/** CRISTAL DE CASA: con su propio material, para que de noche se encienda (Atmos, `nightLit`; 30-12-2026: las casas de detrás tenían las ventanas de día en plena noche). */
+export function nightPane(o: THREE.Object3D) { const m = o as THREE.Mesh, a = m.material as THREE.MeshStandardMaterial; let b = PANES.get(a) as THREE.MeshStandardMaterial | undefined; if (!b) { b = a.clone(); b.onBeforeCompile = a.onBeforeCompile; b.customProgramCacheKey = a.customProgramCacheKey; b.defines = { ...(a.defines ?? {}) }; b.userData = { ...a.userData, nightLit: true }; PANES.set(a, b); } m.material = b; return m; }
 /** Lo de dentro del escaparate, con material propio (25-12-2026): de noche la tienda está encendida y se ve lo que vende (Atmos, `nightLit: "own"`). */
 const LITM = new Map<string, THREE.Material>();
 const shopLight = (root: THREE.Object3D, as: "own" | number = "own") => root.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (!m || Array.isArray(m) || !m.emissive || m.transparent || m.userData.nightLit) return;

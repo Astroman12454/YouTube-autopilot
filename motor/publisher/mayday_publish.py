@@ -241,6 +241,14 @@ def later_minutes(m: int) -> int:
     return max(10, int(m))
 
 
+def allowed_nets(ep: dict, nets: list) -> list:
+    """Las pruebas NUNCA van a YouTube (22-12-2026), salvo la que Luis pida subir (30-12-2026): se apunta en el episodio con
+    "a_youtube": "Luis, <fecha>"."""
+    if ep.get("prueba") and not str(ep.get("a_youtube") or "").startswith("Luis"):
+        return [n for n in nets if n != "youtube"]
+    return nets
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode-id", required=True)
@@ -270,9 +278,10 @@ def main():
     out["video_url"] = up["secure_url"]
     key = os.getenv("BUFFER_API_KEY", "").strip()
     nets = [n.strip() for n in a.networks.split(",") if n.strip()]
-    try:   # 22-12-2026: una prueba (solo IG + TikTok) se intentó subir a YouTube; las pruebas NUNCA van a YouTube
-        if json.loads((Path.cwd() / "episodes" / f"{a.episode_id}.json").read_text(encoding="utf-8")).get("prueba") and "youtube" in nets:
-            nets = [n for n in nets if n != "youtube"]
+    try:
+        ep = json.loads((Path.cwd() / "episodes" / f"{a.episode_id}.json").read_text(encoding="utf-8"))
+        if allowed_nets(ep, nets) != nets:
+            nets = allowed_nets(ep, nets)
             print("prueba: YouTube quitado (las pruebas solo van a Instagram y TikTok)")
     except (OSError, ValueError):
         pass
