@@ -1,0 +1,126 @@
+{
+  "episode_id": "2026-12-31-doorbell-01-en",
+  "title": "What If You're Cooked On Zaza And The Doorbell Rings?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.985,
+  "duration_s": 48.93,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 4.67
+    },
+    {
+      "id": "s02",
+      "start_s": 4.67,
+      "seconds": 2.87
+    },
+    {
+      "id": "s03",
+      "start_s": 7.53,
+      "seconds": 3.37
+    },
+    {
+      "id": "s04",
+      "start_s": 10.9,
+      "seconds": 5.03
+    },
+    {
+      "id": "s05",
+      "start_s": 15.93,
+      "seconds": 3.83
+    },
+    {
+      "id": "s06",
+      "start_s": 19.77,
+      "seconds": 5.5
+    },
+    {
+      "id": "s07",
+      "start_s": 25.27,
+      "seconds": 5.53
+    },
+    {
+      "id": "s08",
+      "start_s": 30.8,
+      "seconds": 3.4
+    },
+    {
+      "id": "s09",
+      "start_s": 34.2,
+      "seconds": 5.57
+    },
+    {
+      "id": "s10",
+      "start_s": 39.77,
+      "seconds": 1.4
+    },
+    {
+      "id": "s11",
+      "start_s": 41.17,
+      "seconds": 4.33
+    },
+    {
+      "id": "s12",
+      "start_s": 45.5,
+      "seconds": 3.43
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.45,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: sombras grises de 21.5 a 22.5 s",
+      "ensayo: la cámara salta 73 px en 24.5 s «You don't have»",
+      "ensayo: hero#13, con la cara cortada 0.7 s desde 4.0 s «And the doorbell»",
+      "ensayo: hero#13, con la cara cortada 1.8 s desde 25.4 s «You slide»",
+      "ensayo: hero#13, con la cara cortada 1.0 s desde 29.0 s «And a note»"
+    ],
+    "motion": {
+      "any_moving_pct": 96.4,
+      "local_moving_pct": 95.3,
+      "dead_pct": 3.6,
+      "longest_dead_s": 0.47,
+      "moving_area_pct": 17.6,
+      "composition_change_s": 2.04,
+      "hard_cuts": 11
+    },
+    "color": {
+      "claridad": 60.6,
+      "contraste": 20.6,
+      "negro %": 1.1,
+      "quemado %": 2.0,
+      "color": 24.3,
+      "sombra": 10.2
+    },
+    "duration_s": 48.93,
+    "lufs": -14.1,
+    "size_mb": 36.3,
+    "flashes": [
+      20.9,
+      23.0,
+      27.23,
+      30.0
+    ],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 54,
+    "draw_s": 48.9,
+    "keep_s": 0.0
+  },
+  "commit": "cd907daeb7889146d6fbe7436987ed9a50dd4507",
+  "audio_sync": {
+    "cuts": 11,
+    "on_beat_pct": 36.4,
+    "median_offset_ms": 89
+  }
+}

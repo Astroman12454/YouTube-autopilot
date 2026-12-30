@@ -1,0 +1,82 @@
+{
+ "camera": {
+  "frames": 1468,
+  "still_pct": 4.3,
+  "longest_still_s": 1.0,
+  "longest_still_at": 1438,
+  "jumps": [
+   [
+    734,
+    73,
+    null
+   ]
+  ],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.61
+ },
+ "bodies": [],
+ "faces": [
+  [
+   120,
+   20,
+   "hero#13",
+   "cortada"
+  ],
+  [
+   763,
+   53,
+   "hero#13",
+   "cortada"
+  ],
+  [
+   869,
+   30,
+   "hero#13",
+   "cortada"
+  ],
+  [
+   1344,
+   17,
+   "mocker#14",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    1243,
+    "can_pyramid",
+    "can_pyramid",
+    1
+   ],
+   [
+    1288,
+    "Buffer",
+    "Buffer",
+    1
+   ],
+   [
+    1328,
+    "Buffer",
+    "Buffer",
+    1
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: la cámara salta 73 px en 24.5 s «You don't have»",
+  "ensayo: hero#13, con la cara cortada 0.7 s desde 4.0 s «And the doorbell»",
+  "ensayo: hero#13, con la cara cortada 1.8 s desde 25.4 s «You slide»",
+  "ensayo: hero#13, con la cara cortada 1.0 s desde 29.0 s «And a note»"
+ ]
+}
