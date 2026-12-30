@@ -2490,7 +2490,7 @@
       "id": "2026-12-30-wrong-chair-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52550429585,
       "render": {
         "qa": "passed",
@@ -2508,7 +2508,18 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-30T19:28:23.000Z",
-        "publish_run": 52550429585
+        "publish_run": 52550429585,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhlZ3AAzvTt/",
+          "tiktok": "https://www.tiktok.com/@roccotheraccon/video/7725134876948565287?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+          "youtube": "https://www.youtube.com/shorts/1cNvr5T6Xkw"
+        }
       },
       "note": "Producción automática (GitHub) 20:30. QA superado (70.9 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
