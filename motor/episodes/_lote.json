@@ -20,8 +20,7 @@
    "episode": "episodes/2026-12-31-doorbell-01-en.json",
    "slot": "17:00",
    "sha": "cd907daeb7889146d6fbe7436987ed9a50dd4507",
-   "key": "pruebas",
-   "espera": true
+   "key": "pruebas"
   },
   {
    "episode": "episodes/2026-12-31-im-fine-01-en.json",
