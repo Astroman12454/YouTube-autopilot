@@ -2789,7 +2789,7 @@
       "id": "2026-12-30-ex-avocado-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52709949615,
       "render": {
         "qa": "passed",
@@ -2807,7 +2807,18 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-30T16:58:11.000Z",
-        "publish_run": 52709949615
+        "publish_run": 52709949615,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhlIxYGBoUs/",
+          "tiktok": "https://www.tiktok.com/@roccotheraccon/video/7725096148930678049?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+          "youtube": "https://www.youtube.com/shorts/wRuoc2hZHnw"
+        }
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (59.23 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
