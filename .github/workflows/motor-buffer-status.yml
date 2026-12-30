@@ -35,3 +35,4 @@ jobs:
             FILES="$FILES $F"
           done
           python3 publisher/buffer_post_status.py $FILES
+          python3 publisher/_leer_ficha.py $FILES   # solo en esta rama: lee también el título y lo propio de cada red
