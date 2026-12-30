@@ -2756,7 +2756,7 @@
       "id": "2026-12-30-zaza-parents-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52708757437,
       "render": {
         "qa": "passed",
@@ -2772,7 +2772,14 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-30T15:57:38.000Z",
-        "publish_run": 52708757437
+        "publish_run": 52708757437,
+        "status_check": {
+          "instagram": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhlBvULBJ0M/"
+        }
       },
       "note": "Producción automática (GitHub) 17:00. QA superado (51.03 s, -14.2 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
