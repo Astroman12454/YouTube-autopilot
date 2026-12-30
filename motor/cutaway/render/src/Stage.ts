@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { BEAT } from "./Beat";
+import { written } from "./Rise";
 import { VIEW, axisX, seen } from "./View";
 import { hourPanes, roomKind, roomText, SPOTS, streetView, type View } from "./WallLife";
 
@@ -174,7 +175,7 @@ export function turnCamera(k: O, p: O, made: { pr: unknown; objs: O[] }[]): numb
   // ¿algo entre la cámara y una cara?
   const covered = (ry: number) => { const v = { ...cam, ry }, cp = Math.cos(v.pitch), eye = new THREE.Vector3(v.x + v.d * cp * Math.sin(ry), v.y + v.d * Math.sin(v.pitch), v.z + v.d * cp * Math.cos(ry)), hit = new THREE.Vector3(); let n = 0; for (const a of still) for (const [dx, dy] of [[-0.16, 0], [0.16, 0], [0, -0.32]]) { const to = new THREE.Vector3(a.x + dx, a.h - (a.low ? 0.4 : 0) + dy, a.z), len = to.distanceTo(eye), ray = new THREE.Ray(eye, to.clone().sub(eye).normalize()); if (solid.some((w) => w.L.some((c) => { const e = ray.intersectBox(c.b, hit); return !!e && e.distanceTo(eye) < len - 0.45; }))) n++; } return n; }, cover0 = covered(0);
   // ¿se corta por un lado un letrero que se leía entero?
-  const words: THREE.Box3[] = []; k.s.traverse((w: O) => { if (w.isMesh && w.visible && (w.userData.plate || w.userData.page)) { const b = new THREE.Box3().setFromObject(w); if (!b.isEmpty()) words.push(b); } });
+  const words = written(k.s).map((w) => new THREE.Box3().setFromObject(w)).filter((b) => !b.isEmpty());
   const sides = (b: THREE.Box3, ry: number) => { let m = 0; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) m = Math.max(m, Math.abs(seen({ ...cam, ry }, x, y, z).u)); return m; }, whole = words.map((b) => [b, sides(b, 0)] as const).filter((w) => w[1] <= 1), clips = (ry: number) => whole.some(([b, m]) => sides(b, ry) > Math.max(0.88, m + 0.02));
   // ¿se ve dónde se acaba un decorado grande?
   const edges = (ry: number) => { const v = { ...cam, ry }, G = new Float32Array(CELLS).fill(1e6); solid.forEach((w) => { if (w.wide) w.L.forEach((c) => mark(G, c.P, 0, 0, v)); }); return G; }, G0 = edges(0), bare = (ry: number) => { const G = edges(ry); let n = 0; for (let j = Math.floor(NV * 0.4); j < NV; j++) for (const i of [0, 1, NU - 2, NU - 1]) if (G0[j * NU + i] < 1e5 && G[j * NU + i] > 1e5) n++; return n; };

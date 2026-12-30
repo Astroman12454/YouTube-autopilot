@@ -21,9 +21,9 @@ const require = createRequire(process.cwd() + "/package.json"), { build } = requ
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : k === "getImageData" ? (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const file = path.join(mkdtempSync(path.join(os.tmpdir(), "rig-")), "r.mjs");
-await build({ stdin: { contents: 'export {__rigTest as R, initPhysics, soot} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as St from "./Stage"; export * as Vw from "./View"; export { between2, handFaces, HAND_MOST, HAND_SHIFT } from "./Framing"; export {setNarrator} from "./Toon3D"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error",
+await build({ stdin: { contents: 'export {__rigTest as R, initPhysics, soot} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as St from "./Stage"; export * as Vw from "./View"; export { between2, handFaces, HAND_MOST, HAND_SHIFT } from "./Framing"; export * as Ri from "./Rise"; export {setNarrator} from "./Toon3D"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
-const { R, initPhysics, setUpgrades, St, Vw, THREE, soot, between2, handFaces, HAND_MOST, HAND_SHIFT } = await import(pathToFileURL(file).href);
+const { R, initPhysics, setUpgrades, St, Vw, THREE, soot, between2, handFaces, HAND_MOST, HAND_SHIFT, Ri } = await import(pathToFileURL(file).href);
 await initPhysics(); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look", "clean_frame"]);
 const out = {}, site = (n) => { const b = R.SETS["toon_" + n](); b.s.updateMatrixWorld(true); return { b, put: [...St.STAGED.put], theme: St.STAGED.theme, turn: St.STAGED.turn }; };
 const kin = (b, kind) => b.s.children.filter((o) => o.userData.pieza === kind), box = (o) => new THREE.Box3().setFromObject(o); void [soot, Vw, kin, box];
@@ -145,3 +145,31 @@ out.mix = [between2(wide, near, -1), between2(wide, near, 0.5), between2(wide, n
     assert r["near"] and r["near"]["z"] < 1, r            # con la cara fuera al final, abre
     a, m, b, none, still = r["mix"]
     assert a["z"] == 0.9 and abs(b["z"] - r["near"]["z"]) < 1e-9 and min(a["z"], b["z"]) <= m["z"] <= max(a["z"], b["z"]) and none is None and still["z"] == 1, r
+
+
+def test_without_a_title_people_go_up_to_the_part_of_the_screen_that_is_seen():
+    """En los planos con la cámara a mano las cabezas empezaban al 40 % del alto: media pantalla vacía arriba y las piernas detrás de lo que tapan las apps. Suben y, si caben, crecen; lo que se lee queda entero."""
+    toon = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert "if (clean && all.length && focusO.userData.rise !== false)" in toon          # solo sin titular ni rótulos, y se puede quitar
+    r = rig("""
+const H = (u, r, top) => ({ u, r, top }), F = (o) => [{ heads: [], bodies: [], words: [], things: [], wide: [], hung: [], notes: [], ...o }], put = (q, r) => [q.z * r[0] + q.dx, q.z * r[1] + q.dy, q.z * r[2] + q.dx, q.z * r[3] + q.dy];
+const one = F({ heads: [H(0, 0.24, 0.2)], bodies: [[-0.4, -0.9, 0.4, 0.2]] }), a = Ri.riseOf(one); out.one = { ...a, head: a.z * 0.2 + a.dy, body: put(a, [-0.4, -0.9, 0.4, 0.2]) };
+const two = F({ heads: [H(-0.5, 0.24, 0.2), H(0.55, 0.24, 0.24)], bodies: [[-1.05, -0.9, -0.1, 0.2], [0.1, -0.92, 1.02, 0.24]] }), b = Ri.riseOf(two); out.two = { ...b, feet: b.z * -0.92 + b.dy };
+const S = [-0.6, 0.5, 0.6, 0.7], c = Ri.riseOf(F({ heads: [H(0, 0.24, 0.2)], bodies: [[-0.4, -0.9, 0.4, 0.2]], words: [S] })); out.sign = c ? put(c, S) : S;
+out.high = Ri.riseOf(F({ heads: [H(0, 0.24, 0.55)], bodies: [[-0.4, -0.9, 0.4, 0.55]] })); out.tiny = Ri.riseOf(F({ heads: [H(0, 0.05, 0)], bodies: [[-0.1, -0.5, 0.1, 0]] }));
+const N = [-0.5, 0.7, 0.5, 0.9], d = Ri.riseOf(F({ heads: [H(0, 0.24, 0.1)], bodies: [[-0.4, -1, 0.4, 0.1]], notes: [N] })), n = put(d ?? { z: 1, dx: 0, dy: 0 }, N), vis = Math.max(0, Math.min(1, n[3]) - n[1]) / (n[3] - n[1]); out.note = vis;
+const p = { z: 0.9, dx: 0.1, dy: 0.05, moves: [[3, 0.2]] }, o = Ri.over(p, a), u = 0.37; out.over = [o.z * u + o.dx, a.z * (p.z * u + p.dx) + a.dx, o.moves.length];""")
+    assert r["one"]["z"] > 1.15 and r["one"]["head"] > 0.5 and r["one"]["body"][0] > -0.99 and r["one"]["body"][2] < 0.99, r["one"]
+    assert r["two"]["z"] < 1.06 and 0.1 < r["two"]["dy"] and r["two"]["feet"] <= -0.67, r["two"]            # a los lados no hay sitio: solo suben, y los pies no se despegan de abajo
+    assert r["sign"][3] <= 0.81, r["sign"]                                                                  # el letrero, por debajo de la barra de las apps
+    assert r["high"] is None and r["tiny"] is None, r
+    assert r["note"] > 0.9 or r["note"] < 0.07, r                                                           # un cuadro con letras, entero o fuera
+    assert abs(r["over"][0] - r["over"][1]) < 1e-9 and r["over"][2] == 1
+
+
+def test_whoever_is_inside_a_piece_counts_for_the_frame():
+    """El que está en la cama iba dentro de la pieza y no contaba: al cerrar el plano se quedaba con media cara fuera."""
+    if "qhlight" not in PLACES:
+        pytest.skip("ese sitio ya no está")
+    r = rig("""const { b } = site("qhlight"); b.ups.forEach((u) => u(0.4)); b.s.updateMatrixWorld(true); out.n = Ri.everyone(b.s).length; out.top = b.s.children.filter((o) => o.userData.kind === "mascot" || o.userData.kind === "person").length;""")
+    assert r["n"] == 2 and r["n"] > r["top"] - 1, r

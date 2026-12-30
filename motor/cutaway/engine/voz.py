@@ -31,7 +31,7 @@ def load(path: Path) -> dict:
         for q in s.get("says") or []:
             if q["text"] not in s["narration"]:
                 bad.append(f"{s['id']}: «{q['text']}» no está en la narración")
-            elif not other_voice(q["who"]).get("voice"):
+            elif q["who"] != "main" and not other_voice(q["who"]).get("voice"):
                 bad.append(f"{s['id']}: {q['who']} no tiene voz en channel.json")
     if bad:
         raise ValueError("; ".join(bad))

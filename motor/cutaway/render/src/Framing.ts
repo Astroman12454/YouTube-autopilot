@@ -190,7 +190,7 @@ export function handFaces(M: Moment[], free: (id: number) => number = () => 0): 
   const feet = all.flatMap((a) => a.L.map((f) => f.w ?? -9)), v = Math.min(...feet) > -0.94 ? mean(feet) : mean(all.map((a) => a.v));   // al abrir, los pies se quedan donde estaban (o la cara, si no se les ven): no aparece más suelo vacío
   return { z, dx, dy: (1 - z) * v, moves: cut.filter((a) => Math.abs(a.d) > 0.01).map((a) => [a.id, a.d]) };
 }
-export function reframe(c: THREE.PerspectiveCamera, q: Reframe | null | undefined): void { if (!q || q.z === 1 && !q.dx) return; const e = c.projectionMatrix.elements; e[0] *= q.z; e[5] *= q.z; e[8] = q.z * e[8] - q.dx; e[9] = q.z * e[9] - q.dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }
+export function reframe(c: THREE.PerspectiveCamera, q: Reframe | null | undefined): void { if (!q || q.z === 1 && !q.dx && !q.dy) return; const e = c.projectionMatrix.elements; e[0] *= q.z; e[5] *= q.z; e[8] = q.z * e[8] - q.dx; e[9] = q.z * e[9] - q.dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }
 /** Lo que se ve en un momento del plano: las caras, con el gesto que tengan entonces, y los letreros enteros. */
 export function momentOf(c: THREE.PerspectiveCamera, scene: THREE.Object3D, folk: THREE.Object3D[]): Moment {
   const P = new THREE.Vector3(), faces = folk.flatMap((o) => { const h = headSpot(c, o); return h && Math.abs(h.v) < 0.95 && h.r * 540 > 55 && Math.abs(h.u) - h.r < 1.02 ? [{ id: o.id, u: h.u, r: h.r, v: h.v, w: P.setFromMatrixPosition(o.matrixWorld).project(c).y }] : []; }), texts: [number, number][] = [];
