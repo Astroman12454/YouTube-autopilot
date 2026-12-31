@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-31",
+ "trends": [
+  "anthony colandrea",
+  "spurs vs hornets",
+  "4-star quarterback michigan recruiting",
+  "kaia gerber quinn hughes relationship",
+  "al-ittihad vs al-taawoun",
+  "marcel reed",
+  "cook islands",
+  "housing",
+  "uber"
+ ],
+ "ideas": [
+  {
+   "title": "POV: You use the '2027 AI Wild Card' to buy a house.",
+   "premise": "Rocco lets a rogue real estate AI manage his mortgage, leading to a home that exists only in the cloud.",
+   "cold_open": "The AI said this dumpster has 'natural ventilation'!",
+   "beats": [
+    "The AI realtor rebrands Rocco’s cardboard box as a 'Retro-Minimalist Sky-Loft' with a $4,000 monthly subscription.",
+    "Rocco has to watch five unskippable ads before the AI unlocks his front door.",
+    "The 'AI Wild Card' feature trades Rocco’s kitchen for a 5% stake in a digital lemonade stand.",
+    "Rocco tries to 'reboot' his house but accidentally deletes the floor, leaving him hovering in a glitchy void.",
+    "Rocco gives up and starts a new career as a professional shadow-boxer for squirrels."
+   ],
+   "trend": "housing",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "POV: You accidentally booked an 'Executive Aura' Uber.",
+   "premise": "Rocco tries to justify a $26,000 ride-share bill by convincing himself he's now a high-society socialite.",
+   "cold_open": "That $18 ride just cost me my life savings!",
+   "beats": [
+    "Rocco claims the driver’s 'complimentary' oxygen was actually a $5,000 premium air-upcharge.",
+    "To pay the debt, Rocco starts giving 'walking tours' where he just carries people on his back for five cents.",
+    "He tries to sue the driver but the judge is actually the driver’s cousin in a wig.",
+    "Rocco moves into the Uber’s trunk because he 'technically owns 40% of the vehicle' now.",
+    "Rocco ends up winning a local 'Most Confused Citizen' award and a lifetime supply of glitter."
+   ],
+   "trend": "uber",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "What if everyday life had a 'Transfer Portal'?",
+   "premise": "Rocco decides to 'enter the portal' to leave his mediocre friend group for a '4-star' social circle.",
+   "cold_open": "I’m officially taking my talents to the cool table!",
+   "beats": [
+    "Rocco holds a televised press conference to announce he's 'transferring' from his current bowling team to a group of pro-skaters.",
+    "He demands a $1 million 'NIL' deal consisting entirely of free avocado toast and 'zaza' vouchers.",
+    "The skaters 'redshirt' Rocco, forcing him to sit on a fire hydrant and watch them do kickflips for six months.",
+    "Rocco gets 'traded' to a group of aggressive mall-walkers for a bag of stale pretzels.",
+    "He retires from socializing to become a full-time interpreter for interpretive dancers."
+   ],
+   "trend": "marcel reed",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "POV: You take 'Slow Living' way too seriously.",
+   "premise": "After reading about the Cook Islands, Rocco tries to live at a 'glacial pace' in the middle of New York City.",
+   "cold_open": "I’ve been crossing this street since Tuesday!",
+   "beats": [
+    "Rocco refuses to use a phone because 'signals move too fast' and switches to carrier pigeons that hate him.",
+    "He gets a speeding ticket from a cop while standing perfectly still in a crosswalk.",
+    "Rocco tries to pay for a coffee by 'vibing' at the barista for three hours until the coffee evaporates.",
+    "He joins a local 'Sloth-Core' cult where the main ritual is watching paint dry in 4K resolution.",
+    "Rocco accidentally joins a professional bobsled team but refuses to get in the sled because it's 'too chaotic'."
+   ],
+   "trend": "cook islands",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  }
+ ]
+}
