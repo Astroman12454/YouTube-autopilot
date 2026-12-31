@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-31-small-party-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b35f18a066df54c82e89062",
+      "cover_s": 42.97
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b35f18b0ddb17bb3e430663",
+      "cover_s": 42.97
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b35f18b5871fb99d5b38828",
+      "cover_s": 42.97
+    }
+  },
+  "due_at": "2026-12-31T16:58:10.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798697351/mayday/episodes/2026-12-31-small-party-01-en/7d903d1da83b0c4f1ac5.mp4"
+}
