@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-31-only-sober-one-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3615791ce30ac4b75e9060",
+      "cover_s": 23.47
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b36157a1ce30ac4b75e9077",
+      "cover_s": 23.47
+    }
+  },
+  "due_at": "2026-12-31T14:00:29.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798706551/mayday/episodes/2026-12-31-only-sober-one-01-en/b0f20e40909b978a20dc.mp4"
+}
