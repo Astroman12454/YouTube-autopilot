@@ -1,41 +1,36 @@
 {
  "date": "2026-12-31",
- "launched": "2026-12-30T10:20:56+00:00",
+ "launched": null,
  "items": [
   {
-   "episode": "episodes/2026-12-31-quiet-01-en.json",
+   "episode": "episodes/2026-12-31-under-the-bed-01-en.json",
    "slot": "13:00",
-   "sha": "14934d604733d766d70ef0573b368f91630a909b",
-   "key": "pruebas",
-   "veces": 1
+   "sha": "c9e96f4c7e6b1ef95e7feb0683b7b0d9f90d8cf7",
+   "key": "pruebas"
   },
   {
-   "episode": "episodes/2026-12-31-one-hoodie-01-en.json",
+   "episode": "episodes/2026-12-31-only-sober-one-01-en.json",
    "slot": "15:00",
-   "sha": "14934d604733d766d70ef0573b368f91630a909b",
-   "key": "pruebas",
-   "veces": 1
+   "sha": "c9e96f4c7e6b1ef95e7feb0683b7b0d9f90d8cf7",
+   "key": "pruebas"
   },
   {
-   "episode": "episodes/2026-12-31-doorbell-01-en.json",
+   "episode": "episodes/2026-12-31-drunk-list-01-en.json",
    "slot": "17:00",
-   "sha": "cd907daeb7889146d6fbe7436987ed9a50dd4507",
-   "key": "pruebas",
-   "veces": 1
+   "sha": "c9e96f4c7e6b1ef95e7feb0683b7b0d9f90d8cf7",
+   "key": "pruebas"
   },
   {
-   "episode": "episodes/2026-12-31-im-fine-01-en.json",
+   "episode": "episodes/2026-12-31-small-party-01-en.json",
    "slot": "18:00",
-   "sha": "14934d604733d766d70ef0573b368f91630a909b",
-   "key": "",
-   "veces": 1
+   "sha": "c9e96f4c7e6b1ef95e7feb0683b7b0d9f90d8cf7",
+   "key": ""
   },
   {
-   "episode": "episodes/2026-12-31-midnight-text-01-en.json",
-   "slot": "20:30",
-   "sha": "14934d604733d766d70ef0573b368f91630a909b",
-   "key": "",
-   "veces": 1
+   "episode": "episodes/2026-12-31-two-midnights-01-en.json",
+   "slot": "23:00",
+   "sha": "c9e96f4c7e6b1ef95e7feb0683b7b0d9f90d8cf7",
+   "key": ""
   }
  ]
 }
