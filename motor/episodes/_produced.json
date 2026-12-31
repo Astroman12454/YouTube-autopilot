@@ -2405,7 +2405,7 @@
           "tiktok": "sent",
           "youtube": "scheduled"
         },
-        "confirm_tries": 2,
+        "confirm_tries": 3,
         "links": {
           "instagram": "https://www.instagram.com/reel/Dhij_HUgE1W/",
           "tiktok": "https://www.tiktok.com/@roccotheraccon/video/7724725348025240865?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
