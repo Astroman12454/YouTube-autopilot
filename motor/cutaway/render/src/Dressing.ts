@@ -7,6 +7,7 @@
 import * as THREE from "three";
 import { drawPoster, nextPoster, plainWords, posterTheme } from "./Art";
 import { groundGrid, groundKind } from "./Ground";
+import { repaintable } from "./Sharp";
 import { has } from "./upgrades";
 import { fine } from "./Hd";
 import { roomText, sidePicture, wallLife, wallView } from "./WallLife";
@@ -90,12 +91,17 @@ function solidBoxes(root: THREE.Object3D): THREE.Box3[] {
  *  las casas tenían la misma, morada. Ahora: tres modelos (con cenefa y medallón, de zigzag, a franjas), flecos en los lados cortos y
  *  cinco juegos de color; el del tema del sitio, si lo trae, manda en uno de cada dos. */
 const RUGS = [["#7a3a5a", "#f0dcb4", "#d8625a"], ["#2f5f8a", "#f2e6c8", "#e0a03a"], ["#9a342e", "#f2dcae", "#2f6a5a"], ["#3a6a4a", "#f2e6c8", "#cf5a3a"], ["#54448a", "#f0e2d0", "#ee8f5c"]];
+/** LA ALFOMBRA, DE FONDO (31-12-2026): zigzags crema y naranja sobre morado, a todo color y a los pies de los personajes, eran lo que más se veía del plano. El dibujo se queda, tono sobre tono y con algo del color del suelo. */
+export function calmRug([p0, p1, p2]: string[], floor: number): string[] {
+  if (!has("clean_frame")) return [p0, p1, p2]; const C = (s: string) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16)), F = [floor >> 16, (floor >> 8) & 255, floor & 255], mix = (a: number[], b: number[], k: number) => a.map((v, i) => v + (b[i] - v) * k), gray = (a: number[], k: number) => { const g = 0.3 * a[0] + 0.59 * a[1] + 0.11 * a[2]; return a.map((v) => v + (g - v) * k); }, hex = (a: number[]) => "#" + a.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
+  const b = mix(gray(C(p0), 0.22), F, 0.1); return [hex(b), hex(mix(gray(C(p1), 0.15), b, 0.56)), hex(mix(gray(C(p2), 0.15), b, 0.5))];
+}
 function rug(A: O, k: O, cols: string[] | null, x: number, z: number, w: number, d: number, seed = 0, floor = 0x8a5a34) {
   // el juego de color, el primero que no se confunda con el suelo
   const dist = (a: string) => { const n = parseInt(a.slice(1), 16); return Math.hypot((n >> 16) - (floor >> 16), ((n >> 8) & 255) - ((floor >> 8) & 255), (n & 255) - (floor & 255)); };
   const own = cols && seed % 2 ? [cols[0], cols[1], cols[2] ?? "#d8625a"] : null, k0 = Math.floor(seed / 2), pal = own ?? RUGS.map((_, i) => RUGS[(k0 + i) % RUGS.length]).find((q) => dist(q[0]) > 70) ?? RUGS[1], F = 0.13, U = 210, W2 = Math.round((w + 2 * F) * U), H2 = Math.round(d * U);
   const m = canvasMesh(A, w + 2 * F, d, (c) => {
-    c.clearRect(0, 0, W2, H2); const f = F * U, a = f, b = W2 - f, wi = b - a, [p0, p1, p2] = pal;
+    c.clearRect(0, 0, W2, H2); const f = F * U, a = f, b = W2 - f, wi = b - a, [p0, p1, p2] = calmRug(pal, floor);
     c.strokeStyle = p1; c.lineWidth = 3.2; for (let y = 6; y < H2; y += 9) for (const [x0, x1] of [[a + 2, 4], [b - 2, W2 - 4]]) { c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y + (rnd(y + x0) - 0.5) * 7); c.stroke(); }   // flecos
     c.fillStyle = p0; c.fillRect(a, 0, wi, H2);
     const band = (o: number, t: number, col: string) => { c.strokeStyle = col; c.lineWidth = t; c.strokeRect(a + o + t / 2, o + t / 2, wi - 2 * o - t, H2 - 2 * o - t); };
@@ -125,7 +131,7 @@ function rug(A: O, k: O, cols: string[] | null, x: number, z: number, w: number,
 
 function canvasMesh(A: O, w: number, d: number, draw: (c: CanvasRenderingContext2D) => void, px = 256, py = 256) {
   const cv = document.createElement("canvas"); cv.width = px; cv.height = py; if (Math.max(px, py) < 700) fine(cv); draw(cv.getContext("2d")!);
-  const tex = new A.THREE.CanvasTexture(cv); tex.colorSpace = A.THREE.SRGBColorSpace;
+  const tex = repaintable(new A.THREE.CanvasTexture(cv), px, py, draw); tex.colorSpace = A.THREE.SRGBColorSpace;
   return new A.THREE.Mesh(groundGrid(w, d), new A.THREE.MeshStandardMaterial({ map: tex, roughness: 0.95, transparent: true }));
 }
 

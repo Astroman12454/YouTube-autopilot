@@ -91,7 +91,7 @@ export function corridor(c: C2, w: number, h: number, no = "4A", base = "#ffe2a0
 // ------------------------------------------------------------------------------------------------ la casa por fuera
 /** LO QUE HACE DE UNA PARED UNA CASA: esquineras, alero con su canalón y su bajante, tejado de tejas, zócalo, contraventanas y jardinera en la ventana, el número en su placa y una maceta. Mismo sistema que `front_porch`:
  *  pared de `W` × `H` con el suelo del porche a 0,16, la puerta centrada en `dx` y la ventana en `wx`. */
-export function houseFront(k: O, g: O, o: { W: number; H: number; c: number; door: number; dx: number; wx: number; lit?: boolean; number?: unknown; seed?: number; lamp: number }) {
+export function houseFront(k: O, g: O, o: { W: number; H: number; c: number; door: number; dx: number; wx: number; lit?: boolean; number?: unknown; seed?: number; lamp: number; open?: boolean }) {
   const { W, H, c, dx, wx } = o, top = H + 0.16, WHITE = 0xfbf7ec, SH = tint(o.door, 0.82), soil = tint(c, 0.62), roof = [0x7a6a72, 0x5f6b7e, 0x8a5a4a][(o.seed ?? 0) % 3];
   [-1, 1].forEach((s) => k.box(0.15, H, 0.17, WHITE, (s * (W - 0.1)) / 2, H / 2 + 0.16, -0.03, 0.012, g)); quiet(k.box(W, 0.2, 0.05, soil, 0, 0.26, 0.01, 0.01, g));
   // alero, canalón, bajante y tejado
@@ -103,7 +103,7 @@ export function houseFront(k: O, g: O, o: { W: number; H: number; c: number; doo
   k.box(1.4, 0.07, 0.16, WHITE, wx, 0.96, 0.06, 0.012, g); k.box(1.18, 0.17, 0.2, tint(SH, 1.12), wx, 0.84, 0.12, 0.02, g);
   for (let i = 0; i < 15; i++) { const x = wx - 0.5 + (i / 14) * 1.0, y = 0.95 + 0.035 * rnd(i * 3), l = k.ball(1, i % 2 ? 0x4f9a52 : 0x6ab85a, x, y, 0.13 + 0.05 * (i % 2), g); l.scale.set(0.06, 0.05, 0.045); quiet(l); if (i % 2) { const f = [0xff7ab0, 0xffd23a, 0xffffff, 0xe0525a][(i >> 1) % 4]; for (let j = 0; j < 5; j++) { const a = (j / 5) * PI * 2 + i, p = stick(k.ball(0.017, f, x + 0.021 * Math.cos(a), y + 0.055 + 0.021 * Math.sin(a), 0.21, g)); p.scale.z = 0.5; } stick(k.ball(0.012, f === 0xffd23a ? 0xd07a2a : 0xffd23a, x, y + 0.055, 0.22, g)); } }
   // el número, en su placa (flotaba en la pared y las tablas lo cortaban), y el brazo del farol
-  { const p = k.group(o.lamp, 2.3, 0.03, g); k.box(0.36, 0.22, 0.03, tint(SH, 0.8), 0, 0, 0, 0.05, p); quiet(painted(k.box(0.32, 0.18, 0.006, tint(SH, 1.02), 0, 0, 0.016, 0.004, p) as any)); inked(p, [String(o.number ?? 40)], 0.26, 0.14, 0, 0, 0.022, "#fff6de"); }
+  { const p = k.group(o.open ? dx + 0.84 : o.lamp, o.open ? 1.84 : 2.3, 0.03, g); /* con la puerta abierta la hoja tapa el lado del farol: el número, al otro */ k.box(0.36, 0.22, 0.03, tint(SH, 0.8), 0, 0, 0, 0.05, p); quiet(painted(k.box(0.32, 0.18, 0.006, tint(SH, 1.02), 0, 0, 0.016, 0.004, p) as any)); inked(p, [String(o.number ?? 40)], 0.26, 0.14, 0, 0, 0.022, "#fff6de"); }
   k.box(0.09, 0.3, 0.02, 0x2a2d34, o.lamp, 1.95, 0.012, 0.01, g); { const cap = k.mesh(new THREE.ConeGeometry(0.1, 0.05, 4), 0x2a2d34, o.lamp, 2.085, 0.12, 0.008, g); cap.rotation.y = PI / 4; }
 }
 /** Una maceta de barro con su mata, junto a la pared. */

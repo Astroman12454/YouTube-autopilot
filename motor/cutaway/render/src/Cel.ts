@@ -14,10 +14,10 @@ import { has } from "./upgrades";
  *    3. EL FONDO ES UN FONDO. Tonos suaves, línea ligera: el personaje se despega sin necesidad de halos.
  *  Todo va en los materiales y en el pase final: vale para lo ya hecho y para lo que se haga, sin tocar ningún modelo. */
 
-/** Número de cada color, guardado en el alfa de la imagen: 0,4 lo menudo del fondo que va sin línea (hierba, florecillas: `softMaterial`); 0,45 lo de alambre (`userData.thin`), con una línea fina; 0,52–0,98 lo que da luz propia (pantallas, tulipas, neones); 1–1,5 el sitio; 1,5–2 la gente y los animales del sitio; 2–2,5 el reparto; 3, lo pintado en la cara (ahí no hay línea que buscar). */
+/** Número de cada color, guardado en el alfa de la imagen: 0,4 lo menudo del fondo que va sin línea (hierba, florecillas: `softMaterial`); 0,45 lo de alambre (`userData.thin`), con una línea fina; 0,52–0,98 lo que da luz propia (pantallas, tulipas, neones); 1–1,5 el sitio; 1,5–2 la gente y los animales del sitio; 2–3 el reparto (y dentro de su número, un paso para cada brazo); 3,5, lo pintado en la cara (ahí no hay línea que buscar). */
 const ID_GLSL = `
 	#ifdef CEL_PAINT
-	gl_FragColor.a = 3.;
+	gl_FragColor.a = 3.5;
 	#endif
 	#if defined( OPAQUE ) && ! defined( CEL_PAINT )
 	{ vec3 idc = diffuse;
@@ -32,7 +32,10 @@ const ID_GLSL = `
 	#if defined( CEL_THIN )
 		gl_FragColor.a = 0.45;
 	#elif defined( CEL_CAST )
-		gl_FragColor.a = 2.02 + celN;
+		gl_FragColor.a = 2.0234375 + 0.009765625 * floor( celN * 212. );   // 98 números, de cinco en cinco pasos de los que caben en la imagen (1/512)
+		#ifdef CEL_LIMB
+			gl_FragColor.a += 0.001953125 * float( CEL_LIMB );   // y los de en medio: 1 y 2, cada manga; 3 y 4, cada mano
+		#endif
 	#elif defined( CEL_EXTRA )
 		gl_FragColor.a = 1.52 + celN;
 	#elif defined( CEL_SOFT )
@@ -197,13 +200,17 @@ const OWN = { map: { value: null as THREE.Texture | null }, m: { value: new THRE
 /** LA PANTALLA EN LA CARA (25-12-2026): a oscuras y mirando el móvil, la luz le viene de abajo, azulada, y el resto se queda en penumbra. `k`: de 0 (la luz de siempre) a 1. */
 let GLOW = 0;
 export function screenGlow(k: number) { GLOW = k; OWN.shade.value.set(0.56, 0.5, 0.64).lerp(new THREE.Vector3(0.32, 0.34, 0.6), k); OWN.tint.value.set(1, 1, 1).lerp(new THREE.Vector3(0.82, 1.06, 1.36), k); }
+/** DEBAJO DE UNA FAROLA (31-12-2026): de noche en la calle la piel salía gris malva hasta en medio del charco de luz, como recortada de otro sitio. A quien le llega la luz de una farola o de un escaparate, el tono se le calienta. `k`: cuánto (0…1). Va detrás de `screenGlow`, que es quien pone los valores de cada fotograma. */
+const WARM = new THREE.Vector3(1.27, 1.11, 0.77), warm = new THREE.Vector3();
+export function poolGlow(k: number) { if (!(k > 0)) return; warm.set(1, 1, 1).lerp(WARM, Math.min(1, k)); OWN.tint.value.multiply(warm); OWN.shade.value.multiply(warm); }
 const wired = new WeakSet<THREE.Material>(), LIT = 9, OWN_SIZE = 1536; /** metros de aire a partir de los que lo de delante ya no hace sombra */ const OWN_GAP = 0.19;
 /** Engancha el mapa a un material del reparto (una vez): los valores son compartidos, cambian para todos a la vez. */
 function wireLight(m: THREE.Material) { if (wired.has(m)) return; wired.add(m); const before = m.onBeforeCompile, own = Object.prototype.hasOwnProperty.call(m, "customProgramCacheKey") ? m.customProgramCacheKey.bind(m) : null, text = before.toString();
   m.onBeforeCompile = (sh, r) => { before.call(m, sh, r); sh.uniforms.celMap = OWN.map; sh.uniforms.celM = OWN.m; sh.uniforms.celKey = OWN.key; sh.uniforms.celSize = OWN.size; sh.uniforms.celGap = OWN.gap; sh.uniforms.celShade = OWN.shade; sh.uniforms.celTint = OWN.tint; if (has("cine_look")) { sh.vertexShader = cineVertex(sh.vertexShader); sh.fragmentShader = cineFragment(sh.fragmentShader); sh.uniforms.cineT = CINE_T; sh.uniforms.cineDay = CINE_DAY; sh.uniforms.cineTint = CINE_TINT; } };
   m.customProgramCacheKey = () => `cel|${own ? own() : text}`; m.needsUpdate = true; }
 
-const tiny = (m: THREE.Mesh) => { const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const r = g.boundingSphere?.radius ?? 1; return r > 0 && r * m.matrixWorld.getMaxScaleOnAxis() < 0.034; };
+/** Lo que no hace sombra sobre el reparto: lo menudo y lo que es una varilla (el mango de un tenedor le cruzaba la cara como una cicatriz, 31-12-2026). */
+export const tiny = (m: THREE.Mesh) => { const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const r = g.boundingSphere?.radius ?? 1, k = m.matrixWorld.getMaxScaleOnAxis(); if (r <= 0) return false; if (r * k < 0.034) return true; if (m.userData.limb || m.userData.handRig) return false; if (!g.boundingBox) g.computeBoundingBox(); const q = g.boundingBox!.getSize(new THREE.Vector3()).toArray().sort((a, b) => a - b); return q[1] * k < 0.05; };
 let studioRt: THREE.WebGLRenderTarget | undefined; const studioCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10), studioMat = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.BackSide, fog: false });
 /** Se dibuja antes del color, una vez por fotograma: solo profundidad y solo el reparto. */
 export function castLight(r: THREE.WebGLRenderer, s: THREE.Scene, c: THREE.Camera) {
@@ -228,14 +235,18 @@ export function castLight(r: THREE.WebGLRenderer, s: THREE.Scene, c: THREE.Camer
   OWN.map.value = studioRt.depthTexture; OWN.size.value = OWN_SIZE; OWN.gap.value = OWN_GAP / Math.max(0.1, studioCam.far - studioCam.near); OWN.m.value.multiplyMatrices(studioCam.projectionMatrix, toLight).multiply(c.matrixWorld);
 }
 
-const thins = new WeakMap<object, Map<THREE.Material, THREE.Material>>(), thinOf = (c: Map<THREE.Material, THREE.Material>) => thins.get(c) ?? (thins.set(c, new Map()), thins.get(c)!);
+type Copies = Map<THREE.Material, THREE.Material>; const kinds = new WeakMap<object, Map<string, Copies>>();
+/** Las copias de un mismo material según lo que lleve la pieza: varillas, un brazo o el otro. */
+const kindOf = (c: Copies, kind: string): Copies => { if (!kind) return c; let q = kinds.get(c); if (!q) kinds.set(c, (q = new Map())); let v = q.get(kind); if (!v) q.set(kind, (v = new Map())); return v; };
+/** 1 o 2, la manga de cada brazo (`userData.armSide`, ClayArms.ts); 3 o 4, su mano y su antebrazo al aire; 0, lo demás. */
+const armOf = (o: THREE.Object3D): number => { let bare = false; for (let q: THREE.Object3D | null = o; q && !q.userData.rig; q = q.parent) { if (q.userData.handRig || q.userData.antebrazo) bare = true; if (q.userData.armSide) return (q.userData.armSide < 0 ? 1 : 2) + (bare ? 2 : 0); } return 0; };
 /** Los materiales del reparto: copia propia con la luz y la línea de personaje. Los que no llevan luz (caras, calcomanías) solo se marcan. */
 export function castMaterials(root: THREE.Object3D, skip: Set<THREE.Material>, as: "CEL_CAST" | "CEL_EXTRA" = "CEL_CAST", copies = new Map<THREE.Material, THREE.Material>()) {
   root.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh || Array.isArray(m.material) || !m.material || skip.has(m.material)) return; const src = m.material as THREE.Material & { isMeshBasicMaterial?: boolean };
     if (src.defines && "CINE_SOFA" in src.defines) return;   // lo tapizado, entero del mismo cuero (28-12-2026: el reposapiés que sale parecía de plástico)
     if (src.defines && ("CEL_CAST" in src.defines || "CEL_EXTRA" in src.defines || "CEL_PAINT" in src.defines)) return;
     if (src.isMeshBasicMaterial) { src.defines = { ...(src.defines ?? {}), [as]: "" }; return; }
-    const L = m.userData.thin ? thinOf(copies) : copies; let c = L.get(src); if (!c) { c = src.clone(); c.onBeforeCompile = src.onBeforeCompile; c.defines = { ...(src.defines ?? {}), [as]: "", ...(m.userData.thin ? { CEL_THIN: "" } : {}) }; keepCel(c); L.set(src, c); follow(src, c); } m.material = c; });
+    const arm = as === "CEL_CAST" && has("clean_frame") ? armOf(m) : 0, L = kindOf(copies, `${as === "CEL_CAST" ? "" : "gente"}${m.userData.thin ? "fino" : ""}${arm || ""}`); let c = L.get(src); if (!c) { c = src.clone(); c.onBeforeCompile = src.onBeforeCompile; c.defines = { ...(src.defines ?? {}), [as]: "", ...(m.userData.thin ? { CEL_THIN: "" } : {}), ...(arm ? { CEL_LIMB: String(arm) } : {}) }; keepCel(c); L.set(src, c); follow(src, c); } m.material = c; });
 }
 /** Quien copie luego este material (la barba que encanece, un disfraz) se lleva también su acabado: `clone` de Three se lo deja por el camino y salía con el sombreado de antes. */
 function keepCel(c: THREE.Material) { c.clone = function (this: THREE.Material) { const d = THREE.Material.prototype.clone.call(this) as THREE.Material; d.onBeforeCompile = this.onBeforeCompile; d.defines = { ...(this.defines ?? {}) }; keepCel(d); return d; } as THREE.Material["clone"]; }
@@ -294,15 +305,20 @@ export function celLines(w: number, h: number, color: THREE.Texture, normals: TH
       vec2 X = vec2(px.x, 0.), Y = vec2(0., px.y);
       float d0 = texture2D(tD, vUv).x, dr = texture2D(tD, vUv + X).x, dl = texture2D(tD, vUv - X).x, du = texture2D(tD, vUv + Y).x, dd = texture2D(tD, vUv - Y).x;
       vec4 c0 = texture2D(tC, vUv), cr = texture2D(tC, vUv + X), cl = texture2D(tC, vUv - X), cu = texture2D(tC, vUv + Y), cd = texture2D(tC, vUv - Y); float i0 = c0.a, ir = cr.a, il = cl.a, iu = cu.a, id = cd.a;
-      if (i0 > 2.5) { gl_FragColor = vec4(0.); return; } bool paint = max(max(ir, il), max(iu, id)) > 2.5; ir = ir > 2.5 ? i0 : ir; il = il > 2.5 ? i0 : il; iu = iu > 2.5 ? i0 : iu; id = id > 2.5 ? i0 : id;   // la pintura de la cara no cuenta
+      if (i0 > 3.25) { gl_FragColor = vec4(0.); return; } bool paint = max(max(ir, il), max(iu, id)) > 3.25; ir = ir > 3.25 ? i0 : ir; il = il > 3.25 ? i0 : il; iu = iu > 3.25 ? i0 : iu; id = id > 3.25 ? i0 : id;   // la pintura de la cara no cuenta
       float dn = min(d0, min(min(dr, dl), min(du, dd))), zn = 1. / (zk.x + zk.y * dn);
       gl_FragColor = vec4(0.); if (dn >= 1.) return;
       // el contorno es de lo que está delante: si es algo que va sin línea (una mata de hierba al pie de una casa), no hay ninguno. Se pintaba el de la casa por cada brizna y salía una mata negra (31-12-2026)
       { float iN = d0 <= dn ? i0 : dr <= dn ? ir : dl <= dn ? il : du <= dn ? iu : id; if (iN > 0.3 && iN < 0.43) return; }
       // en 1/z (que es lo que guarda la profundidad) un plano da cero por muy inclinado que esté: solo saltan los bordes de verdad
-      float jump = max(abs(dr + dl - 2. * d0), abs(du + dd - 2. * d0)) * abs(zk.y) * zn;   // salto, en parte de la distancia
+      float jx = dr + dl - 2. * d0, jy = du + dd - 2. * d0, jump = max(abs(jx), abs(jy)) * abs(zk.y) * zn;   // salto, en parte de la distancia
       float metres = jump * zn, hi = max(i0, max(max(ir, il), max(iu, id))), lo = min(i0, min(min(ir, il), min(iu, id)));
-      bool who = hi >= 2., some = hi >= 1.5, edge = some && lo < (who ? 2. : 1.5), other = hi - lo > 0.0015, gap = jump > (paint ? 0.0013 : 0.0042), soft = lo > 0.3 && lo < 0.43;
+      bool who = hi >= 2., some = hi >= 1.5, edge = some && lo < (who ? 2. : 1.5), other = hi - lo > 0.0015, gap = jump > (paint ? 0.0013 : 0.0042), soft = lo > 0.3 && lo < 0.43, seam = false;
+      // EL BRAZO, DELANTE DEL CUERPO (31-12-2026): una manga del color de la sudadera, o una mano delante de la cara, solo tenía línea donde despegaba más de un dedo; al rozar salía a puntos o no salía. Cuerpo,
+      // mangas y manos llevan el mismo número y un paso distinto: una mano (o el otro brazo) delante de lo que sea va siempre perfilada; la manga, donde despegue un par de milímetros, que del hombro nace sin raya
+      if (other && lo >= 2. && hi - lo < 0.0085) { float a = floor((hi - 2.0234375) * 512. + 0.5), b = floor((lo - 2.0234375) * 512. + 0.5), n = floor(a / 5.); if (n == floor(b / 5.)) { a -= 5. * n; b -= 5. * n; if (b < 0.5) { if (a < 2.5) { other = false; seam = true; } } else if (abs(a - b - 2.) < 0.5) other = false; } }
+      // LA CARA DE UN TUBO VISTA CASI DE CANTO no es un escalón: la distancia sigue bajando igual en el punto siguiente. Pegada al contorno de una manga salía una segunda línea a puntos
+      if (!other && jump > 0.0005) { if (jx > 0.) jx = clamp(max(dr - d0 - (texture2D(tD, vUv + 2. * X).x - dr), dl - d0 - (texture2D(tD, vUv - 2. * X).x - dl)), 0., jx); if (jy > 0.) jy = clamp(max(du - d0 - (texture2D(tD, vUv + 2. * Y).x - du), dd - d0 - (texture2D(tD, vUv - 2. * Y).x - dd)), 0., jy); jump = max(abs(jx), abs(jy)) * abs(zk.y) * zn; metres = jump * zn; gap = jump > (paint ? 0.0013 : 0.0042); }
       // el escalón de un sitio nace fino y engorda con lo que levanta. Era sí o no, y los listones de una fachada (un centímetro, visto a seis metros) rozan el límite: cada tabla salía con una línea a puntadas (31-12-2026)
       float rise = smoothstep(paint ? 0.0017 : 0.0034, paint ? 0.0034 : 0.0062, jump);
       // ALAMBRE (26-12-2026): la cesta del carrito son varillas de cuatro píxeles, y con la línea del reparto a cada lado (y la de él, asomando entre ellas) salía un borrón negro
@@ -310,10 +326,11 @@ export function celLines(w: number, h: number, color: THREE.Texture, normals: TH
       // dos piezas del sitio pegadas y del mismo color son una sola para el ojo: el rótulo pintado en una caja de cartón no lleva un recuadro alrededor
       if (other && !some && !gap) { vec3 v = max(max(abs(cr.rgb - c0.rgb), abs(cl.rgb - c0.rgb)), max(abs(cu.rgb - c0.rgb), abs(cd.rgb - c0.rgb))); if (max(v.r, max(v.g, v.b)) < 0.05 * max(c0.r, max(c0.g, c0.b)) + 0.003) other = false; }
       float t = 0., ink = 0., far = smoothstep(7., 30., zn); vec4 n0 = texture2D(tN, vUv), nr = texture2D(tN, vUv + X), nl = texture2D(tN, vUv - X), nu = texture2D(tN, vUv + Y), nd = texture2D(tN, vUv - Y);
-      if (some) { float k = who ? 1. : mix(0.72, 0.5, far);
-        if (edge && gap || gap && metres > 0.3) { t = ${LINE.out.toFixed(2)} * k; ink = 1.; } else { float g = other ? 1. : smoothstep(paint ? (who ? 0.0009 : 0.0016) : 0.0026, paint ? (who ? 0.0019 : 0.0032) : 0.0058, jump);   // el umbral fino es para las caras del reparto; en un mueble, las tablas pintadas salían a puntadas
-          if (g > 0.03 && !other && !paint) g *= alone(vec2(dr - dl, du - dd), zn);
-          if (g > 0.03) { t = ${LINE.in.toFixed(2)} * k * mix(0.42, 1., g); ink = other || paint ? 0.96 : 0.92; } }
+      if (some) { float k = who ? mix(1., 0.6, smoothstep(5.5, 14., zn)) : mix(0.72, 0.5, far);   // en un plano general la gente mide un palmo: con la línea de un primer plano era un borrón
+        bool slit = false; if (who && edge && gap) { vec2 q = (abs(jx) > abs(jy) ? X : Y) * 3.2 * ${k.toFixed(3)}; slit = texture2D(tC, vUv + q).a >= 2. && texture2D(tC, vUv - q).a >= 2.; }   // una rendija entre el brazo y el cuerpo, de un par de puntos, no es el contorno: ahí la línea gorda salía a goterones
+        if (!slit && (edge && gap || gap && metres > 0.3)) { t = ${LINE.out.toFixed(2)} * k; ink = 1.; } else { float g = other || slit ? 1. : smoothstep(seam ? 0.0006 : paint ? (who ? 0.0009 : 0.0016) : 0.0026, seam ? 0.0018 : paint ? (who ? 0.0019 : 0.0032) : 0.0058, jump);   // el umbral fino es para las caras del reparto; en un mueble, las tablas pintadas salían a puntadas
+          if (g > 0.03 && !other && !slit && !paint) g *= alone(vec2(dr - dl, du - dd), zn);
+          if (g > 0.03) { t = ${LINE.in.toFixed(2)} * k * mix(seam ? 0.12 : 0.42, 1., g); ink = other || paint ? 0.96 : 0.92; } }
       } else if (soft) return; else if (rise > 0.03 || other && lo > 0.5) {
         // dos colores pegados y los dos mirando al techo (o con un par de centímetros de escalón): una mancha, una huella, una alfombra o una junta del suelo, no el borde de nada
         bool flatTop = metres < 0.5 && n0.a > 0.5 && dot(n0.xyz * 2. - 1., up) > 0.97 && min(min(dot(nr.xyz * 2. - 1., up), dot(nl.xyz * 2. - 1., up)), min(dot(nu.xyz * 2. - 1., up), dot(nd.xyz * 2. - 1., up))) > 0.97;

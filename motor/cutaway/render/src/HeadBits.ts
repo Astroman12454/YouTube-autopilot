@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { has } from "./upgrades";
 
 /** DETALLES DE LA CABEZA (24-12-2026, Luis: «los personajes, hasta el más mínimo detalle»): lo que de frente no se nota y de perfil canta.
  *  - El parche de la gorra era una tarjeta plana: al girar la cabeza se veía separada de la gorra, flotando. Ahora es un trozo de la misma curva.
@@ -31,19 +32,21 @@ export function cartoonEar(k: Builder, head: THREE.Object3D, x: number, y: numbe
 }
 
 /** Barba recortada de Earl: media esfera por debajo de la nariz que, junto a las orejas, sube en patilla. */
-const CH = { NU: 40, NV: 16, a0: Math.PI * 0.035, a1: Math.PI * 0.965 }, smooth = (v: number, a: number, b: number) => { const q = Math.min(1, Math.max(0, (v - a) / (b - a))); return q * q * (3 - 2 * q); };
+const CH = () => (has("clean_frame") ? { NU: 104, NV: 30, a0: Math.PI * 0.035, a1: Math.PI * 0.965 } /* con 40 columnas, donde la patilla sube las caras se torcían y salían rayitas de tinta a lo largo de la barba (31-12-2026) */ : { NU: 40, NV: 16, a0: Math.PI * 0.035, a1: Math.PI * 0.965 }), smooth = (v: number, a: number, b: number) => { const q = Math.min(1, Math.max(0, (v - a) / (b - a))); return q * q * (3 - 2 * q); };
 export function chinBeard(r: number): THREE.BufferGeometry {
-  const { NU, NV } = CH, n = (NU + 1) * (NV + 1), idx: number[] = [];
+  const { NU, NV } = CH(), n = (NU + 1) * (NV + 1), idx: number[] = [];
   for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const a = i * (NV + 1) + j, b = a + NV + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3)); g.setIndex(idx);
   g.userData = { chin: r, l: -1, r: -1 }; shapeChin(g, 1, 1); return g;
 }
-/** `l`, `r`: cuánto sube cada patilla (1 = hasta la gorra; 0 = la barba acaba a la altura de la nariz). */
+/** `l`, `r`: cuánto sube cada patilla (1 = hasta encima de la oreja; `CAPPED`, hasta meterse debajo de la gorra; 0 = la barba acaba a la altura de la nariz). Por los lados va pegada a la cabeza, y de
+ *  frente no asoma ninguna: se veía una esquirla castaña entre dos líneas negras, con su pico, en casi todos los planos de Earl (31-12-2026). */
+const CAPPED = 1.26;
 function shapeChin(g: THREE.BufferGeometry, l: number, r: number) {
   const u = g.userData as { chin: number; l: number; r: number }; if (Math.abs(u.l - l) < 1e-3 && Math.abs(u.r - r) < 1e-3) return; u.l = l; u.r = r;
-  const { NU, NV, a0, a1 } = CH, p = g.attributes.position as THREE.BufferAttribute, n = g.attributes.normal as THREE.BufferAttribute;
-  for (let i = 0; i <= NU; i++) { const f = a0 + (a1 - a0) * (i / NU), off = Math.abs(f - Math.PI / 2) / (Math.PI / 2), top = Math.PI * (0.62 - 0.25 * smooth(off, 0.74, 0.9) * (f < Math.PI / 2 ? l : r));
-    for (let j = 0; j <= NV; j++) { const t = top + (Math.PI * 0.985 - top) * (j / NV), x = -Math.cos(f) * Math.sin(t), y = Math.cos(t), z = Math.sin(f) * Math.sin(t), q = i * (NV + 1) + j; p.setXYZ(q, x * u.chin, y * u.chin, z * u.chin); n.setXYZ(q, x, y, z); } }
+  const { NU, NV, a0, a1 } = CH(), p = g.attributes.position as THREE.BufferAttribute, n = g.attributes.normal as THREE.BufferAttribute;
+  for (let i = 0; i <= NU; i++) { const f = a0 + (a1 - a0) * (i / NU), off = Math.abs(f - Math.PI / 2) / (Math.PI / 2), top = Math.PI * (0.62 - 0.25 * smooth(off, 0.74, 0.9) * (f < Math.PI / 2 ? l : r)), hug = has("clean_frame") ? smooth(off, 0.5, 0.8) : 0;
+    for (let j = 0; j <= NV; j++) { const t = top + (Math.PI * 0.985 - top) * (j / NV), x = -Math.cos(f) * Math.sin(t), y = Math.cos(t), z = Math.sin(f) * Math.sin(t), q = i * (NV + 1) + j, k = u.chin * (1 - 0.0125 * hug); p.setXYZ(q, x * k, y * u.chin, z * k); n.setXYZ(q, x, y, z); } }
   p.needsUpdate = n.needsUpdate = true;
 }
 
@@ -59,9 +62,9 @@ function sidesOf(head: THREE.Object3D): Sides {
 }
 export function farSide(head: THREE.Object3D, cam: THREE.Camera) {
   const q = sidesOf(head); if (!q.ears.length && !q.chins.length && !q.tufts.length) return;
-  FV.setFromMatrixPosition(cam.matrixWorld); head.worldToLocal(FV); const a = Math.atan2(FV.x, FV.z), u = Math.min(Math.abs(a), Math.PI - Math.abs(a)), far = a > 0 ? -1 : 1, ear = smooth(u, 0.2, 0.36), burn = 1 - smooth(u, 0.075, 0.095);   // la patilla, casi de golpe: a medio bajar era un pincho con puntitos de tinta
+  FV.setFromMatrixPosition(cam.matrixWorld); head.worldToLocal(FV); const a = Math.atan2(FV.x, FV.z), u = Math.min(Math.abs(a), Math.PI - Math.abs(a)), far = a > 0 ? -1 : 1, ear = smooth(u, 0.2, 0.36), clean = has("clean_frame"), burn = clean ? 0 : 1 - smooth(u, 0.075, 0.095), here = clean ? smooth(u, 0.15, 0.17) : 1;   // la patilla, casi de golpe: a medio bajar era un pincho con puntitos de tinta
   for (const e of q.ears) { if (head.userData.earsUnder) e.m.visible = false; const k = Math.sign(e.x) === far ? ear : 0; e.m.position.x = e.x * (1 - 0.28 * k); e.m.updateMatrix(); e.m.updateMatrixWorld(true); }
-  for (const m of q.chins) shapeChin(m.geometry, far < 0 ? burn : 1, far > 0 ? burn : 1);
+  const tall = has("clean_frame") && head.children.some((o) => o.userData.jig === "hat" && o.visible) ? CAPPED : 1; for (const m of q.chins) shapeChin(m.geometry, tall * (far < 0 ? burn : here), tall * (far > 0 ? burn : here));
   // los mechones de la mejilla que tenemos delante apuntan hacia la nuca: vistos de punta eran dos bolas, como un ocho pegado en la cara (27-12-2026)
   const v = Math.abs(a), back = 1.2 * smooth(v, 0.3, 0.95) * (1 - smooth(v, 2.1, 2.3)) /* desde detrás vuelven a apuntar hacia fuera */, gone = smooth(v, 0.66, 0.8) * (1 - smooth(v, 1.9, 2.4)); for (const e of q.tufts) { const near = e.s === -far, k = near ? back : 0; e.m.rotation.y = e.s * k; e.m.position.x = near ? e.x + e.s * 0.045 * Math.sin(k) : e.x * (1 - 0.6 * gone) /* los del otro lado, detrás de la cara antes de ser una esquirla */; e.m.updateMatrix(); e.m.updateMatrixWorld(true); }
 }

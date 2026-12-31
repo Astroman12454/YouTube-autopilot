@@ -48,7 +48,7 @@ export function apron(k: Tailor, torso: P, T: Trunk, color: number) {
 export function nameTag(k: Tailor, torso: P, T: Trunk, lift = 0.02) { const F = fit(T); return stick(k.box(0.11, 0.05, 0.012, 0xf4f4f2, 0, 0, 0, 0.005, torso), T, -0.085 * F.w, F.y(0.43), lift); }
 /** Tirantes con pinza: suben por delante, pasan el hombro y bajan por la espalda. */
 export function braces(k: Tailor, torso: P, T: Trunk, color: number) {
-  const F = fit(T); [-1, 1].forEach((s) => { k.mesh(strap(T, 0.1 * s * F.w, 0.115 * s * F.w, 0.042, F.y(0), F.y(0.69)), color, 0, 0, 0, 0.012, torso); stick(k.box(0.05, 0.04, 0.012, 0xf2c84a, 0, 0, 0, 0.004, torso), T, 0.1 * s * F.w, F.y(0.045), 0.014); });
+  const F = fit(T); [-1, 1].forEach((s) => { k.mesh(strap(T, 0.1 * s * F.w, 0.115 * s * F.w, 0.042, F.y(0.016), F.y(0.69)), color, 0, 0, 0, 0.012, torso); stick(k.box(0.05, 0.04, 0.012, 0xf2c84a, 0, 0, 0, 0.004, torso), T, 0.1 * s * F.w, F.y(0.045), 0.014); });
 }
 export function shirtPocket(k: Tailor, torso: P, T: Trunk, color: number) { const F = fit(T); return k.mesh(patch(T, (v) => side(F.y(0.42 + 0.1 * v), 1, (v < 0.2 ? 0.145 : 0.135) * F.w, (v < 0.2 ? 0.205 : 0.215) * F.w), 0.008), color, 0, 0, 0, 0.008, torso); }
 /** Sudadera: bolsillo canguro y cordones blancos. */

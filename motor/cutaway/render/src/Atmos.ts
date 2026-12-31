@@ -46,11 +46,18 @@ type Saved = {
   lit: { m: THREE.MeshStandardMaterial; e: THREE.Color; k: number }[];
 };
 /** CONO DE LUZ DE FAROLA (25-12-2026): de noche, dos conos planos uno dentro de otro, como en una serie, y su charco en el suelo (lo pinta Paint.nightRoom donde dice `luz`). Lo pide la pieza con
- *  `userData.farola` = { x: hacia dónde sale el brazo, y: altura de la bombilla, r: radio del charco }. Se pone aquí, con el sitio ya montado: dentro de la farola contaría como bulto y nada cabría a su lado. */
-let CONE: THREE.Material[] | null = null;
+ *  `userData.farola` = { x: hacia dónde sale el brazo, y: altura de la bombilla, r: radio del charco }. Se pone aquí, con el sitio ya montado: dentro de la farola contaría como bulto y nada cabría a su lado.
+ *  EL HAZ, SIEMPRE ENTERO DETRÁS O DELANTE DE CADA UNO (31-12-2026): era la pared de delante del cono, y a quien estaba debajo lo cortaba en diagonal (media cara lavada, un parche azul en la falda). Se dibuja en el mismo sitio
+ *  de la imagen, pero a la profundidad del poste (y, por delante de él, a ras de suelo): quien está más cerca que la farola lo tapa entero. */
+export const fanDepth = (y0: number) => `#include <project_vertex>
+  { vec3 c = ( inverse( modelMatrix ) * vec4( cameraPosition, 1. ) ).xyz, d = position - c; vec2 n = normalize( c.xz + vec2( 0., 1e-5 ) ); float a = dot( d.xz, n ), t = a < -1e-4 ? - dot( c.xz, n ) / a : 1.;
+    if ( d.y < -1e-4 ) t = min( t, ( ${y0.toFixed(4)} - c.y ) / d.y ); vec4 q = projectionMatrix * modelViewMatrix * vec4( c + d * max( t, 0.02 ), 1. ); gl_Position.z = q.z / q.w * gl_Position.w; }`;
+let CONE: Map<string, THREE.Material> | null = null;
 function lampCone(g: THREE.Object3D): THREE.Object3D[] {
-  const f = g.userData.farola as { x: number; y: number; r: number }; CONE ??= [0.1, 0.12].map((o) => new THREE.MeshBasicMaterial({ color: 0xffe39a, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
-  return [1, 0.56].map((q, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(i ? 0.12 : 0.16, f.r * q, f.y, 40, 1, true), CONE![i]); m.position.set(f.x, f.y / 2, 0); m.visible = false; m.renderOrder = 3 + i; Object.assign(m.userData, { air: true, decor: true, noInk: true, plane: true }); g.add(m); return m; });
+  const f = g.userData.farola as { x: number; y: number; r: number }; CONE ??= new Map();
+  const beam = (o: number) => { const y0 = 0.02 - f.y / 2, key = `${o}|${y0.toFixed(4)}`, was = CONE!.get(key); if (was) return was; const m = new THREE.MeshBasicMaterial({ color: 0xffe39a, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+    m.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace("#include <project_vertex>", fanDepth(y0)); }; m.customProgramCacheKey = () => `haz${y0.toFixed(4)}`; CONE!.set(key, m); return m; };
+  return [1, 0.56].map((q, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(i ? 0.12 : 0.16, f.r * q, f.y, 40, 24, true), beam(i ? 0.12 : 0.1)); m.position.set(f.x, f.y / 2, 0); m.visible = false; m.renderOrder = 3 + i; Object.assign(m.userData, { air: true, decor: true, noInk: true, plane: true }); g.add(m); return m; });
 }
 function save(s: THREE.Scene): Saved {
   if (s.userData.atmos) return s.userData.atmos as Saved;

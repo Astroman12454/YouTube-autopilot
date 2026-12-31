@@ -36,9 +36,9 @@ def test_a_drawing_has_as_many_dots_as_it_takes_on_screen():
 
 
 def test_no_shelf_nor_cloth_is_blown_up_any_more():
-    """Medido en 590 sitios: las baldas salían ampliadas tres veces y el mantel, hasta cuatro. (Un mantel de tres metros visto de cerca llega al tope del lienzo: ahí se deja un cuarto de más.)"""
+    """Medido en 590 sitios: las baldas salían ampliadas tres veces y el mantel, hasta cuatro. (Un mantel de tres metros o una alfombra entera, vistos de cerca, llegan al tope del lienzo: ahí se deja un cuarto de más.)"""
     names = have("fcadult", "avin", "hbover", "mdcass", "nkone", "wcplate")
-    r = rig(f"""const P = {json.dumps({n: PLACES[n]["props"] for n in names})}; for (const n of {json.dumps(names)}) {{ const {{ b, turn }} = site(n); Vw.lookFrom(P[n]); if (turn) Vw.VIEW.at.forEach((v) => {{ v.ry = turn; }}); let worst = 0; b.s.traverse((o) => {{ const m = o.isMesh && o.material?.map; if (m?.image?.hd > 2) worst = Math.max(worst, Sh.blur(o, m).near - (m.image.width >= Sh.MOST.side ? 0.25 : 0)); }}); out[n] = worst; }}""")
+    r = rig(f"""const P = {json.dumps({n: PLACES[n]["props"] for n in names})}; for (const n of {json.dumps(names)}) {{ const {{ b, turn }} = site(n); Vw.lookFrom(P[n]); if (turn) Vw.VIEW.at.forEach((v) => {{ v.ry = turn; }}); let worst = 0; b.s.traverse((o) => {{ const m = o.isMesh && o.material?.map; if (m?.image?.hd > 2) worst = Math.max(worst, Sh.blur(o, m).near - (m.image.width >= Sh.MOST.side || m.image.width * m.image.height > 0.98 * Sh.MOST.area ? 0.25 : 0)); }}); out[n] = worst; }}""")
     assert all(0 < v < 1.13 for v in r.values()), r
 
 
@@ -65,7 +65,7 @@ def test_a_painted_board_a_centimetre_thick_has_no_broken_line():
     """Los listones de una fachada levantan un centímetro y se ven a seis metros (0,0015 de la distancia): por debajo de eso no hay línea, y la que hay nace fina."""
     s = (SRC / "Cel.ts").read_text(encoding="utf-8")
     lo, hi = map(float, re.search(r"float rise = smoothstep\(paint \? ([\d.]+) : [\d.]+, paint \? ([\d.]+) : [\d.]+, jump\)", s).groups())
-    some = float(re.search(r"smoothstep\(paint \? \(who \? [\d.]+ : ([\d.]+)\)", s).group(1))
+    some = float(re.search(r"paint \? \(who \? [\d.]+ : ([\d.]+)\)", s).group(1))
     assert 0.0015 < lo < hi < 0.005 and some > 0.0015
 
 

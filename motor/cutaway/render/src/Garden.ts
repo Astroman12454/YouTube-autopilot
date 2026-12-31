@@ -1,5 +1,6 @@
 /** JARDÍN DE DIBUJO (31-12-2026, visto en «Some guy is following you»: el arbusto donde se esconde era un erizo de cristales rotos; los setos, pelotas en fila; y las flores de las ventanas, canicas). Las hojas van siempre en masas festoneadas
  *  (`FxShapes.leafShape`), de dos o tres verdes con la luz arriba, unos trazos de hoja pintados y flores de cinco pétalos. Medidas en metros; de frente, +z. Para una planta nueva, usa esto y no `k.ball`. */
+import { has } from "./upgrades";
 import * as THREE from "three";
 import { bloomGeo, leafShape } from "./FxShapes";
 import { painted } from "./FoodProps";
@@ -49,7 +50,7 @@ export function flowerBox(k: O, g: O, o: O): void {
 const BLADE = new Map<string, THREE.BufferGeometry>();
 /** Hoja ancha de 1 m, del tallo (0, 0) a la punta (0, 1), doblada por el nervio y caída hacia +z (`bend`). `side`: 0 la hoja entera; ±1 solo esa mitad, algo metida, para pintarla más clara. */
 export function bladeGeo(w: number, bend: number, side = 0): THREE.BufferGeometry {
-  const key = [w, bend, side].join("|"), had = BLADE.get(key); if (had) return had; const n = 10, P: number[] = [], I: number[] = [], C = side ? [0, 0.84 * side] : [-1, 0, 1], m = C.length;
+  const key = [w, bend, side].join("|"), had = BLADE.get(key); if (had) return had; const n = has("clean_frame") ? 16 : 10, P: number[] = [], I: number[] = [], C = side ? [0, 0.84 * side] : [-1, 0, 1], m = C.length;
   for (let i = 0; i <= n; i++) { const v = side ? 0.05 + (0.88 * i) / n : i / n, r = w * Math.pow(Math.max(0, Math.sin(Math.PI * Math.pow(v, 0.8))), 0.8), a = bend * v, y = Math.sin(a) / bend, z = (1 - Math.cos(a)) / bend; for (const q of C) P.push(q * r, y + 0.1 * Math.abs(q) * r, z - 0.21 * Math.abs(q) * r + (side ? 0.012 : 0)); }
   for (let i = 0; i < n; i++) for (let j = 0; j + 1 < m; j++) { const b = i * m + j; I.push(b, b + 1, b + m, b + 1, b + m + 1, b + m); if (!side) I.push(b, b + m, b + 1, b + 1, b + m, b + m + 1); else if (side < 0) { /* misma vuelta: C va de 0 hacia fuera */ I.splice(-6, 6, b, b + m, b + 1, b + 1, b + m, b + m + 1); } }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); const N = new Float32Array(P.length); for (let i = 0; i < N.length; i += 3) { N[i + 1] = 0.35; N[i + 2] = 0.94; } g.setAttribute("normal", new THREE.BufferAttribute(N, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((P.length / 3) * 2), 2)); BLADE.set(key, g); return g;

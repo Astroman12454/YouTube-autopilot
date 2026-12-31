@@ -38,7 +38,7 @@ export function bedTop(A: O, k: O, g: O, o: O) {
   k.box(9, 4, 0.08, num(o.wall, 0x7f8fc4), 0, 4.62, -0.62, 0, g); k.box(9, 0.13, 0.12, 0xf4ecdc, 0, 2.66, -0.58, 0.02, g);
   // cabecero de barrotes con remates
   k.box(2.7, 0.2, 0.34, WOOD, 0, 2.28, -0.3, 0.07, g); k.box(2.5, 0.1, 0.24, tint(WOOD, 1.16), 0, 2.15, -0.32, 0.04, g); [-1.32, 1.32].forEach((x) => { k.cyl(0.13, 0.13, 0.5, WOOD, x, 2.26, -0.26, g, 26); k.ball(0.14, tint(WOOD, 1.2), x, 2.52, -0.24, g).scale.y = 0.8; });
-  k.box(2.44, 3.3, 0.32, 0xfaf6ee, 0, 0.5, -0.44, 0.12, g); paint(k.box(2.3, 0.02, 0.006, 0xd9d2c4, 0, 1.94, -0.275, 0, g));
+  (k.box(2.44, 3.3, 0.32, 0xfaf6ee, 0, 0.5, -0.44, 0.12, g) as THREE.Mesh).receiveShadow = false; /* la luz le llega casi de canto: la sombra de la almohada era una mancha con dientes (31-12-2026) */ paint(k.box(2.3, 0.02, 0.006, 0xd9d2c4, 0, 1.94, -0.275, 0, g));
   const pw = who.length > 1 ? 1.02 : 1.36; who.forEach((x, i) => { const X = who.length > 1 ? Math.sign(x || (i ? 1 : -1)) * 0.56 : x * 0.6; pillow(k, g, pw + 0.05, 0.86, 0.15, tint(C, 1.5), X, 1.5, -0.25, ); pillow(k, g, pw, 0.8, 0.17, 0xffffff, X, 1.47, -0.18); });
   // la colcha: el bulto del cuerpo, las piernas y las arrugas; embozo blanco doblado por arriba
   const lump = (x: number, y: number) => Math.max(...who.map((a) => 0.36 * GAUSS(x - a, 0.33) * sm((1.0 - y) / 0.26) * (0.62 + 0.38 * sm((y + 1.5) / 1.2)))), fold = (x: number, y: number) => 0.016 * Math.sin(x * 9 + y * 3.1) * Math.sin(y * 5.3 - x * 2) + 0.012 * Math.sin(x * 17 - y * 7);

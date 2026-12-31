@@ -310,9 +310,9 @@ function together(all: O[], scene: O) {
 
 // ------------------------------------------------------------------ la manga, por encima
 const SI = new THREE.Matrix4(), PT: THREE.Vector3[] = [], P0: THREE.Vector3[] = [];
-TUBE.wrap = (sh, c, s, r, n, l1) => {
+TUBE.wrap = (sh, c, s, r, n, l1, tip) => {
   const torso = sh.parent, b = torso && BODIES.get(torso); if (!torso || !b) return false; const now = nowOf(b), M = sh.matrix, near = MATES.get(torso); now.mates = near?.list; now.tops = near?.tops; SI.copy(M).invert(); while (PT.length < n) { PT.push(V()); P0.push(V()); }
-  const end = s[n - 1], w = (i: number) => sm((s[i] - 0.24 * l1) / (0.3 * l1)) * sm((end + 0.012 - s[i]) / 0.05); let any = false;
+  const end = tip - 0.02, w = (i: number) => sm((s[i] - 0.24 * l1) / (0.3 * l1)) * sm((end + 0.012 - s[i]) / 0.05); let any = false;
   for (let i = 0; i < n; i++) PT[i].set(c[i * 3], c[i * 3 + 1], c[i * 3 + 2]).applyMatrix4(M), P0[i].copy(PT[i]);
   const push = () => { for (let i = 0; i < n; i++) { const k = w(i); if (k < 0.02) continue; const d = out(now, PT[i], Math.max(0.035, r[i]) * 0.9, D); if (d > 0.001) { PT[i].addScaledVector(D, d * k); any = true; } } };
   push(); if (!any) return false; for (let k = 0; k < 2; k++) { for (let pass = 0; pass < 3; pass++) { let px = 0, py = 0, pz = 0; for (let i = 1; i < n - 1; i++) { const a = PT[i], dx = a.x - P0[i].x, dy = a.y - P0[i].y, dz = a.z - P0[i].z, q = PT[i + 1], o = P0[i + 1]; X.set(0.5 * dx + 0.25 * (px + q.x - o.x), 0.5 * dy + 0.25 * (py + q.y - o.y), 0.5 * dz + 0.25 * (pz + q.z - o.z)); px = dx; py = dy; pz = dz; a.copy(P0[i]).add(X); } } push(); }

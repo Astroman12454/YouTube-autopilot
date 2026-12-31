@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { ballTop, cartoonHand, limb, rings } from "./Limbs";
+import { ballTop, cartoonHand, limb, rings, type Ring } from "./Limbs";
 import { has } from "./upgrades";
 
 type Builder = {
@@ -47,12 +47,16 @@ export function clayArm(k: Builder, torso: THREE.Group, x: number, y: number, le
   return { sh, el, hand };
 }
 
+/** ¿Es del color de la piel? Quien va sin camisa la lleva pintada de carne (`"top": "#f2b88f"`). */
+export const skinLike = (a: number | undefined, skin: number, d = 16) => a !== undefined && [16, 8, 0].every((s) => Math.abs(((a >> s) & 255) - ((skin >> s) & 255)) <= d);
 /** Brazo de dibujo (Limbs.ts, 24-12-2026): la manga y el antebrazo son un tubo que se curva, y la mano tiene dedos. Mismas articulaciones de siempre. */
 function hoseArm(k: Builder, torso: THREE.Group, x: number, y: number, length: number, grip: number, sleeve: number, forearm: number, palm: number) {
-  const side = Math.sign(x) || 1, sh = k.group(x - side * .022, y - .012, 0, torso), el = k.group(0, -length, 0, sh), hand = cartoonHand(k, el, grip, palm, side), L = length, W = L + grip;
-  if (sleeve === forearm) limb(k, sh, el, hand, L, grip, sleeve, rings([...ballTop(.09, .95), [0, .092], [.1, .087], [L, .076], [W - .1, .068], [W - .096, .075], [W - .052, .075], [W - .049, .035]]));   // manga larga con su puño
+  const side = Math.sign(x) || 1, sh = k.group(x - side * .022, y - .012, 0, torso), el = k.group(0, -length, 0, sh), hand = cartoonHand(k, el, grip, palm, side, true), L = length, W = L + grip;
+  const wrist: Ring[] = [[W - .125, .0535, .7], [W - .1, .0506, 1], [W - .087, .0506, 1], [W - .079, .046, 1], [W - .07, .03, 1]];   // tan fina como la muñeca de la mano, que sale de dentro
+  if (sleeve === forearm && skinLike(sleeve, palm)) limb(k, sh, el, hand, L, grip, sleeve, rings([...ballTop(.086, .95), [0, .087], [.1, .08], [L, .068], [L + .07, .064], ...wrist]));   // sin camisa: ni puño ni arrugas (en la playa le quedaba el de la chaqueta, del color de la piel)
+  else if (sleeve === forearm) limb(k, sh, el, hand, L, grip, sleeve, rings([...ballTop(.09, .95), [0, .092], [.1, .087], [L, .076], [W - .1, .068], [W - .096, .075], [W - .052, .075], [W - .049, .035]]), { cloth: sleeve === palm ? undefined : "arm" });   // manga larga con su puño
   else { limb(k, sh, el, hand, L, grip, sleeve, rings([...ballTop(.09, .95), [0, .092], [.1, .087], [L - .052, .08], [L - .047, .089], [L - .002, .089], [L + .001, .05]]));   // manga corta con dobladillo
-    limb(k, sh, el, hand, L, grip, forearm, rings([[L - .1, .045], [L - .06, .064], [L + .07, .063], [W - .07, .05], [W - .035, .05], [W - .02, .03]])); }
+    limb(k, sh, el, hand, L, grip, forearm, rings([[L - .1, .045], [L - .06, .064], [L + .07, .063], ...wrist])).userData.antebrazo = true; /* el antebrazo va con la mano: perfilado delante de lo que sea (Cel.ts) */ }
   const none = () => { const o = new THREE.Object3D(); o.visible = false; return o; };
   HAND_RIG.set(hand, { index: none(), thumb: none(), sx: 1, sy: 1, sz: 1, side }); sh.userData.armSide = side;
   return { sh, el, hand };
