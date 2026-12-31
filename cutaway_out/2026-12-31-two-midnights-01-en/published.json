@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-31-two-midnights-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3618945871fb99d5c33d0c",
+      "cover_s": 19.4
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b361895897ea29066f78deb",
+      "cover_s": 19.4
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b361896bb0f54f22dc39efd",
+      "cover_s": 19.4
+    }
+  },
+  "due_at": "2026-12-31T21:57:43.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798707346/mayday/episodes/2026-12-31-two-midnights-01-en/78df5b1991271083e414.mp4"
+}
