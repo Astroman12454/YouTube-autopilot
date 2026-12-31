@@ -2916,7 +2916,13 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-31T16:57:48.000Z",
-        "publish_run": 52731187861
+        "publish_run": 52731187861,
+        "status_check": {
+          "instagram": "scheduled",
+          "tiktok": "scheduled",
+          "youtube": "scheduled"
+        },
+        "confirm_tries": 1
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (54.27 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
