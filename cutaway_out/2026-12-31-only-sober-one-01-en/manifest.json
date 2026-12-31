@@ -1,0 +1,115 @@
+{
+  "episode_id": "2026-12-31-only-sober-one-01-en",
+  "title": "When You're The Only Sober One On New Year's",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.987,
+  "duration_s": 55.33,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 6.17
+    },
+    {
+      "id": "s02",
+      "start_s": 6.17,
+      "seconds": 5.37
+    },
+    {
+      "id": "s03",
+      "start_s": 11.53,
+      "seconds": 3.43
+    },
+    {
+      "id": "s04",
+      "start_s": 14.97,
+      "seconds": 4.4
+    },
+    {
+      "id": "s05",
+      "start_s": 19.37,
+      "seconds": 6.83
+    },
+    {
+      "id": "s06",
+      "start_s": 26.2,
+      "seconds": 5.8
+    },
+    {
+      "id": "s07",
+      "start_s": 32.0,
+      "seconds": 1.83
+    },
+    {
+      "id": "s08",
+      "start_s": 33.83,
+      "seconds": 7.87
+    },
+    {
+      "id": "s09",
+      "start_s": 41.7,
+      "seconds": 4.2
+    },
+    {
+      "id": "s10",
+      "start_s": 45.9,
+      "seconds": 4.07
+    },
+    {
+      "id": "s11",
+      "start_s": 49.97,
+      "seconds": 5.37
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 23.47,
+  "qa": {
+    "passed": false,
+    "problems": [
+      "movimiento: tramo quieto más largo s = 2.1 (objetivo <= 0.9)"
+    ],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 92.9,
+      "local_moving_pct": 92.5,
+      "dead_pct": 7.1,
+      "longest_dead_s": 2.1,
+      "moving_area_pct": 19.0,
+      "composition_change_s": 1.73,
+      "hard_cuts": 8
+    },
+    "color": {
+      "claridad": 47.8,
+      "contraste": 22.5,
+      "negro %": 5.7,
+      "quemado %": 0.0,
+      "color": 32.2,
+      "sombra": 24.0
+    },
+    "duration_s": 55.33,
+    "lufs": -14.2,
+    "size_mb": 54.4,
+    "flashes": [],
+    "redrawn": [
+      34.63,
+      34.9
+    ]
+  },
+  "takes": {
+    "pieces": 64,
+    "draw_s": 55.3,
+    "keep_s": 0.0
+  },
+  "commit": "a1b6837d9c66218fd085ffd7cafb732aa37e7170",
+  "audio_sync": {
+    "cuts": 10,
+    "on_beat_pct": 80.0,
+    "median_offset_ms": 72
+  }
+}
