@@ -2,6 +2,7 @@
  *  hunde, la ciudad y Ohio vistos desde arriba, el petróleo que nadie quiere, la montaña de vasos de 10 mm, el puesto de palas a veinte dólares, el corte de la Tierra, el canguro y las piernas que salen en Australia.
  *  Mismas reglas que Pieces10.ts: de frente es +z, medidas reales, `focus` = plano de detalle y lo que se mueve es función pura del tiempo o del beat (`BEAT.bt`). */
 import * as THREE from "three";
+import { leafBall } from "./Garden";
 import { BEAT } from "./Beat";
 import { buildCar } from "./Cars";
 import { painted } from "./FoodProps";
@@ -83,7 +84,7 @@ export function digCity(k: O, g: O, o: O) {
   const N = o.n ?? 4, B = 2.5, ST = 0.62, L = N * (B + ST), y0 = 0.05; decor(k.box(L + 9, 0.06, L + 9, 0x59606d, 0, 0, 0, 0, g)); const C = [0xe8a24a, 0x6fc0b4, 0xef8a9a, 0xf2e2b8, 0x8fb0e8, 0xc89ae0, 0xe87a5a, 0xfafafa], RF = [0x6a4a5a, 0x4a5a78, 0x8a4a3a, 0x5c4b60], holes: O[] = [];
   const hole = (x: number, z: number, r: number, at: number, s: number) => { const q = k.group(x, y0 + 0.02, z, g); pit(k, q, { r, q: 0.94, seed: s }); q.userData.at = at; holes.push(q); };
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const x = (i - (N - 1) / 2) * (B + ST), z = (j - (N - 1) / 2) * (B + ST), s = i * 7 + j * 13 + 3, park = s % 5 === 0; k.box(B, 0.08, B, park ? 0x7cc95a : 0xd9d4ca, x, y0, z, 0.03, g); decor(k.box(B - 0.24, 0.085, B - 0.24, park ? 0x6cba4c : 0x8fd06a, x, y0 + 0.004, z, 0.02, g)); const H: [number, number][] = [[-0.68, -0.68], [0.68, -0.68], [-0.68, 0.68], [0.68, 0.68]];
-    H.forEach(([dx, dz], n) => { const e = s * 3 + n, dug = rnd(e + 1) < 0.42; if (park || rnd(e + 40) < 0.12) { const t = k.group(x + dx, y0 + 0.04, z + dz, g); k.cyl(0.04, 0.05, 0.2, 0x7a4e2c, 0, 0.1, 0, t, 8); k.ball(0.24, n % 2 ? 0x4caf50 : 0x5cbf5a, 0, 0.36, 0, t).scale.y = 1.15; return; } if (dug) hole(x + dx, z + dz, 0.46 + 0.1 * rnd(e), 0.1 + 0.75 * rnd(e + 7), e);
+    H.forEach(([dx, dz], n) => { const e = s * 3 + n, dug = rnd(e + 1) < 0.42; if (park || rnd(e + 40) < 0.12) { const t = k.group(x + dx, y0 + 0.04, z + dz, g); k.cyl(0.04, 0.05, 0.2, 0x7a4e2c, 0, 0.1, 0, t, 8); leafBall(k, 0.25, n % 2 ? 0x4caf50 : 0x5cbf5a, 0, 0.36, 0, t, n).scale.y = 1.15; return; } if (dug) hole(x + dx, z + dz, 0.46 + 0.1 * rnd(e), 0.1 + 0.75 * rnd(e + 7), e);
       const tall = rnd(e + 9) < 0.34, w = 0.72, h = tall ? 1.0 + 0.9 * rnd(e + 2) : 0.42 + 0.2 * rnd(e + 2), q = k.group(x + dx, y0 + 0.04, z + dz, g), c = C[e % C.length]; if (dug) { q.position.y -= 0.34 * h + 0.1; q.rotation.set(0.38 * (rnd(e + 3) - 0.5) * 1.6, 0, 0.45 * (rnd(e + 4) - 0.5) * 2); } k.box(w, h, w, c, 0, h / 2, 0, 0.02, q);
       if (tall) { k.box(w * 0.86, 0.05, w * 0.86, tint(c, 0.8), 0, h + 0.02, 0, 0.01, q); k.box(0.2, 0.12, 0.2, 0x9aa2ae, 0.12, h + 0.1, -0.1, 0.02, q); for (let f = 0; f < Math.floor(h / 0.3); f++) painted(k.box(w * 0.82, 0.1, 0.01, 0x9ad2f0, 0, 0.2 + f * 0.3, w / 2 + 0.004, 0.002, q)); } else { const r = cut(k, q, [[-w * 0.6, 0], [w * 0.6, 0], [0, 0.36]], w * 1.12, RF[e % 4], 0, h, 0, 0.01, 0.012); void r; } }); }
   for (let i = 0; i <= N; i++) for (let j = 0; j < N * 5; j++) { const a = (i - N / 2) * (B + ST), b = (j - (N * 5 - 1) / 2) * 0.62; decor(k.box(0.045, 0.012, 0.26, 0xffd23a, a, y0 + 0.0, b, 0, g)); decor(k.box(0.26, 0.012, 0.045, 0xffd23a, b, y0 + 0.0, a, 0, g)); }

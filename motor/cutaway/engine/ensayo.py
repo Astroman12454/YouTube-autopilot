@@ -271,12 +271,21 @@ def sunk(rows: list[dict], least: float = 0.08) -> list[tuple[int, int, str, str
     return sorted(((f, n, *k, round(100 * d, 1)) for k, (f, n, d) in acc.items()), key=lambda q: -q[4])
 
 
+def waists(rows: list[dict]) -> list[tuple[int, int, str]]:
+    """A quién sin piernas (`"legs": false`) se le ve la cintura cortada, porque nada la tapa (31-12-2026, el preso de la litera de arriba): (desde, veces, quién)."""
+    acc: dict[str, list] = {}
+    for r in rows:
+        for who in r.get("cortados") or []:
+            acc.setdefault(f"{who}|{r['id'].split('|')[0]}", [r["f"], 0])[1] += 1
+    return sorted((f, n, k.split("|")[0]) for k, (f, n) in acc.items() if n > 1)
+
+
 def load(path: Path) -> list[dict]:
     return [json.loads(x) for x in Path(path).read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
 def report(props: dict, rows: list[dict]) -> dict:
-    B = beats_of(props); return {"camera": camera(rows, cuts_of(props)), "bodies": bodies(rows, B), "faces": faces(rows), "pops": pops(rows), "unseen": unseen(rows, B), "texts": texts(rows, B), "veils": veils(rows), "arms": arms(rows), "held": held(rows), "sunk": sunk(rows), "loose": loose(rows)}
+    B = beats_of(props); return {"camera": camera(rows, cuts_of(props)), "bodies": bodies(rows, B), "faces": faces(rows), "pops": pops(rows), "unseen": unseen(rows, B), "texts": texts(rows, B), "veils": veils(rows), "arms": arms(rows), "held": held(rows), "sunk": sunk(rows), "waists": waists(rows), "loose": loose(rows)}
 
 
 def warnings(props: dict, r: dict) -> list[str]:
@@ -289,6 +298,7 @@ def warnings(props: dict, r: dict) -> list[str]:
     out += [f"ensayo: a {who} se le mete el brazo {side} en {INTO.get(where, where)} ({cm:.0f} cm) en {f / FPS:.1f} s{say(f)}" for f, n, who, side, where, cm in r.get("arms", [])[:3] if n > 1]
     out += [f"ensayo: a {who}, {what} se le mete en {where} ({cm:.0f} cm) en {f / FPS:.1f} s{say(f)}" for f, n, who, what, where, cm in r.get("held", [])[:3] if n > 1]
     out += [f"ensayo: a {who} el asiento le corta por la cintura ({cm:.0f} cm) en {f / FPS:.1f} s{say(f)}" for f, n, who, _, cm in r.get("sunk", [])[:3]]
+    out += [f"ensayo: a {who} se le ve la cintura cortada, sin piernas, en {f / FPS:.1f} s{say(f)}: quítale el \"legs\": false y siéntalo" for f, _, who in r.get("waists", [])[:3]]
     L = r.get("loose") or {}
     out += [f"ensayo: {who} flota a {100 * v:.0f} cm del suelo en {f / FPS:.1f} s{say(f)}" for f, who, _, v in L.get("air", [])[:3]]
     out += [f"ensayo: a {who} no le llega la mano a {what} ({100 * v:.0f} cm) en {f / FPS:.1f} s{say(f)}" for f, who, what, v in L.get("hold", [])[:3]]
@@ -356,6 +366,9 @@ def main(argv=None) -> int:
         print(f"{name} · {len(r['loose'][k])}")
         for f, a, b, v in r["loose"][k]:
             print(f"  {f / FPS:.1f} s ({f}) {a} · {b}: {v} {say(f)}")
+    print(f"CINTURA CORTADA · {len(r['waists'])}")
+    for f, n, who in r["waists"]:
+        print(f"  {f / FPS:.1f} s ({f}) {who} {say(f)}")
     print(f"LETREROS CORTADOS · {len(r['texts'])}")
     for f, t, cut, s in r["texts"]:
         print(f"  {f / FPS:.1f} s ({f}) «{t}»: {cut} % fuera, {s} s {say(f)}")

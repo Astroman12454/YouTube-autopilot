@@ -3,6 +3,7 @@
  *  color, con qué remate, qué toldo y qué saca a la acera lo decide el vídeo (`TOWN.seed`, de su identificador), y es la misma en todos sus planos. Igual con las casas. Lo que
  *  el guion pide de verdad (un rótulo, un color que no es de catálogo) no se toca, y sin semilla (hojas de sitios, pruebas) todo queda como estaba. */
 import * as THREE from "three";
+import { leafBall } from "./Garden";
 import { slab, softShape } from "./Cars";
 import type { Goods } from "./Shops";
 
@@ -90,7 +91,7 @@ export function crown(k: O, g: O, s: Shop, w: number, h: number, D: number) {
 /** Lo que cada negocio saca a la acera, a los lados del escaparate (nunca delante de la puerta). */
 export function pavement(k: O, g: O, s: Shop, w: number, f: number, seed: number) {
   const z = f + 0.62, L = -w * 0.41, R = w * 0.44, bucket = (x: number, zz: number, c: number, fl: number[]) => { const q = k.group(x, 0, zz, g); (k.mesh(new THREE.CylinderGeometry(0.15, 0.11, 0.3, 14), c, 0, 0.15, 0, 0.018, q) as THREE.Mesh); fl.forEach((cc, i) => { const a = i * 2.4 + seed, r = 0.05 + 0.06 * (i % 3); k.ball(0.075, i % 3 === 2 ? LEAF : cc, Math.cos(a) * r * 1.5, 0.38 + 0.07 * (i % 3), Math.sin(a) * r, q); }); };
-  const planter = (x: number) => { const q = k.group(x, 0, z - 0.1, g); k.box(0.42, 0.4, 0.42, [WOOD, 0x6a7480, 0xc87a5a][seed % 3], 0, 0.2, 0, 0.03, q); if (seed % 2) { k.ball(0.3, LEAF, 0, 0.66, 0, q); k.ball(0.23, 0x56a852, 0.04, 1.02, 0.02, q); } else [0.52, 0.86, 1.16].forEach((y, i) => (k.mesh(new THREE.ConeGeometry(0.31 - i * 0.07, 0.44, 12), i % 2 ? 0x56a852 : LEAF, 0, y + 0.06, 0, 0.018, q))); };
+  const planter = (x: number) => { const q = k.group(x, 0, z - 0.1, g); k.box(0.42, 0.4, 0.42, [WOOD, 0x6a7480, 0xc87a5a][seed % 3], 0, 0.2, 0, 0.03, q); if (seed % 2) { leafBall(k, 0.32, LEAF, 0, 0.66, 0, q, seed); leafBall(k, 0.24, 0x56a852, 0.04, 1.0, 0.05, q, seed + 2); } else [0.52, 0.86, 1.16].forEach((y, i) => (k.mesh(new THREE.ConeGeometry(0.31 - i * 0.07, 0.44, 12), i % 2 ? 0x56a852 : LEAF, 0, y + 0.06, 0, 0.018, q))); };
   const table = (x: number) => { const q = k.group(x, 0, z + 0.05, g); k.cyl(0.3, 0.3, 0.05, WHITE, 0, 0.66, 0, q, 18); k.cyl(0.03, 0.03, 0.64, INK, 0, 0.33, 0, q, 8); k.cyl(0.17, 0.19, 0.04, INK, 0, 0.02, 0, q, 14); [-1, 1].forEach((e) => { const c = k.group(e * 0.52, 0, 0.02, q); k.box(0.3, 0.05, 0.3, s.aw, 0, 0.42, 0, 0.015, c); k.box(0.05, 0.42, 0.28, s.aw, e * 0.14, 0.66, 0, 0.015, c); [-0.11, 0.11].forEach((a) => [-0.11, 0.11].forEach((b) => k.box(0.035, 0.42, 0.035, INK, a, 0.21, b, 0.008, c))); }); k.cyl(0.045, 0.035, 0.1, 0xffffff, 0.08, 0.74, 0.05, q, 10); };
   const crate = (x: number, c: number, c2: number) => { const q = k.group(x, 0, z, g); k.box(0.56, 0.42, 0.42, tint(WOOD, 0.85), 0, 0.21, -0.02, 0.012, q); const b = k.group(0, 0.5, 0.04, q); b.rotation.x = 0.42; k.box(0.6, 0.13, 0.5, WOOD, 0, 0, 0, 0.012, b); for (let i = 0; i < 12; i++) k.ball(0.085, i % 5 === 4 ? c2 : c, -0.2 + (i % 4) * 0.135, 0.1, -0.15 + Math.floor(i / 4) * 0.15, b); };
   const easel = (x: number) => { const q = k.group(x, 0, z, g); q.rotation.y = 0.12; cut(k, q, [[-0.24, 0], [0.24, 0], [0.24, 0.8, 0.04], [-0.24, 0.8, 0.04]], 0.05, WOOD, 0, 0.04, 0, 0.01); cut(k, q, [[-0.19, 0.1], [0.19, 0.1], [0.19, 0.74], [-0.19, 0.74]], 0.02, 0x2f3a38, 0, 0.04, 0.032, 0.004, 0); emblem(k, q, s.goods, 0, 0.46, 0.055, 0.17); };

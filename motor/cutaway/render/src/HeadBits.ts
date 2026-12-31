@@ -60,7 +60,7 @@ function sidesOf(head: THREE.Object3D): Sides {
 export function farSide(head: THREE.Object3D, cam: THREE.Camera) {
   const q = sidesOf(head); if (!q.ears.length && !q.chins.length && !q.tufts.length) return;
   FV.setFromMatrixPosition(cam.matrixWorld); head.worldToLocal(FV); const a = Math.atan2(FV.x, FV.z), u = Math.min(Math.abs(a), Math.PI - Math.abs(a)), far = a > 0 ? -1 : 1, ear = smooth(u, 0.2, 0.36), burn = 1 - smooth(u, 0.075, 0.095);   // la patilla, casi de golpe: a medio bajar era un pincho con puntitos de tinta
-  for (const e of q.ears) { const k = Math.sign(e.x) === far ? ear : 0; e.m.position.x = e.x * (1 - 0.28 * k); e.m.updateMatrix(); e.m.updateMatrixWorld(true); }
+  for (const e of q.ears) { if (head.userData.earsUnder) e.m.visible = false; const k = Math.sign(e.x) === far ? ear : 0; e.m.position.x = e.x * (1 - 0.28 * k); e.m.updateMatrix(); e.m.updateMatrixWorld(true); }
   for (const m of q.chins) shapeChin(m.geometry, far < 0 ? burn : 1, far > 0 ? burn : 1);
   // los mechones de la mejilla que tenemos delante apuntan hacia la nuca: vistos de punta eran dos bolas, como un ocho pegado en la cara (27-12-2026)
   const v = Math.abs(a), back = 1.2 * smooth(v, 0.3, 0.95) * (1 - smooth(v, 2.1, 2.3)) /* desde detrás vuelven a apuntar hacia fuera */, gone = smooth(v, 0.66, 0.8) * (1 - smooth(v, 1.9, 2.4)); for (const e of q.tufts) { const near = e.s === -far, k = near ? back : 0; e.m.rotation.y = e.s * k; e.m.position.x = near ? e.x + e.s * 0.045 * Math.sin(k) : e.x * (1 - 0.6 * gone) /* los del otro lado, detrás de la cara antes de ser una esquirla */; e.m.updateMatrix(); e.m.updateMatrixWorld(true); }

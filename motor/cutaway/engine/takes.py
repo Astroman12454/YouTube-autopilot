@@ -173,9 +173,11 @@ def sites(props: dict, places: list[dict] | None = None) -> dict[str, str]:
 # ------------------------------------------------------------------ qué se dibuja
 def wanted(only: str, q: dict, fps: int = FPS) -> bool:
     """¿Está esta toma en lo pedido? `s7`, `s7.2`, `41-46` (segundos) o varios separados por comas."""
-    for w in re.split(r"[,\s]+", only.strip()):
+    bare = lambda x: re.sub(r"^s0+(?=\d)", "s", x)   # noqa: E731 · «s7» y «s07» son la misma escena (31-12-2026: pedir s7 no dibujaba nada)
+    shot = bare(q["shot"])
+    for w in map(bare, re.split(r"[,\s]+", only.strip())):
         m = re.fullmatch(r"(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)", w)
-        if m and q["a"] / fps < float(m[2]) and (q["b"] + 1) / fps > float(m[1]) or w and not m and (q["shot"] == w or q["shot"].split(".")[0] == w):
+        if m and q["a"] / fps < float(m[2]) and (q["b"] + 1) / fps > float(m[1]) or w and not m and (shot == w or shot.split(".")[0] == w):
             return True
     return False
 

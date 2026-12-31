@@ -161,6 +161,7 @@ export function combHair(k: Maker, head: THREE.Object3D, style: string, color: n
   const [rx, ry, rz] = R, add = (g: THREE.BufferGeometry, x: number, y: number, z: number, c = color) => k.mesh(g, c, x * rx, cy + y * ry, z * rz, line, head);
   add(sized(hairGeo({ ...(CUTS[style] ?? CUTS.short), ...cut }), rx, ry, rz), 0, 0, 0);
   coils(add as never, style, R);
+  if ((CUTS[style]?.nape ?? 0) < -1) head.userData.earsUnder = true;   // melena: la oreja va por debajo; asomaba por el surco entre dos mechones, como un parche en la nuca (31-12-2026)
   if (style === "spiky") {   // púas gordas en dos filas, de punta redonda y echadas hacia un lado, como un tupé de dibujos
     const T1 = sized(tuftGeo(0.66, 0.34, 0.5), rx, ry, rz), T2 = sized(tuftGeo(0.52, 0.32, 0.45), rx, ry, rz), add0 = add, spike = (...q: Parameters<typeof add0>) => { const m = add0(...q); m.userData.crownHair = [0, 0, 0]; return m; };   // con un gorro encima, debajo de él
     // de atrás adelante y todas peinadas hacia el mismo lado: en fila y abiertas en abanico parecían una corona

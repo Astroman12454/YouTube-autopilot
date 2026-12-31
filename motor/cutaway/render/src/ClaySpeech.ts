@@ -125,8 +125,10 @@ export function closedMouth(c: CanvasRenderingContext2D, mood: string, width: nu
     if (mood === "cry") { c.lineWidth = 4; c.beginPath(); c.moveTo(-w * 0.3, -6); c.quadraticCurveTo(0, -10, w * 0.3, -6); c.stroke(); c.lineWidth = 6; }
   } else if (mood === "shock") {   // «O»
     c.fillStyle = "#431020"; c.beginPath(); c.ellipse(0, 4, w * 0.45, 16, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-  } else if (mood === "scared" || mood === "disgust" || mood === "confused") {   // línea ondulada (asco: torcida hacia un lado)
-    const k = mood === "confused" ? 0.55 : 1, off = mood === "disgust" ? 6 : mood === "confused" ? 8 : 0;
+  } else if (mood === "confused") {   // una «S» tumbada y torcida, media boca de ancha: con cuatro ondas cortas era un garabato perdido en la barba (31-12-2026)
+    c.lineWidth = 6.5; c.beginPath(); c.moveTo(-w * 0.78, 6); c.bezierCurveTo(-w * 0.42, -13, -w * 0.12, -7, w * 0.08, 2); c.bezierCurveTo(w * 0.3, 11, w * 0.62, 8, w * 0.92, -7); c.stroke(); c.lineWidth = 6;
+  } else if (mood === "scared" || mood === "disgust") {   // línea ondulada (asco: torcida hacia un lado)
+    const k = 1, off = mood === "disgust" ? 6 : 0;
     c.beginPath(); c.moveTo(-w * k + off, 2);
     for (let i = 1; i <= 4; i++) c.quadraticCurveTo(-w * k + off + (i - 0.5) * (w * k / 2), i % 2 ? -7 : 9, -w * k + off + i * (w * k / 2), 2);
     c.stroke();

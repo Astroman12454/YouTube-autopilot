@@ -50,7 +50,7 @@ import { perform, blended, flatPush, liveCamera, JUMP_H } from "./Body"; import 
 import { carryClear, ownPlace } from "./Carry"; import { cycleOf, gaitLegs as gait, stepOf, RUN_K, STOP_RUN, STOP_WALK, WALK_K, solesOf, type Step } from "./Gait";
 import { sameHeight } from "./FloorCheck";
 import { buildPet, type PetSpec } from "./Pets";
-import { cloudShape, leafShape, bloomGeo, firTier, grassTuft, rockGeo } from "./FxShapes";
+import { cloudShape, leafShape, bloomGeo, firTier, grassTuft, rockGeo } from "./FxShapes"; import { leafBall } from "./Garden";
 import { BACK, backTimes, boxOf, canHoldBoth, fromBack, holdBoth, liftBoth, padAtRest, pullFromBack, restHeight, writeOn } from "./Hold2"; import { eatFrom, eatWay } from "./Eating"; import { DISHES } from "./FoodPlates"; import { type Thing, type ThingName, THINGS } from "./HandThings";
 import { planeSeat } from "./Pieces6";
 import { dressFig, FIG_LIVE, figSpec, figState, type FigInfo } from "./FigureCast";
@@ -63,7 +63,8 @@ import { cornField } from "./Pieces";
 import { heady } from "./Kin";
 import type { SkySpec } from "./Sky";
 import { everyone, frameOf, over, riseOf } from "./Rise";
-import { between2, closeOnFallen, chinsFree, covered, handFaces, looseOf, momentOf, reframe, slide as slideAll, slidesOf, type Reframe, type Slide, headOf, headSpot, holdHeads, holdSpots, spotOf, frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, textsFar, textsUp, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, setClean, clean as cleanShot, openFrame, under, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, zoomSeeing, keepReach, reachOf, rideFrame, STAGE_FEET, closeOnBox, fitBeside, wholeFaces, cutFaces, thingAndFace, seenPoints, centerHead, actorUp, actorFill, holdMain, freeMain, closeOnTwo, headAt, reactor, singleZoom, lieShot, bedShot, how } from "./Framing";
+import { fitWords, frameWords, onlyCut, putWords, pxOf, type WordFix } from "./Words";
+import { between2, closeOnFallen, chinsFree, chinUp, covered, handFaces, looseOf, momentOf, reframe, slide as slideAll, slidesOf, type Reframe, type Slide, headOf, headSpot, holdHeads, holdSpots, spotOf, frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, textsFar, textsUp, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, setClean, clean as cleanShot, openFrame, under, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, zoomSeeing, keepReach, reachOf, rideFrame, STAGE_FEET, closeOnBox, fitBeside, wholeFaces, cutFaces, thingAndFace, seenPoints, centerHead, actorUp, actorFill, holdMain, freeMain, closeOnTwo, headAt, reactor, singleZoom, lieShot, bedShot, how } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { CAR_YAW, jiggle, hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, otherFaces, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
@@ -1468,7 +1469,7 @@ function living(): Built {
   if (!drawn) [0.5, 1.1, 1.7].forEach((y) => k.box(has("clay_depth") ? 1.08 : 1.1, 0.05, has("clay_depth") ? 0.30 : 0.34, 0x5a3a1a, 0, y, 0.02, 0.01, sh));
   if (!drawn) [[-0.35, 0.53, 0xf2c84a], [0.05, 0.53, 0xd6262e], [0.3, 1.13, 0x2a6ad6], [-0.3, 1.13, 0x3f9a44], [0.2, 1.73, 0xf2c84a]].forEach(([x, y, c]) => k.box(0.18, 0.3, 0.2, c, x, y + (has("clay_depth") ? 0.145 : 0.15), 0.04, 0.04, sh));
   const st = k.group(3.9, 0, -2.6); k.box(0.7, 0.6, 0.5, 0x7a5634, 0, 0.3, 0, 0.04, st); k.cyl(0.12, 0.16, 0.08, 0x1d1d22, 0, 0.64, 0, st); k.cyl(0.02, 0.02, 0.4, 0x1d1d22, 0, 0.86, 0, st); k.cyl(0.14, 0.24, 0.26, 0xf2e2a8, 0, 1.12, 0, st);
-  const pl = k.group(-4.7, 0, -2.5); k.cyl(0.26, 0.2, 0.46, 0x8a5a32, 0, 0.23, 0, pl); [[0, 0.95], [0.2, 1.25], [-0.2, 1.2]].forEach(([x, y]) => k.ball(0.3, 0x3f9a44, x, y, 0, pl));
+  const pl = k.group(-4.7, 0, -2.5); k.cyl(0.26, 0.2, 0.46, 0x8a5a32, 0, 0.23, 0, pl); [[0, 0.95], [0.2, 1.25], [-0.2, 1.2]].forEach(([x, y]) => leafBall(k, 0.32, y > 1 ? 0x4aa84e : 0x3f9a44, x, y, y > 1 ? 0.06 : 0, pl, Math.round(x * 5)));
   const skirting = k.box(14, 0.4, 0.34, 0xa8884a, 0, 0.2, -3.0, 0.05);
   [-5.5, 5.5].forEach((x) => k.box(0.3, 10, 8, 0xcbb689, x, 5, 0.8, 0.05));
   k.box(2.4, 1.8, 0.2, 0x7a5a3a, -2.6, 2.7, -3.0, 0.06); const art = label(k, [""], 2.1, 1.5, "#ff9a5a", "#000", -2.6, 2.7, -2.88);
@@ -1731,7 +1732,7 @@ function coffee(): Built {
   } else {
   [-2.4, 0, 2.4].forEach((x) => { const l = k.group(x, 4.2, -1.8); l.userData.air = true; k.cyl(0.01, 0.01, 1.4, 0x1d1d22, 0, 0.7, 0, l, 4); k.mesh(new THREE.ConeGeometry(0.3, 0.3, 16, 1, true), 0x2f7a3a, 0, -0.05, 0, 0.02, l); k.ball(0.09, 0xfff2b0, 0, -0.16, 0, l).material = T(0xfff2b0, 0.9); });
   }
-  const pl = k.group(-4.5, 0, -2.4); k.cyl(0.28, 0.2, 0.5, 0xc8643a, 0, 0.25, 0, pl); [[0, 0.95], [0.2, 1.25], [-0.2, 1.2]].forEach(([x, y]) => k.ball(0.32, 0x3f9a44, x, y, 0, pl));
+  const pl = k.group(-4.5, 0, -2.4); k.cyl(0.28, 0.2, 0.5, 0xc8643a, 0, 0.25, 0, pl); [[0, 0.95], [0.2, 1.25], [-0.2, 1.2]].forEach(([x, y]) => leafBall(k, 0.34, y > 1 ? 0x4aa84e : 0x3f9a44, x, y, y > 1 ? 0.06 : 0, pl, Math.round(x * 5)));
   return camera(k, "toon_coffee");
 }
 
@@ -4044,7 +4045,7 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
     case "hide": body.position.y = -0.4 * e; L.hip.rotation.x = R.hip.rotation.x = -1.25 * e; L.knee.rotation.x = R.knee.rotation.x = 2.0 * e;
       torso.rotation.x = 0.35 * e; torso.rotation.z = 0.012 * Math.sin(t * 50); return;
     // de puntillas (23-12-2026): de medio perfil, agachado, con la rodilla arriba en cada paso largo y el cuerpo que se hunde al pisar
-    case "sneak": { const c = Math.sin(Math.max(0, bt) * SNEAK_W), up = Math.abs(c); body.rotation.y += -0.62 * e; body.position.y = (-0.13 + 0.05 * up) * e; torso.rotation.x = 0.26 * e;
+    case "sneak": { const c = Math.sin(Math.max(0, bt) * SNEAK_W), up = Math.abs(c); body.rotation.y += -0.62 * e; body.position.y = (-0.068 + 0.05 * up) * e; /* con −0,13 las suelas iban de 5 a 9 cm bajo el suelo (31-12-2026) */ torso.rotation.x = 0.26 * e;
       L.hip.rotation.x = -0.3 - 1.0 * Math.max(0, c); R.hip.rotation.x = -0.3 - 1.0 * Math.max(0, -c); L.knee.rotation.x = 0.5 + 1.25 * Math.max(0, c); R.knee.rotation.x = 0.5 + 1.25 * Math.max(0, -c); return; }
     case "spin": {   // 24-12-2026: giraba sin parar y el cambio de gesto lo pillaba de espaldas. Dos vueltas con impulso, acaba de frente y se tambalea
       const { yaw, dip, dizzy } = spinAt(bt); body.rotation.y += yaw; body.position.y = -0.07 * dip + 0.03 * Math.abs(Math.sin(yaw)); L.knee.rotation.x = R.knee.rotation.x = 0.75 * dip; L.hip.rotation.x = R.hip.rotation.x = -0.375 * dip;
@@ -6210,7 +6211,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
     if (has("cel_look") && !insert && b.s.userData.shotKey !== shotKey) { b.s.userData.shotKey = shotKey; const pets = creatures(b.s); setAt(0); holdSpots(pets, false); setAt(Math.min(0.7, bd / 2)); holdSpots(pets, true); holdHeads(b.s.children.filter((o) => (o.userData.kind === "person" || o.userData.kind === "mascot") && !o.userData.going)); }   // dónde está cada uno para decidir el encuadre
     mine();   // en una transición se dibujan dos escenas a la vez y la segunda dejaba puesto lo suyo: la que salía cambiaba de encuadre siete fotogramas antes de irse (26-12-2026)
     if (has("clean_frame")) homeSigns(b.s);
-    { const H = b.s.userData.planoHold as { k: string; S: Slide[] } | undefined; if (H?.S.length && !H.k.startsWith(`${shotKey}|`)) { slideAll(H.S, false); b.s.userData.planoHold = undefined; } }   // los que se juntaron para otro plano vuelven a su sitio
+    { const H = b.s.userData.planoHold as { k: string; S: Slide[]; W?: WordFix[] } | undefined; if ((H?.S.length || H?.W?.length) && !H.k.startsWith(`${shotKey}|`)) { slideAll(H.S, false); putWords(H.W, false); b.s.userData.planoHold = undefined; } }   // los que se juntaron para otro plano vuelven a su sitio
     BEAT.bt = bt; BEAT.bd = bd; b.ups.forEach((u) => u(t));   // el reloj del beat, antes de mover el sitio: en un plano de detalle sin protagonista las luces de la Tierra no se apagaban nunca (24-12-2026)
     e3.root.visible = !!person;
     let pivot: THREE.Vector3 | null = null, sheets: Layers | undefined;
@@ -6619,12 +6620,12 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
         H1 = b.s.userData.detailHold = { k: shotKey, z, d8, d9, off, r, up }; setAt(bt); p.copy(live); }
       front(t, p, n, move ? btq : bt);
       if (plano && drawn) {   // la cámara puesta a mano, con dos cuidados que se deciden una vez por plano (y por corte de `cuts`): nadie con media cara por el borde y ningún rótulo delante de una boca (27-12-2026)
-        type Hand = { k: string; q: Reframe | null; S: Slide[]; wide?: Reframe | null; D?: [number, number] };   // `wide`, `D`: si la cámara se acerca, cómo se encuadra de lejos, y de qué distancia a cuál va
+        type Hand = { k: string; q: Reframe | null; S: Slide[]; W?: WordFix[]; wide?: Reframe | null; D?: [number, number] };   // `wide`, `D`: si la cámara se acerca, cómo se encuadra de lejos, y de qué distancia a cuál va
         const U = b.s.userData as { planoHold?: Hand }, live = VOICE.now, C = [0, ...((focusO.userData.cortes as (() => number[]) | undefined)?.() ?? []).filter((x) => x > 0 && x < bd).sort((x, y) => x - y), bd], piece = Math.max(0, C.findIndex((x, i) => i < C.length - 1 && bt < C[i + 1])), key = `${shotKey}|${piece}`;
-        const T = [0, 1, 2, 3, 4, 5, 6].map((i) => C[piece] + 0.004 + (i / 6) * Math.max(0.02, C[piece + 1] - C[piece] - 0.012)), away = () => (focusO.userData.dist as number | undefined) ?? far, held1 = () => { const H = U.planoHold; if (H?.k === key) { slideAll(H.S, true); reframe(c, H.D ? between2(H.wide ?? null, H.q, (H.D[0] - away()) / (H.D[0] - H.D[1])) : H.q); } };
+        const T = [0, 1, 2, 3, 4, 5, 6].map((i) => C[piece] + 0.004 + (i / 6) * Math.max(0.02, C[piece + 1] - C[piece] - 0.012)), away = () => (focusO.userData.dist as number | undefined) ?? far, held1 = () => { const H = U.planoHold; if (H?.k === key) { slideAll(H.S, true); putWords(H.W, true); reframe(c, H.D ? between2(H.wide ?? null, H.q, (H.D[0] - away()) / (H.D[0] - H.D[1])) : H.q); } };
         const at = (u: number) => { VOICE.now = live - bt + u; setAt(u); focusO.getWorldPosition(p); front(t - bt + u, p, n.set(0, 0, 1).applyQuaternion(focusO.getWorldQuaternion(new THREE.Quaternion())), move ? btq : u); held1(); }, back = () => at(bt);
         if (U.planoHold?.k === key) held1();
-        else { slideAll(U.planoHold?.S, false); U.planoHold = undefined; seatThem(b.s, T, at); const faces2 = () => { const F = everyone(b.s), top = new Set(siteFolk(b.s)), inside = F.filter((o) => !top.has(o)); return inside.length > 5 ? [...top] : [...top, ...inside]; };   // también las de dentro de una pieza (los de la cama, los del coche), si no son un público
+        else { slideAll(U.planoHold?.S, false); putWords(U.planoHold?.W, false); U.planoHold = undefined; seatThem(b.s, T, at); const faces2 = () => { const F = everyone(b.s), top = new Set(siteFolk(b.s)), inside = F.filter((o) => !top.has(o)); return inside.length > 5 ? [...top] : [...top, ...inside]; };   // también las de dentro de una pieza (los de la cama, los del coche), si no son un público
           const D: number[] = [], all = move ? [] : T.map((u) => { at(u); D.push(away()); return momentOf(c, b.s, faces2()); }), loose = looseOf(b.s);
           const D0 = Math.max(...D), D1 = Math.min(...D), dolly = all.length > 0 && D0 > 1.06 * D1, M = dolly ? all.filter((_, i) => D[i] <= (D0 + D1) / 2) : all;   // si se acerca, manda lo de cerca, y lo de lejos lleva su propio encuadre (30-12-2026)
           const go = (k: number): { q: Reframe | null; S: Slide[] } | null => { const q = M.length ? handFaces(M, (id) => k * loose(id)) : null; if (!q?.moves.length) return { q, S: [] }; at(T[3]); const S = slidesOf(b.s, c, q.moves), folk = siteFolk(b.s);   // sin tapar a nadie ni ningún cartel, ni quedar detrás de algo (Sight.ts)
@@ -6633,7 +6634,13 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
           if (dolly) { U.planoHold = { k: key, q: null, S }; const wide = handFaces(T.filter((_, i) => D[i] > half).map((u) => { at(u); return momentOf(c, b.s, faces2()); })); if (wide) how(`caras enteras, de lejos: abre ${(1 / wide.z).toFixed(2)}, corre ${wide.dx.toFixed(2)}`); U.planoHold = { k: key, q, S, wide, D: [D0, D1] }; } else U.planoHold = { k: key, q, S };
           // …y, sin titular ni rótulos, el conjunto sube y crece hasta la parte de la pantalla que se ve (Rise.ts): lo mismo en todo el plano, para que nadie que cupiera de lejos se quede fuera al acercarse
           if (clean && all.length && focusO.userData.rise !== false) { const H = U.planoHold, up = riseOf(T.map((u) => { at(u); return frameOf(c, b.s); })); if (up) { H.q = over(H.q, up); if (H.D) H.wide = over(H.wide ?? null, up); how(`sube ${up.dy.toFixed(2)}, crece ${up.z.toFixed(2)}`); } }
-          if (q) how(`caras enteras: abre ${(1 / q.z).toFixed(2)}, corre ${q.dx.toFixed(2)}, junta ${S.length}`); back(); }
+          if (q) how(`caras enteras: abre ${(1 / q.z).toFixed(2)}, corre ${q.dx.toFixed(2)}, junta ${S.length}`);
+          // …y lo escrito, entero o fuera (Words.ts, 31-12-2026): las letras se corren por su tabla; lo del guion que no se puede correr, corriendo un poco el cuadro
+          if (has("clean_frame") && !move && focusO.userData.letters !== false) { const H = U.planoHold!, Vy = (px: number) => 1 - px / 960, veils: [number, number, number, number][] = [...(noCaptions() ? [] : [[-0.8, 0.8, Vy(CAPTION_BAND[1] + 8), Vy(CAPTION_BAND[0] - 12)] as [number, number, number, number]]), ...(clean || titleRows < 1 ? [] : [[TITLE_BOX[0] / 540 - 1, TITLE_BOX[1] / 540 - 1, Vy(TITLE_BOX[3] - (titleRows < 2 ? 85 : 0)), Vy(TITLE_BOX[2])] as [number, number, number, number]])], ask = () => fitWords(b.s, c, T, at, faces2, veils); let w = ask();
+            const own = w.left.filter((x) => (x.it.mine || !w.people) && pxOf(x.L) > 0.6 * w.big && onlyCut(x.it, x.L) /* el cuadro solo se mueve por lo que el plano ha venido a enseñar, no por un rótulo del fondo */); if (own.length) { const words = T.flatMap((u) => { at(u); return own.flatMap(({ it }) => { const a = [-1, 1].map((k) => new THREE.Vector3(k * it.hw, 0, 0).applyMatrix4(it.o.matrixWorld).project(c)); return a[0].z < 1 && Math.min(a[1].x, 1) - Math.max(a[0].x, -1) > 0.35 * (a[1].x - a[0].x) ? [[a[0].x, a[1].x] as [number, number]] : []; }); }), keep = T.flatMap((u) => { at(u); const m = momentOf(c, b.s, faces2()); return [...m.faces.map((f) => [f.u - f.r, f.u + f.r] as [number, number]), ...m.texts]; }), f = frameWords(words, keep, w.people > 0);
+              if (f) { H.q = over(H.q, f); if (H.D) H.wide = over(H.wide ?? null, f); how(`cuadro por las letras: corre ${f.dx.toFixed(2)}, abre ${(1 / f.z).toFixed(2)}`); w = ask(); } }
+            H.W = w.fix; }
+          back(); }
         chinsFree(b.s, c, () => siteFolk(b.s), noCaptions() ? 1870 : CAPTION_BAND[0] - 10, key, T, at, back);
         { const S = b.s.userData as { hojas?: { k: string; L: Layers } }; if (S.hojas?.k !== key) { S.hojas = { k: key, L: layersOf(b.s, c, () => siteFolk(b.s), [T[0], T[2], T[4], T[6]], at) }; back(); } sheets = S.hojas.L; }   // los que están tan juntos que se cortan, cada uno en su hoja (Layers.ts, 29-12-2026)
         VOICE.now = live; }
@@ -6750,6 +6757,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       for (const q of F) { if (own.has(q.o) || stuck(q.o)) continue; const beside = !!q.o.userData.near /* puesto a propósito al lado: solo si su cabeza le tapa la cara */, hid = F.some((p) => { if (p === q || !p.o.visible || p.d > q.d - 0.15) return false; const x = Math.min(p.h.u + p.h.r, q.h.u + q.h.r) - Math.max(p.h.u - p.h.r, q.h.u - q.h.r), y0 = p.h.top, y1 = p.h.top + 1.05 * p.h.r * W, a0 = q.h.top, a1 = q.h.top + 1.05 * q.h.r * W, y = Math.min(y1, a1) - Math.max(y0, a0); return !beside && x > 0.55 * 2 * q.h.r && y > 0.45 * (a1 - a0) || (p.o === e3.root || p.o === e2?.root) && p.d < q.d - 0.5 && covered(q.h, p.h) > (beside ? 0.35 : 0.22) /* los ojos del juez, saliéndole de la coronilla a Rocco al acercarse */; }); if (hid) { q.o.visible = false; stOcc.push(q.o); } } }
     if (held) { held(); placed(false); }   // vuelve la cámara de este fotograma, con el encuadre decidido
     if (!insert) { cheatToCamera(e3.root, c); if (e2) cheatToCamera(e2.root, c); if (w1 && w2 && person2 && e2 && !stS) headsApart(e3.root, e2.root); }   // la cara, hacia el público (23-12-2026)
+    if (has("clean_frame") && !hero?.pov) for (const o of new Set([...(insert ? [] : [e3.root, ...(e2 ? [e2.root] : [])]), ...everyone(b.s)])) chinUp(o, c);   // y desde arriba, que se le vean los ojos por debajo de la visera (31-12-2026)
     if (!insert && !stF && !hero?.pov && !hero?.pole && move !== "prop" && !(onStar && !(w1 ? e3.root : e2?.root)?.visible)) keepHeadsBelowTitle(c, [person ? e3.root : null, person2 && e2 ? e2.root : null, ...(stS && stObj ? stObj.roles.map((r) => r.g) : [])], 1920, wide ? OVERLAY_SAFE_Y + (move === "face" ? FACE_BAND_LOW : 0) : lowTitle ? TITLE_CARD_SAFE_Y : undefined);   // nadie con la cabeza debajo del titular
     if (!insert && move === "prop" && heldEats && person) keepBrowsClear(c, e3.root);
     { const ar = b.s.userData.castArrow as THREE.Group | undefined; if (ar?.visible && ar.userData.flat) {   // la flecha tampoco se mete en el titular (25-12-2026): baja hasta que cabe, y si ya le taparía la cara, no sale
@@ -6774,7 +6782,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       SIGN_V2.set((m.userData.sign as number) / 2, 0, 0).applyMatrix4(m.matrixWorld).project(c); const hw = Math.abs(SIGN_V2.x - qx) * W / 2, cx = (1 + qx) * W / 2, ox = Math.min(cx + hw, TITLE_BOX[1]) - Math.max(cx - hw, TITLE_BOX[0]), oy = Math.min(cy + hh, wide ? OVERLAY_BAND : titleRows < 1 ? 0 : TITLE_BOX[3] - (titleRows < 2 ? 85 : 0)) - Math.max(cy - hh, TITLE_BOX[2]);
       const loose = !insert || !within(m, focusO);   // en el plano de detalle, el texto que ES el detalle se queda; el que pasaba por allí («● REC» encima del timbre) no se queda a medias debajo del titular (25-12-2026)
       const behind = inShot && loose && ox > 0 && (ox > hw || ox > 360) && !nearPiece(m, b.s) ? (oy / (2 * hh) - (insert ? 0.06 : 0.3)) / 0.08 : 0, k = Math.max(0, Math.min(1, Math.max(over / Math.min(26, 0.6 * hh), behind)));
-      if (!k && m.userData.dim === undefined) continue; m.userData.dim = k; mt.transparent = k > 0; mt.opacity = 1 - k; m.visible = k < 0.97; if (k >= 0.5 && behind >= 0.5) { let top: THREE.Object3D = m; while (top.parent && top.parent !== b.s) top = top.parent; if (top !== m && top.userData.wallSign && top.visible) { top.visible = false; stOcc.push(top); } }   // el neón entero, no solo sus letras: detrás del titular quedaba un marco rosa vacío (27-12-2026)
+      if (!k && m.userData.dim === undefined) continue; m.userData.dim = k; mt.transparent = k > 0; mt.opacity = 1 - k; m.visible = k < 0.97 && !m.userData.fuera; if (k >= 0.5 && behind >= 0.5) { let top: THREE.Object3D = m; while (top.parent && top.parent !== b.s) top = top.parent; if (top !== m && top.userData.wallSign && top.visible) { top.visible = false; stOcc.push(top); } }   // el neón entero, no solo sus letras: detrás del titular quedaba un marco rosa vacío (27-12-2026)
       if (m.parent?.userData.tag) m.parent.visible = k < 0.5;   // una etiqueta colgada con el texto apagado era un papel en blanco: se va entera (26-12-2026, la barbacoa de 2009)
     }
     // Con la cámara puesta a mano, igual: «TO PARALLEL PARK» encima del «HELP» de la matrícula no se lee ni uno ni otro (27-12-2026). Solo si el subtítulo pisa más de la mitad: si se lee lo de arriba («DAD · 1987»), se queda.

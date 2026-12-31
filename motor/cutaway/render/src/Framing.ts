@@ -208,6 +208,14 @@ export function slidesOf(scene: THREE.Object3D, c: THREE.PerspectiveCamera, move
   return out;
 }
 export const slide = (S: Slide[] | undefined, on: boolean) => S?.forEach((q) => { q.o.position.x = q.x + (on ? q.dx : 0); q.o.position.z = q.z + (on ? q.dz : 0); q.o.updateMatrixWorld(true); });
+/** DESDE ARRIBA, BARBILLA ARRIBA (31-12-2026, «Some guy is following you»: con la cámara en alto, la visera le tapaba los ojos y se le veía media nariz). Quien mira hacia el público levanta la cara lo que la cámara está por encima de él, y no
+ *  más: con la cámara a su altura, el que mira al suelo o al móvil sigue mirándolo. Se fija en cada fotograma (el gesto acaba de poner la cabeza). */
+const CHIN = 0.3, UPQ = new THREE.Quaternion(), UPV = new THREE.Vector3(), UPH = new THREE.Vector3();
+export function chinUp(root: THREE.Object3D, c: THREE.Camera): number {
+  const h = headOf(root); if (!h || !root.visible || root.userData.kind === "animal") return 0; h.updateWorldMatrix(true, false); UPV.copy(c.position).sub(UPH.setFromMatrixPosition(h.matrixWorld)); const above = Math.atan2(UPV.y - 0.27, Math.hypot(UPV.x, UPV.z)); if (above < 0.12 || Math.abs(h.matrixWorld.elements[5]) < 0.5) return 0;   // a su altura, o tumbado
+  UPV.applyQuaternion(h.getWorldQuaternion(UPQ).invert()); if (UPV.z <= 0 || Math.abs(Math.atan2(UPV.x, UPV.z)) > 1.1) return 0; const over = Math.atan2(UPV.y - 0.27, Math.hypot(UPV.x, UPV.z)) - CHIN, up = Math.min(0.55, above, over); if (up <= 0.01) return 0;
+  h.rotation.x -= up; h.updateMatrixWorld(true); (root.userData.regrip as (() => void) | undefined)?.(); return up;
+}
 /** NINGÚN RÓTULO DELANTE DE UNA BOCA (27-12-2026, «Called in sick»: la barra del informativo le tapaba la boca a la reportera y a él durante tres segundos). Un letrero suelto y plano que quede entre la
  *  cámara y una cara baja hasta la barbilla (la barba puede pisarla; la boca, no); si entonces no cabe encima del subtítulo, encoge. Se decide UNA vez por plano, mirando varios momentos (`times`; la cámara puede acercarse o bajar), y se
  *  queda así todo él. `low`: hasta qué píxel puede llegar; `at(u)`: pone el plano como estará en ese segundo. Lo que tapa a propósito (más de 60 cm de diferencia) no se toca. */
@@ -215,9 +223,11 @@ type Flat = { hi: number; lo: number; x0: number; x1: number };
 /** ¿Se ha fundido con el resto del sitio? Entonces no se puede mover: se quedaría atrás lo fundido. */
 const fused = (o: THREE.Object3D): boolean => { let away = false, own = false; o.traverse((m) => { away ||= !!m.userData.mergedAway; own ||= !!m.userData.merged; }); return away && !own; };
 const FLAT = new WeakMap<THREE.Object3D, Flat | null>(), CHIN_GAP = 12;
+/** Su caja sin contar las cuerdas de las que cuelga (`userData.cord`): la placa de la ficha policial, con ellas, dejaba de ser un rótulo plano y se quedaba tapándole la boca (31-12-2026). */
+export function plainBox(o: THREE.Object3D): THREE.Box3 { const b = new THREE.Box3(), one = new THREE.Box3(); o.updateWorldMatrix(true, true); const go = (q: THREE.Object3D) => { if (q.userData.cord) return; const m = q as THREE.Mesh; if (m.isMesh && m.geometry) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); b.union(one.copy(m.geometry.boundingBox!).applyMatrix4(m.matrixWorld)); } q.children.forEach(go); }; go(o); return b; }
 export function flatSign(o: THREE.Object3D): Flat | null {
   const had = FLAT.get(o); if (had !== undefined) return had; let words = false, out: Flat | null = null; if (o.userData.pieza) o.traverse((q) => { if (q.userData.ancho) words = true; });
-  if (words && !headOf(o) && !fused(o)) { const s = o.scale.clone(); o.scale.setScalar(1); o.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o), d = b.getSize(new THREE.Vector3()); o.scale.copy(s); o.updateMatrixWorld(true); if (d.z < 0.16 && d.x > 0.3 && d.y < 0.95 && b.min.y > 0.25) out = { hi: b.max.y - o.position.y, lo: b.min.y - o.position.y, x0: b.min.x - o.position.x, x1: b.max.x - o.position.x }; }
+  if (words && !headOf(o) && !fused(o)) { const s = o.scale.clone(); o.scale.setScalar(1); o.updateMatrixWorld(true); const b = plainBox(o), d = b.getSize(new THREE.Vector3()); o.scale.copy(s); o.updateMatrixWorld(true); if (!b.isEmpty() && d.z < 0.16 && d.x > 0.3 && d.y < 0.95 && b.min.y > 0.25) out = { hi: b.max.y - o.position.y, lo: b.min.y - o.position.y, x0: b.min.x - o.position.x, x1: b.max.x - o.position.x }; }
   FLAT.set(o, out); return out;
 }
 export function chinsFree(scene: THREE.Object3D, c: THREE.PerspectiveCamera, folk: () => THREE.Object3D[], low: number, key: string, times: number[], at: (u: number) => void, back: () => void): void {

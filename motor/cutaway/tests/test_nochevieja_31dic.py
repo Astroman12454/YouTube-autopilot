@@ -38,3 +38,10 @@ def test_cada_sonido_existe_y_cae_dentro():
 def test_las_solapas_de_la_caja_cierran_hacia_dentro():
     """Cerrada (0) quedaban hacia fuera y la caja se veía abierta."""
     assert "h.rotation.x = PI * (1 - a) + 0.75 * a" in read("Pieces36.ts")
+
+
+def test_pedir_s7_es_pedir_s07():
+    """`retouch --solo s7` no dibujaba nada cuando la escena se llama s07."""
+    from cutaway.engine import takes
+    q = {"shot": "s07.3", "a": 0, "b": 30}
+    assert takes.wanted("s7", q) and takes.wanted("s07", q) and takes.wanted("s7.3", q) and not takes.wanted("s17", q) and not takes.wanted("s7.2", q)

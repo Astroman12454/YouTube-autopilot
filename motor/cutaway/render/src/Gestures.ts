@@ -582,7 +582,7 @@ export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: num
   /** SALIDA DE VELOCISTA («OLYMPIC SPRINTER» era arrodillarse con los brazos abiertos): manos en el suelo, y al final del plano sube la cadera. */
   ready: ({ p, q, t, bt, e }, flat) => {
     const k = Math.min(1, e), dir = (p.fx ?? 0.5) > 0.62 ? -1 : 1, T = Math.max(0.7, (p.dur ?? 1.9) - 0.5), s = sm((bt - T) / 0.22), tr = 0.006 * Math.sin(t * 44) * s;
-    q.body.rotation.set(0, mix(q.body.rotation.y, dir * 1.12, k), 0); q.body.position.set(0, mix(0, mix(-0.4, -0.2, s), k), 0); q.torso.rotation.set(mix(0, mix(0.98, 1.24, s), k) + tr, 0, 0); q.head.rotation.set(-mix(0.72, 0.9, s) * k, dir * -0.32 * k, 0);
+    q.body.rotation.set(0, mix(q.body.rotation.y, dir * 1.12, k), 0); q.body.position.set(0, mix(0, mix(-0.3, -0.11, s), k), 0); /* las puntas, en el suelo: con −0,4 se hundían 10 cm (31-12-2026) */ q.torso.rotation.set(mix(0, mix(0.98, 1.24, s), k) + tr, 0, 0); q.head.rotation.set(-mix(0.72, 0.9, s) * k, dir * -0.32 * k, 0);
     const F = dir > 0 ? q.L : q.R, B = dir > 0 ? q.R : q.L;
     F.hip.rotation.set(mix(-1.95, -1.6, s) * k, 0, 0); F.knee.rotation.set(mix(2.15, 1.55, s) * k, 0, 0); B.hip.rotation.set(mix(-0.72, -0.62, s) * k, 0, 0); B.knee.rotation.set(mix(2.0, 1.25, s) * k, 0, 0);
     if (flat) { const S = (l: typeof F) => l.hip.position.y + l.knee.position.y; flat(F.knee, 0.35 * k, S(F)); flat(B.knee, 0.15 * k, S(B)); }

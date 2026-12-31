@@ -226081,6 +226081,7 @@
         "mood": "happy"
        }
       ],
+      "state": "sober",
       "hat": "party"
      }
     ],
@@ -226215,6 +226216,7 @@
         "mood": "happy"
        }
       ],
+      "state": "sober",
       "hat": "party"
      }
     ],
@@ -226359,6 +226361,7 @@
         "mood": "happy"
        }
       ],
+      "state": "sober",
       "hat": "party"
      }
     ],
@@ -226688,6 +226691,7 @@
         "mood": "love"
        }
       ],
+      "state": "sober",
       "hat": "sunglasses"
      }
     ],
@@ -226755,6 +226759,7 @@
         "mood": "love"
        }
       ],
+      "state": "sober",
       "hat": "sunglasses"
      }
     ],
@@ -226825,7 +226830,8 @@
         "mood": "love",
         "prop": "ring"
        }
-      ]
+      ],
+      "state": "sober"
      }
     ],
     [
@@ -226910,7 +226916,8 @@
         "pose": "wave",
         "mood": "cry"
        }
-      ]
+      ],
+      "state": "sober"
      }
     ],
     [
@@ -227036,6 +227043,7 @@
         "mood": "scared"
        }
       ],
+      "state": "sober",
       "hat": "party"
      }
     ],
@@ -227355,7 +227363,8 @@
         "mood": "scared",
         "prop": "tv_remote"
        }
-      ]
+      ],
+      "state": "sober"
      }
     ],
     [
@@ -227492,7 +227501,8 @@
         "mood": "smug",
         "prop": "plug_end"
        }
-      ]
+      ],
+      "state": "sober"
      }
     ],
     [
@@ -227555,13 +227565,13 @@
       "focus": true,
       "y": 1.2,
       "pitch": 0.06,
-      "d": 4.9,
+      "d": 5.7,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 4.41
+         "d": 5.13
         }
        ]
       ]
@@ -227609,7 +227619,8 @@
         "pose": "plead",
         "mood": "cry"
        }
-      ]
+      ],
+      "state": "sober"
      }
     ],
     [
@@ -227686,7 +227697,8 @@
         "pose": "kneel",
         "mood": "cry"
        }
-      ]
+      ],
+      "state": "sober"
      }
     ],
     [
@@ -227741,7 +227753,8 @@
         "pose": "scream",
         "mood": "cry"
        }
-      ]
+      ],
+      "state": "sober"
      }
     ],
     [
@@ -227807,7 +227820,8 @@
         "pose": "stand",
         "mood": "cry"
        }
-      ]
+      ],
+      "state": "sober"
      }
     ],
     [
@@ -227872,7 +227886,8 @@
         "mood": "cry",
         "talk": true
        }
-      ]
+      ],
+      "state": "sober"
      }
     ],
     [
@@ -227978,7 +227993,8 @@
         "mood": "cry",
         "talk": true
        }
-      ]
+      ],
+      "state": "sober"
      }
     ],
     [
@@ -228051,7 +228067,8 @@
         "pose": "cover",
         "mood": "shock"
        }
-      ]
+      ],
+      "state": "sober"
      }
     ],
     [
@@ -228646,7 +228663,8 @@
         "pose": "panic",
         "mood": "scared"
        }
-      ]
+      ],
+      "state": "sober"
      }
     ],
     [
@@ -228820,7 +228838,8 @@
         "pose": "sit",
         "mood": "shock"
        }
-      ]
+      ],
+      "state": "sober"
      }
     ],
     [
@@ -228965,7 +228984,8 @@
         "pose": "wave",
         "mood": "scared"
        }
-      ]
+      ],
+      "state": "sober"
      }
     ],
     [
@@ -229035,6 +229055,7 @@
         "prop": "pillow"
        }
       ],
+      "state": "sober",
       "hat": "party"
      }
     ],
@@ -229138,6 +229159,7 @@
         "mood": "cry"
        }
       ],
+      "state": "sober",
       "hat": "party"
      }
     ],
@@ -229387,6 +229409,7 @@
         "mood": "evil"
        }
       ],
+      "state": "sober",
       "hat": "party"
      }
     ],
@@ -229550,6 +229573,7 @@
         "mood": "happy"
        }
       ],
+      "state": "sober",
       "hat": "party"
      }
     ],
@@ -242833,11 +242857,11 @@
     ],
     [
      "big_stamp",
-     0.16,
-     0.3,
-     0.2,
+     0.085,
+     0.34,
+     0.25,
      {
-      "y": 1.2,
+      "y": 1.32,
       "s": 0.34,
       "at": "m0-.1"
      }

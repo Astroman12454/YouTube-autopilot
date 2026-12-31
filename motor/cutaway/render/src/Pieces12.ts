@@ -2,6 +2,7 @@
  *  nevera que no cierra, la ensaladilla con nubes de azúcar, el disco que se para, el entierro de la ensaladilla con su discurso, la lista de quién trae qué y el árbol de la familia.
  *  Mismas reglas que Pieces10.ts: de frente es +z, medidas reales, `focus` = plano de detalle y lo que se mueve es función pura del tiempo o del beat (`BEAT.bt`). */
 import * as THREE from "three";
+import { bloom as flower, leafBall } from "./Garden";
 import { drawPortrait } from "./Avatar";
 import { BEAT } from "./Beat";
 import { painted } from "./FoodProps";
@@ -35,7 +36,7 @@ export function porchHouse(A: O, k: O, g: O, o: O) {
   [-1, 1].forEach((s) => k.box(0.17, H - Y, 0.12, CREAM, s * (W / 2 - 0.06), (H + Y) / 2, F - 0.02, 0.012, g)); const ex = W / 2 + 0.32, ey = H - 0.32 * sl, chev = (t: number, dy = 0, q = 0): [number, number][] => [[-ex - q, ey + dy - q * sl], [0, AP + dy], [ex + q, ey + dy - q * sl], [ex + q, ey + dy + t - q * sl], [0, AP + dy + t], [-ex - q, ey + dy + t - q * sl]];
   cut(k, g, chev(0.18), D + 0.5, roof, 0, 0, 0, 0.015); cut(k, g, chev(0.14, -0.08, -0.03), 0.07, CREAM, 0, 0, F + 0.26, 0.01, 0.012);
   const lit = (x: number, y: number, w: number, h: number, z = F) => { k.box(w + 0.2, h + 0.2, 0.07, CREAM, x, y, z + 0.02, 0.015, g); const q = k.box(w, h, 0.05, 0x86c4e6, x, y, z + 0.05, 0.006, g); q.material = A.T(0x9ad2f0, 0.12); nightPane(q); [-1, 1].forEach((s) => flat(cut(k, g, [[s * (w / 2 - 0.01), h / 2 - 0.01], [s * w * 0.12, h / 2 - 0.01], [s * w * 0.27, 0], [s * (w / 2 - 0.05), -h / 2 + 0.01], [s * (w / 2 - 0.01), -h / 2 + 0.01]], 0.012, 0xfff1d2, x, y, z + 0.085, 0.002, 0))); k.box(0.035, h, 0.03, CREAM, x, y, z + 0.1, 0.004, g); k.box(w, 0.035, 0.03, CREAM, x, y, z + 0.1, 0.004, g); };
-  const FL = [0xff5a8a, 0xffd23a, 0xffffff, 0xff8a3a, 0xc07af0]; const bloom = (x: number, y: number, z: number, n: number, r: number) => { for (let i = 0; i < n; i++) { const u = (i - (n - 1) / 2) / Math.max(1, n - 1); k.ball(r * 0.62, i % 2 ? 0x4aa04a : 0x3a8a44, x + u * r * n * 0.62, y, z, g); flat(k.ball(r * 0.36, FL[(i + seed) % 5], x + u * r * n * 0.62, y + r * 0.52, z + r * 0.36, g)); } };
+  const FL = [0xff5a8a, 0xffd23a, 0xffffff, 0xff8a3a, 0xc07af0]; const bloom = (x: number, y: number, z: number, n: number, r: number) => { for (let i = 0; i < n; i++) { const u = (i - (n - 1) / 2) / Math.max(1, n - 1); leafBall(k, r * 0.66, i % 2 ? 0x4aa04a : 0x3a8a44, x + u * r * n * 0.62, y, z, g, i); flower(k, r * 0.4, FL[(i + seed) % 5], x + u * r * n * 0.62, y + r * 0.5, z + r * 0.62, g, i); } };
   [-W * 0.29, W * 0.29].forEach((x) => { lit(x, 4.05, 0.86, 1.14); [-1, 1].forEach((s) => k.box(0.24, 1.26, 0.06, shut, x + s * 0.68, 4.05, F + 0.03, 0.012, g)); k.box(1.04, 0.18, 0.24, 0x9a6236, x, 3.32, F + 0.13, 0.015, g); bloom(x, 3.47, F + 0.16, 6, 0.17); }); lit(0, 5.6, 0.6, 0.62);
   // porche
   k.box(W + 0.1, 0.13, P, 0xc49a68, 0, Y - 0.065, F + P / 2, 0.015, g); k.box(W, Y - 0.13, P - 0.08, 0x8f877e, 0, (Y - 0.13) / 2, F + P / 2 - 0.03, 0.015, g); [0, 1, 2].forEach((i) => k.box(1.5, 0.14 * (3 - i), 0.32, 0xcfc8bc, 0, 0.07 * (3 - i), Z1 + 0.16 + i * 0.32, 0.015, g));

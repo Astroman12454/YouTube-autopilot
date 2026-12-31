@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { headOf, how } from "./Framing";
 
 type O = THREE.Object3D;
-type Grid = { u0: number; v0: number; q: number; nu: number; nv: number };
+export type Grid = { u0: number; v0: number; q: number; nu: number; nv: number };
 /** `w`: cuánto se acerca cada uno (logaritmo de la lejanía: con esa cuenta, acercarse encogiendo es restar) */
 export type Layers = { o: O; w: number }[];
 const NONE = 1e9, CELL = 0.022, EPS = 0.004, MOST = 0.42, CROSS = 5, NEAR_TIE = 0.05, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -15,12 +15,14 @@ const mat = (m: THREE.Mesh) => (Array.isArray(m.material) ? m.material[0] : m.ma
 /** Quién es (el actor va dentro de su pieza del sitio). */
 const whoIs = (o: O): string => { let w = ""; o.traverse((q) => { if (!w && q.userData.celActor) w = String(q.userData.who ?? "?"); }); return w || String(o.userData.who ?? o.userData.pieza ?? "?"); };
 /** Las mallas que se ven de `o`: ni lo escondido, ni los halos, ni el contorno. */
-function skins(o: O, skip?: (q: O) => boolean, out: THREE.Mesh[] = []): THREE.Mesh[] {
+export function skins(o: O, skip?: (q: O) => boolean, out: THREE.Mesh[] = []): THREE.Mesh[] {
   if (!o.visible || o.userData.noInk || skip?.(o)) return out; const m = o as THREE.Mesh, t = m.isMesh && !(m as THREE.InstancedMesh).isInstancedMesh && m.geometry?.attributes?.position ? mat(m) : undefined;
   if (t && t.visible && t.side !== THREE.BackSide && !(t.transparent && t.opacity < 0.5)) out.push(m); for (const c of o.children) skins(c, skip, out); return out;
 }
+/** Los cristales del sitio (el parabrisas, una ventanilla): no tapan, pero si alguien se adelanta a través de uno, la frente le sale sin el color del cristal, como un parche (31-12-2026, el taxista). */
+function panes(scene: O, out: THREE.Mesh[] = []): THREE.Mesh[] { scene.traverseVisible((o) => { const m = o as THREE.Mesh, q = m.isMesh ? (m.geometry as THREE.PlaneGeometry) : undefined, t = q ? mat(m) : undefined; if (q?.type === "PlaneGeometry" && t?.transparent && t.opacity >= 0.06 && t.opacity < 0.5 && t.blending === THREE.NormalBlending && !(t as THREE.MeshBasicMaterial).map && Math.min(q.parameters.width, q.parameters.height) > 0.3 && Math.abs(m.matrixWorld.elements[10]) + Math.abs(m.matrixWorld.elements[8]) > 0.5) out.push(m); }); return out; }
 /** Pinta los triángulos de `L` en la cuadrícula: `put(celda, lejanía)`. */
-function raster(L: THREE.Mesh[], view: THREE.Matrix4, g: Grid, put: (cell: number, z: number) => void) {
+export function raster(L: THREE.Mesh[], view: THREE.Matrix4, g: Grid, put: (cell: number, z: number) => void) {
   const M = new THREE.Matrix4(), S = new THREE.Sphere();
   for (const m of L) {
     const a = m.geometry.attributes.position as THREE.BufferAttribute, ix = m.geometry.index, n = a.count; if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); M.multiplyMatrices(view, m.matrixWorld);
@@ -77,7 +79,7 @@ export function layersOf(scene: O, c: THREE.PerspectiveCamera, folk: () => O[], 
   while (todo.size) { const G = new Set([todo.values().next().value as number]); for (let more = true; more;) { more = false; for (const [a, b] of link) if (G.has(a) !== G.has(b)) { G.add(a); G.add(b); more = true; } } G.forEach((i) => todo.delete(i)); let ids = [...G]; if (ids.length > 8) { const near = new Set(bad.flatMap(([k]) => k.split("|").map(Number))); ids = ids.filter((i) => near.has(i)).slice(0, 8); }
     // hasta dónde puede acercarse cada uno sin pasar por delante de un plato, una mesa o un cristal que le tapaba
     const mates = new Map(ids.map((i) => [i, withHim(scene, seen.get(i)!, new Set(seen.values()))])), own = new Set([...mates.values()].flat()), all = new Set(seen.values()); ids.forEach((i) => { hides.set(i, new Uint32Array(BINS)); size.set(i, 0); });
-    for (const m of maps) { if (!ids.some((i) => m.Z.has(i))) continue; at(m.u); scene.updateMatrixWorld(true); const F = new Float32Array(m.g.nu * m.g.nv).fill(NONE); raster(skins(scene, (o) => all.has(o) || own.has(o) || !!o.userData.celActor || !!o.userData.drop), m.view, m.g, (i, d) => { if (d < F[i]) F[i] = d; });
+    for (const m of maps) { if (!ids.some((i) => m.Z.has(i))) continue; at(m.u); scene.updateMatrixWorld(true); const F = new Float32Array(m.g.nu * m.g.nv).fill(NONE); raster([...skins(scene, (o) => all.has(o) || own.has(o) || !!o.userData.celActor || !!o.userData.drop), ...panes(scene)], m.view, m.g, (i, d) => { if (d < F[i]) F[i] = d; });
       for (const i of ids) { const z = m.Z.get(i), h = hides.get(i)!; if (!z) continue; for (let k = 0; k < z.length; k++) if (z[k] !== NONE) { size.set(i, size.get(i)! + 1); if (F[k] < z[k] - 0.01) h[bin(Math.log(z[k] / F[k]))]++; } } }
     const allow = ids.map((i) => Math.min(MOST, Math.max(0, lowOf(hides.get(i)!, Math.max(12, 0.05 * size.get(i)!))))), need = ids.map((i) => ids.map((j) => { if (i === j) return NaN; const q = pairs.get(i < j ? `${i}|${j}` : `${j}|${i}`); if (!q?.n) return NaN; return i < j ? topOf(q.hist) : -lowOf(q.hist); })), hide = ids.map((i) => ids.map((j) => { const q = i === j ? undefined : pairs.get(i < j ? `${i}|${j}` : `${j}|${i}`); return q?.n ? ((i < j ? q.fb : q.fa) / Math.max(1, face.get(j) ?? 1)) * (whoIs(seen.get(j)!) === "hero" ? 3 : 1) : 0; }));
     // si no hay reparto posible, se suelta primero la pareja que menos se corta
