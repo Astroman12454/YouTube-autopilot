@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { beardGeo, stacheGeo } from "./Hair";
 import { has } from "./upgrades";
 
 /** DETALLES DE LA CABEZA (24-12-2026, Luis: «los personajes, hasta el más mínimo detalle»): lo que de frente no se nota y de perfil canta.
@@ -70,3 +71,23 @@ export function farSide(head: THREE.Object3D, cam: THREE.Camera) {
 }
 /** Después de dibujar, las orejas vuelven a su sitio: quien las busca para agarrarse la cabeza o ponerse unos cascos las encuentra siempre donde van. */
 export const sidesBack = (head: THREE.Object3D) => { for (const e of SIDES.get(head)?.ears ?? []) if (e.m.position.x !== e.x) { e.m.position.x = e.x; e.m.updateMatrix(); e.m.updateMatrixWorld(true); } };
+
+/** BARBA DE ABUELO (31-12-2026): blanca y larga, de una pieza de patilla a patilla, con sus mechones y el bigote por debajo de la nariz. La que se hizo a mano para «cumplo cien años» eran bolas y tubos colgando, y se le veía la
+ *  camisa por en medio. Vale para cualquiera del reparto: toma las medidas de su cráneo. `len`: hasta dónde cuelga, en cráneos (1,5 al pecho, 2,4 a la barriga). La boca va por delante, en el pelo, como en la barba de siempre. */
+export function grandBeard(root: THREE.Object3D, len = 2.1, color = 0xf4f2ea): THREE.Group | null {
+  let head: THREE.Object3D | null = null; root.traverse((o) => { if (!head && o.userData.head) head = o; }); if (!head) return null; const H = head as THREE.Object3D; root.updateMatrixWorld(true);
+  const inv = H.matrixWorld.clone().invert(), M = new THREE.Matrix4(), box = (m: THREE.Mesh) => { m.geometry.computeBoundingBox(); return m.geometry.boundingBox!.clone().applyMatrix4(M.multiplyMatrices(inv, m.matrixWorld)); }, size = (b: THREE.Box3) => { const v = b.getSize(new THREE.Vector3()); return v.x * v.y * v.z; };
+  let skull: THREE.Mesh | null = null, nose: THREE.Mesh | null = null, big = 0; H.traverse((o) => { const m = o as THREE.Mesh, a = m.material as THREE.Material; if (!m.isMesh || Array.isArray(a) || a.side === THREE.BackSide) return; if (m.userData.nose) nose = m; if (m.geometry.type !== "SphereGeometry") return; const v = size(box(m)); if (v > big) { big = v; skull = m; } });
+  if (!skull) return null; const B = box(skull), R = B.getSize(new THREE.Vector3()).multiplyScalar(0.5), C = B.getCenter(new THREE.Vector3()), base = (skull as THREE.Mesh).material as THREE.MeshToonMaterial, mat = base.clone(), G = new THREE.Group(); mat.color = new THREE.Color(color); if (mat.map) mat.map = null; G.userData.keep = true; H.add(G);
+  const put = (g: THREE.BufferGeometry, x: number, y: number, z: number, s: THREE.Vector3) => { const m = new THREE.Mesh(g, mat); m.position.set(x, y, z); m.scale.copy(s); m.castShadow = true; m.userData.keep = true; G.add(m); return m; };
+  put(beardGeo(len, 5, 0.2, -0.36, false, 0.34), C.x, C.y, C.z, R); const n = nose ? box(nose) : null, w = 0.6 * R.x; put(stacheGeo(-1), C.x, n ? n.min.y + 0.12 * (n.max.y - n.min.y) : C.y - 0.3 * R.y, C.z + 1.1 * R.z, new THREE.Vector3(w, w, w)); return G;
+}
+/** EL PELO DE LA NUCA DE EARL (31-12-2026): era un rectángulo de esfera, y sin la gorra (con un gorro de fiesta, un casco) por detrás se le veía una plancha marrón de esquinas rectas. Las mismas medidas, con las esquinas
+ *  redondas, la línea de arriba en arco (con la gorra puesta va por debajo de ella) y el borde de abajo en mechones. */
+export function mulletGeo(r: number): THREE.BufferGeometry {
+  const NU = 48, NV = 18, P: number[] = [], N: number[] = [], I: number[] = [];
+  for (let i = 0; i <= NU; i++) { const u = Math.sin(((i / NU) * 2 - 1) * Math.PI / 2) /* más juntas en los lados, que es donde redondea */, a = 1.5 * Math.PI + u * 0.35 * Math.PI, h = Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u), 5)), 0.24), up = (0.2 + 0.1 * (1 - u * u)) * h, down = (0.265 + 0.03 * Math.abs(Math.sin(3.5 * Math.PI * (u + 1) / 2 * 2))) * h;
+    for (let j = 0; j <= NV; j++) { const v = j / NV, t = Math.PI * (0.51 - up + (up + down) * v), x = -Math.cos(a) * Math.sin(t), y = Math.cos(t), z = Math.sin(a) * Math.sin(t); P.push(x * r, y * r, z * r); N.push(x, y, z); } }
+  for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const a = i * (NV + 1) + j, b = a + NV + 1; I.push(a, a + 1, b, a + 1, b + 1, b); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I); return g;
+}

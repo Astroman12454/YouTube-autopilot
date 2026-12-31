@@ -24,11 +24,11 @@ import { cartoonShoe } from "./Shoes";
 import { dayPane, hourPanes } from "./WallLife";
 import type { Scene } from "./Outlook";
 import { nightLamps, PAINT_GLSL, paintUniforms, poolAt, setBeam, setNight, wallLight, type WallLight } from "./Paint"; import { airOf, ENSAYO, ensayar, folkOf, namedSeen, veiled } from "./Ensayo"; import { sights, worse } from "./Sight"; import type { Role } from "./EyeLine"; import { SEAT_ACTS, seatedHow, seatThem, sitPass, type Sit } from "./SitFit";
-import { cartoonEar, chinBeard, curvedPatch, farSide, sidesBack } from "./HeadBits";
+import { cartoonEar, chinBeard, curvedPatch, farSide, mulletGeo, sidesBack } from "./HeadBits";
 import { setPoseAlias } from "./Attitudes";
 import { BACK_S, buildSmears } from "./Smear";
 import { ROOM_M, drawnFloor } from "./RoomPaint";
-import { noLine, CEL_INK_GLSL, castLight, castMaterials, celLines, installCel, keepIds, paintMask, poolGlow, screenGlow, softMaterial } from "./Cel";
+import { noLine, CEL_INK_GLSL, castLight, castMaterials, celLines, installCel, keepIds, MOONLIT, paintMask, poolGlow, screenGlow, softMaterial } from "./Cel";
 import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { foreGround, surfaceOf } from "./Dressing";
 import { floorKind, groundGrid, groundKind, groundMaterial } from "./Ground";
@@ -210,6 +210,7 @@ class Kit {
       this.mesh(leafShape(j + 2, has("clean_frame") ? 12 : 10), c, -0.12, 0.68, 0.14, 0, top).scale.setScalar(1.4); this.mesh(leafShape(j + 4, has("clean_frame") ? 13 : 8), light, 0.16, 1.04, 0.3, 0, top).scale.setScalar(0.86);
       if (j % 5 === 3) [[-0.5, 0.35, 0.62], [0.36, 0.3, 0.72], [0.62, 0.72, 0.45], [-0.2, 0.86, 0.72]].forEach(([ax, ay, az]) => this.ball(0.085, 0xd6262e, ax, ay, az, top));   // manzano
     }
+    if (has("clean_frame")) g.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.receiveShadow = false; });   // la sombra que se hacía a sí mismo salía a manchas con dientes en la copa y en el tronco: cada masa de hojas, con su luz y su lado oscuro (31-12-2026)
     this.ups.push((t) => { top.rotation.z = 0.04 * Math.sin(t * 1.4 + i); top.rotation.x = 0.02 * Math.sin(t * 1.1 + i); });
     return g;
   }
@@ -4342,7 +4343,7 @@ function buildEarl3D(k: Kit) {
   [-0.29, 0.29].forEach((x) => CL ? cartoonEar(k, head, x, 0.29, 0.06, SK) : k.ball(0.06, SK, x, 0.29, 0, head));
   let teenWas = false;
   const beard = k.mesh(CL ? chinBeard(0.306) : new THREE.SphereGeometry(0.306, 32, 18, Math.PI * 0.1, Math.PI * 0.8, Math.PI * 0.62, Math.PI * 0.36), HA, 0, 0.29, 0.02, 0, head); beard.userData.beard = true;   // sin cáscara: es una capa pegada a la cara y su borde abierto asomaba como un pincho junto a la mandíbula
-  { const mu = k.mesh(new THREE.SphereGeometry(0.32, 24, 16, Math.PI * 1.15, Math.PI * 0.7, Math.PI * 0.3, Math.PI * 0.5), HA, 0, 0.26, -0.03, 0.03, head);   // mullet por detrás
+  { const mu = k.mesh(CL ? mulletGeo(0.32) : new THREE.SphereGeometry(0.32, 24, 16, Math.PI * 1.15, Math.PI * 0.7, Math.PI * 0.3, Math.PI * 0.5), HA, 0, 0.26, -0.03, 0.03, head);   // mullet por detrás
     mu.material = (mu.material as THREE.Material).clone(); mu.material.side = THREE.DoubleSide; }   // de frente se ve por dentro: sin las dos caras salía negro en vez de castaño (24-12-2026)
   k.mesh(new THREE.SphereGeometry(0.06, 24, 16), 0xf07a6a, 0, 0.28, 0.3, 0, head).userData.nose = 0xf0302a;   // nariz quemada (sin cáscara: hundida en la cara, asomaba como un anillo suelto; su línea la pone la tinta)
   const capG = k.group(0, 0.3, 0, head); capG.userData.jig = "hat";   // gorra con inercia (Cartoon.ts): gira sobre la cabeza
@@ -6856,7 +6857,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
     }
     if (!room && b.s.userData.skyC) { poseCamera(SKY_CAM, camDef(b.name), 0, size ? fitPerson(b.name, size).dy : 0, shot, undefined); if (cast.length) frameCast(SKY_CAM, cast, PERSON_M); SKY_CAM.updateMatrixWorld(); }   // el sol y la luna, según el plano al empezar: no bailan con la cámara
     const own = !tod && lights !== "party" ? (b.s.userData.noche as "lamp" | "dark" | "sky" | undefined) : undefined, dark = !!room && (lights === "off" || own === "dark" || tod === "night" && b.s.userData.noche === "dark"), hour = dark || own ? "night" : tod === "day" ? undefined : tod, aim2 = insert && focusO ? focusO.getWorldPosition(new THREE.Vector3()) : null, castX = aim2 ? aim2.x : cast.length ? cast.reduce((q, w) => q + w.X, 0) / cast.length : 0, castZ = aim2 ? aim2.z + 0.6 : cast.length ? cast.reduce((q, w) => q + w.Z, 0) / cast.length : 0.8;   // `"lights": "off"`: a oscuras, solo la luna (25-12-2026)
-    screenGlow(has("cel_look") && hour === "night" && (dark || !room) && !insert && person && !person2 && person.prop && (person.prop === "smartphone" || /^phone_(?!light|dead)/.test(person.prop)) && !["phone", "phone_loud", "phone_whisper", "throw"].includes(String(person.pose)) ? 0.96 + 0.04 * Math.sin(t * 9) : 0); if (has("clean_frame") && hour === "night" && !room) poolGlow(poolAt(nightLamps(b.s, dark, true), castX, castZ));   // «scrolling at 3 AM»
+    screenGlow(has("cel_look") && hour === "night" && (dark || !room) && !insert && person && !person2 && person.prop && (person.prop === "smartphone" || /^phone_(?!light|dead)/.test(person.prop)) && !["phone", "phone_loud", "phone_whisper", "throw"].includes(String(person.pose)) ? 0.96 + 0.04 * Math.sin(t * 9) : 0); if (has("clean_frame") && hour === "night" && !room) poolGlow(Math.max(MOONLIT, poolAt(nightLamps(b.s, dark, true), castX, castZ)));   // «scrolling at 3 AM»
     const haze = atm.update(b.s, weather, hour, !!room, c, t, SKY_CAM, dark, lapse ? Math.pow(1 - Math.min(1, Math.max(0, bt) / 1.9), 2.2) : 0);
     (b.s.userData.guest as ((c: THREE.PerspectiveCamera, t: number, sun?: THREE.Vector3 | null) => void) | undefined)?.(PRE_CAM, t, b.s.children.find((o) => o.name === "cielo")?.userData.sun as THREE.Vector3 | null | undefined);   // lo que cruza el cielo (SkyGuests.ts), ya con el sol en su sitio
     nightKey.update(b.s, hour === "night" && !insert && cast.length > 0, castX, castZ, c, !!room, dark);

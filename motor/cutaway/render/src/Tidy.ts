@@ -4,6 +4,7 @@
  *    lado en sombra, y ya está. El suelo, las mesas (todo lo que mira hacia arriba, Cel.ts) y las casas siguen recibiéndolas. */
 import * as THREE from "three";
 import type { Piece } from "./Named";
+import { has } from "./upgrades";
 
 const V = new THREE.Vector3(), B = new THREE.Box3();
 export function feetOf(root: THREE.Object3D): { x: number; y: number; z: number } | null {
@@ -16,10 +17,11 @@ export function solidBox(o: THREE.Object3D): THREE.Box3 { const B = new THREE.Bo
 /** Marcos huecos: su caja ocupa medio plano, pero por el centro se ve todo. */
 const HOLLOW = /truss|arch|swing|goal|canopy|gazebo|scaffold/;
 /** Lo más grande que sigue siendo «una cosa» (y no una casa, un camión o una pared), en metros. */
-export const THING_M = 3.2;
+export const THING_M = 3.2; const ONE = new THREE.Box3(); /** en una fachada, la sombra de una cornisa o de un farol sí es suya */ const BUILT = /house|home|store|shop|front|facade|building|barn|church|hotel|motel|porch|street|wall|kitchen|bar|diner|tower|bridge|ship|yacht|plane|truck/;
 export const thingSize = (o: THREE.Object3D) => { B.setFromObject(o); return B.isEmpty() ? 0 : Math.max(B.max.x - B.min.x, B.max.y - B.min.y, B.max.z - B.min.z); };
 export function selfShade(o: THREE.Object3D) { const m = thingSize(o), hung = m > 0 && B.min.y > 1.9 && !!o.userData.air && !o.userData.wallSign && o.userData.kind !== "sign";   // lo que cuelga del techo tampoco deja en el suelo una mancha sin dueño
-  if (m > THING_M && !hung) return; o.traverse((q) => { if (!(q as THREE.Mesh).isMesh || q.userData.plane) return; if (m <= THING_M) q.receiveShadow = false; if (hung) q.castShadow = false; }); }
+  if (m > THING_M && !hung) { if (has("clean_frame") && !BUILT.test(String(o.userData.pieza ?? "house"))) o.traverse((q) => { const g = q as THREE.Mesh; if (!g.isMesh || !g.castShadow || q.userData.plane) return; ONE.setFromObject(g); const d = ONE.isEmpty() ? 9 : Math.max(ONE.max.x - ONE.min.x, ONE.max.y - ONE.min.y, ONE.max.z - ONE.min.z); if (ONE.min.y > 2.1 && d < 1.7) q.castShadow = false; }); return; }   // lo menudo que cuelga dentro de una pieza grande (bolsas, bombillas, banderines), igual: dejaba manchas grises en la pared, sin que se viera de qué (31-12-2026)
+  o.traverse((q) => { if (!(q as THREE.Mesh).isMesh || q.userData.plane) return; if (m <= THING_M) q.receiveShadow = false; if (hung) q.castShadow = false; }); }
 
 /** LO QUE SALE EN LA HISTORIA NO ES FONDO (26-12-2026). En una serie, el cubo, la barbacoa o la caja fuerte que alguien toca se dibujan en la misma hoja que los personajes: con su color entero y su
  *  línea negra. Aquí es lo que el guion pone junto a él (`near`) y mide menos de dos metros y medio; con el color bajado como la pared, el cubo dorado salía beige. */

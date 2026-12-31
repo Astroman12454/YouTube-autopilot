@@ -258,9 +258,9 @@ def test_the_depth_of_the_beam_is_the_lamp_or_the_ground():
 def test_who_stands_under_a_street_lamp_gets_its_light():
     """La piel salía gris malva hasta en medio del charco. Dentro, el tono entero; fuera, nada; la luz de un escaparate, algo más floja."""
     d = _node(BODY + """const L = [new THREE.Vector4(1, 0, -1, 2.4)], W = [new THREE.Vector4(0, 0, 0, -2)]; console.log(JSON.stringify([MOD.poolAt(L, 1, -1), MOD.poolAt(L, 1, 1), MOD.poolAt(L, 1, 1.8), MOD.poolAt(L, 1, 2.6), MOD.poolAt(W, 0, 0), MOD.poolAt([new THREE.Vector4(0, 0, 0, 0)], 0, 0), MOD.poolAt([], 0, 0)]));""", MORE)
-    assert d[0] == 1 and d[1] == 1 and 0.1 < d[2] < 0.9 and d[3] == 0 and d[4] == 0.7 and d[5] == 0 and d[6] == 0, d
+    assert d[0] == 1 and d[1] == 1 and 0.1 < d[2] < 0.9 and d[3] == 0 and d[4] == 0.85 and d[5] == 0 and d[6] == 0, d
     toon, cel = text("Toon3D.tsx"), text("Cel.ts")
-    assert toon.index("screenGlow(has(") < toon.index("poolGlow(poolAt(nightLamps(b.s, dark, true), castX, castZ))")   # detrás: `screenGlow` pone los valores de cada fotograma
+    assert toon.index("screenGlow(has(") < toon.index("poolGlow(Math.max(MOONLIT, poolAt(nightLamps(b.s, dark, true), castX, castZ)))")   # detrás: `screenGlow` pone los valores de cada fotograma
     r, g, b = map(float, re.search(r"WARM = new THREE\.Vector3\(([\d.]+), ([\d.]+), ([\d.]+)\)", cel).groups())
     assert r > g > b and 1.1 < r < 1.4 and 0.6 < b < 0.9
 

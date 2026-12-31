@@ -43,7 +43,7 @@ export function nightLamps(s: THREE.Scene, dark: boolean, street = false): THREE
 }
 
 /** Cuánto le llega a quien está en (x, z) de esas luces: entera dentro del charco y nada a un tercio más de su radio; la de un escaparate, algo más floja. */
-export function poolAt(lamps: THREE.Vector4[], x: number, z: number) { return lamps.reduce((k, l) => { const R = Math.abs(l.w); return R < 0.01 ? k : Math.max(k, (l.w > 0 ? 1 : 0.7) * (1 - THREE.MathUtils.smoothstep(Math.hypot(x - l.x, z - l.z), 0.85 * R, 1.35 * R))); }, 0); }
+export function poolAt(lamps: THREE.Vector4[], x: number, z: number) { return lamps.reduce((k, l) => { const R = Math.abs(l.w); return R < 0.01 ? k : Math.max(k, (l.w > 0 ? 1 : 0.85) * (1 - THREE.MathUtils.smoothstep(Math.hypot(x - l.x, z - l.z), 0.85 * R, 1.35 * R))); }, 0); }
 
 /** LA LUZ QUE SALE POR LOS CRISTALES (31-12-2026): de noche, la acera de una tienda encendida o de una casa con gente era una mancha azul marino que se comía media pantalla. Cada escaparate, puerta o ventana encendida que mira
  *  a la calle deja su charco en el suelo, como ya hacían las farolas. Se busca en lo montado: un cristal de más de medio metro, de pie, con luz propia y a menos de metro y medio del suelo. */

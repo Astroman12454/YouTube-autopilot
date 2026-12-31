@@ -54,7 +54,7 @@ const LIGHT_GLSL = `
 		vec3 celP = - vViewPosition, amb = ambientLightColor, key = vec3( 0. ), lamps = vec3( 0. ); float sun = 0., lit = 0., sh = 1.;
 		#if defined( CEL_TIDY ) && ! defined( CEL_CAST ) && ! defined( CEL_EXTRA )
 			// FONDO LIMPIO (26-12-2026): una cosa redonda, dos tonos (su color y su sombra); una cara plana, su tono entero. Antes cada luz ponía sus propias bandas y un cubo de basura tenía seis grises
-			float celUp = dot( normal, normalize( ( viewMatrix * vec4( 0., 1., 0., 0. ) ).xyz ) ), celFlat = 1. - smoothstep( 0.0002, 0.0012, max( length( dFdx( normal ) ), length( dFdy( normal ) ) ) );
+			float celUp = dot( normal, normalize( ( viewMatrix * vec4( 0., 1., 0., 0. ) ).xyz ) ), celFlat = 1. - smoothstep( 0.00001, 0.00006, max( length( dFdx( normal ) ), length( dFdy( normal ) ) ) );   /* plana de verdad (una pared, la cara de una caja): en una curva muy abierta vista de cerca (una piedra, el capó, una bañera) cada triángulo daba un tono y la luz salía a escalones (31-12-2026) */
 			#define CEL_TAKES ( receiveShadow || celUp > 0.8 )
 		#else
 			#define CEL_TAKES receiveShadow
@@ -201,6 +201,8 @@ const OWN = { map: { value: null as THREE.Texture | null }, m: { value: new THRE
 let GLOW = 0;
 export function screenGlow(k: number) { GLOW = k; OWN.shade.value.set(0.56, 0.5, 0.64).lerp(new THREE.Vector3(0.32, 0.34, 0.6), k); OWN.tint.value.set(1, 1, 1).lerp(new THREE.Vector3(0.82, 1.06, 1.36), k); }
 /** DEBAJO DE UNA FAROLA (31-12-2026): de noche en la calle la piel salía gris malva hasta en medio del charco de luz, como recortada de otro sitio. A quien le llega la luz de una farola o de un escaparate, el tono se le calienta. `k`: cuánto (0…1). Va detrás de `screenGlow`, que es quien pone los valores de cada fotograma. */
+/** Y a la luz de la luna, sin nada cerca que alumbre, un poco también: en los dibujos nadie tiene cara de difunto por ser de noche. */
+export const MOONLIT = 0.5;
 const WARM = new THREE.Vector3(1.27, 1.11, 0.77), warm = new THREE.Vector3();
 export function poolGlow(k: number) { if (!(k > 0)) return; warm.set(1, 1, 1).lerp(WARM, Math.min(1, k)); OWN.tint.value.multiply(warm); OWN.shade.value.multiply(warm); }
 const wired = new WeakSet<THREE.Material>(), LIT = 9, OWN_SIZE = 1536; /** metros de aire a partir de los que lo de delante ya no hace sombra */ const OWN_GAP = 0.19;

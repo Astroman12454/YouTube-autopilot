@@ -50,9 +50,16 @@ export function underRoof(scene: O3): [string, number, number][] {
     const k = ROOF_K.find((s) => chin - (roof - y0 - s * top + s * chin) <= ROOF_DROP) ?? ROOF_K[ROOF_K.length - 1], dy = roof - y0 - k * top; g.scale.multiplyScalar(k); g.position.y += dy; g.userData.agachado = [dy, k]; g.updateMatrixWorld(true); behindGlass(scene, g, h); out.push([String(g.userData.quien ?? ""), Math.round(dy * 100) / 100, k]); }
   if (out.length) scene.updateMatrixWorld(true); return out;
 }
+type Prop = [string, number, number, number?, Record<string, unknown>?];
+/** LO DE ENCIMA DE UNA MESA, ENCIMA (31-12-2026): el sitio lo deja a la altura de la mesa (`y` = su `h`), que es la mitad del tablero, y el cartel «DEFENSE», la tarta o el plato salían hundidos tres centímetros en la madera. */
+export function onTables(props: Prop[]): Prop[] {
+  const T = props.filter((q) => q[0] === "table"); if (!T.length) return props;
+  return props.map((q) => { const o = q[4], y = o?.y; if (typeof y !== "number" || /^(actor|plano|table)$/.test(q[0])) return q;
+    const t = T.find((m) => { const v = m[4] ?? {}, a = m[3] ?? 0, dx = q[1] - m[1], dz = q[2] - m[2], h = Number(v.h ?? 0.75); return Math.abs(dx * Math.cos(a) - dz * Math.sin(a)) < Number(v.w ?? 1.4) / 2 + 0.05 && Math.abs(dx * Math.sin(a) + dz * Math.cos(a)) < Number(v.d ?? 0.8) / 2 + 0.05 && y > h - 0.04 && y < h + 0.05; });
+    return t ? [q[0], q[1], q[2], q[3] ?? 0, { ...o, y: Number(t[4]?.h ?? 0.75) + 0.0275 }] : q; });
+}
 /** EN LA CAMA, METIDO EN LA CAMA (31-12-2026: «he wakes up» era un busto con su cinturón plantado encima de la sábana, en cinco sitios). La cama de frente (`bed_front`) sabe tapar a quien va en su `cast`; a quien el sitio pone aparte se le trata
  *  igual: apoyado en la almohada, tapado hasta el pecho y con el bulto de las piernas debajo de la colcha. Solo quien está dentro (detrás del embozo o, sin piernas, en medio); no quien salta encima, pasa andando o está de pie al lado. */
-type Prop = [string, number, number, number?, Record<string, unknown>?];
 export function tuckBeds(props: Prop[]): Prop[] {
   const beds = props.filter((q) => q[0] === "bed_front" && Math.abs(q[3] ?? 0) < 0.3); if (!beds.length) return props; const inside = new Map<Prop, number[]>(), put = new Map<Prop, Prop>();
   for (const a of props) { if (a[0] !== "actor") continue; const o = a[4] ?? {}, S = (o.seq ?? []) as Record<string, unknown>[]; if (["go", "gox", "rx", "rz", "spin", "hop", "ghost", "rock", "lap"].some((k) => o[k] !== undefined) || S.some((v) => v.to || v.y !== undefined || v.rx !== undefined || v.rz !== undefined || /^(jump|lie|sleep|fall|faceplant)$/.test(String(v.pose)))) continue;

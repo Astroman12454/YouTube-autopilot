@@ -217,8 +217,9 @@ export function buildAtmos(onMat?: (m: THREE.Material) => void) {
         for (let i = 0; i < n; i++) { const L = lane(i, 11); P.set(L.x + L.y * tilt, L.y + 0.2, L.z); if (CEL) { const k = Math.min(1, 0.13 * away(P)); S.set(k, 0.4 + 0.6 * k, k); } M.compose(P, Q, S); rain.setMatrixAt(i, M); } S.setScalar(1);
         rain.instanceMatrix.needsUpdate = true;
         splash.visible = true; splash.count = w === "storm" ? N_SPLASH : Math.round(N_SPLASH * 0.7);
+        const lawn = has("clean_frame") && sv.grounds.some(({ c }) => c.g > 1.15 * c.r && c.g > 1.3 * c.b) ? 0.34 : 1;   // en el césped el agua no hace aros: los que caían cerca de la cámara eran unas ruedas blancas tiradas en la hierba (31-12-2026)
         for (let i = 0; i < splash.count; i++) { const sp = splashAt(i, t);
-          P.set(cx + (sp.x - 0.5) * BOX.w, 0.025, cz + (sp.z - 0.5) * BOX.d); S.setScalar(sp.r); M.compose(P, Q.identity(), S); splash.setMatrixAt(i, M); }
+          P.set(cx + (sp.x - 0.5) * BOX.w, 0.025, cz + (sp.z - 0.5) * BOX.d); S.setScalar(sp.r * lawn); M.compose(P, Q.identity(), S); splash.setMatrixAt(i, M); }
         S.setScalar(1); splash.instanceMatrix.needsUpdate = true;
       } else if (w === "snow") {
         snow.visible = true;
