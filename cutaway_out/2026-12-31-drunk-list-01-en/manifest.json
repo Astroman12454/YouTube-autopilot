@@ -70,49 +70,47 @@
   "synthetic_media": true,
   "cover_s": 1.8,
   "qa": {
-    "passed": false,
-    "problems": [
-      "movimiento: tramo quieto más largo s = 1.1 (objetivo <= 0.9)"
-    ],
+    "passed": true,
+    "problems": [],
     "warnings": [
       "movimiento: cortes secos = 16 (objetivo <= 12)",
       "color: claridad 90 (bien: 20–84) de 14.0 a 17.5 s",
-      "color: claridad 87 (bien: 20–84) de 20.0 a 21.5 s",
+      "color: claridad 86 (bien: 20–84) de 20.0 a 21.5 s",
       "color: claridad 86 (bien: 20–84) de 25.5 a 26.5 s",
       "color: claridad 88 (bien: 20–84) de 44.5 a 45.5 s",
-      "color: claridad 92 (bien: 20–84) de 47.0 a 48.5 s",
-      "color: color 11 (bien: 12–99) de 15.0 a 17.5 s",
+      "color: claridad 91 (bien: 20–84) de 47.0 a 48.5 s",
+      "color: color 12 (bien: 12–99) de 16.5 a 17.5 s",
       "ensayo: a hero se le mete el brazo derecho en el cuerpo del de al lado (5 cm) en 11.2 s «You don't know»"
     ],
     "motion": {
-      "any_moving_pct": 94.6,
-      "local_moving_pct": 94.6,
-      "dead_pct": 5.4,
-      "longest_dead_s": 1.1,
-      "moving_area_pct": 20.8,
+      "any_moving_pct": 95.9,
+      "local_moving_pct": 95.9,
+      "dead_pct": 4.1,
+      "longest_dead_s": 0.87,
+      "moving_area_pct": 21.0,
       "composition_change_s": 1.72,
       "hard_cuts": 16
     },
     "color": {
       "claridad": 55.2,
       "contraste": 20.8,
-      "negro %": 1.4,
+      "negro %": 1.5,
       "quemado %": 0.7,
       "color": 25.8,
       "sombra": 12.4
     },
     "duration_s": 51.6,
     "lufs": -14.1,
-    "size_mb": 43.7,
+    "size_mb": 44.3,
     "flashes": [],
     "redrawn": []
   },
   "takes": {
     "pieces": 61,
-    "draw_s": 51.6,
-    "keep_s": 0.0
+    "draw_s": 26.8,
+    "keep_s": 24.8
   },
-  "commit": "a1b6837d9c66218fd085ffd7cafb732aa37e7170",
+  "commit": "775c98cc2dc80f5afd82ebc55ebc4db8c820c171",
   "audio_sync": {
     "cuts": 10,
     "on_beat_pct": 80.0,
