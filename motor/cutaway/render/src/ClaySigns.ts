@@ -1,3 +1,4 @@
+import { claim } from "./Letters";
 import * as THREE from "three";
 
 type Layout = "enamel" | "brass" | "marquee";
@@ -51,7 +52,7 @@ export const signHeight = (rows = 1) => (rows > 1 ? 0.96 : 0.6);
 /** La placa de dos renglones (24-12-2026): en vertical, al lado del personaje queda un hueco de un metro; en una línea, el nombre salía diminuto. */
 function printTwo(sign: Ink, width: number, layout: Layout, lines: [string, string]) {
   const [, bg, fg] = sign, {field, ink} = signPalette(bg, fg), cv = document.createElement("canvas"), H = Math.round(signHeight(2) * 320); cv.width = Math.round(width * 320); cv.height = H;
-  const c = cv.getContext("2d")!, w = cv.width, trim = layout === "brass" ? "#ffd78a" : layout === "marquee" ? "#fff2bc" : fg;
+  const c = cv.getContext("2d")!, w = cv.width, trim = layout === "brass" ? "#ffd78a" : layout === "marquee" ? "#fff2bc" : fg; claim(cv, sign[0]);
   c.fillStyle = "#191d29"; c.fillRect(0, 0, w, H); c.fillStyle = trim; c.fillRect(5, 5, w - 10, H - 13); c.fillStyle = "#" + field.getHexString(); c.fillRect(10, 11, w - 20, H - 25);
   c.fillStyle = "rgba(255,255,255,.26)"; c.fillRect(11, 11, w - 22, 7); c.fillStyle = "rgba(22,16,30,.24)"; c.fillRect(11, H - 28, w - 22, 14);
   const dot = (x: number, y: number, r: number, fill: string) => { c.fillStyle = fill; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); };
@@ -66,7 +67,7 @@ function print(sign: Ink, width: number, layout: Layout) {
   const [text, bg, fg] = sign, {field, ink} = signPalette(bg, fg);
   const cv = document.createElement("canvas");
   cv.width = Math.round(width * 320); cv.height = 192;
-  const c = cv.getContext("2d")!, w = cv.width;
+  const c = cv.getContext("2d")!, w = cv.width; claim(cv, text);
   const paper = "#" + field.getHexString(), letters = "#" + ink.getHexString();
   const trim = layout === "brass" ? "#ffd78a" : layout === "marquee" ? "#fff2bc" : fg;
   c.fillStyle = "#191d29"; c.fillRect(0, 0, w, 192);

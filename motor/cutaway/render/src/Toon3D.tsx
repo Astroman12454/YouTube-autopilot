@@ -2,6 +2,8 @@
 // Three.js con sombreado «toon» (3 tonos planos), contorno negro por casco invertido y sombras arrojadas. El cielo es el SVG de
 // ComedySets (detrás) y Earl es SVG 2D (delante): este lienzo es transparente y va entre los dos.
 // Todo depende de `t` (determinista). Earl pisa en pantalla y ≈ 1500 px: la cámara está ajustada para que ahí caiga el césped (z ≈ 2).
+import { claim } from "./Letters";
+import { isDigits, segText, segWidth } from "./Digits";
 import { inked } from "./Props28";
 import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
 import { buildCrowd, LINEUP_DX, type CrowdView } from "./Crowd3D";
@@ -23,7 +25,7 @@ import { checkGl, dropGl, guardGl } from "./GlGuard";
 import { cartoonShoe } from "./Shoes";
 import { dayPane, hourPanes } from "./WallLife";
 import type { Scene } from "./Outlook";
-import { nightLamps, PAINT_GLSL, paintUniforms, poolAt, setBeam, setNight, wallLight, type WallLight } from "./Paint"; import { airOf, ENSAYO, ensayar, folkOf, namedSeen, veiled } from "./Ensayo"; import { sights, worse } from "./Sight"; import type { Role } from "./EyeLine"; import { SEAT_ACTS, seatedHow, seatThem, sitPass, type Sit } from "./SitFit";
+import { nightLamps, PAINT_GLSL, paintUniforms, poolAt, setBeam, setNight, wallLight, type WallLight } from "./Paint"; import { airOf, ENSAYO, ensayar, folkOf, namedSeen, veiled } from "./Ensayo"; import { sights, worse } from "./Sight"; import type { Role } from "./EyeLine"; import { SEAT_ACTS, SEAT_IN, seatedHow, seatThem, sitPass, type Sit } from "./SitFit";
 import { cartoonEar, chinBeard, curvedPatch, farSide, mulletGeo, sidesBack } from "./HeadBits";
 import { setPoseAlias } from "./Attitudes";
 import { BACK_S, buildSmears } from "./Smear";
@@ -1177,9 +1179,10 @@ function river(): Built {
 // ------------------------------------------------------------------ más escenarios (11-12-2026: todo el humor en 3D de dibujos)
 /** Cartel o pantalla con texto: plano con textura de lienzo (se apoya en la pieza que lo sostiene). */
 function label(k: Kit, text: string[], w: number, h: number, bg: string, fg: string, x: number, y: number, z: number, ry = 0, glow = false) {
-  const cv = document.createElement("canvas"), px = signPx(w); cv.width = px; cv.height = Math.round(px * h / w); const c = cv.getContext("2d")!;
+  const cv = document.createElement("canvas"), px = signPx(w); cv.width = px; cv.height = Math.round(px * h / w); const c = cv.getContext("2d")!; claim(cv, text.join(" "));
   c.fillStyle = bg; c.fillRect(0, 0, cv.width, cv.height); c.fillStyle = fg; c.textAlign = "center"; c.textBaseline = "middle";
-  text.forEach((t, i) => { let fs = Math.min(cv.height / (text.length + 0.4), (900 * px) / 512 / Math.max(4, t.length)); c.font = `900 ${fs}px Montserrat, Arial`;
+  if (text.length === 1 && isDigits(text[0]) && (glow || /:/.test(text[0]) && new THREE.Color(bg === "transparent" ? "#ffffff" : bg).getHSL({ h: 0, s: 0, l: 0 }).l < 0.2) && has("clean_frame")) segText(c, text[0], cv.width / 2, cv.height / 2, Math.min(cv.height * 0.66, (cv.width * 0.84) / (segWidth(text[0], 100) / 100)), fg, "rgba(255,255,255,0.07)");   // el reloj del microondas, de rayas (Digits.ts)
+  else text.forEach((t, i) => { let fs = Math.min(cv.height / (text.length + 0.4), (900 * px) / 512 / Math.max(4, t.length)); c.font = `900 ${fs}px Montserrat, Arial`;
     const tw = c.measureText(t).width; if (tw > cv.width * 0.9) { fs *= (cv.width * 0.9) / tw; c.font = `900 ${fs}px Montserrat, Arial`; }   // el texto cabe siempre en el cartel
     c.fillText(t, cv.width / 2, cv.height * (i + 0.5 + 0.2 * (text.length > 1 ? (i ? -0.1 : 0.1) : 0)) / text.length); });
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; if (px > 512) tex.anisotropy = 4;
@@ -3129,7 +3132,7 @@ function setActor(k: Kit, who: string, o: { pose?: string; /** sentado, haga el 
     const yaw = Math.atan2(-r.z, r.x), fit = Q.pose === "fall" ? spillFit(Q, lo, hi) : null, was = Q.from === "fall" ? spillFit({ pose: "fall", spill: Q.fromSpill, side: Q.fromSide, bt: 9, bd: Q.fromBd, pair: Q.pair, fx: Q.fx }, lo, hi) : null; let front: number | undefined;
     if (!m && fit && Q.pair === undefined) { const w = home(), sp = spillSpan({ ...Q, side: fit.side } as never)!, a = w.x + (sp[0] + fit.dx) * s, b = w.x + (sp[1] + fit.dx) * s; if (a < 0.4 && b > -0.4 && Math.abs(w.z) < 0.8) front = Math.max(0, 0.6 - w.z) / s; }   // si cae donde está el protagonista, por delante de él y no a través de sus piernas
     return { ...Q, yaw, ...(fit ? { side: fit.side, dx: fit.dx } : {}), ...(was ? { fromSide: was.side, fromDx: was.dx } : {}), ...(front !== undefined ? { dz: front } : {}) }; };
-  let took = !!o.take; const hatty = !!o.hat || !!o.seq?.some((a) => a.hat); const sat = (pose: string | undefined, seat: boolean | undefined) => { const ps = aliasOf(String(pose)); return has("clean_frame") && !!(seat ?? o.seat ?? e.root.userData.seatIt) && (SEAT_ACTS.has(ps) || ps === "stand"); };   // sentado mientras hace ese gesto (SitFit.ts)
+  let took = !!o.take; const hatty = !!o.hat || !!o.seq?.some((a) => a.hat); const sat = (pose: string | undefined, seat: boolean | undefined) => { const ps = aliasOf(String(pose)); return has("clean_frame") && !!(seat ?? o.seat ?? e.root.userData.seatIt) && ((e.root.userData.seatIt ? SEAT_IN /* metido en un asiento: también coge, lee, bosteza o grita sentado (31-12-2026) */ : SEAT_ACTS).has(ps) || ps === "stand"); };   // sentado mientras hace ese gesto (SitFit.ts)
   // andando o corriendo en un plano puesto a mano mira hacia donde lo han girado: sin rumbo, el gesto añadía el suyo (75°) y salía de lado (31-12-2026). Los animales llevan el cuerpo de través: van por su cuenta
   const legs2 = (ps?: string) => ps === "walk" || ps === "run", straight = (q?: Act): Partial<Person3D> => { const ps = String(q?.pose ?? o.pose), was = q?.from; return has("clean_frame") && (k.focus as THREE.Object3D | null)?.userData.plano && who !== "cat" && who !== "dog" && ps !== "fall" && (legs2(ps) || legs2(was)) && (q as { heading?: number } | undefined)?.heading === undefined && o.heading === undefined ? { heading: 0 } : {}; };
   const zzz = (q?: Act) => q?.asleep ?? o.asleep;
@@ -6642,7 +6645,9 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
           const go = (k: number): { q: Reframe | null; S: Slide[] } | null => { const q = M.length ? handFaces(M, (id) => k * loose(id)) : null; if (!q?.moves.length) return { q, S: [] }; at(T[3]); const S = slidesOf(b.s, c, q.moves), folk = siteFolk(b.s);   // sin tapar a nadie ni ningún cartel, ni quedar detrás de algo (Sight.ts)
             return [T[1], T[3], T[5]].some((u) => { at(u); const v = sights(b.s, c, folk); slideAll(S, true); const bad = worse(v, sights(b.s, c, folk)); slideAll(S, false); return bad; }) ? null : { q, S }; };
           const { q, S } = go(1) ?? go(0.5) ?? go(0)!, half = (D0 + D1) / 2;
-          if (dolly) { U.planoHold = { k: key, q: null, S }; const wide = handFaces(T.filter((_, i) => D[i] > half).map((u) => { at(u); return momentOf(c, b.s, faces2()); })); if (wide) how(`caras enteras, de lejos: abre ${(1 / wide.z).toFixed(2)}, corre ${wide.dx.toFixed(2)}`); U.planoHold = { k: key, q, S, wide, D: [D0, D1] }; } else U.planoHold = { k: key, q, S };
+          if (dolly) { U.planoHold = { k: key, q: null, S }; const wide = handFaces(T.filter((_, i) => D[i] > half).map((u) => { at(u); return momentOf(c, b.s, faces2()); })); if (wide) how(`caras enteras, de lejos: abre ${(1 / wide.z).toFixed(2)}, corre ${wide.dx.toFixed(2)}`); U.planoHold = { k: key, q, S, wide, D: [D0, D1] };
+            if (!q) { const H = U.planoHold, cuts = () => T.reduce((n, u) => { at(u); return n + faces2().filter((o) => { const h = headSpot(c, o); return !!h && Math.abs(h.u) - 0.62 * h.r < 1 && Math.abs(h.u) + 0.62 * h.r > 1; }).length; }, 0), n0 = cuts(); if (n0) { H.q = { z: (D1 / D0) * (wide?.z ?? 1), dx: wide?.dx ?? 0, dy: wide?.dy ?? 0, moves: [] }; if (cuts() < n0) how("caras enteras: no se acerca"); else H.q = q; } }   // de cerca no caben de ninguna manera: se queda como estaba de lejos (el amigo de la caja fuerte, media cara; 31-12-2026)
+          } else U.planoHold = { k: key, q, S };
           // …y, sin titular ni rótulos, el conjunto sube y crece hasta la parte de la pantalla que se ve (Rise.ts): lo mismo en todo el plano, para que nadie que cupiera de lejos se quede fuera al acercarse
           if (clean && all.length && focusO.userData.rise !== false) { const H = U.planoHold, up = riseOf(T.map((u) => { at(u); return frameOf(c, b.s); })); if (up) { H.q = over(H.q, up); if (H.D) H.wide = over(H.wide ?? null, up); how(`sube ${up.dy.toFixed(2)}, crece ${up.z.toFixed(2)}`); } }
           if (q) how(`caras enteras: abre ${(1 / q.z).toFixed(2)}, corre ${q.dx.toFixed(2)}, junta ${S.length}`);

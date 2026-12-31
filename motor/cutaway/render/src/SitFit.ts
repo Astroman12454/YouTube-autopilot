@@ -24,6 +24,8 @@ function thighUnder(l: LegG, c: THREE.Vector3, d: THREE.Vector3, s: number): num
 }
 /** SENTADO Y HACIENDO OTRA COSA (29-12-2026: papá daba el bocado de pie detrás de la mesa y se sentaba de golpe para llorar; la abuela saludaba de pie dentro del sofá). Gestos que se hacen igual de cintura para arriba. */
 export const SEAT_ACTS = new Set(["eat", "drink", "hold_up", "point", "talk", "laugh", "clap", "wave", "thumbs_up", "shrug", "think", "phone", "write", "look", "give", "facepalm", "cover", "shiver", "plead", "nod", "shake_head", "cross_arms", "stare", "hands_up", "raise_hand", "use"]);
+/** …y los que, si ya tiene las piernas metidas en el asiento, también: antes atravesaba el cojín (el astronauta con la radio, 31-12-2026). */
+export const SEAT_IN = new Set([...SEAT_ACTS, "grab", "handshake", "cheer", "cry", "yawn", "salute", "read", "type", "scream", "kiss", "count", "cough", "sneeze", "listen", "pray", "gasp"]);
 /** Los pasos de un actor con lo que se deduce: el gesto que va pegado a un «sentado», sin moverse de sitio, se hace sentado. `"seat": false` lo quita y `"seat": true` lo pone. */
 export function seatedSteps<T extends { pose?: string; seat?: boolean; to?: unknown; y?: number }>(S: T[]): T[] {
   const near = (v?: T) => !!v && (v.pose === "sit" || v.seat === true); return S.map((v, i) => (v.seat === undefined && v.pose && SEAT_ACTS.has(v.pose) && !v.to && v.y === undefined && (near(S[i - 1]) || S[i + 1]?.pose === "sit") ? { ...v, seat: true } : v));

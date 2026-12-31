@@ -8,6 +8,7 @@ import { has } from "./upgrades";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { buildCar, roofOf, slab, softShape } from "./Cars";
+import { beastLeg } from "./Pieces7";
 import { turnsTo } from "./FaceLife";
 import { acts, still, wild } from "./Beast";
 import { fine } from "./Hd";
@@ -201,7 +202,7 @@ export function cow(k: O, g: O, seed: number) {
   const W = 0xf8f6f0, B = 0x26262c, body = k.ball(0.5, W, 0, 0.98, 0, g); body.scale.set(1.62, 0.86, 0.82);
   const spot = (d: P3, a: number) => { const q = new THREE.SphereGeometry(0.506, 20, 7, 0, PI * 2, 0, a); q.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), V(d).normalize())); const m = k.mesh(q, B, 0, 0.98, 0, 0, g) as THREE.Mesh; m.scale.set(1.62, 0.86, 0.82); };
   [[[0.15, 0.35, 1], 0.42], [[-0.12, 0.62, 0.9], 0.3], [[-0.75, 0.25, 0.7], 0.34], [[0.7, 0.75, 0.35], 0.26], [[0.1, 0.45, -1], 0.42], [[-0.65, 0.5, -0.6], 0.36], [[-0.95, 0.35, 0.1], 0.3]].forEach(([d, a]) => spot(d as P3, a as number));
-  [[-0.52, 0.22], [-0.52, -0.22], [0.5, 0.22], [0.5, -0.22]].forEach(([x, z]) => { turn(k, g, [[0.075, 0], [0.085, 0.1], [0.075, 0.13], [0.072, 0.38], [0.12, 0.66], [0.13, 0.88]], W, x, 0, z, 14); k.cyl(0.088, 0.095, 0.1, B, x, 0.05, z, g, 12); });
+  [[-0.52, 0.22], [-0.52, -0.22], [0.5, 0.22], [0.5, -0.22]].forEach(([x, z]) => { beastLeg(k, g, x, 0.86, z, 0.86, 0.145, W, B, 0.98); });
   k.ball(0.15, 0xffb0b8, -0.28, 0.6, 0, g).scale.set(1.2, 0.8, 1); const tail = k.group(-0.79, 1.12, 0, g); pipe(k, tail, [[0, 0, 0], [-0.08, -0.12, 0], [-0.07, -0.36, 0], [-0.09, -0.5, 0]], 0.022, W, 0.014, 12); k.ball(0.055, B, -0.09, -0.54, 0, tail).scale.y = 1.5;
   const h = k.group(0.88, 1.3, 0, g); k.ball(0.2, W, 0, 0, 0, h).scale.set(1.15, 1, 0.92); rod(k, g, [0.62, 1.08, 0], [0.86, 1.24, 0], 0.15, W, 0); const mz = k.group(0.17, -0.1, 0, h), ears: O[] = []; k.ball(0.15, 0xffb0b8, 0, 0, 0, mz).scale.set(0.95, 0.75, 1.12); [-1, 1].forEach((s) => { k.ball(0.018, 0xc8687a, 0.135, 0.02, s * 0.05, mz); const e = k.ball(0.07, B, -0.06, 0.1, s * 0.22, h); e.scale.set(0.6, 0.55, 1.35); ears.push(e); pipe(k, h, [[-0.02, 0.17, s * 0.1], [0.0, 0.24, s * 0.17], [0.03, 0.31, s * 0.16]], 0.026, 0xeadbb0, 0.008, 8); });
   eyes(k, h, 0.13, 0.06, 0, 0.05, 0.1, true); const pt = k.mesh(new THREE.SphereGeometry(0.203, 14, 10, 1.9, 1.3, 0.5, 1.1), B, 0, 0, 0, 0, h) as THREE.Mesh; pt.scale.set(1.15, 1, 0.92);
@@ -212,7 +213,7 @@ export function cow(k: O, g: O, seed: number) {
 /** Alce: joroba, patas largas, papada, morro caído y cuernas de pala con sus puntas. 2,1 m con la cornamenta. */
 export function moose(k: O, g: O) {
   const c = 0x7a5232, d = 0x4a3020, body = k.ball(0.55, c, -0.08, 1.2, 0, g); body.scale.set(1.45, 0.86, 0.8); const hump = k.ball(0.4, tint(c, 0.92), 0.42, 1.42, 0, g); hump.scale.set(1.05, 0.95, 0.85);
-  [[-0.6, 0.24], [-0.6, -0.24], [0.48, 0.24], [0.48, -0.24]].forEach(([x, z]) => { turn(k, g, [[0.055, 0.06], [0.055, 0.4], [0.075, 0.55], [0.13, 0.95]], tint(c, 1.1), x, 0, z, 10); k.cyl(0.06, 0.08, 0.11, INK, x, 0.055, z, g, 10); });
+  [[-0.6, 0.24], [-0.6, -0.24], [0.48, 0.24], [0.48, -0.24]].forEach(([x, z]) => { beastLeg(k, g, x, 1.06, z, 1.06, 0.15, tint(c, 1.1), INK, 0.78); });
   k.ball(0.07, d, -0.86, 1.25, 0, g); rod(k, g, [0.55, 1.4, 0], [0.95, 1.62, 0], 0.22, c, 0); const h = k.group(1.0, 1.66, 0, g);
   k.ball(0.2, c, 0, 0.02, 0, h).scale.set(1.1, 1, 0.9); const m = k.mesh(new THREE.CapsuleGeometry(0.13, 0.26, 6, 16), c, 0.22, -0.1, 0, 0.03, h) as THREE.Mesh; m.rotation.z = PI / 2 - 0.42; k.ball(0.15, tint(c, 1.18), 0.38, -0.2, 0, h).scale.set(0.95, 0.9, 1.05); [-1, 1].forEach((s) => k.ball(0.022, INK, 0.505, -0.16, s * 0.055, h));
   pipe(k, h, [[0.02, -0.14, 0], [0.03, -0.3, 0], [0.0, -0.4, 0]], 0.05, d, 0.015, 8); eyes(k, h, 0.12, 0.08, 0, 0.05, 0.1, true); const ears = [-1, 1].map((s) => { const e = k.ball(0.06, c, -0.1, 0.13, s * 0.2, h); e.scale.set(0.6, 0.7, 1.5); return e; });

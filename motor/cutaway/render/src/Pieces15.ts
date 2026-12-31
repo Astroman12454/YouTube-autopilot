@@ -12,6 +12,7 @@ import { halo, knock } from "./Pieces14";
 import { drawn, inked } from "./Props28";
 import { acts, still } from "./Beast";
 import { doorLeaf, hallway, houseFront, plankTop, tablecloth } from "./Fronts";
+import { has } from "./upgrades";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -21,7 +22,8 @@ const FONT = "Montserrat, Arial";
 export const flat = (c: number, o = 1) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false, fog: false, ...(o < 1 ? { transparent: true, opacity: o, depthWrite: false } : {}) });
 export const quiet = (m: O): any => { m.castShadow = false; m.userData.decor = true; return m; };
 /** Letra de rotulador, un poco bailada. */
-export const marker = (c: CanvasRenderingContext2D, s: string, x: number, y: number, size: number, col: string, n = s.length) => { c.fillStyle = col; c.textAlign = "left"; c.textBaseline = "middle"; c.font = `900 ${size}px "Comic Neue", "Marker Felt", ${FONT}`; const W = [...s].map((h) => c.measureText(h).width || size * 0.6), T = W.reduce((a, b) => a + b, 0); let u = x - T / 2; [...s].forEach((h, i) => { if (i < n) { c.save(); c.translate(u + W[i] / 2, y + size * 0.05 * Math.sin(i * 2.3)); c.rotate(0.07 * Math.sin(i * 1.7 + 1)); c.textAlign = "center"; c.fillText(h, 0, 0); c.restore(); } u += W[i]; }); };
+const HAND = `"Permanent Marker", ${FONT}`;
+export const marker = (c: CanvasRenderingContext2D, s: string, x: number, y: number, size: number, col: string, n = s.length) => { c.fillStyle = col; c.textAlign = "left"; c.textBaseline = "middle"; c.font = `900 ${size}px ${FONT}`; if (has("clean_frame")) { const w0 = c.measureText(s).width; c.font = `400 ${size}px ${HAND}`; const w1 = c.measureText(s).width; c.font = `400 ${w1 > 0 ? Math.min(size * 1.1, (size * w0) / w1) : size}px ${HAND}`; } /* a rotulador de verdad, en el hueco de antes */ const W = [...s].map((h) => c.measureText(h).width || size * 0.6), T = W.reduce((a, b) => a + b, 0); let u = x - T / 2; [...s].forEach((h, i) => { if (i < n) { c.save(); c.translate(u + W[i] / 2, y + size * 0.05 * Math.sin(i * 2.3)); c.rotate(0.07 * Math.sin(i * 1.7 + 1)); c.textAlign = "center"; c.fillText(h, 0, 0); c.restore(); } u += W[i]; }); };
 
 // ------------------------------------------------------------------------------------------------ el café
 /** VASO DE CAFÉ con el nombre a rotulador. `text`; `at` (s o palabra): lo van escribiendo desde ahí, una letra cada 0,09 s; sin `at`, ya está. `s` tamaño (1 = 12 cm de alto… de dibujo, 0,3 m). */

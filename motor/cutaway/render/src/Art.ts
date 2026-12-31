@@ -1,3 +1,4 @@
+import { posterLetter } from "./Letters";
 import * as THREE from "three";
 import { has } from "./upgrades";
 import { paintingTex } from "./WallArt";
@@ -114,7 +115,7 @@ const POSTERS: Record<string, string[][]> = {
 /** Dibuja en un lienzo de 256×192 el póster número `idx` del tema (con su dibujito); devuelve false si no hay tema. */
 export function drawPoster(c: CanvasRenderingContext2D, theme: string, idx: number, pal: string[]): boolean {
   const L = POSTERS[theme]; if (!L) return false;
-  const [l1, l2] = L[idx % L.length], W = 256, H = 192;
+  const [l1, l2] = L[idx % L.length], W = 256, H = 192; posterLetter(c.canvas, theme, `${l1} ${l2}`);   // cada póster, con su letra (Letters.ts)
   const bgs: Record<string, string[]> = { gym: ["#1d1d22", "#d6262e", "#ffd23a"], food: ["#fff2d0", "#d6262e", "#2a6ad6"], office: ["#eaf2fa", "#2a4a8a", "#3a8a4a"],
     school: ["#f4f2d8", "#2a6ad6", "#d6262e"], wedding: ["#fff0f6", "#e85a8a", "#c8a04a"], police: ["#f4ead0", "#1d1d22", "#8a2a1a"], law: ["#f1e6cf", "#6a3420", "#c8943a"],
     club: ["#2a1450", "#ff4ab4", "#3ad0ff"], clinic: ["#eaf8f6", "#2a8a7a", "#d6262e"], store: ["#ffd23a", "#d6262e", "#1d1d22"] };

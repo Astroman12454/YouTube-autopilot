@@ -1,3 +1,4 @@
+import { lettered } from "./Letters";
 import * as THREE from "three";
 import { has } from "./upgrades";
 import placesData from "./kit_places.json";
@@ -25,7 +26,7 @@ const frame = (k: O, g: THREE.Object3D, w: number, h: number, tex: THREE.Texture
   if (mat) k.box(w + 2 * mat, h + 2 * mat, 0.012, 0xf8f3e6, x, y, 0.045, 0.002, g);
   plate(g, w, h, tex, x, y, mat ? 0.0535 : 0.0465);
 };
-const paper = (key: string, w: number, h: number, draw: (c: C2) => void) => canvasTex(`pared-${key}`, w, h, draw);
+const paper = (key: string, w: number, h: number, draw: (c: C2) => void) => canvasTex(`pared-${key}`, w, h, (c) => lettered(`wall_${key}`, "", () => draw(c)));
 const lines = (c: C2, x: number, y: number, w: number, n: number, gap: number, col = "#9aa0ac", lw = 5) => { for (let i = 0; i < n; i++) stroke(c, [[x, y + i * gap], [x + w * (i === n - 1 ? 0.6 : 1), y + i * gap]], col, lw); };
 const pin = (c: C2, x: number, y: number, col = "#e23a3a") => oval(c, x, y, 8, 8, col, 3);
 

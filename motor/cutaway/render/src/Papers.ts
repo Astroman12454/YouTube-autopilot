@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { BEAT } from "./Beat";
 import { cartoonHand, HANDS } from "./Limbs";
+import { FACES, letterOf } from "./Letters";
 import { has } from "./upgrades";
 
 /** PAPELES QUE SE LEEN (24-12-2026). «HE LEFT A NOTE» salía como un tablero de 1,75 × 2 m plantado en mitad del salón, porque el motor no tenía ningún
@@ -24,13 +25,14 @@ const FONT = "Montserrat, Arial";
 function scrawl(c: CanvasRenderingContext2D, s: string, x: number, y: number, size: number, color: string, seed: number, hand = true) {
   c.font = `800 ${size}px ${FONT}`; c.fillStyle = color; c.textAlign = "left"; c.textBaseline = "middle"; const W = c.measureText(s).width; let px = x - W / 2;
   if (!hand) { c.fillText(s, px, y); return W; }
+  let W1 = W; if (has("clean_frame")) { const f = `"Permanent Marker", ${FONT}`; c.font = `400 ${size}px ${f}`; const w = c.measureText(s).width, q = w > 0 ? Math.min(size * 1.12, (size * W) / w) : size; c.font = `400 ${q}px ${f}`; W1 = c.measureText(s).width || W; px = x - W1 / 2; }   // a rotulador de verdad, en el mismo hueco (Letters.ts)
   [...s].forEach((ch, i) => { const w = c.measureText(ch).width; c.save(); c.translate(px + w / 2, y + (rnd(i, seed) - 0.5) * size * 0.1); c.rotate((rnd(i, seed + 5) - 0.5) * 0.17); const k = 0.95 + 0.12 * rnd(i, seed + 9); c.scale(k, k * (0.97 + 0.08 * rnd(i, seed + 2))); c.fillText(ch, -w / 2, 0); c.restore(); px += w; });
-  return W;
+  return W1;
 }
 const fit = (c: CanvasRenderingContext2D, s: string, size: number, max: number) => { c.font = `800 ${size}px ${FONT}`; const w = c.measureText(s).width; return w > max ? (size * max) / w : size; };
 
 export function paintPaper(of: Paper, text: string[], o: { title?: string; stamp?: string; seed?: number; held?: boolean } = {}): HTMLCanvasElement {
-  const P = PAPERS[of], cv = document.createElement("canvas"); cv.width = 768; cv.height = Math.round((768 * P.h) / P.w); const c = cv.getContext("2d")!, W = cv.width, H = cv.height, seed = o.seed ?? 1;
+  const P = PAPERS[of], cv = document.createElement("canvas"); cv.width = 768; cv.height = Math.round((768 * P.h) / P.w); const c = cv.getContext("2d")!, W = cv.width, H = cv.height, seed = o.seed ?? 1; letterOf(cv, of === "letter" ? FACES.imprenta[0] : of === "fine" ? FACES.via[0] : null);
   c.fillStyle = P.bg; c.fillRect(0, 0, W, H);
   let top = 0.09 * H, low = 0.93 * H, hand = false;
   if (of === "note" || of === "list") { hand = true;   // renglones y margen

@@ -230,6 +230,12 @@ export function flatSign(o: THREE.Object3D): Flat | null {
   if (words && !headOf(o) && !fused(o)) { const s = o.scale.clone(); o.scale.setScalar(1); o.updateMatrixWorld(true); const b = plainBox(o), d = b.getSize(new THREE.Vector3()); o.scale.copy(s); o.updateMatrixWorld(true); if (!b.isEmpty() && d.z < 0.16 && d.x > 0.3 && d.y < 0.95 && b.min.y > 0.25) out = { hi: b.max.y - o.position.y, lo: b.min.y - o.position.y, x0: b.min.x - o.position.x, x1: b.max.x - o.position.x }; }
   FLAT.set(o, out); return out;
 }
+/** Cuánto puede bajar antes de meterse en lo que tiene debajo (31-12-2026: la placa «DEFENSE», encima de la mesa del juicio, se hundía nueve centímetros en la madera para no pisarle la barba). `Infinity`: cuelga o está en el aire. */
+export function restOf(scene: THREE.Object3D, o: THREE.Object3D): number {
+  const b = plainBox(o); if (b.isEmpty()) return Infinity; const x = (b.min.x + b.max.x) / 2, z = (b.min.z + b.max.z) / 2, q = new THREE.Box3(); let room = Infinity;
+  for (const w of scene.children) { if (w === o || !w.visible || w.userData.celActor || w.userData.fondo || w.userData.plano || !w.userData.pieza) continue; q.copy(plainBox(w)); if (q.isEmpty() || x < q.min.x || x > q.max.x || z < q.min.z - 0.02 || z > q.max.z + 0.02) continue; const gap = b.min.y - q.max.y; if (gap > -0.05 && gap < 0.06) room = Math.min(room, Math.max(0, gap)); }
+  return room;
+}
 export function chinsFree(scene: THREE.Object3D, c: THREE.PerspectiveCamera, folk: () => THREE.Object3D[], low: number, key: string, times: number[], at: (u: number) => void, back: () => void): void {
   const L = scene.children.filter((o) => o.visible && !!flatSign(o)); if (!L.length) return; let H = scene.userData.rotulos as { k: string; m: Map<THREE.Object3D, [number, number]> } | undefined;
   const base = () => { for (const o of L) { const w = o.userData.bajado as number[] | undefined; if (w && o.position.y === w[1]) o.position.y = w[0]; if (w && o.scale.x === w[3]) o.scale.multiplyScalar(w[2] / w[3]); o.userData.bajado = undefined; } }; base();
@@ -240,7 +246,9 @@ export function chinsFree(scene: THREE.Object3D, c: THREE.PerspectiveCamera, fol
       for (const o of L) { const f = flatSign(o)!, s = o.scale.y, X = o.position.x, Y = o.position.y, Z = o.position.z, a = px(X + f.x0 * s, Y + f.hi * s, Z), b = px(X + f.x1 * s, Y + f.lo * s, Z), m = Math.max(1, (b[1] - a[1]) / Math.max(0.01, (f.hi - f.lo) * s)); let down = 0; if (!(a[2] > 0.1)) continue;
         for (const q of faces) if (q.d > a[2] + 0.08 && Math.min(b[0], q.x + q.half) - Math.max(a[0], q.x - q.half) > 0.5 * q.half && b[1] > q.nose && a[1] < q.chin + CHIN_GAP) down = Math.max(down, (q.chin + CHIN_GAP - a[1]) / m);
         (seen.get(o) ?? seen.set(o, []).get(o)!).push([down, a[1], b[1], m]); } }
-    seen.forEach((R, o) => { const down = Math.max(...R.map((q) => q[0])); if (down <= 0 || down > 0.6) return; const k = Math.min(1, ...R.filter((q) => q[0] > 0).map(([, a, b, m]) => (low - a - down * m) / Math.max(1, b - a))); H!.m.set(o, [down, Math.max(0.7, k)]); }); back(); base(); }
+    seen.forEach((R, o) => { const down = Math.max(...R.map((q) => q[0])); if (down <= 0 || down > 0.6) return; const k = Math.min(1, ...R.filter((q) => q[0] > 0).map(([, a, b, m]) => (low - a - down * m) / Math.max(1, b - a))), f = flatSign(o)!, room = restOf(scene, o), tall = (f.hi - f.lo) * o.scale.y;
+      if (room < down) { const q = Math.max(0.7, Math.min(k, 1 - (down - room) / tall)); H!.m.set(o, [room + tall * (1 - q), q]); return; }   // apoyado en una mesa: se queda encima y, si acaso, encoge
+      H!.m.set(o, [down, Math.max(0.7, k)]); }); back(); base(); }
   for (const [o, [down, k]] of H!.m) { const f = flatSign(o)!, Y = o.position.y, s = o.scale.y, s0 = o.scale.x; o.position.y = Y + f.hi * s * (1 - k) - down; o.scale.multiplyScalar(k); o.userData.bajado = [Y, o.position.y, s0, o.scale.x]; o.updateMatrixWorld(true); how("rótulo bajo la barbilla", down); }
 }
 /** Dónde está la cara AHORA, con su gesto (−1…1, y la media anchura): el centro de las transiciones (HeroSpot.tsx). */

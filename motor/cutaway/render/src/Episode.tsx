@@ -23,6 +23,7 @@ import { CaptionWord, EpisodeProps, Hud, SceneProps } from "./types";
 import { EASE, clamp } from "./util";
 import { HTR, TrFx, TrWrap, trAhead, trBehind, trPre } from "./Transitions";
 import { SceneIdCtx } from "./HeroSpot";
+import { FILES, wearLetters } from "./Letters";
 
 // ------------------------------------------------------------------ fuentes locales (OFL), sin red
 const FONTS: [string, string, string][] = [["700", "normal", "montserrat-latin-700-normal"], ["800", "italic", "montserrat-latin-800-italic"],
@@ -38,6 +39,11 @@ if (typeof window !== "undefined" && typeof FontFace !== "undefined") {
   Promise.all(EXTRA.map(([fam, f, w]) => new FontFace(fam, `url(${staticFile(`fonts/${f}`)}) format('truetype')`, { weight: w }).load()
     .then((ff) => { (document.fonts as unknown as { add: (f: FontFace) => void }).add(ff); })))
     .then(() => continueRender(h2)).catch(() => continueRender(h2));
+  // la letra de cada letrero (Letters.ts): la panadería, el juzgado, la nota de la nevera…; OFL y Apache, con su licencia al lado
+  const h3 = delayRender("fonts-letreros"); wearLetters();
+  Promise.all(FILES.map(([fam, f, w]) => new FontFace(fam, `url(${staticFile(`fonts/${f}.woff2`)}) format('woff2')`, { weight: w }).load()
+    .then((ff) => { (document.fonts as unknown as { add: (f: FontFace) => void }).add(ff); })))
+    .then(() => continueRender(h3)).catch(() => continueRender(h3));
 }
 
 const FADE = 5;
