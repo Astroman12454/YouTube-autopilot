@@ -3,33 +3,21 @@
  "launched": null,
  "items": [
   {
-   "episode": "episodes/2026-12-31-under-the-bed-01-en.json",
-   "slot": "13:00",
-   "sha": "e700d2337ba7ef20290747abade579b347f0c138",
-   "key": "pruebas"
-  },
-  {
    "episode": "episodes/2026-12-31-only-sober-one-01-en.json",
    "slot": "15:00",
-   "sha": "e700d2337ba7ef20290747abade579b347f0c138",
+   "sha": "40f06ed2fda591157db421d23bb4553f64977cb1",
    "key": "pruebas"
   },
   {
    "episode": "episodes/2026-12-31-drunk-list-01-en.json",
    "slot": "17:00",
-   "sha": "e700d2337ba7ef20290747abade579b347f0c138",
+   "sha": "40f06ed2fda591157db421d23bb4553f64977cb1",
    "key": "pruebas"
-  },
-  {
-   "episode": "episodes/2026-12-31-small-party-01-en.json",
-   "slot": "18:00",
-   "sha": "e700d2337ba7ef20290747abade579b347f0c138",
-   "key": ""
   },
   {
    "episode": "episodes/2026-12-31-two-midnights-01-en.json",
    "slot": "23:00",
-   "sha": "e700d2337ba7ef20290747abade579b347f0c138",
+   "sha": "40f06ed2fda591157db421d23bb4553f64977cb1",
    "key": ""
   }
  ]
