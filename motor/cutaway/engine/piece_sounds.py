@@ -918,7 +918,8 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
     if kind == "run_world":   # las zancadas de los que corren por la calle: dos por segundo y medio de cada uno, y se callan al parar
         if g("v") is not None and float(g("v")) == 0:
             return []
-        end = g("stop"); end = float(end) if end is not None else 9.0; return [("step_grass" if g("road") is False else "step_gravel", 0.05 + 0.155 * i, 0.2 + 0.06 * (i % 2)) for i in range(60) if 0.05 + 0.155 * i < end]
+        end = g("stop"); end = float(end) if end is not None else 9.0; v = float(g("v") or 6); w = v * S.STEP_K["run"] * S.stroll_k(v, "run")   # cada pisada, cuando el pie toca (KitSets.play: corren sobre ese suelo)
+        return [("step_grass" if g("road") is False else "step_gravel", round(t, 3), 0.2 + 0.06 * (i % 2)) for i in range(60) if (t := ((i + 0.5) * math.pi - S.STEP_PH) / w) < end]
     if kind == "run_crowd":
         return [("screams", 0.0, 0.2, None)]
     if kind == "horde":
@@ -1294,17 +1295,39 @@ def _actors(props: list, dur: float, out: list[Cue]) -> list[Cue]:
     return got + ([("cash", min(money), 0.42)] if money else [])
 
 
+def _gone(props: list) -> dict | None:
+    """El mundo que pasa por detrás de quien corre en el sitio (`run_world`), si se mueve."""
+    return next((o for o in ((pr[4] if len(pr) > 4 and isinstance(pr[4], dict) else {}) for pr in props if str(pr[0]) == "run_world") if float(o.get("v", 6))), None)
+
+
 def _walks(props: list, inside: bool, dur: float, state: str | None = None) -> list[Cue]:
-    """LOS PASOS DE QUIEN ANDA CON LA ACTUACIÓN ESCRITA (27-12-2026: en los planos puestos a mano entraban y salían en silencio). Cada pisada, cuando el pie toca (sfx.stroll_times). Como mucho dos personas a la vez."""
-    got: list[Cue] = []; people = 0
+    """LOS PASOS DE QUIEN ANDA CON LA ACTUACIÓN ESCRITA (27-12-2026: en los planos puestos a mano entraban y salían en silencio). Cada pisada, cuando el pie toca (sfx.stroll_times). Como mucho dos personas a la vez.
+    Quien corre delante de `run_world` pisa el suelo que pasa (31-12-2026)."""
+    got: list[Cue] = []; people = 0; world = _gone(props)
+    halt = float(world["stop"]) if world and world.get("stop") is not None else 1e9; v0 = float(world.get("v", 6)) if world else 0.0
+    pace = lambda u: v0 * (u if u < halt else halt + 0.3 * (1 - math.exp(-(u - halt) / 0.3)))   # = runWorld
     for pr in props:
-        seq = [q for q in (pr[4].get("seq") or [] if len(pr) > 4 and isinstance(pr[4], dict) else []) if isinstance(q, dict)]; spot = (float(pr[1]), float(pr[2])); mine: list[Cue] = []
+        seq = [q for q in (pr[4].get("seq") or [] if len(pr) > 4 and isinstance(pr[4], dict) else []) if isinstance(q, dict)]; spot = (float(pr[1]), float(pr[2])); mine: list[Cue] = []; before = 0.0
         for i, q in enumerate(seq):
             to, at, end = q.get("to") or spot, float(q.get("t") or 0.0), float(seq[i + 1].get("t") or 0.0) if i + 1 < len(seq) else None; far = math.hypot(to[0] - spot[0], to[1] - spot[1])
             pose = str(q.get("pose")); goes = [str(seq[j].get("pose")) in ("walk", "run") if 0 <= j < len(seq) else None for j in (i - 1, i + 1)]
-            if pose in ("walk", "run") and far > 0.05:
-                who = pr[4].get("state") or (state if pr[4].get("who") == "hero" else None); mood = gait_mood({"mood": q.get("mood") or pr[4].get("mood") or "neutral", "state": q.get("state")}, who) if q.get("state") or who else str(q.get("mood") or "neutral"); span = max(0.05, float(q.get("T") or (end - at if end is not None else 1.0))); loud = S.STEP_LOUD.get(S.STEP_AS.get(mood, mood), 1.0) * (0.5 if float(to[1]) < -2.5 else 1.0)
-                mine += [(STEPS[inside][i % 2], round(at + t, 3), (0.10 if pose == "walk" else 0.13) * loud) for t in S.stroll_times(far, span, pose, mood, goes[0] is False, not goes[1]) if 0.0 <= at + t < min(dur - 0.04, (end if end is not None else dur) + 0.05)]
+            if pose in ("walk", "run"):
+                who = pr[4].get("state") or (state if pr[4].get("who") == "hero" else None); mood = gait_mood({"mood": q.get("mood") or pr[4].get("mood") or "neutral", "state": q.get("state")}, who) if q.get("state") or who else str(q.get("mood") or "neutral"); loud = S.STEP_LOUD.get(S.STEP_AS.get(mood, mood), 1.0) * (0.5 if float(to[1]) < -2.5 else 1.0)
+                gap = end - at if end is not None else None; span = max(0.05, min(float(q.get("T") or gap or 1.0), gap or 99.0)); long = gap if gap is not None else dur - at; stops = min(dur - 0.04, (end if end is not None else dur) + 0.05)   # el paso acaba cuando empieza el siguiente (= KitSets.spanOf)
+                way = (far, span, pose, mood, goes[0] is False, not goes[1]); K = S.STEP_K[pose]
+                if far > 0.05 and not world:
+                    T = S.stroll_times(*way, before); before += S.stroll_far(*way)
+                else:   # sin moverse del sitio (marca el paso, o el mundo pasa por debajo) y, si además se mueve, las dos cosas
+                    slow = 2.9 if pose == "run" else 1.1; own = lambda t: S.stroll_at(far, span, t, pose, way[4], way[5]) if far > 0.05 else 0.0; ground = (lambda t: pace(at + t) - pace(at)) if world else (lambda t: t * slow)
+                    g = S.stroll_k(max(0.3, (ground(0.01) / 0.01 if world else slow) + (far / span if far > 0.05 else 0.0)), pose, mood); T = []; was = S.STEP_PH + before * K
+                    for n in range(1, int(max(0.0, long) * 200) + 1):
+                        now = S.STEP_PH + (before + (own(n / 200) + ground(n / 200)) * g) * K; a, b = was / math.pi - 0.5, now / math.pi - 0.5
+                        if math.floor(b) > math.floor(a): T.append((n - (b - math.floor(b)) / max(1e-9, b - a)) / 200)
+                        was = now
+                    before += (own(long) + ground(long)) * g
+                mine += [(("step_grass" if world.get("road") is False else "step_gravel") if world else STEPS[inside][i % 2], round(at + t, 3), (0.2 if world else 0.10 if pose == "walk" else 0.13) * loud * (0.6 if world and people else 1.0)) for t in T if 0.0 <= at + t < stops]
+            else:
+                before = 0.0
             spot = (float(to[0]), float(to[1]))
         if mine and people < 2:
             got += mine; people += 1
@@ -1322,6 +1345,8 @@ def beat_cues(b: dict, bg: str, dur: float, before: str = "", state: str | None 
             if kind in seen and kind in ("crab", "bag_belt", "suitcase", "home_window", "speaker_stack", "water", "scroller", "cat_push"):
                 continue
             seen.add(kind)
+            if kind == "run_world" and any(isinstance(q, dict) and str(q.get("pose")) == "run" for r in props if str(r[0]) == "actor" and len(r) > 4 and isinstance(r[4], dict) for q in (r[4].get("seq") or [])):
+                continue   # las pisadas, las de los que corren (_walks)
             if kind not in ENTER or kind not in was:
                 out += cues(kind, o, dur)
         out += _actors(props, dur, out)

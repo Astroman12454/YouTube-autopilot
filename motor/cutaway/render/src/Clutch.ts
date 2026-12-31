@@ -64,24 +64,33 @@ export function within(b: Body, y: number, any: boolean): number {
   return (1 - sm((gap - far) / 0.12)) * (1 - sm((b.z0 - 0.58) / 0.14)) * sm((b.y0 - (y - 1.14)) / 0.16) * (1 - sm((b.y0 - y - 0.2) / 0.16)) * sm((b.y1 - (y - 0.66)) / 0.16);
 }
 const IN = (sd: number) => V(-sd, 0.15, 0), UP = V(0, 1, 0), LOW = V(0.9, -0.8, -0.15), WIDE = V(1, -0.5, -0.1);
+/** CÓMO SE COGE, decidido UNA vez por persona y cosa al montar el sitio: en cada fotograma el cuerpo se mece un par de centímetros, y si se decidiera allí la mano saltaría de un agarre a otro (medido el 31-12: hasta 47 cm). */
+export type Plan = { way: "bag" | "front" | "low" | "flank"; sd: number; hold: ["side" | "near" | "under", "side" | "near" | "under"]; both: boolean };
+type Set2 = { kind: string; b: Body; S: [THREE.Vector3, THREE.Vector3]; reach: number; at: (u: number) => Body };
+const mid = (b: Body) => ({ cx: (b.x0 + b.x1) / 2, hw: (b.x1 - b.x0) / 2, zc: (b.z0 + b.z1) / 2, hd: (b.z1 - b.z0) / 2, h: b.y1 - b.y0 });
+const level = ({ b, S, at }: Set2, u: number, hi: number) => { const { h } = mid(b), y0 = (S[0].y + S[1].y) / 2, y = clamp(b.y0 + u * h, Math.max(b.y0 + 0.04, y0 - 0.6), Math.max(b.y0 + 0.05, Math.min(b.y1 - 0.04, y0 - hi))); return { y, w: at((y - b.y0) / Math.max(1e-3, h)) }; };
+const sideAt = (q: Set2, sd: number) => { const { y, w } = level(q, mid(q.b).h > 0.5 ? 0.3 : 0.45, 0.1); return V(sd < 0 ? w.x0 - 0.025 : w.x1 + 0.025, y, (w.z0 + w.z1) / 2); };
+const flankAt = (q: Set2, sd: number) => { const { y, w } = level(q, 0.52, 0.06); return V((sd > 0 ? w.x0 : w.x1) + sd * Math.min(0.1, 0.25 * (w.x1 - w.x0)), y, w.z1 + 0.02); };
+const rimAt = (q: Set2, sd: number) => { const { cx, hw, h } = mid(q.b), y0 = (q.S[0].y + q.S[1].y) / 2; return V(cx - sd * hw + sd * Math.min(0.05, hw * 0.3), clamp(q.b.y0 + 0.42 * h, y0 - 0.5, y0 - 0.02), q.b.z1 + 0.025); };
+export function planOf(q: Set2, hug: boolean): Plan {
+  const { cx, hw, h } = mid(q.b), can = (p: THREE.Vector3, sd: number) => p.distanceTo(q.S[sd < 0 ? 0 : 1]) <= q.reach, under = UNDER.test(q.kind), sd = Math.sign(cx) || 1;
+  if (BAG.test(q.kind) && !hug) { const s = cx < -0.05 ? -1 : 1; if (can(V(cx, q.b.y1 - 0.03, mid(q.b).zc), s)) return { way: "bag", sd: s, hold: ["side", "side"], both: false }; }
+  if (Math.abs(cx) < 0.14 + 0.45 * hw) return { way: "front", sd, hold: ([-1, 1] as const).map((s) => (under ? "under" : can(sideAt(q, s), s) ? "side" : h > 0.4 ? "near" : "under")) as Plan["hold"], both: true };
+  return under ? { way: "low", sd, hold: ["under", "under"], both: h > 0.2 && can(rimAt(q, sd), -sd) } : { way: "flank", sd, hold: ["side", "side"], both: can(flankAt(q, sd), -sd) };
+}
 /** Dónde va cada mano (medidas de él): [izquierda, derecha]; `null`, la que se queda con su gesto. `S`: sus dos hombros; `at(u)`: lo que ocupa la cosa a esa altura (0 abajo, 1 arriba). */
-export function grips(kind: string, b: Body, S: [THREE.Vector3, THREE.Vector3], reach: number, hug: boolean, at: (u: number) => Body = () => b): [Spot | null, Spot | null] {
-  const cx = (b.x0 + b.x1) / 2, hw = (b.x1 - b.x0) / 2, zc = (b.z0 + b.z1) / 2, hd = (b.z1 - b.z0) / 2, h = b.y1 - b.y0, out: [Spot | null, Spot | null] = [null, null], y0 = (S[0].y + S[1].y) / 2, can = (p: THREE.Vector3, sd: number) => p.distanceTo(S[sd < 0 ? 0 : 1]) <= reach;
-  const set = (sd: number, p: THREE.Vector3, to: Grip, palm: THREE.Vector3, pole: THREE.Vector3) => { p.z = Math.max(0.2, p.z); out[sd < 0 ? 0 : 1] = { p, to, palm, pole }; };
-  if (BAG.test(kind) && !hug) { const sd = cx < -0.05 ? -1 : 1, p = V(cx, b.y1 - 0.03, zc); if (can(p, sd)) { set(sd, p, "fist", IN(sd), LOW); return out; } }   // por el asa
-  const front = Math.abs(cx) < 0.14 + 0.45 * hw, under = UNDER.test(kind), level = (u: number, hi: number) => { const y = clamp(b.y0 + u * h, Math.max(b.y0 + 0.04, y0 - 0.6), Math.max(b.y0 + 0.05, Math.min(b.y1 - 0.04, y0 - hi))); return { y, w: at((y - b.y0) / Math.max(1e-3, h)) }; };
-  if (front) for (const sd of [-1, 1]) {
-    if (under) { set(sd, V(cx + sd * clamp(0.62 * hw, 0.09, 0.3), b.y0 - 0.035, zc + 0.1 * hd), "flat", UP, LOW); continue; }
-    const { y, w } = level(h > 0.5 ? 0.3 : 0.45, 0.1), p = V(sd < 0 ? w.x0 - 0.025 : w.x1 + 0.025, y, (w.z0 + w.z1) / 2);
-    if (can(p, sd)) set(sd, p, "claw", IN(sd), WIDE);
-    else if (h > 0.4) { const n = level(0.45, 0.08); set(sd, V((n.w.x0 + n.w.x1) / 2 + sd * Math.min(0.17, 0.3 * (n.w.x1 - n.w.x0)), n.y, n.w.z0 + 0.03), "flat", V(0, 0, 1), LOW); }   // por la cara que da a él, si no llega a rodearlo
-    else set(sd, V(cx + sd * clamp(0.6 * hw, 0.1, 0.42), b.y0 - 0.035, zc), "flat", UP, LOW);   // lo ancho y bajo, por debajo
-  } else if (under) {   // a un lado y por debajo: la mano de ese lado, tan dentro como llegue, y la otra por el canto
-    const sd = Math.sign(cx), edge = cx - sd * hw; let p = V(cx - sd * 0.02, b.y0 - 0.035, zc); for (let i = 0; i < 8 && !can(p, sd); i++) p = V(p.x + (edge + sd * 0.07 - p.x) * 0.3, p.y, p.z * 0.94);
-    set(sd, p, "flat", UP, LOW); const q = V(edge + sd * Math.min(0.05, hw * 0.3), clamp(b.y0 + 0.42 * h, y0 - 0.5, y0 - 0.02), b.z1 + 0.025); if (h > 0.2 && can(q, -sd)) set(-sd, q, "flat", V(sd * 0.3, 0, -1), LOW);
+export function grips(q: Set2, P: Plan): [Spot | null, Spot | null] {
+  const { b } = q, { cx, hw, zc, hd } = mid(b), out: [Spot | null, Spot | null] = [null, null], sd = P.sd, set = (s: number, p: THREE.Vector3, to: Grip, palm: THREE.Vector3, pole: THREE.Vector3) => { p.z = Math.max(0.2, p.z); out[s < 0 ? 0 : 1] = { p, to, palm, pole }; };
+  if (P.way === "bag") set(sd, V(cx, b.y1 - 0.03, zc), "fist", IN(sd), LOW);   // por el asa
+  else if (P.way === "front") for (const s of [-1, 1]) { const how = P.hold[s < 0 ? 0 : 1];
+    if (how === "side") set(s, sideAt(q, s), "claw", IN(s), WIDE);
+    else if (how === "near") { const n = level(q, 0.45, 0.08); set(s, V((n.w.x0 + n.w.x1) / 2 + s * Math.min(0.17, 0.3 * (n.w.x1 - n.w.x0)), n.y, n.w.z0 + 0.03), "flat", V(0, 0, 1), LOW); }   // por la cara que da a él, si no llega a rodearlo
+    else set(s, UNDER.test(q.kind) ? V(cx + s * clamp(0.62 * hw, 0.09, 0.3), b.y0 - 0.035, zc + 0.1 * hd) : V(cx + s * clamp(0.6 * hw, 0.1, 0.42), b.y0 - 0.035, zc), "flat", UP, LOW); }   // lo que va en bandeja, y lo ancho y bajo, por debajo
+  else if (P.way === "low") {   // a un lado y por debajo: la mano de ese lado, tan dentro como llegue, y la otra por el canto
+    const far = V(cx - sd * 0.02, b.y0 - 0.035, zc), rim = V(cx - sd * hw + sd * 0.07, b.y0 - 0.035, zc * 0.8), at = (u: number) => rim.clone().lerp(far, u), S = q.S[sd < 0 ? 0 : 1]; let lo = 0, hi = 1; if (at(1).distanceTo(S) > q.reach) { for (let i = 0; i < 14; i++) { const m = (lo + hi) / 2; if (at(m).distanceTo(S) > q.reach) hi = m; else lo = m; } } else lo = 1;
+    set(sd, at(lo), "flat", UP, LOW); if (P.both) set(-sd, rimAt(q, sd), "flat", V(sd * 0.3, 0, -1), LOW);
   } else {   // a un lado y de cuerpo entero (el perro que sujetan entre dos): una mano por el costado que tiene más cerca y la otra por delante
-    const sd = Math.sign(cx), lo = level(0.34, 0.12), hi = level(0.52, 0.06), e1 = sd > 0 ? lo.w.x0 : lo.w.x1, e2 = sd > 0 ? hi.w.x0 : hi.w.x1; set(sd, V(e1 - sd * 0.02, lo.y, (lo.w.z0 + lo.w.z1) / 2), "claw", V(sd, 0.2, 0), LOW);
-    const q = V(e2 + sd * Math.min(0.1, 0.25 * (hi.w.x1 - hi.w.x0)), hi.y, hi.w.z1 + 0.02); if (can(q, -sd)) set(-sd, q, "flat", V(sd * 0.3, 0, -1), LOW);
+    const l = level(q, 0.34, 0.12); set(sd, V((sd > 0 ? l.w.x0 : l.w.x1) - sd * 0.02, l.y, (l.w.z0 + l.w.z1) / 2), "claw", V(sd, 0.2, 0), LOW); if (P.both) set(-sd, flankAt(q, sd), "flat", V(sd * 0.3, 0, -1), LOW);
   }
   return out;
 }
@@ -90,10 +99,12 @@ const guitar = (g: O, T: O, t: number, x: number): [Spot, Spot] => { const q = g
   const neck = at(-0.44 + slide, -0.035, 0.03), rasp = at(0.03, 0.075 * s, 0.12), left = neck.x < rasp.x; const a: Spot = { p: neck, to: "grip", palm: V(0.2, 0.9, 0.3), pole: V(1, -0.8, -0.1) }, b: Spot = { p: rasp, to: "soft", palm: V(left ? -0.3 : 0.3, 0, -1), pole: V(1, -0.3, 0) }; return left ? [a, b] : [b, a]; };
 
 const MINE = new THREE.Matrix4(), TO = new THREE.Matrix4();
-const bandAt = (q: Loose, M: THREE.Matrix4) => (u: number): Body => boxIn(q.bands[Math.min(BANDS - 1, Math.max(0, Math.floor(u * BANDS)))], new THREE.Matrix4().multiplyMatrices(M, q.g.matrixWorld));
+const bandAt = (q: Loose, M: THREE.Matrix4) => (u: number): Body => { const T = new THREE.Matrix4().multiplyMatrices(M, q.g.matrixWorld), x = clamp(u * BANDS - 0.5, 0, BANDS - 1), i = Math.floor(x), f = x - i, a = boxIn(q.bands[i], T), b = boxIn(q.bands[Math.min(BANDS - 1, i + 1)], T), m = (k: keyof Body) => a[k] + (b[k] - a[k]) * f; return { x0: m("x0"), x1: m("x1"), y0: m("y0"), y1: m("y1"), z0: m("z0"), z1: m("z1") }; };   // de una altura a la siguiente, sin escalón
+export const __clutch = { off: false };
 /** Un fotograma: a cada uno, lo que tenga más en brazos. Va después de los gestos y antes de que los brazos se aparten del cuerpo (Clear.ts). Primero quien lo abraza, lo mece o lo da; a quien solo está de pie al lado
  *  (el que recibe la tarta) no le toca si ya la lleva otro. */
-export function clutch(cast: O[], loose: Loose[], t: number, has: Set<string>): void {
+export function clutch(cast: O[], loose: Loose[], t: number, has: Set<string>, plans: Map<string, { p: Plan; k: number }>, trying = false): void {
+  if (__clutch.off) return;
   const taken = new Set<Loose>(); for (const [i, root] of cast.entries()) { root.userData.clutch = undefined; const act = root.userData.act as Act | undefined; if (act?.paw) loose.forEach((q) => { if (near(root, q)) taken.add(q); }); loose.forEach((q, j) => { if (has.has(`${i}|${j}`)) taken.add(q); }); }
   for (const any of [true, false]) for (const [i, root] of cast.entries()) {
     const arms = root.userData.arms as [O, O] | undefined, act = root.userData.act as Act | undefined, T = arms?.[0]?.sh?.parent as O; if (!T || !arms![1]?.sh || !act || act.busy || !root.visible || ANY.has(String(act.pose)) !== any) continue;
@@ -101,7 +112,9 @@ export function clutch(cast: O[], loose: Loose[], t: number, has: Set<string>): 
     const S = arms!.map((A) => (A.sh.position as THREE.Vector3).clone().applyMatrix4(T.matrixWorld).applyMatrix4(MINE)) as [THREE.Vector3, THREE.Vector3], on = (p: string | undefined, kind: string) => (ANY.has(String(p)) || CARRIED.test(kind) && CALM.has(String(p)) ? 1 : 0); let best = 0, it: Loose | null = null, box: Body | null = null;
     for (const [j, q] of loose.entries()) { if (!q.g.visible || has.has(`${i}|${j}`) || !any && taken.has(q)) continue; const now = on(act.pose, q.kind), was = act.from === undefined ? now : on(act.from, q.kind), k0 = was + (now - was) * sm((act.bt ?? 9) / 0.25); if (k0 <= 0) continue;
       q.g.updateWorldMatrix(true, false); const b = boxIn(q.pts, new THREE.Matrix4().multiplyMatrices(MINE, q.g.matrixWorld)), k = k0 * within(b, (S[0].y + S[1].y) / 2, any); if (k > best + 1e-6) { best = k; it = q; box = b; } }
-    if (!it || best < 0.02) continue; root.userData.clutch = { kind: it.kind, k: best }; if (best > 0.5) taken.add(it); const [a, c] = armLengths(arms![0] as never), sc = T.getWorldScale(V(0, 0, 0)).x / (root.getWorldScale(V(0, 0, 0)).x || 1), G = it.kind === "guitar_held" ? guitar(it.g, root, t, it.g.position.x) : grips(it.kind, box!, S, (a + c) * 1.34 * sc, act.pose === "hug" || act.pose === "cradle", bandAt(it, MINE));
+    if (!it || best < 0.02) continue; root.userData.clutch = { kind: it.kind, k: best }; if (best > 0.5) taken.add(it); const [a, c] = armLengths(arms![0] as never), sc = T.getWorldScale(V(0, 0, 0)).x / (root.getWorldScale(V(0, 0, 0)).x || 1), key = `${i}|${loose.indexOf(it)}`, Q: Set2 = { kind: it.kind, b: box!, S, reach: (a + c) * 1.34 * sc, at: bandAt(it, MINE) };
+    if (trying) { const had = plans.get(key); if (!had || best > had.k + 0.02) plans.set(key, { p: planOf(Q, act.pose === "hug" || act.pose === "cradle"), k: best }); }
+    const G = it.kind === "guitar_held" ? guitar(it.g, root, t, it.g.position.x) : grips(Q, plans.get(key)?.p ?? planOf(Q, act.pose === "hug" || act.pose === "cradle"));
     ([-1, 1] as const).forEach((sd, n) => { const s = G[n], A = arms![n]; if (!s || A.sh.visible === false) return; handTo(A, s.p.clone().applyMatrix4(TO), sd, best, s.pole, 1, 1.42);
       if (best > 0.4) { const pw = s.palm.clone().transformDirection(root.matrixWorld); A.el.traverse((h: O) => { if (h.userData.handRig && LIMBS.has(h)) pinHand(h, { to: s.to, palm: [pw.x, pw.y, pw.z], big: 0.98 }); }); A.el.userData.held = true; } });
   }

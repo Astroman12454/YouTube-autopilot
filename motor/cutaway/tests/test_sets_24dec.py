@@ -126,7 +126,7 @@ out.top = top; out.rest = last.y; out.jump = far;""")
 
 
 def test_held_things_never_cover_the_face():
-    assert "function clearFace(" in TOON and "clearFace(o, head)" in TOON
+    assert "function clearFace(" in TOON and "clearFace(o, head, root)" in TOON
 
 
 def test_transitions_leave_no_black():

@@ -630,19 +630,39 @@ def step_times(pose: str, stop: float, h: dict | None = None, dur: float = 0.0, 
         out.append(t)
 
 
-def stroll_times(far: float, span: float, pose: str, mood: str = "neutral", first: bool = False, last: bool = True) -> list[float]:
-    """Las pisadas de un actor con la actuación escrita (`seq` con `to`): anda `far` metros en `span` segundos (= Gait.stroll). `first`/`last`: arranca o frena."""
+def stroll_k(speed: float, pose: str, mood: str = "neutral") -> float:
+    """Lo cortos que son los pasos a esa velocidad y con ese ánimo (= `gaitK` de Gait.stroll)."""
     kind = "walk" if pose == "walk" else "run"
     kv, kk = STEP_MOOD[kind].get(STEP_AS.get(mood, mood), (1, 1))
-    r0, r1 = min(0.22, span * 0.25) if first else 0.0, min(STOP_S[kind], span * 0.3) if last else 0.0
-    top = far / max(0.05, span - (r0 + r1) / 2)
-    k = STEP_K[kind] * kk * min(1.5 if kind == "walk" else 1.9, max(0.7 if kind == "walk" else 0.8, math.sqrt(STEP_MS[kind] * kv / max(0.2, top))))
+    return kk * min(1.5 if kind == "walk" else 1.9, max(0.7 if kind == "walk" else 0.8, math.sqrt(STEP_MS[kind] * kv / max(0.2, speed))))
+
+
+def _ramps(far: float, span: float, pose: str, first: bool, last: bool) -> tuple[float, float, float]:
+    r0, r1 = min(0.22, span * 0.25) if first else 0.0, min(STOP_S["walk" if pose == "walk" else "run"], span * 0.3) if last else 0.0
+    return r0, r1, far / max(0.05, span - (r0 + r1) / 2)
+
+
+def stroll_times(far: float, span: float, pose: str, mood: str = "neutral", first: bool = False, last: bool = True, before: float = 0.0) -> list[float]:
+    """Las pisadas de un actor con la actuación escrita (`seq` con `to`): anda `far` metros en `span` segundos (= Gait.stroll). `first`/`last`: arranca o frena. `before`: lo que ya traía andado sin pararse (zancadas, `stroll_far`)."""
+    r0, r1, top = _ramps(far, span, pose, first, last)
+    K = STEP_K["walk" if pose == "walk" else "run"]; k = K * stroll_k(top, pose, mood); ph = STEP_PH + before * K
     out: list[float] = []
-    n = 0
-    while (d := ((n + 0.5) * math.pi - STEP_PH) / k) < far:
+    n = math.ceil(ph / math.pi - 0.5)
+    while (d := ((n + 0.5) * math.pi - ph) / k) < far:
         n += 1
         out.append(math.sqrt(2 * r0 * d / top) if d < top * r0 / 2 else span - math.sqrt(2 * r1 * (far - d) / top) if d > far - top * r1 / 2 else d / top + r0 / 2)
     return out
+
+
+def stroll_at(far: float, span: float, t: float, pose: str, first: bool, last: bool) -> float:
+    """Por dónde va (metros) a los `t` segundos de ese tramo (= `w * D` de Gait.stroll)."""
+    r0, r1, top = _ramps(far, span, pose, first, last); u = min(span, max(0.0, t))
+    return top * u * u / (2 * r0) if u < r0 else far - top * (span - u) ** 2 / (2 * r1) if u > span - r1 else top * (u - r0 / 2)
+
+
+def stroll_far(far: float, span: float, pose: str, mood: str = "neutral", first: bool = False, last: bool = True) -> float:
+    """Lo andado en ese tramo, en zancadas: de ahí sigue el siguiente si no se para (= `walked` de KitSets.play)."""
+    return far * stroll_k(_ramps(far, span, pose, first, last)[2], pose, mood)
 
 
 STEP_HZ = {"walk": 2.5, "run": 3.8}   # pasos por segundo = cadencia de Toon3D (WALK_K 6,0 y 3,5 rad/m a 1,3 y 3,4 m/s; 21-12-2026)

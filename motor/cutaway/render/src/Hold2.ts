@@ -2,6 +2,7 @@
  *  UNA mano, a un lado del cuerpo, y la otra quedaba abierta en el aire, sin tocarlos. Ahora van centrados delante de la barriga, por debajo de la barbilla
  *  y sin meterse en el cuerpo, y cada mano llega a su lado: por debajo del plato, a los costados de la caja o al aro del volante. Función pura del tiempo. */
 import * as THREE from "three";
+import { has } from "./upgrades";
 import { armLengths, handTo } from "./Gestures";
 import { HANDS, pinHand } from "./Limbs";
 import { noise } from "./Natural";
@@ -102,7 +103,7 @@ export function writeOn(o: THREE.Object3D, arms: [Arm, Arm], t: number, bt: numb
   if (!o.userData.s0w) o.userData.s0w = o.scale.x; const s0 = o.userData.s0w as number; o.scale.setScalar(s0 * PAD_BIG); const W = torso.localToWorld(C.clone());
   const os = s0 * PAD_BIG * (o.parent!.getWorldScale(V()).x || 1), pad = (x: number, y: number, zz: number) => torso.worldToLocal(V(x, y, zz).multiplyScalar(os).applyQuaternion(q).add(W));
   // renglones: los tres se escriben uno detrás de otro y la hoja vuelve a empezar
-  const c = (Math.max(0, bt) / LINE_S) % 3.35, i = Math.min(2, Math.floor(c)), u = Math.min(1, (c - i) / 0.82), lines = o.children.filter((m) => m.userData.line !== undefined), pen = o.children.find((m) => m.userData.pen), ly = [0.03, -0.01, -0.05][i], back = Math.max(0, (c - i - 0.82) / 0.18), x = -0.06 + 0.12 * (c < 3 ? u * (1 - back) : 1);
+  const c = (Math.max(0, bt) / LINE_S) % 3.35, i = Math.min(2, Math.floor(c)), u = Math.min(1, (c - i) / 0.82), lines = o.children.filter((m) => m.userData.line !== undefined), pen = o.children.find((m) => m.userData.pen), fold = has("clean_frame") ? ((v) => v * v * (3 - 2 * v))(Math.min(1, Math.max(0, (c - 3.02) / 0.33))) : 0 /* acabada la hoja, la mano vuelve arriba; se iba a la izquierda, saltaba al final del renglón y de ahí al principio de la hoja, todo en tres fotogramas sueltos (31-12-2026) */, last = i === 2 && has("clean_frame"), ly = [0.03, -0.01, -0.05][i] + 0.08 * fold, back = last ? fold : Math.max(0, (c - i - 0.82) / 0.18), x = -0.06 + 0.12 * (last || c < 3 ? u * (1 - back) : 1);
   for (const m of lines) { const k = (m.userData.line as number) < i ? 1 : m.userData.line === i ? u : 0; m.visible = k > 0.02; m.scale.x = Math.max(0.02, k); m.position.x = -0.06 + 0.06 * k; }
   const tip = V(x, ly + 0.006 * Math.sin(bt * 46) * (back > 0 ? 0 : 1), 0.013 + 0.03 * Math.sin(Math.PI * back)), dir = V(0.42, 0.42, 0.8).normalize();
   if (pen) { pen.position.copy(tip).addScaledVector(dir, 0.068); pen.quaternion.setFromUnitVectors(UP, dir); }

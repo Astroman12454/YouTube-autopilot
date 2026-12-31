@@ -16,7 +16,9 @@ export function noise(x: number, seed = 0) {
   return (hash(i, seed) * (1 - u) + hash(i + 1, seed) * u) * 2 - 1;
 }
 /** Semilla del personaje en este beat: su sitio en pantalla y el momento en que empieza el beat. */
-export const seedOf = (fx: number | undefined, beatStart: number) => Math.round((fx ?? 0.5) * 97) * 31 + Math.round(beatStart * 10);
+/** El azar de un gesto: por dónde está y cuándo empezó. `+ 1e-6`: un gesto que empieza en 0,55 s caía justo en el filo del redondeo y salía 5 o 6 según el último decimal de cada fotograma: dos posturas distintas turnándose,
+ *  y la mano de la gorra a la nuca y vuelta a la gorra (31-12-2026, 54 sitios puestos a mano). */
+export const seedOf = (fx: number | undefined, beatStart: number) => Math.round((fx ?? 0.5) * 97) * 31 + Math.round(beatStart * 10 + 1e-6);
 
 // Vocabulario de gestos al hablar (cuánto se suma a cada articulación en el punto álgido). El 5 es «no hacer nada»: las pausas cuentan.
 const GESTURES: Arms[] = [

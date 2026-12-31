@@ -204,6 +204,26 @@ function solve(n: Now, a: Arm, torso: O, live: boolean, other: Rope | null, held
  *  tanteos: empujado como contra el cuerpo (`solve`), un brazo colgando justo en el canto de la barra tenía dos sitios igual de buenos y saltaba medio metro de uno a otro con cada vaivén. */
 const BOW = V(), POLE = V(), ELB = V();
 function elbowAt(S: THREE.Vector3, W: THREE.Vector3, l1: number, l2: number, pole: THREE.Vector3, to: THREE.Vector3): THREE.Vector3 { const d = BOW.copy(W).sub(S), l = Math.max(1e-3, d.length()), s = Math.max(1, l / (0.985 * (l1 + l2))), a = l1 * s, b = l2 * s, m = Math.max(Math.abs(a - b) + 1e-3, l); d.divideScalar(l); const p = L3.copy(pole).addScaledVector(d, -pole.dot(d)); if (p.lengthSq() < 1e-6) p.set(0, -d.z, d.y); p.normalize(); const x = (a * a - b * b + m * m) / (2 * m); return to.copy(S).addScaledVector(d, x).addScaledVector(p, Math.sqrt(Math.max(0, a * a - x * x))); }
+/** CADA UNO EN SU SITIO (31-12-2026). Quien saluda, celebra o levanta los brazos pegado a otro pasaba la mano por donde estaba el otro; al llegar a su eje, la salida más corta cambiaba de lado y la mano daba un salto de hasta 85 cm de un
+ *  fotograma a otro, y vuelta (noventa sitios de 1.410). El gesto que no toca a nadie no pasa del hombro del de al lado: la mano se queda en su lado y el codo baja. Por delante, por detrás o por encima de su cabeza, libre. */
+const SOLO = new Set("stand sit cheer point cross_arms wave recoil hold_up look clap shrug hands_up think plead panic stare phone thumbs_up scream facepalm dance drink eat write salute cover flex laugh shake_head shush nod talk raise_hand shiver stretch hide ears bow throw explain look_around cough clench sore stand_up jump yawn run walk sneak hang spin".split(" "));
+const EA = V(), EB = V(), CT = V(), CH = V(), PQ = V(), TMP = V(), soft0 = (x: number, w: number) => (x <= -w ? 0 : x >= w ? x : ((x + w) * (x + w)) / (4 * w));
+const skullR = (n: Now, d: THREE.Vector3): number => { const s = n.skull!; TMP.copy(d).transformDirection(n.Hi); const v = (Math.asin(Math.max(-1, Math.min(1, TMP.y))) / Math.PI + 0.5) * (NP - 1), i = Math.min(NP - 2, Math.floor(v)), fy = v - i, u = ((Math.atan2(TMP.x, TMP.z) / TAU + 1) % 1) * NA, j = Math.floor(u), fa = u - j, q = (a: number, b: number) => s.r[a * NA + (b % NA)]; return (q(i, j) * (1 - fa) + q(i, j + 1) * fa) * (1 - fy) + (q(i + 1, j) * (1 - fa) + q(i + 1, j + 1) * fa) * fy; };
+/** Hasta dónde puede llegar un brazo hacia `m`: devuelve cuánto se pasa el punto `p` (m) y deja en `EA` hacia dónde vuelve. */
+function beyond(m: Mate, S: THREE.Vector3, p: THREE.Vector3, rad: number): number {
+  CT.set(0, 0.32, 0).applyMatrix4(m.R); const l = Math.hypot(CT.x, CT.z); if (l < 0.2) return 0; EA.set(-CT.x / l, 0, -CT.z / l); EB.copy(EA).transformDirection(m.M); const n = m.n, wide = (d: THREE.Vector3) => { let r = 0; for (const y of [0.08, 0.2, 0.32, 0.44]) r = Math.max(r, read(n.b.trunk, d.x, y, d.z)); return r / m.k; };
+  MP.copy(p).applyMatrix4(m.M); const y = MP.y, up = sm((y - 0.44) / 0.14), head = n.H && n.skull ? CH.copy(n.skull.c).applyMatrix4(n.H) : null, topY = head ? head.y + 0.92 * skullR(n, V(0, 1, 0)) : 0.62, over = 1 - sm((y - topY) / 0.18); if (over <= 0) return 0;
+  const lt = l - wide(EB), rh = head ? skullR(n, EB) / m.k : 0, hc = head ? head.clone().applyMatrix4(m.R) : CT, lh = head ? -(hc.x * EA.x + hc.z * EA.z) - rh : lt, lim = Math.max(lt + (Math.min(lt, lh) - lt) * up - rad, -(S.x * EA.x + S.z * EA.z) + 0.03);
+  // por delante o por detrás del otro, libre
+  PQ.set(-EA.z, 0, EA.x); const mid = CT.clone().lerp(hc, up), q = (p.x - mid.x) * PQ.x + (p.z - mid.z) * PQ.z; if (q < 0) PQ.negate(); EB.copy(PQ).transformDirection(m.M); const half = wide(EB) * (1 - up) + (head ? skullR(n, EB) / m.k : wide(EB)) * up, side = 1 - sm((Math.abs(q) - (half + rad - 0.09)) / 0.15); if (side <= 0) return 0;
+  return soft0(-(p.x * EA.x + p.z * EA.z) - lim, 0.03) * side * over * m.f;
+}
+function keepRoom(n: Now, a: Arm, k: number) {
+  const r = reachOf(a, true); if (r.l1 < 0.05 || r.l2 < 0.05) return; const W = r.W.clone(), sd = r.S.x < 0 ? -1 : 1; let most = 0; for (const m of n.mates!) { const d = beyond(m, r.S, W, 0.075) * k; if (d > 0) { W.addScaledVector(EA, d); most = Math.max(most, d); } }
+  POLE.copy(r.E).sub(r.S); BOW.copy(W).sub(r.S).normalize(); POLE.addScaledVector(BOW, -POLE.dot(BOW)); if (POLE.lengthSq() < 1e-5) POLE.set(0.3 * sd, -1, -0.3); POLE.normalize(); const E = most > 1e-4 ? elbowAt(r.S, W, r.l1, r.l2, POLE, V()) : r.E.clone(); let out = 0; for (const m of n.mates!) out = Math.max(out, beyond(m, r.S, E, 0.08) * k);
+  if (out > 1e-4) { const w = sm(out / 0.12); POLE.multiplyScalar(1 - w).addScaledVector(L3.set(0.15 * sd, -1, 0.12).normalize(), w); elbowAt(r.S, W, r.l1, r.l2, POLE.clone(), E); most = Math.max(most, out); }   // el codo, hacia abajo en vez de hacia el otro
+  if (most > 1e-4) aim(a, r, E, W);
+}
 /** De un sitio a otro por fuera del cuerpo (de la espalda a la mesa, por su costado): en línea recta la mano cruzaba el tronco y salía por delante de golpe. */
 function around(p: THREE.Vector3, to: THREE.Vector3, w: number, sd: number) { const turn = (v: THREE.Vector3) => { const a = Math.atan2(v.x * sd, v.z); return a < -Math.PI / 2 ? a + TAU : a; }, a = turn(p), b = turn(to), t = a + (b - a) * w, r0 = Math.hypot(p.x, p.z), r = r0 + (Math.hypot(to.x, to.z) - r0) * w; p.set(sd * r * Math.sin(t), p.y + (to.y - p.y) * w, r * Math.cos(t)); }
 function tableArm(n: Now, a: Arm, i: number, root: O) {
@@ -223,16 +243,40 @@ function upper(l: Rope, r: Rope): number {
 const rigOf = (root: O): { q: BodyParts; arms: Arm[] } | null => { const q = root.userData.rig as BodyParts | undefined, arms = ((root.userData.arms as (Arm | undefined)[] | undefined) ?? []).filter((a): a is Arm => !!a?.sh); return q?.torso && arms.length && arms[0].sh!.parent === q.torso ? { q, arms } : null; };
 /** Para las herramientas (Tools.outside): cuánto se le mete en la cabeza una bola de radio `rad`, con la postura de ahora, y hacia dónde sale. */
 export function headRoom(root: O): ((p: THREE.Vector3, rad: number, D: THREE.Vector3) => number) | null { const g = rigOf(root); if (!g) return null; const n = nowOf(bodyOf(root, g.q, g.arms)); return (p, rad, D) => own(n, p, rad, D, "cabeza"); }
+/** LA MEMORIA DE LOS BRAZOS (31-12-2026). Cada fotograma se arreglaba por su cuenta: con alguien pegado, la salida más corta cambiaba de lado a mitad del gesto y la mano se teletransportaba medio metro (118 veces en 1.410 sitios). En los
+ *  planos puestos a mano (KitSets.armSense) el plano se recorre desde el principio, sin dibujar: cada fotograma parte de lo que se apartó en el anterior, así que el brazo sale siempre por el mismo lado y nunca se aparta de golpe.
+ *  Sigue siendo función del plano: lo dibuje la máquina que lo dibuje, sale lo mismo. */
+type Aside = { /** lo que lo ha sacado del cuerpo o del otro (solve) */ w: THREE.Vector3; e: THREE.Vector3; /** todo lo que se ha apartado de su gesto, también por la mesa o por no pasar del de al lado */ W: THREE.Vector3; E: THREE.Vector3 };
+export type ArmMem = Map<O, (Aside | null)[]>;
+/** `more`: otras cosas que se apartan poco a poco (lo que lleva en la mano, de delante de su cara: Toon3D.byStep). */
+export type Sense = { prev: ArmMem | null; next?: ArmMem; /** fotogramas desde `prev` */ dt: number; more?: { prev: Record<string, THREE.Vector3> | null; next: Record<string, THREE.Vector3> } };
+const STEP = 0.07, EASE_OUT = 0.82, capped = (to: THREE.Vector3, from: THREE.Vector3, most: number) => { const l = to.distanceTo(from); if (l > most) to.sub(from).multiplyScalar(most / l).add(from); return to; };
+/** Pone codo y mano en `E` y `W` sin cambiarle el largo al brazo. */
+export function bendTo(a: Arm, E: THREE.Vector3, W: THREE.Vector3, live = true) { const r = reachOf(a, live); if (r.l1 < 0.05 || r.l2 < 0.05 || r.W.distanceTo(W) < 1e-4 && r.E.distanceTo(E) < 1e-4) return; aim(a, r, elbowAt(r.S, W, r.l1, r.l2, POLE.copy(E).sub(r.S), V()), W); }
+/** `place`: a su lado y a la mesa; `go`: fuera del cuerpo (solve), partiendo de lo que se apartó en el fotograma anterior. Nada se aparta más de STEP por fotograma. */
+function steady(root: O, arms: Arm[], s: Sense, live: boolean, on: (a: Arm) => boolean, fast: (a: Arm) => boolean, place: () => void, go: () => number): number {
+  const spots = () => arms.map((a) => reachOf(a, live)).map((r) => ({ E: r.E.clone(), W: r.W.clone() })), raw = spots(); place(); const mid = spots(), had = s.prev?.get(root), dt = had ? s.dt : 1, ease = had ? Math.pow(EASE_OUT, dt) : 1, last = arms.map((_, i) => had?.[i] ?? { w: V(), e: V(), W: V(), E: V() }); let most = 0;
+  for (let k = 0; k < (had ? 1 : 9); k++) { let moved = 0;   // al empezar el plano no hay anterior: sale poco a poco, por donde esté más cerca
+    arms.forEach((a, i) => { if (on(a)) bendTo(a, mid[i].E.clone().addScaledVector(last[i].e, ease), mid[i].W.clone().addScaledVector(last[i].w, fast(a) ? 0 : ease), live); }); most = go(); const out = spots();
+    arms.forEach((a, i) => { if (!on(a)) return; const w = capped(out[i].W.clone().sub(mid[i].W), last[i].w, STEP * dt), e = capped(out[i].E.clone().sub(mid[i].E), last[i].e, 1.3 * STEP * dt), W = mid[i].W.clone().add(w).sub(raw[i].W), E = mid[i].E.clone().add(e).sub(raw[i].E); if (had) { capped(W, last[i].W, 1.3 * STEP * dt); capped(E, last[i].E, 1.6 * STEP * dt); }
+      bendTo(a, raw[i].E.clone().add(E), raw[i].W.clone().add(W), live); moved = Math.max(moved, w.distanceTo(last[i].w), e.distanceTo(last[i].e)); last[i] = { w, e, W, E }; }); if (moved < 0.004) break; }
+  s.next?.set(root, arms.map((a, i) => (on(a) ? last[i] : null))); return most;
+}
 /** Los dos brazos de `root`, por fuera de él. Devuelve lo que ha tenido que mover la mano o el codo (m). `live`: la última pasada, con el fotograma como se va a dibujar. */
-export function clearArms(root: O, live = false): number {
+export function clearArms(root: O, live = false, sense: Sense | null = null): number {
   const g = rigOf(root); if (!g || __arms.off) return 0; const { q, arms } = g, n = nowOf(bodyOf(root, q, arms)); let most = 0; if (live) { const m = MATES.get(q.torso); n.mates = m?.list; n.tops = m?.tops; } else { MATES.delete(q.torso); root.userData.joined = undefined; } const fast = (a: Arm) => (a.el as O).userData.held === true, busy = (a: Arm) => (a.el as O).children.some((o) => o.visible && CARRY[String(o.userData.propName)]);   // con algo colgando de la mano ya va separado del cuerpo (Carry.ts), y girarlo lo arrastraba por el suelo
-  if (live && n.tops?.length && !root.userData.walks && !(root.userData.joined as O | undefined)?.visible && !drives(arms)) arms.forEach((a, i) => { if (!busy(a) && !fast(a)) tableArm(n, a, i, root); });
-  if (live) { const k = arms.length > 1 ? sm((reachOf(arms[0], true).W.distanceTo(reachOf(arms[1], true).W) - 0.13) / 0.08) : 1; if (k > 0.02) for (const a of arms) if (!busy(a) && !fast(a)) lay(n, a, q.torso, k); n.tops = undefined; }   // las dos manos juntas (entrelazadas, rezando) se quedan como están: se abrían en abanico delante de la barba
+  const place = () => {
+    if (live && n.tops?.length && !root.userData.walks && !(root.userData.joined as O | undefined)?.visible && !drives(arms)) arms.forEach((a, i) => { if (!busy(a) && !fast(a)) tableArm(n, a, i, root); });
+    if (live && n.mates?.length && !drives(arms)) { const act = root.userData.act as { pose?: string; from?: string; bt?: number; paw?: boolean } | undefined, on = (p?: string) => (SOLO.has(String(p)) ? 1 : 0), now = act && !act.paw ? on(act.pose) : 0, was = act?.from === undefined ? now : on(act.from), k = was + (now - was) * sm((act?.bt ?? 9) / 0.25); if (act && !act.paw && k > 0.01) for (const a of arms) if (!busy(a) && !fast(a)) keepRoom(n, a, k); }
+    if (live) { const k = arms.length > 1 ? sm((reachOf(arms[0], true).W.distanceTo(reachOf(arms[1], true).W) - 0.13) / 0.08) : 1; if (k > 0.02) for (const a of arms) if (!busy(a) && !fast(a)) lay(n, a, q.torso, k); n.tops = undefined; }   // las dos manos juntas (entrelazadas, rezando) se quedan como están: se abrían en abanico delante de la barba
+  };
   // con la mano agarrada a algo que no es suyo (el volante, un remo, las teclas), solo se aparta el codo
-  const thing = live ? (root.userData.joined as O | undefined) : undefined; if (thing?.visible && thing.parent && arms.length > 1) return solveBoth(n, arms[0], arms[1], q.torso, thing);
-  if (arms.length < 2) { if (!busy(arms[0])) most = solve(n, arms[0], q.torso, live, null, fast(arms[0])); return most; }
-  const [l, r] = arms, both = !busy(l) && !busy(r), R0 = ropeOf(reachOf(r, live)), k = both ? upper(ropeOf(reachOf(l, live)), R0) : 1; R0.k = 1 - k;
-  if (!busy(l)) most = solve(n, l, q.torso, live, both ? R0 : null, fast(l)); const L0 = ropeOf(reachOf(l, live)); L0.k = k; if (!busy(r)) most = Math.max(most, solve(n, r, q.torso, live, both ? L0 : null, fast(r))); return most;
+  const thing = live ? (root.userData.joined as O | undefined) : undefined, two = !!thing?.visible && !!thing.parent && arms.length > 1, mem = live ? sense : (root.userData.sense0 as Sense | undefined) ?? null /* también la primera pasada, la que decide dónde va lo que lleva en la mano */, sensed = !!mem && !two; if (!sensed) place(); if (two && thing) return solveBoth(n, arms[0], arms[1], q.torso, thing);
+  const go = () => {
+    if (arms.length < 2) { if (!busy(arms[0])) most = solve(n, arms[0], q.torso, live, null, fast(arms[0])); return most; }
+    const [l, r] = arms, both = !busy(l) && !busy(r), R0 = ropeOf(reachOf(r, live)), k = both ? upper(ropeOf(reachOf(l, live)), R0) : 1; R0.k = 1 - k;
+    if (!busy(l)) most = solve(n, l, q.torso, live, both ? R0 : null, fast(l)); const L0 = ropeOf(reachOf(l, live)); L0.k = k; if (!busy(r)) most = Math.max(most, solve(n, r, q.torso, live, both ? L0 : null, fast(r))); return most; };
+  return sensed ? steady(root, arms, mem!, live, (a) => !busy(a), fast, place, go) : go();
 }
 /** Mueve `by` metros (mundo) la mano que lleva `thing` —las dos, si va con las dos— y la cosa con ella, tan derecha como estaba; el codo se busca su sitio. */
 export function shiftHeld(root: O, thing: O, by: THREE.Vector3, both: boolean): void {
@@ -243,7 +287,11 @@ export function shiftHeld(root: O, thing: O, by: THREE.Vector3, both: boolean): 
 }
 /** LO ÚLTIMO ANTES DE DIBUJAR: a todos los que salen. Después de la primera pasada se vuelve la cara al público, se coge el volante, el manillar o la herramienta, y se da el tirón de dibujo. */
 export function lastArms(scene: O) {
-  const all: O[] = [], walk = (o: O) => { if (!o.visible) return; if (o.userData.rig && o.userData.arms) { all.push(o); return; } o.children.forEach(walk); }; walk(scene); together(all, scene); if (!__arms.off) for (const o of all) clearArms(o, true);
+  const all: O[] = [], walk = (o: O) => { if (!o.visible) return; if (o.userData.rig && o.userData.arms) { all.push(o); return; } o.children.forEach(walk); }; walk(scene); together(all, scene); if (__arms.off) return; const s = scene.userData.armSense as { cast: Set<O>; prev: ArmMem | null; dt: number } | undefined; for (const o of all) clearArms(o, true, s?.cast.has(o) ? s : null);
+}
+/** Un fotograma de los que se recorren sin dibujar: lo que se aparta cada brazo del reparto `cast`, partiendo de `prev` (KitSets.armSense). */
+export function senseArms(scene: O, cast: Set<O>, prev: ArmMem | null): ArmMem {
+  const all: O[] = [], walk = (o: O) => { if (!o.visible) return; if (o.userData.rig && o.userData.arms) { all.push(o); return; } o.children.forEach(walk); }; walk(scene); together(all, scene); const next: ArmMem = new Map(); for (const o of all) if (cast.has(o)) clearArms(o, true, { prev, next, dt: 1 }); return next;
 }
 /** Se agarra desde el sitio o tiene su propia manera de ir en la mano: ahí no se toca, ni se le busca sitio en la mesa. */
 export const OWN_WAY = new Set(["steering_wheel", "walker_frame", "push_bar", "phone_light"]);
