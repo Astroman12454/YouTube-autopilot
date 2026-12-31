@@ -1,24 +1,27 @@
 {
  "date": "2026-12-31",
- "launched": null,
+ "launched": "2026-12-31T08:05:33+00:00",
  "items": [
   {
    "episode": "episodes/2026-12-31-only-sober-one-01-en.json",
    "slot": "15:00",
    "sha": "a1b6837d9c66218fd085ffd7cafb732aa37e7170",
-   "key": "pruebas"
+   "key": "pruebas",
+   "veces": 1
   },
   {
    "episode": "episodes/2026-12-31-drunk-list-01-en.json",
    "slot": "17:00",
    "sha": "a1b6837d9c66218fd085ffd7cafb732aa37e7170",
-   "key": "pruebas"
+   "key": "pruebas",
+   "veces": 1
   },
   {
    "episode": "episodes/2026-12-31-two-midnights-01-en.json",
    "slot": "23:00",
    "sha": "a1b6837d9c66218fd085ffd7cafb732aa37e7170",
-   "key": ""
+   "key": "",
+   "veces": 1
   }
  ]
 }
