@@ -5,19 +5,19 @@
   {
    "episode": "episodes/2026-12-31-only-sober-one-01-en.json",
    "slot": "15:00",
-   "sha": "40f06ed2fda591157db421d23bb4553f64977cb1",
+   "sha": "a1b6837d9c66218fd085ffd7cafb732aa37e7170",
    "key": "pruebas"
   },
   {
    "episode": "episodes/2026-12-31-drunk-list-01-en.json",
    "slot": "17:00",
-   "sha": "40f06ed2fda591157db421d23bb4553f64977cb1",
+   "sha": "a1b6837d9c66218fd085ffd7cafb732aa37e7170",
    "key": "pruebas"
   },
   {
    "episode": "episodes/2026-12-31-two-midnights-01-en.json",
    "slot": "23:00",
-   "sha": "40f06ed2fda591157db421d23bb4553f64977cb1",
+   "sha": "a1b6837d9c66218fd085ffd7cafb732aa37e7170",
    "key": ""
   }
  ]
