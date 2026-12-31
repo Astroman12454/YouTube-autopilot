@@ -7,7 +7,7 @@ import { ROOM_M, WALL_M, drawnFloor, drawnWall, wallStyle } from "./RoomPaint";
  *  rodales y briznas, losas de hormigón con juntas, grietas y manchas, arena con ondas, nieve con ventisqueros, tierra con piedrecitas.
  *  El tipo sale del color (`groundKind`). Una textura por tipo, compartida por todos los sitios. */
 export type GroundKind = "grass" | "paved" | "sand" | "snow" | "dirt";
-type GroundTex = GroundKind | "asphalt";
+type GroundTex = GroundKind | "asphalt" | "lawn" | "meadow";
 export const GROUND_TILE_M = 12, GROUND_K = 4;
 export const groundKind = (c: number): GroundKind => {
   const r = ((c >> 16) & 255) / 255, g = ((c >> 8) & 255) / 255, b = (c & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), sat = mx - mn;
@@ -22,8 +22,11 @@ export const softGreen = (c: number): number => { if (!has("cel_look")) return c
 /** SUELO LIMPIO (`clean_frame`, 26-12-2026, Luis: «que se vean tan limpias… que parezca hecho por un estudio»). Las grietas, las manchas, la gravilla y las briznas a cientos hacían del suelo lo más
  *  sucio de la imagen, y ocupa el 40 %. Como en cualquier serie: color liso y cuatro trazos con intención (unas matas sueltas, unas ondas en la arena, las juntas de las losas). El asfalto, liso. */
 type Mark = (pts: [number, number][], w: number, style: string) => void; type Dot = (x: number, y: number, rx: number, ry: number, rot: number, style: string) => void;
-function tidyGround(kind: GroundTex, S: number, R: () => number, line: Mark, blob: Dot, rect: (x: number, y: number, w: number, h: number, style: string) => void) {
+function tidyGround(kind: GroundTex, S: number, R: () => number, line: Mark, blob: Dot, rect: (x: number, y: number, w: number, h: number, style: string) => void, poly: (pts: [number, number][], style: string) => void = () => {}) {
   const arc = (x: number, y: number, w: number, h: number): [number, number][] => [0, 0.17, 0.33, 0.5, 0.67, 0.83, 1].map((u) => [x + w * u, y - h * 4 * u * (1 - u)]), at = (n: number, fn: (x: number, y: number, i: number) => void) => { for (let i = 0; i < n * n; i++) fn(((i % n) + 0.15 + 0.7 * R()) * S / n, (Math.floor(i / n) + 0.15 + 0.7 * R()) * S / n, i); };   // repartidos: ni montones ni calvas
+  // CÉSPED SEGADO (31-12-2026): franjas de dos verdes en diagonal, para que se vayan hacia el fondo; y el campo, con manchas grandes de borde ondulado
+  if (kind === "lawn") for (let i = 0; i < 8; i++) { const w = S / 8, x = i * w; poly([[x, 0], [x + w / 2, 0], [x + w / 2 + S / 2, S], [x + S / 2, S]], "rgba(8,70,8,.055)"); }
+  if (kind === "meadow") at(3, (x, y, i) => { const n = 11, r = 34 + 26 * R(), q: [number, number][] = []; for (let j = 0; j < n * 6; j++) { const a = (j / (n * 6)) * Math.PI * 2, k = 1 + 0.12 * Math.abs(Math.sin((n * a) / 2)); q.push([x + Math.cos(a) * r * 1.7 * k, y + Math.sin(a) * r * k]); } poly(q, i % 2 ? "rgba(8,70,8,.05)" : "rgba(255,255,190,.13)"); });
   if (kind === "grass") at(6, (x, y) => { const k = 0.8 + 0.5 * R(); for (const [d, h, b] of [[-3.4, 5, -2.2], [0, 7.4, 0.3], [3.4, 5.2, 2.4]]) line([[x + d * k, y], [x + (d + b * 0.4) * k, y - h * 0.55 * k], [x + (d + b) * k, y - h * k]], 1.5, "rgba(10,60,10,.2)"); });
   else if (kind === "paved") { const q = S / 4; for (let i = 0; i < 4; i++) { rect(i * q - 1, 0, 2, S, "rgba(20,22,40,.17)"); rect(0, i * q - 1, S, 2, "rgba(20,22,40,.17)"); } }
   else if (kind === "sand") at(4, (x, y, i) => { const w = 46 + 34 * R(); line(arc(x, y, w, 3.2), 1.6, "rgba(110,70,10,.13)"); if (i % 2) line(arc(x + w * 0.3, y + 7, w * 0.55, 2.2), 1.3, "rgba(110,70,10,.1)"); });
@@ -37,14 +40,14 @@ export function groundTexture(kind: GroundTex): THREE.Texture | null {
   const S = 512, K = GROUND_K, cv = document.createElement("canvas"); cv.width = cv.height = S * K; const c = cv.getContext("2d")!;
   if (typeof c.ellipse !== "function") return null;   // lienzo mínimo de las pruebas en Node
   c.scale?.(K, K);
-  let seed = { grass: 11, paved: 23, sand: 37, snow: 41, dirt: 53, asphalt: 61 }[kind];
+  let seed = { grass: 11, paved: 23, sand: 37, snow: 41, dirt: 53, asphalt: 61, lawn: 11, meadow: 17 }[kind];
   const R = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
   // todo se pinta 9 veces desplazado para que la textura case en los bordes al repetirse
   const wrap = (fn: (ox: number, oy: number) => void) => { for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]) fn(ox, oy); };
   const blob = (x: number, y: number, rx: number, ry: number, rot: number, style: string) => wrap((ox, oy) => { c.fillStyle = style; c.beginPath(); c.ellipse(x + ox, y + oy, rx, ry, rot, 0, Math.PI * 2); c.fill(); });
   const line = (pts: [number, number][], w: number, style: string) => wrap((ox, oy) => { c.strokeStyle = style; c.lineWidth = w; c.lineCap = "round"; c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x + ox, y + oy) : c.moveTo(x + ox, y + oy))); c.stroke(); });
   c.fillStyle = "#e9e9e9"; c.fillRect(0, 0, S, S);   // gris claro: multiplica el color del sitio sin apagarlo (el material lo compensa)
-  if (has("clean_frame")) tidyGround(kind, S, R, line, blob, (x, y, w, h, style) => { c.fillStyle = style; c.fillRect(x, y, w, h); });
+  if (has("clean_frame")) tidyGround(kind, S, R, line, blob, (x, y, w, h, style) => { c.fillStyle = style; c.fillRect(x, y, w, h); }, (pts, style) => wrap((ox, oy) => { c.fillStyle = style; c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x + ox, y + oy) : c.moveTo(x + ox, y + oy))); c.fill(); }));
   else if (kind === "grass") {
     for (let i = 0; i < 46; i++) blob(R() * S, R() * S, 30 + R() * 70, 18 + R() * 40, R() * 3, R() < 0.55 ? "rgba(0,0,0,.055)" : "rgba(255,255,255,.10)");   // rodales
     for (let i = 0; i < 900; i++) { const x = R() * S, y = R() * S, h = 3 + R() * 5; line([[x, y], [x + (R() - 0.5) * 3, y - h]], 1.2, R() < 0.6 ? "rgba(0,0,0,.13)" : "rgba(255,255,255,.16)"); }   // briznas
@@ -84,8 +87,8 @@ export function groundGrid(w: number, d: number): THREE.PlaneGeometry {
   return g;
 }
 /** Material del suelo: el color del sitio × la textura de su tipo (el 1,12 compensa el gris claro de base para no oscurecer el sitio). */
-export function groundMaterial(base: THREE.MeshStandardMaterial, color: number, raw: number, w: number, d: number) {
-  const g0 = groundKind(raw), lum = ((raw >> 16) & 255) * 0.3 + ((raw >> 8) & 255) * 0.6 + (raw & 255) * 0.1, tex = groundTexture(g0 === "paved" && lum < 150 && has("clean_frame") ? "asphalt" : g0); if (!tex) return null;   // en pantalla limpia, lo gris oscuro es asfalto: liso, sin losas
+export function groundMaterial(base: THREE.MeshStandardMaterial, color: number, raw: number, w: number, d: number, as?: GroundTex) {
+  const g0 = groundKind(raw), lum = ((raw >> 16) & 255) * 0.3 + ((raw >> 8) & 255) * 0.6 + (raw & 255) * 0.1, tex = groundTexture(as ?? (g0 === "paved" && lum < 150 && has("clean_frame") ? "asphalt" : g0)); if (!tex) return null;   // en pantalla limpia, lo gris oscuro es asfalto: liso, sin losas
   const m = base.clone(); m.color.set(color).multiplyScalar(1.12); const t = tex.clone(); t.needsUpdate = true; t.repeat.set(w / GROUND_TILE_M, d / GROUND_TILE_M); m.map = t; return m;
 }
 

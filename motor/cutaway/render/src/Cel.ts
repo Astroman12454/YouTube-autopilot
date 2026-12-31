@@ -295,6 +295,8 @@ export function celLines(w: number, h: number, color: THREE.Texture, normals: TH
       if (i0 > 2.5) { gl_FragColor = vec4(0.); return; } bool paint = max(max(ir, il), max(iu, id)) > 2.5; ir = ir > 2.5 ? i0 : ir; il = il > 2.5 ? i0 : il; iu = iu > 2.5 ? i0 : iu; id = id > 2.5 ? i0 : id;   // la pintura de la cara no cuenta
       float dn = min(d0, min(min(dr, dl), min(du, dd))), zn = 1. / (zk.x + zk.y * dn);
       gl_FragColor = vec4(0.); if (dn >= 1.) return;
+      // el contorno es de lo que está delante: si es algo que va sin línea (una mata de hierba al pie de una casa), no hay ninguno. Se pintaba el de la casa por cada brizna y salía una mata negra (31-12-2026)
+      { float iN = d0 <= dn ? i0 : dr <= dn ? ir : dl <= dn ? il : du <= dn ? iu : id; if (iN > 0.3 && iN < 0.43) return; }
       // en 1/z (que es lo que guarda la profundidad) un plano da cero por muy inclinado que esté: solo saltan los bordes de verdad
       float jump = max(abs(dr + dl - 2. * d0), abs(du + dd - 2. * d0)) * abs(zk.y) * zn;   // salto, en parte de la distancia
       float metres = jump * zn, hi = max(i0, max(max(ir, il), max(iu, id))), lo = min(i0, min(min(ir, il), min(iu, id)));

@@ -7,13 +7,15 @@
  * Todo objeto es un grupo apoyado en el suelo (y = 0) con su `kind` (control de choques); los conjuntos que se tocan por naturaleza
  * (mesa con sillas, escritorio con su silla) son UNA pieza.
  * ========================================================================================== */
-import { standOn, underRoof } from "./Footing";
+import { openLegs, standOn, tuckBeds, underRoof } from "./Footing";
 import { flatSign, plainBox } from "./Framing";
 import { asSpill, spillKind } from "./Spills";
 import { padPiece } from "./CineSet";
 import { BEAT, when } from "./Beat";
 import { lookFrom } from "./View";
 import { stage, turnCamera } from "./Stage";
+import { dressGround } from "./Turf";
+import { pinChest } from "./Worn";
 import placesData from "./kit_places.json";
 import { withFaceLife, turnsTo } from "./FaceLife";
 import * as THREE from "three";
@@ -27,6 +29,7 @@ import { finishRoom, roomFinish, type RoomFinish } from "./KitSurfaces";
 import { clayFigure } from "./ClayFigures";
 import { billGeo } from "./Hair";
 import { dress, surfaceOf } from "./Dressing";
+import { broadLeaves } from "./Garden";
 import { finishPlainRoom, finishWall, deckFloor, floorKind, softGreen } from "./Ground";
 import { frondGeo, leafShape, puff, puffGeo, rockGeo } from "./FxShapes";
 import { anyCar, buildCar } from "./Cars";
@@ -305,7 +308,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   // en una sala honda (gimnasio, museo, vestíbulo…) la mitad de lo suyo estaba a ±4–6 m y el plano vertical enseña ±2,3 en medio y ±3,5 al fondo: se veía la pared y un banco del
   // relleno. Lo que cae fuera entra hasta que se ve entero (25-12-2026); lo pegado a las paredes de los lados se queda en su pared.
   const stand0 = (A.CAMS[name]?.stand as number | undefined) ?? 0.8, pull = !byHand && !!p.indoor && deep && !p.size && hx > 2.8 && has("cel_look") && (p as O).dress !== false, seenAt = (z: number) => (1.6 * (8.45 + stand0 - z)) / 8.45;
-  for (const pr of tuck || pull ? [...p.props].sort((a, b) => Math.abs(a[1]) - Math.abs(b[1])) : p.props) {   // primero lo del centro, luego los lados
+  for (const pr of tuck || pull ? [...p.props].sort((a, b) => Math.abs(a[1]) - Math.abs(b[1])) : byHand && has("clean_frame") ? (tuckBeds(p.props as never) as typeof p.props) /* en la cama, tapado (Footing.ts) */ : p.props) {   // primero lo del centro, luego los lados
     const [kind, x, z, ry, o1] = pr;
     const f = PROPS[kind];
     if (!f) throw new Error(`${name}: objeto «${kind}» no existe en el kit (KitSets.ts → PROPS)`);
@@ -327,14 +330,14 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   const cam = A.CAMS[name] as { stand: number; pos?: [number, number, number] };
   if (p.indoor && p.sign && k.focus?.userData.kind === "sign") clearSign(A, k, k.focus, cam?.pos ?? [0, 1.5, (cam?.stand ?? 0.8) + 7]);
   if (p.indoor) hideBehind(A, k, z0, cam?.pos ?? [0, 1.5, 8.5]);
-  if (byHand && has("clean_frame")) { turnCamera(k, p, made); stage(A, k, PROPS, p, made, winAt); }   // lo de detrás de los sitios puestos a mano (30-12-2026): antes de colgar los cuadros, para que no caigan detrás de un mueble
+  if (byHand && has("clean_frame")) { turnCamera(k, p, made); stage(A, k, PROPS, p, made, winAt); dressGround(k, p, made); /* el suelo de fuera (Turf.ts) */ }   // lo de detrás de los sitios puestos a mano (30-12-2026): antes de colgar los cuadros, para que no caigan detrás de un mueble
   dress(A, k, PROPS, p as unknown as { name: string; desc: string; dress?: boolean; props: unknown[]; windows?: boolean }, { indoor: !!p.indoor, hx, z0, stand: cam?.stand ?? 0.8 });
   if (p.indoor && k.s) for (const o of [...k.s.children] as O[]) if (o.name === "cuadro") clearSign(A, k, o, cam?.pos ?? [0, 1.5, 8.5]);   // ni un cuadro asomando por debajo del menú
   if (p.indoor) hideBehind(A, k, z0, cam?.pos ?? [0, 1.5, 8.5]);
   if (!p.indoor && k.s && has("cel_look")) { const text = `${p.name} ${p.desc ?? ""}`; k.s.userData.vida = streetLife(A, k, p as unknown as { name: string; desc?: string; life?: boolean }, text, surfaceOf(text, false, hex(p.ground, 0x7cc95a), p.floor ? hex(p.floor, 0x9a9a9e) : undefined), spotSeed(p.name) % 9973, { pos: cam?.pos, stand: cam?.stand ?? 0.8 }, A.baseCam ? A.baseCam(name) : undefined); }   // coches al fondo, mariposas, ardilla, luciérnagas y globo (25-12-2026)
   if (SNOWY && k.s) snowCaps(k);   // coches, bancos, vallas, letreros y árboles también con nieve
   if (byHand && has("clean_frame") && k.s) { const keep = { ...BEAT }, say = { ...VOICE }; lowerSeats(k.s, (u) => { Object.assign(BEAT, { bt: u, on: false, marks: [], open: 0 }); Object.assign(VOICE, { now: u, start: 0, list: null, turns: null }) /* sin voz: el mismo mueble lo monte la máquina que lo monte */; k.ups.forEach((f: (t: number) => void) => f(u)); }); Object.assign(BEAT, keep); Object.assign(VOICE, say); }   // el sofá, a la altura de quien se sienta (SitFit.ts)
-  if (byHand && has("clean_frame") && k.s) { const keep = { ...BEAT }, say = { ...VOICE }; Object.assign(BEAT, { bt: 0.3, on: false, marks: [], open: 0 }); Object.assign(VOICE, { now: 0.3, start: 0, list: null, turns: null }); k.ups.forEach((f: (t: number) => void) => f(0.3)); standOn(k.s); underRoof(k.s); Object.assign(BEAT, keep); Object.assign(VOICE, say); }   // sobre la tarima y bajo el techo del coche (Footing.ts)
+  if (byHand && has("clean_frame") && k.s) { const keep = { ...BEAT }, say = { ...VOICE }; Object.assign(BEAT, { bt: 0.3, on: false, marks: [], open: 0 }); Object.assign(VOICE, { now: 0.3, start: 0, list: null, turns: null }); k.ups.forEach((f: (t: number) => void) => f(0.3)); standOn(k.s); underRoof(k.s); openLegs(k.s); pinChest(k.s); /* la chapa, cosida a la camisa (Worn.ts) */ Object.assign(BEAT, keep); Object.assign(VOICE, say); }   // sobre la tarima y bajo el techo del coche (Footing.ts)
   if (byHand && has("clean_frame") && k.s) { const n1 = k.ups.length; inHands(k);   // lo que alguien tiene delante, en sus manos (Clutch.ts)
     armSense(k, [...acts, ...k.ups.slice(n1)]); }
   if (k.s?.children) listPieces(A, k);
@@ -1338,7 +1341,7 @@ export const PROPS: Record<string, PropFn> = {
     if (o.text) { const bl = A.label(k, Array.isArray(o.text) ? o.text : [o.text], w * 0.9, h * 0.7, o.bg ?? "#f8f8f4", o.fg ?? "#1d3a6a", x + Math.sin(ry) * 0.05, ys, z + Math.cos(ry) * 0.05, ry); if (bl) { bl.userData.wallSign = true; if (hung) bl.userData.air = true; } } },
   plant(A, k, x, z, ry, o) { const s = o.s ?? 1, sd = Math.abs(Math.round(x * 7 + z * 3)); const g = G(k, x, z, ry, "plant"), v = (o.v as number | undefined) ?? sd % 4;   // cuatro plantas distintas (24 y 25-12-2026; era siempre la misma bola verde en una maceta)
     const q = PM.pot(k, g, s, C(o, "pot", [0xc86a3a, 0xf0e4cc, 0x4a7ab0, 0xe0a83a][v]), v); void A;
-    if (v === 0) { k.cyl(0.025, 0.035, 0.4, 0x7a4e2c, 0, 0.56, 0, q, 10); const h = Math.abs(Math.round(x * 5 + z)); [[0x388e3c, 0, 0.84, -0.02, 0.56], [0x4caf50, 0.03, 0.92, 0.09, 0.42], [0x6acb5e, -0.03, 1.03, 0.15, 0.25]].forEach(([c, a, b, d, e], i) => k.mesh(leafShape(h + i * 2, 11 - i * 2), c, a, b, d, i ? 0 : 0.015, q).scale.setScalar(e)); }   // ficus de copa recortada
+    if (v === 0) { k.cyl(0.018, 0.028, 0.62, 0x7a5a34, 0.01, 0.66, 0, q, 10); broadLeaves(k, q, { y0: 0.52, y1: 0.94, len: 0.36, seed: sd }); }   // ficus de hoja ancha, hoja a hoja
     else PM.plantTop(k, q, v, sd); },   // costilla de Adán, lengua de suegra o maceta de flores
   water_cooler(A, k, x, z, ry, o) { PM.waterCooler(A, k, G(k, x, z, ry, "appliance")); void o; },
   vending(A, k, x, z, ry, o) { PC.vending(A, k, G(k, x, z, ry, "machine"), o, seedAt(x, z)); },

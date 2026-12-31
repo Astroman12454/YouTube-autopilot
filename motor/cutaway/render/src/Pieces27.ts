@@ -1,6 +1,7 @@
 /** TODO EL MUNDO CORRE (28-12-2026, recreación del vídeo que mandó Luis: ves correr a uno y corres tú). El mundo que pasa (`runWorld`: los que corren se quedan en su sitio y la calle se mueve), la gente a la carrera, el
  *  gentío hasta el horizonte, los bichos del zoo, los tanques, la tarta con ruedas, el gimnasio, el plató que se queda vacío, el reloj de los pasos y la Tierra con todos encima. Claves (`key` de Pieces24) y metros. */
 import * as THREE from "three";
+import { leafBall } from "./Garden";
 import { BEAT, when } from "./Beat";
 import { paint } from "./Pieces18";
 import { key } from "./Pieces24";
@@ -39,7 +40,7 @@ function shopFor(k: O, g: O, n: number, sign?: string) {
   const C = [0xc8604a, 0x5a9a94, 0xe0a848, 0x8a78c0, 0x6a8ab8][n % 5], H = 5.2 + 1.6 * (n % 3); k.box(5.7, H, 3.4, C, 0, H / 2, 0, 0.03, g); k.box(5.9, 0.3, 3.6, tint(C, 1.15), 0, H, 0, 0.03, g); k.box(4.9, 1.7, 0.08, WHITE, 0, 1.45, 1.71, 0.02, g); paint(k.box(3.3, 1.5, 0.03, 0x9ad8ee, -0.7, 1.45, 1.765, 0.01, g)); k.box(1.05, 2.1, 0.1, tint(C, 0.55), 1.75, 1.05, 1.74, 0.03, g); paint(k.box(0.7, 1.3, 0.03, 0x9ad8ee, 1.75, 1.3, 1.8, 0.01, g));
   for (let i = 0; i < 9; i++) { const a = k.box(0.56, 0.06, 1.0, i % 2 ? WHITE : [0xd6303a, 0x2a7ac0, 0x2f9a5a][n % 3], -2.24 + i * 0.56, 2.5, 2.1, 0.01, g); a.rotation.x = 0.42; } k.box(4.4, 0.72, 0.12, tint(C, 0.42), 0, 3.35, 1.76, 0.04, g); inked(g, [sign ?? SHOPS[n % 8]], 3.6, 0.52, 0, 3.35, 1.83, "#fff6da"); for (let r = 0; r < Math.floor((H - 4) / 1.5); r++) [-1.7, 0, 1.7].forEach((x) => { k.box(0.95, 1.0, 0.06, WHITE, x, 4.75 + r * 1.5, 1.72, 0.02, g); paint(k.box(0.78, 0.83, 0.02, 0x7fb8dc, x, 4.75 + r * 1.5, 1.76, 0.01, g)); });
 }
-function treeOf(k: O, g: O, n: number, s = 1) { const q = k.group(0, 0, 0, g); q.scale.setScalar(s * (0.9 + 0.25 * rnd(n))); k.cyl(0.14, 0.2, 1.7, 0x7a5236, 0, 0.85, 0, q); [[0, 2.5, 0, 0.95], [-0.6, 2.1, 0.1, 0.65], [0.62, 2.15, 0.05, 0.68], [0.1, 3.05, -0.05, 0.62]].forEach(([x, y, z, r], i) => k.ball(r, tint(0x4f9a3e, 1 + 0.06 * (i % 3)), x, y, z, q)); }
+function treeOf(k: O, g: O, n: number, s = 1) { const q = k.group(0, 0, 0, g); q.scale.setScalar(s * (0.9 + 0.25 * rnd(n))); k.cyl(0.14, 0.2, 1.7, 0x7a5236, 0, 0.85, 0, q); [[0, 2.42, -0.12, 1.12, 0.78], [-0.42, 2.2, 0.2, 0.74, 0.98], [0.5, 2.3, 0.18, 0.74, 1], [0.06, 2.92, 0.12, 0.66, 1.12]].forEach(([x, y, z, r, t], i) => leafBall(k, r, tint(0x4f9a3e, t), x, y, z, q, n + i)); }
 function poleOf(k: O, g: O) { k.cyl(0.08, 0.11, 6.2, 0x6a4a36, 0, 3.1, 0, g); k.box(1.7, 0.13, 0.13, 0x6a4a36, 0, 5.6, 0, 0.02, g); [-0.7, 0.7].forEach((x) => k.cyl(0.05, 0.05, 0.16, 0xd8e0e6, x, 5.75, 0, g)); }
 function cactusOf(k: O, g: O, n: number) { const C = 0x5a9a4a, s = 0.8 + 0.5 * rnd(n); const q = k.group(0, 0, 0, g); q.scale.setScalar(s); k.cyl(0.2, 0.22, 2.0, C, 0, 1.0, 0, q); k.ball(0.2, C, 0, 2.0, 0, q); [[-1, 1.05], [1, 1.35]].forEach(([d, y]) => { const a = k.cyl(0.12, 0.12, 0.5, C, d * 0.34, y, 0, q); a.rotation.z = PI / 2; k.cyl(0.12, 0.13, 0.62, C, d * 0.56, y + 0.3, 0, q); k.ball(0.12, C, d * 0.56, y + 0.61, 0, q); k.ball(0.13, C, d * 0.56, y, 0, q); }); }
 function rockOf(k: O, g: O, n: number) { const a = k.ball(0.45 + 0.3 * rnd(n), 0xc07a52, 0, 0.15, 0, g); a.scale.set(1.3, 0.75, 1); k.ball(0.3, 0xa8653f, 0.5, 0.1, 0.2, g).scale.y = 0.7; }

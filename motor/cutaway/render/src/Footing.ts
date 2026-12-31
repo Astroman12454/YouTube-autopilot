@@ -14,7 +14,7 @@ export const STEP_LOW = 0.05, STEP_TOP = 0.25, ROOF_DROP = 0.28, ROOF_K = [1, 0.
 const NOFLOOR = /sea|foam|water|tide|pool|pond|puddle|mud|snow|pit\b|hole|bed|sofa|couch|pew|bench|chair|seat|cushion|pillow|blanket|ball|table|trampoline|boat|canoe|raft|leaf|leaves/i;
 const VEHICLE = /taxi|\bcab\b|cab_|car_|_car|truck|van\b|_van|bus|limo|cockpit|camper|\brv|rickshaw|golf/i;
 const topOf = (o: O3, scene: O3) => { let q = o; while (q.parent && q.parent !== scene) q = q.parent; return q; };
-const actorIn = (g: O3) => { let r: O3 | null = null; g.traverse((o) => { if (!r && o.userData.celActor) r = o; }); return r as O3 | null; };
+export const actorIn = (g: O3) => { let r: O3 | null = null; g.traverse((o) => { if (!r && o.userData.celActor) r = o; }); return r as O3 | null; };
 
 /** Lo que levanta el suelo en ese punto: llano bajo los dos pies y con sitio alrededor (una caja en el suelo no es una tarima). */
 export function stepAt(all: O3[], scene: O3, x: number, z: number, y0 = 0): number {
@@ -49,4 +49,25 @@ export function underRoof(scene: O3): [string, number, number][] {
     const roof = Math.min(...Y) - 0.03, y0 = g.position.y, top = B.max.y - y0, chin = B.min.y - y0, poke = B.max.y - roof; if (poke < 0.05 || poke > 0.5) { behindGlass(scene, g, h, 0.03); continue; }
     const k = ROOF_K.find((s) => chin - (roof - y0 - s * top + s * chin) <= ROOF_DROP) ?? ROOF_K[ROOF_K.length - 1], dy = roof - y0 - k * top; g.scale.multiplyScalar(k); g.position.y += dy; g.userData.agachado = [dy, k]; g.updateMatrixWorld(true); behindGlass(scene, g, h); out.push([String(g.userData.quien ?? ""), Math.round(dy * 100) / 100, k]); }
   if (out.length) scene.updateMatrixWorld(true); return out;
+}
+/** EN LA CAMA, METIDO EN LA CAMA (31-12-2026: «he wakes up» era un busto con su cinturón plantado encima de la sábana, en cinco sitios). La cama de frente (`bed_front`) sabe tapar a quien va en su `cast`; a quien el sitio pone aparte se le trata
+ *  igual: apoyado en la almohada, tapado hasta el pecho y con el bulto de las piernas debajo de la colcha. Solo quien está dentro (detrás del embozo o, sin piernas, en medio); no quien salta encima, pasa andando o está de pie al lado. */
+type Prop = [string, number, number, number?, Record<string, unknown>?];
+export function tuckBeds(props: Prop[]): Prop[] {
+  const beds = props.filter((q) => q[0] === "bed_front" && Math.abs(q[3] ?? 0) < 0.3); if (!beds.length) return props; const inside = new Map<Prop, number[]>(), put = new Map<Prop, Prop>();
+  for (const a of props) { if (a[0] !== "actor") continue; const o = a[4] ?? {}, S = (o.seq ?? []) as Record<string, unknown>[]; if (["go", "gox", "rx", "rz", "spin", "hop", "ghost", "rock", "lap"].some((k) => o[k] !== undefined) || S.some((v) => v.to || v.y !== undefined || v.rx !== undefined || v.rz !== undefined || /^(jump|lie|sleep|fall|faceplant)$/.test(String(v.pose)))) continue;
+    const b = beds.find((q) => { const w = Number(q[4]?.w ?? 2.4), dx = a[1] - q[1], dz = a[2] - q[2], y = Number(o.y ?? 0) - Number(q[4]?.y ?? 0); return Math.abs(dx) < w / 2 - 0.1 && dz > -0.95 && dz < (o.legs === false ? 0.5 : -0.3) && y > -0.4 && y < 0.5; }); if (!b) continue;
+    const y0 = Number(b[4]?.y ?? 0), y = y0 + Math.min(0.12, Math.max(-0.05, Number(o.y ?? 0) - y0)), dz = a[2] - b[2], z = b[2] + (dz < -0.46 && dz > -0.6 ? dz : -0.52), still = (p: unknown) => (p === "sit" ? "stand" : p);
+    put.set(a, [a[0], a[1], z, a[3], { ...o, y, ...(o.pose !== undefined ? { pose: still(o.pose) } : {}), ...(o.seq ? { seq: S.map((v) => (v.pose === "sit" ? { ...v, pose: "stand" } : v)) } : {}) }]); (inside.get(b) ?? inside.set(b, []).get(b)!).push(a[1] - b[1]); }
+  return props.map((q) => put.get(q) ?? (inside.has(q) ? [q[0], q[1], q[2], q[3], { ...q[4], tucked: inside.get(q) }] as Prop : q));
+}
+/** DE PIE Y A LA VISTA, CON SUS PIERNAS (31-12-2026: el del dentista era medio cuerpo flotando encima de su sombra). `"legs": false` se escribe cuando el plano iba tan cerca que no se le veían; si luego el cuadro se abre, se ve el corte. Quien está
+ *  de pie en el suelo y sin nada delante desde la cámara del sitio las lleva: si no salen en el cuadro, no se nota, y si salen, ahí están. */
+export function openLegs(scene: O3): string[] {
+  const L = scene.children.filter((g) => g.visible && g.userData.pieza === "actor" && Math.abs(g.position.y) < 0.05); let eye: THREE.Vector3 | null = null, all: O3[] | null = null; const out: string[] = [];
+  for (const g of L) { const r = actorIn(g), q = r?.userData.rig as { body: O3; L: { hip: O3 } } | undefined; if (!r?.userData.noLegs || !q?.L?.hip || !r.userData.legs) continue; r.updateWorldMatrix(true, false); const at = P.setFromMatrixPosition(r.matrixWorld), s = r.getWorldScale(new THREE.Vector3()).x; if (Math.abs(at.y) > 0.06 || Math.abs(r.matrixWorld.elements[5]) < 0.9 * s) continue;
+    if (!eye) { let f: O3 | null = null; scene.traverse((o) => { if (!f && o.userData.plano) f = o; }); if (!f) return out; const c = f as O3; c.updateWorldMatrix(true, false); eye = new THREE.Vector3(0, 0, Number(c.userData.dist ?? 6)).applyQuaternion(c.getWorldQuaternion(new THREE.Quaternion())).add(new THREE.Vector3().setFromMatrixPosition(c.matrixWorld)); all = things(scene); }
+    const free = [0.62, 0.34, 0.08].every((y) => [-0.12, 0.12].every((x) => { const h = r.localToWorld(new THREE.Vector3(x, y, 0.05)), d = h.sub(eye!), D = d.length(); RAY.set(eye!, d.normalize()); RAY.near = 0; RAY.far = D - 0.04 * s; return !RAY.intersectObjects(all!, false).length; })); if (!free) continue;
+    r.userData.noLegs = false; (r.userData.legs as { hip: O3 }[]).forEach((l) => { l.hip.visible = true; }); out.push(String(g.userData.quien ?? r.userData.who ?? "?")); }
+  return out;
 }

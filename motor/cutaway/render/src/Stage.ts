@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { BEAT } from "./Beat";
+import { broadLeaves, leafBall, bloom } from "./Garden";
 import { PLACE, hardBox, seenArea, span, written, type Rect as Seen } from "./Rise";
 import { VIEW, axisX, seen } from "./View";
 import { hourPanes, roomKind, roomText, SPOTS, streetView, type View } from "./WallLife";
@@ -51,13 +52,13 @@ function wardrobe(k: O, g: O, o: O) {
 function console_(k: O, g: O, o: O) {
   const c = o.wood ?? WOODS[2], d = new THREE.Color(c).multiplyScalar(0.86).getHex(), W = 1.7; k.box(W, 0.5, 0.44, c, 0, 0.35, 0, 0.03, g); k.box(W + 0.06, 0.05, 0.48, d, 0, 0.62, 0, 0.012, g); for (const s of [-1, 1]) { k.cyl(0.03, 0.022, 0.12, d, s * (W / 2 - 0.12), 0.05, 0.1, g, 10); k.box(W / 2 - 0.1, 0.36, 0.03, new THREE.Color(c).multiplyScalar(1.12).getHex(), s * W / 4, 0.35, 0.225, 0.015, g); k.ball(0.022, 0xe8c060, s * 0.09, 0.35, 0.25, g); }
   if (o.tv !== false) { k.box(1.22, 0.72, 0.07, 0x23242c, 0, 1.07, -0.02, 0.02, g); k.box(1.12, 0.62, 0.075, 0x3d4a62, 0, 1.08, -0.018, 0.008, g); const s = k.box(0.07, 0.56, 0.078, 0x5d6d88, -0.32, 1.08, -0.016, 0.002, g); s.rotation.z = -0.5; k.box(0.4, 0.05, 0.2, 0x23242c, 0, 0.67, 0, 0.01, g); }
-  else { k.cyl(0.07, 0.11, 0.34, CLOTHS[(o.s ?? 1) % 5], -0.45, 0.82, 0, g, 24); [-0.1, 0, 0.1].forEach((q, i) => { k.cyl(0.008, 0.008, 0.36, 0x4a8a4a, -0.45 + q * 0.6, 1.14, 0, g, 6).rotation.z = -q * 2; k.ball(0.07, [0xff8fa8, 0xffd23a, 0xffffff][i], -0.45 + q * 1.5, 1.32 - Math.abs(q), 0.02, g); }); }
-  k.cyl(0.08, 0.06, 0.12, 0xd8744a, 0.72, 0.71, 0.02, g, 18); [[-0.05, 0.82], [0.05, 0.84], [0, 0.89]].forEach(([x, y]) => k.ball(0.075, 0x4f9a58, 0.72 + x, y, 0.02, g));
+  else { k.cyl(0.07, 0.11, 0.34, CLOTHS[(o.s ?? 1) % 5], -0.45, 0.82, 0, g, 24); [-0.1, 0, 0.1].forEach((q, i) => { k.cyl(0.008, 0.008, 0.36, 0x4a8a4a, -0.45 + q * 0.6, 1.14, 0, g, 6).rotation.z = -q * 2; bloom(k, 0.078, [0xff8fa8, 0xffd23a, 0xffffff][i], -0.45 + q * 1.5, 1.32 - Math.abs(q), 0.03, g, i); }); }
+  k.cyl(0.08, 0.06, 0.12, 0xd8744a, 0.72, 0.71, 0.02, g, 18); [[-0.05, 0.82], [0.05, 0.84], [0, 0.89]].forEach(([x, y], i) => leafBall(k, 0.085, i === 2 ? 0x5fae62 : 0x44904e, 0.72 + x, y, 0.02 * i, g, i));
 }
 /** PLANTA ALTA (un ficus): maceta, tronco y copas. */
 function ficus(k: O, g: O, o: O) {
   const s = o.s ?? 1, pot = CLOTHS[(o.v ?? 1) % 5]; k.cyl(0.21, 0.15, 0.34, pot, 0, 0.17, 0, g, 26); k.cyl(0.23, 0.23, 0.06, new THREE.Color(pot).multiplyScalar(0.88).getHex(), 0, 0.34, 0, g, 26); k.cyl(0.19, 0.19, 0.02, 0x5a3a24, 0, 0.365, 0, g, 24); const t = k.cyl(0.03, 0.045, 0.9, 0x8a5e3a, 0.02, 0.78, 0, g, 12); t.rotation.z = -0.05;
-  [[0, 1.34, 0.34], [-0.24, 1.14, 0.24], [0.25, 1.18, 0.25], [-0.13, 1.6, 0.27], [0.16, 1.62, 0.25], [0.02, 1.82, 0.2]].forEach(([x, y, r], i) => { const b = k.ball(r * s, [0x3f8a4e, 0x4a9a58, 0x3a7f48][i % 3], x, y, 0.02 * (i % 3), g); b.scale.set(1, 0.86, 0.8); });
+broadLeaves(k, g, { y0: 0.95, y1: 1.62, len: 0.5 * s, seed: Math.round(o.v ?? 1) * 5, c: 0x3f9158 });
 }
 /** ESTANTERÍA de bar: botellas y vasos en dos baldas con su luz. */
 function bottleShelf(k: O, g: O, o: O) {

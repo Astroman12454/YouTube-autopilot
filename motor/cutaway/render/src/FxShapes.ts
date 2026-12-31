@@ -7,15 +7,21 @@
  *   - GOTA y RAYA de velocidad.
  *  Todo es geometría fija; el movimiento lo pone cada efecto en función del tiempo. */
 import * as THREE from "three";
+import { has } from "./upgrades";
 
 const rnd = (i: number, s = 0) => { const v = Math.sin(i * 127.1 + s * 311.7 + 17.3) * 43758.5453; return v - Math.floor(v); };
 
 /** Nube de ~1 m de ancho centrada en el origen. `seed` cambia la silueta. */
-export function cloudGeo(seed = 1, lumps = 8, wide = 1.15): THREE.BufferGeometry {
+export function cloudGeo(seed = 1, lumps = 8, wide = 1.15, rim = 0): THREE.BufferGeometry {
   const pos: number[] = [], nor: number[] = [], idx: number[] = [], v = new THREE.Vector3(), n = new THREE.Vector3(), o = new THREE.Vector3();
+  const L: number[][] = [];
   for (let i = 0; i < lumps; i++) {
     const a = (i / (lumps - 1)) * Math.PI * 2 + 0.5 * rnd(seed, i), R = i ? 0.17 + 0.11 * rnd(seed, i + 9) : 0.3, d = i ? 0.27 + 0.07 * rnd(seed, i + 31) : 0;
-    const cx = Math.cos(a) * d * wide, cy = Math.sin(a) * d * 0.74, cz = i ? (rnd(seed, i + 20) - 0.5) * 0.18 : 0;
+    L.push([Math.cos(a) * d * wide, Math.sin(a) * d * 0.74, i ? (rnd(seed, i + 20) - 0.5) * 0.18 : 0, R]);
+  }
+  // `rim`: racimos pequeños justo en el borde (31-12-2026: un árbol de cerca era una bola lisa; los bultos grandes, de más de un metro, no se leían como hojas)
+  const big = L.length; for (let i = 0; i < rim; i++) { const a = ((i + 0.5 * rnd(seed, i + 50)) / rim) * Math.PI * 2, x = Math.cos(a), y = Math.sin(a), R = 0.088 + 0.04 * rnd(seed, i + 70); let out = 0; for (const [cx, cy, , r] of L.slice(0, big)) { const q = x * cx + y * cy, h = r * r - (cx * cx + cy * cy - q * q); if (h > 0) out = Math.max(out, q + Math.sqrt(h)); } L.push([x * (out - 0.35 * R), y * (out - 0.35 * R), 0.05 + 0.06 * rnd(seed, i + 90), R]); }
+  for (const [cx, cy, cz, R] of L) {
     const g = new THREE.SphereGeometry(R, 14, 10), P = g.attributes.position, N = g.attributes.normal, base = pos.length / 3;
     for (let j = 0; j < P.count; j++) {
       v.fromBufferAttribute(P, j).add(o.set(cx, cy, cz)); pos.push(v.x, v.y, v.z);
@@ -61,7 +67,7 @@ export const puffScale = (u: number) => (u <= 0 || u >= 1 ? 0 : u < 0.18 ? 0.25 
 
 const LEAVES = new Map<string, THREE.BufferGeometry>();
 /** Copa de árbol o mata: el mismo truco de la nube con más racimos (silueta festoneada de dibujo animado y un solo bulto de luz). Compartida. */
-export function leafShape(i: number, lumps = 11): THREE.BufferGeometry { const k = `${((i % 6) + 6) % 6}|${lumps}`; if (!LEAVES.has(k)) LEAVES.set(k, cloudGeo(40 + (((i % 6) + 6) % 6) * 7, lumps, 1.2)); return LEAVES.get(k)!; }
+export function leafShape(i: number, lumps = 11): THREE.BufferGeometry { const rim = has("clean_frame") && lumps > 11 ? 15 : 0, k = `${((i % 6) + 6) % 6}|${lumps}|${rim}`; if (!LEAVES.has(k)) LEAVES.set(k, cloudGeo(40 + (((i % 6) + 6) % 6) * 7, lumps, 1.2, rim)); return LEAVES.get(k)!; }
 /** Hoja larga (palmera de interior, helecho): lámina de 1 m que nace en el origen, sube y se dobla hacia +z; con nervio. */
 export function frondGeo(droop = 0.9, w = 0.16): THREE.BufferGeometry {
   const n = 8, pos: number[] = [], idx: number[] = [];

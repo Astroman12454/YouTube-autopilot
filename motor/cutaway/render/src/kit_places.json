@@ -77736,17 +77736,19 @@
         "pose": "point",
         "mood": "happy",
         "talk": true,
-        "y": -0.32
+        "y": -0.32,
+        "seat": true
        },
        {
         "t": "m0",
         "pose": "laugh",
         "mood": "happy",
         "talk": true,
-        "y": -0.32
+        "y": -0.32,
+        "seat": true
        }
       ],
-      "legs": false
+      "seat": true
      }
     ],
     [
@@ -77757,11 +77759,11 @@
      {
       "who": "hero",
       "keep": true,
-      "y": -0.32,
-      "legs": false,
+      "y": -0.02,
       "pose": "stand",
       "mood": "bored",
-      "prop": "popcorn"
+      "prop": "popcorn",
+      "seat": true
      }
     ],
     [
@@ -77947,16 +77949,17 @@
       "dress": {
        "hood": "#1d2438"
       },
-      "y": -0.32,
-      "legs": false,
+      "y": -0.02,
       "seq": [
        {
         "t": 0,
         "pose": "drink",
         "mood": "love",
-        "prop": "cocktail"
+        "prop": "cocktail",
+        "seat": true
        }
-      ]
+      ],
+      "seat": true
      }
     ],
     [
@@ -77967,20 +77970,22 @@
      {
       "who": "hero",
       "keep": true,
-      "y": -0.32,
-      "legs": false,
+      "y": -0.02,
       "seq": [
        {
         "t": 0,
         "pose": "stand",
-        "mood": "confused"
+        "mood": "confused",
+        "seat": true
        },
        {
         "t": 0.7,
         "pose": "recoil",
-        "mood": "shock"
+        "mood": "shock",
+        "seat": true
        }
-      ]
+      ],
+      "seat": true
      }
     ],
     [
@@ -77991,10 +77996,10 @@
      {
       "who": "sister",
       "keep": true,
-      "y": -0.32,
-      "legs": false,
+      "y": -0.02,
       "pose": "stand",
-      "mood": "scared"
+      "mood": "scared",
+      "seat": true
      }
     ],
     [
@@ -256733,13 +256738,14 @@
        {
         "t": 0,
         "pose": "scream",
-        "mood": "bored"
+        "mood": "bored",
+        "seat": true
        }
       ],
       "hat": "party",
       "state": "drunk",
-      "legs": false,
-      "y": 0.1
+      "y": 0.0,
+      "seat": true
      }
     ],
     [
@@ -256755,13 +256761,14 @@
        {
         "t": 0,
         "pose": "scream",
-        "mood": "bored"
+        "mood": "bored",
+        "seat": true
        }
       ],
       "hat": "party",
       "state": "drunk",
-      "legs": false,
-      "y": 0.1
+      "y": 0.0,
+      "seat": true
      }
     ],
     [
@@ -256777,13 +256784,14 @@
        {
         "t": 0,
         "pose": "scream",
-        "mood": "bored"
+        "mood": "bored",
+        "seat": true
        }
       ],
       "hat": "party",
       "state": "drunk",
-      "legs": false,
-      "y": 0.1
+      "y": 0.0,
+      "seat": true
      }
     ],
     [

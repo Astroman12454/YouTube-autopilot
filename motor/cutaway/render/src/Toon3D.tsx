@@ -50,7 +50,7 @@ import { perform, blended, flatPush, liveCamera, JUMP_H } from "./Body"; import 
 import { carryClear, ownPlace } from "./Carry"; import { cycleOf, gaitLegs as gait, stepOf, RUN_K, STOP_RUN, STOP_WALK, WALK_K, solesOf, type Step } from "./Gait";
 import { sameHeight } from "./FloorCheck";
 import { buildPet, type PetSpec } from "./Pets";
-import { cloudShape, leafShape, bloomGeo, firTier, grassTuft, rockGeo } from "./FxShapes"; import { leafBall } from "./Garden";
+import { cloudShape, leafShape, bloomGeo, firTier, grassTuft, rockGeo } from "./FxShapes"; import { leafBall, poplarTop } from "./Garden";
 import { BACK, backTimes, boxOf, canHoldBoth, fromBack, holdBoth, liftBoth, padAtRest, pullFromBack, restHeight, writeOn } from "./Hold2"; import { eatFrom, eatWay } from "./Eating"; import { DISHES } from "./FoodPlates"; import { type Thing, type ThingName, THINGS } from "./HandThings";
 import { planeSeat } from "./Pieces6";
 import { dressFig, FIG_LIVE, figSpec, figState, type FigInfo } from "./FigureCast";
@@ -199,12 +199,12 @@ class Kit {
     const br = this.cyl(0.05, 0.08, 0.6, 0x7a4e2c, 0.2, 1.05, 0, g, 8); br.rotation.z = -0.7;
     const top = this.group(0, 1.2, 0, g);
     if (i % 3 === 2) {   // álamo alto y estrecho
-      this.mesh(new THREE.SphereGeometry(0.55, 18, 14), c, 0, 0.95, 0, 0.035, top).scale.set(1, 1.9, 1);
-      this.mesh(new THREE.SphereGeometry(0.4, 16, 12), light, 0.12, 1.5, 0.18, 0.03, top).scale.set(1, 1.4, 1);
+      if (has("clean_frame")) poplarTop(this, top, c, Math.abs(Math.round(i))); else { this.mesh(new THREE.SphereGeometry(0.55, 18, 14), c, 0, 0.95, 0, 0.035, top).scale.set(1, 1.9, 1);
+      this.mesh(new THREE.SphereGeometry(0.4, 16, 12), light, 0.12, 1.5, 0.18, 0.03, top).scale.set(1, 1.4, 1); }
     } else {             // copa redonda en racimos: abajo más oscura, arriba con brillo
       // copa festoneada (24-12-2026, repaso entero del motor: los árboles eran globos lisos): tres masas de hojas, la luz arriba
       const j = Math.abs(Math.round(i)); this.mesh(leafShape(j, 12), dark, 0.02, 0.38, -0.14, 0.02, top).scale.setScalar(1.78);
-      this.mesh(leafShape(j + 2, 10), c, -0.12, 0.68, 0.14, 0, top).scale.setScalar(1.4); this.mesh(leafShape(j + 4, 8), light, 0.16, 1.04, 0.3, 0, top).scale.setScalar(0.86);
+      this.mesh(leafShape(j + 2, has("clean_frame") ? 12 : 10), c, -0.12, 0.68, 0.14, 0, top).scale.setScalar(1.4); this.mesh(leafShape(j + 4, has("clean_frame") ? 13 : 8), light, 0.16, 1.04, 0.3, 0, top).scale.setScalar(0.86);
       if (j % 5 === 3) [[-0.5, 0.35, 0.62], [0.36, 0.3, 0.72], [0.62, 0.72, 0.45], [-0.2, 0.86, 0.72]].forEach(([ax, ay, az]) => this.ball(0.085, 0xd6262e, ax, ay, az, top));   // manzano
     }
     this.ups.push((t) => { top.rotation.z = 0.04 * Math.sin(t * 1.4 + i); top.rotation.x = 0.02 * Math.sin(t * 1.1 + i); });
@@ -236,7 +236,7 @@ class Kit {
   }
   bush(x: number, z: number, s = 1, c = 0x3f9a44, i = 0) {
     const g = this.group(x, 0, z); g.scale.setScalar(s); g.userData.kind = "plant";
-    const j = Math.abs(Math.round(i)); this.mesh(leafShape(j + 1, 10), shade(c, 0.85), 0, 0.27, -0.04, 0.02, g).scale.set(1.2, 0.97, 0.95);   /* hasta el suelo: quedaba a 10 cm */   // mata festoneada (24-12-2026)
+    const j = Math.abs(Math.round(i)); this.mesh(leafShape(j + 1, has("clean_frame") ? 12 : 10), shade(c, 0.85), 0, 0.27, -0.04, 0.02, g).scale.set(1.2, 0.97, 0.95);   /* hasta el suelo: quedaba a 10 cm */   // mata festoneada (24-12-2026)
     this.mesh(leafShape(j + 3, 9), c, 0.06, 0.4, 0.16, 0, g).scale.set(0.92, 0.72, 0.8); this.mesh(leafShape(j + 5, 7), shade(c, 1.14), -0.04, 0.58, 0.24, 0, g).scale.set(0.52, 0.42, 0.5);
     if (i % 2) { const q = (((i >> 1) % 3) + 3) % 3, fc = [0xff6a8a, 0xffffff, 0xffd23a][q]; [[-0.36, 0.42, 0.46, 0.15], [0.33, 0.36, 0.5, 0.16], [-0.06, 0.52, 0.56, 0.17], [0.16, 0.66, 0.44, 0.13], [-0.22, 0.7, 0.36, 0.12]].forEach(([fx, fy, fz, r], j) => { const f = this.group(fx, fy, fz, g); f.rotation.set(-0.3, fx * 0.9, j); f.scale.setScalar(r); this.mesh(bloomGeo(), fc, 0, 0, 0, 0.09, f); this.ball(0.17, q === 2 ? 0xe8862a : 0xffb62a, 0, 0, 0.12, f).scale.z = 0.6; }); }   // flores de verdad (25-12-2026; eran tres bolitas)
     return g;
