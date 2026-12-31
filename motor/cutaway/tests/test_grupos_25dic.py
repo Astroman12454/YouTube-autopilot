@@ -19,10 +19,10 @@ def _node(code: str, extra: str = "") -> dict:
     if not (RENDER / "node_modules/esbuild").exists():
         pytest.skip("sin dependencias del render")      # en ORYNAX el paso del motor corre sin ellas
     head = """
-import { build } from "esbuild"; import path from "node:path"; import { mkdtempSync } from "node:fs"; import os from "node:os"; import { pathToFileURL } from "node:url";
+import { build } from "esbuild"; import path from "node:path"; import { mkdtempSync, rmSync } from "node:fs"; import os from "node:os"; import { pathToFileURL } from "node:url";
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "getImageData" ? (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : /Gradient$/.test(String(k)) ? () => ({ addColorStop() {} }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
-const out = path.join(mkdtempSync(path.join(os.tmpdir(), "grupos-")), "s.mjs");
+const dirT = mkdtempSync(path.join(os.tmpdir(), "grupos-")), out = path.join(dirT, "s.mjs"); process.on("exit", () => rmSync(dirT, { recursive: true, force: true }));
 await build({ stdin: { contents: 'export {__rigTest as R} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export {cloneRig} from "./CelFx"; export * as F from "./Framing"; export * as WL from "./WallLife"; export * as NM from "./Named"; export * as CT from "./Cartoon"; export * as SH from "./Shops"; export {PROPS as PIECES} from "./KitSets"; export * as THREE from "three";', resolveDir: "src" }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const MOD = await import(pathToFileURL(out).href), { R, F, WL, NM, CT, SH, PIECES, setUpgrades, cloneRig, THREE } = MOD; setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look"]);

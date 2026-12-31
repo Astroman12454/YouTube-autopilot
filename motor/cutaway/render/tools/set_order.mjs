@@ -3,13 +3,12 @@
 // Uso: node tools/set_order.mjs [toon_a,toon_b,…]  → construye los sitios en orden y al revés y compara todas sus piezas. Sale con 1 si difieren.
 import { build } from "esbuild";
 import path from "node:path";
-import { mkdtempSync } from "node:fs";
-import os from "node:os";
+import { tmpDir } from "./tmpdir.mjs";
 import { pathToFileURL, fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
-const out = path.join(mkdtempSync(path.join(os.tmpdir(), "orden-")), "s.mjs");
+const out = path.join(tmpDir("orden-"), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest, initPhysics} from "./Toon3D"; export {setUpgrades} from "./upgrades";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", jsx: "automatic",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const { __rigTest: R, initPhysics, setUpgrades } = await import(pathToFileURL(out).href);

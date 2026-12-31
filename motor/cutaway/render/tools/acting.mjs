@@ -2,13 +2,12 @@
 // espere con los dos brazos colgando iguales. Uso: node tools/acting.mjs → JSON { variants, bad: [...] }
 import { build } from "esbuild";
 import path from "node:path";
-import { mkdtempSync } from "node:fs";
-import os from "node:os";
+import { tmpDir } from "./tmpdir.mjs";
 import { pathToFileURL, fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : k === "getImageData" ? (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
-const out = path.join(mkdtempSync(path.join(os.tmpdir(), "acting-")), "s.mjs");
+const out = path.join(tmpDir("acting-"), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest} from "./Toon3D"; export {VARIANTS, MOOD_STANCES, variantOf, STANCE_S} from "./Attitudes"; export {HANDS} from "./Limbs"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".json": "json" } });
 const M = await import(pathToFileURL(out).href), { __rigTest: R, VARIANTS, MOOD_STANCES, STANCE_S, HANDS, setUpgrades, THREE } = M;
 setUpgrades(["clay_depth", "tight_frame", "hero_body", "body_v2", "cast_v2", "cel_look", "clean_frame"]);

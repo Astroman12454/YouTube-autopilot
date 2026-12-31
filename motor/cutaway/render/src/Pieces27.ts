@@ -10,6 +10,7 @@ import { rod, tint } from "./Pieces7";
 import { inked } from "./Props28";
 import { has } from "./upgrades";
 import { inView } from "./View";
+import { repaintable } from "./Sharp";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -17,7 +18,7 @@ const PI = Math.PI, INK = 0x1d1d22, WHITE = 0xffffff;
 const cl = (v: number) => Math.min(1, Math.max(0, v)), sm = (v: number) => { const u = cl(v); return u * u * (3 - 2 * u); };
 const SKIN = [0xf0c0a0, 0xc88a62, 0x8a5a3c, 0xf6d2b4, 0xa87048, 0xe0a880], TOPS = [0xd9553f, 0x3f7fd0, 0xffd23a, 0x4fae4a, 0x8a5cd6, 0xff8fc0, 0xffffff, 0x2aa8a0], HAIR = [0x2a1a10, 0x6a4022, 0xd8b060, 0x1d1414, 0x9a4a22, 0xbfc4cc];
 const TEX = new Map<string, THREE.CanvasTexture>();
-function tex(name: string, w: number, h: number, draw: (c: CanvasRenderingContext2D, w: number, h: number) => void) { let t = TEX.get(name); if (!t) { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; draw(cv.getContext("2d")!, w, h); t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; TEX.set(name, t); } return t; }
+function tex(name: string, w: number, h: number, draw: (c: CanvasRenderingContext2D, w: number, h: number) => void) { let t = TEX.get(name); if (!t) { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; draw(cv.getContext("2d")!, w, h); t = repaintable(new THREE.CanvasTexture(cv), w, h, (c) => draw(c, w, h)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; TEX.set(name, t); } return t; }
 const plane = (g: O, w: number, h: number, map: THREE.Texture, x: number, y: number, z: number, clear = false) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map, transparent: clear, alphaTest: clear ? 0.4 : 0 })); m.position.set(x, y, z); g.add(m); m.userData.noInk = true; return m; };
 
 /** Una persona a la carrera (pies en y 0, mira a +z): zancada, brazos arriba o al compás, cara de susto. */

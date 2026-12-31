@@ -217,6 +217,7 @@ function sideGround(A: O, k: O, stand: number, seed: number, kind: SurfaceKind) 
  *  hojas en la hierba; huellas y conchas en la arena; pisadas en la nieve; rozaduras y un charco de luz en un interior.
  *  Sutil (no compite con el personaje) y plana (no tapa nada). Determinista por sitio. */
 export type SurfaceKind = "moon" | "roof" | "paved" | "path" | "grass" | "sand" | "snow" | "dirt" | "court" | "floor" | "none";
+const dyed = (c: number) => { const q = [(c >> 16) & 255, (c >> 8) & 255, c & 255]; return (Math.max(...q) - Math.min(...q)) / 255; };
 export function surfaceOf(text: string, indoor: boolean, ground?: number, floor?: number): SurfaceKind {
   if (/openocean|oceanrace|oceanlose/i.test(text)) return "none";   // en alta mar no hay alcantarillas ni grietas (24-12-2026)
   if (/surface of the moon|lunar (surface|base|lander)|^(toon_)?moon(?![a-z])|walk(ing|s)? on the moon|\bmoon base\b/i.test(text)) return "moon";   // en la Luna no hay alcantarillas ni rayas pintadas. Solo en la de verdad: «con una pata en la luna» llenó de cráteres una azotea (25-12-2026)
@@ -226,6 +227,7 @@ export function surfaceOf(text: string, indoor: boolean, ground?: number, floor?
   if (/basketball|tennis|volleyball|promgym|prom in the gym/i.test(text) && !/polling|\bbeach\b/i.test(text)) return "court";   // 25-12-2026: un gimnasio de pesas no tiene rayas de cancha
   if (indoor) return "floor";
   const g = groundKind(floor ?? ground ?? 0x7cc95a);
+  if (g === "paved" && dyed(floor ?? ground ?? 0) > 0.2) return "none";   // un suelo azul, granate o morado no es asfalto: es el mar, el cielo, un plató o un ataúd (31-12-2026: al mar le salía una raya amarilla de carretera)
   if (g === "sand" && !/beach|sea|coast|island|ocean|shore|lake|pool|spring/i.test(text)) return "dirt";   // arena de rodeo o desierto: sin conchas
   if (g === "paved" && /yard|porch|lawn|garden|patio|villa|pool|zoo|market|square|plaza|\bpark\b|fair|boardwalk|harbor|wedding|castle|temple|cemetery|great ?wall/i.test(text) && !/junk|ship|rail|lumber|parking/i.test(text)) return "path";   // paseos y caminos de casa: ni alcantarilla ni rayas de aparcamiento
   return g;

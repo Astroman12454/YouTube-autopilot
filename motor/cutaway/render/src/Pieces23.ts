@@ -12,6 +12,7 @@ import { halo, knock } from "./Pieces14";
 import { flat } from "./Pieces15";
 import { drawn, inked } from "./Props28";
 import { WALL } from "./WallHand";
+import { repaintable } from "./Sharp";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -21,7 +22,7 @@ const PI = Math.PI, INK = 0x1d1d22, GOLD = 0xe8b83a, STEEL = 0xb9c3d0;
 /** Un dibujo colgado, con los puntos que pide su tamaño (los de tres metros salían blandos con el lienzo de siempre). */
 function hung(g: O, w: number, h: number, x: number, y: number, z: number, draw: (c: C, W: number, H: number) => void) {
   const cv = document.createElement("canvas"); cv.width = Math.round(Math.min(1024, Math.max(256, w * 260))); const W = cv.width, H = (cv.height = Math.round((W * h) / w)); fine(cv); draw(cv.getContext("2d")!, W, H);
-  const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map, toneMapped: false, transparent: true, depthWrite: false })); m.position.set(x, y, z); m.userData.noInk = true; m.renderOrder = 1; g.add(m); return m;
+  const map = repaintable(new THREE.CanvasTexture(cv), W, H, (c) => draw(c, W, H)); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map, toneMapped: false, transparent: true, depthWrite: false })); m.position.set(x, y, z); m.userData.noInk = true; m.renderOrder = 1; g.add(m); return m;
 }
 /** LO QUE CUELGA DE LA PARED (o del techo): `items` = [[qué (WALL), x, y del centro, ancho, alto, giro, opciones]…]. Las plantas, bombillas y globos se mecen un pelo. */
 export function wallHand(k: O, g: O, o: O) {

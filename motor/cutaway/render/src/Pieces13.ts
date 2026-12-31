@@ -13,6 +13,7 @@ import { reachIn } from "./Pieces12";
 import { drawn, inked } from "./Props28";
 import { CAP_COIN, CAP_COIN_R, coin, spade } from "./Props30";
 import { acts, still } from "./Beast";
+import { repaintable } from "./Sharp";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -146,7 +147,8 @@ export function shovelStand(k: O, g: O, o: O) {
 /** Un tramo de la Tierra en corte, dibujado: capas con lo suyo (raíces, gusanos, tuberías, huesos, gemas, el núcleo). Se repite en vertical. */
 const EARTH = new Map<string, THREE.CanvasTexture>();
 function earthTex(kind: string): THREE.CanvasTexture {
-  const hit = EARTH.get(kind); if (hit) return hit; const W = 1024, H = 1536, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d")!, core = kind === "core", rock = kind === "rock", P = core ? ["#e8541e", "#f2762a", "#d8401a", "#f79a34"] : rock ? ["#6a5a72", "#7a6a80", "#5a4c64", "#84748a"] : ["#96603a", "#84502e", "#a46c44", "#764628"];
+  const hit = EARTH.get(kind); if (hit) return hit; const W = 1024, H = 1536, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const core = kind === "core", rock = kind === "rock", P = core ? ["#e8541e", "#f2762a", "#d8401a", "#f79a34"] : rock ? ["#6a5a72", "#7a6a80", "#5a4c64", "#84748a"] : ["#96603a", "#84502e", "#a46c44", "#764628"];
+  const paint = (c: CanvasRenderingContext2D) => {
   const w = (x: number, y0: number, s: number) => y0 + 20 * Math.sin((x / W) * PI * 4 + s) + 9 * Math.sin((x / W) * PI * 10 + s * 2); for (let i = 0; i < 6; i++) { c.fillStyle = P[i % 4]; const y = (i / 6) * H; c.beginPath(); c.moveTo(0, w(0, y, i)); for (let x = 0; x <= W; x += 16) c.lineTo(x, w(x, y, i)); c.lineTo(W, y + H / 6 + 60); c.lineTo(0, y + H / 6 + 60); c.fill(); if (!i) { c.fillRect(0, 0, W, 40); } }
   c.fillStyle = P[1]; c.fillRect(0, H - 34, W, 34); c.lineCap = c.lineJoin = "round"; const st = (col: string, lw: number) => { c.strokeStyle = col; c.lineWidth = lw; }, L = core ? "#ffd23a" : rock ? "#4a3e54" : "#5e361e";
   for (let i = 0; i < 46; i++) { const x = rnd(i + 3) * W, y = 40 + rnd(i + 80) * (H - 90), r = 7 + 17 * rnd(i + 9); c.fillStyle = i % 3 ? (core ? "#ffb63e" : rock ? "#94859c" : "#b98a5e") : L; c.beginPath(); c.ellipse(x, y, r * 1.25, r * 0.85, rnd(i) * 3, 0, PI * 2); c.fill(); }
@@ -156,7 +158,8 @@ function earthTex(kind: string): THREE.CanvasTexture {
   else if (rock) { bone(170, 260, 0.5, 1.2); bone(860, 980, -0.6, 1.1); gem(860, 330, "#5ad0ff", "#d6f4ff", 1.5); gem(150, 760, "#ff5a8a", "#ffd0de", 1.35); gem(910, 1330, "#7af08a", "#dcffe0", 1.4); gem(230, 1290, "#c07aff", "#ecd6ff", 1.5); const X = 200, Y = 1040; st("#fbf3dc", 15); for (let q = 0; q < 1; q += 0.02) { const a = q * PI * 5, r = 66 * (1 - q * 0.86); if (!q) { c.beginPath(); c.moveTo(X + r, Y); } else c.lineTo(X + r * Math.cos(a), Y + r * Math.sin(a)); } c.stroke();   /* caracola fósil */
     st("#fbf3dc", 11); c.beginPath(); c.moveTo(760, 640); c.lineTo(950, 640); c.stroke(); for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(780 + i * 26, 610 + i * 3); c.lineTo(790 + i * 26, 672 - i * 3); c.stroke(); } c.fillStyle = "#fbf3dc"; c.beginPath(); c.ellipse(750, 640, 34, 26, 0, 0, PI * 2); c.fill(); c.fillStyle = "#4a3e54"; c.beginPath(); c.arc(740, 634, 7, 0, PI * 2); c.fill(); }
   else { st("#d8c08a", 11); [[90, 60], [180, 30], [880, 50], [960, 20]].forEach(([x, y]) => { c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 40, y + 90, x - 10, y + 170); c.quadraticCurveTo(x - 40, y + 210, x + 20, y + 250); c.stroke(); }); st("#3f4a5a", 58); c.beginPath(); c.moveTo(-20, 640); c.lineTo(330, 640); c.stroke(); st("#9aa6b8", 40); c.beginPath(); c.moveTo(-20, 640); c.lineTo(330, 640); c.stroke(); st("#dfe6ef", 9); c.beginPath(); c.moveTo(0, 628); c.lineTo(310, 628); c.stroke(); c.fillStyle = "#3f4a5a"; c.fillRect(300, 602, 42, 76); st("#f08aa0", 24); [[830, 470], [120, 1010], [900, 1240]].forEach(([x, y]) => { c.beginPath(); c.moveTo(x - 60, y + 14); c.quadraticCurveTo(x - 25, y - 34, x + 5, y + 4); c.quadraticCurveTo(x + 30, y + 40, x + 62, y - 8); c.stroke(); c.fillStyle = "#2a1a1a"; c.beginPath(); c.arc(x + 58, y - 10, 5, 0, PI * 2); c.fill(); }); bone(870, 860, 0.7, 1); bone(200, 1330, -0.4, 1.1); }
-  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.wrapS = t.wrapT = THREE.RepeatWrapping; EARTH.set(kind, t); return t;
+  }; paint(cv.getContext("2d")!);
+  const t = repaintable(new THREE.CanvasTexture(cv), W, H, paint); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.wrapS = t.wrapT = THREE.RepeatWrapping; EARTH.set(kind, t); return t;
 }
 /** EL POZO: la Tierra en corte y él dentro, que baja (o sube, con `v` negativa) mientras las capas pasan. `kind`: dirt, rock o core (el núcleo, que brilla y lleva su cartel). `top`: empieza en la superficie, a esos
  *  metros de sus pies, con la hierba, el cielo y el parquímetro que se van quedando arriba. */

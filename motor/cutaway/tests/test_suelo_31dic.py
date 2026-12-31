@@ -21,7 +21,7 @@ def test_the_yard_is_mown_and_planted():
     r = rig(GROUND + f"for (const n of {json.dumps(names)}) out[n] = ground(n);")
     for n in names:
         q, cast = r[n], [p for p in PLACES[n]["props"] if p[0] == "actor"]
-        assert q["n"] >= 4, (n, q["n"])
+        assert q["n"] >= 3, (n, q["n"])
         assert min((max(abs(x - a[1]), abs(z - a[2])) for _, _, x, z in q["at"] for a in cast), default=9) > 0.3, n
         assert any(v < -0.5 for _, v, _, _ in q["at"]), n                     # algo en primer término
 

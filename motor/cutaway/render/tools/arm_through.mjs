@@ -1,9 +1,9 @@
 // ¿Se le meten los brazos en el cuerpo? En Node, sin navegador: todas las poses, varios momentos y las entradas desde otro gesto. Mira los puntos de la malla del brazo y de la mano contra la ropa de verdad.
 // Uso: node tools/arm_through.mjs [earl|rocco|gary|mom|…] [--raw] [--all]. --raw = sin el arreglo (Clear.ts). Sale: qué parte del brazo está a más de 2 cm por dentro.
-import { build } from "esbuild"; import path from "node:path"; import { mkdtempSync } from "node:fs"; import os from "node:os"; import { pathToFileURL, fileURLToPath } from "node:url";
+import { build } from "esbuild"; import path from "node:path"; import { tmpDir } from "./tmpdir.mjs"; import { pathToFileURL, fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url)), ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : k === "getImageData" ? (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
-const out = path.join(mkdtempSync(path.join(os.tmpdir(), "arm-")), "s.mjs");
+const out = path.join(tmpDir("arm-"), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest, uprightProps} from "./Toon3D"; export {clearArms, lastArms} from "./Clear"; export {setUpgrades, UPGRADES} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".json": "json" }, banner: { js: 'import {createRequire} from "node:module"; const require = createRequire(import.meta.url);' } });
 const { __rigTest: R, uprightProps, clearArms, lastArms, setUpgrades, UPGRADES, THREE } = await import(pathToFileURL(out).href); setUpgrades(UPGRADES.filter((u) => u !== "cine_look"));
 const who = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : "earl", raw = process.argv.includes("--raw"), k = new R.Kit(), e = who === "earl" ? R.buildEarl3D(k) : who === "rocco" ? R.buildRocco3D(k) : who === "gary" ? R.buildGary3D(k) : R.buildFamily3D(k, who);

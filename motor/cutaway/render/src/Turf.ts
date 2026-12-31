@@ -13,6 +13,7 @@ import { bloom, bladeGeo } from "./Garden";
 import { groundMaterial } from "./Ground";
 import { PLACE } from "./Rise";
 import { VIEW, seen } from "./View";
+import { water } from "./Water";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -33,7 +34,9 @@ const WEED = 0x7fa05a, LEAF = [0xd98a3a, 0xc8602c, 0xe0b04a];
 
 export function dressGround(k: O, p: O, made: { pr: unknown; objs: O[] }[]): number {
   if (p.indoor || p.turf === false || !p.floor || !VIEW.on || !VIEW.at.length || !k.s?.children || VIEW.at.some((v) => Math.abs(v.pitch) > 0.9)) return 0;
-  const text = `${p.name} ${p.desc ?? ""}`, col = parseInt(String(p.floor).slice(1), 16), kind = surfaceOf(text, false, undefined, col); if (NOT.test(text) || made.some((m) => /shaft|core|cave|tunnel|_rays|sunburst|burst_|undersea|space|globe|_world|_cell|bunk|_hall$|^hall_|bullet_train|_bar$|balcony|plane_door|glass_doors|laser|car_side|cockpit|speed_road|elevator|aisle|_room|_inside/.test(String((m.pr as any[])[0]))) || !["grass", "paved", "path", "dirt", "sand", "snow"].includes(kind) || (kind === "paved" || kind === "path") && dye(col) > 0.2) return 0;   // un suelo morado o azul no es una acera: es un fondo
+  const text = `${p.name} ${p.desc ?? ""}`, col = parseInt(String(p.floor).slice(1), 16), kind = surfaceOf(text, false, undefined, col);
+  // MAR ADENTRO: con olas detrás y el suelo azul, lo de delante también es agua (era una losa lisa que cortaba la última ola con una raya)
+  { const seas = made.filter((m) => String((m.pr as any[])[0]) === "wave_sea").flatMap((m) => m.objs), h = new THREE.Color(col).getHSL({ h: 0, s: 0, l: 0 }); if (seas.length && h.h > 0.5 && h.h < 0.65 && h.s > 0.3) { const v = VIEW.at[0]; water(k, v.x, 0, 120, 60, col, false, { z: v.z + v.d, from: Math.max(2.6, v.d * 0.72) }); k.s.userData.foreDone = true; /* ni raya de carretera ni pisadas encima del agua */ seas.forEach((g) => g.userData.meets?.("#" + new THREE.Color(col).getHexString())); return 1; } } if (NOT.test(text) || made.some((m) => /shaft|core|cave|tunnel|_rays|sunburst|burst_|undersea|space|globe|_world|_cell|bunk|_hall$|^hall_|bullet_train|_bar$|balcony|plane_door|glass_doors|laser|car_side|cockpit|speed_road|elevator|aisle|_room|_inside/.test(String((m.pr as any[])[0]))) || !["grass", "paved", "path", "dirt", "sand", "snow"].includes(kind) || (kind === "paved" || kind === "path") && dye(col) > 0.2) return 0;   // un suelo morado o azul no es una acera: es un fondo
   const slab = (k.s.children as O[]).find((q) => q.isMesh && q.userData.plane && q.userData.ground === undefined && Math.abs(q.position.y - 0.008) < 1e-4) as unknown as THREE.Mesh | undefined; if (!slab || !slab.visible) return 0;
   const raw = (slab.material as O).userData?.street ?? col, C: number = (slab.material as O).map ? raw : (slab.material as O).color?.getHex?.() ?? raw, S = hash(String(p.name)) % 9973, R = (i: number) => rnd(S + i * 7.13), cam = VIEW.at[0], tall = (far: number) => 2 * far * Math.tan((VIEW.fov * Math.PI) / 360);
   const mown = kind === "grass" && (MOWN.test(text) || made.some((m) => /house|cottage|porch|mailbox|picket/.test(String((m.pr as any[])[0])))) && !WILD.test(text); if (kind === "grass") { const g = slab.geometry as THREE.PlaneGeometry, w = g.parameters?.width ?? 90, d = g.parameters?.height ?? 60, m = (slab.material as O).isMeshStandardMaterial ? groundMaterial(slab.material as THREE.MeshStandardMaterial, 0, raw, w, d, mown ? "lawn" : "meadow") : null; if (m) { m.color.copy((slab.material as THREE.MeshStandardMaterial).color); m.userData = { ...(slab.material as O).userData }; slab.material = m; } }

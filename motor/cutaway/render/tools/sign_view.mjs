@@ -4,14 +4,13 @@
 // Uso: node tools/sign_view.mjs [--only toon_a,toon_b] [--part 0/2] [--min 0.08] [--shots 0,2] [--leer] [--json salida.json]
 import { build } from "esbuild";
 import path from "node:path";
-import { mkdtempSync, writeFileSync } from "node:fs";
-import os from "node:os";
+import { writeFileSync } from "node:fs"; import { tmpDir } from "./tmpdir.mjs";
 import { pathToFileURL, fileURLToPath } from "node:url";
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 ? process.argv[i + 1] : d; };
 const here = path.dirname(fileURLToPath(import.meta.url)), only = arg("--only")?.split(","), part = arg("--part")?.split("/").map(Number), MIN = +arg("--min", 0.08), SHOTS = arg("--shots", "0").split(",").map(Number);
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
-const out = path.join(mkdtempSync(path.join(os.tmpdir(), "signs-")), "s.mjs");
+const out = path.join(tmpDir("signs-"), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest as R, initPhysics, TOON_SETS} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const { R, initPhysics, setUpgrades, TOON_SETS, THREE } = await import(pathToFileURL(out).href);

@@ -19,11 +19,11 @@ def rig(code: str) -> dict:
     if not (RENDER / "node_modules/esbuild").exists():
         pytest.skip("sin dependencias del render")
     p = subprocess.run(["node", "--input-type=module", "-e", """
-import { createRequire } from "node:module"; import os from "node:os"; import path from "node:path"; import { mkdtempSync, writeFileSync } from "node:fs"; import { pathToFileURL } from "node:url";
+import { createRequire } from "node:module"; import os from "node:os"; import path from "node:path"; import { mkdtempSync, rmSync, writeFileSync } from "node:fs"; import { pathToFileURL } from "node:url";
 const require = createRequire(process.cwd() + "/package.json"), { build } = require("esbuild");
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
-const file = path.join(mkdtempSync(path.join(os.tmpdir(), "rig-")), "r.mjs");
+const dirT = mkdtempSync(path.join(os.tmpdir(), "rig-")), file = path.join(dirT, "r.mjs"); process.on("exit", () => rmSync(dirT, { recursive: true, force: true }));
 await build({ stdin: { contents: 'export {__rigTest as R, initPhysics} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as Cars from "./Cars"; export * as Sky from "./ClaySky"; export {handWorld} from "./Gestures"; export {faceTurn, nearOne} from "./Toon3D"; export {takePass, hatPass, HATS} from "./Cartoon"; export {PROPS, kitPiece} from "./KitSets"; export * as Atmos from "./Atmos"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error", jsx: "automatic",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const { R, initPhysics, setUpgrades, Cars, Sky, Atmos, PROPS, kitPiece, THREE, handWorld, faceTurn, nearOne, takePass, hatPass, HATS } = await import(pathToFileURL(file).href);

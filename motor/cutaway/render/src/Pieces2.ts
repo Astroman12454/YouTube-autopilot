@@ -14,6 +14,7 @@ import { still, wild } from "./Beast";
 import { sided } from "./Pieces";
 import { pane, type Goods } from "./Shops";
 import { crown, medal, pavement, type Shop } from "./Town";
+import { repaintable } from "./Sharp";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -35,7 +36,7 @@ const flat = (k: O, g: O, pts: Rnd[], c: number, z: number, x = 0, y = 0, night?
 const tag = (A: O, k: O, g: O, text: string[], w: number, h: number, bg: string, fg: string, x: number, y: number, z: number, glow = false) => { const l = A.label(k, text, w, h, bg, fg, 0, 0, 0, 0, glow) as THREE.Mesh; l.removeFromParent(); l.position.set(x, y, z); g.add(l); return l; };
 function painted(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void): THREE.MeshStandardMaterial | null {
   if (typeof document === "undefined") return null; const cv = document.createElement("canvas"); cv.width = w; cv.height = h; fine(cv); const c = cv.getContext("2d"); if (!c) return null;
-  draw(c); const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.62 });
+  draw(c); const tex = repaintable(new THREE.CanvasTexture(cv), w, h, draw); tex.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.62 });
 }
 /** Faldón festoneado a rayas: `n` tiras que caen desde (y, z) hacia delante y acaban en onda. */
 function awning(k: O, g: O, x: number, y: number, z: number, w: number, d: number, drop: number, c: number, c2 = 0xffffff, tip = 0) {   // tip: 0 ondas, 1 picos, 2 faldón recto

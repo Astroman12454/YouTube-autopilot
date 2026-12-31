@@ -50,7 +50,7 @@ const BLADE = new Map<string, THREE.BufferGeometry>();
 /** Hoja ancha de 1 m, del tallo (0, 0) a la punta (0, 1), doblada por el nervio y caída hacia +z (`bend`). `side`: 0 la hoja entera; ±1 solo esa mitad, algo metida, para pintarla más clara. */
 export function bladeGeo(w: number, bend: number, side = 0): THREE.BufferGeometry {
   const key = [w, bend, side].join("|"), had = BLADE.get(key); if (had) return had; const n = 10, P: number[] = [], I: number[] = [], C = side ? [0, 0.84 * side] : [-1, 0, 1], m = C.length;
-  for (let i = 0; i <= n; i++) { const v = side ? 0.05 + (0.88 * i) / n : i / n, r = w * Math.pow(Math.max(0, Math.sin(Math.PI * Math.pow(v, 0.8))), 0.8), a = bend * v, y = Math.sin(a) / bend, z = (1 - Math.cos(a)) / bend; for (const q of C) P.push(q * r, y + 0.1 * Math.abs(q) * r, z - 0.32 * Math.abs(q) * r + (side ? 0.012 : 0)); }
+  for (let i = 0; i <= n; i++) { const v = side ? 0.05 + (0.88 * i) / n : i / n, r = w * Math.pow(Math.max(0, Math.sin(Math.PI * Math.pow(v, 0.8))), 0.8), a = bend * v, y = Math.sin(a) / bend, z = (1 - Math.cos(a)) / bend; for (const q of C) P.push(q * r, y + 0.1 * Math.abs(q) * r, z - 0.21 * Math.abs(q) * r + (side ? 0.012 : 0)); }
   for (let i = 0; i < n; i++) for (let j = 0; j + 1 < m; j++) { const b = i * m + j; I.push(b, b + 1, b + m, b + 1, b + m + 1, b + m); if (!side) I.push(b, b + m, b + 1, b + 1, b + m, b + m + 1); else if (side < 0) { /* misma vuelta: C va de 0 hacia fuera */ I.splice(-6, 6, b, b + m, b + 1, b + 1, b + m, b + m + 1); } }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); const N = new Float32Array(P.length); for (let i = 0; i < N.length; i += 3) { N[i + 1] = 0.35; N[i + 2] = 0.94; } g.setAttribute("normal", new THREE.BufferAttribute(N, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((P.length / 3) * 2), 2)); BLADE.set(key, g); return g;
 }
@@ -60,8 +60,15 @@ const FRONT = [[0.42, -1.7, 0.86, 0.03], [0.3, 1.78, 0.82, 0.03], [0.66, -1.16, 
 export function broadLeaves(k: O, g: O, o: { y0: number; y1: number; len?: number; c?: number; seed?: number; w?: number }): void {
   const L0 = o.len ?? 0.36, c = o.c ?? 0x3a8f55, S = o.seed ?? 0, W = o.w ?? 0.29, H = o.y1 - o.y0, flip = S % 2 ? -1 : 1, bend = 0.75;
   const leaf = (u: number, a: number, L: number, z: number, t: number, lit: number, i: number) => { const b = k.group(0.012 * Math.sin(5 * u), o.y0 + H * u, z, g) as THREE.Group; b.rotation.set(0.1, 0.22 * (rnd(S + i * 7) - 0.5), -a, "ZYX"); b.scale.setScalar(L0 * L * (0.94 + 0.12 * rnd(S + i))); k.mesh(bladeGeo(W, bend), tone(c, t), 0, 0.1, 0, 0, b); if (lit) painted(k.mesh(bladeGeo(W, bend, lit), tone(c, t * 1.28), 0, 0.1, 0, 0, b) as THREE.Mesh); };
+  const had = new Set<THREE.Object3D>(g.children as THREE.Object3D[]);
   BACK.forEach(([u, a, L], i) => leaf(u, flip * a + 0.16 * (rnd(S + i * 3) - 0.5), L, -0.1, 0.66, 0, i)); FRONT.forEach(([u, a, L, z], i) => { const q = flip * a + 0.2 * (rnd(S + i * 5 + 1) - 0.5); leaf(u, q, L, z, i % 3 === 1 ? 1.08 : 0.96, q > 0 ? -1 : 1, i + 9); });
+  (g.children as THREE.Object3D[]).filter((q) => !had.has(q)).forEach((q) => q.traverse((m) => { m.castShadow = false; })); shadowBlob(g, 0, o.y0 + 0.56 * H + 0.1, 0, L0 * 0.95, H * 0.5 + L0 * 0.55, L0 * 0.5);   // hoja a hoja, la sombra en la pared eran manchas de humedad: la de una copa entera
 }
+/** La sombra de una mata, de una pieza: un huevo que no se ve y solo la deja. */
+export function shadowBlob(g: O, x: number, y: number, z: number, rx: number, ry: number, rz: number): void {
+  const m = new THREE.Mesh(BLOB, SHADE); m.position.set(x, y, z); m.scale.set(rx, ry, rz); m.castShadow = true; m.receiveShadow = false; m.userData.noInk = m.userData.decor = m.userData.solo = true; m.name = "sombra"; g.add(m);
+}
+const BLOB = new THREE.SphereGeometry(1, 20, 14), SHADE = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
 /** COPA ALTA Y ESTRECHA (un álamo): masas de hojas de más ancha a más fina, con la luz a un lado. Era un huevo liso con otro encima. */
 export function poplarTop(k: O, g: O, c: number, i = 0): void {
   [[0, 0.42, -0.12, 1.02, 0.95, 0.76], [0.03, 1.02, -0.12, 0.98, 1.0, 0.8], [-0.02, 1.62, -0.1, 0.74, 0.86, 0.84], [-0.13, 0.5, 0.16, 0.66, 0.72, 1], [0.12, 0.98, 0.2, 0.66, 0.74, 1], [-0.06, 1.46, 0.16, 0.56, 0.72, 1.02], [0.01, 2.02, 0, 0.44, 0.64, 1.04], [0.13, 1.3, 0.34, 0.34, 0.44, 1.18], [-0.12, 0.78, 0.38, 0.32, 0.4, 1.16]].forEach(([x, y, z, w, h, t], j) => leafBall(k, 0.5, tone(c, t), x, y, z, g, i + j).scale.set(w, h, 0.8 * w));

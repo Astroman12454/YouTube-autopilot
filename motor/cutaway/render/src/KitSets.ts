@@ -12,7 +12,7 @@ import { flatSign, plainBox } from "./Framing";
 import { asSpill, spillKind } from "./Spills";
 import { padPiece } from "./CineSet";
 import { BEAT, when } from "./Beat";
-import { lookFrom } from "./View";
+import { lookFrom, VIEW } from "./View";
 import { stage, turnCamera } from "./Stage";
 import { dressGround } from "./Turf";
 import { pinChest } from "./Worn";
@@ -89,7 +89,10 @@ import { paintPlate, freshPosters } from "./Art";
 import { noise, VOICE } from "./Natural";
 import { heap } from "./Heaps";
 import { heldPaper, paperMesh, PAPERS, type Paper } from "./Papers";
+import { sceneOf } from "./Outlook";
 import { phoneInHand } from "./PhoneHand";
+import { sharpen } from "./Sharp";
+import { backdrops } from "./Tidy";
 import { still } from "./Beast";
 import { lowerSeats, seatedSteps, SEAT_ACTS } from "./SitFit"; import { already, clutch, looseIn, unheldIn } from "./Clutch"; import { armShot } from "./Gestures"; import { bendTo, senseArms, type ArmMem, type Sense } from "./Clear";
 
@@ -248,10 +251,11 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     const winX = deep ? [-2.5, 2.5] : near(has("cel_look") ? 1.28 : 1.6);   // de la pared del fondo se ven ±1,55 m con el plano lleno: a ±1,6 salía menos de media ventana
     if (glazed) winAt.push(...winX);
     const wh = p.size === "arena" ? 18 : 10;   // sala enorme: la pared del fondo llega al techo alto
+    const view = { scene: sceneOf(`${p.name} ${p.desc ?? ""}`, /office|clinic|hospital|store|shop|gym|bank|hotel|motel|station|court|school|class|lobby|\bbar\b|diner|restaurant|airport|studio|salon|police|firehouse/i.test(`${p.name} ${p.desc ?? ""}`) ? "office" : ""), seed: Math.abs(hex(p.wall, 0) * 7 + hex(p.floor, 0)) % 97 };   // qué se ve fuera: lo mismo siempre en la misma habitación
     if (glazed && winX.length) { const back = A.wallWithHoles(k, 2 * hx + 3, wh, z0, wall, winX.map((x) => [x, has("cel_look") && !deep ? 1.62 : 1.75, deep ? 1.5 : 1.3, 1.3]), undefined,
-      /\b(living ?room|bedroom|den|nursery|dining ?room|hotel|home|house|grandma|apartment|lounge)\b/i.test(p.desc ?? "") && !/office|kitchen|firehouse|white house/i.test(p.desc ?? "") ? CURTAINS[Math.abs(Math.round(hex(p.wall, 0) * 7 + hex(p.floor, 0))) % CURTAINS.length] : undefined, /christmas|snow|santa|winter/i.test(p.desc ?? ""));
+      /\b(living ?room|bedroom|den|nursery|dining ?room|hotel|home|house|grandma|apartment|lounge)\b/i.test(p.desc ?? "") && !/office|kitchen|firehouse|white house/i.test(p.desc ?? "") ? CURTAINS[Math.abs(Math.round(hex(p.wall, 0) * 7 + hex(p.floor, 0))) % CURTAINS.length] : undefined, /christmas|snow|santa|winter/i.test(p.desc ?? ""), view);
       // de noche, por la ventana se ve la noche (25-12-2026: «dark kitchen at midnight, moonlit window» con sol y césped)
-      if (has("cel_look") && /\bnight\b|midnight|moonlit|\b(1[12]|[1-5]) ?a\.?m\b/i.test(p.desc ?? "") && !p.props.some((q) => q[0] === "night_window")) winX.forEach((x) => { const g = k.group(x, 0, z0 + 0.08); g.userData.air = true; nightWindow(k, g, { hole: true, snow: /christmas|snow|santa|winter/i.test(p.desc ?? "") }); });
+      if (has("cel_look") && /\bnight\b|midnight|moonlit|\b(1[12]|[1-5]) ?a\.?m\b/i.test(p.desc ?? "") && !p.props.some((q) => q[0] === "night_window")) winX.forEach((x, i) => { const g = k.group(x, 0, z0 + 0.08); g.userData.air = true; nightWindow(k, g, { hole: true, snow: /christmas|snow|santa|winter/i.test(p.desc ?? ""), scene: view.scene, seed: view.seed + i }); });
       // 24-12-2026: las salas CON ventanas se quedaban sin acabado y su suelo llevaba la textura de la calle (tierra con manchas de dos metros, losas de hormigón con grietas)
       if (has("clay_depth") && !p.floorTex && (fl.material as O).isMeshStandardMaterial && back && (back.material as O).isMeshStandardMaterial) finishPlainRoom(back, fl, hex(p.floor, 0xd8c8a8), 2 * hx + 3, wh, floorSize[0], floorSize[1], `${p.name} ${p.desc ?? ""}`);
       else if (has("cel_look") && p.floorTex && back && (back.material as O).isMeshStandardMaterial) finishWall(back, 2 * hx + 3, wh, `${p.name} ${p.desc ?? ""}`);
@@ -340,6 +344,9 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   if (byHand && has("clean_frame") && k.s) { const keep = { ...BEAT }, say = { ...VOICE }; Object.assign(BEAT, { bt: 0.3, on: false, marks: [], open: 0 }); Object.assign(VOICE, { now: 0.3, start: 0, list: null, turns: null }); k.ups.forEach((f: (t: number) => void) => f(0.3)); standOn(k.s); underRoof(k.s); openLegs(k.s); pinChest(k.s); /* la chapa, cosida a la camisa (Worn.ts) */ Object.assign(BEAT, keep); Object.assign(VOICE, say); }   // sobre la tarima y bajo el techo del coche (Footing.ts)
   if (byHand && has("clean_frame") && k.s) { const n1 = k.ups.length; inHands(k);   // lo que alguien tiene delante, en sus manos (Clutch.ts)
     armSense(k, [...acts, ...k.ups.slice(n1)]); }
+  if (byHand && k.s && has("clean_frame")) backdrops(k.s, VIEW.at[0], !VIEW.cast.length);   // la fachada, la pared del banco o la calle, con línea de fondo y no de personaje (Tidy.ts)
+  if (p.indoor && k.s && has("clean_frame")) { const B = new A.THREE.Box3(); if (made.some((m) => m.objs.some((q: O) => { B.setFromObject(q); return !B.isEmpty() && B.max.z < z0 - 0.2 && B.max.y > 0.9 && B.min.z > -40; }))) (k.s.children as O[]).forEach((q) => { if (q.name === "cristal_day") q.visible = false; }); }   // algo de la historia, al otro lado del cristal: se tiene que ver
+  if (k.s && has("clean_frame")) sharpen(k.s);   // cada dibujo, con los puntos que ocupa en pantalla (Sharp.ts)
   if (k.s?.children) listPieces(A, k);
   if (k.s) k.s.userData.desc = p.desc ?? "";   // para lo que asoma por delante (Fore.ts)
   if (k.s && byHand) k.s.userData.guion = (JSON.stringify(p.props).match(/"[^"]*[A-Z][^"]*"/g) ?? []).join(" ").toUpperCase();   // lo que ha escrito el guion en sus carteles: eso no se quita (Words.ts)
@@ -716,7 +723,7 @@ const lean2 = (root: O, d: Figure, w: number): void => { if (w <= 0) return; con
 const nums = (o: O): O => Object.fromEntries(Object.entries(o).map(([n, v]) => [n, typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v) ? parseInt(v.slice(1), 16) : v]));
 /** Grupo de una pieza de un plano puesto a mano: no se recoloca, no choca y se dibuja como historia, no como fondo (27-12-2026). `bg: true` = decorado. */
 /** `go` [dx, dy, dz, T, desde cuándo]: la pieza se desplaza eso en T segundos (los pilotos bajan de verdad por la espuma). */
-const own = (k: O, x: number, z: number, ry: number, o: O): O => { const g = k.group(x, o.y ?? 0, z); g.rotation.y = ry; Object.assign(g.userData, { air: true, decor: true, near: !o.bg, ...(o.bg ? {} : { story: true }) }); if (o.go) { const [dx, dy, dz, T, at] = o.go as [number, number, number, number, any], y0 = o.y ?? 0; k.ups.push(() => { const v = Math.min(1, Math.max(0, (BEAT.bt - when(at, 0)) / (T || 1))), u = v * v * (3 - 2 * v); /* el mismo arranque y frenada que quien va encima (`play`) */ g.position.set(x + dx * u, y0 + dy * u, z + dz * u); }); } return g; };
+const own = (k: O, x: number, z: number, ry: number, o: O): O => { const g = k.group(x, o.y ?? 0, z); g.rotation.y = ry; Object.assign(g.userData, { air: true, decor: true, near: !o.bg, ...(o.bg ? {} : { story: true }), ...(o.story ? { tale: true } : {}) }); if (o.go) { const [dx, dy, dz, T, at] = o.go as [number, number, number, number, any], y0 = o.y ?? 0; k.ups.push(() => { const v = Math.min(1, Math.max(0, (BEAT.bt - when(at, 0)) / (T || 1))), u = v * v * (3 - 2 * v); /* el mismo arranque y frenada que quien va encima (`play`) */ g.position.set(x + dx * u, y0 + dy * u, z + dz * u); }); } return g; };
 /** Lo que sale en una foto (26-12-2026): `cast` = [[quién, dx, gesto, cara, tamaño, gorro]…] y `with` = grill | wedding | dinner. Va aplastado contra el papel. */
 function photoOf(A: O, k: O, q: O, o: O, s: number, y0: number, zMax: number): void {
   const f = k.group(0, y0, 0.05, q); f.scale.z = 0.16; void zMax; const w = String(o.with ?? "");

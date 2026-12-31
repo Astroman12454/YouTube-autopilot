@@ -12,6 +12,7 @@ import { grip } from "./Stunts";
 import { cut, rod, tint } from "./Pieces7";
 import { thing } from "./Pieces28";
 import { inked } from "./Props28";
+import { repaintable } from "./Sharp";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -54,7 +55,7 @@ const alive = (k: O, m: THREE.Object3D) => { k.ups.push((t: number) => { m.rotat
 
 // ------------------------------------------------------------------------------------------------ dibujos que se repiten: piedra, tablas
 const TEX = new Map<string, THREE.CanvasTexture>();
-function tex(name: string, w: number, h: number, draw: (c: CanvasRenderingContext2D, w: number, h: number) => void, rx = 1, ry = 1) { let t = TEX.get(name); if (!t) { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; draw(cv.getContext("2d")!, w, h); t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; TEX.set(name, t); } return t; }
+function tex(name: string, w: number, h: number, draw: (c: CanvasRenderingContext2D, w: number, h: number) => void, rx = 1, ry = 1) { let t = TEX.get(name); if (!t) { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; draw(cv.getContext("2d")!, w, h); t = repaintable(new THREE.CanvasTexture(cv), w, h, (c) => draw(c, w, h)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; TEX.set(name, t); } return t; }
 const mapped = (m: O, map: THREE.Texture) => { const q = (m.material as any).clone(); q.map = map; q.color?.set(0xffffff); q.needsUpdate = true; m.material = q; return m; };
 const stones = () => tex("piedra", 512, 256, (c, w, h) => { c.fillStyle = "#5d6679"; c.fillRect(0, 0, w, h); const pal = [STONE, "#a2aabb", "#848da2", "#98a1b4"]; [0, 1].forEach((r) => { for (let i = -1; i < 4; i++) { const x = i * 128 + (r ? 64 : 0) + 5, y = r * 128 + 5; for (const dx of [0, w]) { c.fillStyle = pal[(i + 4 + r * 2) % 4]; c.beginPath(); c.roundRect(x + dx - (dx ? w * 1 : 0), y, 118, 118, 16); c.fill(); } c.fillStyle = "rgba(255,255,255,0.22)"; c.beginPath(); c.roundRect(x + 12, y + 10, 70, 12, 6); c.fill(); } }); }, 1 / 2.4, 1);
 

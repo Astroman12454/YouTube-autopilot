@@ -151,15 +151,17 @@ const LIGHT_GLSL = `
 const HELP_GLSL = `
 	float celCut( float x, float at ) { float w = max( fwidth( x ) * 0.8, 0.004 ); return smoothstep( at - w, at + w, x ); }
 	#if defined( CEL_CAST ) || defined( CEL_EXTRA )
-	uniform sampler2D celMap; uniform mat4 celM; uniform vec3 celKey; uniform float celSize; uniform vec3 celShade; uniform vec3 celTint;
+	uniform sampler2D celMap; uniform mat4 celM; uniform vec3 celKey; uniform float celSize; uniform float celGap; uniform vec3 celShade; uniform vec3 celTint;
 	/* la sombra del personaje y el color de su luz; sin enganchar (0), los de siempre */
 	#define CEL_SHADE ( celShade + vec3( 0.56, 0.5, 0.64 ) * step( celShade.x, 0.0001 ) )
 	#define CEL_LIT ( celTint + vec3( 1. ) * step( celTint.x, 0.0001 ) )
+	/* le da la luz: no tiene nada delante, o lo tiene a más de un palmo. La sombra de una mano o de un vaso a treinta centímetros caía en medio de la barriga, suelta, y parecía una mancha en la camiseta (31-12-2026); la de la visera, la barbilla o el brazo apoyado va pegada a lo que la hace */
+	float celFree( float z, float m ) { return max( step( z, m ), step( celGap, z - m ) ); }
 	/* lo que el reparto se tapa a sí mismo, visto desde la luz de estudio: 36 lecturas en forma de tienda; al cortarla por la mitad el borde sale curvo, sin dientes de sierra */
 	float celOwn( vec3 p, vec3 n ) {
 		vec3 c = ( celM * vec4( p + n * 0.006, 1. ) ).xyz * 0.5 + 0.5; if ( celSize < 1. || c.x < 0. || c.x > 1. || c.y < 0. || c.y > 1. || c.z > 1. || c.z < 0. ) return 1.;
 		float d = 1. / celSize, s = 0.; vec2 q = c.xy * celSize - 0.5, f = fract( q ), b = ( floor( q ) + 0.5 ) * d;
-		for ( int y = - 2; y < 4; y ++ ) { float wy = 3. - abs( float( y ) - f.y ); for ( int x = - 2; x < 4; x ++ ) s += ( 3. - abs( float( x ) - f.x ) ) * wy * step( c.z, texture2D( celMap, b + vec2( float( x ), float( y ) ) * d ).x ); }
+		for ( int y = - 2; y < 4; y ++ ) { float wy = 3. - abs( float( y ) - f.y ); for ( int x = - 2; x < 4; x ++ ) s += ( 3. - abs( float( x ) - f.x ) ) * wy * celFree( c.z, texture2D( celMap, b + vec2( float( x ), float( y ) ) * d ).x ); }
 		return celCut( s / 81., 0.5 );
 	}
 	#endif
@@ -191,14 +193,14 @@ ${CINE_SET_GLSL}
 /** LA LUZ DE ESTUDIO DEL REPARTO (24-12-2026). La luz del sitio puede venir de lado o de detrás, y entonces la cara se partía en dos por la mitad, o se quedaba
  *  entera en sombra. En una serie la cara está siempre iluminada: la luz de los personajes va con la cámara, del lado del que viene el sol. Este mapa guarda
  *  qué tapa a qué DENTRO del reparto visto desde esa luz (visera, barbilla, brazos, lo que llevan en la mano); los muebles y los techos no les hacen sombra. */
-const OWN = { map: { value: null as THREE.Texture | null }, m: { value: new THREE.Matrix4() }, key: { value: new THREE.Vector3(0.5, 0.56, 0.66).normalize() }, size: { value: 0 }, shade: { value: new THREE.Vector3(0.56, 0.5, 0.64) }, tint: { value: new THREE.Vector3(1, 1, 1) } };
+const OWN = { map: { value: null as THREE.Texture | null }, m: { value: new THREE.Matrix4() }, key: { value: new THREE.Vector3(0.5, 0.56, 0.66).normalize() }, size: { value: 0 }, gap: { value: 0 }, shade: { value: new THREE.Vector3(0.56, 0.5, 0.64) }, tint: { value: new THREE.Vector3(1, 1, 1) } };
 /** LA PANTALLA EN LA CARA (25-12-2026): a oscuras y mirando el móvil, la luz le viene de abajo, azulada, y el resto se queda en penumbra. `k`: de 0 (la luz de siempre) a 1. */
 let GLOW = 0;
 export function screenGlow(k: number) { GLOW = k; OWN.shade.value.set(0.56, 0.5, 0.64).lerp(new THREE.Vector3(0.32, 0.34, 0.6), k); OWN.tint.value.set(1, 1, 1).lerp(new THREE.Vector3(0.82, 1.06, 1.36), k); }
-const wired = new WeakSet<THREE.Material>(), LIT = 9, OWN_SIZE = 1536;
+const wired = new WeakSet<THREE.Material>(), LIT = 9, OWN_SIZE = 1536; /** metros de aire a partir de los que lo de delante ya no hace sombra */ const OWN_GAP = 0.19;
 /** Engancha el mapa a un material del reparto (una vez): los valores son compartidos, cambian para todos a la vez. */
 function wireLight(m: THREE.Material) { if (wired.has(m)) return; wired.add(m); const before = m.onBeforeCompile, own = Object.prototype.hasOwnProperty.call(m, "customProgramCacheKey") ? m.customProgramCacheKey.bind(m) : null, text = before.toString();
-  m.onBeforeCompile = (sh, r) => { before.call(m, sh, r); sh.uniforms.celMap = OWN.map; sh.uniforms.celM = OWN.m; sh.uniforms.celKey = OWN.key; sh.uniforms.celSize = OWN.size; sh.uniforms.celShade = OWN.shade; sh.uniforms.celTint = OWN.tint; if (has("cine_look")) { sh.vertexShader = cineVertex(sh.vertexShader); sh.fragmentShader = cineFragment(sh.fragmentShader); sh.uniforms.cineT = CINE_T; sh.uniforms.cineDay = CINE_DAY; sh.uniforms.cineTint = CINE_TINT; } };
+  m.onBeforeCompile = (sh, r) => { before.call(m, sh, r); sh.uniforms.celMap = OWN.map; sh.uniforms.celM = OWN.m; sh.uniforms.celKey = OWN.key; sh.uniforms.celSize = OWN.size; sh.uniforms.celGap = OWN.gap; sh.uniforms.celShade = OWN.shade; sh.uniforms.celTint = OWN.tint; if (has("cine_look")) { sh.vertexShader = cineVertex(sh.vertexShader); sh.fragmentShader = cineFragment(sh.fragmentShader); sh.uniforms.cineT = CINE_T; sh.uniforms.cineDay = CINE_DAY; sh.uniforms.cineTint = CINE_TINT; } };
   m.customProgramCacheKey = () => `cel|${own ? own() : text}`; m.needsUpdate = true; }
 
 const tiny = (m: THREE.Mesh) => { const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const r = g.boundingSphere?.radius ?? 1; return r > 0 && r * m.matrixWorld.getMaxScaleOnAxis() < 0.034; };
@@ -223,7 +225,7 @@ export function castLight(r: THREE.WebGLRenderer, s: THREE.Scene, c: THREE.Camer
   if (!studioRt) { studioRt = new THREE.WebGLRenderTarget(OWN_SIZE, OWN_SIZE, { format: THREE.RedFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthTexture: new THREE.DepthTexture(OWN_SIZE, OWN_SIZE, THREE.UnsignedIntType) }); }
   const bg = s.background, fog = s.fog, over = s.overrideMaterial, on = r.shadowMap.enabled, rt = r.getRenderTarget(); s.background = null; s.fog = null; s.overrideMaterial = studioMat; r.shadowMap.enabled = false;
   try { r.setRenderTarget(studioRt); r.clear(); r.render(s, studioCam); } finally { s.background = bg; s.fog = fog; s.overrideMaterial = over; r.shadowMap.enabled = on; r.setRenderTarget(rt); }
-  OWN.map.value = studioRt.depthTexture; OWN.size.value = OWN_SIZE; OWN.m.value.multiplyMatrices(studioCam.projectionMatrix, toLight).multiply(c.matrixWorld);
+  OWN.map.value = studioRt.depthTexture; OWN.size.value = OWN_SIZE; OWN.gap.value = OWN_GAP / Math.max(0.1, studioCam.far - studioCam.near); OWN.m.value.multiplyMatrices(studioCam.projectionMatrix, toLight).multiply(c.matrixWorld);
 }
 
 const thins = new WeakMap<object, Map<THREE.Material, THREE.Material>>(), thinOf = (c: Map<THREE.Material, THREE.Material>) => thins.get(c) ?? (thins.set(c, new Map()), thins.get(c)!);
@@ -301,23 +303,25 @@ export function celLines(w: number, h: number, color: THREE.Texture, normals: TH
       float jump = max(abs(dr + dl - 2. * d0), abs(du + dd - 2. * d0)) * abs(zk.y) * zn;   // salto, en parte de la distancia
       float metres = jump * zn, hi = max(i0, max(max(ir, il), max(iu, id))), lo = min(i0, min(min(ir, il), min(iu, id)));
       bool who = hi >= 2., some = hi >= 1.5, edge = some && lo < (who ? 2. : 1.5), other = hi - lo > 0.0015, gap = jump > (paint ? 0.0013 : 0.0042), soft = lo > 0.3 && lo < 0.43;
+      // el escalón de un sitio nace fino y engorda con lo que levanta. Era sí o no, y los listones de una fachada (un centímetro, visto a seis metros) rozan el límite: cada tabla salía con una línea a puntadas (31-12-2026)
+      float rise = smoothstep(paint ? 0.0017 : 0.0034, paint ? 0.0034 : 0.0062, jump);
       // ALAMBRE (26-12-2026): la cesta del carrito son varillas de cuatro píxeles, y con la línea del reparto a cada lado (y la de él, asomando entre ellas) salía un borrón negro
       if (max(max(wire(i0), max(wire(ir), wire(il))), max(wire(iu), wire(id))) > 0.) { if (gap || other) gl_FragColor = vec4(${LINE.wire.toFixed(2)} * ${k.toFixed(4)} / 8., 0.94, 0., 1.); return; }
       // dos piezas del sitio pegadas y del mismo color son una sola para el ojo: el rótulo pintado en una caja de cartón no lleva un recuadro alrededor
       if (other && !some && !gap) { vec3 v = max(max(abs(cr.rgb - c0.rgb), abs(cl.rgb - c0.rgb)), max(abs(cu.rgb - c0.rgb), abs(cd.rgb - c0.rgb))); if (max(v.r, max(v.g, v.b)) < 0.05 * max(c0.r, max(c0.g, c0.b)) + 0.003) other = false; }
       float t = 0., ink = 0., far = smoothstep(7., 30., zn); vec4 n0 = texture2D(tN, vUv), nr = texture2D(tN, vUv + X), nl = texture2D(tN, vUv - X), nu = texture2D(tN, vUv + Y), nd = texture2D(tN, vUv - Y);
       if (some) { float k = who ? 1. : mix(0.72, 0.5, far);
-        if (edge && gap || gap && metres > 0.3) { t = ${LINE.out.toFixed(2)} * k; ink = 1.; } else { float g = other ? 1. : smoothstep(paint ? 0.0009 : 0.0026, paint ? 0.0019 : 0.0058, jump);
+        if (edge && gap || gap && metres > 0.3) { t = ${LINE.out.toFixed(2)} * k; ink = 1.; } else { float g = other ? 1. : smoothstep(paint ? (who ? 0.0009 : 0.0016) : 0.0026, paint ? (who ? 0.0019 : 0.0032) : 0.0058, jump);   // el umbral fino es para las caras del reparto; en un mueble, las tablas pintadas salían a puntadas
           if (g > 0.03 && !other && !paint) g *= alone(vec2(dr - dl, du - dd), zn);
           if (g > 0.03) { t = ${LINE.in.toFixed(2)} * k * mix(0.42, 1., g); ink = other || paint ? 0.96 : 0.92; } }
-      } else if (soft) return; else if (gap || other && lo > 0.5) {
+      } else if (soft) return; else if (rise > 0.03 || other && lo > 0.5) {
         // dos colores pegados y los dos mirando al techo (o con un par de centímetros de escalón): una mancha, una huella, una alfombra o una junta del suelo, no el borde de nada
         bool flatTop = metres < 0.5 && n0.a > 0.5 && dot(n0.xyz * 2. - 1., up) > 0.97 && min(min(dot(nr.xyz * 2. - 1., up), dot(nl.xyz * 2. - 1., up)), min(dot(nu.xyz * 2. - 1., up), dot(nd.xyz * 2. - 1., up))) > 0.97;
-        if (!flatTop) { t = mix(${LINE.setNear.toFixed(2)}, ${LINE.setFar.toFixed(2)}, far); ink = mix(0.62, 0.3, far) * (gap ? 1. : 0.85); } else return; }
+        if (!flatTop) { float g = other && lo > 0.5 ? 1. : rise; t = mix(${LINE.setNear.toFixed(2)}, ${LINE.setFar.toFixed(2)}, far) * mix(0.45, 1., g); ink = mix(0.62, 0.3, far) * (gap ? 1. : 0.85) * mix(0.3, 1., g); } else return; }
       if (t == 0. && n0.a > 0.5) { vec3 a = n0.xyz * 2. - 1.;
         float c = min(min(nr.a > 0.5 ? dot(a, nr.xyz * 2. - 1.) : 1., nl.a > 0.5 ? dot(a, nl.xyz * 2. - 1.) : 1.), min(nu.a > 0.5 ? dot(a, nu.xyz * 2. - 1.) : 1., nd.a > 0.5 ? dot(a, nd.xyz * 2. - 1.) : 1.));
         /* el trazo de un pliegue nace fino y engorda donde el pliegue es más hondo, como con pincel; de golpe, donde el ángulo rozaba el límite salía a puntadas */
-        if (some) { float f = smoothstep(0.7, 0.5, c); if (f > 0.02 && !paint) { vec3 hx = nr.xyz - nl.xyz, hy = nu.xyz - nd.xyz; f *= alone(vec2(length(hx), length(hy) * (dot(hx, hy) < 0. ? -1. : 1.)), zn); } if (f > 0.02) { t = ${LINE.fold.toFixed(2)} * (who ? 1. : 0.7) * mix(0.5, 1.08, f); ink = 0.9; } } else { float f = smoothstep(0.84, 0.7, c) * (1. - smoothstep(12., 24., zn)); if (f > 0.02) { t = mix(1.05, 0.55, far) * mix(0.5, 1., f); ink = mix(0.45, 0.2, far); } } }   // a lo lejos, solo siluetas: los pliegues de un árbol a treinta metros eran un garabato
+        if (some) { float f = smoothstep(0.7, 0.5, c); if (f > 0.02 && !paint) { vec3 hx = nr.xyz - nl.xyz, hy = nu.xyz - nd.xyz; f *= alone(vec2(length(hx), length(hy) * (dot(hx, hy) < 0. ? -1. : 1.)), zn); } if (f > 0.02) { t = ${LINE.fold.toFixed(2)} * (who ? 1. : 0.7) * mix(0.5, 1.08, f); ink = 0.9; } } else { float f = paint ? 0. : smoothstep(0.84, 0.7, c) * (1. - smoothstep(12., 24., zn)); /* el canto de algo pintado encima no es un pliegue */ if (f > 0.02) { t = mix(1.05, 0.55, far) * mix(0.5, 1., f); ink = mix(0.45, 0.2, far); } } }   // a lo lejos, solo siluetas: los pliegues de un árbol a treinta metros eran un garabato
       gl_FragColor = vec4(t * ${k.toFixed(4)} / 8., ink, 0., 1.);
     }`, { tC: { value: color }, tN: { value: normals }, tD: { value: depth }, px, zk, up });
   const R = Math.max(2, Math.ceil(LINE.out * k)), taps = [...Array(2 * R + 1)].map((_, i) => i - R);

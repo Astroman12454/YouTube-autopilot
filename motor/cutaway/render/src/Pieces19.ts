@@ -14,6 +14,7 @@ import { css } from "./Pieces16";
 import { tagArt } from "./Props32";
 import { drawn, inked } from "./Props28";
 import { acts, still, wild } from "./Beast";
+import { seaRows } from "./Vistas";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -51,7 +52,7 @@ export function horse(k: O, g: O, o: O) {
   acts(k, hd, { nose: "z", ears, neck: nk, tail: [tl, "z", 0.8], k: () => (o.no !== undefined && BEAT.bt > when(o.no) ? 0 : o.down ? 0.6 : 1), seed: SD });   // quieto, y de golpe levanta la cabeza, la ladea o mira a un lado
 }
 /** MAR de dibujos animados, por filas de olas que se cruzan. `y` nivel, `n` filas, `c` color, `amp`, `foam` crestas. Se pone delante de lo que flota y detrás. */
-export function waveSea(k: O, g: O, o: O) { const n = o.n ?? 4, W = o.w ?? 16, C = o.c ?? 0x2f86c8, dz = o.dz ?? 0.75; for (let j = 0; j < n; j++) { const S = new THREE.Shape(), a = o.amp ?? 0.13, L = 1.5 + 0.12 * j; S.moveTo(-W / 2, -(o.deep ?? 3)); const m = 120; for (let i = 0; i <= m; i++) { const x = -W / 2 + (W * i) / m, u = ((x / L) % 1 + 1) % 1; S.lineTo(x, a * (Math.pow(Math.sin(u * PI), 0.7) * 1.4 - 0.7)); } S.lineTo(W / 2, -(o.deep ?? 3)); S.closePath(); const c = tint(C, 0.82 + (0.3 * j) / Math.max(1, n - 1)); const w = k.mesh(new THREE.ExtrudeGeometry(S, { depth: 0.05, bevelEnabled: false }), c, 0, 0, (o.z0 ?? 0) + j * dz, 0.02, g) as THREE.Mesh; w.castShadow = false; if (o.foam !== false) { const f = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([...Array(m + 1)].map((_, i) => { const x = -W / 2 + (W * i) / m, u = ((x / L) % 1 + 1) % 1; return new THREE.Vector3(x, a * (Math.pow(Math.sin(u * PI), 0.7) * 1.4 - 0.7) - 0.045, 0.058); })), 240, 0.018, 6), flat(0xeaf8ff)); f.userData.noInk = true; w.add(f); } k.ups.push((t: number) => { const d = j % 2 ? 1 : -1; w.position.x = ((d * (o.v ?? 0.5) * t * (1 + 0.15 * j)) % L); w.position.y = 0.05 * Math.sin(t * 1.9 + j * 1.6); }); } }
+export function waveSea(k: O, g: O, o: O) { seaRows(k, g, o); }   // olas con su espuma (Vistas.ts, 31-12-2026)
 /** EL BARCO que se hunde por las galletas: casco gris con número, chimenea y un montón de galletas que crece. `tilt` inclinación final, `sink` metros que baja, `at`, `T`. Se le pone `wave_sea` por delante. */
 export function cookieShip(k: O, g: O, o: O) {
   const q = k.group(0, 0, 0, g); cut(k, q, [[-2.5, 1.05], [2.7, 1.25], [2.15, -0.5], [-2.1, -0.5]], 1.2, 0x8a95a5, 0, 0, -0.6, 0.05, 0.03); paint(k.box(4.3, 0.3, 1.21, 0xb8342e, 0, -0.38, 0, 0.02, q)); k.box(1.5, 0.75, 0.9, 0xc4ccd8, -0.75, 1.5, -0.15, 0.06, q); k.box(0.95, 0.5, 0.7, 0xdfe5ec, -0.75, 2.12, -0.15, 0.05, q); [-1.02, -0.75, -0.48].forEach((x) => paint(k.box(0.18, 0.2, 0.02, 0x7ac8f2, x, 2.14, 0.21, 0.02, q))); k.cyl(0.17, 0.2, 0.75, 0x5a6272, -1.7, 1.7, -0.15, q, 26); rod(k, q, [-0.75, 2.35, -0.15], [-0.75, 3.1, -0.15], 0.03, 0x5a6272, 0.01); cut(k, q, [[-0.75, 3.1], [-0.2, 2.96], [-0.75, 2.8]], 0.02, RED, 0, 0, -0.16, 0.005, 0.01); inked(q, [String(o.num ?? "404")], 0.9, 0.45, 1.5, 0.45, 0.62, "#ffffff"); [[-1.6, 0.35], [-0.8, 0.35], [0, 0.35]].forEach(([x, y]) => { disc(k, q, 0.13, 0.03, 0x5a6272, x, y, 0.61, 24); paint(disc(k, q, 0.085, 0.02, 0x9ad8f6, x, y, 0.63, 24, 0)); });

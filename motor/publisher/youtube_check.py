@@ -42,6 +42,15 @@ def main():
     st, ch = http("https://www.googleapis.com/youtube/v3/channels?part=snippet,status&mine=true", token=at)
     items = ch.get("items") or []
     print("canal:", items[0]["snippet"]["title"] if items else f"ninguno ({st})")
+    ids = [i for i in (os.getenv("VIDEO_IDS") or "").replace(",", " ").split() if i]   # 31-12-2026: ¿sigue puesto un vídeo programado?
+    if ids:
+        st, vs = http("https://www.googleapis.com/youtube/v3/videos?part=status&id=" + urllib.parse.quote(",".join(ids)), token=at)
+        if st != 200:
+            print(f"vídeos: no se han podido leer ({st})")
+        else:
+            got = {v["id"]: v["status"] for v in vs.get("items") or []}
+            for i in ids:
+                print("vídeo", i, f"{got[i].get('privacyStatus')} sale={got[i].get('publishAt')}" if i in got else "NO EXISTE")
     print("RESULTADO:", "listo para subir" if items and "youtube.upload" in (tok.get("scope") or "") else "falta el permiso youtube.upload o el canal")
 
 

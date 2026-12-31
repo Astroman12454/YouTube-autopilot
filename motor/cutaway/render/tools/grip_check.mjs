@@ -1,10 +1,10 @@
 // La mano que se cierra sobre lo que lleva (Clasp.ts), en Node y sin navegador: cuánto aire queda entre cada dedo y el objeto, si alguno lo atraviesa y si la mano o el objeto dan un salto entre fotogramas.
 // Uso: node tools/grip_check.mjs → JSON { fit: [{prop, air:[3], in:[3], fits}], jump: {on, off, what} }   (metros)
 import { build } from "esbuild";
-import path from "node:path"; import { mkdtempSync } from "node:fs"; import os from "node:os"; import { pathToFileURL, fileURLToPath } from "node:url";
+import path from "node:path"; import { tmpDir } from "./tmpdir.mjs"; import { pathToFileURL, fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url)), ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : k === "getImageData" ? (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
-const out = path.join(mkdtempSync(path.join(os.tmpdir(), "grip-")), "s.mjs");
+const out = path.join(tmpDir("grip-"), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest, uprightProps, COMMON_PROPS} from "./Toon3D"; export {cartoonPass} from "./Cartoon"; export {HANDS} from "./Limbs"; export {setUpgrades, UPGRADES} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error" });
 const { __rigTest: R, uprightProps, COMMON_PROPS, cartoonPass, HANDS, setUpgrades, UPGRADES, THREE } = await import(pathToFileURL(out).href); setUpgrades(UPGRADES); const k = new R.Kit(), V = () => new THREE.Vector3(), rig = () => [0, 0, 0, 0, 0, 0];
 const draw = (e, p, t) => { e.pose(p, t, 0, 0, 0); uprightProps(e.root, t); cartoonPass(e.root, p, t, rig); e.root.updateMatrixWorld(true); }, thing = (e, prop) => { let o = null; e.root.traverse((q) => { if (q.userData.propName === prop && q.visible && q.parent) o = q; }); return o; };

@@ -26,7 +26,7 @@ def test_cada_sitio_lleva_una_sola_camara():
 def test_mesa_sin_mantel_no_se_cuelga():
     s = (SRC / "Pieces15.ts").read_text(encoding="utf-8")
     body = s[s.index("export function dineTable"):s.index("// ----", s.index("export function dineTable"))]
-    assert "const wood = (o.drop ?? 0.4) < 0.02" in body and "if (!wood) drawn(g," in body   # con drop 0, los cuadros daban vueltas sin fin
+    assert "if (drop < 0.02) plankTop(" in body and "else tablecloth(" in body   # con drop 0, los cuadros daban vueltas sin fin
 
 
 def test_la_altura_no_se_suma_dos_veces():

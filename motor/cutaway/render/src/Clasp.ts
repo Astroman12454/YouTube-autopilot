@@ -20,7 +20,8 @@ export function cutOf(o: THREE.Object3D, shell: (m: THREE.Material) => boolean):
         for (const [x, y] of [[a, b], [b, c], [c, a]] as const) for (let k = 0; k <= 8; k++) { p.lerpVectors(x, y, k / 8); if (Math.abs(p.y) <= SLAB) P.push([p.x, p.z]); } } }
     q.children.forEach(walk); };
   o.children.forEach(walk); let out: Cut | null = null;
-  if (P.length > 5) { const xs = P.map((q) => q[0]), zs = P.map((q) => q[1]), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cz = (Math.min(...zs) + Math.max(...zs)) / 2, r = new Array(BINS).fill(0) as number[];
+  if (P.length > 5) { let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity; for (const [x, z] of P) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }   // sin `...`: con una pieza de muchos triángulos desbordaba la pila (la oca, 31-12)
+    const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, r = new Array(BINS).fill(0) as number[];
     // hacia cada lado, hasta dónde llega (el ancho visto desde ahí): con asas y picos, los dedos rodean el conjunto
     for (let i = 0; i < BINS; i++) { const t = (i / BINS) * Math.PI * 2, x = Math.cos(t), z = Math.sin(t); for (const [px, pz] of P) { const u = px - cx, w = pz - cz, l = Math.hypot(u, w); if (l < 1e-6 || (u * x + w * z) / l > 0.93) r[i] = Math.max(r[i], u * x + w * z); } }
     for (let i = 0; i < BINS; i++) if (!r[i]) r[i] = Math.max(r[(i + 1) % BINS], r[(i + BINS - 1) % BINS], 0.004);

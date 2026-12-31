@@ -80,13 +80,15 @@ const DOME_FS = `precision highp float; varying vec3 vD;
 /** Seis siluetas de nube planas, de 2 de ancho. `tono`: 0 panza, 1 cuerpo, 2 luz. Cada tono es un montón de discos del mismo color: el contorno sale solo, a bultos. */
 function cloudGeo(j: number): THREE.BufferGeometry {
   const P: number[] = [], K: number[] = [], I: number[] = [], R = (i: number) => rnd(j * 57.3 + i * 3.7 + 1), D: [number, number, number][] = [];
-  const row = (n: number, w: number, r0: number, r1: number, y = 0) => { for (let i = 0; i < n; i++) { const u = n === 1 ? 0 : (i / (n - 1)) * 2 - 1, k = Math.sqrt(1 - u * u * 0.82); D.push([u * w + 0.05 * (R(i + 40) - 0.5), y + 0.04 * k, r0 + (r1 - r0) * k + 0.04 * R(i)]); } };
-  if (j === 0) { row(6, 0.86, 0.13, 0.27); D.push([-0.42, 0.24, 0.22], [-0.06, 0.4, 0.3], [0.34, 0.3, 0.25], [0.12, 0.55, 0.2]); }                 // montón
-  else if (j === 1) { row(8, 1.05, 0.09, 0.17); D.push([-0.5, 0.12, 0.17], [-0.1, 0.19, 0.2], [0.42, 0.14, 0.17]); }                                       // larga y baja
-  else if (j === 2) { row(4, 0.5, 0.13, 0.2); D.push([-0.12, 0.2, 0.2], [0.2, 0.18, 0.16]); }                                                             // pequeña
-  else if (j === 3) { row(6, 0.8, 0.13, 0.26); D.push([-0.34, 0.34, 0.29], [-0.44, 0.66, 0.24], [-0.12, 0.58, 0.24], [0.18, 0.26, 0.24], [0.5, 0.14, 0.18]); }   // torre a un lado
-  else if (j === 4) { row(5, 0.62, 0.12, 0.22); D.push([-0.2, 0.26, 0.24], [0.16, 0.3, 0.22], [0.86, -0.02, 0.13], [1.06, -0.03, 0.09], [-0.96, -0.02, 0.1]); }        // con un cachito suelto
-  else { row(7, 0.96, 0.11, 0.22); D.push([-0.6, 0.2, 0.2], [-0.24, 0.3, 0.23], [0.5, 0.36, 0.27], [0.22, 0.22, 0.2], [0.74, 0.18, 0.18]); }                      // dos jorobas
+  // pocos bultos y de tamaños muy distintos (31-12-2026): con una fila de ocho iguales, la nube larga era un gusano
+  const FORMS: [number, number, number][][] = [
+    [[-0.8, 0.02, 0.2], [-0.42, 0.2, 0.32], [0.04, 0.34, 0.43], [0.5, 0.18, 0.34], [0.86, 0.0, 0.19]],   // montón
+    [[-0.92, -0.02, 0.13], [-0.5, 0.07, 0.24], [0.06, 0.13, 0.31], [0.56, 0.03, 0.21], [0.95, -0.03, 0.12]],   // larga y baja
+    [[-0.42, 0.01, 0.17], [-0.03, 0.13, 0.27], [0.38, 0.02, 0.18]],   // pequeña
+    [[-0.84, 0.0, 0.17], [-0.48, 0.24, 0.33], [-0.2, 0.58, 0.35], [0.24, 0.28, 0.33], [0.66, 0.06, 0.22], [0.94, -0.03, 0.12]],   // torre a un lado
+    [[-0.6, 0.02, 0.19], [-0.16, 0.23, 0.35], [0.32, 0.12, 0.28], [0.66, 0.0, 0.15], [1.04, -0.03, 0.1], [1.2, -0.05, 0.06], [-1.0, -0.03, 0.08]],   // con un cachito suelto
+    [[-0.9, 0.0, 0.16], [-0.52, 0.2, 0.31], [-0.08, 0.05, 0.22], [0.36, 0.3, 0.37], [0.8, 0.05, 0.22], [1.04, -0.04, 0.09]]];   // dos jorobas
+  FORMS[j].forEach(([x, y, r], i) => D.push([x + 0.05 * (R(i + 40) - 0.5), y + 0.03 * (R(i + 60) - 0.5), r * (0.95 + 0.1 * R(i))]));
   const disc = (x: number, y: number, r: number, floor: number, k: number) => { const n = 22, at = P.length / 3; P.push(x, Math.max(floor, y), 0); K.push(k); for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI * 2; P.push(x + r * Math.cos(a), Math.max(floor, y + r * Math.sin(a)), 0); K.push(k); if (i < n) I.push(at, at + 1 + i, at + 2 + i); } };
   // tres copias del mismo montón, cada una un poco más arriba y hacia la luz: la sombra queda como una franja a bultos por debajo y por la derecha
   D.forEach(([x, y, r]) => disc(x, y, r, -0.12, 0)); D.forEach(([x, y, r]) => disc(x * 0.985 - 0.012, y + 0.052, r * 0.95, -0.055, 1)); D.forEach(([x, y, r]) => disc(x * 0.95 - 0.035, y + 0.105 + 0.02 * r, r * 0.84, 0.02, 2));

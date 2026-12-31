@@ -5,6 +5,7 @@ import { slab, softShape } from "./Cars";
 import { painted } from "./FoodProps";
 import { cut as slice, pipe } from "./Pieces7";
 import { fine, tall } from "./Hd";
+import { repaintable } from "./Sharp";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -14,7 +15,7 @@ const cut = (k: O, g: O, pts: [number, number, number?][], depth: number, c: num
 const turn = (k: O, g: O, pts: [number, number][], c: number, x = 0, y = 0, z = 0, line = 0.01, seg = 26) => k.mesh(new THREE.LatheGeometry(pts.map(([r, h]) => new THREE.Vector2(Math.max(0.0005, r), h)), seg), c, x, y, z, line, g) as THREE.Mesh;
 const tube = (k: O, g: O, pts: P3[], r: number, c: number, line = 0, seg = 26) => k.mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), seg, r, 9), c, 0, 0, 0, line, g) as THREE.Mesh;
 /** Texto pintado sobre la pieza (calendario, informe): un lienzo pequeño, sin línea. */
-const words = (k: O, g: O, draw: (c: CanvasRenderingContext2D) => void, w: number, h: number, x: number, y: number, z: number) => { const cv = document.createElement("canvas"); cv.width = 256; cv.height = Math.round((256 * h) / w); fine(cv); const c = cv.getContext("2d")!; draw(c); const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map, toneMapped: false })); m.position.set(x, y, z); m.userData.noInk = true; g.add(m); void k; return m; };
+const words = (k: O, g: O, draw: (c: CanvasRenderingContext2D) => void, w: number, h: number, x: number, y: number, z: number) => { const cv = document.createElement("canvas"); cv.width = 256; cv.height = Math.round((256 * h) / w); fine(cv); const c = cv.getContext("2d")!; draw(c); const map = repaintable(new THREE.CanvasTexture(cv), 256, Math.round((256 * h) / w), draw); map.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map, toneMapped: false })); m.position.set(x, y, z); m.userData.noInk = true; g.add(m); void k; return m; };
 
 /** Calendario de taco: cabecera roja con anillas, el número del día y hojas detrás. */
 export function calendar(k: O, g0: O) {

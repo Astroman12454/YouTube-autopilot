@@ -7,7 +7,8 @@ import { paint } from "./Pieces18";
 import { key } from "./Pieces24";
 import { rnd } from "./Pieces4";
 import { cut, pipe, rod, tint, turn } from "./Pieces7";
-import { inked } from "./Props28";
+import { drawn, inked } from "./Props28";
+import { corridor } from "./Fronts";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -46,10 +47,10 @@ export function forklift(k: O, g: O, o: O) {
 }
 /** LA PUERTA DEL PISO por dentro: mirilla, cadena, dos cerrojos y felpudo. `knock` tiempos en que la aporrean; `open` (clave) ángulo; `note` (clave) cuánto asoma el papel por debajo (0–1). */
 export function doorIn(k: O, g: O, o: O) {
-  const C = o.c ?? 0x3f7a6a, W = 1.06, H = 2.2; [-1, 1].forEach((d) => k.box(0.14, H + 0.14, 0.2, WHITE, d * (W / 2 + 0.07), (H + 0.14) / 2, 0, 0.02, g)); k.box(W + 0.28, 0.14, 0.2, WHITE, 0, H + 0.07, 0, 0.02, g); paint(k.box(W, H, 0.02, o.out ?? 0xffe2a0, 0, H / 2, -0.08, 0, g)); const L = k.group(-W / 2, 0, 0.02, g); k.box(W, H, 0.09, C, W / 2, H / 2, 0, 0.02, L); [[0.5, 0.75], [1.55, 0.85]].forEach(([y, h]) => { k.box(W - 0.3, h, 0.03, tint(C, 0.86), W / 2, y, 0.045, 0.03, L); });
-  const p = k.cyl(0.055, 0.055, 0.05, GOLD, W / 2, 1.62, 0.07, L, 26); p.rotation.x = PI / 2; const pi = paint(k.cyl(0.032, 0.032, 0.012, 0x20242e, W / 2, 1.62, 0.1, L, 22)); pi.rotation.x = PI / 2; k.ball(0.055, GOLD, W - 0.12, 1.02, 0.12, L); [1.22, 1.38].forEach((y) => k.box(0.13, 0.08, 0.05, STEEL, W - 0.1, y, 0.07, 0.015, L)); pipe(k, g, [[W / 2 + 0.05, 1.5, 0.13], [W / 2 - 0.12, 1.42, 0.16], [W / 2 - 0.26, 1.5, 0.12]], 0.013, GOLD, 16, 0.004); if (o.n !== false) inked(L, [String(o.n ?? "4B")], 0.2, 0.12, W / 2, 1.8, 0.05, "#ffe9a8");
+  const C = o.c ?? 0x3f7a6a, W = 1.06, H = 2.2; [-1, 1].forEach((d) => k.box(0.14, H + 0.14, 0.2, WHITE, d * (W / 2 + 0.07), (H + 0.14) / 2, 0, 0.02, g)); k.box(W + 0.28, 0.14, 0.2, WHITE, 0, H + 0.07, 0, 0.02, g); paint(k.box(W, H, 0.02, o.out ?? 0xffe2a0, 0, H / 2, -0.08, 0, g)); if (o.out === undefined && o.open !== undefined) { const v = drawn(g, W, H, 0, H / 2, -0.066, (c, w, h) => corridor(c, w, h, String(o.n ?? "4B") === "4A" ? "4C" : "4A")); v.renderOrder = 0; } /* al abrir se ve el rellano, no un rectángulo amarillo */ const L = k.group(-W / 2, 0, 0.02, g); k.box(W, H, 0.09, C, W / 2, H / 2, 0, 0.02, L); [[0.5, 0.75], [1.55, 0.85]].forEach(([y, h]) => { k.box(W - 0.3, h, 0.03, tint(C, 0.86), W / 2, y, 0.045, 0.03, L); });
+  const p = k.cyl(0.055, 0.055, 0.05, GOLD, W / 2, 1.62, 0.07, L, 26); p.rotation.x = PI / 2; const pi = paint(k.cyl(0.032, 0.032, 0.012, 0x20242e, W / 2, 1.62, 0.1, L, 22)); pi.rotation.x = PI / 2; k.ball(0.055, GOLD, W - 0.12, 1.02, 0.12, L); [1.22, 1.38].forEach((y) => k.box(0.13, 0.08, 0.05, STEEL, W - 0.1, y, 0.07, 0.015, L)); const chain = pipe(k, g, [[W / 2 + 0.05, 1.5, 0.13], [W / 2 - 0.12, 1.42, 0.16], [W / 2 - 0.26, 1.5, 0.12]], 0.013, GOLD, 16, 0.004) as O, loose = pipe(k, L, [[W - 0.2, 1.5, 0.07], [W - 0.21, 1.4, 0.085], [W - 0.19, 1.27, 0.08]], 0.013, GOLD, 12, 0.004) as O; if (o.n !== false) inked(L, [String(o.n ?? "4B")], 0.2, 0.12, W / 2, 1.8, 0.05, "#ffe9a8");
   k.box(1.0, 0.03, 0.55, 0xa86a3a, 0, 0.02, 0.5, 0.01, g); const N = k.group(0.08, 0.05, 0.1, g); k.box(0.42, 0.01, 0.3, WHITE, 0, 0, 0, 0.003, N); [0, 1, 2].forEach((i) => paint(k.box(0.3, 0.004, 0.014, 0x8a93a8, 0, 0.007, -0.08 + i * 0.07, 0, N)));
-  k.ups.push(() => { const kn = ((o.knock ?? []) as any[]).reduce((a, w) => { const u = BEAT.bt - when(w); return u >= 0 && u < 0.3 ? Math.max(a, 1 - u / 0.3) : a; }, 0); L.rotation.y = key(o.open, 0) + 0.035 * kn * Math.sin(BEAT.bt * 60); L.position.z = 0.02 + 0.03 * kn; const n = key(o.note, 0); N.visible = n > 0.01; N.position.z = 0.02 + 0.55 * n; });
+  k.ups.push(() => { const kn = ((o.knock ?? []) as any[]).reduce((a, w) => { const u = BEAT.bt - when(w); return u >= 0 && u < 0.3 ? Math.max(a, 1 - u / 0.3) : a; }, 0); L.rotation.y = key(o.open, 0) + 0.035 * kn * Math.sin(BEAT.bt * 60); chain.visible = Math.abs(L.rotation.y) < 0.1; loose.visible = !chain.visible; /* con la puerta abierta la cadena cuelga de la hoja: se quedaba en el aire */ L.position.z = 0.02 + 0.03 * kn; const n = key(o.note, 0); N.visible = n > 0.01; N.position.z = 0.02 + 0.55 * n; });
 }
 /** LA BARRICADA: sofá de pie, nevera, piano y una planta delante de la puerta; caen uno tras otro (`at` lista de tres tiempos). */
 export function barricade(k: O, g: O, o: O) {

@@ -34,14 +34,23 @@ export function setNight(u: Record<string, THREE.IUniform>, o: { x: number; z: n
   C.set(o.x, o.z, o.dark ? 0.01 : 3.7, o.street ? -1 : 1); (u.nightA.value as THREE.Vector3).set(...(o.dark ? [0.33, 0.43, 0.94] : [0.36, 0.42, 0.94]) as [number, number, number]); L.forEach((v, i) => (o.lamps[i] ? v.copy(o.lamps[i]) : v.set(0, 0, 0, 0)));
 }
 /** Lo que alumbra en la sala (`userData.luz`, KitSets.glows): dónde y hasta dónde; el alcance va en negativo si la luz es fría (nevera, tele). A oscuras, las lámparas no cuentan. */
-export function nightLamps(s: THREE.Scene, dark: boolean): THREE.Vector4[] {
+export function nightLamps(s: THREE.Scene, dark: boolean, street = false): THREE.Vector4[] {
   type Luz = { r: number; x?: number; y: number; z: number; cool: boolean; lamp: boolean };
   const all = (s.userData.luces as { at: THREE.Vector4; lamp: boolean }[] | undefined) ?? (s.userData.luces = (() => { const out: { at: THREE.Vector4; lamp: boolean }[] = []; s.updateMatrixWorld();
-    s.children.forEach((o) => { const l = o.userData.luz as Luz | undefined; if (!l?.r) return; const p = o.localToWorld(new THREE.Vector3(l.x ?? 0, l.y, l.z)); out.push({ at: new THREE.Vector4(p.x, p.y, p.z, l.cool ? -l.r : l.r), lamp: l.lamp }); });
+    s.children.forEach((o) => { const l = o.userData.luz as Luz | undefined; if (!l?.r) return; const p = o.localToWorld(new THREE.Vector3(l.x ?? 0, l.y, l.z)); out.push({ at: new THREE.Vector4(p.x, p.y, p.z, l.cool ? -l.r : l.r), lamp: l.lamp }); }); if (street) litPanes(s).forEach((at) => out.push({ at, lamp: false }));
     return out.sort((a, b) => Math.hypot(a.at.x, a.at.z - 0.8) - Math.hypot(b.at.x, b.at.z - 0.8)); })());
   return all.filter((q) => !dark || !q.lamp).slice(0, NIGHT_N).map((q) => q.at);
 }
 
+/** LA LUZ QUE SALE POR LOS CRISTALES (31-12-2026): de noche, la acera de una tienda encendida o de una casa con gente era una mancha azul marino que se comía media pantalla. Cada escaparate, puerta o ventana encendida que mira
+ *  a la calle deja su charco en el suelo, como ya hacían las farolas. Se busca en lo montado: un cristal de más de medio metro, de pie, con luz propia y a menos de metro y medio del suelo. */
+export function litPanes(s: THREE.Object3D): THREE.Vector4[] {
+  const out: { at: THREE.Vector4; k: number }[] = [], B = new THREE.Box3(), S = new THREE.Vector3(), C = new THREE.Vector3(), N = new THREE.Vector3();
+  for (const o of s.children) { if (!/street|shop|store|house|cottage|home|bar|motel|diner|deli|kebab|facade|building|hotel|church|porch/.test(String(o.userData.pieza ?? ""))) continue;
+    o.traverseVisible((q) => { const m = q as THREE.Mesh, mt = m.material as THREE.MeshBasicMaterial | undefined; if (!m.isMesh || !mt || Array.isArray(mt) || !mt.isMeshBasicMaterial || mt.side === THREE.BackSide || mt.blending === THREE.AdditiveBlending || mt.opacity < 0.7 || q.userData.letras) return; if (!mt.map && 0.3 * mt.color.r + 0.59 * mt.color.g + 0.11 * mt.color.b < 0.4) return;
+      B.setFromObject(m); B.getSize(S); const w = Math.max(S.x, S.z); if (w < 0.5 || w > 4 || S.y < 0.5 || S.y > 3 || Math.min(S.x, S.z) > 0.14 || B.min.y > 1.5) return; B.getCenter(C); N.set(0, 0, 1).transformDirection(m.matrixWorld); if (Math.abs(N.y) > 0.4) return; const r = 0.7 + 0.5 * w; out.push({ at: new THREE.Vector4(C.x + N.x * r * 0.62, 0, C.z + N.z * r * 0.62, -r), k: Math.hypot(C.x, C.z - 0.8) }); }); }
+  return out.sort((a, b) => a.k - b.k).slice(0, 4).map((q) => q.at);
+}
 /** `c`: el color del punto; `id`: su número (Cel.ts). Necesita p0 y d0 de ClayDepth.here(), las paredes de la sala (`roomLimits`) y las normales en tN.
  *  Solo pinta lo que no se mueve nunca: suelo, paredes, techo y lo que está a más de 14 m. En un coche o una puerta, la pintura se quedaría quieta
  *  mientras la pieza se va. */
@@ -49,8 +58,10 @@ export const PAINT_GLSL = `uniform sampler2D tP; uniform mat3 camR; uniform vec4
   vec3 nightRoom(vec3 c, float id){
     if (nightC.w == 0. || id >= 2. || id > 0.5 && id < 1. || d0 > 60.) return c;   // ni el reparto ni lo que da luz
     if (nightC.w < 0.) {   // en la calle: el charco de cada farola, más ancho a ras de suelo y cerrándose hacia la bombilla; el alcance negativo es el escaparate, que solo alumbra la acera
-      float f = 0.014 + 0.003 * d0, u = 0., v = 0.; for (int i = 0; i < ${NIGHT_N}; i++) if (nightL[i].w != 0. && p0.y < (nightL[i].w > 0. ? 3.8 : 0.3)) { float q = length(p0.xz - nightL[i].xz) / (abs(nightL[i].w) * clamp(1. - p0.y / 4.1, 0.08, 1.)); u = max(u, 1. - smoothstep(0.58 - f, 0.58 + f, q)); v = max(v, 1. - smoothstep(1. - f, 1. + f, q)); }
-      return c * mix(vec3(1.), vec3(1.75, 1.55, 1.08), v) * mix(vec3(1.), vec3(1.5, 1.34, 0.96), u); }
+      if (id > 1.49 && id < 2.) return c;   // ni quien pasa por allí
+      bool low = p0.y < 0.06; if (low) c += vec3(0.017, 0.016, 0.03) * (1. - smoothstep(0.03, 0.14, dot(c, vec3(0.2126, 0.7152, 0.0722))));   // el asfalto de noche es azul, no negro: con el suelo oscuro del guion se comía media pantalla
+      float f = 0.014 + 0.003 * d0, u = 0., v = 0.; for (int i = 0; i < ${NIGHT_N}; i++) if (nightL[i].w != 0. && (nightL[i].w > 0. ? p0.y < 3.8 : low)) { float q = length(p0.xz - nightL[i].xz) / (abs(nightL[i].w) * clamp(1. - p0.y / 4.1, 0.08, 1.)); u = max(u, 1. - smoothstep(0.58 - f, 0.58 + f, q)); v = max(v, 1. - smoothstep(1. - f, 1. + f, q)); }
+      return c * mix(vec3(1.), vec3(1.75, 1.55, 1.08), v) * mix(vec3(1.), vec3(1.5, 1.34, 0.96), u) + (low ? vec3(0.05, 0.034, 0.008) * v + vec3(0.05, 0.036, 0.01) * u : vec3(0.)); }   // un azul marino no se calienta multiplicando: lo cálido se suma
     if (roomLimits.w <= 0. || p0.z < roomLimits.x - 0.03) return c;   // ni lo que se ve por la ventana
     float e = 0.012 + 0.003 * d0, r = length(vec3(p0.x - nightC.x, 0.7 * (p0.y - 1.), p0.z - nightC.y)) / nightC.z, a = 1. - smoothstep(0.6 - e, 0.6 + e, r), b = 1. - smoothstep(1. - e, 1. + e, r);
     float ca = 0., cb = 0.; for (int i = 0; i < ${NIGHT_N}; i++) if (nightL[i].w != 0.) { float R = abs(nightL[i].w), q = distance(p0, nightL[i].xyz) / R, u = 1. - smoothstep(0.55 - e, 0.55 + e, q), v = 1. - smoothstep(1. - e, 1. + e, q); if (nightL[i].w > 0.) { a = max(a, u); b = max(b, v); } else { ca = max(ca, u); cb = max(cb, v); } }

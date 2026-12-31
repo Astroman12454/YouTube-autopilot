@@ -2,13 +2,12 @@
 // Uso: node tools/cast_hands.mjs → JSON { both: {quién: {objeto: [hueco izq, hueco der, delante]}}, ride: {vehículo: [hueco izq, hueco der]}, stage: {...}, look: {...} }
 import { build } from "esbuild";
 import path from "node:path";
-import { mkdtempSync } from "node:fs";
-import os from "node:os";
+import { tmpDir } from "./tmpdir.mjs";
 import { pathToFileURL, fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : k === "getImageData" ? (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
-const out = path.join(mkdtempSync(path.join(os.tmpdir(), "hands-")), "s.mjs");
+const out = path.join(tmpDir("hands-"), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest, uprightProps} from "./Toon3D"; export {buildStage, placeStage, animateStage, STAGES} from "./Stage3D"; export {HANDS} from "./Limbs"; export {castMaterials} from "./Cel"; export {CROWD} from "./KitSets"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".json": "json" } });
 const M = await import(pathToFileURL(out).href), { __rigTest: R, uprightProps, buildStage, placeStage, animateStage, STAGES, HANDS, castMaterials, setUpgrades, THREE } = M;
 setUpgrades(["clay_depth", "tight_frame", "hero_body", "body_v2", "cast_v2", "cel_look", "clean_frame"]);

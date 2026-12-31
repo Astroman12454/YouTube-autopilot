@@ -2,13 +2,12 @@
 // Salida: por paso y rumbo, metros por segundo que se desliza el tobillo mientras toca el suelo (0 = pisa de verdad) y hundimiento máximo.
 import { build } from "esbuild";
 import path from "node:path";
-import { mkdtempSync } from "node:fs";
-import os from "node:os";
+import { tmpDir } from "./tmpdir.mjs";
 import { pathToFileURL, fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
-const out = path.join(mkdtempSync(path.join(os.tmpdir(), "skate-")), "s.mjs");
+const out = path.join(tmpDir("skate-"), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export {stepOf} from "./Gait"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".json": "json" } });
 const { __rigTest, setUpgrades, stepOf, THREE } = await import(pathToFileURL(out).href);
 setUpgrades(["clay_depth", "tight_frame", "hero_body", "body_v2", "cel_look", "clean_frame"]);

@@ -2,13 +2,12 @@
 // Coloca cada gesto en limpio y después de otro cualquiera (con comida o móvil en la mano) y mide la diferencia. Uso: node tools/order_check.mjs [earl|rocco|gary|<familia>]
 import { build } from "esbuild";
 import path from "node:path";
-import { mkdtempSync } from "node:fs";
-import os from "node:os";
+import { tmpDir } from "./tmpdir.mjs";
 import { pathToFileURL, fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
-const out = path.join(mkdtempSync(path.join(os.tmpdir(), "pops-")), "s.mjs");
+const out = path.join(tmpDir("pops-"), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest, uprightProps} from "./Toon3D"; export {LIE} from "./Gestures"; export {setUpgrades, UPGRADES} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".json": "json" }, banner: { js: 'import {createRequire} from "node:module"; const require = createRequire(import.meta.url);' } });
 const { __rigTest: R, LIE, uprightProps, setUpgrades, UPGRADES, THREE } = await import(pathToFileURL(out).href);
 setUpgrades(UPGRADES);

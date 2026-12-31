@@ -19,7 +19,8 @@ import { BUZZ, buzzOf, swayIn } from "./Tipsy";
 import { buildParticles, type Burst } from "./Particles";
 import { checkGl, dropGl, guardGl } from "./GlGuard";
 import { cartoonShoe } from "./Shoes";
-import { hourPanes } from "./WallLife";
+import { dayPane, hourPanes } from "./WallLife";
+import type { Scene } from "./Outlook";
 import { nightLamps, PAINT_GLSL, paintUniforms, setBeam, setNight, wallLight, type WallLight } from "./Paint"; import { airOf, ENSAYO, ensayar, folkOf, namedSeen, veiled } from "./Ensayo"; import { sights, worse } from "./Sight"; import type { Role } from "./EyeLine"; import { SEAT_ACTS, seatedHow, seatThem, sitPass, type Sit } from "./SitFit";
 import { cartoonEar, chinBeard, curvedPatch, farSide, sidesBack } from "./HeadBits";
 import { setPoseAlias } from "./Attitudes";
@@ -684,14 +685,14 @@ function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff", outdoor = false, far?
 /** 24-12-2026: la pared se hacía con un bloque por trozo (a los lados, debajo y encima de cada ventana), cada uno con sus cantos redondos y su
  *  línea: encima de la ventana se veía una losa suelta. Ahora es una sola pieza con el hueco recortado, y la ventana tiene marco, cruceta,
  *  repisa y, en las casas, cortinas (`cloth`). */
-function wallWithHoles(k: Kit, w: number, h: number, z: number, color: number, holes: [number, number, number, number][], tex?: THREE.Texture, cloth?: number, snowOut = false): THREE.Mesh {
+function wallWithHoles(k: Kit, w: number, h: number, z: number, color: number, holes: [number, number, number, number][], tex?: THREE.Texture, cloth?: number, snowOut = false, out?: { scene: Scene; seed: number }): THREE.Mesh {
   const sh = new THREE.Shape([[-w / 2, 0], [w / 2, 0], [w / 2, h], [-w / 2, h]].map(([x, y]) => new THREE.Vector2(x, y)));
   holes.forEach(([x, y, hw, hh]) => sh.holes.push(new THREE.Path([[x - hw / 2, y - hh / 2], [x - hw / 2, y + hh / 2], [x + hw / 2, y + hh / 2], [x + hw / 2, y - hh / 2]].map(([a, b]) => new THREE.Vector2(a, b)))));
   const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.3, bevelEnabled: false }), P = geo.attributes.position, U = geo.attributes.uv; for (let i = 0; i < P.count; i++) U.setXY(i, P.getX(i) / w + 0.5, P.getY(i) / h);
   const wall = k.mesh(geo, color, 0, 0, z - 0.15, 0); if (tex) wall.material = new THREE.MeshToonMaterial({ map: tex, gradientMap: grad() });
-  holes.forEach(([x, y, hw, hh]) => { const g = new THREE.Mesh(new THREE.PlaneGeometry(hw, hh), new THREE.MeshBasicMaterial({ color: 0xcfe9ff, transparent: true, opacity: 0.18, depthWrite: false }));
+  holes.forEach(([x, y, hw, hh], i) => { const g = new THREE.Mesh(new THREE.PlaneGeometry(hw, hh), new THREE.MeshBasicMaterial({ color: 0xcfe9ff, transparent: true, opacity: 0.18, depthWrite: false }));
     g.position.set(x, y, z + 0.12); g.userData.plane = true; g.userData.glass = true; k.s.add(g);
-    if (has("cel_look")) hourPanes(hw + 0.02, hh + 0.02, snowOut).forEach((m) => { m.position.set(x, y, z + 0.07 + m.position.z); k.s.add(m); });   // de noche, al atardecer o lloviendo, por la ventana se ve eso
+    if (has("cel_look")) { const v = out ?? { scene: "suburb" as Scene, seed: (color >> 3) % 97 }; [...(out && has("clean_frame") ? [dayPane(hw + 0.02, hh + 0.02, snowOut, v.scene, v.seed + i)] : []), ...hourPanes(hw + 0.02, hh + 0.02, snowOut, v.scene, v.seed + i)].forEach((m) => { m.position.set(x, y, z + 0.07 + m.position.z); k.s.add(m); }); }   // de noche, al atardecer o lloviendo, por la ventana se ve eso
     if (!has("clay_depth")) return; const f = k.group(x, y, z + 0.15), c = 0xf6f1e6; f.userData.air = true; f.name = "ventana";
     for (const sd of [-1, 1]) { k.box(0.08, hh + 0.16, 0.07, c, sd * (hw / 2 + 0.03), 0, 0, 0.01, f); k.box(hw + 0.14, 0.08, 0.07, c, 0, sd * (hh / 2 + 0.03), 0, 0.01, f); }
     k.box(0.04, hh, 0.04, c, 0, 0, -0.02, 0.006, f); k.box(hw, 0.04, 0.04, c, 0, 0.08, -0.02, 0.006, f); k.box(hw + 0.34, 0.06, 0.18, c, 0, -hh / 2 - 0.09, 0.05, 0.015, f);
@@ -1165,7 +1166,7 @@ function river(): Built {
   const truck = k.car(0xf1c40f, 0, B * 2.5, 0, true); truck.g.position.y = BY * 2.5 + 0.38; truck.g.userData.air = true;   // sobre el tablero (zona ×2,5)
   k.ups.push((t) => { truck.g.position.x = ((t * 6) % 80) - 40; truck.wheels.forEach((w) => (w.rotation.y = t * 8)); });
   [0, 1].forEach((i) => { const b = k.box(0.8, 0.28, 0.55, 0x9a7a4a, 0, 0.12, -3 - i * 2, 0.08); k.ups.push((t) => { b.position.x = ((t * 0.7 + i * 7) % 18) - 9; b.rotation.y = 0.3 * Math.sin(t + i); b.rotation.z = 0.1 * Math.sin(t * 2 + i); }); });
-  [[-6.4, 0.2, 2.0], [6.8, -1.0, 2.3]].forEach(([x, z, s], i) => k.tree(x, z, s, 0x6a8a3a, i));
+  [[-6.9, -0.3, 2.0], [6.8, -1.0, 2.3]].forEach(([x, z, s], i) => k.tree(x, z, s, 0x6a8a3a, i));
   return camera(k, "toon_river");
 }
 
@@ -5759,7 +5760,7 @@ function isFaceDecal(o: THREE.Object3D): boolean {
 const ALIVE = new Set(["person", "seated", "animal", "mascot", "crowd"]);
 function extrasLook(s: THREE.Scene) { const copies = (s.userData.celCopies ??= new Map()) as Map<THREE.Material, THREE.Material>;
   for (const o of s.children) if (!o.userData.celSeen) { o.userData.celSeen = true; o.traverse((q) => { const m = (q as THREE.Mesh).material as THREE.Material | undefined; if (m && !Array.isArray(m) && m.blending === THREE.AdditiveBlending) noLine(m); });   // la luz sumada (focos, abanicos, neones) no dibuja línea
-    if (has("clean_frame") && !o.userData.merged) selfShade(o); if (ALIVE.has(String(o.userData.kind)) || o.userData.celExtra || has("clean_frame") && isProp(o)) castMaterials(o, OUTSET, "CEL_EXTRA", copies); else { const inside: THREE.Object3D[] = []; o.traverse((q) => { if (q.userData.celActor) inside.push(q); }); inside.forEach((q) => castMaterials(q, OUTSET, "CEL_EXTRA", copies)); } } }
+    if (has("clean_frame") && !o.userData.merged) selfShade(o); if (!o.userData.celSet && (ALIVE.has(String(o.userData.kind)) || o.userData.celExtra || has("clean_frame") && isProp(o))) castMaterials(o, OUTSET, "CEL_EXTRA", copies); else { const inside: THREE.Object3D[] = []; o.traverse((q) => { if (q.userData.celActor) inside.push(q); }); inside.forEach((q) => castMaterials(q, OUTSET, "CEL_EXTRA", copies)); } } }
 const mirror = (r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera, cine: CineSet) => p.cine!.reflect(r, s, c as THREE.PerspectiveCamera, cine, (v) => castLight(r, s, v));
 function film(r: THREE.WebGLRenderer, p: Post, c: THREE.Camera, cine: CineSet) { p.cine!.run(r, c as THREE.PerspectiveCamera, cine, VOICE.now); for (const [m, rt] of p.steps) { p.quad.material = m; r.setRenderTarget(rt); r.render(p.scene, p.cam); } p.quad.material = p.mat; }
 /** El acabado de cine, en prueba (`cine_look`): la calle de Cine en lugar del sitio de dibujos. */
@@ -6896,7 +6897,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
           if (!insert || insert === "actor") { if (w1 && !lieAt && !bedOn && !down(hero)) put(seat?.visible ? seat : e3.root, riding(person) ? 0.62 : 0.4, 0); if (w2 && person2 && !lieAt2 && !down(person2)) put(seat2?.visible ? seat2 : e2?.root, riding(person2) ? 0.62 : 0.4, 0); }
           (crowd?.members ?? []).forEach((m) => put(m?.root, 0.38)); ex.forEach((q) => put(q.root, 0.42)); if (stS && stObj) stObj.roles.forEach((q) => put(q.g, 0.38)); siteFolk(b.s).forEach((o) => { if (o.userData.kind !== "seated") put(o, 0.38); }); creatures(b.s).forEach((o) => put(o, 0.34));
           u.tidy.value = 1; u.spots.value.forEach((v, i) => (L[i] ? v.set(...L[i]) : v.set(0, 0, 0, 0))); const fiesta = lights === "party" || stS?.step.lights === "party", dim2 = hour === "night" || dark || fiesta; u.dusk.value = fiesta && !insert ? (room ? 0.56 : 0.32) : 0; u.calm.value.set(dim2 ? 0.12 : 0.2, dim2 ? 0 : 0.12); u.focusD.value = insert && aim2 ? c.position.distanceTo(aim2) + ((focusO?.userData.depth as number | undefined) ?? 1.2) /* `plano` con `depth`: hasta cuántos metros por detrás sigue siendo la historia (el petróleo, el dinosaurio) y no fondo */ : c.position.distanceTo(new THREE.Vector3(castX, 1, castZ)); }
-        const pu = p.mat.uniforms; if (pu.camR) { (pu.camR.value as THREE.Matrix3).setFromMatrix4(c.matrixWorld); { const lit = room && !weather && lights !== "party" && (!hour || hour === "sunset" || hour === "night" && (dark || own === "lamp" || tod === "night")); setBeam(pu, lit ? ((b.s.userData.wallLight ??= wallLight(sameSpot(base, b.s.userData.desc).map(saysOf), TOWN.seed, room!.ceil, !!b.s.userData.glazed || sameSpot(base).some((q) => q.windows))) as WallLight) : null, !hour ? "day" : hour === "sunset" ? "sunset" : "moon"); } setNight(pu, hour === "night" && lights !== "party" ? { x: castX, z: castZ, dark, lamps: nightLamps(b.s, dark), street: !room } : null); }
+        const pu = p.mat.uniforms; if (pu.camR) { (pu.camR.value as THREE.Matrix3).setFromMatrix4(c.matrixWorld); { const lit = room && !weather && lights !== "party" && (!hour || hour === "sunset" || hour === "night" && (dark || own === "lamp" || tod === "night")); setBeam(pu, lit ? ((b.s.userData.wallLight ??= wallLight(sameSpot(base, b.s.userData.desc).map(saysOf), TOWN.seed, room!.ceil, !!b.s.userData.glazed || sameSpot(base).some((q) => q.windows))) as WallLight) : null, !hour ? "day" : hour === "sunset" ? "sunset" : "moon"); } setNight(pu, hour === "night" && lights !== "party" ? { x: castX, z: castZ, dark, lamps: nightLamps(b.s, dark, !room), street: !room } : null); }
       }
       setLook((p.quad.material as THREE.ShaderMaterial).uniforms, c, { calm: opening,
         hero: stLook && hero ? { X: stLook.x, Z: stLook.z, pose: "stand", bt: 9, mood: "neutral" } : hero && w1 && !insert ? { X: w1.X, Z: w1.Z, pose: String(hero.pose), bt: hero.bt, mood: String(hero.mood), ...(hero.pose === "fall" && has("clean_frame") ? { hit: hero.spill === "faint" ? 99 : hitAt(hero) /* un desmayo es blando */, at: [w1.X + spillSpot(hero) * e3.root.scale.x, 0.25] as [number, number] } : {}) } : null,

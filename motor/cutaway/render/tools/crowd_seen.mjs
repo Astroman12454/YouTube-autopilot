@@ -1,11 +1,11 @@
 // ¿Se ve a la gente? (25-12-2026: en la clase, de ocho alumnos no se veía a ninguno, y los sentados junto a una mesa flotaban sobre un cojín.) Monta cada sitio fuera del
 // navegador, coloca al grupo con la cámara del plano y cuenta a cuántos se les ve entre los que caben, y si el que está sentado tiene asiento debajo.
 // Uso: node tools/crowd_seen.mjs [toon_a,toon_b] [acto1,acto2]   (sin sitios: una muestra; sin actos: cheer, sit_around)
-import { build } from "esbuild"; import path from "node:path"; import { mkdtempSync } from "node:fs"; import os from "node:os"; import { pathToFileURL, fileURLToPath } from "node:url";
+import { build } from "esbuild"; import path from "node:path"; import { tmpDir } from "./tmpdir.mjs"; import { pathToFileURL, fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : k === "getImageData" ? (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
-const out = path.join(mkdtempSync(path.join(os.tmpdir(), "crowd-")), "s.mjs");
+const out = path.join(tmpDir("crowd-"), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest as R, initPhysics} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const { R, initPhysics, setUpgrades, THREE } = await import(pathToFileURL(out).href);

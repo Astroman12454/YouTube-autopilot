@@ -100,8 +100,8 @@ def test_variety_inside_one_video():
 def test_scenes_are_never_drawn_twice_without_need():
     """Las que tapan la pantalla no tienen las dos escenas montadas a la vez; los barridos, sí, y estiradas lo que hace falta para que no asome el negro entre ellas."""
     out = subprocess.run(["node", "--input-type=module", "-e", """
-import { build } from "esbuild"; import path from "node:path"; import os from "node:os"; import fs from "node:fs";
-const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "tr-")), "t.mjs");
+import { build } from "esbuild"; import path from "node:path"; import fs from "node:fs"; import { tmpDir } from "./tools/tmpdir.mjs";
+const f = path.join(tmpDir("tr-"), "t.mjs");
 await build({ entryPoints: ["src/Transitions.tsx"], bundle: true, platform: "node", format: "esm", outfile: f, logLevel: "error", external: ["react", "remotion", "react-dom", "react/jsx-runtime"] });
 let src = fs.readFileSync(f, "utf8"); const here = path.join(process.cwd(), ".tr-test.mjs"); fs.writeFileSync(here, src);
 const T = await import(here); fs.unlinkSync(here);

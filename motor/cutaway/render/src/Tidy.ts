@@ -25,6 +25,21 @@ export function selfShade(o: THREE.Object3D) { const m = thingSize(o), hung = m 
  *  línea negra. Aquí es lo que el guion pone junto a él (`near`) y mide menos de dos metros y medio; con el color bajado como la pared, el cubo dorado salía beige. */
 export const isProp = (o: THREE.Object3D) => { if (o.userData.story) return true;   /* `"story": true` en la pieza: es la historia aunque sea enorme (el tiranosaurio) */ if (!o.userData.near || o.userData.plane || o.userData.decor || o.userData.wallSign) return false; const m = thingSize(o); return m > 0 && m <= 2.5; };
 
+/** LA PARED ES FONDO AUNQUE LA PONGA EL GUION (31-12-2026, Luis: «escenarios y personajes y cómo se ven los vídeos»). En los sitios puestos a mano, todo lo del guion contaba como «lo que sale en la historia», y la
+ *  fachada entera, la pared del banco, las estanterías o la calle iban en la hoja de los personajes: línea negra igual de gorda que la suya, su luz y su color entero. Ahora lo que hace de decorado (lleva una
+ *  pared, es enorme y le rodea, o está bien detrás y mide más de dos metros) se dibuja como el resto de fondos: línea fina del color de la pieza y tonos suaves. Lo que es alguien, algo que se mueve o un mueble se
+ *  queda como estaba, y `"story": true` en la pieza manda siempre. `at`: a quién mira la cámara, y desde qué lado. */
+const ACTS = /gator|bull|trebuchet|catapult|tank|(^|_)cars?(_|$)|taxi|(^|_)van(_|$)|truck|pyramid|crowd|gallop|horse|goose|(^|_)hen(_|$)|chicken|dog|(^|_)cats?(_|$)|bear|rex|dino|whale|shark|snake|dragon|giant|boat|yacht|ferry|ship|submarine|trailer|falling|tilt|sofa|couch|(^|_)table|chair|desk|casket|rack|hanger|(^|_)tv(_|$)|watch|fight|horde|plane|(^|_)jet|rocket|(^|_)bus(_|$)|train|tractor|mower|bike|scooter|pizza|paper|phone|check|parade|robot|statue|float|cake|burger/;
+export function backdrops(s: THREE.Object3D, at: { x: number; z: number; ry: number } | undefined, alone = false): string[] {
+  const out: string[] = [], P = new THREE.Box3(), Q = new THREE.Box3(), C = new THREE.Vector3(), sy = Math.sin(at?.ry ?? 0), cy = Math.cos(at?.ry ?? 0), toward = (x: number, z: number) => (x - (at?.x ?? 0)) * sy + (z - (at?.z ?? 0)) * cy;   // metros hacia la cámara
+  s.updateMatrixWorld(true); for (const o of s.children) { const w = String(o.userData.pieza ?? ""); if (!w || !o.userData.story || o.userData.tale || ACTS.test(w)) continue; let wall = false, front = -99; P.makeEmpty();
+    o.traverse((q) => { const m = q as THREE.Mesh, mt = m.material as THREE.Material | undefined; if (!m.isMesh || !m.geometry || !mt || Array.isArray(mt) || mt.side === THREE.BackSide || mt.blending === THREE.AdditiveBlending) return; for (let p: THREE.Object3D | null = m; p && p !== o; p = p.parent) if (p.userData.celActor) return;
+      if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); Q.copy(m.geometry.boundingBox as THREE.Box3).applyMatrix4(m.matrixWorld); P.union(Q); const a = Q.max.x - Q.min.x, h = Q.max.y - Q.min.y, d = Q.max.z - Q.min.z; Q.getCenter(C); if (h >= 1.9 && Math.max(a, d) >= 2.4 && Math.min(a, d) <= 0.5 && toward(C.x, C.z) < 0.3) wall = true; });
+    if (P.isEmpty()) continue; for (const x of [P.min.x, P.max.x]) for (const z of [P.min.z, P.max.z]) front = Math.max(front, toward(x, z)); P.getCenter(C); const big = Math.max(P.max.x - P.min.x, P.max.y - P.min.y, P.max.z - P.min.z), round = !!at && at.x > P.min.x && at.x < P.max.x && at.z > P.min.z && at.z < P.max.z;
+    if (wall || big >= 4.2 && (round || toward(C.x, C.z) < 0.5) || !alone && big >= 2.2 && front < -1.2) { o.userData.celSet = true; out.push(w); } }
+  return out;
+}
+
 /** LETREROS ENTEROS (26-12-2026). Con el encuadre más cerrado, «RETURNS» salía en un plano como «RETUR» y en el siguiente como «ARL'S RETURNS». En los dibujos se hace trampa con el fondo: el cartel de
  *  la pared se corre lo justo para que quepa (y si es más ancho que el plano, se encoge un poco); y el que apenas asoma, no sale. Con la cámara del plano quieta (`cam`), así que no se mueve dentro
  *  de él. `wins`: ventanas de la pared del fondo (x de su centro), que no se pisan. */

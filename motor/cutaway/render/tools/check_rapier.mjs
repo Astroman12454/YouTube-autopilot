@@ -4,12 +4,11 @@
 // Uso: node tools/check_rapier.mjs → código 1 y el motivo si falla.
 import { build } from "esbuild";
 import path from "node:path";
-import { mkdtempSync } from "node:fs";
-import os from "node:os";
+import { tmpDir } from "./tmpdir.mjs";
 import { pathToFileURL, fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const dir = mkdtempSync(path.join(os.tmpdir(), "rapier-"));
+const dir = tmpDir("rapier-");
 const entry = path.join(dir, "entry.ts"), out = path.join(dir, "rapier.mjs");
 await import("node:fs").then((fs) => fs.writeFileSync(entry, `export * from ${JSON.stringify(path.join(here, "../src/rapier3d.ts"))}; export * as THREE from "three";`));
 await build({ entryPoints: [entry], bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", nodePaths: [path.join(here, "../node_modules")] });

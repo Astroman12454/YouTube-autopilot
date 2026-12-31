@@ -10,6 +10,7 @@ import { flat, marker, quiet } from "./Pieces15";
 import { css } from "./Pieces16";
 import { safetyArt } from "./Props31";
 import { drawn, inked } from "./Props28";
+import { priceStrip, shelfRow } from "./Vistas";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -20,10 +21,12 @@ const glow = (g: O, w: number, h: number, c: number, x = 0, y = 0, z = 0, o = 1)
 const cl01 = (v: number) => Math.min(1, Math.max(0, v));
 
 // ------------------------------------------------------------------------------------------------ el supermercado
+/** El dibujo tapa lo que tiene detrás (las líneas de la estantería cruzaban los productos). */
+const solid = (m: THREE.Mesh) => { const q = m.material as THREE.MeshBasicMaterial; q.transparent = false; q.depthWrite = true; m.renderOrder = 0; return m; };
 /** ESTANTERÍA DE SUPERMERCADO de lado a lado: baldas de verdad y el producto pintado (cajas, latas y botellas inventadas), con sus etiquetas de precio. `w`, `h`, `seed`, `sign`: cartel colgado. */
 export function aisleWall(k: O, g: O, o: O) {
-  const W = o.w ?? 5.2, H = o.h ?? 2.5, n = 5, sd = o.seed ?? 1, C = ["#e0483a", "#f2a53a", "#ffd23a", "#4aa85a", "#2f86d8", "#8a5ac0", "#f27ab0", "#ffffff", "#3ab8b0"]; k.box(W + 0.14, H, 0.1, 0xe4e8ee, 0, H / 2, -0.26, 0.01, g); [-1, 0, 1].forEach((s) => k.box(0.06, H, 0.5, 0xc4ccd8, s * W / 2, H / 2, 0, 0.01, g));
-  for (let r = 0; r < n; r++) { const y = 0.12 + (r * (H - 0.2)) / n, h = (H - 0.2) / n - 0.07; k.box(W, 0.05, 0.5, 0xf4f6fa, 0, y, 0, 0.01, g); const pl = drawn(g, W - 0.1, h, 0, y + 0.03 + h / 2, 0.16, (c, w, q) => { let x = q * 0.06, i = 0; while (x < w - q * 0.3) { const s = rnd(sd * 31 + r * 17 + i), kind = Math.floor(rnd(sd * 7 + r * 5 + Math.floor(i / 3)) * 4), col = C[Math.floor(rnd(sd * 3 + r * 11 + Math.floor(i / 3) * 5) * C.length)], bw = q * [0.62, 0.42, 0.34, 0.5][kind], bh = q * [0.9, 0.66, 0.95, 0.78][kind] * (0.94 + 0.06 * s), t = q - bh; c.lineWidth = q * 0.028; c.strokeStyle = "#1d1d22"; c.fillStyle = col; c.beginPath(); if (kind === 2) { c.roundRect(x, t + bh * 0.24, bw, bh * 0.76, q * 0.07); c.fill(); c.stroke(); c.beginPath(); c.roundRect(x + bw * 0.3, t, bw * 0.4, bh * 0.28, q * 0.03); } else c.roundRect(x, t, bw, bh, kind === 1 ? q * 0.07 : q * 0.03); c.fill(); c.stroke(); c.fillStyle = col === "#ffffff" ? "#2f86d8" : "#ffffff"; c.beginPath(); if (kind === 0) c.ellipse(x + bw / 2, t + bh * 0.42, bw * 0.32, bh * 0.2, 0, 0, PI * 2); else c.rect(x + bw * 0.06, t + bh * (kind === 2 ? 0.5 : 0.34), bw * 0.88, bh * 0.28); c.fill(); if (kind === 1) { c.fillStyle = "#c4ccd8"; c.fillRect(x + bw * 0.04, t, bw * 0.92, bh * 0.09); } x += bw + q * 0.05; i++; } }); quiet(pl); for (let i = 0; i < Math.floor(W / 0.62); i++) glow(g, 0.2, 0.075, i % 4 === r % 4 ? 0xffd23a : 0xffffff, -W / 2 + 0.36 + i * 0.62, y - 0.005, 0.262); }
+  const W = o.w ?? 5.2, H = o.h ?? 2.5, n = 5, sd = o.seed ?? 1; k.box(W + 0.14, H, 0.1, 0xe4e8ee, 0, H / 2, -0.26, 0.01, g); [-1, 0, 1].forEach((s) => k.box(0.06, H, 0.5, 0xc4ccd8, s * W / 2, H / 2, 0, 0.01, g));
+  for (let r = 0; r < n; r++) { const y = 0.12 + (r * (H - 0.2)) / n, h = (H - 0.2) / n - 0.07; k.box(W, 0.05, 0.5, 0xf4f6fa, 0, y, 0, 0.01, g); const pl = drawn(g, W - 0.1, h, 0, y + 0.03 + h / 2, 0.16, (c, w, q) => shelfRow(c, w, q, sd * 31 + r * 17)); solid(pl); quiet(pl); const tg = drawn(g, W - 0.12, 0.085, 0, y - 0.004, 0.2535, (c, w, q) => priceStrip(c, w, q, sd * 7 + r * 13)); quiet(tg); }
   if (o.sign) { const s = k.group(o.sx ?? 0, o.sy ?? H + 0.5, 0.1, g); [-0.5, 0.5].forEach((x) => rod(k, s, [x, 0.2, 0], [x, 1.2, 0], 0.008, STEEL, 0.002)); k.box(1.7, 0.46, 0.05, o.sc ?? 0x2f86d8, 0, 0, 0, 0.04, s); inked(s, o.sign, 1.5, 0.36, 0, 0, 0.027, "#ffffff"); }
 }
 /** FILA DE ASIENTOS vista de frente (avión con sus maleteros y ventanillas, o cine con el haz del proyector): `n` asientos, `c` tela, `cine: true`. Quien se siente va en x = (i − (n−1)/2) · 0,82, z 0, `y` −0,02, `pose: sit`. */

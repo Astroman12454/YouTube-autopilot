@@ -1,10 +1,10 @@
 // Qué lleva detrás cada sitio puesto a mano (Stage.ts, 30-12-2026): lo monta fuera del navegador y dice qué piezas ha puesto, cuáles no y por qué, y las normas que incumpla.
 // Uso: node tools/stage_fill.mjs [toon_a,toon_b | --todos | --cada 9]   → una línea por sitio y, al final, el resumen por tipo de sitio. Sale con 1 si alguno no monta.
-import { build } from "esbuild"; import path from "node:path"; import { mkdtempSync, readFileSync } from "node:fs"; import os from "node:os"; import { pathToFileURL, fileURLToPath } from "node:url";
+import { build } from "esbuild"; import path from "node:path"; import { readFileSync } from "node:fs"; import { tmpDir } from "./tmpdir.mjs"; import { pathToFileURL, fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url)), src = path.join(here, "../src");
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : k === "getImageData" ? (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
-const out = path.join(mkdtempSync(path.join(os.tmpdir(), "stage-")), "s.mjs");
+const out = path.join(tmpDir("stage-"), "s.mjs");
 await build({ stdin: { contents: 'export {checkAllSets, initPhysics} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export {STAGED} from "./Stage";', resolveDir: src }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const { checkAllSets, initPhysics, setUpgrades, STAGED } = await import(pathToFileURL(out).href);

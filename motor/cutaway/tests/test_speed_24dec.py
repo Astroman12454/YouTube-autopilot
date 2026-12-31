@@ -8,10 +8,10 @@ import pytest
 RENDER = Path(__file__).resolve().parents[1] / "render"
 SRC = RENDER / "src"
 JS = r"""
-import { build } from "esbuild"; import path from "node:path"; import { mkdtempSync } from "node:fs"; import os from "node:os"; import { pathToFileURL } from "node:url";
+import { build } from "esbuild"; import path from "node:path"; import { tmpDir } from "./tools/tmpdir.mjs"; import { pathToFileURL } from "node:url";
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
-const out = path.join(mkdtempSync(path.join(os.tmpdir(), "speed-")), "s.mjs");
+const out = path.join(tmpDir("speed-"), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest as R, setNarrator, headWorld} from "./Toon3D"; export {RoundedBoxGeometry} from "three/examples/jsm/geometries/RoundedBoxGeometry.js"; export {roundedBox, boxSegments} from "./RBox"; export {slab} from "./Cars"; export {BEAT} from "./Beat"; export {kitPiece} from "./KitSets"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";'.replace(", headWorld", ""), resolveDir: path.join(process.cwd(), "src"), loader: "ts" }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const M = await import(pathToFileURL(out).href), { R, THREE } = M; M.setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look"]);

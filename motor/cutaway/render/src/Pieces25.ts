@@ -10,13 +10,14 @@ import { key } from "./Pieces24";
 import { rnd } from "./Pieces4";
 import { rod, tint } from "./Pieces7";
 import { inked } from "./Props28";
+import { repaintable } from "./Sharp";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
 const PI = Math.PI, INK = 0x1d1d22, KRAFT = 0xd39a5e, IN = 0xe9bd84, WOOD = 0xb07a45, GOLD = 0xffc23a;
 const cl = (v: number) => Math.min(1, Math.max(0, v)), sm = (v: number) => { const u = cl(v); return u * u * (3 - 2 * u); }, pop = (v: number) => { const u = cl(v); return u <= 0 ? 0.001 : 1 + 0.16 * Math.sin(u * PI) - (1 - u) ** 3; };
 const TEX = new Map<string, THREE.CanvasTexture>();
-function tex(name: string, w: number, h: number, draw: (c: CanvasRenderingContext2D, w: number, h: number) => void) { let t = TEX.get(name); if (!t) { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; draw(cv.getContext("2d")!, w, h); t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; TEX.set(name, t); } return t; }
+function tex(name: string, w: number, h: number, draw: (c: CanvasRenderingContext2D, w: number, h: number) => void) { let t = TEX.get(name); if (!t) { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; draw(cv.getContext("2d")!, w, h); t = repaintable(new THREE.CanvasTexture(cv), w, h, (c) => draw(c, w, h)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; TEX.set(name, t); } return t; }
 const mapped = (m: O, map: THREE.Texture) => { const q = (m.material as any).clone(); q.map = map; q.color?.set(0xffffff); q.needsUpdate = true; m.material = q; return m; };
 
 // ------------------------------------------------------------------------------------------------ el cartón

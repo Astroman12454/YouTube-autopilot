@@ -7,16 +7,18 @@ import { paint } from "./Pieces18";
 import { key } from "./Pieces24";
 import { rnd } from "./Pieces4";
 import { cut, rod, tint } from "./Pieces7";
-import { inked } from "./Props28";
+import { drawn, inked } from "./Props28";
 import { has } from "./upgrades";
 import { inView } from "./View";
+import { repaintable } from "./Sharp";
+import { skyline } from "./Vistas";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
 const PI = Math.PI, INK = 0x1d1d22, GOLD = 0xffc23a, MARB = 0xf1ece2;
 const cl = (v: number) => Math.min(1, Math.max(0, v)), sm = (v: number) => { const u = cl(v); return u * u * (3 - 2 * u); };
 const TEX = new Map<string, THREE.CanvasTexture>();
-function tex(name: string, w: number, h: number, draw: (c: CanvasRenderingContext2D, w: number, h: number) => void) { let t = TEX.get(name); if (!t) { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; draw(cv.getContext("2d")!, w, h); t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; TEX.set(name, t); } return t; }
+function tex(name: string, w: number, h: number, draw: (c: CanvasRenderingContext2D, w: number, h: number) => void) { let t = TEX.get(name); if (!t) { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; draw(cv.getContext("2d")!, w, h); t = repaintable(new THREE.CanvasTexture(cv), w, h, (c) => draw(c, w, h)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; TEX.set(name, t); } return t; }
 const mapped = (m: O, map: THREE.Texture) => { const q = (m.material as any).clone(); q.map = map; q.color?.set(0xffffff); q.needsUpdate = true; m.material = q; return m; };
 
 /** Lo que hay pintado: el papel con sus dobleces, el cercado de puntitos, el cuadrado torcido a boli y el cerco de cerveza. `d` 0–1: cuánto cuadrado hay dibujado; `ew`: con lo del estornudo. */
@@ -44,8 +46,8 @@ export function bankFront(k: O, g: O, o: O) {
 }
 /** EL DESPACHO DEL PRESIDENTE: ventanal con la ciudad al amanecer, cortinas rojas, zócalo y dos columnas de lingotes. */
 export function bankRoom(k: O, g: O, o: O) {
-  const Z = -3.0; paint(mapped(k.mesh(new THREE.PlaneGeometry(4.6, 3.2), 0xffffff, 0, 2.6, Z + 0.03, 0, g), tex("amanecer", 512, 356, (c, w, h) => { const G = c.createLinearGradient(0, 0, 0, h); G.addColorStop(0, "#ffb27a"); G.addColorStop(0.55, "#ffe0a0"); G.addColorStop(1, "#fff3cf"); c.fillStyle = G; c.fillRect(0, 0, w, h); c.fillStyle = "#fff8dc"; c.beginPath(); c.arc(w * 0.64, h * 0.52, 46, 0, 7); c.fill(); [["#d99ac0", 0.5], ["#b77fb4", 0.7]].forEach(([q, y0], r) => { c.fillStyle = q as string; for (let i = 0; i < 11; i++) { const x = i * 52 - r * 20, H = (0.22 + 0.28 * rnd(i * 3 + r * 17)) * h; c.fillRect(x, h - H * (r ? 0.8 : 1.2), 42, H * 1.3); } void y0; }); })) as any);
-  const real = (g as any).children[(g as any).children.length - 1] as THREE.Mesh; mapped(real, TEX.get("amanecer")!); [[0, 4.24, 4.9, 0.14], [0, 0.98, 4.9, 0.16]].forEach(([x, y, a, b]) => k.box(a, b, 0.14, 0x8a5a2a, x, y, Z + 0.06, 0.02, g)); [-2.36, -0.8, 0.8, 2.36].forEach((x) => k.box(0.11, 3.2, 0.12, 0x8a5a2a, x, 2.6, Z + 0.06, 0.02, g));
+  const Z = -3.0; { const v = drawn(g, 4.6, 3.2, 0, 2.6, Z + 0.035, (c, w, h) => skyline(c, w, h, "dawn", 3, [0.62, 0.5])), q = v.material as THREE.MeshBasicMaterial; q.transparent = false; q.depthWrite = true; v.renderOrder = 0; }   // la ciudad al amanecer, con sus ventanas (Vistas.ts)
+  [[0, 4.24, 4.9, 0.14], [0, 0.98, 4.9, 0.16]].forEach(([x, y, a, b]) => k.box(a, b, 0.14, 0x8a5a2a, x, y, Z + 0.06, 0.02, g)); [-2.36, -0.8, 0.8, 2.36].forEach((x) => k.box(0.11, 3.2, 0.12, 0x8a5a2a, x, 2.6, Z + 0.06, 0.02, g));
   [-1, 1].forEach((s) => { const q = k.group(s * 2.75, 0, Z + 0.2, g); for (let i = 0; i < 5; i++) k.cyl(0.15, 0.18, 4.1, i % 2 ? 0xc0283a : 0xa81e30, (i - 2) * 0.2, 2.15, 0.03 * (i % 2), q); k.box(1.2, 0.09, 0.3, GOLD, 0, 1.5, 0.05, 0.03, q); }); k.box(7.4, 0.42, 0.4, 0xa81e30, 0, 4.42, Z + 0.2, 0.05, g); k.box(7.4, 0.07, 0.44, GOLD, 0, 4.2, Z + 0.2, 0.02, g);
   if (o.gold !== false) [-1, 1].forEach((s) => { for (let r = 0; r < 4; r++) for (let i = 0; i < 4 - r; i++) { const m = k.box(0.3, 0.13, 0.18, r % 2 ? 0xffd45a : GOLD, s * 1.95 + (i - (3 - r) / 2) * 0.33, 0.07 + r * 0.14, -1.6, 0.03, g); void m; } });
 }

@@ -1,11 +1,11 @@
 // ¿Sale en el plano lo que nombra el titular? (24-12-2026: «THE REINDEER LOOK AT YOU» y el reno, fuera de cuadro). Recorre los guiones, monta cada sitio
 // fuera del navegador y mide cuánto se ve la pieza nombrada: en el plano que tocaba y en el que elige el motor (Toon3D.shotFor).
 // Uso: node tools/named_view.mjs <episodio.json|props.json> [más…] [--todo]   (sin --todo, solo lo que sigue sin verse)
-import { build } from "esbuild"; import path from "node:path"; import { mkdtempSync, readFileSync } from "node:fs"; import os from "node:os"; import { pathToFileURL, fileURLToPath } from "node:url";
+import { build } from "esbuild"; import path from "node:path"; import { readFileSync } from "node:fs"; import { tmpDir } from "./tmpdir.mjs"; import { pathToFileURL, fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url)), files = process.argv.slice(2).filter((a) => !a.startsWith("--")), ALL = process.argv.includes("--todo");
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
-const out = path.join(mkdtempSync(path.join(os.tmpdir(), "named-")), "s.mjs");
+const out = path.join(tmpDir("named-"), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest as R, initPhysics, SIDE_FROM, NAMED_OK} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export {namedPieces} from "./Named";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const { R, initPhysics, setUpgrades, namedPieces, SIDE_FROM, NAMED_OK } = await import(pathToFileURL(out).href);

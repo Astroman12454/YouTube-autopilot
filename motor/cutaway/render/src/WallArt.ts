@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { fine } from "./Hd";
+import { repaintable } from "./Sharp";
 
 /** CUADROS DE SERIE (25-12-2026; Luis: «los escenarios… hasta el más mínimo detalle»). Los cuadros de las paredes eran formas lisas sin línea
  *  de tinta (dos colinas, un velero de tres triángulos, círculos de colores), que al lado de los personajes dibujados parecían de otro vídeo.
@@ -95,7 +96,7 @@ export function canvasTex(key: string, w: number, h: number, draw: Draw): THREE.
   const hit = cache.get(key); if (hit) return hit;
   const cv = document.createElement("canvas"); cv.width = w; cv.height = h; fine(cv); const c = cv.getContext("2d")!;
   try { draw(c); } catch { /* lienzo de mentira */ }
-  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; cache.set(key, t); return t;
+  const t = repaintable(new THREE.CanvasTexture(cv), w, h, draw); t.name = key; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; cache.set(key, t); return t;
 }
 const mod = (n: number, m: number) => ((Math.floor(n) % m) + m) % m;
 export const paintingTex = (i: number) => canvasTex(`cuadro${mod(i, PAINTS)}`, W, H, PAINTINGS[mod(i, PAINTS)]);

@@ -3,7 +3,7 @@
 // Uso: node tools/check_sets.mjs  → sale con código 1 y el motivo si algún escenario incumple una norma.
 import { build } from "esbuild";
 import path from "node:path";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import { pathToFileURL, fileURLToPath } from "node:url";
 
@@ -22,7 +22,7 @@ if (args.length && !(args.length === 1 && args[0] === "--base") && !(args.length
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
-const out = path.join(mkdtempSync(path.join(os.tmpdir(), "sets-")), "sets.mjs");
+const dir = mkdtempSync(path.join(os.tmpdir(), "sets-")), out = path.join(dir, "sets.mjs"); process.on("exit", () => rmSync(dir, { recursive: true, force: true }));
 await build({ stdin: { contents: 'export {checkAllSets, initPhysics, TOON_SETS} from "./Toon3D"; export {setUpgrades} from "./upgrades";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", jsx: "automatic" });
 const { checkAllSets, initPhysics, setUpgrades, TOON_SETS } = await import(pathToFileURL(out).href);
 await initPhysics();   // Rapier (rapier3d.ts): los escenarios con escombros lo necesitan

@@ -1,11 +1,11 @@
 // Comprueba que los pies NO se mueven mientras el cuerpo actúa (Body.plant) y cuánto se mueven cadera, pecho y cabeza en 4 s de cada gesto.
 // Uso: node tools/stand_feet.mjs [earl|rocco|gary]
 import { build } from "esbuild";
-import path from "node:path"; import { mkdtempSync } from "node:fs"; import os from "node:os"; import { pathToFileURL, fileURLToPath } from "node:url";
+import path from "node:path"; import { tmpDir } from "./tmpdir.mjs"; import { pathToFileURL, fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : String(k).startsWith("create") ? () => ({ addColorStop() {} }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
-const out = path.join(mkdtempSync(path.join(os.tmpdir(), "feet-")), "s.mjs");
+const out = path.join(tmpDir("feet-"), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest} from "./Toon3D"; export {setUpgrades, UPGRADES} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".json": "json" }, banner: { js: 'import {createRequire} from "node:module"; const require = createRequire(import.meta.url);' } });
 const { __rigTest: R, setUpgrades, UPGRADES, THREE } = await import(pathToFileURL(out).href); setUpgrades(UPGRADES);
 const who = process.argv[2] ?? "earl", k = new R.Kit(), e = who === "earl" ? R.buildEarl3D(k) : who === "rocco" ? R.buildRocco3D(k) : R.buildGary3D(k);

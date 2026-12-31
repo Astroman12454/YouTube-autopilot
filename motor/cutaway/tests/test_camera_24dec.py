@@ -9,10 +9,10 @@ import pytest
 
 RENDER = Path(__file__).resolve().parents[1] / "render"
 JS = r"""
-import { build } from "esbuild"; import path from "node:path"; import { mkdtempSync } from "node:fs"; import os from "node:os"; import { pathToFileURL } from "node:url";
+import { build } from "esbuild"; import path from "node:path"; import { tmpDir } from "./tools/tmpdir.mjs"; import { pathToFileURL } from "node:url";
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
-const out = path.join(mkdtempSync(path.join(os.tmpdir(), "cam-")), "s.mjs");
+const out = path.join(tmpDir("cam-"), "s.mjs");
 await build({ stdin: { contents: 'export {__rigTest as R, personOnSet, setCamAngle, angleOf, EYE_PITCH, ANGLE_LOW, ANGLE_HIGH, FEET_Y, nearestBed} from "./Toon3D"; export {dizzyOn, hatPass, headWorld} from "./Cartoon"; export {gaze, setAsleep} from "./ClayEyes"; export {buildCrowd} from "./Crowd3D"; export {headTopPx} from "./Framing"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.resolve("src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const M = await import(pathToFileURL(out).href), { R, THREE } = M; M.setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look"]);

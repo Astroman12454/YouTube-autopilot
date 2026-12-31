@@ -80,9 +80,9 @@ def test_si_la_boca_nueva_falla_el_video_sale_con_la_de_siempre():
 
 # ---------------------------------------------------------------- el dibujo y la actuación
 JS = r"""
-import { build } from "esbuild"; import path from "node:path"; import { mkdtempSync } from "node:fs"; import os from "node:os"; import { pathToFileURL } from "node:url";
+import { build } from "esbuild"; import path from "node:path"; import { tmpDir } from "./tools/tmpdir.mjs"; import { pathToFileURL } from "node:url";
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true }); globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
-const out = path.join(mkdtempSync(path.join(os.tmpdir(), "boca-")), "s.mjs");
+const out = path.join(tmpDir("boca-"), "s.mjs");
 await build({ stdin: { contents: 'export * from "./ClaySpeech"; export {VOICE, PEAK, SOFT, hits, headNod, hearNod, accentCurve, talkGesture, onVoice, strongBeat} from "./Natural"; export {shrugUp} from "./Attitudes"; export {yesNo} from "./Body"; export {mouthFor} from "./Gestures"; export {thingAndFace, seenPoints, THING_MOST} from "./Framing"; export * as THREE from "three";', resolveDir: path.resolve("src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const M = await import(pathToFileURL(out).href), { THREE, VOICE } = M, res = {};
