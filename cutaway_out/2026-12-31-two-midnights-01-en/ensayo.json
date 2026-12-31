@@ -1,0 +1,107 @@
+{
+ "camera": {
+  "frames": 1670,
+  "still_pct": 4.0,
+  "longest_still_s": 0.67,
+  "longest_still_at": 1650,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.65
+ },
+ "bodies": [],
+ "faces": [
+  [
+   318,
+   45,
+   "sister#14",
+   "cortada"
+  ],
+  [
+   416,
+   31,
+   "hero#14",
+   "cortada"
+  ],
+  [
+   418,
+   32,
+   "mocker#13",
+   "cortada"
+  ],
+  [
+   649,
+   42,
+   "hero#13",
+   "cortada"
+  ],
+  [
+   976,
+   54,
+   "hero#13",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   1032,
+   "7",
+   51,
+   0.6
+  ]
+ ],
+ "veils": [],
+ "arms": [
+  [
+   459,
+   3,
+   "brother",
+   "derecho",
+   "otro",
+   13.4
+  ],
+  [
+   27,
+   2,
+   "hero",
+   "izquierdo",
+   "otro",
+   6.1
+  ],
+  [
+   492,
+   1,
+   "brother",
+   "derecho",
+   "cabeza",
+   2.9
+  ]
+ ],
+ "held": [
+  [
+   897,
+   5,
+   "brother",
+   "celery",
+   "su cabeza",
+   6.7
+  ]
+ ],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": []
+ },
+ "warnings": [
+  "ensayo: a brother se le mete el brazo derecho en el cuerpo del de al lado (13 cm) en 15.3 s «That side's»",
+  "ensayo: a hero se le mete el brazo izquierdo en el cuerpo del de al lado (6 cm) en 0.9 s «It's almost»",
+  "ensayo: a brother, celery se le mete en su cabeza (7 cm) en 29.9 s «So they»",
+  "ensayo: sister#14, con la cara cortada 1.5 s desde 10.6 s «And the»",
+  "ensayo: hero#14, con la cara cortada 1.0 s desde 13.9 s «Now there's»",
+  "ensayo: mocker#13, con la cara cortada 1.1 s desde 13.9 s «Now there's»",
+  "ensayo: el letrero «7» se corta por el borde (51 %) en 34.4 s «Then somebody»"
+ ]
+}
