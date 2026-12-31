@@ -70,43 +70,38 @@
   "synthetic_media": true,
   "cover_s": 23.47,
   "qa": {
-    "passed": false,
-    "problems": [
-      "movimiento: tramo quieto más largo s = 2.1 (objetivo <= 0.9)"
-    ],
+    "passed": true,
+    "problems": [],
     "warnings": [],
     "motion": {
-      "any_moving_pct": 92.9,
-      "local_moving_pct": 92.5,
-      "dead_pct": 7.1,
-      "longest_dead_s": 2.1,
-      "moving_area_pct": 19.0,
+      "any_moving_pct": 97.4,
+      "local_moving_pct": 97.2,
+      "dead_pct": 2.6,
+      "longest_dead_s": 0.33,
+      "moving_area_pct": 19.8,
       "composition_change_s": 1.73,
       "hard_cuts": 8
     },
     "color": {
       "claridad": 47.8,
-      "contraste": 22.5,
+      "contraste": 22.3,
       "negro %": 5.7,
-      "quemado %": 0.0,
-      "color": 32.2,
-      "sombra": 24.0
+      "quemado %": 0.1,
+      "color": 31.8,
+      "sombra": 21.4
     },
     "duration_s": 55.33,
     "lufs": -14.2,
-    "size_mb": 54.4,
+    "size_mb": 55.8,
     "flashes": [],
-    "redrawn": [
-      34.63,
-      34.9
-    ]
+    "redrawn": []
   },
   "takes": {
     "pieces": 64,
-    "draw_s": 55.3,
-    "keep_s": 0.0
+    "draw_s": 5.4,
+    "keep_s": 50.0
   },
-  "commit": "a1b6837d9c66218fd085ffd7cafb732aa37e7170",
+  "commit": "5472f4cca29b5860e49d3f212bfc9c0ccf900896",
   "audio_sync": {
     "cuts": 10,
     "on_beat_pct": 80.0,
