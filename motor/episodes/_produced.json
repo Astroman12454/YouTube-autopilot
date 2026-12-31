@@ -2930,7 +2930,7 @@
       "id": "2026-12-31-midnight-text-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52732488995,
       "render": {
         "qa": "passed",
@@ -2948,7 +2948,18 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-31T19:28:21.000Z",
-        "publish_run": 52732488995
+        "publish_run": 52732488995,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dhn-pu-Pn3d/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7725505952102845729",
+          "youtube": "https://www.youtube.com/shorts/ghJzd3VYLaI"
+        }
       },
       "note": "Producción automática (GitHub) 20:30. QA superado (48.23 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
