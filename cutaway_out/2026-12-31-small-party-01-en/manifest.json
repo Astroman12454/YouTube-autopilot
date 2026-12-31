@@ -1,0 +1,120 @@
+{
+  "episode_id": "2026-12-31-small-party-01-en",
+  "title": "What If You Threw One Small New Year's Party?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.988,
+  "duration_s": 59.37,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 3.7
+    },
+    {
+      "id": "s02",
+      "start_s": 3.7,
+      "seconds": 4.1
+    },
+    {
+      "id": "s03",
+      "start_s": 7.8,
+      "seconds": 6.5
+    },
+    {
+      "id": "s04",
+      "start_s": 14.3,
+      "seconds": 3.83
+    },
+    {
+      "id": "s05",
+      "start_s": 18.13,
+      "seconds": 6.43
+    },
+    {
+      "id": "s06",
+      "start_s": 24.57,
+      "seconds": 5.07
+    },
+    {
+      "id": "s07",
+      "start_s": 29.63,
+      "seconds": 5.27
+    },
+    {
+      "id": "s08",
+      "start_s": 34.9,
+      "seconds": 4.07
+    },
+    {
+      "id": "s09",
+      "start_s": 38.97,
+      "seconds": 6.2
+    },
+    {
+      "id": "s10",
+      "start_s": 45.17,
+      "seconds": 5.6
+    },
+    {
+      "id": "s11",
+      "start_s": 50.77,
+      "seconds": 3.8
+    },
+    {
+      "id": "s12",
+      "start_s": 54.57,
+      "seconds": 4.8
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 42.97,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 18 (objetivo <= 12)",
+      "ensayo: a brother se le mete el brazo derecho en el cuerpo del de al lado (10 cm) en 41.4 s «Three!»",
+      "ensayo: a mocker, trumpet se le mete en el suelo (12 cm) en 6.8 s «And the»",
+      "ensayo: el letrero «WELCOME» se corta por el borde (21 %) en 35.0 s «So you put»"
+    ],
+    "motion": {
+      "any_moving_pct": 98.8,
+      "local_moving_pct": 97.8,
+      "dead_pct": 1.2,
+      "longest_dead_s": 0.1,
+      "moving_area_pct": 25.3,
+      "composition_change_s": 1.65,
+      "hard_cuts": 18
+    },
+    "color": {
+      "claridad": 51.8,
+      "contraste": 21.5,
+      "negro %": 2.3,
+      "quemado %": 0.2,
+      "color": 30.0,
+      "sombra": 14.9
+    },
+    "duration_s": 59.37,
+    "lufs": -14.1,
+    "size_mb": 60.9,
+    "flashes": [],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 69,
+    "draw_s": 59.4,
+    "keep_s": 0.0
+  },
+  "commit": "2eca581c4ac02cc4b81a9cf2dd4f4dc666477404",
+  "audio_sync": {
+    "cuts": 11,
+    "on_beat_pct": 81.8,
+    "median_offset_ms": 51
+  }
+}

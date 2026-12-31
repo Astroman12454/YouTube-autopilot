@@ -1,0 +1,151 @@
+{
+ "camera": {
+  "frames": 1781,
+  "still_pct": 1.4,
+  "longest_still_s": 0.3,
+  "longest_still_at": 1772,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.68
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   1050,
+   "WELCOME",
+   21,
+   1.4
+  ]
+ ],
+ "veils": [],
+ "arms": [
+  [
+   978,
+   1,
+   "hero",
+   "derecho",
+   "mesa",
+   18.8
+  ],
+  [
+   1242,
+   3,
+   "brother",
+   "derecho",
+   "otro",
+   10.0
+  ],
+  [
+   1305,
+   1,
+   "boss",
+   "izquierdo",
+   "otro",
+   9.1
+  ],
+  [
+   1308,
+   2,
+   "boss",
+   "izquierdo",
+   "tronco",
+   8.8
+  ],
+  [
+   978,
+   1,
+   "hero",
+   "izquierdo",
+   "mesa",
+   7.5
+  ],
+  [
+   1245,
+   5,
+   "brother",
+   "derecho",
+   "cabeza",
+   5.1
+  ],
+  [
+   1233,
+   12,
+   "girlfriend",
+   "izquierdo",
+   "otro",
+   4.9
+  ],
+  [
+   162,
+   2,
+   "otis",
+   "izquierdo",
+   "otro",
+   4.5
+  ],
+  [
+   1254,
+   5,
+   "hero",
+   "derecho",
+   "otro",
+   4.1
+  ],
+  [
+   1263,
+   3,
+   "hero",
+   "derecho",
+   "cabeza",
+   3.8
+  ],
+  [
+   1266,
+   1,
+   "hero",
+   "izquierdo",
+   "otro",
+   3.1
+  ]
+ ],
+ "held": [
+  [
+   204,
+   3,
+   "mocker",
+   "trumpet",
+   "el suelo",
+   12.1
+  ],
+  [
+   207,
+   1,
+   "sister",
+   "trumpet",
+   "el suelo",
+   4.2
+  ]
+ ],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    552,
+    "trash_can",
+    "trash_can",
+    1
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: a brother se le mete el brazo derecho en el cuerpo del de al lado (10 cm) en 41.4 s «Three!»",
+  "ensayo: a mocker, trumpet se le mete en el suelo (12 cm) en 6.8 s «And the»",
+  "ensayo: el letrero «WELCOME» se corta por el borde (21 %) en 35.0 s «So you put»"
+ ]
+}
