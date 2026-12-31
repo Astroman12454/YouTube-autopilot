@@ -1,0 +1,1074 @@
+{
+ "episode_id": "2026-12-31-drunk-list-01-en",
+ "title": "What If Your Drunk Resolutions Came True?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "golpe",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "borracho + Nochevieja: los propósitos que escribió borracho se cumplen a las cinco de la mañana",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "You're hammered. It's midnight. And you write your New Year's resolutions.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wxaa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "DRUNK",
+      "hi": "RESOLUTIONS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're hammered",
+      "bg": "toon_wxaa",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hammered"
+      ],
+      "shows": "party",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's midnight",
+      "bg": "toon_wxab",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "midnight"
+      ],
+      "hit": true,
+      "fx": "fireworks",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you write",
+      "bg": "toon_wxac",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "resolutions"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s02",
+   "narration": "You wake up. It's five in the morning. There's a guy at the foot of your bed. Let's go, champ!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wxad",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You wake",
+      "bg": "toon_wxad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wake"
+      ],
+      "music": false,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's five",
+      "bg": "toon_wxae",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "five"
+      ],
+      "hit": true,
+      "music": false,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There's a guy",
+      "bg": "toon_wxaf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "guy"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Let's go",
+      "bg": "toon_wxag",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "champ"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mocker",
+     "text": "Let's go, champ!"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "You don't know this guy. So you read the list.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wxah",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You don't know",
+      "bg": "toon_wxah",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "guy"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you read",
+      "bg": "toon_wxai",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "list"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "narration": "One. Get up at five. Two. Learn the violin. There's a teacher in your shower.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wxaj",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "One. Get",
+      "bg": "toon_wxaj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Get",
+       "Two"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There's a teacher",
+      "bg": "toon_wxak",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "teacher"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "narration": "Three. Eat clean. Two cops walk out with your pizza. In handcuffs.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wxal",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Three. Eat",
+      "bg": "toon_wxal",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Eat"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Two cops",
+      "bg": "toon_wxam",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "pizza"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "In handcuffs",
+      "bg": "toon_wxan",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "handcuffs"
+      ],
+      "hit": true,
+      "music": "stop",
+      "shows": "arrest"
+     }
+    ]
+   },
+   "figurative": [
+    "eat",
+    "handcuffs",
+    "handcuff"
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Four. Call Mom more. Hi, honey. She's got a suitcase.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wxao",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Four. Call",
+      "bg": "toon_wxao",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Mom"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Hi, honey",
+      "bg": "toon_wxap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "honey"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She's got",
+      "bg": "toon_wxaq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "suitcase"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mom",
+     "text": "Hi, honey."
+    }
+   ],
+   "figurative": [
+    "call mom"
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Five. Run a marathon. You look at your shirt. There's a number on it. It's today.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wxar",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Five. Run",
+      "bg": "toon_wxar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Run"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You look at",
+      "bg": "toon_wxas",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "shirt"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There's a number",
+      "bg": "toon_wxat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "number"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's today",
+      "bg": "toon_wxau",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "today"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "seen": {
+    "number": "race_bib"
+   }
+  },
+  {
+   "id": "s08",
+   "narration": "So you run. With the violin. With the lettuce. With your mom. She's winning.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wxav",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you run",
+      "bg": "toon_wxav",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "run"
+      ],
+      "lines": "speed"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "With the violin",
+      "bg": "toon_wxaw",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "violin"
+      ],
+      "hit": true,
+      "lines": "speed"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "With the lettuce",
+      "bg": "toon_wxax",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "lettuce"
+      ],
+      "hit": true,
+      "lines": "speed"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "With your mom",
+      "bg": "toon_wxay",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mom"
+      ],
+      "hit": true,
+      "lines": "speed"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She's winning",
+      "bg": "toon_wxaz",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "winning"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "narration": "You cross the line. You fall on the floor. It's over. And then you turn the page.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wxba",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You cross",
+      "bg": "toon_wxba",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "line"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You fall",
+      "bg": "toon_wxbb",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "floor"
+      ],
+      "hit": true,
+      "fx": "dust"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's over",
+      "bg": "toon_wxbc",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "over"
+      ],
+      "hit": true,
+      "fx": "hearts"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And then",
+      "bg": "toon_wxbd",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "page"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "There's a page two. It's in crayon. Six. Fight a bear.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wxbe",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There's a page",
+      "bg": "toon_wxbe",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "two"
+      ],
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's in",
+      "bg": "toon_wxbf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "crayon"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Six",
+      "bg": "toon_wxbg",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Fight"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   },
+   "figurative": [
+    "fight"
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "And the doorbell rings.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wxbh",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And the doorbell",
+      "bg": "toon_wxbh",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "doorbell"
+      ],
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "rings",
+      "bg": "toon_wxbi",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿qué pone en el punto siete?; la madre gana la maratón; la pizza se va esposada",
+ "end_hold": 1.5,
+ "prueba": true,
+ "lane": "test",
+ "nets": [
+  "instagram"
+ ]
+}

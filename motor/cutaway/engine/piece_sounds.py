@@ -1150,6 +1150,58 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
     if kind == "door_in":
         ks = [max(0.0, float(t)) for t in (g("knock") or []) if isinstance(t, (int, float)) and -0.2 < t < 60]; op = grows("open")
         return [("knock", t, 0.6) for t in ks] + [("creak", max(0.0, t), 0.3) for t in op[:1]] + [("whoosh", max(0.0, t), 0.3) for t in grows("note")[:1]]
+    # Nochevieja (31-12-2026, Pieces36.ts)
+    if kind == "tv_show":
+        out = []
+        for i, row in enumerate(g("say") or []):
+            t, name = row[0], (row[1] or [""])[0]
+            if isinstance(t, (int, float)) and -0.2 < t < 60:
+                out += [("tv_off", max(0.0, float(t)), 0.7)] if name == "OFF" else [("tv_on", max(0.0, float(t)), 0.5), ("thud", max(0.0, float(t)) + 0.04, 0.45)]
+        return out
+    if kind == "goat":
+        if g("gold"):
+            return [("sparkle", 0.1, 0.4)]
+        return [("sheep", max(0.0, f("shake", 0.25)) if g("shake") is not None else 0.25, 0.5), ("bells", 0.1, 0.16)]
+    if kind == "ship_box":
+        return ([("flop", max(0.0, t), 0.55) for t in grows("open")[:1]] or ([("flop", 0.12, 0.35)] if isinstance(g("open"), list) else [])) + ([("thud", 0.1, 0.35), ("thud", 0.55, 0.3)] if g("hop") else [])
+    if kind == "list_paper":
+        return [("scribble", max(0.0, float(r[0])), 0.4) for r in (g("items") or []) if isinstance(r[0], (int, float)) and -0.2 < r[0] < 60] or [("crumple", 0.05, 0.3)]
+    if kind == "under_bed":
+        return [x for t in (g("boom") or []) if isinstance(t, (int, float)) and -0.2 < t < 60 for x in (("quake", max(0.0, float(t)), 0.7), ("creak", max(0.0, float(t)) + 0.1, 0.3))]
+    if kind == "year_line":
+        return [("zap", 0.05, 0.22)]
+    if kind == "rocket_up":
+        return [("quake", 0.0, 0.8), ("flame", 0.0, 0.7), ("crash", 0.05, 0.4)]
+    if kind == "couch_pal":
+        return [("boing", 0.15, 0.3)] if g("kid") else [("creak", 0.1, 0.25)]
+    if kind == "bucket_pour":
+        return [("splash", max(0.0, f("at", 0.0)) + 0.15, 0.7)]
+    if kind == "fare_app":
+        return [x for r in (g("fares") or [])[1:] if isinstance(r[0], (int, float)) for x in (("ding", max(0.0, float(r[0])), 0.5), ("wrong", max(0.0, float(r[0])) + 0.1, 0.4))] or [("pop", 0.1, 0.4)]
+    if kind == "shower_box":
+        return [("scrape", 0.0, 0.3), ("splash", 0.1, 0.25)]
+    if kind == "pizza_perp":
+        return [("clink", 0.05, 0.45), ("clink", 0.45, 0.35)]
+    if kind == "food_fight":
+        return [x for i in range(5) for x in (("whoosh", 0.1 + 0.33 * i, 0.3), ("flop", 0.24 + 0.33 * i, 0.4))]
+    if kind == "fire_window":
+        return [("quake", 0.15, 0.22), ("pop", 0.2, 0.4), ("pop", 0.75, 0.4), ("pop", 1.25, 0.35)]
+    if kind == "good_sticker":
+        return [("sparkle", 0.05, 0.3)]
+    if kind == "dog_bunker":
+        return [("crunch", 0.2, 0.25)]
+    if kind == "big_stamp":
+        return [("thud", max(0.0, f("at", 0.0)) + 0.1, 0.8)]
+    if kind == "no_monday":
+        return [("scratch", max(0.0, f("at", 0.0)) + 0.12 * i, 0.4) for i in range(4)]
+    if kind == "box_wall":
+        return [("rattle", 0.0, 0.25, None)]
+    if kind == "photo_frame":
+        return [("clunk", 0.0, 0.5)]
+    if kind == "bear_pal":
+        return [("thud", 0.1, 0.5)]
+    if kind == "rope_line":
+        return [("flop", 0.1, 0.3)]
     if kind == "barricade":
         return [("thud", max(0.0, float(t)), 0.8) for t in (g("at") or []) if isinstance(t, (int, float)) and -0.2 < t < 60]
     if kind == "pan_fall":

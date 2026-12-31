@@ -1,5 +1,6 @@
 /** TODO LO QUE SE PUEDE LLEVAR EN LA MANO, por su nombre (25-12-2026). `z`: cuánto sale por delante del puño; `s`: tamaño; `flip`: se dibuja boca abajo porque sigue al brazo; `dy`: cuánto baja.
  *  Cada cosa se dibuja LA PRIMERA VEZ QUE SE ENSEÑA (`Toon3D.commonProps`): antes cada personaje cargaba en cada mano con las ciento y pico, y cada fotograma recorría ocho mil piezas escondidas. */
+import * as P36 from "./Pieces36";
 import * as P29 from "./Props29";
 import * as THREE from "three";
 import * as FP from "./FoodProps";
@@ -31,6 +32,7 @@ type Plate = keyof typeof PLATE_FOOD;
 const plates = Object.fromEntries(Object.entries(PLATE_FOOD).map(([n, f]) => [n, t(0.09, f)])) as Record<Plate, Thing>;
 export const THINGS = {
   ...plates, spoon: tool("spoon"), fork: tool("fork"), sticks: tool("sticks"), chip: t(0.09, (k, o) => DISHES.chips.load!(k, o)), kib: t(0.09, (k, o) => DISHES.kibble.load!(k, o)), fry: t(0.09, HG.fryPair), kernel: t(0.09, HG.kernels),
+  grape: t(0.09, P36.grapeHand), celery: t(0.09, P36.celeryHand), lettuce_head: t(0.1, P36.lettuceHand),
   pizza_slice: t(0.09, FP.pizzaSlice), donut: t(0.09, FP.donut), ice_cream: t(0.09, FP.iceCream), sandwich: t(0.09, FP.sandwich), cupcake: t(0.09, FP.cupcake), apple: t(0.09, FP.apple), steak: t(0.09, FP.steak), candy_cane: t(0.09, FP.candyCane), nacho: t(0.09, FP.nacho),
   soda: t(0.09, FP.soda), milk: t(0.09, FP.milk), wine: t(0.09, FP.wine), beer_mug: t(0.09, FP.beerMug), snowball: t(0.1, HG.snowball), cookie: t(0.09, FP.cookieBig), drumstick: t(0.09, HG.drumstick),
   burger: t(0.08, HP.burger, { dy: -0.06 }), hotdog: t(0.08, HP.hotdog), coffee: t(0.09, HP.coffee), taco: t(0.08, (k, o) => HP.taco(k, o)), bag: t(0.1, HG.bag), popcorn: t(0.1, HG.popcorn), fries: t(0.1, HG.fries), turkey: t(0.14, HG.turkey), cookies: t(0.12, HG.cookiePlate), ham: t(0.12, HG.ham), sample_tray: t(0.1, HG.sampleTray), mug: t(0.1, (k, o) => HG.mug(k, o)),
