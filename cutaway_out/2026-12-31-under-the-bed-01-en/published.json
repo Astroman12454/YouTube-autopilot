@@ -7,8 +7,28 @@
       "via": "buffer",
       "post_id": "6b35ed090ddb17bb3e415875",
       "cover_s": 3.53
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b35fc4a1ce30ac4b754345a",
+      "cover_s": 3.53
     }
   },
-  "due_at": "2026-12-31T11:57:55.000Z",
-  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798696198/mayday/episodes/2026-12-31-under-the-bed-01-en/b60ecd2906420248ddb4.mp4"
+  "due_at": "2027-01-01T05:00:05.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798696198/mayday/episodes/2026-12-31-under-the-bed-01-en/b60ecd2906420248ddb4.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-12-31T11:57:55.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b35ed090ddb17bb3e415875",
+          "cover_s": 3.53
+        }
+      }
+    }
+  ]
 }
