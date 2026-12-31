@@ -257526,12 +257526,12 @@
    "floor": "#8a5a3a",
    "windows": false,
    "name": "xzbi",
-   "desc": "close-up of the mannequin in the bed, tucked in, with one arm up, in the bedroom at night",
+   "desc": "the mannequin in the bed, tucked in, with one arm up, and next to it he covers his mouth and then his face, in the bedroom at night",
    "props": [
     [
      "bed_front",
-     0,
-     -0.7,
+     0.5,
+     -1.25,
      0,
      {
       "c": "#4a6ab0",
@@ -257541,29 +257541,63 @@
     ],
     [
      "mannequin",
-     0,
-     -1.1,
+     0.55,
+     -1.65,
      0,
      {
-      "s": 0.95
+      "s": 1.0
+     }
+    ],
+    [
+     "actor",
+     -0.8,
+     0.15,
+     0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "shock"
+       },
+       {
+        "t": "m0+.5",
+        "pose": "facepalm",
+        "mood": "sad"
+       },
+       {
+        "t": "m0+1.5",
+        "pose": "look",
+        "mood": "shock"
+       },
+       {
+        "t": "m0+2.4",
+        "pose": "facepalm",
+        "mood": "cry"
+       }
+      ],
+      "state": "sober"
      }
     ],
     [
      "plano",
      0,
-     -0.8,
+     -0.4,
      0,
      {
       "focus": true,
-      "y": 1.5,
+      "y": 1.4,
       "pitch": 0.04,
-      "d": 4.2,
+      "d": 5.3,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 3.78
+         "d": 4.77
         }
        ]
       ]
