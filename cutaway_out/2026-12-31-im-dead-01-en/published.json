@@ -6,19 +6,22 @@
       "ok": true,
       "via": "buffer",
       "post_id": "6b33dd5e83506ddaddcefe88",
-      "cover_s": 0.85
+      "cover_s": 0.85,
+      "due_at": "2027-01-02T19:28:00.000Z"
     },
     "tiktok": {
       "ok": true,
       "via": "buffer",
       "post_id": "6b33dd5f2a68e87cc667bdf8",
-      "cover_s": 0.85
+      "cover_s": 0.85,
+      "due_at": "2027-01-02T16:28:00.000Z"
     },
     "youtube": {
       "ok": true,
       "via": "buffer",
       "post_id": "6b33dd5f131484acae0c418c",
-      "cover_s": 0.85
+      "cover_s": 0.85,
+      "due_at": "2027-01-02T19:48:00.000Z"
     }
   },
   "due_at": "2026-12-31T21:57:34.000Z",
