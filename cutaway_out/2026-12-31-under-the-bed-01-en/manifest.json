@@ -1,0 +1,116 @@
+{
+  "episode_id": "2026-12-31-under-the-bed-01-en",
+  "title": "What If You're Cooked On Zaza When The Fireworks Start?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.993,
+  "duration_s": 51.53,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 4.7
+    },
+    {
+      "id": "s02",
+      "start_s": 4.7,
+      "seconds": 2.87
+    },
+    {
+      "id": "s03",
+      "start_s": 7.57,
+      "seconds": 6.2
+    },
+    {
+      "id": "s04",
+      "start_s": 13.77,
+      "seconds": 4.83
+    },
+    {
+      "id": "s05",
+      "start_s": 18.6,
+      "seconds": 2.43
+    },
+    {
+      "id": "s06",
+      "start_s": 21.03,
+      "seconds": 4.3
+    },
+    {
+      "id": "s07",
+      "start_s": 25.33,
+      "seconds": 4.23
+    },
+    {
+      "id": "s08",
+      "start_s": 29.57,
+      "seconds": 6.33
+    },
+    {
+      "id": "s09",
+      "start_s": 35.9,
+      "seconds": 6.67
+    },
+    {
+      "id": "s10",
+      "start_s": 42.57,
+      "seconds": 3.47
+    },
+    {
+      "id": "s11",
+      "start_s": 46.03,
+      "seconds": 5.5
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 3.53,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: negro % 41 (bien: 0–34) de 2.0 a 3.0 s",
+      "ensayo: el letrero «TAXES» se corta por el borde (56 %) en 6.0 s «So you crawl»",
+      "ensayo: el letrero «OLD STUFF» se corta por el borde (55 %) en 6.0 s «So you crawl»"
+    ],
+    "motion": {
+      "any_moving_pct": 96.4,
+      "local_moving_pct": 96.4,
+      "dead_pct": 3.6,
+      "longest_dead_s": 0.3,
+      "moving_area_pct": 18.2,
+      "composition_change_s": 1.91,
+      "hard_cuts": 11
+    },
+    "color": {
+      "claridad": 48.6,
+      "contraste": 19.8,
+      "negro %": 1.2,
+      "quemado %": 0.1,
+      "color": 40.9,
+      "sombra": 16.3
+    },
+    "duration_s": 51.53,
+    "lufs": -14.1,
+    "size_mb": 41.8,
+    "flashes": [
+      14.93
+    ],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 60,
+    "draw_s": 51.5,
+    "keep_s": 0.0
+  },
+  "commit": "7d2cac621646297dea6b1f881edc5bdf46fdad4d",
+  "audio_sync": {
+    "cuts": 10,
+    "on_beat_pct": 80.0,
+    "median_offset_ms": 70
+  }
+}

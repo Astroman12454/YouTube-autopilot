@@ -1,0 +1,43 @@
+{
+ "camera": {
+  "frames": 1546,
+  "still_pct": 4.2,
+  "longest_still_s": 1.5,
+  "longest_still_at": 1501,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.65
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   180,
+   "OLD STUFF",
+   55,
+   0.4
+  ],
+  [
+   180,
+   "TAXES",
+   56,
+   0.6
+  ]
+ ],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": []
+ },
+ "warnings": [
+  "ensayo: el letrero «TAXES» se corta por el borde (56 %) en 6.0 s «So you crawl»",
+  "ensayo: el letrero «OLD STUFF» se corta por el borde (55 %) en 6.0 s «So you crawl»"
+ ]
+}
