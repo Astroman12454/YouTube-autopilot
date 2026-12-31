@@ -2858,7 +2858,7 @@
           "instagram": "scheduled",
           "tiktok": "scheduled"
         },
-        "confirm_tries": 1
+        "confirm_tries": 2
       },
       "note": "Producción automática (GitHub) 13:00. QA superado (46.9 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
