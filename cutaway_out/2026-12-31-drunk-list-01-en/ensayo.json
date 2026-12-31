@@ -1,0 +1,46 @@
+{
+ "camera": {
+  "frames": 1548,
+  "still_pct": 3.1,
+  "longest_still_s": 1.27,
+  "longest_still_at": 486,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.66
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   27,
+   1,
+   "hero",
+   "izquierdo",
+   "otro",
+   4.8
+  ],
+  [
+   336,
+   12,
+   "hero",
+   "derecho",
+   "otro",
+   4.7
+  ]
+ ],
+ "held": [],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": []
+ },
+ "warnings": [
+  "ensayo: a hero se le mete el brazo derecho en el cuerpo del de al lado (5 cm) en 11.2 s «You don't know»"
+ ]
+}
