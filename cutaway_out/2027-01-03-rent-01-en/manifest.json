@@ -93,27 +93,24 @@
     "passed": true,
     "problems": [],
     "warnings": [
-      "movimiento: cortes secos = 15 (objetivo <= 12)",
+      "movimiento: cortes secos = 16 (objetivo <= 12)",
       "color: contraste 7 (bien: 9–99) de 37.5 a 40.0 s",
       "color: color 8 (bien: 12–99) de 37.5 a 43.0 s",
       "color: sombras grises de 37.5 a 40.0 s",
-      "ensayo: a hero se le mete el brazo izquierdo en el cuerpo del de al lado (12 cm) en 52.2 s «So he»",
-      "ensayo: a boss se le mete el brazo izquierdo en el cuerpo del de al lado (12 cm) en 2.0 s «So you»",
-      "ensayo: a folk:8 se le ve la cintura cortada, sin piernas, en 33.5 s «nine tenants»: quítale el \"legs\": false y siéntalo",
-      "ensayo: a folk:9 se le ve la cintura cortada, sin piernas, en 33.5 s «nine tenants»: quítale el \"legs\": false y siéntalo",
-      "ensayo: a folk:13 se le ve la cintura cortada, sin piernas, en 34.0 s «nine tenants»: quítale el \"legs\": false y siéntalo"
+      "ensayo: a boss se le mete el brazo izquierdo en las piernas (8 cm) en 13.6 s «So you»",
+      "ensayo: a boss se le mete el brazo izquierdo en el cuerpo (6 cm) en 13.6 s «So you»"
     ],
     "motion": {
       "any_moving_pct": 96.7,
       "local_moving_pct": 95.8,
       "dead_pct": 3.3,
       "longest_dead_s": 0.23,
-      "moving_area_pct": 26.0,
+      "moving_area_pct": 25.8,
       "composition_change_s": 1.82,
-      "hard_cuts": 15
+      "hard_cuts": 16
     },
     "color": {
-      "claridad": 60.3,
+      "claridad": 60.1,
       "contraste": 22.1,
       "negro %": 1.5,
       "quemado %": 0.8,
@@ -122,16 +119,16 @@
     },
     "duration_s": 61.87,
     "lufs": -14.0,
-    "size_mb": 52.5,
+    "size_mb": 52.2,
     "flashes": [],
     "redrawn": []
   },
   "takes": {
     "pieces": 68,
-    "draw_s": 61.9,
-    "keep_s": 0.0
+    "draw_s": 6.2,
+    "keep_s": 55.6
   },
-  "commit": "c4a007386d22940dcf7b753840c6b3ab3a74e5a5",
+  "commit": "b64f05e04491d235a02916f0b6ed10d36833256a",
   "audio_sync": {
     "cuts": 14,
     "on_beat_pct": 64.3,
