@@ -3152,6 +3152,32 @@
       "note": "Producción automática (GitHub) 15:00. QA superado (43.87 s, -14.3 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2027-01-02-call-911-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53174019504,
+      "render": {
+        "qa": "passed",
+        "duration_s": 56.13,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 84.6
+      },
+      "scheduled_at": "2027-01-02T17:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram"
+        ],
+        "youtube_via": null,
+        "due_at": "2027-01-02T15:58:02.000Z",
+        "publish_run": 53174019504
+      },
+      "note": "Producción automática (GitHub) 17:00. QA superado (56.13 s, -14.1 LUFS); redes: instagram ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ]
 }
