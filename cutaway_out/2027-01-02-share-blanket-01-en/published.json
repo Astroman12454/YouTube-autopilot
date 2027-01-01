@@ -1,0 +1,20 @@
+{
+  "episode_id": "2027-01-02-share-blanket-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b37ea775491fab3504687d3",
+      "cover_s": 0.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b37ea77bb0f54f22d9102ae",
+      "cover_s": 0.5
+    }
+  },
+  "due_at": "2027-01-02T11:57:30.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798826612/mayday/episodes/2027-01-02-share-blanket-01-en/2c7e496474f909d463e1.mp4"
+}
