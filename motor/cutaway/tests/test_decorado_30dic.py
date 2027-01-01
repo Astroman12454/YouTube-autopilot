@@ -1,6 +1,7 @@
 """30-12-2026 (Luis: «hay que seguir mejorando los gráficos, escenarios y personajes y cómo se ven los vídeos»): lo de detrás de los sitios puestos a mano (Stage.ts), la cámara de tres cuartos, la gente de fondo dibujada como
 el reparto, la cama, la manta, el bebé y los cachorros, y el negro con línea."""
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -77,7 +78,9 @@ for (const n of ["hfk", "pqquiet", "hzgray", "pzpeep", "fqtuesday", "gfsay"]) { 
 
 def test_the_camera_goes_a_bit_to_the_side_without_hiding_anybody():
     """Tres de cada cuatro planos, de 7 a 15 grados; nunca junta a los que salen ni toca los que ya traen su giro."""
-    names = [n for n, p in PLACES.items() if any(q[0] == "plano" for q in p.get("props", [])) and sum(q[0] == "actor" for q in p["props"]) in (1, 2, 3)][-60:]
+    # los que se miran de frente a propósito (un decorado plano, el mundo que pasa por detrás de una carrera) no cuentan: con cuarenta planos de una carrera seguidos al final del catálogo salía que no giraba ninguno (1-1-2027)
+    frontal = re.compile(re.search(r"const FRONTAL = /(.+?)/;", (SRC / "Stage.ts").read_text(encoding="utf-8")).group(1))
+    names = [n for n, p in PLACES.items() if any(q[0] == "plano" for q in p.get("props", [])) and sum(q[0] == "actor" for q in p["props"]) in (1, 2, 3) and not any(frontal.search(q[0]) or q[0].endswith("_run") for q in p["props"])][-60:]
     r = rig(f"""
 let n0 = 0, wide = 0; out.bad = []; out.kept = []; for (const n of {json.dumps(names)}) {{ const p = {json.dumps({n: PLACES[n]["props"] for n in names})}[n], q = p.find((w) => w[0] === "plano"); let x; try {{ x = site(n); }} catch (e) {{ continue; }} n0++; if (!x.turn) continue; wide++;
   if (q[3]) out.kept.push(n); if (Math.abs(x.turn) > 0.27 || Math.abs(x.turn) < 0.07) out.bad.push([n, x.turn]);
