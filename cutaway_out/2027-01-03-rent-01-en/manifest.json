@@ -1,0 +1,140 @@
+{
+  "episode_id": "2027-01-03-rent-01-en",
+  "title": "What If You Raised Your Landlord's House?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.994,
+  "duration_s": 61.87,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 4.6
+    },
+    {
+      "id": "s02",
+      "start_s": 4.6,
+      "seconds": 3.3
+    },
+    {
+      "id": "s03",
+      "start_s": 7.9,
+      "seconds": 5.7
+    },
+    {
+      "id": "s04",
+      "start_s": 13.6,
+      "seconds": 5.37
+    },
+    {
+      "id": "s05",
+      "start_s": 18.97,
+      "seconds": 4.57
+    },
+    {
+      "id": "s06",
+      "start_s": 23.53,
+      "seconds": 2.47
+    },
+    {
+      "id": "s07",
+      "start_s": 26.0,
+      "seconds": 5.1
+    },
+    {
+      "id": "s08",
+      "start_s": 31.1,
+      "seconds": 5.17
+    },
+    {
+      "id": "s09",
+      "start_s": 36.27,
+      "seconds": 5.33
+    },
+    {
+      "id": "s10",
+      "start_s": 41.6,
+      "seconds": 3.4
+    },
+    {
+      "id": "s11",
+      "start_s": 45.0,
+      "seconds": 4.0
+    },
+    {
+      "id": "s12",
+      "start_s": 49.0,
+      "seconds": 3.2
+    },
+    {
+      "id": "s13",
+      "start_s": 52.2,
+      "seconds": 1.93
+    },
+    {
+      "id": "s14",
+      "start_s": 54.13,
+      "seconds": 2.83
+    },
+    {
+      "id": "s15",
+      "start_s": 56.97,
+      "seconds": 4.9
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.85,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 15 (objetivo <= 12)",
+      "color: contraste 7 (bien: 9–99) de 37.5 a 40.0 s",
+      "color: color 8 (bien: 12–99) de 37.5 a 43.0 s",
+      "color: sombras grises de 37.5 a 40.0 s",
+      "ensayo: a hero se le mete el brazo izquierdo en el cuerpo del de al lado (12 cm) en 52.2 s «So he»",
+      "ensayo: a boss se le mete el brazo izquierdo en el cuerpo del de al lado (12 cm) en 2.0 s «So you»",
+      "ensayo: a folk:8 se le ve la cintura cortada, sin piernas, en 33.5 s «nine tenants»: quítale el \"legs\": false y siéntalo",
+      "ensayo: a folk:9 se le ve la cintura cortada, sin piernas, en 33.5 s «nine tenants»: quítale el \"legs\": false y siéntalo",
+      "ensayo: a folk:13 se le ve la cintura cortada, sin piernas, en 34.0 s «nine tenants»: quítale el \"legs\": false y siéntalo"
+    ],
+    "motion": {
+      "any_moving_pct": 96.7,
+      "local_moving_pct": 95.8,
+      "dead_pct": 3.3,
+      "longest_dead_s": 0.23,
+      "moving_area_pct": 26.0,
+      "composition_change_s": 1.82,
+      "hard_cuts": 15
+    },
+    "color": {
+      "claridad": 60.3,
+      "contraste": 22.1,
+      "negro %": 1.5,
+      "quemado %": 0.8,
+      "color": 23.7,
+      "sombra": 12.0
+    },
+    "duration_s": 61.87,
+    "lufs": -14.0,
+    "size_mb": 52.5,
+    "flashes": [],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 68,
+    "draw_s": 61.9,
+    "keep_s": 0.0
+  },
+  "commit": "c4a007386d22940dcf7b753840c6b3ab3a74e5a5",
+  "audio_sync": {
+    "cuts": 14,
+    "on_beat_pct": 64.3,
+    "median_offset_ms": 67
+  }
+}

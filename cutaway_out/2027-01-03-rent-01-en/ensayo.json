@@ -1,0 +1,89 @@
+{
+ "camera": {
+  "frames": 1856,
+  "still_pct": 6.5,
+  "longest_still_s": 1.1,
+  "longest_still_at": 1823,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.67
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   1566,
+   2,
+   "hero",
+   "izquierdo",
+   "otro",
+   12.4
+  ],
+  [
+   60,
+   4,
+   "boss",
+   "izquierdo",
+   "otro",
+   12.0
+  ],
+  [
+   99,
+   1,
+   "boss",
+   "derecho",
+   "cabeza",
+   9.1
+  ],
+  [
+   1605,
+   1,
+   "hero",
+   "derecho",
+   "cabeza",
+   3.3
+  ]
+ ],
+ "held": [],
+ "sunk": [],
+ "waists": [
+  [
+   1005,
+   3,
+   "folk:8"
+  ],
+  [
+   1005,
+   3,
+   "folk:9"
+  ],
+  [
+   1020,
+   2,
+   "folk:13"
+  ],
+  [
+   1020,
+   2,
+   "folk:14"
+  ]
+ ],
+ "masked": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": []
+ },
+ "warnings": [
+  "ensayo: a hero se le mete el brazo izquierdo en el cuerpo del de al lado (12 cm) en 52.2 s «So he»",
+  "ensayo: a boss se le mete el brazo izquierdo en el cuerpo del de al lado (12 cm) en 2.0 s «So you»",
+  "ensayo: a folk:8 se le ve la cintura cortada, sin piernas, en 33.5 s «nine tenants»: quítale el \"legs\": false y siéntalo",
+  "ensayo: a folk:9 se le ve la cintura cortada, sin piernas, en 33.5 s «nine tenants»: quítale el \"legs\": false y siéntalo",
+  "ensayo: a folk:13 se le ve la cintura cortada, sin piernas, en 34.0 s «nine tenants»: quítale el \"legs\": false y siéntalo"
+ ]
+}
