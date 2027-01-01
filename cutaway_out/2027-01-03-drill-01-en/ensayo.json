@@ -1,0 +1,82 @@
+{
+ "camera": {
+  "frames": 2102,
+  "still_pct": 6.5,
+  "longest_still_s": 1.63,
+  "longest_still_at": 2053,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.64
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   1920,
+   8,
+   "hero",
+   "derecho",
+   "otro",
+   14.0
+  ]
+ ],
+ "held": [
+  [
+   972,
+   1,
+   "mom",
+   "sweater",
+   "el cuerpo de hero",
+   9.8
+  ],
+  [
+   945,
+   2,
+   "mom",
+   "sweater",
+   "la cabeza de hero",
+   9.0
+  ],
+  [
+   729,
+   5,
+   "mom",
+   "broom",
+   "el suelo",
+   5.7
+  ]
+ ],
+ "sunk": [],
+ "waists": [],
+ "masked": [],
+ "loose": {
+  "air": [
+   [
+    216,
+    "hero",
+    "hands_up",
+    1.329
+   ],
+   [
+    1476,
+    "hero",
+    "sit",
+    1.623
+   ]
+  ],
+  "hold": [],
+  "flick": []
+ },
+ "warnings": [
+  "ensayo: a hero se le mete el brazo derecho en el cuerpo del de al lado (14 cm) en 64.0 s «And then»",
+  "ensayo: a mom, sweater se le mete en la cabeza de hero (9 cm) en 31.5 s «again. A»",
+  "ensayo: a mom, broom se le mete en el suelo (6 cm) en 24.3 s «So now»",
+  "ensayo: hero flota a 133 cm del suelo en 7.2 s «It's hot»",
+  "ensayo: hero flota a 162 cm del suelo en 49.2 s «Forever»"
+ ]
+}

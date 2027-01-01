@@ -1,0 +1,142 @@
+{
+  "episode_id": "2027-01-03-drill-01-en",
+  "title": "What If You Dug A Hole Through The Whole Earth?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.989,
+  "duration_s": 70.07,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 3.87
+    },
+    {
+      "id": "s02",
+      "start_s": 3.87,
+      "seconds": 3.2
+    },
+    {
+      "id": "s03",
+      "start_s": 7.07,
+      "seconds": 5.63
+    },
+    {
+      "id": "s04",
+      "start_s": 12.7,
+      "seconds": 7.23
+    },
+    {
+      "id": "s05",
+      "start_s": 19.93,
+      "seconds": 3.97
+    },
+    {
+      "id": "s06",
+      "start_s": 23.9,
+      "seconds": 4.63
+    },
+    {
+      "id": "s07",
+      "start_s": 28.53,
+      "seconds": 6.53
+    },
+    {
+      "id": "s08",
+      "start_s": 35.07,
+      "seconds": 3.8
+    },
+    {
+      "id": "s09",
+      "start_s": 38.87,
+      "seconds": 7.87
+    },
+    {
+      "id": "s10",
+      "start_s": 46.73,
+      "seconds": 4.8
+    },
+    {
+      "id": "s11",
+      "start_s": 51.53,
+      "seconds": 5.1
+    },
+    {
+      "id": "s12",
+      "start_s": 56.63,
+      "seconds": 3.4
+    },
+    {
+      "id": "s13",
+      "start_s": 60.03,
+      "seconds": 1.4
+    },
+    {
+      "id": "s14",
+      "start_s": 61.43,
+      "seconds": 4.57
+    },
+    {
+      "id": "s15",
+      "start_s": 66.0,
+      "seconds": 4.07
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.88,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 22 (objetivo <= 12)",
+      "color: contraste 7 (bien: 9–99) de 69.0 a 70.0 s",
+      "color: sombras grises de 43.5 a 44.5 s",
+      "ensayo: a hero se le mete el brazo derecho en el cuerpo del de al lado (14 cm) en 64.0 s «And then»",
+      "ensayo: a mom, sweater se le mete en la cabeza de hero (9 cm) en 31.5 s «again. A»",
+      "ensayo: a mom, broom se le mete en el suelo (6 cm) en 24.3 s «So now»",
+      "ensayo: hero flota a 133 cm del suelo en 7.2 s «It's hot»",
+      "ensayo: hero flota a 162 cm del suelo en 49.2 s «Forever»"
+    ],
+    "motion": {
+      "any_moving_pct": 91.5,
+      "local_moving_pct": 86.8,
+      "dead_pct": 8.5,
+      "longest_dead_s": 0.53,
+      "moving_area_pct": 20.8,
+      "composition_change_s": 1.84,
+      "hard_cuts": 22
+    },
+    "color": {
+      "claridad": 59.7,
+      "contraste": 19.2,
+      "negro %": 1.4,
+      "quemado %": 0.4,
+      "color": 34.7,
+      "sombra": 10.7
+    },
+    "duration_s": 70.07,
+    "lufs": -14.1,
+    "size_mb": 69.3,
+    "flashes": [
+      57.23,
+      57.4
+    ],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 80,
+    "draw_s": 70.1,
+    "keep_s": 0.0
+  },
+  "commit": "1b542c8a1af7026d9748c6f03cdadd123f743391",
+  "audio_sync": {
+    "cuts": 14,
+    "on_beat_pct": 71.4,
+    "median_offset_ms": 53
+  }
+}
