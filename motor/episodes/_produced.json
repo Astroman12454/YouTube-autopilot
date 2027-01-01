@@ -3178,6 +3178,32 @@
       "note": "Producción automática (GitHub) 17:00. QA superado (56.13 s, -14.1 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2027-01-02-trash-tank-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53174025824,
+      "render": {
+        "qa": "passed",
+        "duration_s": 64.4,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 41.7
+      },
+      "scheduled_at": "2027-01-02T23:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2027-01-02T21:57:17.000Z",
+        "publish_run": 53174025824
+      },
+      "note": "Producción automática (GitHub) 23:00. QA superado (64.4 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
   ]
 }
