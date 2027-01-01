@@ -5,25 +5,25 @@
   {
    "episode": "episodes/2027-01-02-share-blanket-01-en.json",
    "slot": "13:00",
-   "sha": "db10537f64feb90c1167648699b7942df0a70841",
+   "sha": "9a1284749c3b0a4e18caeb2105cd2eb7f35878d1",
    "key": "pruebas"
   },
   {
    "episode": "episodes/2027-01-02-tiny-purse-01-en.json",
    "slot": "15:00",
-   "sha": "db10537f64feb90c1167648699b7942df0a70841",
+   "sha": "9a1284749c3b0a4e18caeb2105cd2eb7f35878d1",
    "key": "pruebas"
   },
   {
    "episode": "episodes/2027-01-02-call-911-01-en.json",
    "slot": "17:00",
-   "sha": "db10537f64feb90c1167648699b7942df0a70841",
+   "sha": "9a1284749c3b0a4e18caeb2105cd2eb7f35878d1",
    "key": "pruebas"
   },
   {
    "episode": "episodes/2027-01-02-trash-tank-01-en.json",
    "slot": "23:00",
-   "sha": "db10537f64feb90c1167648699b7942df0a70841",
+   "sha": "9a1284749c3b0a4e18caeb2105cd2eb7f35878d1",
    "key": ""
   }
  ]
