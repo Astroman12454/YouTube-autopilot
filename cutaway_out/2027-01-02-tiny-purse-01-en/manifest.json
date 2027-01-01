@@ -1,0 +1,109 @@
+{
+  "episode_id": "2027-01-02-tiny-purse-01-en",
+  "title": "POV: Your Girlfriend Has Everything In Her Purse",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.966,
+  "duration_s": 43.87,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 4.3
+    },
+    {
+      "id": "s02",
+      "start_s": 4.3,
+      "seconds": 5.33
+    },
+    {
+      "id": "s03",
+      "start_s": 9.63,
+      "seconds": 4.17
+    },
+    {
+      "id": "s04",
+      "start_s": 13.8,
+      "seconds": 2.83
+    },
+    {
+      "id": "s05",
+      "start_s": 16.63,
+      "seconds": 5.4
+    },
+    {
+      "id": "s06",
+      "start_s": 22.03,
+      "seconds": 3.0
+    },
+    {
+      "id": "s07",
+      "start_s": 25.03,
+      "seconds": 4.83
+    },
+    {
+      "id": "s08",
+      "start_s": 29.87,
+      "seconds": 5.07
+    },
+    {
+      "id": "s09",
+      "start_s": 34.93,
+      "seconds": 5.43
+    },
+    {
+      "id": "s10",
+      "start_s": 40.37,
+      "seconds": 3.5
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 14.3,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 15 (objetivo <= 12)",
+      "color: claridad 16 (bien: 20–84) de 33.0 a 35.0 s",
+      "color: negro % 46 (bien: 0–34) de 33.0 a 35.0 s"
+    ],
+    "motion": {
+      "any_moving_pct": 91.9,
+      "local_moving_pct": 89.3,
+      "dead_pct": 8.1,
+      "longest_dead_s": 0.6,
+      "moving_area_pct": 18.4,
+      "composition_change_s": 1.51,
+      "hard_cuts": 15
+    },
+    "color": {
+      "claridad": 52.9,
+      "contraste": 22.4,
+      "negro %": 3.4,
+      "quemado %": 0.3,
+      "color": 23.0,
+      "sombra": 11.4
+    },
+    "duration_s": 43.87,
+    "lufs": -14.3,
+    "size_mb": 43.1,
+    "flashes": [],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 53,
+    "draw_s": 43.9,
+    "keep_s": 0.0
+  },
+  "commit": "2ed03ee93cd6c5ce2906180c936b37473e6d222e",
+  "audio_sync": {
+    "cuts": 9,
+    "on_beat_pct": 77.8,
+    "median_offset_ms": 60
+  }
+}
