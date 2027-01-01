@@ -25,7 +25,7 @@ function thighUnder(l: LegG, c: THREE.Vector3, d: THREE.Vector3, s: number): num
 /** SENTADO Y HACIENDO OTRA COSA (29-12-2026: papá daba el bocado de pie detrás de la mesa y se sentaba de golpe para llorar; la abuela saludaba de pie dentro del sofá). Gestos que se hacen igual de cintura para arriba. */
 export const SEAT_ACTS = new Set(["eat", "drink", "hold_up", "point", "talk", "laugh", "clap", "wave", "thumbs_up", "shrug", "think", "phone", "write", "look", "give", "facepalm", "cover", "shiver", "plead", "nod", "shake_head", "cross_arms", "stare", "hands_up", "raise_hand", "use"]);
 /** …y los que, si ya tiene las piernas metidas en el asiento, también: antes atravesaba el cojín (el astronauta con la radio, 31-12-2026). */
-export const SEAT_IN = new Set([...SEAT_ACTS, "grab", "handshake", "cheer", "cry", "yawn", "salute", "read", "type", "scream", "kiss", "count", "cough", "sneeze", "listen", "pray", "gasp"]);
+export const SEAT_IN = new Set([...SEAT_ACTS, "grab", "handshake", "cheer", "cry", "yawn", "salute", "read", "type", "scream", "kiss", "count", "cough", "sneeze", "listen", "pray", "gasp", "shush", "ears", "sing"]);
 /** Los pasos de un actor con lo que se deduce: el gesto que va pegado a un «sentado», sin moverse de sitio, se hace sentado. `"seat": false` lo quita y `"seat": true` lo pone. */
 export function seatedSteps<T extends { pose?: string; seat?: boolean; to?: unknown; y?: number }>(S: T[]): T[] {
   const near = (v?: T) => !!v && (v.pose === "sit" || v.seat === true); return S.map((v, i) => (v.seat === undefined && v.pose && SEAT_ACTS.has(v.pose) && !v.to && v.y === undefined && (near(S[i - 1]) || S[i + 1]?.pose === "sit") ? { ...v, seat: true } : v));
@@ -72,9 +72,13 @@ export function sitOn(root: THREE.Object3D, all: THREE.Object3D[], rest?: () => 
   // EN UN CANTO (29-12-2026, los cinco pescando: el tablón del muelle les cortaba por la cintura y las piernas les salían por debajo): el muelle no puede bajar, así que sube la persona, se echa hasta el canto y le cuelgan las piernas por delante
   const edge = floor || rest || gap < 0.5 * s ? 9 : q.brink(), ledge = edge <= (dy > 0.24 ? 0.8 : 0.5) * s; if (dy > 0.24 && !(ledge && headroom(root, all, dy))) return null;   // muy lejos de su asiento es a propósito, o un coche: como estaba
   const feet = (u0: number) => Math.max(...[0.02, 0.1, 0.18].flatMap((u) => [-hx, hx].map((x) => top(lt + u * s + u0, x, ys + 0.12 * s)))), stool = (h: number) => h > q.feet + 0.12 && h > ys - 0.22 && h < ys + 0.08;   // algo donde irían los pies, a la altura del asiento
-  let fwd = clamp(-gap, 0, 0.22 * s), out = 0; const far = over(fwd); if (ledge) fwd += edge; else if (floor || !rest && stool(feet(fwd))) out = 1; else if (far > 0.03) { if (far <= 0.38 * s) fwd += far; else out = 1; }
+  let fwd = clamp(-gap, 0, 0.22 * s), out = 0; const far = over(fwd), rim = floor || rest ? 9 : q.brink() - fwd, on = rim <= 0.5 * s ? Math.max(0, rim) : far > 0.03 && far <= 0.5 * s ? far : 0;   // `rim`: el canto, si detrás de él no hay nada donde poner los pies
+  // AL BORDE DEL COJÍN (1-1-2027, «Got the ring», Earl y su novia en el sofá con las suelas en la cámara): lo que había «a la altura del asiento donde irían los pies» era el propio cojín, y en vez de echarse adelante estiraban las piernas como críos
+  if (ledge) fwd += edge; else if (rim <= 0.5 * s) fwd += on; else if (floor || !rest && stool(feet(fwd + on))) out = 1; else if (far > 0.03) { if (on) fwd += on; else out = 1; }
   const hipY = c.y + dy, ground = rest ? q.feet : Math.max(...[-hx, hx].map((x) => top(lt + 0.05 * s + fwd, x, hipY))), tilt = ground < -5 || ground < hipY - 1.25 * shin.len ? 0 : Math.asin(clamp((ground + shin.len - hipY) / lt, -0.3, 0.45));   // el pie, en el suelo
   const back = floor || gap < 0.04 ? 0 : -Math.min(0.3 * s, gap - 0.02), reach = lt + shin.len - 0.08 * s, heel = Math.max(...[-hx, hx].map((x) => top(reach + back, x, ys + 0.25 * s))), drop = Math.asin(clamp((hipY - (heel > ys - 0.2 && heel > q.feet + 0.05 ? heel : floor ? ys : ys - 0.02) - SOLE * s) / reach, -0.2, 0.5));
+  // estiradas, por encima; si lo que tiene delante es más alto que ellas (el puf redondo con el gato), no: se quedan detrás y no asoman las suelas por el otro lado (1-1-2027)
+  if (out && !floor && !rest) for (let u = 0.7 * lt; u < reach; u += 0.05 * s) if (Math.max(top(u + back, -hx, ys + 0.5 * s), top(u + back, hx, ys + 0.5 * s)) > hipY - u * Math.sin(drop) + 0.03 * s) { out = 0; break; }
   return { dy, fwd, tilt, out: rest ? 1 : out, back, drop, rest };
 }
 /** Para el ensayo: los sentados a los que su asiento les corta por encima del muslo, [quién, qué pieza, metros]. En un coche o un vehículo, donde la puerta lo tapa, no se mira. */

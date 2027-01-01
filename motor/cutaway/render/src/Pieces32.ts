@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { chatPaper } from "./Pieces17";
 import { BEAT, when } from "./Beat";
 import { puff } from "./FxShapes";
+import { halo } from "./Pieces14";
 import { flat } from "./Pieces15";
 import { paint } from "./Pieces18";
 import { key } from "./Pieces24";
@@ -101,6 +102,6 @@ export function blackOut(k: O, g: O, o: O) {   // no es negro liso: la pared de 
 /** MÓVIL EN MINIATURA con la foto del perro, de pie en su atril (la cuenta falsa, invitada a cenar). */
 export function phoneGuest(k: O, g: O, o: O) { const q = k.group(0, 0, 0, g); q.scale.setScalar(o.s ?? 0.36); dmPhone(k, q, { big: 1, name: "@HOT_STRANGER", of: "dog" }); }
 /** MÓVIL APOYADO EN EL SUELO delante del perro: se ve por detrás, con la luz de la pantalla subiéndole a la cara. */
-export function dogPhone(k: O, g: O, o: O) { const q = k.group(0, 0.2, 0, g); q.rotation.x = -0.25; k.box(0.24, 0.42, 0.035, 0x3a2f5a, 0, 0, 0, 0.03, q); k.box(0.09, 0.09, 0.02, 0x1d1d22, -0.05, 0.13, 0.022, 0.02, q); const G = new THREE.Mesh(new THREE.CircleGeometry(0.5, 40), flat(0xcfe0ff, 0.2)); G.position.set(0, 0.45, -0.14); G.userData.noInk = true; g.add(G); k.ups.push((t: number) => { (G.material as O).opacity = 0.1 + 0.03 * Math.sin(t * 9); }); void o; }
+export function dogPhone(k: O, g: O, o: O) { const q = k.group(0, 0.2, 0, g); q.rotation.x = -0.25; k.box(0.24, 0.42, 0.035, 0x3a2f5a, 0, 0, 0, 0.03, q); k.box(0.09, 0.09, 0.02, 0x1d1d22, -0.05, 0.13, 0.022, 0.02, q); const G = halo(g, 0xcfe0ff, 0.62, 0, 0.45, -0.1, 0.4); k.ups.push((t: number) => { (G.material as O).opacity = 0.36 + 0.05 * Math.sin(t * 9); }); void o; }
 /** HUESO para roer, a los pies del perro. */
 export function boneBit(k: O, g: O, o: O) { const q = k.group(0, 0, 0, g); q.rotation.z = 0.18; q.scale.setScalar(o.s ?? 1); rod(k, q, [-0.16, 0, 0], [0.16, 0, 0], 0.035, 0xfff4e0); [-1, 1].forEach((s) => [-1, 1].forEach((d) => k.ball(0.052, 0xfff4e0, s * 0.18, d * 0.036, 0, q))); if (o.chew) k.ups.push((t: number) => { const u = o.stop === undefined ? 1 : BEAT.bt < when(o.stop) ? 1 : 0; q.rotation.z = 0.18 + u * 0.2 * Math.sin(t * 13); }); }

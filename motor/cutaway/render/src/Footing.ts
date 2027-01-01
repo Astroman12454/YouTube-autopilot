@@ -41,13 +41,31 @@ function behindGlass(scene: O3, g: O3, head: O3, near = 0.1 /* se inclina al hab
     const { width: w, height: h } = (m.geometry as THREE.PlaneGeometry).parameters, n = new THREE.Vector3().setFromMatrixColumn(m.matrixWorld, 2).normalize(), p = m.worldToLocal(c.clone()); if (Math.abs(p.x) > w / 2 + 0.1 || Math.abs(p.y) > h / 2 + 0.15 || Math.abs(n.z) < 0.5) return; const d = -p.z * Math.sign(n.z); if (d > -R && d < R + near) back = Math.max(back, (R + 0.1 - d) / Math.abs(n.z)); });
   if (back > 0.01) { let q: O3 = head; while (q.parent && q.parent !== g) q = q.parent; const a = g.rotation.y, d = Math.min(0.35, back) / g.scale.x; q.position.x += d * Math.sin(a); q.position.z -= d * Math.cos(a); g.updateMatrixWorld(true); }   // en su grupo de dentro: el de fuera lo lleva su actuación (KitSets.play)
 }
+/** El de dentro de su pieza: su altura la escribe la actuación en cada fotograma (el autobús que salta, `play`); su tamaño, no. */
+const inside = (g: O3, head: O3): O3 => { let q: O3 = head; while (q.parent && q.parent !== g && !q.parent.userData.encaje) q = q.parent; return q; };
+/** Lo encoge `k` (desde sus pies) y lo sube `dy` metros en un grupo intermedio, para que valga en cualquier momento del plano. */
+function resize(g: O3, head: O3, k: number, dy: number) { const q = inside(g, head); let w = q.parent as O3; if (!w.userData.encaje) { w = new THREE.Group(); w.userData.encaje = true; g.add(w); w.add(q); } q.scale.multiplyScalar(k); w.position.y += dy / (g.getWorldScale(new THREE.Vector3()).y || 1); g.updateMatrixWorld(true); }
 /** Mete bajo el techo a quien va en un vehículo. */
 export function underRoof(scene: O3): [string, number, number][] {
   const out: [string, number, number][] = [], L = scene.children.filter((g) => g.visible && g.userData.pieza === "actor"); if (!scene.children.some((o) => VEHICLE.test(String(o.userData.pieza ?? "")))) return out; scene.updateMatrixWorld(true); let all: O3[] | null = null;
   for (const g of L) { const r = actorIn(g); if (!r?.userData.noLegs) continue; const h = headOf(r); if (!h) continue; const B = seenBox(h), c = B.getCenter(new THREE.Vector3()), w = (B.max.x - B.min.x) / 2; all ??= things(scene).filter((o) => VEHICLE.test(String(topOf(o, scene).userData.pieza ?? "")));
     const Y = [[0, 0], [-0.5 * w, 0], [0.5 * w, 0], [0, 0.4 * w], [0, -0.4 * w]].flatMap(([dx, dz]) => { RAY.set(P.set(c.x + dx, c.y - 0.1, c.z + dz), UP); RAY.near = 0; RAY.far = B.max.y - c.y + 0.08; const q = RAY.intersectObjects(all!, false)[0]; return q ? [q.point.y] : []; }); if (Y.length < 2) { behindGlass(scene, g, h, 0.03); continue; }
-    const roof = Math.min(...Y) - 0.03, y0 = g.position.y, top = B.max.y - y0, chin = B.min.y - y0, poke = B.max.y - roof; if (poke < 0.05 || poke > 0.5) { behindGlass(scene, g, h, 0.03); continue; }
-    const k = ROOF_K.find((s) => chin - (roof - y0 - s * top + s * chin) <= ROOF_DROP) ?? ROOF_K[ROOF_K.length - 1], dy = roof - y0 - k * top; g.scale.multiplyScalar(k); g.position.y += dy; g.userData.agachado = [dy, k]; g.updateMatrixWorld(true); behindGlass(scene, g, h); out.push([String(g.userData.quien ?? ""), Math.round(dy * 100) / 100, k]); }
+    const roof = Math.min(...Y) - 0.03, y0 = inside(g, h).getWorldPosition(P).y, top = B.max.y - y0, chin = B.min.y - y0, poke = B.max.y - roof; if (poke < 0.05 || poke > 0.5) { behindGlass(scene, g, h, 0.03); continue; }
+    const k = ROOF_K.find((s) => chin - (roof - y0 - s * top + s * chin) <= ROOF_DROP) ?? ROOF_K[ROOF_K.length - 1], dy = roof - y0 - k * top; resize(g, h, k, dy); g.userData.agachado = [dy, k]; behindGlass(scene, g, h); out.push([String(g.userData.quien ?? ""), Math.round(dy * 100) / 100, k]); }
+  if (out.length) scene.updateMatrixWorld(true); return out;
+}
+/** LOS HOMBROS, A LA VISTA (1-1-2027, la gente en coche y en autobús: una cabeza redonda posada en el salpicadero o en la ventanilla). Quien va en un vehículo y solo enseña la cabeza sube hasta que se le ve el cuello de la camisa; si no cabe bajo
+ *  el techo, encogen algo todos los que van dentro, igual que en `underRoof`. `eye`: desde dónde se mira. Quien ya los enseña, o tiene la barbilla tapada por otra cosa (el volante, el espejo), se queda como está. */
+export const NECK = 0.17, SMALL = 0.84;
+export function shoulders(scene: O3, eye: THREE.Vector3): [string, number, number][] {
+  type One = { g: O3; h: O3; s: number; chin: number; edge: number; top: number; roof: number; low: boolean }; const out: [string, number, number][] = [], M: One[] = [], L = scene.children.filter((g) => g.visible && g.userData.pieza === "actor"); if (!scene.children.some((o) => VEHICLE.test(String(o.userData.pieza ?? "")))) return out;
+  scene.updateMatrixWorld(true); let all: O3[] | null = null; const D = new THREE.Vector3();
+  for (const g of L) { const r = actorIn(g); if (!r?.userData.noLegs) continue; const h = headOf(r); if (!h) continue; const s = h.getWorldScale(new THREE.Vector3()).x, c = h.localToWorld(new THREE.Vector3(0, 0.26, 0)), chin = c.y - 0.31 * s; all ??= things(scene).filter((o) => VEHICLE.test(String(topOf(o, scene).userData.pieza ?? "")));
+    const rim = (dx: number) => { for (let n = 0; n < 30; n++) { const y = chin + (0.2 - 0.02 * n) * s, l = D.set(c.x + dx * s, y, c.z).sub(eye).length(); RAY.set(eye, D.divideScalar(l)); RAY.near = 0; RAY.far = l - 0.16 * s; if (RAY.intersectObjects(all!, false).length) return n ? y : null; } return -9; }, E = [-0.14, 0, 0.14].map(rim); if (E.some((v) => v === null)) continue;
+    const B = seenBox(h), w = (B.max.x - B.min.x) / 2, Y = [-0.5 * w, 0, 0.5 * w].flatMap((dx) => { RAY.set(P.set(c.x + dx, c.y, c.z), UP); RAY.near = 0; RAY.far = 1.5; const q = RAY.intersectObjects(all!, false)[0]; return q ? [q.point.y - 0.04] : []; }), edge = Math.max(...(E as number[])); M.push({ g, h, s, chin, edge, top: B.max.y, roof: Y.length ? Math.min(...Y) : 1e9, low: chin - edge < (NECK - 0.03) * s }); }
+  if (!M.some((q) => q.low)) return out; const K = Math.max(SMALL, Math.min(1, ...M.filter((q) => q.low).map((q) => (q.roof - q.edge) / (NECK * q.s + q.top - q.chin))));
+  for (const q of M) { if (!q.low && K > 0.99) continue; const tall = K * (q.top - q.chin), y0 = inside(q.g, q.h).getWorldPosition(P).y, to = Math.min(q.edge + Math.max(NECK * K * q.s, q.low ? 0 : K * (q.chin - q.edge)), q.roof - tall); if (q.low && to < q.chin + 0.03) continue;
+    const dy = to - (y0 + K * (q.chin - y0)); resize(q.g, q.h, K, dy); q.g.userData.asomado = [dy, K]; behindGlass(scene, q.g, q.h, 0.03); out.push([String(q.g.userData.quien ?? ""), Math.round((to - q.chin) * 100) / 100, Math.round(K * 100) / 100]); }
   if (out.length) scene.updateMatrixWorld(true); return out;
 }
 type Prop = [string, number, number, number?, Record<string, unknown>?];
@@ -57,6 +75,30 @@ export function onTables(props: Prop[]): Prop[] {
   return props.map((q) => { const o = q[4], y = o?.y; if (typeof y !== "number" || /^(actor|plano|table)$/.test(q[0])) return q;
     const t = T.find((m) => { const v = m[4] ?? {}, a = m[3] ?? 0, dx = q[1] - m[1], dz = q[2] - m[2], h = Number(v.h ?? 0.75); return Math.abs(dx * Math.cos(a) - dz * Math.sin(a)) < Number(v.w ?? 1.4) / 2 + 0.05 && Math.abs(dx * Math.sin(a) + dz * Math.cos(a)) < Number(v.d ?? 0.8) / 2 + 0.05 && y > h - 0.04 && y < h + 0.05; });
     return t ? [q[0], q[1], q[2], q[3] ?? 0, { ...o, y: Number(t[4]?.h ?? 0.75) + 0.0275 }] : q; });
+}
+/** EN UN BANCO, SENTADO EN EL BANCO (31-12-2026, el taxi y la furgoneta: medios cuerpos clavados encima del asiento, con su sombra suelta en el suelo y hasta la falda asomando por debajo). `"legs": false` se escribió para un plano cerrado; a quien está encima del
+ *  asiento se le devuelven las piernas y se le pone en el suelo, y ya se encarga el motor de sentarlo a su medida (SitFit). */
+export function onBenches(props: Prop[]): Prop[] {
+  const B = props.filter((q) => q[0] === "van_bench" && Number(q[4]?.y ?? 0) > -0.2); if (!B.length) return props;
+  return props.map((a) => { const o = a[4]; if (a[0] !== "actor" || !o || o.legs !== false && o.y === undefined) return a; const S = (o.seq ?? []) as Record<string, unknown>[]; if (S.some((v) => v.to || v.y !== undefined) || Math.abs(Number(o.y ?? 0)) > 0.22) return a;
+    const b = B.find((q) => { const r = q[3] ?? 0, dx = a[1] - q[1], dz = a[2] - q[2], u = dx * Math.cos(r) - dz * Math.sin(r), v = dx * Math.sin(r) + dz * Math.cos(r); return Math.abs(u) < 1.2 && v > 0.08 && v < 0.7; }); if (!b) return a;
+    const { legs: _l, y: _y, ...rest } = o; void _l; void _y; return [a[0], a[1], a[2], a[3] ?? 0, rest]; });
+}
+/** ENTRE DOS, TOCÁNDOSE (1-1-2027): abrazar, besar, cuchichear, darse la mano… saben dónde está el otro si se les dice (`pair`, `gap`: Gestures.DUO); en 47 planos puestos a mano no se les decía y abrazaban el aire a un palmo. Se busca a quien tiene
+ *  delante —hacia donde mira y a su alcance— y se le dice. `reach`: hasta cuántos metros vale para cada gesto. No se toca a quien ya lo lleva escrito, ni al que abraza una cosa sin nadie al lado. */
+const REACH: Record<string, number> = { hug: 0.8, kiss: 0.8, handshake: 1.15, high_five: 1.2, whisper: 0.95, pat: 0.95, shake: 0.95, shove: 1.05 };
+export function pairUp(props: Prop[]): Prop[] {
+  const A = props.filter((q) => q[0] === "actor"); if (A.length < 2) return props;
+  return props.map((a) => { const o = a[4]; if (a[0] !== "actor" || !o || o.pair !== undefined || o.gap !== undefined || o.paw || o.near !== undefined) return a; const S = o.seq as Record<string, unknown>[] | undefined, ry = a[3] ?? 0;
+    const fix = (v: Record<string, unknown>) => { const far = REACH[String(v.pose)]; if (!far || v.pair !== undefined || v.gap !== undefined || v.paw || v.to || v.prop && v.prop !== "none") return v; let best: Prop | null = null, d = far;
+      for (const b of A) { const dx = b[1] - a[1], dz = b[2] - a[2], D = Math.hypot(dx, dz); if (b === a || D > d || Math.abs(dx) < 0.22 || Math.abs(dz) > 0.45 || Math.abs(ry) > 0.12 && Math.sign(ry) !== Math.sign(dx) || Math.abs(Number(b[4]?.y ?? 0) - Number(o.y ?? 0)) > 0.25) continue; d = D; best = b; }
+      return best ? { ...v, pair: Math.sign(best[1] - a[1]), gap: Math.round(Math.abs(best[1] - a[1]) * 100) / 100, dz: Math.round((best[2] - a[2]) * 100) / 100 } : v; };
+    if (S) { const L = S.map(fix); return L.some((v, i) => v !== S[i]) ? [a[0], a[1], a[2], ry, { ...o, seq: L }] : a; } const v = fix(o); return v === o ? a : [a[0], a[1], a[2], ry, v]; });
+}
+/** UNA MESA, UN MANTEL (31-12-2026): la comida del banquete trae su propia mesa, y encima de otra ya puesta los pliegues de un mantel asomaban a través del otro en forma de campanas. */
+export function oneCloth(props: Prop[]): Prop[] {
+  const T = props.filter((q) => q[0] === "dine_table"); if (!T.length) return props;
+  return props.map((q) => { const t = q[0] === "food_spread" ? T.find((m) => Math.abs(q[1] - m[1]) < Number(m[4]?.w ?? 2.4) / 2 && Math.abs(q[2] - m[2]) < 0.6) : undefined; return t ? [q[0], q[1], q[2], q[3] ?? 0, { ...q[4], bare: true, w: Math.min(Number(q[4]?.w ?? 3.5), Number(t[4]?.w ?? 2.4) + 0.1) }] : q; });
 }
 /** EN LA CAMA, METIDO EN LA CAMA (31-12-2026: «he wakes up» era un busto con su cinturón plantado encima de la sábana, en cinco sitios). La cama de frente (`bed_front`) sabe tapar a quien va en su `cast`; a quien el sitio pone aparte se le trata
  *  igual: apoyado en la almohada, tapado hasta el pecho y con el bulto de las piernas debajo de la colcha. Solo quien está dentro (detrás del embozo o, sin piernas, en medio); no quien salta encima, pasa andando o está de pie al lado. */

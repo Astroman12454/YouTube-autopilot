@@ -5,6 +5,7 @@ import { leafBall, bloom } from "./Garden";
 import { bigHand } from "./BigHand";
 import { BEAT, when } from "./Beat";
 import { puff } from "./FxShapes";
+import { pane } from "./Panes";
 import { flat } from "./Pieces15";
 import { paint } from "./Pieces18";
 import { nightPane } from "./Pieces2";
@@ -81,7 +82,7 @@ export function pilotDog(k: O, g: O, o: O) {
 }
 /** NUBES QUE PASAN por detrás de algo que vuela, y rayas de viento. `v` velocidad, `dir` 1 hacia la izquierda. */
 export function cloudRun(k: O, g: O, o: O) {
-  const N = 9, C = [...Array(N)].map((_, i) => { const q = k.group(0, -2.2 + 6.4 * rnd(i * 5), -4 - 3 * rnd(i * 7), g); q.scale.setScalar(0.7 + 0.8 * rnd(i * 3)); [[0, 0, 0.6], [0.6, -0.08, 0.45], [-0.6, -0.1, 0.42], [0.2, 0.3, 0.42]].forEach(([x, y, r]) => paint(k.ball(r, WHITE, x, y, 0, q)).scale.z = 0.4); return q; }), L = [...Array(8)].map((_, i) => { const m = paint(k.box(1.3 + rnd(i), 0.028, 0.02, WHITE, 0, -1.4 + 4.6 * rnd(i * 9), -1.6 + 2.6 * rnd(i * 4), 0, g)); m.material = flat(WHITE, 0.65); m.visible = o.lines !== false; return m; }); const v = o.v ?? 6, d = o.dir ?? 1;
+  const N = 9, C = [...Array(N)].map((_, i) => { const q = k.group(0, -2.2 + 6.4 * rnd(i * 5), -4 - 3 * rnd(i * 7), g); q.scale.setScalar(0.7 + 0.8 * rnd(i * 3)); puff(q, i, 0.62, WHITE, 0.35); return q; }), L = [...Array(8)].map((_, i) => { const m = paint(k.box(1.3 + rnd(i), 0.028, 0.02, WHITE, 0, -1.4 + 4.6 * rnd(i * 9), -1.6 + 2.6 * rnd(i * 4), 0, g)); m.material = flat(WHITE, 0.65); m.visible = o.lines !== false; return m; }); const v = o.v ?? 6, d = o.dir ?? 1;
   k.ups.push((t: number) => { C.forEach((q, i) => { q.position.x = d * (7 - ((rnd(i) * 14 + t * v * (0.6 + 0.3 * rnd(i * 2))) % 14)); }); L.forEach((m, i) => { m.position.x = d * (6 - ((rnd(i * 8) * 12 + t * v * 2.6) % 12)); }); });
 }
 /** PLATAFORMA DE TABLAS sobre la puerta del castillo, para la catapulta: `y` 3,2. Barandilla baja delante y vigas a los lados. */
@@ -135,7 +136,7 @@ export function kitchenDoor(k: O, g: O, o: O) {
 }
 /** CARRITO DE MUDANZA, TELE PLANA, ALFOMBRA y LO QUE QUEDA EN LA SALA cuando se llevan el sofá y la tele: las marcas en el suelo y en la pared, los tornillos y una palomita. */
 export function pushCart(k: O, g: O) { k.box(1.95, 0.1, 0.8, WOOD, 0, 0.29, 0, 0.03, g); [[-0.8, 0.3], [0.8, 0.3], [-0.8, -0.3], [0.8, -0.3]].forEach(([x, z]) => { const w = k.cyl(0.13, 0.13, 0.08, INK, x, 0.13, z, g, 20); w.rotation.x = PI / 2; }); [-0.28, 0.28].forEach((z) => rod(k, g, [-0.95, 0.3, z], [-1.08, 1.1, z], 0.025, STEEL)); rod(k, g, [-1.08, 1.1, -0.28], [-1.08, 1.1, 0.28], 0.03, 0xd6303a); }
-export function flatTv(k: O, g: O) { k.box(1.35, 0.82, 0.07, INK, 0, 0.46, 0, 0.03, g); drawn(g, 1.24, 0.72, 0, 0.46, 0.038, (c, w, h) => { c.fillStyle = "#3a6ad0"; c.fillRect(0, 0, w, h); c.fillStyle = "#5fb054"; c.fillRect(0, h * 0.62, w, h * 0.38); c.fillStyle = "#ffd23a"; c.beginPath(); c.arc(w * 0.78, h * 0.24, h * 0.13, 0, 7); c.fill(); c.fillStyle = "#ffffff"; c.beginPath(); c.arc(w * 0.35, h * 0.42, h * 0.17, 0, 7); c.arc(w * 0.47, h * 0.36, h * 0.13, 0, 7); c.fill(); }); [-0.32, 0.32].forEach((x) => k.box(0.09, 0.06, 0.26, INK, x, 0.03, 0, 0.015, g)); }
+export function flatTv(k: O, g: O) { k.box(1.35, 0.82, 0.07, INK, 0, 0.46, 0, 0.03, g); pane(g, 1.24, 0.72, 0, 0.46, 0.038, "day", "mountain", 2); drawn(g, 1.24, 0.72, 0, 0.46, 0.0395, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = "rgba(255,255,255,.16)"; c.beginPath(); c.moveTo(w * 0.1, 0); c.lineTo(w * 0.34, 0); c.lineTo(w * 0.14, h); c.lineTo(0, h); c.lineTo(0, h * 0.5); c.fill(); }); [-0.32, 0.32].forEach((x) => k.box(0.09, 0.06, 0.26, INK, x, 0.03, 0, 0.015, g)); }
 export function rugFlat(k: O, g: O, o: O) { const C = num(o.c, 0x3f7fa8); paint(k.box(3.0, 0.016, 1.7, C, 0, 0.012, 0, 0.0, g)); paint(k.box(2.7, 0.018, 1.4, tint(C, 1.3), 0, 0.014, 0, 0, g)); paint(k.box(2.5, 0.02, 1.2, C, 0, 0.015, 0, 0, g)); }
 export function emptyMarks(k: O, g: O) { const lw = 0xb4ded7; paint(k.box(1.5, 0.92, 0.012, lw, 0, 1.72, -2.98, 0, g)); [[-0.5, 1.9], [0.5, 1.9], [-0.5, 1.55], [0.5, 1.55]].forEach(([x, y]) => { const s = k.cyl(0.03, 0.03, 0.05, 0x6a7078, x, y, -2.96, g, 12); s.rotation.x = PI / 2; }); pipe(k, g, [[0, 1.3, -2.95], [0.05, 0.9, -2.93], [-0.06, 0.5, -2.92], [0.1, 0.12, -2.8], [0.42, 0.03, -2.6]], 0.018, INK, 26, 0.006); paint(k.box(2.35, 0.012, 1.0, 0xd3a878, 0, 0.012, -0.55, 0, g)); [[-1.0, -0.95], [1.0, -0.95], [-1.0, -0.15], [1.0, -0.15]].forEach(([x, z]) => paint(k.box(0.13, 0.016, 0.13, 0x8a6240, x, 0.016, z, 0, g))); [[0.8, 0.3], [-0.7, 0.35], [0.45, 0.55]].forEach(([x, z], i) => { const p = k.group(x, 0.05, z, g); [0, 1, 2].forEach((j) => k.ball(0.035, 0xfff0b0, 0.03 * Math.cos(j * 2.1 + i), 0.0, 0.03 * Math.sin(j * 2.1 + i), p)); }); }
 /** DEDO QUE APRIETA un timbre: `at` cuándo empuja. Mira hacia −z (viene de la cámara, de abajo). */

@@ -15,10 +15,10 @@ const mixHex = (a: string, b: string, k: number) => "#" + new THREE.Color(a).ler
 /** Ancho que ocupa un texto de rayas de alto `h`. */
 export const segWidth = (s: string, h: number) => [...s].reduce((w, ch) => w + (/[:.]/.test(ch) ? 0.3 : 0.66) * h, -0.1 * h);
 /** Pinta `s` centrado en (x, y): las rayas apagadas, muy tenues; las encendidas con su resplandor y el centro más claro. */
-export function segText(c: C2, s: string, x: number, y: number, h: number, col: string, off: string) {
+export function segText(c: C2, s: string, x: number, y: number, h: number, col: string, off: string, lcd = false /* tinta sobre cristal claro: sin resplandor ni centro encendido */) {
   const W = segWidth(s, h), T = h * 0.165, w = h * 0.56, g = h * 0.016; c.save(); c.translate(x, y); c.transform(1, 0, -0.075, 1, 0, 0); let u = -W / 2;
   const bar = (a: number[], b: number[], t: number) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, ex = dx / L, ey = dy / L, q = t / 2; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(a[0] + ex * q - ey * q, a[1] + ey * q + ex * q); c.lineTo(b[0] - ex * q - ey * q, b[1] - ey * q + ex * q); c.lineTo(b[0], b[1]); c.lineTo(b[0] - ex * q + ey * q, b[1] - ey * q - ex * q); c.lineTo(a[0] + ex * q + ey * q, a[1] + ey * q - ex * q); c.closePath(); c.fill(); };
-  const lit = (paint: (t: number) => void) => { c.save(); c.shadowColor = col; c.shadowBlur = h * 0.14; c.fillStyle = col; paint(T); c.restore(); c.fillStyle = mixHex(col, "#ffffff", 0.3); paint(T * 0.34); };
+  const lit = (paint: (t: number) => void) => { if (lcd) { c.fillStyle = col; paint(T); return; } c.save(); c.shadowColor = col; c.shadowBlur = h * 0.14; c.fillStyle = col; paint(T); c.restore(); c.fillStyle = mixHex(col, "#ffffff", 0.3); paint(T * 0.34); };
   for (const ch of s) {
     if (/[:.]/.test(ch)) { const dots = ch === ":" ? [-0.17, 0.17] : [0.42]; lit((t) => dots.forEach((d) => { c.beginPath(); c.arc(u + h * 0.1, h * d, t * 0.62, 0, 7); c.fill(); })); u += 0.3 * h; continue; }
     const l = u + T / 2, r = u + w - T / 2, a = -h / 2 + T / 2, b = h / 2 - T / 2, P: Record<string, number[][]> = { a: [[l + g, a], [r - g, a]], b: [[r, a + g], [r, -g]], c: [[r, g], [r, b - g]], d: [[l + g, b], [r - g, b]], e: [[l, g], [l, b - g]], f: [[l, a + g], [l, -g]], g: [[l + g, 0], [r - g, 0]] }, on = SEG[ch.toUpperCase()] ?? "";

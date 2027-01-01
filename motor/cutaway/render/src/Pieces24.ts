@@ -5,6 +5,7 @@ import { bloom, leafBall } from "./Garden";
 import { BEAT, when } from "./Beat";
 import { puff, puffScale } from "./FxShapes";
 import { gator } from "./Pieces";
+import { ripples } from "./Water";
 import { flat } from "./Pieces15";
 import { paint } from "./Pieces18";
 import { rnd } from "./Pieces4";
@@ -155,6 +156,7 @@ export function moatGator(k: O, g: O, o: O) {
 }
 /** BARCA DE REMOS: `c` color; los remos entran y salen del agua. La proa mira a +x. */
 export function rowBoat(k: O, g: O, o: O) {
+  if (o.sea) ripples(k, g, { w: 5.6, d: 6.4, z: 0.2, y: 0.014 - (o.y ?? 0), n: 40, s: 0.4, c: 0xd2efff, keep: (x, z) => Math.abs(x) > 1.15 || Math.abs(z) > 0.6 });   // el agua de alrededor, con sus crestas: era un suelo azul liso (31-12-2026)
   const c = (o.c ?? 0xe8842a) as number, q = k.group(0, 0, 0, g); const side = (s: number) => cut(k, q, [[-0.92, 0.36, 0.03], [-0.78, -0.04, 0.05], [0.72, -0.04, 0.08], [1.12, 0.42, 0.02]], 0.07, c, 0, 0, s * 0.42 - 0.035, 0.02, 0.02); side(1); side(-1); k.box(1.66, 0.06, 0.84, tint(c, 0.7), -0.04, 0.0, 0, 0.02, q); k.box(0.07, 0.4, 0.88, tint(c, 0.9), -0.84, 0.17, 0, 0.02, q); k.box(0.3, 0.05, 0.86, 0xf2d8a0, -0.1, 0.24, 0, 0.015, q); k.box(0.3, 0.05, 0.86, 0xf2d8a0, 0.62, 0.24, 0, 0.015, q); [-1, 1].forEach((s) => { const e = k.box(1.92, 0.06, 0.1, tint(c, 1.14), 0.1, 0.38, s * 0.42, 0.02, q); e.rotation.z = 0.03; });
   if (o.t) inked(q, [String(o.t)], 0.9, 0.2, 0.0, 0.18, 0.462, "#ffffff"); const oar = [-1, 1].map((s) => { const p = k.group(0.12, 0.42, s * 0.44, q), a = k.group(0, 0, 0, p); rod(k, a, [0, 0, -s * 0.34], [0, 0, s * 1.02], 0.025, 0xf2d8a0); k.box(0.16, 0.03, 0.34, 0xffffff, 0, 0, s * 1.1, 0.012, a); const e = k.group(0, 0, -s * 0.33, a); return { a, s, e }; }); grip(k.s, "row", oar.map((q) => q.e));
   k.ups.push(() => { const t = BEAT.bt, u = o.still ? 0 : t * 4.4; oar.forEach(({ a, s }) => { a.rotation.order = "YXZ"; a.rotation.y = s * 0.55 * Math.cos(u); a.rotation.x = s * (0.42 + 0.26 * Math.sin(u)); }); q.rotation.z = 0.03 * Math.sin(t * 2.2); q.rotation.x = 0.025 * Math.sin(t * 1.7); });

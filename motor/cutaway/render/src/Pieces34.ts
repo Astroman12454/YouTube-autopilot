@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { BEAT, when } from "./Beat";
 import { puff } from "./FxShapes";
 import { flat } from "./Pieces15";
+import { housePane } from "./Panes";
 import { chatPaper } from "./Pieces17";
 import { paint, stripedCouch } from "./Pieces18";
 import { horse } from "./Pieces19";
@@ -135,7 +136,7 @@ export function groceryCart(k: O, g: O, o: O) {
 /** FACHADA DE PISOS vista de frente: cinco plantas, con la ventana del cuarto abierta en medio (él se asoma por ella: y 3,32) y su número. */
 export function facade4(k: O, g: O, o: O) {
   const B = 0xd98a5a; [[-2.05, 9, 3.1], [2.05, 9, 3.1]].forEach(([x, h, w]) => k.box(w, h, 0.4, B, x, h / 2, 0, 0.02, g)); [[0, 1.95, 3.9], [0, 6.95, 4.1]].forEach(([x, y, h]) => k.box(1.0, h, 0.4, B, x, y, 0, 0, g)); for (let r = 0; r < 30; r++) for (let i = 0; i < 9; i++) { const j = r * 9 + i; if (rnd(j) < 0.62) continue; const x = -3.1 + i * 0.78 + (r % 2 ? 0.3 : 0), y = 0.3 + r * 0.29; if (Math.abs(x) < 0.95 && y > 3.6 && y < 5.4) continue; const b = paint(k.box(0.3, 0.1, 0.012, tint(B, rnd(j + 1) > 0.5 ? 1.12 : 0.9), x, y, 0.203, 0.02, g)); b.userData.noInk = true; }
-  const win = (x: number, y: number, c: number) => { k.box(0.94, 1.12, 0.1, WHITE, x, y, 0.2, 0.02, g); paint(k.box(0.78, 0.96, 0.02, c, x, y, 0.256, 0.01, g)); k.box(0.05, 0.96, 0.03, WHITE, x, y, 0.27, 0.005, g); k.box(0.78, 0.05, 0.03, WHITE, x, y, 0.27, 0.005, g); k.box(1.06, 0.09, 0.26, 0xf4ecd8, x, y - 0.6, 0.27, 0.02, g); };
+  let nth = 0; const win = (x: number, y: number, c: number) => { k.box(0.94, 1.12, 0.1, WHITE, x, y, 0.2, 0.02, g); housePane(g, 0.78, 0.96, x, y, 0.2665, nth++, c === 0xffe08a); k.box(0.05, 0.96, 0.03, WHITE, x, y, 0.27, 0.005, g); k.box(0.78, 0.05, 0.03, WHITE, x, y, 0.27, 0.005, g); k.box(1.06, 0.09, 0.26, 0xf4ecd8, x, y - 0.6, 0.27, 0.02, g); };
   [0, 1, 2, 3, 4].forEach((f) => [-1.55, 0, 1.55].forEach((x, i) => { const y = 0.95 + f * 1.62 - 0.3 + 0.12; if (x === 0 && f === 2) return; win(x, y < 0.6 ? 0.8 : y, (f + i) % 3 ? 0x9fd4f0 : 0xffe08a); })); const y = 4.42; k.box(1.1, 0.1, 0.2, WHITE, 0, y + 0.6, 0.18, 0.02, g); [-1, 1].forEach((s) => k.box(0.1, 1.2, 0.2, WHITE, s * 0.5, y, 0.18, 0.02, g)); k.box(1.2, 0.1, 0.34, 0xf4ecd8, 0, y - 0.55, 0.26, 0.02, g); paint(k.box(1.0, 1.2, 0.02, 0xf2d8a0, 0, y, -0.9, 0, g)); const n = k.group(0.98, y + 0.42, 0.23, g); k.ball(0.19, 0x2f6fd0, 0, 0, 0, n).scale.z = 0.18; inked(n, ["4"], 0.22, 0.26, 0, 0, 0.04, "#ffffff"); void o;
 }
 /** LA NOTA que se dejó a sí mismo, escrita borracho: letras torcidas, manchas y una cara feliz. */

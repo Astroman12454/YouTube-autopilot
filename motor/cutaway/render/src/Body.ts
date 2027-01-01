@@ -122,7 +122,7 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
   q.torso.position.y = (q.torso.userData.y0 ??= q.torso.position.y) as number;   // se suma cada fotograma: siempre desde su altura
   q.body.position.z = 0; q.head.userData.sway = undefined;
   if (ps === "walk" || ps === "run") q.body.position.x = 0;
-  const root = q.body.parent; if (root) { root.userData.doing = ps; root.userData.steady = undefined; root.userData.bigDuo = false; root.userData.walks = ps === "walk" || ps === "run"; root.userData.seated = UPPER_ONLY.has(ps) && (p.firm || has("clean_frame")) ? q : undefined; }
+  const root = q.body.parent; if (root) { root.userData.doing = ps; root.userData.steady = undefined; root.userData.bigDuo = false; q.torso.userData.rear = undefined; root.userData.walks = ps === "walk" || ps === "run"; root.userData.seated = UPPER_ONLY.has(ps) && (p.firm || has("clean_frame")) ? q : undefined; }
   for (const A of [q.LA, q.RA]) if (A) { A.el.userData.held = false; A.el.children.forEach((c) => { if (c.userData.pin) c.userData.pin = undefined; if (c.userData.tilt) c.userData.tilt = c.userData.fit = undefined; }); }   // manos sueltas otra vez: quien las fije a algo (Hold2, Rides) lo hace después
   stretchArm(q.LA, 1); stretchArm(q.RA, 1); if (root) { root.userData.arms = [q.LA, q.RA]; root.userData.legs = [q.L, q.R]; }
   if (root) { root.userData.regrip = undefined; root.userData.rig = q; }

@@ -2,7 +2,9 @@
  *  Claves (`key` de Pieces24): un número o [[cuándo, valor]…]. Metros; de frente es +z. */
 import * as THREE from "three";
 import { BEAT, when } from "./Beat";
-import { puff } from "./FxShapes";
+import { puff, rockGeo } from "./FxShapes";
+import { pane } from "./Panes";
+import { ripples } from "./Water";
 import { flat } from "./Pieces15";
 import { paint } from "./Pieces18";
 import { key } from "./Pieces24";
@@ -53,10 +55,12 @@ export function oneDrawer(k: O, g: O, o: O) {
 }
 /** PISCINA DE LUJO con cascada de rocas y tobogán que baja de la ventana del dormitorio. `fill` (clave 0–1). */
 export function fancyPool(k: O, g: O, o: O) {
-  k.box(6.4, 0.2, 3.6, 0xf0ead8, 0, 0.1, 0, 0.05, g); k.box(5.6, 0.1, 2.9, 0x2f9fd8, 0, 0.18, 0, 0.02, g); const W = paint(k.box(5.6, 0.04, 2.9, 0x4fc4f0, 0, 0.23, 0, 0, g)); [...Array(9)].forEach((_, i) => { const m = paint(k.box(0.6 + 0.4 * rnd(i), 0.012, 0.05, 0xbfeeff, -2.3 + 4.6 * rnd(i * 3), 0.256, -1.2 + 2.4 * rnd(i * 7), 0, g)); k.ups.push((t: number) => { m.position.x = -2.3 + 4.6 * rnd(i * 3) + 0.2 * Math.sin(t * 1.4 + i); }); });
-  [[-2.5, 0.5, 0.75], [-1.8, 0.7, 0.9], [-1.1, 0.45, 0.7], [-2.1, 1.35, 0.66], [-1.5, 1.4, 0.6]].forEach(([x, y, r], i) => { const m = k.mesh(new THREE.IcosahedronGeometry(r, 1), [0xa89a88, 0xbcae9a, 0x988a78][i % 3], x, y, -1.75 - 0.1 * (i % 2), 0.02, g); m.rotation.set(i, i * 2, 0); }); const F = [...Array(7)].map((_, i) => { const m = paint(k.box(0.09, 1.5, 0.05, i % 2 ? 0xffffff : 0x9fe4ff, -2.1 + i * 0.12, 0.95, -0.74, 0.0, g)); return m; }), S = [...Array(5)].map((_, i) => puff(g, i, 0.16, WHITE, 0.4));
+  k.box(6.4, 0.2, 3.6, 0xf0ead8, 0, 0.1, 0, 0.05, g); k.box(5.6, 0.1, 2.9, 0x2f9fd8, 0, 0.18, 0, 0.02, g); const W = paint(k.box(5.6, 0.04, 2.9, 0x4fc4f0, 0, 0.23, 0, 0, g)); ripples(k, W as any, { w: 5.0, d: 2.3, z: 0.1, y: 0.022, n: 26, s: 0.36, c: 0xd2f4ff });
+  // rocas de dibujo y una sola lámina de agua con sus hilos, que cae entre ellas (eran cinco bolas y siete palos; 31-12-2026)
+  [[-2.62, 0.34, 0.86, 0, 0], [-0.98, 0.32, 0.8, 1, 0.1], [-2.42, 1.12, 0.64, 2, -0.08], [-1.16, 1.12, 0.6, 3, 0], [-1.8, 1.5, 0.62, 4, -0.34], [-1.8, 0.6, 0.95, 5, -0.36]].forEach(([x, y, r, j, z]) => { const m = k.mesh(rockGeo(j), [0xa89a88, 0xbcae9a, 0x988a78][j % 3], x, y, -1.75 + z, 0.018, g); m.scale.set(r * 1.06, r, r * 0.8); m.rotation.y = j * 1.3; });
+  const fall = k.group(-1.8, 0, -1.02, g); cut(k, fall, [[-0.3, 1.82, 0.08], [0.3, 1.82, 0.08], [0.33, 1.3], [0.42, 0.7], [0.5, 0.24], [-0.5, 0.24], [-0.4, 0.72], [-0.34, 1.28]], 0.08, 0x8fdcfb, 0, 0, 0, 0.03, 0.014); const F = [...Array(7)].map((_, i) => { const m = paint(k.mesh(new THREE.CircleGeometry(0.5, 20), i % 3 ? 0xffffff : 0xc8f0ff, 0, 0, 0.086 + 0.001 * i, 0, fall)); return m; }), S = [...Array(7)].map((_, i) => puff(g, i, 0.17, WHITE, 0.4));
   const P: any = [[2.4, 4.4, -2.6], [2.7, 3.9, -1.7], [3.1, 3.0, -1.0], [2.9, 2.0, -0.6], [2.1, 1.25, -0.4], [1.2, 0.75, -0.1]]; pipe(k, g, P, 0.36, 0xffc23a, 60, 0.02); pipe(k, g, P.map(([x, y, z]: number[]) => [x, y + 0.13, z + 0.14]), 0.27, 0xffe08a, 60, 0); [[3.1, 3.0, -1.0], [2.1, 1.25, -0.4]].forEach(([x, y, z]) => rod(k, g, [x, 0.2, z], [x, y - 0.3, z], 0.05, WHITE));
-  k.ups.push((t: number) => { W.visible = key(o.fill, 1) > 0.05; F.forEach((m, i) => { m.scale.y = 1 + 0.06 * Math.sin(t * 13 + i * 2); }); S.forEach((p, i) => { const u = (t * 1.6 + i / 5) % 1; p.position.set(-2.1 + i * 0.18, 0.28 + 0.2 * u, -0.6); p.scale.setScalar(Math.max(0.02, Math.sin(u * PI))); }); });
+  k.ups.push((t: number) => { W.visible = key(o.fill, 1) > 0.05; F.forEach((m, i) => { const u = (t * 1.35 + i * 0.37) % 1, y = 1.7 - 1.35 * u, w = 0.24 + 0.2 * u; m.position.set(w * (((i * 3) % 7) / 3 - 1), y, 0.086 + 0.001 * i); m.scale.set(0.05, 0.34 * Math.sin(Math.min(1, u * 1.15 + 0.05) * PI) + 0.01, 1); }); S.forEach((p, i) => { const u = (t * 1.3 + i / 7) % 1; p.position.set(-2.34 + i * 0.18, 0.27 + 0.18 * u, -0.86 + 0.06 * (i % 2)); p.scale.setScalar(Math.max(0.02, Math.sin(u * PI))); }); });
 }
 /** CAJA DE LA CAMIONETA VISTA DESDE ATRÁS, con el portón bajado: dos se sientan en el borde (asiento en y ≈ 0,86, z 0,35). `c` color; `plate`. */
 export function truckBed(k: O, g: O, o: O) {
@@ -83,7 +87,9 @@ export function blister(k: O, g0: O, o: O) {
   k.ups.push((t: number) => { const u = sm(key(o.open, 0)); B.rotation.x = -2.0 * u; B.position.z = 0.02 * u; bub.visible = true; st.visible = u < 0.05; if (o.tab) T.visible = u < 0.3; if (o.tooth !== undefined) { tooth.visible = BEAT.bt >= when(o.tooth); } if (o.shake) { const v = BEAT.bt - when(o.shake); g.rotation.z = v > 0 && v < 1.2 ? 0.05 * Math.sin(t * 46) : 0; } });
 }
 /** SOBRE EL CARTEL DEL TALLER: calendario de 1987 con telarañas. */
-export function cal87(k: O, g: O, o: O) { const w = 0.95; k.box(w, 1.3, 0.04, WHITE, 0, 0, 0, 0.02, g); k.box(w, 0.6, 0.045, 0x3f9fd0, 0, 0.33, 0, 0.02, g); drawn(g, w - 0.1, 0.5, 0, 0.33, 0.026, (c, a, b) => { c.fillStyle = "#ffb27a"; c.fillRect(0, 0, a, b); c.fillStyle = "#ffe08a"; c.beginPath(); c.arc(a / 2, b * 0.62, b * 0.28, 0, 7); c.fill(); c.fillStyle = "#6a4a8a"; c.beginPath(); c.moveTo(0, b); c.lineTo(a * 0.3, b * 0.45); c.lineTo(a * 0.55, b * 0.8); c.lineTo(a * 0.8, b * 0.4); c.lineTo(a, b); c.fill(); }); inked(g, [String(o.t ?? "1987")], 0.66, 0.26, 0, -0.14, 0.024, "#d6303a"); for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) paint(k.box(0.085, 0.07, 0.004, 0xd8dde4, -0.35 + i * 0.14, -0.36 - r * 0.1, 0.023, 0, g)); }
+export function cal87(k: O, g: O, o: O) { const w = 0.95; k.box(w, 1.3, 0.04, WHITE, 0, 0, 0, 0.02, g); k.box(w, 0.6, 0.045, 0x3f9fd0, 0, 0.33, 0, 0.02, g); pane(g, w - 0.1, 0.5, 0, 0.33, 0.026, "sunset", "mountain", 1); inked(g, [String(o.t ?? "1987")], 0.66, 0.24, 0, -0.12, 0.024, "#d6303a"); [-0.3, -0.1, 0.1, 0.3].forEach((x) => { const r = k.mesh(new THREE.TorusGeometry(0.035, 0.009, 8, 20), STEEL, x, 0.655, 0.0, 0.004, g); r.rotation.y = PI / 2; });
+  // los días, con su número y tres tachados: eran dieciocho cuadritos grises (31-12-2026)
+  drawn(g, w - 0.12, 0.36, 0, -0.44, 0.0235, (c, a, b) => { c.clearRect(0, 0, a, b); c.textAlign = "center"; c.textBaseline = "middle"; for (let q = 0; q < 28; q++) { const x = (a * ((q % 7) + 0.5)) / 7, y = (b * (Math.floor(q / 7) + 0.5)) / 4; c.fillStyle = q % 7 > 4 ? "#d6303a" : "#3a4152"; c.font = `800 ${b * 0.17}px Montserrat, Arial`; c.fillText(String(q + 1), x, y); if (q < 11) { c.strokeStyle = "rgba(214,48,58,.75)"; c.lineWidth = b * 0.022; c.lineCap = "round"; c.beginPath(); c.moveTo(x - a * 0.04, y + b * 0.07); c.lineTo(x + a * 0.04, y - b * 0.07); c.stroke(); } } }); }
 /** UN BANCO DE PESAS con discos enormes, de adorno. */
 export function bigWeights(k: O, g: O, o: O) { const y = o.y ?? 1.0; [-0.55, 0.55].forEach((x) => k.box(0.12, y + 0.1, 0.4, 0x3a4152, x, (y + 0.1) / 2, 0, 0.02, g)); rod(k, g, [-1.35, y + 0.12, 0], [1.35, y + 0.12, 0], 0.035, STEEL); [-1, 1].forEach((s) => [[0.95, 0.46, 0xd6303a], [1.09, 0.4, 0x2f6fd0], [1.21, 0.32, 0xffc23a]].forEach(([x, r, c]) => { const m = k.cyl(r, r, 0.11, c, s * x, y + 0.12, 0, g, 36); m.rotation.z = PI / 2; })); }
 /** CIELO DE ESTRELLAS que parpadean  y una fugaz de vez en cuando (`shoot` cuándo pasa). Va al fondo, a z −14. */

@@ -1,6 +1,8 @@
 /** LAS SEIS PRUEBAS DEL 30-12-2026: papá y el termostato, «ya casi estoy», ¿dónde cenamos?, la contraseña, el gato encima y la bolsa de bolsas. Claves (`key` de Pieces24): un número o [[cuándo, valor]…]. Metros; de frente es +z. */
 import * as THREE from "three";
 import { BEAT, when } from "./Beat";
+import { segText } from "./Digits";
+import { doorLight } from "./Panes";
 import { flat } from "./Pieces15";
 import { paint } from "./Pieces18";
 import { key } from "./Pieces24";
@@ -20,7 +22,7 @@ type P3 = [number, number, number];
 /** TERMOSTATO de pared, grande: `a` grados y, desde `at`, `b` (salta con un golpe y se enciende en naranja). */
 export function thermoBig(k: O, g: O, o: O) {
   const q = k.group(0, 0, 0, g), W = 0.92, H = 0.66; k.box(W + 0.12, H + 0.12, 0.05, 0xd8d2c4, 0, 0, -0.03, 0.06, q); k.box(W, H, 0.12, CREAM, 0, 0, 0.03, 0.07, q);
-  const face = (t: string, bg: string, fg: string) => drawn(q, W * 0.66, H * 0.66, -0.09, 0.03, 0.094, (c, w, h) => { c.fillStyle = bg; c.beginPath(); c.roundRect(0, 0, w, h, h * 0.12); c.fill(); c.fillStyle = fg; c.textAlign = "center"; c.textBaseline = "middle"; c.font = `900 ${h * 0.74}px ${FONT}`; c.fillText(t + "°", w * 0.53, h * 0.55, w * 0.9); });
+  const face = (t: string, bg: string, fg: string) => drawn(q, W * 0.66, H * 0.66, -0.09, 0.03, 0.094, (c, w, h) => { c.fillStyle = bg; c.beginPath(); c.roundRect(0, 0, w, h, h * 0.12); c.fill(); const G = c.createLinearGradient(0, 0, 0, h); G.addColorStop(0, "rgba(0,0,0,.13)"); G.addColorStop(0.16, "rgba(0,0,0,0)"); c.fillStyle = G; c.fill(); segText(c, t, w * 0.44, h * 0.52, h * 0.64, fg, "rgba(20,24,40,.07)", true); c.strokeStyle = fg; c.lineWidth = h * 0.062; c.beginPath(); c.arc(w * 0.87, h * 0.285, h * 0.075, 0, 7); c.stroke(); });
   const hot = (v: number, w: number) => (v > w ? ["#ffb04a", "#6a1a08"] : ["#bfe3f2", "#1d3a5a"]) as [string, string], a = +(o.a ?? 62), b = +(o.b ?? 63), A = face(String(a), ...hot(a, b)), B = face(String(b), ...hot(b, a)); [-1, 1].forEach((s) => cut(k, q, [[-0.05, -0.035, 0.01], [0.05, -0.035, 0.01], [0, 0.05, 0.01]], 0.03, s > 0 ? 0xe0503a : 0x3a7ad0, 0.34, s * 0.12 + 0.03, 0.09, 0.006, 0.01).rotation.z = s > 0 ? 0 : PI);
   k.ups.push(() => { const u = o.at === undefined ? -1 : since(o.at); A.visible = u < 0; B.visible = u >= 0; q.scale.setScalar(u >= 0 && u < 0.3 ? 1 + 0.14 * Math.sin((u / 0.3) * PI) : 1); });
 }
@@ -112,8 +114,7 @@ export function safeBig(k: O, g: O, o: O) {
 }
 /** PUERTA ABIERTA DE LA QUE SALE LUZ: marco blanco, resplandor y rayos que giran despacio detrás de quien sale. */
 export function glowDoor(k: O, g: O, o: O) {
-  void o; const m = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2.7), flat(0xfff2c0)); m.position.set(0, 1.35, 0); m.userData.noInk = true; g.add(m); const R = k.group(0, 1.35, 0.03, g); for (let i = 0; i < 10; i++) { const a = (i / 10) * PI * 2, s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(Math.cos(a) * 0.74, Math.sin(a) * 0.74); s.lineTo(Math.cos(a + 0.3) * 0.74, Math.sin(a + 0.3) * 0.74); const r = new THREE.Mesh(new THREE.ShapeGeometry(s), new THREE.MeshBasicMaterial({ color: 0xffd86a, toneMapped: false, fog: false, side: THREE.DoubleSide })); r.userData.noInk = true; R.add(r); }
-  [-1, 1].forEach((s) => k.box(0.16, 2.84, 0.18, WHITE, s * 0.82, 1.42, 0.06, 0.02, g)); k.box(1.8, 0.17, 0.18, WHITE, 0, 2.78, 0.06, 0.02, g); k.ups.push((t: number) => { R.rotation.z = t * 0.35; });
+  void o; doorLight(k, g, 1.5, 2.7); [-1, 1].forEach((s) => k.box(0.16, 2.84, 0.18, WHITE, s * 0.82, 1.42, 0.06, 0.02, g)); k.box(1.8, 0.17, 0.18, WHITE, 0, 2.78, 0.06, 0.02, g);
 }
 /** LA PANTALLA DE LAS TRES DE LA MAÑANA: `at` verde CORRECT!, `at2` rojo: la contraseña ha caducado. */
 export function passFlip(k: O, g: O, o: O) { const A = k.group(0, 0, 0, g), B = k.group(0, 0, 0, g); passScreen(k, A, { type: 0, dots: 8, at: o.at, ok: true, err: "CORRECT!" }); passScreen(k, B, { type: -2, dots: 8, at: o.at2, err: "PASSWORD EXPIRED" }); k.ups.push(() => { const u = since(o.at2) >= 0; A.visible = !u; B.visible = u; }); }

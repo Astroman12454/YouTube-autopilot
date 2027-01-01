@@ -323,7 +323,8 @@ export const DUO: Record<string, Duo> = {
   /** ABRAZO: un brazo por delante y otro por la espalda del otro, la cabeza en su hombro, y cada poco aprieta. */
   hug: { yaw: 0.78, body: ({ q, sd, k, bt }) => { const sq = Math.max(0, Math.sin(bt * 3.1)); q.torso.rotation.x += (0.06 + 0.05 * sq) * k; q.head.rotation.z -= sd * 0.17 * k; if (has("clean_frame")) q.head.rotation.y -= sd * 0.62 * k; },   // mejilla con mejilla y las dos caras al público: la nariz y la visera de uno iban por dentro de la cara del otro
     hands: ({ q, sd, gap, wrap, k, cam, back, cs, bs, bt, top }) => { const sq = 0.05 * Math.max(0, Math.sin(bt * 3.1));
-      if (has("clean_frame")) { const up = sd < 0 ? 0.08 : -0.03; handTo(back, near(q, sd * (gap + 0.05), top + 0.02, -wrap * 0.7), bs, k, V(0.8, -0.5, 0.3), 1, HUG_STRETCH); handTo(cam, near(q, sd * (gap + 0.13 - sq), top - 0.15 + up, 0.74 * wrap + 0.05), cs, k, V(0.6, -1, 0.5), 1, HUG_STRETCH); palmW(cam, "flat", V(-sd * 0.5, 0, -0.85)); return; }
+      // el brazo de atrás, POR DETRÁS (1-1-2027): apuntaba dentro de la espalda del otro y, al apartarlo de su cuerpo, salía por delante (dos brazos de sonámbulo) o por encima de su cabeza
+      if (has("clean_frame")) { const up = sd < 0 ? 0.08 : -0.03; q.torso.userData.rear = bs; handTo(back, near(q, sd * (gap + 0.08), top - 0.1, -(0.2 + 0.5 * wrap)), bs, k, V(0.8, -0.6, -0.5), 1, HUG_STRETCH); handTo(cam, near(q, sd * (gap + 0.13 - sq), top - 0.15 + up, 0.74 * wrap + 0.05), cs, k, V(0.6, -1, 0.5), 1, HUG_STRETCH); palmW(cam, "flat", V(-sd * 0.5, 0, -0.85)); return; }
       if (has("cel_look")) {   // RODEANDO al otro (25-12-2026): a la altura de la cara y sin llegar, las manos le tapaban la barbilla. Ahora van a la cintura y a la espalda, con el brazo de goma, y uno pasa por encima del otro
         const up = sd < 0 ? 0.09 : -0.02, z = 0.74 * wrap + 0.05; handTo(back, near(q, sd * (gap + 0.04), 1.0, -wrap * 0.7), bs, k, V(0.8, -0.5, 0.3), 1, HUG_STRETCH); handTo(cam, near(q, sd * (gap + 0.15 - sq), 0.83 + up, z), cs, k, V(0.6, -1, 0.5), 1, HUG_STRETCH); palmW(cam, "flat", V(-sd * 0.5, 0, -0.85)); return; }
       handTo(back, near(q, sd * (gap + 0.05), 1.12, -wrap * 0.8), bs, k, V(0.8, -0.5, 0.3)); handTo(cam, near(q, sd * (gap + 0.12 - sq), 0.98, wrap + 0.05), cs, k, V(0.6, -1, 0.5)); } },
@@ -362,7 +363,10 @@ export const DUO: Record<string, Duo> = {
       const up = near(q, sd * mix(0.2, gap * 0.5, c.hit), mix(1.34, 1.44, c.hit), mix(0.1, 0.2, c.hit)), pump = near(q, sd * 0.33, 0.98 + 0.13 * Math.max(0, Math.sin(bt * 11)), 0.3); handTo(A, up.lerp(pump, c.end), a, 1, V(1, -0.6, 0)); if (!p.prop) handTo(B, near(q, -sd * mix(0.12, 0.3, c.end), 0.86 + 0.13 * c.end * Math.max(0, Math.sin(bt * 11)), 0.26), b, 0.85, V(1, -0.5, 0)); } },
   /** APRETÓN DE MANOS: las dos manos en medio, arriba y abajo. */
   handshake: { yaw: 0.6, body: ({ q, k }) => { q.torso.rotation.x += 0.08 * k; },
-    hands: ({ p, q, sd, gap, k, cam, cs, back, bs, t, bt }) => { const y = 0.93 + 0.055 * Math.sin(t * 10) * (0.35 + 0.65 * Math.exp(-Math.max(0, bt - 1.1) * 1.6)); handTo(back, near(q, sd * gap * 0.5, y, 0.2), bs, k, V(0.6, -1, 0)); if (!p.prop) handTo(cam, near(q, sd * (gap * 0.5 - 0.07), y - 0.07, 0.27), cs, k * sm((bt - 0.7) / 0.35), V(0.6, -1, 0.2)); } },   // al rato pone la otra mano encima: qué efusivo
+    hands: ({ p, q, sd, gap, k, cam, cs, back, bs, t, bt }) => { const y = 0.93 + 0.055 * Math.sin(t * 10) * (0.35 + 0.65 * Math.exp(-Math.max(0, bt - 1.1) * 1.6));
+      if (!has("clean_frame")) { handTo(back, near(q, sd * gap * 0.5, y, 0.2), bs, k, V(0.6, -1, 0)); if (!p.prop) handTo(cam, near(q, sd * (gap * 0.5 - 0.07), y - 0.07, 0.27), cs, k * sm((bt - 0.7) / 0.35), V(0.6, -1, 0.2)); return; }
+      // PALMA CON PALMA (1-1-2027: eran dos puños con los nudillos pegados, y con la otra mano encima, cuatro). Los dos dan la derecha: la del de la izquierda va por delante y enseña el dorso; la del otro, por detrás, con la palma hacia ella y el pulgar por encima
+      const A = sd > 0 ? cam : back, z = sd > 0 ? 0.27 : 0.2; handTo(A, near(q, sd * (gap * 0.5 + 0.05), y, z), sd > 0 ? cs : bs, k, V(0.6, -1, 0.1), 1, 1.35); if (k > 0.5) palmW(A, "grip", V(0, 0.12, sd > 0 ? -1 : 1), true); } },
   /** CUCHICHEAR: se inclina a la oreja del otro con la mano de pantalla en la boca. */
   whisper: { yaw: 0.5, body: ({ q, sd, k, t }) => { const near1 = has("clean_frame") ? 0.09 : 0.13; q.torso.rotation.z -= sd * near1 * k; q.torso.rotation.x += 0.05 * k; q.head.rotation.z -= sd * near1 * k; q.head.rotation.y += sd * 0.1 * k; q.head.rotation.x += 0.02 * Math.sin(t * 9); },
     hands: ({ p, q, sd, k, cam, cs, back, bs }) => { const cl = has("clean_frame"); handTo(cam, cl ? at(q, -sd * 0.215, 0.09, 0.4) : at(q, sd * 0.2, 0.24, 0.45), cs, k, V(0.5, -1, 0.2)); if (cl) { palmW(cam, "flat", V(sd * 0.9, 0, 0.1), true); if (!p.prop) handTo(back, near(q, sd * 0.1, 0.8, 0.32), bs, 0.8 * k, V(1, -0.5, 0)); return; }   /* 28-12-2026: de pantalla AL LADO de la boca, por fuera: encima, le tapaba la nariz y parecía que olía mal */   /* de pantalla junto a SU boca: más allá, al preso le tapaba los ojos a Earl (26-12-2026) */ if (has("cel_look")) palmW(cam, "flat", V(sd * 0.75, 0, -0.6));   /* junto a la boca (26-12-2026: quedaba en el pecho del otro) */ if (!p.prop) handTo(back, near(q, sd * 0.1, 0.86, 0.32), bs, 0.8 * k, V(1, -0.5, 0)); } },
@@ -659,7 +663,9 @@ export const SOLO: Record<string, string> = { shake: "clench", high_five: "cheer
 export function duo(h: H, ps: string): { body: () => number; hands: () => void } | null {
   const D = h.p.pair !== undefined && h.p.gap !== undefined ? DUO[ps] : undefined; if (!D) return null; const d = duoOf(h);
   const yaw = D.yaw + 0.55 * Math.min(1, Math.max(0, -(h.p.dz ?? 0)) / 0.55);   // si está más atrás, se gira más hacia él
-  return { body: () => { h.q.body.rotation.y = mix(h.p.turn ?? 0, d.sd * yaw, d.k); return D.body?.(d) || 0; }, hands: () => { duoOf(h); D.hands(d); } };
+  // en los planos puestos a mano ya viene girado hacia él (`ry`): el abrazo cuenta desde ahí, que si no se le sumaban los dos giros y daba la espalda al público (1-1-2027)
+  const e = ps === "hug" && has("clean_frame") ? h.q.body.parent?.matrixWorld.elements : undefined, set = e ? Math.atan2(e[8], e[10]) : 0;
+  return { body: () => { h.q.body.rotation.y = mix(h.p.turn ?? 0, d.sd * yaw - set, d.k); return D.body?.(d) || 0; }, hands: () => { duoOf(h); D.hands(d); } };
 }
 export { fold as laughFold };
 

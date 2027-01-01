@@ -43,7 +43,7 @@ export function tablecloth(k: O, g: O, W: number, H: number, D: number, drop: nu
 export function plankTop(k: O, g: O, W: number, H: number, D: number, c: number) {
   k.box(W, 0.075, D, c, 0, H - 0.0325, 0, 0.016, g); k.box(W - 0.2, 0.12, D - 0.14, tint(c, 0.78), 0, H - 0.125, 0, 0.012, g);
   const grain = (q: C2, w: number, h: number, rows: number, mx: number, sd: number) => { q.lineCap = "round"; for (let j = 0; j < rows; j++) { const y = ((j + 0.5) / rows) * h; q.strokeStyle = hex(tint(c, 0.8)); q.lineWidth = Math.max(0.8, h * 0.012); if (j) { q.globalAlpha = 0.9; q.beginPath(); q.moveTo(0, (j / rows) * h); q.lineTo(w, (j / rows) * h); q.stroke(); } q.globalAlpha = 0.6; for (let i = 0; i < Math.round(mx * 2.2); i++) { const x = rnd(sd + i * 7 + j * 31) * w, l = (0.1 + 0.22 * rnd(sd + i * 3 + j)) * (w / mx), yy = y + (rnd(i * 5 + j * 11 + sd) - 0.5) * (h / rows) * 0.62; q.beginPath(); q.moveTo(x, yy); q.quadraticCurveTo(x + l / 2, yy - h * 0.012, x + l, yy); q.stroke(); } } q.globalAlpha = 1; };
-  const t = drawn(g, W - 0.03, D - 0.03, 0, H + 0.0058, 0, (q, w, h) => grain(q, w, h, 5, W, 3)); t.rotation.x = -PI / 2; t.renderOrder = 0; const f = drawn(g, W - 0.04, 0.05, 0, H - 0.033, D / 2 + 0.0015, (q, w, h) => grain(q, w, h, 1, W, 9)); f.renderOrder = 0;
+  const t = drawn(g, W - 0.03, D - 0.03, 0, H + 0.0085 /* a 3,5 mm del tablero: pegada, parpadeaba de lejos (1-1-2027) */, 0, (q, w, h) => grain(q, w, h, 5, W, 3)); t.rotation.x = -PI / 2; t.renderOrder = 0; const f = drawn(g, W - 0.04, 0.05, 0, H - 0.033, D / 2 + 0.0015, (q, w, h) => grain(q, w, h, 1, W, 9)); f.renderOrder = 0;
 }
 
 // ------------------------------------------------------------------------------------------------ la puerta y el recibidor

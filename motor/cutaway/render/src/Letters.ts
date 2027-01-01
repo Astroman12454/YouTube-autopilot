@@ -34,7 +34,7 @@ const BY_WORD: [RegExp, Voice][] = [
   [/game over|player \d|insert coin|high score|press start|final boss|level (\d|up)|arcade|joystick|\bpixel|1[ -]?up\b|video ?games?/i, "pixel"],
   [/\bnews\b|\btimes\b|\bdaily\b|gazette|certificate|diploma|a novel|\bnovel\b|volume|chapter|\baward|employee|of the (year|month)|\bgala\b|\bterms\b|contract|mortgage|\bwill\b.*testament|vase|\bopera\b|\bwine\b/i, "imprenta"],
   [/diner|bakery|caf[eé]\b|coffee|pizz|pasta|trattoria|salon|\bspa\b|wedding|just married|motel|hotel|bistro|boutique|flower|florist|ice cream|sweet home|\bhome\b.*\bsweet\b|bless|grandma|grandpa|sweet dreams|big day|\blove\b|welcome|happy birthday|cupcake|donut|dessert|\bbar\b|cocktail|tavern|\bpub\b|karaoke|sunset|beach|resort|breakfast|dinner|brunch|restaurant|kitchen/i, "cursiva"],
-  [/post office|sheriff|general store|bbq|barbecue|smoke ?house|steak|brisket|ranch|hardware|\bfeed\b|brew|barber|est\.? ?\d|tattoo|\bgym\b|iron|lumber|\bfarm|ranger|fire dept|station|motor|garage|saddle|\bbooks?\b/i, "taco"],
+  [/post office|\bus mail\b|sheriff|general store|bbq|barbecue|smoke ?house|steak|brisket|ranch|hardware|\bfeed\b|brew|barber|est\.? ?\d|tattoo|\bgym\b|iron|lumber|\bfarm|ranger|fire dept|station|motor|garage|saddle|\bbooks?\b/i, "taco"],
   [/\btoys?\b|\bkids?\b|\bbab(y|ies)\b|\bpets?\b|pupp|candy|burger|shake|nursery|daycare|\bplay\b|\bzoo\b|laund|wash|cereal|\bmilk\b|shoes?|bubble|\bducks?\b|nugget|snack|lemonade|cookie|gift|\brex\b|bella/i, "redonda"],
   [/\bsale\b|winner|jackpot|grand opening|\bgame\b|\bparty\b|carnival|circus|\bshow\b|smash|boom|champion|\bslam\b|\bfree\b|prize|\bfest\b|festival|\btour\b|noise|touchdown|\bhappy\b|lucky|fun\b|rides?\b|\bnew year\b|hot dog|corn dog|nacho|taco|churro|movies?\b|cinema|theat(er|re)|toys?\b/i, "feria"],
   [/\bstop\b|\bexit\b|^no\b|\bno (parking|smoking|entry|dogs|shoes)|\bgate\b|aisle|speed|limit|parking|\bmi\b|\bnext\b|\broad\b|\bstreet\b|\bave\b|miles|\btaxi\b|police|rest ?rooms?|warning|danger|caution|detour|security|returns|departures|arrivals|sold out|closed|\bopen\b|tickets?|\bsec\b|\bclass\b|\bvip\b|\bboss\b|department|office|downtown|\bbus\b|\bgas\b|\bmart\b|market|hospital|clinic|pharmacy|dentist|doctor|\bair\b|\bst\b|for lease|building|laser|\b\d+(st|nd|rd|th)\b/i, "via"],
@@ -74,7 +74,7 @@ export const posterLetter = (cv: object | undefined, theme: string, words: strin
 /** Un rótulo suelto: si no lo está montando ya una pieza (que manda), su letra sale de lo que pone. */
 export const claim = (cv: object, text: string, kind = "sign") => { if (!NOW) OWN.set(cv, faceFor(kind, text)); };
 /** «JOE'S DINER» → «Joe's Diner»; las siglas y las cifras, como estaban. */
-export const lowered = (s: string) => s.replace(/[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ'’]+/g, (w) => (/^(VIP|DJ|TV|USA|BBQ|NYC|LA|II|III|AM|PM)$/.test(w) ? w : w[0] + w.slice(1).toLowerCase()));
+export const lowered = (s: string) => s.replace(/[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ'’]+/g, (w) => (/^(VIP|DJ|TV|USA|BBQ|NYC|LA|II|III|AM|PM|ATM|FBI|DMV|CEO|RV|HQ|UFO|IRS|HOA|ER|PC|DVD|HR|WOD)$/.test(w) || w === "US" && /\bUS (MAIL|POST|ARMY|NAVY|GOV|OPEN)/.test(s) ? w : w[0] + w.slice(1).toLowerCase()));
 
 // ------------------------------------------------------------------ escribir
 const PLAIN = /^\s*(?:"?Montserrat|"?Arial)/i, HANDY = /Comic Neue|Marker Felt/ /* piezas que ya la pedían a mano, con un tipo que no estaba */, SIZE = /([\d.]+)px\s*(.*)$/; let on = false;

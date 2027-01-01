@@ -87,7 +87,7 @@ export const reach = (s: Shell, x: number, y: number, z: number): number => read
 
 // ------------------------------------------------------------------ …y colocado en este momento
 type Leg = { a: THREE.Vector3; b: THREE.Vector3; ra: number; rb: number };
-type Now = { b: Body; T: THREE.Matrix4; Ti: THREE.Matrix4; at: number; H: THREE.Matrix4 | null; Hi: THREE.Matrix4; skull: Skull | null; legs: Leg[]; cloth: Float32Array | null; mates?: Mate[]; tops?: Slab[] };
+type Now = { b: Body; T: THREE.Matrix4; Ti: THREE.Matrix4; at: number; H: THREE.Matrix4 | null; Hi: THREE.Matrix4; skull: Skull | null; legs: Leg[]; cloth: Float32Array | null; mates?: Mate[]; tops?: Slab[]; /** al abrazar, el brazo que va por la espalda del otro: de su cuerpo solo sale por detrás (1-1-2027) */ rear?: THREE.Vector3 };
 /** Quien está pegado a él: su cuerpo (`n`), cómo se pasa de mis medidas a las suyas (`M`, `k` de escala) y vuelta (`R`), y cuánto cuenta (`f`: si ya estaban uno dentro del otro, no es cosa de los brazos). */
 type Mate = { n: Now; M: THREE.Matrix4; R: THREE.Matrix4; k: number; f: number };
 const MATES = new WeakMap<O, { list: Mate[]; tops?: Slab[]; v: number }>();
@@ -125,7 +125,7 @@ const MP = V(), MD = V(), MS = V();
 function out(n: Now, p: THREE.Vector3, rad: number, D: THREE.Vector3, of: Of = "todo"): number {
   let best = own(n, p, rad, D, of); if (!n.mates?.length && !n.tops?.length) return best; MS.copy(D).multiplyScalar(best > 0 ? best ** 3 : 0);
   if (n.tops?.length && of === "todo") { const d = onTop(n.tops, p, rad - SOFT, MD); if (d > 0) { MS.addScaledVector(MD, d ** 3); if (d > best) best = d; } }
-  for (const m of n.mates ?? []) { MP.copy(p).applyMatrix4(m.M); if (Math.abs(MP.x) > 0.95 || Math.abs(MP.z) > 0.95 || MP.y > 1.7) continue; const d = (own(m.n, MP, (rad - SOFT) * m.k + SOFT, MD, of, true) / m.k) * m.f; if (d <= 0) continue; MS.addScaledVector(MD.transformDirection(m.R), d ** 3); if (d > best) best = d; }
+  for (const m of n.mates ?? []) { MP.copy(p).applyMatrix4(m.M); if (Math.abs(MP.x) > 0.95 || Math.abs(MP.z) > 0.95 || MP.y > 1.7) continue; const d = (own(m.n, MP, (rad - SOFT) * m.k + SOFT, MD, of, true) / m.k) * m.f; if (d <= 0) continue; MD.transformDirection(m.R); if (n.rear) { const z = MD.dot(n.rear); MD.addScaledVector(n.rear, Math.abs(z) - z + 0.6).normalize(); } MS.addScaledVector(MD, d ** 3); if (d > best) best = d; }
   if (best > 0) { if (MS.lengthSq() < 1e-24) D.set(0, 0, 1); else D.copy(MS).normalize(); } return best;
 }
 
@@ -181,9 +181,11 @@ function solveBoth(n: Now, l: Arm, r: Arm, torso: O, thing: O): number {
   // la cosa, donde estaba respecto a las dos manos: al girar la muñeca se iba con ella
   thing.parent!.updateWorldMatrix(true, false); at.add(V().copy(by).applyMatrix3(new THREE.Matrix3().setFromMatrix4(torso.matrixWorld))); thing.position.copy(thing.parent!.worldToLocal(at)); thing.quaternion.copy(thing.parent!.getWorldQuaternion(new THREE.Quaternion()).invert()).multiply(turn); return by.length();
 }
+/** EL BRAZO QUE VA POR LA ESPALDA DEL OTRO (1-1-2027, los abrazos puestos a mano: camino de la espalda cruzaba el pecho del otro, salía por delante —que era lo más corto— y ahí se quedaba: dos brazos de sonámbulo). `rear` = qué brazo es (-1 el izquierdo, 1 el derecho). */
+const rearOf = (torso: O, a: Arm): THREE.Vector3 | undefined => { const sd = torso.userData.rear as number | undefined; if (!sd || sd !== ((a.sh as O).position.x < 0 ? -1 : 1)) return undefined; torso.updateWorldMatrix(true, false); return V(0, 0, -1).transformDirection(new THREE.Matrix4().copy(torso.matrixWorld).invert()); };
 /** `held`: la mano no se mueve de donde está; solo el codo. */
 function solve(n: Now, a: Arm, torso: O, live: boolean, other: Rope | null, held = false): number {
-  let most = 0; for (let round = 0; round < 2; round++) {
+  n.rear = rearOf(torso, a); let most = 0; for (let round = 0; round < 2; round++) {
     const r = reachOf(a, live); if (r.l1 < 0.05 || r.l2 < 0.05) break; const { S } = r, E = r.E.clone(), W = r.W.clone(), tips = held ? null : tipsOf(a, r, torso, live), pts = along(r), [L, F] = armLengths(a), hi1 = Math.max(r.l1, MOST * L * r.sc.y), hi2 = Math.max(r.l2, MOST * F); let moved = false;
     const hold = (l: number, lo: number, hi: number) => (l < lo ? lo : Math.min(hi, lo + 0.75 * (l - lo)));
     for (let k = 0; k < 24; k++) { let bad = 0; if (held) W.copy(r.W);
@@ -198,7 +200,7 @@ function solve(n: Now, a: Arm, torso: O, live: boolean, other: Rope | null, held
       if (held) W.copy(r.W); const far = W.distanceTo(S); if (!held && far > (hi1 + hi2) * 0.99) W.sub(S).multiplyScalar(((hi1 + hi2) * 0.99) / far).add(S);
       for (let c = 0; c < 3; c++) { X.copy(E).sub(W); const l = X.length() || 1; E.copy(W).addScaledVector(X, hold(l, r.l2, hi2) / l); X.copy(E).sub(S); const m = X.length() || 1; E.copy(S).addScaledVector(X, hold(m, r.l1, hi1) / m); } }
     if (!moved) break; most = Math.max(most, E.distanceTo(r.E), W.distanceTo(r.W)); aim(a, r, E, W); }
-  return most;
+  n.rear = undefined; return most;
 }
 /** EL BRAZO Y LA MESA (29-12-2026). Quien tiene la mesa delante y deja las manos en el regazo o colgando las apoya en ella; la mano que solo asoma por debajo del borde se queda en el borde, y el codo sale hacia fuera. De una vez, sin
  *  tanteos: empujado como contra el cuerpo (`solve`), un brazo colgando justo en el canto de la barra tenía dos sitios igual de buenos y saltaba medio metro de uno a otro con cada vaivén. */
@@ -311,7 +313,7 @@ function together(all: O[], scene: O) {
 // ------------------------------------------------------------------ la manga, por encima
 const SI = new THREE.Matrix4(), PT: THREE.Vector3[] = [], P0: THREE.Vector3[] = [];
 TUBE.wrap = (sh, c, s, r, n, l1, tip) => {
-  const torso = sh.parent, b = torso && BODIES.get(torso); if (!torso || !b) return false; const now = nowOf(b), M = sh.matrix, near = MATES.get(torso); now.mates = near?.list; now.tops = near?.tops; SI.copy(M).invert(); while (PT.length < n) { PT.push(V()); P0.push(V()); }
+  const torso = sh.parent, b = torso && BODIES.get(torso); if (!torso || !b) return false; const now = nowOf(b), M = sh.matrix, near = MATES.get(torso); now.mates = near?.list; now.tops = near?.tops; now.rear = rearOf(torso, { sh } as Arm); SI.copy(M).invert(); while (PT.length < n) { PT.push(V()); P0.push(V()); }
   const end = tip - 0.02, w = (i: number) => sm((s[i] - 0.24 * l1) / (0.3 * l1)) * sm((end + 0.012 - s[i]) / 0.05); let any = false;
   for (let i = 0; i < n; i++) PT[i].set(c[i * 3], c[i * 3 + 1], c[i * 3 + 2]).applyMatrix4(M), P0[i].copy(PT[i]);
   const push = () => { for (let i = 0; i < n; i++) { const k = w(i); if (k < 0.02) continue; const d = out(now, PT[i], Math.max(0.035, r[i]) * 0.9, D); if (d > 0.001) { PT[i].addScaledVector(D, d * k); any = true; } } };
