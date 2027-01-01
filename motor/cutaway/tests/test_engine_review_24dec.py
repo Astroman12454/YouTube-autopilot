@@ -56,7 +56,7 @@ def test_every_screen_shows_something():
     """Las pantallas gigantes sin texto eran un rectángulo blanco encendido (Super Bowl, bolsa, control de la misión…)."""
     ss, kit = read("ScreenShows.ts"), read("KitSets.ts")
     for show in ("sport", "space", "chart", "concert", "slide", "bingo", "startup", "dating", "news", "quiz", "cartoon", "game", "desk", "slots"):
-        assert re.search(rf"^  {show}\(c: Ctx, H: number, t: number", ss, re.M), show
+        assert re.search(rf"^  {show}\(c: Ctx, H: number, t: number", ss, re.M) or re.search(rf"[ ,]{show}: (match|orbit|gig|swipes|newsdesk|chase),", ss), show   # seis, en ShowToons.ts (1-1-2027)
     assert "if (!o.movie && !o.text) onScreen(" in kit and kit.count("onScreen(") >= 6
 
 

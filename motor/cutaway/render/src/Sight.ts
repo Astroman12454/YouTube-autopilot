@@ -30,3 +30,16 @@ export function sights(scene: THREE.Object3D, c: THREE.PerspectiveCamera, folk: 
 }
 /** ¿Alguien o algo se ve peor que antes? */
 export const worse = (a: Map<string, number>, b: Map<string, number>, slack = 0.1) => [...a].some(([k, v]) => (b.get(k) ?? 1) < v - slack);
+
+/** LOS REFLEJOS DEL CRISTAL, NUNCA SOBRE UNA CARA (1-1-2027, «The taxi never stops»: las dos rayas blancas del parabrisas cruzaban la cabeza de Earl y parecía que llevaba una escafandra). Se decide una vez por plano, en los mismos
+ *  momentos que el encuadre: si en alguno caen delante de alguien, ese cristal se queda sin rayas. Devuelve cuáles. */
+export function glareOn(scene: THREE.Object3D, c: THREE.PerspectiveCamera, T: number[], at: (u: number) => void, folk: () => THREE.Object3D[], spot: (c: THREE.PerspectiveCamera, o: THREE.Object3D) => { u: number; v: number; r: number } | null): THREE.Object3D[] {
+  const G: THREE.Mesh[] = []; scene.traverse((o) => { if (o.userData.brillo && o.visible) G.push(o as THREE.Mesh); }); if (!G.length) return []; const bad = new Set<THREE.Object3D>(), P = new THREE.Vector3(), tall = 1080 / 1920;
+  for (const u of T) { at(u); const F = folk().map((o) => ({ s: spot(c, o), d: o.getWorldPosition(new THREE.Vector3()).distanceTo(c.position) })).filter((q) => q.s); if (!F.length) continue;
+    for (const m of G) { if (bad.has(m)) continue; m.updateWorldMatrix(true, false); if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox!, d = P.setFromMatrixPosition(m.matrixWorld).distanceTo(c.position);
+      // a lo largo de la raya, cinco puntos: la caja de una raya inclinada ocupa mucho más que ella
+      const L = [0, 0.25, 0.5, 0.75, 1].map((k) => { const v = new THREE.Vector3((b.min.x + b.max.x) / 2, b.min.y + (b.max.y - b.min.y) * k, 0); if (b.max.x - b.min.x > 0.35 * (b.max.y - b.min.y)) v.x = b.min.x + (b.max.x - b.min.x) * k; return m.localToWorld(v).project(c); });
+      if (F.some(({ s, d: far }) => far > d - 0.1 && L.some((v) => v.z < 1 && Math.hypot(v.x - s!.u, (v.y - s!.v) / tall) < 1.12 * s!.r))) bad.add(m); } }
+  return G.filter((m) => bad.has(m) || (m.parent?.children ?? []).some((o) => o !== m && bad.has(o)));
+}
+export const glare = (L: THREE.Object3D[] | undefined, off: boolean) => L?.forEach((m) => { m.visible = !off; });

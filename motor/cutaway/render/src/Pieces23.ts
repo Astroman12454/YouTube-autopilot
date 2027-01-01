@@ -11,7 +11,7 @@ import { cut, pipe, rod, tint } from "./Pieces7";
 import { halo, knock } from "./Pieces14";
 import { flat } from "./Pieces15";
 import { drawn, inked } from "./Props28";
-import { WALL } from "./WallHand";
+import { stock, WALL } from "./WallHand";
 import { repaintable } from "./Sharp";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -26,7 +26,7 @@ function hung(g: O, w: number, h: number, x: number, y: number, z: number, draw:
 }
 /** LO QUE CUELGA DE LA PARED (o del techo): `items` = [[qué (WALL), x, y del centro, ancho, alto, giro, opciones]…]. Las plantas, bombillas y globos se mecen un pelo. */
 export function wallHand(k: O, g: O, o: O) {
-  ((o.items ?? []) as any[]).forEach(([kind, x, y, w, h, r, p], i) => { const f = WALL[String(kind)]; if (!f) throw new Error(`wall_art: no existe «${kind}»`); const q = k.group(x, y + h / 2, 0.004 * i, g); if (p?.t || p?.rows) q.userData.letters = true; const m = hung(q, w, h, 0, -h / 2, 0, (c, W, H) => f(c, W, H, (p ?? {}) as O)); m.rotation.z = r ?? 0; const at = (p as O)?.at; if (at !== undefined) k.ups.push(() => { const u = BEAT.bt - when(at); q.visible = u >= 0; q.scale.setScalar(u < 0 ? 0.001 : 1 + 0.3 * Math.max(-0.3, knock(u, 17, 7))); }); if (kind === "party_crowd") { const f = (p as O)?.s ?? i; k.ups.push((t: number) => { q.position.y = y + h / 2 + 0.05 * Math.abs(Math.sin(t * 5.2 + f * 1.7)); }); } if (["plant", "bulbs", "balloons", "flags"].includes(String(kind)) && !(p as O)?.still) { const s = rnd(i * 7 + 3) * 6; k.ups.push((t: number) => { q.rotation.z = (kind === "plant" ? 0.03 : 0.008) * Math.sin(t * 1.1 + s); if (kind === "balloons") q.position.y = y + h / 2 + 0.025 * Math.sin(t * 0.9 + s); }); } });
+  const items = (o.items ?? []) as any[]; items.forEach(([kind, x, y, w, h, r, p0], i) => { const f = WALL[String(kind)], p = o.room !== undefined && kind === "frame" ? { ...(p0 ?? {}), pick: stock(p0 ?? {}, o.room + 3 * items.slice(0, i).filter((q) => q[0] === "frame" && q[6]?.of === p0?.of).length, String(o.about ?? "")) } : p0; if (!f) throw new Error(`wall_art: no existe «${kind}»`); const q = k.group(x, y + h / 2, 0.004 * i, g); if (p?.t || p?.rows) q.userData.letters = true; const m = hung(q, w, h, 0, -h / 2, 0, (c, W, H) => f(c, W, H, (p ?? {}) as O)); m.rotation.z = r ?? 0; const at = (p as O)?.at; if (at !== undefined) k.ups.push(() => { const u = BEAT.bt - when(at); q.visible = u >= 0; q.scale.setScalar(u < 0 ? 0.001 : 1 + 0.3 * Math.max(-0.3, knock(u, 17, 7))); }); if (kind === "party_crowd") { const f = (p as O)?.s ?? i; k.ups.push((t: number) => { q.position.y = y + h / 2 + 0.05 * Math.abs(Math.sin(t * 5.2 + f * 1.7)); }); } if (["plant", "bulbs", "balloons", "flags"].includes(String(kind)) && !(p as O)?.still) { const s = rnd(i * 7 + 3) * 6; k.ups.push((t: number) => { q.rotation.z = (kind === "plant" ? 0.03 : 0.008) * Math.sin(t * 1.1 + s); if (kind === "balloons") q.position.y = y + h / 2 + 0.025 * Math.sin(t * 0.9 + s); }); } });
 }
 /** MOSTRADOR CON FRENTE: `w`, `h`, `d`, `c` color; `kind` bar (cuarterones y barra de latón) | desk (liso, con zócalo) | belt (cinta del control del aeropuerto, `t` rótulo). El frente queda en z = +d/2. */
 export function barFront(k: O, g: O, o: O) {
@@ -88,8 +88,6 @@ export function spyPaper(k: O, g: O, o: O) {
 export function flashes(k: O, g: O, o: O) {
   const n = o.n ?? 6, W = o.w ?? 1.9, H = o.h ?? 1.9, y0 = o.cy ?? 1.55; [...Array(n)].forEach((_, i) => { const q = k.group((rnd(i * 7 + 1) - 0.5) * W, y0 + (rnd(i * 11 + 4) - 0.5) * H, 0, g); halo(q, 0xffffff, 0.34, 0, 0, 0, 0.9); const S = new THREE.Shape(); for (let j = 0; j < 16; j++) { const a = (j / 16) * PI * 2, r = j % 2 ? 0.03 : j % 4 ? 0.13 : 0.26; if (j) S.lineTo(Math.cos(a) * r, Math.sin(a) * r); else S.moveTo(r, 0); } S.closePath(); const m = new THREE.Mesh(new THREE.ShapeGeometry(S), flat(0xffffff)); m.userData.noInk = true; q.add(m); const T = 0.9 + 0.5 * rnd(i * 3), t0 = rnd(i * 13 + 2) * T; k.ups.push((t: number) => { const u = ((t + t0) % T) / 0.17; q.visible = u < 1; q.scale.setScalar(u < 1 ? 0.5 + 0.8 * Math.sin(Math.min(1, u) * PI) : 0.001); q.rotation.z = Math.floor((t + t0) / T) * 1.7; }); });
 }
-/** FOCO: un cono de luz que baja desde arriba hasta (0, 0), de `h` m y `w` de ancho en el suelo. */
-export function spotCone(k: O, g: O, o: O) { const H = o.h ?? 4.2, W = o.w ?? 1.9, S = new THREE.Shape(); S.moveTo(-0.16, H); S.lineTo(0.16, H); S.lineTo(W / 2, 0); S.lineTo(-W / 2, 0); S.closePath(); const m = new THREE.Mesh(new THREE.ShapeGeometry(S), flat(o.c ?? 0xfff2b8, o.a ?? 0.3)); m.userData.noInk = true; m.renderOrder = 1; g.add(m); k.ups.push((t: number) => { g.rotation.z = 0.02 * Math.sin(t * 1.7); }); }
 /** EL CUADRO DE LA ABUELA que se suelta del clavo: cuelga torcido, resbala y cae dando una vuelta hasta `to` [dx, dy, dz]. `at` cuándo se suelta, `T` lo que tarda, `w`, `h`. */
 export function fallFrame(k: O, g: O, o: O) {
   const W = o.w ?? 0.66, H = o.h ?? 0.78, q = k.group(0, 0, 0, g), [dx, dy, dz] = (o.to ?? [0, -1, 1.8]) as number[], T = o.T ?? 0.9; k.box(W + 0.12, H + 0.12, 0.05, GOLD, 0, 0, -0.03, 0.03, q); hung(q, W, H, 0, 0, 0.004, (c, w, h) => { c.fillStyle = "#8a6ab0"; c.fillRect(0, 0, w, h); WALL.granny(c, w, h, {}); }); const n = k.group(0, H / 2 + 0.12, -0.05, g); k.ball(0.025, STEEL, 0, 0, 0, n);

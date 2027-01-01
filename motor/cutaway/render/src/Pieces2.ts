@@ -14,6 +14,7 @@ import { turnsTo } from "./FaceLife";
 import { still, wild } from "./Beast";
 import { sided } from "./Pieces";
 import { pane, type Goods } from "./Shops";
+import { strawOn } from "./Pieces37";
 import { crown, medal, pavement, type Shop } from "./Town";
 import { repaintable } from "./Sharp";
 
@@ -124,6 +125,7 @@ export function silo(k: O, g: O, c: number) {
 export function hayRoll(k: O, g: O) {
   const h = k.cyl(0.65, 0.65, 1.18, 0xe8c254, 0, 0.65, 0, g, 28); h.rotation.z = PI / 2; [-0.32, 0.0, 0.32].forEach((x) => { const r = k.mesh(new THREE.TorusGeometry(0.655, 0.018, 6, 36), 0xf6ecc8, x, 0.65, 0, 0, g) as THREE.Mesh; r.rotation.y = PI / 2; });
   [-1, 1].forEach((s) => { const pts: P3[] = []; for (let i = 0; i <= 46; i++) { const u = i / 46, a = u * PI * 2 * 3.4, r = 0.06 + 0.54 * u; pts.push([s * 0.597, 0.65 + Math.sin(a) * r, Math.cos(a) * r]); } pipe(k, g, pts, 0.014, 0xb88a2a, 0.014, 90, 0); }); for (let i = 0; i < 12; i++) { const b = k.box(0.26, 0.018, 0.018, [0xf2d67a, 0xc89a34][i % 2], -0.5 + i * 0.09, 0.02, 0.62 + 0.09 * ((i * 7) % 4), 0.002, g); b.rotation.y = i * 1.3; }
+  strawOn(k, g, 0.652, 1.16, 3);
 }
 /** Sombrilla de playa con gajos de color, borde ondulado, remate y su mástil inclinado. */
 export function beachUmbrella(k: O, g: O, c: number, c2 = 0xffffff) {

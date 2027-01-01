@@ -12,6 +12,15 @@ export function feetOf(root: THREE.Object3D): { x: number; y: number; z: number 
   let x = 0, y = 1e9, z = 0; for (const o of L) { const [h, f] = o.userData.sole as [number, number]; o.updateWorldMatrix(true, false); o.localToWorld(V.set(0, h, f)); x += V.x / L.length; z += V.z / L.length; y = Math.min(y, V.y); }
   return { x, y, z };
 }
+type Spot4 = [number, number, number, number];
+/** LA SOMBRA DE QUIEN NO ESTÁ DE PIE (1-1-2027): su óvalo se quedaba en los pies, y el cuerpo tendido parecía flotar. Según se vence el tronco, la sombra se alarga de los pies a la cadera y a la cabeza (tres óvalos encadenados: los dos
+ *  primeros, con la w en negativo; ClayDepth); en el aire encoge. De pie, el de siempre. `one`: su óvalo de pie. */
+export function longShade(o: THREE.Object3D, one: Spot4): Spot4[] {
+  let r = o.userData.cuerpo as THREE.Object3D | null | undefined; if (r === undefined) { r = null; o.traverse((q) => { const g = q.userData.rig as { torso?: unknown; head?: unknown } | undefined; if (!r && g?.torso && g.head) r = q; }); o.userData.cuerpo = r; } if (!r) return [one];
+  const q = r.userData.rig as { torso: THREE.Object3D; head: THREE.Object3D }; q.torso.updateWorldMatrix(true, false); q.head.updateWorldMatrix(true, false); const t = q.torso.matrixWorld.elements, h = q.head.matrixWorld.elements, s = Math.hypot(t[4], t[5], t[6]) || 1, k = Math.min(1, Math.max(0, (0.88 - t[5] / s) / 0.45)), b = k * k * (3 - 2 * k); if (b < 0.02) return [one];
+  const [x, y, z, w] = one, air = 1 - 0.4 * Math.min(1, Math.max(0, (t[13] - y) / s - 0.5)), at = (px: number, pz: number, rad: number, sign: number): Spot4 => [x + (px - x) * b, y, z + (pz - z) * b, sign * (w + (rad * s * air - w) * b)];
+  return [[x, y, z, -(w + (0.2 * s * air - w) * b)], at(t[12], t[14], 0.3, -1), at(h[12] + h[4] * 0.24, h[14] + h[6] * 0.24, 0.36, 1)];
+}
 /** La caja de lo que se ve de una pieza: sin halos, ondas ni rayos (el «bip» del detector de humo medía medio kilómetro). */
 export function solidBox(o: THREE.Object3D): THREE.Box3 { const B = new THREE.Box3(), one = new THREE.Box3(); o.updateWorldMatrix(true, true); const go = (q: THREE.Object3D) => { if (!q.visible || q.userData.plane) return; const m = q as THREE.Mesh, mt = m.material as THREE.Material | undefined; if (m.isMesh && m.geometry && mt && !Array.isArray(mt) && !(mt.transparent && mt.blending === THREE.AdditiveBlending)) { m.geometry.computeBoundingBox(); one.copy(m.geometry.boundingBox as THREE.Box3).applyMatrix4(m.matrixWorld); if (one.max.x - one.min.x < 30) B.union(one); } q.children.forEach(go); }; go(o); return B; }
 /** Marcos huecos: su caja ocupa medio plano, pero por el centro se ve todo. */

@@ -26,7 +26,7 @@ const Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3
 /** `head`: la coronilla, en el mundo. `yaw`: hacia dónde está vuelta la caída respecto al personaje (planos puestos a mano). */
 export function spillFx(root: THREE.Object3D, p: SpillWho, t: number, head: THREE.Vector3 | null, yaw = 0) {
   const flop = p.pose === "lie" && root.userData.plop !== undefined, kind = spillKind(p) ?? (flop ? "plank" : undefined); const soon = !kind && p.thing && p.thingAt && p.pose === "run"; /* corre hacia lo que va a pisar: ya se ve ahí */ if (!kind && !soon && !FX.has(root)) return; const fx = FX.get(root) ?? build(root); fx.g.visible = !!kind || !!soon; if (!kind && !soon) return;
-  const hits: [number, number][] = flop ? [[PLOP_AT, 0.7]] : hitsOf(p), x0 = flop ? root.userData.plop as number : spillSpot(p); fx.g.rotation.y = yaw; { const z = flop ? 0 : (root.userData.spillZ as number | undefined) ?? 0; fx.g.position.set(Math.sin(yaw) * z, 0, Math.cos(yaw) * z); } const seed = Math.round(((p.fx ?? 0.5) * 97) % 13);
+  const hits: [number, number][] = flop ? [[PLOP_AT, 0.7]] : hitsOf(p), x0 = flop ? root.userData.plop as number : spillSpot(p); fx.g.rotation.y = yaw; { const z = flop ? (root.userData.plopZ as number | undefined) ?? 0 : (root.userData.spillZ as number | undefined) ?? 0; fx.g.position.set(Math.sin(yaw) * z, 0, Math.cos(yaw) * z); } const seed = Math.round(((p.fx ?? 0.5) * 97) % 13);
   for (const n in fx.things) fx.things[n].visible = false;
   if (p.thing && !flop) {   // con lo que se resbala o tropieza
     const th = (fx.things[p.thing] ??= (() => { const q = buildThing(p.thing!); fx.g.add(q); return q; })()), trip = kind === "trip", sd = spillSide(p); let x = trip ? 0.2 * sd : 0, z = trip ? -0.16 : 0.05;

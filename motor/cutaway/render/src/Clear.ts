@@ -226,6 +226,21 @@ function keepRoom(n: Now, a: Arm, k: number) {
   if (out > 1e-4) { const w = sm(out / 0.12); POLE.multiplyScalar(1 - w).addScaledVector(L3.set(0.15 * sd, -1, 0.12).normalize(), w); elbowAt(r.S, W, r.l1, r.l2, POLE.clone(), E); most = Math.max(most, out); }   // el codo, hacia abajo en vez de hacia el otro
   if (most > 1e-4) aim(a, r, E, W);
 }
+/** LA MANO DE UNO, NUNCA DELANTE DE LA CARA DE OTRO (1-1-2027, «Dad real quick»: el padre pide el móvil con la palma abierta y los dedos caían sobre la boca de Earl; Earl saca músculo y el puño tapa el bigote del padre). En el espacio no se
+ *  tocan —la mano pasa por delante—, pero en la pantalla sí. Mirado desde la cámara del plano, la mano que no va a tocar a nadie se queda a un palmo de esa cara: hacia su lado y hacia abajo, lo justo. `EYE`: la cámara, en el mundo. */
+let EYE: THREE.Vector3 | null = null;
+const PASS = new Set([...SOLO, "give"]), FC = V(), FD = V(), FW = V(), FU = V();
+function offFace(n: Now, a: Arm, k: number, T: THREE.Matrix4) {
+  if (!EYE) return; const r = reachOf(a, true); if (r.l1 < 0.05 || r.l2 < 0.05) return; const eye = EYE.clone().applyMatrix4(IM.copy(T).invert()), W = r.W.clone(), tips = (tipsOf(a, r, n.b.q.torso, true) ?? []).map(([o]) => o.clone()); let most = 0;
+  for (const m of n.mates!) { const o = m.n; if (!o.H || !o.skull) continue; FC.copy(o.skull.c).applyMatrix4(o.H).applyMatrix4(m.R); const face = V(0, 0, 1).transformDirection(o.H).transformDirection(m.R), to = eye.clone().sub(FC), dc = to.length(); to.divideScalar(dc); const open = sm((face.dot(to) + 0.15) / 0.35); if (open <= 0) continue; FD.copy(to).negate(); const skull = Math.max(skullR(o, V(1, 0, 0)), skullR(o, V(0.8, -0.6, 0)), skullR(o, V(-0.8, -0.6, 0))) / m.k; FC.addScaledVector(face, 0.3 * skull);   // la cara es lo de delante: de perfil, la nariz y el bigote asoman del cráneo
+   
+    const side = V().copy(r.S).sub(FC).setY(0), up = FU.set(0, 1, 0); side.addScaledVector(FD, -side.dot(FD)); if (side.lengthSq() < 1e-6) continue; side.normalize().multiplyScalar(0.55).addScaledVector(up.addScaledVector(FD, -up.dot(FD)).normalize(), -0.83).normalize(); let g = 0;
+    for (const q of [null, ...tips]) { FW.copy(W); if (q) FW.add(q); FW.sub(eye); const t = FW.dot(FD), front = sm((dc - t + 0.02) / 0.12); if (t < 0.3 || front <= 0) continue; const R = (skull + 0.09) * (t / dc), w = FW.addScaledVector(FD, -t), l = w.length(); if (l >= R) continue; const b = w.dot(side); g = Math.max(g, (-b + Math.sqrt(Math.max(0, b * b - l * l + R * R))) * front); }
+    g *= open * k * m.f; W.addScaledVector(side, g); most = Math.max(most, g); }
+  if (most < 1e-4) return; POLE.copy(r.E).sub(r.S); BOW.copy(W).sub(r.S).normalize(); POLE.addScaledVector(BOW, -POLE.dot(BOW)); if (POLE.lengthSq() < 1e-5) POLE.set(0.3 * (r.S.x < 0 ? -1 : 1), -1, -0.3); aim(a, r, elbowAt(r.S, W, r.l1, r.l2, POLE.normalize(), V()), W);
+}
+/** Desde dónde se mira este sitio (KitSets lo deja apuntado al montarlo). */
+const lookAt = (scene: O) => { const e = scene.userData.ojo as THREE.Vector3 | undefined; EYE = e ? scene.localToWorld(e.clone()) : null; };
 /** De un sitio a otro por fuera del cuerpo (de la espalda a la mesa, por su costado): en línea recta la mano cruzaba el tronco y salía por delante de golpe. */
 function around(p: THREE.Vector3, to: THREE.Vector3, w: number, sd: number) { const turn = (v: THREE.Vector3) => { const a = Math.atan2(v.x * sd, v.z); return a < -Math.PI / 2 ? a + TAU : a; }, a = turn(p), b = turn(to), t = a + (b - a) * w, r0 = Math.hypot(p.x, p.z), r = r0 + (Math.hypot(to.x, to.z) - r0) * w; p.set(sd * r * Math.sin(t), p.y + (to.y - p.y) * w, r * Math.cos(t)); }
 function tableArm(n: Now, a: Arm, i: number, root: O) {
@@ -269,7 +284,8 @@ export function clearArms(root: O, live = false, sense: Sense | null = null): nu
   const g = rigOf(root); if (!g || __arms.off) return 0; const { q, arms } = g, n = nowOf(bodyOf(root, q, arms)); let most = 0; if (live) { const m = MATES.get(q.torso); n.mates = m?.list; n.tops = m?.tops; } else { MATES.delete(q.torso); root.userData.joined = undefined; } const fast = (a: Arm) => (a.el as O).userData.held === true, busy = (a: Arm) => (a.el as O).children.some((o) => o.visible && CARRY[String(o.userData.propName)]);   // con algo colgando de la mano ya va separado del cuerpo (Carry.ts), y girarlo lo arrastraba por el suelo
   const place = () => {
     if (live && n.tops?.length && !root.userData.walks && !(root.userData.joined as O | undefined)?.visible && !drives(arms)) arms.forEach((a, i) => { if (!busy(a) && !fast(a)) tableArm(n, a, i, root); });
-    if (live && n.mates?.length && !drives(arms)) { const act = root.userData.act as { pose?: string; from?: string; bt?: number; paw?: boolean } | undefined, on = (p?: string) => (SOLO.has(String(p)) ? 1 : 0), now = act && !act.paw ? on(act.pose) : 0, was = act?.from === undefined ? now : on(act.from), k = was + (now - was) * sm((act?.bt ?? 9) / 0.25); if (act && !act.paw && k > 0.01) for (const a of arms) if (!busy(a) && !fast(a)) keepRoom(n, a, k); }
+    if (live && n.mates?.length && !drives(arms)) { const act = root.userData.act as { pose?: string; from?: string; bt?: number; paw?: boolean } | undefined, on = (p?: string) => (SOLO.has(String(p)) ? 1 : 0), now = act && !act.paw ? on(act.pose) : 0, was = act?.from === undefined ? now : on(act.from), k = was + (now - was) * sm((act?.bt ?? 9) / 0.25); if (act && !act.paw && k > 0.01) for (const a of arms) if (!busy(a) && !fast(a)) keepRoom(n, a, k); 
+      if (EYE && act && !act.paw) { const may = (p?: string) => (PASS.has(String(p)) ? 1 : 0), v0 = may(act.pose), v = act.from === undefined ? v0 : may(act.from) + (v0 - may(act.from)) * sm((act.bt ?? 9) / 0.25); if (v > 0.01) for (const a of arms) if (!fast(a)) offFace(n, a, v, q.torso.matrixWorld); } }
     if (live) { const k = arms.length > 1 ? sm((reachOf(arms[0], true).W.distanceTo(reachOf(arms[1], true).W) - 0.13) / 0.08) : 1; if (k > 0.02) for (const a of arms) if (!busy(a) && !fast(a)) lay(n, a, q.torso, k); n.tops = undefined; }   // las dos manos juntas (entrelazadas, rezando) se quedan como están: se abrían en abanico delante de la barba
   };
   // con la mano agarrada a algo que no es suyo (el volante, un remo, las teclas), solo se aparta el codo
@@ -289,11 +305,11 @@ export function shiftHeld(root: O, thing: O, by: THREE.Vector3, both: boolean): 
 }
 /** LO ÚLTIMO ANTES DE DIBUJAR: a todos los que salen. Después de la primera pasada se vuelve la cara al público, se coge el volante, el manillar o la herramienta, y se da el tirón de dibujo. */
 export function lastArms(scene: O) {
-  const all: O[] = [], walk = (o: O) => { if (!o.visible) return; if (o.userData.rig && o.userData.arms) { all.push(o); return; } o.children.forEach(walk); }; walk(scene); together(all, scene); if (__arms.off) return; const s = scene.userData.armSense as { cast: Set<O>; prev: ArmMem | null; dt: number } | undefined; for (const o of all) clearArms(o, true, s?.cast.has(o) ? s : null);
+  const all: O[] = [], walk = (o: O) => { if (!o.visible) return; if (o.userData.rig && o.userData.arms) { all.push(o); return; } o.children.forEach(walk); }; walk(scene); together(all, scene); lookAt(scene); if (__arms.off) return; const s = scene.userData.armSense as { cast: Set<O>; prev: ArmMem | null; dt: number } | undefined; for (const o of all) clearArms(o, true, s?.cast.has(o) ? s : null);
 }
 /** Un fotograma de los que se recorren sin dibujar: lo que se aparta cada brazo del reparto `cast`, partiendo de `prev` (KitSets.armSense). */
 export function senseArms(scene: O, cast: Set<O>, prev: ArmMem | null): ArmMem {
-  const all: O[] = [], walk = (o: O) => { if (!o.visible) return; if (o.userData.rig && o.userData.arms) { all.push(o); return; } o.children.forEach(walk); }; walk(scene); together(all, scene); const next: ArmMem = new Map(); for (const o of all) if (cast.has(o)) clearArms(o, true, { prev, next, dt: 1 }); return next;
+  const all: O[] = [], walk = (o: O) => { if (!o.visible) return; if (o.userData.rig && o.userData.arms) { all.push(o); return; } o.children.forEach(walk); }; walk(scene); together(all, scene); lookAt(scene); const next: ArmMem = new Map(); for (const o of all) if (cast.has(o)) clearArms(o, true, { prev, next, dt: 1 }); return next;
 }
 /** Se agarra desde el sitio o tiene su propia manera de ir en la mano: ahí no se toca, ni se le busca sitio en la mesa. */
 export const OWN_WAY = new Set(["steering_wheel", "walker_frame", "push_bar", "phone_light"]);

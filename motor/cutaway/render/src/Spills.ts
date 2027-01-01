@@ -138,6 +138,8 @@ export function spillClose(p: Who): { x0: number; x1: number; top: number; k: nu
 export const SPILL_AIR = 0.35;
 /** Con otro al lado, además se separa de él mientras cae (m). */
 const apart = (p: Who, k: SpillKind) => (p.pair !== undefined && !FORTH.has(k) ? -0.4 * spillSide(p) : 0);
+/** Cómo acaba en el suelo: de qué lado le quedan los pies y dónde la cadera (m desde donde estaba de pie, hacia la derecha), para seguir ahí tumbado (Lying.ts). */
+export const spillRest = (p: Who): { feet: number; hip: number } | null => { const k = spillKind(p); if (!k) return null; const s = spillSide(p); return { feet: FORTH.has(k) ? -s : s, hip: s * chan(SPILLS[k].c.x, 99) + (p.dx ?? 0) + apart(p, k) }; };
 /** Lo que ocupa a los lados (m desde sus pies), para el encuadre. */
 export const spillSpan = (p: Who): [number, number] | null => { const k = spillKind(p); if (!k) return null; const s = spillSide(p), [a, b] = SPILLS[k].span, o = apart(p, k); return s > 0 ? [a + o, b + o] : [o - b, o - a]; };
 /** Para caer DENTRO del cuadro (planos puestos a mano): hacia qué lado y cuánto se corre, con sitio de `lo` a `hi` (m, medidas del personaje). */

@@ -280,12 +280,23 @@ def waists(rows: list[dict]) -> list[tuple[int, int, str]]:
     return sorted((f, n, k.split("|")[0]) for k, (f, n) in acc.items() if n > 1)
 
 
+def masked(rows: list[dict]) -> list[tuple[int, str, float]]:
+    """Letreros que se leerían enteros si no tuvieran a alguien o algo delante casi todo el plano (1-1-2027: el «30» de «MORTGAGE · 30 YEARS», detrás de la coleta de la niña en el plano del remate): (fotograma, letras, cuánto se lee 0–1)."""
+    out: dict[tuple, tuple] = {}
+    for r in rows:
+        for h in r.get("how") or []:
+            m = re.match(r"letrero tapado «(.+)» ([0-9.]+)$", str(h))
+            if m:
+                out.setdefault((r["id"], m[1]), (r["f"], m[1], float(m[2])))
+    return sorted(out.values())
+
+
 def load(path: Path) -> list[dict]:
     return [json.loads(x) for x in Path(path).read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
 def report(props: dict, rows: list[dict]) -> dict:
-    B = beats_of(props); return {"camera": camera(rows, cuts_of(props)), "bodies": bodies(rows, B), "faces": faces(rows), "pops": pops(rows), "unseen": unseen(rows, B), "texts": texts(rows, B), "veils": veils(rows), "arms": arms(rows), "held": held(rows), "sunk": sunk(rows), "waists": waists(rows), "loose": loose(rows)}
+    B = beats_of(props); return {"camera": camera(rows, cuts_of(props)), "bodies": bodies(rows, B), "faces": faces(rows), "pops": pops(rows), "unseen": unseen(rows, B), "texts": texts(rows, B), "veils": veils(rows), "arms": arms(rows), "held": held(rows), "sunk": sunk(rows), "waists": waists(rows), "masked": masked(rows), "loose": loose(rows)}
 
 
 def warnings(props: dict, r: dict) -> list[str]:
@@ -372,6 +383,9 @@ def main(argv=None) -> int:
     print(f"LETREROS CORTADOS · {len(r['texts'])}")
     for f, t, cut, s in r["texts"]:
         print(f"  {f / FPS:.1f} s ({f}) «{t}»: {cut} % fuera, {s} s {say(f)}")
+    print(f"LETREROS TAPADOS · {len(r['masked'])}")
+    for f, t, v in r["masked"]:
+        print(f"  {f / FPS:.1f} s ({f}) «{t}»: se lee {v:.2f} {say(f)}")
     return 0
 
 

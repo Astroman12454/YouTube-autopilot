@@ -44,7 +44,7 @@ function pane(k: O, g: O, w: number, h: number, x: number, y: number, z: number,
   const a = k.mesh(new THREE.PlaneGeometry(w, h), 0xffffff, x, y, z, 0, g) as THREE.Mesh; a.material = GLASS; a.castShadow = false; a.receiveShadow = false; a.renderOrder = 2;
   if (!glint) return; const q = Math.min(w, h) * 0.1;
   [[-0.2, 1.5], [0.02, 0.6]].forEach(([u, f]) => { const s = new THREE.Shape(); const b = u * w, t = h * 0.42, l = Math.min(h * 0.42, w * 0.3); s.moveTo(b - l / 2, -t); s.lineTo(b - l / 2 + q * f, -t); s.lineTo(b + l / 2 + q * f, t); s.lineTo(b + l / 2, t); s.closePath();
-    const m = k.mesh(new THREE.ShapeGeometry(s), 0xffffff, x, y, z + 0.004, 0, g) as THREE.Mesh; m.material = GLINT!; m.castShadow = false; m.receiveShadow = false; m.renderOrder = 3; });
+    const m = k.mesh(new THREE.ShapeGeometry(s), 0xffffff, x, y, z + 0.004, 0, g) as THREE.Mesh; m.material = GLINT!; m.castShadow = false; m.receiveShadow = false; m.renderOrder = 3; m.userData.brillo = true; });
 }
 /** Lienzo pintado como material (azulejos de espejo, rejillas, dorsales): uno por dibujo, aunque la pieza se repita. */
 const PAINT = new Map<string, THREE.Material | null>();

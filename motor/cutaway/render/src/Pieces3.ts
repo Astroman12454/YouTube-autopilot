@@ -32,7 +32,7 @@ const lit = (A: O, m: O, c: number, e: number) => { m.material = A.T(c, e); retu
  *  eran dos tablas opacas cruzadas por delante de la cara del taquillero). */
 let GLINT: THREE.Material | null = null;
 const glint = (k: O, g: O, w: number, h: number, x: number, y: number, z: number) => { GLINT ??= new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.34, depthWrite: false });
-  for (const [d, t] of [[-0.4, 0.1], [-0.24, 0.04]]) { const a = h * 0.4, b = Math.min(a, w * 0.2), W = Math.min(w, h * 1.4), m = flat(k, g, [[d * W - b / 2, -a, 0.004], [d * W - b / 2 + t * W, -a, 0.004], [d * W + b / 2 + t * W, a, 0.004], [d * W + b / 2, a, 0.004]], 0xe6f7ff, z, x, y); m.material = GLINT; m.castShadow = m.receiveShadow = false; m.renderOrder = 3; } };
+  for (const [d, t] of [[-0.4, 0.1], [-0.24, 0.04]]) { const a = h * 0.4, b = Math.min(a, w * 0.2), W = Math.min(w, h * 1.4), m = flat(k, g, [[d * W - b / 2, -a, 0.004], [d * W - b / 2 + t * W, -a, 0.004], [d * W + b / 2 + t * W, a, 0.004], [d * W + b / 2, a, 0.004]], 0xe6f7ff, z, x, y); m.material = GLINT; m.castShadow = m.receiveShadow = false; m.renderOrder = 3; m.userData.brillo = true; } };
 /** Lazo de regalo: dos orejas de cinta con su hueco, nudo y dos puntas en «V». Mira a +z y descansa en `y`. */
 export function bow(k: O, g: O, x: number, y: number, z: number, s: number, c: number) {
   const q = k.group(x, y, z, g), dk = tint(c, 0.72);

@@ -22,7 +22,7 @@ const lights: Record<string, Light[]> = {
 export function studioUniforms(texture: THREE.DepthTexture) {
   return {
     depthMap: {value: texture}, toWorld: {value: new THREE.Matrix4()},
-    tidy: {value: 0}, spots: {value: Array.from({length: SPOTS_N}, () => new THREE.Vector4(0, 0, 0, 0))}, calm: {value: new THREE.Vector2(0, 0)}, focusD: {value: 8}, dusk: {value: 0},
+    tidy: {value: 0}, spots: {value: Array.from({length: SPOTS_N}, () => new THREE.Vector4(0, 0, 0, 0))}, spotAxis: {value: new THREE.Vector2(1, 0)}, calm: {value: new THREE.Vector2(0, 0)}, focusD: {value: 8}, dusk: {value: 0},
     eye: {value: new THREE.Vector3()}, roomLimits: {value: new THREE.Vector4()}, haze: {value: new THREE.Color()},
     marks: {value: Array.from({length: 3}, () => new THREE.Vector2())},
     bulbs: {value: [new THREE.Vector4(), new THREE.Vector4()]},
@@ -57,7 +57,7 @@ uniform vec3 eye;
 uniform vec2 marks[3];
 uniform vec4 bulbs[2];
 uniform vec3 colors[2];
-uniform float tidy; uniform vec4 spots[${SPOTS_N}]; uniform vec2 calm; uniform float focusD; uniform float dusk;
+uniform float tidy; uniform vec4 spots[${SPOTS_N}]; uniform vec2 spotAxis; uniform vec2 calm; uniform float focusD; uniform float dusk;
 float id0 = 0.;   // de quién es este punto (Cel.ts); lo pone main()
 
 // Este píxel, calculado una sola vez al empezar (24-12-2026) y usado por la tinta, el desenfoque y la luz de estudio:
@@ -77,10 +77,14 @@ float contact(vec2 p) {
   float body = max(0., 1. - dot(q * vec2(1.42, 3.75), q));
   return 0.48 * nearFoot * nearFoot + 0.38 * body * body;
 }
+// más ancho que hondo mirado desde donde está la cámara (1-1-2027: con ella de lado, al revés). Con la w en negativo, ese óvalo sigue hasta el siguiente: la sombra larga de quien está tumbado
+vec2 facing(vec2 d) { return vec2(d.x * spotAxis.x - d.y * spotAxis.y, (d.x * spotAxis.y + d.y * spotAxis.x) / 0.6); }
 float ovals(vec3 p) {
-  float a = 0.;
-  for (int i = 0; i < ${SPOTS_N}; i++) { if (spots[i].w <= 0.) break; if (abs(p.y - spots[i].y) > 0.05) continue;
-    float r = length((p.xz - spots[i].xz) / (spots[i].w * vec2(1., 0.6))), e = (0.003 + 0.0012 * d0) / spots[i].w; a = max(a, 1. - smoothstep(1. - e, 1. + e, r)); }
+  float a = 0., w0 = 0.; vec2 q0 = vec2(0.);
+  for (int i = 0; i < ${SPOTS_N}; i++) { float w = abs(spots[i].w); if (w <= 0.) break; if (abs(p.y - spots[i].y) > 0.05) { w0 = 0.; continue; }
+    vec2 q = facing(p.xz - spots[i].xz); float r = length(q) / w, e = (0.003 + 0.0012 * d0) / w;
+    if (w0 > 0.) { vec2 ab = q0 - q; float h = clamp(dot(q0, ab) / max(1e-5, dot(ab, ab)), 0., 1.); r = min(r, length(q0 - ab * h) / mix(w0, w, h)); }
+    a = max(a, 1. - smoothstep(1. - e, 1. + e, r)); w0 = spots[i].w < 0. ? w : 0.; q0 = q; }
   return a;
 }
 // (con focusD enorme, todo es la historia: el mapa de Ohio o el corte de la Tierra) lo de detrás, un tono por debajo de los personajes: menos vivo y algo más claro, para que se despeguen sin rodearlos de nada

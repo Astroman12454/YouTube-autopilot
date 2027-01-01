@@ -22,10 +22,13 @@ export function stepAt(all: O3[], scene: O3, x: number, z: number, y0 = 0): numb
   const H = [at(0, 0.03), at(-0.15, 0.03), at(0.15, 0.03), at(0, -0.1), at(0, 0.16)], lo = Math.min(...H), hi = Math.max(...H); if (lo < STEP_LOW || hi > STEP_TOP || hi - lo > 0.025) return 0;
   const flat = (dx: number, dz: number) => Math.abs(at(dx, dz) - H[0]) < 0.03; return (flat(-0.42, 0.03) && flat(0.42, 0.03)) || (flat(0, -0.34) && flat(0, 0.36)) ? lo : 0;
 }
+/** A qué altura tiene los pies, tal como está puesto. */
+const feetAt = (g: O3): number | null => { let r: O3 | null = null; g.traverse((o) => { if (!r && o.userData.celActor) r = o; }); return r ? (r as O3).getWorldPosition(new THREE.Vector3()).y : null; };
 /** Sube a quien está de pie en una tarima. `userData.pisa`: los puntos por los que pasa (KitSets.actor los apunta si nadie ha escrito su altura). */
 export function standOn(scene: O3): [string, number][] {
   const L = scene.children.filter((g) => g.visible && Array.isArray(g.userData.pisa)); if (!L.length) return []; scene.updateMatrixWorld(true); const all = things(scene), out: [string, number][] = [];
-  for (const g of L) { const H = (g.userData.pisa as [number, number][]).map(([x, z]) => stepAt(all, scene, x, z)), lo = Math.min(...H), hi = Math.max(...H); if (lo < STEP_LOW || hi - lo > 0.03) continue; g.position.y += lo - 0.004; g.userData.subido = lo; out.push([String(g.userData.quien ?? ""), Math.round(lo * 1000) / 1000]); }
+  for (const g of L) { if (g.userData.alto) { const P = g.userData.pisa as [number, number][], [x, z] = P[P.length - 1], y0 = feetAt(g), up = y0 === null ? 0 : stepAt(all, scene, x, z, y0); if (up >= STEP_LOW) { g.position.y += up - 0.004; g.userData.subido = up; out.push([String(g.userData.quien ?? ""), Math.round(up * 1000) / 1000]); } continue; }
+    const H = (g.userData.pisa as [number, number][]).map(([x, z]) => stepAt(all, scene, x, z)), lo = Math.min(...H), hi = Math.max(...H); if (lo < STEP_LOW || hi - lo > 0.03) continue; g.position.y += lo - 0.004; g.userData.subido = lo; out.push([String(g.userData.quien ?? ""), Math.round(lo * 1000) / 1000]); }
   if (out.length) scene.updateMatrixWorld(true); return out;
 }
 /** Para el ensayo: a quién sin piernas (`"legs": false`) se le ve la cintura cortada, porque nada la tapa desde la cámara: el de la litera de arriba era un busto encima del colchón. Quien está así, sentado y con sus piernas. */
@@ -86,12 +89,15 @@ export function onBenches(props: Prop[]): Prop[] {
 }
 /** ENTRE DOS, TOCÁNDOSE (1-1-2027): abrazar, besar, cuchichear, darse la mano… saben dónde está el otro si se les dice (`pair`, `gap`: Gestures.DUO); en 47 planos puestos a mano no se les decía y abrazaban el aire a un palmo. Se busca a quien tiene
  *  delante —hacia donde mira y a su alcance— y se le dice. `reach`: hasta cuántos metros vale para cada gesto. No se toca a quien ya lo lleva escrito, ni al que abraza una cosa sin nadie al lado. */
-const REACH: Record<string, number> = { hug: 0.8, kiss: 0.8, handshake: 1.15, high_five: 1.2, whisper: 0.95, pat: 0.95, shake: 0.95, shove: 1.05 };
+const poseOf = (q: Prop) => String(((q[4]?.seq as Record<string, unknown>[] | undefined)?.[0] ?? q[4])?.pose ?? "stand");
+/** ¿Tira `a` de `b`? De quien no está tirando también, o si tiran el uno del otro, cara a cara (un pulso); los tres que se agarran a la misma mesa, no. */
+const tugs = (a: Prop, b: Prop) => poseOf(b) !== "pull" || Math.abs(a[3] ?? 0) > 0.3 && Math.abs(b[3] ?? 0) > 0.3 && Math.sign(a[3] ?? 0) !== Math.sign(b[3] ?? 0);
+const REACH: Record<string, number> = { hug: 0.8, kiss: 0.8, handshake: 1.15, high_five: 1.2, whisper: 0.95, pat: 0.95, shake: 0.95, shove: 1.05, pull: 1.15 };
 export function pairUp(props: Prop[]): Prop[] {
   const A = props.filter((q) => q[0] === "actor"); if (A.length < 2) return props;
   return props.map((a) => { const o = a[4]; if (a[0] !== "actor" || !o || o.pair !== undefined || o.gap !== undefined || o.paw || o.near !== undefined) return a; const S = o.seq as Record<string, unknown>[] | undefined, ry = a[3] ?? 0;
     const fix = (v: Record<string, unknown>) => { const far = REACH[String(v.pose)]; if (!far || v.pair !== undefined || v.gap !== undefined || v.paw || v.to || v.prop && v.prop !== "none") return v; let best: Prop | null = null, d = far;
-      for (const b of A) { const dx = b[1] - a[1], dz = b[2] - a[2], D = Math.hypot(dx, dz); if (b === a || D > d || Math.abs(dx) < 0.22 || Math.abs(dz) > 0.45 || Math.abs(ry) > 0.12 && Math.sign(ry) !== Math.sign(dx) || Math.abs(Number(b[4]?.y ?? 0) - Number(o.y ?? 0)) > 0.25) continue; d = D; best = b; }
+      for (const b of A) { const dx = b[1] - a[1], dz = b[2] - a[2], D = Math.hypot(dx, dz); if (b === a || D > d || Math.abs(dx) < 0.22 || Math.abs(dz) > 0.45 || Math.abs(ry) > 0.12 && Math.sign(ry) !== Math.sign(dx) || Math.abs(Number(b[4]?.y ?? 0) - Number(o.y ?? 0)) > 0.25 || v.pose === "pull" && !tugs(a, b)) continue; d = D; best = b; }
       return best ? { ...v, pair: Math.sign(best[1] - a[1]), gap: Math.round(Math.abs(best[1] - a[1]) * 100) / 100, dz: Math.round((best[2] - a[2]) * 100) / 100 } : v; };
     if (S) { const L = S.map(fix); return L.some((v, i) => v !== S[i]) ? [a[0], a[1], a[2], ry, { ...o, seq: L }] : a; } const v = fix(o); return v === o ? a : [a[0], a[1], a[2], ry, v]; });
 }

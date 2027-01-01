@@ -16,7 +16,7 @@ import type { BodyParts } from "./Body";
 import { girth, HANDS as LIMB_HANDS, pinHand, type Grip } from "./Limbs";
 import { has } from "./upgrades";
 
-type Arm = { sh?: THREE.Object3D; el: THREE.Object3D };
+export type Arm = { sh?: THREE.Object3D; el: THREE.Object3D };
 export type GP = { /** qué baile (Reels.DANCES) */ dance?: string; /** qué clase de caída es (Spills.ts), lo que dura el plano y si ya se está levantando */ spill?: string; bd?: number; rise?: number; /** cierra la puerta en vez de abrirla */ shut?: boolean; /** los dos tiran a la vez */ tug?: boolean; /** ya ha soltado lo que daba: segundos desde entonces */ gave?: number; /** manotazo a lo que hay en la mesita de ese lado */ swat?: number; /** chuta algo que está en el suelo (Contact.ts) */ low?: boolean; pose: string; bt: number; fx?: number; from?: string; mood?: string; prop?: string; turn?: number; heading?: number; dur?: number; nib?: boolean; pair?: number; gap?: number; wrap?: number; dz?: number; dy?: number; knock?: number; pole?: boolean; don?: boolean; holds?: boolean; cues?: unknown[] };
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const sm = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); };
@@ -416,7 +416,7 @@ export const skirted = (q: BodyParts): boolean => (q.torso.userData.skirted ??= 
 export function overLeg(q: BodyParts, sw = 0, out = 0.12) { if (has("clean_frame") && skirted(q)) { legs(q, [-1.5, 0.04, 1.5], [-1.9, -0.31, 1.2 + sw]); q.R.hip.rotation.y = 0; return; } legs(q, [-1.5, out, 1.5], [-1.77, 0.32, 0.95 + sw]); q.R.hip.rotation.y = -0.72; }
 const grip = (A: Arm | undefined, g: Grip) => { const h = A?.el.children.find((c) => LIMB_HANDS.has(c)); if (h) pinHand(h, { to: g }); };
 /** Tumbado en el suelo: `across` = atravesado en pantalla; `side` = de qué lado quedan los pies (0 = lo decide el gesto); `yaw` = cuánto se acerca la cabeza a la cámara; `dx` = para que quede centrado. Lo pone Toon3D. */
-export const LIE = { across: false, side: 0, yaw: 0.26, dx: 0.9, asleep: false, /** metido en la cama: a qué altura le queda la cadera */ bed: 0 };
+export const LIE = { across: false, side: 0, yaw: 0.26, dx: 0.9, asleep: false, /** metido en la cama: a qué altura le queda la cadera */ bed: 0, /** en un plano puesto a mano (Lying.ts): hacia dónde está el público respecto a él, cuánto se adelanta hacia la cámara y cuánto se corre hacia los pies */ turn: 0, z: 0, off: 0, /** sin sentido, tenga la cara que tenga (se le va el alma) */ ko: false, /** le tiran de los pies (Lying.hauled) */ haul: false };
 /** METIDO EN LA CAMA (25-12-2026): tapado, con la cabeza en el almohadón y la cara al público (Pieces8.bedTuck pone la colcha por encima). Dormido, la cabeza cae a un lado y ronca; con miedo se sube la
  *  sábana hasta la barbilla; enfadado, brazos cruzados; aburrido, tamborilea en la colcha con los ojos en el techo; contento, las manos detrás de la cabeza. */
 export function inBed({ p, q, t, bt, mood, who }: H, act = ""): boolean {
@@ -435,7 +435,7 @@ export function inBed({ p, q, t, bt, mood, who }: H, act = ""): boolean {
 }
 export const LYING = new Set(["lie", "sleep", "dead", "faint"]);
 /** De qué manera se tumba, por su ánimo. */
-export const lieWay = (pose: string, mood: string, asleep = false) => (asleep || pose === "sleep" ? "sleep" : pose === "faint" || pose === "dead" || mood === "dead" || mood === "shock" || mood === "stoned" || mood === "disgust" ? "ko"
+export const lieWay = (pose: string, mood: string, asleep = false) => (asleep || pose === "sleep" ? "sleep" : LIE.ko || pose === "faint" || pose === "dead" || mood === "dead" || mood === "shock" || mood === "stoned" || mood === "disgust" ? "ko"
   : mood === "cry" || mood === "angry" ? "fit" : mood === "sad" ? "curl" : mood === "scared" ? "ball" : mood === "confused" ? "wake" : "lounge");
 /** Mano al suelo debajo del hombro (salida de velocista, a gatas): `fwd` = cuánto por delante, en metros del mundo. */
 function handToFloor(q: BodyParts, A: Arm | undefined, sd: number, fwd: number, k = 1, lift = 0.05) {
@@ -476,15 +476,17 @@ export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: num
     const hi = sd > 0 ? q.RA : q.LA, lo = sd > 0 ? q.LA : q.RA, hs = sd > 0 ? 1 : -1, ls = -hs, HL = sd > 0 ? q.R : q.L, LL = sd > 0 ? q.L : q.R, air = 1 - k;
     /** pierna: `up` = cuánto sube el muslo (rad, en el plano de la pantalla), `bend` = cuánto se dobla la rodilla hacia el suelo, `x` = hacia la cámara */
     const leg = (l: typeof HL, up: number, bend: number, x = -0.08) => { l.hip.rotation.set(x * k, 0, sd * (up - 0.26) * k); l.knee.rotation.set(0.12 * k + 0.5 * air * u, 0, -sd * bend * k); };
-    q.body.rotation.set(0, sd * LIE.yaw * k, sd * 1.48 * k); q.body.position.set(sd * LIE.dx * k, 0.31 * k + hop + 0.12 * Math.sin(u * Math.PI) * (was || plop ? 0 : 1), 0); if (q.body.parent) q.body.parent.userData.plop = plop ? sd * (LIE.dx - 0.9) : undefined; Object.assign(OFF, { sd: 1, gap: 9, dz: 0, dy: 0 });
+    const T = LIE.turn, cT = Math.cos(T), sT = Math.sin(T), X0 = sd * LIE.dx * k, Z0 = LIE.z * k, hand = !!(T || LIE.z || LIE.off); q.body.rotation.set(0, sd * LIE.yaw * k + T, sd * 1.48 * k); q.body.position.set(X0 * cT + Z0 * sT, 0.31 * k + hop + 0.12 * Math.sin(u * Math.PI) * (was || plop ? 0 : 1), Z0 * cT - X0 * sT); if (q.body.parent) Object.assign(q.body.parent.userData, { plop: plop ? sd * (LIE.dx - 0.9) : undefined, plopZ: LIE.z, ...(hand ? { spillYaw: T } : {}) }); Object.assign(OFF, { sd: 1, gap: 9, dz: 0, dy: 0 });
+    /** hacia dónde está el público, en el mundo */
+    const face0 = () => { const e = (q.body.parent ?? q.body).matrixWorld.elements; return Math.atan2(e[8], e[10]) + T; };
     const spine = (tz: number, hz: number, hx = 0, hy = 0) => { q.torso.rotation.set(0.02 * slow, 0, -sd * tz * rest); q.head.rotation.set(hx * rest, hy * rest, -sd * hz * rest); };
     /** hacia el suelo, en medidas del tronco y con el signo que espera handTo */
-    const down = (s: number, z = 0.25) => { q.torso.updateWorldMatrix(true, false); const d = V(0, -1, z).transformDirection(q.torso.matrixWorld.clone().invert()); return V(d.x * s, d.y, d.z); };
-    const spot = (x: number, y: number, z: number) => near(q, sd * x, y, z), H1 = (to: THREE.Vector3, pole: THREE.Vector3, f = 1) => handTo(hi, to, hs, rest * f, pole), H2 = (to: THREE.Vector3, pole: THREE.Vector3, f = 1) => handTo(lo, to, ls, rest * f, pole);
+    const down = (s: number, z = 0.25) => { q.torso.updateWorldMatrix(true, false); const d = V(0, -1, z); if (hand) { const a = face0(); d.set(z * Math.sin(a), -1, z * Math.cos(a)); } d.transformDirection(q.torso.matrixWorld.clone().invert()); return V(d.x * s, d.y, d.z); };
+    const spot = (x: number, y: number, z: number) => { if (!hand) return near(q, sd * x, y, z); const r = q.body.parent ?? q.body, a = face0(), w = r.getWorldPosition(V(0, 0, 0)), f = r.getWorldScale(V(1, 1, 1)).x, X = sd * (x + LIE.off) * f, Z = (z + LIE.z) * f; q.torso.updateWorldMatrix(true, false); w.x += X * Math.cos(a) + Z * Math.sin(a); w.y += y * f; w.z += Z * Math.cos(a) - X * Math.sin(a); return q.torso.worldToLocal(w); }, H1 = (to: THREE.Vector3, pole: THREE.Vector3, f = 1) => handTo(hi, to, hs, rest * f, pole), H2 = (to: THREE.Vector3, pole: THREE.Vector3, f = 1) => handTo(lo, to, ls, rest * f, pole);
     if (way === "lounge") {   // recostado: el codo en el suelo, la cabeza en la mano y una rodilla en alto con el pie que lleva el compás
       const glad = mood === "happy" || mood === "love" || mood === "smug", tap = Math.max(0, Math.sin(t * (glad ? 6.2 : 3.6))), nod = 0.05 * Math.sin(t * (glad ? 3.1 : 1.4));
-      spine(0.56 + 0.02 * slow, 0.5 + nod, 0, 0.1 * noise(t * 0.5, who)); leg(LL, 0, 0.05); leg(HL, 1.02 + 0.03 * tap, 1.95 + 0.14 * tap);
-      q.body.position.y -= 0.05 * rest; handTo(lo, at(q, ls * 0.36, 0.05, 0.12), ls, rest, down(ls, 0.1), 1.3, 1.45); if (rest > 0.4) grip(lo, "flat");   // el codo llega al suelo
+      const rest0 = has("clean_frame"); spine(0.56 + 0.02 * slow, (rest0 ? 0.24 : 0.5) + nod, 0, 0.1 * noise(t * 0.5, who)); leg(LL, 0, 0.05); leg(HL, 1.02 + 0.03 * tap, 1.95 + 0.14 * tap);
+      q.body.position.y -= 0.05 * rest; handTo(lo, at(q, ls * (rest0 ? 0.33 : 0.36), rest0 ? 0.13 : 0.05, rest0 ? 0.04 : 0.12), ls, rest, down(ls, 0.1), 1.3, 1.45); if (rest > 0.4) { if (rest0) { const e = q.head.matrixWorld.elements; palmW(lo, "flat", V(-ls * e[0], -ls * e[1], -ls * e[2]).normalize(), true); } else grip(lo, "flat"); }   // el codo llega al suelo, y la cabeza descansa en la palma (1-1-2027: la mano se quedaba al lado, como si saludara)
       if (mood === "bored" || mood === "neutral") { const d = 0.05 * Math.max(0, Math.sin(t * 9)); H1(spot(-0.12, 0.06 + d, 0.5), V(0.9, 0.1, 0.4)); grip(hi, "flat"); }   // los dedos repiquetean en el suelo
       else H1(V(hs * 0.36, 0.03 + 0.03 * tap, 0.16), V(1, 0.3, -0.3));
     } else if (way === "ko") {   // roque: brazo caído delante, el otro estirado bajo la cabeza, y una pierna que de vez en cuando da un tic
@@ -504,6 +506,7 @@ export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: num
     } else {   // dormido: las dos manos de almohada, las rodillas algo dobladas y el pecho que sube y baja
       const br = Math.sin(t * 1.7); spine(0.1 + 0.015 * br, 0.2, 0.04, 0); q.torso.scale.set(1 + 0.022 * br, 1, 1 + 0.03 * br); leg(LL, 0.18, 0.5, -0.2); leg(HL, 0.42, 0.95, -0.25);
       H2(at(q, ls * 0.38, 0.0, 0.2), down(ls, 0.6)); H1(at(q, ls * 0.34, -0.02, 0.33), V(0.9, -0.2, 0.6)); grip(hi, "flat"); grip(lo, "flat"); }
+    if (LIE.haul) { const w = tug(bt); leg(LL, 0.66 + 0.07 * w, 0.04, 0.05); leg(HL, 0.76 + 0.09 * w, 0.08, -0.12); q.body.position.y -= 0.02 * w; }   // con las piernas en las manos del otro, que no consigue moverlo ni un dedo
     return true; },
   /** LANZAR DE VERDAD (25-12-2026, tira de tres segundos): levantaba el brazo, el objeto salía y él se quedaba el resto del plano con el puño junto a la oreja. Se arma hacia atrás con la pierna en alto,
    *  da el paso y suelta con todo el cuerpo, el brazo acaba cruzado y luego mira a dónde ha ido: orgulloso, echando humo o con la mano de visera. */
@@ -664,7 +667,7 @@ export function duo(h: H, ps: string): { body: () => number; hands: () => void }
   const D = h.p.pair !== undefined && h.p.gap !== undefined ? DUO[ps] : undefined; if (!D) return null; const d = duoOf(h);
   const yaw = D.yaw + 0.55 * Math.min(1, Math.max(0, -(h.p.dz ?? 0)) / 0.55);   // si está más atrás, se gira más hacia él
   // en los planos puestos a mano ya viene girado hacia él (`ry`): el abrazo cuenta desde ahí, que si no se le sumaban los dos giros y daba la espalda al público (1-1-2027)
-  const e = ps === "hug" && has("clean_frame") ? h.q.body.parent?.matrixWorld.elements : undefined, set = e ? Math.atan2(e[8], e[10]) : 0;
+  const e = (ps === "hug" || ps === "pull") && has("clean_frame") ? h.q.body.parent?.matrixWorld.elements : undefined, set = e ? Math.atan2(e[8], e[10]) : 0;
   return { body: () => { h.q.body.rotation.y = mix(h.p.turn ?? 0, d.sd * yaw - set, d.k); return D.body?.(d) || 0; }, hands: () => { duoOf(h); D.hands(d); } };
 }
 export { fold as laughFold };
