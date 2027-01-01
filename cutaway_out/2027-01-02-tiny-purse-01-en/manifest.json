@@ -97,10 +97,10 @@
   },
   "takes": {
     "pieces": 53,
-    "draw_s": 43.9,
-    "keep_s": 0.0
+    "draw_s": 0.0,
+    "keep_s": 43.9
   },
-  "commit": "2ed03ee93cd6c5ce2906180c936b37473e6d222e",
+  "commit": "40a2d05fa3da8e79c8666cb1c2152c426471acc8",
   "audio_sync": {
     "cuts": 9,
     "on_beat_pct": 77.8,

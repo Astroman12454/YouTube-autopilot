@@ -1,15 +1,14 @@
-{"ts": "2027-01-01T15:58:03", "event": "episode_valid", "episode": "2027-01-02-tiny-purse-01-en", "scenes": 10, "words": 119}
-{"ts": "2027-01-01T15:58:03", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
-{"ts": "2027-01-01T15:58:03", "event": "voice_pauses", "before_s": 64.07, "after_s": 43.86, "removed_s": 20.2, "longest_gap_s": 0.46}
-{"ts": "2027-01-01T15:58:03", "event": "voice_paced", "raw_s": 64.07, "tight_s": 43.86, "tempo": 1.051, "wps": 2.85}
-{"ts": "2027-01-01T15:58:13", "event": "subtitles_forced", "match": 0.966, "words": 119}
-{"ts": "2027-01-01T15:58:13", "event": "photos", "available": 0, "requested": 0}
-{"ts": "2027-01-01T15:58:13", "event": "timeline", "method": "forced", "duration_s": 43.87, "cuts": [4.3, 9.63, 13.8, 16.63, 22.03, 25.03, 29.87, 34.93, 40.37]}
-{"ts": "2027-01-01T15:58:14", "event": "mouth", "shapes": 14, "accents": 41}
-{"ts": "2027-01-01T15:58:15", "event": "comedy_music", "ok": true, "tunes": [[0.0, "porche"]], "stings": [[43.11666666666667, "boton"]]}
-{"ts": "2027-01-01T15:58:19", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
-{"ts": "2027-01-01T15:58:20", "event": "takes_plan", "pieces": 53, "draw_s": 43.9, "keep_s": 0.0, "look_s": 0.0, "draw": ["s01.1-1", "s01.1-2", "s01.2-1", "s01.2-2", "s02.1", "s02.2", "s02.3-1", "s02.3-2", "s02.4-1", "s02.4-2", "s03.1", "s03.2", "s03.3-1", "s03.3-2", "s03.4-1", "s03.4-2", "s04.1-1", "s04.1-2", "s04.2-1", "s04.2-2", "s05.1", "s05.2-1", "s05.2-2", "s05.3-1", "s05.3-2", "s05.4-1", "s05.4-2", "s06.1-1", "s06.1-2", "s06.2-1", "s06.2-2", "s07.1-1", "s07.1-2", "s07.2-1", "s07.2-2", "s07.3-1", "s07.3-2", "s08.1-1", "s08.1-2", "s08.2", "s08.3", "s08.4-1", "s08.4-2", "s09.1-1", "s09.1-2", "s09.1-3", "s09.1-4", "s09.2-1", "s09.2-2", "s10.1", "s10.2-1", "s10.2-2", "s10.2-3"]}
-{"ts": "2027-01-01T16:45:21", "event": "takes_joined", "pieces": 53, "draw_s": 43.9, "keep_s": 0.0, "look_s": 0.0, "draw": ["s01.1-1", "s01.1-2", "s01.2-1", "s01.2-2", "s02.1", "s02.2", "s02.3-1", "s02.3-2", "s02.4-1", "s02.4-2", "s03.1", "s03.2", "s03.3-1", "s03.3-2", "s03.4-1", "s03.4-2", "s04.1-1", "s04.1-2", "s04.2-1", "s04.2-2", "s05.1", "s05.2-1", "s05.2-2", "s05.3-1", "s05.3-2", "s05.4-1", "s05.4-2", "s06.1-1", "s06.1-2", "s06.2-1", "s06.2-2", "s07.1-1", "s07.1-2", "s07.2-1", "s07.2-2", "s07.3-1", "s07.3-2", "s08.1-1", "s08.1-2", "s08.2", "s08.3", "s08.4-1", "s08.4-2", "s09.1-1", "s09.1-2", "s09.1-3", "s09.1-4", "s09.2-1", "s09.2-2", "s10.1", "s10.2-1", "s10.2-2", "s10.2-3"], "lost": [], "seconds": 7.4}
-{"ts": "2027-01-01T16:45:58", "event": "mixdown", "master_lufs": -14.2, "clear": {"words": 119, "covered": 12, "worst_db": -5.0, "now_db": 3.6}, "far": [], "echo": ["hall"], "effects": {"n": 51, "buried": 6, "lost": [11.39, 17.82, 30.59]}}
-{"ts": "2027-01-01T16:47:34", "event": "rehearsal", "seconds": 140.6, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 5.1}
-{"ts": "2027-01-01T16:48:07", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 15 (objetivo <= 12)", "color: claridad 16 (bien: 20–84) de 33.0 a 35.0 s", "color: negro % 46 (bien: 0–34) de 33.0 a 35.0 s"], "motion": {"any_moving_pct": 91.9, "local_moving_pct": 89.3, "dead_pct": 8.1, "longest_dead_s": 0.6, "moving_area_pct": 18.4, "composition_change_s": 1.51, "hard_cuts": 15}, "color": {"claridad": 52.9, "contraste": 22.4, "negro %": 3.4, "quemado %": 0.3, "color": 23.0, "sombra": 11.4}, "duration_s": 43.87, "lufs": -14.3, "size_mb": 43.1, "flashes": [], "redrawn": []}
+{"ts": "2027-01-01T17:35:21", "event": "episode_valid", "episode": "2027-01-02-tiny-purse-01-en", "scenes": 10, "words": 119}
+{"ts": "2027-01-01T17:35:22", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2027-01-01T17:35:22", "event": "voice_pauses", "before_s": 64.07, "after_s": 43.86, "removed_s": 20.2, "longest_gap_s": 0.46}
+{"ts": "2027-01-01T17:35:22", "event": "voice_paced", "raw_s": 64.07, "tight_s": 43.86, "tempo": 1.051, "wps": 2.85}
+{"ts": "2027-01-01T17:35:32", "event": "subtitles_forced", "match": 0.966, "words": 119}
+{"ts": "2027-01-01T17:35:32", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2027-01-01T17:35:33", "event": "timeline", "method": "forced", "duration_s": 43.87, "cuts": [4.3, 9.63, 13.8, 16.63, 22.03, 25.03, 29.87, 34.93, 40.37]}
+{"ts": "2027-01-01T17:35:33", "event": "mouth", "shapes": 14, "accents": 41}
+{"ts": "2027-01-01T17:35:34", "event": "comedy_music", "ok": true, "tunes": [[0.0, "porche"]], "stings": [[43.11666666666667, "boton"]]}
+{"ts": "2027-01-01T17:35:38", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2027-01-01T17:35:39", "event": "takes_plan", "pieces": 53, "draw_s": 0.0, "keep_s": 0.0, "look_s": 43.9, "draw": []}
+{"ts": "2027-01-01T17:40:39", "event": "takes_joined", "pieces": 53, "draw_s": 0.0, "keep_s": 43.9, "look_s": 0.0, "draw": [], "lost": [], "seconds": 6.3}
+{"ts": "2027-01-01T17:40:58", "event": "mixdown", "master_lufs": -14.2, "clear": {"words": 119, "covered": 12, "worst_db": -5.0, "now_db": 3.6}, "far": [], "echo": ["hall"], "effects": {"n": 51, "buried": 6, "lost": [11.39, 17.82, 30.59]}}
+{"ts": "2027-01-01T17:41:45", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 15 (objetivo <= 12)", "color: claridad 16 (bien: 20–84) de 33.0 a 35.0 s", "color: negro % 46 (bien: 0–34) de 33.0 a 35.0 s"], "motion": {"any_moving_pct": 91.9, "local_moving_pct": 89.3, "dead_pct": 8.1, "longest_dead_s": 0.6, "moving_area_pct": 18.4, "composition_change_s": 1.51, "hard_cuts": 15}, "color": {"claridad": 52.9, "contraste": 22.4, "negro %": 3.4, "quemado %": 0.3, "color": 23.0, "sombra": 11.4}, "duration_s": 43.87, "lufs": -14.3, "size_mb": 43.1, "flashes": [], "redrawn": []}
