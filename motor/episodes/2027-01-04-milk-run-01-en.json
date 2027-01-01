@@ -1,0 +1,1173 @@
+{
+ "episode_id": "2027-01-04-milk-run-01-en",
+ "title": "You're Cooked On Zaza And Your Mom Needs Milk",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "puntillas",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "réplica del viral del conductor paranoico que va a por leche, pero a pie: la cola detrás, las luces y la furgoneta de los helados",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "everyone",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "You're cooked on zaza. Honey, can you grab some milk?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wwaa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "COOKED ON ZAZA",
+      "hi": "MOM NEEDS MILK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're cooked",
+      "bg": "toon_wwaa",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "zaza"
+      ],
+      "card": 1,
+      "title": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Honey, can",
+      "bg": "toon_wwab",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "milk"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mom",
+     "text": "Honey, can you grab some milk?"
+    }
+   ],
+   "figurative": [
+    "grab"
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "You say, easy. It's six minutes. You're not driving. You're not crazy.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wwac",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say, easy",
+      "bg": "toon_wwac",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "easy"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's six",
+      "bg": "toon_wwad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "six"
+      ],
+      "hit": true,
+      "tag": "6 MIN WALK",
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're not",
+      "bg": "toon_wwae",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "crazy"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "driving"
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "You tie your shoes. You tie them again. You turn your music off. You need to hear the sidewalk.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wwaf",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You tie",
+      "bg": "toon_wwaf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "tie",
+       "again"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You turn",
+      "bg": "toon_wwag",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "off"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You need",
+      "bg": "toon_wwah",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sidewalk"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "narration": "You look left. You look right. You look left. It's your driveway.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wwai",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You look left",
+      "bg": "toon_wwai",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "left",
+       "right",
+       "left"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's your",
+      "bg": "toon_wwaj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "driveway"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "narration": "People walk three miles an hour. You're doing one.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wwak",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "People walk",
+      "bg": "toon_wwak",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "three"
+      ],
+      "tag": "3 MPH"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're doing",
+      "bg": "toon_wwal",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "one"
+      ],
+      "hit": true,
+      "tag": "1 MPH",
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s06",
+   "narration": "There's a line behind you. You're being safe.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wwam",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There's a",
+      "bg": "toon_wwam",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "line"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're being",
+      "bg": "toon_wwan",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "safe"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s07",
+   "narration": "A grandma passes you. With a walker. She shakes her head.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wwao",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "A grandma",
+      "bg": "toon_wwao",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "walker"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She shakes",
+      "bg": "toon_wwap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "shakes"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   },
+   "figurative": [
+    "shakes her"
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "You put your arm out to turn. The corner's a mile away.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wwaq",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You put your",
+      "bg": "toon_wwaq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "arm"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The corner's",
+      "bg": "toon_wwar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mile"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "narration": "And your shoe squeaks. Squeak. Squeak. Was it always this loud?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wwas",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And your",
+      "bg": "toon_wwas",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "squeaks"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Squeak",
+      "bg": "toon_wwat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "squeak",
+       "squeak"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Was it",
+      "bg": "toon_wwau",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "loud"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "And then there's lights behind you. It's a cop. It's definitely a cop.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wwav",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And then there's",
+      "bg": "toon_wwav",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "lights"
+      ],
+      "hit": true,
+      "time_of_day": "night",
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's a cop",
+      "bg": "toon_wwaw",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cop"
+      ],
+      "hit": true,
+      "time_of_day": "night",
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's definitely",
+      "bg": "toon_wwax",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "definitely"
+      ],
+      "hit": true,
+      "time_of_day": "night",
+      "music": false,
+      "lines": "focus"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "You don't breathe for two minutes. It's an ice cream truck.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wway",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You don't",
+      "bg": "toon_wway",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "breathe"
+      ],
+      "tag": "2 MINUTES",
+      "time_of_day": "night",
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's an ice",
+      "bg": "toon_wwaz",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "ice"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "The sign says walk. You wait. You want it to mean it.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wwba",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The sign",
+      "bg": "toon_wwba",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "walk"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You wait",
+      "bg": "toon_wwbb",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wait"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You want",
+      "bg": "toon_wwbc",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mean"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   },
+   "figurative": [
+    "sign"
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "You made it. You get chips. Cookies. Two pizzas. And a candle.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wwbd",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You made",
+      "bg": "toon_wwbd",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "made"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You get chips",
+      "bg": "toon_wwbe",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "chips",
+       "cookies",
+       "pizzas",
+       "candle"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "You walk home. One mile an hour. You did it.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wwbf",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You walk",
+      "bg": "toon_wwbf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mile"
+      ],
+      "tag": "1 MPH",
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You did",
+      "bg": "toon_wwbg",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "did"
+      ],
+      "hit": true,
+      "time_of_day": "sunset"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "narration": "Where's the milk?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wwbh",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Where's",
+      "bg": "toon_wwbh",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "milk"
+      ],
+      "music": "stop"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mom",
+     "text": "Where's the milk?"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "You look at your mom. You look at the candle. You say, it's vanilla.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wwbi",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You look at your",
+      "bg": "toon_wwbi",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mom"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You look at the",
+      "bg": "toon_wwbj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "candle"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say, it's",
+      "bg": "toon_wwbk",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "vanilla"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿qué has traído tú en vez de lo que te pidieron?",
+ "end_hold": 1.6,
+ "prueba": true,
+ "lane": "test",
+ "nets": [
+  "instagram"
+ ]
+}

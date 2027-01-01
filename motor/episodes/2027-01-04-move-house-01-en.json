@@ -1,0 +1,1102 @@
+{
+ "episode_id": "2027-01-04-move-house-01-en",
+ "title": "What If Your Crazy Ex Moved In Next Door?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "carrera",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "réplica de la mudanza de la casa entera para huir de la ex: ruedas, lago, flamenco, cohetes y la Luna",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "question",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Your crazy ex moves in next door. So you move the house.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wuaa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "CRAZY EX",
+      "hi": "MOVED NEXT DOOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your crazy",
+      "bg": "toon_wuaa",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "moves"
+      ],
+      "card": 1,
+      "title": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you move",
+      "bg": "toon_wuab",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "house"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s02",
+   "narration": "You put beams under the floor. You jack it up. You put on sixteen truck wheels.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wuac",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You put beams",
+      "bg": "toon_wuac",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "beams"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You jack it",
+      "bg": "toon_wuad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "up"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You put on",
+      "bg": "toon_wuae",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wheels"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s03",
+   "narration": "You hook it up to the lawn mower. The lawn mower dies.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wuaf",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You hook it",
+      "bg": "toon_wuaf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mower"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The lawn mower",
+      "bg": "toon_wuag",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "dies"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "narration": "So you put in a train engine. Now your couch is doing eighty on the highway.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wuah",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you put in",
+      "bg": "toon_wuah",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "engine"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now your couch",
+      "bg": "toon_wuai",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "eighty"
+      ],
+      "hit": true,
+      "lines": "speed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "narration": "You park by a lake. No neighbors. Just ducks.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wuaj",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You park",
+      "bg": "toon_wuaj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "lake"
+      ],
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "No neighbors",
+      "bg": "toon_wuak",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "ducks"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s06",
+   "narration": "You close your eyes. It's so quiet. And then, hi, neighbor!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wual",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You close",
+      "bg": "toon_wual",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "eyes"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's so quiet",
+      "bg": "toon_wuam",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "quiet"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And then, hi",
+      "bg": "toon_wuan",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "neighbor"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "hi, neighbor!"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "So you drive into the lake. Houses don't float. There's a fish in your fridge.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wuao",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you drive",
+      "bg": "toon_wuao",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "lake"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Houses don't",
+      "bg": "toon_wuap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "float"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There's a fish",
+      "bg": "toon_wuaq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "fish"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   },
+   "figurative": [
+    "drive"
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "So you tie on three hundred barrels. Now it floats. You say, follow that.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wuar",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you tie",
+      "bg": "toon_wuar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "barrels"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now it floats",
+      "bg": "toon_wuas",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "floats"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say, follow",
+      "bg": "toon_wuat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "follow"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "narration": "She's on a giant flamingo. Hi, neighbor!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wuau",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She's on",
+      "bg": "toon_wuau",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "flamingo"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Hi, neighbor",
+      "bg": "toon_wuav",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "neighbor"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "Hi, neighbor!"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "There's only one way left. Up. So you put a rocket on every corner.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wuaw",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There's only",
+      "bg": "toon_wuaw",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "left"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Up",
+      "bg": "toon_wuax",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "up"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you put",
+      "bg": "toon_wuay",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "rocket"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "One goes off early. Now the kitchen's upstairs.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wuaz",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "One goes",
+      "bg": "toon_wuaz",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "early"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now the kitchen's",
+      "bg": "toon_wuba",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "upstairs"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "So you build a computer to keep it straight. Three. Two. One.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wubb",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you build",
+      "bg": "toon_wubb",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "computer"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Three. Two",
+      "bg": "toon_wubc",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "three",
+       "two",
+       "one"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "You leave the planet. You land on the moon. No air. No neighbors.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wubd",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You leave",
+      "bg": "toon_wubd",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "planet"
+      ],
+      "lines": "speed"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You land",
+      "bg": "toon_wube",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "moon"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "No air",
+      "bg": "toon_wubf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "neighbors"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "You take your shoes off. You close your eyes.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wubg",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You take",
+      "bg": "toon_wubg",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "shoes"
+      ],
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You close",
+      "bg": "toon_wubh",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "eyes"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "narration": "And somebody knocks on the window.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wubi",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And somebody",
+      "bg": "toon_wubi",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "knocks"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s16",
+   "narration": "You got any sugar?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wubj",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You got any",
+      "bg": "toon_wubj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sugar"
+      ],
+      "music": false
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "You got any sugar?"
+    }
+   ]
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿hasta dónde te mudarías para que no te encuentre?",
+ "end_hold": 1.6
+}

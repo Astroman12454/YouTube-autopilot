@@ -1,0 +1,612 @@
+{
+ "episode_id": "2027-01-04-cyclists-01-en",
+ "title": "What If You Met A Cyclist On The Trail?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "playa",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "réplica del viral del ciclista del camino: la cara roja, los cuarenta amigos y un palito",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "You're on a scooter. You're having the best day ever.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wyaa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ONE SCOOTER",
+      "hi": "VS. 40 CYCLISTS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're on",
+      "bg": "toon_wyaa",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "scooter"
+      ],
+      "card": 1,
+      "title": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're having",
+      "bg": "toon_wyab",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "best"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   },
+   "seen": {
+    "scooter": "kick_scooter"
+   }
+  },
+  {
+   "id": "s02",
+   "narration": "And then there's a cyclist. This is a bike trail!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wyac",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And then there's",
+      "bg": "toon_wyac",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cyclist"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "This is",
+      "bg": "toon_wyad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "trail"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mocker",
+     "text": "This is a bike trail!"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "You say, it's got two wheels. He doesn't like that.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wyae",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say, it's",
+      "bg": "toon_wyae",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wheels"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He doesn't",
+      "bg": "toon_wyaf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "like"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "narration": "His face gets red. His helmet gets red. He's not using words anymore.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wyag",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "His face",
+      "bg": "toon_wyag",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "red"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "His helmet",
+      "bg": "toon_wyah",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "red"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He's not",
+      "bg": "toon_wyai",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "words"
+      ],
+      "hit": true,
+      "lines": "focus",
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "narration": "So you move over. You say, go ahead, sir.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wyaj",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you move",
+      "bg": "toon_wyaj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "over"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say, go",
+      "bg": "toon_wyak",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "ahead"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s06",
+   "narration": "And here come his friends. All forty.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wyal",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And here",
+      "bg": "toon_wyal",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "friends"
+      ],
+      "hit": true,
+      "lines": "speed"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "All forty",
+      "bg": "toon_wyam",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "forty"
+      ],
+      "hit": true,
+      "lines": "speed",
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s07",
+   "narration": "And you drop your stick.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wyan",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you drop",
+      "bg": "toon_wyan",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "stick"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "narration": "It's just one little stick.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wyao",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's just",
+      "bg": "toon_wyao",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "just"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "one little",
+      "bg": "toon_wyap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "stick"
+      ],
+      "hit": true,
+      "lines": "focus",
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "narration": "You say, sorry. And you ring your bell.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wyaq",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say, sorry",
+      "bg": "toon_wyaq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sorry"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you ring",
+      "bg": "toon_wyar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bell"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿de quién fue la culpa: del palito o de los cuarenta?",
+ "end_hold": 2.0,
+ "prueba": true,
+ "lane": "test",
+ "nets": [
+  "instagram"
+ ]
+}
