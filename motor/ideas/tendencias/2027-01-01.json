@@ -1,0 +1,71 @@
+{
+ "date": "2027-01-01",
+ "trends": [
+  "notre dame football roster",
+  "youtubetv",
+  "truck explosion",
+  "iowa football coach",
+  "sugar bowl",
+  "iowa football",
+  "jesse palmer",
+  "notre dame football coach"
+ ],
+ "ideas": [
+  {
+   "title": "POV: Your Streaming Subscription Hits $90/Month",
+   "premise": "What if Rocco tried to cut his monthly streaming bill by building a pedal-powered satellite dish, only to accidentally start an underground neighbor cable network?",
+   "cold_open": "Ninety bucks a month?! Absolutely not, bro!",
+   "beats": [
+    "Rocco cancels YouTube TV and builds a makeshift antenna out of tin foil and a lawnmower engine.",
+    "He accidentally intercepts a crisp sports broadcast, but the signal only works when he pedals a stationary bike at top speed.",
+    "Neighborhood dads discover his setup and start paying him in zaza and craft beer to keep pedaling through the playoffs.",
+    "Rocco recruits neighborhood squirrels to run on mini treadmills to automate the power grid.",
+    "The power grid overloads and launches Rocco's lawnmower antenna into orbit, leaving him stranded as a space satellite technician."
+   ],
+   "trend": "youtubetv",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "What If College Football Extended Into Mid-July?",
+   "premise": "What if Rocco became so confused by endless playoff schedule changes that he treated every standard weekday morning like a high-stakes bowl game tailgate?",
+   "cold_open": "It's the Tuesday Morning Trash Bowl, baby!",
+   "beats": [
+    "Rocco sets up a full smoker and tailgate tent on his driveway at 5:00 AM on a Tuesday.",
+    "He paints his chest in neon colors to aggressively cheer on the city garbage truck drivers.",
+    "The garbage crew gets so hyped by his color commentary that they start tackling recycling bins in slow motion.",
+    "The local HOA tries to stop him, so Rocco challenges the HOA president to a high-stakes pre-game coin toss.",
+    "Rocco loses the toss and ends up contractually obligated to join a professional synchronized lawn-mowing team."
+   ],
+   "trend": "sugar bowl",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "POV: A Reality TV Host Narrates Your First Date",
+   "premise": "What if Rocco tried to host his mundane grocery trip like a dramatic dating show rose ceremony?",
+   "cold_open": "This is the most dramatic avocado choice ever.",
+   "beats": [
+    "Rocco puts on a tuxedo and dramatically whispers play-by-play commentary into a lapel mic in aisle three.",
+    "He forces two confused shoppers to compete in a 'dramatic group date' for the last discounted rotisserie chicken.",
+    "He hands out plastic forks instead of roses to shoppers who show 'genuine intentions' near the bakery.",
+    "Store security attempts to remove him, but Rocco calls it an 'unprecedented mid-season cliffhanger' and hides inside a cereal display.",
+    "He gets trapped in the display box and ends up becoming the new official mascot for off-brand bran flakes."
+   ],
+   "trend": "jesse palmer",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "POV: You Coach Everyday Life Like College Football",
+   "premise": "What if Rocco treated navigating the Walmart self-checkout lane like calling plays in a national championship game?",
+   "cold_open": "We need a defensive timeout in aisle four!",
+   "beats": [
+    "Rocco dons a headset and frantically draws up play diagrams on a whiteboard to scan a crinkled bag of chips.",
+    "He throws a red challenge flag at the cashier's boots after being flagged for an unexpected item in the bagging area.",
+    "He executes a trick play to sneak past a shopper blocking the exit cart lane.",
+    "After successfully buying milk, he dumps a cooler of Gatorade over his own head in celebration.",
+    "The store manager trades Rocco to a local drive-thru team as their head strategist for window efficiency."
+   ],
+   "trend": "iowa football",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  }
+ ]
+}
