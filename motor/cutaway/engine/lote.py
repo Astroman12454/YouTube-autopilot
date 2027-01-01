@@ -5,6 +5,7 @@ Los guiones se dejan revisados la víspera en `episodes/_lote.json` (`date`, `la
   guarda   las deja en una rama `lote/<día>` cuyo padre es ese commit y apunta el commit nuevo en el lote: lo que otra sesión haya subido a main después no toca los gráficos aprobados
   plan     qué se lanza, vídeo a vídeo: lo que no está programado ni en marcha y aún llega a su hora (como mucho tres veces; `veces` en el lote)
            Un vídeo con `"espera": true` no se lanza (Luis quiere ver antes la vista previa): se graba su voz y nada más; al dar el sí se quita y se vuelve a lanzar el flujo
+Varios días de una vez (1-1-2027): `date` es el día en que se PRODUCE (la hora de salida es la del día de cada vídeo) y `"despues": [{lote}, …]`, los de los días siguientes; al pasar el día sube el primero.
 Solo librería estándar: `espera` y `plan` corren en una máquina recién encendida.   python -m cutaway.engine.lote espera|voces [clave]|guarda|plan"""
 from __future__ import annotations
 
@@ -37,11 +38,20 @@ def day(now: datetime) -> str:
 
 def load(root: Path = ROOT) -> dict:
     f = root / "episodes" / "_lote.json"
-    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    return turn(json.loads(f.read_text(encoding="utf-8"))) if f.exists() else {}
+
+
+def turn(L: dict) -> dict:
+    """El lote que toca: cuando el de arriba ya es de un día pasado, sube el primero de `despues`. El cupo de la voz no da para hacer dos días de vídeos en una mañana."""
+    hoy = now_().date().isoformat()
+    while L.get("despues") and str(L.get("date") or "") < hoy:
+        L = {**L["despues"][0], "despues": L["despues"][1:]}
+    return L
 
 
 def due(it: dict, date: str) -> datetime:
-    """La hora de salida; las 00:00 son la medianoche que cierra ese día."""
+    """La hora de salida, la del día del vídeo: un lote puede hacer hoy los de mañana. Las 00:00 son la medianoche que cierra ese día."""
+    own = rid(it)[:10]; date = max(date, own) if re.fullmatch(r"\d{4}-\d\d-\d\d", own) else date
     h, m = map(int, it["slot"].split(":")); d = datetime.strptime(date, "%Y-%m-%d").replace(hour=h, minute=m, tzinfo=MADRID)
     return d + timedelta(days=1 if h < 6 else 0)
 

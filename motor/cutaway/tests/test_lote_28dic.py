@@ -114,3 +114,19 @@ def test_el_flujo_usa_todos_los_pasos():
     s = wf.read_text(encoding="utf-8"); assert all(f"cutaway.engine.lote {c}" in s for c in ("espera", "voces pruebas", "guarda", "plan")) and s.index("lote voces pruebas") < s.index("lote guarda") < s.index("lote plan")
     assert "GEMINI_API_KEY_PRUEBAS" in s and 'cron: "13 0 * * *"' in s and "relevo == 'si'" in s and "GITHUB_WORKFLOW_REF" in s and "if: failure()" in s.split("Aviso si el lote falla")[1]
     p = wf.with_name(wf.name.replace("lanzar-lote", "auto-produce")).read_text(encoding="utf-8"); assert 'run-name: "${{ inputs.episode }}' in p   # así se sabe de qué vídeo es cada ejecución
+
+
+def test_al_pasar_el_dia_sube_el_lote_siguiente(canal, monkeypatch):
+    """1-1-2027: los vídeos de dos días no caben en el cupo de voz de una mañana; se dejan los dos lotes puestos y cada uno sale en su día."""
+    root, _, sha = canal; f = root / "episodes" / "_lote.json"; L = json.loads(f.read_text()); two = {"date": "2026-12-29", "launched": None, "items": [{"episode": "episodes/2026-12-30-e-01-en.json", "slot": "13:00", "sha": sha, "key": ""}]}
+    f.write_text(json.dumps({**L, "despues": [two]}))
+    monkeypatch.setattr(lote, "now_", lambda: datetime(2026, 12, 28, 9, 30, tzinfo=lote.MADRID)); assert lote.load()["date"] == "2026-12-28" and len(lote.load()["despues"]) == 1
+    monkeypatch.setattr(lote, "now_", lambda: datetime(2026, 12, 29, 0, 13, tzinfo=lote.MADRID)); got = lote.load(); assert got["date"] == "2026-12-29" and got["despues"] == [] and [lote.rid(i) for i in got["items"]] == ["2026-12-30-e-01-en"]
+    assert lote.wait_s(got, lote.now_(), 1) == (8 * 60 + 48) * 60
+
+
+def test_la_hora_de_salida_es_la_del_dia_del_video():
+    """Hecho hoy para mañana a las 13:00: a las 15:00 de hoy aún llega de sobra (antes, «no se relanza»)."""
+    it = {"episode": "episodes/2027-01-03-geeked-01-en.json", "slot": "13:00"}; at = lambda d, h: datetime(2027, 1, d, h, 0, tzinfo=lote.MADRID)
+    assert lote.due(it, "2027-01-02") == at(3, 13) and lote.due(it, "2027-01-03") == at(3, 13) and lote.due(it, "2027-01-05") == at(5, 13)
+    assert lote.due({**it, "slot": "00:00"}, "2027-01-02") == at(4, 0)
