@@ -1,0 +1,26 @@
+{
+  "episode_id": "2027-01-02-trash-tank-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b37f9e1392b2fb2d3dc522b",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b37f9e2bb0f54f22d99596d",
+      "cover_s": 2.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b37f9e3bb0f54f22d995b2a",
+      "cover_s": 2.5
+    }
+  },
+  "due_at": "2027-01-02T21:57:17.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798830559/mayday/episodes/2027-01-02-trash-tank-01-en/db8272bcc65dc60e3d99.mp4"
+}
