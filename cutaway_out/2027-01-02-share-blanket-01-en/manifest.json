@@ -77,21 +77,7 @@
   "qa": {
     "passed": true,
     "problems": [],
-    "warnings": [
-      "ensayo: cuerpo de hero#16 dentro de sofa (21 cm) en 26.6 s «So he»",
-      "ensayo: cuerpo de hero#15 dentro de sofa (20 cm) en 48.2 s «blanket?»",
-      "ensayo: cuerpo de girlfriend#15 dentro de sofa (20 cm) en 17.0 s «She tucks»",
-      "ensayo: cuerpo de hero#16 dentro de sofa (20 cm) en 17.0 s «She tucks»",
-      "ensayo: a girlfriend se le mete el brazo derecho en el cuerpo del de al lado (10 cm) en 26.6 s «So he»",
-      "ensayo: a hero se le mete el brazo izquierdo en el cuerpo del de al lado (9 cm) en 2.1 s «Here's how»",
-      "ensayo: a hero se le mete el brazo izquierdo en la cabeza (4 cm) en 1.8 s «Here's how»",
-      "ensayo: a hero el asiento le corta por la cintura (46 cm) en 17.0 s «She tucks»",
-      "ensayo: a girlfriend el asiento le corta por la cintura (42 cm) en 27.0 s «So he»",
-      "ensayo: a hero el asiento le corta por la cintura (16 cm) en 49.0 s «blanket?»",
-      "ensayo: girlfriend#14, con la cara cortada 1.1 s desde 15.8 s «one cold»",
-      "ensayo: hero#16, con la cara cortada 0.6 s desde 20.3 s «She tucks»",
-      "ensayo: hero#16, con la cara cortada 0.4 s desde 28.5 s «So he»"
-    ],
+    "warnings": [],
     "motion": {
       "any_moving_pct": 94.8,
       "local_moving_pct": 90.6,
@@ -117,10 +103,10 @@
   },
   "takes": {
     "pieces": 56,
-    "draw_s": 51.1,
-    "keep_s": 0.0
+    "draw_s": 0.0,
+    "keep_s": 51.1
   },
-  "commit": "47c5c3064e532ad50e878b112e184a0bd846bdbe",
+  "commit": "2ed03ee93cd6c5ce2906180c936b37473e6d222e",
   "audio_sync": {
     "cuts": 11,
     "on_beat_pct": 81.8,
