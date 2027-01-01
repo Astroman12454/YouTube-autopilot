@@ -1,14 +1,14 @@
-{"ts": "2027-01-01T15:57:50", "event": "episode_valid", "episode": "2027-01-02-share-blanket-01-en", "scenes": 12, "words": 139}
-{"ts": "2027-01-01T15:57:50", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
-{"ts": "2027-01-01T15:57:50", "event": "voice_pauses", "before_s": 69.41, "after_s": 52.33, "removed_s": 17.08, "longest_gap_s": 0.46}
-{"ts": "2027-01-01T15:57:51", "event": "voice_paced", "raw_s": 69.41, "tight_s": 52.33, "tempo": 1.073, "wps": 2.85}
-{"ts": "2027-01-01T15:58:01", "event": "subtitles_forced", "match": 1.0, "words": 139}
-{"ts": "2027-01-01T15:58:01", "event": "photos", "available": 0, "requested": 0}
-{"ts": "2027-01-01T15:58:01", "event": "timeline", "method": "forced", "duration_s": 51.1, "cuts": [4.8, 9.37, 13.93, 16.97, 20.9, 26.57, 31.8, 34.7, 37.27, 39.97, 45.03]}
-{"ts": "2027-01-01T15:58:01", "event": "mouth", "shapes": 14, "accents": 50}
-{"ts": "2027-01-01T15:58:02", "event": "comedy_music", "ok": true, "tunes": [[0.0, "porche"]], "stings": [[50.35, "boton"]]}
-{"ts": "2027-01-01T15:58:05", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
-{"ts": "2027-01-01T15:58:07", "event": "takes_plan", "pieces": 56, "draw_s": 0.0, "keep_s": 51.1, "look_s": 0.0, "draw": []}
-{"ts": "2027-01-01T15:59:30", "event": "takes_joined", "pieces": 56, "draw_s": 0.0, "keep_s": 51.1, "look_s": 0.0, "draw": [], "lost": [], "seconds": 9.6}
-{"ts": "2027-01-01T15:59:46", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 139, "covered": 14, "worst_db": -1.4, "now_db": 6.6}, "far": [], "echo": [], "effects": {"n": 90, "buried": 1, "lost": [48.5]}}
-{"ts": "2027-01-01T16:01:26", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 94.8, "local_moving_pct": 90.6, "dead_pct": 5.2, "longest_dead_s": 0.3, "moving_area_pct": 16.6, "composition_change_s": 2.69, "hard_cuts": 9}, "color": {"claridad": 49.4, "contraste": 22.9, "negro %": 2.7, "quemado %": 0.7, "color": 30.8, "sombra": 16.0}, "duration_s": 51.1, "lufs": -14.1, "size_mb": 51.3, "flashes": [], "redrawn": []}
+{"ts": "2027-01-01T17:35:12", "event": "episode_valid", "episode": "2027-01-02-share-blanket-01-en", "scenes": 12, "words": 139}
+{"ts": "2027-01-01T17:35:12", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2027-01-01T17:35:12", "event": "voice_pauses", "before_s": 69.41, "after_s": 52.33, "removed_s": 17.08, "longest_gap_s": 0.46}
+{"ts": "2027-01-01T17:35:12", "event": "voice_paced", "raw_s": 69.41, "tight_s": 52.33, "tempo": 1.073, "wps": 2.85}
+{"ts": "2027-01-01T17:35:20", "event": "subtitles_forced", "match": 1.0, "words": 139}
+{"ts": "2027-01-01T17:35:20", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2027-01-01T17:35:20", "event": "timeline", "method": "forced", "duration_s": 51.1, "cuts": [4.8, 9.37, 13.93, 16.97, 20.9, 26.57, 31.8, 34.7, 37.27, 39.97, 45.03]}
+{"ts": "2027-01-01T17:35:20", "event": "mouth", "shapes": 14, "accents": 50}
+{"ts": "2027-01-01T17:35:21", "event": "comedy_music", "ok": true, "tunes": [[0.0, "porche"]], "stings": [[50.35, "boton"]]}
+{"ts": "2027-01-01T17:35:23", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2027-01-01T17:35:24", "event": "takes_plan", "pieces": 56, "draw_s": 0.0, "keep_s": 0.0, "look_s": 51.1, "draw": []}
+{"ts": "2027-01-01T17:43:14", "event": "takes_joined", "pieces": 56, "draw_s": 0.0, "keep_s": 51.1, "look_s": 0.0, "draw": [], "lost": [], "seconds": 6.8}
+{"ts": "2027-01-01T17:43:25", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 139, "covered": 14, "worst_db": -1.4, "now_db": 6.6}, "far": [], "echo": [], "effects": {"n": 90, "buried": 1, "lost": [48.5]}}
+{"ts": "2027-01-01T17:44:18", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 94.8, "local_moving_pct": 90.6, "dead_pct": 5.2, "longest_dead_s": 0.3, "moving_area_pct": 16.6, "composition_change_s": 2.69, "hard_cuts": 9}, "color": {"claridad": 49.4, "contraste": 22.9, "negro %": 2.7, "quemado %": 0.7, "color": 30.8, "sombra": 16.0}, "duration_s": 51.1, "lufs": -14.1, "size_mb": 51.3, "flashes": [], "redrawn": []}
