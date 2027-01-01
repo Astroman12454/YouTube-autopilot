@@ -1,0 +1,153 @@
+{
+  "episode_id": "2027-01-03-louder-01-en",
+  "title": "Your Mom Can't Hear You So You Yell Louder",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.993,
+  "duration_s": 54.5,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 3.03
+    },
+    {
+      "id": "s02",
+      "start_s": 3.03,
+      "seconds": 3.37
+    },
+    {
+      "id": "s03",
+      "start_s": 6.4,
+      "seconds": 4.37
+    },
+    {
+      "id": "s04",
+      "start_s": 10.77,
+      "seconds": 3.57
+    },
+    {
+      "id": "s05",
+      "start_s": 14.33,
+      "seconds": 3.73
+    },
+    {
+      "id": "s06",
+      "start_s": 18.07,
+      "seconds": 3.5
+    },
+    {
+      "id": "s07",
+      "start_s": 21.57,
+      "seconds": 2.13
+    },
+    {
+      "id": "s08",
+      "start_s": 23.7,
+      "seconds": 5.73
+    },
+    {
+      "id": "s09",
+      "start_s": 29.43,
+      "seconds": 2.67
+    },
+    {
+      "id": "s10",
+      "start_s": 32.1,
+      "seconds": 3.67
+    },
+    {
+      "id": "s11",
+      "start_s": 35.77,
+      "seconds": 2.87
+    },
+    {
+      "id": "s12",
+      "start_s": 38.63,
+      "seconds": 3.37
+    },
+    {
+      "id": "s13",
+      "start_s": 42.0,
+      "seconds": 2.0
+    },
+    {
+      "id": "s14",
+      "start_s": 44.0,
+      "seconds": 3.1
+    },
+    {
+      "id": "s15",
+      "start_s": 47.1,
+      "seconds": 2.8
+    },
+    {
+      "id": "s16",
+      "start_s": 49.9,
+      "seconds": 4.6
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.62,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 16 (objetivo <= 12)",
+      "color: contraste 8 (bien: 9–99) de 36.0 a 37.0 s",
+      "color: color 8 (bien: 12–99) de 43.0 a 45.0 s",
+      "ensayo: cuerpo de hero#13 dentro de bed (7 cm) en 3.6 s «You yell»",
+      "ensayo: a mom, sponge se le mete en la mesa (9 cm) en 6.4 s «She didn't»"
+    ],
+    "motion": {
+      "any_moving_pct": 96.9,
+      "local_moving_pct": 96.7,
+      "dead_pct": 3.1,
+      "longest_dead_s": 0.4,
+      "moving_area_pct": 32.5,
+      "composition_change_s": 1.43,
+      "hard_cuts": 16
+    },
+    "color": {
+      "claridad": 57.4,
+      "contraste": 20.8,
+      "negro %": 1.8,
+      "quemado %": 0.5,
+      "color": 25.2,
+      "sombra": 13.0
+    },
+    "duration_s": 54.5,
+    "lufs": -14.0,
+    "size_mb": 59.1,
+    "flashes": [
+      22.8,
+      28.33,
+      28.37,
+      28.47,
+      28.53,
+      28.57,
+      28.67,
+      28.77,
+      28.87,
+      28.93,
+      28.97
+    ],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 64,
+    "draw_s": 54.5,
+    "keep_s": 0.0
+  },
+  "commit": "c4a007386d22940dcf7b753840c6b3ab3a74e5a5",
+  "audio_sync": {
+    "cuts": 15,
+    "on_beat_pct": 86.7,
+    "median_offset_ms": 60
+  }
+}

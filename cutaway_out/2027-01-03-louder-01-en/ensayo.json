@@ -1,0 +1,59 @@
+{
+ "camera": {
+  "frames": 1635,
+  "still_pct": 6.2,
+  "longest_still_s": 1.6,
+  "longest_still_at": 1587,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.66
+ },
+ "bodies": [
+  {
+   "f": 108,
+   "who": "hero#13",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "bed",
+   "cm": 7.1,
+   "n": 2,
+   "at": [
+    -0.3529,
+    0.4964,
+    -0.8077
+   ],
+   "shape": "Buffer",
+   "beat": 2,
+   "worst": 108
+  }
+ ],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "held": [
+  [
+   192,
+   31,
+   "mom",
+   "sponge",
+   "la mesa",
+   8.7
+  ]
+ ],
+ "sunk": [],
+ "waists": [],
+ "masked": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": []
+ },
+ "warnings": [
+  "ensayo: cuerpo de hero#13 dentro de bed (7 cm) en 3.6 s «You yell»",
+  "ensayo: a mom, sponge se le mete en la mesa (9 cm) en 6.4 s «She didn't»"
+ ]
+}
