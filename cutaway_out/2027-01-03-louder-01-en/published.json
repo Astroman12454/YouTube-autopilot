@@ -1,0 +1,26 @@
+{
+  "episode_id": "2027-01-03-louder-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b380eab7dc5efb2736e889d",
+      "cover_s": 1.62
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b380eab5491fab3505812c8",
+      "cover_s": 1.62
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b380eac4ded4d9c9124ced8",
+      "cover_s": 1.62
+    }
+  },
+  "due_at": "2027-01-03T19:27:58.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798835880/mayday/episodes/2027-01-03-louder-01-en/912085723ae76fd382b7.mp4"
+}
