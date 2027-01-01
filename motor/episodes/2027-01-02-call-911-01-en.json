@@ -1,0 +1,1248 @@
+{
+ "episode_id": "2027-01-02-call-911-01-en",
+ "title": "POV: You're So Cooked On Zaza You Call 911",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "porche",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "réplica de «POV: you're so high you call 911» (267.000 en 2 días): mismas preguntas, mismo nacho herido y mismo final",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "You're so cooked on zaza, you forgot how to breathe.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wgaa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SO COOKED",
+      "hi": "YOU CALL 911",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're so",
+      "bg": "toon_wgaa",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cooked"
+      ],
+      "card": 1,
+      "time_of_day": "night",
+      "title": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "you forgot",
+      "bg": "toon_wgab",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "breathe"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "seen": {
+    "zaza": "actor"
+   },
+   "figurative": [
+    "breathe"
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "So you call 911. On yourself.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wgac",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_wgac",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "call"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "On yourself",
+      "bg": "toon_wgad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "yourself"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s03",
+   "narration": "911. What's your emergency? You think about it. You say, yes.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wgae",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "911",
+      "bg": "toon_wgae",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "911"
+      ],
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You think",
+      "bg": "toon_wgaf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "think"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say, yes",
+      "bg": "toon_wgag",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "yes"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cashier",
+     "text": "911. What's your emergency?"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Can you feel your hands? You look at them. You say, whose?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wgah",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Can you",
+      "bg": "toon_wgah",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "feel"
+      ],
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You look at them",
+      "bg": "toon_wgai",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "look"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say, whose",
+      "bg": "toon_wgaj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "whose"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cashier",
+     "text": "Can you feel your hands?"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Okay. Are you alone? You look at the floor. You dropped the nachos. You say, there's about forty of us.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wgak",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Okay. Are",
+      "bg": "toon_wgak",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "alone"
+      ],
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You look at the",
+      "bg": "toon_wgal",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "floor"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You dropped",
+      "bg": "toon_wgam",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "nachos"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say, there's",
+      "bg": "toon_wgan",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "forty"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cashier",
+     "text": "Okay. Are you alone?"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Is anybody hurt? You look closer. One of them's in two pieces. You say, Kevin.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wgao",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Is anybody",
+      "bg": "toon_wgao",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hurt"
+      ],
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You look closer",
+      "bg": "toon_wgap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "pieces"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say, Kevin",
+      "bg": "toon_wgaq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Kevin"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cashier",
+     "text": "Is anybody hurt?"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "So she sends everybody. Two cop cars. A fire truck. A helicopter.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wgar",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So she",
+      "bg": "toon_wgar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sends"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Two cop",
+      "bg": "toon_wgas",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cop"
+      ],
+      "hit": true,
+      "lines": "speed",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "A fire",
+      "bg": "toon_wgat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "truck"
+      ],
+      "hit": true,
+      "shows": "firefighters",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "A helicopter",
+      "bg": "toon_wgau",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "helicopter"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "narration": "The door comes down. Where's Kevin?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wgav",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The door",
+      "bg": "toon_wgav",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "door"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Where's",
+      "bg": "toon_wgaw",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Kevin"
+      ],
+      "hit": true,
+      "music": false,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cop",
+     "text": "Where's Kevin?"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "You point. And nobody says a word. One cop salutes.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wgax",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You point",
+      "bg": "toon_wgax",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "point"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And nobody",
+      "bg": "toon_wgay",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "nobody"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "One cop",
+      "bg": "toon_wgaz",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "salutes"
+      ],
+      "hit": true,
+      "music": false,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "The paramedic gets down on one knee. She puts a tiny bandage on him. He's gonna make it.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wgba",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The paramedic",
+      "bg": "toon_wgba",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "knee"
+      ],
+      "shows": "proposal",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She puts",
+      "bg": "toon_wgbb",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bandage"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He's gonna",
+      "bg": "toon_wgbc",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "make"
+      ],
+      "hit": true,
+      "fx": "hearts",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "The cop's crying. You're crying. You hug.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wgbd",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The cop's",
+      "bg": "toon_wgbd",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "crying"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're crying",
+      "bg": "toon_wgbe",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "crying"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You hug",
+      "bg": "toon_wgbf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hug"
+      ],
+      "hit": true,
+      "fx": "hearts",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "And then you hear it. Crunch.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wgbg",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And then",
+      "bg": "toon_wgbg",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hear"
+      ],
+      "music": "stop",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Crunch",
+      "bg": "toon_wgbh",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "crunch"
+      ],
+      "hit": true,
+      "music": false,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "It's the fireman.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wgbi",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's the",
+      "bg": "toon_wgbi",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "fireman"
+      ],
+      "music": false,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "You pick up the phone. 911. What's your emergency? You say, I'd like to report a murder.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wgbj",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You pick",
+      "bg": "toon_wgbj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "phone"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "911",
+      "bg": "toon_wgbk",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "911"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say, I'd",
+      "bg": "toon_wgbl",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "murder"
+      ],
+      "hit": true,
+      "music": false,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cashier",
+     "text": "911. What's your emergency?"
+    }
+   ]
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "Kevin; «Whose?»; ¿quién se comió a Kevin?",
+ "end_hold": 1.5,
+ "prueba": true,
+ "lane": "test",
+ "nets": [
+  "instagram"
+ ]
+}

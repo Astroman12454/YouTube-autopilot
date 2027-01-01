@@ -257598,6 +257598,11937 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdaa",
+   "desc": "two raccoons snuggled under the same plaid blanket on the couch, hearts float over them, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.95,
+        2.3,
+        0.9,
+        0.68,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "frame",
+        0.75,
+        2.34,
+        0.72,
+        0.72,
+        0,
+        {
+         "of": "cat"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.44,
+     -0.45,
+     0.3,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "love"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.44,
+     -0.45,
+     -0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "share_blanket",
+     0,
+     -0.45,
+     0,
+     {
+      "who": [
+       -0.44,
+       0.44
+      ],
+      "up": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 5.1,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.59
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdab",
+   "desc": "close-up of the two of them under the blanket up to their chins, they look at the camera, very serious, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.95,
+        2.3,
+        0.9,
+        0.68,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "frame",
+        0.75,
+        2.34,
+        0.72,
+        0.72,
+        0,
+        {
+         "of": "cat"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.44,
+     -0.45,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.44,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "share_blanket",
+     0,
+     -0.45,
+     0,
+     {
+      "who": [
+       -0.44,
+       0.44
+      ],
+      "up": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.32,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdac",
+   "desc": "she sits on the couch with popcorn, he comes with a folded blanket in his arms, very proud, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.95,
+        2.3,
+        0.9,
+        0.68,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "frame",
+        0.75,
+        2.34,
+        0.72,
+        0.72,
+        0,
+        {
+         "of": "cat"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.44,
+     -0.45,
+     0.08,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "prop": "popcorn"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     0.1,
+     -0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cradle",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "blanket_fold",
+     0.53,
+     0.4,
+     -0.25,
+     {
+      "y": 0.84,
+      "w": 0.56
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdad",
+   "desc": "the blanket covers both of them from side to side, the two of them smile at the screen, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.95,
+        2.3,
+        0.9,
+        0.68,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "frame",
+        0.75,
+        2.34,
+        0.72,
+        0.72,
+        0,
+        {
+         "of": "cat"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.44,
+     -0.45,
+     0.08,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "prop": "popcorn"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.44,
+     -0.45,
+     -0.08,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "share_blanket",
+     0,
+     -0.45,
+     0,
+     {
+      "who": [
+       -0.44,
+       0.44
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.41
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdae",
+   "desc": "close-up of her, shivering, she rubs her arms, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.95,
+        2.3,
+        0.9,
+        0.68,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "frame",
+        0.75,
+        2.34,
+        0.72,
+        0.72,
+        0,
+        {
+         "of": "cat"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.44,
+     -0.45,
+     0.08,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shiver",
+        "mood": "sad"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.44,
+     -0.45,
+     -0.08,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "share_blanket",
+     0,
+     -0.45,
+     0,
+     {
+      "who": [
+       -0.44,
+       0.44
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.22,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.51
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdaf",
+   "desc": "she pulls the blanket: it slides to her side, half an arm at a time, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.95,
+        2.3,
+        0.9,
+        0.68,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "frame",
+        0.75,
+        2.34,
+        0.72,
+        0.72,
+        0,
+        {
+         "of": "cat"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.44,
+     -0.45,
+     0.08,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pull",
+        "mood": "happy"
+       },
+       {
+        "t": "m0+.5",
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.44,
+     -0.45,
+     -0.08,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       },
+       {
+        "t": "m0+.3",
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "share_blanket",
+     0,
+     -0.45,
+     0,
+     {
+      "who": [
+       -0.44,
+       0.44
+      ],
+      "x1": [
+       [
+        0,
+        0.98
+       ],
+       [
+        "m0-.1",
+        0.98
+       ],
+       [
+        "m0+.35",
+        0.72
+       ],
+       [
+        "m0+.6",
+        0.72
+       ],
+       [
+        "m0+.95",
+        0.47
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.04,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.41
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdag",
+   "desc": "he looks down at his leg, which is out of the blanket, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.95,
+        2.3,
+        0.9,
+        0.68,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "frame",
+        0.75,
+        2.34,
+        0.72,
+        0.72,
+        0,
+        {
+         "of": "cat"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.44,
+     -0.45,
+     0.08,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "prop": "popcorn"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.44,
+     -0.45,
+     -0.08,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "nod",
+        "mood": "shock"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "share_blanket",
+     0,
+     -0.45,
+     0,
+     {
+      "who": [
+       -0.44,
+       0.44
+      ],
+      "x1": 0.4
+     }
+    ],
+    [
+     "plano",
+     0.15,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.87
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdah",
+   "desc": "close-up of his foot out of the blanket: a block of ice with icicles grows on it and it shakes, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.44,
+     -0.45,
+     0.08,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "prop": "popcorn"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.44,
+     -0.45,
+     -0.08,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "share_blanket",
+     0,
+     -0.45,
+     0,
+     {
+      "who": [
+       -0.44,
+       0.44
+      ],
+      "x1": 0.38
+     }
+    ],
+    [
+     "frost_bit",
+     0.5,
+     0.2,
+     0,
+     {
+      "y": 0.21,
+      "w": 0.34,
+      "h": 0.42,
+      "d": 0.5,
+      "k0": [
+       [
+        "m0-.2",
+        0
+       ],
+       [
+        "m0+.25",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.36,
+     0.1,
+     -0.12,
+     {
+      "focus": true,
+      "y": 0.74,
+      "pitch": 0.06,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.4,
+         "y": 0.66
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdai",
+   "desc": "she pushes the edge of the blanket under her legs with both hands, a little sign falls on it: CLOSED FOR THE SEASON, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.95,
+        2.3,
+        0.9,
+        0.68,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "frame",
+        0.75,
+        2.34,
+        0.72,
+        0.72,
+        0,
+        {
+         "of": "cat"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.44,
+     -0.45,
+     0.08,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "work",
+        "mood": "evil"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.44,
+     -0.45,
+     -0.08,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "share_blanket",
+     0,
+     -0.45,
+     0,
+     {
+      "who": [
+       -0.44,
+       0.44
+      ],
+      "x1": 0.42,
+      "tuck": [
+       [
+        0,
+        0
+       ],
+       [
+        "m0",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "season_sign",
+     -0.36,
+     0.3,
+     0,
+     {
+      "y": 1.02,
+      "w": 0.74,
+      "h": 0.38,
+      "at": "m1-.1"
+     }
+    ],
+    [
+     "plano",
+     -0.2,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 0.98,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdaj",
+   "desc": "a pie chart pops up over the couch: HER 97%, YOU 3%, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.44,
+     -0.45,
+     0.08,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "prop": "popcorn"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.44,
+     -0.45,
+     -0.08,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "share_blanket",
+     0,
+     -0.45,
+     0,
+     {
+      "who": [
+       -0.44,
+       0.44
+      ],
+      "x1": 0.3,
+      "tuck": 1
+     }
+    ],
+    [
+     "blanket_pie",
+     -0.12,
+     0.3,
+     0,
+     {
+      "y": 1.84,
+      "r": 0.38,
+      "at": "m0-.15",
+      "cut": "m1-.3"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.34,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdak",
+   "desc": "close-up of his knee: a corner of the blanket the size of a napkin with its label, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.44,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "sad"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "blanket_tag",
+     0.83,
+     0.02,
+     0,
+     {
+      "y": 1.3,
+      "s": 0.72
+     }
+    ],
+    [
+     "plano",
+     0.44,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.02,
+      "pitch": 0.03,
+      "d": 3.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdal",
+   "desc": "he pulls on the corner with two fingers, very slowly, without looking at her, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.95,
+        2.3,
+        0.9,
+        0.68,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "frame",
+        0.75,
+        2.34,
+        0.72,
+        0.72,
+        0,
+        {
+         "of": "cat"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.44,
+     -0.45,
+     0.08,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.44,
+     -0.45,
+     -0.08,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pull",
+        "mood": "scared"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "share_blanket",
+     0,
+     -0.45,
+     0,
+     {
+      "who": [
+       -0.44,
+       0.44
+      ],
+      "x1": 0.24,
+      "grab": [
+       0.34,
+       0.98,
+       0.34
+      ],
+      "pull": [
+       [
+        0,
+        0
+       ],
+       [
+        "m0-.1",
+        0.9
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.05
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdam",
+   "desc": "she turns over with the whole blanket and he flies against the arm of the couch, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.95,
+        2.3,
+        0.9,
+        0.68,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "frame",
+        0.75,
+        2.34,
+        0.72,
+        0.72,
+        0,
+        {
+         "of": "cat"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.44,
+     -0.45,
+     0.08,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pull",
+        "mood": "angry"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.45,
+     -0.08,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pull",
+        "mood": "scared"
+       },
+       {
+        "t": "m0",
+        "pose": "hands_up",
+        "mood": "shock"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "share_blanket",
+     0,
+     -0.45,
+     0,
+     {
+      "who": [
+       -0.44,
+       0.44
+      ],
+      "x1": [
+       [
+        0,
+        0.24
+       ],
+       [
+        "m0-.05",
+        0.24
+       ],
+       [
+        "m0+.15",
+        -0.02
+       ]
+      ],
+      "grab": [
+       0.34,
+       0.98,
+       0.34
+      ],
+      "pull": [
+       [
+        0,
+        0.9
+       ],
+       [
+        "m0-.05",
+        0.9
+       ],
+       [
+        "m0+.08",
+        0
+       ]
+      ],
+      "tuck": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 4.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.23
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdan",
+   "desc": "he waves a white flag from his side of the couch, she watches the movie, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.95,
+        2.3,
+        0.9,
+        0.68,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "frame",
+        0.75,
+        2.34,
+        0.72,
+        0.72,
+        0,
+        {
+         "of": "cat"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.44,
+     -0.45,
+     0.08,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "prop": "popcorn"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.44,
+     -0.45,
+     -0.08,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "raise_hand",
+        "mood": "sad"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "share_blanket",
+     0,
+     -0.45,
+     0,
+     {
+      "who": [
+       -0.44,
+       0.44
+      ],
+      "x1": -0.02,
+      "tuck": 1
+     }
+    ],
+    [
+     "white_flag",
+     0.7,
+     -0.1,
+     0,
+     {
+      "y": 1.5,
+      "h": 0.72,
+      "at": "m0-.15",
+      "rot": -0.12
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.32
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdao",
+   "desc": "she is rolled in the blanket like a burrito, with tin foil at the bottom, only her head sticks out; he looks at her and thinks of a burrito, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.95,
+        2.3,
+        0.9,
+        0.68,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "frame",
+        0.75,
+        2.34,
+        0.72,
+        0.72,
+        0,
+        {
+         "of": "cat"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.44,
+     -0.45,
+     0.08,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "love"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "burrito_wrap",
+     -0.44,
+     -0.45,
+     0.08,
+     {}
+    ],
+    [
+     "actor",
+     0.44,
+     -0.45,
+     -0.08,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "think",
+        "mood": "confused"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.23
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdap",
+   "desc": "close-up of her: a happy burrito with tin foil, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0.08,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "love"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "burrito_wrap",
+     0,
+     -0.45,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.33
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdaq",
+   "desc": "the couch is split in two: on her side there is a beach with a sun in sunglasses, on his side there is a snowstorm, in the living room at night",
+   "props": [
+    [
+     "two_climates",
+     0,
+     -1.2,
+     0,
+     {
+      "split": 0,
+      "arm": 1.22,
+      "az": 0.6
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "actor",
+     -0.44,
+     -0.45,
+     0.08,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "happy"
+       }
+      ],
+      "seat": true,
+      "hat": "sunglasses"
+     }
+    ],
+    [
+     "burrito_wrap",
+     -0.44,
+     -0.45,
+     0.08,
+     {}
+    ],
+    [
+     "actor",
+     0.44,
+     -0.45,
+     -0.08,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0",
+        "pose": "shiver",
+        "mood": "scared"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.77
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdar",
+   "desc": "close-up of him in the snow with ice on his nose, he looks at the camera, in the living room at night",
+   "props": [
+    [
+     "two_climates",
+     -1.2,
+     -1.2,
+     0,
+     {
+      "split": 0
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     -0.45,
+     -0.08,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shiver",
+        "mood": "cry"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "frost_bit",
+     0.3,
+     -0.12,
+     0,
+     {
+      "y": 0.72,
+      "w": 0.66,
+      "h": 0.34,
+      "d": 0.5,
+      "drip": 1
+     }
+    ],
+    [
+     "plano",
+     0.3,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 3.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.42
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdas",
+   "desc": "she sits up with her arms out of the blanket, red in the face, she fans herself, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.95,
+        2.3,
+        0.9,
+        0.68,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "frame",
+        0.75,
+        2.34,
+        0.72,
+        0.72,
+        0,
+        {
+         "of": "cat"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.44,
+     -0.45,
+     0.08,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "scream",
+        "mood": "angry",
+        "talk": true
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.44,
+     -0.45,
+     -0.08,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "share_blanket",
+     0,
+     -0.45,
+     0,
+     {
+      "who": [
+       -0.44,
+       0.44
+      ],
+      "x1": -0.05
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 4.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.05
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdat",
+   "desc": "the blanket flies over the couch and falls on the floor in front of them in a heap, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.95,
+        2.3,
+        0.9,
+        0.68,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "frame",
+        0.75,
+        2.34,
+        0.72,
+        0.72,
+        0,
+        {
+         "of": "cat"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.44,
+     -0.45,
+     0.08,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored",
+        "prop": "popcorn"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.44,
+     -0.45,
+     -0.08,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "blanket_heap",
+     0.1,
+     0.55,
+     0,
+     {
+      "at": "m0-.25"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 0.98,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdau",
+   "desc": "close-up of him, his eyes get very big, he looks left and right, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.95,
+        2.3,
+        0.9,
+        0.68,
+        0,
+        {
+         "of": "boat"
+        }
+       ],
+       [
+        "frame",
+        0.75,
+        2.34,
+        0.72,
+        0.72,
+        0,
+        {
+         "of": "cat"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.1,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       },
+       {
+        "t": "m0",
+        "pose": "clap",
+        "mood": "evil"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.51
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdav",
+   "desc": "he puts the blanket on his shoulders like a king with a golden light from above, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.44,
+     -0.45,
+     0.08,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored",
+        "prop": "popcorn"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.44,
+     -0.45,
+     -0.08,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "love"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "blanket_cape",
+     0.44,
+     -0.45,
+     -0.05,
+     {
+      "at": "m0-.2"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdaw",
+   "desc": "close-up of him wrapped up to the chin with his eyes closed and a cup of cocoa next to him, hearts, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "love"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "blanket_cape",
+     0,
+     -0.45,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 3.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.42
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#171b33",
+   "floor": "#15111f",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdax",
+   "desc": "everything is dark, only his happy face wrapped in the blanket; behind him two red eyes open, in the living room at night",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -7,
+        2.3,
+        0.9,
+        0.68,
+        0,
+        {
+         "of": "cat"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "actor",
+     0.34,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "love"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "blanket_cape",
+     0.34,
+     -0.45,
+     0,
+     {}
+    ],
+    [
+     "glow_eyes",
+     -0.46,
+     -0.35,
+     0,
+     {
+      "y": 1.42,
+      "r": 0.075,
+      "gap": 0.12,
+      "at": "m0-.1"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.96
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wday",
+   "desc": "close-up of her, very close to his ear, she looks at him without blinking, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.3,
+     -0.45,
+     0.35,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry",
+        "talk": true
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.38,
+     -0.45,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "blanket_cape",
+     0.38,
+     -0.45,
+     -0.05,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#46587e",
+   "floor": "#7a5236",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wdaz",
+   "desc": "he looks at the camera and goes down very slowly until only his eyes and his ears are out of the blanket, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#e9a63c",
+      "w": 2.6
+     }
+    ],
+    [
+     "lamp",
+     -1.75,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.3,
+     -0.45,
+     0.35,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.38,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared"
+       },
+       {
+        "t": "m0+.15",
+        "pose": "sit",
+        "mood": "shock",
+        "y": -0.32
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "blanket_cape",
+     0.38,
+     -0.45,
+     -0.05,
+     {}
+    ],
+    [
+     "plano",
+     0.2,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.33
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#9aa2b2",
+   "floor": "#9aa2b2",
+   "sky": [
+    "#5aa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "name": "wfaa",
+   "desc": "a city street: his girlfriend has her arm inside a tiny pink purse up to the shoulder, he points at the purse with his mouth open, in a city street in the day",
+   "props": [
+    [
+     "lamp",
+     -2.0,
+     -2.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.42,
+     -0.1,
+     0.25,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "grab",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "tiny_purse",
+     -0.2,
+     0.4,
+     0,
+     {
+      "y": 0.74,
+      "s": 1.1,
+      "shake": [
+       0,
+       2.4
+      ],
+      "open": 1
+     }
+    ],
+    [
+     "actor",
+     0.52,
+     -0.05,
+     -0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.77
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#9aa2b2",
+   "floor": "#9aa2b2",
+   "sky": [
+    "#5aa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "name": "wfab",
+   "desc": "close-up of the tiny pink purse next to a waffle with butter and syrup: the same size, in a city street in the day",
+   "props": [
+    [
+     "tiny_purse",
+     -0.33,
+     0,
+     0,
+     {
+      "y": 1.35,
+      "s": 1.6
+     }
+    ],
+    [
+     "waffle_size",
+     0.33,
+     0,
+     0,
+     {
+      "y": 1.34,
+      "s": 1.45
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.0,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#737c90",
+   "floor": "#737c90",
+   "sky": [
+    "#46587e",
+    "#8fa4c2"
+   ],
+   "horizon": "#8fa4c2",
+   "fore": false,
+   "name": "wfac",
+   "desc": "it starts to rain, he covers his head with his hands, soaked, in a city street in the rain",
+   "props": [
+    [
+     "actor",
+     -0.45,
+     -0.1,
+     0.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "tiny_purse",
+     -0.72,
+     0.08,
+     0,
+     {
+      "y": 0.42,
+      "s": 0.95
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     -0.1,
+     -0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cover",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#737c90",
+   "floor": "#737c90",
+   "sky": [
+    "#46587e",
+    "#8fa4c2"
+   ],
+   "horizon": "#8fa4c2",
+   "fore": false,
+   "name": "wfad",
+   "desc": "close-up of her: one finger up and the other arm inside the purse, she looks for something by touch, in a city street in the rain",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0.1,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "grab",
+        "mood": "smug",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "tiny_purse",
+     0.12,
+     0.42,
+     0,
+     {
+      "y": 0.74,
+      "s": 1.1,
+      "shake": [
+       0,
+       9
+      ],
+      "open": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#737c90",
+   "floor": "#737c90",
+   "sky": [
+    "#46587e",
+    "#8fa4c2"
+   ],
+   "horizon": "#8fa4c2",
+   "fore": false,
+   "name": "wfae",
+   "desc": "she pulls out a pink and white umbrella and it opens with a bang over the two of them, in a city street in the rain",
+   "props": [
+    [
+     "actor",
+     -0.4,
+     -0.1,
+     0.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "raise_hand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "tiny_purse",
+     -0.72,
+     0.08,
+     0,
+     {
+      "y": 0.42,
+      "s": 0.95,
+      "open": 1
+     }
+    ],
+    [
+     "mega_umbrella",
+     -0.05,
+     -0.02,
+     0,
+     {
+      "y": 1.12,
+      "r": 1.25,
+      "h": 1.25,
+      "open": [
+       [
+        "m0-.25",
+        0
+       ],
+       [
+        "m0+.05",
+        1
+       ]
+      ],
+      "rain": 1
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.1,
+     -0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.04,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.04
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#737c90",
+   "floor": "#737c90",
+   "sky": [
+    "#46587e",
+    "#8fa4c2"
+   ],
+   "horizon": "#8fa4c2",
+   "fore": false,
+   "name": "wfaf",
+   "desc": "wide shot: the umbrella covers the two of them, a whole car and a dog, in a city street in the rain",
+   "props": [
+    [
+     "mega_umbrella",
+     -0.62,
+     -0.3,
+     0,
+     {
+      "y": 1.15,
+      "r": 2.9,
+      "h": 2.1,
+      "rain": 1
+     }
+    ],
+    [
+     "car",
+     0.35,
+     -1.9,
+     0,
+     {
+      "c": "#3f8fd0"
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.1,
+     0.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "raise_hand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.2,
+     -0.05,
+     -0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.05,
+     0.1,
+     -0.5,
+     {
+      "who": "dog",
+      "keep": true,
+      "pose": "sit"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.9,
+      "pitch": 0.04,
+      "d": 9.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 8.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fb0f0",
+    "#e6f8ff"
+   ],
+   "horizon": "#e6f8ff",
+   "name": "wfag",
+   "desc": "in the park, he holds his belly with both hands with a sad face, in the park on a sunny day",
+   "props": [
+    [
+     "tree",
+     -2.1,
+     -2.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.1,
+     0.25,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "tiny_purse",
+     -0.78,
+     0.08,
+     0,
+     {
+      "y": 0.42,
+      "s": 0.95
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     -0.05,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clench",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fb0f0",
+    "#e6f8ff"
+   ],
+   "horizon": "#e6f8ff",
+   "name": "wfah",
+   "desc": "her arm goes into the purse and something big moves inside, in the park on a sunny day",
+   "props": [
+    [
+     "tree",
+     -2.1,
+     -2.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     -0.1,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "grab",
+        "mood": "smug",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "tiny_purse",
+     0.1,
+     0.42,
+     0,
+     {
+      "y": 0.74,
+      "s": 1.1,
+      "shake": [
+       0,
+       9
+      ],
+      "open": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.1,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.69
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fb0f0",
+    "#e6f8ff"
+   ],
+   "horizon": "#e6f8ff",
+   "name": "wfai",
+   "desc": "she pulls a whole roast turkey out of the purse, it steams, in the park on a sunny day",
+   "props": [
+    [
+     "actor",
+     -0.4,
+     -0.1,
+     0.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "tiny_purse",
+     -0.74,
+     0.1,
+     0,
+     {
+      "y": 0.42,
+      "s": 0.95,
+      "open": 1
+     }
+    ],
+    [
+     "pop_out",
+     0.06,
+     0.46,
+     0,
+     {
+      "of": "roast_turkey",
+      "at": "m0-.2",
+      "from": [
+       -0.74,
+       0.6,
+       0.2
+      ],
+      "with": {
+       "y": 0.74,
+       "s": 0.8
+      }
+     }
+    ],
+    [
+     "actor",
+     0.68,
+     -0.15,
+     -0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fb0f0",
+    "#e6f8ff"
+   ],
+   "horizon": "#e6f8ff",
+   "name": "wfaj",
+   "desc": "then a table comes out with a tablecloth, fruit, candles and the turkey on top, it lands between the two of them, in the park on a sunny day",
+   "props": [
+    [
+     "tree",
+     -2.1,
+     -2.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.86,
+     0.05,
+     0.45,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.86,
+     0.05,
+     -0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "pop_out",
+     0,
+     -0.95,
+     0,
+     {
+      "of": "feast_table",
+      "at": "m0-.2",
+      "from": [
+       -0.9,
+       0.8,
+       0
+      ],
+      "with": {
+       "w": 1.5
+      },
+      "T": 0.5,
+      "arc": 0.9
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 6.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.76
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fb0f0",
+    "#e6f8ff"
+   ],
+   "horizon": "#e6f8ff",
+   "name": "wfak",
+   "desc": "she puts a drumstick in his mouth, sitting at the table, in the park on a sunny day",
+   "props": [
+    [
+     "tree",
+     -2.1,
+     -2.6,
+     0,
+     {}
+    ],
+    [
+     "feast_table",
+     0.1,
+     -1.25,
+     0,
+     {
+      "w": 1.7
+     }
+    ],
+    [
+     "actor",
+     -0.46,
+     -0.05,
+     0.6,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "love",
+        "prop": "drumstick"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.44,
+     -0.05,
+     -0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.23
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fb0f0",
+    "#e6f8ff"
+   ],
+   "horizon": "#e6f8ff",
+   "name": "wfal",
+   "desc": "close-up of him, his cheeks full, he looks at the camera and keeps chewing, in the park on a sunny day",
+   "props": [
+    [
+     "tree",
+     -2.1,
+     -2.6,
+     0,
+     {}
+    ],
+    [
+     "feast_table",
+     -0.5,
+     -1.3,
+     0,
+     {
+      "w": 1.7
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "bored",
+        "prop": "drumstick"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.42
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3d6a4a",
+   "floor": "#3d6a4a",
+   "sky": [
+    "#10163e",
+    "#3a3f78"
+   ],
+   "horizon": "#3a3f78",
+   "name": "wfam",
+   "desc": "the park is dark, only their eyes shine, in the park at night",
+   "props": [
+    [
+     "tree",
+     -2.1,
+     -2.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.45,
+     -0.1,
+     0.15,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "tiny_purse",
+     -0.72,
+     0.08,
+     0,
+     {
+      "y": 0.42,
+      "s": 0.95
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     -0.1,
+     -0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.41
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3d6a4a",
+   "floor": "#3d6a4a",
+   "sky": [
+    "#10163e",
+    "#3a3f78"
+   ],
+   "horizon": "#3a3f78",
+   "name": "wfan",
+   "desc": "close-up of her in the dark with both arms in the purse, a little light comes out of it, in the park at night",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0.1,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "grab",
+        "mood": "happy",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "tiny_purse",
+     0.1,
+     0.42,
+     0,
+     {
+      "y": 0.74,
+      "s": 1.1,
+      "shake": [
+       0,
+       9
+      ],
+      "open": 1,
+      "glow": 0.5
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3d6a4a",
+   "floor": "#3d6a4a",
+   "sky": [
+    "#10163e",
+    "#3a3f78"
+   ],
+   "horizon": "#3a3f78",
+   "name": "wfao",
+   "desc": "a whole streetlight comes out of the purse and lights up the park, in the park at night",
+   "props": [
+    [
+     "tree",
+     -2.3,
+     -2.8,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.05,
+     0.3,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "tiny_purse",
+     -0.9,
+     0.1,
+     0,
+     {
+      "y": 0.42,
+      "s": 0.95,
+      "open": 1
+     }
+    ],
+    [
+     "pop_out",
+     0.95,
+     -0.55,
+     0,
+     {
+      "of": "lamp",
+      "at": "m0-.25",
+      "from": [
+       -0.7,
+       0.9,
+       0.3
+      ],
+      "with": {
+       "on": true
+      },
+      "T": 0.5,
+      "arc": 0.8
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     -0.05,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.04,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.94
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3d6a4a",
+   "floor": "#3d6a4a",
+   "sky": [
+    "#10163e",
+    "#3a3f78"
+   ],
+   "horizon": "#3a3f78",
+   "name": "wfap",
+   "desc": "close-up of the grass: the plug of the streetlight lies on the ground, connected to nothing, in the park at night",
+   "props": [
+    [
+     "loose_plug",
+     -0.75,
+     -0.35,
+     0,
+     {
+      "to": [
+       0.72,
+       0.42
+      ],
+      "s": 2.0
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.05,
+     -0.1,
+     {
+      "focus": true,
+      "y": 0.2,
+      "pitch": 0.3,
+      "d": 2.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 1.75,
+         "x": 0.08,
+         "y": 0.16
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3d6a4a",
+   "floor": "#3d6a4a",
+   "sky": [
+    "#10163e",
+    "#3a3f78"
+   ],
+   "horizon": "#3a3f78",
+   "name": "wfaq",
+   "desc": "the head of a gray kitten comes out of the purse and looks around, in the park at night",
+   "props": [
+    [
+     "lamp",
+     1.5,
+     -1.9,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.15,
+     0.1,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "loaded",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "tiny_purse",
+     0.02,
+     0.42,
+     0,
+     {
+      "y": 0.72,
+      "s": 1.5,
+      "open": 1,
+      "glow": 0.6
+     }
+    ],
+    [
+     "actor",
+     0.02,
+     0.36,
+     0,
+     {
+      "who": "cat",
+      "keep": true,
+      "y": 0.74,
+      "s": 0.62,
+      "pose": "sit"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3d6a4a",
+   "floor": "#3d6a4a",
+   "sky": [
+    "#10163e",
+    "#3a3f78"
+   ],
+   "horizon": "#3a3f78",
+   "name": "wfar",
+   "desc": "she puts the kitten on his head, he looks up without moving, in the park at night",
+   "props": [
+    [
+     "lamp",
+     -1.7,
+     -1.9,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.1,
+     0.5,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pat",
+        "mood": "love",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.4,
+     -0.1,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.4,
+     -0.06,
+     0,
+     {
+      "who": "cat",
+      "keep": true,
+      "y": 1.6,
+      "s": 0.72,
+      "pose": "sit"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3d6a4a",
+   "floor": "#3d6a4a",
+   "sky": [
+    "#10163e",
+    "#3a3f78"
+   ],
+   "horizon": "#3a3f78",
+   "name": "wfas",
+   "desc": "he looks into the purse, a golden light shines on his face, in the park at night",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.15,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "nod",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "tiny_purse",
+     0,
+     0.42,
+     0,
+     {
+      "y": 0.74,
+      "s": 1.5,
+      "open": 1,
+      "glow": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.11,
+     0,
+     {
+      "who": "cat",
+      "keep": true,
+      "y": 1.6,
+      "s": 0.72,
+      "pose": "sit"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.51
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e89a4a",
+   "floor": "#e89a4a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wfat",
+   "desc": "inside the purse, seen from above: a golden shopping mall, very deep, inside a purse",
+   "props": [
+    [
+     "purse_inside",
+     0,
+     0,
+     0,
+     {
+      "y": 1.5
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.0,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e89a4a",
+   "floor": "#e89a4a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wfau",
+   "desc": "an escalator goes down inside the purse, with a sign that says LEVEL 4: SNACKS, TAXIS, inside a purse",
+   "props": [
+    [
+     "purse_inside",
+     0,
+     0,
+     0,
+     {
+      "y": 1.5
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.0,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.7,
+         "y": 1.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4d5468",
+   "floor": "#4d5468",
+   "sky": [
+    "#10163e",
+    "#433f80"
+   ],
+   "horizon": "#433f80",
+   "fore": false,
+   "name": "wfav",
+   "desc": "at the curb at night, he yawns with the kitten on his head, in a city street at night",
+   "props": [
+    [
+     "lamp",
+     -1.8,
+     -2.4,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.1,
+     0.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "tiny_purse",
+     -0.78,
+     0.08,
+     0,
+     {
+      "y": 0.42,
+      "s": 0.95
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     -0.1,
+     -0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stretch",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     -0.06,
+     0,
+     {
+      "who": "cat",
+      "keep": true,
+      "y": 1.6,
+      "s": 0.72,
+      "pose": "sit"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4d5468",
+   "floor": "#4d5468",
+   "sky": [
+    "#10163e",
+    "#433f80"
+   ],
+   "horizon": "#433f80",
+   "fore": false,
+   "name": "wfaw",
+   "desc": "close-up of her: she pulls with both hands and her teeth clenched, the purse shakes, in a city street at night",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.15,
+     -0.1,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pull",
+        "mood": "angry",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "tiny_purse",
+     0.1,
+     0.46,
+     0,
+     {
+      "y": 0.74,
+      "s": 1.1,
+      "shake": [
+       0,
+       9
+      ],
+      "open": 1,
+      "glow": 0.6
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4d5468",
+   "floor": "#4d5468",
+   "sky": [
+    "#10163e",
+    "#433f80"
+   ],
+   "horizon": "#433f80",
+   "fore": false,
+   "name": "wfax",
+   "desc": "a whole yellow taxi comes out of the purse and lands on the street behind them, in a city street at night",
+   "props": [
+    [
+     "actor",
+     -0.75,
+     0.1,
+     0.6,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "tiny_purse",
+     -1.08,
+     0.25,
+     0,
+     {
+      "y": 0.42,
+      "s": 0.95,
+      "open": 1
+     }
+    ],
+    [
+     "pop_out",
+     0.25,
+     -1.7,
+     0,
+     {
+      "of": "taxi",
+      "at": "m0-.2",
+      "from": [
+       -0.9,
+       0.9,
+       0.4
+      ],
+      "with": {},
+      "T": 0.5,
+      "arc": 1.2
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     0.15,
+     -0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     0.19,
+     0,
+     {
+      "who": "cat",
+      "keep": true,
+      "y": 1.6,
+      "s": 0.72,
+      "pose": "sit"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.04,
+      "d": 6.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.21
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#1c2233",
+   "floor": "#15171f",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wfay",
+   "desc": "close-up of the taxi meter: red numbers that go up very fast, on the dashboard of a car at night",
+   "props": [
+    [
+     "cab_meter",
+     0,
+     0,
+     0,
+     {
+      "y": 1.35,
+      "s": 0.68,
+      "rate": 4.6
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.33,
+      "pitch": 0.0,
+      "d": 3.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2c3040",
+   "floor": "#23262f",
+   "windows": false,
+   "life": false,
+   "name": "wfaz",
+   "desc": "inside the taxi: the two of them and the kitten in the back seat with their belts on, inside a taxi, the back seat of a taxi at night",
+   "props": [
+    [
+     "van_bench",
+     0,
+     -0.7,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.45,
+     -0.45,
+     0.15,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "tiny_purse",
+     -0.42,
+     0.16,
+     0,
+     {
+      "y": 0.56,
+      "s": 0.95
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     -0.45,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     -0.41,
+     0,
+     {
+      "who": "cat",
+      "keep": true,
+      "y": 1.48,
+      "s": 0.72,
+      "pose": "sit"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2c3040",
+   "floor": "#23262f",
+   "windows": false,
+   "life": false,
+   "name": "wfba",
+   "desc": "close-up of him with the kitten on his head, he turns to her, inside a taxi, the back seat of a taxi at night",
+   "props": [
+    [
+     "van_bench",
+     0,
+     -0.7,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     -0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "talk": true
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.41,
+     0,
+     {
+      "who": "cat",
+      "keep": true,
+      "y": 1.48,
+      "s": 0.72,
+      "pose": "sit"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 3.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.42
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2c3040",
+   "floor": "#23262f",
+   "windows": false,
+   "life": false,
+   "name": "wfbb",
+   "desc": "close-up of her: she looks in the purse, she pats it and shakes her head, inside a taxi, the back seat of a taxi at night",
+   "props": [
+    [
+     "van_bench",
+     0,
+     -0.7,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0.1,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shake_head",
+        "mood": "sad",
+        "talk": true
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "tiny_purse",
+     0.04,
+     0.2,
+     0,
+     {
+      "y": 0.56,
+      "s": 0.95,
+      "open": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.51
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2c3040",
+   "floor": "#23262f",
+   "windows": false,
+   "life": false,
+   "name": "wfbc",
+   "desc": "he looks at the camera with the kitten on his head, inside a taxi, the back seat of a taxi at night",
+   "props": [
+    [
+     "van_bench",
+     0,
+     -0.7,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.45,
+     0.15,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "sad"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "tiny_purse",
+     -0.46,
+     0.16,
+     0,
+     {
+      "y": 0.56,
+      "s": 0.95
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     -0.41,
+     0,
+     {
+      "who": "cat",
+      "keep": true,
+      "y": 1.48,
+      "s": 0.72,
+      "pose": "sit"
+     }
+    ],
+    [
+     "plano",
+     0.2,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgaa",
+   "desc": "on the couch at night: his eyes are very red, he sweats and holds his chest in a panic, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#3f8f8a",
+      "w": 2.5
+     }
+    ],
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.8,
+        2.35,
+        0.86,
+        0.66,
+        0,
+        {
+         "of": "cactus"
+        }
+       ],
+       [
+        "frame",
+        0.72,
+        2.4,
+        0.7,
+        0.7,
+        0,
+        {
+         "of": "moon"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "panic",
+        "mood": "scared",
+        "prop": "chips"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.41
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgab",
+   "desc": "close-up of him with his cheeks blown up, he holds up a sign: IN? OUT?, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#3f8f8a",
+      "w": 2.5
+     }
+    ],
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.8,
+        2.35,
+        0.86,
+        0.66,
+        0,
+        {
+         "of": "cactus"
+        }
+       ],
+       [
+        "frame",
+        0.72,
+        2.4,
+        0.7,
+        0.7,
+        0,
+        {
+         "of": "moon"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cover",
+        "mood": "shock"
+       },
+       {
+        "t": "m0",
+        "pose": "ears",
+        "mood": "scared"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.33
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#26304a",
+   "floor": "#26304a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wgac",
+   "desc": "close-up of the phone: he calls 911, on a phone screen",
+   "props": [
+    [
+     "phone_hand",
+     0,
+     0,
+     0,
+     {
+      "y": 1.25,
+      "screen": "call",
+      "text": "911"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.0,
+      "d": 3.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgad",
+   "desc": "he talks on the phone and points at his own chest, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#3f8f8a",
+      "w": 2.5
+     }
+    ],
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.8,
+        2.35,
+        0.86,
+        0.66,
+        0,
+        {
+         "of": "cactus"
+        }
+       ],
+       [
+        "frame",
+        0.72,
+        2.4,
+        0.7,
+        0.7,
+        0,
+        {
+         "of": "moon"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "scared",
+        "prop": "smartphone"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#26385e",
+   "floor": "#3a4258",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgae",
+   "desc": "a 911 operator with a headset behind her desk with three screens, very calm, in a 911 call center at night",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.05,
+        2.42,
+        0.7,
+        0.52,
+        0,
+        {
+         "t": "STAY CALM"
+        }
+       ],
+       [
+        "neon",
+        0,
+        2.72,
+        0.95,
+        0.42,
+        0,
+        {
+         "t": "911"
+        }
+       ],
+       [
+        "poster",
+        1.05,
+        2.42,
+        0.7,
+        0.52,
+        0,
+        {
+         "t": "BREATHE"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "dispatch_desk",
+     0,
+     0.1,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "work",
+        "mood": "bored",
+        "talk": true
+       }
+      ],
+      "hat": "headset"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgaf",
+   "desc": "close-up of him, he looks at the ceiling and thinks for a long time, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#3f8f8a",
+      "w": 2.5
+     }
+    ],
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.8,
+        2.35,
+        0.86,
+        0.66,
+        0,
+        {
+         "of": "cactus"
+        }
+       ],
+       [
+        "frame",
+        0.72,
+        2.4,
+        0.7,
+        0.7,
+        0,
+        {
+         "of": "moon"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 3.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.42
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgag",
+   "desc": "close-up of his face, very sure of himself, he nods with the phone at his ear, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#3f8f8a",
+      "w": 2.5
+     }
+    ],
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "neutral",
+        "prop": "smartphone",
+        "talk": true
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 3.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.88
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#26385e",
+   "floor": "#3a4258",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgah",
+   "desc": "the operator stops typing and raises an eyebrow, in a 911 call center at night",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.05,
+        2.42,
+        0.7,
+        0.52,
+        0,
+        {
+         "t": "STAY CALM"
+        }
+       ],
+       [
+        "neon",
+        0,
+        2.72,
+        0.95,
+        0.42,
+        0,
+        {
+         "t": "911"
+        }
+       ],
+       [
+        "poster",
+        1.05,
+        2.42,
+        0.7,
+        0.52,
+        0,
+        {
+         "t": "BREATHE"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "dispatch_desk",
+     0,
+     0.1,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused",
+        "talk": true
+       },
+       {
+        "t": "m0",
+        "pose": "work",
+        "mood": "confused",
+        "talk": true
+       }
+      ],
+      "hat": "headset"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgai",
+   "desc": "his two paws in front of his face, seen with his own eyes, the couch behind, in the living room at night",
+   "props": [
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.8,
+        2.35,
+        0.86,
+        0.66,
+        0,
+        {
+         "of": "cactus"
+        }
+       ],
+       [
+        "frame",
+        0.72,
+        2.4,
+        0.7,
+        0.7,
+        0,
+        {
+         "of": "moon"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "two_paws",
+     0,
+     0.3,
+     0,
+     {
+      "y": 1.0,
+      "s": 0.4,
+      "gap": 0.36
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.02,
+      "d": 3.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgaj",
+   "desc": "close-up of him, he looks at the camera with his hands open and his phone on his shoulder, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#3f8f8a",
+      "w": 2.5
+     }
+    ],
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "confused",
+        "talk": true
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 3.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.06
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#26385e",
+   "floor": "#3a4258",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgak",
+   "desc": "the operator leans on the desk with her hand on her forehead, in a 911 call center at night",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.05,
+        2.42,
+        0.7,
+        0.52,
+        0,
+        {
+         "t": "STAY CALM"
+        }
+       ],
+       [
+        "neon",
+        0,
+        2.72,
+        0.95,
+        0.42,
+        0,
+        {
+         "t": "911"
+        }
+       ],
+       [
+        "poster",
+        1.05,
+        2.42,
+        0.7,
+        0.52,
+        0,
+        {
+         "t": "BREATHE"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "dispatch_desk",
+     0,
+     0.1,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "facepalm",
+        "mood": "bored"
+       },
+       {
+        "t": "m0",
+        "pose": "work",
+        "mood": "bored",
+        "talk": true
+       }
+      ],
+      "hat": "headset"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.87
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgal",
+   "desc": "he looks down at the floor very slowly, with his mouth open, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#3f8f8a",
+      "w": 2.5
+     }
+    ],
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.8,
+        2.35,
+        0.86,
+        0.66,
+        0,
+        {
+         "of": "cactus"
+        }
+       ],
+       [
+        "frame",
+        0.72,
+        2.4,
+        0.7,
+        0.7,
+        0,
+        {
+         "of": "moon"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0-.3",
+        "pose": "nod",
+        "mood": "shock"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "chip_floor",
+     0,
+     0.75,
+     0,
+     {
+      "w": 1.9,
+      "d": 0.8
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.05,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.32
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#7a4a5e",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgam",
+   "desc": "seen from above: forty nachos on the carpet with little eyes, all of them look up, on the living room carpet at night",
+   "props": [
+    [
+     "chip_floor",
+     0,
+     0,
+     0,
+     {
+      "w": 2.1,
+      "d": 2.6,
+      "n": 46,
+      "s": 0.23,
+      "hop": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 0.1,
+      "pitch": 1.25,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgan",
+   "desc": "close-up of him, he whispers into the phone with his hand in front of his mouth, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#3f8f8a",
+      "w": 2.5
+     }
+    ],
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "scared",
+        "prop": "smartphone",
+        "talk": true
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.15
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#26385e",
+   "floor": "#3a4258",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgao",
+   "desc": "the operator sits up straight, serious, with her hand on her headset, in a 911 call center at night",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.05,
+        2.42,
+        0.7,
+        0.52,
+        0,
+        {
+         "t": "STAY CALM"
+        }
+       ],
+       [
+        "neon",
+        0,
+        2.72,
+        0.95,
+        0.42,
+        0,
+        {
+         "t": "911"
+        }
+       ],
+       [
+        "poster",
+        1.05,
+        2.42,
+        0.7,
+        0.52,
+        0,
+        {
+         "t": "BREATHE"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "dispatch_desk",
+     0,
+     0.1,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "ears",
+        "mood": "shock"
+       },
+       {
+        "t": "m0",
+        "pose": "work",
+        "mood": "sad",
+        "talk": true
+       }
+      ],
+      "hat": "headset"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.51
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#7a4a5e",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgap",
+   "desc": "among the nachos on the floor there is one in two pieces with sad eyes, on the living room carpet at night",
+   "props": [
+    [
+     "chip_floor",
+     0,
+     -0.2,
+     0,
+     {
+      "w": 2.3,
+      "d": 1.3,
+      "n": 40,
+      "s": 0.2,
+      "hero": 0.42,
+      "tray": false
+     }
+    ],
+    [
+     "chip_kevin",
+     0,
+     0.1,
+     0,
+     {
+      "y": 0.44,
+      "s": 0.72,
+      "gap": [
+       [
+        0,
+        0.03
+       ],
+       [
+        "m0",
+        0.13
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 0.42,
+      "pitch": 0.22,
+      "d": 2.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.2,
+         "y": 0.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgaq",
+   "desc": "close-up of him with tears in his eyes and his hand out, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#3f8f8a",
+      "w": 2.5
+     }
+    ],
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "cry",
+        "talk": true
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 3.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.06
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#26385e",
+   "floor": "#3a4258",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgar",
+   "desc": "the operator hits a big red button, two red lights turn on the desk, in a 911 call center at night",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.05,
+        2.42,
+        0.7,
+        0.52,
+        0,
+        {
+         "t": "STAY CALM"
+        }
+       ],
+       [
+        "neon",
+        0,
+        2.72,
+        0.95,
+        0.42,
+        0,
+        {
+         "t": "911"
+        }
+       ],
+       [
+        "poster",
+        1.05,
+        2.42,
+        0.7,
+        0.52,
+        0,
+        {
+         "t": "BREATHE"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "dispatch_desk",
+     0,
+     0.1,
+     0,
+     {
+      "press": "m0-.1"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hammer",
+        "mood": "angry"
+       }
+      ],
+      "hat": "headset"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.87
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4a5068",
+   "floor": "#4a5068",
+   "sky": [
+    "#10163e",
+    "#3a3f78"
+   ],
+   "horizon": "#3a3f78",
+   "fore": false,
+   "name": "wgas",
+   "desc": "two police cars with their lights on race down the street at night, in a city street at night",
+   "props": [
+    [
+     "police_car",
+     -1.15,
+     -1.6,
+     0.12,
+     {}
+    ],
+    [
+     "police_car",
+     1.25,
+     -3.4,
+     0.12,
+     {}
+    ],
+    [
+     "cop_lights",
+     -1.1,
+     -1.0,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.94
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4a5068",
+   "floor": "#4a5068",
+   "sky": [
+    "#10163e",
+    "#3a3f78"
+   ],
+   "horizon": "#3a3f78",
+   "fore": false,
+   "name": "wgat",
+   "desc": "a fire truck crosses the street, in a city street at night",
+   "props": [
+    [
+     "fire_truck",
+     3.0,
+     -3.0,
+     0,
+     {
+      "hose": false,
+      "v": 3.2
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 7.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.48
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4a5068",
+   "floor": "#4a5068",
+   "sky": [
+    "#10163e",
+    "#3a3f78"
+   ],
+   "horizon": "#3a3f78",
+   "fore": false,
+   "name": "wgau",
+   "desc": "a helicopter in the sky with its light on, in a city street at night",
+   "props": [
+    [
+     "chopper",
+     0.2,
+     -3.6,
+     0.5,
+     {
+      "y": 2.0,
+      "s": 0.62
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 2.5,
+      "pitch": 0.04,
+      "d": 7.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgav",
+   "desc": "the door of the apartment flies off and a cop comes in with his arm up, in the living room at night",
+   "props": [
+    [
+     "burst_door",
+     0,
+     -1.9,
+     0,
+     {
+      "at": "m0-.1",
+      "sign": false,
+      "c": "#5a4a86",
+      "door": "#c8783a"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -1.35,
+     0,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "ready",
+        "mood": "angry"
+       },
+       {
+        "t": "m0+.35",
+        "pose": "point",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.04
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgaw",
+   "desc": "close-up of the cop, he points at the camera, in the living room at night",
+   "props": [
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     0,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 3.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.42
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgax",
+   "desc": "he points at the floor with a shaky finger and his lip trembling, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#3f8f8a",
+      "w": 2.5
+     }
+    ],
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.8,
+        2.35,
+        0.86,
+        0.66,
+        0,
+        {
+         "of": "cactus"
+        }
+       ],
+       [
+        "frame",
+        0.72,
+        2.4,
+        0.7,
+        0.7,
+        0,
+        {
+         "of": "moon"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.3,
+     -0.05,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "chip_kevin",
+     0.5,
+     0.55,
+     -0.1,
+     {
+      "y": 0.34,
+      "s": 0.5
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.05,
+      "pitch": 0.04,
+      "d": 4.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.05
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#7a4a5e",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgay",
+   "desc": "a beam of light on the broken nacho; the cop, the paramedic and the fireman look at it in silence, on the living room carpet at night",
+   "props": [
+    [
+     "spot_cone",
+     0,
+     -0.1,
+     0,
+     {
+      "w": 1.7,
+      "h": 3.6
+     }
+    ],
+    [
+     "chip_kevin",
+     0,
+     0.2,
+     0,
+     {
+      "y": 0.42,
+      "s": 0.62
+     }
+    ],
+    [
+     "actor",
+     -0.82,
+     -0.5,
+     0.4,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "nod",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.82,
+     -0.5,
+     -0.4,
+     {
+      "who": "doctor",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "nod",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -1.1,
+     0.1,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "nod",
+        "mood": "sad"
+       }
+      ],
+      "hat": "fire"
+     }
+    ],
+    [
+     "actor",
+     0.36,
+     -1.05,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "nod",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.04,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.04
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgaz",
+   "desc": "close-up of the cop, he salutes with a tear in his eye, in the living room at night",
+   "props": [
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     0,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad"
+       },
+       {
+        "t": "m0-.15",
+        "pose": "salute",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.33
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#7a4a5e",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgba",
+   "desc": "the paramedic kneels next to the broken nacho, the others stretch their necks, on the living room carpet at night",
+   "props": [
+    [
+     "chip_kevin",
+     -0.25,
+     0.42,
+     0.1,
+     {
+      "y": 0.4,
+      "s": 0.6
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     0,
+     -0.6,
+     {
+      "who": "doctor",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kneel",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.6,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.1,
+     -0.9,
+     0.0,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "ready",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 0.95,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#7a4a5e",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgbb",
+   "desc": "close-up: a tiny bandage lands on the nacho, the two halves come together and it smiles, on the living room carpet at night",
+   "props": [
+    [
+     "chip_floor",
+     0,
+     -0.9,
+     0,
+     {
+      "w": 2.3,
+      "d": 0.9,
+      "n": 22,
+      "s": 0.2,
+      "tray": false
+     }
+    ],
+    [
+     "chip_kevin",
+     0,
+     0,
+     0,
+     {
+      "y": 0.62,
+      "s": 1.0,
+      "band": "m0-.1"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 0.62,
+      "pitch": 0.08,
+      "d": 2.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgbc",
+   "desc": "everybody jumps and cheers in the living room, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#3f8f8a",
+      "w": 2.5
+     }
+    ],
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.05,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     -0.35,
+     0.3,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.85,
+     -0.35,
+     -0.3,
+     {
+      "who": "doctor",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "chip_kevin",
+     0,
+     0.65,
+     0,
+     {
+      "y": 0.32,
+      "s": 0.42,
+      "gap": 0,
+      "mood": 1,
+      "band": -9
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgbd",
+   "desc": "close-up of the cop, big tears, in the living room at night",
+   "props": [
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     0,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sore",
+        "mood": "cry"
+       },
+       {
+        "t": "m0",
+        "pose": "facepalm",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.24
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgbe",
+   "desc": "close-up of him, crying even more, in the living room at night",
+   "props": [
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cover",
+        "mood": "cry"
+       },
+       {
+        "t": "m0",
+        "pose": "clap",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.15
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgbf",
+   "desc": "the two of them hug, very tight, with their eyes closed, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#3f8f8a",
+      "w": 2.5
+     }
+    ],
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.8,
+        2.35,
+        0.86,
+        0.66,
+        0,
+        {
+         "of": "cactus"
+        }
+       ],
+       [
+        "frame",
+        0.72,
+        2.4,
+        0.7,
+        0.7,
+        0,
+        {
+         "of": "moon"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.3,
+     -0.05,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     -0.05,
+     -0.5,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.87
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgbg",
+   "desc": "close-up of the two of them still hugging with their eyes closed, in the living room at night",
+   "props": [
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.3,
+     -0.05,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     -0.05,
+     -0.5,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.24
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgbh",
+   "desc": "they let go and turn their heads at the same time with their eyes wide open, in the living room at night",
+   "props": [
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.4,
+     -0.05,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.4,
+     -0.05,
+     -0.2,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.51
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgbi",
+   "desc": "the fireman in the middle of the living room chews with his cheeks full, half a nacho with a bandage in his hand, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#3f8f8a",
+      "w": 2.5
+     }
+    ],
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.8,
+        2.35,
+        0.86,
+        0.66,
+        0,
+        {
+         "of": "cactus"
+        }
+       ],
+       [
+        "frame",
+        0.72,
+        2.4,
+        0.7,
+        0.7,
+        0,
+        {
+         "of": "moon"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.05,
+     0,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "nacho"
+       },
+       {
+        "t": "m0+.3",
+        "pose": "eat",
+        "mood": "neutral",
+        "prop": "nacho"
+       }
+      ],
+      "hat": "fire"
+     }
+    ],
+    [
+     "bandaid",
+     0.16,
+     0.36,
+     0.2,
+     {
+      "y": 1.22
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgbj",
+   "desc": "he picks up the phone again without looking away, dead serious, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#3f8f8a",
+      "w": 2.5
+     }
+    ],
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.8,
+        2.35,
+        0.86,
+        0.66,
+        0,
+        {
+         "of": "cactus"
+        }
+       ],
+       [
+        "frame",
+        0.72,
+        2.4,
+        0.7,
+        0.7,
+        0,
+        {
+         "of": "moon"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "angry",
+        "prop": "smartphone"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#26385e",
+   "floor": "#3a4258",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgbk",
+   "desc": "the operator again, she lets out a sigh, in a 911 call center at night",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.05,
+        2.42,
+        0.7,
+        0.52,
+        0,
+        {
+         "t": "STAY CALM"
+        }
+       ],
+       [
+        "neon",
+        0,
+        2.72,
+        0.95,
+        0.42,
+        0,
+        {
+         "t": "911"
+        }
+       ],
+       [
+        "poster",
+        1.05,
+        2.42,
+        0.7,
+        0.52,
+        0,
+        {
+         "t": "BREATHE"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "dispatch_desk",
+     0,
+     0.1,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "work",
+        "mood": "bored",
+        "talk": true
+       }
+      ],
+      "hat": "headset"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a4a86",
+   "floor": "#8a5f42",
+   "windows": false,
+   "stage": false,
+   "life": false,
+   "name": "wgbl",
+   "desc": "very close on his face, he looks at the camera with narrow eyes and the phone at his ear, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#3f8f8a",
+      "w": 2.5
+     }
+    ],
+    [
+     "lamp",
+     -1.8,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "angry",
+        "prop": "smartphone",
+        "talk": true
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 3.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.97
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8b93a6",
+   "floor": "#8b93a6",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "name": "whaa",
+   "desc": "he runs down the street in a panic, his ex runs after him with a wedding veil and a bouquet, in love, in a street with houses on a sunny day",
+   "props": [
+    [
+     "actor",
+     -0.42,
+     0.3,
+     0.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.48,
+     -0.75,
+     -0.05,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "love",
+        "prop": "bouquet"
+       }
+      ],
+      "hat": "veil"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.86
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8b93a6",
+   "floor": "#8b93a6",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "name": "whab",
+   "desc": "a metal trash can on the sidewalk, he jumps in head first and his feet stay outside kicking, in a street with houses on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0,
+     0,
+     0,
+     {
+      "low": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.05,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "jump",
+        "mood": "scared"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "hide",
+        "mood": "scared"
+       }
+      ],
+      "legs": false
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.96
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8b93a6",
+   "floor": "#8b93a6",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "name": "whac",
+   "desc": "his ex lifts the lid of the can, his scared head comes out, in a street with houses on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0.1,
+     0.1,
+     0,
+     {
+      "low": 1
+     }
+    ],
+    [
+     "actor",
+     0.1,
+     0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "shock"
+       }
+      ],
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     -0.1,
+     0.6,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "love",
+        "talk": true
+       }
+      ],
+      "hat": "veil"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8b93a6",
+   "floor": "#8b93a6",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "name": "whad",
+   "desc": "she kicks the can, it shakes with him inside, in a street with houses on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0.35,
+     0.1,
+     0,
+     {
+      "low": 1,
+      "dent": [
+       "m0-.05",
+       "m0+.15"
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.35,
+     0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "scared"
+       }
+      ],
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "actor",
+     -0.58,
+     0,
+     0.9,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kick",
+        "mood": "evil"
+       }
+      ],
+      "hat": "veil"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#e6f6ff"
+   ],
+   "horizon": "#e6f6ff",
+   "fore": false,
+   "stage": false,
+   "turf": false,
+   "name": "whae",
+   "desc": "the can rolls down a very steep hill with him inside, his head spins and his eyes are spirals, on a steep hill outside",
+   "props": [
+    [
+     "hill_road",
+     0,
+     0,
+     0,
+     {
+      "y0": 1.75,
+      "x0": -2.6,
+      "x1": 3.0,
+      "roll": [
+       0,
+       1.9
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.9,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 3.0,
+      "pitch": 0.17,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        0,
+        {
+         "x": -0.9
+        }
+       ],
+       [
+        1.6,
+        {
+         "x": 0.9,
+         "y": 2.45
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3a4a6a",
+   "floor": "#4a3f3a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "whaf",
+   "desc": "from below: a saw cuts two holes in the bottom of the can, sparks fly and two raccoon feet come out, inside a metal trash can",
+   "props": [
+    [
+     "can_bottom",
+     0,
+     0,
+     0,
+     {
+      "y": 1.3,
+      "cut": [
+       0.05,
+       1.5
+      ],
+      "legs": "m0+.5"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.0,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8b93a6",
+   "floor": "#8b93a6",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "name": "whag",
+   "desc": "the can walks away on two legs, he looks over the rim very proud, in a street with houses on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -1.5,
+     -0.3,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "hat": "veil"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.41
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8b93a6",
+   "floor": "#8b93a6",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "name": "whah",
+   "desc": "close-up of his two feet under the can; she points at them, in a street with houses on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0.3,
+     0.1,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.3,
+     0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sneak",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.52,
+     -0.15,
+     0.5,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "evil"
+       }
+      ],
+      "hat": "veil"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.1,
+     -0.1,
+     {
+      "focus": true,
+      "y": 0.85,
+      "pitch": 0.1,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5,
+         "y": 0.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "whai",
+   "desc": "a steel skirt falls around the can with a clang and covers his legs, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0,
+     0,
+     0,
+     {
+      "skirt": [
+       [
+        "m0-.12",
+        0
+       ],
+       [
+        "m0+.12",
+        1
+       ]
+      ],
+      "dent": [
+       "m0+.12"
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 0.95,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "whaj",
+   "desc": "four wheels pop out under the skirt, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0,
+     0,
+     0,
+     {
+      "skirt": 1,
+      "wheels": [
+       [
+        "m0-.15",
+        0
+       ],
+       [
+        "m0+.05",
+        1
+       ]
+      ],
+      "drive": 1.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     -0.3,
+     {
+      "focus": true,
+      "y": 0.8,
+      "pitch": 0.1,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.8,
+         "y": 0.72
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3a4a6a",
+   "floor": "#4a3f3a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "whak",
+   "desc": "inside the skirt, cut open: two raccoon feet pedal, a chain turns the wheel, inside a metal trash can",
+   "props": [
+    [
+     "pedal_cut",
+     0,
+     0,
+     0,
+     {
+      "y": 1.25
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.32,
+      "pitch": 0.0,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c9c2b4",
+   "floor": "#c9c2b4",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "stage": false,
+   "name": "whal",
+   "desc": "a very tall stone staircase, the can with wheels stops at the bottom, tiny, in front of a long stone staircase outside",
+   "props": [
+    [
+     "big_steps",
+     0,
+     -0.9,
+     0,
+     {
+      "n": 10
+     }
+    ],
+    [
+     "trash_tank",
+     0,
+     0.35,
+     3.14,
+     {
+      "skirt": 1,
+      "wheels": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.35,
+     3.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.1,
+      "d": 8.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.6,
+         "y": 1.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c9c2b4",
+   "floor": "#c9c2b4",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "stage": false,
+   "name": "wham",
+   "desc": "the can bumps into the first step, once, twice, in front of a long stone staircase outside",
+   "props": [
+    [
+     "big_steps",
+     0,
+     -0.95,
+     0,
+     {
+      "n": 10
+     }
+    ],
+    [
+     "trash_tank",
+     0,
+     0.1,
+     0.5,
+     {
+      "dent": [
+       0.1,
+       "m0",
+       "m0+.35"
+      ],
+      "drive": 2.5,
+      "skirt": 1,
+      "wheels": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.1,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "bored"
+       }
+      ],
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.05,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "whan",
+   "desc": "two tank tracks wrap around the wheels and start to turn, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0,
+     0,
+     -0.5,
+     {
+      "skirt": [
+       [
+        0,
+        1
+       ],
+       [
+        "m0-.1",
+        1
+       ],
+       [
+        "m0+.1",
+        0
+       ]
+      ],
+      "wheels": [
+       [
+        0,
+        1
+       ],
+       [
+        "m0-.1",
+        1
+       ],
+       [
+        "m0",
+        0
+       ]
+      ],
+      "tracks": [
+       [
+        "m0-.1",
+        0
+       ],
+       [
+        "m0+.15",
+        1
+       ]
+      ],
+      "drive": 2.0
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     -0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "evil"
+       }
+      ],
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 0.72,
+      "pitch": 0.12,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c9c2b4",
+   "floor": "#c9c2b4",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "stage": false,
+   "name": "whao",
+   "desc": "his ex at the top of the staircase with a bowling ball over her head, heart eyes, in front of a long stone staircase outside",
+   "props": [
+    [
+     "big_steps",
+     0,
+     0.3,
+     0,
+     {
+      "n": 10
+     }
+    ],
+    [
+     "actor",
+     0,
+     -3.6,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "love",
+        "prop": "bowling_ball"
+       }
+      ],
+      "hat": "veil",
+      "y": 2.0
+     }
+    ],
+    [
+     "plano",
+     0,
+     -3.4,
+     0,
+     {
+      "focus": true,
+      "y": 2.55,
+      "pitch": -0.12,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.4,
+         "y": 2.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c9c2b4",
+   "floor": "#c9c2b4",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "stage": false,
+   "name": "whap",
+   "desc": "three bowling balls come down the stairs and hit the can: bonk, bonk, in front of a long stone staircase outside",
+   "props": [
+    [
+     "big_steps",
+     0,
+     -1.6,
+     0,
+     {
+      "n": 10
+     }
+    ],
+    [
+     "bowling_rain",
+     0,
+     0,
+     0,
+     {
+      "at": [
+       "m0-.45",
+       "m0-.1",
+       "m0+.25"
+      ],
+      "from": [
+       0,
+       2.7,
+       -3.4
+      ],
+      "to": [
+       0,
+       0.85,
+       0.35
+      ]
+     }
+    ],
+    [
+     "trash_tank",
+     0,
+     0,
+     0,
+     {
+      "tracks": 1,
+      "dent": [
+       "m0-.03",
+       "m0+.32",
+       "m0+.67"
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cover",
+        "mood": "scared"
+       }
+      ],
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "whaq",
+   "desc": "steel plates land on the front and the sides of the tank, with their bolts, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0,
+     0,
+     -0.45,
+     {
+      "tracks": 1,
+      "armor": [
+       [
+        "m0-.1",
+        0
+       ],
+       [
+        "m0+.12",
+        1
+       ]
+      ],
+      "dent": [
+       "m0+.12"
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     -0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       }
+      ],
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 0.78,
+      "pitch": 0.1,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "whar",
+   "desc": "close-up: the front plate leans back, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0,
+     0,
+     -0.35,
+     {
+      "tracks": 1,
+      "armor": 1,
+      "tilt": [
+       [
+        "m0-.15",
+        0
+       ],
+       [
+        "m0+.2",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "nod",
+        "mood": "evil"
+       }
+      ],
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 0.7,
+      "pitch": 0.08,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c9c2b4",
+   "floor": "#c9c2b4",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "stage": false,
+   "name": "whas",
+   "desc": "the bowling balls hit the tilted steel and fly away to both sides, he doesn't even blink, in front of a long stone staircase outside",
+   "props": [
+    [
+     "big_steps",
+     0,
+     -1.6,
+     0,
+     {
+      "n": 10
+     }
+    ],
+    [
+     "bowling_rain",
+     0,
+     0,
+     0,
+     {
+      "at": [
+       "m0-.5",
+       "m0-.2",
+       "m0+.1",
+       "m0+.4"
+      ],
+      "bounce": 1,
+      "from": [
+       0,
+       2.7,
+       -3.4
+      ],
+      "to": [
+       0,
+       0.8,
+       0.95
+      ]
+     }
+    ],
+    [
+     "trash_tank",
+     0,
+     0,
+     0,
+     {
+      "tracks": 1,
+      "armor": 1,
+      "tilt": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "evil"
+       }
+      ],
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "what",
+   "desc": "a bucket of pink paint turns over on top of him, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "paint_dump",
+     0,
+     0,
+     0,
+     {
+      "h": 2.75,
+      "y1": 1.5,
+      "at": "m0-.15"
+     }
+    ],
+    [
+     "trash_tank",
+     0,
+     0,
+     -0.3,
+     {
+      "paint": [
+       [
+        "m0+.05",
+        0
+       ],
+       [
+        "m0+.5",
+        1
+       ]
+      ],
+      "tracks": 1,
+      "armor": 1,
+      "tilt": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "cover",
+        "mood": "shock"
+       }
+      ],
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -1.1,
+     -0.4,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "laugh",
+        "mood": "evil"
+       }
+      ],
+      "hat": "veil"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#12141c",
+   "floor": "#0e0f16",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "whau",
+   "desc": "everything is black, only his two eyes blink, in the dark inside a metal trash can",
+   "props": [
+    [
+     "glow_eyes",
+     0,
+     0,
+     0,
+     {
+      "y": 1.35,
+      "r": 0.13,
+      "gap": 0.2,
+      "c": "#8a5a34",
+      "lid": "#12141c"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.0,
+      "d": 3.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "whav",
+   "desc": "he holds a metal pipe in one hand and a mirror in the other, with pink paint on his head, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0,
+     0,
+     -0.3,
+     {
+      "paint": 1,
+      "tracks": 1,
+      "armor": 1,
+      "tilt": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "happy"
+       }
+      ],
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "steel_pipe",
+     -0.44,
+     0.55,
+     0,
+     {
+      "y": 1.28
+     }
+    ],
+    [
+     "hand_mirror",
+     0.42,
+     0.55,
+     0,
+     {
+      "y": 1.32,
+      "rz": 0.1
+     }
+    ],
+    [
+     "hand_mirror",
+     0.72,
+     0.45,
+     0,
+     {
+      "y": 1.2,
+      "rz": -0.35
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.41
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "whaw",
+   "desc": "the periscope comes up from the can, an eye looks left and right through the glass, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0,
+     0,
+     -0.2,
+     {
+      "paint": 1,
+      "scope": [
+       [
+        "m0-.1",
+        0
+       ],
+       [
+        "m0+.25",
+        1
+       ]
+      ],
+      "peek": 1,
+      "tracks": 1,
+      "armor": 1,
+      "tilt": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "nod",
+        "mood": "evil"
+       }
+      ],
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3,
+         "y": 1.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "whax",
+   "desc": "she walks on tiptoe behind the tank with a net over her head, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0.25,
+     0.35,
+     0,
+     {
+      "tracks": 1,
+      "armor": 1,
+      "tilt": 1,
+      "scope": 1,
+      "paint": 1
+     }
+    ],
+    [
+     "actor",
+     0.25,
+     0.35,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     -0.5,
+     0.3,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sneak",
+        "mood": "evil",
+        "prop": "catch_net"
+       }
+      ],
+      "hat": "veil"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.95
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "whay",
+   "desc": "close-up: a golden gear on top of the tank, and the closed can falls on it: clank, it fits, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0,
+     0,
+     -0.35,
+     {
+      "ring": 1,
+      "lift": [
+       [
+        "m0-.25",
+        1.35
+       ],
+       [
+        "m0+.1",
+        0.46
+       ]
+      ],
+      "lid": 1,
+      "closed": 1,
+      "dent": [
+       "m0+.1"
+      ],
+      "tracks": 1,
+      "armor": 1,
+      "tilt": 1,
+      "scope": 1,
+      "paint": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.14,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0+.1",
+        {
+         "d": 3.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "whaz",
+   "desc": "the top of the tank turns around by itself with him inside, and stops face to face with her: she freezes, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0.28,
+     0.2,
+     0,
+     {
+      "spin": [
+       [
+        "m0-.45",
+        0
+       ],
+       [
+        "m0+.1",
+        -0.9
+       ]
+      ],
+      "tracks": 1,
+      "armor": 1,
+      "tilt": 1,
+      "scope": 1,
+      "paint": 1,
+      "ring": 1,
+      "lift": 0.46
+     }
+    ],
+    [
+     "actor",
+     0.28,
+     0.2,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "evil"
+       },
+       {
+        "t": "m0-.45",
+        "pose": "spin",
+        "mood": "evil"
+       },
+       {
+        "t": "m0+.1",
+        "pose": "point",
+        "mood": "evil"
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.46
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     -0.1,
+     0.55,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sneak",
+        "mood": "evil"
+       },
+       {
+        "t": "m0+.15",
+        "pose": "hands_up",
+        "mood": "shock"
+       }
+      ],
+      "hat": "veil"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.04,
+      "d": 5.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.31
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "whba",
+   "desc": "close-up of the tracks turning, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0,
+     0,
+     -0.75,
+     {
+      "drive": 1.4,
+      "tracks": 1,
+      "armor": 1,
+      "tilt": 1,
+      "scope": 1,
+      "paint": 1,
+      "ring": 1,
+      "lift": 0.46
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0.3,
+     0,
+     {
+      "focus": true,
+      "y": 0.42,
+      "pitch": 0.06,
+      "d": 2.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "whbb",
+   "desc": "close-up of the tilted steel with its bolts, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0,
+     0,
+     -0.55,
+     {
+      "tracks": 1,
+      "armor": 1,
+      "tilt": 1,
+      "scope": 1,
+      "paint": 1,
+      "ring": 1,
+      "lift": 0.46
+     }
+    ],
+    [
+     "plano",
+     -0.05,
+     0.4,
+     0,
+     {
+      "focus": true,
+      "y": 0.72,
+      "pitch": 0.04,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "whbc",
+   "desc": "close-up of the can turning on its gear with him inside, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0,
+     0,
+     -0.2,
+     {
+      "spin": [
+       [
+        0,
+        0
+       ],
+       [
+        "m0+.9",
+        1.0
+       ]
+      ],
+      "tracks": 1,
+      "armor": 1,
+      "tilt": 1,
+      "scope": 1,
+      "paint": 1,
+      "ring": 1,
+      "lift": 0.46
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "spin",
+        "mood": "confused"
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.46
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.08,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "whbd",
+   "desc": "close-up of him, he looks at the camera and smiles very slowly, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0,
+     0,
+     -0.1,
+     {
+      "tracks": 1,
+      "armor": 1,
+      "tilt": 1,
+      "scope": 1,
+      "paint": 1,
+      "ring": 1,
+      "lift": 0.46
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "evil"
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.46
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.85,
+      "pitch": 0.04,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.24
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "whbe",
+   "desc": "a cannon screws into the front of the can, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0,
+     0,
+     -0.75,
+     {
+      "gun": [
+       [
+        "m0-.15",
+        0
+       ],
+       [
+        "m0+.25",
+        1
+       ]
+      ],
+      "dent": [
+       "m0+.25"
+      ],
+      "tracks": 1,
+      "armor": 1,
+      "tilt": 1,
+      "scope": 1,
+      "paint": 1,
+      "ring": 1,
+      "lift": 0.46
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     -0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "evil"
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.46
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.08,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#ff9a4a",
+    "#ffe6a8"
+   ],
+   "horizon": "#ffe6a8",
+   "fore": false,
+   "name": "whbf",
+   "desc": "the whole tank at sunset with a green flag with a paw on it, he salutes with one hand, on a front lawn at sunset",
+   "props": [
+    [
+     "trash_tank",
+     0,
+     0,
+     -0.62,
+     {
+      "drive": 0.8,
+      "tracks": 1,
+      "armor": 1,
+      "tilt": 1,
+      "scope": 1,
+      "paint": 1,
+      "ring": 1,
+      "lift": 0.46,
+      "gun": 1,
+      "flag": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     -0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "salute",
+        "mood": "angry"
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.46
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.0,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "whbg",
+   "desc": "his ex inside a fort made of colored pillows with a sheet for a roof and a flag with a heart, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "pillow_fort",
+     0,
+     0.1,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shake_head",
+        "mood": "angry"
+       }
+      ],
+      "hat": "veil"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.94
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "whbh",
+   "desc": "close-up of the cannon, it goes up a little; he closes one eye, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0,
+     -0.2,
+     -0.45,
+     {
+      "tracks": 1,
+      "armor": 1,
+      "tilt": 1,
+      "scope": 1,
+      "paint": 1,
+      "ring": 1,
+      "lift": 0.46,
+      "gun": 1,
+      "flag": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     -0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "evil"
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.46
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.06,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "whbi",
+   "desc": "seen from behind the tank: the cannon fires and the pillow fort blows up in front of him, feathers everywhere, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "pillow_fort",
+     -0.5,
+     -2.3,
+     0,
+     {
+      "boom": "m0+.1"
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -2.7,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "shock"
+       }
+      ],
+      "hat": "veil"
+     }
+    ],
+    [
+     "trash_tank",
+     0.55,
+     0.7,
+     3.45,
+     {
+      "fire": "m0-.04",
+      "tracks": 1,
+      "armor": 1,
+      "tilt": 1,
+      "scope": 1,
+      "paint": 1,
+      "ring": 1,
+      "lift": 0.46,
+      "gun": 1,
+      "flag": 1
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     0.7,
+     3.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "angry"
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.46
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.1,
+      "d": 7.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "whbj",
+   "desc": "feathers fall on the lawn, she looks left and right with her veil crooked, on the front lawn of a house on a sunny day",
+   "props": [
+    [
+     "pillow_fort",
+     0,
+     0.1,
+     0,
+     {
+      "boom": -0.35
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "scared"
+       }
+      ],
+      "hat": "veil"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.32
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8b93a6",
+   "floor": "#8b93a6",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "name": "whbk",
+   "desc": "she is inside a trash can, only her eyes and her veil show over the rim, in a street with houses on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0,
+     0,
+     0,
+     {
+      "low": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hide",
+        "mood": "scared"
+       }
+      ],
+      "hat": "veil",
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8b93a6",
+   "floor": "#8b93a6",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "name": "whbl",
+   "desc": "he looks at the can with her inside, then he turns his head to the steep street on the other side, and smiles at the camera, in a street with houses on a sunny day",
+   "props": [
+    [
+     "trash_tank",
+     0.5,
+     -0.1,
+     0,
+     {
+      "low": 1
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.1,
+     -0.1,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hide",
+        "mood": "scared"
+       }
+      ],
+      "hat": "veil",
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     0.1,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "evil"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#e6f6ff"
+   ],
+   "horizon": "#e6f6ff",
+   "fore": false,
+   "stage": false,
+   "turf": false,
+   "name": "whbm",
+   "desc": "the can rolls down the hill with her inside, her head spins with the bow and the spiral eyes, on a steep hill outside",
+   "props": [
+    [
+     "hill_road",
+     0,
+     0,
+     0,
+     {
+      "y0": 1.75,
+      "x0": -2.6,
+      "x1": 3.6,
+      "roll": [
+       0,
+       2.9
+      ],
+      "who": "ex"
+     }
+    ],
+    [
+     "plano",
+     -0.9,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 3.0,
+      "pitch": 0.17,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        0,
+        {
+         "x": -0.9
+        }
+       ],
+       [
+        2.4,
+        {
+         "x": 1.2,
+         "y": 2.35
+        }
+       ]
+      ]
+     }
+    ]
+   ]
   }
  ]
 }

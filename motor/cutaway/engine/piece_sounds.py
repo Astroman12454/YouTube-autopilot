@@ -720,8 +720,88 @@ def _cat(o: dict) -> list[Cue]:
     return [("scrape", t0, 0.16, t0 + 0.32), ({"tv": "crash", "vase": "glass", "glass": "glass"}.get(of, "wood_crash"), tf, 0.6)]
 
 
+def _keyed(v, lo: float = 0.5) -> float | None:
+    """Segundo en que una opción por tramos (`[[t, v], …]` = Pieces24.key) pasa de `lo` hacia arriba; None si no cambia en el plano."""
+    if not isinstance(v, list) or not v or not isinstance(v[0], list):
+        return None
+    for (t0, a), (t1, b) in zip(v, v[1:]):
+        if float(a) < lo <= float(b):
+            return max(0.0, float(t1))
+    return None
+
+
+def _times(v) -> list[float]:
+    return [float(x) for x in (v if isinstance(v, list) else [v]) if isinstance(x, (int, float)) and not isinstance(x, bool)]
+
+
+def replicas_1ene(kind: str, o: dict, dur: float) -> list[Cue] | None:
+    """Piezas de Pieces38.ts (réplicas de virales, 1-1-2027): la manta, el bolso, el 911 y el cubo que acaba en tanque."""
+    g = o.get
+    if kind == "trash_tank":
+        out: list[Cue] = [("clang", t, 0.5) for t in _times(g("dent") or [])]
+        for name, snd, v in (("wheels", "pop", 0.34), ("tracks", "clatter", 0.42), ("tilt", "creak", 0.36), ("scope", "whistle_up", 0.3), ("paint", "splash", 0.34), ("gun", "clunk", 0.45)):
+            t = _keyed(g(name))
+            if t is not None:
+                out.append((snd, t, v))
+        if g("fire") is not None:
+            out += [("crash", float(g("fire")), 0.62), ("quake", float(g("fire")) + 0.02, 0.5)]
+        if isinstance(g("spin"), list):
+            out.append(("creak", max(0.0, float(g("spin")[0][0])), 0.34))
+        if g("drive") and not out:
+            out.append(("diesel", 0.0, 0.3, None))
+        elif g("drive"):
+            out.append(("diesel", 0.0, 0.18, None))
+        return out
+    if kind == "hill_road":
+        r = g("roll") or [0, 2.4]; a = max(0.0, float(r[0])); return [("roll_hard", a, 0.36, min(dur, a + float(r[1])))] + [("clang", a + 0.35 * i, 0.16) for i in range(1, 5) if a + 0.35 * i < min(dur, a + float(r[1])) - 0.1]
+    if kind == "can_bottom":
+        c = g("cut") or [0, 1.2]; a = max(0.0, float(c[0])); return [("saw", a, 0.42), ("saw", a + float(c[1]) / 2, 0.42)] + ([("pop", float(g("legs")), 0.4)] if g("legs") is not None else [])
+    if kind == "pedal_cut":
+        return [("rattle", 0.0, 0.34, None)]
+    if kind == "bowling_rain":
+        T = float(g("T", 0.42)); return [c for i, t in enumerate(_times(g("at") or [0])) for c in ((("clang", t + T, 0.46), ("whoosh", t + T + 0.05, 0.24)) if g("bounce") else (("clunk", t + T, 0.5),))]
+    if kind == "paint_dump":
+        t = float(g("at", 0)); return [("creak", max(0.0, t - 0.1), 0.24), ("splash", t + 0.22, 0.5)]
+    if kind == "pillow_fort":
+        return [("crash", max(0.0, float(g("boom"))), 0.4), ("flop", max(0.0, float(g("boom"))) + 0.18, 0.4)] if g("boom") is not None and float(g("boom")) >= 0 else []
+    if kind == "share_blanket":
+        return [("fly", float(t), 0.24) for t in [_keyed(g("x0")), _keyed(g("x1"))] if t is not None] + [("fly", t, 0.3) for t in _times(g("pull") or [])]
+    if kind == "burrito_wrap":
+        return [("crumple", 0.05, 0.3)]
+    if kind == "blanket_cape":
+        return [("whoosh", 0.02, 0.24)]
+    if kind == "blanket_pie":
+        return [("rip", float(g("cut")) if isinstance(g("cut"), (int, float)) else 0.1, 0.24)]
+    if kind == "white_flag":
+        return [("pop", max(0.0, float(g("at", 0))), 0.3)]
+    if kind == "season_sign":
+        return [("clunk", max(0.0, float(g("at", 0))), 0.3)]
+    if kind == "frost_bit":
+        return [("sparkle", 0.05, 0.16)]
+    if kind == "pop_out":
+        return [("pop", t, 0.42) for t in _times(g("at", 0))]
+    if kind == "purse_inside":
+        return [("sparkle", 0.05, 0.2), ("belt", 0.0, 0.2, None)]
+    if kind == "mega_umbrella":
+        t = _keyed(g("open")); return [("whoosh", t, 0.4), ("flop", t + 0.1, 0.34)] if t is not None else []
+    if kind == "loose_plug":
+        return [("zap", 0.06, 0.2)]
+    if kind == "cab_meter":
+        return [("beep2", round(0.12 + 0.26 * i, 2), 0.16) for i in range(int(max(0.0, dur - 0.1) / 0.26))]
+    if kind == "chip_floor":
+        return [("crunch", 0.04, 0.34)] if int(g("n", 9)) > 3 else []
+    if kind == "chip_kevin":
+        return [("crunch", float(g("bite")), 0.5)] if isinstance(g("bite"), (int, float)) and not isinstance(g("bite"), bool) and float(g("bite")) > 0 else []
+    if kind == "dispatch_desk":
+        return [("typing", 0.1, 0.24)] + [("beep2", t, 0.3) for t in _times(g("press") or [])]
+    return None
+
+
 def cues(kind: str, o: dict, dur: float) -> list[Cue]:
     """[(sonido, segundo, volumen[, hasta])] de una pieza del kit en un plano de `dur` segundos."""
+    mine = replicas_1ene(kind, o, dur)
+    if mine is not None:
+        return [c for c in mine if c[1] < dur - 0.04]
     g = o.get
     if kind == "screw_row":
         return [] if g("still") else [("clink", float(g("t0", 0.1)) + 0.2 + 0.075 * i, 0.3 if int(g("n", 9)) > 1 else 0.5) for i in range(int(g("n", 9)))]

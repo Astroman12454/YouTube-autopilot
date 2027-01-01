@@ -72,7 +72,7 @@ def _api(path: str, params: dict, tok: str) -> dict:
     return json.loads(b)
 
 
-def rank(items: list[dict], now: dt.datetime, min_views: int, known: set[str]) -> list[dict]:
+def rank(items: list[dict], now: dt.datetime, min_views: int, known: set[str], max_s: int = MAX_S) -> list[dict]:
     """Shorts (≤ 3 min) con ≥ min_views, nunca analizados, ordenados por visitas al día."""
     out = []
     for it in items:
@@ -84,7 +84,7 @@ def rank(items: list[dict], now: dt.datetime, min_views: int, known: set[str]) -
         pub = dt.datetime.fromisoformat(it["snippet"]["publishedAt"].replace("Z", "+00:00"))
         days = max(1.0, (now - pub).total_seconds() / 86400)
         title = it["snippet"]["title"].lower()
-        if secs > MAX_S or views < min_views or not english(it["snippet"]) or any(w in title for w in IP_WORDS):
+        if secs > max_s or views < min_views or not english(it["snippet"]) or any(w in title for w in IP_WORDS):
             continue
         out.append({"id": vid, "title": it["snippet"]["title"], "channel": it["snippet"].get("channelTitle", ""), "views": views,
                     "per_day": round(views / days), "seconds": secs, "url": f"https://www.youtube.com/shorts/{vid}"})
@@ -99,7 +99,7 @@ def rank(items: list[dict], now: dt.datetime, min_views: int, known: set[str]) -
     return best
 
 
-def find(n: int, days: int, min_views: int, queries: list[str] | None = None) -> list[dict]:
+def find(n: int, days: int, min_views: int, queries: list[str] | None = None, max_s: int = MAX_S) -> list[dict]:
     sys.path.insert(0, str(ROOT / "publisher"))
     import youtube_upload as yu
     tok = yu.access_token()
@@ -114,7 +114,7 @@ def find(n: int, days: int, min_views: int, queries: list[str] | None = None) ->
     items = []
     for i in range(0, len(ids), 50):
         items += _api("videos", {"part": "snippet,contentDetails,statistics", "id": ",".join(ids[i:i + 50])}, tok).get("items", [])
-    return rank(items, now, min_views, _known_urls())[:n]
+    return rank(items, now, min_views, _known_urls(), max_s)[:n]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -124,8 +124,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--min-views", type=int, default=1_000_000)
     ap.add_argument("--queries", default="", help="búsquedas propias separadas por | (25-12-2026: buscar referencias de un tema del día)")
     ap.add_argument("--dry", action="store_true", help="solo listar, sin analizar")
+    ap.add_argument("--max-s", type=int, default=MAX_S, help="duración máxima en segundos")
     a = ap.parse_args(argv)
-    picks = find(a.n, a.days, a.min_views, [q.strip() for q in a.queries.split("|") if q.strip()])
+    picks = find(a.n, a.days, a.min_views, [q.strip() for q in a.queries.split("|") if q.strip()], a.max_s)
     today = dt.date.today().isoformat()
     lines = [f"# Virales de la semana · {today}", "",
              "_Buscados por GitHub (API de YouTube) y analizados plano a plano por Gemini. Para recrear uno: `\"viral_ref\"` con su ficha._", "",
@@ -139,7 +140,7 @@ def main(argv: list[str] | None = None) -> int:
             except Exception as ex:   # noqa: BLE001 — uno que falle no para los demás
                 ficha = f"(no se pudo analizar: {str(ex)[:120]})"
         lines.append(f"| [{x['title'][:60]}]({x['url']}) | {x['channel'][:30]} | {x['views']:,} | {x['per_day']:,} | {x['seconds']} s | {ficha} |")
-        print(x["url"], x["views"], x["per_day"], ficha)
+        print(x["url"], x["views"], x["per_day"], f"{x['seconds']}s", x["channel"][:24], "|", x["title"][:90], "|", ficha)
     if not a.dry:
         OUT.mkdir(parents=True, exist_ok=True)
         (OUT / f"semana-{today}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
