@@ -13,7 +13,8 @@ import { asSpill, spillKind } from "./Spills";
 import { padPiece } from "./CineSet";
 import { BEAT, when } from "./Beat";
 import { axisX, lookFrom, seen, VIEW } from "./View";
-import { stage, turnCamera } from "./Stage";
+import { hourOf, stage, turnCamera } from "./Stage";
+import { RIDE, rideSeat, rideShell } from "./Cabin";
 import { dressGround } from "./Turf";
 import { pinChest } from "./Worn";
 import placesData from "./kit_places.json";
@@ -227,13 +228,28 @@ const tuckArms = (k: O, near: (q: O) => boolean) => { let who: O[] | null = null
 /** La cama vista desde arriba (`bed_top`): ni techo ni lámparas, que salían por encima del cabecero (30-12-2026). */
 const above = (p: KitPlace) => p.props.some((q) => q[0] === "bed_top");
 const HOME_CEIL = /living ?room|bedroom|kitchen|\bden\b|hotel room|nursery|dining room|front door|apartment|foyer|\bhome\b/i, NOT_HOME = /basement|garage|attic|warehouse|restaurant|bakery|office|school|nightclub|aisle|church|911|server|submarine|\bboat\b|\bbus\b|\bvan\b/i;
+/** Quien va sentado dentro de un coche, con el coche detrás (Cabin.ts). Si en otro plano de ese mismo coche el guion cuelga algo en la pared («BOMB SQUAD»), en ninguno. */
+function rideIn(k: O, p: KitPlace): void {
+  const z = rideSeat(p); if (z === null || !k.s || KIT_PLACES.some((q) => q !== p && q.indoor && roomOf(q) === roomOf(p) && rideSeat(q) === null && RIDE.test(q.desc ?? ""))) return;
+  const t = p.desc ?? "", g = k.group(0, 0, z); Object.assign(g.userData, { pieza: "fondo", fondo: true, decor: true, air: true }); rideShell(k, g, { wall: hex(p.wall, 0x5a5f70), hour: hourOf(p), scene: sceneOf(`${p.name} ${t}`, ""), seed: Math.abs(hex(p.wall, 0) * 7 + hex(p.floor, 0)) % 97, still: /parked|stopped|pulled over|waiting/i.test(t), police: /police|cop/i.test(t) });
+}
+/** VENTANAS ALTAS de la habitación (1-1-2027): con el techo a cuatro metros, por encima de la ventana y de las cabezas quedaba la pared lisa. Llegan a 2,87 m con el mismo alféizar si en ningún plano de esa habitación, en esa historia, hay
+ *  un cuadro, un cartel o un mueble donde irían: todas altas o todas como estaban. */
+const WIN = { low: 0.97, top: 2.27, high: 2.87 }, TALLS = new Map<string, boolean>(), roomOf = (p: KitPlace) => `${p.name.slice(0, 2)}|${p.wall}|${p.floor}`;
+const unitsAt = (p: KitPlace, z0: number) => p.props.filter(([kind, x, z]) => z < z0 + 0.9 && Math.abs(x) < 3.2 && !(has("cel_look") && UNDER_SILL.test(kind))).map(([, x]) => x);
+const windowsAt = (units: number[], v: number) => [-1, 1].flatMap((sd) => { const x = [v, ...(has("cel_look") && v < 1.6 ? [1.6] : []), 1.9].map((q) => q * sd).find((q) => !units.some((w) => Math.abs(w - q) < 1.1)); return x === undefined ? [] : [x]; });
+function tallWindows(p: KitPlace): boolean {
+  const shot = (q: KitPlace) => q.props.some((w) => w[0] === "plano"); if (!has("clean_frame") || !shot(p) || p.deep || p.size === "arena" || (p.ceilH ?? 4) < 3.4) return false;
+  const busy = (q: KitPlace) => !!q.sign || windowsAt(unitsAt(q, -3.2), 1.28).some((x) => q.props.some(([kind, X, z, , o]) => kind === "wall_art" ? ((o as O)?.items ?? []).some((i: O) => Math.abs(X + i[1] - x) < 0.98 + i[3] / 2 && i[2] + i[4] / 2 > WIN.top && i[2] - i[4] / 2 < WIN.high + 0.28) : /panel|board|banner|sign|neon|_tv|screen|shelf|kitchen|cabinet|hood|marquee|loft|plates/.test(kind) /* lo ancho que va arriba */ && z < -1.2 && Math.abs(X - x) < 1.9)), key = roomOf(p);
+  let ok = TALLS.get(key); if (ok === undefined) { ok = !KIT_PLACES.some((q) => q.indoor && roomOf(q) === key && shot(q) && homeWindows(q) && busy(q)); TALLS.set(key, ok); } return ok && !busy(p);
+}
 /** Casas que no pedían ventanas: ahora llevan las suyas (25-12-2026), que es por donde se ve si es de día, de noche o nieva. Los sitios hechos a medida (`dress: false`) se quedan como los pensó el guion. */
 const homeWindows = (p: KitPlace) => p.windows ?? (has("cel_look") && !!p.indoor && !p.deep && (p as O).dress !== false && /living ?room|bedroom|nursery|home kitchen|dining room|hotel room|apartment|foyer/i.test(p.desc ?? "") && !NOT_HOME.test(p.desc ?? "") && !/haze|rgb|neon|split/i.test(p.desc ?? "") && !p.props.some((q) => q[0] === "night_window" || q[0] === "window"));
 const HOME_ROOM = /living ?room|bedroom|kitchen|\bden\b|hotel room|nursery|attic|basement|hallway|front door|apartment|\bhome\b|\bhouse\b/i, NIGHT_ROOM = /\bnight\b|midnight|moonlit|\b(?:1[12]|[1-5]) ?a\.?m\b|\bdark\b/i;
 const CURTAINS = [0xd8584a, 0x3f7fb8, 0xe0a83a, 0x4f9a68, 0x8a5fb0];
 function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   const { Kit, THREE } = A;
-  freshPosters(); const k = new Kit(), deep = !!p.deep, winAt: number[] = []; const glazed = homeWindows(p); if (glazed) k.s.userData.glazed = true;
+  freshPosters(); const k = new Kit(), deep = !!p.deep, winAt: number[] = []; let winTop = WIN.top; const glazed = homeWindows(p); if (glazed) k.s.userData.glazed = true;
   const L = p.light;
   if (p.indoor) {
     k.light(hex(L?.[0], 0xfff4e0), hex(L?.[1], 0xe8eef6), hex(L?.[2], 0x8a8478), 4, 9, 6, L?.[3] ?? 1.8);
@@ -244,19 +260,19 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     const wall = wallTint(A, hex(p.wall, 0xe8e0cc), p.sign ? hex(p.sign[1], 0xe8e0cc) : null);
     // composición (pantalla vertical): de la pared del fondo solo se ven ±2,5 m; el centro lo tapa el personaje
     // lo bajo no quita la ventana (25-12-2026): una planta o un sofá delante dejaban el recibidor y la oficina abierta sin ninguna, con el sol en el suelo
-    const wallUnits = p.props.filter(([kind, x, z]) => z < z0 + 0.9 && Math.abs(x) < 3.2 && !(has("cel_look") && UNDER_SILL.test(kind))).map(([, x]) => x);
+    const wallUnits = unitsAt(p, z0);
     const free = (x: number) => !wallUnits.some((w) => Math.abs(w - x) < 1.1);
     // 24-12-2026: ventanas y cuadros iban a ±1,9 m, y de la pared del fondo solo se ven ±1,75 m con el protagonista en el centro: salía la mitad
     // de cada uno, cortada por el borde. Más adentro si hay sitio; en las salas hondas, a ±2,5 m (estaban a ±3,6: ni se veían).
-    const near = (v: number) => [-1, 1].flatMap((sd) => { const x = [v, ...(has("cel_look") && v < 1.6 ? [1.6] : []), 1.9].map((q) => q * sd).find(free); return x === undefined ? [] : [x]; });
+    const near = (v: number) => windowsAt(wallUnits, v), high = !!glazed && tallWindows(p), winH = high ? WIN.high - WIN.low : 1.3, winY = high ? (WIN.high + WIN.low) / 2 : has("cel_look") && !deep ? 1.62 : 1.75; if (high) winTop = WIN.high;
     const winX = deep ? [-2.5, 2.5] : near(has("cel_look") ? 1.28 : 1.6);   // de la pared del fondo se ven ±1,55 m con el plano lleno: a ±1,6 salía menos de media ventana
     if (glazed) winAt.push(...winX);
     const wh = p.size === "arena" ? 18 : 10;   // sala enorme: la pared del fondo llega al techo alto
     const view = { scene: sceneOf(`${p.name} ${p.desc ?? ""}`, /office|clinic|hospital|store|shop|gym|bank|hotel|motel|station|court|school|class|lobby|\bbar\b|diner|restaurant|airport|studio|salon|police|firehouse/i.test(`${p.name} ${p.desc ?? ""}`) ? "office" : ""), seed: Math.abs(hex(p.wall, 0) * 7 + hex(p.floor, 0)) % 97 };   // qué se ve fuera: lo mismo siempre en la misma habitación
-    if (glazed && winX.length) { const back = A.wallWithHoles(k, 2 * hx + 3, wh, z0, wall, winX.map((x) => [x, has("cel_look") && !deep ? 1.62 : 1.75, deep ? 1.5 : 1.3, 1.3]), undefined,
+    if (glazed && winX.length) { const back = A.wallWithHoles(k, 2 * hx + 3, wh, z0, wall, winX.map((x) => [x, winY, deep ? 1.5 : 1.3, winH]), undefined,
       /\b(living ?room|bedroom|den|nursery|dining ?room|hotel|home|house|grandma|apartment|lounge)\b/i.test(p.desc ?? "") && !/office|kitchen|firehouse|white house/i.test(p.desc ?? "") ? CURTAINS[Math.abs(Math.round(hex(p.wall, 0) * 7 + hex(p.floor, 0))) % CURTAINS.length] : undefined, /christmas|snow|santa|winter/i.test(p.desc ?? ""), view);
       // de noche, por la ventana se ve la noche (25-12-2026: «dark kitchen at midnight, moonlit window» con sol y césped)
-      if (has("cel_look") && /\bnight\b|midnight|moonlit|\b(1[12]|[1-5]) ?a\.?m\b/i.test(p.desc ?? "") && !p.props.some((q) => q[0] === "night_window")) winX.forEach((x, i) => { const g = k.group(x, 0, z0 + 0.08); g.userData.air = true; nightWindow(k, g, { hole: true, snow: /christmas|snow|santa|winter/i.test(p.desc ?? ""), scene: view.scene, seed: view.seed + i }); });
+      if (has("cel_look") && /\bnight\b|midnight|moonlit|\b(1[12]|[1-5]) ?a\.?m\b/i.test(p.desc ?? "") && !p.props.some((q) => q[0] === "night_window")) winX.forEach((x, i) => { const g = k.group(x, 0, z0 + 0.08); g.userData.air = true; nightWindow(k, g, { hole: true, ...(high ? { tall: [winY, winH] as [number, number] } : {}), snow: /christmas|snow|santa|winter/i.test(p.desc ?? ""), scene: view.scene, seed: view.seed + i }); });
       // 24-12-2026: las salas CON ventanas se quedaban sin acabado y su suelo llevaba la textura de la calle (tierra con manchas de dos metros, losas de hormigón con grietas)
       if (has("clay_depth") && !p.floorTex && (fl.material as O).isMeshStandardMaterial && back && (back.material as O).isMeshStandardMaterial) finishPlainRoom(back, fl, hex(p.floor, 0xd8c8a8), 2 * hx + 3, wh, floorSize[0], floorSize[1], `${p.name} ${p.desc ?? ""}`);
       else if (has("cel_look") && p.floorTex && back && (back.material as O).isMeshStandardMaterial) finishWall(back, 2 * hx + 3, wh, `${p.name} ${p.desc ?? ""}`);
@@ -331,12 +347,12 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     ASIDE.set(name, xs); if (moved.size) { moved.forEach((x, pr) => xs.set(pr, x)); return build(A, p, name, z0, hx); }
   }
   if (k.s) k.s.userData.wallWins = p.indoor ? winAt : [];   // para correr los letreros sin pisarlas (Tidy.wholeSigns)
-  if (!byHand && has("tight_frame") && k.s?.children && A.baseCam) seatSigns(A, k, name, made, { z0, hx, indoor: !!p.indoor, win: winAt }, p.indoor && p.sign && has("clay_depth") ? { text: p.sign[0], make: (w) => shopSign(p.sign!, w, signLayout(p.props), 2) } : undefined);
+  if (!byHand && has("tight_frame") && k.s?.children && A.baseCam) seatSigns(A, k, name, made, { z0, hx, indoor: !!p.indoor, win: winAt, top: winTop }, p.indoor && p.sign && has("clay_depth") ? { text: p.sign[0], make: (w) => shopSign(p.sign!, w, signLayout(p.props), 2) } : undefined);
   // relleno automático si la franja que se ve detrás del protagonista está pobre (19-12-2026)
   const cam = A.CAMS[name] as { stand: number; pos?: [number, number, number] };
   if (p.indoor && p.sign && k.focus?.userData.kind === "sign") clearSign(A, k, k.focus, cam?.pos ?? [0, 1.5, (cam?.stand ?? 0.8) + 7]);
   if (p.indoor) hideBehind(A, k, z0, cam?.pos ?? [0, 1.5, 8.5]);
-  if (byHand && has("clean_frame")) { turnCamera(k, p, made); stage(A, k, PROPS, p, made, winAt); dressGround(k, p, made); /* el suelo de fuera (Turf.ts) */ }   // lo de detrás de los sitios puestos a mano (30-12-2026): antes de colgar los cuadros, para que no caigan detrás de un mueble
+  if (byHand && has("clean_frame")) { turnCamera(k, p, made); rideIn(k, p); stage(A, k, PROPS, p, made, winAt, winTop); dressGround(k, p, made); /* el suelo de fuera (Turf.ts) */ }   // lo de detrás de los sitios puestos a mano (30-12-2026): antes de colgar los cuadros, para que no caigan detrás de un mueble
   dress(A, k, PROPS, p as unknown as { name: string; desc: string; dress?: boolean; props: unknown[]; windows?: boolean }, { indoor: !!p.indoor, hx, z0, stand: cam?.stand ?? 0.8 });
   if (p.indoor && k.s) for (const o of [...k.s.children] as O[]) if (o.name === "cuadro") clearSign(A, k, o, cam?.pos ?? [0, 1.5, 8.5]);   // ni un cuadro asomando por debajo del menú
   if (p.indoor) hideBehind(A, k, z0, cam?.pos ?? [0, 1.5, 8.5]);
@@ -346,7 +362,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   if (byHand && has("clean_frame") && k.s) { const keep = { ...BEAT }, say = { ...VOICE }; Object.assign(BEAT, { bt: 0.3, on: false, marks: [], open: 0 }); Object.assign(VOICE, { now: 0.3, start: 0, list: null, turns: null }); k.ups.forEach((f: (t: number) => void) => f(0.3)); standOn(k.s); layDown(k.s); if (k.s.userData.tirones) k.ups.push(() => haulPass(k.s)); if (tugPairs(k.s).length) k.ups.push(() => tugPass(k.s)); underRoof(k.s); { const v = VIEW.at[0]; if (v) shoulders(k.s, new A.THREE.Vector3(v.x + v.d * Math.cos(v.pitch) * Math.sin(v.ry), v.y + v.d * Math.sin(v.pitch), v.z + v.d * Math.cos(v.pitch) * Math.cos(v.ry))); } openLegs(k.s); pinChest(k.s); /* la chapa, cosida a la camisa (Worn.ts) */ Object.assign(BEAT, keep); Object.assign(VOICE, say); }   // sobre la tarima y bajo el techo del coche (Footing.ts)
   if (byHand && has("clean_frame") && k.s) { const n1 = k.ups.length; inHands(k);   // lo que alguien tiene delante, en sus manos (Clutch.ts)
     if (VIEW.on && VIEW.at.length && VIEW.at.every((v) => Math.abs(v.ry - VIEW.at[0].ry) < 0.3 && Math.abs(v.pitch) < 0.6)) { const v = VIEW.at[0]; k.s.userData.ojo = new THREE.Vector3(v.x + v.d * Math.cos(v.pitch) * Math.sin(v.ry), v.y + v.d * Math.sin(v.pitch), v.z + v.d * Math.cos(v.pitch) * Math.cos(v.ry)); }   // desde dónde se mira: ninguna mano delante de la cara de otro (Clear.offFace)
-    armSense(k, [...acts, ...k.ups.slice(n1)]); }
+    armSense(k, [...acts, ...k.ups.slice(n1)]); const P = atMouths(k.s); if (P) k.ups.push(P); }
   if (byHand && k.s && has("clean_frame")) backdrops(k.s, VIEW.at[0], !VIEW.cast.length);   // la fachada, la pared del banco o la calle, con línea de fondo y no de personaje (Tidy.ts)
   if (p.indoor && k.s && has("clean_frame")) { const B = new A.THREE.Box3(); if (made.some((m) => m.objs.some((q: O) => { B.setFromObject(q); return !B.isEmpty() && B.max.z < z0 - 0.2 && B.max.y > 0.9 && B.min.z > -40; }))) (k.s.children as O[]).forEach((q) => { if (q.name === "cristal_day") q.visible = false; }); }   // algo de la historia, al otro lado del cristal: se tiene que ver
   if (k.s && has("clean_frame")) sharpen(k.s);   // cada dibujo, con los puntos que ocupa en pantalla (Sharp.ts)
@@ -411,7 +427,7 @@ const STANDS: [number, number][] = [[0.3, 0.5], [0.45, 0.35], [0.7, 0.15]];   //
 type Seat = [number, number, number, number?];   // de lado, de alto, tamaño y, si va en dos renglones, el ancho de la placa nueva
 const SEATS = new Map<string, Map<number, Seat>>();
 export const signSeats = (name: string) => SEATS.get(name);
-function seatSigns(A: O, k: O, name: string, made: Placed[], room: { z0: number; hx: number; indoor: boolean; win: number[] }, two?: { text: string; make: (w: number) => O }) {
+function seatSigns(A: O, k: O, name: string, made: Placed[], room: { z0: number; hx: number; indoor: boolean; win: number[]; /** hasta dónde llegan las ventanas */ top?: number }, two?: { text: string; make: (w: number) => O }) {
   const { THREE } = A; let main = (k.s.children as O[]).find((o) => o.userData.placeSign) ?? null;
   const put = (objs: O[], [dx, dy, sc, w2]: Seat, isMain: boolean) => objs.forEach((o) => {
     if (isMain && w2 && two) { const n = two.make(w2); n.position.copy(o.position); n.userData = { ...o.userData, tw: w2, th: signHeight(2) }; k.s.remove(o); k.s.add(n); if (k.focus === o) k.focus = n; main = n; o = n; }
@@ -424,7 +440,7 @@ function seatSigns(A: O, k: O, name: string, made: Placed[], room: { z0: number;
     const hid = (u: number, v: number) => STANDS.reduce((a, [fx, w]) => { const du = u - hd.x - (fx - 0.5) * 2; return a + (Math.hypot(du / ru, (v - hd.y) / rv) < 1 || (v < hd.y && v > feet && Math.abs(du) < 0.95 * ru) ? w : 0); }, 0);
     const hull = (ps: Part[]) => { const b = new THREE.Box3(); ps.forEach((q) => b.union(q.b)); return b; };
     const airy = has("clean_frame"), TOP = 1 - 2 * (airy ? 500 : 672) / 1920 /* pantalla limpia: sin titular, el cartel puede ir por encima de las cabezas */, pieces = made.map((m) => ({ objs: m.objs, parts: S.parts(m.objs) }));
-    const wins = room.win.map((x) => { const b = new THREE.Box3(new THREE.Vector3(x - 0.86, 0.95, room.z0), new THREE.Vector3(x + 0.86, 2.55, room.z0 + 0.35)); return { b, r: { ...S.rect(S.corners(b)), d: 1e9 } }; });
+    const wins = room.win.map((x) => { const b = new THREE.Box3(new THREE.Vector3(x - 0.86, 0.95, room.z0), new THREE.Vector3(x + 0.86, (room.top ?? WIN.top) + 0.28, room.z0 + 0.35)); return { b, r: { ...S.rect(S.corners(b)), d: 1e9 } }; });
     const text = (objs: O[]) => { const out: O[] = []; objs.forEach((o) => o.traverse((q: O) => { if (q.isMesh && typeof q.userData.texto === "string" && q.userData.texto.trim().length > 1 && !q.userData.noInk) out.push(q); })); return out; };
     const jobs = [...(main ? [{ i: -1, objs: [main], parts: S.parts([main]) }] : []), ...pieces.map((q, i) => ({ i, ...q }))].filter((j) => { if (!text(j.objs).length) return false; if (j.i < 0) return true;
       const b = hull(j.parts); return room.indoor && !b.isEmpty() && b.min.y > 0.6 && b.min.z < room.z0 + 0.7; });
@@ -658,6 +674,12 @@ const LOOSE = new Set(["lie", "faint", "fall", "dead", "sleep", "jump", "hang", 
 /** Pone a alguien del reparto dentro de una pieza, a su escala, con su gesto en bucle. */
 function put(A: O, k: O, p: O, who: string, o: O, s = 1, x = 0, y = 0, z = 0, ry = 0): { q: O; e: { root: O; run: (t: number) => void } } | null {
   if (!A.setActor || !k.s) return null; const q = k.group(x, y, z, p); q.rotation.y = ry; q.scale.setScalar(s); const e = A.setActor(k, who, o); if (!e) return null; e.root.removeFromParent(); q.add(e.root); e.run(0); k.ups.push((t: number) => e.run(t)); return { q, e };
+}
+/** EL VAHO, DE LA BOCA (1-1-2027, «thmnight»: la nube de aliento le salía al padre de un ojo): lo que sale de la boca de alguien va con ella, se agache o mire a otro lado. El que no tiene a nadie cerca se queda donde lo puso el guion. */
+function atMouths(scene: O): (() => void) | null {
+  const V3 = new THREE.Vector3(), L: { g: O; h: O }[] = [], H: O[] = []; scene.traverse((q: O) => { if (q.userData.head) H.push(q); });
+  for (const g of scene.children as O[]) { const at = g.userData.boca as number[] | undefined; if (!at) continue; let best = 1.15, h: O | null = null; for (const q of H) { q.updateWorldMatrix(true, false); q.localToWorld(V3.set(0, 0.17, 0.3)); const d = Math.hypot(V3.x - at[0], V3.z - at[2], 0.5 * (V3.y - at[1])); if (d < best) { best = d; h = q; } } if (h) L.push({ g, h }); }
+  return L.length ? () => L.forEach(({ g, h }) => { h.updateWorldMatrix(true, false); g.position.copy(h.localToWorld(V3.set(0, 0.16, 0.34))); }) : null;
 }
 /** LO QUE TIENE DELANTE, EN SUS MANOS (30-12-2026): después de los gestos, las manos van a lo que está suelto en el aire en brazos de alguien (Clutch.ts). */
 function inHands(k: O): void {
@@ -1641,7 +1663,9 @@ export const PROPS: Record<string, PropFn> = {
     const cabs: O[] = []; for (let i = 0; i < 12; i++) { const c = k.group(0, 0, 0, wh); k.box(0.9, 0.8, 0.9, [0xffd23a, 0x3a8ad6, 0x3ad06a, 0xff7ab4][i % 4], 0, -0.5, 0, 0.08, c); cabs.push(c); }
     k.ups.push((t: number) => { wh.rotation.z = t * 0.15; cabs.forEach((c, i) => { const a = (i / 12) * 6.28; c.position.set(Math.sin(a) * R, Math.cos(a) * R, 0.5); c.rotation.z = -wh.rotation.z; }); }); },
   carnival_tent(A, k, x, z, ry, o) { PM.carnivalTent(A, k, G(k, x, z, ry, "tent"), o.r ?? 3, C(o, "c", 0xd6262e)); },
-  food_truck(A, k, x, z, ry, o) { PC.foodTruck(A, k, G(k, x, z, ry, "vehicle"), o); },
+  food_truck(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"), real = has("clean_frame") && !!A.setActor && o.cook !== false; PC.foodTruck(A, k, g, real ? { ...o, cook: false } : o);
+    const out = (VIEW.props as [string, number, number, number, O?][]).filter((q) => q[0] === "actor").map((q) => q[4] ?? {});   /* si quien despacha ya está fuera, dentro no hay otro */
+    if (real && !out.some((q) => q.hat === "chef" || q.who === "tio")) { const m = put(A, k, g, String(o.cook ?? "tio"), { pose: "stand", mood: "happy", hat: "sailor", legs: false, fx: 0.37 }, 0.7, -0.35, 0.68, 0.64); if (m) { m.e.root.userData.noLegs = true; m.q.traverse((q: O) => { if (q.userData.kind === "person") q.userData.kind = "prop"; }); } } },   // quien cocina, del reparto: era una bola marrón con dos ojos (1-1-2027)
   stall(A, k, x, z, ry, o) { PS.stall(A, k, G(k, x, z, ry, "stall"), C(o, "c", 0x3a8ad6), seedAt(x, z)); },
   bus_shelter(A, k, x, z, ry, o) { PM.busShelter(A, k, G(k, x, z, ry, "shelter")); void o; },
   statue(A, k, x, z, ry, o) { PC.statue(A, k, G(k, x, z, ry, "statue"), C(o, "c", 0x6ab89a), o.text); },
@@ -2091,7 +2115,7 @@ export const PROPS: Record<string, PropFn> = {
   wave_words(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 0, z); g.rotation.y = ry; Object.assign(g.userData, { air: true, decor: true, near: true }); PM14.waveWords(k, g, o); void A; },
   spook_tv(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "tv"); g.userData.near = true; PM14.spookTv(k, g, o); void A; },
   frost(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; Object.assign(g.userData, { air: true, decor: true, near: true }); PM14.frost(k, g, o); if (o.rime) PM14.rime(g, o.rime[0], o.rime[1], 0, o.rime[2] ?? 1.6, -0.04); void A; },
-  breath(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 1.3, z); g.rotation.y = ry; Object.assign(g.userData, { air: true, decor: true, near: true }); PM14.breath(k, g, o); void A; },
+  breath(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 1.3, z); g.rotation.y = ry; Object.assign(g.userData, { air: true, decor: true, near: true }); if (!o.free) g.userData.boca = [x, o.y ?? 1.3, z]; PM14.breath(k, g, o); void A; },
   polter(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; Object.assign(g.userData, { air: true, decor: true, near: true }); PM14.polter(k, g, o); void A; },
   lease_page(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "statue"); g.userData.air = true; g.userData.near = true; PM14.leasePage(k, g, o); void A; },
   burst_door(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"); g.userData.air = true; g.userData.near = true; PM14.burstDoor(k, g, { ...o, c: C(o, "c", 0x5a4a86), door: C(o, "door", 0xf0e6d0), glow: o.glow ? C(o, "glow", 0xffe2a4) : undefined }); void A; },

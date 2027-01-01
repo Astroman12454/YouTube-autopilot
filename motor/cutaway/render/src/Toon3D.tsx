@@ -68,7 +68,7 @@ import { cornField } from "./Pieces";
 import { heady } from "./Kin";
 import type { SkySpec } from "./Sky";
 import { everyone, frameOf, over, riseOf } from "./Rise";
-import { boardsFor, fitWords, frameWords, onlyCut, putWords, pxOf, type WordFix } from "./Words";
+import { boardsFor, fitWords, frameWords, onlyCut, putWords, pxOf, signsFor, type WordFix } from "./Words";
 import { between2, closeOnFallen, chinsFree, chinUp, covered, handFaces, looseOf, momentOf, reframe, slide as slideAll, slidesOf, type Reframe, type Slide, headOf, headSpot, holdHeads, holdSpots, spotOf, frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, textsFar, textsUp, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, setClean, clean as cleanShot, openFrame, under, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, zoomSeeing, keepReach, reachOf, rideFrame, STAGE_FEET, closeOnBox, fitBeside, wholeFaces, cutFaces, thingAndFace, seenPoints, centerHead, actorUp, actorFill, holdMain, freeMain, closeOnTwo, headAt, reactor, singleZoom, lieShot, bedShot, how } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { CAR_YAW, jiggle, hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, otherFaces, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
@@ -851,7 +851,7 @@ function bodyBox(o: THREE.Object3D): THREE.Box3 {
 function mergeStatic(k: Kit) {
   const meshes: THREE.Mesh[] = [];
   k.s.updateMatrixWorld(true);
-  if (has("clean_frame") && (k.focus as THREE.Object3D | null)?.userData.plano) boardsFor(k.s);   // el tablero de cada letrero, suelto: si las letras no caben en el plano, se va con ellas (1-1-2027)
+  if (has("clean_frame") && (k.focus as THREE.Object3D | null)?.userData.plano) { signsFor(k.s); boardsFor(k.s); }   // el tablero de cada letrero, suelto: si las letras no caben en el plano, se va con ellas (1-1-2027)
   k.s.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && !(m as unknown as THREE.InstancedMesh).isInstancedMesh && m !== k.focus) meshes.push(m); });
   // Se ve de verdad: él y todo lo que lo contiene (25-12-2026: un grupo que se apaga entero, como la lechuga del taco mordido, se fundía con el resto y nunca desaparecía)
   const seen = (m: THREE.Object3D) => { for (let o: THREE.Object3D | null = m; o && o !== k.s; o = o.parent) if (!o.visible) return false; return true; };

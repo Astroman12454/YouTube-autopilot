@@ -14,7 +14,7 @@ type O = Record<string, any>;
 const PI = Math.PI;
 /** La vista de fuera, de `w` × `h`, en su hueco y sin estirar: `hour` a qué hora, `scene` qué sitio y `seed` cuál de sus seis repartos. */
 export function pane(g: O, w: number, h: number, x: number, y: number, z: number, hour: Hour = "day", scene: Scene = "suburb", seed = 0): THREE.Mesh {
-  const geo = new THREE.PlaneGeometry(w, h), uv = geo.attributes.uv, { v0, dv } = viewCrop(w, h), du = Math.min(1, (dv * w) / h); for (let i = 0; i < uv.count; i++) uv.setXY(i, 0.5 + (uv.getX(i) - 0.5) * du, v0 + uv.getY(i) * dv);
+  const geo = new THREE.PlaneGeometry(w, h), uv = geo.attributes.uv, { v0, dv, du } = viewCrop(w, h); for (let i = 0; i < uv.count; i++) uv.setXY(i, 0.5 + (uv.getX(i) - 0.5) * du, v0 + uv.getY(i) * dv);
   const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: streetView(hour, false, scene, seed), toneMapped: false })); m.position.set(x, y, z); m.userData.noInk = m.userData.decor = true; m.castShadow = false; g.add(m); return m;
 }
 /** El hueco de una puerta por el que entra una luz enorme: rayos que llegan hasta el marco y se turnan, el resplandor alrededor y la luz tirada en el suelo. Eran diez pétalos dando vueltas: una margarita. */

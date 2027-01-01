@@ -8,6 +8,7 @@ import { has } from "./upgrades";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { buildCar, roofOf, slab, softShape } from "./Cars";
+import { shopLight } from "./NightLit";
 import { beastLeg } from "./Pieces7";
 import { turnsTo } from "./FaceLife";
 import { acts, still, wild } from "./Beast";
@@ -241,11 +242,18 @@ export function foodTruck(A: O, k: O, g: O, o: O) {
   const c = hex(o.c, 0xffd23a), d = tint(c, 0.8), W = 2.2, hw = W / 2, wx0 = -1.6, wx1 = 0.8, wy0 = 1.42, wy1 = 2.36;
   // caja con el hueco de la ventana de verdad: cuatro trozos alrededor
   const wall = (x0: number, x1: number, y0: number, y1: number) => k.box(x1 - x0, y1 - y0, 0.08, c, (x0 + x1) / 2, (y0 + y1) / 2, hw - 0.04, 0.01, g);
-  cut(k, g, [[-2.7, 0.42, 0.06], [2.62, 0.42, 0.06], [2.62, 2.86, 0.1], [-2.7, 2.86, 0.18]], W - 0.1, c, 0, 0, -0.05, 0.06); void wall;
-  k.box(wx1 - wx0 + 0.12, wy1 - wy0 + 0.12, 0.05, INK, (wx0 + wx1) / 2, (wy0 + wy1) / 2, hw - 0.09, 0.02, g); const inn = k.box(wx1 - wx0, wy1 - wy0, 0.03, 0xffe9b8, (wx0 + wx1) / 2, (wy0 + wy1) / 2, hw - 0.068, 0.01, g); inn.material = A.T(0xffe9b8, 0.3);
+  const open = o.cook === false, bx = (wx0 + wx1) / 2, by = (wy0 + wy1) / 2, ww = wx1 - wx0, wh = wy1 - wy0; void wall;
+  if (!open) { cut(k, g, [[-2.7, 0.42, 0.06], [2.62, 0.42, 0.06], [2.62, 2.86, 0.1], [-2.7, 2.86, 0.18]], W - 0.1, c, 0, 0, -0.05, 0.06); k.box(ww + 0.12, wh + 0.12, 0.05, INK, bx, by, hw - 0.09, 0.02, g); const inn = k.box(ww, wh, 0.03, 0xffe9b8, bx, by, hw - 0.068, 0.01, g); inn.material = A.T(0xffe9b8, 0.3); }
+  else {   // la ventana, de verdad un hueco, con su cocina iluminada dentro (1-1-2027: era un panel liso pintado en la chapa y quien cocinaba salía por delante)
+    const sh = softShape([[-2.7, 0.42, 0.06], [2.62, 0.42, 0.06], [2.62, 2.86, 0.1], [-2.7, 2.86, 0.18]]), H = new THREE.Path(); H.moveTo(wx0, wy0); H.lineTo(wx0, wy1); H.lineTo(wx1, wy1); H.lineTo(wx1, wy0); H.closePath(); sh.holes.push(H); k.mesh(slab(sh, W - 0.1, 0.045), c, 0, 0, -0.05, 0.03, g);
+    k.box(ww + 0.3, wh + 0.3, 0.05, c, bx, by, -hw + 0.06, 0, g); const kt = k.group(0, 0, 0, g) /* encendida de noche */, warm = (m: O, e = 0.34) => { m.material = A.T((m.material as O).color.getHex(), e); return m; }, zb = hw - 1.05;
+    warm(k.box(ww + 0.02, wh + 0.02, 0.04, 0xffdf9e, bx, by, zb, 0, kt)); [wx0 + 0.012, wx1 - 0.012].forEach((x) => warm(k.box(0.024, wh, 0.98, 0xf2c983, x, by, hw - 0.55, 0, kt), 0.2)); warm(k.box(ww, 0.024, 0.98, 0xf8d694, bx, wy1 - 0.012, hw - 0.55, 0, kt), 0.3); k.box(ww, 0.03, 0.98, 0xc9ced8, bx, wy0 + 0.012, hw - 0.55, 0, kt);
+    // al fondo: campana, sartén colgada, comandas pinchadas y dos baldas
+    k.box(0.72, 0.2, 0.2, STEEL, wx1 - 0.5, wy1 - 0.14, zb + 0.13, 0.014, kt); k.box(0.34, 0.16, 0.14, CHROME, wx1 - 0.5, wy1 - 0.02, zb + 0.1, 0.01, kt); [0, 1, 2].forEach((i) => { const p = k.box(0.1, 0.15, 0.012, [0xffffff, 0xfff3b0, 0xffffff][i], wx0 + 0.2 + i * 0.15, wy0 + 0.34 - 0.02 * (i % 2), zb + 0.03, 0.008, kt); p.rotation.z = 0.06 * (i - 1); });
+    k.box(ww * 0.52, 0.03, 0.13, WOOD, wx0 + ww * 0.28, wy0 + 0.56, zb + 0.08, 0.008, kt); for (let i = 0; i < 6; i++) k.cyl(0.045, 0.045, 0.14 + 0.03 * (i % 2), [0xd6262e, 0xf0a52a, 0x3a9a4a, 0xf6f6f2, 0x7a4ac0][i % 5], wx0 + 0.16 + i * 0.19, wy0 + 0.65 + 0.015 * (i % 2), zb + 0.08, kt, 10); shopLight(kt); }
   // dentro: balda con botes, campana y quien cocina
-  k.box(wx1 - wx0 - 0.1, 0.03, 0.08, WOOD, (wx0 + wx1) / 2, 2.12, hw - 0.02, 0.005, g); for (let i = 0; i < 7; i++) k.cyl(0.05, 0.05, 0.14, [0xd6262e, 0xf0a52a, 0x3a9a4a, 0xf6f6f2, 0x7a4ac0][i % 5], wx0 + 0.24 + i * 0.3, 2.21, hw - 0.02, g, 10);
-  const ck = k.group(-0.2, 1.42, hw - 0.03, g); k.box(0.42, 0.34, 0.09, 0xffffff, 0, 0.13, 0, 0.05, ck); k.ball(0.15, 0xc98a5a, 0, 0.42, 0, ck).scale.z = 0.5; k.cyl(0.13, 0.14, 0.09, 0xffffff, 0, 0.55, 0, ck, 14).scale.z = 0.5; k.ball(0.14, 0xffffff, 0, 0.62, 0, ck).scale.set(1.1, 0.7, 0.5); [-1, 1].forEach((s) => { k.ball(0.032, 0xffffff, s * 0.055, 0.45, 0.062, ck); k.ball(0.016, INK, s * 0.055, 0.45, 0.092, ck); }); k.box(0.1, 0.02, 0.02, 0x7a2a2a, 0, 0.36, 0.074, 0.004, ck); k.ups.push((t: number) => { ck.position.x = -0.2 + 0.35 * Math.sin(t * 0.8); ck.rotation.z = 0.05 * Math.sin(t * 3.1); });
+  if (!open) k.box(wx1 - wx0 - 0.1, 0.03, 0.08, WOOD, (wx0 + wx1) / 2, 2.12, hw - 0.02, 0.005, g); for (let i = open ? 7 : 0; i < 7; i++) k.cyl(0.05, 0.05, 0.14, [0xd6262e, 0xf0a52a, 0x3a9a4a, 0xf6f6f2, 0x7a4ac0][i % 5], wx0 + 0.24 + i * 0.3, 2.21, hw - 0.02, g, 10);
+  if (o.cook !== false) { const ck = k.group(-0.2, 1.42, hw - 0.03, g); k.box(0.42, 0.34, 0.09, 0xffffff, 0, 0.13, 0, 0.05, ck); k.ball(0.15, 0xc98a5a, 0, 0.42, 0, ck).scale.z = 0.5; k.cyl(0.13, 0.14, 0.09, 0xffffff, 0, 0.55, 0, ck, 14).scale.z = 0.5; k.ball(0.14, 0xffffff, 0, 0.62, 0, ck).scale.set(1.1, 0.7, 0.5); [-1, 1].forEach((s) => { k.ball(0.032, 0xffffff, s * 0.055, 0.45, 0.062, ck); k.ball(0.016, INK, s * 0.055, 0.45, 0.092, ck); }); k.box(0.1, 0.02, 0.02, 0x7a2a2a, 0, 0.36, 0.074, 0.004, ck); k.ups.push((t: number) => { ck.position.x = -0.2 + 0.35 * Math.sin(t * 0.8); ck.rotation.z = 0.05 * Math.sin(t * 3.1); }); }
   // toldo festoneado a rayas
   const aw = k.group((wx0 + wx1) / 2, wy1 + 0.08, hw, g); aw.rotation.x = 0.5; const n = 8, q = (wx1 - wx0 + 0.3) / n; for (let i = 0; i < n; i++) { const x = -(wx1 - wx0 + 0.3) / 2 + (i + 0.5) * q, cc = i % 2 ? 0xffffff : 0xd6262e; k.box(q + 0.004, 0.035, 0.72, cc, x, 0, 0.36, 0.004, aw); const f = k.cyl(q / 2, q / 2, 0.035, cc, x, 0, 0.72, aw, 16); f.scale.z = 0.55; }
   k.box(wx1 - wx0 + 0.2, 0.06, 0.36, CHROME, (wx0 + wx1) / 2, wy0 - 0.04, hw + 0.16, 0.015, g); [-1.3, 0.45].forEach((x) => { k.cyl(0.045, 0.05, 0.17, 0xd6262e, x, wy0 + 0.075, hw + 0.17, g, 12); k.cyl(0.045, 0.05, 0.17, 0xf0b52a, x + 0.13, wy0 + 0.075, hw + 0.17, g, 12); }); k.box(0.2, 0.09, 0.14, 0xf6f6f2, -0.1, wy0 + 0.035, hw + 0.17, 0.02, g); k.ball(0.09, 0xe0a050, 0.12, wy0 + 0.05, hw + 0.17, g).scale.y = 0.6;

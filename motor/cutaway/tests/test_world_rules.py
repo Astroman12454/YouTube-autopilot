@@ -112,9 +112,9 @@ def test_every_toon_set_passes_the_common_rules_without_a_browser():
     # `PRUEBAS=rapidas` (scripts/dev/pruebas.sh, entre mejora y mejora): los sitios que han cambiado y uno de cada doce, cada día otros; al cerrar la tanda, todos
     some = ["--only", ",".join(_some_sets())] if os.environ.get("PRUEBAS") == "rapidas" else ["--skip", ",".join(_old_sets()) or "-"]
     halves = [subprocess.Popen(["node", "tools/check_sets.mjs", "--part", f"{i}/2", *some], cwd=render, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for i in range(2)]
-    for p in halves:
-        out, _ = p.communicate(timeout=1500)
-        assert p.returncode == 0, "\n".join(x for x in out.splitlines() if not x.startswith("ok"))[-4000:]
+    # las dos mitades antes de quejarse: con el fallo de la primera no se veía el de la segunda, y «datebistro» se descubrió ya en main (1-1-2027)
+    outs = [(p.communicate(timeout=1500)[0], p.returncode) for p in halves]
+    assert all(c == 0 for _, c in outs), "\n".join(x for out, c in outs if c for x in out.splitlines() if not x.startswith("ok"))[-4000:]
     s = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     assert "pisa la calzada" in s and "atraviesa" in s and "userData.road" in s
 

@@ -13,6 +13,7 @@ import { beastLeg } from "./Pieces7";
 import { turnsTo } from "./FaceLife";
 import { still, wild } from "./Beast";
 import { sided } from "./Pieces";
+import { shopLight } from "./NightLit";
 import { pane, type Goods } from "./Shops";
 import { strawOn } from "./Pieces37";
 import { crown, medal, pavement, type Shop } from "./Town";
@@ -51,10 +52,6 @@ function awning(k: O, g: O, x: number, y: number, z: number, w: number, d: numbe
 const PANES = new WeakMap<THREE.Material, THREE.Material>();
 /** CRISTAL DE CASA: con su propio material, para que de noche se encienda (Atmos, `nightLit`; 30-12-2026: las casas de detrás tenían las ventanas de día en plena noche). */
 export function nightPane(o: THREE.Object3D) { const m = o as THREE.Mesh, a = m.material as THREE.MeshStandardMaterial; let b = PANES.get(a) as THREE.MeshStandardMaterial | undefined; if (!b) { b = a.clone(); b.onBeforeCompile = a.onBeforeCompile; b.customProgramCacheKey = a.customProgramCacheKey; b.defines = { ...(a.defines ?? {}) }; b.userData = { ...a.userData, nightLit: true }; PANES.set(a, b); } m.material = b; return m; }
-/** Lo de dentro del escaparate, con material propio (25-12-2026): de noche la tienda está encendida y se ve lo que vende (Atmos, `nightLit: "own"`). */
-const LITM = new Map<string, THREE.Material>();
-const shopLight = (root: THREE.Object3D, as: "own" | number = "own") => root.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (!m || Array.isArray(m) || !m.emissive || m.transparent || m.userData.nightLit) return;
-  const key = `${m.uuid}|${as}`; let c = LITM.get(key) as THREE.MeshStandardMaterial | undefined; if (!c) { c = m.clone(); c.onBeforeCompile = m.onBeforeCompile; c.defines = { ...(m.defines ?? {}) }; c.userData = { ...m.userData, nightLit: as }; if (m.map) c.emissiveMap = m.map; LITM.set(key, c); } (o as THREE.Mesh).material = c; });
 /** Fachada de tienda: zócalo, pilastras, escaparate con género y reflejos, puerta de cristal, toldo festoneado, rótulo a la altura a la que
  *  se lee en vertical (antes quedaba detrás del titular) y cornisa. Por encima de 8 m es un edificio: rejilla de ventanas con luces. */
 export function storefront(A: O, k: O, g: O, o: O, c: number, aw: number, seed: number) {

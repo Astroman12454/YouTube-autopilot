@@ -183,7 +183,8 @@ export function streetView(kind: View, snow = false, scene: Scene = "suburb", se
   const v = ((Math.floor(seed) % VARIANTS) + VARIANTS) % VARIANTS; return paper(`calle-${kind}${snow ? 1 : 0}-${scene}${v}`, 320, 320, (c) => outlook(c, 320, 320, kind, snow, scene, v));
 }
 /** La parte del dibujo que enseña una ventana de `w` × `h`: sin estirarlo. */
-export const viewCrop = (w: number, h: number) => ({ v0: 0.06, dv: Math.min(0.94, h / w) });
+export const viewCrop = (w: number, h: number) => { const dv = Math.min(0.94, h / w), du = Math.min(1, (dv * w) / h); return { v0: 0.06, dv, u0: (1 - du) / 2, du }; };   // más alta que ancha: se recorta de lado (1-1-2027)
+const cropped = (w: number, h: number) => { const g = new THREE.PlaneGeometry(w, h), uv = g.attributes.uv, { v0, dv, u0, du } = viewCrop(w, h); for (let i = 0; i < uv.count; i++) uv.setXY(i, u0 + uv.getX(i) * du, v0 + uv.getY(i) * dv); return g; };
 /** Lo que cae por fuera del cristal, en una tira que se repite: rayitas de lluvia o copos. La mueve Atmos. */
 const fallTex = (kind: "rain" | "snow") => { const t = paper(`cae-${kind}`, 256, 256, (c) => { c.clearRect(0, 0, 256, 256);
   if (kind === "rain") for (let i = 0; i < 30; i++) { const x = rnd(i + 3) * 256, y = rnd(i + 91) * 256, L = 26 + 26 * rnd(i + 40); for (const [dx, dy] of [[0, 0], [0, -256], [-256, 0]]) stroke(c, [[x + dx, y + dy], [x + dx - L * 0.2, y + dy + L]], i % 3 ? "rgba(226,238,250,.62)" : "rgba(255,255,255,.85)", i % 3 ? 3 : 4); }
@@ -191,22 +192,22 @@ const fallTex = (kind: "rain" | "snow") => { const t = paper(`cae-${kind}`, 256,
 /** Lo que se ve por un hueco de ventana cuando no hace sol (25-12-2026: «IT'S 3 AM» y por la ventana se veía el césped de día): noche, atardecer, día gris, y la lluvia o la nieve cayendo
  *  delante. Va todo apagado; lo enciende la hora o el tiempo de la frase (Atmos: `deHora`, `deTiempo`). */
 export function hourPanes(w: number, h: number, snow = false, scene: Scene = "suburb", seed = 0): THREE.Mesh[] {
-  const pane = () => { const g = new THREE.PlaneGeometry(w, h), uv = g.attributes.uv, { v0, dv } = viewCrop(w, h); for (let i = 0; i < uv.count; i++) uv.setY(i, v0 + uv.getY(i) * dv); return g; };
+  const pane = () => cropped(w, h);
   const set = (m: THREE.Mesh, name: string, z: number) => { m.name = `cristal_${name}`; m.visible = false; m.position.z = z; m.userData.plane = true; m.userData.decor = true; return m; };
   const views = ([["night", snow], ["sunset", snow], ["gray", false], ["gray", true], ["murky", false], ["murky", true]] as [View, boolean][]).map(([hour, sn]) => { const m = set(new THREE.Mesh(pane(), new THREE.MeshBasicMaterial({ map: streetView(hour, sn, scene, seed), toneMapped: false })), hour, 0); m.userData.deHora = hour === "gray" || hour === "murky" ? `${hour}${sn ? "_snow" : ""}` : hour; return m; });
   return [...views, ...(["rain", "snow"] as const).map((kind) => { const geo = new THREE.PlaneGeometry(w, h), uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w, uv.getY(i) * h); const m = set(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: fallTex(kind), transparent: true, depthWrite: false, toneMapped: false })), kind, 0.012); m.userData.deTiempo = kind; return m; })];
 }
 /** De día, por las ventanas de las habitaciones automáticas se veía un patio de tres árboles; ahora, la vista dibujada de ese sitio (Outlook.ts). Va detrás de las de otras horas; si el guion pone algo fuera de la casa, no sale (KitSets). */
 export function dayPane(w: number, h: number, snow: boolean, scene: Scene, seed: number): THREE.Mesh {
-  const g = new THREE.PlaneGeometry(w, h), uv = g.attributes.uv, { v0, dv } = viewCrop(w, h); for (let i = 0; i < uv.count; i++) uv.setY(i, v0 + uv.getY(i) * dv);
-  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: streetView("day", snow, scene, seed), toneMapped: false })); m.name = "cristal_day"; m.position.z = -0.006; m.userData.plane = m.userData.decor = true; return m;
+  const m = new THREE.Mesh(cropped(w, h), new THREE.MeshBasicMaterial({ map: streetView("day", snow, scene, seed), toneMapped: false })); m.name = "cristal_day"; m.position.z = -0.006; m.userData.plane = m.userData.decor = true; return m;
 }
 /** VENTANA DE NOCHE (25-12-2026). Era un rectángulo azul liso que tapaba el cristal de la ventana de día; en las 24 habitaciones sin ventanas de día (el salón de la bici, la cocina
  *  de madrugada…) quedaba DENTRO de la pared y no se veía ninguna. Ahora es una ventana de verdad, con su marco, sus cortinas y la calle de noche pintada: luna, estrellas, casitas
  *  con luz y, si fuera hay nieve, los tejados blancos. `hole`: la pared ya tiene su hueco y su marco; solo se cambia lo que se ve. */
-export function nightWindow(k: O, g: THREE.Group, o: { hole?: boolean; snow?: boolean; cloth?: number; dz?: number; scene?: Scene; seed?: number }) {
+export function nightWindow(k: O, g: THREE.Group, o: { hole?: boolean; /** la ventana alta: hasta dónde llega el hueco */ tall?: [number, number]; snow?: boolean; cloth?: number; dz?: number; scene?: Scene; seed?: number }) {
   const tex = streetView("night", o.snow, o.scene, o.seed);
   const glass = (w: number, h: number, y: number, z: number) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); m.position.set(0, y, z); g.add(m); };
+  if (o.hole && o.tall) { const [y, h] = o.tall, m = new THREE.Mesh(cropped(1.36, h + 0.06), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); m.position.set(0, y, 0); g.add(m); return; }
   if (o.hole) { glass(1.56, 1.36, 1.62, 0); return; }
   const W = 1.1, H = 1.14, y = 1.47, z = o.dz ?? 0, c = 0xf6f1e6, f = k.group(0, y, z, g); f.name = "ventana"; glass(W, H, y, z + 0.012);
   for (const sd of [-1, 1]) { k.box(0.08, H + 0.16, 0.07, c, sd * (W / 2 + 0.03), 0, 0.02, 0.01, f); k.box(W + 0.14, 0.08, 0.07, c, 0, sd * (H / 2 + 0.03), 0.02, 0.01, f); }
