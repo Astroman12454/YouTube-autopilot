@@ -5,37 +5,37 @@
   {
    "episode": "episodes/2027-01-03-geeked-01-en.json",
    "slot": "13:00",
-   "sha": "917c30e82b44c79d330b4b572167399e2a74ff66",
+   "sha": "c4a007386d22940dcf7b753840c6b3ab3a74e5a5",
    "key": "pruebas"
   },
   {
    "episode": "episodes/2027-01-03-schoolbus-01-en.json",
    "slot": "15:00",
-   "sha": "917c30e82b44c79d330b4b572167399e2a74ff66",
+   "sha": "c4a007386d22940dcf7b753840c6b3ab3a74e5a5",
    "key": "pruebas"
   },
   {
    "episode": "episodes/2027-01-03-slipper-01-en.json",
    "slot": "17:00",
-   "sha": "917c30e82b44c79d330b4b572167399e2a74ff66",
+   "sha": "c4a007386d22940dcf7b753840c6b3ab3a74e5a5",
    "key": "pruebas"
   },
   {
    "episode": "episodes/2027-01-03-rent-01-en.json",
    "slot": "18:00",
-   "sha": "917c30e82b44c79d330b4b572167399e2a74ff66",
+   "sha": "c4a007386d22940dcf7b753840c6b3ab3a74e5a5",
    "key": ""
   },
   {
    "episode": "episodes/2027-01-03-louder-01-en.json",
    "slot": "20:30",
-   "sha": "917c30e82b44c79d330b4b572167399e2a74ff66",
+   "sha": "c4a007386d22940dcf7b753840c6b3ab3a74e5a5",
    "key": ""
   },
   {
    "episode": "episodes/2027-01-03-drill-01-en.json",
    "slot": "23:00",
-   "sha": "917c30e82b44c79d330b4b572167399e2a74ff66",
+   "sha": "c4a007386d22940dcf7b753840c6b3ab3a74e5a5",
    "key": ""
   }
  ]
