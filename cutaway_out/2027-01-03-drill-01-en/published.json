@@ -1,0 +1,26 @@
+{
+  "episode_id": "2027-01-03-drill-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3816c94ded4d9c9128a4e6",
+      "cover_s": 1.88
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3816ca4ded4d9c9128a4f3",
+      "cover_s": 1.88
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3816cb392b2fb2d3e9af36",
+      "cover_s": 1.88
+    }
+  },
+  "due_at": "2027-01-03T21:57:37.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798837959/mayday/episodes/2027-01-03-drill-01-en/f50f09741f2f00bc0276.mp4"
+}
