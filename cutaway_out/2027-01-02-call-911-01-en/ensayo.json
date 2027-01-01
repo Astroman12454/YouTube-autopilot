@@ -1,0 +1,107 @@
+{
+ "camera": {
+  "frames": 1684,
+  "still_pct": 5.2,
+  "longest_still_s": 1.9,
+  "longest_still_at": 1627,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.66
+ },
+ "bodies": [
+  {
+   "f": 60,
+   "who": "hero#15",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 6.6,
+   "n": 3,
+   "at": [
+    -0.4308,
+    0.4114,
+    -0.816
+   ],
+   "shape": "Buffer",
+   "beat": 1,
+   "worst": 72
+  },
+  {
+   "f": 180,
+   "who": "hero#15",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 4.7,
+   "n": 1,
+   "at": [
+    -0.3894,
+    0.4428,
+    -0.843
+   ],
+   "shape": "Buffer",
+   "beat": 3,
+   "worst": 180
+  },
+  {
+   "f": 1014,
+   "who": "hero#15",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 8.0,
+   "n": 5,
+   "at": [
+    -0.4793,
+    0.3803,
+    -0.5707
+   ],
+   "shape": "Box",
+   "beat": 23,
+   "worst": 1014
+  }
+ ],
+ "faces": [
+  [
+   1138,
+   24,
+   "hero#14",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "waists": [],
+ "masked": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    540,
+    "Buffer",
+    "alfombra",
+    2
+   ],
+   [
+    970,
+    "burst_door",
+    "burst_door",
+    5
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: cuerpo de hero#15 dentro de sofa (8 cm) en 33.8 s «You point»",
+  "ensayo: cuerpo de hero#15 dentro de sofa (7 cm) en 2.0 s «you forgot»",
+  "ensayo: Buffer y alfombra están en el mismo sitio y pueden parpadear en 18.0 s «You dropped»",
+  "ensayo: burst_door y burst_door están en el mismo sitio y pueden parpadear en 32.3 s «The door»",
+  "ensayo: hero#14, con la cara cortada 0.8 s desde 37.9 s «The paramedic»"
+ ]
+}
