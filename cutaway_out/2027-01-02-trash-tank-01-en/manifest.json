@@ -1,0 +1,131 @@
+{
+  "episode_id": "2027-01-02-trash-tank-01-en",
+  "title": "What If You Hid From Your Crazy Ex In A Trash Can?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.994,
+  "duration_s": 64.4,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 5.37
+    },
+    {
+      "id": "s02",
+      "start_s": 5.37,
+      "seconds": 4.63
+    },
+    {
+      "id": "s03",
+      "start_s": 10.0,
+      "seconds": 3.77
+    },
+    {
+      "id": "s04",
+      "start_s": 13.77,
+      "seconds": 6.03
+    },
+    {
+      "id": "s05",
+      "start_s": 19.8,
+      "seconds": 5.27
+    },
+    {
+      "id": "s06",
+      "start_s": 25.07,
+      "seconds": 6.7
+    },
+    {
+      "id": "s07",
+      "start_s": 31.77,
+      "seconds": 6.6
+    },
+    {
+      "id": "s08",
+      "start_s": 38.37,
+      "seconds": 4.57
+    },
+    {
+      "id": "s09",
+      "start_s": 42.93,
+      "seconds": 5.33
+    },
+    {
+      "id": "s10",
+      "start_s": 48.27,
+      "seconds": 4.3
+    },
+    {
+      "id": "s11",
+      "start_s": 52.57,
+      "seconds": 4.67
+    },
+    {
+      "id": "s12",
+      "start_s": 57.23,
+      "seconds": 3.8
+    },
+    {
+      "id": "s13",
+      "start_s": 61.03,
+      "seconds": 3.37
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 22 (objetivo <= 12)",
+      "color: contraste 8 (bien: 9–99) de 39.5 a 40.5 s",
+      "color: color 11 (bien: 12–99) de 5.5 a 8.0 s",
+      "color: color 1 (bien: 12–99) de 10.0 a 12.5 s",
+      "color: color 11 (bien: 12–99) de 14.0 a 15.5 s",
+      "color: color 9 (bien: 12–99) de 20.0 a 23.5 s",
+      "color: sombras grises de 10.0 a 11.0 s",
+      "ensayo: a girlfriend, catch_net se le mete en la cabeza de hero (28 cm) en 38.4 s «She sneaks»",
+      "ensayo: a girlfriend, catch_net se le mete en el cuerpo de hero (22 cm) en 38.4 s «She sneaks»",
+      "ensayo: a girlfriend, catch_net se le mete en la mesa (10 cm) en 39.2 s «She sneaks»"
+    ],
+    "motion": {
+      "any_moving_pct": 99.2,
+      "local_moving_pct": 99.2,
+      "dead_pct": 0.8,
+      "longest_dead_s": 0.1,
+      "moving_area_pct": 26.3,
+      "composition_change_s": 1.61,
+      "hard_cuts": 22
+    },
+    "color": {
+      "claridad": 60.4,
+      "contraste": 19.5,
+      "negro %": 1.8,
+      "quemado %": 0.5,
+      "color": 18.3,
+      "sombra": 12.8
+    },
+    "duration_s": 64.4,
+    "lufs": -14.2,
+    "size_mb": 62.1,
+    "flashes": [],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 75,
+    "draw_s": 64.4,
+    "keep_s": 0.0
+  },
+  "commit": "40a2d05fa3da8e79c8666cb1c2152c426471acc8",
+  "audio_sync": {
+    "cuts": 12,
+    "on_beat_pct": 41.7,
+    "median_offset_ms": 81
+  }
+}
