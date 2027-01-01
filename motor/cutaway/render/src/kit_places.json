@@ -80488,809 +80488,124 @@
    "indoor": false,
    "dress": false,
    "life": false,
-   "ground": "#b9bcc2",
-   "floor": "#b9bcc2",
+   "ground": "#7a4c30",
+   "floor": "#7a4c30",
    "sky": [
-    "#4fa8ee",
-    "#cfeaff"
+    "#7f93b8",
+    "#d6dfea"
    ],
-   "horizon": "#cfeaff",
-   "name": "wjtrunk",
-   "desc": "his driveway: the open trunk of his red car is packed with grocery bags and he points at it with his mouth open",
+   "horizon": "#d6dfea",
+   "fore": false,
+   "turf": false,
+   "walls": false,
+   "name": "wjaa",
+   "desc": "the cemetery cut in half: his ex, all in black, cries on his tombstone; right under her, in a red velvet coffin, Earl and his girlfriend eat popcorn on a couch, in a cemetery on a gray day, and under the ground below the grave",
    "props": [
     [
-     "open_trunk",
-     0.62,
-     -0.7,
-     -0.12,
+     "grave_cut",
+     0,
+     0,
+     0,
      {
-      "n": 14
+      "mound": 1
      }
     ],
     [
      "actor",
-     -0.55,
-     0.15,
-     0.55,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "point",
-        "mood": "shock"
-       }
-      ],
-      "lead": 1.0
-     }
-    ],
-    [
-     "tree",
-     -3.4,
-     -6.5,
-     0,
-     {}
-    ],
-    [
-     "bush",
-     2.6,
-     -5.0,
-     0,
-     {}
-    ],
-    [
-     "plano",
      0.05,
-     -0.1,
-     0,
-     {
-      "focus": true,
-      "y": 1.12,
-      "pitch": 0.06,
-      "d": 5.8,
-      "to": {
-       "d": 5.3
-      },
-      "T": 1.9,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#b9bcc2",
-   "floor": "#b9bcc2",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjone",
-   "desc": "his driveway: close-up, he raises one finger with a proud face, one single trip",
-   "props": [
-    [
-     "actor",
-     0,
-     0,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "point",
-        "mood": "smug"
-       }
-      ],
-      "lead": 0.5
-     }
-    ],
-    [
-     "open_trunk",
-     0.5,
-     -2.3,
-     -0.1,
-     {
-      "n": 14
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.36,
-      "pitch": 0.02,
-      "d": 3.7,
-      "to": {
-       "d": 3.3
-      },
-      "T": 1.1
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjgary",
-   "desc": "his driveway: Gary the neighbor leans over the white fence and offers a hand, he shakes his head with his arms full of grocery bags",
-   "props": [
-    [
-     "actor",
-     0.64,
-     -0.3,
      -0.55,
-     {
-      "who": "gary",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "give",
-        "mood": "happy",
-        "voice": "secondary"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     -0.48,
-     0.2,
-     0.45,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 6
-      },
-      "seq": [
-       {
-        "t": 0,
-        "pose": "loaded",
-        "mood": "smug"
-       },
-       {
-        "t": 1.0,
-        "pose": "loaded",
-        "mood": "angry"
-       }
-      ]
-     }
-    ],
-    [
-     "front_porch",
-     1.2,
-     -6.2,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "bg": true
-     }
-    ],
-    [
-     "plano",
-     0.06,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.18,
-      "pitch": 0.04,
-      "d": 5.9,
-      "to": {
-       "d": 5.4
-      },
-      "T": 1.6,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjboth",
-   "desc": "his driveway: both of his arms are completely covered in grocery bags, he lifts them to show it",
-   "props": [
-    [
-     "actor",
-     0,
-     0,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 12,
-       "sway": 0.09
-      },
-      "pose": "loaded",
-      "mood": "smug"
-     }
-    ],
-    [
-     "front_porch",
-     0.6,
-     -6.2,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "bg": true
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.02,
-      "pitch": 0.04,
-      "d": 5.0,
-      "to": {
-       "d": 4.6
-      },
-      "T": 1.0,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjteeth",
-   "desc": "his driveway: close-up, one more grocery bag hangs from his teeth",
-   "props": [
-    [
-     "actor",
-     0,
-     0,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 12,
-       "teeth": true,
-       "sway": 0.05
-      },
-      "pose": "loaded",
-      "mood": "angry"
-     }
-    ],
-    [
-     "front_porch",
-     0.6,
-     -6.2,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "bg": true
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.16,
-      "pitch": 0.02,
-      "d": 3.5,
-      "to": {
-       "d": 3.1
-      },
-      "T": 1.2,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjcoward",
-   "desc": "the sidewalk next door: another man walks home ashamed with one single bag, next to a yard sign that says he takes two trips",
-   "props": [
-    [
-     "actor",
-     -0.62,
-     0.0,
-     0.35,
-     {
-      "who": "brother",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "walk",
-        "mood": "sad",
-        "prop": "bag",
-        "to": [
-         -0.2,
-         0.15
-        ],
-        "T": 2.2
-       }
-      ]
-     }
-    ],
-    [
-     "post_sign",
-     0.6,
-     -0.75,
-     -0.08,
-     {
-      "lines": [
-       "TAKES",
-       "2 TRIPS"
-      ],
-      "w": 1.05,
-      "h": 0.74,
-      "py": 1.62,
-      "bg": "#ffffff",
-      "fgs": "#d6262e"
-     }
-    ],
-    [
-     "front_porch",
-     -1.0,
-     -5.6,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "bg": true
-     }
-    ],
-    [
-     "plano",
-     0.1,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.12,
-      "pitch": 0.04,
-      "d": 5.7,
-      "to": {
-       "d": 5.3
-      },
-      "T": 2.0,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjlift",
-   "desc": "his driveway: he squats and lifts all the bags at once, his face is red, something pops in his back",
-   "props": [
-    [
-     "actor",
-     0,
-     0,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 12,
-       "teeth": true,
-       "sway": 0.03
-      },
-      "seq": [
-       {
-        "t": 0,
-        "y": -0.16,
-        "pose": "loaded",
-        "mood": "angry"
-       },
-       {
-        "t": 0.25,
-        "y": 0.0,
-        "T": 0.7,
-        "pose": "loaded",
-        "mood": "angry",
-        "take": "steam"
-       },
-       {
-        "t": "m0",
-        "y": 0.0,
-        "pose": "loaded",
-        "mood": "shock"
-       }
-      ]
-     }
-    ],
-    [
-     "wave_words",
-     0,
-     0.9,
-     0,
-     {
-      "text": "POP!",
-      "from": [
-       0.05,
-       2.0
-      ],
-      "to": [
-       0.08,
-       2.1
-      ],
-      "at": "m0-0.05",
-      "size": 0.3,
-      "dur": 0.9,
-      "row": true,
-      "c": "#ffd84a",
-      "edge": "#2a2d34"
-     }
-    ],
-    [
-     "front_porch",
-     -1.2,
-     -6.0,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "bg": true
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.08,
-      "pitch": 0.04,
-      "d": 5.2,
-      "to": {
-       "d": 4.5
-      },
-      "T": 2.4,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjouch",
-   "desc": "his driveway: extreme close-up of his frozen face with one tear and the bag in his teeth",
-   "props": [
-    [
-     "actor",
-     0,
-     0,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 6,
-       "teeth": true,
-       "sway": 0.0
-      },
-      "pose": "loaded",
-      "mood": "cry",
-      "still": 0.4
-     }
-    ],
-    [
-     "front_porch",
-     -1.2,
-     -6.0,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "bg": true
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.42,
-      "pitch": 0.0,
-      "d": 3.0,
-      "to": {
-       "d": 2.35
-      },
-      "T": 1.3
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjfingers",
-   "desc": "giant close-up of his hand: the bag handles cut into four fingers that turn purple and throb, then the purple thumb goes up",
-   "props": [
-    [
-     "purple_hand",
-     0,
-     0,
-     0,
-     {
-      "y": 1.5,
-      "s": 1,
-      "at": "m0-0.1",
-      "up": "m1-0.08",
-      "sleeve": "#8c96a3"
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.12,
-      "pitch": 0.0,
-      "d": 4.6,
-      "to": {
-       "d": 4.2
-      },
-      "T": 3.4,
-      "lin": true,
-      "depth": 3
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#b9bcc2",
-   "floor": "#b9bcc2",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjshort",
-   "desc": "his driveway from above on a sunny day: the red car at the bottom and his front door just ten steps away",
-   "props": [
-    [
-     "car",
-     -1.5,
-     0.7,
-     3.05,
-     {
-      "c": "#c8414a"
-     }
-    ],
-    [
-     "front_porch",
-     0.2,
-     -3.4,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "bg": true
-     }
-    ],
-    [
-     "actor",
-     0.55,
-     0.9,
-     2.9,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 9,
-       "sway": 0.05
-      },
-      "pose": "loaded",
-      "mood": "angry"
-     }
-    ],
-    [
-     "mailbox",
-     1.35,
-     1.5,
-     -0.3,
-     {}
-    ],
-    [
-     "plano",
-     0.1,
-     -0.3,
-     0,
-     {
-      "focus": true,
-      "y": 1.0,
-      "pitch": 0.42,
-      "d": 9.2,
-      "to": {
-       "d": 8.6
-      },
-      "T": 1.8,
-      "lin": true,
-      "depth": 14
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#f4f8fc",
-   "floor": "#f4f8fc",
-   "sky": [
-    "#6aa6dc",
-    "#dcecf8"
-   ],
-   "horizon": "#dcecf8",
-   "name": "wjzone",
-   "desc": "his driveway as if it were Mount Everest: snow, prayer flags, a blizzard, his house on the summit and a sign that says DEATH ZONE 30 FEET, he climbs with all the bags",
-   "props": [
-    [
-     "everest_drive",
-     0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "post_sign",
-     0.82,
-     -0.3,
-     -0.08,
-     {
-      "lines": [
-       "DEATH ZONE",
-       "30 FEET"
-      ],
-      "w": 1.12,
-      "h": 0.7,
-      "py": 1.3,
-      "bg": "#d6262e",
-      "fgs": "#ffffff",
-      "sizes": [
-       1.2,
-       1
-      ]
-     }
-    ],
-    [
-     "actor",
      -0.35,
-     0.2,
-     2.75,
      {
-      "who": "hero",
+      "who": "girlfriend",
       "keep": true,
-      "load": {
-       "n": 9,
-       "sway": 0.1
-      },
+      "lead": 0.4,
       "seq": [
        {
         "t": 0,
-        "pose": "walk",
-        "mood": "angry",
-        "to": [
-         -0.05,
-         -1.1
-        ],
-        "T": 3.4
+        "pose": "plead",
+        "mood": "cry"
        }
-      ]
+      ],
+      "hat": "mourning",
+      "dress": {
+       "top": "#23252f",
+       "bottom": "#23252f",
+       "shoes": "#23252f"
+      },
+      "y": 3.7
      }
     ],
     [
-     "blizzard",
+     "coffin_bench",
      0,
-     0.6,
+     -1.25,
      0,
      {
-      "n": 70
+      "y": 1.62
+     }
+    ],
+    [
+     "actor",
+     0.38,
+     -1.0,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "popcorn"
+       }
+      ],
+      "y": 1.6400000000000001,
+      "s": 0.9,
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -1.0,
+     0.15,
+     {
+      "who": "tanya",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "y": 1.6400000000000001,
+      "s": 0.9,
+      "seat": true
      }
     ],
     [
      "plano",
-     0.1,
+     0,
      -0.4,
      0,
      {
       "focus": true,
-      "y": 1.75,
-      "pitch": -0.03,
-      "d": 7.2,
-      "to": {
-       "d": 6.6
-      },
-      "T": 3.2,
-      "lin": true,
-      "depth": 12
+      "y": 3.85,
+      "pitch": 0.0,
+      "d": 8.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 8.3
+        }
+       ]
+      ]
      }
     ]
    ]
@@ -81299,90 +80614,750 @@
    "indoor": false,
    "dress": false,
    "life": false,
-   "ground": "#f4f8fc",
-   "floor": "#f4f8fc",
+   "ground": "#7cc452",
+   "floor": "#7cc452",
    "sky": [
-    "#6aa6dc",
-    "#dcecf8"
+    "#7f93b8",
+    "#d6dfea"
    ],
-   "horizon": "#dcecf8",
-   "name": "wjdad87",
-   "desc": "the driveway like a frozen mountain: a dad with a mustache stands frozen inside a block of ice with grocery bags in both hands, a brass plate says DAD 1987",
+   "horizon": "#d6dfea",
+   "fore": false,
+   "name": "wjab",
+   "desc": "close-up of his ex in the black veil, she cries with her whole body and hugs a photo, in a cemetery on a gray day",
    "props": [
     [
-     "ice_block",
-     0.34,
-     -0.25,
+     "gravestone",
+     -0.7,
+     -1.1,
+     0.15,
+     {}
+    ],
+    [
+     "actor",
+     0.1,
+     -0.3,
      -0.1,
      {
-      "w": 1.62,
-      "h": 2.0,
-      "plaque": [
-       "DAD · 1987"
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "scream",
+        "mood": "cry"
+       }
+      ],
+      "hat": "mourning",
+      "dress": {
+       "top": "#23252f",
+       "bottom": "#23252f",
+       "shoes": "#23252f"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7a4c30",
+   "floor": "#7a4c30",
+   "sky": [
+    "#7f93b8",
+    "#d6dfea"
+   ],
+   "horizon": "#d6dfea",
+   "fore": false,
+   "turf": false,
+   "walls": false,
+   "name": "wjac",
+   "desc": "the camera goes down from her shoes, through the earth, to the coffin where Earl waves, in a cemetery on a gray day, and under the ground below the grave",
+   "props": [
+    [
+     "grave_cut",
+     0,
+     0,
+     0,
+     {
+      "mound": 1
+     }
+    ],
+    [
+     "actor",
+     0.05,
+     -0.55,
+     -0.35,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "cry"
+       }
+      ],
+      "hat": "mourning",
+      "dress": {
+       "top": "#23252f",
+       "bottom": "#23252f",
+       "shoes": "#23252f"
+      },
+      "y": 3.7
+     }
+    ],
+    [
+     "coffin_bench",
+     0,
+     -1.25,
+     0,
+     {
+      "y": 1.62
+     }
+    ],
+    [
+     "actor",
+     0.38,
+     -1.0,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       },
+       {
+        "t": "m0+.1",
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "y": 1.6400000000000001,
+      "s": 0.9,
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -1.0,
+     0.15,
+     {
+      "who": "tanya",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "y": 1.6400000000000001,
+      "s": 0.9,
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 4.5,
+      "pitch": 0.0,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0-.5",
+        {
+         "y": 4.5
+        }
+       ],
+       [
+        "m0+.5",
+        {
+         "y": 2.45,
+         "d": 4.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#a8243a",
+   "floor": "#7a4a2a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wjad",
+   "desc": "inside the coffin: Earl and his girlfriend on a little couch, inside a coffin room with red velvet walls under the ground",
+   "props": [
+    [
+     "coffin_bench",
+     0,
+     -1.25,
+     0,
+     {
+      "y": 0,
+      "w": 2.0
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     -0.95,
+     -0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -0.95,
+     0.15,
+     {
+      "who": "tanya",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#a8243a",
+   "floor": "#7a4a2a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wjae",
+   "desc": "close-up: a giant bucket of popcorn between them, he eats with both hands, inside a coffin room with red velvet walls under the ground",
+   "props": [
+    [
+     "coffin_bench",
+     0,
+     -1.25,
+     0,
+     {
+      "y": 0,
+      "w": 2.0
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     -0.95,
+     -0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "love",
+        "prop": "popcorn"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -0.95,
+     0.15,
+     {
+      "who": "tanya",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "bored"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.33
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7a4c30",
+   "floor": "#7a4c30",
+   "sky": [
+    "#7f93b8",
+    "#d6dfea"
+   ],
+   "horizon": "#d6dfea",
+   "fore": false,
+   "turf": false,
+   "walls": false,
+   "name": "wjaf",
+   "desc": "the coffin shakes, dirt falls from the ceiling and both look up, in a cemetery on a gray day, and under the ground below the grave",
+   "props": [
+    [
+     "grave_cut",
+     0,
+     0,
+     0,
+     {
+      "mound": 1,
+      "shake": 1
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     -0.55,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "scream",
+        "mood": "cry"
+       },
+       {
+        "t": 0.6,
+        "pose": "jump",
+        "mood": "cry"
+       }
+      ],
+      "hat": "mourning",
+      "dress": {
+       "top": "#23252f",
+       "bottom": "#23252f",
+       "shoes": "#23252f"
+      },
+      "y": 3.7
+     }
+    ],
+    [
+     "coffin_bench",
+     0,
+     -1.25,
+     0,
+     {
+      "y": 1.62
+     }
+    ],
+    [
+     "actor",
+     0.38,
+     -1.0,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ],
+      "y": 1.6400000000000001,
+      "s": 0.9,
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -1.0,
+     0.15,
+     {
+      "who": "tanya",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared"
+       }
+      ],
+      "y": 1.6400000000000001,
+      "s": 0.9,
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 3.3,
+      "pitch": 0.0,
+      "d": 8.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7a4c30",
+   "floor": "#7a4c30",
+   "sky": [
+    "#7f93b8",
+    "#d6dfea"
+   ],
+   "horizon": "#d6dfea",
+   "fore": false,
+   "turf": false,
+   "walls": false,
+   "name": "wjag",
+   "desc": "the whole coffin goes down like an elevator, six feet more, with them inside, in a cemetery on a gray day, and under the ground below the grave",
+   "props": [
+    [
+     "grave_cut",
+     0,
+     0,
+     0,
+     {
+      "mound": 1,
+      "deep": [
+       [
+        "m0-.15",
+        0
+       ],
+       [
+        "m0+.75",
+        1
+       ]
       ]
      }
     ],
     [
      "actor",
-     0.34,
-     -0.25,
-     -0.1,
+     0.0,
+     -0.55,
+     0,
      {
-      "who": "dad",
+      "who": "girlfriend",
       "keep": true,
-      "pose": "stand",
-      "mood": "shock",
-      "still": 0.4,
-      "load": {
-       "n": 6,
-       "sway": 0.0
-      },
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "cry"
+       }
+      ],
+      "hat": "mourning",
       "dress": {
-       "top": "#f28a3a"
-      }
+       "top": "#23252f",
+       "bottom": "#23252f",
+       "shoes": "#23252f"
+      },
+      "y": 3.7
+     }
+    ],
+    [
+     "coffin_bench",
+     0,
+     -1.25,
+     0,
+     {
+      "y": 1.62,
+      "go": [
+       0,
+       -1.62,
+       0,
+       0.9,
+       "m0-.15"
+      ]
      }
     ],
     [
      "actor",
-     -0.92,
-     0.55,
-     0.75,
+     0.38,
+     -1.0,
+     -0.1,
      {
       "who": "hero",
       "keep": true,
-      "load": {
-       "n": 6,
-       "sway": 0.06
-      },
-      "pose": "loaded",
-      "mood": "shock"
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "evil",
+        "y": 1.6400000000000001,
+        "seat": true
+       },
+       {
+        "t": "m0-.15",
+        "pose": "sit",
+        "mood": "happy",
+        "y": 0.02,
+        "seat": true
+       }
+      ],
+      "s": 0.9
      }
     ],
     [
-     "blizzard",
-     0,
-     0.8,
-     0,
+     "actor",
+     -0.42,
+     -1.0,
+     0.15,
      {
-      "n": 50
+      "who": "tanya",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared",
+        "y": 1.6400000000000001,
+        "seat": true
+       },
+       {
+        "t": "m0-.15",
+        "pose": "sit",
+        "mood": "shock",
+        "y": 0.02,
+        "seat": true
+       }
+      ],
+      "s": 0.9
      }
     ],
     [
      "plano",
-     -0.08,
      0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 3.1,
+      "pitch": 0.0,
+      "d": 8.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0+.8",
+        {
+         "y": 2.35,
+         "d": 9.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#a8243a",
+   "floor": "#7a4a2a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wjah",
+   "desc": "down in the coffin they stop chewing and listen, inside a coffin room with red velvet walls under the ground",
+   "props": [
+    [
+     "coffin_bench",
+     0,
+     -1.25,
+     0,
+     {
+      "y": 0,
+      "w": 2.0
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     -0.95,
+     -0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared"
+       },
+       {
+        "t": "m0",
+        "pose": "look",
+        "mood": "scared",
+        "seat": true
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -0.95,
+     0.15,
+     {
+      "who": "tanya",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
      0,
      {
       "focus": true,
       "y": 1.2,
-      "pitch": 0.03,
-      "d": 5.9,
-      "to": {
-       "d": 5.3
-      },
-      "T": 3.0,
-      "lin": true,
-      "depth": 5
+      "pitch": 0.04,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.87
+        }
+       ]
+      ]
      }
     ]
    ]
@@ -81391,157 +81366,417 @@
    "indoor": false,
    "dress": false,
    "life": false,
-   "ground": "#f4f8fc",
-   "floor": "#f4f8fc",
+   "ground": "#7a4c30",
+   "floor": "#7a4c30",
    "sky": [
-    "#6aa6dc",
-    "#dcecf8"
+    "#7f93b8",
+    "#d6dfea"
    ],
-   "horizon": "#dcecf8",
-   "name": "wjeyes",
-   "desc": "extreme close-up of the frozen dad with a mustache inside the ice, only his eyes move and he winks",
+   "horizon": "#d6dfea",
+   "fore": false,
+   "turf": false,
+   "walls": false,
+   "name": "wjai",
+   "desc": "his ex digs like crazy on top of the grave, the dirt flies and the hole gets closer to the coffin, in a cemetery on a gray day, and under the ground below the grave",
    "props": [
     [
-     "ice_block",
+     "grave_cut",
      0,
      0,
      0,
      {
-      "w": 1.62,
-      "h": 2.0
-     }
-    ],
-    [
-     "actor",
-     0,
-     0,
-     0,
-     {
-      "who": "dad",
-      "keep": true,
-      "pose": "stand",
-      "mood": "smug",
-      "still": 0.4,
-      "load": {
-       "n": 3,
-       "sway": 0.0
-      },
-      "dress": {
-       "top": "#f28a3a"
-      }
-     }
-    ],
-    [
-     "blizzard",
-     0,
-     0.9,
-     0,
-     {
-      "n": 40
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.42,
-      "pitch": 0.0,
-      "d": 3.4,
-      "to": {
-       "d": 2.8
-      },
-      "T": 1.5
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjeggs",
-   "desc": "next to the mailbox on his street: a carton of eggs falls from his arm and breaks on the ground",
-   "props": [
-    [
-     "mailbox",
-     -0.85,
-     -0.75,
-     0.2,
-     {}
-    ],
-    [
-     "egg_drop",
-     0.32,
-     0.42,
-     -0.1,
-     {
-      "at": "m0-0.1",
-      "dx": -0.2,
-      "from": 0.8
+      "deep": 1,
+      "hole": [
+       [
+        0,
+        0.1
+       ],
+       [
+        "m0+.9",
+        0.62
+       ]
+      ],
+      "mound": 1
      }
     ],
     [
      "actor",
      -0.05,
-     -0.2,
+     -0.45,
+     0.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "use",
+        "mood": "angry",
+        "prop": "spade"
+       }
+      ],
+      "hat": "mourning",
+      "dress": {
+       "top": "#23252f",
+       "bottom": "#23252f",
+       "shoes": "#23252f"
+      },
+      "y": 3.7
+     }
+    ],
+    [
+     "coffin_bench",
+     0,
+     -1.25,
+     0,
+     {
+      "y": 0
+     }
+    ],
+    [
+     "actor",
+     0.38,
+     -1.0,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared"
+       }
+      ],
+      "y": 0.02,
+      "s": 0.9,
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -1.0,
+     0.15,
+     {
+      "who": "tanya",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ],
+      "y": 0.02,
+      "s": 0.9,
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 2.45,
+      "pitch": 0.0,
+      "d": 9.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 9.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7a4c30",
+   "floor": "#7a4c30",
+   "sky": [
+    "#7f93b8",
+    "#d6dfea"
+   ],
+   "horizon": "#d6dfea",
+   "fore": false,
+   "turf": false,
+   "walls": false,
+   "name": "wjaj",
+   "desc": "a submarine door closes on the ceiling of the coffin and its wheel spins; her shovel hits it: clang, in a cemetery on a gray day, and under the ground below the grave",
+   "props": [
+    [
+     "grave_cut",
+     0,
+     0,
+     0,
+     {
+      "deep": 1,
+      "hole": 1,
+      "mound": 1,
+      "hatch": [
+       [
+        "m0-.35",
+        0
+       ],
+       [
+        "m0+.05",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "coffin_bench",
+     0,
+     -1.25,
+     0,
+     {
+      "y": 0
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     -0.9,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "raise_hand",
+        "mood": "evil"
+       }
+      ],
+      "y": 0.0,
+      "s": 0.9
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -1.0,
+     0.15,
+     {
+      "who": "tanya",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.02,
+      "s": 0.9,
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.3,
+     0.1,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "use",
+        "mood": "angry",
+        "prop": "spade"
+       },
+       {
+        "t": "m0+.15",
+        "pose": "shake",
+        "mood": "shock"
+       }
+      ],
+      "hat": "mourning",
+      "dress": {
+       "top": "#23252f",
+       "bottom": "#23252f",
+       "shoes": "#23252f"
+      },
+      "y": 2.12,
+      "s": 0.8
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.95,
+      "pitch": 0.0,
+      "d": 6.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7a4c30",
+   "floor": "#7a4c30",
+   "sky": [
+    "#7f93b8",
+    "#d6dfea"
+   ],
+   "horizon": "#d6dfea",
+   "fore": false,
+   "turf": false,
+   "walls": false,
+   "name": "wjak",
+   "desc": "under the ground, his ex digs a tunnel from the right side with her shovel, in a cemetery on a gray day, and under the ground below the grave",
+   "props": [
+    [
+     "grave_cut",
+     0,
+     0,
+     0,
+     {
+      "deep": 1,
+      "hatch": 1,
+      "hole": 1,
+      "side": [
+       [
+        0,
+        0.3
+       ],
+       [
+        "m0+.5",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     2.1,
+     0.3,
+     -0.7,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "use",
+        "mood": "angry",
+        "prop": "spade"
+       }
+      ],
+      "hat": "mourning",
+      "dress": {
+       "top": "#23252f",
+       "bottom": "#23252f",
+       "shoes": "#23252f"
+      },
+      "y": 0.06,
+      "s": 0.82
+     }
+    ],
+    [
+     "coffin_bench",
+     0,
+     -1.25,
+     0,
+     {
+      "y": 0
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     -1.0,
      0.3,
      {
       "who": "hero",
       "keep": true,
-      "load": {
-       "n": 9,
-       "sway": 0.06
-      },
+      "lead": 0.4,
       "seq": [
        {
         "t": 0,
-        "pose": "loaded",
-        "mood": "angry"
-       },
-       {
-        "t": "m0+0.1",
-        "pose": "loaded",
-        "mood": "scared"
+        "pose": "sit",
+        "mood": "shock"
        }
-      ]
+      ],
+      "y": 0.02,
+      "s": 0.9,
+      "seat": true
      }
     ],
     [
-     "front_porch",
-     1.2,
-     -6.2,
-     0,
+     "actor",
+     -0.5,
+     -1.0,
+     0.25,
      {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "bg": true
+      "who": "tanya",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared"
+       }
+      ],
+      "y": 0.02,
+      "s": 0.9,
+      "seat": true
      }
     ],
     [
      "plano",
-     0.05,
-     0.1,
+     0.95,
+     -0.4,
      0,
      {
       "focus": true,
-      "y": 0.98,
-      "pitch": 0.1,
-      "d": 5.0,
-      "to": {
-       "d": 4.6
-      },
-      "T": 2.0,
-      "lin": true
+      "y": 1.5,
+      "pitch": 0.0,
+      "d": 7.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.9
+        }
+       ]
+      ]
      }
     ]
    ]
@@ -81550,159 +81785,387 @@
    "indoor": false,
    "dress": false,
    "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
+   "ground": "#7a4c30",
+   "floor": "#7a4c30",
    "sky": [
-    "#4fa8ee",
-    "#cfeaff"
+    "#7f93b8",
+    "#d6dfea"
    ],
-   "horizon": "#cfeaff",
-   "name": "wjnoback",
-   "desc": "his street: he walks toward the camera in sunglasses with all the bags and does not look back while a giant egg explosion goes off behind him",
+   "horizon": "#d6dfea",
+   "fore": false,
+   "turf": false,
+   "walls": false,
+   "name": "wjal",
+   "desc": "Earl builds a wall on the right side of the coffin as fast as he can, in a cemetery on a gray day, and under the ground below the grave",
    "props": [
     [
-     "egg_boom",
-     0.1,
-     -3.2,
+     "grave_cut",
+     0,
+     0,
      0,
      {
-      "s": 1.5,
-      "at": 0.12
+      "deep": 1,
+      "hatch": 1,
+      "side": 1,
+      "wall": [
+       [
+        "m0-.5",
+        0
+       ],
+       [
+        "m0+.9",
+        6
+       ]
+      ]
      }
     ],
     [
-     "mailbox",
-     -1.5,
-     -3.0,
-     0.2,
-     {}
+     "actor",
+     2.1,
+     0.3,
+     -0.6,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "hat": "mourning",
+      "dress": {
+       "top": "#23252f",
+       "bottom": "#23252f",
+       "shoes": "#23252f"
+      },
+      "y": 0.06,
+      "s": 0.82
+     }
     ],
     [
      "actor",
+     0.2,
+     -0.8,
+     0.9,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "evil"
+       }
+      ],
+      "y": 0.0,
+      "s": 0.9
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     -1.0,
+     0.3,
+     {
+      "who": "tanya",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.0,
+      "s": 0.9
+     }
+    ],
+    [
+     "plano",
+     0.9,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.0,
+      "d": 6.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7a4c30",
+   "floor": "#7a4c30",
+   "sky": [
+    "#7f93b8",
+    "#d6dfea"
+   ],
+   "horizon": "#d6dfea",
+   "fore": false,
+   "turf": false,
+   "walls": false,
+   "name": "wjam",
+   "desc": "close-up of the wall: every stone says R.I.P., in a cemetery on a gray day, and under the ground below the grave",
+   "props": [
+    [
+     "grave_cut",
+     0,
+     0,
+     0,
+     {
+      "deep": 1,
+      "hatch": 1,
+      "side": 1,
+      "wall": 6
+     }
+    ],
+    [
+     "actor",
+     -0.1,
+     -0.75,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "thumbs_up",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.0,
+      "s": 0.9
+     }
+    ],
+    [
+     "plano",
+     0.55,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 0.95,
+      "pitch": 0.02,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7a4c30",
+   "floor": "#7a4c30",
+   "sky": [
+    "#7f93b8",
+    "#d6dfea"
+   ],
+   "horizon": "#d6dfea",
+   "fore": false,
+   "turf": false,
+   "walls": false,
+   "name": "wjan",
+   "desc": "his ex plants a rose bush on the grave with a watering can, she sniffs; the roses go right on top of a little metal pipe, in a cemetery on a gray day, and under the ground below the grave",
+   "props": [
+    [
+     "grave_cut",
+     0,
+     0,
+     0,
+     {
+      "deep": 1,
+      "hatch": 1,
+      "pipe": 1,
+      "rose": [
+       [
+        "m0-.3",
+        0
+       ],
+       [
+        "m0+.2",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -0.55,
+     -0.5,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "use",
+        "mood": "cry",
+        "prop": "watering_can"
+       }
+      ],
+      "hat": "mourning",
+      "dress": {
+       "top": "#23252f",
+       "bottom": "#23252f",
+       "shoes": "#23252f"
+      },
+      "y": 3.7
+     }
+    ],
+    [
+     "plano",
+     -0.05,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 4.55,
+      "pitch": 0.04,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#a8243a",
+   "floor": "#7a4a2a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wjao",
+   "desc": "in the coffin both hold their breath, their cheeks are red and their eyes very big, inside a coffin room with red velvet walls under the ground",
+   "props": [
+    [
+     "coffin_bench",
+     0,
+     -1.25,
+     0,
+     {
+      "y": 0,
+      "w": 2.0
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     -0.95,
+     -0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "cover",
+        "mood": "scared",
+        "seat": true
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -0.95,
+     0.15,
+     {
+      "who": "tanya",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       },
+       {
+        "t": "m0",
+        "pose": "cover",
+        "mood": "scared",
+        "seat": true
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "pipe_end",
      0,
      -1.3,
      0,
      {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 9,
-       "sway": 0.09
-      },
-      "hat": "sunglasses",
-      "seq": [
-       {
-        "t": 0,
-        "pose": "walk",
-        "mood": "smug",
-        "to": [
-         0,
-         0.5
-        ],
-        "T": 1.9
-       }
-      ]
+      "y": 2.05
      }
     ],
     [
      "plano",
      0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.12,
-      "pitch": -0.02,
-      "d": 5.6,
-      "to": {
-       "d": 5.2
-      },
-      "T": 1.8,
-      "lin": true,
-      "depth": 8
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjporch",
-   "desc": "his front porch: he arrives with every bag, crying with joy, confetti falls",
-   "props": [
-    [
-     "front_porch",
-     0,
-     -1.7,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "dx": 0.0,
-      "wx": -1.7,
-      "bg": true
-     }
-    ],
-    [
-     "actor",
-     0,
-     -0.55,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "y": 0.16,
-      "load": {
-       "n": 9,
-       "sway": 0.05
-      },
-      "seq": [
-       {
-        "t": 0,
-        "pose": "loaded",
-        "mood": "happy"
-       },
-       {
-        "t": "m0",
-        "pose": "loaded",
-        "mood": "love"
-       }
-      ]
-     }
-    ],
-    [
-     "confetti_rain",
-     0,
-     0.2,
-     0,
-     {
-      "at": "m0",
-      "n": 60
-     }
-    ],
-    [
-     "plano",
-     0,
-     -0.5,
+     -0.1,
      0,
      {
       "focus": true,
       "y": 1.25,
       "pitch": 0.04,
-      "d": 5.4,
-      "to": {
-       "d": 4.8
-      },
-      "T": 2.0,
-      "lin": true
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
      }
     ]
    ]
@@ -81711,52 +82174,945 @@
    "indoor": false,
    "dress": false,
    "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
+   "ground": "#7a4c30",
+   "floor": "#7a4c30",
    "sky": [
-    "#4fa8ee",
-    "#cfeaff"
+    "#7f93b8",
+    "#d6dfea"
    ],
-   "horizon": "#cfeaff",
-   "name": "wjlocked",
-   "desc": "his front porch: his smile disappears in front of the locked door with his arms full of bags",
+   "horizon": "#d6dfea",
+   "fore": false,
+   "turf": false,
+   "walls": false,
+   "name": "wjap",
+   "desc": "a brick chimney pops out next to the tombstone with its own smoke, in a cemetery on a gray day, and under the ground below the grave",
    "props": [
     [
-     "front_porch",
+     "grave_cut",
      0,
-     -1.7,
+     0,
      0,
      {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "dx": 0.0,
-      "wx": -1.7,
-      "bg": true
+      "deep": 1,
+      "hatch": 1,
+      "pipe": 1,
+      "rose": 1,
+      "chimney": [
+       [
+        "m0-.15",
+        0
+       ],
+       [
+        "m0+.3",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "coffin_bench",
+     0,
+     -1.25,
+     0,
+     {
+      "y": 0
+     }
+    ],
+    [
+     "actor",
+     0.15,
+     -0.9,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.0,
+      "s": 0.9
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     -1.0,
+     0.2,
+     {
+      "who": "tanya",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.02,
+      "s": 0.9,
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0.3,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 2.6,
+      "pitch": 0.0,
+      "d": 8.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7a4c30",
+   "floor": "#7a4c30",
+   "sky": [
+    "#7f93b8",
+    "#d6dfea"
+   ],
+   "horizon": "#d6dfea",
+   "fore": false,
+   "turf": false,
+   "walls": false,
+   "name": "wjaq",
+   "desc": "a pizza box slides down a yellow slide from the chimney into the coffin and lands in Earl's hands, in a cemetery on a gray day, and under the ground below the grave",
+   "props": [
+    [
+     "grave_cut",
+     0,
+     0,
+     0,
+     {
+      "deep": 1,
+      "hatch": 1,
+      "pipe": 1,
+      "rose": 1,
+      "chimney": 1,
+      "pizza": "m0-.25"
+     }
+    ],
+    [
+     "coffin_bench",
+     0,
+     -1.25,
+     0,
+     {
+      "y": 0
+     }
+    ],
+    [
+     "actor",
+     -0.2,
+     -0.75,
+     0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "love"
+       }
+      ],
+      "y": 0.0,
+      "s": 0.9
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     -1.05,
+     0.35,
+     {
+      "who": "tanya",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.02,
+      "s": 0.9,
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0.25,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.9,
+      "pitch": 0.0,
+      "d": 6.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.6,
+         "y": 1.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#7f93b8",
+    "#d6dfea"
+   ],
+   "horizon": "#d6dfea",
+   "fore": false,
+   "name": "wjar",
+   "desc": "his ex on her knees with her ear on the grass next to the tombstone, her eyes get very big, in a cemetery on a gray day",
+   "props": [
+    [
+     "gravestone",
+     -0.85,
+     -0.9,
+     0.15,
+     {}
+    ],
+    [
+     "actor",
+     0.1,
+     -0.25,
+     -0.35,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "crawl",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "crawl",
+        "mood": "shock"
+       }
+      ],
+      "hat": "mourning",
+      "dress": {
+       "top": "#23252f",
+       "bottom": "#23252f",
+       "shoes": "#23252f"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 0.95,
+      "pitch": 0.06,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#a8243a",
+   "floor": "#7a4a2a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wjas",
+   "desc": "Earl in the coffin on the phone with a slice of pizza in his hand, very relaxed, inside a coffin room with red velvet walls under the ground",
+   "props": [
+    [
+     "coffin_bench",
+     0,
+     -1.25,
+     0,
+     {
+      "y": 0,
+      "w": 2.0
      }
     ],
     [
      "actor",
      0,
-     -0.55,
+     -0.95,
+     -0.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "happy",
+        "prop": "smartphone"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#7f93b8",
+    "#d6dfea"
+   ],
+   "horizon": "#d6dfea",
+   "fore": false,
+   "name": "wjat",
+   "desc": "his ex comes back driving a yellow excavator, her black veil in the wind, in a cemetery on a gray day",
+   "props": [
+    [
+     "dig_rig",
+     0,
+     -0.4,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.28,
+     -0.75,
+     0.1,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "scream",
+        "mood": "angry"
+       }
+      ],
+      "hat": "mourning",
+      "dress": {
+       "top": "#23252f",
+       "bottom": "#23252f",
+       "shoes": "#23252f"
+      },
+      "y": 0.95,
+      "legs": false
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.02,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7a4c30",
+   "floor": "#7a4c30",
+   "sky": [
+    "#7f93b8",
+    "#d6dfea"
+   ],
+   "horizon": "#d6dfea",
+   "fore": false,
+   "turf": false,
+   "walls": false,
+   "name": "wjau",
+   "desc": "the claw of the excavator comes down from the sky, bites the ceiling of the coffin and takes it away, in a cemetery on a gray day, and under the ground below the grave",
+   "props": [
+    [
+     "grave_cut",
+     0,
+     0,
+     0,
+     {
+      "deep": 1,
+      "hatch": 1,
+      "roof": [
+       [
+        "m0-.1",
+        1
+       ],
+       [
+        "m0+.02",
+        0
+       ]
+      ],
+      "roofFly": 1,
+      "stone": false
+     }
+    ],
+    [
+     "dig_claw",
+     0,
+     0.55,
+     0,
+     {
+      "y": [
+       [
+        0,
+        4.6
+       ],
+       [
+        "m0-.25",
+        2.0
+       ],
+       [
+        "m0",
+        1.9
+       ],
+       [
+        "m0+.8",
+        5.4
+       ]
+      ],
+      "dirt": 1
+     }
+    ],
+    [
+     "coffin_bench",
+     0,
+     -1.25,
+     0,
+     {
+      "y": 0
+     }
+    ],
+    [
+     "popcorn_tub",
+     0.35,
+     -0.85,
+     0,
+     {
+      "y": 0.45
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 2.5,
+      "pitch": 0.0,
+      "d": 8.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 8.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7a4c30",
+   "floor": "#7a4c30",
+   "sky": [
+    "#7f93b8",
+    "#d6dfea"
+   ],
+   "horizon": "#d6dfea",
+   "fore": false,
+   "turf": false,
+   "walls": false,
+   "name": "wjav",
+   "desc": "the empty coffin without a ceiling, in the light; she looks down from the edge of the grass, in a cemetery on a gray day, and under the ground below the grave",
+   "props": [
+    [
+     "grave_cut",
+     0,
+     0,
+     0,
+     {
+      "deep": 1,
+      "roof": 0,
+      "stone": false
+     }
+    ],
+    [
+     "coffin_bench",
+     0,
+     -1.25,
+     0,
+     {
+      "y": 0
+     }
+    ],
+    [
+     "popcorn_tub",
+     0.35,
+     -0.85,
+     0,
+     {
+      "y": 0.45
+     }
+    ],
+    [
+     "actor",
+     -1.75,
+     -0.5,
+     0.9,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "hat": "mourning",
+      "dress": {
+       "top": "#23252f",
+       "bottom": "#23252f",
+       "shoes": "#23252f"
+      },
+      "y": 3.7
+     }
+    ],
+    [
+     "plano",
+     -0.35,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 2.55,
+      "pitch": 0.0,
+      "d": 7.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#a8243a",
+   "floor": "#7a4a2a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wjaw",
+   "desc": "close-up of the bucket of popcorn alone on the couch; one popcorn falls, inside a coffin room with red velvet walls under the ground",
+   "props": [
+    [
+     "coffin_bench",
+     0,
+     -1.25,
+     0,
+     {
+      "y": 0,
+      "w": 2.0
+     }
+    ],
+    [
+     "popcorn_tub",
+     0,
+     -0.8,
+     0,
+     {
+      "y": 0.45
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 0.72,
+      "pitch": 0.08,
+      "d": 3.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7a4c30",
+   "floor": "#7a4c30",
+   "sky": [
+    "#7f93b8",
+    "#d6dfea"
+   ],
+   "horizon": "#d6dfea",
+   "fore": false,
+   "turf": false,
+   "walls": false,
+   "name": "wjax",
+   "desc": "she jumps into the coffin from above with her shovel, in a cemetery on a gray day, and under the ground below the grave",
+   "props": [
+    [
+     "grave_cut",
+     0,
+     0,
+     0,
+     {
+      "deep": 1,
+      "roof": 0,
+      "stone": false
+     }
+    ],
+    [
+     "coffin_bench",
+     0,
+     -1.25,
+     0,
+     {
+      "y": 0
+     }
+    ],
+    [
+     "actor",
+     -0.1,
+     -0.75,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "jump",
+        "mood": "angry",
+        "y": 3.2
+       },
+       {
+        "t": "m0-.1",
+        "pose": "ready",
+        "mood": "angry",
+        "y": 0
+       },
+       {
+        "t": "m0+.35",
+        "pose": "look",
+        "mood": "confused",
+        "y": 0
+       }
+      ],
+      "hat": "mourning",
+      "dress": {
+       "top": "#23252f",
+       "bottom": "#23252f",
+       "shoes": "#23252f"
+      },
+      "s": 0.9
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 2.2,
+      "pitch": 0.0,
+      "d": 7.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0+.3",
+        {
+         "d": 5.8,
+         "y": 1.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7a4c30",
+   "floor": "#7a4c30",
+   "sky": [
+    "#7f93b8",
+    "#d6dfea"
+   ],
+   "horizon": "#d6dfea",
+   "fore": false,
+   "turf": false,
+   "walls": false,
+   "name": "wjay",
+   "desc": "the submarine door closes over her head and its wheel spins by itself; she looks up, in a cemetery on a gray day, and under the ground below the grave",
+   "props": [
+    [
+     "grave_cut",
+     0,
+     0,
+     0,
+     {
+      "deep": 1,
+      "hatch": [
+       [
+        "m0-.1",
+        0
+       ],
+       [
+        "m0+.2",
+        1
+       ]
+      ],
+      "stone": false
+     }
+    ],
+    [
+     "coffin_bench",
+     0,
+     -1.25,
+     0,
+     {
+      "y": 0
+     }
+    ],
+    [
+     "actor",
+     -0.1,
+     -0.75,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "shock"
+       },
+       {
+        "t": "m0+.3",
+        "pose": "panic",
+        "mood": "angry"
+       }
+      ],
+      "hat": "mourning",
+      "dress": {
+       "top": "#23252f",
+       "bottom": "#23252f",
+       "shoes": "#23252f"
+      },
+      "y": 0,
+      "s": 0.9
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.0,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "wjaz",
+   "desc": "up on the grass, next to the tombstone, Earl swings in a hammock between two trees with sunglasses, his girlfriend with a lemonade next to him, in a cemetery on a sunny day",
+   "props": [
+    [
+     "hammock",
+     0,
+     -0.4,
+     0,
+     {}
+    ],
+    [
+     "gravestone",
+     -1.15,
+     -1.9,
+     0.2,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
      0,
      {
       "who": "hero",
       "keep": true,
-      "y": 0.16,
-      "load": {
-       "n": 9,
-       "sway": 0.02
-      },
+      "lead": 0.4,
       "seq": [
        {
         "t": 0,
-        "pose": "loaded",
+        "pose": "sit",
         "mood": "happy"
-       },
+       }
+      ],
+      "y": 0.34,
+      "hat": "sunglasses",
+      "legs": true
+     }
+    ],
+    [
+     "actor",
+     1.05,
+     -0.2,
+     -0.5,
+     {
+      "who": "tanya",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
        {
-        "t": "m0-0.15",
-        "pose": "loaded",
-        "mood": "shock"
+        "t": 0,
+        "pose": "drink",
+        "mood": "happy",
+        "prop": "soda"
        }
       ]
      }
@@ -81764,17 +83120,22 @@
     [
      "plano",
      0,
-     -0.5,
+     -0.1,
      0,
      {
       "focus": true,
-      "y": 1.42,
-      "pitch": 0.01,
-      "d": 3.9,
-      "to": {
-       "d": 3.2
-      },
-      "T": 1.2
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.4
+        }
+       ]
+      ]
      }
     ]
    ]
@@ -81783,379 +83144,270 @@
    "indoor": false,
    "dress": false,
    "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
+   "ground": "#7cc452",
+   "floor": "#7cc452",
    "sky": [
     "#4fa8ee",
-    "#cfeaff"
+    "#d8f0ff"
    ],
-   "horizon": "#cfeaff",
-   "name": "wjpocket",
-   "desc": "giant close-up of his jeans pocket with the house keys sticking out, grocery bags hang on both sides",
+   "horizon": "#d8f0ff",
+   "name": "wjba",
+   "desc": "close-up of Earl in the hammock with sunglasses and a slice of pizza, in a cemetery on a sunny day",
    "props": [
     [
-     "pocket_keys",
+     "hammock",
      0,
-     0,
-     0,
-     {
-      "y": 1.0
-     }
-    ],
-    [
-     "plano",
-     0.0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.02,
-      "pitch": 0.0,
-      "d": 5.0,
-      "to": {
-       "d": 4.3
-      },
-      "T": 1.7,
-      "lin": true,
-      "depth": 3
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjbell",
-   "desc": "seen through the doorbell camera at his front door: his face comes closer and closer until his nose presses the bell",
-   "props": [
-    [
-     "front_porch",
-     1.6,
-     -7.0,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "bg": true
-     }
-    ],
-    [
-     "tree",
-     -2.2,
-     -6.0,
+     -0.4,
      0,
      {}
     ],
     [
      "actor",
      0,
+     -0.35,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "pizza_slice",
+        "seat": true
+       }
+      ],
+      "y": 0.34,
+      "hat": "sunglasses"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.51
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "wjbb",
+   "desc": "the shovel goes through the wheel of the submarine door on the grass, and the door shakes, in a cemetery on a sunny day",
+   "props": [
+    [
+     "lock_hatch",
+     0,
+     -0.2,
+     0,
+     {
+      "knock": [
+       "m0+.2",
+       "m0+.5"
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 0.55,
+      "pitch": 0.3,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "wjbc",
+   "desc": "Earl stands next to the door in the grass with his cap on his chest and a rose, very serious, in a cemetery on a sunny day",
+   "props": [
+    [
+     "lock_hatch",
+     0.55,
+     0.2,
+     0,
+     {
+      "knock": [
+       0.4,
+       0.8,
+       1.3
+      ]
+     }
+    ],
+    [
+     "gravestone",
+     -1.0,
      -1.5,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 9,
-       "sway": 0.03
-      },
-      "seq": [
-       {
-        "t": 0,
-        "pose": "loaded",
-        "mood": "bored"
-       },
-       {
-        "t": "m0-0.3",
-        "T": 0.28,
-        "to": [
-         0,
-         0.1
-        ],
-        "pose": "loaded",
-        "mood": "angry"
-       }
-      ]
-     }
-    ],
-    [
-     "bell_cam",
-     0,
-     0.62,
-     0,
-     {
-      "y": 1.36,
-      "r": 0.6
-     }
-    ],
-    [
-     "wave_words",
-     0,
-     0.7,
-     0,
-     {
-      "text": "DING",
-      "from": [
-       -0.05,
-       1.86
-      ],
-      "to": [
-       -0.2,
-       2.0
-      ],
-      "at": "m0-0.02",
-      "size": 0.2,
-      "dur": 1.2,
-      "row": true,
-      "c": "#ffd84a",
-      "edge": "#2a2d34"
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.36,
-      "pitch": 0.0,
-      "d": 4.4,
-      "depth": 9
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjmilk",
-   "desc": "his front porch: his girlfriend opens the door in the evening light with crossed arms and asks for the milk, he stands there loaded with bags",
-   "props": [
-    [
-     "front_porch",
      0.2,
-     -1.7,
-     0,
-     {
-      "c": "#e8d3a0",
-      "door": "#2f6a8a",
-      "open": true,
-      "lit": true,
-      "dx": 0.3,
-      "wx": -1.7,
-      "bg": true
-     }
+     {}
     ],
     [
      "actor",
-     0.56,
-     -0.62,
-     -0.45,
-     {
-      "who": "girlfriend",
-      "keep": true,
-      "y": 0.16,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "cross_arms",
-        "mood": "angry",
-        "voice": "girlfriend"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     -0.58,
-     0.0,
-     0.6,
-     {
-      "who": "hero",
-      "keep": true,
-      "load": {
-       "n": 9,
-       "sway": 0.02
-      },
-      "seq": [
-       {
-        "t": 0,
-        "pose": "loaded",
-        "mood": "happy"
-       },
-       {
-        "t": "m0+0.35",
-        "pose": "loaded",
-        "mood": "scared"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     0.0,
      -0.3,
-     0,
-     {
-      "focus": true,
-      "y": 1.24,
-      "pitch": 0.03,
-      "d": 5.9,
-      "to": {
-       "d": 5.4
-      },
-      "T": 1.6,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#b9bcc2",
-   "floor": "#b9bcc2",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjhalo",
-   "desc": "the open trunk of his red car, empty except for one jug of milk with a halo and golden light",
-   "props": [
-    [
-     "open_trunk",
-     0,
-     0,
-     0,
-     {
-      "n": 0,
-      "milk": true,
-      "ms": 1.2
-     }
-    ],
-    [
-     "plano",
-     0,
      -0.2,
-     0,
+     0.15,
      {
-      "focus": true,
-      "y": 1.12,
-      "pitch": 0.06,
-      "d": 5.0,
-      "to": {
-       "d": 3.7
-      },
-      "T": 1.9,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#b9bcc2",
-   "floor": "#b9bcc2",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "wjsell",
-   "desc": "his driveway: the red car has a sign that says FOR SALE, MILK INCLUDED, and he hands the keys to a buyer without looking at the trunk",
-   "props": [
-    [
-     "open_trunk",
-     0.0,
-     -1.7,
-     0,
-     {
-      "n": 0,
-      "milk": true
-     }
-    ],
-    [
-     "post_sign",
-     0.0,
-     -2.75,
-     0,
-     {
-      "lines": [
-       "FOR SALE",
-       "MILK INCLUDED"
-      ],
-      "w": 1.9,
-      "h": 0.92,
-      "py": 2.62,
-      "bg": "#ffffff",
-      "fgs": "#d6262e",
-      "sizes": [
-       1.3,
-       0.8
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "bow",
+        "mood": "sad",
+        "prop": "bouquet"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "sad",
+        "prop": "bouquet"
+       }
       ]
      }
     ],
     [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "wjbd",
+   "desc": "close-up of Earl, he looks at the camera; the ground shakes under him, in a cemetery on a sunny day",
+   "props": [
+    [
      "actor",
-     -0.36,
-     0.25,
-     0.6,
+     0,
+     -0.2,
+     0,
      {
       "who": "hero",
       "keep": true,
-      "pose": "give",
-      "mood": "happy",
-      "prop": "car_keys"
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0+.2",
+        "pose": "nod",
+        "mood": "neutral"
+       }
+      ]
      }
     ],
     [
-     "actor",
-     0.66,
+     "lock_hatch",
      0.2,
-     -0.6,
+     1.1,
+     0,
      {
-      "who": "mocker",
-      "keep": true,
-      "pose": "grab",
-      "mood": "confused"
+      "knock": [
+       0.3,
+       0.6,
+       1.0,
+       1.4,
+       1.8
+      ]
      }
     ],
     [
      "plano",
-     0.08,
-     -0.2,
+     0,
+     -0.1,
      0,
      {
       "focus": true,
-      "y": 1.36,
-      "pitch": 0.02,
-      "d": 6.2,
-      "to": {
-       "d": 5.8
-      },
-      "T": 1.8,
-      "lin": true,
-      "depth": 3.4
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.33
+        }
+       ]
+      ]
      }
     ]
    ]
@@ -260620,7 +261872,7 @@
       "seq": [
        {
         "t": 0,
-        "pose": "cross_arms",
+        "pose": "sit",
         "mood": "angry",
         "talk": true
        }
@@ -260717,11 +261969,12 @@
       "seq": [
        {
         "t": 0,
-        "pose": "cross_arms",
+        "pose": "sit",
         "mood": "angry"
        }
       ],
-      "seat": true
+      "seat": true,
+      "legs": false
      }
     ],
     [
@@ -268098,6 +269351,16 @@
      }
     ],
     [
+     "paint_drips",
+     0,
+     0.45,
+     0,
+     {
+      "y": 2.5,
+      "h": 1.05
+     }
+    ],
+    [
      "plano",
      0,
      0,
@@ -269523,6 +270786,5111 @@
         {
          "x": 1.2,
          "y": 2.35
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc46a",
+   "floor": "#8fc46a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "name": "wiaa",
+   "desc": "two brick houses side by side: Earl on his roof points up, furious; on the other roof, a little higher, Gary has breakfast in the sun, on a street between two tall brick houses on a sunny day",
+   "props": [
+    [
+     "roof_tower",
+     -1.1,
+     0,
+     0,
+     {
+      "c": "#d9785a",
+      "t": "#d8303a",
+      "h": 1.6
+     }
+    ],
+    [
+     "roof_tower",
+     1.1,
+     0,
+     0,
+     {
+      "c": "#8fa8c8",
+      "t": "#2f5fa8",
+      "h": 2.35
+     }
+    ],
+    [
+     "actor",
+     -1.1,
+     -0.55,
+     0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ],
+      "y": 1.6
+     }
+    ],
+    [
+     "actor",
+     1.1,
+     -0.95,
+     -0.1,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "drink",
+        "mood": "happy",
+        "prop": "coffee"
+       }
+      ],
+      "y": 2.35
+     }
+    ],
+    [
+     "breakfast",
+     1.1,
+     -0.42,
+     0,
+     {
+      "y": 2.35,
+      "c": "#3a78c8"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 2.55,
+      "pitch": 0.0,
+      "d": 8.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c9b49a",
+   "floor": "#c9b49a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "walls": false,
+   "turf": false,
+   "name": "wiab",
+   "desc": "Gary on his roof with sunglasses and his arms up, a huge sun right behind his head, on a rooftop terrace in the morning",
+   "props": [
+    [
+     "big_sun",
+     0.05,
+     -2.6,
+     0,
+     {
+      "y": 1.75,
+      "r": 0.95
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.6,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stretch",
+        "mood": "happy"
+       }
+      ],
+      "hat": "sunglasses"
+     }
+    ],
+    [
+     "breakfast",
+     0,
+     0.05,
+     0,
+     {
+      "c": "#3a78c8"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc46a",
+   "floor": "#8fc46a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "name": "wiac",
+   "desc": "Earl and Gary have breakfast on their roofs, each one with his table and the same egg, on a street between two tall brick houses on a sunny day",
+   "props": [
+    [
+     "roof_tower",
+     -1.1,
+     0,
+     0,
+     {
+      "c": "#d9785a",
+      "t": "#d8303a",
+      "h": 1.6
+     }
+    ],
+    [
+     "roof_tower",
+     1.1,
+     0,
+     0,
+     {
+      "c": "#8fa8c8",
+      "t": "#2f5fa8",
+      "h": 2.35
+     }
+    ],
+    [
+     "actor",
+     -1.1,
+     -0.95,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "sandwich"
+       }
+      ],
+      "y": 1.6
+     }
+    ],
+    [
+     "breakfast",
+     -1.1,
+     -0.42,
+     0,
+     {
+      "y": 1.6
+     }
+    ],
+    [
+     "actor",
+     1.1,
+     -0.95,
+     -0.1,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "sandwich"
+       }
+      ],
+      "y": 2.35
+     }
+    ],
+    [
+     "breakfast",
+     1.1,
+     -0.42,
+     0,
+     {
+      "y": 2.35,
+      "c": "#3a78c8"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 2.7,
+      "pitch": 0.02,
+      "d": 7.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc46a",
+   "floor": "#8fc46a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "name": "wiad",
+   "desc": "from Earl's table: Earl looks up with the sandwich in his hand; next to him is Gary's wall and, up there, Gary waving, on a street between two tall brick houses on a sunny day",
+   "props": [
+    [
+     "roof_tower",
+     -0.85,
+     0,
+     0,
+     {
+      "c": "#d9785a",
+      "t": "#d8303a",
+      "h": 1.6
+     }
+    ],
+    [
+     "roof_tower",
+     1.35,
+     0,
+     0,
+     {
+      "c": "#8fa8c8",
+      "t": "#2f5fa8",
+      "h": 2.9
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     -0.95,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused",
+        "prop": "sandwich"
+       }
+      ],
+      "y": 1.6
+     }
+    ],
+    [
+     "breakfast",
+     -0.85,
+     -0.42,
+     0,
+     {
+      "y": 1.6
+     }
+    ],
+    [
+     "actor",
+     1.05,
+     -0.5,
+     -0.35,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "y": 2.9
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 3.1,
+      "pitch": -0.02,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.6,
+         "y": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc46a",
+   "floor": "#8fc46a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "name": "wiae",
+   "desc": "from below: Gary leans over his wall with his coffee and looks down at you, on a street between two tall brick houses on a sunny day",
+   "props": [
+    [
+     "roof_tower",
+     0.1,
+     0,
+     0,
+     {
+      "c": "#8fa8c8",
+      "t": "#2f5fa8",
+      "h": 2.9,
+      "front": 1
+     }
+    ],
+    [
+     "actor",
+     0.1,
+     -0.35,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "happy",
+        "prop": "coffee"
+       }
+      ],
+      "y": 2.9
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 3.75,
+      "pitch": -0.22,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc46a",
+   "floor": "#8fc46a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "name": "wiaf",
+   "desc": "close-up of Gary, very pleased with himself, on a street between two tall brick houses on a sunny day",
+   "props": [
+    [
+     "roof_tower",
+     0.1,
+     0,
+     0,
+     {
+      "c": "#8fa8c8",
+      "t": "#2f5fa8",
+      "h": 2.9,
+      "front": 1
+     }
+    ],
+    [
+     "actor",
+     0.1,
+     -0.35,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "talk",
+        "mood": "happy",
+        "prop": "coffee"
+       },
+       {
+        "t": "m0+.3",
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ],
+      "y": 2.9
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 4.1,
+      "pitch": -0.12,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c9b49a",
+   "floor": "#c9b49a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "walls": false,
+   "turf": false,
+   "name": "wiag",
+   "desc": "three builders with yellow helmets on Earl's roof, Earl in front of them points up, on a rooftop terrace in the morning",
+   "props": [
+    [
+     "actor",
+     -0.78,
+     -0.65,
+     0.4,
+     {
+      "who": "tio",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "hat": "hard"
+     }
+    ],
+    [
+     "actor",
+     0.02,
+     -1.25,
+     0.0,
+     {
+      "who": "primo",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "nod",
+        "mood": "happy"
+       }
+      ],
+      "hat": "hard"
+     }
+    ],
+    [
+     "actor",
+     0.8,
+     -0.7,
+     -0.4,
+     {
+      "who": "prima",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "hard"
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "evil"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.22
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c9b49a",
+   "floor": "#c9b49a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "walls": false,
+   "turf": false,
+   "name": "wiah",
+   "desc": "one of the builders with a tape measure looks up and scratches his helmet, on a rooftop terrace in the morning",
+   "props": [
+    [
+     "actor",
+     -0.3,
+     -0.3,
+     0.15,
+     {
+      "who": "tio",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused",
+        "prop": "tape_measure",
+        "talk": true
+       }
+      ],
+      "hat": "hard"
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -0.9,
+     -0.3,
+     {
+      "who": "prima",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       }
+      ],
+      "hat": "hard"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c9b49a",
+   "floor": "#c9b49a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "walls": false,
+   "turf": false,
+   "name": "wiai",
+   "desc": "close-up of Earl, he points at the other roof, evil, on a rooftop terrace in the morning",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.2,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       },
+       {
+        "t": "m0-.5",
+        "pose": "point",
+        "mood": "evil"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.51
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c9b49a",
+   "floor": "#c9b49a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "stage": false,
+   "turf": false,
+   "name": "wiaj",
+   "desc": "close-up of Gary's plate from above: two fried eggs in the sun and a shadow that slides over them, on a rooftop terrace, close-up",
+   "props": [
+    [
+     "plate_shade",
+     0,
+     0,
+     0,
+     {
+      "y": 1.35,
+      "at": "m0-.45",
+      "T": 1.0
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.0,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc46a",
+   "floor": "#8fc46a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "name": "wiak",
+   "desc": "Earl's tower goes up next to Gary's roof and Earl waves from the top; Gary looks up from the shade, on a street between two tall brick houses on a sunny day",
+   "props": [
+    [
+     "roof_tower",
+     -1.1,
+     0,
+     0,
+     {
+      "c": "#d9785a",
+      "t": "#d8303a",
+      "h": [
+       [
+        "m0-.9",
+        2.4
+       ],
+       [
+        "m0-.1",
+        5.0
+       ]
+      ]
+     }
+    ],
+    [
+     "roof_tower",
+     1.1,
+     0,
+     0,
+     {
+      "c": "#8fa8c8",
+      "t": "#2f5fa8",
+      "h": 2.35
+     }
+    ],
+    [
+     "actor",
+     -1.1,
+     -0.5,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "evil",
+        "y": 2.4
+       },
+       {
+        "t": "m0-.9",
+        "pose": "cheer",
+        "mood": "evil",
+        "y": 5.0
+       },
+       {
+        "t": "m0-.05",
+        "pose": "wave",
+        "mood": "happy",
+        "y": 5.0
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.1,
+     -0.95,
+     -0.3,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "sad"
+       }
+      ],
+      "y": 2.35
+     }
+    ],
+    [
+     "breakfast",
+     1.1,
+     -0.42,
+     0,
+     {
+      "y": 2.35,
+      "c": "#3a78c8"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 3.6,
+      "pitch": 0.0,
+      "d": 9.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 8.8,
+         "y": 4.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c9b49a",
+   "floor": "#c9b49a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "walls": false,
+   "turf": false,
+   "name": "wial",
+   "desc": "Gary on his roof with three builders with folded arms, on a rooftop terrace in the morning",
+   "props": [
+    [
+     "actor",
+     -0.8,
+     -0.7,
+     0.4,
+     {
+      "who": "tio",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "hat": "hard"
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     -1.3,
+     0.0,
+     {
+      "who": "primo",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "hat": "hard"
+     }
+    ],
+    [
+     "actor",
+     0.82,
+     -0.7,
+     -0.4,
+     {
+      "who": "prima",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "hat": "hard"
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.22
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc46a",
+   "floor": "#8fc46a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "name": "wiam",
+   "desc": "Gary's tower grows under his feet with his table on top, Earl looks at him from the other roof, on a street between two tall brick houses on a sunny day",
+   "props": [
+    [
+     "roof_tower",
+     -1.1,
+     0,
+     0,
+     {
+      "c": "#d9785a",
+      "t": "#d8303a",
+      "h": 5.0
+     }
+    ],
+    [
+     "roof_tower",
+     1.1,
+     0,
+     0,
+     {
+      "c": "#8fa8c8",
+      "t": "#2f5fa8",
+      "h": [
+       [
+        "m0-.5",
+        2.35
+       ],
+       [
+        "m0+.4",
+        6.5
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.1,
+     -0.5,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "shock"
+       }
+      ],
+      "y": 5.0
+     }
+    ],
+    [
+     "actor",
+     1.1,
+     -0.95,
+     -0.1,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "drink",
+        "mood": "happy",
+        "prop": "coffee",
+        "y": 2.35
+       },
+       {
+        "t": "m0-.5",
+        "pose": "drink",
+        "mood": "happy",
+        "prop": "coffee",
+        "y": 6.5
+       }
+      ]
+     }
+    ],
+    [
+     "breakfast",
+     1.1,
+     -0.42,
+     0,
+     {
+      "y": 2.35,
+      "c": "#3a78c8",
+      "go": [
+       0,
+       4.15,
+       0,
+       0.9,
+       "m0-.5"
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 4.3,
+      "pitch": 0.0,
+      "d": 9.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0-.4",
+        {
+         "y": 4.3
+        }
+       ],
+       [
+        "m0+.5",
+        {
+         "d": 9.0,
+         "y": 5.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc46a",
+   "floor": "#8fc46a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "name": "wian",
+   "desc": "the two towers take turns growing above the town, faster and faster, with Earl and Gary on top, on a street between two tall brick houses on a sunny day",
+   "props": [
+    [
+     "roof_tower",
+     -1.15,
+     0,
+     0,
+     {
+      "c": "#d9785a",
+      "t": "#d8303a",
+      "h": [
+       [
+        "m0-.25",
+        5.0
+       ],
+       [
+        "m0+.25",
+        8.0
+       ],
+       [
+        "m2-.25",
+        8.0
+       ],
+       [
+        "m2+.25",
+        14.0
+       ]
+      ],
+      "max": 18
+     }
+    ],
+    [
+     "roof_tower",
+     1.15,
+     0,
+     0,
+     {
+      "c": "#8fa8c8",
+      "t": "#2f5fa8",
+      "h": [
+       [
+        "m1-.25",
+        6.5
+       ],
+       [
+        "m1+.25",
+        11.0
+       ]
+      ],
+      "max": 18
+     }
+    ],
+    [
+     "actor",
+     -1.15,
+     -0.5,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry",
+        "y": 5.0
+       },
+       {
+        "t": "m0-.25",
+        "pose": "cheer",
+        "mood": "evil",
+        "y": 8.0
+       },
+       {
+        "t": "m0+.3",
+        "pose": "point",
+        "mood": "angry",
+        "y": 8.0
+       },
+       {
+        "t": "m2-.25",
+        "pose": "cheer",
+        "mood": "evil",
+        "y": 14.0
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.15,
+     -0.5,
+     -0.2,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry",
+        "y": 6.5
+       },
+       {
+        "t": "m1-.25",
+        "pose": "cheer",
+        "mood": "happy",
+        "y": 11.0
+       },
+       {
+        "t": "m1+.3",
+        "pose": "look",
+        "mood": "shock",
+        "y": 11.0
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 6.2,
+      "pitch": 0.0,
+      "d": 10.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0+.2",
+        {
+         "y": 7.6,
+         "d": 11.5
+        }
+       ],
+       [
+        "m1+.2",
+        {
+         "y": 9.6,
+         "d": 12.5
+        }
+       ],
+       [
+        "m2+.3",
+        {
+         "y": 12.4,
+         "d": 12.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#dfeefb",
+   "floor": "#dfeefb",
+   "sky": [
+    "#3f95e0",
+    "#cfe9ff"
+   ],
+   "horizon": "#cfe9ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "name": "wiao",
+   "desc": "way above the clouds: Earl has breakfast on the top of his tower and an airliner goes by behind him, very high up in the sky among the clouds",
+   "props": [
+    [
+     "seagull",
+     0.72,
+     -1.1,
+     -0.3,
+     {
+      "y": 4.5,
+      "s": 0.9
+     }
+    ],
+    [
+     "roof_tower",
+     -0.1,
+     0,
+     0,
+     {
+      "c": "#d9785a",
+      "t": "#d8303a",
+      "h": 3.0
+     }
+    ],
+    [
+     "actor",
+     -0.1,
+     -0.95,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "sandwich"
+       }
+      ],
+      "y": 3.0
+     }
+    ],
+    [
+     "breakfast",
+     -0.1,
+     -0.42,
+     0,
+     {
+      "y": 3.0
+     }
+    ],
+    [
+     "cloud_floor",
+     0,
+     0,
+     0,
+     {
+      "y": 2.1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 4.25,
+      "pitch": 0.02,
+      "d": 5.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#dfeefb",
+   "floor": "#dfeefb",
+   "sky": [
+    "#3f95e0",
+    "#cfe9ff"
+   ],
+   "horizon": "#cfe9ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "name": "wiap",
+   "desc": "close-up of Earl, blue in the face, breathing into a paper bag, very high up in the sky among the clouds",
+   "props": [
+    [
+     "roof_tower",
+     0,
+     0,
+     0,
+     {
+      "c": "#d9785a",
+      "t": "#d8303a",
+      "h": 3.0
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.6,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cough",
+        "mood": "scared"
+       }
+      ],
+      "y": 3.0
+     }
+    ],
+    [
+     "cloud_floor",
+     0,
+     0,
+     0,
+     {
+      "y": 2.1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 4.45,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.51
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#dfeefb",
+   "floor": "#dfeefb",
+   "sky": [
+    "#3f95e0",
+    "#cfe9ff"
+   ],
+   "horizon": "#cfe9ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "name": "wiaq",
+   "desc": "Gary one floor below, in the dark shade, eats his eggs with a little light, very high up in the sky among the clouds",
+   "props": [
+    [
+     "roof_tower",
+     0,
+     0,
+     0,
+     {
+      "c": "#8fa8c8",
+      "t": "#2f5fa8",
+      "h": 3.0
+     }
+    ],
+    [
+     "roof_tower",
+     -1.95,
+     -0.4,
+     0,
+     {
+      "c": "#d9785a",
+      "t": "#d8303a",
+      "h": 12,
+      "max": 14
+     }
+    ],
+    [
+     "shade_veil",
+     0.0,
+     0.5,
+     0,
+     {
+      "y": 4.4
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.95,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "sad",
+        "prop": "phone_light"
+       }
+      ],
+      "y": 3.0
+     }
+    ],
+    [
+     "breakfast",
+     0,
+     -0.42,
+     0,
+     {
+      "y": 3.0,
+      "c": "#3a78c8"
+     }
+    ],
+    [
+     "cloud_floor",
+     0,
+     0,
+     0,
+     {
+      "y": 2.1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 4.35,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.96
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#dfeefb",
+   "floor": "#dfeefb",
+   "sky": [
+    "#3f95e0",
+    "#cfe9ff"
+   ],
+   "horizon": "#cfe9ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "name": "wiar",
+   "desc": "the breakfast table on the top of the tower: the egg rolls by itself to the edge, falls and breaks; Earl follows it with his eyes, very high up in the sky among the clouds",
+   "props": [
+    [
+     "roof_tower",
+     0,
+     0,
+     0,
+     {
+      "c": "#d9785a",
+      "t": "#d8303a",
+      "h": 3.0
+     }
+    ],
+    [
+     "actor",
+     -0.05,
+     -0.95,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused"
+       },
+       {
+        "t": "m0+.5",
+        "pose": "look",
+        "mood": "shock"
+       }
+      ],
+      "y": 3.0
+     }
+    ],
+    [
+     "breakfast",
+     0,
+     -0.42,
+     0,
+     {
+      "y": 3.0,
+      "tilt": -0.05,
+      "egg": [
+       "m0-.5",
+       1
+      ]
+     }
+    ],
+    [
+     "cloud_floor",
+     0,
+     0,
+     0,
+     {
+      "y": 2.1
+     }
+    ],
+    [
+     "plano",
+     0.3,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 4.0,
+      "pitch": 0.06,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5,
+         "x": 0.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c9b49a",
+   "floor": "#c9b49a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "stage": false,
+   "turf": false,
+   "name": "wias",
+   "desc": "close-up of the leg of the table with one gold coin under it; then there are two, then nine, and the leg goes up, on a rooftop terrace, close-up",
+   "props": [
+    [
+     "coin_leg",
+     0,
+     0,
+     0,
+     {
+      "y": 0.72,
+      "n": [
+       [
+        "m0-.25",
+        0
+       ],
+       [
+        "m0+.1",
+        1
+       ],
+       [
+        "m1-.15",
+        1
+       ],
+       [
+        "m1+.15",
+        2
+       ],
+       [
+        "m2-.5",
+        2
+       ],
+       [
+        "m2+.35",
+        9
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.06,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m2",
+        {
+         "d": 4.2,
+         "y": 1.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#dfeefb",
+   "floor": "#dfeefb",
+   "sky": [
+    "#3f95e0",
+    "#cfe9ff"
+   ],
+   "horizon": "#cfe9ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "name": "wiat",
+   "desc": "Earl on the phone next to his crooked table, he points at it, furious, very high up in the sky among the clouds",
+   "props": [
+    [
+     "roof_tower",
+     0,
+     0,
+     0,
+     {
+      "c": "#d9785a",
+      "t": "#d8303a",
+      "h": 3.0
+     }
+    ],
+    [
+     "breakfast",
+     0.45,
+     -0.4,
+     0,
+     {
+      "y": 3.0,
+      "tilt": -0.1,
+      "coins": 9,
+      "boiled": false
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -0.7,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "angry",
+        "prop": "smartphone"
+       }
+      ],
+      "y": 3.0
+     }
+    ],
+    [
+     "cloud_floor",
+     0,
+     0,
+     0,
+     {
+      "y": 2.1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 4.3,
+      "pitch": 0.04,
+      "d": 4.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.23
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#dfeefb",
+   "floor": "#dfeefb",
+   "sky": [
+    "#3f95e0",
+    "#cfe9ff"
+   ],
+   "horizon": "#cfe9ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "name": "wiau",
+   "desc": "close-up of the table with a stack of nine coins under one leg, everything slides to one side, very high up in the sky among the clouds",
+   "props": [
+    [
+     "roof_tower",
+     0,
+     0,
+     0,
+     {
+      "c": "#d9785a",
+      "t": "#d8303a",
+      "h": 3.0
+     }
+    ],
+    [
+     "breakfast",
+     0,
+     -0.3,
+     0,
+     {
+      "y": 3.0,
+      "tilt": -0.1,
+      "coins": 9,
+      "boiled": false
+     }
+    ],
+    [
+     "actor",
+     -0.1,
+     -1.0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ],
+      "y": 3.0
+     }
+    ],
+    [
+     "cloud_floor",
+     0,
+     0,
+     0,
+     {
+      "y": 2.1
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 3.85,
+      "pitch": 0.06,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#dfeefb",
+   "floor": "#dfeefb",
+   "sky": [
+    "#3f95e0",
+    "#cfe9ff"
+   ],
+   "horizon": "#cfe9ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "name": "wiav",
+   "desc": "close-up of the builder, he shakes his head very slowly, very high up in the sky among the clouds",
+   "props": [
+    [
+     "roof_tower",
+     0,
+     0,
+     0,
+     {
+      "c": "#d9785a",
+      "t": "#d8303a",
+      "h": 3.0
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.55,
+     0,
+     {
+      "who": "tio",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shake_head",
+        "mood": "sad",
+        "talk": true
+       }
+      ],
+      "y": 3.0,
+      "hat": "hard"
+     }
+    ],
+    [
+     "cloud_floor",
+     0,
+     0,
+     0,
+     {
+      "y": 2.1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 4.5,
+      "pitch": 0.04,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.33
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc46a",
+   "floor": "#8fc46a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "name": "wiaw",
+   "desc": "the whole tower from far away: very tall and very crooked, with Earl on top holding on, on a street between two tall brick houses on a sunny day",
+   "props": [
+    [
+     "roof_tower",
+     0.95,
+     0,
+     0,
+     {
+      "c": "#d9785a",
+      "t": "#d8303a",
+      "h": 12.6,
+      "max": 18,
+      "lean": 0.17,
+      "shake": 1
+     }
+    ],
+    [
+     "roof_tower",
+     2.9,
+     0,
+     0,
+     {
+      "c": "#8fa8c8",
+      "t": "#2f5fa8",
+      "h": 11.0,
+      "max": 18
+     }
+    ],
+    [
+     "actor",
+     -1.2,
+     -0.35,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ],
+      "y": 12.42
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 8.3,
+      "pitch": 0.0,
+      "d": 20,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 19,
+         "y": 8.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc46a",
+   "floor": "#8fc46a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "name": "wiax",
+   "desc": "the top floors come off in a cloud of dust and Earl goes down with his table, looking up at Gary's roof, on a street between two tall brick houses on a sunny day",
+   "props": [
+    [
+     "roof_tower",
+     -1.1,
+     0,
+     0,
+     {
+      "c": "#d9785a",
+      "t": "#d8303a",
+      "h": [
+       [
+        "m0-.5",
+        13.0
+       ],
+       [
+        "m0+.6",
+        7.6
+       ]
+      ],
+      "max": 18
+     }
+    ],
+    [
+     "roof_tower",
+     1.1,
+     0,
+     0,
+     {
+      "c": "#8fa8c8",
+      "t": "#2f5fa8",
+      "h": 11.0,
+      "max": 18
+     }
+    ],
+    [
+     "actor",
+     -1.1,
+     -0.5,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry",
+        "y": 13.0
+       },
+       {
+        "t": "m0-.5",
+        "pose": "panic",
+        "mood": "shock",
+        "y": 7.6
+       },
+       {
+        "t": "m0+.7",
+        "pose": "look",
+        "mood": "sad",
+        "y": 7.6
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.1,
+     -0.5,
+     -0.2,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "happy"
+       },
+       {
+        "t": "m0+.3",
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ],
+      "y": 11.0
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 11.6,
+      "pitch": 0.0,
+      "d": 12.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0-.3",
+        {
+         "y": 11.6
+        }
+       ],
+       [
+        "m0+.7",
+        {
+         "y": 10.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc46a",
+   "floor": "#8fc46a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "name": "wiay",
+   "desc": "Gary laughs so hard he holds on to the wall, on a street between two tall brick houses on a sunny day",
+   "props": [
+    [
+     "roof_tower",
+     0.1,
+     0,
+     0,
+     {
+      "c": "#8fa8c8",
+      "t": "#2f5fa8",
+      "h": 2.9,
+      "front": 1
+     }
+    ],
+    [
+     "actor",
+     0.1,
+     -0.35,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ],
+      "y": 2.9
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 3.9,
+      "pitch": -0.2,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc46a",
+   "floor": "#8fc46a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "name": "wiaz",
+   "desc": "close-up of Gary from below, very pleased with himself, with his coffee, on a street between two tall brick houses on a sunny day",
+   "props": [
+    [
+     "roof_tower",
+     0.1,
+     0,
+     0,
+     {
+      "c": "#8fa8c8",
+      "t": "#2f5fa8",
+      "h": 2.9,
+      "front": 1
+     }
+    ],
+    [
+     "actor",
+     0.1,
+     -0.35,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "talk",
+        "mood": "happy",
+        "prop": "coffee"
+       }
+      ],
+      "y": 2.9
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 4.1,
+      "pitch": -0.12,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#dfeefb",
+   "floor": "#dfeefb",
+   "sky": [
+    "#3f95e0",
+    "#cfe9ff"
+   ],
+   "horizon": "#cfe9ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "name": "wiba",
+   "desc": "Gary in front of his table with his egg, the king of the sun, he rubs his hands, very high up in the sky among the clouds",
+   "props": [
+    [
+     "big_sun",
+     0.05,
+     -2.9,
+     0,
+     {
+      "y": 4.9,
+      "r": 0.95
+     }
+    ],
+    [
+     "roof_tower",
+     0,
+     0,
+     0,
+     {
+      "c": "#8fa8c8",
+      "t": "#2f5fa8",
+      "h": 3.0
+     }
+    ],
+    [
+     "chair",
+     0,
+     -1.0,
+     0,
+     {
+      "y": 3.0
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.95,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-.5",
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "spoon",
+        "seat": true
+       }
+      ],
+      "y": 3.0
+     }
+    ],
+    [
+     "breakfast",
+     0,
+     -0.3,
+     0,
+     {
+      "y": 3.0,
+      "c": "#3a78c8",
+      "eggs": false
+     }
+    ],
+    [
+     "cloud_floor",
+     0,
+     0,
+     0,
+     {
+      "y": 2.1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 4.35,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#dfeefb",
+   "floor": "#dfeefb",
+   "sky": [
+    "#3f95e0",
+    "#cfe9ff"
+   ],
+   "horizon": "#cfe9ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "name": "wibb",
+   "desc": "Gary's egg starts to roll by itself, falls off the table and breaks; his smile goes away, very high up in the sky among the clouds",
+   "props": [
+    [
+     "roof_tower",
+     0,
+     0,
+     0,
+     {
+      "c": "#8fa8c8",
+      "t": "#2f5fa8",
+      "h": 3.0
+     }
+    ],
+    [
+     "actor",
+     -0.05,
+     -0.95,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "look",
+        "mood": "confused"
+       },
+       {
+        "t": "m0+.6",
+        "pose": "look",
+        "mood": "shock"
+       }
+      ],
+      "y": 3.0
+     }
+    ],
+    [
+     "breakfast",
+     0,
+     -0.42,
+     0,
+     {
+      "y": 3.0,
+      "c": "#3a78c8",
+      "eggs": false,
+      "tilt": -0.04,
+      "egg": [
+       "m0-.35",
+       1
+      ]
+     }
+    ],
+    [
+     "cloud_floor",
+     0,
+     0,
+     0,
+     {
+      "y": 2.1
+     }
+    ],
+    [
+     "plano",
+     0.3,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 4.0,
+      "pitch": 0.06,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5,
+         "x": 0.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc46a",
+   "floor": "#8fc46a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "name": "wibc",
+   "desc": "Earl from the lower roof throws a gold coin up to Gary, who looks at him from the wall, on a street between two tall brick houses on a sunny day",
+   "props": [
+    [
+     "roof_tower",
+     -1.1,
+     0,
+     0,
+     {
+      "c": "#d9785a",
+      "t": "#d8303a",
+      "h": 2.2,
+      "max": 6
+     }
+    ],
+    [
+     "roof_tower",
+     1.1,
+     0,
+     0,
+     {
+      "c": "#8fa8c8",
+      "t": "#2f5fa8",
+      "h": 4.6,
+      "max": 6
+     }
+    ],
+    [
+     "actor",
+     -1.1,
+     -0.5,
+     0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "evil"
+       },
+       {
+        "t": "m0-.45",
+        "pose": "throw",
+        "mood": "evil"
+       }
+      ],
+      "y": 2.2
+     }
+    ],
+    [
+     "actor",
+     1.0,
+     -0.5,
+     -0.3,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "shock"
+       },
+       {
+        "t": "m0+.3",
+        "pose": "hands_up",
+        "mood": "shock"
+       }
+      ],
+      "y": 4.6
+     }
+    ],
+    [
+     "coin_toss",
+     0,
+     0,
+     0,
+     {
+      "from": [
+       -0.75,
+       3.9,
+       0
+      ],
+      "to": [
+       0.85,
+       6.1,
+       0
+      ],
+      "at": "m0-.1",
+      "T": 0.55
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 4.5,
+      "pitch": 0.0,
+      "d": 8.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 8.0,
+         "y": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#dfeefb",
+   "floor": "#dfeefb",
+   "sky": [
+    "#3f95e0",
+    "#cfe9ff"
+   ],
+   "horizon": "#cfe9ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "name": "wibd",
+   "desc": "close-up of Gary with the coin in his fingers: he looks at it, he looks at the camera, a drop of sweat falls; his tower starts to lean, very high up in the sky among the clouds",
+   "props": [
+    [
+     "roof_tower",
+     0,
+     0,
+     0,
+     {
+      "c": "#8fa8c8",
+      "t": "#2f5fa8",
+      "h": [
+       [
+        0,
+        3.0
+       ],
+       [
+        9,
+        3.0
+       ]
+      ],
+      "lean": [
+       [
+        0.3,
+        0
+       ],
+       [
+        2.2,
+        0.07
+       ]
+      ],
+      "shake": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.55,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "shock"
+       },
+       {
+        "t": 0.9,
+        "pose": "hold_up",
+        "mood": "scared"
+       }
+      ],
+      "y": 3.0
+     }
+    ],
+    [
+     "coin_toss",
+     0,
+     0,
+     0,
+     {
+      "from": [
+       0.44,
+       4.34,
+       -0.3
+      ],
+      "to": [
+       0.44,
+       4.34,
+       -0.3
+      ],
+      "at": -3,
+      "T": 0.1,
+      "h": 0,
+      "stay": 1,
+      "slow": 1
+     }
+    ],
+    [
+     "cloud_floor",
+     0,
+     0,
+     0,
+     {
+      "y": 2.1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 4.45,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fa3c4",
+   "floor": "#b98a5a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wkaa",
+   "desc": "his mom at the door of the bedroom, angry, points at a mountain of clothes, socks and pizza boxes; Earl on the bed in the middle of it shrugs, in Earl's messy bedroom",
+   "props": [
+    [
+     "bed",
+     0,
+     -1.55,
+     0,
+     {
+      "c": "#3a6ab0",
+      "w": 1.9
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -0.95,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "bored"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "actor",
+     0.82,
+     0.1,
+     -0.5,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "mess_heap",
+     -0.42,
+     0.3,
+     0,
+     {
+      "w": 2.1,
+      "h": 0.5,
+      "ex": -0.2
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.22
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fa3c4",
+   "floor": "#b98a5a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wkab",
+   "desc": "close-up of the mountain of clothes and pizza boxes, two eyes look out from inside, in Earl's messy bedroom",
+   "props": [
+    [
+     "mess_heap",
+     0,
+     -0.3,
+     0,
+     {
+      "w": 3.0,
+      "h": 1.25,
+      "ex": 0.1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 0.8,
+      "pitch": 0.06,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fa3c4",
+   "floor": "#b98a5a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wkac",
+   "desc": "close-up of Earl lying on his pillow with his phone, he waves her away without looking, in Earl's messy bedroom",
+   "props": [
+    [
+     "bed",
+     0,
+     -1.55,
+     0,
+     {
+      "c": "#3a6ab0",
+      "w": 1.9
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.95,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       },
+       {
+        "t": "m0-.3",
+        "pose": "wave",
+        "mood": "bored"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "mess_heap",
+     0,
+     0.25,
+     0,
+     {
+      "w": 3.2,
+      "h": 0.45,
+      "eyes": false
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8a6a5a",
+   "floor": "#7a4a2a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wkad",
+   "desc": "the living room in the dark: the football game on the TV turns off; two angry eyes appear in the black glass, in the living room at night",
+   "props": [
+    [
+     "tv_off",
+     0,
+     -1.1,
+     0,
+     {
+      "at": "m0+.1"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.8,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.02,
+      "d": 6.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8a6a5a",
+   "floor": "#7a4a2a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wkae",
+   "desc": "close-up of his dad in an armchair in the dark, he turns his head very slowly, in the living room at night",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.62,
+     0,
+     {
+      "c": "#7a5a3a",
+      "w": 1.1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     -0.6,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "angry"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "sit",
+        "mood": "angry",
+        "ry": 0
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.51
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fa3c4",
+   "floor": "#b98a5a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wkaf",
+   "desc": "Earl on his bed lifts his head, his eyes get very big, in Earl's messy bedroom",
+   "props": [
+    [
+     "bed",
+     0,
+     -1.55,
+     0,
+     {
+      "c": "#3a6ab0",
+      "w": 1.9
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.95,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "mess_heap",
+     0,
+     0.25,
+     0,
+     {
+      "w": 3.2,
+      "h": 0.45,
+      "eyes": false
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e2c79a",
+   "floor": "#a9713e",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wkag",
+   "desc": "close-up of the stairs: two big feet with white socks and sandals come down one step at a time and everything shakes, on the stairs of the house, close-up",
+   "props": [
+    [
+     "dad_steps",
+     0,
+     -0.3,
+     0,
+     {
+      "at": [
+       "m0-.05",
+       "m1-.05"
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.05,
+      "pitch": 0.06,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 3.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e2c79a",
+   "floor": "#a9713e",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wkah",
+   "desc": "the feet come down the stairs super fast, on the stairs of the house, close-up",
+   "props": [
+    [
+     "dad_steps",
+     0,
+     -0.3,
+     0,
+     {
+      "at": [
+       0.05,
+       0.3,
+       0.55,
+       0.8,
+       1.05
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.05,
+      "pitch": 0.06,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fa3c4",
+   "floor": "#b98a5a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wkai",
+   "desc": "the door of the bedroom flies open and his dad fills the whole door, pointing, in Earl's messy bedroom",
+   "props": [
+    [
+     "burst_door",
+     0,
+     -1.5,
+     0,
+     {
+      "at": 0.05,
+      "sign": false,
+      "c": "#7fa3c4",
+      "door": "#a9713e"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.55,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "mess_heap",
+     0,
+     0.45,
+     0,
+     {
+      "w": 3.2,
+      "h": 0.4,
+      "eyes": false
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.23
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fa3c4",
+   "floor": "#b98a5a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wkaj",
+   "desc": "close-up of Earl on the bed with a very big innocent smile, in Earl's messy bedroom",
+   "props": [
+    [
+     "bed",
+     0,
+     -1.55,
+     0,
+     {
+      "c": "#3a6ab0",
+      "w": 1.9
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.95,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "happy"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
+     "mess_heap",
+     0,
+     0.25,
+     0,
+     {
+      "w": 3.2,
+      "h": 0.4,
+      "eyes": false
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 3.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.42
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fa3c4",
+   "floor": "#b98a5a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wkak",
+   "desc": "his mom comes out from behind his dad with folded arms, she smiles, in Earl's messy bedroom",
+   "props": [
+    [
+     "actor",
+     0.5,
+     -0.35,
+     -0.1,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "evil"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.32,
+     -0.7,
+     0.1,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fa3c4",
+   "floor": "#b98a5a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wkal",
+   "desc": "close-up of his dad, he points at the door with his thumb, in Earl's messy bedroom",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "point",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 3.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.06
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fa3c4",
+   "floor": "#b98a5a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wkam",
+   "desc": "Earl stands with a hopeful smile and makes a lawn mower with his hands, in Earl's messy bedroom",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.3,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "ready",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fa3c4",
+   "floor": "#b98a5a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wkan",
+   "desc": "close-up of his dad, one evil smile, very slow, in Earl's messy bedroom",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "stand",
+        "mood": "evil"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 3.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.97
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e2c79a",
+   "floor": "#a9713e",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wkao",
+   "desc": "his mom laughs so hard she holds her belly, in the hallway of the house",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.51
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "wkap",
+   "desc": "his mom in the backyard sits down on a folding chair with sunglasses and popcorn, in the backyard of a house on a sunny day",
+   "props": [
+    [
+     "chair",
+     0,
+     -0.65,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "prop": "popcorn"
+       }
+      ],
+      "hat": "sunglasses",
+      "seat": true
+     }
+    ],
+    [
+     "ring_bell",
+     0.95,
+     -0.35,
+     -0.2,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.32
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "wkaq",
+   "desc": "Earl alone in the middle of the backyard, he looks around, in the backyard of a house on a sunny day",
+   "props": [
+    [
+     "grill",
+     -1.5,
+     -1.7,
+     0.3,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "wkar",
+   "desc": "his dad in a white tank top and a red sweatband holds up four boxing gloves by the strings, in the backyard of a house on a sunny day",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "evil"
+       }
+      ],
+      "dress": {
+       "top": "#f4f6fa",
+       "bottom": "#3a5a8a"
+      },
+      "hat": "sweatband"
+     }
+    ],
+    [
+     "box_gloves",
+     -0.5,
+     0.1,
+     0,
+     {
+      "y": 1.74,
+      "loose": 1
+     }
+    ],
+    [
+     "box_gloves",
+     0.5,
+     0.1,
+     0,
+     {
+      "y": 1.74,
+      "loose": 1,
+      "c": "#3a78c8"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.86
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "wkas",
+   "desc": "close-up of Earl, he sighs, so happy, hand on his chest, in the backyard of a house on a sunny day",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "nod",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.51
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "wkat",
+   "desc": "Earl already has blue boxing gloves on, he shows them and shakes his head, in the backyard of a house on a sunny day",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "scared"
+       },
+       {
+        "t": "m0",
+        "pose": "shake_head",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "box_gloves",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "c": "#3a78c8"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.1,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.69
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "wkau",
+   "desc": "close-up of his dad with the sweatband and the red gloves up, he doesn't blink, in the backyard of a house on a sunny day",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "punch",
+        "mood": "angry",
+        "talk": true
+       }
+      ],
+      "dress": {
+       "top": "#f4f6fa",
+       "bottom": "#3a5a8a"
+      },
+      "hat": "sweatband"
+     }
+    ],
+    [
+     "box_gloves",
+     0,
+     0,
+     0,
+     {
+      "who": "dad"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "wkav",
+   "desc": "his dad bounces from one foot to the other with the gloves up, in the backyard of a house on a sunny day",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "jump",
+        "mood": "angry"
+       }
+      ],
+      "dress": {
+       "top": "#f4f6fa",
+       "bottom": "#3a5a8a"
+      },
+      "hat": "sweatband"
+     }
+    ],
+    [
+     "box_gloves",
+     0,
+     0,
+     0,
+     {
+      "who": "dad"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.41
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "wkaw",
+   "desc": "an old brown photo: his dad bounces in a suit next to his mom with a wedding veil, in the backyard of a house on a sunny day",
+   "props": [
+    [
+     "wedding_arch",
+     0,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.45,
+     -0.5,
+     0.15,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "jump",
+        "mood": "happy"
+       }
+      ],
+      "dress": {
+       "top": "#23252f",
+       "bottom": "#23252f"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.5,
+     -0.15,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "veil",
+      "dress": {
+       "top": "#ffffff",
+       "bottom": "#ffffff"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "wkax",
+   "desc": "his mom from her chair hits a golden boxing bell, lines come out of it, in the backyard of a house on a sunny day",
+   "props": [
+    [
+     "ring_bell",
+     0.55,
+     0,
+     -0.15,
+     {
+      "at": [
+       "m0-.05",
+       "m0+.25",
+       "m0+.5"
+      ]
+     }
+    ],
+    [
+     "chair",
+     -0.45,
+     -0.6,
+     0.2,
+     {}
+    ],
+    [
+     "actor",
+     -0.45,
+     -0.4,
+     0.35,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "evil"
+       }
+      ],
+      "hat": "sunglasses",
+      "seat": true
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "wkay",
+   "desc": "Earl runs toward the camera with his mouth open and his dad runs behind him with the gloves up, in the backyard of a house on a sunny day",
+   "props": [
+    [
+     "actor",
+     -0.4,
+     0.25,
+     0.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.75,
+     -0.05,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "angry"
+       }
+      ],
+      "dress": {
+       "top": "#f4f6fa",
+       "bottom": "#3a5a8a"
+      },
+      "hat": "sweatband"
+     }
+    ],
+    [
+     "box_gloves",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "c": "#3a78c8"
+     }
+    ],
+    [
+     "box_gloves",
+     0,
+     0,
+     0,
+     {
+      "who": "dad"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "wkaz",
+   "desc": "both run around the grill, seen from the side, in the backyard of a house on a sunny day",
+   "props": [
+    [
+     "grill",
+     0,
+     -0.35,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.35,
+     0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared",
+        "to": [
+         1.0,
+         0.45
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.6,
+     0.45,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "angry",
+        "to": [
+         -0.35,
+         0.45
+        ]
+       }
+      ],
+      "dress": {
+       "top": "#f4f6fa",
+       "bottom": "#3a5a8a"
+      },
+      "hat": "sweatband"
+     }
+    ],
+    [
+     "box_gloves",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "c": "#3a78c8"
+     }
+    ],
+    [
+     "box_gloves",
+     0,
+     0,
+     0,
+     {
+      "who": "dad"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 6.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.21
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "wkba",
+   "desc": "both run around an inflatable pool the other way, in the backyard of a house on a sunny day",
+   "props": [
+    [
+     "pool",
+     0,
+     -1.5,
+     0,
+     {
+      "w": 3.2,
+      "d": 1.9
+     }
+    ],
+    [
+     "actor",
+     0.35,
+     0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared",
+        "to": [
+         -1.0,
+         0.45
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.6,
+     0.45,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "angry",
+        "to": [
+         0.35,
+         0.45
+        ]
+       }
+      ],
+      "dress": {
+       "top": "#f4f6fa",
+       "bottom": "#3a5a8a"
+      },
+      "hat": "sweatband"
+     }
+    ],
+    [
+     "box_gloves",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "c": "#3a78c8"
+     }
+    ],
+    [
+     "box_gloves",
+     0,
+     0,
+     0,
+     {
+      "who": "dad"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 6.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.21
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "wkbb",
+   "desc": "his mom stands on her chair, she throws popcorn in the air and cheers, in the backyard of a house on a sunny day",
+   "props": [
+    [
+     "chair",
+     0,
+     -0.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy",
+        "talk": true
+       }
+      ],
+      "hat": "sunglasses",
+      "y": 0.46
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.65,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fa3c4",
+   "floor": "#b98a5a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wkbc",
+   "desc": "Earl's bedroom: the mountain of clothes disappears and the floor shines; Earl sweeps super fast with the boxing gloves on; his dad watches from the door, bouncing, in Earl's messy bedroom",
+   "props": [
+    [
+     "bed",
+     0,
+     -1.55,
+     0,
+     {
+      "c": "#3a6ab0",
+      "w": 1.9
+     }
+    ],
+    [
+     "actor",
+     0.85,
+     -1.0,
+     -0.35,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "jump",
+        "mood": "angry"
+       }
+      ],
+      "dress": {
+       "top": "#f4f6fa",
+       "bottom": "#3a5a8a"
+      },
+      "hat": "sweatband"
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -0.1,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "use",
+        "mood": "scared",
+        "prop": "broom"
+       }
+      ]
+     }
+    ],
+    [
+     "box_gloves",
+     0,
+     0,
+     0,
+     {
+      "who": "dad"
+     }
+    ],
+    [
+     "mess_heap",
+     0,
+     0.4,
+     0,
+     {
+      "w": 3.2,
+      "h": 0.7,
+      "clean": [
+       [
+        0.2,
+        1
+       ],
+       [
+        "m0+.2",
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     "glints",
+     0,
+     0.2,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.86
         }
        ]
       ]
