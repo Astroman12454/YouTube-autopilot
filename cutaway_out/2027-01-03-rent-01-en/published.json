@@ -1,0 +1,26 @@
+{
+  "episode_id": "2027-01-03-rent-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b380ac6bb0f54f22da156a2",
+      "cover_s": 1.85
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b380ac65871fb99d59c5b61",
+      "cover_s": 1.85
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b380ac7392b2fb2d3e42eb4",
+      "cover_s": 1.85
+    }
+  },
+  "due_at": "2027-01-03T16:57:23.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798834883/mayday/episodes/2027-01-03-rent-01-en/61c137f9e43cb0aed362.mp4"
+}
