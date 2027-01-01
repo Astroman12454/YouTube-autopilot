@@ -46,6 +46,7 @@ def test_redes_de_cada_video():
     for f in (ROOT / ".github/workflows/auto-produce.yml", ROOT.parent / ".github/workflows/motor-auto-produce.yml"):
         if f.exists():
             assert '.get("nets")' in f.read_text(encoding="utf-8")
+            assert 'git show "FETCH_HEAD:./${{ inputs.episode }}" > /tmp/guion.json' in f.read_text(encoding="utf-8"), "las redes se leen del guion del commit aprobado, no del que haya en main"
     assert validate
 
 

@@ -192,6 +192,7 @@ jobs:
         run: |   # 25-12-2026: con «solo_publicar» se programa únicamente lo que no esté puesto; lanzarlo dos veces no publica dos veces
           ID="$(basename "${{ inputs.episode }}" .json)"
           gh api "repos/${{ github.repository }}/contents/cutaway_out/$ID/published.json?ref=renders" -H "Accept: application/vnd.github.raw" > /tmp/published.json 2>/dev/null || echo '{}' > /tmp/published.json
+          { git fetch -q --depth 1 origin "${{ inputs.sha }}" && git show "FETCH_HEAD:./${{ inputs.episode }}" > /tmp/guion.json; } || cp "${{ inputs.episode }}" /tmp/guion.json || echo '{}' > /tmp/guion.json   # el guion del commit aprobado: en main puede no estar todavía, y un vídeo sin TikTok salió también allí (2-1-2027)
           python3 - "$ID" <<'PY' | tee -a "$GITHUB_OUTPUT"
           import json, os, sys
           todas = ["instagram", "tiktok", "youtube"]
@@ -202,12 +203,12 @@ jobs:
               if not posts and e.get("status") in ("scheduled", "published"):
                   puestas = set((e.get("published") or {}).get("networks") or todas)
               try:
-                  prueba = bool(json.load(open(f"episodes/{sys.argv[1]}.json")).get("prueba"))
+                  prueba = bool(json.load(open("/tmp/guion.json")).get("prueba"))
               except (OSError, ValueError):
                   prueba = False
               todas = [n for n in todas if n not in puestas and not (prueba and n == "youtube")]
           try:   # 28-12-2026 (Luis: como mucho cuatro al día en TikTok): `"nets": ["instagram"]` en el episodio = solo esas redes
-              solo = json.load(open(f"episodes/{sys.argv[1]}.json")).get("nets")
+              solo = json.load(open("/tmp/guion.json")).get("nets")
           except (OSError, ValueError):
               solo = None
           todas = [n for n in todas if not solo or n in solo]
