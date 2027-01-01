@@ -1,0 +1,129 @@
+{
+  "episode_id": "2027-01-02-share-blanket-01-en",
+  "title": "Every Couple Sharing One Blanket",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 51.1,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 4.8
+    },
+    {
+      "id": "s02",
+      "start_s": 4.8,
+      "seconds": 4.57
+    },
+    {
+      "id": "s03",
+      "start_s": 9.37,
+      "seconds": 4.57
+    },
+    {
+      "id": "s04",
+      "start_s": 13.93,
+      "seconds": 3.03
+    },
+    {
+      "id": "s05",
+      "start_s": 16.97,
+      "seconds": 3.93
+    },
+    {
+      "id": "s06",
+      "start_s": 20.9,
+      "seconds": 5.67
+    },
+    {
+      "id": "s07",
+      "start_s": 26.57,
+      "seconds": 5.23
+    },
+    {
+      "id": "s08",
+      "start_s": 31.8,
+      "seconds": 2.9
+    },
+    {
+      "id": "s09",
+      "start_s": 34.7,
+      "seconds": 2.57
+    },
+    {
+      "id": "s10",
+      "start_s": 37.27,
+      "seconds": 2.7
+    },
+    {
+      "id": "s11",
+      "start_s": 39.97,
+      "seconds": 5.07
+    },
+    {
+      "id": "s12",
+      "start_s": 45.03,
+      "seconds": 6.07
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 0.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "ensayo: cuerpo de hero#16 dentro de sofa (21 cm) en 26.6 s «So he»",
+      "ensayo: cuerpo de hero#15 dentro de sofa (20 cm) en 48.2 s «blanket?»",
+      "ensayo: cuerpo de girlfriend#15 dentro de sofa (20 cm) en 17.0 s «She tucks»",
+      "ensayo: cuerpo de hero#16 dentro de sofa (20 cm) en 17.0 s «She tucks»",
+      "ensayo: a girlfriend se le mete el brazo derecho en el cuerpo del de al lado (10 cm) en 26.6 s «So he»",
+      "ensayo: a hero se le mete el brazo izquierdo en el cuerpo del de al lado (9 cm) en 2.1 s «Here's how»",
+      "ensayo: a hero se le mete el brazo izquierdo en la cabeza (4 cm) en 1.8 s «Here's how»",
+      "ensayo: a hero el asiento le corta por la cintura (46 cm) en 17.0 s «She tucks»",
+      "ensayo: a girlfriend el asiento le corta por la cintura (42 cm) en 27.0 s «So he»",
+      "ensayo: a hero el asiento le corta por la cintura (16 cm) en 49.0 s «blanket?»",
+      "ensayo: girlfriend#14, con la cara cortada 1.1 s desde 15.8 s «one cold»",
+      "ensayo: hero#16, con la cara cortada 0.6 s desde 20.3 s «She tucks»",
+      "ensayo: hero#16, con la cara cortada 0.4 s desde 28.5 s «So he»"
+    ],
+    "motion": {
+      "any_moving_pct": 94.8,
+      "local_moving_pct": 90.6,
+      "dead_pct": 5.2,
+      "longest_dead_s": 0.3,
+      "moving_area_pct": 16.6,
+      "composition_change_s": 2.69,
+      "hard_cuts": 9
+    },
+    "color": {
+      "claridad": 49.4,
+      "contraste": 22.9,
+      "negro %": 2.7,
+      "quemado %": 0.7,
+      "color": 30.8,
+      "sombra": 16.0
+    },
+    "duration_s": 51.1,
+    "lufs": -14.1,
+    "size_mb": 51.3,
+    "flashes": [],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 56,
+    "draw_s": 51.1,
+    "keep_s": 0.0
+  },
+  "commit": "47c5c3064e532ad50e878b112e184a0bd846bdbe",
+  "audio_sync": {
+    "cuts": 11,
+    "on_beat_pct": 81.8,
+    "median_offset_ms": 48
+  }
+}
