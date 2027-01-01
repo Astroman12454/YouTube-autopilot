@@ -312,7 +312,7 @@ const REACT: Record<string, [string, string]> = {
   cross_arms: ["plead", "sad"], sit: ["look", "neutral"], kneel: ["recoil", "shock"], shiver: ["look", "confused"], salute: ["salute", "smug"],
   stretch: ["look", "bored"], spin: ["clap", "happy"], bow: ["clap", "happy"], cover: ["point", "smug"], clench: ["recoil", "scared"], phone: ["cross_arms", "bored"],
   high_five: ["high_five", "happy"], handshake: ["handshake", "happy"], whisper: ["look", "shock"], shove: ["recoil", "scared"], shake: ["recoil", "shock"], pat: ["stand", "happy"],
-  hands_up: ["point", "angry"], inspect: ["look", "confused"], work: ["look", "confused"], hammer: ["cover", "scared"], finger_pull: ["recoil", "shock"],
+  hands_up: ["point", "angry"], inspect: ["look", "confused"], work: ["look", "confused"], hammer: ["cover", "scared"], finger_pull: ["recoil", "shock"], zip: ["look", "confused"],
   write: ["look", "confused"], pull: ["pull", "angry"], walk: ["look", "neutral"], open_door: ["look", "confused"], stand_up: ["look", "neutral"], hang: ["point", "shock"],
 };
 const person3d2 = (gr: Record<string, unknown>[], bt: number) => {
@@ -337,6 +337,7 @@ import { has, cutFix } from "./upgrades";
 import { isCoon, type Outfit, personOnSet, POSE_ALIAS, Toon3D } from "./Toon3D";
 import { Portrait } from "./Portrait";
 import type { PhoneSay } from "./PhoneHand";
+import { FilmTag, PingCard, type Film, type Ping } from "./PhoneFilm";
 
 /* ============================================================================================
  * Estilo «infografía» (Mayday Atlas, 25-11-2026): gráficos planos + titular cinético que
@@ -1406,6 +1407,8 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
         </div></div>;
     }) : null}
     {in3d && !strip && (cur.b as { texts?: { from: string; msg: string }[] }).texts ? <Notifs items={(cur.b as { texts?: { from: string; msg: string }[] }).texts!} bt={bt} /> : null}
+    {in3d && (cur.b as { film?: Film }).film ? <FilmTag f={(cur.b as { film: Film }).film} bt={bt} t={t} marks={(cur.b as { marks_at?: number[] }).marks_at} /> : null}
+    {in3d && (cur.b as { ping?: Ping }).ping ? <PingCard p={(cur.b as { ping: Ping }).ping} bt={bt} marks={(cur.b as { marks_at?: number[] }).marks_at} /> : null}
     {fz && hero && bt >= 0.45 ? <FreezeTag text={fz} at={personOnSet(cur.bg, worldT, hero.fx, personSize(cur.gr))} bt={bt - 0.45} /> : null}
     {cur.b.flash && !open0 && !impact && bt < 0.25 ? <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: 0.55 * (1 - bt / 0.25) }} /> : null}
   </div>;

@@ -262,9 +262,13 @@ export const HANDS: Record<string, (h: H) => void> = {
   cradle: ({ p, q, bt, e }) => {   // MECER (26-12-2026, «you hold it like a newborn»): el cuerpo se balancea de un pie a otro, la cabeza ladeada y la mirada en lo que lleva en brazos
     const k = Math.min(1, e), w = Math.sin(bt * ROCK_W); q.body.rotation.z += 0.045 * w * k; q.torso.rotation.z += 0.075 * w * k; q.torso.rotation.y += 0.13 * w * k; q.torso.position.y += 0.012 * Math.abs(w) * k; q.head.rotation.x += 0.13 * k; q.head.rotation.z += (0.13 - 0.06 * w) * k;
     if (!p.prop && has("clean_frame") && q.RA?.sh && q.LA?.sh) { const y = q.RA.sh.position.y; handTo(q.LA, V(0.06, y - 0.3 + 0.008 * w, 0.27), -1, k, V(1, -0.4, 0)); handTo(q.RA, V(-0.05, y - 0.2 + 0.008 * w, 0.3), 1, k, V(1, -0.4, 0)); palmTo(q, q.LA, "flat", V(-0.15, 0.1, -1), 1); palmTo(q, q.RA, "flat", V(0.15, 0.1, -1), 1); } },   // sin nada que mecer, las dos manos en el corazón (30-12-2026: se quedaba con los brazos caídos); lo que tenga delante lo coge Clutch.ts
+  zip: ({ q, t, e }) => {   // PELEARSE CON LA CREMALLERA: una mano sujeta el bajo de la chaqueta y la otra va con el tirador, que no sube ni baja (1-1-2027)
+    const k = Math.min(1, e), y = zipAt(t); q.head.rotation.x += 0.24 * k; handTo(q.RA, V(0.09, y - 0.03, 0.47), 1, k, V(1, -0.1, 0.1)); handTo(q.LA, V(-0.17, 0.2, 0.44), -1, k, V(1, -0.2, 0)); },
   finger_pull: ({ q, bt, e }) => {   // TIRAR CON UN DEDO: engancha el tirador y lo trae hacia sí sin esfuerzo, con la otra mano en la cadera
     const k = Math.min(1, e), u = sm((bt - PULL_AT) / PULL_S); handTo(q.RA, V(mix(0.78, 0.5, u), mix(0.5, 0.44, u), mix(0.24, 0.52, u)), 1, k, V(0.6, -0.9, -0.1)); handTo(q.LA, V(-0.27, 0.06, 0.1), -1, k, V(1, 0.1, -0.3)); },
 };
+/** A qué altura del tronco (m) está el tirador de la cremallera atascada: empieza abajo, sube a tirones, se escurre y vuelta a empezar. Lo usan la chaqueta (Outfits.zipJacket) y su mano. */
+export const zipAt = (t: number) => { const c = (t % 1.5) / 1.5, n = Math.floor(c * 4), f = c * 4 - n; return 0.25 + (n < 3 ? 0.09 * n + 0.09 * sm(f / 0.35) : 0.27 * (1 - sm(f / 0.3))); };
 export const ROCK_W = 2.6;   // rad/s del balanceo de mecer
 export const SALT_W = 19, WORK_W = 10.5, HAMMER_HZ = 2.1, PULL_AT = 0.35, PULL_S = 0.55;
 /** 1 = martillo arriba, 0 = en la mesa. Cae en HAMMER_HIT (foley.py pone ahí el golpe). */
@@ -288,7 +292,7 @@ export const hammerUp = (bt: number) => { const c = (Math.max(0, bt) * HAMMER_HZ
  *  regadera, caña, luces) sigue colgando. */
 const HANG_LOW = new Set(["bag", "suitcase", "trash_bag", "watering_can", "fishing_rod", "catch_net", "pbank", "flag", "sign", "bat", "ruler", "clipboard", "selfie", "banana", "briefcase", "bucket", "golf_club", "fire_extinguisher"]);
 export const SPEAK_PROPS = new Set(["mic", "megaphone"]), SPEAK_POSES = new Set(["talk", "stand", "shrug", "point", "scream", "laugh", "look"]);
-const HELD_FLAT = new Set(["smartphone", "phone", "phone_light", "phone_dead", "phone_chat", "phone_call", "phone_alarm", "phone_map", "phone_photo", "phone_video", "phone_search", "phone_shop", "phone_broke", "phone_paid", "phone_love", "card", "scanner", "paddle", "diploma"]);   // siguen a la mano: algo más bajos, para que se les vea la cara
+const HELD_FLAT = new Set(["smartphone", "phone", "phone_light", "phone_dead", "phone_chat", "phone_call", "phone_alarm", "phone_map", "phone_photo", "phone_video", "phone_search", "phone_shop", "phone_broke", "phone_paid", "phone_love", "card", "license", "scanner", "paddle", "diploma"]);   // siguen a la mano: algo más bajos, para que se les vea la cara
 export function holdOne({ p, q, t, e, open }: H, ps: string) {
   if (!p.prop || q.inLeft === undefined || q.big || HANG_LOW.has(p.prop)) return; const say = SPEAK_PROPS.has(p.prop) && SPEAK_POSES.has(ps); if (!say && ps !== "talk" && ps !== "stand") return;
   const sd = q.inLeft ? -1 : 1, A = q.inLeft ? q.LA : q.RA, free = q.inLeft ? q.RA : q.LA, k = Math.min(1, e), s = (p.fx ?? 0.5) * 9;

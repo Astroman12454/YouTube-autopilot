@@ -1,7 +1,7 @@
 """Voz que actúa (26-11-2026): pausas antes de las revelaciones y ritmo por escena, aplicados sobre la voz ya alineada.
 
 En el episodio:
-- escena `pause_before` (0–0,8 s): silencio antes de la primera palabra de la escena (la revelación respira).
+- escena `pause_before` (0–0,8 s; hasta 2,2 si en el plano de antes le llega algo al móvil, `ping`): silencio antes de la primera palabra de la escena (la revelación respira).
 - escena `pace`: "fast" (×1,12: tensión, cuenta atrás) o "slow" (×0,9: desenlace, cifra final).
 - escena `reveal: true`: atajo = pause_before 0,45 + pace slow.
 - beat de infografía `pause` (0–0,8 s): silencio justo antes de la palabra `on` de ese beat.
@@ -20,6 +20,7 @@ from .validate import beat_word_indices, words
 
 PACE = {"fast": 1.12, "slow": 0.9}
 MAX_PAUSE = 0.8
+PHONE_PAUSE = 2.2   # si lo que llena el silencio es el móvil (el beat de antes lleva `ping`: llega el mensaje, se lee y se abre el vídeo). Lo vigila validate (1-1-2027)
 # Respiración entre frases en el humor (Luis, 11-12-2026: «va demasiado seguido, no hay espacio entre frases»). Se SUMA al silencio
 # que deja `tighten` (0,12 s): punto ≈ 0,40 s, pregunta/exclamación ≈ 0,50 s, coma/dos puntos ≈ 0,22 s. La voz sigue rápida; solo respira.
 GAPS_HUMOR = {".": 0.28, "?": 0.38, "!": 0.34, ",": 0.10, ":": 0.14, ";": 0.12}   # YA NO SE USA (ver abajo)
@@ -53,7 +54,7 @@ def plan(ep: dict) -> list[tuple[int, float, float]]:
             prev_tok = tok
         n = len(words(s["narration"]))
         reveal = bool(s.get("reveal"))
-        pause = min(MAX_PAUSE, float(s.get("pause_before", (0.3 if humor else 0.45) if reveal else 0.0)))   # humor: pausa de remate corta
+        pause = min(PHONE_PAUSE, float(s.get("pause_before", (0.3 if humor else 0.45) if reveal else 0.0)))   # humor: pausa de remate corta
         tempo = PACE.get(s.get("pace") or ("slow" if reveal else ""), 1.0)
         out.append((idx, pause, tempo))
         v = s.get("visual") or {}
@@ -68,7 +69,7 @@ def plan(ep: dict) -> list[tuple[int, float, float]]:
     for i, p, t in out:
         q = best.get(i)
         best[i] = (max(p, q[0]) if q else p, t if not q or p >= q[0] else q[1])
-    return sorted((i, min(MAX_PAUSE, p), t) for i, (p, t) in best.items())
+    return sorted((i, min(PHONE_PAUSE, p), t) for i, (p, t) in best.items())
 
 
 def needed(ep: dict) -> bool:

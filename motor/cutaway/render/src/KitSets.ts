@@ -80,6 +80,7 @@ import * as PM39 from "./Pieces39";
 import * as PM42 from "./Pieces42";
 import * as PM43 from "./Pieces43";
 import * as PM44 from "./Pieces44";
+import * as PM45 from "./Pieces45";
 import * as PM41 from "./Pieces41";
 import * as PM40 from "./Pieces40";
 import { buildSeat } from "./Seats";
@@ -724,7 +725,7 @@ const spanOf = (S: O[], at: number[], i: number) => { const gap = at[i + 1] === 
 /** LA ACTUACIÓN DE QUIEN HACE DE PIEZA (26-12-2026, recreaciones con planos de cuatro segundos en los que pasan varias cosas): `seq` = [{t, pose, mood, prop, take, hat, talk, to: [x, z], ry, y, T}…], en segundos desde
  *  que entra el plano. Cada paso sale del gesto anterior; con `to` va andando hasta ese punto (pisando de verdad: `dist`), y `y` lo sube o lo baja (una cama que bota, un agujero). */
 function play(k: O, g: O, q: O, e: { run: (t: number, a?: O) => void }, x: number, z: number, ry: number, o: O, R: O | null = null) {
-  const S = o.seq as O[], sm = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); }, spot: number[][] = [[x, z, ry, o.y ?? 0]];
+  const S = o.seq as O[], sm = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); }, y0 = o.y ?? (S[0]?.y !== undefined && S[0].T === undefined && !(Number(S[0].t ?? 0) > 0) ? S[0].y : 0) /* sin `y` en el actor ni `T` en el primer paso, ya está a esa altura cuando entra el plano: subía medio segundo desde el suelo, atravesando el porche (1-1-2027) */, spot: number[][] = [[x, z, ry, y0]];
   S.forEach((s, i) => { const [a, b, r, h] = spot[i], to = s.to ?? [a, b], dx = to[0] - a, dz = to[1] - b, go = Math.hypot(dx, dz) > 0.05; spot.push([to[0], to[1], s.ry ?? (go && (s.pose === "walk" || s.pose === "run") ? Math.atan2(dx, dz) * 0.86 : r), s.y ?? h]); });
   const how = (v: O) => ({ ...v, state: v.state ?? o.state ?? (o.who === "hero" ? BUZZ.state ?? undefined : undefined) });   // borracho, sus pasos son los de un borracho (Tipsy.ts)
   const lean: number[][] = [[o.rx ?? 0, o.rz ?? 0]]; S.forEach((s, i) => { const down = has("clean_frame") && (isFall(s) || /^(lie|sleep|dead)$/.test(String(s.pose))) /* al caerse deja de estar recostado */; lean.push([s.rx ?? (down ? 0 : lean[i][0]), s.rz ?? (down ? 0 : lean[i][1])]); });
@@ -2638,6 +2639,17 @@ export const PROPS: Record<string, PropFn> = {
   door_gap(A, k, x, z, ry, o) { PM44.doorGap(k, own(k, x, z, ry, o), o); void A; },
   cash_split(A, k, x, z, ry, o) { PM44.cashSplit(k, own(k, x, z, ry, o), o); void A; },
   ex_list(A, k, x, z, ry, o) { PM44.exList(k, own(k, x, z, ry, o), o); void A; },
+  // ---- los seis vídeos de anoche (réplica del vídeo de Luis del 1-1-2027, Pieces45.ts)
+  messy_room(A, k, x, z, ry, o) { PM45.messyRoom(k, own(k, x, z, ry, o), nums(o)); void A; },
+  club_bar(A, k, x, z, ry, o) { PM45.clubBar(k, own(k, x, z, ry, o), o); void A; },
+  pee_arc(A, k, x, z, ry, o) { PM45.peeArc(k, own(k, x, z, ry, o), o); void A; },
+  club_door(A, k, x, z, ry, o) { PM45.clubDoor(k, own(k, x, z, ry, o), o); void A; },
+  taco_stand(A, k, x, z, ry, o) { PM45.tacoStand(k, own(k, x, z, ry, o), o); void A; },
+  card_reader(A, k, x, z, ry, o) { const look = A.heroLook(); PM45.cardReader(k, own(k, x, z, ry, o), { ...o, hand: look.hand, sleeve: look.sleeve }); },
+  round_about(A, k, x, z, ry, o) { PM45.roundAbout(k, own(k, x, z, ry, o), nums(o)); void A; },
+  /** `legs`: cuándo cae él de cabeza en el maletero (desde ahí, solo se le ven las patas pataleando); 0 o menos, ya está dentro */
+  cab_back(A, k, x, z, ry, o) { const g = own(k, x, z, ry, o); PM45.cabBack(k, g, o); if (o.legs === undefined) return; const L = k.group(0, 1.02, -0.3, g), r = k.group(0, 0, 0, L); r.rotation.z = Math.PI; r.position.y = 0.74; const e = A.setActor?.(k, String(o.who ?? "hero"), { pose: "run", mood: "shock", fx: 0.5 }); if (!e) return; e.root.removeFromParent(); r.add(e.root); e.run(0);
+    k.ups.push((t: number) => { const u = BEAT.bt - when(o.legs), v = Math.min(1, Math.max(0, 1 + u / 0.3)), f = u < 0 ? 1 - v * v : 0, b = u > 0 ? Math.exp(-u * 7) * Math.cos(u * 20) : 0; L.visible = v > 0; L.position.set(-1.5 * f, 1.02 + 1.75 * Math.sin(Math.PI * 0.5 * f) - 0.1 * b, -0.3 + 0.5 * f); L.rotation.set(0.86 - 0.5 * f + 0.05 * Math.sin(t * 8.3), 0, 0.9 * f + 0.1 * Math.sin(t * 5.1)); r.rotation.y = 0.22 * Math.sin(t * 6.3); e.run(t); }); },
   hoodie_hall(A, k, x, z, ry, o) { PM35.hoodieHall(k, own(k, x, z, ry, o), o); void A; },
   one_hoodie(A, k, x, z, ry, o) { PM35.oneHoodie(k, own(k, x, z, ry, o), o); void A; },
   peep_hole(A, k, x, z, ry, o) { PM35.peepHole(k, own(k, x, z, ry, o), o); void A; },

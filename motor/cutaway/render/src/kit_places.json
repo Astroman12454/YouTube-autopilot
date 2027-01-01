@@ -302485,20 +302485,20 @@
     ],
     [
      "plano",
-     0.75,
+     0.72,
      0,
      0,
      {
       "focus": true,
-      "y": 2.4,
+      "y": 2.75,
       "pitch": 0.0,
-      "d": 7.0,
+      "d": 8.0,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 6.65
+         "d": 7.6
         }
        ]
       ]
@@ -302588,20 +302588,20 @@
     ],
     [
      "plano",
-     0.8,
+     0.72,
      0,
      0,
      {
       "focus": true,
-      "y": 2.3,
+      "y": 2.72,
       "pitch": 0.0,
-      "d": 6.8,
+      "d": 7.9,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 6.46
+         "d": 7.5
         }
        ]
       ]
@@ -303515,20 +303515,20 @@
     ],
     [
      "plano",
-     -0.6,
+     -0.5,
      0,
      0,
      {
       "focus": true,
-      "y": 4.0,
+      "y": 4.05,
       "pitch": 0.0,
-      "d": 6.6,
+      "d": 7.5,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 6.27
+         "d": 7.12
         }
        ]
       ]
@@ -305769,7 +305769,7 @@
       ],
       "seat": false,
       "s": 0.74,
-      "y": 0.57
+      "y": 0.92
      }
     ],
     [
@@ -310150,15 +310150,15 @@
      0,
      {
       "focus": true,
-      "y": 2.2,
+      "y": 2.42,
       "pitch": 0.0,
-      "d": 7.6,
+      "d": 8.1,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 7.22
+         "d": 7.69
         }
        ]
       ]
@@ -318077,15 +318077,15 @@
      0,
      {
       "focus": true,
-      "y": 1.9,
+      "y": 2.25,
       "pitch": 0.04,
-      "d": 7.0,
+      "d": 7.9,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 6.3
+         "d": 7.11
         }
        ]
       ]
@@ -323067,6 +323067,2120 @@
         {
          "d": 4.1,
          "y": 0.65
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5c9fb0",
+   "floor": "#b06a4a",
+   "windows": false,
+   "name": "vcaa",
+   "desc": "close-up: Earl sits on his messy bed with a hand on his head, his eyes red, in a bedroom on a sunny day",
+   "props": [
+    [
+     "messy_room",
+     0,
+     -0.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.7,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "facepalm",
+        "mood": "sad",
+        "talk": true,
+        "prop": "smartphone"
+       }
+      ],
+      "seat": true,
+      "state": "hungover",
+      "prop": "smartphone"
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.36,
+      "pitch": 0.03,
+      "d": 3.0,
+      "depth": 90,
+      "via": [
+       [
+        0.9,
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5c9fb0",
+   "floor": "#b06a4a",
+   "windows": false,
+   "name": "vcab",
+   "desc": "wider: he smiles a little with his phone in his hand, very sure of himself, in a bedroom on a sunny day",
+   "props": [
+    [
+     "messy_room",
+     0,
+     -0.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.7,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "smug",
+        "talk": true
+       },
+       {
+        "t": "m0",
+        "pose": "phone",
+        "mood": "smug",
+        "prop": "smartphone"
+       }
+      ],
+      "seat": true,
+      "state": "hungover",
+      "prop": "smartphone"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.05,
+      "d": 4.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5c9fb0",
+   "floor": "#b06a4a",
+   "windows": false,
+   "name": "vcac",
+   "desc": "his phone buzzes: BRO sends six videos; he looks at the screen and his face falls, in a bedroom on a sunny day",
+   "props": [
+    [
+     "messy_room",
+     0,
+     -0.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.7,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "smug",
+        "prop": "smartphone",
+        "glance": "cam"
+       },
+       {
+        "t": "m0+.5",
+        "pose": "hold_up",
+        "mood": "confused",
+        "prop": "smartphone",
+        "glance": "right"
+       },
+       {
+        "t": "m0+1.1",
+        "pose": "hold_up",
+        "mood": "shock",
+        "prop": "smartphone",
+        "glance": "right"
+       }
+      ],
+      "seat": true,
+      "state": "hungover",
+      "prop": "smartphone"
+     }
+    ],
+    [
+     "plano",
+     0.06,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0+.5",
+        {
+         "d": 4.3
+        }
+       ],
+       [
+        "m0+1.9",
+        {
+         "d": 3.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#231444",
+   "floor": "#2a1850",
+   "windows": false,
+   "name": "vcad",
+   "desc": "in the club: Earl from behind at the bar with his glass up, a yellow little stream hits the front of the bar; the bartender looks down, in a nightclub at night, loud music",
+   "props": [
+    [
+     "club_bar",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "pee_arc",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       -0.3,
+       0.62,
+       0.84
+      ],
+      "b": [
+       -0.1,
+       0.3,
+       0.3
+      ],
+      "grow": 0.34
+     }
+    ],
+    [
+     "actor",
+     -2.35,
+     0.95,
+     0.9,
+     {
+      "who": "folk:4",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -3.1,
+     1.9,
+     1.0,
+     {
+      "who": "folk:8",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     1.12,
+     2.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "happy",
+        "prop": "cocktail"
+       }
+      ],
+      "prop": "cocktail",
+      "state": "drunk"
+     }
+    ],
+    [
+     "actor",
+     0.1,
+     -0.75,
+     -0.25,
+     {
+      "who": "marcus",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused",
+        "glance": "down"
+       }
+      ],
+      "dress": {
+       "top": "#1d1d26",
+       "bottom": "#1d1d26"
+      }
+     }
+    ],
+    [
+     "plano",
+     -0.02,
+     0.4,
+     0.62,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.09,
+      "d": 5.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.9
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#231444",
+   "floor": "#2a1850",
+   "windows": false,
+   "name": "vcae",
+   "desc": "over his shoulder: he gives his glass to the bartender, who looks down and then at him, furious, in a nightclub at night, loud music",
+   "props": [
+    [
+     "club_bar",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "pee_arc",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       -0.3,
+       0.62,
+       0.84
+      ],
+      "b": [
+       -0.1,
+       0.3,
+       0.3
+      ],
+      "grow": 0.34
+     }
+    ],
+    [
+     "actor",
+     -2.35,
+     0.95,
+     0.9,
+     {
+      "who": "folk:4",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -3.1,
+     1.9,
+     1.0,
+     {
+      "who": "folk:8",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     1.1,
+     2.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy",
+        "prop": "cocktail"
+       }
+      ],
+      "prop": "cocktail",
+      "state": "drunk"
+     }
+    ],
+    [
+     "actor",
+     0.12,
+     -0.72,
+     -0.25,
+     {
+      "who": "marcus",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "angry"
+       }
+      ],
+      "dress": {
+       "top": "#1d1d26",
+       "bottom": "#1d1d26"
+      }
+     }
+    ],
+    [
+     "plano",
+     -0.02,
+     0.35,
+     0.56,
+     {
+      "focus": true,
+      "y": 1.28,
+      "pitch": 0.07,
+      "d": 4.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.1
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#231444",
+   "floor": "#2a1850",
+   "windows": false,
+   "name": "vcaf",
+   "desc": "close-up: the bartender holds the glass far from his face with two fingers, in a nightclub at night, loud music",
+   "props": [
+    [
+     "club_bar",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.72,
+     0,
+     {
+      "who": "marcus",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "disgust",
+        "prop": "cocktail"
+       }
+      ],
+      "dress": {
+       "top": "#1d1d26",
+       "bottom": "#1d1d26"
+      },
+      "prop": "cocktail"
+     }
+    ],
+    [
+     "plano",
+     0.36,
+     -0.72,
+     0.08,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.02,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#565d78",
+   "floor": "#565d78",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vcag",
+   "desc": "the street at night: Earl runs toward us, screaming; a cop runs behind him, in the city street at night",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "town",
+      "v": 6.5,
+      "sign": "BAR",
+      "night": 1
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ],
+      "state": "drunk"
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     -1.7,
+     0,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "angry",
+        "prop": "wallet"
+       }
+      ],
+      "prop": "wallet"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.05,
+      "d": 5.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.3
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#565d78",
+   "floor": "#565d78",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vcah",
+   "desc": "close-up of the cop running: he has a wallet in his hand and he shows it, in the city street at night",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "town",
+      "v": 6.5,
+      "sign": "BAR",
+      "night": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "angry",
+        "prop": "wallet"
+       }
+      ],
+      "prop": "wallet"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.02,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#565d78",
+   "floor": "#565d78",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vcai",
+   "desc": "outside the club: Earl jumps with his fists up in front of a giant bouncer with sunglasses who doesn't move, in the city street at night",
+   "props": [
+    [
+     "club_door",
+     0.55,
+     0,
+     0,
+     {
+      "sx": -0.35
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     0.3,
+     1.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "punch",
+        "mood": "angry"
+       }
+      ],
+      "state": "drunk",
+      "outfit": {
+       "kind": "zip"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     -0.1,
+     -0.55,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "bored"
+       }
+      ],
+      "hat": "sunglasses",
+      "s": 1.45,
+      "dress": {
+       "role": "boss",
+       "hood": "#1d1d22",
+       "cap": "#1d1d22"
+      }
+     }
+    ],
+    [
+     "plano",
+     -0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.05,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.5
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#565d78",
+   "floor": "#565d78",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vcaj",
+   "desc": "Earl throws punches at the air; the bouncer looks at his watch, in the city street at night",
+   "props": [
+    [
+     "club_door",
+     0.55,
+     0,
+     0,
+     {
+      "sx": -0.35
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     0.3,
+     1.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "punch",
+        "mood": "angry"
+       }
+      ],
+      "state": "drunk",
+      "outfit": {
+       "kind": "zip"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     -0.1,
+     -0.55,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "bored"
+       },
+       {
+        "t": "m0",
+        "pose": "shake_head",
+        "mood": "bored"
+       }
+      ],
+      "hat": "sunglasses",
+      "s": 1.45,
+      "dress": {
+       "role": "boss",
+       "hood": "#1d1d22",
+       "cap": "#1d1d22"
+      }
+     }
+    ],
+    [
+     "plano",
+     -0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.05,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#565d78",
+   "floor": "#565d78",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vcak",
+   "desc": "the camera goes up and up: the bouncer is seven feet tall, in the city street at night",
+   "props": [
+    [
+     "club_door",
+     0.55,
+     0,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     0.3,
+     1.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "shock"
+       }
+      ],
+      "state": "drunk",
+      "outfit": {
+       "kind": "zip"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -0.1,
+     -0.4,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "hat": "sunglasses",
+      "s": 1.45,
+      "dress": {
+       "role": "boss",
+       "hood": "#1d1d22",
+       "cap": "#1d1d22"
+      }
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.05,
+      "pitch": -0.05,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0+.1",
+        {
+         "y": 2.15,
+         "d": 4.0,
+         "x": 0.42,
+         "pitch": -0.2
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#565d78",
+   "floor": "#565d78",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vcal",
+   "desc": "close-up: Earl fights with the zipper of his jacket; it goes up, it gets stuck, it goes down, in the city street at night",
+   "props": [
+    [
+     "club_door",
+     0.55,
+     0,
+     0,
+     {
+      "sx": -0.35
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.35,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "zip",
+        "mood": "angry"
+       }
+      ],
+      "state": "drunk",
+      "outfit": {
+       "kind": "zip"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.35,
+     0,
+     {
+      "focus": true,
+      "y": 1.16,
+      "pitch": 0.03,
+      "d": 3.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.0
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5a5468",
+   "floor": "#5a5468",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vcam",
+   "desc": "a taco stand at night: Earl reaches over the counter with a card; the cook looks at the card, at a street taco stand in the city at night",
+   "props": [
+    [
+     "taco_stand",
+     0,
+     0,
+     0,
+     {
+      "sx": -0.1
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     0.95,
+     2.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy",
+        "prop": "license"
+       }
+      ],
+      "prop": "license",
+      "state": "drunk"
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     -0.72,
+     -0.35,
+     {
+      "who": "tio",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused",
+        "glance": "down"
+       }
+      ],
+      "hat": "chef"
+     }
+    ],
+    [
+     "plano",
+     -0.22,
+     0.1,
+     0.14,
+     {
+      "focus": true,
+      "y": 1.66,
+      "pitch": 0.05,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.1
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5a5468",
+   "floor": "#5a5468",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vcan",
+   "desc": "closer: the card is his driver's license; the cook scratches his head, at a street taco stand in the city at night",
+   "props": [
+    [
+     "taco_stand",
+     0,
+     0,
+     0,
+     {
+      "sx": -0.1
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     0.95,
+     2.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy",
+        "prop": "license"
+       }
+      ],
+      "prop": "license",
+      "state": "drunk"
+     }
+    ],
+    [
+     "actor",
+     0.25,
+     -0.72,
+     -0.35,
+     {
+      "who": "tio",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       }
+      ],
+      "hat": "chef"
+     }
+    ],
+    [
+     "plano",
+     -0.38,
+     0.2,
+     0.26,
+     {
+      "focus": true,
+      "y": 1.22,
+      "pitch": 0.06,
+      "d": 4.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.3
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2e2c8",
+   "floor": "#a82a34",
+   "windows": false,
+   "name": "vcao",
+   "desc": "close-up of the card reader: he taps his license: DECLINED; he flips it over and taps again: STILL NO, at a street taco stand in the city at night",
+   "props": [
+    [
+     "card_reader",
+     0,
+     0,
+     0,
+     {
+      "y": 1.2,
+      "x": 0.34,
+      "tap": 0.12,
+      "no": "m0-.1",
+      "flip": "m1-.15",
+      "tap2": "m1+.25",
+      "no2": "m1+.5"
+     }
+    ],
+    [
+     "plano",
+     -0.14,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2
+        }
+       ],
+       [
+        "m1+.5",
+        {
+         "d": 4.9
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#35406a",
+   "floor": "#35406a",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vcap",
+   "desc": "from above: a roundabout at night, a car goes round and round; in the middle Earl hugs the sign, in the middle of a roundabout in the city at night",
+   "props": [
+    [
+     "round_about",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "love"
+       }
+      ],
+      "y": 0.14,
+      "state": "drunk"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.15,
+     {
+      "focus": true,
+      "y": 0.9,
+      "pitch": 1.12,
+      "d": 13.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0-.1",
+        {
+         "d": 9.0,
+         "ry": 0.45,
+         "pitch": 0.8
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#35406a",
+   "floor": "#35406a",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vcaq",
+   "desc": "close-up: his cheek against the pole, his eyes closed, one tear, in the middle of a roundabout in the city at night",
+   "props": [
+    [
+     "round_about",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "cry"
+       }
+      ],
+      "y": 0.14,
+      "state": "drunk"
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     -0.1,
+     0.3,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.02,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.0
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#565d78",
+   "floor": "#565d78",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vcar",
+   "desc": "the street at night: a yellow cab from behind with the trunk open; Earl looks at it like it's his door; the driver doesn't get it, in the city street at night",
+   "props": [
+    [
+     "run_world",
+     0,
+     -3.4,
+     0,
+     {
+      "kind": "town",
+      "v": 0,
+      "night": 1,
+      "dir": "side",
+      "road": false
+     }
+    ],
+    [
+     "cab_back",
+     0,
+     -0.35,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -1.02,
+     0.45,
+     0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "happy"
+       }
+      ],
+      "state": "drunk"
+     }
+    ],
+    [
+     "actor",
+     1.12,
+     0.35,
+     -0.5,
+     {
+      "who": "otis",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.06,
+      "d": 6.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.5
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#565d78",
+   "floor": "#565d78",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vcas",
+   "desc": "he dives into the trunk head first; only his legs stick out, kicking, in the city street at night",
+   "props": [
+    [
+     "run_world",
+     0,
+     -3.4,
+     0,
+     {
+      "kind": "town",
+      "v": 0,
+      "night": 1,
+      "dir": "side",
+      "road": false
+     }
+    ],
+    [
+     "cab_back",
+     0,
+     -0.35,
+     0,
+     {
+      "legs": "m0-.1",
+      "bump": [
+       "m0-.1"
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.2,
+     0.3,
+     -0.5,
+     {
+      "who": "otis",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.08,
+      "d": 5.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.4
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#565d78",
+   "floor": "#565d78",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vcat",
+   "desc": "close-up of the driver: he points at the front of the cab, in the city street at night",
+   "props": [
+    [
+     "run_world",
+     0,
+     -3.4,
+     0,
+     {
+      "kind": "town",
+      "v": 0,
+      "night": 1,
+      "dir": "side",
+      "road": false
+     }
+    ],
+    [
+     "cab_back",
+     0,
+     -0.35,
+     0,
+     {
+      "legs": -1
+     }
+    ],
+    [
+     "actor",
+     1.15,
+     0.3,
+     -0.3,
+     {
+      "who": "otis",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "point",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     1.3,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.03,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#565d78",
+   "floor": "#565d78",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vcau",
+   "desc": "the legs say no; the driver looks at the camera, in the city street at night",
+   "props": [
+    [
+     "run_world",
+     0,
+     -3.4,
+     0,
+     {
+      "kind": "town",
+      "v": 0,
+      "night": 1,
+      "dir": "side",
+      "road": false
+     }
+    ],
+    [
+     "cab_back",
+     0,
+     -0.35,
+     0,
+     {
+      "legs": -1,
+      "bump": [
+       "m0"
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.15,
+     0.3,
+     -0.35,
+     {
+      "who": "otis",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       },
+       {
+        "t": "m1",
+        "pose": "cross_arms",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.34,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.12,
+      "pitch": 0.08,
+      "d": 5.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 4.9
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5c9fb0",
+   "floor": "#b06a4a",
+   "windows": false,
+   "name": "vcav",
+   "desc": "back in the bedroom: Earl breathes out with a hand on his chest, almost happy, in a bedroom on a sunny day",
+   "props": [
+    [
+     "messy_room",
+     0,
+     -0.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.7,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug",
+        "talk": true
+       },
+       {
+        "t": "m0",
+        "pose": "shrug",
+        "mood": "happy",
+        "talk": true
+       }
+      ],
+      "seat": true,
+      "state": "hungover",
+      "prop": "smartphone"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.05,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5c9fb0",
+   "floor": "#b06a4a",
+   "windows": false,
+   "name": "vcaw",
+   "desc": "the phone buzzes again: BRO sent a screenshot; his smile dies, in a bedroom on a sunny day",
+   "props": [
+    [
+     "messy_room",
+     0,
+     -0.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.7,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "confused",
+        "prop": "smartphone",
+        "glance": "right"
+       }
+      ],
+      "seat": true,
+      "state": "hungover",
+      "prop": "smartphone"
+     }
+    ],
+    [
+     "plano",
+     0.06,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.8
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5c9fb0",
+   "floor": "#b06a4a",
+   "windows": false,
+   "name": "vcax",
+   "desc": "on the screen: PAYMENT SENT to MY EX, one cent; he covers his mouth, in a bedroom on a sunny day",
+   "props": [
+    [
+     "messy_room",
+     0,
+     -0.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.7,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "shock",
+        "prop": "smartphone",
+        "glance": "right"
+       },
+       {
+        "t": "m0+.75",
+        "pose": "hold_up",
+        "mood": "cry",
+        "prop": "smartphone",
+        "glance": "right"
+       }
+      ],
+      "seat": true,
+      "state": "hungover",
+      "prop": "smartphone"
+     }
+    ],
+    [
+     "plano",
+     0.06,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.28,
+      "pitch": 0.04,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.5
+        }
+       ],
+       [
+        "m0+.9",
+        {
+         "d": 2.9
+        }
+       ]
+      ],
+      "voice": "bro"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5c9fb0",
+   "floor": "#b06a4a",
+   "windows": false,
+   "name": "vcay",
+   "desc": "close-up: he reads the note with dead eyes, in a bedroom on a sunny day",
+   "props": [
+    [
+     "messy_room",
+     0,
+     -0.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.7,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock",
+        "talk": true
+       },
+       {
+        "t": "m0+.5",
+        "pose": "facepalm",
+        "mood": "cry"
+       }
+      ],
+      "seat": true,
+      "state": "hungover"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.03,
+      "d": 2.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.5
         }
        ]
       ]

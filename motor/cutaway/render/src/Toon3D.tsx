@@ -3399,7 +3399,7 @@ export const POSES_3D = ["stand", "talk", "point", "think", "shrug", "jump", "fa
   "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "climb", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch", "hang", "hide",
   "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "nod", "shake_head", "sore", "cover", "clap", "give", "grab", "write", "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
   "shove", "high_five", "handshake", "whisper", "pat", "shake",   // a dos (24-12-2026): Gestures.DUO
-  "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "cradle", "use", "crawl", "kick", "raise_hand", "touch", "loaded", "shush", "cheek", "hold_up", "cough",
+  "inspect", "work", "hammer", "finger_pull", "zip", "sprinkle", "ears", "hands_up", "cradle", "use", "crawl", "kick", "raise_hand", "touch", "loaded", "shush", "cheek", "hold_up", "cough",
   "slip", "trip", "faceplant", "faint", "knocked", "splat", "tumble", "slide", "almost_fall"   /* caídas (28-12-2026): Spills.ts; `fall` = la que diga la frase */] as const;   // 25-12-2026: mirar por debajo, manos a la obra, martillazos, tirar con un dedo
 /** Acciones de la vida diaria (19-12-2026, Luis: «que puedan estar sentados, que se levanten, abrir una puerta, beber agua…»).
  *  `sit` (sentado en una silla que aparece debajo: nunca flota), `stand_up` (se levanta de la silla en 0,7 s), `drink` (se lleva la
@@ -3583,15 +3583,15 @@ export function propInLeft(pose: string, moving = false, prop?: string): boolean
 /** OBJETOS QUE NO SE VUELCAN (Luis, 23-12-2026: «parece que lleva el pavo dado la vuelta»). Los objetos van sujetos al antebrazo y giraban
  *  con él: al levantar el brazo, la bandeja del pavo, el vaso o la hamburguesa quedaban boca abajo. Los de UPRIGHT se mantienen derechos
  *  en el mundo se mueva como se mueva el brazo; los que se empuñan (bandera, micro, móvil, pala…) siguen a la mano. */
-export const FOLLOW_HAND = new Set(["flag", "megaphone", "paddle", "mic", "smartphone", "phone", "phone_light", "phone_dead", "card", "scanner", "ruler", "banana", "diploma",
+export const FOLLOW_HAND = new Set(["flag", "megaphone", "paddle", "mic", "smartphone", "phone", "phone_light", "phone_dead", "card", "license", "scanner", "ruler", "banana", "diploma",
   "pbank", "selfie", "bat", "sign", "clipboard", "duct_tape", "hammer"]);
 /** CÓMO SE TUMBA CADA COSA al sujetarla derecha: el perrito va atravesado (no de pie como un palo) y el taco enseña su cara, no el canto. */
 const ON_PALM: Record<string, number> = { cookies: 0.075, sample_tray: 0.062, turkey: 0.112, ham: 0.082, notepad: 0.1, cereal: 0.075, soup: 0.075, mash: 0.075, spaghetti: 0.075, salad: 0.075, kibble: 0.075, pancakes: 0.055, eggs: 0.035, hash_browns: 0.045, cake_slice: 0.055, pie_slice: 0.048, sushi: 0.04, pizza_box: 0.05 };   /* la libreta, por el borde de abajo: los dedos atravesaban la hoja */    // cuánto sube cada plato para quedar encima de la mano (con dedos se veían asomar por en medio de las galletas)
 const PHONE_UP: [number, number, number] = [-0.16, 0, 0.09];
 /** Andando, lo que sigue a la mano iba tumbado como una bandeja (27-12-2026, «He got in the wrong car»: el móvil, una raya negra): derecho y de cara al público, como quien va mirándolo. */
-const WALK_UP: Record<string, [number, number, number]> = { smartphone: PHONE_UP, phone: PHONE_UP, phone_dead: PHONE_UP, card: PHONE_UP, mic: [0.5, 0, 0.1], ruler: [0.4, 0, 0.1], diploma: [0, 0, 0.2] };
+const WALK_UP: Record<string, [number, number, number]> = { smartphone: PHONE_UP, phone: PHONE_UP, phone_dead: PHONE_UP, card: PHONE_UP, license: PHONE_UP, mic: [0.5, 0, 0.1], ruler: [0.4, 0, 0.1], diploma: [0, 0, 0.2] };
 /** Y al dárselo o enseñárselo a otro (1-1-2027, Earl enseñándole el móvil a la doctora: de canto y apuntándole, un mando a distancia). */
-const SHOWN = new Set(["smartphone", "phone", "phone_dead", "card"]);
+const SHOWN = new Set(["smartphone", "phone", "phone_dead", "card", "license"]);
 const UP_BASE: Record<string, [number, number, number]> = { hotdog: [0, 0, Math.PI / 2], taco: [0, Math.PI / 2, 0],
   phone_chat: PHONE_UP, phone_call: PHONE_UP, phone_alarm: PHONE_UP, phone_map: PHONE_UP, phone_photo: PHONE_UP, phone_video: PHONE_UP, phone_search: PHONE_UP, phone_shop: PHONE_UP, phone_broke: PHONE_UP, phone_paid: PHONE_UP, phone_love: PHONE_UP,   // la pantalla que cuenta algo, de cara al público (PhoneArt.ts)
   cookies: [0.44, 0, 0], sample_tray: [0.36, 0, 0], turkey: [0.16, 0, 0], ham: [0.16, 0, 0], cereal: [0.42, 0, 0], soup: [0.42, 0, 0], mash: [0.3, 0, 0], spaghetti: [0.36, 0, 0], salad: [0.34, 0, 0], kibble: [0.34, 0, 0], tuna: [0.4, 0, 0], beans: [0.22, 0, 0], pudding: [0.16, 0, 0], noodles: [0.14, 0, 0], pancakes: [0.3, 0, 0], eggs: [0.56, 0, 0], hash_browns: [0.46, 0, 0], cake_slice: [0.3, 0, 0], pie_slice: [0.4, 0, 0], sushi: [0.5, 0, 0], pizza_box: [0.42, 0, 0] };   // plato y bandeja, vencidos hacia el público: con la cámara a la altura de los ojos se veían de canto, una raya negra (24-12-2026)
@@ -4091,6 +4091,7 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
     case "work": case "hammer": body.rotation.y += (pose === "work" ? 0.95 : 0.62) * e; torso.rotation.x = 0.13 * e; return;   // hacia la mesa de su derecha (25-12-2026)
     case "sprinkle": body.rotation.y += -0.3 * e; return;
     case "inspect": body.rotation.y += 0.12 * e; torso.rotation.x = -0.08 * e; return;
+    case "zip": torso.rotation.x = 0.13 * e; torso.rotation.z = 0.055 * Math.sin(bt * 16.7) * e; body.rotation.y += 0.05 * Math.sin(bt * 11) * e; return;   // a tirones con la cremallera
     case "finger_pull": body.rotation.y += 0.45 * e; torso.rotation.x = -0.05 * e * Math.min(1, Math.max(0, (bt - 0.35) / 0.4)); return;
     case "phone": case "clap": case "cover": body.rotation.y += -0.4 * e; return;
     case "laugh": { const k = Math.abs(Math.sin(t * 15)); torso.rotation.x = (-0.16 - 0.07 * k) * e;   // se echa atrás a carcajadas
@@ -4157,7 +4158,7 @@ export const COMMON_PROPS = ["mop", "slipper", "shoes_brown", "match", "hammer",
   "spade", "quarter",   // la moneda (26-12-2026, Props30.ts)
   "trumpet", "cup_broccoli", "lunch_broccoli", "bbq_fork", "safety_card", "glass_water", "black_book",
   "grape", "celery", "lettuce_head", "cruise_fork", "good_shampoo", "hotel_shampoo", "job_duck", "duck_trophy", "key_ring", "shoes", "shoes_pink", "plug_end", "sand_shovel", "tiny_knife", "lunch_kevin", "phone_cookies", "phone_terms", "wife_page", "last_page", "bath_brush", "whole_pizza", "soup_pot", "napkin_idea", "napkin_snot", "walker_frame", "clippers", "push_bar",
-  "ex_hoodie", "big_fork", "sugar_cup", "burger_tray", "ladder_hand", "beige_dish", "bingo_card", "lunch_roco", "lunch_rocco", "lunch_linda", "lunch_boss", "lunch_bitten", "lunch_lock", "pickle", "photo_camera", "fold_chair_hand", "cane", "sunday_plate", "marsh_stick", "ice_water"] as const;   // los del 27 y el 28-12-2026 (Props31.ts, Props32.ts)
+  "ex_hoodie", "big_fork", "sugar_cup", "burger_tray", "ladder_hand", "beige_dish", "bingo_card", "lunch_roco", "lunch_rocco", "lunch_linda", "lunch_boss", "lunch_bitten", "lunch_lock", "pickle", "photo_camera", "fold_chair_hand", "cane", "sunday_plate", "marsh_stick", "ice_water", "license"] as const;   // los del 27 y el 28-12-2026 (Props31.ts, Props32.ts)
 /** Pala de pickleball (22-12-2026): mango y cara redonda con borde; cuelga de la mano y sigue al brazo. */
 function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) { const g = k.group(0, y, 0.08, parent); HG.paddle(k, g); return g;
 }

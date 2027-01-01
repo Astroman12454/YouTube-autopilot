@@ -132,7 +132,7 @@ def bodies(rows: list[dict], beats) -> list[dict]:
 
 
 def faces(rows: list[dict]) -> list[tuple[int, int, str, str]]:
-    """Caras que se salen o se cortan por los lados más de 0,3 s seguidos: (desde, fotogramas, quién, qué)."""
+    """Caras que se salen o se cortan, por los lados o por arriba, más de 0,3 s seguidos: (desde, fotogramas, quién, qué)."""
     out: list = []; run: dict[str, list] = {}
     for r in rows:
         now = {}
@@ -141,6 +141,8 @@ def faces(rows: list[dict]) -> list[tuple[int, int, str, str]]:
                 now[who] = "fuera"
             elif h and abs(h[0]) + .62 * h[2] > 1:
                 now[who] = "cortada"
+            elif h and h[1] < 1 and h[1] + 1.02 * h[2] * W / H > 1:   # la coronilla o el casco, fuera por arriba (1-1-2027: «so you put in steel», con medio casco fuera todo el plano)
+                now[who] = "cortada por arriba"
         for who in set(run) | set(now):
             if who in now and who in run and run[who][2] == now[who] and r["f"] - run[who][1] <= 2:
                 run[who][1] = r["f"]

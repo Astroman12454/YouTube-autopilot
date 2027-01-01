@@ -1085,6 +1085,33 @@ def replicas_4ene(kind: str, o: dict, dur: float) -> list[Cue] | None:
     return None
 
 
+def seis_videos(kind: str, o: dict, dur: float) -> list[Cue] | None:
+    """Piezas de Pieces45.ts (1-1-2027, los seis vídeos de anoche): la barra, el chorrito, los tacos, el datáfono, la rotonda y el taxi."""
+    g = o.get; num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    if kind in ("messy_room", "club_bar", "club_door"):
+        return []   # el sitio ya suena por lo que dice su descripción (ambience.py)
+    if kind == "pee_arc":
+        return [("water", 0.0, 0.17, None)]
+    if kind == "taco_stand":
+        return [("sizzle", 0.0, 0.15, None)]
+    if kind == "card_reader":   # mismos valores que cardReader
+        t1, n1 = float(g("tap", 0.25)), float(g("no", 0.6)); out: list[Cue] = [("whoosh", max(0.0, t1), 0.22), ("wrong", n1, 0.5)]
+        if num(g("flip")):
+            out.append(("flop", float(g("flip")) + 0.06, 0.4))
+        return out + ([("wrong", float(g("no2")), 0.56)] if num(g("no2")) else [])
+    if kind == "round_about":
+        return [] if g("car") is False else [("engine_car", 0.0, 0.13, None)]
+    if kind == "cab_back":
+        out = []
+        for t in _times(g("bump") or []):
+            out += [("thud", max(0.0, t), 0.6), ("creak", max(0.0, t) + 0.07, 0.36)]
+        if num(g("legs")):
+            t = float(g("legs")); out += [("whoosh", max(0.0, t - 0.28), 0.4)] if t > 0.1 else []
+            out += [("knock", q, 0.16) for q in (max(0.0, t) + 0.55 + 0.62 * i for i in range(5))]   # patalea contra la chapa
+        return out
+    return None
+
+
 def cues(kind: str, o: dict, dur: float) -> list[Cue]:
     """[(sonido, segundo, volumen[, hasta])] de una pieza del kit en un plano de `dur` segundos."""
     mine = replicas_1ene(kind, o, dur)
@@ -1092,6 +1119,8 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
         mine = replicas_3ene(kind, o, dur)
     if mine is None:
         mine = replicas_4ene(kind, o, dur)
+    if mine is None:
+        mine = seis_videos(kind, o, dur)
     if mine is not None:
         return [c for c in mine if c[1] < dur - 0.04]
     g = o.get
@@ -1715,6 +1744,10 @@ def _actors(props: list, dur: float, out: list[Cue]) -> list[Cue]:
             got += [(nm, round(t + u * T, 3), gn) for nm, u, gn in (("crunch", DIG_IN, 0.34 - 0.1 * n), ("whoosh", DIG_UP, 0.13)) if 0.0 <= t + u * T < dur - 0.05]; t += T
     if sum(1 for _, o in A if o.get("pose") == "cheer") >= 3 and not any(c[0] == "cheer" for c in out):
         got.append(("cheer", 0.0, 0.26, None))
+    for _, o in A[:3]:   # la cremallera que se atasca (gesto `zip`, = Gestures.zipAt): tres tirones y se escurre, cada 1,5 s
+        for j, st in enumerate(o.get("seq") or []):
+            if st.get("pose") == "zip":
+                t0 = float(st.get("t") or 0.0); got += [("zipper", round(t0 + 0.02 + 0.375 * i, 3), 0.34 if i % 4 < 3 else 0.2) for i in range(int(max(0.0, dur - t0) / 0.375) + 1) if t0 + 0.02 + 0.375 * i < dur - 0.1]
     money = [float(st.get("t", 0.0)) for _, o in A for st in (o.get("seq") or []) if st.get("take") == "money_eyes"] + [0.05 for _, o in A if o.get("take") == "money_eyes"]
     return got + ([("cash", min(money), 0.42)] if money else [])
 

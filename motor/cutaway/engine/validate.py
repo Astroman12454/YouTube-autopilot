@@ -1182,7 +1182,7 @@ POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "nod", "shake_head", "sore", "cover", "clap", "give", "grab", "write",
             "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
             "shove", "high_five", "handshake", "whisper", "pat", "shake",
-            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "cradle", "use", "crawl", "kick", "raise_hand", "touch", "loaded", "shush", "cheek", "hold_up", "cough",
+            "inspect", "work", "hammer", "finger_pull", "zip", "sprinkle", "ears", "hands_up", "cradle", "use", "crawl", "kick", "raise_hand", "touch", "loaded", "shush", "cheek", "hold_up", "cough",
             "slip", "trip", "faceplant", "faint", "knocked", "splat", "tumble", "slide", "almost_fall")   # caídas (28-12-2026, engine/spills.py; `fall` = la que diga la frase)   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
 PANTS = ("soiling", "soiled")
 FLY = ("up", "hover", "launch", "land", "sputter", "crash")   # = Flight.FLY (22-12-2026): vuela con los sopladores de la armadura casera   # pantalón manchado (21-12-2026): crece en el beat / ya está
@@ -1244,6 +1244,7 @@ def _look_rules(ep: dict, errs: list[str]) -> None:
                 errs.append(f"{where}: slowmo solo en 3D y no junto a freeze")
             if b.get("panels") is not None and (b["panels"] not in (2, 3) or not in3d or b.get("insert")):
                 errs.append(f"{where}: panels = 2 o 3 viñetas, solo 3D y sin insert")
+            errs += _film_errors(b, where, in3d)
             tx = b.get("texts")
             if tx is not None and (not isinstance(tx, list) or not 1 <= len(tx) <= 3 or any(not isinstance(x, dict) or not x.get("from") or not x.get("msg") or len(str(x["msg"])) > 34 for x in tx)):
                 errs.append(f"{where}: texts = 1–3 notificaciones {{\"from\": \"MOM\", \"msg\": \"≤ 34 letras\"}}")
@@ -1562,6 +1563,20 @@ SAYS_ROLE = {   # cómo llama la narración a cada personaje con voz (en inglés
     "girlfriend": r"girlfriend|brittany|date", "mocker": r"brayden|dex", "santa": r"santa|saint nick|st\.? nick|ho,? ho", "secondary": r"gary|neighbou?r",
 }
 SAYS_VERB = r"says?|said|asks?|asked|yells?|screams?|shouts?|whispers?|tells? (?:you|me|him|earl|rocco)|goes|replies|snaps|mutters|sighs"
+
+
+def _film_errors(b: dict, where: str, in3d: bool) -> list[str]:
+    """Lo que sale de su móvil encima de la imagen (1-1-2027, `PhoneFilm.tsx`): `film` (la escena es un vídeo grabado: hora, «2/6» y rótulos) y `ping` (le llega un mensaje, o el aviso de un pago)."""
+    out: list[str] = []; f, p = b.get("film"), b.get("ping")
+    if f is not None:
+        say = (f.get("say") or []) if isinstance(f, dict) else []
+        if not in3d or not isinstance(f, dict) or not re.fullmatch(r"\d{1,2}:\d\d ?(AM|PM)", str(f.get("time", ""))) or not re.fullmatch(r"\d{1,2}/\d{1,2}", str(f.get("n", ""))) or len(say) > 2 or any(not isinstance(x, dict) or not 1 <= len(str(x.get("t", ""))) <= 24 for x in say):
+            out.append(f'{where}: film = {{"time": "2:08 AM", "n": "1/6", "say": [{{"t": "≤ 24 letras", "at": "m0"}}]}} (≤ 2 rótulos), solo 3D')
+    if p is not None:
+        q = p.get("pay") if isinstance(p, dict) else None
+        if not in3d or not isinstance(p, dict) or not (isinstance(q, dict) and q.get("to") and q.get("amount") and 1 <= len(str(q.get("note", ""))) <= 16 if q is not None else 1 <= len(str(p.get("msg", ""))) <= 40):
+            out.append(f'{where}: ping = {{"from": "BRO", "msg": "≤ 40 letras", "more": "6 VIDEOS", "thumb": true}} o {{"pay": {{"to": "TO: MY EX", "amount": "$0.01", "note": "≤ 16 letras"}}}}, solo 3D')
+    return out
 
 
 def _says_rules(ep: dict, errs: list[str], ch: dict | None = None) -> None:
@@ -1888,8 +1903,9 @@ def validate(ep: dict) -> list[str]:
         if ups != ([] if up == "none" else [up]):
             errs.append("exp.upgrade debe coincidir con la única mejora en upgrades para poder comparar resultados")
     for i, sc in enumerate(ep["scenes"]):   # voz que actúa (acting.py)
-        if "pause_before" in sc and not (isinstance(sc["pause_before"], (int, float)) and 0 <= sc["pause_before"] <= 0.8):
-            errs.append(f"scenes[{i}].pause_before: segundos entre 0 y 0,8")
+        rings = bool(i and ((((ep["scenes"][i - 1].get("visual") or {}).get("beats")) or [{}])[-1] or {}).get("ping"))   # el silencio lo llena el móvil: suena, se lee y se abre
+        if "pause_before" in sc and not (isinstance(sc["pause_before"], (int, float)) and 0 <= sc["pause_before"] <= (2.2 if rings else 0.8)):
+            errs.append(f"scenes[{i}].pause_before: segundos entre 0 y 0,8 (hasta 2,2 si en el plano de antes le llega algo al móvil, `ping`)")
         if sc.get("pace") not in (None, "fast", "slow"):
             errs.append(f"scenes[{i}].pace: fast o slow")
         if sc.get("reveal") not in (None, True, False):
@@ -2136,7 +2152,7 @@ _SEEN = (
     ("pegar", r"\b(?:punch(?:es|ed)?|fights?|fought|slap(?:s|ped)?|kick(?:s|ed)?)\b", ("punch", "kick"), ("vs",), (), ("boss_fight",), '"pose": "punch" (o "stage": "boss_fight")'),
     ("lanzar", r"\b(?:throws?|threw|toss(?:es|ed)?|yeet(?:s|ed)?)\b", ("throw",), ("drop", "smash"), (), ("dunk", "touchdown"), '"pose": "throw" (el "prop" vuela hasta el otro personaje)'),
     ("llamar / escribir al móvil", r"\b(?:calls?|called|texts?|texted|dial(?:s|ed)?|facetime(?:s|d)?) (?:you|your|his|her|my|the|him|me|mom|dad|911|them|a|an)\b",
-     ("phone", "call"), ("call", "texts", "typing", "phone"), (), (), '"pose": "phone", su móvil de cerca (`"phone": {"screen": "chat", "text": "MOM", "msgs": [...]}`) o el rótulo "call"/"texts"'),
+     ("phone", "call"), ("call", "texts", "typing", "phone", "ping"), (), (), '"pose": "phone", su móvil de cerca (`"phone": {"screen": "chat", "text": "MOM", "msgs": [...]}`) o el rótulo "call"/"texts"/"ping"'),
     ("pagar / dar", r"\b(?:pays?|paid|tip(?:s|ped)?|venmo(?:s|ed)?|hand(?:s|ed)? (?:over|you|him|her|them))\b", ("give", "pay"), ("receipt",), (), ("checkout",), '"pose": "give" (billetes en la mano) o "receipt"'),
     ("coger / robar", r"\b(?:grab(?:s|bed)?|steals?|stole|snatch(?:es|ed)?)\b", ("grab", "pull", "run"), (), (), (), '"pose": "grab"'),
     ("barrer", r"\b(?:sweep(?:s|ing)?|swept) (?:up |the |your |my |his |her |a )", ("use",), (), (), (), '"pose": "use" con "prop": "broom"'),

@@ -4,6 +4,8 @@ import re
 from pathlib import Path
 
 from cutaway.engine import piece_sounds as P
+from cutaway.tests.test_decorado_30dic import rig
+from cutaway.tests.test_gestos_31dic import SETUP
 
 SRC = Path(__file__).resolve().parent.parent / "render" / "src"
 NEW = ("Pieces39", "Pieces40", "Pieces41", "Pieces42", "Pieces43", "Pieces44")
@@ -76,3 +78,10 @@ def test_things_sound_when_they_happen():
     assert [c[0] for c in P.cues("roll_house", {"fire": [-9, -9], "rockets": 1, "h": [[0, 1.7], [0.5, 0.25]]}, 1.5)] == ["jet", "thud"]
     assert [c[1] for c in P.cues("kick_scooter", {"ring": [0.3, 0.65, 1.0]}, 2.0) if c[0] == "ding"] == [0.3, 0.65, 1.0]
     assert "burp" in [c[0] for c in P.cues("growl_hole", {"burp": 0.4}, 1.5)]
+
+
+def test_whoever_is_up_on_something_is_already_there_when_the_shot_starts():
+    """Al casero, en su porche, se le veía subir medio segundo desde el sótano atravesando la casa; al del agujero, de pie encima antes de salir (1-1-2027)."""
+    want = {"wlab": 2.14, "wlah": 3.39, "wjag": 1.64, "wian": 6.5, "wmai": -2.2, "wman": -2.2}
+    r = rig(SETUP + f"""for (const [n, y] of Object.entries({json.dumps(want)})) {{ const {{ b }} = site(n); at(b, 0.05); out[n] = Math.min(...b.s.children.filter((o) => o.userData.pieza === "actor").map((g) => Math.abs((g.children[0]?.position.y ?? 99) - y))); }}""")
+    assert all(d < 0.06 for d in r.values()), r

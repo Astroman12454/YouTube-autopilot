@@ -586,6 +586,29 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                 place(_fade(S.whoosh(sd0, 1.2)), at + 0.12, 0.35)
             for j, it in enumerate((b.get("texts") or [])[:3]):   # notificaciones del móvil
                 place(S.ping(sd0 + j), at + 0.15 + j * 0.45, 0.35)
+            fi, pg = b.get("film"), b.get("ping")   # lo que sale de su móvil encima de la imagen (= PhoneFilm.tsx, 1-1-2027)
+            if isinstance(fi, dict) or isinstance(pg, dict):
+                from .piece_sounds import HIT, timed
+                sec = lambda w, d: d if w is None else float(timed(w, b.get("marks_at")))
+                for j, q in enumerate((fi or {}).get("say") or []):   # el rótulo que salta; en rojo, también pita
+                    place(HIT["pop"](sd0 + 120 + j), at + max(0.0, sec(q.get("at"), 0.3)), 0.4)
+                if pg:
+                    t0 = sec(pg.get("at"), 0.15)
+                    if t0 >= 0:   # vibra y suena
+                        for q in range(2):
+                            place(_fade(HIT["fly"](sd0 + 124 + q))[: int(0.16 * S.SR)], at + t0 + 0.2 * q, 0.34)
+                        place(S.ping(sd0 + 126), at + t0 + 0.02, 0.4)
+                    if pg.get("more"):
+                        place(HIT["pop"](sd0 + 127), at + sec(pg.get("more_at"), t0 + 0.5), 0.4)
+                    if pg.get("thumb"):
+                        place(HIT["pop"](sd0 + 128), at + sec(pg.get("thumb_at"), t0 + 1.0), 0.44)
+                        if pg.get("open_at") is not None:
+                            place(_fade(S.whoosh(sd0 + 129, 0.34)), at + sec(pg["open_at"], 1.6), 0.45)
+                    y = pg.get("pay")
+                    if isinstance(y, dict):
+                        for w, n, d, gn in ((y.get("amount_at"), "clink", 0.6, 0.5), (y.get("note_at"), "thud", 1.4, 0.6)):
+                            if sec(w, d) >= 0:
+                                place(HIT[n](sd0 + 130 + len(n)), at + sec(w, d), gn)
             for g in gs:
                 if not isinstance(g, dict) or g.get("type") != "mascot":
                     continue

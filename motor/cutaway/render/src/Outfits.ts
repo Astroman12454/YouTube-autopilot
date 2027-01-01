@@ -7,9 +7,10 @@ import { castMaterials } from "./Cel";
 import { onTrunk, patch, trunkGeo, type Trunk } from "./Wear";
 import { necktie, ribbon, type Tailor } from "./Roles";
 import { fine } from "./Hd";
+import { zipAt } from "./Gestures";
 
 type P = THREE.Object3D;
-type Wearing = { kind?: string; c1?: string; c2?: string; num?: string; scarf?: boolean; text?: string[] };
+type Wearing = { kind?: string; c1?: string; c2?: string; num?: string; scarf?: boolean; text?: string[]; zip?: number | "stuck" };
 const hex = (c: string | undefined, d: string) => new THREE.Color(c ?? d).getHex(), V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const dark = (c: number, k: number) => { const q = new THREE.Color(c); return q.multiplyScalar(k).getHex(); };
 
@@ -52,6 +53,16 @@ function tee(k: Tailor, torso: P, T: Trunk, o: Wearing): P {
   ring(low + 0.012, 0.013, dark(c1, 0.8));
   chestText(g, J, o.text ?? ["JOHNSON", "FAMILY", "REUNION"], o.c2 ?? "#ffd23a", `#${dark(c1, 0.42).toString(16).padStart(6, "0")}`, 0.115, 0.36, 0.175); return g;
 }
+/** CHAQUETA CON CREMALLERA (1-1-2027, «perdiste el primer asalto contra la cremallera de tu chaqueta»): cerrada por delante, con sus dientes, su cuello y el tirador. `zip`: a qué altura va (0 abajo, 1 en el cuello) o "stuck", que se atasca y sube y baja a tirones con su mano (gesto `zip`). */
+function zipJacket(k: Tailor, torso: P, T: Trunk, o: Wearing): { g: P; wave: (t: number) => void } {
+  const g = k.group(0, 0, 0, torso), c1 = hex(o.c1, "#c8282e"), low = Math.max(-0.085, T.y0 - 0.02), hip = T.r(0.12), top = Math.min(T.y1, 0.67);
+  const J: Trunk = { ...T, y0: low, y1: top, r: (y) => Math.max(T.r(y), y < 0.14 ? hip * (1 + 0.1 * Math.min(1, (0.14 - y) / 0.2)) : 0) + 0.04, belly: (y) => (T.belly ? 0.85 * T.belly(y) : 0) };
+  k.mesh(trunkGeo(J, 0, 44, 26), c1, 0, 0, 0, 0.02, g); const ring = (y: number, w: number, c: number, lift = 0.002) => { const pts: THREE.Vector3[] = []; for (let i = 0; i < 40; i++) pts.push(onTrunk(J, (i / 40) * Math.PI * 2, y, lift).p); k.mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 64, w, 8, true), c, 0, 0, 0, 0.008, g); };
+  ring(top - 0.02, 0.034, dark(c1, 0.82)); ring(low + 0.02, 0.03, dark(c1, 0.82)); const at = (y: number, lift: number) => onTrunk(J, 0, y, lift).p, y0 = low + 0.05, y1 = top - 0.03, N = 17;
+  const band: THREE.Vector3[] = []; for (let i = 0; i <= 14; i++) band.push(at(y0 + ((y1 - y0) * i) / 14, 0.004)); const b = k.mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(band), 30, 0.03, 8, false), 0x2a3146, 0, 0, 0, 0.006, g); b.scale.z = 1; for (let i = 0; i <= N; i++) { const q = at(y0 + ((y1 - y0) * i) / N, 0.03); k.box(0.05, 0.013, 0.016, 0xd6dde8, q.x, q.y, q.z, 0.003, g); }
+  const S = k.group(0, 0, 0, g); k.box(0.064, 0.06, 0.03, 0xffc83a, 0, 0, 0, 0.008, S); const pull = k.group(0, -0.02, 0.02, S); k.box(0.034, 0.085, 0.014, 0xffc83a, 0, -0.04, 0, 0.008, pull);
+  const wave = (t: number) => { const u = o.zip === "stuck" || o.zip === undefined ? zipAt(t) : y0 + (y1 - y0) * Number(o.zip), p = at(u, 0.04); S.position.copy(p); pull.rotation.z = 0.25 * Math.sin(t * 17); pull.rotation.x = -0.2; }; wave(0); return { g, wave };
+}
 /** Capa de héroe: nace en los hombros, cae abriéndose por los dos lados y ondea; broches, emblema de estrella y cinturón con hebilla. */
 function cape(k: Tailor, torso: P, T: Trunk, o: Wearing, big: boolean): { g: P; wave: (t: number) => void } {
   const g = k.group(0, 0, 0, torso), c1 = hex(o.c1, "#8a2ad6"), c2 = hex(o.c2, "#ffd23a"), C = 20, R = 18, top = 0.62, len = big ? 1.12 : 1.0, half = big ? 0.6 : 0.52, shR = T.sx * T.r(0.52) + 0.05;
@@ -86,11 +97,11 @@ function bowTie(k: Tailor, torso: P, T: Trunk, o: Wearing): P { const g = k.grou
 export function celOutfits(k: Tailor, torso: P, T: Trunk, arms: () => { sh: THREE.Object3D }[], under: P[], neck: P[] = []) {   // `neck`: el pañuelo, que se quita con corbata, pajarita o collar
   let key = "", now: { g: P; wave?: (t: number) => void } | null = null; const made = new Map<string, { g: P; wave?: (t: number) => void }>(); const mine = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>();
   return (o?: Wearing, t = 0) => {
-    const kind = o?.kind && ["jersey", "tee", "hero", "hero_plus", "necktie", "pet_collar", "bowtie"].includes(o.kind) ? o.kind : "", k2 = kind ? `${kind}|${o!.c1}|${o!.c2}|${o!.num}|${o!.scarf}|${o!.text}` : "";
+    const kind = o?.kind && ["jersey", "tee", "zip", "hero", "hero_plus", "necktie", "pet_collar", "bowtie"].includes(o.kind) ? o.kind : "", k2 = kind ? `${kind}|${o!.c1}|${o!.c2}|${o!.num}|${o!.scarf}|${o!.text}|${o!.zip ?? ""}` : "";
     if (k2 !== key) { key = k2; if (now) now.g.visible = false; now = null; mine.forEach((m, q) => { q.material = m; });
-      if (kind) { let h = made.get(k2); if (!h) { h = kind === "jersey" ? { g: jersey(k, torso, T, o!) } : kind === "tee" ? { g: tee(k, torso, T, o!) } : kind === "necktie" ? { g: officeTie(k, torso, T, o!) } : kind === "pet_collar" ? { g: petCollar(k, torso, T, o!) } : kind === "bowtie" ? { g: bowTie(k, torso, T, o!) } : cape(k, torso, T, o!, kind === "hero_plus"); castMaterials(h.g, new Set()); made.set(k2, h); } h.g.visible = true; now = h; }
-      const J = kind === "jersey" || kind === "tee"; under.forEach((u) => { u.visible = !J; }); neck.forEach((u) => { u.visible = !["necktie", "pet_collar", "bowtie"].includes(kind); });
-      if (J) { const c1 = hex(o!.c1, kind === "tee" ? "#6a2fb8" : "#2e8b3a"); for (const A of arms()) for (const c of A.sh.children) { const q = c as THREE.Mesh; if (!q.isMesh || !q.userData.limb) continue; if (!mine.has(q)) mine.set(q, q.material); const m = (mine.get(q) as THREE.MeshToonMaterial).clone(); m.onBeforeCompile = (mine.get(q) as THREE.Material).onBeforeCompile; m.defines = { ...((mine.get(q) as THREE.Material).defines ?? {}) }; m.color = new THREE.Color(c1); m.map = null; q.material = m; break; } } }
+      if (kind) { let h = made.get(k2); if (!h) { h = kind === "jersey" ? { g: jersey(k, torso, T, o!) } : kind === "tee" ? { g: tee(k, torso, T, o!) } : kind === "zip" ? zipJacket(k, torso, T, o!) : kind === "necktie" ? { g: officeTie(k, torso, T, o!) } : kind === "pet_collar" ? { g: petCollar(k, torso, T, o!) } : kind === "bowtie" ? { g: bowTie(k, torso, T, o!) } : cape(k, torso, T, o!, kind === "hero_plus"); castMaterials(h.g, new Set()); made.set(k2, h); } h.g.visible = true; now = h; }
+      const J = kind === "jersey" || kind === "tee" || kind === "zip"; under.forEach((u) => { u.visible = !J; }); neck.forEach((u) => { u.visible = !["necktie", "pet_collar", "bowtie"].includes(kind); });
+      if (J) { const c1 = hex(o!.c1, kind === "tee" ? "#6a2fb8" : kind === "zip" ? "#c8282e" : "#2e8b3a"); for (const A of arms()) for (const c of A.sh.children) { const q = c as THREE.Mesh; if (!q.isMesh || !q.userData.limb) continue; if (!mine.has(q)) mine.set(q, q.material); const m = (mine.get(q) as THREE.MeshToonMaterial).clone(); m.onBeforeCompile = (mine.get(q) as THREE.Material).onBeforeCompile; m.defines = { ...((mine.get(q) as THREE.Material).defines ?? {}) }; m.color = new THREE.Color(c1); m.map = null; q.material = m; break; } } }
     now?.wave?.(t);
   };
 }
