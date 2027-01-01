@@ -5,37 +5,55 @@
   {
    "episode": "episodes/2027-01-03-geeked-01-en.json",
    "slot": "13:00",
-   "sha": "c4a007386d22940dcf7b753840c6b3ab3a74e5a5",
+   "sha": "a772c4228b2e88fb824f6586cad906f578ae1c93",
    "key": "pruebas"
   },
   {
    "episode": "episodes/2027-01-03-schoolbus-01-en.json",
    "slot": "15:00",
-   "sha": "c4a007386d22940dcf7b753840c6b3ab3a74e5a5",
+   "sha": "a772c4228b2e88fb824f6586cad906f578ae1c93",
    "key": "pruebas"
   },
   {
    "episode": "episodes/2027-01-03-slipper-01-en.json",
    "slot": "17:00",
-   "sha": "c4a007386d22940dcf7b753840c6b3ab3a74e5a5",
+   "sha": "a772c4228b2e88fb824f6586cad906f578ae1c93",
    "key": "pruebas"
   },
   {
-   "episode": "episodes/2027-01-03-rent-01-en.json",
+   "episode": "episodes/2027-01-04-raise-ceiling-01-en.json",
+   "slot": "13:00",
+   "sha": "a772c4228b2e88fb824f6586cad906f578ae1c93",
+   "key": "pruebas"
+  },
+  {
+   "episode": "episodes/2027-01-04-milk-run-01-en.json",
+   "slot": "15:00",
+   "sha": "a772c4228b2e88fb824f6586cad906f578ae1c93",
+   "key": "pruebas"
+  },
+  {
+   "episode": "episodes/2027-01-04-cyclists-01-en.json",
+   "slot": "17:00",
+   "sha": "a772c4228b2e88fb824f6586cad906f578ae1c93",
+   "key": ""
+  },
+  {
+   "episode": "episodes/2027-01-04-hidden-car-01-en.json",
    "slot": "18:00",
-   "sha": "c4a007386d22940dcf7b753840c6b3ab3a74e5a5",
+   "sha": "a772c4228b2e88fb824f6586cad906f578ae1c93",
    "key": ""
   },
   {
-   "episode": "episodes/2027-01-03-louder-01-en.json",
+   "episode": "episodes/2027-01-04-two-houses-01-en.json",
    "slot": "20:30",
-   "sha": "c4a007386d22940dcf7b753840c6b3ab3a74e5a5",
+   "sha": "a772c4228b2e88fb824f6586cad906f578ae1c93",
    "key": ""
   },
   {
-   "episode": "episodes/2027-01-03-drill-01-en.json",
+   "episode": "episodes/2027-01-04-move-house-01-en.json",
    "slot": "23:00",
-   "sha": "c4a007386d22940dcf7b753840c6b3ab3a74e5a5",
+   "sha": "a772c4228b2e88fb824f6586cad906f578ae1c93",
    "key": ""
   }
  ]
