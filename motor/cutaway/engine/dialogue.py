@@ -87,6 +87,27 @@ def split(x: np.ndarray, counts: list[int], timed: list[tuple[float, float, str]
     return [trim(x[int(a * SR):int(b * SR)]) for a, b in zip(edges, edges[1:])]
 
 
+def by_silence(x: np.ndarray, counts: list[int]) -> list[np.ndarray] | None:
+    """Plan B sin alineación (1-1-2027): la toma se pide con un segundo de silencio entre frases, así que se corta por los silencios más largos, si se distinguen sin duda de las pausas de dentro
+    de una frase y cada trozo dura lo que tardan en decirse sus palabras. None si hay dudas."""
+    y = trim(x); db = level(y); thr = max(float(np.percentile(db, 5)) + 9, float(np.percentile(db, 90)) - 38); gaps, k, need = [], 0, len(counts) - 1
+    while k < len(db):
+        if db[k] < thr:
+            e = k
+            while e < len(db) and db[e] < thr:
+                e += 1
+            if e - k >= 12:
+                gaps.append((e - k, k, e))
+            k = e
+        else:
+            k += 1
+    gaps.sort(reverse=True)
+    if len(gaps) < need or gaps[need - 1][0] < 42 or (len(gaps) > need and gaps[need][0] * 1.3 > gaps[need - 1][0]):
+        return None
+    edges = [0.0, *sorted((a + b) / 200 for _, a, b in gaps[:need]), len(y) / SR]; out = [trim(y[int(a * SR):int(b * SR)]) for a, b in zip(edges, edges[1:])]
+    return out if all(0.09 <= (len(p) / SR - 0.12) / max(1, c) <= 1.1 for p, c in zip(out, counts)) else None
+
+
 def takes(runs: list[tuple[str, list[dict]]]) -> dict[str, list[int]]:
     """Qué turnos dice cada voz, en orden de aparición."""
     out: dict[str, list[int]] = {}
@@ -102,16 +123,18 @@ def one_take_per_voice(runs, dest: Path, say, align, words, log, always: bool = 
     if len(T) == len(runs) and not always:
         return None          # cada voz habla una sola vez: no hay nada que ahorrar
     for who, idx in T.items():
-        lines = [bleep.clean(" ".join(p["narration"].strip() for p in runs[i][1])) for i in idx]
+        said = [bleep.clean(" ".join(p["narration"].strip() for p in runs[i][1])) for i in idx]
+        lines = list(dict.fromkeys(said))          # la misma frase repetida («Hang on.», cuatro veces) se graba una sola vez y suena igual siempre: es el chiste, y así se corta sin dudas (1-1-2027)
         wav, e = say(who, lines, dest.with_name(f"{dest.stem}_v_{who}.wav")); eng.append(e)
         if len(lines) == 1:
             pieces = [trim(read(wav))]
         else:
             W = [words(s) for s in lines]; timed, match = align([w for ws in W for w in ws], wav)
-            pieces = split(read(wav), [len(ws) for ws in W], timed) if match >= 0.8 else None
+            pieces = (split(read(wav), [len(ws) for ws in W], timed) if match >= 0.8 else None) or by_silence(read(wav), [len(ws) for ws in W])
             log.log("voice_take", who=who, lines=len(lines), match=round(float(match), 3), ok=pieces is not None)
             if pieces is None:
                 return None
-        for i, y in zip(idx, pieces):
+        for i, t in zip(idx, said):
+            y = pieces[lines.index(t)]
             p = dest.with_name(f"{dest.stem}_t{i:02d}.wav"); write(p, y); parts[i] = p
     return parts, eng          # type: ignore[return-value]

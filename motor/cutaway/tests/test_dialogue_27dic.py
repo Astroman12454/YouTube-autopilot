@@ -48,13 +48,32 @@ def test_one_request_per_voice_and_turns_in_order(tmp_path):
 
 
 def test_when_the_words_do_not_match_it_gives_up(tmp_path):
-    runs = [(w, [{"id": "0", "narration": "one two"}]) for w in ("main", "cop", "main")]
+    runs = [(w, [{"id": "0", "narration": s}]) for w, s in (("main", "one two"), ("cop", "one two"), ("main", "three four"))]
 
     def say(who, lines, wav):
-        x, _ = take(lines); D.write(wav, x); return wav, "g"
+        x, _ = take(lines, gap=0.05); D.write(wav, x); return wav, "g"          # sin silencio claro entre frases
 
     assert D.one_take_per_voice(runs, tmp_path / "v.wav", say, lambda ws, wav: ([(0, 1, w) for w in ws], 0.4), str.split, Log()) is None
     assert D.one_take_per_voice(runs[:2], tmp_path / "v.wav", say, None, str.split, Log()) is None   # cada voz, un turno: nada que ahorrar
+
+
+def test_the_repeated_line_is_recorded_once(tmp_path):
+    """1-1-2027: el bolso diminuto («Hang on.», cuatro veces) se quedó sin voz porque la misma frase repetida no se podía trocear."""
+    runs = [(w, [{"id": "0", "narration": s}]) for w, s in (("main", "It rains."), ("girlfriend", "Hang on."), ("main", "You are hungry."), ("girlfriend", "Hang on."), ("girlfriend", "I left it at home."))]
+    asked, times = [], {}
+
+    def say(who, lines, wav):
+        asked.append(lines); x, times[wav.name] = take(lines); D.write(wav, x); return wav, "g"
+
+    parts, _ = D.one_take_per_voice(runs, tmp_path / "v.wav", say, lambda ws, wav: (times[wav.name], 1.0), str.split, Log())
+    assert asked[1] == ["Hang on.", "I left it at home."] and len(parts) == 5 and np.array_equal(D.read(parts[1]), D.read(parts[3]))
+
+
+def test_long_silences_are_enough_when_the_alignment_fails(tmp_path):
+    """Sin alineación fiable, los silencios de un segundo que se piden entre frases bastan; si son cortos, se sigue renunciando."""
+    L = ["one two three", "four", "five six"]; x, _ = take(L); P = D.by_silence(x, [3, 1, 2])
+    assert [len(p) / D.SR for p in P] == pytest.approx([0.78, 0.34, 0.56], abs=0.05)
+    assert D.by_silence(take(L, gap=0.2)[0], [3, 1, 2]) is None and D.by_silence(x, [3, 1, 2, 2]) is None
 
 
 def test_waits_what_google_asks_when_the_limit_is_per_minute(monkeypatch):
