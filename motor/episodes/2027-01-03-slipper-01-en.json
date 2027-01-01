@@ -1,0 +1,1316 @@
+{
+ "episode_id": "2027-01-03-slipper-01-en",
+ "title": "What If Your Mom Chased You With The Slipper?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "carrera",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "réplica del viral de la madre y la tabla de planchar: cada problema, una pieza nueva del coche, y solo quería darle la chaqueta",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Your mom's chasing you. She's got the slipper.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wqaa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "MOM HAS",
+      "hi": "THE SLIPPER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your mom's",
+      "bg": "toon_wqaa",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "chasing"
+      ],
+      "card": 1,
+      "title": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She's got",
+      "bg": "toon_wqab",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "slipper"
+      ],
+      "hit": true,
+      "lines": "focus"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s02",
+   "narration": "All you've got is an ironing board. So you put four wheels on it.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wqac",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "All you've",
+      "bg": "toon_wqac",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "ironing"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you put",
+      "bg": "toon_wqad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wheels"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s03",
+   "narration": "You push with one foot. That's slow. Mom's fast.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wqae",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You push",
+      "bg": "toon_wqae",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "foot"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "That's slow",
+      "bg": "toon_wqaf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "slow"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Mom's fast",
+      "bg": "toon_wqag",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "fast"
+      ],
+      "hit": true,
+      "lines": "focus"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "narration": "So you put the lawn mower on the back. Bye, Mom.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wqah",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you put",
+      "bg": "toon_wqah",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mower"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Bye",
+      "bg": "toon_wqai",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bye"
+      ],
+      "hit": true,
+      "lines": "speed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "narration": "Then there's a corner. You don't have a steering wheel. You've got trash cans.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wqaj",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then there's",
+      "bg": "toon_wqaj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "corner"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You don't",
+      "bg": "toon_wqak",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wheel"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You've got",
+      "bg": "toon_wqal",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cans"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s06",
+   "narration": "So now you've got a steering wheel. And Mom's got the minivan.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wqam",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So now",
+      "bg": "toon_wqam",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wheel"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And Mom's",
+      "bg": "toon_wqan",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "minivan"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s07",
+   "narration": "So you get a bigger engine. The board bends. There's sparks.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wqao",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you get",
+      "bg": "toon_wqao",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "engine"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The board",
+      "bg": "toon_wqap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bends"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There's",
+      "bg": "toon_wqaq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sparks"
+      ],
+      "hit": true,
+      "lines": "speed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "narration": "So you put a steel frame on it. Then there's a speed bump. And you fly.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wqar",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you put",
+      "bg": "toon_wqar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "steel"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then there's",
+      "bg": "toon_wqas",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bump"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you",
+      "bg": "toon_wqat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "fly"
+      ],
+      "hit": true,
+      "lines": "speed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "narration": "So you add springs. And then Grandma's crossing the street. Real slow.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wqau",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you add",
+      "bg": "toon_wqau",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "springs"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And then",
+      "bg": "toon_wqav",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "crossing"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Real slow",
+      "bg": "toon_wqaw",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "slow"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "You don't have brakes. Now you've got brakes.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wqax",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You don't",
+      "bg": "toon_wqax",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "brakes"
+      ],
+      "lines": "focus"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now you've",
+      "bg": "toon_wqay",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "got"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "brakes",
+      "bg": "toon_wqaz",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "brakes"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Mom pulls up next to you. And she throws the slipper.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wqba",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Mom pulls",
+      "bg": "toon_wqba",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "next"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And she",
+      "bg": "toon_wqbb",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "throws"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "So you build a roof. It bounces right off.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wqbc",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you build",
+      "bg": "toon_wqbc",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "roof"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It bounces",
+      "bg": "toon_wqbd",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bounces"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "But now it's heavy. And Mom's passing you. So you add a turbo.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wqbe",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But now",
+      "bg": "toon_wqbe",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "heavy"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And Mom's",
+      "bg": "toon_wqbf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "passing"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you add",
+      "bg": "toon_wqbg",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "turbo"
+      ],
+      "hit": true,
+      "lines": "speed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "Then there's a red light. And somebody knocks on your window.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wqbh",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then there's",
+      "bg": "toon_wqbh",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "red"
+      ],
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And somebody",
+      "bg": "toon_wqbi",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "knocks"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "narration": "It's Mom. You forgot your jacket! And she made you lunch. You say, thanks, Mom.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wqbj",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's Mom",
+      "bg": "toon_wqbj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mom"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You forgot",
+      "bg": "toon_wqbk",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "jacket"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And she made",
+      "bg": "toon_wqbl",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "lunch"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say",
+      "bg": "toon_wqbm",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "thanks"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mom",
+     "text": "You forgot your jacket!"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "And then she looks down. Is that my ironing board? And you run.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wqbn",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And then",
+      "bg": "toon_wqbn",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "down"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Is that my",
+      "bg": "toon_wqbo",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "ironing"
+      ],
+      "hit": true,
+      "lines": "focus",
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you run",
+      "bg": "toon_wqbp",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "run"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mom",
+     "text": "Is that my ironing board?"
+    }
+   ]
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿quién corre más, tu madre o un cohete?; acaba igual que empieza",
+ "end_hold": 1.2,
+ "prueba": true,
+ "lane": "test"
+}

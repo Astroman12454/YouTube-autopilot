@@ -1,0 +1,1096 @@
+{
+ "episode_id": "2027-01-03-rent-01-en",
+ "title": "What If You Raised Your Landlord's House?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "duelo",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "réplica de «My landlord raised my rent» (449.000): mismos carteles, misma torre de nueve pisos y el mismo final con los papeles cambiados",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Your landlord raises your rent. So you raise his house.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wlaa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "MY LANDLORD",
+      "hi": "RAISED MY RENT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your landlord",
+      "bg": "toon_wlaa",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "rent"
+      ],
+      "card": 1,
+      "title": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_wlab",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "raise"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "raises"
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "You live in the basement. Nine hundred a month. No windows.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wlac",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You live",
+      "bg": "toon_wlac",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "basement"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Nine hundred",
+      "bg": "toon_wlad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hundred"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "No windows",
+      "bg": "toon_wlae",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "windows"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s03",
+   "narration": "But now you've got sunshine. So he puts up a sign. Sunshine, a hundred extra.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wlaf",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But now",
+      "bg": "toon_wlaf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sunshine"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So he",
+      "bg": "toon_wlag",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sign",
+       "hundred"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "sign"
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "So you raise it again. Now there's room for a garden. Garden, two hundred extra.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wlah",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_wlah",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "raise"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now there's",
+      "bg": "toon_wlai",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "garden"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Garden, two",
+      "bg": "toon_wlaj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "two"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   },
+   "figurative": [
+    "raise"
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "So you don't stop. He's so high up, he gets his pizza in a bucket.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wlak",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_wlak",
+      "insert": "plano",
+      "nudge": false,
+      "lines": "speed"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He's so",
+      "bg": "toon_wlal",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "high",
+       "pizza"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s06",
+   "narration": "He leans out. Read your lease!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wlam",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He leans",
+      "bg": "toon_wlam",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "read"
+      ],
+      "music": "stop"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "boss",
+     "text": "Read your lease!"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "So you read your lease. It says you rent everything under the house. Everything.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wlan",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_wlan",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "lease"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It says",
+      "bg": "toon_wlao",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "everything"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "the house",
+      "bg": "toon_wlap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "house"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "narration": "So you build nine floors. Nine floors, nine tenants. And they all pay you.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wlaq",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_wlaq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "nine"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "nine tenants",
+      "bg": "toon_wlar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "tenants"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And they",
+      "bg": "toon_wlas",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "pay"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "pay"
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Then he runs out of milk. He opens the door. Stairs. Five bucks a step.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wlat",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then he",
+      "bg": "toon_wlat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "milk"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He opens",
+      "bg": "toon_wlau",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "door",
+       "stairs"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Five bucks",
+      "bg": "toon_wlav",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bucks"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "runs"
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "By Christmas he owes you so much, the house is yours.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wlaw",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "By Christmas",
+      "bg": "toon_wlaw",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "christmas"
+      ],
+      "weather": "snow"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "the house",
+      "bg": "toon_wlax",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "yours"
+      ],
+      "hit": true,
+      "weather": "snow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Now he's in the basement. Nine hundred a month. No windows.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wlay",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now he's",
+      "bg": "toon_wlay",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "basement"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Nine hundred",
+      "bg": "toon_wlaz",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hundred"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "No windows",
+      "bg": "toon_wlba",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "windows"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "And you're in his chair. And you raise his rent.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wlbb",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you're",
+      "bg": "toon_wlbb",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "chair"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you",
+      "bg": "toon_wlbc",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "raise"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "So he raises your house.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wlbd",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So he",
+      "bg": "toon_wlbd",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "raises"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "You lean out. You yell, read your lease.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wlbe",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You lean",
+      "bg": "toon_wlbe",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "read"
+      ],
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "narration": "So he reads the lease. And up it goes.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wlbf",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So he",
+      "bg": "toon_wlbf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "reads"
+      ],
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And up",
+      "bg": "toon_wlbg",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "up"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿cuánto pagarías por ese sótano?; «Read your lease»; la ventana de tiza",
+ "end_hold": 1.7
+}

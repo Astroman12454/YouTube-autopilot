@@ -46,7 +46,7 @@ def home(path: Path) -> Path:
 
 def lines_of(ep: dict) -> dict[str, list[str]]:
     runs = speaker_runs(ep)
-    return {who: [bleep.clean(" ".join(p["narration"].strip() for p in runs[i][1])) for i in idx] for who, idx in dialogue.takes(runs).items() if who != "main"}
+    return {who: list(dict.fromkeys(bleep.clean(" ".join(p["narration"].strip() for p in runs[i][1])) for i in idx)) for who, idx in dialogue.takes(runs).items() if who != "main"}   # la frase repetida, una vez (dialogue.one_take_per_voice)
 
 
 def shared(eps: list[dict], tmp: Path, log, say=synthesize, align=None) -> dict[str, dict]:
@@ -62,7 +62,7 @@ def shared(eps: list[dict], tmp: Path, log, say=synthesize, align=None) -> dict[
         try:
             sub = {**G[0][0], "_takes": {}, "scenes": [{"id": f"v{i}", "narration": x} for i, x in enumerate(L)], "_text": "\n\n".join(L), "voice": {"name": ov["voice"], "style": (ov.get("style") or "") + dialogue.NOTE}}
             wav, eng = say(sub, tmp / f"junto_{who}.wav", "gemini", log); W = [words(x) for x in L]; timed, match = align([w for ws in W for w in ws], wav)
-            parts = dialogue.split(dialogue.read(wav), [len(w) for w in W], timed) if match >= 0.8 else None
+            parts = (dialogue.split(dialogue.read(wav), [len(w) for w in W], timed) if match >= 0.8 else None) or dialogue.by_silence(dialogue.read(wav), [len(w) for w in W])
         except Exception as err:  # noqa: BLE001
             log.log("voice_shared_error", who=who, error=str(err)[:200]); parts = None
         log.log("voice_shared", who=who, lines=len(L), episodes=len(G), ok=parts is not None); print(f"  {who}: {len(L)} frases de {len(G)} vídeos en una toma: {'bien' if parts else 'no se pudo cortar'}", flush=True)

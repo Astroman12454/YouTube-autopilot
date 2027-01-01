@@ -1,0 +1,1160 @@
+{
+ "episode_id": "2027-01-03-drill-01-en",
+ "title": "What If You Dug A Hole Through The Whole Earth?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "duelo",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "réplica de «He drilled through the whole Earth» (10,1 M): mismos botes cada vez más cortos, la madre, la oreja y la misma última frase",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "You dig a hole through the whole Earth.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wmaa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "A HOLE THROUGH",
+      "hi": "THE WHOLE EARTH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You dig",
+      "bg": "toon_wmaa",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "dig"
+      ],
+      "card": 1,
+      "title": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "through the",
+      "bg": "toon_wmab",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "whole"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "seen": {
+    "hole": "big_auger"
+   }
+  },
+  {
+   "id": "s02",
+   "narration": "You look down. And you fall in.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wmac",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You look",
+      "bg": "toon_wmac",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "down"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you",
+      "bg": "toon_wmad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "fall"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s03",
+   "narration": "It's hot in the middle. You've got a frozen burrito in your pocket. Now it's ready.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wmae",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's hot",
+      "bg": "toon_wmae",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "middle"
+      ],
+      "lines": "speed"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You've got",
+      "bg": "toon_wmaf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "burrito"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now it's",
+      "bg": "toon_wmag",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "ready"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "narration": "Forty minutes later you come out on the other side. Big stone heads. You say hi. Nobody says hi.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wmah",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Forty minutes",
+      "bg": "toon_wmah",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "minutes"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "you come",
+      "bg": "toon_wmai",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "out"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Big stone",
+      "bg": "toon_wmaj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "heads"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say",
+      "bg": "toon_wmak",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hi",
+       "nobody"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "come"
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "You ask one for directions. And you fall back in.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wmal",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You ask",
+      "bg": "toon_wmal",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "directions"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you",
+      "bg": "toon_wmam",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "fall"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "directions",
+    "fall"
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "So now you pop up at home. Hi, Mom. And down you go.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wman",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So now",
+      "bg": "toon_wman",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "up"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And down",
+      "bg": "toon_wmao",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "down"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s07",
+   "narration": "And again. She gives you a sandwich. And again. A sweater. And again. The slipper.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wmap",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And again",
+      "bg": "toon_wmap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sandwich"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "again. A",
+      "bg": "toon_wmaq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sweater"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "again. The",
+      "bg": "toon_wmar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "slipper"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "narration": "The neighbors set their clocks. There he goes. It's a quarter past five.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wmas",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The neighbors",
+      "bg": "toon_wmas",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "clocks"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There he",
+      "bg": "toon_wmat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "goes"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's a",
+      "bg": "toon_wmau",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "quarter"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "narration": "But every time, you come up a little less. First it's your belly. Then it's your eyes. Then it's just one hand.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wmav",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But every",
+      "bg": "toon_wmav",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "come"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "First it's",
+      "bg": "toon_wmaw",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "belly"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then it's",
+      "bg": "toon_wmax",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "eyes"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then it's just",
+      "bg": "toon_wmay",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hand"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "And if you stop, you stay in the middle. Forever. With half a burrito.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wmaz",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And if",
+      "bg": "toon_wmaz",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "stay"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Forever",
+      "bg": "toon_wmba",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "forever"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "With half",
+      "bg": "toon_wmbb",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "burrito"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "So they throw you a rope. They miss. They grab your hand. It's greasy.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wmbc",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So they",
+      "bg": "toon_wmbc",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "rope",
+       "miss"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "They grab",
+      "bg": "toon_wmbd",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "greasy"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   },
+   "figurative": [
+    "grab"
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "Then your mom takes off her earrings. She gets you by the ear.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wmbe",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then your",
+      "bg": "toon_wmbe",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mom"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She gets",
+      "bg": "toon_wmbf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "gets"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "takes off"
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "And out you come.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wmbg",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And out",
+      "bg": "toon_wmbg",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "out"
+      ],
+      "fx": "dust"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "She hugs you. She's crying. And then she looks at you. Did you get the milk?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wmbh",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She hugs",
+      "bg": "toon_wmbh",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hugs"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She's crying",
+      "bg": "toon_wmbi",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "crying"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And then",
+      "bg": "toon_wmbj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "looks"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Did you",
+      "bg": "toon_wmbk",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "milk"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mom",
+     "text": "Did you get the milk?"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "And you look at the hole.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wmbl",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you",
+      "bg": "toon_wmbl",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hole"
+      ],
+      "music": false
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿qué te daría tu madre en cada bote?; «Did you get the milk?»; la gaviota",
+ "end_hold": 1.9
+}

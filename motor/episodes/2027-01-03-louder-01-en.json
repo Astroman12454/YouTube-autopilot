@@ -1,0 +1,1120 @@
+{
+ "episode_id": "2027-01-03-louder-01-en",
+ "title": "Your Mom Can't Hear You So You Yell Louder",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "duelo",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "réplica de «Screaming at mom» (7,1 M): misma escalera de decibelios, el silencio en el espacio y la misma última frase",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "everyone",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Your mom yells from downstairs. Come down here!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wnaa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "MOM CAN'T",
+      "hi": "HEAR YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your mom",
+      "bg": "toon_wnaa",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "yells"
+      ],
+      "card": 1,
+      "title": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Come down",
+      "bg": "toon_wnab",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "here"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mom",
+     "text": "Come down here!"
+    }
+   ],
+   "figurative": [
+    "yells"
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "You yell back. What? That's seventy decibels.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wnac",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You yell",
+      "bg": "toon_wnac",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "what"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s03",
+   "narration": "She didn't hear you. So you yell, Mom! That's a hundred and ten.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wnad",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She didn't",
+      "bg": "toon_wnad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hear"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_wnae",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mom"
+      ],
+      "hit": true,
+      "lines": "focus"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "That's a",
+      "bg": "toon_wnaf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "ten"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "narration": "Your mom's washing the dishes. What does she hear? Zero.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wnag",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your mom's",
+      "bg": "toon_wnag",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "dishes"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "What does",
+      "bg": "toon_wnah",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "zero"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "narration": "So you go louder. The windows go. A hundred and thirty.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wnai",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_wnai",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "louder"
+      ],
+      "lines": "focus"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The windows",
+      "bg": "toon_wnaj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "windows"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "A hundred",
+      "bg": "toon_wnak",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "thirty"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s06",
+   "narration": "Now the whole street's outside. Sir, stop yelling!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wnal",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now the",
+      "bg": "toon_wnal",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "outside"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Sir, stop",
+      "bg": "toon_wnam",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "yelling"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cop",
+     "text": "Sir, stop yelling!"
+    }
+   ],
+   "figurative": [
+    "yelling"
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "You can't. She didn't hear you.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wnan",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You can't",
+      "bg": "toon_wnan",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "can't"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She didn't",
+      "bg": "toon_wnao",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hear"
+      ],
+      "hit": true,
+      "lines": "focus"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "narration": "So they bring a scientist. And he's got a cannon. It sends your scream right back.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wnap",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So they",
+      "bg": "toon_wnap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "scientist"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And he's",
+      "bg": "toon_wnaq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cannon"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It sends",
+      "bg": "toon_wnar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "back"
+      ],
+      "hit": true,
+      "lines": "focus"
+     }
+    ]
+   },
+   "figurative": [
+    "scream"
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "And there goes the house. And the street.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wnas",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And there",
+      "bg": "toon_wnas",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "goes"
+      ],
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And the",
+      "bg": "toon_wnat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "street"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "And you're still yelling. Nine million decibels.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wnau",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you're",
+      "bg": "toon_wnau",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "yelling"
+      ],
+      "lines": "focus"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Nine million",
+      "bg": "toon_wnav",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "million"
+      ],
+      "hit": true,
+      "crack_screen": true,
+      "music": false
+     }
+    ]
+   },
+   "figurative": [
+    "million"
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "You can hear it from space. In space, it's zero.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wnaw",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You can",
+      "bg": "toon_wnaw",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "space"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "In space",
+      "bg": "toon_wnax",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "zero"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "So you go find your mom. She's still washing the same plate.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wnay",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_wnay",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mom"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She's still",
+      "bg": "toon_wnaz",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "plate"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "And then you see it. Earbuds.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wnba",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And then",
+      "bg": "toon_wnba",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "see"
+      ],
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Earbuds",
+      "bg": "toon_wnbb",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "earbuds"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   },
+   "figurative": [
+    "see"
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "You take one out. Oh, hi, sweetie. Why are you yelling?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wnbc",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You take",
+      "bg": "toon_wnbc",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "out"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Oh, hi",
+      "bg": "toon_wnbd",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "yelling"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mom",
+     "text": "Oh, hi, sweetie. Why are you yelling?"
+    }
+   ],
+   "figurative": [
+    "yelling"
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "You say, you called me. Oh, right. Come downstairs.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wnbe",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say",
+      "bg": "toon_wnbe",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "called"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Oh, right",
+      "bg": "toon_wnbf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "downstairs"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mom",
+     "text": "Oh, right. Come downstairs."
+    }
+   ],
+   "figurative": [
+    "called me"
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "Mom. There is no downstairs.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wnbg",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Mom. There",
+      "bg": "toon_wnbg",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "downstairs"
+      ],
+      "music": false
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿a quién llamas tú a gritos?; los auriculares; «There is no downstairs»",
+ "end_hold": 1.8
+}

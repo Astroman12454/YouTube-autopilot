@@ -1,0 +1,996 @@
+{
+ "episode_id": "2027-01-03-schoolbus-01-en",
+ "title": "What If The Bus Left And A Guy Laughed At You?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "carrera",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "réplica del viral del autobús y el que se ríe por la ventanilla: patines, motores, muelles, cohetes y el sombrero que vuela",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "You run for the bus. The bus doesn't wait.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wpaa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE BUS LEFT",
+      "hi": "HE'S LAUGHING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You run",
+      "bg": "toon_wpaa",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bus"
+      ],
+      "card": 1,
+      "title": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The bus doesn't",
+      "bg": "toon_wpab",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wait"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "run",
+    "bus"
+   ],
+   "seen": {
+    "bus": "bus_tail"
+   }
+  },
+  {
+   "id": "s02",
+   "narration": "And there's a guy in the back window. And he's laughing at you.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wpac",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And there's",
+      "bg": "toon_wpac",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "window"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And he's",
+      "bg": "toon_wpad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "laughing"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s03",
+   "narration": "Running's too slow. So you put wheels on your shoes. Now you're rolling.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wpae",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Running's too",
+      "bg": "toon_wpae",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "slow"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you put",
+      "bg": "toon_wpaf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wheels"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now you're",
+      "bg": "toon_wpag",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "rolling"
+      ],
+      "hit": true,
+      "lines": "speed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "narration": "Then there's a hill. And you're rolling backwards. So you put a motor on each shoe.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wpah",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then there's",
+      "bg": "toon_wpah",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hill"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you're",
+      "bg": "toon_wpai",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "backwards"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you put a",
+      "bg": "toon_wpaj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "motor"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "narration": "Then the bus takes the dirt road. Little wheels. Big rocks. You eat dirt.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wpak",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then the bus",
+      "bg": "toon_wpak",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "dirt"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Little wheels",
+      "bg": "toon_wpal",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wheels"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Big rocks",
+      "bg": "toon_wpam",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "rocks"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You eat",
+      "bg": "toon_wpan",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "dirt"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "eat"
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "And he's laughing so hard, he's crying.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wpao",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And he's laughing",
+      "bg": "toon_wpao",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "crying"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s07",
+   "narration": "So no more wheels. Springs. You go over a cow. You go over a barn.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wpap",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So no more",
+      "bg": "toon_wpap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wheels"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Springs",
+      "bg": "toon_wpaq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "springs"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You go over a cow",
+      "bg": "toon_wpar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cow"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You go over a barn",
+      "bg": "toon_wpas",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "barn"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "narration": "But it's up, down, up, down. And the bus is still ahead.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wpat",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But it's up",
+      "bg": "toon_wpat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "down"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And the bus",
+      "bg": "toon_wpau",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "ahead"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "narration": "So you put on rockets. Three. Two. One.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wpav",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you put",
+      "bg": "toon_wpav",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "rockets"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Three",
+      "bg": "toon_wpaw",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "three"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Two",
+      "bg": "toon_wpax",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "two"
+      ],
+      "hit": true,
+      "music": false,
+      "lines": "focus"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "One",
+      "bg": "toon_wpay",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "one"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "You pass the bus so fast, his hat flies off.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wpaz",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You pass",
+      "bg": "toon_wpaz",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "fast"
+      ],
+      "lines": "speed"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "his hat",
+      "bg": "toon_wpba",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hat"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "And he loves that hat. So he gets off.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wpbb",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And he loves",
+      "bg": "toon_wpbb",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hat"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So he gets",
+      "bg": "toon_wpbc",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "off"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "And you get on.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wpbd",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you",
+      "bg": "toon_wpbd",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "on"
+      ],
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "You take his seat. It's still warm. You look out the back window.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wpbe",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You take",
+      "bg": "toon_wpbe",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "seat"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's still",
+      "bg": "toon_wpbf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "warm"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You look",
+      "bg": "toon_wpbg",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "back"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "He's running for the bus. And the bus doesn't wait.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wpbh",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He's running",
+      "bg": "toon_wpbh",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "running"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And the bus",
+      "bg": "toon_wpbi",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wait"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "running",
+    "bus"
+   ]
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿quién era el que se reía?; el que ríe el último; acaba igual que empieza",
+ "end_hold": 1.4,
+ "prueba": true,
+ "lane": "test",
+ "nets": [
+  "instagram"
+ ]
+}

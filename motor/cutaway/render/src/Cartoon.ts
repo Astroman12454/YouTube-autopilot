@@ -920,10 +920,10 @@ export function buildStepDust(scene: THREE.Scene) {
 
 /** Sombreros y gafas (campo `hat` de la mascota, 19-12-2026): cowboy, chef, party, helmet (casco de astronauta), grad (birrete),
  *  sunglasses. Van pegados a la cabeza (siguen cada gesto); salvo las gafas, sustituyen a la gorra mientras duran. */
-export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "mourning", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones", "quarter", "plu", "leaf", "shako", "sailor", "surgeon", "shower", "fire", "hard", "ninja", "sweatband", "halfcut", "pharaoh", "knight", "charro", "disguise"] as const;
+export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "mourning", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones", "quarter", "plu", "leaf", "shako", "sailor", "surgeon", "shower", "fire", "hard", "ninja", "sweatband", "halfcut", "pharaoh", "knight", "charro", "disguise", "backcap"] as const;
 /** Con qué se construyen los sombreros (el Kit de Toon3D: mismo material y mismo contorno que el resto del cuerpo). */
 /** Sombreros con copa: el afro y los rizos se aplastan debajo (26-12-2026: a la abuela de la pamela se le salía el pelo por la copa). */
-const CROWNED = new Set(["cowboy", "chef", "helmet", "grad", "santa", "captain", "mail", "army", "army2", "nightcap", "fedora", "sunhat", "armor", "shako", "party", "veil", "mourning", "sailor", "surgeon", "shower", "fire", "hard", "pharaoh", "knight", "charro", "disguise"]);
+const CROWNED = new Set(["cowboy", "chef", "helmet", "grad", "santa", "captain", "mail", "army", "army2", "nightcap", "fedora", "sunhat", "armor", "shako", "party", "veil", "mourning", "sailor", "surgeon", "shower", "fire", "hard", "pharaoh", "knight", "charro", "disguise", "backcap"]);
 let hatKit: (() => Tailor) | null = null;
 export const setHatKit = (f: () => Tailor) => { hatKit = f; };
 export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: number, don = false) {

@@ -797,9 +797,142 @@ def replicas_1ene(kind: str, o: dict, dur: float) -> list[Cue] | None:
     return None
 
 
+def _ups(v, lo: float = 0.02) -> list[tuple[float, float]]:
+    """Tramos en los que una clave SUBE: [(empieza, acaba)] en segundos desde el plano."""
+    if not isinstance(v, list) or not v or not isinstance(v[0], list):
+        return []
+    return [(max(0.0, float(t0)), max(0.0, float(t1))) for (t0, a), (t1, b) in zip(v, v[1:]) if float(b) - float(a) > lo]
+
+
+IRON_PARTS = {"wheels": ("clunk", 0.5), "basket": ("pop", 0.34), "mower": ("clang", 0.46), "steer": ("clunk", 0.44), "engine": ("crash", 0.5), "frame": ("clang", 0.5), "springs": ("boing", 0.5), "brakes": ("clink", 0.4), "body": ("clang", 0.52), "roof": ("slam", 0.5), "turbo": ("power_up", 0.42)}
+
+
+def replicas_3ene(kind: str, o: dict, dur: float) -> list[Cue] | None:
+    """Piezas de Pieces39.ts, Pieces40.ts y Pieces41.ts (réplicas del 3-1-2027): la casa que sube, el túnel, el grito, las torres, el funeral, el padre, la fiesta, el autobús y el coche de la tabla de planchar."""
+    g = o.get; at = max(0.0, float(g("at"))) if isinstance(g("at"), (int, float)) and not isinstance(g("at"), bool) else None; on = isinstance(g("at"), (int, float)) and not isinstance(g("at"), bool) and float(g("at")) >= -0.2
+    if kind == "iron_car":
+        out: list[Cue] = [(snd, t, v) for k, (snd, v) in IRON_PARTS.items() for t in [_keyed(g(k))] if t is not None]
+        if _keyed(g("engine")) is not None:
+            out.append(("quake", _keyed(g("engine")) + 0.02, 0.34))
+        if _keyed(g("bend")) is not None:
+            out += [("creak", max(0.0, _keyed(g("bend")) - 0.3), 0.5)]
+        rises = _ups(g("up"), 0.3); out += [("whoosh", a, 0.42) for a, _ in rises]
+        if g("stop") is not None:
+            t = max(0.0, float(g("stop"))); out += [("squeak", t, 0.46), ("scrape", t, 0.34, min(dur, t + 0.45))]
+        if g("spark") is not None:
+            out.append(("sizzle", max(0.0, float(g("spark"))), 0.42, None))
+        if g("turbo") and g("stop") is None:
+            t = _keyed(g("turbo")); out.append(("jet", t or 0.0, 0.3, None))
+        elif g("engine") and g("stop") is None:
+            t = _keyed(g("engine")); out.append(("engine_car", t or 0.0, 0.26, None))
+        elif g("mower"):
+            t = _keyed(g("mower")); out.append(("mower", t or 0.0, 0.22, None))
+        elif g("wheels") and not out:
+            out.append(("roll_hard", 0.0, 0.2, None))
+        return out
+    if kind == "mom_van":
+        x = g("x"); return [("engine_car", 0.0, 0.16, None)] + ([("horn", max(0.0, float(x[1][0]) - 0.2), 0.3)] if isinstance(x, list) and x and isinstance(x[0], list) and float(x[0][1]) < -2 else [])
+    if kind == "roll_by":
+        return {"bump": [("thud", at or 0.0, 0.5), ("clunk", (at or 0.0) + 0.14, 0.44)], "cans": [("clang", at or 0.0, 0.55), ("crash", (at or 0.0) + 0.06, 0.5), ("clatter", (at or 0.0) + 0.3, 0.45)]}.get(str(g("kind", "bump")), [("whoosh", at or 0.0, 0.24)])
+    if kind == "stop_light":
+        return [("ding", max(0.0, float(g("red"))), 0.3)] if isinstance(g("red"), (int, float)) and float(g("red")) > -1 else []
+    if kind == "fly_slipper":
+        t, T = at or 0.0, float(g("T", 0.5)); return [("whoosh", t, 0.42), ("boing" if g("then") else "flop", t + T, 0.5)] + ([("clang", t + T, 0.3)] if g("then") else [])
+    if kind == "brake_close":
+        return [("roll_hard", 0.0, 0.26, at or 0.1), ("clunk", at or 0.0, 0.5), ("squeak", (at or 0.0) + 0.03, 0.5), ("sizzle", at or 0.0, 0.3, min(dur, (at or 0.0) + 0.5))]
+    if kind == "bath_door":
+        return [("tick", 0.0, 0.3, None)]
+    if kind == "feet_meter":
+        return [("beep2", t, 0.16) for _, t in [(a, b) for a, b in [(0.0, 0.05)]]]
+    if kind == "passport_page":
+        return [("flop", 0.04, 0.3)]
+    if kind == "dryer_pal":
+        return [("rattle", 0.0, 0.16, None)] + [("squeak", t, 0.3) for t in _times(g("nod") or []) if t >= 0]
+    if kind == "bus_door":
+        return [("diesel", 0.0, 0.16, None)] + ([("slide_open", max(0.0, float(g("shut"))), 0.44)] if g("shut") is not None else [])
+    if kind == "rear_window":
+        return [("diesel", 0.0, 0.16, None)]
+    if kind == "bus_tail":
+        return [("diesel", 0.0, 0.2, None)] if float(g("v", 1) or 0) > 0 else []
+    if kind == "slope_run":
+        return [("rattle" if g("kind") == "dirt" else "roll_hard", 0.0, 0.13, None)] if float(g("v", 5) or 0) != 0 else []
+    if kind == "foot_gear":
+        of = str(g("of", "wheels"))
+        if of == "rocket":
+            f = g("fire"); return [] if f is None else [("flame", max(0.0, float(f)), 0.45), ("jet", max(0.0, float(f)), 0.3, None)]
+        return [("roll_hard", 0.0, 0.2, None)] if of == "wheels" else [("mower", 0.0, 0.2, None)] if of == "motor" else [("boing", a, 0.46) for a, _ in _ups(g("len"), 0.3)] or [("boing", 0.05, 0.36)]
+    if kind == "fly_cap":
+        return [("whoosh", at or 0.0, 0.36)] if on else []
+    if kind == "jack_house":
+        return [c for a, b in _ups(g("up"), 0.2) for c in (("creak", a, 0.42), ("clunk", b, 0.34))] + ([("rattle", 0.0, 0.2, None)] if g("shake") else [])
+    if kind == "rope_bucket":
+        return [("creak", 0.1, 0.22)]
+    if kind == "cash_bucket":
+        return [("cash", 0.1, 0.34)]
+    if kind == "earth_cut":
+        return ([("crunch", at, 0.5), ("quake", at, 0.34)] if on else []) + ([("scrape", 0.0, 0.2, None)] if isinstance(g("dig"), list) else [])
+    if kind == "big_auger":
+        return [("diesel", 0.0, 0.24, None), ("scrape", 0.0, 0.28, None), ("quake", 0.05, 0.3)]
+    if kind == "tunnel_fall":
+        return [("fall_whistle", 0.05, 0.3), ("jet", 0.0, 0.13, None)]
+    if kind == "pocket_burrito":
+        return [("sizzle", 0.0, 0.34, None)] if g("cook") else []
+    if kind == "rope_toss":
+        return [("whoosh", at or 0.05, 0.36)]
+    if kind == "ear_pull":
+        return [("stretch", 0.05, 0.36)]
+    if kind == "slip_paws":
+        return [("squeak", 0.1, 0.4)]
+    if kind == "earring_palm":
+        return [("clink", at or 0.05, 0.42)]
+    if kind == "bus_cord":
+        return [("ding", at or 0.1, 0.44)]
+    if kind == "slap_slipper":
+        return [("whoosh", max(0.0, (at or 0.0) - 0.16), 0.34), ("slam", at or 0.0, 0.5)]
+    if kind == "paw_watch":
+        return [("tick", 0.0, 0.3, None)]
+    if kind == "db_meter":
+        return [("beep2", b, 0.24) for _, b in _ups(g("v"), 5)]
+    if kind == "glass_blast":
+        return [("glass", at, 0.62), ("crash", at + 0.02, 0.3)] if on else []
+    if kind == "hush_cannon":
+        return [("power_up", 0.05, 0.3)] if g("fire") is None else [("zap", max(0.0, float(g("fire"))), 0.5), ("quake", max(0.0, float(g("fire"))) + 0.03, 0.5)]
+    if kind == "ear_bud":
+        return ([("club_bass", 0.0, 0.2, None)] if g("notes") else []) + ([("pop", max(0.0, float(g("out"))), 0.46)] if isinstance(g("out"), (int, float)) and not isinstance(g("out"), bool) else [])
+    if kind == "house_boom":
+        return [("crash", at or 0.0, 0.66), ("quake", (at or 0.0) + 0.02, 0.6), ("collapse", (at or 0.0) + 0.25, 0.4)]
+    if kind == "sink_block":
+        return [("water", 0.0, 0.2, None)]
+    if kind == "ruin_yard":
+        return [("fire", 0.0, 0.08, None)]
+    if kind == "roof_tower":
+        return [c for a, b in _ups(g("h"), 0.3) for c in (("scrape", a, 0.24, b), ("thud", b, 0.4))] + ([("rattle", 0.0, 0.2, None)] if g("shake") else [])
+    if kind == "coin_toss":
+        return [("ding", at or 0.0, 0.3)] + ([] if g("slow") else [("coins", (at or 0.0) + float(g("T", 0.8)), 0.3)])
+    if kind == "coin_leg":
+        return [("coins", 0.08, 0.3)]
+    if kind == "breakfast":
+        return [("clink_cup", 0.1, 0.24)]
+    if kind == "dig_claw":
+        return [("crash", at or 0.0, 0.5), ("quake", at or 0.0, 0.5)]
+    if kind == "dig_rig":
+        return [("diesel", 0.0, 0.3, None)]
+    if kind == "lock_hatch":
+        return [("knock", t, 0.5) for t in _times(g("knock") or []) if t >= 0]
+    if kind == "dad_steps":
+        return [c for t in _times(g("at") or []) if t >= 0 for c in (("step_wood", t, 0.6), ("quake", t, 0.24))]
+    if kind == "tv_off":
+        return [("tv_off", at or 0.0, 0.46)]
+    if kind == "ring_bell":
+        return [("ding", t, 0.5) for t in _times(g("at") or [0]) if t >= 0]
+    return None
+
+
 def cues(kind: str, o: dict, dur: float) -> list[Cue]:
     """[(sonido, segundo, volumen[, hasta])] de una pieza del kit en un plano de `dur` segundos."""
     mine = replicas_1ene(kind, o, dur)
+    if mine is None:
+        mine = replicas_3ene(kind, o, dur)
     if mine is not None:
         return [c for c in mine if c[1] < dur - 0.04]
     g = o.get

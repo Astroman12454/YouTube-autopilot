@@ -13,9 +13,9 @@ UP = EXTRA + ' export * as UP from "./Upper"; export * as SA from "./Same";'
 def test_cada_sitio_cuelga_lo_suyo():
     """Todos los interiores del kit: piezas que existen, y las que tocan. En una misma habitación, siempre la misma."""
     d = _node(CLEAN + """const { UP, SA } = MOD; const { readFileSync } = await import("node:fs"); const P = JSON.parse(readFileSync("src/kit_places.json", "utf8")).places.filter((p) => p.indoor), W = {};
-for (const p of P) W[p.name] = UP.upperKinds(`${p.name} ${p.desc ?? ""}`, SA.sameSpot(p.name, p.desc).map(SA.saysOf), UP.roomSeed(p.name, p.desc)); console.log(JSON.stringify({ out: W, kinds: UP.UPPER_KINDS, spots: P.map((p) => [p.name, SA.spotSeed(p.name)]) }));""", UP)
+for (const p of P) W[p.name] = UP.upperKinds(`${p.name} ${p.desc ?? ""}`, SA.sameSpot(p.name, p.desc).map(SA.saysOf), UP.roomSeed(p.name, p.desc)); console.log(JSON.stringify({ out: W, kinds: UP.UPPER_KINDS, rooms: P.filter((p) => p.life !== false && p.stage !== false).map((p) => p.name), spots: P.map((p) => [p.name, SA.spotSeed(p.name)]) }));""", UP)
     out, known = d["out"], set(d["kinds"]); assert all(set(v) <= known for v in out.values())
-    assert sum(1 for v in out.values() if v) > 0.75 * len(out)   # 0,8 hasta el 30-12-2026: cada vídeo trae 30 sitios de un solo plano, y en los que son una cosa de cerca no cuelga nada
+    assert sum(1 for n in d["rooms"] if out[n]) > 0.75 * len(d["rooms"]) > 1200   # 0,8 hasta el 30-12-2026: cada vídeo trae 30 sitios de un solo plano, y en los que son una cosa de cerca no cuelga nada. Desde el 1-1-2027 no cuentan los que piden la sala limpia (`life` o `stage` en false: el montaje ya la trae entera)
     first = {n: (out[n] or [""])[0] for n in ("drylaundry", "napbaby", "classroom", "nodcell", "bakery", "barbershop", "cnkid", "grocery", "planecabin", "elevator", "dryspin")}
     assert first["drylaundry"] == "tendedero" and first["napbaby"] == "movil" and first["classroom"] == "planetas" and first["nodcell"] == "bombilla" and first["cnkid"] == "globos" and first["grocery"] == "l-carro", first
     assert first["planecabin"] == first["elevator"] == first["dryspin"] == ""   # ahí no cuelga nada
