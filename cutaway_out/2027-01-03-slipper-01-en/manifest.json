@@ -105,7 +105,7 @@
       "local_moving_pct": 99.1,
       "dead_pct": 0.7,
       "longest_dead_s": 0.1,
-      "moving_area_pct": 41.4,
+      "moving_area_pct": 41.6,
       "composition_change_s": 1.08,
       "hard_cuts": 4
     },
@@ -115,11 +115,11 @@
       "negro %": 2.4,
       "quemado %": 0.5,
       "color": 28.7,
-      "sombra": 12.0
+      "sombra": 11.9
     },
     "duration_s": 62.43,
     "lufs": -14.1,
-    "size_mb": 70.7,
+    "size_mb": 70.4,
     "flashes": [
       44.93,
       46.77
@@ -128,10 +128,10 @@
   },
   "takes": {
     "pieces": 75,
-    "draw_s": 62.4,
-    "keep_s": 0.0
+    "draw_s": 9.9,
+    "keep_s": 52.5
   },
-  "commit": "fbf26665ef2ef43e7ebbf56b7d45688611ca3b7b",
+  "commit": "4a8fcadacff487f9ce447a7b9ee7080cbd4ebc5c",
   "audio_sync": {
     "cuts": 15,
     "on_beat_pct": 73.3,

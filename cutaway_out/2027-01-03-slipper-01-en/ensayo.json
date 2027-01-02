@@ -1,19 +1,19 @@
 {
  "camera": {
-  "frames": 1873,
-  "still_pct": 0.8,
-  "longest_still_s": 0.17,
-  "longest_still_at": 1060,
+  "frames": 297,
+  "still_pct": 0.0,
+  "longest_still_s": 0.0,
+  "longest_still_at": 0,
   "jumps": [],
   "rolls": [],
   "lens": [],
-  "median_px": 0.64
+  "median_px": 0.63
  },
  "bodies": [],
  "faces": [
   [
    1533,
-   17,
+   19,
    "mom#12",
    "cortada"
   ]
