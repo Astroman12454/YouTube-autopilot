@@ -100,38 +100,37 @@
     "warnings": [
       "movimiento: cortes secos = 21 (objetivo <= 12)",
       "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 10.4 s «You ask»",
-      "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 11.8 s «He says»",
-      "ensayo: brother#9, con la cara cortada 0.5 s desde 52.5 s «On Friday»"
+      "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 58.4 s «And it's»"
     ],
     "motion": {
       "any_moving_pct": 98.2,
       "local_moving_pct": 97.2,
       "dead_pct": 1.8,
       "longest_dead_s": 0.47,
-      "moving_area_pct": 20.1,
-      "composition_change_s": 1.81,
+      "moving_area_pct": 20.2,
+      "composition_change_s": 1.86,
       "hard_cuts": 21
     },
     "color": {
-      "claridad": 58.0,
+      "claridad": 57.6,
       "contraste": 19.0,
       "negro %": 1.7,
       "quemado %": 0.2,
-      "color": 27.2,
+      "color": 27.1,
       "sombra": 12.2
     },
     "duration_s": 67.03,
     "lufs": -14.1,
-    "size_mb": 51.3,
+    "size_mb": 51.2,
     "flashes": [],
     "redrawn": []
   },
   "takes": {
     "pieces": 73,
-    "draw_s": 67.0,
-    "keep_s": 0.0
+    "draw_s": 12.6,
+    "keep_s": 54.4
   },
-  "commit": "fbf26665ef2ef43e7ebbf56b7d45688611ca3b7b",
+  "commit": "4a8fcadacff487f9ce447a7b9ee7080cbd4ebc5c",
   "audio_sync": {
     "cuts": 15,
     "on_beat_pct": 80.0,
