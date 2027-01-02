@@ -1,0 +1,143 @@
+{
+  "episode_id": "2027-01-03-schoolbus-01-en",
+  "title": "What If The Bus Left And A Guy Laughed At You?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.993,
+  "duration_s": 61.4,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 3.53
+    },
+    {
+      "id": "s02",
+      "start_s": 3.53,
+      "seconds": 3.97
+    },
+    {
+      "id": "s03",
+      "start_s": 7.5,
+      "seconds": 5.03
+    },
+    {
+      "id": "s04",
+      "start_s": 12.53,
+      "seconds": 6.17
+    },
+    {
+      "id": "s05",
+      "start_s": 18.7,
+      "seconds": 5.67
+    },
+    {
+      "id": "s06",
+      "start_s": 24.37,
+      "seconds": 3.23
+    },
+    {
+      "id": "s07",
+      "start_s": 27.6,
+      "seconds": 5.53
+    },
+    {
+      "id": "s08",
+      "start_s": 33.13,
+      "seconds": 5.07
+    },
+    {
+      "id": "s09",
+      "start_s": 38.2,
+      "seconds": 4.67
+    },
+    {
+      "id": "s10",
+      "start_s": 42.87,
+      "seconds": 3.53
+    },
+    {
+      "id": "s11",
+      "start_s": 46.4,
+      "seconds": 3.53
+    },
+    {
+      "id": "s12",
+      "start_s": 49.93,
+      "seconds": 1.67
+    },
+    {
+      "id": "s13",
+      "start_s": 51.6,
+      "seconds": 3.97
+    },
+    {
+      "id": "s14",
+      "start_s": 55.57,
+      "seconds": 5.83
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.65,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 13 (objetivo <= 12)",
+      "color: sombras grises de 35.0 a 36.0 s",
+      "ensayo: folk:3 flota a 41 cm del suelo en 46.4 s «And he loves»",
+      "ensayo: hero#11, con la cara cortada 0.4 s desde 22.7 s «Big rocks»",
+      "ensayo: el letrero «12 DOWNTOWN» se corta por el borde (10 %) en 49.0 s «So he gets»"
+    ],
+    "motion": {
+      "any_moving_pct": 99.2,
+      "local_moving_pct": 99.1,
+      "dead_pct": 0.8,
+      "longest_dead_s": 0.2,
+      "moving_area_pct": 32.4,
+      "composition_change_s": 1.5,
+      "hard_cuts": 13
+    },
+    "color": {
+      "claridad": 54.3,
+      "contraste": 22.4,
+      "negro %": 2.0,
+      "quemado %": 0.6,
+      "color": 27.7,
+      "sombra": 14.6
+    },
+    "duration_s": 61.4,
+    "lufs": -14.1,
+    "size_mb": 51.0,
+    "flashes": [
+      21.4,
+      21.7,
+      21.73,
+      21.83,
+      21.87,
+      22.33,
+      22.5,
+      22.57,
+      44.27,
+      44.3,
+      44.33
+    ],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 69,
+    "draw_s": 61.4,
+    "keep_s": 0.0
+  },
+  "commit": "fbf26665ef2ef43e7ebbf56b7d45688611ca3b7b",
+  "audio_sync": {
+    "cuts": 13,
+    "on_beat_pct": 61.5,
+    "median_offset_ms": 49
+  }
+}
