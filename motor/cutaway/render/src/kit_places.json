@@ -325187,6 +325187,7910 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdaa",
+   "desc": "the woods at night: Earl lifts a rock with one hand and looks under it with his flashlight; behind him, a row of rangers with flashlights; a worm with eyes looks back at him, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "crowd_sea",
+     0,
+     -2.6,
+     0,
+     {
+      "face": true,
+      "open": true,
+      "uniform": "ranger",
+      "rows": 3,
+      "cols": 9,
+      "lit": true
+     }
+    ],
+    [
+     "rock_lift",
+     0.12,
+     0.9,
+     0,
+     {
+      "up": 0.42,
+      "flip": 1
+     }
+    ],
+    [
+     "actor",
+     0.04,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "use",
+        "mood": "confused",
+        "glance": "down"
+       }
+      ],
+      "y": -0.26,
+      "paw": [
+       [
+        -0.46,
+        0.7,
+        0.66,
+        -1
+       ],
+       [
+        0.42,
+        0.84,
+        0.5,
+        1
+       ]
+      ],
+      "state": "stoned"
+     }
+    ],
+    [
+     "torch_at",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       0.4,
+       0.86,
+       0.6
+      ],
+      "b": [
+       0.02,
+       0.02,
+       1.0
+      ],
+      "r1": 0.34,
+      "op": 1.1
+     }
+    ],
+    [
+     "plano",
+     0.03,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.02,
+      "pitch": 0.08,
+      "d": 4.1,
+      "depth": 90,
+      "via": [
+       [
+        0.2,
+        {
+         "d": 3.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdab",
+   "desc": "close-up: his face lit from below by his flashlight, red eyes, a silly smile, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "crowd_sea",
+     0,
+     -3.0,
+     0,
+     {
+      "face": true,
+      "open": true,
+      "uniform": "ranger",
+      "rows": 3,
+      "cols": 9,
+      "lit": true
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "paw": [
+       0.24,
+       0.8,
+       0.44,
+       1
+      ],
+      "state": "stoned"
+     }
+    ],
+    [
+     "torch_at",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       0.22,
+       0.87,
+       0.52
+      ],
+      "b": [
+       -0.04,
+       2.6,
+       0.1
+      ],
+      "r1": 0.66,
+      "op": 0.5
+     }
+    ],
+    [
+     "soft_glow",
+     0.03,
+     0.45,
+     0,
+     {
+      "y": 1.12,
+      "r": 0.42,
+      "a": 0.5
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.02,
+      "d": 2.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.35
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdac",
+   "desc": "close-up of the clipboard: FIND EARL, VOLUNTEERS; number one writes his name with a blue pen: Earl, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "crowd_sea",
+     0,
+     -3.0,
+     0,
+     {
+      "face": true,
+      "open": true,
+      "uniform": "ranger",
+      "rows": 3,
+      "cols": 9,
+      "lit": true
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "write",
+        "mood": "happy",
+        "glance": "down",
+        "prop": "none"
+       }
+      ],
+      "y": 0.1,
+      "state": "stoned"
+     }
+    ],
+    [
+     "signup_sheet",
+     0,
+     0.5,
+     0,
+     {
+      "y": 0.8,
+      "s": 0.6,
+      "at": "m0"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.22,
+      "pitch": 0.03,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdad",
+   "desc": "he looks at us next to the MISSING poster on a tree: it's his own face, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "big_trunk",
+     -0.72,
+     -0.4,
+     0,
+     {
+      "w": 0.46,
+      "shelf": false
+     }
+    ],
+    [
+     "missing_poster",
+     -0.44,
+     0.14,
+     0,
+     {
+      "y": 1.42,
+      "s": 0.72,
+      "rz": 0.03
+     }
+    ],
+    [
+     "actor",
+     0.34,
+     0.05,
+     -0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "shrug",
+        "mood": "happy"
+       }
+      ],
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     -0.06,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.38,
+      "pitch": 0.02,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdae",
+   "desc": "from behind: he pees on a tree, PSSS, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "big_trunk",
+     -0.42,
+     -1.0,
+     0,
+     {
+      "w": 0.5
+     }
+    ],
+    [
+     "actor",
+     0.24,
+     0.1,
+     2.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "paw": [
+       [
+        0.1,
+        0.86,
+        -0.16,
+        1
+       ],
+       [
+        0.36,
+        0.86,
+        -0.18,
+        -1
+       ]
+      ],
+      "state": "stoned"
+     }
+    ],
+    [
+     "pee_arc",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       0.02,
+       0.82,
+       -0.12
+      ],
+      "b": [
+       -0.32,
+       0.5,
+       -0.48
+      ],
+      "grow": 0.2
+     }
+    ],
+    [
+     "onoma_pop",
+     -0.3,
+     0.55,
+     0,
+     {
+      "y": 1.1,
+      "t": "PSSS!",
+      "c": "#fff3b0",
+      "c2": "#ffd23a",
+      "s": 0.2,
+      "rot": 0.16,
+      "at": 0.15,
+      "shake": 0.04
+     }
+    ],
+    [
+     "plano",
+     -0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.05,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdaf",
+   "desc": "he walks back, zipping up his pants, happy, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "big_trunk",
+     -0.85,
+     -1.3,
+     0,
+     {
+      "w": 0.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.15,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "happy"
+       }
+      ],
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0.15,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.03,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdag",
+   "desc": "from behind: forty rangers with flashlights in front of him, the beam of a helicopter; he puts his hands up, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {
+      "moon": false
+     }
+    ],
+    [
+     "crowd_sea",
+     0,
+     -2.5,
+     0,
+     {
+      "face": true,
+      "open": true,
+      "uniform": "ranger",
+      "rows": 4,
+      "cols": 9,
+      "lit": true
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.9,
+     3.14,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "shock"
+       }
+      ],
+      "state": "stoned"
+     }
+    ],
+    [
+     "light_beam",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       1.6,
+       6.2,
+       -3
+      ],
+      "b": [
+       0,
+       0,
+       0.9
+      ],
+      "r0": 0.1,
+      "r1": 0.8,
+      "pool": 0.9,
+      "sway": 0.03
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.07,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdah",
+   "desc": "close-up: the chief ranger yells in profile with a megaphone, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "crowd_sea",
+     0,
+     -2.6,
+     0,
+     {
+      "face": true,
+      "open": true,
+      "uniform": "ranger",
+      "rows": 3,
+      "cols": 9,
+      "lit": true
+     }
+    ],
+    [
+     "actor",
+     0.24,
+     0,
+     -1.1,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry",
+        "prop": "megaphone"
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      },
+      "prop": "megaphone"
+     }
+    ],
+    [
+     "plano",
+     -0.08,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.48,
+      "pitch": 0.02,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#ffc928",
+   "floor": "#ffc928",
+   "windows": false,
+   "name": "vdai",
+   "desc": "yellow rays behind him: he puts a hand on his chest like a hero, in the woods at night, crickets",
+   "props": [
+    [
+     "ray_burst",
+     0,
+     0,
+     0,
+     {
+      "y": 1.45
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug",
+        "talk": true
+       }
+      ],
+      "paw": [
+       0.0,
+       0.83,
+       0.27,
+       -1
+      ],
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.38,
+      "pitch": 0.02,
+      "d": 3.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdaj",
+   "desc": "the chief puts a yellow VOLUNTEER vest on him, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "crowd_sea",
+     0,
+     -3.2,
+     0,
+     {
+      "face": true,
+      "open": true,
+      "uniform": "ranger",
+      "rows": 3,
+      "cols": 9,
+      "lit": true
+     }
+    ],
+    [
+     "actor",
+     -0.24,
+     0,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "glance": "down"
+       }
+      ],
+      "paw": [
+       -0.82,
+       1.1,
+       0.2,
+       -1
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     0.16,
+     -1.05,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      },
+      "paw": [
+       [
+        -0.02,
+        0.86,
+        0.3,
+        -1
+       ],
+       [
+        0.06,
+        0.68,
+        0.34,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "glints",
+     -0.2,
+     0.5,
+     0,
+     {
+      "y": 0.78,
+      "s": 0.11,
+      "r": 0.13,
+      "n": 3
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.03,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdak",
+   "desc": "he turns on the flashlight right in his own face, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused",
+        "glance": "down"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "paw": [
+       0.3,
+       0.86,
+       0.62,
+       1
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "torch_at",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       0.27,
+       0.92,
+       0.72
+      ],
+      "b": [
+       0.02,
+       1.3,
+       0.3
+      ],
+      "on": "m0",
+      "r1": 0.2,
+      "op": 1.6
+     }
+    ],
+    [
+     "soft_glow",
+     0.05,
+     0.5,
+     0,
+     {
+      "y": 1.42,
+      "r": 0.62,
+      "a": 0.8,
+      "c": "#fff6d0",
+      "on": "m0"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.02,
+      "d": 2.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdal",
+   "desc": "he puts the whistle in his mouth and brings a lighter to it, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "lighter_up",
+     0.24,
+     0.56,
+     0,
+     {
+      "y": 0.8,
+      "s": 1.35
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral",
+        "hat": "whistle"
+       }
+      ],
+      "hat": "whistle",
+      "paw": [
+       0.24,
+       0.74,
+       0.5,
+       1
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis",
+       "num": "nowhistle"
+      }
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.02,
+      "d": 2.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.25
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdam",
+   "desc": "the lighter's flame on the whistle does nothing; he looks at it, so sad; the chief looks at him, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "lighter_up",
+     0.06,
+     0.56,
+     0,
+     {
+      "y": 0.74,
+      "s": 1.35
+     }
+    ],
+    [
+     "actor",
+     -0.16,
+     0,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad",
+        "talk": true,
+        "hat": "whistle"
+       }
+      ],
+      "hat": "whistle",
+      "paw": [
+       0.06,
+       0.68,
+       0.5,
+       1
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis",
+       "num": "nowhistle"
+      }
+     }
+    ],
+    [
+     "sad_puff",
+     0.16,
+     0.5,
+     0,
+     {
+      "y": 1.16,
+      "at": 0.3
+     }
+    ],
+    [
+     "actor",
+     0.56,
+     -0.75,
+     -0.5,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused",
+        "glance": "left"
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      }
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.02,
+      "d": 3.1,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdan",
+   "desc": "the chief covers his eyes: a flashlight is blinding him, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "crowd_sea",
+     0,
+     -3.2,
+     0,
+     {
+      "face": true,
+      "open": true,
+      "uniform": "ranger",
+      "rows": 3,
+      "cols": 9,
+      "lit": true
+     }
+    ],
+    [
+     "actor",
+     0.12,
+     0,
+     -0.35,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "angry",
+        "talk": true
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      },
+      "paw": [
+       -0.06,
+       1.6,
+       0.44,
+       -1
+      ]
+     }
+    ],
+    [
+     "light_beam",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       -1.5,
+       1.2,
+       1.0
+      ],
+      "b": [
+       0.1,
+       1.55,
+       0.2
+      ],
+      "r0": 0.06,
+      "r1": 0.34,
+      "op": 1.0
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.02,
+      "d": 3.1,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdao",
+   "desc": "from the chief's side: the flashlight's glare hides Earl's whole face, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "paw": [
+       [
+        0.02,
+        1.2,
+        0.46,
+        1
+       ],
+       [
+        -0.1,
+        1.16,
+        0.44,
+        -1
+       ]
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "torch_front",
+     0,
+     0.62,
+     0,
+     {
+      "y": 1.26
+     }
+    ],
+    [
+     "lamp_flare",
+     0,
+     0.72,
+     0,
+     {
+      "y": 1.42,
+      "r": 0.42
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.36,
+      "pitch": 0.02,
+      "d": 3.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdap",
+   "desc": "extreme close-up of his big beard, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.04,
+      "pitch": 0,
+      "d": 1.12,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 0.96
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdaq",
+   "desc": "close-up of his plaid shirt under the vest, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "glance": "down"
+       }
+      ],
+      "paw": [
+       [
+        -0.5,
+        0.62,
+        0.1,
+        -1
+       ],
+       [
+        0.36,
+        0.76,
+        0.2,
+        1
+       ]
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis",
+       "num": "open"
+      }
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 0.74,
+      "pitch": 0,
+      "d": 1.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 1.25
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdar",
+   "desc": "extreme close-up of his red eyes, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral",
+        "glance": "cam"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.27,
+      "pitch": 0,
+      "d": 0.95,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 0.82
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdas",
+   "desc": "he points at himself, delighted; the dog looks up at him, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.08,
+     0,
+     -0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "talk": true
+       }
+      ],
+      "paw": [
+       0.04,
+       0.83,
+       0.27,
+       -1
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "actor",
+     -0.3,
+     0.5,
+     0.6,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral"
+       }
+      ],
+      "outfit": {
+       "kind": "rescue",
+       "text": [
+        "SEARCH"
+       ]
+      },
+      "s": 1.1
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.03,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdat",
+   "desc": "the chief looks at him, fed up; behind him there are five rangers with his very same face, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "crowd_sea",
+     0,
+     -1.15,
+     0,
+     {
+      "face": true,
+      "open": true,
+      "uniform": "ranger",
+      "rows": 2,
+      "cols": 5,
+      "lit": false,
+      "same": "cop",
+      "acts": [
+       [
+        "stand",
+        "bored"
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.06,
+     0.35,
+     -0.3,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "bored",
+        "talk": true
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      }
+     }
+    ],
+    [
+     "plano",
+     0.03,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.03,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdau",
+   "desc": "Earl and the chief, face to face, with the dog between them, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.42,
+     0,
+     0.95,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "talk",
+        "mood": "confused"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.46,
+     0,
+     -0.95,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.02,
+     0.5,
+     0.3,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "neutral"
+       }
+      ],
+      "outfit": {
+       "kind": "rescue",
+       "text": [
+        "SEARCH"
+       ]
+      }
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.18,
+      "pitch": 0.04,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdav",
+   "desc": "close-up: the chief reads the name on his clipboard, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     -0.1,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored",
+        "prop": "notepad",
+        "glance": "down",
+        "talk": true
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      },
+      "prop": "notepad"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.02,
+      "d": 2.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdaw",
+   "desc": "he jumps with his arms up, happier than ever, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy",
+        "talk": true
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "soft_glow",
+     0,
+     -0.4,
+     0,
+     {
+      "y": 1.5,
+      "r": 1.1,
+      "a": 0.3
+     }
+    ],
+    [
+     "glints",
+     0.36,
+     0.3,
+     0,
+     {
+      "y": 1.62,
+      "s": 0.13,
+      "r": 0.16,
+      "n": 3
+     }
+    ],
+    [
+     "glints",
+     -0.42,
+     0.3,
+     0,
+     {
+      "y": 1.45,
+      "s": 0.1,
+      "r": 0.1,
+      "n": 2
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.03,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdax",
+   "desc": "in profile: the chief yells at him with a megaphone one foot from his face, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.5,
+     0,
+     1.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.56,
+     0,
+     -1.3,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry",
+        "prop": "megaphone"
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      },
+      "prop": "megaphone"
+     }
+    ],
+    [
+     "plano",
+     0.03,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.38,
+      "pitch": 0.03,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vday",
+   "desc": "from the front: the giant horn of the megaphone blows all the air in his face; he doesn't react, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.12,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "big_horn",
+     0.36,
+     0.62,
+     0,
+     {
+      "y": 0.66,
+      "side": 1,
+      "at": -1
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.36,
+      "pitch": 0.02,
+      "d": 3.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdaz",
+   "desc": "he looks at the chief: yes?, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "confused",
+        "talk": true
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.02,
+      "d": 2.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.65
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdba",
+   "desc": "extreme close-up: the chief puts a finger on his lips, furious, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shush",
+        "mood": "angry",
+        "talk": true
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      }
+     }
+    ],
+    [
+     "onoma_pop",
+     -0.1,
+     0.5,
+     0,
+     {
+      "y": 1.78,
+      "t": "SHHH!",
+      "c": "#ffffff",
+      "c2": "#ffc2d8",
+      "s": 0.17,
+      "rot": 0.14
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.52,
+      "pitch": 0.01,
+      "d": 2.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbb",
+   "desc": "everybody listens in silence with a hand on their ear: Earl, the dog and all the rangers, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "crowd_sea",
+     0,
+     -1.5,
+     0,
+     {
+      "face": true,
+      "open": true,
+      "uniform": "ranger",
+      "rows": 3,
+      "cols": 9,
+      "lit": false,
+      "acts": [
+       [
+        "listen",
+        "confused"
+       ],
+       [
+        "listen",
+        "neutral"
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.08,
+     0.25,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "listen",
+        "mood": "confused"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     0.75,
+     -0.35,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "outfit": {
+       "kind": "rescue",
+       "text": [
+        "SEARCH"
+       ]
+      }
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.05,
+      "d": 4.1,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbc",
+   "desc": "close-up: the dog sniffs a sock in an evidence bag that the chief holds, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.34,
+     0.25,
+     1.2,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "neutral"
+       }
+      ],
+      "outfit": {
+       "kind": "rescue",
+       "text": [
+        "SEARCH"
+       ]
+      }
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.05,
+     -0.62,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "neutral",
+        "prop": "sock_evidence"
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      },
+      "prop": "sock_evidence",
+      "paw": [
+       0.14,
+       0.9,
+       0.36,
+       -1
+      ]
+     }
+    ],
+    [
+     "onoma_pop",
+     -0.06,
+     0.5,
+     0,
+     {
+      "y": 1.62,
+      "t": "SNIFF SNIFF",
+      "c": "#ffffff",
+      "c2": "#9fd8ff",
+      "s": 0.13,
+      "rot": 0.1,
+      "at": 0.2
+     }
+    ],
+    [
+     "plano",
+     -0.12,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.05,
+      "pitch": 0.06,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbd",
+   "desc": "the dog points at Earl with its paw and its nose; Earl looks behind him, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.44,
+     0.25,
+     -1.1,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ],
+      "outfit": {
+       "kind": "rescue",
+       "text": [
+        "SEARCH"
+       ]
+      },
+      "s": 1.1
+     }
+    ],
+    [
+     "actor",
+     -0.44,
+     0,
+     0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.05,
+      "d": 4.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbe",
+   "desc": "the chief scolds the dog; Earl smiles behind, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.1,
+     0.6,
+     0.5,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "sad"
+       }
+      ],
+      "outfit": {
+       "kind": "rescue",
+       "text": [
+        "SEARCH"
+       ]
+      },
+      "s": 1.2
+     }
+    ],
+    [
+     "actor",
+     0.46,
+     0,
+     -0.6,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry",
+        "talk": true
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      },
+      "glance": "down"
+     }
+    ],
+    [
+     "actor",
+     -0.52,
+     -0.3,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "plano",
+     -0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.18,
+      "pitch": 0.05,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbf",
+   "desc": "close-up of the dog: it looks at us, done with everybody, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.02,
+     0,
+     0.45,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored",
+        "glance": "cam"
+       }
+      ],
+      "outfit": {
+       "kind": "rescue",
+       "text": [
+        "SEARCH"
+       ]
+      }
+     }
+    ],
+    [
+     "plano",
+     -0.08,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 0.62,
+      "pitch": 0.02,
+      "d": 1.75,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 1.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbg",
+   "desc": "from above: two rings of rangers light him with their flashlights; a red rescue helicopter flies over; he waves, in the woods at night, crickets",
+   "props": [
+    [
+     "ranger_ring",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "light_beam",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       1.5,
+       6.5,
+       -1.2
+      ],
+      "b": [
+       0,
+       0,
+       0
+      ],
+      "r0": 0.1,
+      "r1": 0.8,
+      "pool": 0.85
+     }
+    ],
+    [
+     "chopper",
+     0.38,
+     -1.0,
+     -2.2,
+     {
+      "y": 4.4,
+      "s": 0.42,
+      "c": "#d8303a",
+      "c2": "#ffffff",
+      "text": "RESCUE"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.1,
+     {
+      "focus": true,
+      "y": 0.9,
+      "pitch": 1.05,
+      "d": 13.0,
+      "depth": 90,
+      "via": [
+       [
+        0.1,
+        {
+         "d": 12.0,
+         "ry": 0.25
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbh",
+   "desc": "he waves at the helicopter's light, with the rangers looking around behind him, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "crowd_sea",
+     0,
+     -1.7,
+     0,
+     {
+      "face": true,
+      "open": true,
+      "uniform": "ranger",
+      "rows": 2,
+      "cols": 9,
+      "lit": true
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "light_beam",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       1.1,
+       5.5,
+       -0.6
+      ],
+      "b": [
+       0,
+       0,
+       0.1
+      ],
+      "r0": 0.1,
+      "r1": 0.6,
+      "pool": 0.7,
+      "sway": 0.12
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.02,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        0.1,
+        {
+         "d": 4.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbi",
+   "desc": "he lifts a ranger's hat and lights the top of his head: nobody under there, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.4,
+     -0.1,
+     0.9,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused",
+        "glance": "right"
+       }
+      ],
+      "paw": [
+       [
+        -0.02,
+        1.64,
+        0.24,
+        -1
+       ],
+       [
+        0.0,
+        1.28,
+        0.56,
+        1
+       ]
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "torch_at",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       0.0,
+       1.34,
+       0.6
+      ],
+      "b": [
+       0.34,
+       1.58,
+       0.3
+      ],
+      "r1": 0.16,
+      "op": 1.4
+     }
+    ],
+    [
+     "actor",
+     0.38,
+     0.1,
+     -0.15,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock",
+        "glance": "up"
+       }
+      ],
+      "hat": "ranger_off",
+      "dress": {
+       "bottom": "#6b5a36"
+      }
+     }
+    ],
+    [
+     "loose_hat",
+     0.24,
+     0.14,
+     0,
+     {
+      "y": 1.78,
+      "rz": 0.35
+     }
+    ],
+    [
+     "soft_glow",
+     0.34,
+     0.4,
+     0,
+     {
+      "y": 1.56,
+      "r": 0.26,
+      "a": 0.7
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.52,
+      "pitch": 0.02,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        0.1,
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbj",
+   "desc": "he looks inside a bear's wide open mouth with his flashlight; the dog doesn't want to look, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "bear_open",
+     0.58,
+     -0.45,
+     -0.5,
+     {
+      "s": 0.9,
+      "look": -0.8
+     }
+    ],
+    [
+     "actor",
+     -0.48,
+     0.1,
+     1.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused",
+        "glance": "right"
+       }
+      ],
+      "paw": [
+       0.0,
+       1.24,
+       0.4,
+       1
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "torch_at",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       0.0,
+       1.3,
+       0.44
+      ],
+      "b": [
+       0.44,
+       1.62,
+       0.1
+      ],
+      "r1": 0.17,
+      "op": 1.4
+     }
+    ],
+    [
+     "actor",
+     -0.2,
+     0.75,
+     0.4,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared"
+       }
+      ],
+      "outfit": {
+       "kind": "rescue",
+       "text": [
+        "SEARCH"
+       ]
+      }
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.03,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        0.1,
+        {
+         "d": 4.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbk",
+   "desc": "the dog drags him by the pants toward the chief, who has his back turned, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.52,
+     0,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "almost_fall",
+        "mood": "happy"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.56,
+     0.4,
+     -1.35,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "punch",
+        "mood": "angry"
+       }
+      ],
+      "outfit": {
+       "kind": "rescue",
+       "text": [
+        "SEARCH"
+       ]
+      },
+      "s": 1.2
+     }
+    ],
+    [
+     "pant_tug",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       0,
+       0.37,
+       0.2
+      ],
+      "b": [
+       0.22,
+       0.47,
+       0.46
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.98,
+     -0.9,
+     2.8,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      }
+     }
+    ],
+    [
+     "plano",
+     0.14,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.08,
+      "pitch": 0.05,
+      "d": 5.1,
+      "depth": 90,
+      "via": [
+       [
+        0.1,
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbl",
+   "desc": "his mom cries with a hand on her face; his dad is behind her, serious, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.06,
+     0.1,
+     0,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cry",
+        "mood": "cry"
+       }
+      ],
+      "paw": [
+       0.08,
+       1.04,
+       0.36,
+       1
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.52,
+     -0.6,
+     -0.25,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.06,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.03,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbm",
+   "desc": "he holds her hands, very serious, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.5,
+     0,
+     0.95,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad",
+        "talk": true
+       }
+      ],
+      "paw": [
+       [
+        -0.02,
+        0.84,
+        0.16,
+        1
+       ],
+       [
+        -0.06,
+        0.82,
+        0.28,
+        -1
+       ]
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.48,
+     0,
+     -0.95,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "cry"
+       }
+      ],
+      "paw": [
+       [
+        -0.02,
+        0.8,
+        0.14,
+        -1
+       ],
+       [
+        0.02,
+        0.78,
+        0.26,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.03,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbn",
+   "desc": "close-up: his face, the most serious face in the world, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad",
+        "talk": true
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.46,
+      "pitch": 0.01,
+      "d": 2.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbo",
+   "desc": "close-up of his mom with tears, looking at him without recognizing him, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     -0.2,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "cry",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.01,
+      "d": 2.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbp",
+   "desc": "his dad stares at us in the woods and clicks a TV remote: CLICK, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "bored",
+        "prop": "tv_remote"
+       }
+      ],
+      "prop": "tv_remote",
+      "paw": [
+       0.1,
+       1.0,
+       0.42,
+       1
+      ]
+     }
+    ],
+    [
+     "onoma_pop",
+     -0.16,
+     0.4,
+     0,
+     {
+      "y": 1.98,
+      "t": "CLICK!",
+      "c": "#ffffff",
+      "c2": "#dfe6f2",
+      "s": 0.17,
+      "rot": 0.16,
+      "at": 0.42
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.01,
+      "d": 2.9,
+      "depth": 90,
+      "via": [
+       [
+        0.1,
+        {
+         "d": 2.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbq",
+   "desc": "he sticks a MISSING poster on the chief's forehead, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "crowd_sea",
+     0,
+     -2.8,
+     0,
+     {
+      "face": true,
+      "open": true,
+      "uniform": "ranger",
+      "rows": 3,
+      "cols": 9,
+      "lit": true
+     }
+    ],
+    [
+     "actor",
+     -0.36,
+     0,
+     1.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "happy"
+       }
+      ],
+      "paw": [
+       0.18,
+       1.6,
+       0.46,
+       1
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     0,
+     -0.4,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      }
+     }
+    ],
+    [
+     "missing_poster",
+     0.36,
+     0.5,
+     0,
+     {
+      "y": 1.56,
+      "s": 0.32,
+      "rz": 0.1,
+      "in": "m0-.1"
+     }
+    ],
+    [
+     "plano",
+     -0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.38,
+      "pitch": 0.03,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbr",
+   "desc": "from behind: the chief has a poster on his back and the dog has another one, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.24,
+     0,
+     3.14,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      }
+     }
+    ],
+    [
+     "missing_poster",
+     0.24,
+     0.36,
+     0,
+     {
+      "y": 1.1,
+      "s": 0.44,
+      "rz": -0.04
+     }
+    ],
+    [
+     "actor",
+     -0.4,
+     0.5,
+     2.4,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral"
+       }
+      ],
+      "outfit": {
+       "kind": "rescue",
+       "text": [
+        "SEARCH"
+       ]
+      },
+      "s": 1.2
+     }
+    ],
+    [
+     "missing_poster",
+     -0.34,
+     0.95,
+     0,
+     {
+      "y": 0.52,
+      "s": 0.3,
+      "rz": 0.08
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbs",
+   "desc": "he looks closely at the poster on the tree, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "big_trunk",
+     -0.72,
+     -0.4,
+     0,
+     {
+      "w": 0.46,
+      "shelf": false
+     }
+    ],
+    [
+     "missing_poster",
+     -0.46,
+     0.14,
+     0,
+     {
+      "y": 1.42,
+      "s": 0.74,
+      "rz": 0.03
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     0.1,
+     -0.9,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused",
+        "talk": true
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.38,
+      "pitch": 0.02,
+      "d": 4.1,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbt",
+   "desc": "the same face on the poster and next to it, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "big_trunk",
+     -0.72,
+     -0.4,
+     0,
+     {
+      "w": 0.46,
+      "shelf": false
+     }
+    ],
+    [
+     "missing_poster",
+     -0.4,
+     0.2,
+     0,
+     {
+      "y": 1.44,
+      "s": 0.82,
+      "rz": 0.03
+     }
+    ],
+    [
+     "actor",
+     0.38,
+     0.15,
+     -0.12,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused",
+        "talk": true
+       }
+      ],
+      "paw": [
+       [
+        0.1,
+        0.66,
+        0.16,
+        -1
+       ],
+       [
+        0.74,
+        0.66,
+        0.16,
+        1
+       ]
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "plano",
+     -0.08,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.02,
+      "d": 4.1,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbu",
+   "desc": "the chief leans in between the poster and him, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "big_trunk",
+     -0.95,
+     -0.7,
+     0,
+     {
+      "w": 0.46,
+      "shelf": false
+     }
+    ],
+    [
+     "missing_poster",
+     -0.68,
+     -0.18,
+     0,
+     {
+      "y": 1.42,
+      "s": 0.66,
+      "rz": 0.03
+     }
+    ],
+    [
+     "actor",
+     0.02,
+     -0.25,
+     0.7,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused",
+        "talk": true
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.64,
+     0.1,
+     -0.8,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.25,
+     0.75,
+     -0.2,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ],
+      "outfit": {
+       "kind": "rescue",
+       "text": [
+        "SEARCH"
+       ]
+      }
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbv",
+   "desc": "close-up: he thinks with a hand on his chin, in the woods at night, crickets",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused",
+        "talk": true
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.46,
+      "pitch": 0.01,
+      "d": 2.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.45
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#27407a",
+   "floor": "#27407a",
+   "sky": [
+    "#1f3566",
+    "#1f3566"
+   ],
+   "horizon": "#1f3566",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbw",
+   "desc": "NASA's mission control: a giant screen with the woods from space and a bright dot; engineers from behind, in a control room, computers beep",
+   "props": [
+    [
+     "mission_room",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        [
+         0.1,
+         0.15
+        ]
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     0.35,
+     3.14,
+     {
+      "who": "folk:4",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "use",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "headset",
+      "dress": {
+       "top": "#f4f6fa"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     0.5,
+     3.14,
+     {
+      "who": "folk:8",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "use",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "headset",
+      "dress": {
+       "top": "#f4f6fa"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.85,
+     0.35,
+     3.14,
+     {
+      "who": "folk:13",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "use",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "headset",
+      "dress": {
+       "top": "#f4f6fa"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 2.2,
+      "pitch": -0.02,
+      "d": 8.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#27407a",
+   "floor": "#27407a",
+   "sky": [
+    "#1f3566",
+    "#1f3566"
+   ],
+   "horizon": "#1f3566",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdbx",
+   "desc": "an engineer with a headset turns around from the screen, in a control room, computers beep",
+   "props": [
+    [
+     "mission_room",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        [
+         0.1,
+         0.15
+        ]
+       ]
+      ],
+      "up": 2.9,
+      "desk": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     2.4,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral",
+        "turn": 0
+       },
+       {
+        "t": 0.12,
+        "pose": "stand",
+        "mood": "neutral",
+        "turn": -2.3
+       }
+      ],
+      "hat": "headset",
+      "dress": {
+       "top": "#fbfcff",
+       "bottom": "#2f3f6a",
+       "apron": null,
+       "tie": "#d8303a",
+       "tag": true
+      }
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.0,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#27407a",
+   "floor": "#27407a",
+   "sky": [
+    "#1f3566",
+    "#1f3566"
+   ],
+   "horizon": "#1f3566",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdby",
+   "desc": "close-up of the engineer: she's got him, in a control room, computers beep",
+   "props": [
+    [
+     "mission_room",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        [
+         0.1,
+         0.15
+        ]
+       ]
+      ],
+      "up": 2.9,
+      "desk": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     0.1,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "listen",
+        "mood": "happy",
+        "talk": true
+       }
+      ],
+      "hat": "headset",
+      "dress": {
+       "top": "#fbfcff",
+       "bottom": "#2f3f6a",
+       "apron": null,
+       "tie": "#d8303a",
+       "tag": true
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.46,
+      "pitch": 0.0,
+      "d": 2.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#0d3a38",
+   "floor": "#0d3a38",
+   "windows": false,
+   "name": "vdbz",
+   "desc": "the satellite screen: a red crosshair locks on the bright dot, BEEP BEEP, in a control room, computers beep",
+   "props": [
+    [
+     "sat_view",
+     0,
+     0,
+     0,
+     {
+      "y": 1.5,
+      "path": [
+       [
+        0,
+        [
+         0,
+         0.1
+        ]
+       ]
+      ],
+      "lock": "m0-.35",
+      "s": 1.25
+     }
+    ],
+    [
+     "onoma_pop",
+     0.5,
+     0.6,
+     0,
+     {
+      "y": 2.2,
+      "t": "BEEP!",
+      "c": "#e8fff6",
+      "c2": "#58ffd0",
+      "s": 0.24,
+      "rot": 0.08,
+      "at": "m0"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.9,
+      "pitch": 0,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdca",
+   "desc": "from above: Earl in a circle of rangers, with his own flashlight pointing at his feet, in the woods at night, crickets",
+   "props": [
+    [
+     "crowd_sea",
+     0,
+     -1.5,
+     0,
+     {
+      "face": true,
+      "open": true,
+      "uniform": "ranger",
+      "rows": 2,
+      "cols": 7,
+      "lit": false,
+      "acts": [
+       [
+        "stand",
+        "confused"
+       ],
+       [
+        "look",
+        "confused"
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "glance": "down"
+       }
+      ],
+      "paw": [
+       0.3,
+       0.84,
+       0.36,
+       1
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "torch_at",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       0.3,
+       0.88,
+       0.44
+      ],
+      "b": [
+       0.08,
+       0,
+       1.15
+      ],
+      "r1": 0.42,
+      "pool": 0.5,
+      "op": 1.4
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     0.3,
+     1.1,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     0.6,
+     -1.0,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "neutral"
+       }
+      ],
+      "outfit": {
+       "kind": "rescue",
+       "text": [
+        "SEARCH"
+       ]
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 0.9,
+      "pitch": 0.62,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#27407a",
+   "floor": "#27407a",
+   "sky": [
+    "#1f3566",
+    "#1f3566"
+   ],
+   "horizon": "#1f3566",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdcb",
+   "desc": "the dot jumps on the screen; the engineer grabs her head, in a control room, computers beep",
+   "props": [
+    [
+     "mission_room",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        [
+         -0.9,
+         0.5
+        ]
+       ],
+       [
+        "m0-.05",
+        [
+         0.95,
+         0.75
+        ]
+       ]
+      ],
+      "late": 0.45,
+      "up": 2.6,
+      "desk": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     0.1,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock",
+        "talk": true
+       },
+       {
+        "t": "m0",
+        "pose": "facepalm",
+        "mood": "shock",
+        "talk": true
+       }
+      ],
+      "hat": "headset",
+      "dress": {
+       "top": "#fbfcff",
+       "bottom": "#2f3f6a",
+       "apron": null,
+       "tie": "#d8303a",
+       "tag": true
+      },
+      "y": -0.35
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": -0.02,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdcc",
+   "desc": "he runs toward us with his flashlight, looking for him; everybody runs behind him, in the woods at night, crickets",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "field",
+      "v": 6,
+      "road": false
+     }
+    ],
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {
+      "near": []
+     }
+    ],
+    [
+     "crowd_sea",
+     0,
+     -1.5,
+     0,
+     {
+      "face": true,
+      "open": true,
+      "uniform": "ranger",
+      "rows": 2,
+      "cols": 7,
+      "lit": true,
+      "acts": [
+       [
+        "run",
+        "scared"
+       ],
+       [
+        "run",
+        "angry"
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.15,
+     0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "happy",
+        "talk": true,
+        "prop": "flashlight"
+       }
+      ],
+      "prop": "flashlight",
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     0.75,
+     0,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "happy"
+       }
+      ],
+      "outfit": {
+       "kind": "rescue",
+       "text": [
+        "SEARCH"
+       ]
+      }
+     }
+    ],
+    [
+     "plano",
+     0.03,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6754",
+   "floor": "#2f6754",
+   "sky": [
+    "#141a52",
+    "#2f5a86"
+   ],
+   "horizon": "#2f5a86",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdcd",
+   "desc": "from above: they all run in circles behind him, in the woods at night, crickets",
+   "props": [
+    [
+     "chase_ring",
+     0,
+     0,
+     0,
+     {
+      "r": 1.75,
+      "n": 11,
+      "a0": 1.3,
+      "v": 0.3
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.1,
+     {
+      "focus": true,
+      "y": 0.6,
+      "pitch": 1.0,
+      "d": 12.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 11.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6fb858",
+   "floor": "#6fb858",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdce",
+   "desc": "in profile: Earl cuts a tree with a chainsaw, chips fly, in the woods on a sunny day",
+   "props": [
+    [
+     "night_woods",
+     0,
+     0,
+     0,
+     {
+      "day": 1,
+      "moon": false
+     }
+    ],
+    [
+     "saw_trunk",
+     -0.1,
+     0,
+     0,
+     {
+      "cut": 0.84
+     }
+    ],
+    [
+     "actor",
+     0.36,
+     -0.22,
+     -0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       }
+      ],
+      "paw": [
+       [
+        0.02,
+        1.1,
+        0.24,
+        -1
+       ],
+       [
+        0.52,
+        0.9,
+        0.28,
+        1
+       ]
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "onoma_pop",
+     -0.05,
+     0.6,
+     0,
+     {
+      "y": 1.84,
+      "t": "BRRRRR!",
+      "c": "#ffe27a",
+      "c2": "#ff7a2a",
+      "s": 0.2,
+      "rot": 0.08,
+      "at": 0.1,
+      "shake": 0.06
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.02,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fcf62",
+   "floor": "#8fcf62",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdcf",
+   "desc": "from behind: the trees fall to both sides like a curtain and daylight comes in, in a field on a sunny day, wind and birds",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "trees_fall",
+     0,
+     0,
+     0,
+     {
+      "at": "m0-.1"
+     }
+    ],
+    [
+     "actor",
+     -0.38,
+     0.9,
+     3.14,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     0.9,
+     3.14,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      }
+     }
+    ],
+    [
+     "onoma_pop",
+     0,
+     0.9,
+     0,
+     {
+      "y": 2.5,
+      "t": "CRAAACK!",
+      "c": "#ffe27a",
+      "c2": "#ff4a2a",
+      "s": 0.27,
+      "rot": 0.06,
+      "at": "m0+.1",
+      "shake": 0.05
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.05,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fcf62",
+   "floor": "#8fcf62",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdcg",
+   "desc": "from above: an endless field of stumps with everybody in the middle, still looking, in a field on a sunny day, wind and birds",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {
+      "clear": 1.5
+     }
+    ],
+    [
+     "crowd_sea",
+     0,
+     -2.2,
+     0,
+     {
+      "face": true,
+      "open": true,
+      "uniform": "ranger",
+      "rows": 3,
+      "cols": 9,
+      "lit": false,
+      "acts": [
+       [
+        "look",
+        "confused"
+       ],
+       [
+        "inspect",
+        "confused"
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.4,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     0.7,
+     -0.5,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ],
+      "outfit": {
+       "kind": "rescue",
+       "text": [
+        "SEARCH"
+       ]
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 0.9,
+      "pitch": 0.5,
+      "d": 10.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 9.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fcf62",
+   "floor": "#8fcf62",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdch",
+   "desc": "the chief takes off his hat, in the field of stumps, in a field on a sunny day, wind and birds",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {
+      "clear": 1.2
+     }
+    ],
+    [
+     "crowd_sea",
+     0,
+     -3.4,
+     0,
+     {
+      "face": true,
+      "open": true,
+      "uniform": "ranger",
+      "rows": 2,
+      "cols": 9,
+      "lit": false,
+      "acts": [
+       [
+        "stand",
+        "sad"
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "stand",
+        "mood": "sad",
+        "prop": "ranger_hat",
+        "hat": "ranger_off"
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      },
+      "paw": [
+       0.06,
+       0.84,
+       0.3,
+       1
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.02,
+      "d": 3.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fcf62",
+   "floor": "#8fcf62",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdci",
+   "desc": "the chief cries on his shoulder; Earl pats his back, in a field on a sunny day, wind and birds",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {
+      "clear": 1.2
+     }
+    ],
+    [
+     "actor",
+     -0.3,
+     0.05,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad"
+       }
+      ],
+      "paw": [
+       0.34,
+       1.1,
+       0.3,
+       1
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     0.05,
+     -0.5,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cry",
+        "mood": "cry"
+       }
+      ],
+      "hat": "ranger_off",
+      "dress": {
+       "bottom": "#6b5a36"
+      }
+     }
+    ],
+    [
+     "plano",
+     -0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.02,
+      "d": 3.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d4470",
+   "floor": "#5d4470",
+   "sky": [
+    "#3f2a86",
+    "#ff7f72"
+   ],
+   "horizon": "#ff7f72",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdcj",
+   "desc": "sunset: his mom, Earl, his dad and the chief behind a shiny casket with flowers, outdoors at sunset, crickets",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {
+      "dusk": 1,
+      "clear": 3
+     }
+    ],
+    [
+     "sock_casket",
+     0,
+     0.5,
+     0,
+     {
+      "w": 2.3,
+      "y": -0.16
+     }
+    ],
+    [
+     "actor",
+     -0.86,
+     -0.3,
+     0.2,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cry",
+        "mood": "cry"
+       }
+      ],
+      "paw": [
+       -0.74,
+       1.22,
+       0.02,
+       1
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.28,
+     -0.35,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad",
+        "prop": "flashlight"
+       }
+      ],
+      "prop": "flashlight",
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.32,
+     -0.4,
+     -0.1,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.88,
+     -0.35,
+     -0.2,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad"
+       }
+      ],
+      "hat": "ranger_off",
+      "dress": {
+       "bottom": "#6b5a36"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     1.15,
+     -0.5,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ],
+      "outfit": {
+       "kind": "rescue",
+       "text": [
+        "SEARCH"
+       ]
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.14,
+      "d": 5.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d4470",
+   "floor": "#5d4470",
+   "sky": [
+    "#3f2a86",
+    "#ff7f72"
+   ],
+   "horizon": "#ff7f72",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdck",
+   "desc": "close-up: inside the casket, on a satin pillow, there is only his sock, outdoors at sunset, crickets",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {
+      "dusk": 1,
+      "clear": 3
+     }
+    ],
+    [
+     "sock_casket",
+     0,
+     0.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.3,
+     0.2,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cry",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     -0.35,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad",
+        "glance": "down"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.12,
+      "pitch": 0.34,
+      "d": 3.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d4470",
+   "floor": "#5d4470",
+   "sky": [
+    "#3f2a86",
+    "#ff7f72"
+   ],
+   "horizon": "#ff7f72",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdcl",
+   "desc": "Earl next to his own framed photo with a black ribbon: OUR EARL, outdoors at sunset, crickets",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {
+      "dusk": 1,
+      "clear": 3
+     }
+    ],
+    [
+     "our_earl",
+     0.44,
+     0.1,
+     -0.12,
+     {
+      "y": 1.42,
+      "s": 0.76
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     0.1,
+     0.8,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "shrug",
+        "mood": "confused",
+        "talk": true
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "plano",
+     0.08,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.38,
+      "pitch": 0.02,
+      "d": 4.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d4470",
+   "floor": "#5d4470",
+   "sky": [
+    "#3f2a86",
+    "#ff7f72"
+   ],
+   "horizon": "#ff7f72",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdcm",
+   "desc": "close-up of his mom: she looks him up and down, in tears, outdoors at sunset, crickets",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {
+      "dusk": 1,
+      "clear": 3
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     -0.5,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shake_head",
+        "mood": "cry",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.01,
+      "d": 2.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.55
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d4470",
+   "floor": "#5d4470",
+   "sky": [
+    "#3f2a86",
+    "#ff7f72"
+   ],
+   "horizon": "#ff7f72",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdcn",
+   "desc": "close-up of Earl, offended, outdoors at sunset, crickets",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {
+      "dusk": 1,
+      "clear": 3
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry",
+        "glance": "right"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.0,
+      "d": 2.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.15
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d4470",
+   "floor": "#5d4470",
+   "sky": [
+    "#3f2a86",
+    "#ff7f72"
+   ],
+   "horizon": "#ff7f72",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdco",
+   "desc": "a guy in sunglasses next to a big wreath of flowers, outdoors at sunset, crickets",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {
+      "dusk": 1,
+      "clear": 3
+     }
+    ],
+    [
+     "debt_wreath",
+     -0.5,
+     -0.15,
+     0.15,
+     {
+      "y": 1.25,
+      "s": 0.66
+     }
+    ],
+    [
+     "actor",
+     0.36,
+     0.1,
+     -0.15,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry",
+        "talk": true
+       }
+      ],
+      "hat": "sunglasses"
+     }
+    ],
+    [
+     "plano",
+     -0.08,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.02,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d4470",
+   "floor": "#5d4470",
+   "sky": [
+    "#3f2a86",
+    "#ff7f72"
+   ],
+   "horizon": "#ff7f72",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdcp",
+   "desc": "close-up of the wreath: the ribbon says YOU OWE ME $40, outdoors at sunset, crickets",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {
+      "dusk": 1,
+      "clear": 3
+     }
+    ],
+    [
+     "debt_wreath",
+     0,
+     0.1,
+     0,
+     {
+      "y": 1.35,
+      "s": 1.0
+     }
+    ],
+    [
+     "crowd_sea",
+     0,
+     -2.6,
+     0,
+     {
+      "face": true,
+      "open": true,
+      "uniform": "ranger",
+      "rows": 1,
+      "cols": 7,
+      "lit": false,
+      "acts": [
+       [
+        "stand",
+        "sad"
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.02,
+      "d": 5.1,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d4470",
+   "floor": "#5d4470",
+   "sky": [
+    "#3f2a86",
+    "#ff7f72"
+   ],
+   "horizon": "#ff7f72",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdcq",
+   "desc": "Earl points at the guy, furious, over the casket, outdoors at sunset, crickets",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {
+      "dusk": 1,
+      "clear": 3
+     }
+    ],
+    [
+     "sock_casket",
+     0,
+     0.55,
+     0,
+     {
+      "y": -0.3
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -0.15,
+     0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry",
+        "talk": true
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.56,
+     -0.4,
+     -0.55,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "hat": "sunglasses"
+     }
+    ],
+    [
+     "plano",
+     0.04,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.03,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d4470",
+   "floor": "#5d4470",
+   "sky": [
+    "#3f2a86",
+    "#ff7f72"
+   ],
+   "horizon": "#ff7f72",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdcr",
+   "desc": "close-up: the flashlight's glare hides his face; it flickers and dies, CLICK: it's Earl, outdoors at sunset, crickets",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {
+      "dusk": 1,
+      "clear": 3
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "paw": [
+       [
+        0.02,
+        0.96,
+        0.46,
+        1
+       ],
+       [
+        -0.1,
+        0.92,
+        0.44,
+        -1
+       ]
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "torch_front",
+     0,
+     0.62,
+     0,
+     {
+      "y": 0.98,
+      "off": "m0",
+      "flick": 1
+     }
+    ],
+    [
+     "lamp_flare",
+     0,
+     0.72,
+     0,
+     {
+      "y": 1.42,
+      "r": 0.5,
+      "off": "m0",
+      "flick": 1
+     }
+    ],
+    [
+     "soft_glow",
+     0,
+     0.6,
+     0,
+     {
+      "y": 1.42,
+      "r": 1.0,
+      "a": 0.4,
+      "off": "m0",
+      "flick": 1
+     }
+    ],
+    [
+     "onoma_pop",
+     0.16,
+     0.4,
+     0,
+     {
+      "y": 1.86,
+      "t": "CLICK!",
+      "c": "#ffffff",
+      "c2": "#dfe6f2",
+      "s": 0.17,
+      "rot": 0.14,
+      "at": "m0"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.01,
+      "d": 3.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d4470",
+   "floor": "#5d4470",
+   "sky": [
+    "#3f2a86",
+    "#ff7f72"
+   ],
+   "horizon": "#ff7f72",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdcs",
+   "desc": "close-up: his mom drops her jaw, outdoors at sunset, crickets",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {
+      "dusk": 1,
+      "clear": 3
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0.05,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.01,
+      "d": 3.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#ffc928",
+   "floor": "#ffc928",
+   "windows": false,
+   "name": "vdct",
+   "desc": "yellow rays: Earl with his arms up, the proudest man in the world, in the woods at night, crickets",
+   "props": [
+    [
+     "ray_burst",
+     0,
+     0,
+     0,
+     {
+      "y": 1.45
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy",
+        "talk": true
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.02,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d4470",
+   "floor": "#5d4470",
+   "sky": [
+    "#3f2a86",
+    "#ff7f72"
+   ],
+   "horizon": "#ff7f72",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdcu",
+   "desc": "everybody throws their hats in the air, outdoors at sunset, crickets",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {
+      "dusk": 1,
+      "clear": 3
+     }
+    ],
+    [
+     "crowd_sea",
+     0,
+     -1.6,
+     0,
+     {
+      "face": true,
+      "open": true,
+      "uniform": "ranger",
+      "rows": 2,
+      "cols": 7,
+      "lit": false,
+      "hat": "ranger_off",
+      "acts": [
+       [
+        "cheer",
+        "happy"
+       ],
+       [
+        "clap",
+        "happy"
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     -0.1,
+     0.3,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.72,
+     -0.1,
+     -0.3,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "ranger_off",
+      "dress": {
+       "bottom": "#6b5a36"
+      }
+     }
+    ],
+    [
+     "hats_up",
+     0,
+     0,
+     0,
+     {
+      "at": 0.02
+     }
+    ],
+    [
+     "confetti_rain",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": -0.02,
+      "d": 5.9,
+      "depth": 90,
+      "via": [
+       [
+        0.1,
+        {
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d4470",
+   "floor": "#5d4470",
+   "sky": [
+    "#3f2a86",
+    "#ff7f72"
+   ],
+   "horizon": "#ff7f72",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdcv",
+   "desc": "the chief hangs a gold medal around his neck and salutes him, crying, outdoors at sunset, crickets",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {
+      "dusk": 1,
+      "clear": 3
+     }
+    ],
+    [
+     "actor",
+     -0.16,
+     0,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis",
+       "num": "medal",
+       "text": [
+        "FOUND EARL",
+        "BY: EARL"
+       ]
+      }
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.05,
+     -0.85,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "salute",
+        "mood": "cry"
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      }
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.02,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 3.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d4470",
+   "floor": "#5d4470",
+   "sky": [
+    "#3f2a86",
+    "#ff7f72"
+   ],
+   "horizon": "#ff7f72",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdcw",
+   "desc": "close-up of the medal: FOUND EARL, BY: EARL, outdoors at sunset, crickets",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {
+      "dusk": 1,
+      "clear": 3
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "glance": "down"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis",
+       "num": "medal",
+       "text": [
+        "FOUND EARL",
+        "BY: EARL"
+       ]
+      }
+     }
+    ],
+    [
+     "glints",
+     0.1,
+     0.42,
+     0,
+     {
+      "y": 0.86,
+      "s": 0.075,
+      "r": 0.06,
+      "n": 3
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 0.72,
+      "pitch": 0.02,
+      "d": 1.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0+.1",
+        {
+         "d": 1.15
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d4470",
+   "floor": "#5d4470",
+   "sky": [
+    "#3f2a86",
+    "#ff7f72"
+   ],
+   "horizon": "#ff7f72",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdcx",
+   "desc": "his mom hugs him, crying, outdoors at sunset, crickets",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {
+      "dusk": 1,
+      "clear": 3
+     }
+    ],
+    [
+     "actor",
+     -0.2,
+     0,
+     0.8,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "happy"
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis",
+       "num": "medal",
+       "text": [
+        "FOUND EARL",
+        "BY: EARL"
+       ]
+      }
+     }
+    ],
+    [
+     "actor",
+     0.22,
+     0,
+     -0.8,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "cry",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.02,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d4470",
+   "floor": "#5d4470",
+   "sky": [
+    "#3f2a86",
+    "#ff7f72"
+   ],
+   "horizon": "#ff7f72",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdcy",
+   "desc": "close-up: he looks at us, very sure, outdoors at sunset, crickets",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {
+      "dusk": 1,
+      "clear": 3
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored",
+        "talk": true
+       },
+       {
+        "t": "m0",
+        "pose": "shrug",
+        "mood": "smug",
+        "talk": true
+       }
+      ],
+      "state": "stoned",
+      "outfit": {
+       "kind": "hivis",
+       "num": "medal",
+       "text": [
+        "FOUND EARL",
+        "BY: EARL"
+       ]
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.01,
+      "d": 2.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.55
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d4470",
+   "floor": "#5d4470",
+   "sky": [
+    "#3f2a86",
+    "#ff7f72"
+   ],
+   "horizon": "#ff7f72",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "vdcz",
+   "desc": "close-up: the chief counts with his finger, counts again and looks at us, outdoors at sunset, crickets",
+   "props": [
+    [
+     "stump_field",
+     0,
+     0,
+     0,
+     {
+      "dusk": 1,
+      "clear": 3
+     }
+    ],
+    [
+     "crowd_sea",
+     0,
+     -2.4,
+     0,
+     {
+      "face": true,
+      "open": true,
+      "uniform": "ranger",
+      "rows": 2,
+      "cols": 7,
+      "lit": false,
+      "acts": [
+       [
+        "stand",
+        "happy"
+       ],
+       [
+        "clap",
+        "happy"
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "confused",
+        "talk": true
+       },
+       {
+        "t": "m0",
+        "pose": "think",
+        "mood": "shock",
+        "talk": true
+       }
+      ],
+      "hat": "ranger",
+      "dress": {
+       "bottom": "#6b5a36"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.01,
+      "d": 2.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
   }
  ]
 }

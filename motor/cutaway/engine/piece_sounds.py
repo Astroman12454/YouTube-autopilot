@@ -1112,6 +1112,60 @@ def seis_videos(kind: str, o: dict, dur: float) -> list[Cue] | None:
     return None
 
 
+def bosque(kind: str, o: dict, dur: float) -> list[Cue] | None:
+    """Piezas de Pieces46.ts (2-1-2027, el que se busca a sí mismo): la piedra, la hoja, el mechero, el perro que huele, el helicóptero, la mira del satélite, la motosierra, los árboles que caen y las palabras de cómic."""
+    g = o.get; num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool); T = lambda n, d=0.0: max(0.0, float(g(n))) if num(g(n)) else d
+    if kind in ("night_woods", "drawn_pine", "big_trunk", "soft_glow", "lamp_flare", "ranger_ring", "stump_field", "sock_casket", "our_earl"):
+        return []   # el sitio ya suena por lo que dice su descripción (ambience.py)
+    if kind == "onoma_pop":   # la palabra dibujada suena a lo que dice; PSSS lo pone el chorrito y SHHH, la voz
+        t, at = str(g("t", "")).upper(), T("at")
+        if t.startswith("SNIFF"):
+            return [("snort", at, 0.34), ("snort", at + 0.42, 0.3)]
+        if t.startswith("CLICK"):
+            return [("clunk", at, 0.62), ("clink", at + 0.02, 0.16)]
+        if t.startswith("BEEP"):
+            return [("beep2", at, 0.34), ("beep2", at + 0.24, 0.34)]
+        return []
+    if kind == "light_beam":
+        return [("rotor", 0.0, 0.26, None)] if float((g("a") or [0, 0])[1]) > 5 else []
+    if kind in ("torch_at", "torch_front"):
+        return ([("clunk", T("on"), 0.3)] if T("on") > 0.05 else []) + ([("static", max(0.0, T("off") - 0.5), 0.12, T("off"))] if g("flick") and num(g("off")) else [])
+    if kind == "rock_lift":
+        return [("scrape", 0.0, 0.26, 0.6), ("squeak", 0.85, 0.24)]
+    if kind == "signup_sheet":
+        return [("scribble", T("at"), 0.45)]
+    if kind == "missing_poster":
+        return [("crumple", T("in"), 0.26), ("flop", T("in") + 0.1, 0.5)] if num(g("in")) else []
+    if kind == "ray_burst":
+        return [("bells", 0.0, 0.24), ("sparkle", 0.06, 0.34)]
+    if kind == "big_horn":
+        return [("feedback", 0.0, 0.16)]
+    if kind == "lighter_up":
+        return [("strike", 0.02, 0.4), ("flame", 0.1, 0.2)]
+    if kind == "loose_hat":
+        return [("pop", 0.0, 0.34)]
+    if kind == "sad_puff":
+        return [("power_down", T("at"), 0.22)]
+    if kind == "bear_open":
+        return [("snore", 0.0, 0.4, None)]
+    if kind == "pant_tug":
+        return [("stretch", 0.0, 0.34), ("bark", 0.3, 0.3)]
+    if kind in ("mission_room", "sat_view"):
+        out: list[Cue] = [("beep2", T("lock"), 0.26)] if num(g("lock")) else []
+        return out + [("beep2", max(0.0, float(q[0])), 0.3) for q in (g("path") or [])[1:] if num(q[0])]
+    if kind == "saw_trunk":
+        return [("chainsaw", 0.0, 0.5)]
+    if kind == "trees_fall":   # mismos tiempos que treesFall
+        at = T("at", 0.2); return [("creak", at, 0.45), ("wood_crash", at + 0.42, 0.7), ("thud", at + 0.6, 0.7), ("crunch", at + 0.66, 0.3)]
+    if kind == "chase_ring":
+        return [("step_grass", 0.07 * i, 0.26 - 0.08 * (i % 2)) for i in range(int(dur / 0.07))]
+    if kind == "debt_wreath":
+        return [("ding", 0.04, 0.26)]
+    if kind == "hats_up":
+        return [("whoosh", T("at"), 0.45), ("cheer", T("at"), 0.5, None)]
+    return None
+
+
 def cues(kind: str, o: dict, dur: float) -> list[Cue]:
     """[(sonido, segundo, volumen[, hasta])] de una pieza del kit en un plano de `dur` segundos."""
     mine = replicas_1ene(kind, o, dur)
@@ -1121,6 +1175,8 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
         mine = replicas_4ene(kind, o, dur)
     if mine is None:
         mine = seis_videos(kind, o, dur)
+    if mine is None:
+        mine = bosque(kind, o, dur)
     if mine is not None:
         return [c for c in mine if c[1] < dur - 0.04]
     g = o.get

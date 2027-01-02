@@ -684,15 +684,23 @@ def _norm(w: str) -> str:
     return re.sub(r"[^a-z0-9]", "", w.lower())
 
 
+MUTE_S = (0.4, 1.8)        # cuánto puede durar un plano mudo (`mute`)
+MUTE_RUN, MUTE_ALL = 5.0, 12.0   # y cuántos segundos sin voz, seguidos y en todo el vídeo
+
+
 def beat_word_indices(narration: str, beats: list[dict]) -> list[int | None]:
     """Índice de palabra (dentro de la escena) donde arranca cada beat de una escena info; None si `on` no aparece.
-    Se busca en orden: cada beat a partir de la palabra siguiente al anterior. El primer beat siempre es 0."""
+    Se busca en orden: cada beat a partir de la palabra siguiente al anterior. El primer beat siempre es 0.
+    Un plano mudo (`mute`, 2-1-2027) no tiene palabra: lleva la del siguiente que sí la tiene, o el número de palabras si ya no queda ninguna en la escena."""
     ws = [_norm(w) for w in words(narration)]
     out: list[int | None] = []
     pos = 0
     for k, b in enumerate(beats):
         if k == 0:
             out.append(0)
+            continue
+        if b.get("mute"):
+            out.append(-1)
             continue
         target = [_norm(w) for w in words(str(b.get("on") or ""))]
         found = None
@@ -704,6 +712,12 @@ def beat_word_indices(narration: str, beats: list[dict]) -> list[int | None]:
         out.append(found)
         if found is not None:
             pos = found + 1
+    nxt: int | None = len(ws)
+    for k in range(len(out) - 1, -1, -1):
+        if out[k] == -1:
+            out[k] = nxt
+        else:
+            nxt = out[k]
     return out
 
 
@@ -878,6 +892,17 @@ def _info(v: dict, narration: str, where: str, errs: list[str]) -> None:
                 errs.append(f"{w}.{f} '{b[f]}' no existe ({', '.join(SPEC['info_tones'])})")
         if "pause" in b and not (isinstance(b["pause"], (int, float)) and 0 <= b["pause"] <= 0.8):
             errs.append(f"{w}.pause: segundos entre 0 y 0,8")
+        if b.get("mute"):   # plano mudo (2-1-2027): un gag que se ve sin que nadie hable
+            if not (isinstance(b["mute"], (int, float)) and MUTE_S[0] <= b["mute"] <= MUTE_S[1]):
+                errs.append(f"{w}.mute: segundos entre {MUTE_S[0]} y {MUTE_S[1]}".replace(".", ","))
+            if k == 0:
+                errs.append(f"{w}.mute: el primer plano de una escena empieza hablando; pon los mudos al final de la escena anterior")
+            if b.get("insert") != "plano":
+                errs.append(f"{w}.mute: solo en planos con la cámara puesta a mano (`insert: plano`)")
+            if b.get("on") or b.get("marks"):
+                errs.append(f"{w}.mute: un plano mudo no lleva `on` ni `marks` (sus tiempos, en segundos desde que entra)")
+            if idx[k] and idx[k] < n and not words(narration)[idx[k] - 1].rstrip("\"'”’)»").endswith((".", "!", "?", "…")):
+                errs.append(f"{w}.mute: va entre dos frases, no en mitad de una (el plano siguiente entra en «{words(narration)[idx[k]]}»)")
         if b.get("pop") not in (None, "?", "!", "?!"):
             errs.append(f"{w}.pop: ?, ! o ?!")
         if "bg" in b and b["bg"] not in SPEC["info_backgrounds"]:
@@ -1182,7 +1207,7 @@ POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "nod", "shake_head", "sore", "cover", "clap", "give", "grab", "write",
             "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
             "shove", "high_five", "handshake", "whisper", "pat", "shake",
-            "inspect", "work", "hammer", "finger_pull", "zip", "sprinkle", "ears", "hands_up", "cradle", "use", "crawl", "kick", "raise_hand", "touch", "loaded", "shush", "cheek", "hold_up", "cough",
+            "inspect", "work", "hammer", "finger_pull", "zip", "sprinkle", "ears", "hands_up", "cradle", "use", "crawl", "kick", "raise_hand", "touch", "loaded", "shush", "cheek", "hold_up", "cough", "listen",
             "slip", "trip", "faceplant", "faint", "knocked", "splat", "tumble", "slide", "almost_fall")   # caídas (28-12-2026, engine/spills.py; `fall` = la que diga la frase)   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
 PANTS = ("soiling", "soiled")
 FLY = ("up", "hover", "launch", "land", "sputter", "crash")   # = Flight.FLY (22-12-2026): vuela con los sopladores de la armadura casera   # pantalón manchado (21-12-2026): crece en el beat / ya está
@@ -1215,7 +1240,7 @@ GLANCES = ("left", "right", "up", "down", "cam")
 TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow", "fire_ears")
 FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones", "stink", "siren", "feetfire", "splash", "dust", "breach", "breached", "chirp")   # stink: peste con moscas (21-12-2026)   # fireworks/boom/zap + Cartoon.STREAMS
 LINES = ("speed", "focus")
-HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "mourning", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones", "quarter", "plu", "leaf", "shako", "sailor", "surgeon", "shower", "fire", "hard", "ninja", "sweatband", "halfcut", "pharaoh", "knight", "charro", "disguise", "backcap", "bikehelm", "bikehelm_red")   # = Cartoon.HATS   # = Cartoon.TAKES
+HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "mourning", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones", "quarter", "plu", "leaf", "shako", "sailor", "surgeon", "shower", "fire", "hard", "ninja", "sweatband", "halfcut", "pharaoh", "knight", "charro", "disguise", "backcap", "bikehelm", "bikehelm_red", "ranger", "ranger_off", "whistle")   # = Cartoon.HATS   # = Cartoon.TAKES
 RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big", "clothes_belt", "clothes_car", "car",
          "push_cart", "push_mower", "push_stroller", "push_barrow", "push_dolly", "push_bin")   # = Cartoon.RIDES; push_*: lo lleva delante, por el asa (Push.ts, 26-12-2026)
 SMASHES = ("vase", "tv", "cake", "plate", "piggy", "lamp")   # = Cartoon.SMASHES
@@ -1902,6 +1927,15 @@ def validate(ep: dict) -> list[str]:
         up = ep["exp"]["upgrade"]
         if ups != ([] if up == "none" else [up]):
             errs.append("exp.upgrade debe coincidir con la única mejora en upgrades para poder comparar resultados")
+    runs, run, last = [], 0.0, False   # planos mudos (2-1-2027): cuánto dura cada rato sin voz
+    for b in [x for sc in ep["scenes"] for x in ((sc.get("visual") or {}).get("beats") or []) if isinstance(x, dict)]:
+        m = b.get("mute") if isinstance(b.get("mute"), (int, float)) else 0
+        run = run + m if m else 0.0
+        runs.append(run); last = bool(m)
+    if last:
+        errs.append("mute: el último plano del vídeo no puede ser mudo (para que la imagen se quede, `end_hold`)")
+    if max(runs or [0]) > MUTE_RUN + 1e-6 or sum(float(b["mute"]) for sc in ep["scenes"] for b in ((sc.get("visual") or {}).get("beats") or []) if isinstance(b, dict) and isinstance(b.get("mute"), (int, float))) > MUTE_ALL + 1e-6:
+        errs.append(f"mute: como mucho {MUTE_RUN:g} s seguidos sin voz y {MUTE_ALL:g} en todo el vídeo")
     for i, sc in enumerate(ep["scenes"]):   # voz que actúa (acting.py)
         rings = bool(i and ((((ep["scenes"][i - 1].get("visual") or {}).get("beats")) or [{}])[-1] or {}).get("ping"))   # el silencio lo llena el móvil: suena, se lee y se abre
         if "pause_before" in sc and not (isinstance(sc["pause_before"], (int, float)) and 0 <= sc["pause_before"] <= (2.2 if rings else 0.8)):

@@ -45,7 +45,7 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
         for (a, b, _w), raw in zip(timed[idx:idx + c], words(s["narration"])):
             ws.append({"w": raw, "s": frame(a + lead), "e": max(frame(b + lead), frame(a + lead) + 2)})
         idx += c
-        vis = resolve_beats(s, ws, frames[i], fps, lead_on(ep))
+        vis = resolve_beats(s, ws, frames[i], fps, lead_on(ep), frames[i + 1])
         if ep.get("format") == "humor":
             for k, b in enumerate(vis.get("beats") or []):
                 if (i, k) in extra_whips:
@@ -237,9 +237,10 @@ def _sentence_start(ws: list[dict], j: int) -> int:
     return k
 
 
-def resolve_beats(scene: dict, ws: list[dict], start: int, fps: int, lead: bool = False) -> dict:
+def resolve_beats(scene: dict, ws: list[dict], start: int, fps: int, lead: bool = False, end: int | None = None) -> dict:
     """Escenas info: cada beat recibe `at` (s desde el inicio de la escena) = cuando la voz dice su palabra `on`. Con `lead`, el primer plano
-    de cada frase entra con la primera palabra de la frase; `"hit": true` en el beat lo deja en su palabra exacta (el remate que tiene que caer ahí)."""
+    de cada frase entra con la primera palabra de la frase; `"hit": true` en el beat lo deja en su palabra exacta (el remate que tiene que caer ahí).
+    Los planos mudos (`mute`, 2-1-2027) se cuentan hacia atrás desde el siguiente plano con palabra, o desde el corte a la otra escena (`end`): ese hueco lo ha abierto acting.plan."""
     v = scene["visual"]
     if v.get("kind") not in ("info", "inv"):
         return v
@@ -255,6 +256,15 @@ def resolve_beats(scene: dict, ws: list[dict], start: int, fps: int, lead: bool 
                     g.setdefault("look", "3d")
         if k == 0:
             b["at"] = 0.0; _marks(b, ws, 0, start, fps)
+            continue
+        if b.get("mute") and j is not None:
+            after = (ws[j]["s"] - start) / fps - 0.1 if j < len(ws) else ((end if end is not None else ws[-1]["e"]) - start) / fps
+            rest = 0.0
+            for x in v["beats"][k:]:
+                if not x.get("mute"):
+                    break
+                rest += float(x["mute"])
+            b["at"] = last = round(max(last + 0.4, after - rest), 3); b.pop("marks_at", None)
             continue
         if j is None or j >= len(ws):
             raise ValueError(f"escena {scene['id']}: beat {k} sin palabra '{b.get('on')}'")

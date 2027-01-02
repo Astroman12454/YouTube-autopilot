@@ -5,6 +5,7 @@ En el episodio:
 - escena `pace`: "fast" (×1,12: tensión, cuenta atrás) o "slow" (×0,9: desenlace, cifra final).
 - escena `reveal: true`: atajo = pause_before 0,45 + pace slow.
 - beat de infografía `pause` (0–0,8 s): silencio justo antes de la palabra `on` de ese beat.
+- beat `mute` (0,4–1,8 s): plano mudo, un gag que se ve sin que nadie hable (2-1-2027). Van uno detrás de otro entre dos frases y su tiempo se suma en silencio antes de la palabra que viene después.
 Los tiempos de cada palabra se recalculan, así subtítulos, titulares y efectos siguen sincronizados.
 """
 from __future__ import annotations
@@ -20,6 +21,7 @@ from .validate import beat_word_indices, words
 
 PACE = {"fast": 1.12, "slow": 0.9}
 MAX_PAUSE = 0.8
+QUIET_MAX = 5.8     # lo más que puede callar la voz entre dos frases: planos mudos seguidos (validate.MUTE_RUN) más su pausa
 PHONE_PAUSE = 2.2   # si lo que llena el silencio es el móvil (el beat de antes lleva `ping`: llega el mensaje, se lee y se abre el vídeo). Lo vigila validate (1-1-2027)
 # Respiración entre frases en el humor (Luis, 11-12-2026: «va demasiado seguido, no hay espacio entre frases»). Se SUMA al silencio
 # que deja `tighten` (0,12 s): punto ≈ 0,40 s, pregunta/exclamación ≈ 0,50 s, coma/dos puntos ≈ 0,22 s. La voz sigue rápida; solo respira.
@@ -44,6 +46,7 @@ def plan(ep: dict) -> list[tuple[int, float, float]]:
     gaps = {} if (humor and HUMOR_NATURAL) else (GAPS_HUMOR if humor else {})
     prev_tok = ""
     idx = 0
+    quiet = 0.0   # segundos de planos mudos acumulados hasta la siguiente palabra (también de una escena a la otra)
     for s in ep["scenes"]:
         toks = words(s["narration"])
         sp = PACE.get(s.get("pace") or ("slow" if s.get("reveal") else ""), 1.0)
@@ -56,12 +59,15 @@ def plan(ep: dict) -> list[tuple[int, float, float]]:
         reveal = bool(s.get("reveal"))
         pause = min(PHONE_PAUSE, float(s.get("pause_before", (0.3 if humor else 0.45) if reveal else 0.0)))   # humor: pausa de remate corta
         tempo = PACE.get(s.get("pace") or ("slow" if reveal else ""), 1.0)
-        out.append((idx, pause, tempo))
+        out.append((idx, pause + quiet, tempo)); quiet = 0.0
         v = s.get("visual") or {}
         if v.get("kind") in ("info", "inv"):
             for b, j in zip(v.get("beats") or [], beat_word_indices(s["narration"], v.get("beats") or [])):
-                if b.get("pause") and j:
-                    out.append((idx + j, min(MAX_PAUSE, float(b["pause"])), tempo))
+                if b.get("mute"):
+                    quiet += float(b["mute"]); continue
+                if (b.get("pause") or quiet) and j:
+                    out.append((idx + j, min(MAX_PAUSE, float(b.get("pause") or 0)) + quiet, tempo))
+                quiet = 0.0
         idx += n
     if humor and HUMOR_NATURAL:   # sin cambios de tempo por escena y sin empalmes que no metan una pausa
         out = [(i, p, 1.0) for i, p, _ in out if p > 0]
@@ -69,7 +75,7 @@ def plan(ep: dict) -> list[tuple[int, float, float]]:
     for i, p, t in out:
         q = best.get(i)
         best[i] = (max(p, q[0]) if q else p, t if not q or p >= q[0] else q[1])
-    return sorted((i, min(PHONE_PAUSE, p), t) for i, (p, t) in best.items())
+    return sorted((i, min(QUIET_MAX, p), t) for i, (p, t) in best.items())
 
 
 def needed(ep: dict) -> bool:

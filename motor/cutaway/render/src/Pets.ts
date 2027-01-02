@@ -23,9 +23,16 @@ const mix = (a: St, b: St, k: number): St => { const o = {} as Record<string, un
 
 export const PET_STRIDE = { run: 1.25, walk: 0.62 };   // metros por ciclo del perro (el gato, según su tamaño)
 
+/** CHALECO DE PERRO DE RESCATE (2-1-2027): rojo, con sus letras a los dos lados y las cinchas. Va cosido al lomo, así que se mueve con él (`outfit: {kind: "rescue", text}`). */
+export function rescueVest(k: O, root: THREE.Object3D, text = "SEARCH") {
+  const sp = root.userData.spine as THREE.Object3D | undefined; if (!sp) return; const g = k.group(0.0, 0.075, 0, sp), R = 0.2, L = 0.36, C = 0xd8303a; const a = k.mesh(new THREE.CylinderGeometry(R, R, L, 34, 1, true, -1.95, 3.9), C, 0, 0, 0, 0.012, g); a.rotation.set(0, 0, Math.PI / 2); a.rotateY(Math.PI); (a.material as THREE.Material).side = THREE.DoubleSide;
+  [-1, 1].forEach((d) => { const b = k.mesh(new THREE.TorusGeometry(R + 0.004, 0.014, 8, 40), 0x8a1a24, d * L * 0.48, 0, 0, 0.004, g); b.rotation.y = Math.PI / 2; }); k.box(0.16, 0.035, 0.05, 0x8a1a24, 0, R + 0.012, 0, 0.014, g);
+  const cv = document.createElement("canvas"); cv.width = 512; cv.height = 150; const c = cv.getContext("2d")!; c.fillStyle = "#ffffff"; c.beginPath(); c.roundRect(6, 6, 500, 138, 26); c.fill(); c.fillStyle = "#1b1e28"; c.font = "900 100px Montserrat, Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(text, 256, 80, 440); const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
+  [-1, 1].forEach((d) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.088), new THREE.MeshBasicMaterial({ map, toneMapped: false, transparent: true })); m.position.set(0, 0.0, d * (R + 0.006)); m.rotation.y = d > 0 ? 0 : Math.PI; m.userData.noInk = true; m.renderOrder = 2; g.add(m); });
+}
 export function buildPet(k: O, sp: PetSpec, who: string, T: (c: number) => THREE.Material, OUT: (w: number) => THREE.Material) {
   const dog = who !== "cat", root = k.group(0, 0, 0) as THREE.Group; root.userData.air = true;
-  const body = k.group(0, 0, 0, root) as THREE.Group, spine = k.group(0, HIP, 0, body) as THREE.Group, L = sp.len, X4 = L * 0.42;
+  const body = k.group(0, 0, 0, root) as THREE.Group, spine = (root.userData.spine = k.group(0, HIP, 0, body)) as THREE.Group, L = sp.len, X4 = L * 0.42;
   const trunk = new THREE.Mesh(new THREE.CapsuleGeometry(0.165, L, 6, 16), T(sp.fur)); trunk.rotation.z = Math.PI / 2; trunk.position.y = 0.07; trunk.castShadow = true;
   trunk.add(new THREE.Mesh(trunk.geometry, OUT(0.03))); spine.add(trunk);
   const chest = k.ball(dog ? 0.185 : 0.16, sp.fur, X4 * 0.9, 0.07, 0, spine), rump = k.ball(dog ? 0.172 : 0.165, sp.fur, -X4 * 1.02, 0.075, 0, spine);
