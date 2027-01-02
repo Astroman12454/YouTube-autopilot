@@ -1,63 +1,29 @@
 {
  "camera": {
-  "frames": 1842,
-  "still_pct": 6.5,
+  "frames": 175,
+  "still_pct": 27.2,
   "longest_still_s": 1.57,
   "longest_still_at": 1795,
   "jumps": [],
   "rolls": [],
   "lens": [],
-  "median_px": 0.63
+  "median_px": 0.6
  },
  "bodies": [],
- "faces": [
-  [
-   681,
-   11,
-   "hero#11",
-   "cortada"
-  ]
- ],
+ "faces": [],
  "pops": [],
  "unseen": [],
- "texts": [
-  [
-   1470,
-   "12 DOWNTOWN",
-   10,
-   1.0
-  ]
- ],
+ "texts": [],
  "veils": [],
- "arms": [
-  [
-   690,
-   1,
-   "hero",
-   "izquierdo",
-   "cabeza",
-   4.2
-  ]
- ],
+ "arms": [],
  "held": [],
  "sunk": [],
  "waists": [],
  "masked": [],
  "loose": {
-  "air": [
-   [
-    1392,
-    "folk:3",
-    "plead",
-    0.412
-   ]
-  ],
+  "air": [],
   "hold": [],
   "flick": []
  },
- "warnings": [
-  "ensayo: folk:3 flota a 41 cm del suelo en 46.4 s «And he loves»",
-  "ensayo: hero#11, con la cara cortada 0.4 s desde 22.7 s «Big rocks»",
-  "ensayo: el letrero «12 DOWNTOWN» se corta por el borde (10 %) en 49.0 s «So he gets»"
- ]
+ "warnings": []
 }
