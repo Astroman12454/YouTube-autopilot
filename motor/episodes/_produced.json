@@ -3414,6 +3414,32 @@
       "note": "Producción automática (GitHub) 13:00. QA superado (67.03 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2027-01-04-milk-run-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53270945284,
+      "render": {
+        "qa": "passed",
+        "duration_s": 61.9,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 66.7
+      },
+      "scheduled_at": "2027-01-04T15:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram"
+        ],
+        "youtube_via": null,
+        "due_at": "2027-01-04T13:57:50.000Z",
+        "publish_run": 53270945284
+      },
+      "note": "Producción automática (GitHub) 15:00. QA superado (61.9 s, -14.2 LUFS); redes: instagram ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ]
 }
