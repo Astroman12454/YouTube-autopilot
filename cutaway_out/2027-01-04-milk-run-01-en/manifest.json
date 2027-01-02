@@ -1,0 +1,143 @@
+{
+  "episode_id": "2027-01-04-milk-run-01-en",
+  "title": "You're Cooked On Zaza And Your Mom Needs Milk",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.983,
+  "duration_s": 61.9,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 4.23
+    },
+    {
+      "id": "s02",
+      "start_s": 4.23,
+      "seconds": 4.53
+    },
+    {
+      "id": "s03",
+      "start_s": 8.77,
+      "seconds": 5.83
+    },
+    {
+      "id": "s04",
+      "start_s": 14.6,
+      "seconds": 4.93
+    },
+    {
+      "id": "s05",
+      "start_s": 19.53,
+      "seconds": 3.0
+    },
+    {
+      "id": "s06",
+      "start_s": 22.53,
+      "seconds": 2.7
+    },
+    {
+      "id": "s07",
+      "start_s": 25.23,
+      "seconds": 3.8
+    },
+    {
+      "id": "s08",
+      "start_s": 29.03,
+      "seconds": 3.7
+    },
+    {
+      "id": "s09",
+      "start_s": 32.73,
+      "seconds": 4.33
+    },
+    {
+      "id": "s10",
+      "start_s": 37.07,
+      "seconds": 3.9
+    },
+    {
+      "id": "s11",
+      "start_s": 40.97,
+      "seconds": 2.73
+    },
+    {
+      "id": "s12",
+      "start_s": 43.7,
+      "seconds": 3.27
+    },
+    {
+      "id": "s13",
+      "start_s": 46.97,
+      "seconds": 5.3
+    },
+    {
+      "id": "s14",
+      "start_s": 52.27,
+      "seconds": 2.8
+    },
+    {
+      "id": "s15",
+      "start_s": 55.07,
+      "seconds": 1.4
+    },
+    {
+      "id": "s16",
+      "start_s": 56.47,
+      "seconds": 5.43
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 19 (objetivo <= 12)",
+      "color: claridad 85 (bien: 20–84) de 57.0 a 58.0 s",
+      "color: color 10 (bien: 12–99) de 44.0 a 45.0 s",
+      "color: sombras grises de 48.0 a 49.0 s",
+      "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 0.3 s «You're cooked»",
+      "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 3.0 s «Honey, can»",
+      "ensayo: hero#11, con la cara cortada 0.4 s desde 8.4 s «You're not»"
+    ],
+    "motion": {
+      "any_moving_pct": 93.2,
+      "local_moving_pct": 93.2,
+      "dead_pct": 6.8,
+      "longest_dead_s": 0.33,
+      "moving_area_pct": 20.0,
+      "composition_change_s": 1.55,
+      "hard_cuts": 19
+    },
+    "color": {
+      "claridad": 58.6,
+      "contraste": 21.2,
+      "negro %": 2.3,
+      "quemado %": 0.1,
+      "color": 25.2,
+      "sombra": 11.8
+    },
+    "duration_s": 61.9,
+    "lufs": -14.2,
+    "size_mb": 47.9,
+    "flashes": [],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 70,
+    "draw_s": 61.9,
+    "keep_s": 0.0
+  },
+  "commit": "fbf26665ef2ef43e7ebbf56b7d45688611ca3b7b",
+  "audio_sync": {
+    "cuts": 15,
+    "on_beat_pct": 66.7,
+    "median_offset_ms": 64
+  }
+}

@@ -1,0 +1,83 @@
+{
+ "camera": {
+  "frames": 1857,
+  "still_pct": 8.8,
+  "longest_still_s": 2.0,
+  "longest_still_at": 1508,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.66
+ },
+ "bodies": [],
+ "faces": [
+  [
+   252,
+   11,
+   "hero#11",
+   "cortada"
+  ],
+  [
+   676,
+   37,
+   "folk:5#13",
+   "fuera"
+  ],
+  [
+   810,
+   24,
+   "grandma#11",
+   "fuera"
+  ],
+  [
+   1595,
+   22,
+   "folk:5#13",
+   "fuera"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "waists": [],
+ "masked": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    8,
+    "cuadro",
+    "cuadro",
+    2
+   ],
+   [
+    90,
+    "cuadro",
+    "cuadro",
+    5
+   ],
+   [
+    135,
+    "cuadro",
+    "cuadro",
+    2
+   ],
+   [
+    1660,
+    "cuadro",
+    "cuadro",
+    5
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 0.3 s «You're cooked»",
+  "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 3.0 s «Honey, can»",
+  "ensayo: hero#11, con la cara cortada 0.4 s desde 8.4 s «You're not»"
+ ]
+}
