@@ -1,0 +1,84 @@
+{
+ "camera": {
+  "frames": 2051,
+  "still_pct": 3.2,
+  "longest_still_s": 0.7,
+  "longest_still_at": 76,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.66
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   66,
+   1,
+   "hero",
+   "izquierdo",
+   "cabeza",
+   5.3
+  ],
+  [
+   87,
+   3,
+   "girlfriend",
+   "derecho",
+   "otro",
+   4.3
+  ]
+ ],
+ "held": [
+  [
+   90,
+   1,
+   "girlfriend",
+   "baseball_bat",
+   "la cabeza de hero",
+   4.9
+  ]
+ ],
+ "sunk": [],
+ "waists": [
+  [
+   285,
+   3,
+   "hero"
+  ],
+  [
+   330,
+   4,
+   "hero"
+  ],
+  [
+   615,
+   2,
+   "hero"
+  ]
+ ],
+ "masked": [],
+ "loose": {
+  "air": [
+   [
+    192,
+    "hero",
+    "work",
+    0.223
+   ]
+  ],
+  "hold": [],
+  "flick": []
+ },
+ "warnings": [
+  "ensayo: a girlfriend se le mete el brazo derecho en el cuerpo del de al lado (4 cm) en 2.9 s «Your crazy»",
+  "ensayo: a hero se le ve la cintura cortada, sin piernas, en 9.5 s «You put a roof»: quítale el \"legs\": false y siéntalo",
+  "ensayo: a hero se le ve la cintura cortada, sin piernas, en 11.0 s «You put grass»: quítale el \"legs\": false y siéntalo",
+  "ensayo: a hero se le ve la cintura cortada, sin piernas, en 20.5 s «Then it rains»: quítale el \"legs\": false y siéntalo",
+  "ensayo: hero flota a 22 cm del suelo en 6.4 s «So you dig»"
+ ]
+}
