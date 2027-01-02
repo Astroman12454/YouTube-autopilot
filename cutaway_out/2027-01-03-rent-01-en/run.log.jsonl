@@ -1,15 +1,15 @@
-{"ts": "2027-01-01T20:47:15", "event": "episode_valid", "episode": "2027-01-03-rent-01-en", "scenes": 15, "words": 169}
-{"ts": "2027-01-01T20:47:15", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
-{"ts": "2027-01-01T20:47:15", "event": "voice_pauses", "before_s": 78.12, "after_s": 60.95, "removed_s": 17.17, "longest_gap_s": 0.46}
-{"ts": "2027-01-01T20:47:15", "event": "voice_paced", "raw_s": 78.12, "tight_s": 60.95, "tempo": 1.028, "wps": 2.85}
-{"ts": "2027-01-01T20:47:28", "event": "subtitles_forced", "match": 0.994, "words": 169}
-{"ts": "2027-01-01T20:47:28", "event": "photos", "available": 0, "requested": 0}
-{"ts": "2027-01-01T20:47:28", "event": "timeline", "method": "forced", "duration_s": 61.87, "cuts": [4.6, 7.9, 13.6, 18.97, 23.53, 26.0, 31.1, 36.27, 41.6, 45.0, 49.0, 52.2, 54.13, 56.97]}
-{"ts": "2027-01-01T20:47:29", "event": "mouth", "shapes": 14, "accents": 56}
-{"ts": "2027-01-01T20:47:31", "event": "comedy_music", "ok": true, "tunes": [[0.0, "duelo"]], "stings": [[61.11666666666667, "boton"]]}
-{"ts": "2027-01-01T20:47:36", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
-{"ts": "2027-01-01T20:47:38", "event": "takes_plan", "pieces": 68, "draw_s": 6.2, "keep_s": 55.6, "look_s": 0.0, "draw": ["s01.2-1", "s01.2-2", "s01.2-3", "s04.1-1", "s04.1-2", "s13.1-1", "s13.1-2"]}
-{"ts": "2027-01-01T20:56:08", "event": "takes_joined", "pieces": 68, "draw_s": 6.2, "keep_s": 55.6, "look_s": 0.0, "draw": ["s01.2-1", "s01.2-2", "s01.2-3", "s04.1-1", "s04.1-2", "s13.1-1", "s13.1-2"], "lost": [], "seconds": 15.3}
-{"ts": "2027-01-01T20:56:33", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 168, "covered": 9, "worst_db": -4.5, "now_db": 4.3}, "far": [], "echo": ["small"], "effects": {"n": 54, "buried": 5, "lost": [19.47, 20.85, 36.28]}}
-{"ts": "2027-01-01T20:57:07", "event": "rehearsal", "seconds": 74.5, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 2.7}
-{"ts": "2027-01-01T20:58:28", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 16 (objetivo <= 12)", "color: contraste 7 (bien: 9–99) de 37.5 a 40.0 s", "color: color 8 (bien: 12–99) de 37.5 a 43.0 s", "color: sombras grises de 37.5 a 40.0 s", "ensayo: a boss se le mete el brazo izquierdo en las piernas (8 cm) en 13.6 s «So you»", "ensayo: a boss se le mete el brazo izquierdo en el cuerpo (6 cm) en 13.6 s «So you»"], "motion": {"any_moving_pct": 96.7, "local_moving_pct": 95.8, "dead_pct": 3.3, "longest_dead_s": 0.23, "moving_area_pct": 25.8, "composition_change_s": 1.82, "hard_cuts": 16}, "color": {"claridad": 60.1, "contraste": 22.1, "negro %": 1.5, "quemado %": 0.8, "color": 23.7, "sombra": 12.0}, "duration_s": 61.87, "lufs": -14.0, "size_mb": 52.2, "flashes": [], "redrawn": []}
+{"ts": "2027-01-02T09:59:40", "event": "episode_valid", "episode": "2027-01-03-rent-01-en", "scenes": 15, "words": 169}
+{"ts": "2027-01-02T09:59:40", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2027-01-02T09:59:40", "event": "voice_pauses", "before_s": 78.12, "after_s": 60.95, "removed_s": 17.17, "longest_gap_s": 0.46}
+{"ts": "2027-01-02T09:59:40", "event": "voice_paced", "raw_s": 78.12, "tight_s": 60.95, "tempo": 1.028, "wps": 2.85}
+{"ts": "2027-01-02T09:59:51", "event": "subtitles_forced", "match": 0.994, "words": 169}
+{"ts": "2027-01-02T09:59:51", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2027-01-02T09:59:51", "event": "timeline", "method": "forced", "duration_s": 61.87, "cuts": [4.6, 7.9, 13.6, 18.97, 23.53, 26.0, 31.1, 36.27, 41.6, 45.0, 49.0, 52.2, 54.13, 56.97]}
+{"ts": "2027-01-02T09:59:52", "event": "mouth", "shapes": 14, "accents": 56}
+{"ts": "2027-01-02T09:59:55", "event": "comedy_music", "ok": true, "tunes": [[0.0, "duelo"]], "stings": [[61.11666666666667, "boton"]]}
+{"ts": "2027-01-02T09:59:58", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2027-01-02T10:00:00", "event": "takes_plan", "pieces": 68, "draw_s": 5.2, "keep_s": 56.7, "look_s": 0.0, "draw": ["s08.1-1", "s08.1-2", "s08.2", "s08.3-1", "s08.3-2"]}
+{"ts": "2027-01-02T10:07:55", "event": "takes_joined", "pieces": 68, "draw_s": 5.2, "keep_s": 56.7, "look_s": 0.0, "draw": ["s08.1-1", "s08.1-2", "s08.2", "s08.3-1", "s08.3-2"], "lost": [], "seconds": 16.5}
+{"ts": "2027-01-02T10:08:39", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 168, "covered": 9, "worst_db": -4.5, "now_db": 4.3}, "far": [], "echo": ["small"], "effects": {"n": 54, "buried": 5, "lost": [19.47, 20.85, 36.28]}}
+{"ts": "2027-01-02T10:08:42", "event": "rehearsal", "seconds": 64.0, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 0.0}
+{"ts": "2027-01-02T10:10:45", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 16 (objetivo <= 12)", "color: contraste 7 (bien: 9–99) de 37.5 a 40.0 s", "color: color 8 (bien: 12–99) de 37.5 a 43.0 s", "color: sombras grises de 37.5 a 40.0 s", "ensayo: a folk:8 se le ve la cintura cortada, sin piernas, en 33.5 s «nine tenants»: quítale el \"legs\": false y siéntalo", "ensayo: a folk:9 se le ve la cintura cortada, sin piernas, en 33.5 s «nine tenants»: quítale el \"legs\": false y siéntalo", "ensayo: a folk:13 se le ve la cintura cortada, sin piernas, en 34.0 s «nine tenants»: quítale el \"legs\": false y siéntalo"], "motion": {"any_moving_pct": 96.7, "local_moving_pct": 95.8, "dead_pct": 3.3, "longest_dead_s": 0.23, "moving_area_pct": 25.8, "composition_change_s": 1.82, "hard_cuts": 16}, "color": {"claridad": 60.1, "contraste": 22.1, "negro %": 1.5, "quemado %": 0.8, "color": 23.7, "sombra": 12.0}, "duration_s": 61.87, "lufs": -14.0, "size_mb": 52.3, "flashes": [], "redrawn": []}

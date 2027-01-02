@@ -1,13 +1,13 @@
 {
  "camera": {
-  "frames": 187,
-  "still_pct": 2.7,
-  "longest_still_s": 0.17,
-  "longest_still_at": 133,
+  "frames": 155,
+  "still_pct": 0.0,
+  "longest_still_s": 0.0,
+  "longest_still_at": 0,
   "jumps": [],
   "rolls": [],
   "lens": [],
-  "median_px": 2.2
+  "median_px": 3.87
  },
  "bodies": [],
  "faces": [],
@@ -15,43 +15,31 @@
  "unseen": [],
  "texts": [],
  "veils": [],
- "arms": [
-  [
-   99,
-   1,
-   "boss",
-   "derecho",
-   "cabeza",
-   9.1
-  ],
-  [
-   408,
-   2,
-   "boss",
-   "izquierdo",
-   "piernas",
-   7.5
-  ],
-  [
-   408,
-   2,
-   "boss",
-   "izquierdo",
-   "tronco",
-   5.8
-  ],
-  [
-   1605,
-   1,
-   "hero",
-   "derecho",
-   "cabeza",
-   3.3
-  ]
- ],
+ "arms": [],
  "held": [],
  "sunk": [],
- "waists": [],
+ "waists": [
+  [
+   1005,
+   3,
+   "folk:8"
+  ],
+  [
+   1005,
+   3,
+   "folk:9"
+  ],
+  [
+   1020,
+   2,
+   "folk:13"
+  ],
+  [
+   1020,
+   2,
+   "folk:14"
+  ]
+ ],
  "masked": [],
  "loose": {
   "air": [],
@@ -59,7 +47,8 @@
   "flick": []
  },
  "warnings": [
-  "ensayo: a boss se le mete el brazo izquierdo en las piernas (8 cm) en 13.6 s «So you»",
-  "ensayo: a boss se le mete el brazo izquierdo en el cuerpo (6 cm) en 13.6 s «So you»"
+  "ensayo: a folk:8 se le ve la cintura cortada, sin piernas, en 33.5 s «nine tenants»: quítale el \"legs\": false y siéntalo",
+  "ensayo: a folk:9 se le ve la cintura cortada, sin piernas, en 33.5 s «nine tenants»: quítale el \"legs\": false y siéntalo",
+  "ensayo: a folk:13 se le ve la cintura cortada, sin piernas, en 34.0 s «nine tenants»: quítale el \"legs\": false y siéntalo"
  ]
 }

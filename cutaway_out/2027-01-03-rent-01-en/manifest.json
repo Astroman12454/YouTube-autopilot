@@ -97,8 +97,9 @@
       "color: contraste 7 (bien: 9–99) de 37.5 a 40.0 s",
       "color: color 8 (bien: 12–99) de 37.5 a 43.0 s",
       "color: sombras grises de 37.5 a 40.0 s",
-      "ensayo: a boss se le mete el brazo izquierdo en las piernas (8 cm) en 13.6 s «So you»",
-      "ensayo: a boss se le mete el brazo izquierdo en el cuerpo (6 cm) en 13.6 s «So you»"
+      "ensayo: a folk:8 se le ve la cintura cortada, sin piernas, en 33.5 s «nine tenants»: quítale el \"legs\": false y siéntalo",
+      "ensayo: a folk:9 se le ve la cintura cortada, sin piernas, en 33.5 s «nine tenants»: quítale el \"legs\": false y siéntalo",
+      "ensayo: a folk:13 se le ve la cintura cortada, sin piernas, en 34.0 s «nine tenants»: quítale el \"legs\": false y siéntalo"
     ],
     "motion": {
       "any_moving_pct": 96.7,
@@ -119,16 +120,16 @@
     },
     "duration_s": 61.87,
     "lufs": -14.0,
-    "size_mb": 52.2,
+    "size_mb": 52.3,
     "flashes": [],
     "redrawn": []
   },
   "takes": {
     "pieces": 68,
-    "draw_s": 6.2,
-    "keep_s": 55.6
+    "draw_s": 5.2,
+    "keep_s": 56.7
   },
-  "commit": "b64f05e04491d235a02916f0b6ed10d36833256a",
+  "commit": "dd6b1365ebe2cf1a2f770f8ac99b77aa7b7d7059",
   "audio_sync": {
     "cuts": 14,
     "on_beat_pct": 64.3,
