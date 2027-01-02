@@ -3282,6 +3282,32 @@
         "publish_run": 53196304862
       },
       "note": "Producción automática (GitHub) 23:00. QA superado (70.07 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2027-01-03-schoolbus-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53270635767,
+      "render": {
+        "qa": "passed",
+        "duration_s": 61.4,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 61.5
+      },
+      "scheduled_at": "2027-01-03T15:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram"
+        ],
+        "youtube_via": null,
+        "due_at": "2027-01-03T13:58:08.000Z",
+        "publish_run": 53270635767
+      },
+      "note": "Producción automática (GitHub) 15:00. QA superado (61.4 s, -14.1 LUFS); redes: instagram ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ]
 }
