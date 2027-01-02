@@ -3140,7 +3140,7 @@
       "id": "2027-01-02-tiny-purse-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 53174013048,
       "render": {
         "qa": "passed",
@@ -3156,7 +3156,14 @@
         ],
         "youtube_via": null,
         "due_at": "2027-01-02T13:57:57.000Z",
-        "publish_run": 53174013048
+        "publish_run": 53174013048,
+        "status_check": {
+          "instagram": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhsN0vHhTKU/"
+        }
       },
       "note": "Producción automática (GitHub) 15:00. QA superado (43.87 s, -14.3 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
