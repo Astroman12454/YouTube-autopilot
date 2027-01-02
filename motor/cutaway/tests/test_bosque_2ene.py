@@ -99,3 +99,25 @@ def test_the_episode_has_its_shots():
         pytest.skip("solo en el canal de Earl")
     ep = json.loads(f.read_text(encoding="utf-8")); beats = [b for s in ep["scenes"] for b in s["visual"]["beats"]]
     assert sum("mute" in b for b in beats) >= 6 and len(beats) > 70 and not ep.get("prueba")
+
+
+def test_extreme_close_up_never_loses_an_eye():
+    """A un metro de la cara de quien se balancea (fumado, borracho), la cámara va con sus ojos: con unas voces salían los dos y con otras, uno."""
+    kit = (SRC / "KitSets.ts").read_text(encoding="utf-8"); i = kit.index("if (o.face && k.s)"); body = kit[i:i + 1400]
+    assert "userData.face.eyes" in body and "f.position.x +=" in body
+    sets = {p["name"]: p for p in json.loads((SRC / "kit_places.json").read_text(encoding="utf-8"))["places"]}; bad = []
+    for name, p in sets.items():
+        if not name.startswith("vd"):
+            continue
+        cam = next((w for w in p["props"] if w[0] == "plano"), None); o = (cam[4] if len(cam) > 4 else {}) if cam else {}
+        if not cam or o.get("d", 6) >= 1.3 or not 1.15 < o.get("y", 1.1) < 1.45:
+            continue
+        sways = [w for w in p["props"] if w[0] == "actor" and len(w) > 4 and w[4].get("state") in ("stoned", "drunk")]
+        if sways and not o.get("face"):
+            bad.append(name)
+    assert not bad, bad
+
+
+def test_the_sock_lies_like_a_body():
+    src = (SRC / "Pieces46.ts").read_text(encoding="utf-8"); i = src.index("export function sockCasket")
+    assert re.search(r"sock\(k, k\.group\([^)]*\), o\.s \?\? 0\.95, true\)", src[i:i + 2600])
