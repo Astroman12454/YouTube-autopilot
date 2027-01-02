@@ -1,0 +1,45 @@
+{
+ "date": "2027-01-02",
+ "trends": [
+  "al roker",
+  "football games today on tv",
+  "giants sign carson wentz",
+  "byu fans peach bowl behavior",
+  "mateo pellegrino",
+  "al wasl vs al nasr",
+  "nicolás maduro",
+  "brest vs marseille",
+  "jags game today",
+  "pokemon winds waves"
+ ],
+ "ideas": [
+  {
+   "title": "What if your local pro football team signed you off waivers?",
+   "premise": "What if a desperate sports franchise accidentally signed Rocco to play starting quarterback for the weekend?",
+   "cold_open": "Wait, why am I wearing a helmet?!",
+   "beats": [
+    "Rocco receives an accidental roster claim notice and gets thrust into a professional stadium locker room.",
+    "During warmups, Rocco's weak throw hits the team mascot in the face, making the stadium crowd instantly cheer for him.",
+    "During the actual game, Rocco spends the entire first quarter hiding inside an oversized water cooler to dodge 300-pound defenders.",
+    "He gets traded mid-game to a visiting high school marching band in exchange for a half-eaten pretzel.",
+    "Rocco ends up winning a prestige music award for playing the triangle during the halftime show."
+   ],
+   "trend": "giants sign carson wentz",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "What if video game leaks controlled your daily routine?",
+   "premise": "What if a leaked 3-second teaser for a game releasing in three years caused Rocco to completely abandon real life?",
+   "cold_open": "The pixels leaked, reality is officially canceled!",
+   "beats": [
+    "Rocco sees low-quality leaked gameplay online for a 2027 game and quits his day job to analyze the pixels frame-by-frame.",
+    "He fills his living room with salt water and plastic palm trees to immerse himself in the leaked ocean theme.",
+    "When his landlord shows up for rent, Rocco mistakes him for an unannounced boss battle and challenges him to turn-based combat.",
+    "The landlord accepts the challenge, calls a team of real estate lawyers, and takes Rocco to court styled like a stadium match.",
+    "Rocco loses the trial and is sentenced to work full-time as a neon orange traffic cone for city road construction."
+   ],
+   "trend": "pokemon winds waves",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  }
+ ]
+}
