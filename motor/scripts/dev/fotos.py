@@ -17,12 +17,15 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("episode"); ap.add_argument("--planos", default="all"); ap.add_argument("--out", default=None); ap.add_argument("--cols", type=int, default=9); ap.add_argument("--ancho", type=int, default=256)
     a = ap.parse_args(); src = Path(a.episode).resolve(); out = Path(a.out).resolve() if a.out else ROOT / "out" / "fotos" / src.stem / "hoja.jpg"; d = out.parent; (d / "s").mkdir(parents=True, exist_ok=True)
-    from cutaway.engine import dialogue, preview, review, run, timeline
+    from cutaway.engine import acting, dialogue, preview, review, run, timeline
     from cutaway.engine.validate import words
     ep = json.loads(src.read_text(encoding="utf-8")); wav, tm = src.parent / "voz" / f"{src.stem}.wav", src.parent / "voz" / f"{src.stem}.words.json"
     if wav.exists() and tm.exists() and json.loads(tm.read_text(encoding="utf-8")).get("key") == run.voice_key(ep):
         import animatica
-        _, tw = animatica.paced(dialogue.read(wav), [(float(x), float(y), str(w)) for x, y, w in json.loads(tm.read_text(encoding="utf-8"))["words"]], d); tw = [(s, e, w) for (s, e, _), w in zip(tw, words(run.narration_text(ep)))]
+        _, tw = animatica.paced(dialogue.read(wav), [(float(x), float(y), str(w)) for x, y, w in json.loads(tm.read_text(encoding="utf-8"))["words"]], d)
+        if acting.needed(ep):   # los huecos de los planos mudos y de las pausas los abre acting, como en el render: sin esto el vídeo del bosque no dejaba ni hacer las fotos («fuera de escena», 2-1-2027)
+            tw = acting.perform(ep, d / "voz_ritmo.wav", tw, d / "voz_actuada.wav")[1]
+        tw = [(s, e, w) for (s, e, _), w in zip(tw, words(run.narration_text(ep)))]
         timeline.spoken = lambda *_a, **_k: tw; print(f"voz grabada: {tw[-1][1]:.1f} s")
     review.run = lambda *_a, **_k: {"errors": [], "warnings": [], "frames": 0}; preview.main([str(src), "--out", str(d)])
     sc = json.loads((d / "props.json").read_text(encoding="utf-8"))["scenes"]; pick, frames, names = [], [], []

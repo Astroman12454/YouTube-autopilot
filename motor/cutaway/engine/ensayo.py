@@ -243,8 +243,8 @@ AIR_EVERY = 12         # cada cuántos fotogramas se mira si algo flota (= Ensay
 
 def loose(rows: list[dict]) -> dict:
     """Lo que no toca lo que debería (29-12-2026): cuerpos en el aire con los pies a la vista, manos que no llegan a lo que llevan y dos superficies en el mismo sitio, que parpadean. (fotograma, quién, qué, medida)."""
-    out: dict[str, list] = {"air": [], "hold": [], "flick": []}
-    for kind, least in (("air", 2), ("hold", 2), ("flick", 1)):
+    out: dict[str, list] = {"air": [], "hold": [], "flick": [], "poke": []}   # poke: la mano que asoma por la chapa de un coche o por una pared (2-1-2027)
+    for kind, least in (("air", 2), ("hold", 2), ("flick", 1), ("poke", 2)):
         acc: dict[tuple, list] = {}
         for r in rows:
             for a, b, v in r.get(kind) or []:
@@ -279,6 +279,8 @@ def waists(rows: list[dict]) -> list[tuple[int, int, str]]:
     for r in rows:
         for who in r.get("cortados") or []:
             acc.setdefault(f"{who}|{r['id'].split('|')[0]}", [r["f"], 0])[1] += 1
+        for who in r.get("antes") or []:   # nada más entrar el plano, con una vez basta: el coche en el que va todavía no ha llegado (2-1-2027)
+            q = acc.setdefault(f"{who}|{r['id'].split('|')[0]}", [r["f"], 0]); q[1] += 2
     return sorted((f, n, k.split("|")[0]) for k, (f, n) in acc.items() if n > 1)
 
 
@@ -315,6 +317,7 @@ def warnings(props: dict, r: dict) -> list[str]:
     L = r.get("loose") or {}
     out += [f"ensayo: {who} flota a {100 * v:.0f} cm del suelo en {f / FPS:.1f} s{say(f)}" for f, who, _, v in L.get("air", [])[:3]]
     out += [f"ensayo: a {who} no le llega la mano a {what} ({100 * v:.0f} cm) en {f / FPS:.1f} s{say(f)}" for f, who, what, v in L.get("hold", [])[:3]]
+    out += [f"ensayo: una mano de {who} sale por {what} ({100 * v:.0f} cm) en {f / FPS:.1f} s{say(f)}" for f, who, what, v in L.get("poke", [])[:3]]
     out += [f"ensayo: {a} y {b} están en el mismo sitio y pueden parpadear en {f / FPS:.1f} s{say(f)}" for f, a, b, v in L.get("flick", [])[:2] if v >= 2]
     out += [f"ensayo: {who}, con la cara {w} {n / FPS:.1f} s desde {f / FPS:.1f} s{say(f)}" for f, n, who, w in r["faces"][:3] if w == "cortada"]
     out += [f"ensayo: «{w}» le tapa la boca {'al protagonista' if him else 'a alguien'} {n / FPS:.1f} s, desde {f / FPS:.1f} s{say(f)}" for f, n, _, w, him in sorted(r.get("veils", []), key=lambda q: -q[1])[:3]]
@@ -375,7 +378,7 @@ def main(argv=None) -> int:
     print(f"SE NOMBRA Y NO SE VE · {len(r['unseen'])}")
     for f, k, t, v, _ in r["unseen"]:
         print(f"  {f / FPS:.1f} s ({f}) {k}: {v:.2f} «{t}»")
-    for k, name in (("air", "EN EL AIRE"), ("hold", "MANOS QUE NO LLEGAN"), ("flick", "PUEDE PARPADEAR")):
+    for k, name in (("air", "EN EL AIRE"), ("hold", "MANOS QUE NO LLEGAN"), ("poke", "MANOS QUE ASOMAN"), ("flick", "PUEDE PARPADEAR")):
         print(f"{name} · {len(r['loose'][k])}")
         for f, a, b, v in r["loose"][k]:
             print(f"  {f / FPS:.1f} s ({f}) {a} · {b}: {v} {say(f)}")

@@ -36,14 +36,25 @@ export function unheld(who: Who[]): [string, string, number][] | undefined {
   return out.length ? out : undefined;
 }
 
+const nameOf = (o: THREE.Object3D) => { for (let q: THREE.Object3D | null = o; q; q = q.parent) { const s = q.userData.pieza ?? q.userData.kind ?? q.userData.propName ?? (q.name || undefined); if (s) return String(s); } return (o as THREE.Mesh).geometry.type.replace("Geometry", ""); };
+/** MANO QUE ASOMA POR DONDE NO PUEDE (2-1-2027: riéndose dentro del autobús, la mano de Rocco salía por la chapa durante el último segundo del vídeo, y en las hojas de planos no se veía): entre su codo y su mano hay una superficie de
+ *  otra cosa, la mano se ve y el codo no. [quién, por dónde, metros que asoma]. */
+export function pokes(scene: THREE.Object3D, who: Who[], all: THREE.Object3D[], c: THREE.PerspectiveCamera): [string, string, number][] | undefined {
+  const out: [string, string, number][] = [], eye = c.getWorldPosition(V()); let L: THREE.Mesh[] | null = null; const cast = (p: THREE.Vector3, d: THREE.Vector3, far: number) => { RAY.set(p, d); RAY.far = far; const h = RAY.intersectObjects(L ??= meshes(scene, all), false)[0]; RAY.far = Infinity; return h; };
+  const seen = (p: THREE.Vector3) => { const d = p.clone().sub(eye), n = d.length(); return !cast(eye, d.normalize(), n - 0.05); };
+  for (const a of who) a.root.traverse((o) => { const arms = o.userData.arms as ({ el?: THREE.Object3D } | undefined)[] | undefined; if (!arms || !visible(o)) return;
+    for (const q of arms) { const h = q?.el?.children.find((m) => HANDS.has(m)); if (!q?.el || !h || !visible(h) || q.el.userData.held) continue; const H = h.localToWorld(V(0, -0.06, 0)), E = q.el.getWorldPosition(V()), at = H.clone().project(c); if (Math.abs(at.x) > 1 || Math.abs(at.y) > 1 || at.z > 1) continue;
+      const d = H.clone().sub(E), n = d.length(); d.normalize(); const k = cast(E, d, n) ?? cast(H, d.clone().negate(), n); if (!k || !seen(H) || seen(E)) continue; const m = k.point.distanceTo(H); if (m > 0.03) out.push([a.n, nameOf(k.object), n3(m)]); } });
+  return out.length ? out : undefined;
+}
+
 /** PARPADEO: dos caras de distinto color en el mismo sitio (menos de 1,5 mm entre una y otra), mirando a la cámara. La tarjeta gráfica pinta a ratos una y a ratos la otra. [de qué, con qué, tanto por ciento del cuadro]. */
 export function flicker(scene: THREE.Object3D, c: THREE.PerspectiveCamera, skip: THREE.Object3D[]): [string, string, number][] | undefined {
   const L = meshes(scene, skip).filter((m) => !(m as THREE.InstancedMesh).isInstancedMesh && !(m as unknown as { isSkinnedMesh?: boolean }).isSkinnedMesh), acc = new Map<string, number>(), NX = 7, NY = 12, u = new THREE.Vector2();
   const off = (m: THREE.Mesh) => { const q = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.Material; return q.polygonOffset || !q.depthTest || !q.depthWrite || m.renderOrder !== 0; };
   const ink = (h: THREE.Intersection) => { const m = h.object as THREE.Mesh, a = m.geometry.attributes.color, q = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.MeshBasicMaterial, k = q.color ? q.color.clone() : new THREE.Color(1, 1, 1); if (a && q.vertexColors && h.face) k.multiply(new THREE.Color().fromBufferAttribute(a, h.face.a)); return k; };
-  const name = (o: THREE.Object3D) => { for (let q: THREE.Object3D | null = o; q; q = q.parent) { const s = q.userData.pieza ?? q.userData.kind ?? q.userData.propName ?? (q.name || undefined); if (s) return String(s); } return (o as THREE.Mesh).geometry.type.replace("Geometry", ""); };
   for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) { RAY.setFromCamera(u.set(((i + 0.5) / NX) * 2 - 1, ((j + 0.5) / NY) * 2 - 1), c); RAY.far = 40; const H = RAY.intersectObjects(L, false).slice(0, 4).filter((h) => h.face && h.face.normal.clone().transformDirection(h.object.matrixWorld).dot(RAY.ray.direction) < -0.05);
     if (H.length < 2) continue; const [a, b] = H, na = a.face!.normal.clone().transformDirection(a.object.matrixWorld), nb = b.face!.normal.clone().transformDirection(b.object.matrixWorld); if (na.dot(nb) < 0.999 || Math.abs(b.point.clone().sub(a.point).dot(na)) > 0.0015 || off(a.object as THREE.Mesh) || off(b.object as THREE.Mesh)) continue;
-    const A = ink(a), C = ink(b); if (Math.abs(A.r - C.r) + Math.abs(A.g - C.g) + Math.abs(A.b - C.b) < 0.06) continue; const k = `${name(a.object)}|${name(b.object)}`; acc.set(k, (acc.get(k) ?? 0) + 1); }
+    const A = ink(a), C = ink(b); if (Math.abs(A.r - C.r) + Math.abs(A.g - C.g) + Math.abs(A.b - C.b) < 0.06) continue; const k = `${nameOf(a.object)}|${nameOf(b.object)}`; acc.set(k, (acc.get(k) ?? 0) + 1); }
   RAY.far = Infinity; return acc.size ? [...acc].map(([k, n]) => [...k.split("|"), Math.round((100 * n) / (NX * NY))] as [string, string, number]) : undefined;
 }
