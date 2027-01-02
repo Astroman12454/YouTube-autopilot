@@ -326803,6 +326803,7 @@
         "mood": "happy"
        }
       ],
+      "calm": true,
       "state": "stoned",
       "outfit": {
        "kind": "hivis"
@@ -326960,6 +326961,7 @@
         "glance": "cam"
        }
       ],
+      "calm": true,
       "state": "stoned",
       "outfit": {
        "kind": "hivis"
@@ -326968,20 +326970,20 @@
     ],
     [
      "plano",
-     0,
+     -0.08,
      0,
      0,
      {
       "focus": true,
-      "y": 1.27,
+      "y": 1.28,
       "pitch": 0,
-      "d": 0.95,
+      "d": 1.12,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 0.82
+         "d": 0.98
         }
        ]
       ]
@@ -330061,7 +330063,7 @@
    "stage": false,
    "walls": false,
    "name": "vdbw",
-   "desc": "NASA's mission control: a giant screen with the woods from space and a bright dot; engineers from behind, in a control room, computers beep",
+   "desc": "NASA's mission control: a giant screen with the woods from space and a bright dot; engineers from behind, in mission control, computers beep",
    "props": [
     [
      "mission_room",
@@ -330185,7 +330187,7 @@
    "stage": false,
    "walls": false,
    "name": "vdbx",
-   "desc": "an engineer with a headset turns around from the screen, in a control room, computers beep",
+   "desc": "an engineer with a headset turns around from the screen, in mission control, computers beep",
    "props": [
     [
      "mission_room",
@@ -330278,7 +330280,7 @@
    "stage": false,
    "walls": false,
    "name": "vdby",
-   "desc": "close-up of the engineer: she's got him, in a control room, computers beep",
+   "desc": "close-up of the engineer: she's got him, in mission control, computers beep",
    "props": [
     [
      "mission_room",
@@ -330350,13 +330352,22 @@
    ]
   },
   {
-   "indoor": true,
+   "indoor": false,
    "dress": false,
-   "wall": "#0d3a38",
+   "life": false,
+   "ground": "#0d3a38",
    "floor": "#0d3a38",
-   "windows": false,
+   "sky": [
+    "#0d3a38",
+    "#0d3a38"
+   ],
+   "horizon": "#0d3a38",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
    "name": "vdbz",
-   "desc": "the satellite screen: a red crosshair locks on the bright dot, BEEP BEEP, in a control room, computers beep",
+   "desc": "the satellite screen: a red crosshair locks on the bright dot, BEEP BEEP, in mission control, computers beep",
    "props": [
     [
      "sat_view",
@@ -330593,7 +330604,7 @@
    "stage": false,
    "walls": false,
    "name": "vdcb",
-   "desc": "the dot jumps on the screen; the engineer grabs her head, in a control room, computers beep",
+   "desc": "the dot jumps on the screen; the engineer grabs her head, in mission control, computers beep",
    "props": [
     [
      "mission_room",
@@ -330613,7 +330624,7 @@
         "m0-.05",
         [
          0.95,
-         0.75
+         0.35
         ]
        ]
       ],
@@ -331436,7 +331447,7 @@
    "stage": false,
    "walls": false,
    "name": "vdcj",
-   "desc": "sunset: his mom, Earl, his dad and the chief behind a shiny casket with flowers, outdoors at sunset, crickets",
+   "desc": "sunset: his mom, Earl, his dad and the chief behind a shiny casket with flowers, at sunset, in the field where the woods used to be",
    "props": [
     [
      "stump_field",
@@ -331609,7 +331620,7 @@
    "stage": false,
    "walls": false,
    "name": "vdck",
-   "desc": "close-up: inside the casket, on a satin pillow, there is only his sock, outdoors at sunset, crickets",
+   "desc": "close-up: inside the casket, on a satin pillow, there is only his sock, at sunset, in the field where the woods used to be",
    "props": [
     [
      "stump_field",
@@ -331708,7 +331719,7 @@
    "stage": false,
    "walls": false,
    "name": "vdcl",
-   "desc": "Earl next to his own framed photo with a black ribbon: OUR EARL, outdoors at sunset, crickets",
+   "desc": "Earl next to his own framed photo with a black ribbon: OUR EARL, at sunset, in the field where the woods used to be",
    "props": [
     [
      "stump_field",
@@ -331797,7 +331808,7 @@
    "stage": false,
    "walls": false,
    "name": "vdcm",
-   "desc": "close-up of his mom: she looks him up and down, in tears, outdoors at sunset, crickets",
+   "desc": "close-up of his mom: she looks him up and down, in tears, at sunset, in the field where the woods used to be",
    "props": [
     [
      "stump_field",
@@ -331867,7 +331878,7 @@
    "stage": false,
    "walls": false,
    "name": "vdcn",
-   "desc": "close-up of Earl, offended, outdoors at sunset, crickets",
+   "desc": "close-up of Earl, offended, at sunset, in the field where the woods used to be",
    "props": [
     [
      "stump_field",
@@ -331941,7 +331952,7 @@
    "stage": false,
    "walls": false,
    "name": "vdco",
-   "desc": "a guy in sunglasses next to a big wreath of flowers, outdoors at sunset, crickets",
+   "desc": "a guy in sunglasses next to a big wreath of flowers, at sunset, in the field where the woods used to be",
    "props": [
     [
      "stump_field",
@@ -332022,7 +332033,7 @@
    "stage": false,
    "walls": false,
    "name": "vdcp",
-   "desc": "close-up of the wreath: the ribbon says YOU OWE ME $40, outdoors at sunset, crickets",
+   "desc": "close-up of the wreath: the ribbon says YOU OWE ME $40, at sunset, in the field where the woods used to be",
    "props": [
     [
      "stump_field",
@@ -332103,7 +332114,7 @@
    "stage": false,
    "walls": false,
    "name": "vdcq",
-   "desc": "Earl points at the guy, furious, over the casket, outdoors at sunset, crickets",
+   "desc": "Earl points at the guy, furious, over the casket, at sunset, in the field where the woods used to be",
    "props": [
     [
      "stump_field",
@@ -332205,7 +332216,7 @@
    "stage": false,
    "walls": false,
    "name": "vdcr",
-   "desc": "close-up: the flashlight's glare hides his face; it flickers and dies, CLICK: it's Earl, outdoors at sunset, crickets",
+   "desc": "close-up: the flashlight's glare hides his face; it flickers and dies, CLICK: it's Earl, at sunset, in the field where the woods used to be",
    "props": [
     [
      "stump_field",
@@ -332343,7 +332354,7 @@
    "stage": false,
    "walls": false,
    "name": "vdcs",
-   "desc": "close-up: his mom drops her jaw, outdoors at sunset, crickets",
+   "desc": "close-up: his mom drops her jaw, at sunset, in the field where the woods used to be",
    "props": [
     [
      "stump_field",
@@ -332477,7 +332488,7 @@
    "stage": false,
    "walls": false,
    "name": "vdcu",
-   "desc": "everybody throws their hats in the air, outdoors at sunset, crickets",
+   "desc": "everybody throws their hats in the air, at sunset, in the field where the woods used to be",
    "props": [
     [
      "stump_field",
@@ -332631,7 +332642,7 @@
    "stage": false,
    "walls": false,
    "name": "vdcv",
-   "desc": "the chief hangs a gold medal around his neck and salutes him, crying, outdoors at sunset, crickets",
+   "desc": "the chief hangs a gold medal around his neck and salutes him, crying, at sunset, in the field where the woods used to be",
    "props": [
     [
      "stump_field",
@@ -332731,7 +332742,7 @@
    "stage": false,
    "walls": false,
    "name": "vdcw",
-   "desc": "close-up of the medal: FOUND EARL, BY: EARL, outdoors at sunset, crickets",
+   "desc": "close-up of the medal: FOUND EARL, BY: EARL, at sunset, in the field where the woods used to be",
    "props": [
     [
      "stump_field",
@@ -332822,7 +332833,7 @@
    "stage": false,
    "walls": false,
    "name": "vdcx",
-   "desc": "his mom hugs him, crying, outdoors at sunset, crickets",
+   "desc": "his mom hugs him, crying, at sunset, in the field where the woods used to be",
    "props": [
     [
      "stump_field",
@@ -332919,7 +332930,7 @@
    "stage": false,
    "walls": false,
    "name": "vdcy",
-   "desc": "close-up: he looks at us, very sure, outdoors at sunset, crickets",
+   "desc": "close-up: he looks at us, very sure, at sunset, in the field where the woods used to be",
    "props": [
     [
      "stump_field",
@@ -333004,7 +333015,7 @@
    "stage": false,
    "walls": false,
    "name": "vdcz",
-   "desc": "close-up: the chief counts with his finger, counts again and looks at us, outdoors at sunset, crickets",
+   "desc": "close-up: the chief counts with his finger, counts again and looks at us, at sunset, in the field where the woods used to be",
    "props": [
     [
      "stump_field",

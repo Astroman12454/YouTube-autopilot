@@ -39,4 +39,4 @@ def test_pijama_armadura_y_fregona_llegan_al_actor():
 
 
 def test_el_publico_de_earl_es_gente():
-    assert "o.folk ? (o.face ? folkFace(" in _src("Pieces26.ts")
+    assert "o.folk || o.uniform ? (o.face ? folkFace(" in _src("Pieces26.ts")
