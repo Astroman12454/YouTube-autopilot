@@ -621,7 +621,7 @@
  "written_by": "claude",
  "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
  "comment_hook": "¿de quién fue la culpa: del palito o de los cuarenta?",
- "end_hold": 2.0,
+ "end_hold": 1.2,
  "prueba": true,
  "lane": "test",
  "nets": [
