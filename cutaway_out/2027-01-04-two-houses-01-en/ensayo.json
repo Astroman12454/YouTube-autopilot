@@ -1,0 +1,124 @@
+{
+ "camera": {
+  "frames": 1954,
+  "still_pct": 3.9,
+  "longest_still_s": 1.43,
+  "longest_still_at": 1911,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.65
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "waists": [],
+ "masked": [],
+ "loose": {
+  "air": [
+   [
+    0,
+    "hero",
+    "recoil",
+    3.005
+   ],
+   [
+    444,
+    "brother",
+    "clap",
+    2.886
+   ],
+   [
+    540,
+    "folk:3",
+    "point",
+    2.88
+   ],
+   [
+    540,
+    "mocker",
+    "laugh",
+    2.897
+   ],
+   [
+    888,
+    "hero",
+    "point",
+    2.88
+   ],
+   [
+    936,
+    "hero",
+    "thumbs_up",
+    2.885
+   ],
+   [
+    1224,
+    "brother",
+    "cross_arms",
+    2.878
+   ],
+   [
+    1224,
+    "hero",
+    "stand",
+    2.883
+   ],
+   [
+    1284,
+    "brother",
+    "thumbs_up",
+    2.887
+   ],
+   [
+    1560,
+    "hero",
+    "drink",
+    2.878
+   ],
+   [
+    1716,
+    "folk:3",
+    "clap",
+    2.884
+   ],
+   [
+    1716,
+    "folk:8",
+    "clap",
+    2.886
+   ],
+   [
+    1716,
+    "mocker",
+    "clap",
+    2.916
+   ],
+   [
+    1764,
+    "hero",
+    "open_door",
+    2.555
+   ],
+   [
+    1800,
+    "hero",
+    "stand",
+    2.884
+   ]
+  ],
+  "hold": [],
+  "flick": []
+ },
+ "warnings": [
+  "ensayo: hero flota a 300 cm del suelo en 0.0 s «One of these»",
+  "ensayo: brother flota a 289 cm del suelo en 14.8 s «He's already»",
+  "ensayo: folk:3 flota a 288 cm del suelo en 18.0 s «Everybody»"
+ ]
+}
