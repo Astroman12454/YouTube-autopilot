@@ -33,7 +33,7 @@ export function flats(scene: O, ledges = false): Flat[] {
   const out: Flat[] = [], X = [V(), V(), V()], C = V();
   for (const o of scene.children) { if (!o.visible) continue; for (const { m, b, r } of boardsOf(o)) { if (!ledges && scene.userData.anchored && !m.userData.anchored || !shown(m)) continue; m.updateWorldMatrix(true, false); X.forEach((v, i) => v.setFromMatrixColumn(m.matrixWorld, i)); const L = X.map((v) => v.length()); if (L.some((l) => l < 1e-4)) continue;
       const i = r ? 1 : X.findIndex((v, j) => Math.abs(v.y) > TILT * L[j]); if (i < 0 || Math.abs(X[i].y) < TILT * L[i]) continue; const up = X[i].y > 0, [a, c] = [0, 1, 2].filter((j) => j !== i), S = b.getSize(V()), hu = (S.getComponent(a) / 2) * L[a], hv = (S.getComponent(c) / 2) * L[c]; if (!ledges && (r ? r * L[0] < LONG / 2 : Math.max(hu, hv) < LONG / 2 || Math.min(hu, hv) < WIDE / 2)) continue;
-      b.getCenter(C); C.setComponent(i, up ? b.max.getComponent(i) : b.min.getComponent(i)); const at = C.clone().applyMatrix4(m.matrixWorld); if (at.y < 0.2 || at.y > 3.6) continue;
+      b.getCenter(C); C.setComponent(i, up ? b.max.getComponent(i) : b.min.getComponent(i)); const at = C.clone().applyMatrix4(m.matrixWorld); if (at.y < 0.2 || at.y > 3.6 && (ledges || at.y > 60 || Math.max(hu, hv) > 1.6)) continue;   // la mesa también puede estar en una azotea (2-1-2027: con el desayuno a cinco pisos de altura, el bocadillo bajaba a través del tablero); un techo, no
       const N = new THREE.Vector3(0, 1, 0), U = X[a].clone().setY(0).normalize(), W = V().crossVectors(U, N); out.push({ F: new THREE.Matrix4().makeBasis(U, N, W).setPosition(at).invert(), at, hu: r ? r * L[0] : hu, hv: r ? r * L[2] : hv, round: r > 0, thick: S.getComponent(i) * L[i], m }); } }
   return out;
 }

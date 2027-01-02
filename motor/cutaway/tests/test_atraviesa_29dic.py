@@ -58,6 +58,17 @@ def test_con_la_mesa_delante_las_manos_van_encima():
 
 
 @needs_node
+def test_la_mesa_de_una_azotea_tambien_es_una_mesa():
+    """2-1-2027: con el desayuno en lo alto de la torre, el bocadillo bajaba a través del tablero entre bocado y bocado. Solo contaban las mesas a menos de 3,6 m del suelo."""
+    d = _node(BASE + """const ver = (y) => { const b = sitio([["breakfast", -0.1, -0.42, 0, { y }], actor("dad", -0.1, -0.95, { y, seq: [{ t: 0, pose: "eat", mood: "happy", prop: "sandwich" }] })]); sienta(b); const r = quien(b, "dad"), M = TO.flats(b.s).filter((s) => s.hu > 0.5 && Math.abs(s.at.y - y - 0.78) < 0.03)[0]; if (!M) return null;
+        let mete = 0, baja = 9; for (let f = 0; f < 90; f += 3) { pinta(b, f / 30 + 0.001); for (const a of CLR.armsIn(r)) if (a.en === "mesa") mete = Math.max(mete, a.m); baja = Math.min(baja, Math.max(mano(r, 0).y, mano(r, 1).y) - M.at.y); } return { alto: R3(M.at.y - y), mete: R3(mete), baja: R3(baja) }; };
+      console.log(JSON.stringify([ver(0), ver(9)]));""", EXTRA)
+    abajo, arriba = d
+    assert arriba and abs(arriba["alto"] - abajo["alto"]) < 0.01 and arriba["mete"] < 0.04 and arriba["baja"] > -0.03, d    # la mano del bocadillo, siempre por encima del tablero
+    assert abs(arriba["baja"] - abajo["baja"]) < 0.02, d
+
+
+@needs_node
 def test_la_mano_no_da_saltos_al_pasar_del_regazo_a_la_mesa():
     """Empujando solo hacia arriba, una mano que asomaba por debajo del borde saltaba 30 cm de un fotograma al siguiente."""
     d = _node(BASE + """const F0 = { hu: 1.4, hv: 0.45, round: false }, W = new THREE.Matrix4().makeTranslation(0, 0.4, -0.75), plano = { F: new THREE.Matrix4().makeTranslation(0, 0.75, 0).invert(), at: new THREE.Vector3(0, 0.75, 0), ...F0, thick: 0.05, m: null }, S = TO.slabsFor([plano], W, 1.0), D = new THREE.Vector3(), Wi = W.clone().invert();
