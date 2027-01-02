@@ -3492,6 +3492,32 @@
         "publish_run": 53272912616
       },
       "note": "Producción automática (GitHub) 20:30. QA superado (65.13 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2027-01-04-move-house-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53273720956,
+      "render": {
+        "qa": "passed",
+        "duration_s": 66.3,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 73.3
+      },
+      "scheduled_at": "2027-01-04T23:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2027-01-04T21:57:45.000Z",
+        "publish_run": 53273720956
+      },
+      "note": "Producción automática (GitHub) 23:00. QA superado (66.3 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
   ]
 }
