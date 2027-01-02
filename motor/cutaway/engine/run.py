@@ -531,7 +531,7 @@ def polish(ep: dict, voice_raw: Path, engine: str, out: Path, mode: str, log: Ru
     if silent:
         voice_wav = voice_raw
     else:
-        pace = (HUMOR_WPS, HUMOR_KEEP_PAUSE, HUMOR_MAX_TEMPO, HUMOR_MIN_TEMPO, True) if humor else ()
+        pace = (HUMOR_WPS, HUMOR_KEEP_PAUSE, 1.0 if ep.get("own_pace") else HUMOR_MAX_TEMPO, HUMOR_MIN_TEMPO, True) if humor else ()   # `own_pace` (2-1-2027): un diálogo que se actúa, sin narrador, va a su paso; acelerado un 10 % se comía las pausas del padre
         if tempo is not None:
             pace = (HUMOR_WPS if humor else TARGET_WPS, HUMOR_KEEP_PAUSE if humor else 0.3, tempo, tempo, humor)
         voice_wav = tighten(voice_raw, len(words(narration_text(ep))), out / "voice.wav", log, *pace)

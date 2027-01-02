@@ -104,6 +104,21 @@ def test_breath_before_a_marked_word():
     assert errs() == [] and errs(breath=[2]) and errs(breath=[0.2, 0.2]) and errs(breath=0.3)
 
 
+def test_acted_dialogue_keeps_its_own_pace(monkeypatch, tmp_path):
+    """Sin narrador, la voz no se acelera: las pausas son el chiste."""
+    seen = []
+
+    class Stop(Exception): pass
+
+    def tighten(raw, n, dest, log, wps, keep, most, least, natural):
+        seen.append(most); raise Stop
+    monkeypatch.setattr(run, "tighten", tighten)
+    for k in ({}, {"own_pace": True}):
+        with pytest.raises(Stop):
+            run.polish({"format": "humor", "scenes": [{"id": "s01", "narration": "Yes, sir."}], **k}, tmp_path / "v.wav", "gemini-x", tmp_path, "auto", None)
+    assert seen == [run.HUMOR_MAX_TEMPO, 1.0]
+
+
 def test_sounds_exist():
     o = {"slam": 0, "run": 0.5, "knock": [0.4, 0.8], "open": [[0, 0], [0.0, 1.8]]}
     for k in KINDS:

@@ -1908,6 +1908,8 @@ def validate(ep: dict) -> list[str]:
     _plano_rules(ep, errs)
     if ep.get("end_hold") is not None and (not isinstance(ep["end_hold"], (int, float)) or not 0 <= ep["end_hold"] <= 2.5 or ep.get("loop")):
         errs.append("end_hold: segundos (0–2,5) que se queda la última imagen después de la última palabra; con el final en bucle, no")
+    if ep.get("own_pace") is not None and ep["own_pace"] is not True:
+        errs.append("own_pace: true (la voz va a su paso, sin acelerarla: diálogos que se actúan) o nada")
     _mood_rules(ep, errs)
     _hand_rules(ep, errs)
     _pose_rules(ep, errs)
