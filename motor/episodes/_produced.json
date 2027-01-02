@@ -3308,6 +3308,32 @@
       "note": "Producción automática (GitHub) 15:00. QA superado (61.4 s, -14.1 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2027-01-03-geeked-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53270533526,
+      "render": {
+        "qa": "passed",
+        "duration_s": 71.13,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": "2027-01-03T13:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram"
+        ],
+        "youtube_via": null,
+        "due_at": "2027-01-03T12:05:22.000Z",
+        "publish_run": 53270533526
+      },
+      "note": "Producción automática (GitHub) 13:00. QA superado (71.13 s, -14.1 LUFS); redes: instagram ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ]
 }
