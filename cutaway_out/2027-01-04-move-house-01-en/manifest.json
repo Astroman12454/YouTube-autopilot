@@ -1,0 +1,139 @@
+{
+  "episode_id": "2027-01-04-move-house-01-en",
+  "title": "What If Your Crazy Ex Moved In Next Door?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.989,
+  "duration_s": 66.3,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 4.57
+    },
+    {
+      "id": "s02",
+      "start_s": 4.57,
+      "seconds": 5.47
+    },
+    {
+      "id": "s03",
+      "start_s": 10.03,
+      "seconds": 3.33
+    },
+    {
+      "id": "s04",
+      "start_s": 13.37,
+      "seconds": 5.03
+    },
+    {
+      "id": "s05",
+      "start_s": 18.4,
+      "seconds": 3.8
+    },
+    {
+      "id": "s06",
+      "start_s": 22.2,
+      "seconds": 5.87
+    },
+    {
+      "id": "s07",
+      "start_s": 28.07,
+      "seconds": 5.3
+    },
+    {
+      "id": "s08",
+      "start_s": 33.37,
+      "seconds": 5.53
+    },
+    {
+      "id": "s09",
+      "start_s": 38.9,
+      "seconds": 2.6
+    },
+    {
+      "id": "s10",
+      "start_s": 41.5,
+      "seconds": 4.37
+    },
+    {
+      "id": "s11",
+      "start_s": 45.87,
+      "seconds": 3.3
+    },
+    {
+      "id": "s12",
+      "start_s": 49.17,
+      "seconds": 4.43
+    },
+    {
+      "id": "s13",
+      "start_s": 53.6,
+      "seconds": 4.33
+    },
+    {
+      "id": "s14",
+      "start_s": 57.93,
+      "seconds": 3.13
+    },
+    {
+      "id": "s15",
+      "start_s": 61.07,
+      "seconds": 1.97
+    },
+    {
+      "id": "s16",
+      "start_s": 63.03,
+      "seconds": 3.27
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 17 (objetivo <= 12)",
+      "color: sombras grises de 7.5 a 8.5 s",
+      "color: sombras grises de 15.0 a 16.5 s"
+    ],
+    "motion": {
+      "any_moving_pct": 98.3,
+      "local_moving_pct": 98.3,
+      "dead_pct": 1.7,
+      "longest_dead_s": 0.3,
+      "moving_area_pct": 22.9,
+      "composition_change_s": 1.89,
+      "hard_cuts": 17
+    },
+    "color": {
+      "claridad": 60.7,
+      "contraste": 19.5,
+      "negro %": 1.6,
+      "quemado %": 0.2,
+      "color": 35.6,
+      "sombra": 12.0
+    },
+    "duration_s": 66.3,
+    "lufs": -14.1,
+    "size_mb": 54.8,
+    "flashes": [],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 71,
+    "draw_s": 66.3,
+    "keep_s": 0.0
+  },
+  "commit": "fbf26665ef2ef43e7ebbf56b7d45688611ca3b7b",
+  "audio_sync": {
+    "cuts": 15,
+    "on_beat_pct": 73.3,
+    "median_offset_ms": 48
+  }
+}
