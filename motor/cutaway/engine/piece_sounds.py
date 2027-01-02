@@ -810,6 +810,8 @@ IRON_PARTS = {"wheels": ("clunk", 0.5), "basket": ("pop", 0.34), "mower": ("clan
 def replicas_3ene(kind: str, o: dict, dur: float) -> list[Cue] | None:
     """Piezas de Pieces39.ts, Pieces40.ts y Pieces41.ts (réplicas del 3-1-2027): la casa que sube, el túnel, el grito, las torres, el funeral, el padre, la fiesta, el autobús y el coche de la tabla de planchar."""
     g = o.get; at = max(0.0, float(g("at"))) if isinstance(g("at"), (int, float)) and not isinstance(g("at"), bool) else None; on = isinstance(g("at"), (int, float)) and not isinstance(g("at"), bool) and float(g("at")) >= -0.2
+    if kind == "iron_stand":   # la plancha echando vapor
+        return [("sizzle", 0.0, 0.13, None)]
     if kind == "iron_car":
         out: list[Cue] = [(snd, t, v) for k, (snd, v) in IRON_PARTS.items() for t in [_keyed(g(k))] if t is not None]
         if _keyed(g("engine")) is not None:
@@ -1007,7 +1009,7 @@ def replicas_4ene(kind: str, o: dict, dur: float) -> list[Cue] | None:
         return out + [c for a, b in ups(g("b"), 0.3) for c in (("scrape", a, 0.36, b), ("clang", b, 0.5))]
     if kind == "jack_big":
         if g("drill"):
-            return [("vacuum", 0.0, 0.3, None), ("rattle", 0.0, 0.18, None)]
+            t = max(0.0, float(g("on"))) if isinstance(g("on"), (int, float)) else 0.0; return [("vacuum", t, 0.3, None), ("rattle", t, 0.18, None)]
         T = [S0(t) for t in _times(g("turns") or []) if t >= -0.2]; return [("creak" if len(T) < 4 else "clink", t, 0.44) for t in T] or ([("creak", 0.1, 0.3)] if float(g("v", 0) or 0) > 0 else [])
     if kind == "low_ceil":
         return [("thud", at, 0.52), ("crunch", at + 0.04, 0.34)] if at is not None else []
@@ -1117,12 +1119,17 @@ def bosque(kind: str, o: dict, dur: float) -> list[Cue] | None:
     g = o.get; num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool); T = lambda n, d=0.0: max(0.0, float(g(n))) if num(g(n)) else d
     if kind in ("night_woods", "drawn_pine", "big_trunk", "soft_glow", "lamp_flare", "ranger_ring", "stump_field", "sock_casket", "our_earl"):
         return []   # el sitio ya suena por lo que dice su descripción (ambience.py)
+    if kind == "hug_rock":   # los cimientos abrazados a la roca: aprieta y salen corazones
+        t = max(0.0, float(o.get("at", 0.25))) if not isinstance(o.get("at"), str) else 0.25
+        return [("stretch", t, 0.3), ("sparkle", t + 0.2, 0.34)]
     if kind == "onoma_pop":   # la palabra dibujada suena a lo que dice; PSSS lo pone el chorrito y SHHH, la voz
         t, at = str(g("t", "")).upper(), T("at")
         if t.startswith("SNIFF"):
             return [("snort", at, 0.34), ("snort", at + 0.42, 0.3)]
         if t.startswith("CLICK"):
             return [("clunk", at, 0.62), ("clink", at + 0.02, 0.16)]
+        if t.startswith(("CRASH", "BAM", "BOOM", "POW")):
+            return [("crash", at, 0.46)]
         if t.startswith("BEEP"):
             return [("beep2", at, 0.34), ("beep2", at + 0.24, 0.34)]
         return []

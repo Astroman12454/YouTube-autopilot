@@ -684,6 +684,11 @@ def _norm(w: str) -> str:
     return re.sub(r"[^a-z0-9]", "", w.lower())
 
 
+def _cap(w: str) -> bool:
+    """¿Empieza con mayúscula? (sin contar comillas ni signos)"""
+    c = next((x for x in w if x.isalpha()), ""); return c.isupper()
+
+
 MUTE_S = (0.4, 1.8)        # cuánto puede durar un plano mudo (`mute`)
 MUTE_RUN, MUTE_ALL = 5.0, 12.0   # y cuántos segundos sin voz, seguidos y en todo el vídeo
 
@@ -692,7 +697,7 @@ def beat_word_indices(narration: str, beats: list[dict]) -> list[int | None]:
     """Índice de palabra (dentro de la escena) donde arranca cada beat de una escena info; None si `on` no aparece.
     Se busca en orden: cada beat a partir de la palabra siguiente al anterior. El primer beat siempre es 0.
     Un plano mudo (`mute`, 2-1-2027) no tiene palabra: lleva la del siguiente que sí la tiene, o el número de palabras si ya no queda ninguna en la escena."""
-    ws = [_norm(w) for w in words(narration)]
+    raw = words(narration); ws = [_norm(w) for w in raw]
     out: list[int | None] = []
     pos = 0
     for k, b in enumerate(beats):
@@ -709,6 +714,8 @@ def beat_word_indices(narration: str, beats: list[dict]) -> list[int | None]:
                 if ws[j:j + len(target)] == target:
                     found = j
                     break
+        if found is not None and _cap(str(b.get("on"))) and not _cap(raw[found]):   # «You hook it up to the lawn mower. The lawn mower dies.»: `on` copiado con su mayúscula es el que empieza la frase, no el de dentro de la anterior (2-1-2027)
+            found = next((j for j in range(found + 1, len(ws) - len(target) + 1) if ws[j:j + len(target)] == target and _cap(raw[j])), found)
         out.append(found)
         if found is not None:
             pos = found + 1

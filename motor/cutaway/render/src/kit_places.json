@@ -288563,9 +288563,10 @@
         "pose": "walk",
         "mood": "happy",
         "to": [
-         -0.55,
-         0.05
-        ]
+         -1.0,
+         0.1
+        ],
+        "T": 1.9
        }
       ]
      }
@@ -289650,8 +289651,9 @@
         "mood": "smug",
         "to": [
          0,
-         0.25
-        ]
+         1.9
+        ],
+        "T": 2.75
        }
       ]
      }
@@ -290004,9 +290006,10 @@
         "prop": "smartphone"
        },
        {
-        "t": "m0+.3",
-        "pose": "cheek",
-        "mood": "happy"
+        "t": "m0+.35",
+        "pose": "shush",
+        "mood": "smug",
+        "glance": "cam"
        }
       ],
       "y": -0.1
@@ -291299,7 +291302,7 @@
      {
       "who": "hero",
       "keep": true,
-      "lead": 0.4,
+      "lead": 0.6,
       "seq": [
        {
         "t": 0,
@@ -293002,7 +293005,7 @@
     ],
     [
      "actor",
-     -0.35,
+     -0.5,
      0.22,
      3.0,
      {
@@ -293022,9 +293025,9 @@
     ],
     [
      "actor",
-     0.35,
+     0.18,
      -4.2,
-     0,
+     -0.05,
      {
       "who": "folk:3",
       "keep": true,
@@ -293041,23 +293044,24 @@
     ],
     [
      "plano",
-     0,
+     0.05,
      0,
      0,
      {
       "focus": true,
       "y": 1.55,
       "pitch": 0.0,
-      "d": 4.4,
+      "d": 4.5,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 3.7
+         "d": 4.2
         }
        ]
-      ]
+      ],
+      "turn": false
      }
     ]
    ]
@@ -293417,20 +293421,22 @@
    "life": false,
    "stage": false,
    "name": "wqac",
-   "desc": "in the garage he looks at the ironing board on the floor and scratches his head, in the garage",
+   "desc": "in the garage he looks at the ironing board on its legs, with the iron steaming on it, and scratches his head, in the garage",
    "props": [
     [
-     "iron_car",
+     "iron_stand",
+     0.02,
+     0.35,
      0,
-     0.15,
-     0,
-     {}
+     {
+      "s": 0.86
+     }
     ],
     [
      "actor",
-     0,
-     -0.55,
-     0,
+     0.3,
+     -0.5,
+     -0.15,
      {
       "who": "hero",
       "keep": true,
@@ -293439,27 +293445,28 @@
        {
         "t": 0,
         "pose": "think",
-        "mood": "confused"
+        "mood": "confused",
+        "glance": "down"
        }
       ]
      }
     ],
     [
      "plano",
+     0.02,
      0,
-     -0.1,
      0,
      {
       "focus": true,
-      "y": 1.12,
-      "pitch": 0.04,
-      "d": 5.9,
+      "y": 1.08,
+      "pitch": 0.05,
+      "d": 5.5,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 5.31
+         "d": 5.15
         }
        ]
       ]
@@ -299221,20 +299228,20 @@
     ],
     [
      "plano",
-     0,
+     0.3,
      -0.1,
      0,
      {
       "focus": true,
-      "y": 1.25,
+      "y": 1.2,
       "pitch": 0.04,
-      "d": 5.0,
+      "d": 5.7,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 4.5
+         "d": 5.13
         }
        ]
       ]
@@ -300557,7 +300564,7 @@
       "s": 1.9,
       "wink": [
        "m0-.1",
-       "m0+.8"
+       "m0+1.45"
       ]
      }
     ],
@@ -300577,6 +300584,13 @@
         "m0",
         {
          "d": 2.4
+        }
+       ],
+       [
+        "m0+2.3",
+        {
+         "d": 1.8,
+         "y": 1.1
         }
        ]
       ]
@@ -303757,75 +303771,45 @@
    "indoor": false,
    "dress": false,
    "life": false,
-   "ground": "#4a3222",
-   "floor": "#4a3222",
+   "ground": "#8a5a38",
+   "floor": "#8a5a38",
    "sky": [
-    "#141a3c",
-    "#3a4470"
+    "#5a3c28",
+    "#6d4429"
    ],
-   "horizon": "#3a4470",
+   "horizon": "#6d4429",
    "fore": false,
    "turf": false,
    "stage": false,
    "walls": false,
    "name": "wtbf",
-   "desc": "deep under the house two concrete arms with white gloves hug the rock, two houses at night in a storm, the ground cut in half",
+   "desc": "deep under the house: the two concrete pillars end in arms with white gloves that hug a big smiling rock; hearts float up, at the bottom of a deep hole, close-up",
    "props": [
     [
-     "plot_cut",
-     -0.95,
+     "hug_rock",
      0,
-     0,
-     {
-      "c": "#e0705a",
-      "rc": "#8a3a2a",
-      "d": "#3a5a8a",
-      "edgeL": 1,
-      "seed": 3,
-      "mud": 1,
-      "step": -0.28,
-      "sit": 1,
-      "dep": 0.4,
-      "walls": 1,
-      "roof": 1
-     }
-    ],
-    [
-     "plot_cut",
-     0.95,
      0,
      0,
      {
-      "c": "#7fb8e8",
-      "rc": "#3a4a7a",
-      "d": "#ffc62a",
-      "edgeR": 1,
-      "seed": 9,
-      "dep": 2.35,
-      "steel": 1,
-      "pour": 1,
-      "walls": 1,
-      "roof": 1,
-      "grab": 1
+      "at": "m0-.45"
      }
     ],
     [
      "plano",
-     0.95,
+     0,
      0,
      0,
      {
       "focus": true,
-      "y": 1.0,
+      "y": 1.32,
       "pitch": 0.0,
-      "d": 4.4,
+      "d": 5.1,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 3.9,
-         "y": 0.85
+         "d": 4.5
         }
        ]
       ]
@@ -307341,7 +307325,7 @@
    "stage": false,
    "walls": false,
    "name": "wubj",
-   "desc": "close-up of her at the window with the helmet and an empty cup; the Earth shines behind her, in the living room of a house on the moon, silent",
+   "desc": "close-up of her at the window with the helmet and an empty cup; then the camera goes back: he is on the couch, looking at us, done with life, in the living room of a house on the moon, silent",
    "props": [
     [
      "moon_window",
@@ -307349,6 +307333,16 @@
      -0.6,
      0,
      {}
+    ],
+    [
+     "sofa",
+     0.46,
+     -0.1,
+     0,
+     {
+      "c": "#3f8f8a",
+      "w": 1.9
+     }
     ],
     [
      "actor",
@@ -307374,6 +307368,26 @@
      }
     ],
     [
+     "actor",
+     0.64,
+     0.25,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored",
+        "glance": "cam"
+       }
+      ],
+      "seat": true
+     }
+    ],
+    [
      "plano",
      -0.48,
      -0.6,
@@ -307389,6 +307403,21 @@
         "m0",
         {
          "d": 3.1
+        }
+       ],
+       [
+        "m0+.7",
+        {
+         "d": 3.05
+        }
+       ],
+       [
+        "m0+1.3",
+        {
+         "x": 0.05,
+         "y": 1.45,
+         "z": -0.2,
+         "d": 5.7
         }
        ]
       ]
@@ -309356,6 +309385,15 @@
      }
     ],
     [
+     "chair",
+     -0.35,
+     -0.3,
+     0.25,
+     {
+      "c": "#d8a03a"
+     }
+    ],
+    [
      "actor",
      -0.35,
      -0.15,
@@ -309375,7 +309413,8 @@
         "pose": "sit",
         "mood": "smug"
        }
-      ]
+      ],
+      "seat": true
      }
     ],
     [
@@ -309385,15 +309424,15 @@
      0,
      {
       "focus": true,
-      "y": 1.3,
+      "y": 1.25,
       "pitch": 0.04,
-      "d": 4.8,
+      "d": 5.0,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 4.32
+         "d": 4.5
         }
        ]
       ]
@@ -309423,7 +309462,7 @@
       "seq": [
        {
         "t": 0,
-        "pose": "raise_hand",
+        "pose": "listen",
         "mood": "smug"
        }
       ]
@@ -310174,13 +310213,26 @@
    "windows": false,
    "stage": false,
    "name": "wvbi",
-   "desc": "close-up of the neighbor: he takes off his sunglasses and says it very softly, in the living room of a small apartment",
+   "desc": "the neighbor says it very softly with a yellow drill on his jack; then he squeezes the trigger: sparks, in the living room of a small apartment",
    "props": [
     [
+     "jack_big",
+     -0.42,
+     -0.1,
+     0,
+     {
+      "h": 2.15,
+      "v": 3.2,
+      "drill": 1,
+      "k": 0.06,
+      "on": "m0+.7"
+     }
+    ],
+    [
      "actor",
-     0,
-     -0.2,
-     0,
+     0.48,
+     -0.35,
+     -0.3,
      {
       "who": "brother",
       "keep": true,
@@ -310188,38 +310240,34 @@
       "seq": [
        {
         "t": 0,
-        "pose": "stand",
+        "pose": "finger_pull",
         "mood": "smug",
         "talk": true
+       },
+       {
+        "t": "m0+.6",
+        "pose": "finger_pull",
+        "mood": "evil"
        }
       ]
      }
     ],
     [
-     "jack_big",
-     1.05,
-     -1.1,
-     0,
-     {
-      "h": 2.2
-     }
-    ],
-    [
      "plano",
-     0,
+     0.14,
      -0.1,
      0,
      {
       "focus": true,
-      "y": 1.4,
+      "y": 1.38,
       "pitch": 0.04,
-      "d": 3.8,
+      "d": 4.5,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 3.42
+         "d": 4.1
         }
        ]
       ]
@@ -311751,7 +311799,8 @@
          "d": 3.3
         }
        ]
-      ]
+      ],
+      "turn": false
      }
     ]
    ]
@@ -311793,18 +311842,19 @@
      0,
      {
       "focus": true,
-      "y": 0.8,
+      "y": 0.85,
       "pitch": 0.0,
-      "d": 3.1,
+      "d": 3.4,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 2.9
+         "d": 3.15
         }
        ]
-      ]
+      ],
+      "turn": false
      }
     ]
    ]
@@ -314366,6 +314416,108 @@
    "stage": false,
    "walls": false,
    "name": "wyaq",
+   "desc": "CRASH: bikes, helmets, wheels and cyclists fly over each other, in a cloud of dust, on a bike trail in a park on a sunny day, birds sing",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "field",
+      "dir": "side",
+      "v": 0
+     }
+    ],
+    [
+     "peloton",
+     -0.1,
+     -0.2,
+     0,
+     {
+      "n": 14,
+      "x": [
+       [
+        0,
+        0.1
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ],
+      "crash": 0.02
+     }
+    ],
+    [
+     "actor",
+     1.3,
+     -1.9,
+     -0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cover",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "onoma_pop",
+     0.05,
+     0.9,
+     0,
+     {
+      "y": 2.3,
+      "t": "CRASH!",
+      "c": "#ffe27a",
+      "c2": "#ff4a2a",
+      "s": 0.34,
+      "rot": 0.08,
+      "at": 0.12,
+      "shake": 0.05
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0.28,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.05,
+      "d": 6.3,
+      "depth": 90,
+      "to": {
+       "d": 5.4
+      },
+      "T": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#86c45a",
+   "floor": "#86c45a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wyar",
    "desc": "he stands in front of a mountain of bikes and legs; a wheel keeps spinning, on a bike trail in a park on a sunny day, birds sing",
    "props": [
     [
@@ -314447,7 +314599,7 @@
    "turf": false,
    "stage": false,
    "walls": false,
-   "name": "wyar",
+   "name": "wyas",
    "desc": "he rides away past the pile and rings his little bell, on a bike trail in a park on a sunny day, birds sing",
    "props": [
     [

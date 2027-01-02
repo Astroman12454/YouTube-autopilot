@@ -1075,8 +1075,7 @@
        "rock"
       ],
       "hit": true,
-      "time_of_day": "night",
-      "weather": "storm"
+      "music": false
      }
     ]
    }

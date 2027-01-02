@@ -10,7 +10,7 @@ from cutaway.engine import acting, piece_sounds, timeline, validate
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "cutaway" / "render" / "src"
 KINDS = ("night_woods", "drawn_pine", "big_trunk", "onoma_pop", "soft_glow", "lamp_flare", "light_beam", "ray_burst", "big_horn", "rock_lift", "signup_sheet", "missing_poster", "ranger_ring", "bear_open", "pant_tug",
-         "mission_room", "sat_view", "saw_trunk", "trees_fall", "stump_field", "sock_casket", "our_earl", "debt_wreath", "hats_up", "chase_ring", "loose_hat", "torch_at", "torch_front", "lighter_up", "sad_puff")
+         "mission_room", "sat_view", "saw_trunk", "trees_fall", "stump_field", "sock_casket", "our_earl", "debt_wreath", "hats_up", "chase_ring", "loose_hat", "torch_at", "torch_front", "lighter_up", "sad_puff", "hug_rock", "iron_stand")
 
 
 def _beat(bg, on=None, **k):

@@ -536,6 +536,24 @@
       "hit": true,
       "lines": "focus",
       "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "bg": "toon_wyaq",
+      "insert": "plano",
+      "nudge": false,
+      "mute": 1.5,
+      "music": false
      }
     ]
    }
@@ -548,7 +566,7 @@
    "hard_cut": true,
    "visual": {
     "kind": "info",
-    "bg": "toon_wyaq",
+    "bg": "toon_wyar",
     "transition": "cut",
     "beats": [
      {
@@ -564,7 +582,7 @@
        }
       ],
       "on": "You say, sorry",
-      "bg": "toon_wyaq",
+      "bg": "toon_wyar",
       "insert": "plano",
       "nudge": false,
       "marks": [
@@ -585,7 +603,7 @@
        }
       ],
       "on": "And you ring",
-      "bg": "toon_wyar",
+      "bg": "toon_wyas",
       "insert": "plano",
       "nudge": false,
       "marks": [

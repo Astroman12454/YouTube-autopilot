@@ -864,6 +864,15 @@ function mergeStatic(k: Kit) {
     k.ups.forEach((u) => u(tt)); k.s.updateMatrixWorld(true);
     snap().forEach((v, i) => { if (v[0] !== ref[i][0] || v[1] !== ref[i][1] || v[2] !== ref[i][2] || v[3] !== ref[i][3]) moving.add(meshes[i]); });
   }
+  // LO QUE SOLO SE MUEVE UN MOMENTO (2-1-2027): con seis instantes sueltos, el zapato que da un paso de 0,3 s entre dos de ellos se quedaba fundido con la acera y la pierna se levantaba sola. En un plano puesto a mano se mira
+  // además cada 0,12 s durante los cinco primeros segundos, solo con lo que mueven las piezas (la gente ya va aparte).
+  if (has("clean_frame") && (k.focus as THREE.Object3D | null)?.userData.plano) {
+    const U = k.ups.filter((u) => (u as { pieza?: boolean }).pieza), rest = meshes.filter((m) => !moving.has(m)); let was: { e: number[]; m: unknown; v: number; s: boolean }[] | null = null, n = 0;
+    if (U.length && rest.length) for (let i = 0; i <= 42; i++) { const tt = 0.12 * i; BEAT.on = true; BEAT.x = 0; BEAT.bt = tt; U.forEach((u) => u(tt)); k.s.updateMatrixWorld(true);
+      const now = rest.map((m) => ({ e: [...m.matrixWorld.elements], m: m.material as unknown, v: (m.geometry.attributes.position as THREE.BufferAttribute).version, s: seen(m) }));
+      if (was) now.forEach((a, j) => { const b = was![j]; if (!moving.has(rest[j]) && (a.m !== b.m || a.v !== b.v || a.s !== b.s || a.e.some((x, q) => Math.abs(x - b.e[q]) > 1e-4))) { moving.add(rest[j]); n++; } }); else was = now; }
+    k.s.userData.breves = n;
+  }
   BEAT.on = false; BEAT.x = 0; BEAT.bt = 0; ALARM.bt = 99; k.ups.forEach((u) => u(0)); k.s.updateMatrixWorld(true);
   for (const m of meshes) m.userData.anchored = !moving.has(m);   // lo que no se mueve en todo el plano: solo eso hace de mesa (Tops.flats); la caja de pizza que vuela, no
   k.s.userData.anchored = true;

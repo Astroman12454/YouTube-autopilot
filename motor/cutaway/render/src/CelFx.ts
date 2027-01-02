@@ -34,8 +34,9 @@ export function tintActor(root: THREE.Object3D, kind: Tint | null, k = 1) {
   if (!kind) { if (P.now) { P.list.forEach((p) => { p.m.material = p.base; }); P.now = null; } return; }
   const [to, amount, cloth] = INTO[kind], c = new THREE.Color(to);
   P.list.forEach((p) => { if (kind === "rage" && !p.skin) { p.m.material = p.base; return; }
-    let v = p.v[kind]; const b = p.base as THREE.MeshToonMaterial; if (!v) { v = p.v[kind] = b.clone(); v.onBeforeCompile = b.onBeforeCompile; v.defines = { ...(b.defines ?? {}) }; if (kind === "dark" || (kind === "ice" && b.map)) v.map = null; }
-    v.color.copy(b.map ? (kind === "soot" ? b.color.clone().lerp(new THREE.Color(0x3a302a), amount) : new THREE.Color(cloth)) : b.color.clone().lerp(c, amount * k)); p.m.material = v; });
+    let v = p.v[kind]; const b = p.base as THREE.MeshToonMaterial, fur = kind === "rage" && b.color.getHSL({ h: 0, s: 0, l: 0 }, THREE.SRGBColorSpace).s < 0.45;   // sobre el pelo gris de un mapache, el mismo rojo quedaba marrón (2-1-2027)
+     if (!v) { v = p.v[kind] = b.clone(); v.onBeforeCompile = b.onBeforeCompile; v.defines = { ...(b.defines ?? {}) }; if (kind === "dark" || (kind === "ice" && b.map)) v.map = null; }
+    v.color.copy(b.map ? (kind === "soot" ? b.color.clone().lerp(new THREE.Color(0x3a302a), amount) : new THREE.Color(cloth)) : b.color.clone().lerp(fur ? new THREE.Color(0xf23420) : c, (fur ? 0.88 : amount) * k)); p.m.material = v; });
   P.now = kind;
 }
 
