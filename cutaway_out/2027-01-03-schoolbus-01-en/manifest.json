@@ -88,20 +88,23 @@
     "passed": true,
     "problems": [],
     "warnings": [
-      "color: sombras grises de 35.0 a 36.0 s"
+      "color: sombras grises de 35.0 a 36.0 s",
+      "ensayo: folk:3 flota a 41 cm del suelo en 46.4 s «And he loves»",
+      "ensayo: el letrero «12 DOWNTOWN» se corta por el borde (10 %) en 49.0 s «So he gets»",
+      "ensayo: el letrero «12 DOWNTOWN» se corta por el borde (9 %) en 50.0 s «And you»"
     ],
     "motion": {
-      "any_moving_pct": 99.2,
+      "any_moving_pct": 99.1,
       "local_moving_pct": 99.1,
-      "dead_pct": 0.8,
+      "dead_pct": 0.9,
       "longest_dead_s": 0.2,
-      "moving_area_pct": 32.4,
+      "moving_area_pct": 32.3,
       "composition_change_s": 1.5,
-      "hard_cuts": 12
+      "hard_cuts": 11
     },
     "color": {
       "claridad": 54.3,
-      "contraste": 22.3,
+      "contraste": 22.4,
       "negro %": 2.0,
       "quemado %": 0.6,
       "color": 27.7,
@@ -127,10 +130,10 @@
   },
   "takes": {
     "pieces": 69,
-    "draw_s": 5.8,
-    "keep_s": 55.6
+    "draw_s": 5.2,
+    "keep_s": 56.2
   },
-  "commit": "4a8fcadacff487f9ce447a7b9ee7080cbd4ebc5c",
+  "commit": "54eb5d2d52f5b53681682e080abd01b152536e9a",
   "audio_sync": {
     "cuts": 13,
     "on_beat_pct": 61.5,

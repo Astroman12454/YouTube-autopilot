@@ -1,15 +1,15 @@
-{"ts": "2027-01-02T09:46:34", "event": "episode_valid", "episode": "2027-01-03-schoolbus-01-en", "scenes": 14, "words": 153}
-{"ts": "2027-01-02T09:46:34", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
-{"ts": "2027-01-02T09:46:34", "event": "voice_pauses", "before_s": 89.52, "after_s": 65.1, "removed_s": 24.42, "longest_gap_s": 0.46}
-{"ts": "2027-01-02T09:46:34", "event": "voice_paced", "raw_s": 89.52, "tight_s": 65.1, "tempo": 1.1, "wps": 2.59}
-{"ts": "2027-01-02T09:46:46", "event": "subtitles_forced", "match": 0.993, "words": 153}
-{"ts": "2027-01-02T09:46:46", "event": "photos", "available": 0, "requested": 0}
-{"ts": "2027-01-02T09:46:46", "event": "timeline", "method": "forced", "duration_s": 61.4, "cuts": [3.53, 7.5, 12.53, 18.7, 24.37, 27.6, 33.13, 38.2, 42.87, 46.4, 49.93, 51.6, 55.57]}
-{"ts": "2027-01-02T09:46:47", "event": "mouth", "shapes": 14, "accents": 61}
-{"ts": "2027-01-02T09:46:49", "event": "comedy_music", "ok": true, "tunes": [[0.0, "carrera"]], "stings": [[60.65, "boton"]]}
-{"ts": "2027-01-02T09:46:56", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
-{"ts": "2027-01-02T09:46:57", "event": "takes_plan", "pieces": 69, "draw_s": 5.8, "keep_s": 55.6, "look_s": 0.0, "draw": ["s14.1-1", "s14.1-2", "s14.2-1", "s14.2-2", "s14.2-3", "s14.2-4"]}
-{"ts": "2027-01-02T09:57:24", "event": "takes_joined", "pieces": 69, "draw_s": 5.8, "keep_s": 55.6, "look_s": 0.0, "draw": ["s14.1-1", "s14.1-2", "s14.2-1", "s14.2-2", "s14.2-3", "s14.2-4"], "lost": [], "seconds": 12.8}
-{"ts": "2027-01-02T09:57:56", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 153, "covered": 24, "worst_db": -0.0, "now_db": 6.6}, "far": [], "echo": [], "effects": {"n": 45, "buried": 1, "lost": []}}
-{"ts": "2027-01-02T09:57:59", "event": "rehearsal", "seconds": 48.3, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 27.2}
-{"ts": "2027-01-02T09:59:24", "event": "qa", "passed": true, "problems": [], "warnings": ["color: sombras grises de 35.0 a 36.0 s"], "motion": {"any_moving_pct": 99.2, "local_moving_pct": 99.1, "dead_pct": 0.8, "longest_dead_s": 0.2, "moving_area_pct": 32.4, "composition_change_s": 1.5, "hard_cuts": 12}, "color": {"claridad": 54.3, "contraste": 22.3, "negro %": 2.0, "quemado %": 0.6, "color": 27.7, "sombra": 14.8}, "duration_s": 61.4, "lufs": -14.1, "size_mb": 50.9, "flashes": [21.4, 21.7, 21.73, 21.83, 21.87, 22.33, 22.5, 22.57, 44.27, 44.3, 44.33], "redrawn": []}
+{"ts": "2027-01-02T18:34:05", "event": "episode_valid", "episode": "2027-01-03-schoolbus-01-en", "scenes": 14, "words": 153}
+{"ts": "2027-01-02T18:34:05", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2027-01-02T18:34:05", "event": "voice_pauses", "before_s": 89.52, "after_s": 65.1, "removed_s": 24.42, "longest_gap_s": 0.46}
+{"ts": "2027-01-02T18:34:05", "event": "voice_paced", "raw_s": 89.52, "tight_s": 65.1, "tempo": 1.1, "wps": 2.59}
+{"ts": "2027-01-02T18:34:14", "event": "subtitles_forced", "match": 0.993, "words": 153}
+{"ts": "2027-01-02T18:34:14", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2027-01-02T18:34:14", "event": "timeline", "method": "forced", "duration_s": 61.4, "cuts": [3.53, 7.5, 12.53, 18.7, 24.37, 27.6, 33.13, 38.2, 42.87, 46.4, 49.93, 51.6, 55.57]}
+{"ts": "2027-01-02T18:34:15", "event": "mouth", "shapes": 14, "accents": 61}
+{"ts": "2027-01-02T18:34:17", "event": "comedy_music", "ok": true, "tunes": [[0.0, "carrera"]], "stings": [[60.65, "boton"]]}
+{"ts": "2027-01-02T18:34:24", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2027-01-02T18:34:25", "event": "takes_plan", "pieces": 69, "draw_s": 0.0, "keep_s": 0.0, "look_s": 61.4, "draw": []}
+{"ts": "2027-01-02T18:41:35", "event": "takes_joined", "pieces": 69, "draw_s": 5.2, "keep_s": 56.2, "look_s": 0.0, "draw": ["s11.1-1", "s11.1-2", "s11.2-1", "s11.2-2", "s12.1-1", "s12.1-2"], "lost": [], "seconds": 15.1}
+{"ts": "2027-01-02T18:42:11", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 153, "covered": 24, "worst_db": -0.0, "now_db": 6.6}, "far": [], "echo": [], "effects": {"n": 45, "buried": 1, "lost": []}}
+{"ts": "2027-01-02T18:42:12", "event": "rehearsal", "seconds": 52.0, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 2.0}
+{"ts": "2027-01-02T18:44:00", "event": "qa", "passed": true, "problems": [], "warnings": ["color: sombras grises de 35.0 a 36.0 s", "ensayo: folk:3 flota a 41 cm del suelo en 46.4 s «And he loves»", "ensayo: el letrero «12 DOWNTOWN» se corta por el borde (10 %) en 49.0 s «So he gets»", "ensayo: el letrero «12 DOWNTOWN» se corta por el borde (9 %) en 50.0 s «And you»"], "motion": {"any_moving_pct": 99.1, "local_moving_pct": 99.1, "dead_pct": 0.9, "longest_dead_s": 0.2, "moving_area_pct": 32.3, "composition_change_s": 1.5, "hard_cuts": 11}, "color": {"claridad": 54.3, "contraste": 22.4, "negro %": 2.0, "quemado %": 0.6, "color": 27.7, "sombra": 14.8}, "duration_s": 61.4, "lufs": -14.1, "size_mb": 50.9, "flashes": [21.4, 21.7, 21.73, 21.83, 21.87, 22.33, 22.5, 22.57, 44.27, 44.3, 44.33], "redrawn": []}

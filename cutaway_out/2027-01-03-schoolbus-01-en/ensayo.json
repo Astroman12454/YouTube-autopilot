@@ -1,19 +1,32 @@
 {
  "camera": {
-  "frames": 175,
-  "still_pct": 27.2,
-  "longest_still_s": 1.57,
-  "longest_still_at": 1795,
+  "frames": 156,
+  "still_pct": 2.0,
+  "longest_still_s": 0.03,
+  "longest_still_at": 1393,
   "jumps": [],
   "rolls": [],
   "lens": [],
-  "median_px": 0.6
+  "median_px": 0.75
  },
  "bodies": [],
  "faces": [],
  "pops": [],
  "unseen": [],
- "texts": [],
+ "texts": [
+  [
+   1470,
+   "12 DOWNTOWN",
+   10,
+   1.0
+  ],
+  [
+   1500,
+   "12 DOWNTOWN",
+   9,
+   1.6
+  ]
+ ],
  "veils": [],
  "arms": [],
  "held": [],
@@ -21,9 +34,22 @@
  "waists": [],
  "masked": [],
  "loose": {
-  "air": [],
+  "air": [
+   [
+    1392,
+    "folk:3",
+    "plead",
+    0.412
+   ]
+  ],
   "hold": [],
-  "flick": []
+  "flick": [],
+  "poke": [],
+  "cabeza": []
  },
- "warnings": []
+ "warnings": [
+  "ensayo: folk:3 flota a 41 cm del suelo en 46.4 s «And he loves»",
+  "ensayo: el letrero «12 DOWNTOWN» se corta por el borde (10 %) en 49.0 s «So he gets»",
+  "ensayo: el letrero «12 DOWNTOWN» se corta por el borde (9 %) en 50.0 s «And you»"
+ ]
 }
