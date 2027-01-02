@@ -2,6 +2,7 @@
  *  no cambia nada del dibujo. La idea de mirar los contactos y los planos repetidos antes de dibujar es de Emp021/cabron-shorts (`plan/touch_check.mjs`, `core/sameplace.ts`, MIT); el código es propio. */
 import * as THREE from "three";
 import type { BodyParts } from "./Body";
+import { headOf } from "./Framing";
 import { HANDS } from "./Limbs";
 import { lowest } from "./Spills";
 
@@ -38,13 +39,24 @@ export function unheld(who: Who[]): [string, string, number][] | undefined {
 
 const nameOf = (o: THREE.Object3D) => { for (let q: THREE.Object3D | null = o; q; q = q.parent) { const s = q.userData.pieza ?? q.userData.kind ?? q.userData.propName ?? (q.name || undefined); if (s) return String(s); } return (o as THREE.Mesh).geometry.type.replace("Geometry", ""); };
 /** MANO QUE ASOMA POR DONDE NO PUEDE (2-1-2027: riéndose dentro del autobús, la mano de Rocco salía por la chapa durante el último segundo del vídeo, y en las hojas de planos no se veía): entre su codo y su mano hay una superficie de
- *  otra cosa, la mano se ve y el codo no. [quién, por dónde, metros que asoma]. */
+ *  otra cosa y la mano se ve. Si se ven los dos (el brazo cruza el marco de la puerta), tiene que salir un palmo por el otro lado: una mano apoyada no cuenta. [quién, por dónde, metros que asoma]. */
 export function pokes(scene: THREE.Object3D, who: Who[], all: THREE.Object3D[], c: THREE.PerspectiveCamera): [string, string, number][] | undefined {
   const out: [string, string, number][] = [], eye = c.getWorldPosition(V()); let L: THREE.Mesh[] | null = null; const cast = (p: THREE.Vector3, d: THREE.Vector3, far: number) => { RAY.set(p, d); RAY.far = far; const h = RAY.intersectObjects(L ??= meshes(scene, all), false)[0]; RAY.far = Infinity; return h; };
   const seen = (p: THREE.Vector3) => { const d = p.clone().sub(eye), n = d.length(); return !cast(eye, d.normalize(), n - 0.05); };
   for (const a of who) a.root.traverse((o) => { const arms = o.userData.arms as ({ el?: THREE.Object3D } | undefined)[] | undefined; if (!arms || !visible(o)) return;
     for (const q of arms) { const h = q?.el?.children.find((m) => HANDS.has(m)); if (!q?.el || !h || !visible(h) || q.el.userData.held) continue; const H = h.localToWorld(V(0, -0.06, 0)), E = q.el.getWorldPosition(V()), at = H.clone().project(c); if (Math.abs(at.x) > 1 || Math.abs(at.y) > 1 || at.z > 1) continue;
-      const d = H.clone().sub(E), n = d.length(); d.normalize(); const k = cast(E, d, n) ?? cast(H, d.clone().negate(), n); if (!k || !seen(H) || seen(E)) continue; const m = k.point.distanceTo(H); if (m > 0.03) out.push([a.n, nameOf(k.object), n3(m)]); } });
+      const d = H.clone().sub(E), n = d.length(); d.normalize(); const k = cast(E, d, n) ?? cast(H, d.clone().negate(), n); if (!k || !seen(H)) continue; const m = k.point.distanceTo(H); if (m > (seen(E) ? 0.09 : 0.03)) out.push([a.n, nameOf(k.object), n3(m)]); } });
+  return out.length ? out : undefined;
+}
+
+/** CABEZA METIDA EN ALGO (2-1-2027, dos vídeos el mismo día: al abrirse la puerta, la hoja cruzaba a quien esperaba pegado a ella y se le veía la cara a través de la puerta cerrada, cinco fotogramas). Tres rayos de lado a lado por el
+ *  centro de la cabeza, en los dos sentidos: lo macizo del sitio que pase por dentro. [quién, en qué, metros desde el centro]. */
+const AXES = [V(1, 0, 0), V(0, 1, 0), V(0, 0, 1)].flatMap((d) => [d, d.clone().negate()]);
+export function inHead(scene: THREE.Object3D, who: Who[], all: THREE.Object3D[], c: THREE.PerspectiveCamera): [string, string, number][] | undefined {
+  const out: [string, string, number][] = [], P = V(), B = new THREE.Sphere(), one = new THREE.Sphere(); let L: THREE.Mesh[] | null = null;
+  for (const a of who) { const h = headOf(a.root); if (!h || !visible(h)) continue; const C = h.localToWorld(V(0, 0.26, 0)), r = 0.17 * h.getWorldScale(V()).x, at = P.copy(C).project(c); if (Math.abs(at.x) > 1 || Math.abs(at.y) > 1 || at.z > 1) continue;
+    B.set(C, r); const near = (L ??= meshes(scene, all)).filter((m) => { if ((m as THREE.InstancedMesh).isInstancedMesh) return true; if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); return one.copy(m.geometry.boundingSphere!).applyMatrix4(m.matrixWorld).intersectsSphere(B); }); if (!near.length) continue; const worst = new Map<string, number>();
+    for (const d of AXES) { RAY.set(P.copy(C).addScaledVector(d, -r), d); RAY.far = 2 * r; for (const k of RAY.intersectObjects(near, false)) { const n = nameOf(k.object), m = k.point.distanceTo(C); if (m < (worst.get(n) ?? 1e9)) worst.set(n, m); } } RAY.far = Infinity; worst.forEach((m, n) => out.push([a.n, n, n3(m)])); }
   return out.length ? out : undefined;
 }
 

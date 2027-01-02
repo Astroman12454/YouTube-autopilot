@@ -7,7 +7,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from cutaway.engine import acting, dialogue as D, piece_sounds, run, score, validate
+from cutaway.engine import acting, dialogue as D, ensayo, piece_sounds, run, score, validate
+
+from .test_grupos_25dic import _node, needs_node
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "cutaway" / "render" / "src"
@@ -134,3 +136,14 @@ def test_the_episode():
         pytest.skip("solo en el canal de Earl")
     ep = json.loads(f.read_text(encoding="utf-8")); beats = [b for s in ep["scenes"] for b in s["visual"]["beats"]]
     assert len(beats) == 17 and not ep.get("prueba") and not ep.get("nets") and any(q.get("with") for s in ep["scenes"] for q in s["says"])
+
+
+@needs_node
+def test_a_head_inside_a_door_is_reported():
+    """La hoja que se abre cruzaba a quien esperaba pegado a ella: cinco fotogramas con su cara a través de la puerta cerrada, y en la hoja de planos no se veía."""
+    d = _node("""const {EA} = MOD, cam = new THREE.PerspectiveCamera(30, 9 / 16, .1, 50); cam.position.set(0, 1.4, 4); cam.lookAt(0, 1.4, 0); cam.updateMatrixWorld(true);
+      const make = (dz, side = 0) => { const s = new THREE.Scene(), a = new THREE.Group(), h = new THREE.Group(); h.userData.head = true; h.position.y = 1.2; a.add(h); s.add(a); const q = new THREE.Mesh(new THREE.BoxGeometry(1, 2.1, .07), new THREE.MeshBasicMaterial()); q.name = "door"; q.position.set(side, 1.05, dz); s.add(q); s.updateMatrixWorld(true); return EA.inHead(s, [{ n: "her", root: a }], [a], cam) ?? null; };
+      console.log(JSON.stringify([make(.08), make(-.1), make(.5), make(-.6), make(.05, .9)]));""", ' export * as EA from "./EnsayoAir";')
+    assert d[0][0][:2] == ["her", "door"] and d[1][0][:2] == ["her", "door"] and d[2:] == [None, None, None], d
+    rows = [{"id": "s2|0", "f": 304, "cabeza": [["girlfriend#9", "date_porch", 0.052]]}]; assert ensayo.loose(rows)["cabeza"] == [(304, "girlfriend", "date_porch", 0.052)]
+    ts = (SRC / "Ensayo.ts").read_text(encoding="utf-8"); assert "cabeza: quick ? inHead(" in ts and "CABEZAS METIDAS EN ALGO" in (ROOT / "cutaway/engine/ensayo.py").read_text(encoding="utf-8")

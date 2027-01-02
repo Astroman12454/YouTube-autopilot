@@ -60,7 +60,7 @@ def test_el_ensayo_avisa_de_la_mano_que_asoma_y_de_quien_llega_antes_que_su_coch
     # 2-1-2027: riéndose dentro del autobús, la mano de Rocco salía por la chapa; y su madre flotaba en la calle, con el volante en las manos, medio segundo antes de que llegara la furgoneta. En las hojas de planos no se veía ninguno de los dos
     rows = [{"id": "s14|1", "f": f, "poke": [["hero", "bus_tail", 0.2]]} for f in (1824, 1836)] + [{"id": "s6|1", "f": 615, "antes": ["mom#1"]}] + [{"id": "s2|0", "f": 96, "poke": [["hero", "sofa", 0.1]], "cortados": ["cop"]}]
     assert ensayo.loose(rows)["poke"] == [(1824, "hero", "bus_tail", 0.2)] and ensayo.waists(rows) == [(615, 2, "mom#1")]
-    air, ts = (SRC / "EnsayoAir.ts").read_text(encoding="utf-8"), (SRC / "Ensayo.ts").read_text(encoding="utf-8"); assert "export function pokes(" in air and "poke: on ? pokes(" in ts and "f - ENTRY.f0 === 5" in ts
+    air, ts = (SRC / "EnsayoAir.ts").read_text(encoding="utf-8"), (SRC / "Ensayo.ts").read_text(encoding="utf-8"); assert "export function pokes(" in air and "poke: quick ? pokes(" in ts and "f - ENTRY.f0 === 5" in ts
 
 
 def test_el_ensayo_avisa_de_lo_que_flota():
