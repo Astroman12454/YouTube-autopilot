@@ -1,0 +1,71 @@
+{
+ "camera": {
+  "frames": 2011,
+  "still_pct": 4.8,
+  "longest_still_s": 2.0,
+  "longest_still_at": 1951,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.67
+ },
+ "bodies": [],
+ "faces": [
+  [
+   1576,
+   14,
+   "brother#9",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "waists": [],
+ "masked": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    313,
+    "cuadro",
+    "cuadro",
+    2
+   ],
+   [
+    353,
+    "cuadro",
+    "cuadro",
+    2
+   ],
+   [
+    713,
+    "cuadro",
+    "cuadro",
+    2
+   ],
+   [
+    1703,
+    "cuadro",
+    "cuadro",
+    2
+   ],
+   [
+    1752,
+    "cuadro",
+    "cuadro",
+    2
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 10.4 s «You ask»",
+  "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 11.8 s «He says»",
+  "ensayo: brother#9, con la cara cortada 0.5 s desde 52.5 s «On Friday»"
+ ]
+}
