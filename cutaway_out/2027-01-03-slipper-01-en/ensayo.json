@@ -1,0 +1,38 @@
+{
+ "camera": {
+  "frames": 1873,
+  "still_pct": 0.8,
+  "longest_still_s": 0.17,
+  "longest_still_at": 1060,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.64
+ },
+ "bodies": [],
+ "faces": [
+  [
+   1533,
+   17,
+   "mom#12",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "waists": [],
+ "masked": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": []
+ },
+ "warnings": [
+  "ensayo: mom#12, con la cara cortada 0.6 s desde 51.1 s «And somebody»"
+ ]
+}

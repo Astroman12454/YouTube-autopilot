@@ -1,0 +1,140 @@
+{
+  "episode_id": "2027-01-03-slipper-01-en",
+  "title": "What If Your Mom Chased You With The Slipper?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.973,
+  "duration_s": 62.43,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 3.1
+    },
+    {
+      "id": "s02",
+      "start_s": 3.1,
+      "seconds": 4.4
+    },
+    {
+      "id": "s03",
+      "start_s": 7.5,
+      "seconds": 4.27
+    },
+    {
+      "id": "s04",
+      "start_s": 11.77,
+      "seconds": 2.53
+    },
+    {
+      "id": "s05",
+      "start_s": 14.3,
+      "seconds": 4.9
+    },
+    {
+      "id": "s06",
+      "start_s": 19.2,
+      "seconds": 3.17
+    },
+    {
+      "id": "s07",
+      "start_s": 22.37,
+      "seconds": 4.9
+    },
+    {
+      "id": "s08",
+      "start_s": 27.27,
+      "seconds": 4.47
+    },
+    {
+      "id": "s09",
+      "start_s": 31.73,
+      "seconds": 5.33
+    },
+    {
+      "id": "s10",
+      "start_s": 37.07,
+      "seconds": 2.37
+    },
+    {
+      "id": "s11",
+      "start_s": 39.43,
+      "seconds": 3.67
+    },
+    {
+      "id": "s12",
+      "start_s": 43.1,
+      "seconds": 2.57
+    },
+    {
+      "id": "s13",
+      "start_s": 45.67,
+      "seconds": 4.2
+    },
+    {
+      "id": "s14",
+      "start_s": 49.87,
+      "seconds": 3.07
+    },
+    {
+      "id": "s15",
+      "start_s": 52.93,
+      "seconds": 4.47
+    },
+    {
+      "id": "s16",
+      "start_s": 57.4,
+      "seconds": 5.03
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.28,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "ensayo: mom#12, con la cara cortada 0.6 s desde 51.1 s «And somebody»"
+    ],
+    "motion": {
+      "any_moving_pct": 99.3,
+      "local_moving_pct": 99.1,
+      "dead_pct": 0.7,
+      "longest_dead_s": 0.1,
+      "moving_area_pct": 41.4,
+      "composition_change_s": 1.08,
+      "hard_cuts": 4
+    },
+    "color": {
+      "claridad": 54.2,
+      "contraste": 21.6,
+      "negro %": 2.4,
+      "quemado %": 0.5,
+      "color": 28.7,
+      "sombra": 12.0
+    },
+    "duration_s": 62.43,
+    "lufs": -14.1,
+    "size_mb": 70.7,
+    "flashes": [
+      44.93,
+      46.77
+    ],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 75,
+    "draw_s": 62.4,
+    "keep_s": 0.0
+  },
+  "commit": "fbf26665ef2ef43e7ebbf56b7d45688611ca3b7b",
+  "audio_sync": {
+    "cuts": 15,
+    "on_beat_pct": 73.3,
+    "median_offset_ms": 72
+  }
+}
