@@ -1114,6 +1114,22 @@ def seis_videos(kind: str, o: dict, dur: float) -> list[Cue] | None:
     return None
 
 
+def cambio_de_planes(kind: str, o: dict, dur: float) -> list[Cue] | None:
+    """Piezas de Pieces47.ts (2-1-2027, la caja XXL y el padre de ella): la cinta que corre, la caja que cae de un golpe, los nudillos en la puerta y los huesos de la mano."""
+    g = o.get; num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    if kind in ("xxl_box", "store_top", "dad_wall", "doorway_in", "date_roses", "hand_crush", "sore_hand"):
+        return []   # el crujido lo pone su palabra (onoma_pop CRUNCH!)
+    if kind == "checkout_belt":
+        out: list[Cue] = [("belt", max(0.0, float(g("run") or 0)) if num(g("run", 0)) else 0.0, 0.1, None)]
+        if num(g("slam")):
+            t = max(0.0, float(g("slam"))); out += [("slam", t, 0.62), ("crumple", t + 0.03, 0.3), ("boing", t + 0.1, 0.16)]
+        return out
+    if kind == "date_porch":
+        L = g("open") if isinstance(g("open"), list) else []
+        return [("knock", max(0.0, float(t)), 0.72) for t in (g("knock") or []) if num(t)] + [c for a in L[1:] if num(a[0]) for c in (("clunk", max(0.0, float(a[0])), 0.3), ("creak", max(0.0, float(a[0])) + 0.04, 0.3))]
+    return None
+
+
 def bosque(kind: str, o: dict, dur: float) -> list[Cue] | None:
     """Piezas de Pieces46.ts (2-1-2027, el que se busca a sí mismo): la piedra, la hoja, el mechero, el perro que huele, el helicóptero, la mira del satélite, la motosierra, los árboles que caen y las palabras de cómic."""
     g = o.get; num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool); T = lambda n, d=0.0: max(0.0, float(g(n))) if num(g(n)) else d
@@ -1130,6 +1146,8 @@ def bosque(kind: str, o: dict, dur: float) -> list[Cue] | None:
             return [("clunk", at, 0.62), ("clink", at + 0.02, 0.16)]
         if t.startswith(("CRASH", "BAM", "BOOM", "POW")):
             return [("crash", at, 0.46)]
+        if t.startswith("CRUNCH"):   # la mano, en el apretón
+            return [("crunch", at, 0.72), ("crunch", at + 0.09, 0.4), ("stretch", at + 0.14, 0.22)]
         if t.startswith("BEEP"):
             return [("beep2", at, 0.34), ("beep2", at + 0.24, 0.34)]
         return []
@@ -1184,6 +1202,8 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
         mine = seis_videos(kind, o, dur)
     if mine is None:
         mine = bosque(kind, o, dur)
+    if mine is None:
+        mine = cambio_de_planes(kind, o, dur)
     if mine is not None:
         return [c for c in mine if c[1] < dur - 0.04]
     g = o.get

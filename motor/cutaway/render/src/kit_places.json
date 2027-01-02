@@ -333335,6 +333335,1793 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#dfe6ee",
+   "floor": "#d5dbe4",
+   "windows": false,
+   "walls": false,
+   "stage": false,
+   "name": "veaa",
+   "desc": "close-up at the checkout: Earl, so proud, slams a purple box on the belt, XXL, 24, party pack; it squashes and pops back up, in the grocery store, people at the checkout",
+   "props": [
+    [
+     "aisle_wall",
+     0,
+     -2.5,
+     0,
+     {
+      "w": 8,
+      "h": 2.4,
+      "seed": 3
+     }
+    ],
+    [
+     "store_top",
+     0,
+     -2.25,
+     0,
+     {}
+    ],
+    [
+     "checkout_belt",
+     0,
+     0.34,
+     0,
+     {
+      "v": 0.1,
+      "run": 0.6,
+      "box": 0.27,
+      "boxs": 1.16,
+      "boxry": -0.16,
+      "slam": 0,
+      "hand": false,
+      "items": [
+       [
+        "roses",
+        -0.46,
+        -0.05
+       ],
+       [
+        "cream",
+        0.62,
+        -0.1
+       ],
+       [
+        "hearts",
+        0.86,
+        -0.08,
+        -0.3
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.16,
+     -0.2,
+     0.12,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "use",
+        "mood": "smug",
+        "paw": [
+         0.27,
+         1.1,
+         0.36,
+         1
+        ]
+       },
+       {
+        "t": 0.06,
+        "pose": "use",
+        "mood": "smug",
+        "paw": [
+         0.5,
+         1.56,
+         0.26,
+         1
+        ]
+       },
+       {
+        "t": 0.42,
+        "pose": "use",
+        "mood": "smug",
+        "paw": [
+         0.28,
+         1.27,
+         0.32,
+         1
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.24,
+      "pitch": 0.07,
+      "d": 3.15,
+      "depth": 90,
+      "via": [
+       [
+        0.08,
+        {
+         "d": 2.95
+        }
+       ]
+      ],
+      "roll": -0.08
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#dfe6ee",
+   "floor": "#d5dbe4",
+   "windows": false,
+   "walls": false,
+   "stage": false,
+   "name": "veab",
+   "desc": "two-shot at the checkout: the big man with a gray mustache and a bottle of wine looks at the box passing by and elbows Earl, in the grocery store, people at the checkout",
+   "props": [
+    [
+     "aisle_wall",
+     0,
+     -2.5,
+     0,
+     {
+      "w": 8,
+      "h": 2.4,
+      "seed": 3
+     }
+    ],
+    [
+     "store_top",
+     0,
+     -2.25,
+     0,
+     {}
+    ],
+    [
+     "checkout_belt",
+     0,
+     0.3,
+     0,
+     {
+      "v": 0.19,
+      "box": -0.66,
+      "boxry": 0.1,
+      "reader": 0.74,
+      "items": [
+       [
+        "roses",
+        -1.16,
+        -0.06
+       ],
+       [
+        "cream",
+        -0.34,
+        -0.1
+       ],
+       [
+        "hearts",
+        -0.08,
+        -0.1,
+        0.2
+       ],
+       [
+        "bar",
+        0.34
+       ],
+       [
+        "steak",
+        0.62,
+        0,
+        0.2
+       ],
+       [
+        "potatoes",
+        0.98,
+        -0.06
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.43,
+     -0.5,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "voice": "main"
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     -0.55,
+     -0.55,
+     {
+      "who": "herdad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug",
+        "prop": "wine_bottle"
+       }
+      ],
+      "prop": "wine_bottle",
+      "voice": "herdad"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.28,
+      "pitch": 0.04,
+      "d": 4.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#dfe6ee",
+   "floor": "#d5dbe4",
+   "windows": false,
+   "walls": false,
+   "stage": false,
+   "name": "veac",
+   "desc": "close-up: Earl, so proud; then he turns to us, thumbs up, and winks, in the grocery store, people at the checkout",
+   "props": [
+    [
+     "aisle_wall",
+     0,
+     -2.5,
+     0,
+     {
+      "w": 8,
+      "h": 2.4,
+      "seed": 3
+     }
+    ],
+    [
+     "store_top",
+     0,
+     -2.25,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "thumbs_up",
+        "mood": "smug",
+        "ry": 0,
+        "nth": 0
+       }
+      ],
+      "voice": "main"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.01,
+      "d": 2.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.25
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#dfe6ee",
+   "floor": "#d5dbe4",
+   "windows": false,
+   "walls": false,
+   "stage": false,
+   "name": "vead",
+   "desc": "two-shot: the big man slaps him on the back; both laugh; the box rides by on the belt, in the grocery store, people at the checkout",
+   "props": [
+    [
+     "aisle_wall",
+     0,
+     -2.5,
+     0,
+     {
+      "w": 8,
+      "h": 2.4,
+      "seed": 3
+     }
+    ],
+    [
+     "store_top",
+     0,
+     -2.25,
+     0,
+     {}
+    ],
+    [
+     "checkout_belt",
+     0,
+     0.3,
+     0,
+     {
+      "v": 0.19,
+      "box": 0.02,
+      "boxry": 0.1,
+      "reader": 0.74,
+      "items": [
+       [
+        "roses",
+        -0.48,
+        -0.06
+       ],
+       [
+        "cream",
+        0.34,
+        -0.1
+       ],
+       [
+        "hearts",
+        0.6,
+        -0.1,
+        0.2
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.4,
+     -0.5,
+     0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ],
+      "voice": "main"
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     -0.55,
+     -0.7,
+     {
+      "who": "herdad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pat",
+        "mood": "happy",
+        "pair": -1,
+        "gap": 0.82
+       }
+      ],
+      "pair": -1,
+      "gap": 0.82,
+      "voice": "herdad"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.28,
+      "pitch": 0.04,
+      "d": 4.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#dfe6ee",
+   "floor": "#d5dbe4",
+   "windows": false,
+   "walls": false,
+   "stage": false,
+   "name": "veae",
+   "desc": "close two-shot: both laugh with their heads back while the box slides by right in front of them, BEEP, in the grocery store, people at the checkout",
+   "props": [
+    [
+     "aisle_wall",
+     0,
+     -2.5,
+     0,
+     {
+      "w": 8,
+      "h": 2.4,
+      "seed": 3
+     }
+    ],
+    [
+     "store_top",
+     0,
+     -2.25,
+     0,
+     {}
+    ],
+    [
+     "checkout_belt",
+     0,
+     0.3,
+     0,
+     {
+      "v": 0.3,
+      "box": -0.2,
+      "boxry": 0.1,
+      "reader": 0.5,
+      "items": [
+       [
+        "roses",
+        -0.7,
+        -0.06
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.36,
+     -0.45,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.38,
+     -0.5,
+     -0.45,
+     {
+      "who": "herdad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "laugh",
+        "mood": "happy",
+        "prop": "wine_bottle"
+       }
+      ],
+      "prop": "wine_bottle"
+     }
+    ],
+    [
+     "onoma_pop",
+     0.1,
+     0.3,
+     0,
+     {
+      "y": 2.02,
+      "t": "BEEP!",
+      "c": "#e8fff6",
+      "c2": "#58ffd0",
+      "s": 0.2,
+      "rot": 0.1,
+      "at": 0.9
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.03,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        0.1,
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3d4a6e",
+   "floor": "#3d4a6e",
+   "sky": [
+    "#141b4e",
+    "#4a5aa0"
+   ],
+   "horizon": "#4a5aa0",
+   "walls": false,
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "name": "veaf",
+   "desc": "night, from behind: Earl in a bow tie knocks on a green door with roses in his hand; the purple box sticks out of his back pocket; a yellow sign says BEWARE OF DAD, at her front door at night, crickets",
+   "props": [
+    [
+     "date_porch",
+     0,
+     -0.35,
+     0,
+     {
+      "knock": [
+       0.42,
+       0.82
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.16,
+     0.55,
+     2.9,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "paw": [
+         0.3,
+         1.2,
+         0.1,
+         -1
+        ]
+       },
+       {
+        "t": 0.22,
+        "pose": "stand",
+        "mood": "happy",
+        "paw": [
+         0.3,
+         1.32,
+         -0.24,
+         -1
+        ]
+       },
+       {
+        "t": 0.5,
+        "pose": "stand",
+        "mood": "happy",
+        "paw": [
+         0.3,
+         1.3,
+         -0.06,
+         -1
+        ]
+       },
+       {
+        "t": 0.64,
+        "pose": "stand",
+        "mood": "happy",
+        "paw": [
+         0.3,
+         1.32,
+         -0.24,
+         -1
+        ]
+       },
+       {
+        "t": 0.95,
+        "pose": "stand",
+        "mood": "happy",
+        "paw": [
+         0.3,
+         1.26,
+         0.05,
+         -1
+        ]
+       }
+      ],
+      "outfit": {
+       "kind": "bowtie",
+       "c1": "#1b2f6e"
+      }
+     }
+    ],
+    [
+     "xxl_box",
+     -0.27,
+     0.76,
+     3.0,
+     {
+      "y": 0.47,
+      "s": 0.52,
+      "rz": 0.12,
+      "free": true
+     }
+    ],
+    [
+     "date_roses",
+     -0.52,
+     0.45,
+     0,
+     {
+      "y": 0.72,
+      "s": 1,
+      "rz": 0.2
+     }
+    ],
+    [
+     "onoma_pop",
+     -0.12,
+     0.0,
+     0,
+     {
+      "y": 2.5,
+      "t": "KNOCK KNOCK",
+      "c": "#ffffff",
+      "c2": "#ffe27a",
+      "s": 0.19,
+      "rot": 0.06,
+      "at": 0.42
+     }
+    ],
+    [
+     "plano",
+     -0.17,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 6.5,
+      "depth": 90,
+      "via": [
+       [
+        0.1,
+        {
+         "d": 6.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3d4a6e",
+   "floor": "#3d4a6e",
+   "sky": [
+    "#141b4e",
+    "#4a5aa0"
+   ],
+   "horizon": "#4a5aa0",
+   "walls": false,
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "name": "veag",
+   "desc": "over his shoulder: the door opens and his girlfriend smiles in the warm light of the hallway; he has the roses in his hand, at her front door at night, crickets",
+   "props": [
+    [
+     "date_porch",
+     0,
+     -0.5,
+     0,
+     {
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0,
+        1.85
+       ]
+      ],
+      "dim": 0.42
+     }
+    ],
+    [
+     "actor",
+     0.17,
+     -0.72,
+     -0.12,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "love"
+       },
+       {
+        "t": "m0",
+        "pose": "give",
+        "mood": "happy"
+       }
+      ],
+      "voice": "girlfriend"
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     0.95,
+     2.95,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "paw": [
+       -0.06,
+       0.78,
+       0.46,
+       -1
+      ],
+      "outfit": {
+       "kind": "bowtie",
+       "c1": "#1b2f6e"
+      }
+     }
+    ],
+    [
+     "date_roses",
+     -0.05,
+     0.5,
+     0,
+     {
+      "y": 0.6,
+      "s": 0.84,
+      "rz": -0.12
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.38,
+      "pitch": 0.02,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#ffd98f",
+   "floor": "#b9773e",
+   "windows": false,
+   "walls": false,
+   "stage": false,
+   "name": "veah",
+   "desc": "from inside: she walks out of the shot pointing behind her; he steps into the house with the roses, so happy, in the hallway of her house at night",
+   "props": [
+    [
+     "doorway_in",
+     0,
+     -0.8,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.1,
+     -1.25,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "happy",
+        "to": [
+         -0.16,
+         -0.15
+        ],
+        "T": 1.3,
+        "prop": "date_roses"
+       }
+      ],
+      "prop": "date_roses",
+      "outfit": {
+       "kind": "bowtie",
+       "c1": "#1b2f6e"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.4,
+     0.1,
+     -0.5,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "walk",
+        "mood": "happy",
+        "to": [
+         1.7,
+         0.5
+        ],
+        "T": 0.9
+       }
+      ],
+      "voice": "girlfriend"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.03,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#ffd98f",
+   "floor": "#b9773e",
+   "windows": false,
+   "walls": false,
+   "stage": false,
+   "name": "veai",
+   "desc": "her dad walks in with open arms and his bottle, eyes closed and a huge smile; he opens his eyes: it's the big man from the store, in the hallway of her house at night",
+   "props": [
+    [
+     "dad_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "tx": -0.85
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     -1.9,
+     -0.15,
+     {
+      "who": "herdad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "happy",
+        "to": [
+         0.14,
+         0.1
+        ],
+        "T": 1.25,
+        "eyes": "smile",
+        "prop": "wine_bottle"
+       },
+       {
+        "t": 1.0,
+        "pose": "walk",
+        "mood": "happy",
+        "eyes": "wide",
+        "prop": "wine_bottle"
+       },
+       {
+        "t": 1.28,
+        "pose": "stand",
+        "mood": "shock",
+        "prop": "wine_bottle"
+       }
+      ],
+      "prop": "wine_bottle"
+     }
+    ],
+    [
+     "plano",
+     -0.06,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.02,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        0.1,
+        {
+         "d": 3.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#ffd98f",
+   "floor": "#b9773e",
+   "windows": false,
+   "walls": false,
+   "stage": false,
+   "name": "veaj",
+   "desc": "close-up of Earl: his eyes pop, his mouth is a giant O, he sweats, in the hallway of her house at night",
+   "props": [
+    [
+     "doorway_in",
+     0,
+     -1.1,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock",
+        "prop": "date_roses"
+       },
+       {
+        "t": 0.12,
+        "pose": "recoil",
+        "mood": "shock",
+        "take": "jaw_drop",
+        "prop": "date_roses"
+       }
+      ],
+      "prop": "date_roses",
+      "outfit": {
+       "kind": "bowtie",
+       "c1": "#1b2f6e"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.38,
+      "pitch": 0.0,
+      "d": 2.9,
+      "depth": 90,
+      "via": [
+       [
+        0.05,
+        {
+         "d": 2.5
+        }
+       ]
+      ],
+      "roll": 0.07
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#ffd98f",
+   "floor": "#b9773e",
+   "windows": false,
+   "walls": false,
+   "stage": false,
+   "name": "veak",
+   "desc": "close-up of her dad: a frozen smile, clenched teeth, a vein, one eye twitching, in the hallway of her house at night",
+   "props": [
+    [
+     "dad_wall",
+     0,
+     -1.9,
+     0,
+     {
+      "plate": false,
+      "tx": -0.72
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "herdad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "grin",
+        "prop": "wine_bottle"
+       }
+      ],
+      "prop": "wine_bottle"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.0,
+      "d": 2.7,
+      "depth": 90,
+      "via": [
+       [
+        0.05,
+        {
+         "d": 2.45
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#ffd98f",
+   "floor": "#b9773e",
+   "windows": false,
+   "walls": false,
+   "stage": false,
+   "name": "veal",
+   "desc": "the three of them: a handshake, CRUNCH; she looks at them from behind, smiling, in the hallway of her house at night",
+   "props": [
+    [
+     "dad_wall",
+     0,
+     -1.9,
+     0,
+     {
+      "trophy": false
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     -0.75,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.64,
+     0.2,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "handshake",
+        "mood": "pain",
+        "pair": 1,
+        "gap": 1.24
+       }
+      ],
+      "pair": 1,
+      "gap": 1.24,
+      "outfit": {
+       "kind": "bowtie",
+       "c1": "#1b2f6e"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     0.2,
+     -0.35,
+     {
+      "who": "herdad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "handshake",
+        "mood": "grin",
+        "pair": -1,
+        "gap": 1.24
+       }
+      ],
+      "pair": -1,
+      "gap": 1.24
+     }
+    ],
+    [
+     "hand_crush",
+     0,
+     0.72,
+     0,
+     {
+      "y": 0.9,
+      "at": 0.35
+     }
+    ],
+    [
+     "onoma_pop",
+     0,
+     0.6,
+     0,
+     {
+      "y": 2.3,
+      "t": "CRUNCH!",
+      "c": "#fff3b0",
+      "c2": "#ff8a2a",
+      "s": 0.27,
+      "rot": 0.07,
+      "at": 0.35
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.32,
+      "pitch": 0.03,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        0.1,
+        {
+         "d": 4.55
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#ffd98f",
+   "floor": "#b9773e",
+   "windows": false,
+   "walls": false,
+   "stage": false,
+   "name": "veam",
+   "desc": "slow push-in on her dad: he talks through his clenched smile, the vein on his temple is beating, in the hallway of her house at night",
+   "props": [
+    [
+     "dad_wall",
+     0,
+     -1.9,
+     0,
+     {
+      "plate": false,
+      "tx": -0.72
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0.06,
+     {
+      "who": "herdad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "grin"
+       }
+      ],
+      "voice": "herdad"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.0,
+      "d": 2.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.5
+        }
+       ],
+       [
+        "m0+.9",
+        {
+         "d": 2.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#ffd98f",
+   "floor": "#b9773e",
+   "windows": false,
+   "walls": false,
+   "stage": false,
+   "name": "vean",
+   "desc": "close-up of Earl, sweating and squeezing his eyes, he nods very fast, in the hallway of her house at night",
+   "props": [
+    [
+     "doorway_in",
+     0,
+     -1.1,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     -0.06,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "pain",
+        "prop": "date_roses"
+       }
+      ],
+      "prop": "date_roses",
+      "outfit": {
+       "kind": "bowtie",
+       "c1": "#1b2f6e"
+      },
+      "voice": "main"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.38,
+      "pitch": 0.0,
+      "d": 2.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#ffd98f",
+   "floor": "#b9773e",
+   "windows": false,
+   "walls": false,
+   "stage": false,
+   "name": "veao",
+   "desc": "from behind the two men, who keep shaking hands: she looks at them, confused, in the hallway of her house at night",
+   "props": [
+    [
+     "dad_wall",
+     0,
+     -1.7,
+     0,
+     {
+      "trophy": false
+     }
+    ],
+    [
+     "actor",
+     0.02,
+     -0.45,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ],
+      "voice": "girlfriend"
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     0.8,
+     2.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "fake"
+       }
+      ],
+      "paw": [
+       0.0,
+       0.92,
+       0.66,
+       -1
+      ],
+      "outfit": {
+       "kind": "bowtie",
+       "c1": "#1b2f6e"
+      }
+     }
+    ],
+    [
+     "actor",
+     0.74,
+     0.8,
+     -2.45,
+     {
+      "who": "herdad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "grin"
+       }
+      ],
+      "paw": [
+       0.02,
+       0.9,
+       0.7,
+       1
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.03,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#ffd98f",
+   "floor": "#b9773e",
+   "windows": false,
+   "walls": false,
+   "stage": false,
+   "name": "veap",
+   "desc": "both men cheek to cheek, his arm around him, thumbs up, looking at us with the fakest smiles in the world, in the hallway of her house at night",
+   "props": [
+    [
+     "doorway_in",
+     0,
+     -1.05,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.33,
+     0.1,
+     0.04,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "thumbs_up",
+        "mood": "fake",
+        "glance": "cam",
+        "nth": 0
+       }
+      ],
+      "outfit": {
+       "kind": "bowtie",
+       "c1": "#1b2f6e"
+      },
+      "voice": "herdad"
+     }
+    ],
+    [
+     "actor",
+     0.34,
+     -0.1,
+     -0.04,
+     {
+      "who": "herdad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "thumbs_up",
+        "mood": "grin",
+        "glance": "cam",
+        "nth": 0
+       }
+      ],
+      "paw": [
+       -0.66,
+       1.0,
+       0.14,
+       -1
+      ],
+      "voice": "herdad"
+     }
+    ],
+    [
+     "plano",
+     0.01,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.0,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.15
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#ffd98f",
+   "floor": "#b9773e",
+   "windows": false,
+   "walls": false,
+   "stage": false,
+   "name": "veaq",
+   "desc": "extreme close-up: Earl holds his giant red hand, clenched teeth, one eye shut; CRUNCH in red, in the hallway of her house at night",
+   "props": [
+    [
+     "doorway_in",
+     0,
+     -1.05,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.1,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "pain",
+        "glance": "right"
+       }
+      ],
+      "paw": [
+       [
+        0.3,
+        0.78,
+        0.3,
+        1
+       ],
+       [
+        0.2,
+        0.74,
+        0.42,
+        -1
+       ]
+      ],
+      "outfit": {
+       "kind": "bowtie",
+       "c1": "#1b2f6e"
+      },
+      "voice": "main"
+     }
+    ],
+    [
+     "sore_hand",
+     0.3,
+     0.42,
+     0,
+     {
+      "y": 0.8,
+      "s": 0.24,
+      "rz": -0.16
+     }
+    ],
+    [
+     "onoma_pop",
+     0.02,
+     0.4,
+     0,
+     {
+      "y": 1.86,
+      "t": "CRUNCH!",
+      "c": "#ffd0c0",
+      "c2": "#ff2a3a",
+      "s": 0.15,
+      "rot": -0.06,
+      "at": 0.05,
+      "shake": 0.05
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.0,
+      "d": 2.75,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.45
+        }
+       ]
+      ],
+      "roll": 0.1
+     }
+    ]
+   ]
   }
  ]
 }

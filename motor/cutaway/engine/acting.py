@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .validate import beat_word_indices, words
+from .validate import beat_word_indices, mark_indices, words
 
 PACE = {"fast": 1.12, "slow": 0.9}
 MAX_PAUSE = 0.8
@@ -62,6 +62,10 @@ def plan(ep: dict) -> list[tuple[int, float, float]]:
         out.append((idx, pause + quiet, tempo)); quiet = 0.0
         v = s.get("visual") or {}
         if v.get("kind") in ("info", "inv"):
+            for b, got in zip(v.get("beats") or [], mark_indices(s["narration"], v.get("beats") or [])):   # «Change of plans… champ»: la voz se calla antes de la palabra marcada, con el mismo plano (`breath`, 2-1-2027)
+                for q, w in zip(b.get("breath") or [], got):
+                    if q and w:
+                        out.append((idx + w, min(MAX_PAUSE, float(q)), tempo))
             for b, j in zip(v.get("beats") or [], beat_word_indices(s["narration"], v.get("beats") or [])):
                 if b.get("mute"):
                     quiet += float(b["mute"]); continue

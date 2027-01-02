@@ -55,7 +55,7 @@ export const setGestureMouth = (v: boolean) => { BY_GESTURE = v; };
 /** Cómo está la boca de quien se está dibujando, para poder volver a dibujar la misma cara más tarde (Cheat.keepFace). */
 export const lipState = () => ({ VISEME, BEFORE, MEASURED, BY_GESTURE });
 export const setLips = (s: ReturnType<typeof lipState>) => { VISEME = s.VISEME; BEFORE = s.BEFORE; MEASURED = s.MEASURED; BY_GESTURE = s.BY_GESTURE; };
-const TALL = { beard: 30, muzzle: 25 }, INKY = "#200f19", UPS = new Set(["happy", "evil", "love", "smug"]), DOWNS = new Set(["sad", "cry", "disgust"]);
+const TALL = { beard: 30, muzzle: 25 }, INKY = "#200f19", UPS = new Set(["happy", "evil", "love", "smug", "grin", "fake"]), DOWNS = new Set(["sad", "cry", "disgust"]);
 /** La forma que toca, a medio camino de la anterior en el primer fotograma: ni salta de golpe ni se emborrona. */
 export function lipNow(amount: number): (Lip & { force: number }) | null {
   const at = LIPS[VISEME]; if (!at) return null; const was = LIPS[BEFORE], force = Math.min(1, Math.max(0, (amount / OPEN[VISEME] - 0.42) / 0.58)); if (BEFORE === VISEME) return { ...at, force };
@@ -75,6 +75,7 @@ export function drawLips(c: CanvasRenderingContext2D, profile: Mouth, amount: nu
   c.save(); c.translate(128, y); c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = INKY; c.lineWidth = 6;
   if (bz && (shut || (bz === "drunk" && hicPop(hicNow(p as never)) > 0.5))) { if (!beard) { c.beginPath(); c.moveTo(0, 168 - y); c.lineTo(0, -4); c.stroke(); } tipsyMouth(c, beard, { ...p!, mood } as never, t, bz); c.restore(); return; }   // fumado, borracho o de resaca
   if (bz) c.rotate(lopsided(t, Math.round((p!.fx ?? 0.5) * 97), bz));   // y al hablar se le tuerce
+  if ((mood === "grin" || mood === "fake" || mood === "pain") && !BY_GESTURE) { if (!beard) { c.beginPath(); c.moveTo(0, 168 - y); c.lineTo(0, -12); c.stroke(); } clenched(c, mood, W0, amount, lip ? lip.h : 0, t); c.restore(); return; }   // con los dientes apretados, también al hablar
   if (profile === "muzzle") { c.beginPath(); c.moveTo(0, 168 - y); c.lineTo(0, shut ? 0 : -top); c.stroke(); }
   if (shut) {
     if (VISEME === "m" && MEASURED && amount > 0 && amount < 0.004 && !BY_GESTURE) pressed(c, W0, mood); else closedMouth(c, mood, base.width, profile);
@@ -101,6 +102,17 @@ export function drawLips(c: CanvasRenderingContext2D, profile: Mouth, amount: nu
 function pressed(c: CanvasRenderingContext2D, w: number, mood: string) {
   const bow = UPS.has(mood) ? 15 : DOWNS.has(mood) ? -11 : 1, W = w * 0.86; c.lineWidth = 7.5; c.beginPath(); c.moveTo(-W, -bow * 0.5); c.quadraticCurveTo(0, bow, W, -bow * 0.5); c.stroke();
   c.lineWidth = 4.5; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * (W + 1), -bow * 0.5 - 5); c.lineTo(s * (W + 3), -bow * 0.5 + 4); c.stroke(); } c.beginPath(); c.moveTo(-W * 0.4, bow * 0.5 + 9); c.quadraticCurveTo(0, bow * 0.5 + 12, W * 0.4, bow * 0.5 + 9); c.stroke();
+}
+
+/** LOS DIENTES APRETADOS (2-1-2027, el padre de la novia): `grin`, la sonrisa de oreja a oreja de quien te quiere matar; `pain`, el que se aguanta el dolor. Se ven siempre, hable o calle: no parpadean entre sílabas. Al hablar,
+ *  las dos filas se separan una rendija, como quien habla sin mover la boca. */
+function clenched(c: CanvasRenderingContext2D, mood: string, w: number, amount: number, tall: number, t: number) {
+  const grin = mood !== "pain", W = w * (grin ? 1.62 : 1.24), H = grin ? 15 : 16, gap = Math.min(9, 26 * amount * Math.max(0.35, tall)), q = grin ? 0 : 0.9 * Math.sin(t * 43), lift = grin ? -15 : 4;
+  const path = () => { c.beginPath(); if (grin) { c.moveTo(-W, lift); c.quadraticCurveTo(0, 6 - gap * 0.4, W, lift); c.quadraticCurveTo(W * 0.72, H * 1.55 + gap, 0, H * 1.95 + gap); c.quadraticCurveTo(-W * 0.72, H * 1.55 + gap, -W, lift); } else { c.moveTo(-W, 2 + q); c.quadraticCurveTo(-W * 0.9, -H * 0.72, -W * 0.5, -H * 0.66 - q); c.quadraticCurveTo(0, -H * 0.94, W * 0.5, -H * 0.66 + q); c.quadraticCurveTo(W * 0.9, -H * 0.72, W, 2 - q); c.quadraticCurveTo(W * 0.96, H + gap, W * 0.5, H * 0.94 + gap); c.quadraticCurveTo(0, H * 0.72 + gap, -W * 0.5, H * 0.94 + gap); c.quadraticCurveTo(-W * 0.96, H + gap, -W, 2 + q); } c.closePath(); };
+  const mid = (x: number) => (grin ? 15 + gap * 0.3 - 20 * (x / W) * (x / W) : 2 + gap * 0.5 + q * Math.sin(x * 0.2));
+  c.save(); path(); c.fillStyle = "#fffdf4"; c.fill(); c.clip(); c.strokeStyle = "rgba(32,15,25,0.62)"; c.lineWidth = 2.6; const n = grin ? 8 : 6; for (let i = 1; i < n; i++) { const x = -W + (2 * W * i) / n; c.beginPath(); c.moveTo(x, -40); c.lineTo(x * 0.96, 60); c.stroke(); }
+  c.strokeStyle = INKY; c.lineWidth = gap > 1 ? gap : 3.4; c.beginPath(); for (let i = 0; i <= 16; i++) { const x = -W + (2 * W * i) / 16; c[i ? "lineTo" : "moveTo"](x, mid(x)); } c.stroke(); c.restore();
+  c.strokeStyle = INKY; c.lineWidth = 6.5; path(); c.stroke(); c.lineWidth = 5; for (const s of [-1, 1]) { c.beginPath(); if (grin) { c.moveTo(s * (W - 5), lift - 9); c.quadraticCurveTo(s * (W + 9), lift - 3, s * (W + 5), lift + 11); } else { c.moveTo(s * (W + 5), -9); c.quadraticCurveTo(s * (W + 11), 2, s * (W + 5), 13); } c.stroke(); }
 }
 
 /** Boca cerrada según la actitud (18-12-2026): sonrisa enorme con hoyuelos, labios apretados de rabia, puchero, «O» de susto,

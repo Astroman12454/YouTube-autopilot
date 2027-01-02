@@ -899,6 +899,8 @@ def _info(v: dict, narration: str, where: str, errs: list[str]) -> None:
                 errs.append(f"{w}.{f} '{b[f]}' no existe ({', '.join(SPEC['info_tones'])})")
         if "pause" in b and not (isinstance(b["pause"], (int, float)) and 0 <= b["pause"] <= 0.8):
             errs.append(f"{w}.pause: segundos entre 0 y 0,8")
+        if "breath" in b and not (isinstance(b["breath"], list) and len(b["breath"]) <= len(b.get("marks") or []) and all(isinstance(q, (int, float)) and 0 <= q <= 0.8 for q in b["breath"])):
+            errs.append(f"{w}.breath: lo que calla la voz antes de cada palabra de `marks` (segundos entre 0 y 0,8, en el mismo orden)")   # 2-1-2027
         if b.get("mute"):   # plano mudo (2-1-2027): un gag que se ve sin que nadie hable
             if not (isinstance(b["mute"], (int, float)) and MUTE_S[0] <= b["mute"] <= MUTE_S[1]):
                 errs.append(f"{w}.mute: segundos entre {MUTE_S[0]} y {MUTE_S[1]}".replace(".", ","))
@@ -1643,6 +1645,9 @@ def _says_rules(ep: dict, errs: list[str], ch: dict | None = None) -> None:
                 errs.append(f"escena {sid}: says «{t[:40]}» tiene que empezar y acabar en palabra entera (con su puntuación pegada)")
             if w not in shown:
                 errs.append(f"escena {sid}: says de «{w}»: tiene que salir en la escena (mascota who «{w}») para que se le vea hablar")
+            w2 = (q or {}).get("with")   # a coro (2-1-2027): la dicen los dos a la vez
+            if w2 is not None and (w2 == w or w2 not in FAMILY_PEOPLE | {"secondary", "main"} | things or len(words(t)) > 6):
+                errs.append(f"escena {sid}: says «{t[:40]}» with «{w2}»: a coro la dicen dos voces distintas (main o alguien con voz) y son seis palabras como mucho")
         if str(ep.get("episode_id", ""))[:10] < WHO_FROM:
             continue
         done = {str((q or {}).get("who")) for q in s.get("says") or []} | {str(s.get("speaker"))}
@@ -2003,6 +2008,7 @@ def validate(ep: dict) -> list[str]:
             v = s.get("visual") or {}
             if v.get("tune") is not None and v["tune"] not in tunes(): errs.append(f"scenes[{i}] ({s.get('id')}): tune «{v['tune']}» no existe: {', '.join(sorted(tunes()))}")
             for b in v.get("beats") or []:
+                if b.get("music_at") is not None and (b.get("music") != "stop" or not isinstance(b["music_at"], (int, float)) or not 0 <= b["music_at"] <= 4): errs.append(f"scenes[{i}] ({s.get('id')}): music_at: segundos del plano (0–4) en los que se para la música, con \"music\": \"stop\"")
                 if b.get("sting") not in (None, False, *score.NAMES): errs.append(f"scenes[{i}] ({s.get('id')}): sting «{b['sting']}» no existe: {', '.join(score.NAMES)} (o false)")
     src = {s.get("id") for s in ep["sources"]}
     for s in ep["sources"]:
@@ -2357,7 +2363,7 @@ def _seen_rules(ep: dict, errs: list[str]) -> None:
 # discoteca empezó a bailar y nadie empieza a bailar; dice que hay una reunión y no hay nadie»). Campo del beat «crowd» (Crowd3D.ts):
 # gente alrededor y detrás del protagonista haciendo el acto; «ride: truck|bar|table» le sube encima. Control: si la frase de una escena
 # 3D cuenta que un grupo hace algo, que se sube a algo o que hay una reunión/clase/fiesta, algún beat de esa escena lo tiene que enseñar.
-CROWD_CAST = {"n_dad", "n_mom", "n_brother", "n_sister", "soldier", "soldier2", "dave", "banker", "owner", "judge", "detective", "pj_dad", "pj_mom", "pj_guy", "pj_gal", "jk_a", "jk_b", "jk_c", "jk_d", "bernice", "odessa", "otis", "deejay", "tanya", "marcus", "denise", "nia", "jay"} | {
+CROWD_CAST = {"n_dad", "n_mom", "n_brother", "n_sister", "soldier", "soldier2", "dave", "banker", "owner", "judge", "detective", "pj_dad", "pj_mom", "pj_guy", "pj_gal", "jk_a", "jk_b", "jk_c", "jk_d", "bernice", "odessa", "otis", "deejay", "tanya", "marcus", "denise", "nia", "jay", "herdad"} | {
     f"h_{w}" for w in ("dad", "mom", "brother", "sister", "girlfriend", "cop", "boss", "doctor", "cashier", "mocker", "santa", "grandma", "loretta", "mei")}   # = Toon3D.CROWD_CAST
 CROWD_ACTS = ("dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee", "sing", "sled", "cry")   # = Crowd3D.CROWD_ACTS
 CROWD_FROM = "2026-12-22"
@@ -2395,7 +2401,7 @@ def _place_people(bg: str) -> int:
     return 99   # escenario hecho a mano: no se sabe, no se bloquea
 
 
-MOODS = ("neutral", "happy", "angry", "sad", "shock", "scared", "smug", "love", "evil", "cry", "disgust", "confused", "bored", "stoned")   # = Acting.MOODS
+MOODS = ("neutral", "happy", "angry", "sad", "shock", "scared", "smug", "love", "evil", "cry", "disgust", "confused", "bored", "stoned", "grin", "fake", "pain")   # = Acting.MOODS
 
 
 def _buzz_states() -> tuple[str, ...]:

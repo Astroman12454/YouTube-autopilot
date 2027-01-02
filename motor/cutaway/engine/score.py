@@ -133,12 +133,16 @@ def stings(scenes: list[dict], fps: int, dur: float, *, loop: bool = False) -> l
     return out
 
 
-STOP_AT, STOP_S = 0.16, 0.5   # `"music": "stop"` en el beat (26-12-2026, «the music stops»): el disco se frena a los 0,16 s (= Pieces12.recordStop) y tarda medio segundo en morir
+STOP_AT, STOP_S = 0.16, 0.5   # con `"music_at": s`, a los `s` segundos del plano (2-1-2027: entra tan contento y la música se para cuando abre los ojos). `"music": "stop"` en el beat (26-12-2026, «the music stops»): el disco se frena a los 0,16 s (= Pieces12.recordStop) y tarda medio segundo en morir
+
+
+def stop_at(b: dict) -> float:
+    return float(b["music_at"]) if isinstance(b.get("music_at"), (int, float)) else STOP_AT
 
 
 def stops(scenes: list[dict], fps: int, dur: float) -> list[float]:
     """Segundos en los que la música se para como un disco: baja de tono y de velocidad hasta quedarse quieta."""
-    return [round(t, 3) for s in scenes for b in (s.get("visual") or {}).get("beats") or [] if b.get("music") == "stop" for t in [s["start"] / fps + float(b.get("at", 0.0)) + STOP_AT] if t + STOP_S < dur]
+    return [round(t, 3) for s in scenes for b in (s.get("visual") or {}).get("beats") or [] if b.get("music") == "stop" for t in [s["start"] / fps + float(b.get("at", 0.0)) + stop_at(b)] if t + STOP_S < dur]
 
 
 def brake(x: np.ndarray, at: float) -> None:
@@ -153,7 +157,7 @@ def quiet(scenes: list[dict], fps: int, dur: float) -> list[tuple[float, float]]
         beats = (s.get("visual") or {}).get("beats") or []; a = s["start"] / fps
         for k, b in enumerate(beats):
             if QUIET.match(f'{b.get("head", "")} {b.get("hi", "")}'.strip()) or b.get("music") is False or b.get("music") == "stop":
-                out.append((a + float(b.get("at", 0.0)) + (STOP_AT + STOP_S if b.get("music") == "stop" else 0.0), min(dur, a + (float(beats[k + 1].get("at", 0.0)) if k + 1 < len(beats) else s["frames"] / fps))))
+                out.append((a + float(b.get("at", 0.0)) + (stop_at(b) + STOP_S if b.get("music") == "stop" else 0.0), min(dur, a + (float(beats[k + 1].get("at", 0.0)) if k + 1 < len(beats) else s["frames"] / fps))))
     return out
 
 

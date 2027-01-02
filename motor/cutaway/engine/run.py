@@ -122,13 +122,17 @@ def loop_music(wav: Path, duration: float, xf: float = 0.8) -> None:
 def speaker_runs(ep: dict) -> list[tuple[str, list[dict]]]:
     """Tramos seguidos con la misma voz: [("main"|"secondary"|familia/reparto, trozos), …] (cast: secondary, 14-12-2026; familia,
     18-12-2026). Desde el 21-12-2026 el turno puede cambiar DENTRO de una escena con `says` (validate.says_pieces): cada trozo es
-    {"id", "narration"} y las palabras de todos los trozos, en orden, son las de la narración (la alineación no cambia)."""
+    {"id", "narration"} y las palabras de todos los trozos, en orden, son las de la narración (la alineación no cambia).
+    A CORO (2-1-2027): `"with": "<otro>"` en la frase de `says` = la dicen los dos a la vez; va en su propio turno y la graban las dos voces."""
     from .validate import says_pieces
     runs: list[tuple[str, list[dict]]] = []
     for s in ep["scenes"]:
+        both = {(str(q.get("who") or "main"), str(q.get("text") or "").strip()): str(q["with"]) for q in s.get("says") or [] if isinstance(q, dict) and q.get("with")}
         for k, (who, text) in enumerate(says_pieces(s)):
             piece = {"id": f"{s.get('id')}.{k}", "narration": text}
-            if runs and runs[-1][0] == who:
+            if (who, text) in both:
+                runs.append((who, [{**piece, "with": both[who, text]}])); continue
+            if runs and runs[-1][0] == who and not runs[-1][1][-1].get("with"):
                 runs[-1][1].append(piece)
             else:
                 runs.append((who, [piece]))
@@ -196,7 +200,7 @@ def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, s
     runs = speaker_runs(ep)
     if ep.get("format") == "humor" and any(w != "main" for w, _ in runs) and mode != "silence":
         # diálogo: cada tramo con su voz (el secundario o la familia con la suya y su estilo) y se pegan con una pausa corta de cambio de turno
-        for w in {w for w, _ in runs if w != "main"}:
+        for w in {w for r in runs for w in (r[0], next((p["with"] for p in r[1] if p.get("with")), None)) if w and w != "main"}:
             if not other_voice(w).get("voice"):
                 raise RuntimeError(f"speaker {w}: este canal no le tiene voz (channel.json → humor.secondary / humor.family.{w})")
         sec = secondary()
@@ -208,7 +212,12 @@ def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, s
                     ov = other_voice(who)
                     sub["voice"] = {**(ep.get("voice") or {}), "name": ov["voice"], "style": ov.get("style") or HUMOR_STYLE}
                 p, eng = synthesize(sub, dest.with_name(f"{dest.stem}_t{i:02d}.wav"), mode, log)
-                ps.append(p); es.append(eng)
+                ps.append(p); es.append(eng); w2 = next((s["with"] for s in scs if s.get("with")), None)
+                if w2:          # a coro: la misma frase con la otra voz, encima
+                    from . import dialogue
+                    o2 = other_voice(w2) if w2 != "main" else {}
+                    s2 = {**sub, "voice": {**(ep.get("voice") or {}), **({"name": o2["voice"], "style": o2.get("style") or HUMOR_STYLE} if o2 else {})}}
+                    q, e2 = synthesize(s2, dest.with_name(f"{dest.stem}_u{i:02d}.wav"), mode, log); es.append(e2); dialogue.write(p, dialogue.together(dialogue.read(p), dialogue.read(q)))
             return ps, es
 
         def by_voice() -> tuple[list[Path], list[str]] | None:

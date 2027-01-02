@@ -108,19 +108,33 @@ def by_silence(x: np.ndarray, counts: list[int]) -> list[np.ndarray] | None:
     return out if all(0.09 <= (len(p) / SR - 0.12) / max(1, c) <= 1.1 for p, c in zip(out, counts)) else None
 
 
+def choir(run: tuple[str, list[dict]]) -> str | None:
+    """Quién más dice este turno a la vez (`says` con `"with"`), si es a coro."""
+    return next((p["with"] for p in run[1] if p.get("with")), None)
+
+
 def takes(runs: list[tuple[str, list[dict]]]) -> dict[str, list[int]]:
-    """Qué turnos dice cada voz, en orden de aparición."""
+    """Qué turnos dice cada voz, en orden de aparición. El que es a coro lo graban las dos."""
     out: dict[str, list[int]] = {}
-    for i, (who, _) in enumerate(runs):
-        out.setdefault(who, []).append(i)
+    for i, r in enumerate(runs):
+        for who in (r[0], choir(r)):
+            if who:
+                out.setdefault(who, []).append(i)
     return out
+
+
+def together(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """DOS VOCES A LA VEZ (2-1-2027: «What plan?» «NOTHING!», el padre y Earl a coro): arrancan juntas, igual de fuertes, y la suma no satura."""
+    x, y = trim(x), trim(y); rms = lambda v: float(np.sqrt(np.mean(v[np.abs(v) > 0.05 * max(1e-6, float(np.abs(v).max()))] ** 2))) or 1e-6  # noqa: E731
+    y = y * min(4.0, rms(x) / rms(y)); z = np.zeros(max(len(x), len(y)), np.float32); z[:len(x)] += x; z[:len(y)] += y
+    return z * min(1.0, 0.94 / max(1e-6, float(np.abs(z).max())))
 
 
 def one_take_per_voice(runs, dest: Path, say, align, words, log, always: bool = False) -> tuple[list[Path], list[str]] | None:
     """`say(who, frases, wav) -> (wav, motor)` hace la toma; `align(palabras, wav) -> (tiempos, acierto)`. Devuelve los turnos en su orden, o None."""
     from . import bleep          # «^palabra» = taco con pitido: la voz y la alineación leen el texto limpio
-    T, parts, eng = takes(runs), [None] * len(runs), []
-    if len(T) == len(runs) and not always:
+    T, parts, eng = takes(runs), [None] * len(runs), []; second: dict[int, np.ndarray] = {}
+    if len(T) == len(runs) and not always and not any(choir(r) for r in runs):
         return None          # cada voz habla una sola vez: no hay nada que ahorrar
     for who, idx in T.items():
         said = [bleep.clean(" ".join(p["narration"].strip() for p in runs[i][1])) for i in idx]
@@ -136,5 +150,9 @@ def one_take_per_voice(runs, dest: Path, say, align, words, log, always: bool = 
                 return None
         for i, t in zip(idx, said):
             y = pieces[lines.index(t)]
+            if runs[i][0] != who:          # la otra voz del coro
+                second[i] = y; continue
             p = dest.with_name(f"{dest.stem}_t{i:02d}.wav"); write(p, y); parts[i] = p
+    for i, y in second.items():
+        write(parts[i], together(read(parts[i]), y))
     return parts, eng          # type: ignore[return-value]

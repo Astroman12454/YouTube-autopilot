@@ -65,7 +65,7 @@ const CROSS = { a: S([-0.16, 0.437, 0.29], [0.9, -0.6, 0.3], "grip"), b: S([-0.1
 /** Qué posturas le van a cada ánimo (se barajan en cada plano y se van turnando). */
 export const MOOD_STANCES: Record<string, string[]> = {
   neutral: ["hip2", "pockets", "hips", "back", "hip", "pocket"], smug: ["hips", "belt", "hip", "chest", "crossed", "pockets"], happy: ["hips", "hip2", "joy", "back", "chest"], love: ["joy", "back", "clasp"],
-  angry: ["fists", "hips", "crossed"], sad: ["limp", "elbow", "clasp"], cry: ["limp", "elbow"], bored: ["limp", "pockets", "hip"], scared: ["nails", "fidget"], shock: ["fidget", "nails", "elbow"],
+  angry: ["fists", "hips", "crossed"], grin: ["fists", "hips"], fake: ["clasp", "elbow"], pain: ["clasp", "elbow"], sad: ["limp", "elbow", "clasp"], cry: ["limp", "elbow"], bored: ["limp", "pockets", "hip"], scared: ["nails", "fidget"], shock: ["fidget", "nails", "elbow"],
   confused: ["scratch", "hip2", "neck"], disgust: ["hip", "elbow", "crossed"], evil: ["rub", "hips", "crossed"], stoned: ["limp", "pockets"],
 };
 /** …y a quien va fumado, borracho o de resaca, si no le pasa nada fuerte (asustado o furioso, la de ese ánimo). */
@@ -98,7 +98,7 @@ const SAYS: Say[] = [
 
 /** ¿De quién es la mano que descansa? Cambia con el plano. */
 const flipOf = (h: H, seed: number) => (h.p.fx !== undefined && h.p.fx < 0.42 ? 1 : h.p.fx !== undefined && h.p.fx > 0.58 ? -1 : hash(seed, 3) < 0.5 ? 1 : -1);   // con alguien o algo al lado, la mano libre es la de ese lado
-type Extra = { /** en qué cambio grande de pose va (Keys.ts) */ kv?: number; /** en qué cambio de figura */ kn?: number; firm?: boolean; aside?: number; /** ya puesto: del paso desde el gesto anterior se encarga Body.blended */ came?: boolean; mute?: boolean; ride?: string; pole?: boolean; sign?: string; lights?: boolean; belly?: unknown; pants?: string; nth?: number; vs?: number; rocco?: boolean };
+type Extra = { /** en qué cambio grande de pose va (Keys.ts) */ kv?: number; /** en qué cambio de figura */ kn?: number; firm?: boolean; aside?: number; /** ya puesto: del paso desde el gesto anterior se encarga Body.blended */ came?: boolean; mute?: boolean; ride?: string; pole?: boolean; sign?: string; lights?: boolean; belly?: unknown; pants?: string; nth?: number; vs?: number; rocco?: boolean; /** los ojos, a mano */ eyes?: string };
 const extra = (h: H) => h.p as H["p"] & Extra;
 /** ¿Puede tener postura propia? No si lleva algo grande, va en algo o sujeta un cartel. Con la puerta en la mano (`holds`), sí: cambia el peso y la otra mano hace lo suyo. */
 const tied = (p: H["p"] & Extra) => !!(p.ride || p.pole || p.sign || p.lights || p.pants || p.belly || p.nib), busy = (h: H) => tied(extra(h)) || !!h.q.big;
@@ -466,7 +466,9 @@ export const POSE_EYES: Record<string, (bt: number, p: H["p"], md: string) => Ey
 /** Los otros nombres de cada pose (`shock` = recoil…) están en Toon3D, que los pone aquí al cargar. */
 let ALIAS = (s: string) => s; export const setPoseAlias = (f: typeof ALIAS) => { ALIAS = f; };
 const MANY = new Set(["walk", "run"]);
+/** LOS OJOS, A MANO (2-1-2027: el padre entra en el salón con los ojos cerrados de gusto, los abre y se encuentra al de la caja): `eyes` en un paso de la actuación manda sobre lo que hacen con ese gesto. */
+export const EYES_BY_HAND: Record<string, EyeAct> = { smile: { shut: 2 }, shut: { shut: 3 }, tight: { shut: 1 }, wink: { shut: 2, only: 1 }, wide: { wide: 0.7 } };
 setEyeAct((c, t) => {
-  const p = c as unknown as H["p"] & Extra, ps = ALIAS(p.pose), bt = Math.max(0, p.bt); if (MANY.has(ps) || p.bt < 0.08) return null;
+  const p = c as unknown as H["p"] & Extra, ps = ALIAS(p.pose), bt = Math.max(0, p.bt); if (p.eyes && EYES_BY_HAND[p.eyes]) return EYES_BY_HAND[p.eyes]; if (MANY.has(ps) || p.bt < 0.08) return null;
   const v = versionOf(p, ps, p.mood ?? "neutral", t); return v?.eyes ? v.eyes(bt) : POSE_EYES[ps]?.(bt, p, p.mood ?? "neutral") ?? null;
 });

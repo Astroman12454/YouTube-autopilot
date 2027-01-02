@@ -44,7 +44,7 @@ export function lookAt(q: Played, R: Played[], t: number, turn = turnNow(t)[0]):
   if (q.r.hero) { const told = turn.at > VOICE.start + 0.02 ? ss((t - turn.at - 1.3) / 0.2) : 1, two = others.slice(0, 2), on = 0.9, off = 2.1, P = (on + off) * (0.85 + 0.4 * hash(seed, 5)); return { to: two[Math.floor(t / P + hash(seed, 6)) % two.length], k: told * spell(t, seed, on, off) }; }   // recién callado el otro, al público; después, ahora a uno, luego al otro
   return R.length === 2 ? { to: others[0], k: spell(t, seed, 1.1, 1.3) } : { k: 0 };
 }
-const YES = new Set(["neutral", "happy", "smug", "love", "evil"]), NOPE = new Set(["angry", "disgust"]), WHOA = new Set(["shock", "scared", "sad", "cry"]);
+const YES = new Set(["neutral", "happy", "smug", "love", "evil"]), NOPE = new Set(["angry", "disgust", "grin"]), WHOA = new Set(["shock", "scared", "sad", "cry", "pain", "fake"]);
 /** Lo que hace la cabeza de quien escucha con las palabras fuertes de otro que está en el plano: [baja, gira, se ladea]. Con varios escuchando, a cada palabra reacciona la mitad. */
 export function reacts(q: Played, R: Played[], t: number): [number, number, number] {
   const out: [number, number, number] = [0, 0, 0], { mood: m, seed } = q.r; if (q.r.busy || AWAY.has(q.r.pose)) return out; const many = R.length > 2; let last = -9, n = 0;

@@ -22,7 +22,10 @@ export function expression(c: CanvasRenderingContext2D, mood: string, t: number,
   c.save();
   c.lineWidth = 5;
   c.lineCap = "round";
-  if (mood === "angry") {
+  if (mood === "pain" || mood === "fake") {   // aguantándose: los mofletes encendidos y dos gotas que le caen por las sienes; en la sonrisa falsa, solo las gotas
+    if (mood === "pain") { c.fillStyle = "rgba(255,60,70,0.55)"; for (const x of earl ? [57, 199] : [63, 193]) { c.beginPath(); c.ellipse(x, 142, 17, 10, 0, 0, Math.PI * 2); c.fill(); } }
+    c.fillStyle = "#5cdfff"; c.strokeStyle = "#17589d"; c.lineWidth = 3; for (const s of [-1, 1]) { const u = (t * 1.25 + (s > 0 ? 0 : 0.5)) % 1, x = 128 + s * 84, y = 84 + 66 * u; c.beginPath(); c.moveTo(x, y - 15); c.bezierCurveTo(x + 22, y + 17, x - 22, y + 17, x, y - 15); c.fill(); c.stroke(); }
+  } else if (mood === "angry" || mood === "grin") {
     c.strokeStyle = "#ff4034";
     if (cap) c.translate(214, 86); else c.translate(185, 42);   // con gorra, en la sien: en la frente solo asomaban dos rayitas por debajo de la visera
     c.scale(1 + 0.1 * Math.sin(t * 14), 1 + 0.1 * Math.sin(t * 14));
@@ -65,7 +68,7 @@ export function expression(c: CanvasRenderingContext2D, mood: string, t: number,
 }
 
 /** Actitudes (`mood` del gráfico mascota). neutral = sin escribir nada. */
-export const MOODS = ["neutral", "happy", "angry", "sad", "shock", "scared", "smug", "love", "evil", "cry", "disgust", "confused", "bored", "stoned"] as const;
+export const MOODS = ["neutral", "happy", "angry", "sad", "shock", "scared", "smug", "love", "evil", "cry", "disgust", "confused", "bored", "stoned", /* 2-1-2027: la sonrisa de quien te quiere matar y el que se aguanta el dolor */ "grin", "fake", "pain"] as const;
 
 /** Lenguaje corporal de la actitud: cabeza gacha si está triste, temblor de rabia, balanceo de enamorado, cabeza ladeada si duda. */
 export function moodBody(mood: string, t: number, head: { rotation: { x: number; z: number; y: number } }, torso: { rotation: { x: number } }) {
@@ -75,6 +78,9 @@ export function moodBody(mood: string, t: number, head: { rotation: { x: number;
   else if (mood === "love") head.rotation.z += 0.1 * Math.sin(t * 2.5);
   else if (mood === "confused") head.rotation.z += 0.16;
   else if (mood === "evil") head.rotation.x = 0.1;
+  else if (mood === "grin") { head.rotation.x = 0.045; head.rotation.y = 0.014 * Math.sin(t * 41); torso.rotation.x += 0.03; }   // por debajo de las cejas, temblando de rabia
+  else if (mood === "fake") { head.rotation.z += 0.05 * Math.sin(t * 2.1); head.rotation.y = 0.016 * Math.sin(t * 37); torso.rotation.x -= 0.02; }
+  else if (mood === "pain") { head.rotation.x = -0.04; head.rotation.z += 0.07 + 0.02 * Math.sin(t * 33); head.rotation.y = 0.02 * Math.sin(t * 37); torso.rotation.x += 0.05; }
   else if (mood === "happy") head.rotation.x = -0.05;
   // Fumado (Luis, 22-12-2026: «ojos rojísimos y una cara de gilipollas»): cabeza ladeada que se balancea despacio, como flotando
   else if (mood === "stoned" && !has("clean_frame")) { head.rotation.z += 0.15 + 0.07 * Math.sin(t * 1.1); head.rotation.x = 0.05 + 0.04 * Math.sin(t * 0.7); head.rotation.y = 0.06 * Math.sin(t * 0.5); }
