@@ -3466,6 +3466,32 @@
         "publish_run": 53272608274
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (68.37 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2027-01-04-two-houses-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53272912616,
+      "render": {
+        "qa": "passed",
+        "duration_s": 65.13,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 73.3
+      },
+      "scheduled_at": "2027-01-04T20:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2027-01-04T19:28:29.000Z",
+        "publish_run": 53272912616
+      },
+      "note": "Producción automática (GitHub) 20:30. QA superado (65.13 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
   ]
 }
