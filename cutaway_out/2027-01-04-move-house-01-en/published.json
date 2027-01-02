@@ -1,0 +1,26 @@
+{
+  "episode_id": "2027-01-04-move-house-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b38d28f4ded4d9c9175e00f",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b38d290392b2fb2d3373348",
+      "cover_s": 2.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b38d291392b2fb2d337334a",
+      "cover_s": 2.5
+    }
+  },
+  "due_at": "2027-01-04T21:57:45.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798886029/mayday/episodes/2027-01-04-move-house-01-en/a41bc5966307a31dbe02.mp4"
+}
