@@ -1,0 +1,44 @@
+{
+ "camera": {
+  "frames": 838,
+  "still_pct": 4.8,
+  "longest_still_s": 0.73,
+  "longest_still_at": 816,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.65
+ },
+ "bodies": [],
+ "faces": [
+  [
+   813,
+   13,
+   "hero#12",
+   "cortada"
+  ],
+  [
+   826,
+   12,
+   "hero#12",
+   "fuera"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "waists": [],
+ "masked": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": []
+ },
+ "warnings": [
+  "ensayo: hero#12, con la cara cortada 0.4 s desde 27.1 s «And you ring»"
+ ]
+}

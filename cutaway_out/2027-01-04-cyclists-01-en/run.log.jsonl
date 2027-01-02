@@ -1,0 +1,16 @@
+{"ts": "2027-01-02T08:38:15", "event": "episode_valid", "episode": "2027-01-04-cyclists-01-en", "scenes": 9, "words": 77}
+{"ts": "2027-01-02T08:38:15", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2027-01-02T08:38:15", "event": "voice_pauses", "before_s": 26.95, "after_s": 24.31, "removed_s": 2.63, "longest_gap_s": 0.46}
+{"ts": "2027-01-02T08:38:15", "event": "voice_paced", "raw_s": 26.95, "tight_s": 24.31, "tempo": 1.0, "wps": 3.17}
+{"ts": "2027-01-02T08:38:24", "event": "subtitles_forced", "match": 0.987, "words": 77}
+{"ts": "2027-01-02T08:38:24", "event": "voice_acted", "duration_s": 25.75}
+{"ts": "2027-01-02T08:38:24", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2027-01-02T08:38:24", "event": "timeline", "method": "forced", "duration_s": 27.93, "cuts": [2.97, 7.2, 10.47, 13.87, 16.97, 19.37, 20.77, 23.73]}
+{"ts": "2027-01-02T08:38:24", "event": "mouth", "shapes": 12, "accents": 24}
+{"ts": "2027-01-02T08:38:26", "event": "comedy_music", "ok": true, "tunes": [[0.0, "playa"]], "stings": [[27.183333333333334, "boton"]]}
+{"ts": "2027-01-02T08:38:30", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2027-01-02T08:38:30", "event": "takes_plan", "pieces": 32, "draw_s": 27.9, "keep_s": 0.0, "look_s": 0.0, "draw": ["s01.1", "s01.2-1", "s01.2-2", "s02.1-1", "s02.1-2", "s02.1-3", "s02.2-1", "s02.2-2", "s03.1-1", "s03.1-2", "s03.2", "s04.1", "s04.2", "s04.3-1", "s04.3-2", "s05.1-1", "s05.1-2", "s05.2-1", "s05.2-2", "s06.1", "s06.2-1", "s06.2-2", "s07.1-1", "s07.1-2", "s08.1", "s08.2", "s08.3-1", "s08.3-2", "s09.1", "s09.2-1", "s09.2-2", "s09.2-3"]}
+{"ts": "2027-01-02T09:15:39", "event": "takes_joined", "pieces": 32, "draw_s": 27.9, "keep_s": 0.0, "look_s": 0.0, "draw": ["s01.1", "s01.2-1", "s01.2-2", "s02.1-1", "s02.1-2", "s02.1-3", "s02.2-1", "s02.2-2", "s03.1-1", "s03.1-2", "s03.2", "s04.1", "s04.2", "s04.3-1", "s04.3-2", "s05.1-1", "s05.1-2", "s05.2-1", "s05.2-2", "s06.1", "s06.2-1", "s06.2-2", "s07.1-1", "s07.1-2", "s08.1", "s08.2", "s08.3-1", "s08.3-2", "s09.1", "s09.2-1", "s09.2-2", "s09.2-3"], "lost": [], "seconds": 5.1}
+{"ts": "2027-01-02T09:15:47", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 77, "covered": 8, "worst_db": 0.8, "now_db": 6.4}, "far": [], "echo": [], "effects": {"n": 41, "buried": 3, "lost": []}}
+{"ts": "2027-01-02T09:17:11", "event": "rehearsal", "seconds": 97.1, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 4.8}
+{"ts": "2027-01-02T09:17:38", "event": "qa", "passed": true, "problems": [], "warnings": ["ensayo: hero#12, con la cara cortada 0.4 s desde 27.1 s «And you ring»"], "motion": {"any_moving_pct": 93.9, "local_moving_pct": 93.5, "dead_pct": 6.1, "longest_dead_s": 0.57, "moving_area_pct": 26.3, "composition_change_s": 1.47, "hard_cuts": 3}, "color": {"claridad": 58.2, "contraste": 23.5, "negro %": 2.9, "quemado %": 0.4, "color": 28.9, "sombra": 10.3}, "duration_s": 27.93, "lufs": -14.0, "size_mb": 31.8, "flashes": [6.0, 11.9], "redrawn": []}
