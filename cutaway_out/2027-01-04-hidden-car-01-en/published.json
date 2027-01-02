@@ -1,0 +1,26 @@
+{
+  "episode_id": "2027-01-04-hidden-car-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b38ca72392b2fb2d3332bf3",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b38ca724ded4d9c9171ce68",
+      "cover_s": 2.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b38ca736f411e80c7fa1ada",
+      "cover_s": 2.5
+    }
+  },
+  "due_at": "2027-01-04T16:58:08.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1798883951/mayday/episodes/2027-01-04-hidden-car-01-en/852495630b9cebd3271d.mp4"
+}
